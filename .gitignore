@@ -856,3 +856,17 @@ server.log
 !/scripts/recover_run132_artifacts.py
 !/scripts/recover_run132_artifacts2.py
 !/scripts/recover_run132_ledgers.py
+
+# HSS RUN 3 (world-history ch.2 'The World Before 1200' close): the chapter
+# verifier + assembler + e2e/VLM gate battery scripts (whitelisted run 3)
+!/scripts/verify-wh-ch02.ts
+!/scripts/assemble_hss2.py
+!/scripts/e2e-wh-ch2.sh
+!/scripts/e2e-wh-21.page.js
+!/scripts/e2e-wh-22.page.js
+!/scripts/e2e-wh-23.page.js
+!/scripts/gen_e2e_wh_ch2.py
+!/scripts/sweep_vlm_wh3.sh
+!/scripts/sweep_vlm_wh3_sol.sh
+!/scripts/sweep_vlm_wh3_sol2.sh
+!/scripts/audit_vlm_wh3.sh
