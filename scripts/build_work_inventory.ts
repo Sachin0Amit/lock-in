@@ -14,7 +14,10 @@ import { allBooks } from '../src/data/library'
 import { countLessonWords } from '../src/data/library/types'
 import type { Lesson } from '../src/data/library/types'
 
-const ROOT = '/home/z/my-project'
+// ROOT resolves relative to THIS script's location (scripts/..), so it works
+// whether the sandbox mounts the repo at /home/z/my-project or /home/z/my-project/lock-in
+// (the run-2 ROOT-path fix; re-applied after it was lost in a later merge).
+const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '')
 const OUT = `${ROOT}/docs/project/WORK_INVENTORY.json`
 
 function sh(cmd: string[]): string {

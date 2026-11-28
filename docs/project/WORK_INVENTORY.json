@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-28 10:14:38 (Asia/Kolkata)",
+  "generated": "2026-11-28 23:27:04 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -33149,7 +33149,7 @@
         "description": "The world’s story told as one arc rather than a parade of nations. The historian’s craft first — sources, periodisation, the BC/CE convention, the difference between a document and a ruin; then the pre-1200 world (the Neolithic revolution, the first cities of Mesopotamia, Egypt, the Indus and China, the classical Mediterranean, the Silk Roads); the early-modern crossings (the Ottoman-Safavid-Mughal-Ming-Qing land empires, the Indian Ocean and trans-Saharan exchange networks, the European voyages and the Columbian exchange); the Atlantic revolutions (the Enlightenment, America, France, Haiti, Latin America); the industrial revolution and capitalism’s forms; nationalism and the age of imperialism 1870-1914; the world wars with the Russian Revolution, fascism and the Holocaust; the Cold War, decolonisation and the redrawal of national boundaries; and globalisation with the political philosophies — communism, capitalism, socialism — the UPSC register prices. Cross-references Indian History (the colonial and imperial bridge where the two arcs meet) and hands off to Political Science (the nation-state’s ideas) and to the reader’s own present.",
         "status": "in-progress",
         "chaptersPlanned": 11,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -33365,17 +33365,213 @@
             "slug": "before-1200",
             "title": "The World Before 1200",
             "summary": "The long runway: the Palaeolithic scatter and the Neolithic revolution (agriculture as the first technology of consequence); the first cities — Mesopotamia, Egypt, the Indus civilisation, Shang China; the classical age of Greece and Rome with its political inventions; the great empires of land and their collapse; the Silk Roads and the Buddhist-Christian-Islamic travels of religion; the world as the 1200 starting line found it — Song China, the Abbasid twilight, feudal Europe, the African kingdoms and the Americas apart.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The First Farmers and Cities",
-              "The Classical World: Greece and Rome",
-              "The Silk Roads and the Medieval World",
-              "Consequences of Industrialization",
-              "Gs-iii: Agriculture - Major Crops And Cropping Patterns, Irrigation"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "wh-first-farmers-and-cities",
+                "number": "2.1",
+                "title": "The First Farmers and Cities",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7091,
+                "readMins": 35,
+                "concepts": [
+                  "the Neolithic revolution",
+                  "domestication",
+                  "Uruk",
+                  "cuneiform",
+                  "the ziggurat",
+                  "Code of Hammurabi",
+                  "the Great Pyramid",
+                  "the Indus cities",
+                  "oracle bones",
+                  "river-valley civilisations"
+                ],
+                "objectives": [
+                  "Explain why farming surplus made cities possible, and name the chain seed → surplus → storage → specialist → state",
+                  "Read a river-valley map: place Uruk, Memphis, Giza, Harappa, Mohenjo-daro and Anyang on the right river",
+                  "State what writing was FOR at Uruk — temple accounting — and why clay keeps ledgers better than memory",
+                  "Compare the four first urban civilisations: their rivers, their first cities, their scripts and their evidence",
+                  "Do the BCE date arithmetic: plain subtraction for BCE-to-BCE gaps, A + B − 1 across the era line",
+                  "Read a monument as evidence: the Great Pyramid as a census of labour, Hammurabi’s stele as law made public"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "wh-ncert-canon",
+                  "wh-web-cities",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 27,
+                  "callout": 4,
+                  "list": 1,
+                  "figure": 3,
+                  "example": 3,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "wh-classical-world-greece-and-rome",
+                "number": "2.2",
+                "title": "The Classical World: Greece and Rome",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8379,
+                "readMins": 42,
+                "concepts": [
+                  "the polis",
+                  "demokratia",
+                  "the Peloponnesian War",
+                  "Alexander",
+                  "the Roman Republic",
+                  "the Punic Wars",
+                  "Augustus",
+                  "the Pax Romana",
+                  "Trajan",
+                  "the Han mirror"
+                ],
+                "objectives": [
+                  "Explain what made the polis politically inventive and how Cleisthenes’ demokratia of 508/507 BCE put citizens, not aristocrats, at the centre of power",
+                  "Date the Roman Republic’s arc — 509 BCE to 27 BCE, 482 years — and place the Punic Wars’ 118-year span inside it",
+                  "Use the no-year-zero law (span = A + B − 1) on imperial reigns: Augustus’ 40 years, the 143 years from Augustus to Trajan’s peak",
+                  "Read Rome’s peak census honestly — about 5 million km² and 55–60 million people at Trajan’s death in 117 CE — against the Han census of 2 CE at 57.7 million",
+                  "Follow the 359-year slope from the 117 CE peak to the western fall of 476 CE, and say what the eastern half carried on",
+                  "Connect the Han and Roman worlds as twin classical laboratories linked by the Silk Roads"
+                ],
+                "prerequisites": [
+                  "wh-first-farmers-and-cities"
+                ],
+                "sources": [
+                  "wh-web-classical",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 26,
+                  "callout": 5,
+                  "example": 2,
+                  "figure": 3,
+                  "derivation": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "wh-silk-roads-and-the-medieval-world",
+                "number": "2.3",
+                "title": "The Silk Roads and the Medieval World",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7168,
+                "readMins": 36,
+                "concepts": [
+                  "the Silk Roads",
+                  "Zhang Qian",
+                  "the Han opening",
+                  "religions in motion",
+                  "the Abbasid world",
+                  "Baghdad",
+                  "the Battle of Talas",
+                  "Song China",
+                  "feudal Europe",
+                  "Ghana",
+                  "the Maya",
+                  "the 1200 starting line"
+                ],
+                "objectives": [
+                  "Date the Silk Road’s full arc — from the 130 BCE official opening to the 1453 close, 1582 years by the no-year-zero law — and place Zhang Qian’s 138 BCE departure and the eight-year gap between departure and opening",
+                  "Trace goods, technologies and religions along the routes: silk west, horses and glass east, paper west after 751, and the 199-year gap between the two great technology transfers of 552 and 751",
+                  "Read the Abbasid world’s rise and fall: the caliphate of 750 to 1258, Baghdad founded in 762 and breached on 10 April 1258 — 508 years of caliphate, 496 years of city",
+                  "Snapshot the world as 1200 finds it: Song China’s 319-year run with Champa rice and Bi Sheng’s movable type, feudal Europe’s manors, Ghana’s 540-year gold-salt trade, and the Maya’s 650-year classic already closed",
+                  "Compute every span with the no-year-zero law — add the two end years and subtract one across the era line; subtract plainly within one era — and audit the chapter’s numbers yourself",
+                  "Close the chapter’s arc from runway to classical age to connected medieval world, and see the 1200 starting line where the next chapter’s land empires wait"
+                ],
+                "prerequisites": [
+                  "wh-first-farmers-and-cities",
+                  "wh-classical-world-greece-and-rome"
+                ],
+                "sources": [
+                  "wh-web-routes",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 24,
+                  "callout": 3,
+                  "example": 3,
+                  "figure": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 14
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 22638
           },
           {
             "number": 3,
@@ -56178,14 +56374,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 527,
-      "totalLines": 247932,
+      "srcFilesTracked": 528,
+      "totalLines": 249275,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 209251,
+        "src/data/library (content model + books)": 210594,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -56413,12 +56609,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -86779,33 +87337,241 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "402b56852382cfa6d882a74f70c333953df2cca3",
+      "short": "402b568",
+      "date": "2026-11-28 04:44",
+      "message": "chore(bookkeeping): cs RUN 11 ledger close-out + pointer re-point (WORKLOG/SOURCE_LOG/DETAILED_LOG/PROGRESS/WORK_INVENTORY; CS_AUTHORING_POINTER -> RUN 12 riders-first: ch.6 E2E grid + ch.6 VLM sweep, then ch.7 'Files and Your Digital Space' whole)",
+      "filesChanged": 7,
+      "insertions": 3571,
+      "deletions": 2901,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 2871,
+          "del": 2865
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 584,
+          "del": 33
+        },
+        {
+          "path": "scripts/closeout_cs11.py",
+          "add": 79,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "90bafd554f2c624925b354f72c9aaa268a7f91f8",
+      "short": "90bafd5",
+      "date": "2026-11-28 04:45",
+      "message": "chore(bookkeeping): cs RUN 11 push record (anonymous ls-remote verified 402b568 — SYNCED)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1eba8dd7a4d446ddd6ec1000069ebb22d281d28c",
+      "short": "1eba8dd",
+      "date": "2026-11-28 17:55",
+      "message": "HSS RUN 3: WORLD-HISTORY ch.2 'The World Before 1200' CLOSED COMPLETE 3/3 in ONE first-wave whole-chapter swarm (the runs-1-2 swarm wall did NOT recur) — 2.1 'The First Farmers and Cities' (wh201, 66/66, 7,091 words), 2.2 'The Classical World: Greece and Rome' (wh202, 71/71, 8,379 words), 2.3 'The Silk Roads and the Medieval World' (wh203, 62/62, 7,168 words, the chapter-closing seat); reference-scan-first ground banked (NCERT Themes in World History via official-text search + Strayer & Nelson Vol-1 arc + metmuseum/getty/worldhistory/wikipedia/britannica URLs in SOURCE_LOG); pin_check_wh201 39/39 with the span() BCE helper bug caught+fixed before any prose; census reconcile per pointer step (a): 'Consequences of Industrialization' (ch.7 register) + 'Gs-iii: Agriculture' (Geography book) trimmed, honest 3-lesson shape; assemble_hss2.py (banner-comment closure bug caught — ch.1 survived it by luck) built ch-02.ts 1,353 lines + chapter2 import/slot swap in book.ts; verify-wh-ch02 231/231 ALL GREEN (CLOSED 3-of-3 Z census, chapter 22,638 words, quiz keys 21032|03210|32103 pairwise distinct + ch.1-disjoint); tsc 0 humanities content errors, lint 0 errors (5 standing warnings), lib:pack v34 252 written (+3 exact) + verify PASS, routes 200 x3, E2E 99 PASS / 0 FAIL (3 lessons x desktop/true-390/dark), VLM sweep body 20/21 + solution 18/18 with the one flag pixel-arbitrated false positive (Sigma-icon header strip, WCAG 5.67:1 AA pass; solution crops re-captured via the scrollIntoView fix)",
+      "filesChanged": 27,
+      "insertions": 5375,
+      "deletions": 22,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/WH_CH02_MASTER_PLAN.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/part-wh201.ts",
+          "add": 419,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/part-wh202.ts",
+          "add": 448,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/part-wh203.ts",
+          "add": 439,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/pin_check_wh201.py",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/spec-wh201.md",
+          "add": 170,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/spec-wh202.md",
+          "add": 170,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/spec-wh203.md",
+          "add": 188,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/v-wh201.ts",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/v-wh202.ts",
+          "add": 172,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/v-wh203.ts",
+          "add": 166,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch02-wip/wh-ch02-references.md",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hss2.py",
+          "add": 340,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_wh3.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-21.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-22.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-23.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-ch2.sh",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_e2e_wh_ch2.py",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_wh3.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_wh3_sol.sh",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_wh3_sol2.sh",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-wh-ch02.ts",
+          "add": 590,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/book.ts",
+          "add": 11,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-02.ts",
+          "add": 1353,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 55,
+    "chaptersWritten": 56,
     "chaptersInProgress": 0,
-    "lessonsWritten": 249,
-    "wordsAuthored": 1648256,
-    "termsDefined": 2272,
-    "quizItems": 1245,
-    "exerciseQuestions": 3496,
+    "lessonsWritten": 252,
+    "wordsAuthored": 1670894,
+    "termsDefined": 2307,
+    "quizItems": 1260,
+    "exerciseQuestions": 3541,
     "blockTotals": {
-      "para": 4395,
-      "callout": 1871,
-      "heading": 1632,
-      "list": 315,
-      "terms": 308,
+      "para": 4472,
+      "callout": 1883,
+      "heading": 1647,
+      "list": 316,
+      "terms": 311,
       "equation": 509,
-      "figure": 647,
-      "derivation": 579,
-      "table": 445,
-      "example": 1532,
-      "quiz": 249,
-      "exercises": 249,
-      "formula": 1094,
+      "figure": 657,
+      "derivation": 581,
+      "table": 447,
+      "example": 1540,
+      "quiz": 252,
+      "exercises": 252,
+      "formula": 1108,
       "algorithm": 56,
       "image": 12
     }
