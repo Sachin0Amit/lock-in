@@ -228,10 +228,10 @@ const cf61PacketSvg = (): string => {
     s.push(`<rect x="${x0 + 8}" y="${ey + 8}" width="${ew - 16}" height="42" rx="5" fill="${c61.faint}" stroke="${c61.tealInk}" stroke-width="1.5"/>`)
     s.push(cf61T(cxm, ey + 24, 9.5, c61.tealInk, 'middle', 'HEADER - 20 BYTES', true))
     s.push(cf61T(cxm, ey + 40, 9.5, c61.tealInk, 'middle', `TO B | FROM A | SEQ ${k + 1} OF 3`))
-    s.push(`<rect x="${x0 + 8}" y="${ey + 56}" width="${ew - 16}" height="54" rx="5" fill="${c61.panelB}" stroke="${c61.conn}" stroke-width="1.5"/>`)
+    s.push(`<rect x="${x0 + 8}" y="${ey + 56}" width="${ew - 16}" height="44" rx="5" fill="${c61.panelB}" stroke="${c61.conn}" stroke-width="1.5"/>`)
     s.push(cf61T(cxm, ey + 74, 10, c61.ink, 'middle', 'PAYLOAD - 250 BYTES', true))
     s.push(cf61T(cxm, ey + 92, 9.5, c61.tealInk, 'middle', `piece ${k + 1} of the message`))
-    s.push(cf61T(cxm, ey + 112, 9.5, c61.teal, 'middle', `PACKET ${k + 1}: 270 bytes on the wire`, true))
+    s.push(cf61T(cxm, ey + 114, 9.5, c61.teal, 'middle', `PACKET ${k + 1}: 270 bytes on the wire`, true))
   })
   s.push(`<rect x="16" y="240" width="${W - 32}" height="66" rx="8" fill="${c61.panelB}" stroke="${c61.conn}" stroke-width="2"/>`)
   s.push(cf61T(W / 2, 260, 10, c61.ink, 'middle', 'on the wire: 3 packets x (250 + 20) = 3 x 270 = 810 bytes; the payload itself is still 750', true))
@@ -2032,7 +2032,7 @@ function cf63StackSvg(): string {
 function cf63UrlSvg(): string {
   const W = 760
   const H = 254
-  const CH = 7.6
+  const CH = 7.83
   const segs: { t: string; c: string }[] = [
     { t: 'https', c: c63.teal },
     { t: '://', c: c63.ink },
@@ -2055,11 +2055,13 @@ function cf63UrlSvg(): string {
   s.push(cf63T(W / 2, 26, 12, c63.teal, 'middle', 'THE URL, DISSECTED - ONE ADDRESS, FIVE TOP-LEVEL PARTS', true))
   s.push(cf63T(W / 2, 44, 9.5, c63.tealInk, 'middle', 'the pinned example, split by machine, every brace under its own segment'))
   let x = (W - total) / 2
+  s.push(`<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">`)
   for (const g of segs) {
     s.push(cf63T(x, 64, 13, g.c, 'start', g.t, true))
     pos[g.t] = x
     x += g.t.length * CH
   }
+  s.push(`</g>`)
   /* level 1: the 5 top-level parts */
   const l1: [number, number, string, string][] = [
     [pos['https'], pos['https'] + 5 * CH, c63.teal, 'SCHEME'],
@@ -2131,7 +2133,7 @@ function cf63DanceSvg(): string {
   s.push(cf63T(W / 2, 282, 10.5, c63.tealInk, 'middle', 'THE TLS WRAP - encryption; SSL is the old name that survives', true))
   box(64, 296, 170, 56, 'YOUR BROWSER', 'the same ask')
   box(526, 296, 170, 56, 'THE WEB SERVER', 'the same answer')
-  s.push(cf63T(380, 322, 9.5, c63.ink, 'middle', 'STEP 1 - the request, wrapped: ciphertext on the wire', true))
+  s.push(cf63T(380, 322, 9.5, c63.ink, 'middle', 'STEP 1 - the request, wrapped: ciphertext', true))
   s.push(cf63ArrowH(242, 518, 332, c63.accent))
   s.push(cf63ArrowH(518, 242, 352, c63.accent))
   s.push(cf63T(380, 362, 9.5, c63.ink, 'middle', 'STEP 2 - the response, wrapped: ciphertext back', true))
@@ -2196,7 +2198,7 @@ function cf63CookieSvg(): string {
 function cf63SolUrlBoardSvg(): string {
   const W = 760
   const H = 234
-  const CH = 7.0
+  const CH = 7.23
   const segs: { t: string; c: string }[] = [
     { t: 'https', c: c63.teal },
     { t: '://', c: c63.ink },
@@ -2218,11 +2220,13 @@ function cf63SolUrlBoardSvg(): string {
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f63}" role="img" aria-label="The solved drill board for the exercise URL https portal school.edu.in 443 homework slash task2.htm question subject equals science hash q3. Braces mark the 5 top-level parts - scheme https, authority portal.school.edu.in colon 443, path homework slash task2.htm, parameters subject equals science, anchor q3 - and a second row of braces splits the authority into its 3 sub-parts: subdomain portal, domain school.edu.in, port 443. The census panel counts 5 top-level parts and 3 sub-parts, notes the port 443 says HTTPS, and that an untyped port would still mean 443 while 80 belongs to plain http.">`)
   s.push(cf63T(W / 2, 24, 12, c63.teal, 'middle', 'THE DRILL BOARD, SOLVED - 5 PARTS, 3 SUB-PARTS', true))
   let x = (W - total) / 2
+  s.push(`<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">`)
   for (const g of segs) {
     s.push(cf63T(x, 56, 12, g.c, 'start', g.t, true))
     pos[g.t] = x
     x += g.t.length * CH
   }
+  s.push(`</g>`)
   const l1: [number, number, string, string][] = [
     [pos['https'], pos['https'] + 5 * CH, c63.teal, 'SCHEME'],
     [pos['portal'], pos['443'] + 3 * CH, c63.conn, 'AUTHORITY'],
@@ -2468,7 +2472,7 @@ export const lesson63: Lesson = {
     { kind: 'derivation', title: 'The pinned URL, split to its census', statement: 'Dissect the pinned URL https://www.example.co.in:443/textbook/ch6.htm?q=glassdoor#sec2 into its 5 top-level parts, then split the authority into its 3 sub-parts.', steps: [
       { label: 'Cut at the scheme separator', formula: '\\text{scheme} = \\text{https}', explanation: 'Everything before the :// names the protocol of the fetch. https, so the fetch will be wrapped in TLS (section 5) and the port, if untyped, will be assumed 443.' },
       { label: 'Cut out the authority', formula: '\\text{authority} = \\text{www.example.co.in:443}', explanation: 'Between the :// and the first slash lives the who-and-where: which server, in which name space, at which door.' },
-      { label: 'Split the authority three ways', formula: '\\text{www} \\.\\; \\text{example.co.in} \\,:\\; \\text{443}', explanation: 'The subdomain is www, the domain is example.co.in, and the port is 443 - three sub-parts inside one top-level part, the nesting the figure draws with its second row of braces.' },
+      { label: 'Split the authority three ways', formula: '\\text{www}\\, .\\; \\text{example.co.in}\\, :\\; \\text{443}', explanation: 'The subdomain is www, the domain is example.co.in, and the port is 443 - three sub-parts inside one top-level part, the nesting the figure draws with its second row of braces.' },
       { label: 'Read the path', formula: '\\text{path} = \\text{textbook/ch6.htm}', explanation: 'After the first slash, up to the question mark: the place on the server - here a chapter 6 file in a textbook folder.' },
       { label: 'Read the parameters', formula: '\\text{parameters} = \\text{q=glassdoor}', explanation: 'After the question mark: extra input handed to the page - a name-value pair, q carrying the value glassdoor.' },
       { label: 'Read the anchor', formula: '\\text{anchor} = \\text{sec2}', explanation: 'After the hash: the spot within the page - section 2 of the page the path names. The browser jumps to it after rendering.' },
@@ -3188,8 +3192,8 @@ function cf6RUnitsSvg(): string {
     s += cf6RT(rx + BW / 2, ry + 20, r.sym, 11.5, cf6RC.tealInk, 'middle', '600')
     s += cf6RT(rx + BW / 2, ry + 37, r.val, 10, cf6RC.ink, 'middle')
   })
-  s += cf6RBox(X0, 262, W - 2 * X0, 34, cf6RC.panelB, cf6RC.conn)
-  s += cf6RT(W / 2, 284, 'THE BYTE LAW: 1 MBps = 8 Mbps - so a 100 Mbps line tops out at 12.5 MBps', 12, cf6RC.ink, 'middle', '600')
+  s += cf6RBox(X0, 270, W - 2 * X0, 34, cf6RC.panelB, cf6RC.conn)
+  s += cf6RT(W / 2, 292, 'THE BYTE LAW: 1 MBps = 8 Mbps - so a 100 Mbps line tops out at 12.5 MBps', 12, cf6RC.ink, 'middle', '600')
   s += '</svg>'
   return s
 }

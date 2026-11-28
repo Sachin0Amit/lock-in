@@ -1,0 +1,12 @@
+# VLM verdict — 6.1 light (RUN 12)
+- vlmfig0: PASS — five-component data-communication path: SENDER and RECEIVER boxes joined by the COMMUNICATION MEDIUM channel bar, MESSAGE envelope above, PROTOCOL rulebook below, five numbered badges and census banner
+- vlmfig1: PASS — topology census for n = 6: STAR / BUS / RING / MESH panels with computed link counts (5 / 1 / 6 / 15) and the wiring-bill caption band
+- vlmfig2: DEFECT: in all three packet-envelope boxes the bold teal label "PACKET n: 270 bytes on the wire" is struck through by the orange bottom border of the amber payload strip — the label baseline (SVG y 218) sits only 2 units below the strip's bottom edge (y 216), so the 1.5 px border crosses the glyphs at mid-height (pixel-measured: border row 239 falls inside the label ink rows 234-247 in all 3 boxes, ~78 orange px visible within the label band each; confirmed on a 4x zoom re-check); the rest of the figure — message bar, header/payload labels, wire-total band — is clean
+- vlmfig3: PASS — hop ribbon: SOURCE -> ROUTER 1-3 -> DESTINATION in a line, four +25 ms hop tags, dashed return path (100 ms one-way, 200 ms round trip)
+- vlmfig4: PASS — span census ladder: horizontal PAN / LAN / MAN / WAN reach bars with labels and a summary note box
+- vlmfig5: PASS — bandwidth units ladder Kbps -> Mbps -> Gbps -> Tbps, each rung x 1,024, with the 1 MBps = 8 Mbps byte-trap note
+- vlmfig6: PASS — link-count solve board for n = 10: FULL MESH 45 vs STAR 9 vs ONE SWITCH 10 cables, with the switch-saves-35 note
+- vlmfig7: PASS — failure comparison for n = 6: star with dead centre (red cross, all 5 links dark) vs mesh with one dead link and traffic rerouting
+
+## Summary
+VERDICT: 1 DEFECT — fig2's three "PACKET n: 270 bytes on the wire" labels are struck through by the payload strip's bottom border (fix: shorten the payload strip by ~8 units or lower the label baseline so the border clears the glyphs); everything else passes: zero edge clipping (0 ink pixels within 3 px of any crop edge in all 8 crops), no garbled text or raw LaTeX in any of the 63 SVG labels (source-scanned; the only `$` are JS template interpolations that render as digits), and fig1's "mesh label over orange lines" flag was disproven as a false positive by pixel measurement (0 orange pixels anywhere in the count-label band; chords end 13 px and the bottom node ~2 px above the glyph tops, no contact) plus a 4x zoom re-check returning CLEAR.

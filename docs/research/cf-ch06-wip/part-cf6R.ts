@@ -259,8 +259,8 @@ function cf6RUnitsSvg(): string {
     s += cf6RT(rx + BW / 2, ry + 20, r.sym, 11.5, cf6RC.tealInk, 'middle', '600')
     s += cf6RT(rx + BW / 2, ry + 37, r.val, 10, cf6RC.ink, 'middle')
   })
-  s += cf6RBox(X0, 262, W - 2 * X0, 34, cf6RC.panelB, cf6RC.conn)
-  s += cf6RT(W / 2, 284, 'THE BYTE LAW: 1 MBps = 8 Mbps - so a 100 Mbps line tops out at 12.5 MBps', 12, cf6RC.ink, 'middle', '600')
+  s += cf6RBox(X0, 270, W - 2 * X0, 34, cf6RC.panelB, cf6RC.conn)
+  s += cf6RT(W / 2, 292, 'THE BYTE LAW: 1 MBps = 8 Mbps - so a 100 Mbps line tops out at 12.5 MBps', 12, cf6RC.ink, 'middle', '600')
   s += '</svg>'
   return s
 }
