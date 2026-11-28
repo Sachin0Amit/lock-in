@@ -870,3 +870,7 @@ server.log
 !/scripts/sweep_vlm_wh3_sol.sh
 !/scripts/sweep_vlm_wh3_sol2.sh
 !/scripts/audit_vlm_wh3.sh
+
+# RUN 133 (maths lane, GEOMETRY ch.6 'Quadrilaterals and Polygons' close): the chapter verifier + assembler (the established whitelist pattern)
+!/scripts/assemble_run133.py
+!/scripts/verify-book5-ch06.ts

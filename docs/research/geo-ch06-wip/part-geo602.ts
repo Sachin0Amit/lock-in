@@ -458,6 +458,10 @@ export const lessonGeo02: Lesson = {
       text: 'Every theorem in this lesson grows out of one small computational act: taking an average. The midpoint of a segment is the point whose coordinates are the averages of the endpoints\u2019 coordinates — nothing more mystical than adding and halving. On this lesson\u2019s witness triangle, with $A = (0,0)$, $B = (8,0)$ and $C = (2,6)$, the midpoint of $AB$ is $M = \\left(\\frac{0+8}{2}, \\frac{0+0}{2}\\right) = (4,0)$ and the midpoint of $AC$ is $N = \\left(\\frac{0+2}{2}, \\frac{0+6}{2}\\right) = (1,3)$. Two averages, two new points, and — the whole lesson will show — a bridge between them that carries half of everything the third side has: its direction and, at exactly half strength, its length.',
     },
     {
+      kind: 'para',
+      text: 'Before anything is built on the average law, audit it as a claim about DISTANCE, not just coordinates. A midpoint ought to be halfway in the metric sense: the two halves of the segment must measure equally. On the witness, from $A(0,0)$ to $M(4,0)$ measures $\\sqrt{4^2 + 0^2} = 4$, and from $M(4,0)$ to $B(8,0)$ measures $\\sqrt{(8-4)^2 + 0^2} = 4$ — equal halves on the base, first audit passed. The slanted side is the sterner test, because the eye is unreliable on a slope: $|AN| = \\sqrt{1^2 + 3^2} = \\sqrt{10} \\approx 3.1623$ and $|NC| = \\sqrt{(2-1)^2 + (6-3)^2} = \\sqrt{10} \\approx 3.1623$ — equal again. So “middle of the picture” is not a definition; equal halves are. Coordinates proposed $M$ and $N$, distances confirmed them, and only then does the lesson stake its theorems on those two points.',
+    },
+    {
       kind: 'callout',
       tone: 'definition',
       title: 'Midpoint as average (the coordinate law)',
@@ -477,6 +481,10 @@ export const lessonGeo02: Lesson = {
       tone: 'theorem',
       title: 'The midpoint theorem',
       text: 'In a triangle, the segment joining the midpoints of two sides is parallel to the third side and equal to half of it: if $M$ and $N$ are the midpoints of $AB$ and $AC$, then $MN \\parallel BC$ and $MN = \\frac{1}{2}BC$. Witness: $MN = (−3,3)$ against $BC = (−6,6) = 2 \\times (−3,3)$; lengths $3\\sqrt{2} \\approx 4.2426$ and $6\\sqrt{2} \\approx 8.4853$. Two proofs follow — one by congruence, one by coordinates — because reasons come in different currencies, and this theorem pays in both.',
+    },
+    {
+      kind: 'para',
+      text: 'The theorem pays an immediate dividend inside the witness triangle itself. Draw all three midsegments at once: $MN$ between the midpoints of $AB$ and $AC$, plus the joins from $M(4,0)$ and $N(1,3)$ to the midpoint of $BC$ at $\\left(\\frac{8+2}{2}, \\frac{0+6}{2}\\right) = (5,3)$. The three midsegments cut $ABC$ into four small triangles, and each is a half-scale copy of the whole — take $AMN$: its sides are $AM = 4$, $AN = \\sqrt{10} \\approx 3.1623$ and $MN = 3\\sqrt{2} \\approx 4.2426$, exactly the original sides $AB$, $AC$ and $BC$ at scale $\\frac{1}{2}$. Scale $\\frac{1}{2}$ on lengths means scale $\\frac{1}{4}$ on areas, so each small triangle holds a quarter of the witness\u2019s area: $24/4 = 6$ apiece, four times over. One theorem, applied three times, decomposes any triangle into four shrunken replicas — the first hint that midpoints are a partitioning instrument, not merely a labelling convenience.',
     },
     {
       kind: 'para',
@@ -523,6 +531,10 @@ export const lessonGeo02: Lesson = {
         },
       ],
       result: 'The midsegment theorem holds: $MN \\parallel BC$ and $MN = \\frac{1}{2}BC$ — won by one construction, one SAS congruence, and one parallelogram closing the sandwich.',
+    },
+    {
+      kind: 'para',
+      text: 'The construction point $P$ also rewards an algebraic glance, because it is the average law running in reverse. To place $P$ beyond $N$ at exactly one midsegment\u2019s distance, the proof doubles and subtracts: $P = 2N − M = (2 \\cdot 1 − 4,\\; 2 \\cdot 3 − 0) = (−2,6)$ — the same undo-move that recovers an endpoint from a midpoint, the one Exercise 3 rehearses in isolation. The doubled segment then measures $|MP| = \\sqrt{(−2−4)^2 + (6−0)^2} = \\sqrt{36+36} = 6\\sqrt{2} \\approx 8.4853$, which is $|BC|$ to the last digit — precisely what the parallelogram\u2019s opposite-side law will demand of $MP$ and $BC$. Every length the construction guessed, the distance formula then confirmed: the chase\u2019s arithmetic never drifts from its drawing.',
     },
     {
       kind: 'para',
@@ -629,6 +641,10 @@ export const lessonGeo02: Lesson = {
     },
     {
       kind: 'para',
+      text: 'Now run the converse once as a working application, the way a construction actually unfolds — data first, drawing last. The datum: $M(4,0)$, the midpoint of $AB$. The instruction: through $M$, parallel to $BC$. Prediction precedes any drawing: the unique parallel carries $BC$\u2019s direction $(−1,1)$, so it travels as $(4−t,\\; t)$, while the third side $AC$ travels as $(2s,\\; 6s)$; equating the parametrisations gives $4 − t = 2s$ with $t = 6s$, hence $8s = 4$ and $s = \\frac{1}{2}$ exactly. Only now is the exit named: $(2 \\cdot \\tfrac{1}{2},\\; 6 \\cdot \\tfrac{1}{2}) = (1,3)$ — the point where the forced line meets $AC$ is $N$ itself, the very midpoint Section 1 built. That is the converse\u2019s practical power in the field: one parallel exists (uniqueness of parallels), one intersection is therefore forced, and parameter one half certifies the exit as a midpoint before any compass moves. The application certifies; it never estimates.',
+    },
+    {
+      kind: 'para',
       text: 'Keep the logical directions sorted, because this is where examinations collect their tolls. The THEOREM says: midpoints in, parallel half-segment out. The CONVERSE says: a parallel through a midpoint, third side bisected out. They are different statements with different hypotheses, and neither substitutes for the other in a proof. The classic error is quoting the theorem when the hypothesis actually gives you a parallel and asks for a midpoint — that situation is the converse’s jurisdiction, and its proof (uniqueness of parallels, or BPT with equal ratios) must be cited, not assumed. The exercises will make you run both directions on the same witness triangle until the difference is reflexive.',
     },
     {
@@ -681,7 +697,11 @@ export const lessonGeo02: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The half-area law deserves a second look, because \u2018exactly half\u2019 is a strong claim to make about an arbitrary shape. The accounting works like this: draw one diagonal, say $AC$. It cuts $ABCD$ into triangles $ABC$ and $ACD$. In triangle $ABC$, the midsegment $PQ$ cuts off corner triangle $BPQ$, whose area is one QUARTER of $ABC$’s (same angle at $B$, both legs halved — a dilation with scale $\\frac{1}{2}$, area scale $\\frac{1}{4}$). The parallelogram region inside triangle $ABC$ Diagonal $BD$ books the same quarter-scale corners at $A$ and $C$ from the other diagonal\u2019s triangles. Adding the two books: the four corner triangles together hold exactly $\\frac{1}{2} \\, area(ABCD)$ — and the shoelace engine confirms the ledger to the cent: $26$ inside $52$.',
+      text: 'The half-area law deserves a second look, because \u2018exactly half\u2019 is a strong claim to make about an arbitrary shape. The accounting works like this: draw one diagonal, say $AC$. It cuts $ABCD$ into triangles $ABC$ and $ACD$. In triangle $ABC$, the midsegment $PQ$ cuts off corner triangle $BPQ$, whose area is one QUARTER of $ABC$’s (same angle at $B$, both legs halved — a dilation with scale $\\frac{1}{2}$, area scale $\\frac{1}{4}$). Diagonal $BD$ books the same quarter-scale corners at $A$ and $C$ from the other diagonal\u2019s triangles. Adding the two books: the four corner triangles together hold exactly $\\frac{1}{2} \\, area(ABCD)$ — and the shoelace engine confirms the ledger to the cent: $26$ inside $52$.',
+    },
+    {
+      kind: 'para',
+      text: 'The half-area law was audited by shoelace; the SIDES of $PQRS$ deserve their own audit, because the claim “half the diagonals” can be earned by the distance formula. From $A(0,0)$ to $C(8,6)$: $|AC| = \\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$, so the Varignon sides running parallel to $AC$ should measure $\\frac{1}{2} \\cdot 10 = 5$ — and indeed $|PQ| = \\sqrt{4^2 + 3^2} = 5$, exact. From $B(10,0)$ to $D(2,7)$: $|BD| = \\sqrt{8^2 + 7^2} = \\sqrt{113} \\approx 10.6301$, so the other pair should measure $\\frac{1}{2}\\sqrt{113} \\approx 5.3151$ — and indeed $|QR| = \\sqrt{16 + 12.25} = \\sqrt{28.25} \\approx 5.3151$. The two diagonals are close but not equal — $10$ against $10.6301$ — so $PQRS$ is a genuine parallelogram and NOT a rhombus. Had the host\u2019s diagonals been equal, the Varignon parallelogram would have been forced into a rhombus; hold that thought for the isosceles trapezium of Section 7, whose equal diagonals $\\sqrt{80}$ make exactly that happen.',
     },
     {
       kind: 'callout',
@@ -691,7 +711,7 @@ export const lessonGeo02: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Two practical readings of Varignon make it worth the ink. First, as a LENGTH machine: the Varignon sides are half the DIAGONALS of the host — so measuring a quadrilateral\u2019s diagonals measures the little parallelogram\u2019s sides for free ($PQ = \\frac{1}{2}AC = 5$, $QR = \\frac{1}{2}BD \\approx 5.3151$ on the witness). Second, as a SHAPE machine: since the Varignon sides run parallel to the diagonals, the midpoints\u2019 parallelogram reveals the diagonal geometry at a glance — host diagonals equal give a rhombus (wait for the isosceles trapezium in Section 7), host diagonals perpendicular give a rectangle. The exercises will make you build Varignon parallelograms on fresh quadrilaterals and read both machines off them.',
+      text: 'Two practical readings of Varignon make it worth the ink. First, as a LENGTH machine: the Varignon sides are half the DIAGONALS of the host — so measuring a quadrilateral\u2019s diagonals measures the little parallelogram\u2019s sides for free ($PQ = \\frac{1}{2}AC = 5$, $QR = \\frac{1}{2}BD \\approx 5.3151$ on the witness). Second, as a SHAPE machine: since the Varignon sides run parallel to the diagonals, the midpoints\u2019 parallelogram reveals the diagonal geometry at a glance — host diagonals equal give a rhombus (wait for the isosceles trapezium in Section 7), host diagonals perpendicular give a rectangle. The exercises will make you build Varignon parallelograms and read both machines off them.',
     },
     {
       kind: 'example',
@@ -765,7 +785,19 @@ export const lessonGeo02: Lesson = {
     },
     {
       kind: 'para',
+      text: 'The 8-and-14 witness rewards one more reading: it is a member of a family, and the membership is what makes the proof general. Slice any triangle with two parallel lines and a trapezium appears; the pinned witness is the triangle with apex $O(0,0)$ and legs running along the lines $y = −x$ and $y = x$, sliced at heights $4$ and $7$ — top base $DC = 8$ between $(−4,4)$ and $(4,4)$, bottom base $AB = 14$ between $(−7,7)$ and $(7,7)$. Every member of the family obeys the same proportion law: the bases stand in the ratio of their slicing heights, $8 : 14 = 4 : 7$, and the Basic Proportionality Theorem forces the legs to split in the complementary ratio $OD : DA = 4 : 3$ — the same $4$ and $7$ repurposed, since $4 : 7$ shares the leg as $4 : (7−4)$. The midsegment then rides the average leg-distance $4\\sqrt{2} + 1.5\\sqrt{2} = 5.5\\sqrt{2}$ out of $7\\sqrt{2}$ — an average again, just as its length $11$ is the average of $8$ and $14$ — and similarity scales the bottom base by $\\frac{5.5}{7}$ to land on $14 \\times \\frac{5.5}{7} = 11$. Split, ratio and midsegment are one proportion read three ways; that is why the formula $m = \\frac{1}{2}(b_1 + b_2)$ does not care which proof delivers it.',
+    },
+    {
+      kind: 'para',
       text: 'The average fact deserves its own sentence, because it is the formula\u2019s soul: the midsegment of a trapezium is the ARITHMETIC MEAN of the bases. Not the geometric mean ($\\sqrt{12 \\times 6} \\approx 8.49$, close here but not equal), not the difference ($6$), the AVERAGE — and it inherits every intuition averages carry: it sits strictly between the bases ($6 < 9 < 12$), it equals a base when the trapezium degenerates toward a parallelogram ($b_1 = b_2$ gives $m = b_1$, and indeed a parallelogram\u2019s \u2018midsegment\u2019 parallel to the bases is just another base), and it makes the round-trip easy: knowing $m$ and one base hands you the other, $b_2 = 2m − b_1$. The solution figure at Exercise 11 runs that round trip on the pinned trapezium: from $m = 9$ and $AB = 12$ back to $DC = 6$.',
+    },
+    {
+      kind: 'para',
+      text: 'Make the average fact concrete on the pinned 12-and-6 trapezium, because an average is best trusted through its gap arithmetic. The midsegment measures $9$: it exceeds the short base by $9 − 6 = 3$ and falls short of the long base by $12 − 9 = 3$ — equal gaps on both sides, the definition of “average” wearing geometry. The doubling check agrees from above: $2 \\times 9 = 18 = 12 + 6$, the doubled midsegment rebuilds the base sum, and each base sits the same $3$ from the meeting point. The height bookkeeping averages too: the legs\u2019 midpoints $E(1.5,2)$ and $F(10.5,2)$ sit at height $2$, exactly halfway up legs that climb from $y = 0$ to $y = 4$ — the average of the bases rides the average of the heights. And the round trip stays inside the picture: from $m = 9$ and $AB = 12$, the other base returns as $DC = 2 \\times 9 − 12 = 6$, no new measurement needed — one base and the midsegment already determine the shape\u2019s whole width profile.',
+    },
+    {
+      kind: 'para',
+      text: 'One honest note on naming, in the inclusive convention this book adopts: the trapezium\u2019s midsegment is also its MIDLINE — the segment that halves both legs — and the two names stay synonymous across the whole trapezium family, parallelograms included. On the pinned shape the midsegment joins the legs\u2019 midpoints $E(1.5,2)$ and $F(10.5,2)$: it halves both legs by construction, runs parallel to both bases by the coordinate audit, and measures their average. Under the inclusive convention a parallelogram is a trapezium with $b_1 = b_2$, and the law degrades gracefully instead of breaking: $m = \\frac{1}{2}(b + b) = b$ — the midline of a parallelogram is itself a base-length segment, parallel to the bases. The exclusive convention, which evicts parallelograms, never meets this case — one quiet reason the inclusive reading gives the cleaner theory. The midpoint coordinates close the loop: the midline\u2019s endpoints are averages of leg endpoints, its own midpoint is the average of those two averages — and in any parallelogram that centre point is exactly where the diagonals cross, the fact Lesson 6.1 already proved. Midsegment, midline, average: three names, one segment, and no member of the family where the theorem falls silent.',
     },
     {
       kind: 'example',
@@ -861,6 +893,232 @@ export const lessonGeo02: Lesson = {
     { kind: 'formula', name: 'Converse of the midpoint theorem', latex: 'M \\text{ midpoint of } AB,\\; MN \\parallel BC \\;\\Rightarrow\\; N \\text{ bisects } AC', note: 'The line through a midpoint, parallel to a side, is unique — so it must meet the third side at parameter exactly ½; BPT returns the same verdict by ratios.' },
     { kind: 'formula', name: 'Trapezium midsegment law', latex: 'm = \\tfrac{1}{2}\\,(b_1 + b_2)', note: 'The legs\u2019 midpoints segment is parallel to the bases and equals their average: EF = ½(12 + 6) = 9, strictly between the bases. Round trip: b₂ = 2m − b₁.' },
     { kind: 'formula', name: 'Varignon half-area law', latex: 'area(PQRS) = \\tfrac{1}{2}\\, area(ABCD)', note: 'The four side-midpoints of any quadrilateral form a parallelogram (sides half the diagonals) at exactly half the area: 26 inside 52 on the pinned witness.' },
+
+    /* -------------------------------------------------------------- */
+    /* exercises — fifteen questions across L1–L6, full step solutions */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'exercises',
+      title: 'Exercises — midpoints, midsegments and the average law',
+      sets: [
+        {
+          level: 'L1',
+          questions: [
+            {
+              q: 'Compute the two midpoints this lesson hangs everything on: the midpoint $M$ of the segment from $A(0,0)$ to $B(8,0)$, and the midpoint $N$ of the segment from $A(0,0)$ to $C(2,6)$. State the average law at each step, then audit both answers by distance — the two halves of each segment must measure equally.',
+              solution: [
+                'Sol. The average law: the midpoint of $(x_1, y_1)$ and $(x_2, y_2)$ is $\\left(\\frac{x_1 + x_2}{2},\\ \\frac{y_1 + y_2}{2}\\right)$ — add matching coordinates, halve the sums.',
+                'M: $\\left(\\frac{0+8}{2},\\ \\frac{0+0}{2}\\right) = (4, 0)$; N: $\\left(\\frac{0+2}{2},\\ \\frac{0+6}{2}\\right) = (1, 3)$.',
+                'Distance audit on the base: from $A(0,0)$ to $M(4,0)$ measures $4$, and from $M(4,0)$ to $B(8,0)$ measures $4$ — equal halves.',
+                'Distance audit on the slope: $|AN| = \\sqrt{1^2 + 3^2} = \\sqrt{10} \\approx 3.1623$ and $|NC| = \\sqrt{(2-1)^2 + (6-3)^2} = \\sqrt{10} \\approx 3.1623$ — equal again.',
+                'Hence $M = (4, 0)$ and $N = (1, 3)$: two averages, each confirmed from both sides.',
+              ],
+              answer: 'M = (4, 0) and N = (1, 3), with halves 4 and 4 on AB and √10 ≈ 3.1623 and √10 ≈ 3.1623 on AC',
+            },
+            {
+              q: 'On the witness triangle compute $|MN|$ from $M(4,0)$ to $N(1,3)$ and $|BC|$ from $B(8,0)$ to $C(2,6)$, as exact surds and four-decimal decimals, and confirm the half-length claim through the ratio.',
+              solution: [
+                'Sol. Distance formula: $|PQ| = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.',
+                '$|MN| = \\sqrt{(1-4)^2 + (3-0)^2} = \\sqrt{9 + 9} = \\sqrt{18} = 3\\sqrt{2} \\approx 4.2426$.',
+                '$|BC| = \\sqrt{(2-8)^2 + (6-0)^2} = \\sqrt{36 + 36} = \\sqrt{72} = 6\\sqrt{2} \\approx 8.4853$.',
+                'Ratio: $\\sqrt{72} = \\sqrt{4 \\times 18} = 2\\sqrt{18}$, so $|BC| = 2|MN|$ exactly — and numerically $8.4853 / 4.2426 = 2.0000$ to four decimals.',
+                'Hence $|MN| = 3\\sqrt{2} \\approx 4.2426$ and $|BC| = 6\\sqrt{2} \\approx 8.4853$: the midsegment is exactly half the third side.',
+              ],
+              answer: '$|MN| = 3\\sqrt{2} \\approx 4.2426$ against $|BC| = 6\\sqrt{2} \\approx 8.4853$ — ratio exactly 2',
+            },
+          ],
+        },
+        {
+          level: 'L2',
+          questions: [
+            {
+              q: 'The average law runs backwards by doubling and subtracting: from a midpoint $M$ and one endpoint $P$, the other endpoint is $2M - P$. One segment has endpoint $A(0,0)$ and midpoint $M(4,0)$; another has endpoint $C(2,6)$ and midpoint $N(1,3)$. Recover the two missing endpoints, and audit each recovery by distance.',
+              solution: [
+                'Sol. Rearrange $M = \\frac{P + Q}{2}$ component-wise: $Q = 2M - P$.',
+                'First segment: $B = 2M - A = 2(4, 0) - (0, 0) = (8, 0)$ — the witness triangle\u2019s own $B$.',
+                'Second segment: $A = 2N - C = 2(1, 3) - (2, 6) = (0, 0)$ — the witness\u2019s own $A$, recovered from the other side.',
+                'Audit: the halves of the base are $4$ and $4$ (from $(0,0)$ to $(4,0)$ to $(8,0)$), and the halves of the slope are $\\sqrt{10} \\approx 3.1623$ and $\\sqrt{10} \\approx 3.1623$ (from $(0,0)$ to $(1,3)$ to $(2,6)$) — both midpoint claims verified.',
+                'Hence the missing endpoints are $(8, 0)$ and $(0, 0)$: doubling the midpoint and subtracting the known endpoint undoes the average exactly.',
+              ],
+              answer: 'B = 2M − A = (8, 0) and A = 2N − C = (0, 0), with halves 4 and 4, and √10 ≈ 3.1623 and √10 ≈ 3.1623',
+            },
+            {
+              q: 'The pinned trapezium has $A(0,0)$, $B(12,0)$, $C(9,4)$, $D(3,4)$. Compute the legs\u2019 midpoints $E$ and $F$, the midsegment length $EF$, and verify both the parallelism and the strict order fact.',
+              solution: [
+                'Sol. The legs are $AD$ (from $(0,0)$ to $(3,4)$) and $BC$ (from $(12,0)$ to $(9,4)$).',
+                'Averages: $E = \\left(\\frac{0+3}{2},\\ \\frac{0+4}{2}\\right) = (1.5, 2)$ and $F = \\left(\\frac{12+9}{2},\\ \\frac{0+4}{2}\\right) = (10.5, 2)$.',
+                'The $y$-coordinates agree ($2 = 2$), so $EF$ runs on the line $y = 2$, parallel to the horizontal bases; its length is $10.5 - 1.5 = 9$.',
+                'Bases: $AB = 12$ and $DC = 9 - 3 = 6$; the average is $\\frac{1}{2}(12 + 6) = 9$ — $EF$ equals it exactly.',
+                'Order fact: $6 < 9 < 12$ — the midsegment sits strictly between the bases, as an average must.',
+              ],
+              answer: 'E = (1.5, 2), F = (10.5, 2), EF = 9 = ½(12 + 6), with 6 < 9 < 12',
+            },
+            {
+              q: 'Join the four side-midpoints of the pinned quadrilateral $A(0,0)$, $B(10,0)$, $C(8,6)$, $D(2,7)$, in order: $P$ on $AB$, $Q$ on $BC$, $R$ on $CD$, $S$ on $DA$. Compute all four, and close the parallelogram certificate by showing one pair of opposite sides equal AND parallel.',
+              solution: [
+                'Sol. Four averages, in order: $P = (5, 0)$, $Q = (9, 3)$, $R = (5, 6.5)$, $S = (1, 3.5)$.',
+                'Vectors: $\\vec{PQ} = (9-5,\\ 3-0) = (4, 3)$ and $\\vec{SR} = (5-1,\\ 6.5-3.5) = (4, 3)$.',
+                '$\\vec{PQ} = \\vec{SR}$: one pair of opposite sides equal and parallel — the parallelogram certificate closes.',
+                'Cross-check the other pair: $\\vec{QR} = (5-9,\\ 6.5-3) = (−4, 3.5)$ and $\\vec{PS} = (1-5,\\ 3.5-0) = (−4, 3.5)$ — equal and parallel too.',
+                'Hence $P(5,0)$, $Q(9,3)$, $R(5,6.5)$, $S(1,3.5)$ form the Varignon parallelogram of the pinned quadrilateral.',
+              ],
+              answer: 'P (5, 0), Q (9, 3), R (5, 6.5), S (1, 3.5), with PQ = SR = (4, 3) and QR = PS = (−4, 3.5)',
+            },
+          ],
+        },
+        {
+          level: 'L3',
+          questions: [
+            {
+              q: 'Apply the converse on the witness triangle: through $M(4,0)$, the midpoint of $AB$, draw the unique line parallel to $BC$ (direction $(−1,1)$). Intersect it with $AC$, whose points take the form $(2s, 6s)$, and show that the meeting parameter is $s = \\frac{1}{2}$ exactly. Name the meeting point.',
+              solution: [
+                'Sol. The line through $M(4,0)$ with direction $(−1,1)$ travels as $(4 - t,\\ t)$ — and it is unique, by uniqueness of parallels.',
+                'Intersect with $AC$: set $4 - t = 2s$ and $t = 6s$.',
+                'Substitute the second equation into the first: $4 - 6s = 2s$, so $8s = 4$ and $s = \\frac{1}{2}$ exactly — one solution, no approximation.',
+                'The meeting point: $(2 \\cdot \\tfrac{1}{2},\\ 6 \\cdot \\tfrac{1}{2}) = (1, 3)$ — which is $N$, the midpoint of $AC$.',
+                'Hence the converse delivers a midpoint without measuring: the parallel through $M(4,0)$ meets $AC$ at $(1,3)$, parameter exactly $\\frac{1}{2}$.',
+              ],
+              answer: 'the parallel through M (4, 0) meets AC at (1, 3) — the midpoint N — with parameter s = 1/2 exactly',
+            },
+            {
+              q: 'Compute the diagonals of the pinned quadrilateral — $AC$ from $(0,0)$ to $(8,6)$ and $BD$ from $(10,0)$ to $(2,7)$ — and verify that the Varignon sides $\\vec{PQ} = (4,3)$ and $\\vec{QR} = (−4,3.5)$ are exactly half of them, as vectors and as lengths.',
+              solution: [
+                'Sol. $\\vec{AC} = (8, 6)$, so $|AC| = \\sqrt{64 + 36} = \\sqrt{100} = 10$. $\\vec{BD} = (2-10,\\ 7-0) = (−8, 7)$, so $|BD| = \\sqrt{64 + 49} = \\sqrt{113} \\approx 10.6301$.',
+                'Half of $\\vec{AC}$: $\\frac{1}{2}(8, 6) = (4, 3) = \\vec{PQ}$ — exact, component for component.',
+                'Half of $\\vec{BD}$: $\\frac{1}{2}(−8, 7) = (−4, 3.5) = \\vec{QR}$ — exact again.',
+                'Lengths: $|PQ| = \\sqrt{16 + 9} = 5 = \\frac{1}{2} \\cdot 10$ exactly, and $|QR| = \\sqrt{16 + 12.25} = \\sqrt{28.25} \\approx 5.3151 = \\frac{1}{2} \\cdot 10.6301$.',
+                'Hence each Varignon side is the halved diagonal: $PQ = 5 = \\frac{1}{2}AC$ and $QR \\approx 5.3151 = \\frac{1}{2}BD$.',
+              ],
+              answer: 'AC = 10 with PQ = 5 = AC/2; BD = √113 ≈ 10.6301 with QR ≈ 5.3151 = BD/2',
+            },
+            {
+              q: 'Audit the half-area law by shoelace on the pinned quadrilateral: compute $area(ABCD)$ for $A(0,0)$, $B(10,0)$, $C(8,6)$, $D(2,7)$ and $area(PQRS)$ for its Varignon parallelogram $P(5,0)$, $Q(9,3)$, $R(5,6.5)$, $S(1,3.5)$, then compare the two areas.',
+              solution: [
+                'Sol. Shoelace on $ABCD$, vertices in order: cross-terms $0$, $10 \\times 6 - 8 \\times 0 = 60$, $8 \\times 7 - 2 \\times 6 = 44$, $0$; total $104$, so $area(ABCD) = \\frac{104}{2} = 52$.',
+                'Shoelace on $PQRS$: cross-terms $5 \\times 3 - 9 \\times 0 = 15$, $9 \\times 6.5 - 5 \\times 3 = 43.5$, $5 \\times 3.5 - 1 \\times 6.5 = 11$, $1 \\times 0 - 5 \\times 3.5 = -17.5$; total $52$, so $area(PQRS) = \\frac{52}{2} = 26$.',
+                'Compare: $26 = \\frac{52}{2}$ exactly — the ratio is $0.5000$ to four decimals.',
+                'The ledger balances to the last decimal: the parallelogram holds half the area, and the four corner triangles hold the other half.',
+                'Hence $area(ABCD) = 52$ and $area(PQRS) = 26 = \\frac{1}{2} \\times 52$ — the half-area law, audited by hand and witnessed by the solution figure.',
+              ],
+              answer: 'area(ABCD) = 52, area(PQRS) = 26 — exactly half, ratio 0.5000',
+              figures: [
+                {
+                  caption: 'Solution figure — the Varignon half-area diagram for Exercise 8: the pinned quadrilateral ABCD (area 52) with the orange Varignon parallelogram PQRS (area 26) shaded inside it; the four corner triangles pair off inside PQRS and the ledger closes at 26 = 52/2 — the half-area law, drawn true to scale.',
+                  svg: geo62VarignonHalf('Solution diagram: quadrilateral A (0, 0), B (10, 0), C (8, 6), D (2, 7) with area 52 and, shaded inside it, the orange Varignon parallelogram P (5, 0), Q (9, 3), R (5, 6.5), S (1, 3.5) with area 26, exactly half — the half-area law drawn true to scale.'),
+                },
+              ],
+            },
+          ],
+        },
+        {
+          level: 'L4',
+          questions: [
+            {
+              q: 'The pinned isosceles trapezium has $A(0,0)$, $B(10,0)$, $C(8,4)$, $D(2,4)$. Compute both legs and confirm the defining property; then confirm which pair of sides is parallel, and report the two bases.',
+              solution: [
+                'Sol. Leg $AD$: $\\sqrt{(2-0)^2 + (4-0)^2} = \\sqrt{4 + 16} = \\sqrt{20} \\approx 4.4721$.',
+                'Leg $BC$: $\\sqrt{(8-10)^2 + (4-0)^2} = \\sqrt{4 + 16} = \\sqrt{20} \\approx 4.4721$ — equal to $AD$, as the name isosceles demands.',
+                'Bases: $AB$ runs from $(0,0)$ to $(10,0)$ on the line $y = 0$, and $DC$ runs from $(2,4)$ to $(8,4)$ on the line $y = 4$ — both horizontal, hence parallel, with $AB = 10$ and $DC = 6$.',
+                'The legs are not parallel ($AD$ has slope $2$, $BC$ has slope $-2$), so the parallel pair — the bases — is $AB$ and $DC$.',
+                'Hence $AD = BC = \\sqrt{20} \\approx 4.4721$: isosceles, with bases $10$ and $6$.',
+              ],
+              answer: 'AD = BC = √20 ≈ 4.4721; the bases are AB = 10 and DC = 6',
+            },
+            {
+              q: 'Extend-the-legs witness: the legs of a trapezium with top base $DC = 8$ and bottom base $AB = 14$ meet at the apex $O(0,0)$, with $D(−4,4)$, $C(4,4)$, $A(−7,7)$, $B(7,7)$. Compute the leg split $OD : DA$ and the base ratio, show the two agree through BPT, and finish with the midsegment length.',
+              solution: [
+                'Sol. Legs from the apex: $OD = \\sqrt{(−4)^2 + 4^2} = \\sqrt{32} = 4\\sqrt{2} \\approx 5.6569$ and $DA = \\sqrt{(−3)^2 + 3^2} = \\sqrt{18} = 3\\sqrt{2} \\approx 4.2426$, so $OD : DA = 4 : 3$.',
+                'Base ratio: $DC : AB = 8 : 14 = 4 : 7$.',
+                'BPT agreement: $OA = OD + DA = 4\\sqrt{2} + 3\\sqrt{2} = 7\\sqrt{2}$, so $OD : OA = 4\\sqrt{2} : 7\\sqrt{2} = 4 : 7$ — the same ratio the bases show, exactly as the Basic Proportionality Theorem demands.',
+                'Consistency: $4 : 7$ shares the leg as $4 : (7 - 4) = 4 : 3$ — the split already computed.',
+                'Midsegment: the legs\u2019 midpoints sit $4\\sqrt{2} + 1.5\\sqrt{2} = 5.5\\sqrt{2}$ from the apex, out of $7\\sqrt{2}$; similarity scales the bottom base by $\\frac{5.5}{7}$: $14 \\times \\frac{5.5}{7} = 11 = \\frac{1}{2}(8 + 14)$.',
+                'Hence leg split $4 : 3$, base ratio $4 : 7$, midsegment $11$ — one proportion read three ways.',
+              ],
+              answer: 'OD : DA = 4 : 3 and base ratio 8 : 14 = 4 : 7, agreeing through BPT; midsegment EF = 11 = ½(8 + 14)',
+            },
+            {
+              q: 'The round trip: on the pinned trapezium you are handed the midsegment $m = 9$ and the bottom base $AB = 12$, but the top base has been smudged out. Recover it from the midsegment law, verify the recovery by running the law forwards, and check the strict order fact.',
+              solution: [
+                'Sol. The midsegment law: $m = \\frac{1}{2}(b_1 + b_2)$; doubling both sides gives $b_1 + b_2 = 2m$.',
+                'Recover the top base: $DC = 2m - AB = 2 \\times 9 - 12 = 18 - 12 = 6$.',
+                'Run the law forwards to verify: $\\frac{1}{2}(12 + 6) = 9$ — back where the law started; the trip is closed.',
+                'Order fact: $6 < 9 < 12$ — the recovered base is the short one, and the average sits strictly between the bases.',
+                'Hence $DC = 6$: one base and the midsegment determine the other, $b_2 = 2m - b_1$, with no new measurement taken.',
+              ],
+              answer: 'DC = 2 × 9 − 12 = 6, verified forwards as ½(12 + 6) = 9, with 6 < 9 < 12',
+              figures: [
+                {
+                  caption: 'Solution figure — the midsegment round-trip for Exercise 11: from m = 9 and AB = 12 the midsegment law runs backwards to DC = 2 × 9 − 12 = 6, and the order check 6 < 9 < 12 closes the trip on the pinned trapezium A (0, 0), B (12, 0), C (9, 4), D (3, 4).',
+                  svg: geo62RoundTrip('Solution diagram: the trapezium A (0, 0), B (12, 0), C (9, 4), D (3, 4) with the orange midsegment EF = 9 joining the legs midpoints, bottom base AB = 12 and recovered top base DC = 2 times 9 minus 12 = 6, order check 6 < 9 < 12 captioned below.'),
+                },
+              ],
+            },
+          ],
+        },
+        {
+          level: 'L5',
+          questions: [
+            {
+              q: 'The exam corner\u2019s fourth fact: compute the midsegment of the pinned isosceles trapezium, whose bases are $10$ and $6$; give the midpoints $E$ and $F$, the height it runs at, and explain how the mirror line $x = 5$ treats it.',
+              solution: [
+                'Sol. Midsegment law: $m = \\frac{1}{2}(10 + 6) = 8$.',
+                'Midpoints: $E = \\left(\\frac{0+2}{2},\\ \\frac{0+4}{2}\\right) = (1, 2)$ and $F = \\left(\\frac{10+8}{2},\\ \\frac{0+4}{2}\\right) = (9, 2)$.',
+                'Both sit at height $y = 2$, halfway up legs that climb from $y = 0$ to $y = 4$ — so the midsegment runs parallel to the bases at height $2$, and indeed $9 - 1 = 8$.',
+                'The mirror $x = 5$ bisects it: the midpoint of $EF$ is $(5, 2)$, which lies on the mirror, and reflection swaps $E(1, 2)$ with $F(9, 2)$.',
+                'Hence $m = \\frac{1}{2}(10 + 6) = 8$, running at height $2$, cut exactly in two by the mirror $x = 5$.',
+              ],
+              answer: 'm = ½(10 + 6) = 8, running at height y = 2, bisected by the mirror x = 5',
+            },
+            {
+              q: 'Two routes to one verdict on the pinned isosceles trapezium $A(0,0)$, $B(10,0)$, $C(8,4)$, $D(2,4)$: compute both diagonals by the distance formula, and then prove $AC = BD$ again by the SAS chase through triangles $ABD$ and $BAC$ — common side, equal legs $\\sqrt{20}$, equal base angles $\\arctan(4/2) = 63.4349^\\circ$.',
+              solution: [
+                'Sol. Route one, coordinates: $AC = \\sqrt{(8-0)^2 + (4-0)^2} = \\sqrt{64 + 16} = \\sqrt{80} \\approx 8.9443$.',
+                '$BD = \\sqrt{(2-10)^2 + (4-0)^2} = \\sqrt{64 + 16} = \\sqrt{80} \\approx 8.9443$ — the same value from the other corner.',
+                'Route two, congruence: triangles $ABD$ and $BAC$ share side $AB = 10$; the legs $AD = BC = \\sqrt{20} \\approx 4.4721$ are equal; and the included base angles are equal, $\\angle DAB = \\angle CBA = \\arctan(4/2) = 63.4349^\\circ$.',
+                'SAS closes $\\triangle ABD \\cong \\triangle BAC$, so the third sides must match: $BD = AC = \\sqrt{80}$ — the congruence route agrees with the coordinate route to the last digit.',
+                'Hence $AC = BD = \\sqrt{80} \\approx 8.9443$ two independent ways: computation and congruence, one verdict.',
+              ],
+              answer: 'AC = BD = √80 ≈ 8.9443 by both routes — the distance formula and the SAS chase',
+              figures: [
+                {
+                  caption: 'Solution figure — the isosceles diagonal check for Exercise 13: both diagonals of A (0, 0), B (10, 0), C (8, 4), D (2, 4) computed as √80 ≈ 8.9443, with the mirror-driven SAS chase returning the same verdict — two routes, one value.',
+                  svg: geo62IsoDiagCheck('Solution diagram: the isosceles trapezium A (0, 0), B (10, 0), C (8, 4), D (2, 4) with diagonal AC in amber and diagonal BD in teal, both measuring root 80 = 8.9443, and a check panel concluding both are equal through the mirror and the SAS chase.'),
+                },
+              ],
+            },
+          ],
+        },
+        {
+          level: 'L6',
+          questions: [
+            {
+              q: 'Prove the mirror claim on the pinned witness: with $A(0,0)$, $B(10,0)$, $C(8,4)$, $D(2,4)$ and $AD = BC = \\sqrt{20}$, show that the line $x = 5$ — the perpendicular bisector of both bases — reflects $A$ onto $B$ and $D$ onto $C$, and conclude that the base angles at $A$ and $B$ are equal, each $\\arctan(4/2) = 63.4349^\\circ$.',
+              solution: [
+                'Sol. The bases lie on $y = 0$ and $y = 4$ with midpoints $(5, 0)$ and $(5, 4)$; the line through them, $x = 5$, is perpendicular to both horizontal bases — the perpendicular bisector of each.',
+                'Reflection in $x = 5$ is the map $(x, y) \\mapsto (10 - x,\\ y)$: same height, mirrored across.',
+                'Apply the map: $A(0,0) \\mapsto (10, 0) = B$ and $D(2,4) \\mapsto (8, 4) = C$ — vertex for vertex, the trapezium folds onto itself.',
+                'Reflection preserves distance, so the legs map onto each other: $|AD| = |BC| = \\sqrt{20} \\approx 4.4721$ — the equal-legs property is the mirror\u2019s doing.',
+                'Reflection preserves angles, so the angle $AD$ makes with the base at $A$ lands exactly on the angle $BC$ makes at $B$: both measure $\\arctan(4/2) = 63.4349^\\circ$ — equal base angles, mirror-guaranteed.',
+                'Hence $x = 5$ is a genuine mirror: $A$ to $B$, $D$ to $C$, legs $\\sqrt{20}$ kept, base angles $63.4349^\\circ$ equal.',
+              ],
+              answer: 'x = 5 reflects A (0, 0) to B (10, 0) and D (2, 4) to C (8, 4); legs √20 kept; base angles 63.4349° equal',
+            },
+            {
+              q: 'The converse chase the exam corner promised: a trapezium has $A(0,0)$, $B(10,0)$, top base $DC = 6$ on the line $y = 4$ with $D(d,4)$ and $C(d+6,4)$, and EQUAL diagonals $AC = BD = \\sqrt{80} \\approx 8.9443$. Determine $d$, prove the legs are equal, and name the trapezium you land on.',
+              solution: [
+                'Sol. Compute both diagonals from the unknown $d$: $AC^2 = (d + 6)^2 + 16$ (from $(0,0)$ to $(d+6, 4)$).',
+                '$BD^2 = (10 - d)^2 + 16$ (from $B(10,0)$ to $D(d, 4)$).',
+                'Equal diagonals: $(d + 6)^2 + 16 = (10 - d)^2 + 16$, so $(d + 6)^2 = (10 - d)^2$.',
+                'Expand and cancel $d^2$: $12d + 36 = 100 - 20d$, so $32d = 64$ and $d = 2$ — a unique solution.',
+                'Then $D = (2, 4)$, $C = (8, 4)$, and the legs: $AD = \\sqrt{2^2 + 4^2} = \\sqrt{20} \\approx 4.4721$ and $BC = \\sqrt{(8-10)^2 + 4^2} = \\sqrt{20} \\approx 4.4721$ — equal.',
+                'Hence equal diagonals forced $d = 2$ and the pinned isosceles trapezium itself: the converse holds, $AC = BD$ gives $AD = BC = \\sqrt{20}$.',
+              ],
+              answer: 'd = 2, giving D (2, 4) and C (8, 4) with AD = BC = √20 ≈ 4.4721 — the trapezium is isosceles',
+            },
+          ],
+        },
+      ],
+    },
 
     /* -------------------------------------------------------------- */
     /* 10. self-check quiz (key [0,3,1,4,2] — PINNED)                 */

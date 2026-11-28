@@ -138,7 +138,7 @@ const geo63Zoo = (aria: string): string => {
   parts.push(geo63Txt(748, 52, 'NOT A POLYGON', 13, c63.red, 'middle', '700'))
   parts.push(geo63Txt(748, 70, 'the sides cross — not simple', 12, c63.mid, 'middle', '600'))
   parts.push(geo63Path([[648, 100], [848, 228], [648, 228], [848, 100], [648, 100]], c63.mid, 2.8))
-  parts.push(geo63Txt(748, 196, '✕', 16, c63.red, 'middle', '700'))
+  parts.push(geo63Txt(748, 196, '✕', 14.5, c63.red, 'middle', '700'))
   parts.push(geo63Txt(748, 288, 'a crossed chain is no polygon', 12, c63.teal, 'middle', '600'))
   return geo63Svg(900, 306, aria, parts)
 }
@@ -538,6 +538,14 @@ export const lessonGeo03: Lesson = {
       svg: geo63NameStrip('A strip of ten regular polygons from triangle to dodecagon, each with its side count inside and its census name below — triangle, quadrilateral, pentagon, hexagon, heptagon, octagon, nonagon, decagon, then the honest 11-gon and dodecagon.'),
     },
     {
+      kind: 'para',
+      text: 'Before any law can be proved, the census needs one piece of counting discipline, and it is worth doing by hand exactly once. Walk the boundary of any polygon and keep three tallies: corners passed, sides walked, angles turned through inside. The tallies come home equal — every side ends at a vertex, every vertex joins exactly two sides, and the closed chain forbids loose ends — so an $n$-gon owns $n$ vertices, $n$ sides and $n$ interior angles, one of each per corner. That equality is why a single letter $n$ carries the whole census: the name, the fan’s triangle count $n - 2$, the handshake pool $C(n, 2)$ and the diagonal law all read off one number. It also explains why the census never runs out of work: name any $n$ from 3 upward and the charter admits the shape, even when no classical name does — the 11-gon in Figure F2 wears its count because honesty beats etymology.',
+    },
+    {
+      kind: 'para',
+      text: 'The charter is deliberately thin, and the thinness is the generality. It promises straight sides, closure and no self-crossing — nothing about side lengths (equal or not), nothing about angles (equal or not), nothing about fatness (convex or not). Every special case therefore has to be earned by a separate hypothesis: the parallelogram family of Lesson 6.1 earned its structure from parallel sides; the regular polygons of Section 6 will earn theirs from equal sides and equal angles; the dart earned nothing and stays in the zoo as the honest counterexample. But the two big laws ahead — the interior sum and the exterior sum — need no further licence at all: they hold for every simple polygon the charter admits, fat or pinched, regular or wild. When an exam problem says only “pentagon”, the safe reading is the charter’s: five straight sides, closed, simple — and every law that demands no extra hypothesis applies as it stands.',
+    },
+    {
       kind: 'callout',
       tone: 'historical',
       title: 'Euclid’s polygons, and NCERT’s class-8 census',
@@ -560,6 +568,10 @@ export const lessonGeo03: Lesson = {
       kind: 'figure',
       caption: 'Figure F3 — the convexity test run on three witnesses. Left: the convex pentagon — all five diagonals stay inside. Centre: the dart drawn true to scale — the dashed diagonal BD fails the test because its midpoint (2,2) lies outside the region, while the short diagonal AC passes. Right: the contrast square — both diagonals inside, the verdict every quadrilateral of Lesson 6.1’s parallelogram family earns.',
       svg: geo63ConvexTest('Three panels: a convex pentagon with five green diagonals inside; the dart with vertices A, B, C, D where the dashed red diagonal BD escapes and its midpoint (2,2) is marked outside; and a square with both diagonals green inside.'),
+    },
+    {
+      kind: 'para',
+      text: 'Nothing in the test is too deep to compute by hand, so compute it once. On the dart, the side vectors in walk order run $AB = (4, 0)$, $BC = (-3, 1)$, $CD = (-1, 3)$, $DA = (0, -4)$, and the cross product of consecutive vectors $u \times v$ reads $u_1 v_2 - u_2 v_1$ — the signed area of the parallelogram they span: positive for a left steer, negative for a right. At $A$: $(0, -4)$ against $(4, 0)$ gives $0 \cdot 0 - (-4) \cdot 4 = +16$. At $B$: $(4, 0)$ against $(-3, 1)$ gives $4 \cdot 1 - 0 \cdot (-3) = +4$. At $C$: $(-3, 1)$ against $(-1, 3)$ gives $-9 + 1 = -8$ — the right steer, precisely at the reflex corner. At $D$: $(-1, 3)$ against $(0, -4)$ gives $+4$. One negative among four: concave, and the negative sits exactly where the notch is. The square runs the same audit and reads $+16$ at every corner — $(4, 0)$ against $(0, 4)$ gives $16$, and its three siblings repeat the value — no right steer anywhere, so both diagonals stay inside and the verdict is convex. Four small multiplications per polygon, and they never disagree with the diagonal test: one negative cross, one escaped diagonal, one reflex angle — three readings of a single fact.',
     },
     {
       kind: 'callout',
@@ -618,24 +630,28 @@ export const lessonGeo03: Lesson = {
     },
     {
       kind: 'table',
-      caption: 'The interior angle sum census, n = 3..12 — the formula column and the measured column (coordinate polygons, angles read vertex by vertex) agree within 10⁻⁶',
-      head: ['n-gon', 'Sides n', 'Sum (n − 2) × 180°', 'Measured sum', 'Per-side growth'],
+      caption: 'The interior angle sum census, n = 3..12 — the formula column and the measured column (coordinate polygons, angles read vertex by vertex) agree within 10⁻⁶; the diagonal census n(n − 3)/2 rides alongside (derived in Section 5) so the two laws share one grid, as in Figure F7',
+      head: ['n-gon', 'Sides n', 'Sum (n − 2) × 180°', 'Measured sum', 'Per-side growth', 'Diagonals n(n − 3)/2'],
       rows: [
-        ['triangle', '3', '$180^\\circ$', '$180^\\circ$', '—'],
-        ['quadrilateral', '4', '$360^\\circ$', '$360^\\circ$', '+$180^\\circ$'],
-        ['pentagon', '5', '$540^\\circ$', '$540^\\circ$', '+$180^\\circ$'],
-        ['hexagon', '6', '$720^\\circ$', '$720^\\circ$', '+$180^\\circ$'],
-        ['heptagon', '7', '$900^\\circ$', '$900^\\circ$', '+$180^\\circ$'],
-        ['octagon', '8', '$1080^\\circ$', '$1080^\\circ$', '+$180^\\circ$'],
-        ['nonagon', '9', '$1260^\\circ$', '$1260^\\circ$', '+$180^\\circ$'],
-        ['decagon', '10', '$1440^\\circ$', '$1440^\\circ$', '+$180^\\circ$'],
-        ['11-gon', '11', '$1620^\\circ$', '$1620^\\circ$', '+$180^\\circ$'],
-        ['dodecagon', '12', '$1800^\\circ$', '$1800^\\circ$', '+$180^\\circ$'],
+        ['triangle', '3', '$180^\\circ$', '$180^\\circ$', '—', '0'],
+        ['quadrilateral', '4', '$360^\\circ$', '$360^\\circ$', '+$180^\\circ$', '2'],
+        ['pentagon', '5', '$540^\\circ$', '$540^\\circ$', '+$180^\\circ$', '5'],
+        ['hexagon', '6', '$720^\\circ$', '$720^\\circ$', '+$180^\\circ$', '9'],
+        ['heptagon', '7', '$900^\\circ$', '$900^\\circ$', '+$180^\\circ$', '14'],
+        ['octagon', '8', '$1080^\\circ$', '$1080^\\circ$', '+$180^\\circ$', '20'],
+        ['nonagon', '9', '$1260^\\circ$', '$1260^\\circ$', '+$180^\\circ$', '27'],
+        ['decagon', '10', '$1440^\\circ$', '$1440^\\circ$', '+$180^\\circ$', '35'],
+        ['11-gon', '11', '$1620^\\circ$', '$1620^\\circ$', '+$180^\\circ$', '44'],
+        ['dodecagon', '12', '$1800^\\circ$', '$1800^\\circ$', '+$180^\\circ$', '54'],
       ],
     },
     {
       kind: 'para',
       text: 'Read the table as an arithmetic progression, because that is what the proof makes it: every side you add comes with exactly one new vertex and exactly one new fan triangle, so the sum grows by a flat $180^\\circ$ per side. Two rows deserve a second look. The triangle row is the seed — $n=3$ gives $1 \\times 180^\\circ$, the FM 8.4 fact itself, and the formula correctly refuses to predict anything below it. The quadrilateral row is $360^\\circ$, which Lesson 6.1 spent a whole lesson using: every parallelogram’s opposite angles were supplementary because the four-angle ledger totals $360^\\circ$, and — as the dart in Section 2 just demonstrated — the row holds for concave quadrilaterals too. From here the census is mechanical: pentagon $540^\\circ$, hexagon $720^\\circ$, on up to the dodecagon’s $1800^\\circ$; and the solve-back direction (a given angle sum, find n) is Exercise work this chapter closes with.',
+    },
+    {
+      kind: 'para',
+      text: 'The table also runs backwards, and the backward direction is its own solve-back family: given the SUM, find $n$. Set $(n-2) \times 180^\circ$ equal to the printed total and divide. A polygon whose interior angles total $2340^\circ$ gives $n - 2 = 2340/180 = 13$, so $n = 15$ — the 15-gon of Example 1 below, where the fan is counted out triangle by triangle. A polygon summing $1080^\circ$ gives $n - 2 = 6$: the octagon. The guard that keeps the family honest: divide first and require a whole number — a total like $2000^\circ$ gives $2000/180 \approx 11.11$, not a whole fan count, so NO polygon has interior sum $2000^\circ$; the legal sums are exactly the multiples of $180^\circ$ from $180^\circ$ upward. Every angle-sum question is therefore a two-step read: is the given total a legal census row at all, and if so, which $n$ owns it.',
     },
     {
       kind: 'formula',
@@ -692,7 +708,11 @@ export const lessonGeo03: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The walking law is the strongest SOLVE-BACK engine in the chapter, because the exterior angle is the quantity that knows n directly. For a REGULAR n-gon the n turns are equal, so each is $360^\\circ/n$ — an exterior angle of $30^\\circ$ forces $n = 360/30 = 12$, the dodecagon; $45^\\circ$ gives the octagon ($n = 8$); $22.5^\\circ$ gives $n = 16$. Through the supplementary pairing the interior version runs the same engine: a regular interior angle $I$ gives exterior $180^\\circ - I$, hence $n = 360/(180^\\circ - I)$. The pinned solve-backs: interior $144^\\circ$ → exterior $36^\\circ$ → $n = 10$; interior $150^\\circ$ → $n = 12$; interior $140^\\circ$ → $n = 9$; interior $165^\\circ$ → exterior $15^\\circ$ → $n = 24$. Every one of these is re-derived in the engine before it prints here, and Exercises 7, 10 and 11 drill the reflex until it is one-line arithmetic.',
+      text: 'Marking exterior angles on paper deserves its own minute, because the exam diagram is where the convention lives or dies. To construct the walker’s turn at a vertex: extend the INCOMING side past the vertex, in the direction of travel, and measure from that extension to the outgoing side — the angle between extension and new side is the exterior angle, one per vertex, sitting outside the polygon on the walker’s side, except at a reflex vertex where the arc bends the other way: the signed, negative turn the dart executed at C. The vertical twin (extend the OUTGOING side instead) is congruent — vertical angles are equal — so the SIZE reads the same either way on a convex polygon; what changes is which arc you draw. The discipline is to mark exactly one arc per vertex, all taken on the same walk side, and those marked angles are the $360^\circ$ the walker executes. Mark both twins at even one vertex and the ledger double-counts; mark arcs on opposite sides at different vertices and the signs tangle. The safest habit: draw the walk arrows first, let the extensions follow the arrows, then the arcs — the finished picture is the walking proof, already drawn.',
+    },
+    {
+      kind: 'para',
+      text: 'The walking law is the strongest SOLVE-BACK engine in the chapter, because the exterior angle is the quantity that knows n directly. For a REGULAR n-gon the n turns are equal, so each is $360^\\circ/n$ — an exterior angle of $30^\\circ$ forces $n = 360/30 = 12$, the dodecagon; $45^\\circ$ gives the octagon ($n = 8$); $22.5^\\circ$ gives $n = 16$. Through the supplementary pairing the interior version runs the same engine: a regular interior angle $I$ gives exterior $180^\\circ - I$, hence $n = 360/(180^\\circ - I)$. The pinned solve-backs: interior $144^\\circ$ → exterior $36^\\circ$ → $n = 10$; interior $150^\\circ$ → $n = 12$; interior $140^\\circ$ → $n = 9$; interior $165^\\circ$ → exterior $15^\\circ$ → $n = 24$. Every one of these is re-derived in the engine before it prints here, and Exercises 7, 9 and 11 drill the interior reflex while 8 and 13 drill the exterior one until each is one-line arithmetic.',
     },
     {
       kind: 'formula',
@@ -721,6 +741,10 @@ export const lessonGeo03: Lesson = {
       text: 'Put n people in a room and everyone shakes hands with everyone else once: $C(n,2) = n(n-1)/2$ handshakes. Now seat them around a polygonal table and split the handshakes by neighbourhood — handshakes between SEAT NEIGHBOURS are the polygon’s sides ($n$ of them, the pairs that are adjacent), and handshakes between NON-neighbours are the diagonals. So $n(n-1)/2 = n +$ diagonals, and the diagonal count falls out as $C(n,2) - n = n(n-1)/2 - n = n(n-3)/2$ — the same law from a second direction, which is exactly what makes double counting trustworthy: two independent tallies agreeing. The engine runs the identity for every n from 3 to 12: for the decagon, $C(10,2) = 45 = 10$ sides $+ 35$ diagonals, and Exercise 6 verifies the split by hand.',
     },
     {
+      kind: 'para',
+      text: 'Run the analogy once, fully concrete. Seat eight people around an octagonal table and shake every pair exactly once: $C(8, 2) = 8 \times 7/2 = 28$ handshakes. Split the pool by neighbourhood. Each person shakes exactly two seat-neighbours, and walking the table counts eight neighbour-pairs — the octagon’s sides. Every other handshake joins people separated by at least one seat — the across-the-table and skip-one pairs — and those are the diagonals: $28 - 8 = 20$, the octagon’s pinned count, drawn in full in Figure F6. The same audit on ten seats gives $C(10, 2) = 45 = 10 + 35$, the decagon split that Exercise 6 verifies line by line. The picture explains the formula’s shape and not merely its value: $C(n, 2)$ counts every pair of vertices exactly once, so the halving is built in before the subtraction ever starts, and subtracting $n$ removes exactly the neighbour-pairs. Two independent tallies, one agreement — that is what makes double counting trustworthy rather than lucky.',
+    },
+    {
       kind: 'table',
       caption: 'The diagonal census, n = 3..12 — the fan column (n − 3 from one vertex), the double count n(n−3)/2, and the handshake check C(n,2) − n; the octagon row carries the pinned 8 × 5/2 = 20',
       head: ['n-gon', 'From one vertex (n − 3)', 'Total n(n − 3)/2', 'Handshake check C(n,2) − n'],
@@ -736,6 +760,10 @@ export const lessonGeo03: Lesson = {
         ['11-gon', '8', '$11 × 8/2 = 44$', '55 − 11 = 44'],
         ['dodecagon (12)', '9', '$12 × 9/2 = 54$', '66 − 12 = 54'],
       ],
+    },
+    {
+      kind: 'para',
+      text: 'The diagonal law also runs backwards, and the back-solve is a genuinely different family from the angle solve-backs: the halving makes it quadratic. Given $54$ diagonals, the law reads $n(n-3)/2 = 54$, so $n^2 - 3n - 108 = 0$. The discriminant is $9 + 432 = 441 = 21^2$, and the roots are $(3 \pm 21)/2$: $n = 12$ or $n = -9$. The charter refuses the negative root outright — a polygon has at least 3 sides — so the answer is the dodecagon, and substitution confirms it: $12 \times 9/2 = 54$. The same machine at the larger witness: $252$ diagonals gives $n^2 - 3n - 504 = 0$, discriminant $9 + 2016 = 2025 = 45^2$, roots $24$ and $-21$, hence the 24-gon — the same polygon Exercise 11 reaches from an interior angle of $165^\circ$, arriving by a different door. Notice what the quadratic shape buys and costs: diagonal counts grow roughly as $n^2/2$, twice as fast as the angle sums’ steady $180^\circ$ per side, which is why the diagonal back-solve needs the quadratic formula while the sum back-solve needs only a division.',
     },
     {
       kind: 'formula',
@@ -776,12 +804,24 @@ export const lessonGeo03: Lesson = {
     },
     {
       kind: 'para',
+      text: 'Read the exterior column of the census as a budget, because that is what the walking law makes it: every regular polygon spends the same total — one full turn, $360^\circ$ — on its exterior angles, and the per-vertex share shrinks as more vertices line up for the money. Triangle: $120^\circ$ each, three turns of a third of a circle. Square: $90^\circ$. Pentagon $72^\circ$, hexagon $60^\circ$, octagon $45^\circ$, nonagon $40^\circ$, decagon $36^\circ$, dodecagon $30^\circ$. The interior column climbs by exactly what the exterior column loses — supplementary in every row, the pair pinned to $180^\circ$ — so the two columns are one story told twice: the more sides a regular polygon has, the less steering each corner needs and the straighter each corner looks. That is the ladder of Figure F10 seen from the walking side, and it is why the exterior angle, not the interior, is the exam’s key to $n$: one division into the fixed $360^\circ$ budget names the polygon.',
+    },
+    {
+      kind: 'para',
+      text: 'Two rows of the table wear decimals, and they deserve their own honesty note. The heptagon’s interior angle is $180 \times 5/7 = 128.5714\ldots^\circ$, printed $128.6^\circ$, with exterior $360/7 = 51.4285\ldots^\circ$, printed $51.4^\circ$; the 11-gon’s is $147.2727\ldots^\circ$, printed $147.3^\circ$, with exterior $32.7272\ldots^\circ$, printed $32.7^\circ$. The decimals are not rounding errors — 7 and 11 simply do not divide $360^\circ$ or the angle sums evenly, and the census prints what the arithmetic delivers. The pairing still closes exactly: per-angle, $900/7 + 360/7 = 1260/7 = 180^\circ$ before printing, and $1620/11 + 360/11 = 1980/11 = 180^\circ$ exactly, as the engine verifies at full precision on every row, rounding only at the display. The exam discipline follows: work with the exact fraction or the full decimal and round once, at the end — a heptagon angle quoted as $128.6^\circ$ and then re-multiplied by 7 drifts off the true $900^\circ$ by $0.2^\circ$, which is the rounding misbehaving, never the law.',
+    },
+    {
+      kind: 'para',
       text: 'The regular hexagon deserves its own panel because it is the one polygon that decomposes with no waste. Its central angle — the angle at the centre between two neighbouring vertices — is $360^\\circ/6 = 60^\\circ$, so the triangle cut off by two radii and a side is isosceles with apex $60^\\circ$: equilateral, with side EQUAL to the circumradius. Drawing all three long diagonals slices the hexagon into six such triangles, and the area arithmetic closes exactly. For side $s = 4$: one equilateral triangle carries $(\\sqrt{3}/4)s^2 = 4\\sqrt{3}$, so the hexagon’s fill is $6 \\times 4\\sqrt{3} = 24\\sqrt{3} \\approx 41.5692$ square units — a number the engine confirms independently by the shoelace formula on coordinate vertices. The same 6-triangle picture is why hexagons tile the plane and why the honeycomb is hexagonal: $60^\\circ$ angles pack without gaps.',
     },
     {
       kind: 'figure',
       caption: 'Figure F8 — the hexagon as 6 equilateral triangles: the three long diagonals through the centre cut it into six slices, each with side s = 4 and area 4√3; the central angle 60° is marked. Total fill: 6 × 4√3 = 24√3 ≈ 41.5692.',
       svg: geo63HexSix('A regular hexagon of side 4 divided by its three long diagonals into six alternately shaded equilateral triangles, with the 60-degree central angle marked at the centre and margin notes reading one slice as 4√3 and the total as 24√3, about 41.5692.'),
+    },
+    {
+      kind: 'para',
+      text: 'The census also explains the tiling facts that Figure F8 sets up. At a vertex of a tiling, the meeting angles must fill $360^\circ$ exactly. Squares manage it: four corners of $90^\circ$ make $4 \times 90^\circ = 360^\circ$, which is the grid. Hexagons manage it too: three interior angles of $120^\circ$ make $3 \times 120^\circ = 360^\circ$ — which is why the honeycomb is hexagonal and why the six-equilateral-triangles picture matters beyond one polygon. Regular pentagons fail the same test: three corners of $108^\circ$ make $324^\circ$, leaving a $36^\circ$ gap, and a fourth corner overshoots to $432^\circ$ — the regular pentagon cannot tile the plane by angle arithmetic alone. That is exactly how the census was meant to be used: compute the angles, compare the combinations with $360^\circ$, and let the verdict fall where the arithmetic puts it.',
     },
     {
       kind: 'para',
@@ -833,6 +873,10 @@ export const lessonGeo03: Lesson = {
       tone: 'exam',
       title: 'The exam corner: five pinned question shapes',
       text: 'The census laws power five recurring exam items. (1) THE MISSING ANGLE: one angle of an n-gon hidden — sum the given angles, subtract from $(n-2)\\times 180^\\circ$ (pentagon: $540 - 460 = 80^\\circ$). (2) THE INTERIOR SOLVE-BACK: a regular polygon’s interior angle given — $n = 360/(180 - I)$: $144^\\circ$ gives 10, $150^\\circ$ gives 12, $140^\\circ$ gives 9, $165^\\circ$ gives 24. (3) THE EXTERIOR SOLVE-BACK: $n = 360/E$: $22.5^\\circ$ gives 16, $36^\\circ$ gives 10, $30^\\circ$ gives 12, $45^\\circ$ gives 8. (4) THE DIAGONAL COUNT: $n(n-3)/2$ forwards (octagon: 20) or back-solved from a count ($54$ diagonals: $n^2 - 3n - 108 = 0$, $n = 12$). (5) THE REGULAR AREA: hexagon by six equilateral triangles ($24\\sqrt{3}$ at $s = 4$). Answer format discipline: state the law, substitute, simplify, and CHECK that n is a whole number at least 3 — a fractional n is the exam telling you the angle was impossible.',
+    },
+    {
+      kind: 'para',
+      text: 'One habit runs through every section of this lesson and is worth carrying out of it: each law was confirmed by two independent routes before it was trusted. The angle sums were computed by the formula AND measured from coordinates; the diagonal counts were fanned AND handshaken; the exterior walks were taken on every regular witness, on a scalene pentagon AND on the dart; the solve-backs were divided AND multiplied back into the ledger. The habit scales down to exam size: answer by the fastest route, then confirm by a second — the interior ledger against the exterior pairing, the count against the handshake pool, the solve-back against substitution. When the two routes agree, the answer is not merely written, it is witnessed; when they disagree, one of them is wrong, and the disagreement surfaced at your desk rather than at the examiner’s. Chapter 7 will ask for the same double reading on every circle fact, beginning with the chord that the diagonals of this lesson were always becoming.',
     },
     {
       kind: 'para',
@@ -890,6 +934,233 @@ export const lessonGeo03: Lesson = {
         { term: 'triangulation', def: 'Cutting a polygon into triangles by non-crossing diagonals. The fan from one vertex gives $n-2$ triangles — the engine of the interior angle sum.' },
       ],
     },
+    { kind: 'heading', text: 'Graded exercises: the census drilled' },
+    {
+      kind: 'exercises',
+      title: 'Exercises — the polygon census, drilled end to end',
+      sets: [
+        {
+          level: 'L1',
+          questions: [
+            {
+              q: 'Name the polygons with 5, 8 and 10 sides, and state each one’s interior angle sum.',
+              solution: [
+                'Sol. The naming census reads off the names: five sides → a pentagon, eight → an octagon, ten → a decagon.',
+                'Take each sum from the fan law $(n-2) \\times 180^\\circ$: the pentagon fans into $5 - 2 = 3$ triangles, so $3 \\times 180^\\circ = 540^\\circ$.',
+                'The octagon: $8 - 2 = 6$ triangles → $6 \\times 180^\\circ = 1080^\\circ$.',
+                'The decagon: $10 - 2 = 8$ triangles → $8 \\times 180^\\circ = 1440^\\circ$.',
+                'Hence pentagon $540^\\circ$, octagon $1080^\\circ$, decagon $1440^\\circ$.',
+              ],
+              answer: 'pentagon $540^\\circ$; octagon $1080^\\circ$; decagon $1440^\\circ$',
+            },
+            {
+              q: 'Three angles of a quadrilateral measure $85^\\circ$, $110^\\circ$ and $95^\\circ$. Find the fourth angle, and state why the same answer would hold for a concave quadrilateral.',
+              solution: [
+                'Sol. Split the quadrilateral ledger: every simple quadrilateral’s interior angles total $360^\\circ$.',
+                'Take the three given angles together: $85 + 110 + 95 = 290^\\circ$.',
+                'So the fourth angle is $360 - 290 = 70^\\circ$.',
+                'Check by re-adding: $290 + 70 = 360$ — the ledger closes.',
+                'Why the same answer for a concave quadrilateral: the sum law is stronger than convexity — the dart posts $90^\\circ + 18.4349^\\circ + 233.1301^\\circ + 18.4349^\\circ = 360^\\circ$ with a reflex angle in the middle, so a concave quadrilateral’s ledger totals $360^\\circ$ the same way.',
+                'Hence the fourth angle is $70^\\circ$, convex or concave alike.',
+              ],
+              answer: 'the fourth angle is $70^\\circ$, convex or concave alike',
+            },
+            {
+              q: 'Four angles of a pentagon measure $100^\\circ$, $110^\\circ$, $120^\\circ$ and $130^\\circ$. Find the fifth angle.',
+              solution: [
+                'Sol. Split the pentagon ledger: $(5-2) \\times 180^\\circ = 540^\\circ$.',
+                'Take the four given angles together: $100 + 110 + 120 + 130 = 460^\\circ$.',
+                'So the fifth angle is $540 - 460 = 80^\\circ$.',
+                'Check: $460 + 80 = 540$ — the ledger closes, and the engine confirms the same subtraction on the coordinate pentagon.',
+                'Hence the fifth angle measures $80^\\circ$.',
+              ],
+              answer: 'the fifth angle is $80^\\circ$',
+              figures: [
+                {
+                  caption: 'The missing-angle engine for Exercise 3: the pentagon’s ledger reads 540°, the four given angles total 460°, so the fifth vertex carries 540 − 460 = 80°.',
+                  svg: geo63SolMissing('A pentagon with four interior angles labelled 100 degrees, 110 degrees, 120 degrees and 130 degrees, the fifth vertex marked with a question mark, and the margin reading 540 minus 460 equals 80 degrees.'),
+                },
+              ],
+            },
+          ],
+        },
+        {
+          level: 'L2',
+          questions: [
+            {
+              q: 'Walking a pentagon, four of the exterior turns read $70^\\circ$, $80^\\circ$, $90^\\circ$ and $60^\\circ$. Find the fifth turn, and give the interior angle at that vertex.',
+              solution: [
+                'Sol. Split the walking ledger: one exterior angle per vertex, and the five turns total $360^\\circ$.',
+                'Take the four given turns together: $70 + 80 + 90 + 60 = 300^\\circ$.',
+                'So the fifth turn is $360 - 300 = 60^\\circ$.',
+                'The interior partner at that vertex: $180 - 60 = 120^\\circ$ (the supplementary pairing on the extended side).',
+                'Hence the fifth exterior turn is $60^\\circ$ and the interior angle there is $120^\\circ$.',
+              ],
+              answer: 'the fifth exterior turn is $60^\\circ$; the interior angle there is $120^\\circ$',
+            },
+            {
+              q: 'Count the diagonals of a hexagon two independent ways — by the fan ($n - 3$ per vertex, halved for two ends) and by the handshake check — and confirm the two counts agree.',
+              solution: [
+                'Sol. Fan route: from one vertex of a hexagon, a diagonal skips the vertex itself and its two neighbours, giving $6 - 3 = 3$ partners.',
+                'Six vertices fan $6 \\times 3 = 18$ line-ends, and every diagonal owns two ends: $18/2 = 9$ diagonals.',
+                'Handshake route: $C(6, 2) = 15$ vertex-pairs, of which 6 are the hexagon’s sides, leaving $15 - 6 = 9$ diagonals.',
+                'The two routes agree — the double count was honest.',
+                'Hence a hexagon has 9 diagonals.',
+              ],
+              answer: '9 diagonals — fan $18/2$ and handshake $15 - 6$ agree',
+            },
+            {
+              q: 'Verify by two independent routes that a decagon has 35 diagonals, and close the audit with the handshake identity.',
+              solution: [
+                'Sol. Fan route: from one vertex of a decagon, $10 - 3 = 7$ fan lines run to non-adjacent vertices.',
+                'Ten vertices fan $10 \\times 7 = 70$ ends; each diagonal owns two ends, so the count is $70/2 = 35$.',
+                'Handshake route: $C(10, 2) = 45$ vertex-pairs; 10 of them are the decagon’s sides; diagonals $45 - 10 = 35$.',
+                'The routes agree, and the identity closes the audit: $45 = 10 + 35$ — every pair of vertices is either a side or a diagonal, never both.',
+                'Hence a decagon has 35 diagonals, witnessed two ways.',
+              ],
+              answer: '35 diagonals by both routes; the handshake identity closes at $45 = 10 + 35$',
+              figures: [
+                {
+                  caption: 'The decagon diagonal check for Exercise 6: one vertex fans to 7 partners, 10 vertices give 70 ends, halved to 35 diagonals — and the handshake audit closes at 45 = 10 sides + 35 diagonals.',
+                  svg: geo63SolDiag('A regular decagon with the seven fan diagonals from the top vertex drawn in amber, and margin notes reading 10 vertices times 7 fan lines equals 70 ends, halved to 35 diagonals, with the handshake check 45 equals 10 plus 35.'),
+                },
+              ],
+            },
+          ],
+        },
+        {
+          level: 'L3',
+          questions: [
+            {
+              q: 'A regular polygon has interior angle $144^\\circ$. Solve back for $n$, then finish the census: exterior angle, interior sum, symmetry order and angle.',
+              solution: [
+                'Sol. Split the supplementary pairing first: the exterior angle is $180 - 144 = 36^\\circ$.',
+                'Now the walking law names $n$: each exterior angle of a regular n-gon is $360^\\circ/n$, so $n = 360/36 = 10$ — a decagon.',
+                'Check the interior ledger: $10 \\times 144 = 1440$ and $(10-2) \\times 180^\\circ = 1440^\\circ$ — the two routes agree.',
+                'Finish the census: symmetry order 10, turn $360/10 = 36^\\circ$ — the exterior angle worn as a rotation.',
+                'Hence $n = 10$: exterior $36^\\circ$, interior sum $1440^\\circ$, symmetry order 10 at $36^\\circ$.',
+              ],
+              answer: '$n = 10$ (a decagon); exterior $36^\\circ$; interior sum $1440^\\circ$; symmetry order 10 at $36^\\circ$',
+              figures: [
+                {
+                  caption: 'The 144° solve-back for Exercise 7: exterior = 180 − 144 = 36°, then n = 360/36 = 10 — a decagon, whose ledger 10 × 144° = 1440° closes the check.',
+                  svg: geo63Sol144('A regular decagon with the interior angle 144 degrees and the exterior turn 36 degrees marked at one vertex, and margin notes reading exterior 180 minus 144 equals 36 degrees and n equals 360 divided by 36 equals 10.'),
+                },
+              ],
+            },
+            {
+              q: 'A regular polygon has exterior angle $45^\\circ$. Identify the polygon and compute its interior angle, interior sum and diagonal count.',
+              solution: [
+                'Sol. The walking law divides the full turn: $n = 360/45 = 8$ — the octagon.',
+                'The interior partner: $180 - 45 = 135^\\circ$.',
+                'The interior ledger: $8 \\times 135 = 1080$, and the fan law agrees: $(8-2) \\times 180^\\circ = 1080^\\circ$.',
+                'The diagonal count: $8 \\times 5/2 = 20$ — the octagon’s pinned census row, drawn in full in Figure F6.',
+                'Hence a regular octagon: interior $135^\\circ$, sum $1080^\\circ$, 20 diagonals.',
+              ],
+              answer: 'a regular octagon: interior $135^\\circ$, sum $1080^\\circ$, 20 diagonals',
+            },
+            {
+              q: 'A regular polygon has interior angle $150^\\circ$. Solve back for $n$ and verify the ledger from both laws.',
+              solution: [
+                'Sol. Exterior partner: $180 - 150 = 30^\\circ$.',
+                'Walking law: $n = 360/30 = 12$ — the dodecagon.',
+                'Interior route: $n = 360/(180 - 150) = 360/30 = 12$ — the same division, one step earlier.',
+                'Ledger check: $12 \\times 150 = 1800$ and $(12-2) \\times 180^\\circ = 1800^\\circ$ — closed.',
+                'Hence $n = 12$: exterior $30^\\circ$, interior sum $1800^\\circ$.',
+              ],
+              answer: '$n = 12$ (the dodecagon); exterior $30^\\circ$; interior sum $1800^\\circ$',
+            },
+          ],
+        },
+        {
+          level: 'L4',
+          questions: [
+            {
+              q: 'Audit the pentagon $A(0,0)$, $B(6,0)$, $C(6,6)$, $D(2,2)$, $E(0,6)$ for convexity by cross products, find the reflex angle, and confirm the interior ledger still totals $540^\\circ$.',
+              solution: [
+                'Sol. Walk the boundary and cross the incoming side against the outgoing at each vertex: at $A$, $(0,-6)$ against $(6,0)$ gives $0 \\cdot 0 - (-6) \\cdot 6 = 36$.',
+                'At $B$ the same read gives $36$; at $C$, $(0,6)$ against $(-4,-4)$ gives $0 \\cdot (-4) - 6 \\cdot (-4) = 24$.',
+                'At $D$: $(-4,-4)$ against $(-2,4)$ gives $-16 - 8 = -24$ — the only negative; at $E$, $(-2,4)$ against $(0,-6)$ gives $12$.',
+                'The reads $[36, 36, 24, -24, 12]$ show exactly one negative, at $D$: the pentagon is concave, reflex at $D$.',
+                'The non-reflex angle at $D$ measures $71.5651^\\circ$, so the reflex interior is $360 - 71.5651 = 288.4349^\\circ$.',
+                'The ledger: $90 + 90 + 45 + 288.4349 + 26.5651 = 540^\\circ$ — the concave pentagon still posts the full sum.',
+                'Hence concave (one negative cross, at $D$), reflex interior $288.4349^\\circ$, sum $540^\\circ$.',
+              ],
+              answer: 'concave — one negative cross ($-24$ at $D$); reflex interior $288.4349^\\circ$; sum $540^\\circ$',
+            },
+            {
+              q: 'A regular polygon has interior angle $165^\\circ$. Solve back for $n$, and finish the census: exterior angle, interior sum, diagonal count.',
+              solution: [
+                'Sol. Exterior partner: $180 - 165 = 15^\\circ$.',
+                'Walking law: $n = 360/15 = 24$ — a 24-gon, beyond the drawn census but every formula still answers.',
+                'Interior ledger: $24 \\times 165 = 3960$, and the fan law agrees: $(24-2) \\times 180^\\circ = 22 \\times 180^\\circ = 3960^\\circ$.',
+                'Diagonals: $24 \\times 21/2 = 252$.',
+                'Hence $n = 24$: exterior $15^\\circ$, interior sum $3960^\\circ$, 252 diagonals.',
+              ],
+              answer: '$n = 24$; exterior $15^\\circ$; interior sum $3960^\\circ$; 252 diagonals',
+            },
+          ],
+        },
+        {
+          level: 'L5',
+          questions: [
+            {
+              q: 'A polygon has 54 diagonals. Back-solve the diagonal law to find $n$, refuse the impossible root, and verify by substitution and by the handshake identity.',
+              solution: [
+                'Sol. The law reads $n(n-3)/2 = 54$, so $n^2 - 3n - 108 = 0$.',
+                'Discriminant: $9 + 4 \\times 108 = 441 = 21^2$.',
+                'Roots: $n = (3 \\pm 21)/2$ — that is, $n = 12$ or $n = -9$.',
+                'Refuse $-9$: the charter demands at least 3 sides, so $n = 12$ — the dodecagon.',
+                'Verify: $12 \\times 9/2 = 54$, and the handshake identity closes it: $C(12, 2) = 66 = 12 + 54$.',
+                'Hence $n = 12$: the dodecagon carries exactly 54 diagonals.',
+              ],
+              answer: '$n = 12$ — the dodecagon: $12 \\times 9/2 = 54$ and $C(12, 2) = 66 = 12 + 54$',
+            },
+            {
+              q: 'A regular polygon has exterior angle $22.5^\\circ$. Solve back for $n$, compute the interior angle, and confirm the interior sum by two routes.',
+              solution: [
+                'Sol. The walking law: $n = 360/22.5 = 16$ — a 16-gon.',
+                'Interior partner: $180 - 22.5 = 157.5^\\circ$.',
+                'Route 1 for the sum: $16 \\times 157.5 = 2520^\\circ$.',
+                'Route 2: the fan law, $(16-2) \\times 180^\\circ = 14 \\times 180^\\circ = 2520^\\circ$ — the routes agree exactly.',
+                'Hence $n = 16$: interior $157.5^\\circ$, interior sum $2520^\\circ$.',
+              ],
+              answer: '$n = 16$; interior $157.5^\\circ$; interior sum $2520^\\circ = 14 \\times 180^\\circ$',
+            },
+          ],
+        },
+        {
+          level: 'L6',
+          questions: [
+            {
+              q: 'Prove that a regular hexagon of side 4 decomposes into six equilateral triangles, and compute its area exactly and to four decimal places.',
+              solution: [
+                'Sol. The central angle between neighbouring vertices is $360/6 = 60^\\circ$.',
+                'The triangle cut off by two radii and a side is isosceles (two radii) with apex $60^\\circ$, so its base angles are $(180 - 60)/2 = 60^\\circ$ — equilateral, and the side equals the circumradius.',
+                'So side = radius = 4, and the three long diagonals slice the hexagon into six copies of that triangle.',
+                'One slice: $(\\sqrt{3}/4) \\times 4^2 = 4\\sqrt{3}$.',
+                'Six slices: $6 \\times 4\\sqrt{3} = 24\\sqrt{3} \\approx 41.5692$, and the engine’s shoelace check on the coordinate hexagon returns the same $41.5692$.',
+                'Hence the hexagon is six equilateral triangles and its area is $24\\sqrt{3} \\approx 41.5692$.',
+              ],
+              answer: 'six equilateral triangles of side 4; area $24\\sqrt{3} \\approx 41.5692$',
+            },
+            {
+              q: 'Run the full convexity audit on the dart $A(0,0)$, $B(4,0)$, $C(1,1)$, $D(0,4)$ and on the contrast square $(0,0)$, $(4,0)$, $(4,4)$, $(0,4)$: cross products at every vertex, the diagonal test on the dart’s $BD$, and the two verdicts.',
+              solution: [
+                'Sol. Side vectors of the dart, in walk order: $AB = (4, 0)$, $BC = (-3, 1)$, $CD = (-1, 3)$, $DA = (0, -4)$.',
+                'Cross incoming against outgoing: at $A$, $(0,-4)$ against $(4,0)$ gives $16$; at $B$, $(4,0)$ against $(-3,1)$ gives $4$.',
+                'At $C$: $(-3,1)$ against $(-1,3)$ gives $-9 + 1 = -8$; at $D$, $(-1,3)$ against $(0,-4)$ gives $4$. The reads $[16, 4, -8, 4]$ show one negative, at $C$ — concave.',
+                'Diagonal test: $BD$ runs on the line $x + y = 4$ and its midpoint $(2,2)$ lies outside the region — $C$ sits at $x + y = 2$, so the midpoint of $BD$ hangs across the notch, and the ray cast confirms it; the short diagonal $AC$ stays inside.',
+                'The square: every corner reads $+16$ (for instance $(4, 0)$ against $(0, 4)$ gives $16$), so no right steer exists, both diagonals stay inside, and the verdict is convex.',
+                'Hence the dart is concave (reflex at $C$, $BD$ escapes) and the square is convex — one negative cross, one escaped diagonal, one reflex angle, the same fact three ways.',
+              ],
+              answer: 'dart: crosses $[16, 4, -8, 4]$, concave — $BD$ escapes (midpoint outside); square: all four $+16$, convex',
+            },
+          ],
+        },
+      ],
+    },
+
     { kind: 'heading', text: 'Self-check quiz' },
     {
       kind: 'quiz',
@@ -953,5 +1224,7 @@ export const lessonGeo03: Lesson = {
         },
       ],
     },
+
+    /* -- APPEND TAIL (sections land above this line) -- */
   ],
 }

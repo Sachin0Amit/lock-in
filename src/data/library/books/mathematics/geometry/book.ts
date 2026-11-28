@@ -4,19 +4,21 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Geometry — the fifth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (run 131, 2026-11-28 — chapters 1-5 CLOSED
- * COMPLETE: ch.5 'Transformations and Symmetry: the Rigid-Motion Idea'
- * shipped all four lessons by the run-131 first-wave swarm — 5.1
- * 'The Rigid Motions: Slides, Flips and Turns', 5.2 'Composing
- * Transformations and the Isometry Idea', 5.3 'Line and Rotational
- * Symmetry', 5.4 'Dilations, Scale Factors and Similarity Re-Read' —
- * every seat landed engine-green on the run-131 master pin set
- * (scripts/pin_check_geo131.py 81/81); ch.6 'Quadrilaterals and
- * Polygons' rides the next fire).
+ * STATUS: IN-PROGRESS (run 133, 2026-11-29 — chapters 1-6 CLOSED
+ * COMPLETE: ch.6 'Quadrilaterals and Polygons' shipped all three
+ * lessons by the run-133 first-wave swarm — the RE-AUTHOR the
+ * pointer ordered after run 132's artifacts were destroyed, the
+ * PROVEN re-banked specs re-executed exactly: 6.1 'Parallelograms
+ * and Their Family Tree', 6.2 'The Midpoint Theorem and the
+ * Trapezium', 6.3 'Polygons: Vertex, Side, Angle Sums, Convexity'
+ * — every seat landed engine-green on the run-132 master pin set
+ * (scripts/pin_check_geo132.py 58/58); ch.7 'The Circle' rides the
+ * next fire).
  */
 const chapters: Chapter[] = [
   chapter1,
@@ -24,20 +26,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'quadrilaterals-and-polygons',
-    title: 'Quadrilaterals and Polygons',
-    summary:
-      'The parallelogram family — parallelogram, rectangle, rhombus, square, trapezium — with its diagnoses proved from triangle congruence. The midpoint theorem (and its converse) as the classic consequence, and polygons in general: interior/exterior angle sums, regular polygons, diagonals. The trapezium midsegment closes the chapter as similarity\u2019s first application.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Parallelograms and Their Family Tree',
-      'The Midpoint Theorem and the Trapezium',
-      'Polygons: Vertex, Side, Angle Sums, Convexity',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'the-circle',
