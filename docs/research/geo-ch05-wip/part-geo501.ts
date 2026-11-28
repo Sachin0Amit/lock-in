@@ -126,7 +126,7 @@ const geo51Slide = (aria: string): string => {
   parts.push(geo51Txt(px(8) + 4, py(-1) - 12, 'P′ (8, −1)', 12.5, c51.orange, 'start'))
   parts.push(geo51Txt(px(0) + 4, py(0) + 20, 'Q (0, 0)', 12.5, c51.ink, 'start'))
   parts.push(geo51Txt(px(3) + 2, py(-2) + 20, 'Q′ (3, −2)', 12.5, c51.orange, 'start'))
-  parts.push(geo51Txt(px(2.4), py(0.7), '√26 ≈ 5.0990199', 12, c51.teal, 'start'))
+  parts.push(geo51Txt(px(1.8), py(-0.5), '√26 ≈ 5.0990199', 12, c51.teal, 'start'))
   parts.push(geo51Txt(px(8.6), py(-1.9), 'the same vector (3, −2)', 12, c51.amber, 'start'))
   parts.push(geo51Txt(320, 404, 'the segment and its image have the SAME length: the slide is a rigid motion', 12.5, c51.teal))
   return geo51Svg(640, 430, aria, parts)
@@ -195,8 +195,8 @@ const geo51Turns = (aria: string): string => {
   const px = (x: number): number => ox + x * u
   const py = (y: number): number => oy - y * u
   const ang = (p: [number, number]): number => Math.atan2(oy - p[1], p[0] - ox)
-  parts.push(geo51Txt(320, 22, 'THE THREE TURNS ABOUT O: 90° CCW, 180°, 270° CCW', 13, c51.ink, 'middle', '700'))
-  parts.push(geo51Grid(-5, 6, -6, 6, u, ox, oy))
+  parts.push(geo51Txt(320, 16, 'THE THREE TURNS ABOUT O: 90° CCW, 180°, 270° CCW', 13, c51.ink, 'middle', '700'))
+  parts.push(geo51Grid(-5, 6, -6, 5, u, ox, oy))
   const A: [number, number] = [px(4), py(1)], Ap: [number, number] = [px(-1), py(4)]
   const B: [number, number] = [px(2), py(5)], Bp: [number, number] = [px(-2), py(-5)]
   const Cp: [number, number] = [px(1), py(-4)]
@@ -214,7 +214,6 @@ const geo51Turns = (aria: string): string => {
   parts.push(geo51Txt(B[0] + 8, B[1] - 6, '(2, 5)', 12, c51.ink, 'start'))
   parts.push(geo51Txt(Bp[0] - 10, Bp[1] + 14, '(−2, −5)', 12, c51.orange, 'end'))
   parts.push(geo51Txt(Cp[0] + 10, Cp[1] + 12, '(1, −4)', 12, c51.amber, 'start'))
-  parts.push(geo51Txt(ox + 14, oy + 16, 'O', 12, c51.red, 'start'))
   parts.push(geo51Txt(268, 86, '90° CCW', 11.5, c51.teal, 'start', '700'))
   parts.push(geo51Txt(96, 128, '270° CCW', 11.5, c51.amber, 'end', '700'))
   parts.push(geo51Txt(104, 250, '180°', 11.5, c51.orange, 'end', '700'))
@@ -256,7 +255,7 @@ const geo51Foreign = (aria: string): string => {
   parts.push(geo51Txt(C[0] - 12, C[1] + 18, 'C (2, 3)', 12, c51.red, 'end', '700'))
   parts.push(geo51Txt(P[0] + 8, P[1] - 6, 'P (5, 3)', 12, c51.ink, 'start'))
   parts.push(geo51Txt(Pp[0] - 10, Pp[1] - 8, 'P′ (2, 6)', 12, c51.teal, 'end'))
-  parts.push(geo51Txt(R[0] + 8, R[1] + 4, 'R (5, 0)', 12, c51.ink, 'start'))
+  parts.push(geo51Txt(R[0] - 10, R[1] - 14, 'R (5, 0)', 12, c51.ink, 'end'))
   parts.push(geo51Txt(Rp[0] + 8, Rp[1] - 6, 'R′ (5, 6)', 12, c51.orange, 'start'))
   parts.push(geo51Txt((C[0] + P[0]) / 2, C[1] - 8, '|CP| = 3', 11.5, c51.teal, 'middle'))
   parts.push(geo51Txt((C[0] + R[0]) / 2 - 24, (C[1] + R[1]) / 2 + 16, '|CR| = √18 ≈ 4.2426407', 11.5, c51.orange, 'middle'))
@@ -291,7 +290,7 @@ const geo51MidInv = (aria: string): string => {
   parts.push(geo51Dot(px(1), py(2.5), c51.red, 4.5))
   parts.push(geo51Dot(px(4), py(0.5), c51.red, 4.5))
   parts.push(geo51Txt(px(1) - 10, py(1) + 4, 'A (1, 1)', 12, c51.ink, 'end'))
-  parts.push(geo51Txt(px(1) - 10, py(4) + 4, 'B (1, 4)', 12, c51.ink, 'end'))
+  parts.push(geo51Txt(px(1) - 14, py(4) - 16, 'B (1, 4)', 12, c51.ink, 'end'))
   parts.push(geo51Txt(px(4) + 10, py(-1) + 4, 'A′ (4, −1)', 12, c51.orange, 'start'))
   parts.push(geo51Txt(px(4) + 10, py(2) + 4, 'B′ (4, 2)', 12, c51.orange, 'start'))
   parts.push(geo51Txt(px(1) - 10, py(2.5) - 6, 'M (1, 2.5)', 12, c51.red, 'end'))
@@ -352,9 +351,9 @@ const geo51Identify = (aria: string): string => {
   parts.push(geo51Poly([[px(0), py(0)], [px(4), py(0)], [px(4), py(3)]], c51.panel, 0.4, c51.mid, 3))
   parts.push(geo51Poly([[px(0), py(0)], [px(-4), py(0)], [px(-4), py(-3)]], c51.panel2, 0.45, c51.orange, 3, '7 5'))
   parts.push(geo51Dot(px(0), py(0), c51.red, 5))
-  parts.push(geo51Txt(px(0) - 10, py(0) + 18, 'O', 12, c51.red, 'end'))
+  parts.push(geo51Txt(px(0) - 12, py(0) - 14, 'O', 12, c51.red, 'end'))
   parts.push(geo51Txt(px(2), py(0) + 30, 'preimage (0, 0), (4, 0), (4, 3)', 12, c51.mid, 'middle'))
-  parts.push(geo51Txt(px(-2), py(-3) - 14, 'image (0, 0), (−4, 0), (−4, −3)', 12, c51.orange, 'middle'))
+  parts.push(geo51Txt(px(-2), py(-3.85), 'image (0, 0), (−4, 0), (−4, −3)', 12, c51.orange, 'middle'))
   parts.push(geo51Txt(320, 404, 'which single motion carries teal onto orange — and fixes O?', 12.5, c51.ink))
   return geo51Svg(640, 430, aria, parts)
 }
@@ -381,8 +380,8 @@ const geo51Craft = (aria: string): string => {
   parts.push(geo51Txt(px(0) - 8, py(4) - 6, '(0, 4)', 11.5, c51.orange, 'end'))
   parts.push(geo51Txt(px(3) + 12, py(4) - 8, '(3, 4)', 11.5, c51.orange, 'middle'))
   parts.push(geo51Txt(px(0) - 8, py(0) + 16, '(0, 0)', 11.5, c51.ink, 'end'))
-  parts.push(geo51Txt(px(2) + 10, py(2) - 4, 'foot (2, 2)', 11, c51.red, 'start'))
-  parts.push(geo51Txt(px(3.5) + 8, py(3.5) + 16, 'foot (3.5, 3.5)', 11, c51.red, 'start'))
+  parts.push(geo51Txt(px(2) - 33, py(2) - 48, 'foot (2, 2)', 11, c51.red, 'start'))
+  parts.push(geo51Txt(px(6.6), py(3.4), 'foot (3.5, 3.5)', 11, c51.red, 'start'))
   parts.push(geo51Txt(px(5.6), py(5.6) + 16, 'y = x', 12.5, c51.green, 'middle', '700'))
   parts.push(geo51Txt(480, 150, '(x, y) → (y, x)', 13, c51.orange, 'middle', '700'))
   parts.push(geo51Txt(390, 176, 'each join must meet', 11.5, c51.teal, 'start'))

@@ -249,7 +249,7 @@ const geo53FailedMirror = (aria: string): string => {
   parts.push(geo53Txt(320, 22, 'THE PARALLELOGRAM\u2019S FAILED MIRROR: THE VERTEX CHASE', 13, c53.ink, 'middle', '700'))
   parts.push(geo53Poly([A, B, C, D], c53.panel, 0.4, c53.ink, 2.8))
   parts.push(geo53Line(A[0], A[1], C[0], C[1], c53.red, 2, '7 5'))
-  parts.push(geo53Txt(268, 188, 'attempted mirror: diagonal AC', 12, c53.red, 'middle'))
+  parts.push(geo53Txt(460, 282, 'attempted mirror: diagonal AC', 12, c53.red, 'middle'))
   parts.push(geo53Txt(240, 270, '5', 12.5, c53.amber, 'middle', '700'))
   parts.push(geo53Txt(146, 208, '√5 ≈ 2.2361', 12, c53.amber, 'start', '700'))
   // the chase: B reflected in AC lands at (4,3); D lands at (2,−1)
@@ -311,10 +311,10 @@ const geo53CentreWitness = (aria: string): string => {
   parts.push(geo53Line(A[0], A[1], C[0], C[1], c53.amber, 2, '7 5'))
   parts.push(geo53Line(B[0], B[1], D[0], D[1], c53.amber, 2, '7 5'))
   parts.push(geo53Dot(O[0], O[1], c53.orange, 5))
-  parts.push(geo53Txt(O[0] + 10, O[1] + 18, '(3,1)', 12, c53.orange, 'start', '700'))
+  parts.push(geo53Txt(O[0] - 17, O[1] - 18, '(3,1)', 12, c53.orange, 'start', '700'))
   parts.push(geo53Arc(O[0], O[1], 34, -0.5, 2.6, c53.green, 2.2))
   parts.push(geo53Head(O[0] + 34 * Math.cos(2.6 + 0.14), O[1] + 34 * Math.sin(2.6 + 0.14), (2.6 * 180) / Math.PI + 90, c53.green, 8))
-  parts.push(geo53Txt(O[0] - 40, O[1] - 44, '180°', 12.5, c53.green, 'middle', '700'))
+  parts.push(geo53Txt(O[0] + 66, O[1] + 8, '180°', 12.5, c53.green, 'middle', '700'))
   parts.push(geo53Dot(A[0], A[1], c53.ink, 4)); parts.push(geo53Dot(B[0], B[1], c53.ink, 4))
   parts.push(geo53Dot(C[0], C[1], c53.ink, 4)); parts.push(geo53Dot(D[0], D[1], c53.ink, 4))
   parts.push(geo53Txt(320, 296, 'each vertex lands on its opposite: the diagonals bisect each other at (3,1)', 12.5, c53.mid, 'middle'))
@@ -376,8 +376,8 @@ const geo53AlphabetStrip = (aria: string): string => {
   cell(175, 190, 'Z', 1.9, ['Z: order 2', 'NO mirror'], 'none', true)
   cell(320, 190, 'F', 1.9, ['F: nothing', 'no symmetry'], 'none')
   cell(465, 190, 'O', 1.9, ['O: infinite', 'every diameter'], 'both', true)
-  parts.push(geo53Txt(320, 322, 'one line: A M T U V W Y · two lines: H I X · only-turn: N S Z · nothing: F G J L P R', 11, c53.mid, 'middle'))
-  return geo53Svg(640, 340, aria, parts)
+  parts.push(geo53Txt(320, 352, 'one line: A M T U V W Y · two lines: H I X · only-turn: N S Z · nothing: F G J L P R', 11, c53.mid, 'middle'))
+  return geo53Svg(640, 376, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -408,8 +408,8 @@ const geo53FourWay = (aria: string): string => {
     if (glyph === 'scal') {
       parts.push(geo53Poly([[x + 22, y + 128], [x + 88, y + 128], [x + 44, y + 70]], c53.panel, 0.5, c53.ink, 2))
     }
-    parts.push(geo53Txt(x + 148, y + 96, members.split(' | ')[0], 11.5, c53.mid, 'middle'))
-    parts.push(geo53Txt(x + 148, y + 114, members.split(' | ')[1] ?? '', 11.5, c53.mid, 'middle'))
+    parts.push(geo53Txt(x + 190, y + 96, members.split(' | ')[0], 11, c53.mid, 'middle', '400'))
+    parts.push(geo53Txt(x + 190, y + 114, members.split(' | ')[1] ?? '', 11, c53.mid, 'middle', '400'))
     if (members.split(' | ')[2]) parts.push(geo53Letter(members.split(' | ')[2], x + 110, y + 62, 1.5, c53.ink, 2.2))
   }
   box(15, 44, 'BOTH', c53.green, 'mirrors AND order of at least 2', 'square 4 · rectangle 2 · rhombus 2 | regular n-gons · H · I · X', 'square')
