@@ -7827,3 +7827,7 @@ scripts/.zai-runtime/ and scripts/.hero-audit/.
 **The run-132 COMMIT-EARLY law honored:** the chapter close committed (1eba8dd) immediately after the verifier went ALL GREEN, before the ledger close-out; this ledger entry + the pointer re-point ride the close-out commit; the run-end push follows.
 
 **HSS pointer re-pointed:** RUN 4 (the next honored fire) = ch.3 'Land-Based Empires' WHOLE (four planned lessons: 'The Gunpowder Empires', 'Ming-Qing China and the Tribute World', 'The Aztec and Inca States', "Empire's Legitimation Craft" — census reconcile first, the plannedLessons carry no visible leaks but the reconcile discipline stands). The ENG lane's ch.1 (mech102/103 completion + assembly) still rides ITS OWN fires — untouched this run.
+
+## 2026-11-28 — HSS RUN 3 push record (no token)
+
+**Push verified:** ALL unpushed commits pushed as one clean fast-forward `90bafd5..9b0713f` — the chapter-close commit `1eba8dd` (ch.2 CLOSED COMPLETE 3/3, the commit-early law's first HSS exercise) and the ledger close-out `9b0713f` (WORKLOG/DETAILED_LOG rows, HSS pointer -> RUN 4 = ch.3 'Land-Based Empires' whole, WORK_INVENTORY regenerated with the ROOT fix re-applied). Anonymous ls-remote confirms refs/heads/main == `9b0713fb9ed76a423e40d87841ac1e3684d7c80f` == local HEAD — **SYNCED**. The PAT lived only inside the single push command's URL — never written to any file, config, log or message, never echoed or printed. RUN 4: ch.3 'Land-Based Empires' whole per HSS_AUTHORING_POINTER.json.
