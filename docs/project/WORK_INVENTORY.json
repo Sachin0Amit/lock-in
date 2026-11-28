@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-28 23:27:04 (Asia/Kolkata)",
+  "generated": "2026-11-29 01:51:12 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -14069,7 +14069,7 @@
         "description": "The book where mathematics becomes proof. Foundation Mathematics banked the shapes and their measures; this book rebuilds geometry the way Euclid did — undefined words, postulates, and theorems earned one argument at a time. Congruence and the triangle criteria, similarity and a Pythagoras that is finally proved, the parallelogram family, the circle theorems olympiad problems run on, the ruler-and-compass discipline the rationalized syllabus dropped, Heron’s formula and the solids — every formula either proved or honestly flagged. The book closes on the ideas that broke and rebuilt the subject: equivalents of the parallel postulate, Hilbert’s rigour repair, and the non-Euclidean geometries born from denying Euclid’s fifth. Cross-references Foundation Mathematics throughout; hands off to Coordinate Geometry, Trigonometry and the olympiad ladder.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -15627,15 +15627,212 @@
             "slug": "quadrilaterals-and-polygons",
             "title": "Quadrilaterals and Polygons",
             "summary": "The parallelogram family — parallelogram, rectangle, rhombus, square, trapezium — with its diagnoses proved from triangle congruence. The midpoint theorem (and its converse) as the classic consequence, and polygons in general: interior/exterior angle sums, regular polygons, diagonals. The trapezium midsegment closes the chapter as similarity’s first application.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Parallelograms and Their Family Tree",
-              "The Midpoint Theorem and the Trapezium",
-              "Polygons: Vertex, Side, Angle Sums, Convexity"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "geo-parallelograms-and-their-family-tree",
+                "number": "6.1",
+                "title": "Parallelograms and Their Family Tree",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8914,
+                "readMins": 45,
+                "concepts": [
+                  "parallelogram",
+                  "opposite sides",
+                  "opposite angles",
+                  "diagonal",
+                  "vertex law",
+                  "rectangle",
+                  "rhombus",
+                  "square"
+                ],
+                "objectives": [
+                  "State the definition under test — BOTH pairs of opposite sides parallel — and prove the angle-sum charter 360° from ONE diagonal",
+                  "Prove the diagnosis cascade: a diagonal splits a parallelogram into two congruent triangles, so opposite sides and opposite angles are equal and adjacent angles are supplementary",
+                  "Prove that the diagonals bisect each other by the vertical-angle SAS route (G-CO.C.11), and run all three converses as tests, with counterexample discipline",
+                  "Draw the family tree honestly: rectangle, rhombus and their meet, the square — each claim proved from diagonals or sides",
+                  "Use the vertex law A + C = B + D and the shoelace re-read as the 10-second coordinate diagnosis of any quadrilateral"
+                ],
+                "prerequisites": [
+                  "geo-the-congruence-criteria-sas-asa-aas-sss-rhs",
+                  "geo-rigid-motions-slides-flips-and-turns"
+                ],
+                "sources": [
+                  "geo-common-core-gco11-ground-132",
+                  "geo-ncert9-quadrilaterals-ground-132"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 26,
+                  "derivation": 6,
+                  "callout": 2,
+                  "figure": 10,
+                  "table": 2,
+                  "example": 3,
+                  "formula": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 13
+              },
+              {
+                "id": "geo-the-midpoint-theorem-and-the-trapezium",
+                "number": "6.2",
+                "title": "The Midpoint Theorem and the Trapezium",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10231,
+                "readMins": 51,
+                "concepts": [
+                  "midpoint theorem",
+                  "converse of the midpoint theorem",
+                  "Varignon parallelogram",
+                  "trapezium midsegment",
+                  "isosceles trapezium",
+                  "half-area law",
+                  "midpoint as average",
+                  "midsegment"
+                ],
+                "objectives": [
+                  "Compute midpoints as coordinate averages and state the midpoint theorem: the segment joining the midpoints of two sides of a triangle is parallel to the third side and half its length",
+                  "Prove the theorem twice — by the double-and-extend congruence construction (SAS chase into a parallelogram) and by coordinates (vector BC = 2 × vector MN) — and prove its converse through uniqueness of parallels",
+                  "Build Varignon’s parallelogram inside any quadrilateral, prove it with two midpoint-theorem applications, and establish the half-area law: 26 against 52 on the pinned quadrilateral",
+                  "State and prove the trapezium midsegment law m = ½(b₁ + b₂) — by extending the legs into similar triangles (the 4:7 / 4:3 split) and by coordinates — and read it as the average of the bases",
+                  "Derive the isosceles trapezium’s four signature facts — equal legs, equal base angles, the mirror line x = 5, equal diagonals √80 — and apply them in the exam corner"
+                ],
+                "prerequisites": [
+                  "geo-the-congruence-criteria-sas-asa-aas-sss-rhs",
+                  "geo-the-basic-proportionality-theorem-thales",
+                  "geo-line-and-rotational-symmetry"
+                ],
+                "sources": [
+                  "geo-ncert9-midpoint-ground-132",
+                  "geo-midsegment-web-canon-132"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 26,
+                  "callout": 8,
+                  "figure": 9,
+                  "derivation": 5,
+                  "example": 2,
+                  "table": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 2,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "geo-polygons-vertex-side-angle-sums-convexity",
+                "number": "6.3",
+                "title": "Polygons: Vertex, Side, Angle Sums, Convexity",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9859,
+                "readMins": 49,
+                "concepts": [
+                  "polygon",
+                  "interior angle sum",
+                  "exterior angle sum",
+                  "convex",
+                  "concave",
+                  "diagonal",
+                  "regular polygon",
+                  "triangulation"
+                ],
+                "objectives": [
+                  "State the polygon charter — a simple closed chain of straight sides — and run the naming census from triangle to dodecagon, with the honest n-gon beyond",
+                  "Apply the every-diagonal-inside test for convexity, using the dart A(0,0), B(4,0), C(1,1), D(0,4) as the standing witness of failure",
+                  "Prove the interior angle sum (n − 2) × 180° by triangulation from one vertex and run the census from 180° up to 1800°",
+                  "Prove the exterior angle sum 360° by the walking argument, keeping ONE exterior angle per vertex, and solve back from an angle to n",
+                  "Count diagonals as n(n − 3)/2 by double counting, verify the octagon’s 20, and re-read regular polygons through interior angle 180(n − 2)/n, exterior angle 360/n and n-fold symmetry",
+                  "Preview chapter 7: the circle as the limit the polygon ladder climbs toward"
+                ],
+                "prerequisites": [
+                  "fm-triangles-and-the-angle-sum",
+                  "geo-line-and-rotational-symmetry",
+                  "geo-parallelograms-and-their-family-tree"
+                ],
+                "sources": [
+                  "geo-ncert8-polygons-ground-132",
+                  "geo-polygon-canon-132",
+                  "loney-trig-ch16-ground-132"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 29,
+                  "callout": 6,
+                  "figure": 10,
+                  "derivation": 2,
+                  "table": 3,
+                  "formula": 6,
+                  "example": 3,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 29004
           },
           {
             "number": 7,
@@ -56374,14 +56571,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 528,
-      "totalLines": 249275,
+      "srcFilesTracked": 529,
+      "totalLines": 253115,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 210594,
+        "src/data/library (content model + books)": 214434,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -56609,374 +56806,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -87401,6 +87236,72 @@
       ]
     },
     {
+      "sha": "05bfe1520c2daeb9037d35651afe908750e8b00f",
+      "short": "05bfe15",
+      "date": "2026-11-28 17:24",
+      "message": "CS RUN 12 riders PAID: ch.6 E2E grid ALL PASS 4x3 viewports (gen-cs12-e2e.py on the gen-cs9 pattern, pins from the live census-cf6.sh; quiz 5/5 live on [3,0,2,4,1]/[1,4,2,0,3]/[2,1,4,3,0]/[0,3,1,4,2]; 0 FAIL, 0 console errors, no overflow 390/1280, dark clean) + the ch.6 VLM light+dark sweep PAID (72 crops via sweep_vlm_cs12.sh, verdicts by the subagent vision swarm incl. split fast-tier retries) — 6 real defects found and FIXED at part level + ch-06.ts twin: the 6.3 KaTeX \\.' undefined control sequence (census catch, live-verified 0 errors), 6.1 fig2 packet-label/strip strike (strip 54->44, label +2), 6.3 fig2 STEP 1 label clearance (shortened), 6.R fig5 byte-law banner/box overlap (banner +8), 6.3 fig1+fig4 URL glyph overprints (monospace glyph runs, CH recalibrated 7.83/7.23 from live measurement); re-shot + re-audited ALL 5 VERIFIED pixel-measured; verify-cs-book2-ch06 41/41 re-green, pack verify PASS, tsc 0 repo-wide, lint 0 err (5 standing warnings)",
+      "filesChanged": 11,
+      "insertions": 166,
+      "deletions": 16,
+      "files": [
+        {
+          "path": "docs/research/cf-ch06-wip/part-cf61.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/part-cf63.ts",
+          "add": 8,
+          "del": 4
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/part-cf6R.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/vlm-sweep-run12-verdicts/verdict-61-dark.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/vlm-sweep-run12-verdicts/verdict-61-light.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/vlm-sweep-run12-verdicts/verdict-62.md",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/vlm-sweep-run12-verdicts/verdict-63-dark.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/vlm-sweep-run12-verdicts/verdict-63-light.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/vlm-sweep-run12-verdicts/verdict-6R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/vlm-sweep-run12-verdicts/verdict-refix.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-06.ts",
+          "add": 12,
+          "del": 8
+        }
+      ]
+    },
+    {
       "sha": "1eba8dd7a4d446ddd6ec1000069ebb22d281d28c",
       "short": "1eba8dd",
       "date": "2026-11-28 17:55",
@@ -87545,33 +87446,182 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "9b0713fb9ed76a423e40d87841ac1e3684d7c80f",
+      "short": "9b0713f",
+      "date": "2026-11-28 17:57",
+      "message": "hss run 3 ledger close-out + pointer re-point: WORKLOG RUN 3 entry (the quota-blocked day cost nothing — runs 1-2 had shipped ch.1; this fire closed ch.2 whole with the commit-early law honored), DETAILED_LOG row, HSS_AUTHORING_POINTER -> RUN 4 = ch.3 'Land-Based Empires' whole (census reconcile first, reference-scan-first, verify-first, swarm, the assemble_hss2.py banner-closure lesson, scrollIntoView solution-figure capture), WORK_INVENTORY regenerated with the build_work_inventory.ts ROOT fix re-applied (script-relative ROOT — the run-2 fix that was lost in a later merge)",
+      "filesChanged": 5,
+      "insertions": 833,
+      "deletions": 42,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/HSS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 803,
+          "del": 37
+        },
+        {
+          "path": "scripts/build_work_inventory.ts",
+          "add": 4,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "6e1a7409f34a41ae72df35e0d061d3dbb8ccf2b3",
+      "short": "6e1a740",
+      "date": "2026-11-28 17:57",
+      "message": "chore(bookkeeping): HSS RUN 3 push record (anonymous ls-remote verified 9b0713f — SYNCED)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "62420df35508830fc54eaa45e319340b6cbcb55e",
+      "short": "62420df",
+      "date": "2026-11-28 18:38",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "afc9b364cd01d5191bd7e3decf8d27539ad55c98",
+      "short": "afc9b36",
+      "date": "2026-11-28 19:12",
+      "message": "952f2719-17d2-4869-9957-4422dcd87446-cron",
+      "filesChanged": 6,
+      "insertions": 4812,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/geo-ch06-wip/part-geo601.ts",
+          "add": 1377,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/part-geo602.ts",
+          "add": 933,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/part-geo603.ts",
+          "add": 957,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/v-geo01.ts",
+          "add": 534,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/v-geo02.ts",
+          "add": 501,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/v-geo03.ts",
+          "add": 510,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7d7aaeb2368cb9eca77c6d0021f72b0fb55b3009",
+      "short": "7d7aaeb",
+      "date": "2026-11-28 20:15",
+      "message": "MATHS RUN 133: GEOMETRY ch.6 'Quadrilaterals and Polygons' CLOSED COMPLETE 3/3 — the run-133 RE-AUTHOR from the run-132 PROVEN re-banked specs, all three seats landed engine-green (geo601 82/82 = 8,914 words; geo602 71/71 = 10,231; geo603 71/71 = 9,859; 29,004 chapter words) — 6.1 'Parallelograms and Their Family Tree', 6.2 'The Midpoint Theorem and the Trapezium', 6.3 'Polygons: Vertex, Side, Angle Sums, Convexity'; verify-book5-ch06 256/256 ALL GREEN (82+71+71+Z 32; keys 24031|03142|40312 pairwise distinct; chapters 1-6 complete, 7-12 planned); assemble_run133.py (the assemble_run131.py pattern) built ch-06.ts 3,846 lines + book.ts swap + STATUS refresh; pin_check_geo132.py 58/58 re-confirmed; the COMMIT-EARLY law honored (this commit lands before the remaining gates + riders)",
+      "filesChanged": 7,
+      "insertions": 6369,
+      "deletions": 39,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/part-geo602.ts",
+          "add": 260,
+          "del": 2
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/part-geo603.ts",
+          "add": 287,
+          "del": 14
+        },
+        {
+          "path": "scripts/assemble_run133.py",
+          "add": 335,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book5-ch06.ts",
+          "add": 1625,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/book.ts",
+          "add": 12,
+          "del": 23
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-06.ts",
+          "add": 3846,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 56,
+    "chaptersWritten": 57,
     "chaptersInProgress": 0,
-    "lessonsWritten": 252,
-    "wordsAuthored": 1670894,
-    "termsDefined": 2307,
-    "quizItems": 1260,
-    "exerciseQuestions": 3541,
+    "lessonsWritten": 255,
+    "wordsAuthored": 1699898,
+    "termsDefined": 2341,
+    "quizItems": 1275,
+    "exerciseQuestions": 3586,
     "blockTotals": {
-      "para": 4472,
-      "callout": 1883,
-      "heading": 1647,
+      "para": 4553,
+      "callout": 1899,
+      "heading": 1672,
       "list": 316,
-      "terms": 311,
+      "terms": 314,
       "equation": 509,
-      "figure": 657,
-      "derivation": 581,
-      "table": 447,
-      "example": 1540,
-      "quiz": 252,
-      "exercises": 252,
-      "formula": 1108,
+      "figure": 686,
+      "derivation": 594,
+      "table": 453,
+      "example": 1548,
+      "quiz": 255,
+      "exercises": 255,
+      "formula": 1123,
       "algorithm": 56,
       "image": 12
     }
