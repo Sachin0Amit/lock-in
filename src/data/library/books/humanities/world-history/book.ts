@@ -3,12 +3,14 @@ import type { Book, Chapter } from '../../../types'
 /**
  * World History — the first book of the Humanities & Social Sciences shelf (History branch).
  *
- * STATUS: IN-PROGRESS (HSS RUN 2, 2026-11-27 — ch.1 'The Historian's
- * Craft' CLOSED COMPLETE 3 of 3: 1.1 'How History Is Written' (run 1,
- * 57/57), 1.2 'Sources: Literary and Archaeological' (55/55) and 1.3
- * 'Time, Periodisation and the Calendar' (61/61) — both run-2 seats by
- * the amendment-5 solo relaunch; verify-wh-ch01 3-section + CLOSED-Z
- * census green; the four artifact lines trimmed to the honest shape).
+ * STATUS: IN-PROGRESS (HSS RUN 3, 2026-11-28 — ch.2 'The World Before
+ * 1200' CLOSED COMPLETE 3 of 3 in ONE first-wave swarm: 2.1 'The First
+ * Farmers and Cities' (66/66, 7,091 words), 2.2 'The Classical World:
+ * Greece and Rome' (71/71, 8,379 words), 2.3 'The Silk Roads and the
+ * Medieval World' (62/62, 7,168 words, the chapter-closing seat);
+ * verify-wh-ch02 3-section + CLOSED-Z census green; the two ch.2 leak
+ * lines trimmed per the pointer's census reconcile — the honest 3-lesson
+ * shape).
 
 
  *
@@ -22,25 +24,12 @@ import type { Book, Chapter } from '../../../types'
  * - AP World History: Modern (apstudents.collegeboard.org — the nine-unit register read this pass: The Global Tapestry; Networks of Exchange; Land-Based Empires; Transoceanic Interconnections; Revolutions; Consequences of Industrialization; Global Conflict; Cold War and Decolonization; Globalization) supplies the modern spine.
  */
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'before-1200',
-    title: 'The World Before 1200',
-    summary:
-      'The long runway: the Palaeolithic scatter and the Neolithic revolution (agriculture as the first technology of consequence); the first cities — Mesopotamia, Egypt, the Indus civilisation, Shang China; the classical age of Greece and Rome with its political inventions; the great empires of land and their collapse; the Silk Roads and the Buddhist-Christian-Islamic travels of religion; the world as the 1200 starting line found it — Song China, the Abbasid twilight, feudal Europe, the African kingdoms and the Americas apart.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The First Farmers and Cities',
-      'The Classical World: Greece and Rome',
-      'The Silk Roads and the Medieval World',
-      'Consequences of Industrialization',
-      'Gs-iii: Agriculture - Major Crops And Cropping Patterns, Irrigation',
-    ],
-  },
+  chapter2,
+
   {
     number: 3,
     slug: 'land-based-empires',
