@@ -113,7 +113,7 @@ const geo51Slide = (aria: string): string => {
   const px = (x: number): number => ox + x * u
   const py = (y: number): number => oy - y * u
   parts.push(geo51Txt(320, 22, 'THE SLIDE T_(3, −2): EVERY POINT MOVES BY THE SAME VECTOR', 13, c51.ink, 'middle', '700'))
-  parts.push(geo51Grid(-2, 12, -4, 4, u, ox, oy))
+  parts.push(geo51Grid(-1, 12, -4, 4, u, ox, oy))
   parts.push(geo51Line(px(0), py(0), px(5), py(1), c51.mid, 3))
   parts.push(geo51Line(px(3), py(-2), px(8), py(-1), c51.orange, 3))
   parts.push(geo51Arrow(px(5), py(1), px(8), py(-1), c51.amber, 2.2))
@@ -126,7 +126,7 @@ const geo51Slide = (aria: string): string => {
   parts.push(geo51Txt(px(8) + 4, py(-1) - 12, 'P′ (8, −1)', 12.5, c51.orange, 'start'))
   parts.push(geo51Txt(px(0) + 4, py(0) + 20, 'Q (0, 0)', 12.5, c51.ink, 'start'))
   parts.push(geo51Txt(px(3) + 2, py(-2) + 20, 'Q′ (3, −2)', 12.5, c51.orange, 'start'))
-  parts.push(geo51Txt(px(1.8), py(-0.5), '√26 ≈ 5.0990199', 12, c51.teal, 'start'))
+  parts.push(geo51Txt(px(2.5), py(-1.1), '√26 ≈ 5.0990199', 12, c51.teal, 'start'))
   parts.push(geo51Txt(px(8.6), py(-1.9), 'the same vector (3, −2)', 12, c51.amber, 'start'))
   parts.push(geo51Txt(320, 404, 'the segment and its image have the SAME length: the slide is a rigid motion', 12.5, c51.teal))
   return geo51Svg(640, 430, aria, parts)
@@ -382,7 +382,7 @@ const geo51Craft = (aria: string): string => {
   parts.push(geo51Txt(px(0) - 8, py(0) + 16, '(0, 0)', 11.5, c51.ink, 'end'))
   parts.push(geo51Txt(px(2) - 33, py(2) - 48, 'foot (2, 2)', 11, c51.red, 'start'))
   parts.push(geo51Txt(px(6.6), py(3.4), 'foot (3.5, 3.5)', 11, c51.red, 'start'))
-  parts.push(geo51Txt(px(5.6), py(5.6) + 16, 'y = x', 12.5, c51.green, 'middle', '700'))
+  parts.push(geo51Txt(px(6.5), py(5.5), 'y = x', 12.5, c51.green, 'middle', '700'))
   parts.push(geo51Txt(480, 150, '(x, y) → (y, x)', 13, c51.orange, 'middle', '700'))
   parts.push(geo51Txt(390, 176, 'each join must meet', 11.5, c51.teal, 'start'))
   parts.push(geo51Txt(390, 194, 'the mirror at 90°', 11.5, c51.teal, 'start'))

@@ -291,7 +291,7 @@ const geo52PerpSlide = (aria: string): string => {
   p.push(geo52Txt(322, 150, '(4, 2)', 12, c52.orange, 'start', '700'))
   // point B: (1,0) on the mirror, slides to (1,3)
   p.push(geo52Dot(158, 250, c52.ink, 4.5))
-  p.push(geo52Txt(138, 254, '(1, 0)', 11.5, c52.ink, 'end'))
+  p.push(geo52Txt(134, 270, '(1, 0)', 11.5, c52.ink, 'end'))
   p.push(geo52Arrow(158, 250, 158, 112, c52.amber, 2.2, '7 5'))
   p.push(geo52Dot(158, 106, c52.orange, 5.5))
   p.push(geo52Txt(138, 110, '(1, 3)', 12, c52.orange, 'end', '700'))

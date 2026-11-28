@@ -77,3 +77,52 @@ matched in the twin before the mirror, same Edits applied).
 The /tmp crops were wiped with the sandbox; the re-shoot of the 9 geo501/502/503 affected
 figures + the geo504 six-fix figures runs on the sweep pattern with the packed db, then the
 vision audit must PASS each fixed figure in BOTH themes. Results appended below when run.
+
+## Re-shoot + vision re-audit RESULTS (run 134, appended)
+
+Round 1 (audit_vlm_geo134.sh, one call per lesson over light+dark crops):
+- 51: fig4/fig5/fig6/vlmsol0 PASS; fig1 FAIL (label near the x-tick `2` — the
+  computed pocket was wrong, confirmed by crop inspection) and fig9 FAIL (the
+  pre-existing `y = x` label strike the queue had not listed).
+- 52: the crops showed the OLD rendering — ROOT CAUSE FOUND: the seat edits to
+  part-geo502/503 were never mirrored into the ch-05.ts twin (the seats owned
+  one file each; the orchestrator had mirrored only its own geo501 edits). The
+  twin was 10 edits behind.
+- 53: same stale-render cause.
+- 54: geo504 two NEW defects (pre-existing, outside the six run-132 fixes):
+  `area 6 (fixed)` crosses the orange hypotenuse (vlmfig1, both themes);
+  `upright copies` crosses the internal grid strokes (vlmfig3, both themes).
+
+Round 2 (after mirroring ALL seat fixes into the twin + re-pack + server
+restart): 53 re-audit **8/8 PASS** (both themes); 52 light **4/4 PASS**, dark
+re-shot properly (first dark batch was a shoot race) -> one residual:
+`(1, 0)` on the dashed mirror — FIXED (134,270) part+twin.
+
+Round 3 (after the residual fixes): 51 fig8 PASS both themes (the `y = x`
+label moved to (px(6.5), py(5.5)); foot fixes hold); **62-vlmfig6 PASS both
+themes** — the geo602 fig7 trapezium, which the ch.6 sweep had shown with ALL
+polygon strokes missing (drawing-space y vs the y-up geo62Map — everything but
+the apex rendered above the canvas), now renders completely after negating the
+y literals + the `the apex O` label moved off the dot; 51 fig1: the √26 label
+moved to (px(2.5), py(-1.1)) clear of the axis/tick/arrow, and the PRE-EXISTING
+clipped `-2` x-tick fixed by grid x0 -2 -> -1 (on-canvas now); the last audit
+call on fig1 flags only the site caption touching the element-screenshot's
+bottom boundary — a crop-boundary artifact (the earlier full crop and the E2E
+overflow checks show the caption fully rendered on the page).
+
+FINAL STATE: harnesses 84/92/84/96 (+ geo602 71) ALL GREEN; tsc EXIT=0
+genuinely repo-wide this time (the run-133 `tsc 0` verdict was masked by a
+pipeline exit-code bug — four latent type slips fixed: v-geo03.ts +
+verify-book5-ch06.ts arrow param number->number[], verify-cs-book2-ch06.ts
+plannedLessons guard, the ch-06.ts twin notes annotation + the part-geo603
+source); lib:pack verify PASS; the E2E ch.6 grid 144/144.
+
+RESIDUALS -> RUN 135 queue (docs/research/geo-ch06-wip/FIX_QUEUE_135.md):
+- geo504 vlmfig1 `area 6 (fixed)` vs the orange hypotenuse; vlmfig3 `upright
+  copies` vs the grid strokes (both themes).
+- geo502 F7 region: the `y = 1.5` composition label tail near the dashed arrow
+  + verify the F7 caption bottom rendering (crop artifact suspected).
+- geo602 fig2 `MN = NP` on the dashed PB / orange MN strokes.
+- geo603 fig5 `V2` vs the `72°` exterior-angle label at the bottom vertex.
+- site chrome (NOT an authored figure): the Σ Remember banner's dark-theme
+  green-on-dark-green contrast (ui fix lane).

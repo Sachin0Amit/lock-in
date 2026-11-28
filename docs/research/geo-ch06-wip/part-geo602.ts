@@ -273,8 +273,8 @@ const geo62TrapeziumMid = (aria: string): string => {
 const geo62ExtendLegs = (aria: string): string => {
   const p: string[] = []
   const M = geo62Map(240, 60, 30)
-  const O = M([0, 0]), D = M([-4, 4]), C = M([4, 4]), A = M([-7, 7]), B = M([7, 7])
-  const E = M([-5.5, 5.5]), F = M([5.5, 5.5])
+  const O = M([0, 0]), D = M([-4, -4]), C = M([4, -4]), A = M([-7, -7]), B = M([7, -7])
+  const E = M([-5.5, -5.5]), F = M([5.5, -5.5])
   p.push(geo62Txt(320, 24, 'EXTEND THE LEGS: SIMILAR TRIANGLES DO THE WORK', 13, c62.ink, 'middle', '700'))
   p.push(geo62Line(O[0], O[1], D[0], D[1], c62.amber, 2, '6 5'))
   p.push(geo62Line(O[0], O[1], C[0], C[1], c62.amber, 2, '6 5'))
@@ -283,7 +283,7 @@ const geo62ExtendLegs = (aria: string): string => {
   p.push(geo62Line(A[0], A[1], B[0], B[1], c62.teal, 3.2))
   p.push(geo62Line(E[0], E[1], F[0], F[1], c62.orange, 3.6, '9 6'))
   for (const v of [O, A, B, C, D, E, F]) p.push(geo62Dot(v[0], v[1], v === O || v === E || v === F ? c62.orange : c62.ink, v === O ? 5.5 : 4.5))
-  p.push(geo62Txt(240, 46, 'the apex O', 11.5, c62.orange))
+  p.push(geo62Txt(224, 64, 'the apex O', 11.5, c62.orange, 'end'))
   p.push(geo62Txt(108, 170, 'D (−4, 4)', 11.5, c62.ink, 'end'))
   p.push(geo62Txt(372, 170, 'C (4, 4)', 11.5, c62.ink, 'start'))
   p.push(geo62Txt(14, 290, 'A (−7, 7)', 11.5, c62.ink, 'start'))

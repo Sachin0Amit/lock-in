@@ -276,7 +276,7 @@ const comb2 = (n: number): number => (n * (n - 1)) / 2
     `concave witness crosses [36,36,24,−24,12]; reflex at D; interior sum 540`)
   check('E23 more witnesses: decagon diagonals 10×7/2 = 35 (and C(10,2) = 45 = 10 + 35); 54 diagonals → n = 12 (n² − 3n − 108 = 0, positive root); 24-gon diagonals 252; the 16-gon at exterior 22.5° has interior 157.5° and sum 16 × 157.5 = 2520 = 14 × 180; the 15-gon triangulates into 13 triangles summing 2340°',
     close((10 * 7) / 2, 35) && comb2(10) === 45 && close(45, 10 + 35) &&
-    ((n: number) => close((n * (n - 3)) / 2, 54))(12) && ((r: number) => r[0] === 12 && r[1] === -9)([12, -9]) &&
+    ((n: number) => close((n * (n - 3)) / 2, 54))(12) && ((r: number[]) => r[0] === 12 && r[1] === -9)([12, -9]) &&
     close((24 * 21) / 2, 252) && close(16 * 157.5, 2520) && close(14 * 180, 2520) &&
     close(15 - 2, 13) && close(13 * 180, 2340),
     'decagon 35; dodecagon from 54; 24-gon 252; 16 × 157.5 = 2520; 15-gon 13 × 180 = 2340')

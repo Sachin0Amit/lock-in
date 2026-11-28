@@ -19,7 +19,7 @@ function ok(name: string, cond: boolean, detail = '') {
 const L = chapter6.lessons
 ok('Z1 chapter 6 has exactly 4 lessons', L.length === 4, `got ${L.length}`)
 ok('Z2 chapter status complete', chapter6.status === 'complete')
-ok('Z3 plannedLessons emptied', chapter6.plannedLessons.length === 0)
+ok('Z3 plannedLessons emptied', (chapter6.plannedLessons ?? []).length === 0)
 ok('Z4 slug verbatim', chapter6.slug === 'connecting-computers')
 ok('Z5 title verbatim', chapter6.title === 'Connecting Computers')
 

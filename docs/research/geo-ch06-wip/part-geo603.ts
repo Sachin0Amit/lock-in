@@ -446,7 +446,7 @@ const geo63SolDiag = (aria: string): string => {
   for (let k = 2; k <= 8; k++) parts.push(geo63Line(v[0][0], v[0][1], v[k][0], v[k][1], c63.amber, 1.8))
   v.forEach((p) => parts.push(geo63Dot(p[0], p[1], c63.ink, 3.2)))
   parts.push(geo63Dot(v[0][0], v[0][1], c63.orange, 4.2))
-  const notes: Array<[string, number, string]> = [
+  const notes: Array<[string, number, string, string]> = [
     ['one vertex fans to n − 3 = 7 partners', 60, c63.ink, '600'],
     ['10 vertices × 7 fan lines = 70 ends', 90, c63.ink, '600'],
     ['each diagonal owns two ends', 120, c63.ink, '600'],
