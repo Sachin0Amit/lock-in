@@ -266,7 +266,7 @@ const geo63WalkPent = (aria: string): string => {
   v.forEach((p) => parts.push(geo63Dot(p[0], p[1], c63.ink, 3.6)))
   parts.push(geo63Txt(v[0][0], v[0][1] - 14, 'V0', 12, c63.ink, 'middle', '700'))
   parts.push(geo63Txt(v[1][0] + 25, v[1][1] - 2, 'V1', 12, c63.ink, 'middle', '700'))
-  parts.push(geo63Txt(v[2][0] + 18, v[2][1] + 18, 'V2', 12, c63.ink, 'middle', '700'))
+  parts.push(geo63Txt(v[2][0] - 20, v[2][1] + 26, 'V2', 12, c63.ink, 'middle', '700'))
   parts.push(geo63Txt(v[3][0] - 18, v[3][1] + 18, 'V3', 12, c63.ink, 'middle', '700'))
   parts.push(geo63Txt(v[4][0] - 24, v[4][1] - 2, 'V4', 12, c63.ink, 'middle', '700'))
   parts.push(geo63Txt(450, 320, '5 × 72° = 360° — one full turn', 13, c63.orange, 'middle', '700'))

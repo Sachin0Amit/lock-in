@@ -139,7 +139,7 @@ const geo62DoubleExtend = (aria: string): string => {
   p.push(geo62Txt(C[0], C[1] - 16, 'C (2, 6)', 11.5, c62.ink))
   p.push(geo62Txt(Mp[0], Mp[1] + 24, 'M (4, 0)', 11.5, c62.orange))
   p.push(geo62Txt(168, 162, 'N (1, 3)', 11.5, c62.ink, 'end'))
-  p.push(geo62Txt(218, 140, 'MN = NP', 11.5, c62.orange, 'middle', '700'))
+  p.push(geo62Txt(115, 135, 'MN = NP', 11.5, c62.orange, 'middle', '700'))
   p.push(geo62Txt(320, 300, 'MBCP is a parallelogram: MB = PC = (4, 0), so BC = MP = 2 × MN', 12, c62.mid))
   p.push(geo62Txt(320, 322, 'CP = AM = MB closes the sandwich — MN = ½BC and MN ∥ BC', 12, c62.mid))
   return geo62Svg(640, 340, aria, p)

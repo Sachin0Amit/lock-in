@@ -275,7 +275,7 @@ const geo52PerpSlide = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'A SLIDE PERPENDICULAR TO THE MIRROR IS NOT A GLIDE', 13, c52.ink, 'middle', '700'))
   p.push(geo52Line(60, 178, 440, 178, c52.green, 3))
-  p.push(geo52Txt(250, 166, 'the collapsed mirror y = 1.5', 11.5, c52.green))
+  p.push(geo52Txt(376, 140, 'the collapsed mirror y = 1.5', 11.5, c52.green, 'start'))
   p.push(geo52Dot(302, 178, c52.green, 3.5))
   p.push(geo52Dot(158, 178, c52.green, 3.5))
   p.push(geo52Line(60, 250, 440, 250, c52.amber, 2.4, '8 6'))
