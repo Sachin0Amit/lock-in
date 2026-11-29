@@ -168,7 +168,7 @@ const cf72StripSvg = (): string => {
 /* ================================================================== */
 const cf72MagicSvg = (): string => {
   const W = 760
-  const H = 308
+  const H = 336
   const s: string[] = []
   const rows: Array<[string, string[], string, string[]]> = [
     ['PNG', ['89', '50', '4E', '47', '0D', '0A', '1A', '0A'], 'spells PNG', ['B4', '7F', 'E2', '00', '5D', '93', '28', '1A']],
@@ -191,9 +191,9 @@ const cf72MagicSvg = (): string => {
     })
     s.push(cf72T(672, y0 + 16, 9.5, c72.tealInk, 'start', r[2]))
   })
-  s.push(`<rect x="24" y="256" width="${W - 48}" height="40" rx="8" fill="${c72.panelB}" stroke="${c72.conn}" stroke-width="2"/>`)
-  s.push(cf72T(W / 2, 274, 10, c72.ink, 'middle', 'the extension can lie; the signature is what file-type checkers and antivirus actually read', true))
-  s.push(cf72T(W / 2, 290, 9.5, c72.tealInk, 'middle', 'one byte mostly decides the sniff - the seven pinned first bytes are pairwise distinct'))
+  s.push(`<rect x="24" y="284" width="${W - 48}" height="40" rx="8" fill="${c72.panelB}" stroke="${c72.conn}" stroke-width="2"/>`)
+  s.push(cf72T(W / 2, 302, 10, c72.ink, 'middle', 'the extension can lie; the signature is what file-type checkers and antivirus actually read', true))
+  s.push(cf72T(W / 2, 318, 9.5, c72.tealInk, 'middle', 'one byte mostly decides the sniff - the seven pinned first bytes are pairwise distinct'))
   s.push('</svg>')
   return s.join('')
 }
@@ -267,7 +267,7 @@ const cf72SniffSvg = (): string => {
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f72}" role="img" aria-label="The magic-number sniff board: four cards, each showing a file's leading bytes and the format they prove. Bytes 89 50 4E 47 prove a PNG image; FF D8 FF proves a JPEG photograph; 25 50 44 46 reads percent P D F and proves a PDF document; 50 4B 03 04 spells P K and proves a ZIP archive or an office document package.">`)
   s.push(cf72T(W / 2, 26, 11.5, c72.teal, 'middle', 'THE SNIFF BOARD - FOUR FILES, FOUR SIGNATURES', true))
   cards.forEach((c, k) => {
-    const x0 = 24 + (k % 2) * 380
+    const x0 = 24 + (k % 2) * 352
     const y0 = 48 + Math.floor(k / 2) * 88
     s.push(`<rect x="${x0}" y="${y0}" width="356" height="76" rx="8" fill="${c72.white}" stroke="${c72.struct}" stroke-width="2"/>`)
     s.push(cf72T(x0 + 16, y0 + 30, 11, c72.tealInk, 'start', c[0], true))
