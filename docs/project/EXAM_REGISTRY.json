@@ -1355,11 +1355,15 @@
    "region": "International",
    "category": "olympiad",
    "conductor": "IBO",
-   "status": "adjacent",
-   "researched": "2026-11-10 — biology; statistics as tools",
+   "status": "researched",
+   "researched": "2026-11-30 (exam-gap lane run 2) — en.wikipedia.org/wiki/International_Biology_Olympiad: first held 1990 in Czechoslovakia, annual, hosted by a different country each year; every member country sends the four winners of its National Biology Olympiad (plus two jury members), selected through typically 3-5 national rounds that engage more than 1 million students in life sciences each year; IBO 2026 = Vilnius, Lithuania, July 12-19. The run-1 note stands: the theoretical exam spans cell biology, plant and animal anatomy and physiology, ecology and evolution, with statistics as a tool",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [
+    "cell-biology",
+    "genetics",
+    "ecology",
+    "evolution",
     "statistics"
    ]
   },

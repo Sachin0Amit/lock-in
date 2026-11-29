@@ -1,12 +1,13 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Statistics — the nineteenth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 1, 2026-11-29) — ch.1 'Data and
- * Its Shapes' COMPLETE (3 written lessons, exam-gap lane run 1); chapters
- * 2-8 planned (28 planned lessons). Lesson ids will use the `stat-`
+ * STATUS: IN-PROGRESS (exam-gap lane runs 1-2, 2026-11-29/30) — ch.1 'Data and
+ * Its Shapes' + ch.2 'Central Tendency' COMPLETE (6 written lessons); chapters
+ * 3-8 planned (25 planned lessons). Lesson ids use the `stat-`
  * prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Foundation Mathematics ch. 10
@@ -48,20 +49,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'central-tendency',
-    title: 'Central Tendency',
-    summary:
-      'The centre priced three ways: the mean (ungrouped and grouped, with the assumed-mean craft), the median (its class-interval interpolation for grouped data), the mode (grouped and the relation the module banks — the empirical mean\u2013median\u2013mode tie), the weighted mean, and the combined-means algebra. Every measure\u2019s failure mode shown on data built to break it — the honest census the house style demands.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Mean, Ungrouped and Grouped',
-      'Median and Mode',
-      'The Empirical Relation and Combined Means',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'dispersion',

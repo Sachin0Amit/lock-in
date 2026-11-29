@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 22:04:17 (Asia/Kolkata)",
+  "generated": "2026-11-29 23:14:14 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -18345,7 +18345,7 @@
         "description": "The book that makes the sample speak. Data and its shapes; central tendency with every measure’s failure mode shown; dispersion with the computational formula derived; bivariate data — Pearson’s r bounded by derivation, Spearman’s ranks, and the two regression lines with least squares derived twice (Differential Calculus’s minimization and Linear Algebra’s projection — the cross-references both books asked for); sampling distributions with the central-limit engine applied and Student’s t introduced with its verified story; estimation with confidence intervals and the honest reading discipline; and the hypothesis-testing family — z, t, chi-square, ANOVA — with p-values read correctly and the multiple-comparisons hazard named. Cross-references Foundation Mathematics, Probability Theory, Differential Calculus and Linear Algebra; hands off to the data-science doorstep and the economics shelf.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -18569,15 +18569,215 @@
             "slug": "central-tendency",
             "title": "Central Tendency",
             "summary": "The centre priced three ways: the mean (ungrouped and grouped, with the assumed-mean craft), the median (its class-interval interpolation for grouped data), the mode (grouped and the relation the module banks — the empirical mean–median–mode tie), the weighted mean, and the combined-means algebra. Every measure’s failure mode shown on data built to break it — the honest census the house style demands.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Mean, Ungrouped and Grouped",
-              "Median and Mode",
-              "The Empirical Relation and Combined Means"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "stat-the-mean-ungrouped-and-grouped",
+                "number": "2.1",
+                "title": "The Mean, Ungrouped and Grouped",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6931,
+                "readMins": 35,
+                "concepts": [
+                  "arithmetic mean",
+                  "the deviation identity",
+                  "assumed mean",
+                  "step deviation",
+                  "class mark",
+                  "grouped frequency table",
+                  "weighted mean",
+                  "open-ended class"
+                ],
+                "objectives": [
+                  "Compute the arithmetic mean of an ungrouped dataset, state it formally, and verify the deviation identity $\\sum (x - \\bar{x}) = 0$ on the data",
+                  "Derive and apply the assumed-mean craft $\\bar{x} = A + \\frac{\\sum d}{n}$ and its scaled form, the step-deviation method $\\bar{x} = A + h \\cdot \\frac{\\sum fu}{n}$",
+                  "Build a grouped frequency table with class marks and compute the mean of grouped data by all three methods, checking that they agree",
+                  "Compute a weighted mean $\\bar{x}_w = \\frac{\\sum wx}{\\sum w}$ and tell honest weights (credits, probabilities, group sizes) from fraudulent ones",
+                  "Diagnose the failure modes of the mean: outlier pull, open-ended classes, and the nonsense of averaging nominal codes"
+                ],
+                "prerequisites": [
+                  "stat-populations-samples-data-types",
+                  "fm-mean-median-and-mode"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 12,
+                  "para": 24,
+                  "callout": 8,
+                  "figure": 4,
+                  "derivation": 2,
+                  "table": 1,
+                  "equation": 1,
+                  "example": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 2,
+                  "warn": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "stat-median-and-mode",
+                "number": "2.2",
+                "title": "Median and Mode",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7190,
+                "readMins": 36,
+                "concepts": [
+                  "median",
+                  "cumulative frequency",
+                  "median class",
+                  "interpolation",
+                  "mode",
+                  "modal class",
+                  "bimodal",
+                  "robustness"
+                ],
+                "objectives": [
+                  "Define the median by position, compute it for odd and even n from ordered data, and state both position rules symbolically",
+                  "Quantify the robustness of the median against outliers and contrast it with the sensitivity of the mean on D4 and D5",
+                  "Find the mode of ungrouped data, count modes honestly (including the bimodal case), and explain why averaging two modes is a fraud",
+                  "Build the cumulative-frequency column of a grouped table, locate the median class, and derive and apply the interpolation formula on D6",
+                  "Derive the grouped-mode formula from the neighbour-pull argument, apply it to D7, and choose the honest centre from the three-measure census"
+                ],
+                "prerequisites": [
+                  "stat-the-mean-ungrouped-and-grouped",
+                  "stat-frequency-distributions-and-their-graphs"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 23,
+                  "callout": 7,
+                  "list": 1,
+                  "figure": 4,
+                  "table": 2,
+                  "derivation": 2,
+                  "example": 4,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 3,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "stat-the-empirical-relation-and-combined-means",
+                "number": "2.3",
+                "title": "The Empirical Relation and Combined Means",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7536,
+                "readMins": 38,
+                "concepts": [
+                  "empirical relation",
+                  "moderate skew",
+                  "skew direction",
+                  "combined mean",
+                  "group total",
+                  "mean of means",
+                  "equal-size law",
+                  "reverse problem"
+                ],
+                "objectives": [
+                  "State the skew-direction law — mean above median is a right tail, mean below median is a left tail — and read the D6 ladder 37 < 38 < 42 at sight",
+                  "Apply the empirical relation mode ≈ 3 × median − 2 × mean as a prediction, and price its error honestly on both chapter witnesses",
+                  "Derive the combined mean from the group totals and merge any number of groups by weighing with sizes, never by habit",
+                  "Name the mean-of-means fraud, quantify it, and prove the one case — equal sizes — where the simple average is legal",
+                  "Run the reverse problem: recover a missing group mean from the combined mean, the sizes and the other group"
+                ],
+                "prerequisites": [
+                  "stat-median-and-mode",
+                  "stat-reading-shape-before-numbers"
+                ],
+                "sources": [
+                  "cengage-m2-statistics",
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 12,
+                  "para": 22,
+                  "table": 1,
+                  "callout": 9,
+                  "list": 2,
+                  "figure": 4,
+                  "formula": 5,
+                  "derivation": 3,
+                  "terms": 1,
+                  "example": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 2,
+                  "warn": 3,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 21657
           },
           {
             "number": 3,
@@ -58357,14 +58557,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 536,
-      "totalLines": 284686,
+      "srcFilesTracked": 537,
+      "totalLines": 287675,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 246005,
+        "src/data/library (content model + books)": 248994,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -58645,10 +58845,10 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 35 researched with mathUnits + coverage maps, 11 adjacent, 13 not-applicable",
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 36 researched with mathUnits + coverage maps, 10 adjacent, 13 not-applicable",
       "entries": 59,
-      "researched": 35,
-      "adjacent": 11,
+      "researched": 36,
+      "adjacent": 10,
       "notApplicable": 13,
       "india": 23,
       "intl": 36,
@@ -91631,34 +91831,321 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "90552c02eecf654460d9957ea479b6d39b46f609",
+      "short": "90552c0",
+      "date": "2026-11-29 16:19",
+      "message": "PHYSICS RUN 1: the physics lane opens foundation-physics ch.1 'What Physics Measures' - 2 of 6 seats banked COMPLETE (pf101 1.1 Scope 6,001w + pf102 1.2 SI 6,004w, harnesses 12/12+62/62 and 15/15+64/64 ALL GREEN); pin gate 57/57 (caught the unpinned time-span before prose); the Task-tool wall (8/8 empty) met by the ORCHESTRATOR-WRITES fallback; master plan + SPEC_CORE + six briefs banked; the rest rides RUN 2 per the 35-minute law - nothing half-gated, no src/ touched",
+      "filesChanged": 20,
+      "insertions": 1232,
+      "deletions": 5,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 8,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/PHYSICS_CH01_MASTER_PLAN.md",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/SPEC_CORE.md",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/check_word.ts",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf101.ts",
+          "add": 217,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf102.ts",
+          "add": 224,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/spec-pf101.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/spec-pf102.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/spec-pf103.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/spec-pf104.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/spec-pf105.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/spec-pf1R.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/v-pf101.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/v-pf102.ts",
+          "add": 130,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_pf_harnesses.py",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_pf101.py",
+          "add": 118,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9c7028b0bd27dc91e3470600418cb663537e0ef1",
+      "short": "9c7028b",
+      "date": "2026-11-29 16:19",
+      "message": "Merge: PHYSICS RUN 1 bank onto the EXAM-GAP lane's RUN 1 (FIRST-SHIPPED-STANDS reconcile)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "293a9764267233fa31ef083333a51558aadc7833",
+      "short": "293a976",
+      "date": "2026-11-29 16:21",
+      "message": "WORKLOG: PHYSICS RUN 1 push record (FIRST-SHIPPED-STANDS onto the exam-gap lane's RUN 1, synced HEAD 9c7028b)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "29f028ec8bcd439258b9ad69a9b995b9cc9cbd1c",
+      "short": "29f028e",
+      "date": "2026-11-29 16:35",
+      "message": "figures lane RUN 2: FM lesson 1.2 fm-comparing-ordering-numbers enriched — Pass A clean (2 body figures DOM 0 issues + VLM light+dark PASS, no fixes needed), Pass B storybook-watercolor towers raster (style slot 2, VLM 5-point PASS first pass, in-context light+dark, text-free per 3.3), Pass C four solution SVGs (L1Q1 seat scan 45,306/45,036 -> 270; L1Q2 bucket sort {88}/{808}/{8,008<8,080}; L2Q1 slotting board 9,75,410/1,04,579/8,70,831 fingerprint 26-26-27; L4Q2 rotation walk 257/572/725 315+153=468=9x52) all values code-verified, DOM 6/6 x 0 issues, VLM 4/4 light+dark; gates tsc 0 new / lint 0 / pack v2 verify PASS / route 200 / KaTeX 0 / e2e-fm-12 27+27 both viewports; ledgers (audit log +7, SOURCE_LOG raster, queue 1.2 done 6 figs, pointer -> 1.3 pending styleCursor 3, inventory + PROGRESS sync)",
+      "filesChanged": 10,
+      "insertions": 4358,
+      "deletions": 3026,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 55,
+          "del": 24
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 1101,
+          "del": 60
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 2925,
+          "del": 2925
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 33,
+          "del": 16
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-1-2-towers.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-01.ts",
+          "add": 219,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "909611a160aab8ac97197998af3ca99e9d176c0b",
+      "short": "909611a",
+      "date": "2026-11-29 16:38",
+      "message": "Merge remote-tracking branch 'origin/main'",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "91b55e604a28926427dbc9eb7063addf462ec9ab",
+      "short": "91b55e6",
+      "date": "2026-11-29 16:39",
+      "message": "figures lane RUN 2 push record: FIRST-SHIPPED-STANDS reconcile onto the exam-gap+physics RUN 1 landings (SOURCE_LOG resolved never-fork incl. the physics lane's shipped-raw conflict markers cleaned to both-blocks order + this lane's raster block appended; PROGRESS origin-tree + this lane's updated note; pack verify PASS 282; tsc 0 lane-scoped, 38 wh + 15 pf banked-wip lane-isolated)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7b79ad2b44f785a8a1f8543774a279098e63a86c",
+      "short": "7b79ad2",
+      "date": "2026-11-29 16:40",
+      "message": "WORKLOG: figures lane RUN 2 push record (FIRST-SHIPPED-STANDS onto the physics RUN 1 landing, synced HEAD 91b55e6)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9c5d8f1e79342df47cad2aac92ef22c2823da405",
+      "short": "9c5d8f1",
+      "date": "2026-11-29 16:41",
+      "message": "CRON MAINTENANCE 2026-11-30 (owner 3-hour lane-gap directive): cs+maths rescheduled onto ALTERNATING NIGHTS - maths 554864->555200 '0 5 0,2,4 ? * MON,WED,FRI' (Mon/Wed/Fri nights 00:05/02:05/04:05 IST), cs 554865->555199 '0 5 1,3,5 ? * TUE,THU,SAT' (Tue/Thu/Sat nights 01:05/03:05/05:05 IST); DOW filters verified via the gateway next_run_time echo (cs next = Tue 2026-12-01 01:05 IST, not the next calendar day); the two :05 jobs NEVER fire the same night, minimum cross-lane launch gap 19h00m vs the required 3h; the MANUAL-RUN LAW payloads re-carried verbatim; RUN_PROTOCOL v9.4->v9.5 + WORKLOG maintenance entry; no lesson/pointer/src files touched",
+      "filesChanged": 2,
+      "insertions": 22,
+      "deletions": 6,
+      "files": [
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b9b0f2cac75226fd2eefa580567e96903ca63f8e",
+      "short": "b9b0f2c",
+      "date": "2026-11-29 16:42",
+      "message": "Merge: cron maintenance (cs+maths alternating nights) onto the sibling lane's landing (FIRST-SHIPPED-STANDS reconcile)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "9aad91ec31931a237b130f6c997e0f425c8607fa",
+      "short": "9aad91e",
+      "date": "2026-11-29 16:44",
+      "message": "WORKLOG: cron maintenance push record (FIRST-SHIPPED-STANDS onto the figures lane's RUN 2 landing, synced HEAD b9b0f2c)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 64,
+    "chaptersWritten": 65,
     "chaptersInProgress": 0,
-    "lessonsWritten": 282,
-    "wordsAuthored": 1989864,
-    "termsDefined": 2642,
-    "quizItems": 1410,
-    "exerciseQuestions": 3991,
+    "lessonsWritten": 285,
+    "wordsAuthored": 2011521,
+    "termsDefined": 2673,
+    "quizItems": 1425,
+    "exerciseQuestions": 4036,
     "blockTotals": {
-      "para": 5362,
-      "callout": 2153,
-      "heading": 1933,
-      "list": 355,
-      "terms": 342,
+      "para": 5431,
+      "callout": 2177,
+      "heading": 1967,
+      "list": 359,
+      "terms": 345,
       "image": 14,
-      "equation": 547,
-      "figure": 843,
-      "derivation": 669,
-      "table": 547,
-      "example": 1704,
-      "quiz": 282,
-      "exercises": 282,
-      "formula": 1255,
+      "equation": 548,
+      "figure": 855,
+      "derivation": 676,
+      "table": 551,
+      "example": 1716,
+      "quiz": 285,
+      "exercises": 285,
+      "formula": 1270,
       "algorithm": 64
     }
   }

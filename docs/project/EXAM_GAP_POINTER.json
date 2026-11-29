@@ -1,48 +1,208 @@
 {
   "lane": "exam-gap (the eighth lane)",
   "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
-  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses like AP Precalculus, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units (the queue below), one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
+  "updated": "2026-11-29 (run 2 fire: owner directive 2026-11-30 'add one more thing in corn: first task to pull from github and last to push, and it should NOT be specific to any one subject - it should be ALL subjects' -> the ALL-SUBJECTS ROTATION LAW below; the cron payload recreated with the corrected PAT + pull-FIRST/push-LAST as the named first and last tasks)",
+  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
+  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
+  "rotation": [
+    {
+      "slot": 1,
+      "discipline": "mathematics",
+      "standingBook": "statistics",
+      "note": "this lane's own opened book (run 1 closed ch.1; ch.2 is the current unit); each maths visit advances it one chapter"
+    },
+    {
+      "slot": 2,
+      "discipline": "biology",
+      "standingBook": "cell-biology",
+      "examDrivers": "NEET (bio is half the paper, ~2.4M candidates), IBO, A-Level Biology, AP Biology, MCAT biological foundations, IB Biology",
+      "collisionCheck": "no dedicated biology lane exists - zero sibling risk"
+    },
+    {
+      "slot": 3,
+      "discipline": "medical-sciences",
+      "standingBook": "anatomy",
+      "examDrivers": "NEET PG, USMLE Step 1, MCAT, FMGE, NEXT, IB/A-Level human biology ground",
+      "collisionCheck": "no dedicated medical lane exists - zero sibling risk"
+    },
+    {
+      "slot": 4,
+      "discipline": "economics-commerce",
+      "standingBook": "microeconomics",
+      "examDrivers": "CUET economics, UGC-NET Economics, A-Level Economics, IB Economics, AP Micro/Macro, IES ground",
+      "collisionCheck": "no dedicated econ lane exists - zero sibling risk"
+    },
+    {
+      "slot": 5,
+      "discipline": "languages",
+      "standingBook": "english",
+      "examDrivers": "IELTS, TOEFL, Cambridge B2 First/C1 Advanced, Duolingo English Test, CBSE English core",
+      "collisionCheck": "no dedicated languages lane exists; the english book's structure is resolved from its book plan at STATE time"
+    },
+    {
+      "slot": 6,
+      "discipline": "humanities",
+      "standingBook": "political-science",
+      "examDrivers": "UPSC polity ground, CUET political science, A-Level/IB Global Politics, UGC-NET Political Science",
+      "collisionCheck": "the hss lane is on world-history (its registry opens there); read HSS_AUTHORING_POINTER.json at STATE time and skip this slot only if the hss lane has reached or plans political-science"
+    },
+    {
+      "slot": 7,
+      "discipline": "engineering",
+      "standingBook": "thermodynamics",
+      "examDrivers": "GATE ME core, JEE Main physics-chemistry bridge ground, university thermodynamics papers, FE exam",
+      "collisionCheck": "the eng lane is on engineering-mechanics ch.4+ (registry order from engineering-mechanics); read ENG_AUTHORING_POINTER.json at STATE time and skip this slot only if the eng lane has reached or plans thermodynamics"
+    },
+    {
+      "slot": 8,
+      "discipline": "computer-science",
+      "standingBook": "database-management-systems",
+      "examDrivers": "GATE CS core (DBMS is a top-weighted GATE unit), UGC-NET CS, university DBMS papers, IB/A-Level CS databases option",
+      "collisionCheck": "the cs lane is on computer-fundamentals (44-book registry); read CS_AUTHORING_POINTER.json at STATE time and skip this slot only if the cs lane has reached or plans DBMS"
+    },
+    {
+      "slot": 9,
+      "discipline": "physics",
+      "standingBook": "modern-physics",
+      "examDrivers": "JEE Main modern physics unit (photoelectric effect, atoms and nuclei - ~3 questions every year), NEET physics, IB/A-Level modern physics, AP Physics 2",
+      "collisionCheck": "the physics lane is on foundation-physics ch.1 (19-book registry order: foundation -> mechanics -> ... -> modern-physics is 11th); read PHYSICS_AUTHORING_POINTER.json at STATE time and skip this slot only if the physics lane has reached or plans modern-physics"
+    },
+    {
+      "slot": 10,
+      "discipline": "chemistry",
+      "standingBook": "quantum-chemistry",
+      "examDrivers": "JEE Advanced / university physical-chemistry papers (quantum postulates, particle in a box), CSIR-NET chemical sciences, GATE CY",
+      "collisionCheck": "the chemistry lane is on foundation-chemistry ch.1 (10-book registry order: foundation -> physical -> organic -> inorganic -> analytical -> environmental -> biochemistry -> quantum is 8th); read CHEMISTRY_AUTHORING_POINTER.json at STATE time and skip this slot only if the chemistry lane has reached or plans quantum-chemistry"
+    }
+  ],
   "researchPassState": {
     "lastRun": 1,
     "date": "2026-11-29",
-    "verdict": "the PLANNED shelf TOCs have zero hard topic gaps against the 35 researched exams (the 2026-11-10 guarantee held under the fresh 2025-26 re-check); the real gap is WRITTEN coverage - 23 of 28 mathematics books unwritten",
+    "verdict": "the PLANNED shelf TOCs have zero hard topic gaps against the 35 researched exams (the 2026-11-10 guarantee held under the fresh 2025-26 re-check); the real gap is WRITTEN coverage - the rotation above exists to close it shelf by shelf",
     "registryGrowth": "hkdse + singapore-h2-math + bitsat ADDED (researched); ap gained AP Precalculus; viteee + igcse upgraded adjacent->researched; 59 examinations / 35 researched",
-    "remainingResearch": "the adjacent entries still un-researched (clat, cds, ibps-po, sbi-po, state-pscs, state-cets, ipho, icho, ibio, ioi, ntse-inspire) - one or two per fire, only when a fire's authoring unit closes early; plus re-verify passes each quarter",
+    "remainingResearch": "the adjacent entries still un-researched (clat, cds, ibps-po, sbi-po, state-pscs, state-cets, ipho, icho, ibio, ioi, ntse-inspire) - one or two per fire, only when a fire's authoring unit closes early; plus re-verify passes each quarter; the all-subjects law adds per-rotation duty: when a slot opens a NEW discipline, the researching fire first verifies that discipline's flagship exams in the registry (upgrade or add from official sources, logged in SOURCE_LOG.md)",
     "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
   },
   "current": {
-    "book": "statistics",
-    "chapter": 2,
-    "title": "Central Tendency",
-    "why": "the most exam-universal unwritten family continues: JEE Main 2026 unit 'Statistics' (mean/median/mode of grouped and ungrouped data), A-Level Statistics Topic 2, IB AI, HKDSE M1, BITSAT, digital-SAT data analysis",
-    "plannedLessons": [
-      "The Mean, Ungrouped and Grouped",
-      "Median and Mode",
-      "The Empirical Relation and Combined Means"
-    ],
-    "lessonIds": ["stat-the-mean-ungrouped-and-grouped", "stat-median-and-mode", "stat-the-empirical-relation-and-combined-means"],
-    "method": "whole-chapter swarm per RUN_PROTOCOL v9.4: pin_check_stat201.py FIRST (pin the assumed-mean craft, the grouped interpolation, the empirical relation witnesses, combined-means algebra, every quiz key and exercise answer), then one seat per lesson with self-contained specs, then assemble + verify-stat-ch02 + the full gate battery (lint, tsc baseline 38 wh-lane, lib:pack, routes, e2e per lesson on the e2e-stat1.sh pattern, SVG overlap audit, dark mode)"
+    "book": "cell-biology",
+    "chapter": 1,
+    "title": "(see the book plan - resolve at STATE time from cell-biology/book.ts plannedLessons)",
+    "discipline": "biology (rotation slot 2 - the first non-mathematics visit under the ALL-SUBJECTS LAW)",
+    "why": "NEET's biology halves the paper (~2.4M candidates), IBO 2026 Vilnius July 12-19 (upgraded to researched this run), A-Level/IB/AP Biology, MCAT biological foundations - biology has NO dedicated authoring lane, so this lane serves it",
+    "plannedLessons": "(resolve at STATE time: read src/data/library/books/biology/cell-biology/book.ts, take ch.1's plannedLessons whole)",
+    "lessonIds": "(derive at STATE time: cell-biology ch.1's planned lesson ids, kebab-case, stable forever)",
+    "method": "whole-chapter swarm per RUN_PROTOCOL v9.4: STATE (read the sibling pointers first - collision-skip rule), pin_check_<cellbio-ch1-id>.py FIRST, one seat per lesson, assemble + verify + the full gate battery; the DEFERRED RIDERS from run 2 go FIRST (the ch.2 E2E grid on the e2e-stat1.sh pattern + the VLM light+dark sweep of statistics ch.2)"
   },
   "queue": [
-    { "book": "statistics", "chapter": 3, "title": "Dispersion", "note": "JEE variance/SD/MD of grouped and ungrouped data; the box-plot ground SAT/A-Level/IB/HKDSE all test" },
-    { "book": "probability-theory", "chapter": 1, "title": "(see the book plan)", "note": "the second pillar of the unwritten exam-universal family - SAT PSDA probability, JEE, A-Level Topic 3, IB, CUET" },
-    { "book": "coordinate-geometry", "chapter": 1, "title": "(see the book plan)", "note": "JEE coordinate geometry unit; HKDSE compulsory; BITSAT/VITEEE 2D ground; AP Precalculus polar/parametric lives here and in trigonometry" },
-    { "book": "trigonometry", "chapter": 1, "title": "(see the book plan)", "note": "JEE trigonometry; AP Precalculus unit 3 (trig and polar); BITSAT/VITEEE retain heights and distances" },
-    { "book": "quantitative-aptitude", "chapter": 1, "title": "(see the book plan)", "note": "CAT/SSC/banking/aptitude lane - the arithmetic book is written, the QA craft book is not" }
+    {
+      "rotationSlot": 3,
+      "discipline": "medical-sciences",
+      "book": "anatomy",
+      "chapter": 1,
+      "title": "(see the book plan)",
+      "note": "NEET PG/USMLE/MCAT ground - the second no-lane shelf"
+    },
+    {
+      "rotationSlot": 4,
+      "discipline": "economics-commerce",
+      "book": "microeconomics",
+      "chapter": 1,
+      "title": "(see the book plan)",
+      "note": "CUET/UGC-NET/A-Level/IB/AP ground - the third no-lane shelf"
+    },
+    {
+      "rotationSlot": 5,
+      "discipline": "languages",
+      "book": "english",
+      "chapter": 1,
+      "title": "(see the book plan)",
+      "note": "IELTS/TOEFL/Cambridge ground - resolve the unit shape from the book plan at STATE time"
+    },
+    {
+      "rotationSlot": 6,
+      "discipline": "humanities",
+      "book": "political-science",
+      "chapter": 1,
+      "title": "(see the book plan)",
+      "note": "UPSC/CUET/IB Global Politics ground - hss-lane collision check at STATE time"
+    },
+    {
+      "rotationSlot": 7,
+      "discipline": "engineering",
+      "book": "thermodynamics",
+      "chapter": 1,
+      "title": "(see the book plan)",
+      "note": "GATE/JEE/university ground - eng-lane collision check at STATE time (their registry opens at engineering-mechanics)"
+    },
+    {
+      "rotationSlot": 8,
+      "discipline": "computer-science",
+      "book": "database-management-systems",
+      "chapter": 1,
+      "title": "(see the book plan)",
+      "note": "GATE CS/UGC-NET ground - cs-lane collision check at STATE time (their registry opens at computer-fundamentals)"
+    },
+    {
+      "rotationSlot": 9,
+      "discipline": "physics",
+      "book": "modern-physics",
+      "chapter": 1,
+      "title": "(see the book plan)",
+      "note": "JEE/NEET modern-physics ground - physics-lane collision check at STATE time (their registry has 10 books ahead of modern-physics)"
+    },
+    {
+      "rotationSlot": 10,
+      "discipline": "chemistry",
+      "book": "quantum-chemistry",
+      "chapter": 1,
+      "title": "(see the book plan)",
+      "note": "JEE Adv/CSIR-NET ground - chemistry-lane collision check at STATE time (their registry has 7 books ahead of quantum-chemistry)"
+    },
+    {
+      "rotationSlot": 1,
+      "discipline": "mathematics",
+      "book": "statistics",
+      "chapter": 3,
+      "title": "Dispersion",
+      "note": "the cycle restarts: JEE variance/SD/MD of grouped and ungrouped data; the box-plot ground SAT/A-Level/IB/HKDSE all test"
+    },
+    {
+      "rotationSlot": 1,
+      "discipline": "mathematics",
+      "book": "statistics",
+      "chapter": 3,
+      "title": "Dispersion",
+      "note": "the cycle restarts after slot 10: JEE variance/SD/MD; the box-plot ground SAT/A-Level/IB/HKDSE all test"
+    }
   ],
   "enrichmentQueue": [
-    "the written-coverage census upkeep: after every authored unit, re-run the registry coverage maps against the written-lesson set and record which exams' topics still lack a written owner (the queue above is re-derived from it)",
+    "the written-coverage census upkeep: after every authored unit, re-run the registry coverage maps against the written-lesson set and record which exams' topics still lack a written owner (the rotation is re-derived from it at cycle boundaries)",
     "pre-written-lesson exam corners: where a written lesson's exam callout cites an exam whose scope moved (syllabus changes), update the callout add-only",
     "the enrichment of pre-written lessons follows the figures-lane non-collision law: check FIGURES_LANE_POINTER.json's current lesson; never edit a lesson the figures lane holds in flight; the shared ledgers are appended, never forked"
   ],
   "rules": [
+    "ALL-SUBJECTS LAW (owner directive 2026-11-30): consecutive fires author DIFFERENT subjects; the rotation cycles every shelf before any repeats; collision-skip rule at STATE time per the allSubjectsLaw",
     "one COMPLETE chapter per fire (the whole-chapter swarm, one seat per lesson, verify-first engines before prose)",
-    "never touch another lane's in-flight files: maths (geometry ch.8 geo801-804), cs (computer-fundamentals ch.8), eng (engineering-mechanics ch.4+), hss (world-history), physics, chemistry, figures (foundation-mathematics walk)",
-    "step-0 pull-first; FIRST-SHIPPED-STANDS on any collision; the shared ledgers (WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG/WORK_INVENTORY) are appended, never forked",
+    "never touch another lane's in-flight files: maths (geometry ch.8 geo801-804), cs (computer-fundamentals ch.8), eng (engineering-mechanics ch.4+), hss (world-history), physics (foundation-physics ch.1), chemistry (foundation-chemistry ch.1), figures (its pointer's current lesson)",
+    "step-0 pull-first IS THE FIRST TASK of every fire; the PAT push at run end IS THE LAST TASK; FIRST-SHIPPED-STANDS on any collision; the shared ledgers (WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG/WORK_INVENTORY) are appended, never forked",
     "the PAT lives only in the cron payload; one-time HTTPS URLs only; never in any file, config, log or message",
     "time budget: if fewer than ~35 minutes remain, finish/gate/log what is complete and defer; never thin, never half-gate"
   ],
   "history": [
-    { "run": 1, "date": "2026-11-29", "what": "the research pass + statistics ch.1 'Data and Its Shapes' CLOSED COMPLETE 3/3 (stat101 80/80 + stat102 111/111 + stat103 111/111; 30,753 words; verify-stat-ch01 50/50; e2e 144/144; registry grown to 59/35)" }
+    {
+      "run": 1,
+      "date": "2026-11-29",
+      "what": "the research pass + statistics ch.1 'Data and Its Shapes' CLOSED COMPLETE 3/3 (stat101 80/80 + stat102 111/111 + stat103 111/111; 30,753 words; verify-stat-ch01 50/50; e2e 144/144; registry grown to 59/35)"
+    },
+    {
+      "run": 2,
+      "date": "2026-11-29/30",
+      "what": "the owner's all-subjects directive implemented: this pointer rewritten (the ALL-SUBJECTS ROTATION LAW + the 10-slot rotation across every discipline), the cron payload recreated with the corrected PAT and pull-FIRST/push-LAST named as the first and last tasks; the fire continues with the pointed unit (statistics ch.2 Central Tendency, rotation slot 1) before the rotation's first non-maths visit (cell-biology ch.1)"
+    },
+    {
+      "run": 2,
+      "date": "2026-11-29/30",
+      "what": "the ALL-SUBJECTS ROTATION LAW implemented + cron recreated as job 555179 (corrected PAT, pull-FIRST/push-LAST named) + statistics ch.2 'Central Tendency' CLOSED COMPLETE 3/3 (stat201 104/104 6,931w; stat202 103/103 7,198w via the amendment-5 retry + orchestrator engine; stat203 98/98 via the orchestrator's census fix; the ENGINE CAUGHT THE SPEC: the drop-the-12 median is UNMOVED at 5; verify-stat-ch02 51/51; routes 200; SVG audit 0 issues after five label-collision fixes; pack 285 written; tsc back to the 38 baseline) + ibio upgraded researched (IBO 2026 Vilnius) + two run-1 conflict-marker blocks union-resolved; riders for run 3: the ch.2 E2E grid + VLM sweep"
+    }
   ]
 }
