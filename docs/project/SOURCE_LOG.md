@@ -3619,3 +3619,33 @@ STUDY-NEVER-REPRODUCE absolute: every roster, figure, quiz item and exercise shi
 ## HSS RUN 5 note (2026-11-29, the 22:35 IST fire)
 
 No new fetches this run: the chapter's reference ground was banked whole by RUN 4 under the hss-wh-web-ground-ch03 key (NCERT Themes in World History; Satish Chandra's History of Medieval India; Strayer & Nelson's Ways of the World; the AP World Unit 3 register; the live web ground for every pinned fact — Constantinople 1453/53 days, Chaldiran 1514, Panipat 1526, Suleiman 1520-1566, devshirme + millet, Zheng He 1405-1433, the Forbidden City 1406-1420, keju + bagu wen ~700 characters, Tenochtitlan c. 1325 / Triple Alliance 1428 / the fall 13 August 1521, chinampas 200,000+, Pachacuti 1438-1471, the Qhapaq Nan ~40,000 km across six nations, the mita, quipu, Cajamarca November 1532, the ransom room 6.7 x 5.17 m gold once + silver twice, executed 1533). The wh303 seat authored against the banked spec (docs/research/wh-ch03-wip/spec-wh303.md), whose pinned-facts section carries the live-verified numbers. STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise is OUR OWN.
+
+## run-137 (maths lane, 2026-11-30) — GEOMETRY ch.8 'Ruler-and-Compass Constructions' reference-scan-first ground
+
+- **NCERT class X Mathematics, ch. 11 'Constructions' (REAL BOOK)** — downloaded 2026-11-30 to
+  temporary-references/ncert10-constructions.pdf (7 pp, text-layer extracted): Construction 11.1 division
+  of a line segment in ratio m:n (ray AX + m+n equal steps + parallel through step-m, justified BY the
+  Basic Proportionality Theorem; the alternative two-ray method), Construction 11.2 similar triangle per
+  scale factor (k>1 and k<1 situations), Construction 11.3 tangents from an external point
+  (perpendicular-bisector of OP -> circle on OP as diameter -> contact points) with the explicit
+  justification framing. https://ssgopalganj.in/online/Class%20X/Maths/ch11.pdf (the NCERT chapter file;
+  ncert.nic.in direct PDFs time out from this sandbox). Working copies kept until the BOOK completes
+  (honest note; the sandbox recycles them — the extracts' substance is banked in GEO_CH08_MASTER_PLAN.md).
+- **NCERT class IX Mathematics, ch. 11 'Constructions' exercise register (REAL BOOK exercises)** —
+  the chapter PDF times out; the solutions register downloaded (temporary-references/ncert9-constructions-sol.pdf):
+  the 90-degree construction (60-degree walk + half-angle, OB=BC=OC equilateral, SSS->CPCT->30 degrees),
+  45 = bisect the 90. https://cdn1.byjus.com/wp-content/uploads/2020/07/ncert-sol-for-class-9-maths-chapter-11.pdf
+- **Euclid's Elements (the internet canon, Clark University edition)** — Book I props 9 (bisect an angle),
+  10 (bisect a segment), 11 (erect a perpendicular), 12 (drop a perpendicular); Book III prop 17 (tangent
+  from a point); Book IV register fetched whole: IV.1-IV.16 (incircle IV.4, circumcircle IV.5, the
+  hexagon IV.15 with the side-equals-radius corollary, the 15-gon IV.16, the pentagon family IV.10-14).
+  https://mathcs.clarku.edu/~djoyce/java/elements/bookIV/bookIV.html and /bookI/bookI.html
+- **The impossibility canon (internet):** Gauss 1796 (age 19) the regular 17-gon; Wantzel 1837 (trisection
+  + the Delian cube-doubling via cubic-field degrees); Lindemann 1882 (pi transcendental -> no circle
+  squaring); the Fermat-prime constructible-polygon criterion (n = 2^a x distinct Fermat primes).
+- **Sibling books (in-repo):** geometry ch.3 congruence (SSS/CPCT justifies every two-arc intersection),
+  ch.4 similarity arc (AA/SAS/SSS + BPT — the justification engine for 8.3's ratio/scale builds), ch.7
+  circle arc (tangent-length engine, the angle census), foundation-mathematics (ruler ground).
+- **Study-never-reproduce absolute:** every roster, witness, figure, exercise and quiz item shipped in
+  ch.8 is OUR OWN, engine-pinned (pin_check_geo137.py 73/73, verify-book5-ch08.ts 365/365).
+

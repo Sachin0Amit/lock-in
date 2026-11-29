@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 23:23:40 (Asia/Kolkata)",
+  "generated": "2026-11-30 01:23:18 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -14071,7 +14071,7 @@
         "description": "The book where mathematics becomes proof. Foundation Mathematics banked the shapes and their measures; this book rebuilds geometry the way Euclid did — undefined words, postulates, and theorems earned one argument at a time. Congruence and the triangle criteria, similarity and a Pythagoras that is finally proved, the parallelogram family, the circle theorems olympiad problems run on, the ruler-and-compass discipline the rationalized syllabus dropped, Heron’s formula and the solids — every formula either proved or honestly flagged. The book closes on the ideas that broke and rebuilt the subject: equivalents of the parallel postulate, Hilbert’s rigour repair, and the non-Euclidean geometries born from denying Euclid’s fifth. Cross-references Foundation Mathematics throughout; hands off to Coordinate Geometry, Trigonometry and the olympiad ladder.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -16389,16 +16389,290 @@
             "slug": "ruler-and-compass-constructions",
             "title": "Ruler-and-Compass Constructions",
             "summary": "The discipline the rationalized textbook dropped and the classic canon keeps: constructions with unmarked straightedge and collapsing compass — bisectors, perpendiculars, triangles from given parts, tangents to circles, similar figures. Each construction ends with its PROOF that the figure has the required property; the impossible constructions (trisecting a general angle) are named honestly and deferred to the algebra that explains them.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Compass-and-Straightedge Discipline",
-              "Bisectors, Perpendiculars and Standard Triangles",
-              "Tangents and Similar Figures by Construction",
-              "Inscribed, Circumscribed and the Regular Polygons"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "geo-the-compass-and-straightedge-discipline",
+                "number": "8.1",
+                "title": "The Compass-and-Straightedge Discipline",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10363,
+                "readMins": 52,
+                "concepts": [
+                  "straightedge",
+                  "collapsing compass",
+                  "construction",
+                  "postulate",
+                  "bisect",
+                  "constructible angle",
+                  "impossible construction"
+                ],
+                "objectives": [
+                  "Name the two classical tools, state the three construction rights the postulates grant, and say exactly why the straightedge carries no marks and the compass collapses on lift",
+                  "Perform and justify the founding construction Euclid I.1 — the equilateral triangle on a given base — by SSS, and compute its height $3\\sqrt{3} \\approx 5.1961524$ on base 6",
+                  "Run the compass walk: step a fixed radius six times around its own circle at 60° per step and close the regular hexagon (6 × 60 = 360)",
+                  "Build the constructible-angle ladder — 45, 22.5, 15, 75, 105, 120 — from 60 and 90 by bisecting and adding, one compass move per halving",
+                  "State the three famous impossibles (trisection of 60°, cube doubling, circle squaring) with the cubic-degree and transcendence reasons, and credit Wantzel 1837, Gauss 1796 and Lindemann 1882",
+                  "Apply the Fermat-prime polygon criterion to sort every n up to 20 into constructible and not, and describe Gauss’s 17-gon as a degree-8 tower of square roots"
+                ],
+                "prerequisites": [
+                  "geo-the-undefined-words-and-the-defined-ones",
+                  "geo-euclids-five-postulates-the-rules-of-the-game",
+                  "geo-axioms-theorems-and-the-shape-of-a-proof",
+                  "geo-the-congruence-criteria-sas-asa-aas-sss-rhs"
+                ],
+                "sources": [
+                  "geo-ch08-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 23,
+                  "callout": 7,
+                  "figure": 8,
+                  "list": 3,
+                  "derivation": 3,
+                  "example": 3,
+                  "table": 2,
+                  "equation": 2,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 2,
+                  "exam": 1,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "geo-bisectors-perpendiculars-and-standard-triangles",
+                "number": "8.2",
+                "title": "Bisectors, Perpendiculars and Standard Triangles",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12004,
+                "readMins": 60,
+                "concepts": [
+                  "perpendicular bisector",
+                  "angle bisector",
+                  "rhombus witness",
+                  "SSS construction",
+                  "SAS/ASA/RHS",
+                  "CPCT justification"
+                ],
+                "objectives": [
+                  "Run the two bisection constructions — angle (I.9) and segment (I.10) — as equal-radii rhombus constructions, and justify them by SSS and CPCT",
+                  "State and prove the two equidistance theorems — bisector to sides, perpendicular bisector to endpoints — in both directions, and read them as loci",
+                  "Erect a perpendicular at a point of a line (I.11) and drop one from a point to a line (I.12), recovering the midpoint as a free by-product",
+                  "Construct the standard triangles: SSS from three sides through the two-arc apex machine, SAS and ASA from their registers, and the right-angle family (RHS) — then re-measure every given",
+                  "Solve the perimeter-and-angles classic by the double-triangle trick and justify why it recovers the target angles",
+                  "Apply the triangle-inequality gate $|r_B - r_C| < BC < r_B + r_C$ to decide where arcs meet — and where they cannot"
+                ],
+                "prerequisites": [
+                  "geo-the-compass-and-straightedge-discipline",
+                  "geo-the-congruence-criteria-sas-asa-aas-sss-rhs",
+                  "geo-isosceles-triangles-the-classic-consequences",
+                  "geo-pythagoras-proved-the-theorem-earned"
+                ],
+                "sources": [
+                  "geo-ch08-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 24,
+                  "figure": 9,
+                  "derivation": 2,
+                  "callout": 5,
+                  "example": 4,
+                  "table": 2,
+                  "list": 3,
+                  "equation": 3,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "geo-tangents-and-similar-figures-by-construction",
+                "number": "8.3",
+                "title": "Tangents and Similar Figures by Construction",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10247,
+                "readMins": 51,
+                "concepts": [
+                  "tangent from an external point",
+                  "circle on a diameter (Thales)",
+                  "tangent length engine",
+                  "ratio division of a segment",
+                  "scale-factor construction",
+                  "Basic Proportionality Theorem justification"
+                ],
+                "objectives": [
+                  "Construct the two tangents from an external point by the circle on $OP$ as diameter, and prove the contacts with Thales’ angle-in-a-semicircle argument",
+                  "Construct the tangent at a point of the circle as the perpendicular to the radius there (Euclid III.17), verifying the right angle by a dot product",
+                  "Run the tangent-length engine $PT = \\sqrt{d^2 - r^2}$ and read the contact coordinates $x = r^2/d$, $y = \\pm r\\sqrt{d^2 - r^2}/d$ off the algebra",
+                  "Take the angle census of the finished tangent pair: half-angle $\\arcsin(r/d)$, full angle $180° - 2\\arccos(r/d)$, and the kite’s symmetry",
+                  "Divide a segment in a given ratio $m : n$ by the ray ladder, justified by the Basic Proportionality Theorem",
+                  "Construct a similar triangle for any scale factor $k > 1$ or $k < 1$, verify it by SSS, and check areas by the square law $k^2$"
+                ],
+                "prerequisites": [
+                  "geo-bisectors-perpendiculars-and-standard-triangles",
+                  "geo-tangents-and-the-alternate-segment-theorem",
+                  "geo-similar-figures-same-shape-at-any-scale",
+                  "geo-the-similarity-criteria-aa-sas-sss"
+                ],
+                "sources": [
+                  "geo-ch08-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 25,
+                  "figure": 8,
+                  "callout": 6,
+                  "list": 2,
+                  "derivation": 2,
+                  "equation": 1,
+                  "formula": 5,
+                  "table": 2,
+                  "example": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "geo-inscribed-circumscribed-and-the-regular-polygons",
+                "number": "8.4",
+                "title": "Inscribed, Circumscribed and the Regular Polygons",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10683,
+                "readMins": 53,
+                "concepts": [
+                  "incircle",
+                  "circumcircle",
+                  "incenter",
+                  "circumcentre",
+                  "compass walk",
+                  "regular polygon",
+                  "constructible n-gon",
+                  "15-gon arc trick"
+                ],
+                "objectives": [
+                  "Construct the incircle of any triangle (Euclid IV.4) and its circumcircle (IV.5), naming the incenter and circumcentre and their radii",
+                  "Cross-check every construction by formula: the inradius $r = K/s$ and the right-triangle circumradius $R = c/2$ (Thales)",
+                  "Verify Euler’s formula $OI^2 = R^2 - 2Rr$ on coordinates and state Euler’s inequality $R \\ge 2r$ with its equality case",
+                  "Inscribe the regular hexagon by the compass walk, the square by two perpendicular diameters, the equilateral by 120° chords, and the pentagon on the golden ground",
+                  "Run the side engine $s = 2r\\sin(180°/n)$ for $n = 3, \\dots, 8$ and its area partner, with exact radical forms where they exist",
+                  "Execute the 15-gon arc trick ($60° - 36° = 24°$) and recite the constructible census $n = 2^a \\times$ distinct Fermat primes"
+                ],
+                "prerequisites": [
+                  "geo-tangents-and-similar-figures-by-construction",
+                  "geo-angles-in-a-circle-centre-circumference-segment",
+                  "geo-chords-and-arcs-the-first-circle-theorems",
+                  "geo-polygons-vertex-side-angle-sums-convexity"
+                ],
+                "sources": [
+                  "geo-ch08-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 31,
+                  "figure": 9,
+                  "callout": 7,
+                  "terms": 1,
+                  "derivation": 3,
+                  "formula": 4,
+                  "example": 3,
+                  "equation": 1,
+                  "table": 1,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 1,
+                  "theorem": 2,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 43297
           },
           {
             "number": 9,
@@ -58817,14 +59091,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 538,
-      "totalLines": 289523,
+      "srcFilesTracked": 539,
+      "totalLines": 295051,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 250842,
+        "src/data/library (content model + books)": 256370,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -59052,374 +59326,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -92935,13 +92847,13 @@
       ]
     },
     {
-      "sha": "fa8fa151b6a6fcfd606ba350e36174cfac904e53",
-      "short": "fa8fa15",
+      "sha": "2a6a28073183909f67d23f4b08e49d3ec0800c7e",
+      "short": "2a6a280",
       "date": "2026-11-29 17:51",
       "message": "HSS RUN 5 close-out: the caption-prefix strip (15 duplicated 'Figure N.' prefixes — the site renderer adds its own), the valley-map label fix (y 390 -> 414), the VLM round 2 38/38 PASS light+dark, e2e re-run 132/132, the ledgers (WORKLOG/DETAILED_LOG/SOURCE_LOG hss-wh-web-ground-ch03 note/PROGRESS hssRun5/WORK_INVENTORY), HSS pointer -> ch.4 'Networks of Exchange' with the two Drive-TOC leak lines recorded for the RUN 6 trim, scripts whitelisted",
-      "filesChanged": 19,
-      "insertions": 542,
-      "deletions": 37,
+      "filesChanged": 20,
+      "insertions": 1500,
+      "deletions": 74,
       "files": [
         {
           "path": ".gitignore",
@@ -92972,6 +92884,11 @@
           "path": "docs/project/WORKLOG.md",
           "add": 18,
           "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 958,
+          "del": 37
         },
         {
           "path": "docs/research/wh-ch03-wip/part-wh301.ts",
@@ -93039,34 +92956,196 @@
           "del": 16
         }
       ]
+    },
+    {
+      "sha": "509c8eed4ba67a6fbdfc18907788953e278af619",
+      "short": "509c8ee",
+      "date": "2026-11-29 17:54",
+      "message": "HSS RUN 5 push record: 801546f..2a6a280 synced (ls-remote verified) — the FIRST-SHIPPED-STANDS rebase onto the EXAM-GAP lane's RUN 2 (three union conflicts resolved keeping both lanes' rows; the merged registry repacked at 289 lessons; verify-wh-ch03 250/250 re-run green); the 35-minute law honored — ch.4 rides RUN 6",
+      "filesChanged": 1,
+      "insertions": 8,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c3248d1156a2f1e8cb2a85b968a15177847643bb",
+      "short": "c3248d1",
+      "date": "2026-11-29 19:52",
+      "message": "MATHS RUN 137: GEOMETRY ch.8 'Ruler-and-Compass Constructions' CLOSED COMPLETE 4 of 4 — the whole-chapter swarm (geo801 73/73 fresh relaunch, geo802 80/80 banked whole by a deadline-dying seat, geo803 98/98 via the completion retry, geo804 78/78 first wave), pin engine scripts/pin_check_geo137.py 73/73 BEFORE prose, assemble_run137.py -> ch-08.ts 5,538 lines / 43,297 words (10,363+12,004+10,247+10,683), verify-book5-ch08.ts 365/365 ALL GREEN (Z census incl. keys 24013|41230|30124|12403 distinct from all 31 shipped), the five older verifiers' Z19 census lines moved to the run-137 close (431/435/677/392/256 re-green), reference-scan-first ground banked (NCERT X ch.11 real book downloaded + NCERT IX register + the Euclid I/III/IV canon + the Gauss/Wantzel/Lindemann impossibility set) in GEO_CH08_MASTER_PLAN.md; RIDER 6-a the eaten-TeX audit+fix: 57 backslash pairs doubled across the cs lane's shipped ch-01/ch-03 (31 hits -> 0, parse-checked; eng/hss clean; 72 mathematics-shelf hits recorded as lane debt, untouched); lane-scoped strict tsc 0 (four desc-arity catches fixed at part level), lint 0 errors, lib:pack v2 verify PASS census 293 written, all four ch.8 routes + book route 200 after the repack; e2e+VLM riders deferred to RUN 138 by the 35-minute law; scripts whitelisted",
+      "filesChanged": 27,
+      "insertions": 16469,
+      "deletions": 56,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 1
+        },
+        {
+          "path": "docs/research/GEO_CH08_MASTER_PLAN.md",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/part-geo801.ts",
+          "add": 1264,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/part-geo802.ts",
+          "add": 1619,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/part-geo803.ts",
+          "add": 1319,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/part-geo804.ts",
+          "add": 1283,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/spec-geo801.md",
+          "add": 123,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/spec-geo802.md",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/spec-geo803.md",
+          "add": 118,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/spec-geo804.md",
+          "add": 131,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/v-geo801.ts",
+          "add": 438,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/v-geo802.ts",
+          "add": 503,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/v-geo803.ts",
+          "add": 584,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/v-geo804.ts",
+          "add": 480,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_run137.py",
+          "add": 399,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix-eaten-latex-run137.py",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_geo137.py",
+          "add": 192,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book5-ch01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch03.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch05.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch06.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch08.ts",
+          "add": 2075,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-01.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-03.ts",
+          "add": 19,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/book.ts",
+          "add": 13,
+          "del": 24
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
+          "add": 5538,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 66,
+    "chaptersWritten": 67,
     "chaptersInProgress": 0,
-    "lessonsWritten": 289,
-    "wordsAuthored": 2041065,
-    "termsDefined": 2713,
-    "quizItems": 1445,
-    "exerciseQuestions": 4096,
+    "lessonsWritten": 293,
+    "wordsAuthored": 2084362,
+    "termsDefined": 2754,
+    "quizItems": 1465,
+    "exerciseQuestions": 4156,
     "blockTotals": {
-      "para": 5534,
-      "callout": 2190,
-      "heading": 1990,
-      "list": 360,
-      "terms": 349,
+      "para": 5637,
+      "callout": 2215,
+      "heading": 2019,
+      "list": 370,
+      "terms": 353,
       "image": 14,
-      "equation": 548,
-      "figure": 870,
-      "derivation": 677,
-      "table": 552,
-      "example": 1725,
-      "quiz": 289,
-      "exercises": 289,
-      "formula": 1292,
+      "equation": 555,
+      "figure": 904,
+      "derivation": 687,
+      "table": 559,
+      "example": 1738,
+      "quiz": 293,
+      "exercises": 293,
+      "formula": 1312,
       "algorithm": 64
     }
   }
