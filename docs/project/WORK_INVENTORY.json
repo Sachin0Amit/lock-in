@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 10:31:43 (Asia/Kolkata)",
+  "generated": "2026-11-29 13:00:48 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -14069,7 +14069,7 @@
         "description": "The book where mathematics becomes proof. Foundation Mathematics banked the shapes and their measures; this book rebuilds geometry the way Euclid did — undefined words, postulates, and theorems earned one argument at a time. Congruence and the triangle criteria, similarity and a Pythagoras that is finally proved, the parallelogram family, the circle theorems olympiad problems run on, the ruler-and-compass discipline the rationalized syllabus dropped, Heron’s formula and the solids — every formula either proved or honestly flagged. The book closes on the ideas that broke and rebuilt the subject: equivalents of the parallel postulate, Hilbert’s rigour repair, and the non-Euclidean geometries born from denying Euclid’s fifth. Cross-references Foundation Mathematics throughout; hands off to Coordinate Geometry, Trigonometry and the olympiad ladder.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -15839,20 +15839,548 @@
             "slug": "the-circle",
             "title": "The Circle: Chords, Angles and Tangents",
             "summary": "The circle read the classical way: chords and arcs, the angle-at-the-centre theorem, angles in the same segment, the cyclic quadrilateral and its opposite angles, tangents and the alternate-segment theorem. Every result proved from congruence and the angle census — the theorems that olympiad geometry actually runs on.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Chords and Arcs: the First Circle Theorems",
-              "Angles in a Circle: Centre, Circumference, Segment",
-              "Tangents and the Alternate Segment Theorem",
-              "Cyclic Quadrilaterals",
-              "Power of a Point",
-              "Ptolemy’s Theorem",
-              "Common Tangents and Centres of Similitude",
-              "The Nine-Point Circle and Euler’s Line"
+            "status": "complete",
+            "lessonsWritten": 8,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "geo-chords-and-arcs-the-first-circle-theorems",
+                "number": "7.1",
+                "title": "Chords and Arcs: the First Circle Theorems",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10523,
+                "readMins": 53,
+                "concepts": [
+                  "chord",
+                  "arc",
+                  "central angle",
+                  "segment",
+                  "sector",
+                  "distance of a chord",
+                  "perpendicular bisector"
+                ],
+                "objectives": [
+                  "Name every part of a circle — centre, radius, diameter, chord, arc, segment, sector — and read the circle as the set of points at distance r from the centre",
+                  "Prove and use the first circle theorem: the perpendicular from the centre bisects the chord, together with its two converses",
+                  "Run the right-triangle engine $r^2 = d^2 + (c/2)^2$ in both directions: $c = 2\\sqrt{r^2 - d^2}$ and $d = \\sqrt{r^2 - (c/2)^2}$",
+                  "Establish the equal-chords dictionary — equal chords, equal distances, equal central angles, equal arcs — and prove the diameter is the longest chord",
+                  "Compute arc lengths with $\\ell = r\\theta$ (radians) and the degree proportion, and say exactly why every arc is longer than its chord"
+                ],
+                "prerequisites": [
+                  "geo-pythagoras-proved-the-theorem-earned",
+                  "geo-polygons-vertex-side-angle-sums-convexity"
+                ],
+                "sources": [
+                  "geo-ncert9-circles-ground-135",
+                  "geo-drive-m1-triangles-ground-135",
+                  "geo-circle-canon-135"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 33,
+                  "figure": 10,
+                  "callout": 5,
+                  "derivation": 2,
+                  "table": 2,
+                  "example": 3,
+                  "formula": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "geo-angles-in-a-circle-centre-circumference-segment",
+                "number": "7.2",
+                "title": "Angles in a Circle: Centre, Circumference, Segment",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10097,
+                "readMins": 50,
+                "concepts": [
+                  "central angle",
+                  "inscribed angle",
+                  "angle in a semicircle",
+                  "same segment",
+                  "opposite segments",
+                  "cyclic quadrilateral",
+                  "intercepted arc"
+                ],
+                "objectives": [
+                  "Read an arc through its central angle and compute the degree measure of any arc",
+                  "State and prove Theorem 9: the centre reads double any angle on the remaining arc",
+                  "Recognise the angle in a semicircle as a right angle and use its hypotenuse converse",
+                  "Explain why angles in the same segment are equal and why opposite segments supplement",
+                  "Run the arc-half engine (inscribed = half the intercepted arc) on polygons and dials"
+                ],
+                "prerequisites": [
+                  "geo-chords-and-arcs-the-first-circle-theorems",
+                  "geo-polygons-vertex-side-angle-sums-convexity"
+                ],
+                "sources": [
+                  "geo-ncert9-circles-ground-135",
+                  "geo-drive-m1-triangles-ground-135",
+                  "geo-circle-canon-135"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 25,
+                  "figure": 9,
+                  "callout": 9,
+                  "equation": 2,
+                  "derivation": 3,
+                  "example": 3,
+                  "table": 2,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 3,
+                  "historical": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "geo-tangents-and-the-alternate-segment-theorem",
+                "number": "7.3",
+                "title": "Tangents and the Alternate Segment Theorem",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11886,
+                "readMins": 59,
+                "concepts": [
+                  "tangent",
+                  "point of contact",
+                  "tangent length",
+                  "alternate segment",
+                  "tangent-chord angle",
+                  "circumscribed polygon",
+                  "external point"
+                ],
+                "objectives": [
+                  "Prove that the tangent at a point of a circle is perpendicular to the radius there, and use the converse to certify tangency.",
+                  "Derive the two-tangent kite: PA = PB from any external point, with OP bisecting both the angle at P and the angle at the centre.",
+                  "Run the tangent-length engine PA = √(d² − r²) forwards and backwards between the three quantities radius, distance and tangent length.",
+                  "Compute the angle between two tangents as the 180° complement of the central angle between the contact points.",
+                  "State, prove and apply the alternate segment theorem and its converse, including the circumscribed-polygon tangent-length bookkeeping."
+                ],
+                "prerequisites": [
+                  "geo-angles-in-a-circle-centre-circumference-segment",
+                  "geo-pythagoras-proved-the-theorem-earned"
+                ],
+                "sources": [
+                  "geo-ncert9-circles-ground-135",
+                  "geo-drive-m1-triangles-ground-135",
+                  "geo-circle-canon-135"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "figure": 10,
+                  "heading": 8,
+                  "callout": 10,
+                  "derivation": 5,
+                  "table": 3,
+                  "example": 4,
+                  "equation": 1,
+                  "list": 1,
+                  "formula": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "historical": 1,
+                  "theorem": 2,
+                  "insight": 3,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "geo-cyclic-quadrilaterals",
+                "number": "7.4",
+                "title": "Cyclic Quadrilaterals",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10147,
+                "readMins": 51,
+                "concepts": [
+                  "cyclic quadrilateral",
+                  "concyclic points",
+                  "opposite angles",
+                  "exterior angle",
+                  "Brahmagupta’s formula",
+                  "isosceles trapezium",
+                  "circumcircle",
+                  "semiperimeter"
+                ],
+                "objectives": [
+                  "Test whether four points are concyclic by checking ONE pair of opposite angles for a supplementary sum, and run the test in both directions (the law and its converse)",
+                  "Prove and apply the opposite-angles theorem through the inscribed-angle arc census of Lesson 7.2",
+                  "Extend a side and read the exterior angle of a cyclic quadrilateral as the interior opposite angle",
+                  "Sort the quadrilateral family: every rectangle and every isosceles trapezium is cyclic, a parallelogram only when it is a rectangle, a rhombus never (unless square)",
+                  "Compute cyclic areas with Brahmagupta’s formula, watch it collapse to Heron as d → 0, and justify why the cyclic bent maximises the area"
+                ],
+                "prerequisites": [
+                  "geo-angles-in-a-circle-centre-circumference-segment",
+                  "geo-parallelograms-and-their-family-tree"
+                ],
+                "sources": [
+                  "geo-ncert9-circles-ground-135",
+                  "geo-drive-m1-triangles-ground-135",
+                  "geo-circle-canon-135"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 31,
+                  "callout": 6,
+                  "figure": 9,
+                  "derivation": 4,
+                  "example": 4,
+                  "table": 2,
+                  "list": 1,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "geo-power-of-a-point",
+                "number": "7.5",
+                "title": "Power of a Point",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10337,
+                "readMins": 52,
+                "concepts": [
+                  "power of a point",
+                  "secant",
+                  "chord",
+                  "intersecting-chords theorem",
+                  "signed power",
+                  "tangent-secant theorem",
+                  "geometric mean"
+                ],
+                "objectives": [
+                  "Compute the power of a point as the constant secant product and run the intersecting-chords machine XA · XB = XC · XD in both directions",
+                  "Prove the chord, tangent-secant and secant-secant products by the AA machinery (vertical angles, the 7.2 same-segment law, 7.3’s alternate segment)",
+                  "Read the signed power d² − r² in its three zones — −16 inside, 0 on, +144 outside at radius 5 — and verify it on the bisected chord",
+                  "Recover distances and tangents from a power: d = √(r² + pow), PT = √(d² − r²), and the geometric-mean read PT = √(PA · PB)",
+                  "State the power criterion for concyclicity and the radical-axis doorstep (honestly deferred to the Coordinate Geometry re-read)"
+                ],
+                "prerequisites": [
+                  "geo-tangents-and-the-alternate-segment-theorem",
+                  "geo-pythagoras-proved-the-theorem-earned"
+                ],
+                "sources": [
+                  "geo-ncert9-circles-ground-135",
+                  "geo-drive-m1-triangles-ground-135",
+                  "geo-circle-canon-135"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 28,
+                  "callout": 4,
+                  "figure": 9,
+                  "derivation": 3,
+                  "table": 2,
+                  "example": 3,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "geo-ptolemy-s-theorem",
+                "number": "7.6",
+                "title": "Ptolemy’s Theorem",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9999,
+                "readMins": 50,
+                "concepts": [
+                  "Ptolemy’s theorem",
+                  "cyclic quadrilateral",
+                  "cyclic order",
+                  "diagonal product",
+                  "golden ratio",
+                  "chord engine",
+                  "Ptolemy’s inequality",
+                  "sine-addition formula"
+                ],
+                "objectives": [
+                  "State Ptolemy’s theorem for a cyclic quadrilateral and run it by hand on the rectangle witnesses (2 = 2 and 25 = 16 + 9)",
+                  "Reproduce the classical proof: construct E on AC with ∠ABE = ∠DBC, read off the two similar pairs, and add the two proportions",
+                  "Derive the golden identity φ² = 1 + φ from the regular pentagon, and run the chord engine c = 2R sin(θ/2) on a circle",
+                  "Watch Ptolemy deliver the sine-addition formula sin(a+b) = sin a cos b + cos a sin b on four points of the unit circle",
+                  "Apply Ptolemy’s inequality AC·BD ≤ AB·CD + BC·DA, with equality exactly when the quadrilateral is cyclic"
+                ],
+                "prerequisites": [
+                  "geo-cyclic-quadrilaterals",
+                  "geo-similar-figures-same-shape-at-any-scale"
+                ],
+                "sources": [
+                  "geo-ncert9-circles-ground-135",
+                  "geo-drive-m1-triangles-ground-135",
+                  "geo-circle-canon-135"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 26,
+                  "figure": 10,
+                  "callout": 5,
+                  "derivation": 4,
+                  "example": 3,
+                  "table": 2,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "geo-common-tangents-and-centres-of-similitude",
+                "number": "7.7",
+                "title": "Common Tangents and Centres of Similitude",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10034,
+                "readMins": 50,
+                "concepts": [
+                  "common tangent",
+                  "direct common tangent",
+                  "transverse common tangent",
+                  "centre of similitude",
+                  "homothety",
+                  "belt problem",
+                  "touching circles"
+                ],
+                "objectives": [
+                  "Count the common tangents of two circles from their relative position: the census 4/3/2/1/0 as d falls from beyond r₁ + r₂ to under |r₁ − r₂|",
+                  "Compute both tangent segments from Pythagoras: √(d² − (r₁−r₂)²) for the direct pair and √(d² − (r₁+r₂)²) for the transverse pair, via the shift trick",
+                  "Locate the external and internal centres of similitude by dividing the line of centres externally and internally in the ratio r₁ : r₂",
+                  "Read the tangent family as a homothety: scale r₂/r₁ at E, scale −r₂/r₁ at I, and use the equal tangent lengths from either centre",
+                  "Assemble belt lengths from tangent segments plus wrap arcs, and re-read eclipses and transits as similitude configurations"
+                ],
+                "prerequisites": [
+                  "geo-tangents-and-the-alternate-segment-theorem",
+                  "geo-dilations-scale-factors-and-similarity-re-read"
+                ],
+                "sources": [
+                  "geo-ncert9-circles-ground-135",
+                  "geo-drive-m1-triangles-ground-135",
+                  "geo-circle-canon-135"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 31,
+                  "figure": 9,
+                  "callout": 5,
+                  "table": 2,
+                  "derivation": 3,
+                  "example": 3,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "geo-the-nine-point-circle-and-euler-s-line",
+                "number": "7.8",
+                "title": "The Nine-Point Circle and Euler’s Line",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10326,
+                "readMins": 52,
+                "concepts": [
+                  "orthocentre",
+                  "circumcentre",
+                  "centroid",
+                  "Euler line",
+                  "nine-point circle",
+                  "nine-point centre",
+                  "altitude foot",
+                  "Feuerbach’s theorem"
+                ],
+                "objectives": [
+                  "Compute the three centres of a triangle from its coordinates: the orthocentre H from the altitudes, the circumcentre O from the perpendicular bisectors, the centroid G from the vertex average",
+                  "Prove and use Euler’s line: O, G, H are collinear with OG : GH = 1 : 2, packed into the vector identity H = 3G − 2O",
+                  "Construct the nine-point circle: the three side midpoints, the three altitude feet and the three Euler midpoints, all at distance R/2 from N = (O + H)/2",
+                  "Witness the theorem numerically and know its limits: the homothety proof, the special-case collapses, and Feuerbach’s theorem stated with its proof honestly deferred",
+                  "Run the whole machine on any triangle from coordinates — the general drill that exams examine"
+                ],
+                "prerequisites": [
+                  "geo-the-cevian-theorems-ceva-and-menelaus",
+                  "geo-chords-and-arcs-the-first-circle-theorems"
+                ],
+                "sources": [
+                  "geo-ncert9-circles-ground-135",
+                  "geo-drive-m1-triangles-ground-135",
+                  "geo-circle-canon-135"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 25,
+                  "callout": 5,
+                  "figure": 10,
+                  "example": 3,
+                  "derivation": 2,
+                  "table": 2,
+                  "list": 1,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 83349
           },
           {
             "number": 8,
@@ -56769,13 +57297,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 530,
-      "totalLines": 256494,
+      "totalLines": 256476,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 217813,
+        "src/data/library (content model + books)": 217795,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -57003,374 +57531,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -88340,6 +88506,27 @@
       ]
     },
     {
+      "sha": "54d97176d93ef06927859037d60b60eba13d691c",
+      "short": "54d9717",
+      "date": "2026-11-28 22:04",
+      "message": "chore(bookkeeping): maths RUN 134 push record (anonymous ls-remote verified b398e1d — SYNCED; carried the rider-fix landing 92e395b + the close-out b398e1d; pointer lastPush recorded; next: maths RUN 135 = FIX_QUEUE_135 riders then ch.7 'The Circle' whole, CS RUN 14 = ch.7 whole from CF_CH07_MASTER_PLAN.md)",
+      "filesChanged": 2,
+      "insertions": 5,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "cf8232724c4b71a6f0833f024d3557c92d93ad88",
       "short": "cf82327",
       "date": "2026-11-29 00:51",
@@ -88448,6 +88635,83 @@
         {
           "path": "docs/project/WORKLOG.md",
           "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9fb79ab9863956f7ad07d2910b1c72a25cc803ca",
+      "short": "9fb79ab",
+      "date": "2026-11-29 03:51",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "8cb18cf01611ecdc18e031d35425331174970fda",
+      "short": "8cb18cf",
+      "date": "2026-11-29 04:06",
+      "message": "MATHS RUN 135 riders: FIX_QUEUE_135 items 1-4 — five label-collision defects FIXED at part level + byte-equivalent twin mirror (geo504 k=1/area-6 pair off the orange hypotenuse to (252,330)/(252,346) + upright copies off the inv diagonals to (460,350); geo502 F7 collapsed-mirror label off the dashed ascent arrow to (376,140) start-anchored after the P09h width pin vetoed x=450; geo602 fig2 MN=NP off the dashed PB + AC edge crossing to (115,135); geo603 fig5 V2 off the 72-degree label + exterior arc to v2-(20,26)) — harnesses 92/96/71/71 ALL GREEN, lane-scoped tsc EXIT 0 (full-repo tsc OOM 137 at the 4GB sandbox cap, honestly noted), lib:pack PASS 255 lessons; the Sigma banner stays routed to the site chrome lane; FIX_QUEUE_135 dispositions recorded",
+      "filesChanged": 7,
+      "insertions": 51,
+      "deletions": 23,
+      "files": [
+        {
+          "path": "docs/research/geo-ch05-wip/part-geo502.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/geo-ch05-wip/part-geo504.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/FIX_QUEUE_135.md",
+          "add": 39,
+          "del": 11
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/part-geo602.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/part-geo603.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-05.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-06.ts",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "fd79f1649463ba4525cd1b80aa41e8f5f80e2151",
+      "short": "fd79f16",
+      "date": "2026-11-29 04:10",
+      "message": "MATHS RUN 135: the re-shoot + both-theme vision re-audit machinery banked for real (sweep_vlm_geo135.sh + audit_vlm_geo135.sh, the targeted 131 pattern force-added past the /scripts/* ignore like their 131/127 ancestors — only the five fixed figures, light+dark, 10 crops) — verdicts 52:4/4 51:2/2 62:2/2 63:2/2 ALL PASS both themes, the geo502 F7 below-SVG caption confirmed fully rendered (the run-134 clip was a crop-boundary artifact as suspected)",
+      "filesChanged": 2,
+      "insertions": 75,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/audit_vlm_geo135.sh",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_geo135.sh",
+          "add": 53,
           "del": 0
         }
       ]
@@ -88577,33 +88841,248 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "6f7680e134ec6668eaf93e43d9f7c472a137add9",
+      "short": "6f7680e",
+      "date": "2026-11-29 05:02",
+      "message": "ENG RUN 2 close-out: the 9-site VLM label-fix round (incline/sling/FBD/triangle/pulley/cage labels repositioned into verified-clear zones, re-audit 46/46 PASS light+dark; e2e re-run 48/48), sweep+audit scripts whitelisted, ledgers (WORKLOG/DETAILED_LOG/SOURCE_LOG eng-mech-ground-ch01 block/PROGRESS engRun2/WORK_INVENTORY), ENG pointer re-pointed to ch.2 'Moments and Rigid-Body Equilibrium'",
+      "filesChanged": 13,
+      "insertions": 645,
+      "deletions": 77,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 470,
+          "del": 34
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech101.ts",
+          "add": 8,
+          "del": 7
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech102.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech103.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "scripts/audit_vlm_eng1.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_eng1.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-01.ts",
+          "add": 20,
+          "del": 19
+        }
+      ]
+    },
+    {
+      "sha": "1514dc05f41037522dedcc232b75c71eca1aa730",
+      "short": "1514dc0",
+      "date": "2026-11-29 05:03",
+      "message": "ENG RUN 2 push record: f7ca801..6f7680e synced (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "711d63435b86a4986eec37a9c160f08ccdc12a4b",
+      "short": "711d634",
+      "date": "2026-11-29 05:45",
+      "message": "MATHS RUN 135 ch.7 staging bank: 'The Circle' OPENED verify-first with the full reference-scan pass — wave 1 (geo701/702/703) banked ALL GREEN, 5 of 8 lessons honestly deferred per the budget law. Banked: GEO_CH07_MASTER_PLAN.md (8-lesson census reconciled, the NCERT-class9 + Drive-M1/M3 + AoPS/Brilliant reference ground, seat map with quiz keys 13042|41302|20413|02134|34210|10324|23041|42103, assembly/gates plan) + pin_check_geo135.py 65/65 ALL GREEN (the 3-4-5 chord/tangent witnesses, 73.7397953/106.2602047 central pair, Thales, the Brahmagupta 4sqrt105, the power products 3*4=2*6=12, the golden identity phi^2=1+phi via the pentagon, the 4sqrt6/2sqrt21 common tangents, the A(0,0)B(6,0)C(2,4) nine-point engine with all nine points at distance^2 2.5 exactly) + three staged specs + part-geo701.ts (10523 words, 13 SVGs, harness 72/0) + part-geo702.ts (10097 words, 14 SVGs, harness 85/0) + part-geo703.ts (11886 words, 14 SVGs, harness 76/0) + harnesses v-geo71/72/73.ts. The swarm story: the first 3-seat wave died at the gateway deadline AFTER staging (A banked a 1050-line part; B/C banked engines+harnesses only) — the amendment-5 smaller-retry pattern then completed all three (A2 exercises-completion; B3/C3 quiz+exercises+terms+formula completions on the banked sections; C3 also fixed the P09f zero-width strokes + three invalid block kinds). Strict tsc 0 on all three parts. RIDES RUN 136: lessons 704-708 (specs to write), assemble_run135.py, verify-book5-ch07.ts, the full battery + E2E grid + VLM sweep, the chapter close",
+      "filesChanged": 11,
+      "insertions": 6451,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/GEO_CH07_MASTER_PLAN.md",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo701.ts",
+          "add": 1336,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo702.ts",
+          "add": 1488,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo703.ts",
+          "add": 1598,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo701.md",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo702.md",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo703.md",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo71.ts",
+          "add": 436,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo72.ts",
+          "add": 650,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo73.ts",
+          "add": 526,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_geo135.py",
+          "add": 186,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "af4569267c9db1c8bf11df0b5ecc5c90663c01ed",
+      "short": "af45692",
+      "date": "2026-11-29 05:48",
+      "message": "MATHS RUN 135 close-out: the riders + ch.7 wave-1 ledger row (WORKLOG/DETAILED_LOG/SOURCE_LOG under the three ground keys geo-ncert9-circles-ground-135 / geo-drive-m1-triangles-ground-135 / geo-circle-canon-135), RESUME_POINTER -> RUN 136 = finish ch.7 from the staged bank (the five remaining specs+seats via the proven two-launch pattern, assemble_run135.py, verify-book5-ch07.ts, the full battery, the chapter close); WORK_INVENTORY honestly unchanged (no src/ lesson landed — wave 1 is wip-staged until assembly)",
+      "filesChanged": 4,
+      "insertions": 41,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7dfee8ea389976cfaf3d14d6501ba1aa66c9c657",
+      "short": "7dfee8e",
+      "date": "2026-11-29 05:49",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "f437d45b3d49ec5b6ffb82776140abdfec56b98a",
+      "short": "f437d45",
+      "date": "2026-11-29 05:49",
+      "message": "chore(bookkeeping): maths RUN 135 push record (anonymous ls-remote verified 7dfee8e — SYNCED; carried the riders landing 8cb18cf + the audit machinery fd79f16 + the ch.7 wave-1 staging bank 711d634 + the close-out af45692 + the ENG RUN 2 reconciliation merge; the first push was rejected non-ff by the ENG lane's landing and the one sanctioned retry pulled-reconciled first, SOURCE_LOG conflict resolved by keeping both lane blocks; next: maths RUN 136 = finish ch.7 from the staged bank, ENG RUN 3 = ch.2 moments, HSS RUN 5 = close wh ch.3)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 58,
+    "chaptersWritten": 59,
     "chaptersInProgress": 0,
-    "lessonsWritten": 258,
-    "wordsAuthored": 1728308,
-    "termsDefined": 2365,
-    "quizItems": 1290,
-    "exerciseQuestions": 3631,
+    "lessonsWritten": 266,
+    "wordsAuthored": 1811657,
+    "termsDefined": 2446,
+    "quizItems": 1330,
+    "exerciseQuestions": 3751,
     "blockTotals": {
-      "para": 4631,
-      "callout": 1929,
-      "heading": 1699,
-      "list": 323,
-      "terms": 317,
-      "equation": 511,
-      "figure": 698,
-      "derivation": 602,
-      "table": 462,
-      "example": 1558,
-      "quiz": 258,
-      "exercises": 258,
-      "formula": 1140,
+      "para": 4852,
+      "callout": 1978,
+      "heading": 1756,
+      "list": 326,
+      "terms": 325,
+      "equation": 514,
+      "figure": 774,
+      "derivation": 628,
+      "table": 479,
+      "example": 1584,
+      "quiz": 266,
+      "exercises": 266,
+      "formula": 1178,
       "algorithm": 56,
       "image": 12
     }

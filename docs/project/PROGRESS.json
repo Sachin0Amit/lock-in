@@ -1,9 +1,9 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-11-29 (ENG RUN 2, the eng lane: engineering-mechanics ch.1 CLOSED COMPLETE 3 of 3 — 28,410 words, verify-eng-mech-ch01 342/342, e2e 144/144, VLM 46/46; the maths lane state below is from run 132 close-out, rides its own pointer)",
-  "phase": "maths lane: run 132 closed out with ch.6 UNSHIPPED (authored green, destroyed uncommitted by a rogue concurrent agent, everything durable re-banked); run 133 = re-author ch.6 'Quadrilaterals and Polygons' from the PROVEN specs + re-assemble + CLOSE + COMMIT-EARLY (the new law) + FIX_QUEUE_132B remainder + ch.6 E2E/VLM; ch.7 'The Circle: Chords, Angles and Tangents' rides after ch.6 ships; cs lane: run 11 next per the CS pointer",
-  "awaiting": "next maths fire (run 133, nightly job 552081): re-author + close ch.6 from the re-banked specs (COMMIT EARLY per the new law), riders FIX_QUEUE_132B remainder + ch.6 E2E + ch.6 VLM",
+  "updated": "2026-11-29 (MATHS RUN 136, the maths lane: GEOMETRY ch.7 'The Circle: Chords, Angles and Tangents' CLOSED COMPLETE 8 of 8 — 83,349 words, verify-book5-ch07 700/700, E2E 384/384, VLM re-audit 20/20 after the 9-site label-fix round; THE RUN'S REAL CATCH: the eaten-TeX escape disease — JS string escapes swallowing TeX backslashes in quoted prose — found live (14 KaTeX errors on 7.2) and repaired at the source across ch.7 parts + the SHIPPED ch.2/ch.3/ch.6 (3,032 backslash pairs), all six geometry verifiers re-green; ch.8 'Ruler-and-Compass Constructions' rides RUN 137)",
+  "phase": "geometry ch.1-7 COMPLETE (seven of twelve chapters; ch.7 closed by the run-136 five-seat wave + one banked corpse — geo706's seat died at the deadline AFTER writing its whole part); cs lane per CS pointer; eng lane: mech ch.1 complete, ch.2 next; hss lane: wh ch.3 closing",
+  "awaiting": "next maths fire (RUN 137, nightly job 552081): ch.8 'Ruler-and-Compass Constructions' WHOLE per the re-pointed RESUME_POINTER — reference-scan-first, pin engine first, the 4-lesson swarm; RIDERS: run the eaten-TeX audit (scripts/audit-geo7-escapes2.ts pattern) against the cs/eng/hss lanes' shipped books",
   "platform": {
     "status": "working — v3 arrangement & visual overhaul (v2 routed architecture underneath)",
     "stack": "Next.js 16 App Router (SSG library routes + dynamic builder routes) · TypeScript · Tailwind 4 · shadcn/ui · zustand(persist v2) · KaTeX · next-themes · framer-motion · cmdk · Prisma/SQLite (Custom Book Builder user data) · pdfjs-dist + poppler/tesseract (syllabus PDF extraction)",

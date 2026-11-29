@@ -815,7 +815,7 @@ export const lessonGeo703: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Draw a circle with centre $O$ and radius $r$, and let a tangent touch it at $A$. Join $O$ to $A$. The claim is the most useful sentence in the whole subject: the radius drawn to the point of contact is perpendicular to the tangent. Not steep, not almost perpendicular — exactly $90^\circ$, every time, at every contact point, for every circle. The reason is a distance argument, and it is worth learning as a piece of reasoning rather than a slogan, because the same skeleton proves the converse for free.',
+      text: 'Draw a circle with centre $O$ and radius $r$, and let a tangent touch it at $A$. Join $O$ to $A$. The claim is the most useful sentence in the whole subject: the radius drawn to the point of contact is perpendicular to the tangent. Not steep, not almost perpendicular — exactly $90^\\circ$, every time, at every contact point, for every circle. The reason is a distance argument, and it is worth learning as a piece of reasoning rather than a slogan, because the same skeleton proves the converse for free.',
     },
     {
       kind: 'derivation',
@@ -824,22 +824,22 @@ export const lessonGeo703: Lesson = {
       steps: [
         {
           label: 'Everything but A is outside',
-          formula: 'Q \in \ell,\ Q \neq A \implies |OQ| > r',
+          formula: 'Q \\in \\ell,\ Q \\neq A \\implies |OQ| > r',
           explanation: 'Take any other point $Q$ of the tangent line. If $Q$ were on the circle, the line would meet the circle at two points, $A$ and $Q$, and it would be a secant, not a tangent. If $Q$ were inside, the line through it would cut the circle twice on either side. So $Q$ is strictly outside: its distance from $O$ strictly exceeds $r$.',
         },
         {
           label: 'The perpendicular is the shortest route',
-          formula: '|OF| \le |OQ| \text{ for the foot } F \text{ of the perpendicular}',
-          explanation: 'Among all segments from $O$ to the line $\ell$, the perpendicular one is the shortest — a fact we proved with the Pythagorean ledger: any slanted segment $OQ$ splits into the perpendicular $OF$ and a horizontal jog $FQ$, so $|OQ|^2 = |OF|^2 + |FQ|^2 \ge |OF|^2$.',
+          formula: '|OF| \\le |OQ| \\text{ for the foot } F \\text{ of the perpendicular}',
+          explanation: 'Among all segments from $O$ to the line $\\ell$, the perpendicular one is the shortest — a fact we proved with the Pythagorean ledger: any slanted segment $OQ$ splits into the perpendicular $OF$ and a horizontal jog $FQ$, so $|OQ|^2 = |OF|^2 + |FQ|^2 \\ge |OF|^2$.',
         },
         {
           label: 'Force the right angle',
-          formula: '|OF| < r \text{ unless } F = A',
-          explanation: 'Suppose the perpendicular foot $F$ were different from $A$. Then $|OF| < |OA| = r$, since $A$ is a non-perpendicular point of the line and the perpendicular beats it. But a point of $\ell$ strictly inside the circle is impossible by step 1 — every point of $\ell$ other than $A$ is strictly outside, at distance greater than $r$. Contradiction. So $F = A$: the perpendicular from $O$ to the line lands exactly at the contact point, which is the statement $OA \perp \ell$.',
+          formula: '|OF| < r \\text{ unless } F = A',
+          explanation: 'Suppose the perpendicular foot $F$ were different from $A$. Then $|OF| < |OA| = r$, since $A$ is a non-perpendicular point of the line and the perpendicular beats it. But a point of $\\ell$ strictly inside the circle is impossible by step 1 — every point of $\\ell$ other than $A$ is strictly outside, at distance greater than $r$. Contradiction. So $F = A$: the perpendicular from $O$ to the line lands exactly at the contact point, which is the statement $OA \\perp \\ell$.',
         },
         {
           label: 'The converse, for free',
-          formula: 'Q \neq A \implies |OQ|^2 = r^2 + |AQ|^2 > r^2',
+          formula: 'Q \\neq A \\implies |OQ|^2 = r^2 + |AQ|^2 > r^2',
           explanation: 'Now start instead with the line through $A$ perpendicular to $OA$, and take any other point $Q$ on it. The triangle $OAQ$ is right-angled at $A$ with leg $OA = r$, so $|OQ|^2 = r^2 + |AQ|^2 > r^2$ strictly. Every point other than $A$ is strictly outside, so the line meets the circle exactly once — at $A$ — which is the definition of the tangent.',
         },
       ],
@@ -854,17 +854,17 @@ export const lessonGeo703: Lesson = {
       kind: 'callout',
       tone: 'theorem',
       title: 'The contact law (the 90° pin)',
-      text: 'The tangent to a circle is perpendicular to the radius drawn to the point of contact. Conversely, the perpendicular to a radius at its outer end is the tangent at that point. On the witness seat of Figure 2 — radius 3 units drawn at 120 px, the run $AQ$ of 4 units drawn at 160 px — the slanted distance $OQ$ comes to exactly 5 units drawn at 200 px: $\sqrt{3^2 + 4^2} = 5 > 3$. Every non-contact point of the tangent line obeys this strict inequality; that is the whole proof.',
+      text: 'The tangent to a circle is perpendicular to the radius drawn to the point of contact. Conversely, the perpendicular to a radius at its outer end is the tangent at that point. On the witness seat of Figure 2 — radius 3 units drawn at 120 px, the run $AQ$ of 4 units drawn at 160 px — the slanted distance $OQ$ comes to exactly 5 units drawn at 200 px: $\\sqrt{3^2 + 4^2} = 5 > 3$. Every non-contact point of the tangent line obeys this strict inequality; that is the whole proof.',
     },
     {
       kind: 'para',
-      text: 'The converse deserves a second look, because it is the direction exams actually use. Nobody hands you a tangent and asks you to check it is perpendicular; they hand you a line through a point of the circle and ask whether it is a tangent. The converse is the certificate: measure the angle between the line and the radius at that point; if it is $90^\circ$, the line is the tangent — no other check needed. If it falls short of $90^\circ$, the line leans into the circle and must cut it again; if it overshoots, it leans away and was never going to touch. Perpendicularity is not a property of tangents among others. It is the identity card.',
+      text: 'The converse deserves a second look, because it is the direction exams actually use. Nobody hands you a tangent and asks you to check it is perpendicular; they hand you a line through a point of the circle and ask whether it is a tangent. The converse is the certificate: measure the angle between the line and the radius at that point; if it is $90^\\circ$, the line is the tangent — no other check needed. If it falls short of $90^\\circ$, the line leans into the circle and must cut it again; if it overshoots, it leans away and was never going to touch. Perpendicularity is not a property of tangents among others. It is the identity card.',
     },
     {
       kind: 'callout',
       tone: 'insight',
       title: 'Why the limit picture and the 90° law are the same fact',
-      text: 'Watch the rotating secant again, but measure the angle it makes with the radius to the moving far crossing point. As the two crossings merge at $T$, the chord between them shrinks to zero, and the angle between the chord direction and the radius $OT$ — which the first circle theorem of Lesson 7.1 keeps pinned at the isosceles fold — collapses to $90^\circ$ in the limit. The tangent is the limiting secant, and the perpendicularity law is the limiting case of the isosceles triangle. Nothing new is asserted at the limit; the right angle was always there, waiting for the two base vertices to fuse.',
+      text: 'Watch the rotating secant again, but measure the angle it makes with the radius to the moving far crossing point. As the two crossings merge at $T$, the chord between them shrinks to zero, and the angle between the chord direction and the radius $OT$ — which the first circle theorem of Lesson 7.1 keeps pinned at the isosceles fold — collapses to $90^\\circ$ in the limit. The tangent is the limiting secant, and the perpendicularity law is the limiting case of the isosceles triangle. Nothing new is asserted at the limit; the right angle was always there, waiting for the two base vertices to fuse.',
     },
 
     {
@@ -882,22 +882,22 @@ export const lessonGeo703: Lesson = {
       steps: [
         {
           label: 'Two right triangles',
-          formula: '\angle OAP = \angle OBP = 90^\circ',
+          formula: '\\angle OAP = \\angle OBP = 90^\\circ',
           explanation: 'The contact law applies at each contact point: $PA$ is perpendicular to $OA$, and $PB$ is perpendicular to $OB$. So the kite $OAPB$ splits along the diagonal $OP$ into two right triangles, $OAP$ and $OBP$, each with its right angle at a contact point.',
         },
         {
           label: 'Match the parts (HL)',
-          formula: 'OA = OB = r, \quad OP \text{ shared}',
+          formula: 'OA = OB = r, \\quad OP \\text{ shared}',
           explanation: 'Triangle $OAP$ has hypotenuse $OP$ (opposite its right angle) and leg $OA$. Triangle $OBP$ has hypotenuse $OP$ — the same segment — and leg $OB = OA = r$. Hypotenuse and a leg: that is exactly the HL congruence criterion from our triangle ledger, the one that decides right triangles on two pieces of data.',
         },
         {
           label: 'Read off the correspondences',
-          formula: 'PA = PB, \quad \angle APO = \angle OPB, \quad \angle AOP = \angle POB',
-          explanation: 'Congruent triangles have equal corresponding parts. The leg opposite $O$ in one corresponds to the leg opposite $O$ in the other, so $PA = PB$. The angle at $P$ splits into two copies, and the angle at $O$ into two copies: $OP$ bisects $\angle APB$ and $OP$ bisects $\angle AOB$. One diagonal, two bisections.',
+          formula: 'PA = PB, \\quad \\angle APO = \\angle OPB, \\quad \\angle AOP = \\angle POB',
+          explanation: 'Congruent triangles have equal corresponding parts. The leg opposite $O$ in one corresponds to the leg opposite $O$ in the other, so $PA = PB$. The angle at $P$ splits into two copies, and the angle at $O$ into two copies: $OP$ bisects $\\angle APB$ and $OP$ bisects $\\angle AOB$. One diagonal, two bisections.',
         },
         {
           label: 'The symmetry made exact',
-          formula: '\triangle OAP \cong \triangle OBP',
+          formula: '\\triangle OAP \\cong \\triangle OBP',
           explanation: 'The mirror symmetry the rotation picture suggested is now a proven fact: reflecting in the line $OP$ swaps $A$ and $B$ and fixes the circle and $P$. Every statement about the pair of tangents from one external point is a statement about this reflection.',
         },
       ],
@@ -910,7 +910,7 @@ export const lessonGeo703: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Run the census on the standard seat: radius 3, distance $OP = 5$. The two triangles $OAP$ and $OBP$ are $3$-$4$-$5$ right triangles with the right angle at the contact point, so $PA = PB = 4$. The angle at $P$ in each triangle satisfies $\sin \angle APO = 3/5$, which the engine evaluates to $36.8698976^\circ$; the angle at $O$ is its complement, $53.1301024^\circ$. Doubling each half gives the whole angles: $\angle APB = 73.7397953^\circ$ between the tangents and $\angle AOB = 106.2602048^\circ$ at the centre — and these two sum to exactly $180^\circ$. That complement is not a coincidence of this seat; it is the next theorem, and we get it from the same quadrilateral census.',
+      text: 'Run the census on the standard seat: radius 3, distance $OP = 5$. The two triangles $OAP$ and $OBP$ are $3$-$4$-$5$ right triangles with the right angle at the contact point, so $PA = PB = 4$. The angle at $P$ in each triangle satisfies $\\sin \\angle APO = 3/5$, which the engine evaluates to $36.8698976^\\circ$; the angle at $O$ is its complement, $53.1301024^\\circ$. Doubling each half gives the whole angles: $\\angle APB = 73.7397953^\\circ$ between the tangents and $\\angle AOB = 106.2602048^\\circ$ at the centre — and these two sum to exactly $180^\\circ$. That complement is not a coincidence of this seat; it is the next theorem, and we get it from the same quadrilateral census.',
     },
     {
       kind: 'table',
@@ -936,7 +936,7 @@ export const lessonGeo703: Lesson = {
       steps: [
         'A circle has centre $O$ and radius $3$. A point $P$ sits at distance $OP = 5$ from the centre. The tangent from $P$ touches at $A$. Find $PA$.',
         'The contact law sets the right angle: the tangent $PA$ is perpendicular to the radius $OA$, so triangle $OAP$ is right-angled at $A$ with hypotenuse $OP$.',
-        'Pythagoras on the legs: $PA = \sqrt{OP^2 - OA^2} = \sqrt{5^2 - 3^2} = \sqrt{25 - 9} = \sqrt{16}$.',
+        'Pythagoras on the legs: $PA = \\sqrt{OP^2 - OA^2} = \\sqrt{5^2 - 3^2} = \\sqrt{25 - 9} = \\sqrt{16}$.',
         'So $PA = 4$, and the triangle is the classic $3$-$4$-$5$ triple with the radius as one leg and the tangent as the other.',
         'The mirror tangent gives the same length by the kite theorem of this section: both tangent segments from $P$ measure $4$.',
       ],
@@ -949,7 +949,7 @@ export const lessonGeo703: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The contact law turns every tangent question into a right-triangle question. Look at the shape of it: centre $O$, contact point $A$, external point $P$. The radius $OA = r$ is one leg; the tangent $PA$ is the other leg, perpendicular to it; the join $OP = d$ closes the hypotenuse. Three quantities, one right angle, and the machine of Chapter 6 turns over: $r^2 + PA^2 = d^2$, so the tangent length is $PA = \sqrt{d^2 - r^2}$. That square root is the tangent-length engine. Feed it the distance from the centre and the radius; it returns the tangent length. Run it backwards and it recovers either input from the other two.',
+      text: 'The contact law turns every tangent question into a right-triangle question. Look at the shape of it: centre $O$, contact point $A$, external point $P$. The radius $OA = r$ is one leg; the tangent $PA$ is the other leg, perpendicular to it; the join $OP = d$ closes the hypotenuse. Three quantities, one right angle, and the machine of Chapter 6 turns over: $r^2 + PA^2 = d^2$, so the tangent length is $PA = \\sqrt{d^2 - r^2}$. That square root is the tangent-length engine. Feed it the distance from the centre and the radius; it returns the tangent length. Run it backwards and it recovers either input from the other two.',
     },
     {
       kind: 'equation',
@@ -1003,7 +1003,7 @@ export const lessonGeo703: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Back to the kite $OAPB$, and this time count its angles instead of its sides. It is a quadrilateral, so its interior angles sum to $360^\circ$. Two of them are pinned by the contact law: $90^\circ$ at $A$ and $90^\circ$ at $B$. What remains is $360^\circ - 90^\circ - 90^\circ = 180^\circ$, split between the angle at the centre $\angle AOB$ and the angle at the external point $\angle APB$. So they are supplements: the angle between the two tangents is $180^\circ$ minus the central angle between the contact points. On the standard seat of Section 2 this read $73.7397953^\circ + 106.2602048^\circ = 180^\circ$, and now we see that no decimal was ever necessary — the complement is exact for every seat, because it is just the quadrilateral census.',
+      text: 'Back to the kite $OAPB$, and this time count its angles instead of its sides. It is a quadrilateral, so its interior angles sum to $360^\\circ$. Two of them are pinned by the contact law: $90^\\circ$ at $A$ and $90^\\circ$ at $B$. What remains is $360^\\circ - 90^\\circ - 90^\\circ = 180^\\circ$, split between the angle at the centre $\\angle AOB$ and the angle at the external point $\\angle APB$. So they are supplements: the angle between the two tangents is $180^\\circ$ minus the central angle between the contact points. On the standard seat of Section 2 this read $73.7397953^\\circ + 106.2602048^\\circ = 180^\\circ$, and now we see that no decimal was ever necessary — the complement is exact for every seat, because it is just the quadrilateral census.',
     },
     {
       kind: 'derivation',
@@ -1012,23 +1012,23 @@ export const lessonGeo703: Lesson = {
       steps: [
         {
           label: 'Four angles, one frame',
-          formula: '\angle OAP + \angle APB + \angle PBO + \angle BOA = 360^\circ',
-          explanation: 'The four points $O$, $A$, $P$, $B$ form a quadrilateral (the kite), and the interior angles of any quadrilateral sum to $360^\circ$ — the census we have used since the parallelogram lessons.',
+          formula: '\\angle OAP + \\angle APB + \\angle PBO + \\angle BOA = 360^\\circ',
+          explanation: 'The four points $O$, $A$, $P$, $B$ form a quadrilateral (the kite), and the interior angles of any quadrilateral sum to $360^\\circ$ — the census we have used since the parallelogram lessons.',
         },
         {
           label: 'Two of them are right angles',
-          formula: '\angle OAP = \angle OBP = 90^\circ',
-          explanation: 'The contact law applies at each contact point: each tangent is perpendicular to the radius drawn there. So the two contact angles eat exactly $180^\circ$ of the budget.',
+          formula: '\\angle OAP = \\angle OBP = 90^\\circ',
+          explanation: 'The contact law applies at each contact point: each tangent is perpendicular to the radius drawn there. So the two contact angles eat exactly $180^\\circ$ of the budget.',
         },
         {
           label: 'The remaining 180° splits two ways',
-          formula: '\angle APB + \angle AOB = 180^\circ',
-          explanation: 'What is left of the census is the angle at $P$ between the tangents and the angle at $O$ between the radii. They must sum to exactly $180^\circ$: they are supplements. Equivalently, the kite has one pair of opposite right angles, so the other pair are supplementary.',
+          formula: '\\angle APB + \\angle AOB = 180^\\circ',
+          explanation: 'What is left of the census is the angle at $P$ between the tangents and the angle at $O$ between the radii. They must sum to exactly $180^\\circ$: they are supplements. Equivalently, the kite has one pair of opposite right angles, so the other pair are supplementary.',
         },
         {
           label: 'The engine form',
-          formula: '\angle APB = 180^\circ - \angle AOB',
-          explanation: 'Given the central angle, subtract from $180^\circ$. Given the angle between the tangents, subtract that instead to recover the central angle. The half-angles come free from the bisections of Section 2: $\angle AOP = \angle AOB/2$ and $\angle APO = \angle APB/2$.',
+          formula: '\\angle APB = 180^\\circ - \\angle AOB',
+          explanation: 'Given the central angle, subtract from $180^\\circ$. Given the angle between the tangents, subtract that instead to recover the central angle. The half-angles come free from the bisections of Section 2: $\\angle AOP = \\angle AOB/2$ and $\\angle APO = \\angle APB/2$.',
         },
       ],
       result: 'The angle between two tangents from one point is the 180° complement of the central angle between the contact points — and vice versa.',
@@ -1040,7 +1040,7 @@ export const lessonGeo703: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The table of pinned witnesses deserves a row each, because these three seats cover every exam mood. Central $90^\circ$: the contact points sit a quarter-turn apart, the kite is a square with a diagonal missing, and the tangents cross at $90^\circ$ — the engine returns $180^\circ - 90^\circ = 90^\circ$. Central $120^\circ$: the engine returns $60^\circ$, and the half-kite is a $30$-$60$-$90$ triangle — we drill this seat in the exercises with radius 6, where the distance comes to exactly $12 = 2r$ and the tangent length to $6\sqrt{3}$. Central $100^\circ$: the engine returns $80^\circ$, the seat we carry into the next section, where the chord $AB$ subtending $100^\circ$ at the centre will teach us the alternate segment theorem.',
+      text: 'The table of pinned witnesses deserves a row each, because these three seats cover every exam mood. Central $90^\\circ$: the contact points sit a quarter-turn apart, the kite is a square with a diagonal missing, and the tangents cross at $90^\\circ$ — the engine returns $180^\\circ - 90^\\circ = 90^\\circ$. Central $120^\\circ$: the engine returns $60^\\circ$, and the half-kite is a $30$-$60$-$90$ triangle — we drill this seat in the exercises with radius 6, where the distance comes to exactly $12 = 2r$ and the tangent length to $6\\sqrt{3}$. Central $100^\\circ$: the engine returns $80^\\circ$, the seat we carry into the next section, where the chord $AB$ subtending $100^\\circ$ at the centre will teach us the alternate segment theorem.',
     },
     {
       kind: 'table',
@@ -1057,10 +1057,10 @@ export const lessonGeo703: Lesson = {
       kind: 'example',
       title: 'Illustration 3 — the 100° seat',
       steps: [
-        'Two tangents from $P$ touch a circle at $A$ and $B$, and the radii to the contact points meet at $\angle AOB = 100^\circ$. Find $\angle APB$.',
-        'Run the census: the kite $OAPB$ carries $90^\circ$ at $A$ and $90^\circ$ at $B$, leaving $180^\circ$ for the angles at $O$ and $P$.',
-        'So $\angle APB = 180^\circ - 100^\circ = 80^\circ$.',
-        'The half-angles come from the bisection: $\angle APO = \angle OPB = 40^\circ$ and $\angle AOP = \angle POB = 50^\circ$ — a tidy check, since $40^\circ + 50^\circ = 90^\circ$ is exactly the contact triangle.',
+        'Two tangents from $P$ touch a circle at $A$ and $B$, and the radii to the contact points meet at $\\angle AOB = 100^\\circ$. Find $\\angle APB$.',
+        'Run the census: the kite $OAPB$ carries $90^\\circ$ at $A$ and $90^\\circ$ at $B$, leaving $180^\\circ$ for the angles at $O$ and $P$.',
+        'So $\\angle APB = 180^\\circ - 100^\\circ = 80^\\circ$.',
+        'The half-angles come from the bisection: $\\angle APO = \\angle OPB = 40^\\circ$ and $\\angle AOP = \\angle POB = 50^\\circ$ — a tidy check, since $40^\\circ + 50^\\circ = 90^\\circ$ is exactly the contact triangle.',
       ],
       answer: '∠APB = 80°',
     },
@@ -1068,7 +1068,7 @@ export const lessonGeo703: Lesson = {
       kind: 'callout',
       tone: 'insight',
       title: 'Which angle does the question mean?',
-      text: 'Between two tangents there are two angles at $P$: the sharp one inside the kite and the reflex one around the outside; they sum to $360^\circ$. The complement law pins the one that lives in the same quadrilateral as the central angle $\angle AOB$ — the angle whose sides run from $P$ toward the contact points. If a question instead mentions the angle the two tangents make on the far side of $P$, subtract from $360^\circ$ instead of $180^\circ$. Read the figure, decide which angle is being asked for, then choose the census it belongs to.',
+      text: 'Between two tangents there are two angles at $P$: the sharp one inside the kite and the reflex one around the outside; they sum to $360^\\circ$. The complement law pins the one that lives in the same quadrilateral as the central angle $\\angle AOB$ — the angle whose sides run from $P$ toward the contact points. If a question instead mentions the angle the two tangents make on the far side of $P$, subtract from $360^\\circ$ instead of $180^\\circ$. Read the figure, decide which angle is being asked for, then choose the census it belongs to.',
     },
 
     {
@@ -1378,8 +1378,8 @@ export const lessonGeo703: Lesson = {
             q: 'A circle has centre O and radius 4. An external point P sits at distance OP = 5 from the centre, and the tangent from P touches the circle at A. Find the tangent length PA.',
             solution: [
               'Draw the contact triangle first: join $O$ to $A$ and $O$ to $P$. The contact law pins the right angle — the tangent $PA$ is perpendicular to the radius $OA$ — so the triangle $OAP$ is right-angled at $A$ with the join $OP$ as its hypotenuse.',
-              'Load the engine: the legs are the radius $r = 4$ and the unknown tangent $PA$; the hypotenuse is $d = OP = 5$. So $PA = \sqrt{d^2 - r^2}$.',
-              'Substitute: $PA = \sqrt{5^2 - 4^2} = \sqrt{25 - 16} = \sqrt{9} = 3$.',
+              'Load the engine: the legs are the radius $r = 4$ and the unknown tangent $PA$; the hypotenuse is $d = OP = 5$. So $PA = \\sqrt{d^2 - r^2}$.',
+              'Substitute: $PA = \\sqrt{5^2 - 4^2} = \\sqrt{25 - 16} = \\sqrt{9} = 3$.',
               'The contact triangle is the $3$-$4$-$5$ right triangle with the radius and the tangent as its two legs — the little sibling of the lesson\u2019s founding witness (radius 3, distance 5, tangent 4), the same triple with its legs swapped.',
               'Check the direction of the inequality: $d = 5 > r = 4$, so $P$ really is outside the circle and the engine\u2019s subtraction is legal — the hypotenuse is the longest side of the three.',
               'Hence $PA = 3$, and by the kite theorem the second tangent from $P$ carries the same length.',
@@ -1389,7 +1389,7 @@ export const lessonGeo703: Lesson = {
           {
             q: 'State the contact law and its converse, one sentence each. Then give the tangent census: how many tangents to a fixed circle pass through (i) an interior point, (ii) a point of the circle itself, (iii) an external point?',
             solution: [
-              'The contact law: the tangent to a circle is perpendicular to the radius drawn to the point of contact — the $90^\circ$ pin of Section 1, proved by the shortest-distance argument.',
+              'The contact law: the tangent to a circle is perpendicular to the radius drawn to the point of contact — the $90^\\circ$ pin of Section 1, proved by the shortest-distance argument.',
               'The converse: the line through a point of the circle perpendicular to the radius there touches the circle at that point and no other — it IS the tangent, which is what makes perpendicularity the identity card of tangency rather than one property among others.',
               '(i) An interior point admits no tangents: every line through it must exit the disc once in each direction, so it cuts the circle twice — a secant, never a tangent.',
               '(ii) A point of the circle admits exactly one tangent: the perpendicular to the radius at that point, certified by the converse just stated.',
@@ -1403,7 +1403,7 @@ export const lessonGeo703: Lesson = {
             solution: [
               'Both contact triangles share the same three numbers — one radius, one join, right angles at the contacts — so a single engine run settles both tangents.',
               'Set up: the contact law gives the right angles at $A$ and $B$; the hypotenuse of each contact triangle is the join $OP = 10$, and one leg of each is the radius $r = 6$.',
-              'Run the engine: $PA = \sqrt{d^2 - r^2} = \sqrt{10^2 - 6^2} = \sqrt{100 - 36} = \sqrt{64} = 8$.',
+              'Run the engine: $PA = \\sqrt{d^2 - r^2} = \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} = 8$.',
               'Now the kite theorem of Section 2: HL on the half-kites $OAP$ and $OBP$ (equal radii as legs, the shared $OP$ as hypotenuse) hands out $PB = PA$ with no further arithmetic.',
               'So both tangent segments from $P$ measure 8, and the contact triangle is the $6$-$8$-$10$ right triangle — the $3$-$4$-$5$ family scaled by 2, with the tangent as its 8-leg.',
             ],
@@ -1415,23 +1415,23 @@ export const lessonGeo703: Lesson = {
             q: 'Two tangents from an external point P touch a circle with centre O at A and B. Given that PA = 5 and that the radii to the contact points meet at ∠AOB = 130°, find PB and the angle ∠APB between the tangents.',
             solution: [
               'Equal tangent lengths first, before any arithmetic: the kite $OAPB$ has $OA = OB$ as its equal radii and the shared hypotenuse $OP$, so HL hands out $PB = PA = 5$ with no computation at all — that is the first row of the census table.',
-              'Now the angle. The kite is a quadrilateral, so its four interior angles sum to $360^\circ$ — the census of Section 4.',
-              'Two of the four are pinned by the contact law: $90^\circ$ at $A$ and $90^\circ$ at $B$, eating exactly $180^\circ$ of the budget between them.',
-              'What remains splits between the angle at the centre and the angle at $P$, so they are supplements: $\angle APB = 180^\circ - \angle AOB = 180^\circ - 130^\circ = 50^\circ$.',
-              'Check: $50^\circ + 130^\circ = 180^\circ$ exactly, the supplement the census promises; and the half-angles $25^\circ$ at $P$ and $65^\circ$ at $O$ come free from the two bisections.',
-              'Hence $PB = 5$ and $\angle APB = 50^\circ$.',
+              'Now the angle. The kite is a quadrilateral, so its four interior angles sum to $360^\\circ$ — the census of Section 4.',
+              'Two of the four are pinned by the contact law: $90^\\circ$ at $A$ and $90^\\circ$ at $B$, eating exactly $180^\\circ$ of the budget between them.',
+              'What remains splits between the angle at the centre and the angle at $P$, so they are supplements: $\\angle APB = 180^\\circ - \\angle AOB = 180^\\circ - 130^\\circ = 50^\\circ$.',
+              'Check: $50^\\circ + 130^\\circ = 180^\\circ$ exactly, the supplement the census promises; and the half-angles $25^\\circ$ at $P$ and $65^\\circ$ at $O$ come free from the two bisections.',
+              'Hence $PB = 5$ and $\\angle APB = 50^\\circ$.',
             ],
             answer: 'PB = 5 and ∠APB = 50°.',
           },
           {
             q: 'The angle between the two tangents drawn from an external point P is ∠APB = 36°. Find the central angle ∠AOB between the contact points, and all four half-angles that the joining segment OP bisects.',
             solution: [
-              'Run the census backwards this time: the kite $OAPB$ carries $90^\circ$ at each contact point, so the angle at the centre and the angle at $P$ must sum to $180^\circ$ — supplements, always.',
-              'Solve for the centre: $\angle AOB = 180^\circ - \angle APB = 180^\circ - 36^\circ = 144^\circ$.',
-              'The bisection at $O$: the joining segment $OP$ splits $\angle AOB$ into two equal halves, so $\angle AOP = \angle POB = 144^\circ/2 = 72^\circ$.',
-              'The bisection at $P$: the same segment splits the angle between the tangents, so $\angle APO = \angle OPB = 36^\circ/2 = 18^\circ$.',
-              'Check each half-kite against its own triangle census: $72^\circ + 18^\circ + 90^\circ = 180^\circ$ — the contact triangle closes, as every contact triangle must.',
-              'Hence $\angle AOB = 144^\circ$, with half-angles $72^\circ$ at the centre and $18^\circ$ at $P$.',
+              'Run the census backwards this time: the kite $OAPB$ carries $90^\\circ$ at each contact point, so the angle at the centre and the angle at $P$ must sum to $180^\\circ$ — supplements, always.',
+              'Solve for the centre: $\\angle AOB = 180^\\circ - \\angle APB = 180^\\circ - 36^\\circ = 144^\\circ$.',
+              'The bisection at $O$: the joining segment $OP$ splits $\\angle AOB$ into two equal halves, so $\\angle AOP = \\angle POB = 144^\\circ/2 = 72^\\circ$.',
+              'The bisection at $P$: the same segment splits the angle between the tangents, so $\\angle APO = \\angle OPB = 36^\\circ/2 = 18^\\circ$.',
+              'Check each half-kite against its own triangle census: $72^\\circ + 18^\\circ + 90^\\circ = 180^\\circ$ — the contact triangle closes, as every contact triangle must.',
+              'Hence $\\angle AOB = 144^\\circ$, with half-angles $72^\\circ$ at the centre and $18^\\circ$ at $P$.',
             ],
             answer: '∠AOB = 144°; ∠AOP = ∠POB = 72° and ∠APO = ∠OPB = 18°.',
           },
@@ -1441,7 +1441,7 @@ export const lessonGeo703: Lesson = {
               'Set the bookkeeping up as in Figure 10: label the tangent length from each vertex once — $x$ from the first vertex, $y$ from the second, $z$ from the third — so that each side of the circumscribed triangle is a sum of exactly two of the letters.',
               'The kite equality does the assembling: from each vertex the two tangent segments to the incircle are equal, so the side between the $x$-vertex and the $y$-vertex is $x + y$, and likewise for the other two pairs.',
               'Substitute: the sides are $x + y = 2 + 3 = 5$, $y + z = 3 + 4 = 7$ and $z + x = 4 + 2 = 6$.',
-              'Perimeter: add the three sides and watch the letters pair up — each tangent length appears exactly twice, so the perimeter is $2(x + y + z) = 2 \times 9 = 18$.',
+              'Perimeter: add the three sides and watch the letters pair up — each tangent length appears exactly twice, so the perimeter is $2(x + y + z) = 2 \\times 9 = 18$.',
               'Check: $5 + 7 + 6 = 18$ directly, agreeing with the doubled sum — the reassembly is consistent both ways round, which is the whole charm of the tangent-length letters.',
               'Hence the sides are 5, 6 and 7, and the perimeter is 18.',
             ],
@@ -1453,23 +1453,23 @@ export const lessonGeo703: Lesson = {
             q: 'A chord AB of a circle with centre O subtends the central angle ∠AOB = 80°, and the tangent at A is drawn. Find the tangent-chord angle between the tangent and the chord — twice: once by the alternate segment theorem, once by the diameter chase.',
             solution: [
               'Name the target precisely: the tangent-chord angle at $A$, on the side of the chord away from the centre — the angle whose alternate segment is the segment the chord cuts off on that far side.',
-              'Route 1 — the theorem: the tangent-chord angle equals the inscribed angle in the alternate segment, and the inscribed-angle engine of Lesson 7.2 halves the central angle standing on the chord: $\tfrac{1}{2} \times 80^\circ = 40^\circ$.',
-              'Route 2 — the diameter chase, with the scaffolding left in: join $A$ through $O$ to the opposite point $T$ of the circle. Thales pins $\angle ABT = 90^\circ$ (an angle in a semicircle), and the inscribed half gives $\angle ATB = 40^\circ$.',
-              'Chase the triangle $ABT$: its angles sum to $180^\circ$, so $\angle BAT = 180^\circ - 90^\circ - 40^\circ = 50^\circ$ — the angle between the chord and the diameter at $A$.',
-              'Subtract at the tangent: the tangent at $A$ is perpendicular to the diameter $AT$ by the contact law, so the tangent-chord angle is the complement $90^\circ - 50^\circ = 40^\circ$.',
-              'Both routes land on $40^\circ$ — as they must, since they are the same route wearing different shoes: the theorem is the chase with the scaffolding struck away.',
+              'Route 1 — the theorem: the tangent-chord angle equals the inscribed angle in the alternate segment, and the inscribed-angle engine of Lesson 7.2 halves the central angle standing on the chord: $\\tfrac{1}{2} \\times 80^\\circ = 40^\\circ$.',
+              'Route 2 — the diameter chase, with the scaffolding left in: join $A$ through $O$ to the opposite point $T$ of the circle. Thales pins $\\angle ABT = 90^\\circ$ (an angle in a semicircle), and the inscribed half gives $\\angle ATB = 40^\\circ$.',
+              'Chase the triangle $ABT$: its angles sum to $180^\\circ$, so $\\angle BAT = 180^\\circ - 90^\\circ - 40^\\circ = 50^\\circ$ — the angle between the chord and the diameter at $A$.',
+              'Subtract at the tangent: the tangent at $A$ is perpendicular to the diameter $AT$ by the contact law, so the tangent-chord angle is the complement $90^\\circ - 50^\\circ = 40^\\circ$.',
+              'Both routes land on $40^\\circ$ — as they must, since they are the same route wearing different shoes: the theorem is the chase with the scaffolding struck away.',
             ],
             answer: 'the tangent-chord angle is 40°.',
           },
           {
             q: 'Two tangents from an external point P touch a circle of radius 6 at A and B, with ∠AOB = 120°. Find the distance OP and the tangent length PA — exactly, and to four decimals where irrational. The seat is drawn in the solution figure.',
             solution: [
-              'Split the kite along its axis first: $OP$ bisects both angle pairs, so the half-kite $OAP$ carries $\angle AOP = 60^\circ$ at the centre, $\angle APO = 30^\circ$ at $P$, and the contact right angle at $A$ — a $30$-$60$-$90$ triangle with the radius 6 as the leg at the $60^\circ$ end.',
-              'Solve the half-kite for the hypotenuse: with the angle at $O$ equal to $60^\circ$, the radius is the adjacent leg, so $\cos 60^\circ = r/OP$ and $OP = 6/\cos 60^\circ = 6/0.5 = 12$ — exactly $2r$, the doubled radius that the $120^\circ$ seat always produces.',
-              'Now the tangent leg: $PA = \sqrt{d^2 - r^2} = \sqrt{12^2 - 6^2} = \sqrt{144 - 36} = \sqrt{108} = 6\sqrt{3}$, the $\sqrt{3}$-leg of the $30$-$60$-$90$ half-kite.',
-              'Decimals and checks: $6\sqrt{3} \approx 10.3923$; the angle census reads $30^\circ + 60^\circ + 90^\circ = 180^\circ$; and Pythagoras reads $6^2 + (6\sqrt{3})^2 = 36 + 108 = 144 = 12^2$. All three machines agree.',
-              'The figure draws the seat at scale 15 — legs 90 px and $90\sqrt{3}$ px with hypotenuse 180 px — with the $120^\circ$ arc at $O$, the $60^\circ$ arc at $P$ and both right angles marked, exactly as computed here.',
-              'Hence $OP = 12 = 2r$ and $PA = 6\sqrt{3} \approx 10.3923$; and the complement law adds the angle between the tangents for free: $180^\circ - 120^\circ = 60^\circ$, visible at $P$ in the figure.',
+              'Split the kite along its axis first: $OP$ bisects both angle pairs, so the half-kite $OAP$ carries $\\angle AOP = 60^\\circ$ at the centre, $\\angle APO = 30^\\circ$ at $P$, and the contact right angle at $A$ — a $30$-$60$-$90$ triangle with the radius 6 as the leg at the $60^\\circ$ end.',
+              'Solve the half-kite for the hypotenuse: with the angle at $O$ equal to $60^\\circ$, the radius is the adjacent leg, so $\\cos 60^\\circ = r/OP$ and $OP = 6/\\cos 60^\\circ = 6/0.5 = 12$ — exactly $2r$, the doubled radius that the $120^\\circ$ seat always produces.',
+              'Now the tangent leg: $PA = \\sqrt{d^2 - r^2} = \\sqrt{12^2 - 6^2} = \\sqrt{144 - 36} = \\sqrt{108} = 6\\sqrt{3}$, the $\\sqrt{3}$-leg of the $30$-$60$-$90$ half-kite.',
+              'Decimals and checks: $6\\sqrt{3} \\approx 10.3923$; the angle census reads $30^\\circ + 60^\\circ + 90^\\circ = 180^\\circ$; and Pythagoras reads $6^2 + (6\\sqrt{3})^2 = 36 + 108 = 144 = 12^2$. All three machines agree.',
+              'The figure draws the seat at scale 15 — legs 90 px and $90\\sqrt{3}$ px with hypotenuse 180 px — with the $120^\\circ$ arc at $O$, the $60^\\circ$ arc at $P$ and both right angles marked, exactly as computed here.',
+              'Hence $OP = 12 = 2r$ and $PA = 6\\sqrt{3} \\approx 10.3923$; and the complement law adds the angle between the tangents for free: $180^\\circ - 120^\\circ = 60^\\circ$, visible at $P$ in the figure.',
             ],
             answer: 'OP = 12 (= 2r); PA = 6√3 ≈ 10.3923 to four decimals.',
             figures: [
@@ -1482,12 +1482,12 @@ export const lessonGeo703: Lesson = {
           {
             q: 'The tangent at A to a circle makes an angle of 58° with the chord AB. Find (i) the angle the chord subtends at any point C of the alternate segment, (ii) the central angle ∠AOB, and (iii) the angle it subtends at any point of the arc on the same side of the chord as the tangent.',
             solution: [
-              '(i) The alternate segment theorem is an exchange, not a computation: tangent-chord angle in, inscribed angle out. The chord $AB$ subtends $58^\circ$ at every point $C$ of the alternate arc, with no arithmetic between the given and the answer.',
-              '(ii) Double it for the centre: the inscribed angle is half the central angle on the same chord, so $\angle AOB = 2 \times 58^\circ = 116^\circ$.',
-              '(iii) A point on the other arc stands on the major arc $AB$, of measure $360^\circ - 116^\circ = 244^\circ$, so its inscribed angle is $\tfrac{1}{2} \times 244^\circ = 122^\circ$.',
-              'Check the pairing: $58^\circ + 122^\circ = 180^\circ$, and the two tangent-chord angles at $A$ (one on each side of the chord) are exactly this supplementary pair — each equals the inscribed angle on the arc opposite it, the flip symmetry of Section 5.',
-              'Check the chase: with $T$ opposite $A$, Thales gives $\angle ABT = 90^\circ$ and the inscribed half gives $\angle ATB = 58^\circ$, so $\angle BAT = 32^\circ$ and the tangent-chord angle is $90^\circ - 32^\circ = 58^\circ$ — the diameter chase returns the given number and closes the loop.',
-              'Hence (i) $58^\circ$, (ii) $116^\circ$, (iii) $122^\circ$.',
+              '(i) The alternate segment theorem is an exchange, not a computation: tangent-chord angle in, inscribed angle out. The chord $AB$ subtends $58^\\circ$ at every point $C$ of the alternate arc, with no arithmetic between the given and the answer.',
+              '(ii) Double it for the centre: the inscribed angle is half the central angle on the same chord, so $\\angle AOB = 2 \\times 58^\\circ = 116^\\circ$.',
+              '(iii) A point on the other arc stands on the major arc $AB$, of measure $360^\\circ - 116^\\circ = 244^\\circ$, so its inscribed angle is $\\tfrac{1}{2} \\times 244^\\circ = 122^\\circ$.',
+              'Check the pairing: $58^\\circ + 122^\\circ = 180^\\circ$, and the two tangent-chord angles at $A$ (one on each side of the chord) are exactly this supplementary pair — each equals the inscribed angle on the arc opposite it, the flip symmetry of Section 5.',
+              'Check the chase: with $T$ opposite $A$, Thales gives $\\angle ABT = 90^\\circ$ and the inscribed half gives $\\angle ATB = 58^\\circ$, so $\\angle BAT = 32^\\circ$ and the tangent-chord angle is $90^\\circ - 32^\\circ = 58^\\circ$ — the diameter chase returns the given number and closes the loop.',
+              'Hence (i) $58^\\circ$, (ii) $116^\\circ$, (iii) $122^\\circ$.',
             ],
             answer: '(i) 58°; (ii) 116°; (iii) 122°.',
           },
@@ -1496,12 +1496,12 @@ export const lessonGeo703: Lesson = {
           {
             q: 'A right triangle with legs 9 and 12 is circumscribed about its incircle. Find the inradius r, the three tangent lengths from the vertices, the semiperimeter s, and verify the area both ways.',
             solution: [
-              'The hypotenuse first, since every tangent length leans on it: $c = \sqrt{9^2 + 12^2} = \sqrt{81 + 144} = \sqrt{225} = 15$ — the $9$-$12$-$15$ seat, the $3$-$4$-$5$ family scaled by 3.',
-              'The corner tangent length at the right angle is the inradius: the two legs are tangents from the right-angle vertex and meet at $90^\circ$, so the tangent piece along each leg equals $r$ — the little square in the corner — and chasing the letters around the triangle gives $r = (a + b - c)/2 = (9 + 12 - 15)/2 = 3$.',
+              'The hypotenuse first, since every tangent length leans on it: $c = \\sqrt{9^2 + 12^2} = \\sqrt{81 + 144} = \\sqrt{225} = 15$ — the $9$-$12$-$15$ seat, the $3$-$4$-$5$ family scaled by 3.',
+              'The corner tangent length at the right angle is the inradius: the two legs are tangents from the right-angle vertex and meet at $90^\\circ$, so the tangent piece along each leg equals $r$ — the little square in the corner — and chasing the letters around the triangle gives $r = (a + b - c)/2 = (9 + 12 - 15)/2 = 3$.',
               'The other two tangent lengths: from the vertex at the far end of leg 9 the piece is $9 - r = 6$, and from the vertex at the far end of leg 12 it is $12 - r = 9$. The three letters are 3, 6 and 9.',
               'Reassemble the sides: $3 + 6 = 9$, $3 + 9 = 12$ and $6 + 9 = 15$ — all three sides return exactly, the bookkeeping closing on itself.',
-              'Semiperimeter and area: $s = (9 + 12 + 15)/2 = 18$, and the tangent-triangle decomposition gives area $= r \cdot s = 3 \times 18 = 54$.',
-              'Independent check: $\tfrac{1}{2} \times 9 \times 12 = 54$ — the two machines agree exactly; and the figure draws the seat at scale 26 with the contact feet marked where the pieces 3, 6 and 9 sit.',
+              'Semiperimeter and area: $s = (9 + 12 + 15)/2 = 18$, and the tangent-triangle decomposition gives area $= r \\cdot s = 3 \\times 18 = 54$.',
+              'Independent check: $\\tfrac{1}{2} \\times 9 \\times 12 = 54$ — the two machines agree exactly; and the figure draws the seat at scale 26 with the contact feet marked where the pieces 3, 6 and 9 sit.',
             ],
             answer: 'r = 3; tangent lengths 3, 6 and 9; s = 18; area = 54 both ways.',
             figures: [
@@ -1514,11 +1514,11 @@ export const lessonGeo703: Lesson = {
           {
             q: 'Run the same drill on the 8-15-17 right triangle with its incircle: find the inradius, the three tangent lengths, the semiperimeter, and check the area both ways.',
             solution: [
-              'Hypotenuse: $c = \sqrt{8^2 + 15^2} = \sqrt{64 + 225} = \sqrt{289} = 17$ — given in the name of the seat, but worth re-deriving once: it certifies a genuine Pythagorean triple, not a rounding.',
+              'Hypotenuse: $c = \\sqrt{8^2 + 15^2} = \\sqrt{64 + 225} = \\sqrt{289} = 17$ — given in the name of the seat, but worth re-deriving once: it certifies a genuine Pythagorean triple, not a rounding.',
               'Inradius: $r = (8 + 15 - 17)/2 = 6/2 = 3$ — the same inradius as the $9$-$12$-$15$ seat, a coincidence of the two triples, not a law.',
               'Tangent lengths: from the right-angle vertex the piece is $r = 3$; along the legs the remaining pieces are $8 - 3 = 5$ and $15 - 3 = 12$. The three letters are 3, 5 and 12.',
               'Reassemble: $3 + 5 = 8$, $3 + 12 = 15$ and $5 + 12 = 17$ — all three sides return; and the semiperimeter is $s = (8 + 15 + 17)/2 = 20$.',
-              'Area: $r \cdot s = 3 \times 20 = 60$, against the leg product $\tfrac{1}{2} \times 8 \times 15 = 60$ — agreement, as the tangent-triangle decomposition promises.',
+              'Area: $r \\cdot s = 3 \\times 20 = 60$, against the leg product $\\tfrac{1}{2} \\times 8 \\times 15 = 60$ — agreement, as the tangent-triangle decomposition promises.',
               'The figure draws the seat at scale 20: hypotenuse 340 px, inradius 60 px, and the contact foot on the hypotenuse splitting it into 100 px and 240 px — the pieces 5 and 12 scaled up, exactly as computed here.',
             ],
             answer: 'r = 3; tangent lengths 3, 5 and 12; s = 20; area = 60 both ways.',
@@ -1534,12 +1534,12 @@ export const lessonGeo703: Lesson = {
           {
             q: 'A chord AB of a circle with centre O subtends ∠AOB = 130°, and the tangent at A is drawn. Find (i) the tangent-chord angle at A on the far side of the chord from the centre, (ii) the inscribed angle at a point C of the alternate arc, (iii) the tangent-chord angle on the other side of the chord, and (iv) the sum of the two tangent-chord angles.',
             solution: [
-              '(i) Halve the central angle, as the inscribed-angle engine does: any point of the alternate arc sees the chord under $\tfrac{1}{2} \times 130^\circ = 65^\circ$, and the alternate segment theorem exchanges that inscribed angle for the tangent-chord angle at $A$: $65^\circ$.',
-              '(ii) That IS the inscribed angle: $\angle ACB = 65^\circ$ for every $C$ on the alternate arc — the engine of Lesson 7.2, unchanged by the tangent\u2019s presence; the theorem only adds a second angle with the same value.',
-              '(iii) The other side: at $A$ the chord and the tangent are two straight lines crossing, so the four angles around $A$ pair into supplements — the other tangent-chord angle is $180^\circ - 65^\circ = 115^\circ$.',
-              '(iv) Sum: $65^\circ + 115^\circ = 180^\circ$ — and each of the pair equals the inscribed angle in the segment opposite it, the $65$-$115$ pair mirroring the two segments the chord cuts the disc into.',
-              'Diameter-chase check: with $T$ opposite $A$, Thales gives $\angle ABT = 90^\circ$ and the inscribed half gives $\angle ATB = 65^\circ$, so $\angle BAT = 25^\circ$ and the tangent-chord angle is $90^\circ - 25^\circ = 65^\circ$ — the chase agrees with the theorem, as it must.',
-              'The figure draws the chase: central $130^\circ$ at $O$ in red, the inscribed $65^\circ$ at $C$ in green, the tangent-chord $65^\circ$ at $A$ in orange — two colours carrying the same number is the theorem made visible.',
+              '(i) Halve the central angle, as the inscribed-angle engine does: any point of the alternate arc sees the chord under $\\tfrac{1}{2} \\times 130^\\circ = 65^\\circ$, and the alternate segment theorem exchanges that inscribed angle for the tangent-chord angle at $A$: $65^\\circ$.',
+              '(ii) That IS the inscribed angle: $\\angle ACB = 65^\\circ$ for every $C$ on the alternate arc — the engine of Lesson 7.2, unchanged by the tangent\u2019s presence; the theorem only adds a second angle with the same value.',
+              '(iii) The other side: at $A$ the chord and the tangent are two straight lines crossing, so the four angles around $A$ pair into supplements — the other tangent-chord angle is $180^\\circ - 65^\\circ = 115^\\circ$.',
+              '(iv) Sum: $65^\\circ + 115^\\circ = 180^\\circ$ — and each of the pair equals the inscribed angle in the segment opposite it, the $65$-$115$ pair mirroring the two segments the chord cuts the disc into.',
+              'Diameter-chase check: with $T$ opposite $A$, Thales gives $\\angle ABT = 90^\\circ$ and the inscribed half gives $\\angle ATB = 65^\\circ$, so $\\angle BAT = 25^\\circ$ and the tangent-chord angle is $90^\\circ - 25^\\circ = 65^\\circ$ — the chase agrees with the theorem, as it must.',
+              'The figure draws the chase: central $130^\\circ$ at $O$ in red, the inscribed $65^\\circ$ at $C$ in green, the tangent-chord $65^\\circ$ at $A$ in orange — two colours carrying the same number is the theorem made visible.',
             ],
             answer: '(i) 65°; (ii) 65°; (iii) 115°; (iv) 65° + 115° = 180°.',
             figures: [
@@ -1552,12 +1552,12 @@ export const lessonGeo703: Lesson = {
           {
             q: 'An equilateral triangle is circumscribed about a circle of radius 3. Find the tangent length from each vertex, the side, the semiperimeter and the area — and check the area against the classical formula (√3/4)·side².',
             solution: [
-              'Symmetry first: in the equilateral seat the three vertices are interchangeable, so ONE tangent length decides all three, and each join from the incentre to a vertex bisects the $60^\circ$ angle there into two $30^\circ$ halves.',
-              'Run the half-kite: join the incentre $I$ to a vertex and to the contact point on the near side. The contact radius is perpendicular to the side, and the angle at the vertex is $30^\circ$, so the tangent length is the leg next to that angle with the inradius opposite it: $r/\tan 30^\circ = 3\sqrt{3} \approx 5.1962$.',
-              'The side: two equal tangent lengths end to end, $2 \times 3\sqrt{3} = 6\sqrt{3} \approx 10.3923$.',
-              'Semiperimeter: half of three equal sides, $\tfrac{3}{2} \times 6\sqrt{3} = 9\sqrt{3} \approx 15.5885$.',
-              'Area by the tangent-triangle decomposition: $r \cdot s = 3 \times 9\sqrt{3} = 27\sqrt{3} \approx 46.7654$.',
-              'Classical check: $(\sqrt{3}/4) \times (6\sqrt{3})^2 = (\sqrt{3}/4) \times 108 = 27\sqrt{3}$ — the two machines, built for different purposes, return the same number; the tangent bookkeeping is consistent with the area ledger.',
+              'Symmetry first: in the equilateral seat the three vertices are interchangeable, so ONE tangent length decides all three, and each join from the incentre to a vertex bisects the $60^\\circ$ angle there into two $30^\\circ$ halves.',
+              'Run the half-kite: join the incentre $I$ to a vertex and to the contact point on the near side. The contact radius is perpendicular to the side, and the angle at the vertex is $30^\\circ$, so the tangent length is the leg next to that angle with the inradius opposite it: $r/\\tan 30^\\circ = 3\\sqrt{3} \\approx 5.1962$.',
+              'The side: two equal tangent lengths end to end, $2 \\times 3\\sqrt{3} = 6\\sqrt{3} \\approx 10.3923$.',
+              'Semiperimeter: half of three equal sides, $\\tfrac{3}{2} \\times 6\\sqrt{3} = 9\\sqrt{3} \\approx 15.5885$.',
+              'Area by the tangent-triangle decomposition: $r \\cdot s = 3 \\times 9\\sqrt{3} = 27\\sqrt{3} \\approx 46.7654$.',
+              'Classical check: $(\\sqrt{3}/4) \\times (6\\sqrt{3})^2 = (\\sqrt{3}/4) \\times 108 = 27\\sqrt{3}$ — the two machines, built for different purposes, return the same number; the tangent bookkeeping is consistent with the area ledger.',
             ],
             answer: 'tangent length 3√3 ≈ 5.1962; side 6√3 ≈ 10.3923; s = 9√3 ≈ 15.5885; area 27√3 ≈ 46.7654.',
           },
@@ -1566,23 +1566,23 @@ export const lessonGeo703: Lesson = {
           {
             q: 'Two tangents from an external point P touch a circle at A and B, meeting at ∠APB = 44°. Find (i) the central angle ∠AOB, (ii) the base angles of the isosceles triangle PAB, and (iii) the angle the chord of contact AB subtends at a point C of the major arc. Then name the theorem that parts (ii) and (iii) verify together.',
             solution: [
-              '(i) Census: the kite $OAPB$ spends $90^\circ + 90^\circ$ at the contact points, so the angles at $O$ and $P$ are supplements — $\angle AOB = 180^\circ - 44^\circ = 136^\circ$.',
-              '(ii) Triangle $PAB$ is isosceles, because $PA = PB$ is the kite equality; its apex angle at $P$ is the given $44^\circ$, so the base angles agree: $\angle PAB = \angle ABP = (180^\circ - 44^\circ)/2 = 68^\circ$.',
-              '(iii) The chord of contact $AB$ subtends half its central angle at any point of the major arc: $\angle ACB = \tfrac{1}{2} \times 136^\circ = 68^\circ$.',
-              'Parts (ii) and (iii) agree at $68^\circ$, and that agreement IS the alternate segment theorem: the angle $\angle PAB$ between the tangent $PA$ and the chord $AB$ equals the angle in the alternate segment — here the inscribed angle at $C$ on the arc opposite the tangent.',
+              '(i) Census: the kite $OAPB$ spends $90^\\circ + 90^\\circ$ at the contact points, so the angles at $O$ and $P$ are supplements — $\\angle AOB = 180^\\circ - 44^\\circ = 136^\\circ$.',
+              '(ii) Triangle $PAB$ is isosceles, because $PA = PB$ is the kite equality; its apex angle at $P$ is the given $44^\\circ$, so the base angles agree: $\\angle PAB = \\angle ABP = (180^\\circ - 44^\\circ)/2 = 68^\\circ$.',
+              '(iii) The chord of contact $AB$ subtends half its central angle at any point of the major arc: $\\angle ACB = \\tfrac{1}{2} \\times 136^\\circ = 68^\\circ$.',
+              'Parts (ii) and (iii) agree at $68^\\circ$, and that agreement IS the alternate segment theorem: the angle $\\angle PAB$ between the tangent $PA$ and the chord $AB$ equals the angle in the alternate segment — here the inscribed angle at $C$ on the arc opposite the tangent.',
               'It was guaranteed in advance because the theorem is a theorem: the tangent at $A$ and the chord $AB$ are the same objects in both readings, so the two computations could not have disagreed. The complement law, the kite equality and the alternate segment theorem are three windows onto one figure.',
-              'Hence $\angle AOB = 136^\circ$, base angles $68^\circ$, and $\angle ACB = 68^\circ$ — the alternate segment theorem, witnessed on the chord of contact.',
+              'Hence $\\angle AOB = 136^\\circ$, base angles $68^\\circ$, and $\\angle ACB = 68^\\circ$ — the alternate segment theorem, witnessed on the chord of contact.',
             ],
             answer: '∠AOB = 136°; base angles 68°; ∠ACB = 68° — the alternate segment theorem on the chord of contact.',
           },
           {
             q: 'Run the full census on the classic seat: a circle of radius 3 with an external point P at distance OP = 5. Find (i) the tangent length, (ii) both whole angles ∠APB and ∠AOB to seven decimals, (iii) their sum, and (iv) the factored power-of-a-point preview (d + r)(d − r).',
             solution: [
-              '(i) The engine: $PA = \sqrt{d^2 - r^2} = \sqrt{25 - 9} = \sqrt{16} = 4$, and $PB = 4$ with it by the kite equality — the $3$-$4$-$5$ contact triangle, the founding witness of the lesson.',
-              '(ii) The half-angle at $P$: in the contact triangle, $\sin \angle APO = r/d = 3/5$, which the engine evaluates to $36.8698976^\circ$; doubling gives $\angle APB = 73.7397953^\circ$.',
-              'The half-angle at $O$ is its complement inside the contact triangle: $53.1301024^\circ$, doubled to $\angle AOB = 106.2602048^\circ$.',
-              '(iii) Sum: $73.7397953^\circ + 106.2602048^\circ = 180^\circ$ exactly — the census holding to the last decimal, with no rounding luck involved, because the complement is exact for every seat.',
-              '(iv) Factor the engine: $PA^2 = d^2 - r^2 = (d + r)(d - r) = 8 \times 2 = 16 = 4^2$ — the far cut times the near cut of the diameter through $P$, the first smile of the power of a point that Lesson 7.5 collects in full.',
+              '(i) The engine: $PA = \\sqrt{d^2 - r^2} = \\sqrt{25 - 9} = \\sqrt{16} = 4$, and $PB = 4$ with it by the kite equality — the $3$-$4$-$5$ contact triangle, the founding witness of the lesson.',
+              '(ii) The half-angle at $P$: in the contact triangle, $\\sin \\angle APO = r/d = 3/5$, which the engine evaluates to $36.8698976^\\circ$; doubling gives $\\angle APB = 73.7397953^\\circ$.',
+              'The half-angle at $O$ is its complement inside the contact triangle: $53.1301024^\\circ$, doubled to $\\angle AOB = 106.2602048^\\circ$.',
+              '(iii) Sum: $73.7397953^\\circ + 106.2602048^\\circ = 180^\\circ$ exactly — the census holding to the last decimal, with no rounding luck involved, because the complement is exact for every seat.',
+              '(iv) Factor the engine: $PA^2 = d^2 - r^2 = (d + r)(d - r) = 8 \\times 2 = 16 = 4^2$ — the far cut times the near cut of the diameter through $P$, the first smile of the power of a point that Lesson 7.5 collects in full.',
               'Every register of the lesson on one seat: engine, kite, census and the preview — four machines, four agreeing answers, and the seat small enough to check by hand.',
             ],
             answer: 'PA = 4; ∠APB ≈ 73.7397953°; ∠AOB ≈ 106.2602048°; sum exactly 180°; (d + r)(d − r) = 8 × 2 = 16 = PA².',

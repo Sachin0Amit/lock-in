@@ -400,7 +400,7 @@ export const lessonGeo304: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The equivalence in the last sentence deserves one honest line of proof, because it halves the work of every application. Order the lengths so that $a \le b \le c$. Then the two inequalities not mentioning the longest side are automatic: $a + c \ge b + 1 > b$ and $b + c > a$ hold for any positive lengths with $c$ largest. So of the three pair-sum demands, only $a + b > c$ can ever fail — the screen may consult the longest side alone. The engine verifies this single-screen law across the entire census of the lesson: for every one of the $220$ ordered triples with $1 \le a \le b \le c \le 10$, the three-inequality verdict and the one-inequality verdict agree exactly.',
+      text: 'The equivalence in the last sentence deserves one honest line of proof, because it halves the work of every application. Order the lengths so that $a \\le b \\le c$. Then the two inequalities not mentioning the longest side are automatic: $a + c \\ge b + 1 > b$ and $b + c > a$ hold for any positive lengths with $c$ largest. So of the three pair-sum demands, only $a + b > c$ can ever fail — the screen may consult the longest side alone. The engine verifies this single-screen law across the entire census of the lesson: for every one of the $220$ ordered triples with $1 \\le a \\le b \\le c \\le 10$, the three-inequality verdict and the one-inequality verdict agree exactly.',
     },
     {
       kind: 'derivation',
@@ -451,7 +451,7 @@ export const lessonGeo304: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The inequality is STRICT, and the strictness is not pedantry — it is the boundary between geometry and its collapse. Suppose the three lengths satisfy $a + b = c$ with $a \le b \le c$. Place the sides of lengths $a$ and $b$ end to end along a line and they exactly span the length $c$: the would-be vertex $A$ lands ON the line $BC$, the three points are collinear, and the region enclosed is empty. The engine watches this collapse happen numerically on the witness family: hold $a = 3$ and $b = 5$ fixed and let the third side grow $c = 7$, $7.5$, $7.9$, $8$ — the apex slides down its arc of radius $5$ about $C$, its height above the line dying through $4.330127$, $3.353843$, $1.606168$ to exactly $0$. At $c = 8$ the area is $0$ and no triangle exists; for every $c$ strictly between $|5 - 3| = 2$ and $8$ the apex lifts off and the triangle is genuine.',
+      text: 'The inequality is STRICT, and the strictness is not pedantry — it is the boundary between geometry and its collapse. Suppose the three lengths satisfy $a + b = c$ with $a \\le b \\le c$. Place the sides of lengths $a$ and $b$ end to end along a line and they exactly span the length $c$: the would-be vertex $A$ lands ON the line $BC$, the three points are collinear, and the region enclosed is empty. The engine watches this collapse happen numerically on the witness family: hold $a = 3$ and $b = 5$ fixed and let the third side grow $c = 7$, $7.5$, $7.9$, $8$ — the apex slides down its arc of radius $5$ about $C$, its height above the line dying through $4.330127$, $3.353843$, $1.606168$ to exactly $0$. At $c = 8$ the area is $0$ and no triangle exists; for every $c$ strictly between $|5 - 3| = 2$ and $8$ the apex lifts off and the triangle is genuine.',
     },
     {
       kind: 'callout',
@@ -466,7 +466,7 @@ export const lessonGeo304: Lesson = {
     },
     {
       kind: 'para',
-      text: 'How generous is the existence law? The engine answers with a census. Take every ordered triple $1 \le a \le b \le c \le 10$ — there are $220$ of these candidates — and run the screen $a + b > c$ on each. Exactly $125$ pass: those, and only those, are the integer triangles with sides up to $10$. The other $95$ fail, every one of them through the longest side ($a + b \le c$; the single-screen law guarantees no other failure mode exists). The table below is the census by longest side, and its last column carries a compact surprise: the count of genuine triples with longest side $c$ is exactly $\\frac{(c+1)^2}{4}$ rounded down — the closed form $\\lfloor (c+1)^2/4 \\rfloor$ — which the engine verifies column by column.',
+      text: 'How generous is the existence law? The engine answers with a census. Take every ordered triple $1 \\le a \\le b \\le c \\le 10$ — there are $220$ of these candidates — and run the screen $a + b > c$ on each. Exactly $125$ pass: those, and only those, are the integer triangles with sides up to $10$. The other $95$ fail, every one of them through the longest side ($a + b \\le c$; the single-screen law guarantees no other failure mode exists). The table below is the census by longest side, and its last column carries a compact surprise: the count of genuine triples with longest side $c$ is exactly $\\frac{(c+1)^2}{4}$ rounded down — the closed form $\\lfloor (c+1)^2/4 \\rfloor$ — which the engine verifies column by column.',
     },
     {
       kind: 'table',

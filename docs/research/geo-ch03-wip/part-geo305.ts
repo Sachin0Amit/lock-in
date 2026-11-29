@@ -609,12 +609,12 @@ export const lessonGeo305: Lesson = {
     {
       kind: 'derivation',
       title: 'Menelaus\u2019s theorem by perpendicular telescoping',
-      statement: 'Let the transversal $\ell$ meet the lines $BC$, $CA$, $AB$ at $D$, $E$, $F$, none of them a vertex. Then the directed product $\\frac{BD}{DC} \\cdot \\frac{CE}{EA} \\cdot \\frac{AF}{FB}$ equals $-1$.',
+      statement: 'Let the transversal $\\ell$ meet the lines $BC$, $CA$, $AB$ at $D$, $E$, $F$, none of them a vertex. Then the directed product $\\frac{BD}{DC} \\cdot \\frac{CE}{EA} \\cdot \\frac{AF}{FB}$ equals $-1$.',
       steps: [
         {
           label: 'Drop perpendiculars to the transversal',
           formula: 'BB\u2032 \\perp \\ell, \\quad CC\u2032 \\perp \\ell, \\quad AA\u2032 \\perp \\ell',
-          explanation: 'From $B$, $C$ and $A$ drop perpendiculars to $\ell$, with feet $B\u2032$, $C\u2032$ and $A\u2032$. At the landing point $D$ the two lines $BC$ and $\ell$ cross, so the triangles $DBB\u2032$ and $DCC\u2032$ have right angles at $B\u2032$ and $C\u2032$ and vertical angles at $D$ \u2014 similar by AA. The same pairings form at $E$ (triangles $ECC\u2032$ and $EAA\u2032$) and at $F$ (triangles $AFA\u2032$ and $BFB\u2032$).',
+          explanation: 'From $B$, $C$ and $A$ drop perpendiculars to $\\ell$, with feet $B\u2032$, $C\u2032$ and $A\u2032$. At the landing point $D$ the two lines $BC$ and $\\ell$ cross, so the triangles $DBB\u2032$ and $DCC\u2032$ have right angles at $B\u2032$ and $C\u2032$ and vertical angles at $D$ \u2014 similar by AA. The same pairings form at $E$ (triangles $ECC\u2032$ and $EAA\u2032$) and at $F$ (triangles $AFA\u2032$ and $BFB\u2032$).',
         },
         {
           label: 'Read the three magnitude ratios',

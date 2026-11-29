@@ -1608,7 +1608,7 @@ export const lessonGeo302: Lesson = {
       kind: 'callout',
       tone: 'theorem',
       title: 'SAS \u2014 side-angle-side (Euclid I.4)',
-      text: 'If two sides of one triangle are equal to two sides of another, and the angles INCLUDED between those pairs of sides are equal, then the triangles are congruent: in symbols, $AB = A\u2032B\u2032$, $BC = B\u2032C\u2032$ and $\angle B = \angle B\u2032$ imply $\triangle ABC \cong \triangle A\u2032B\u2032C\u2032$ \u2014 provided the angle $\angle B$ sits at the vertex shared by the sides $AB$ and $BC$, and likewise for the primed copy. All six facts of the correspondence follow from these three.',
+      text: 'If two sides of one triangle are equal to two sides of another, and the angles INCLUDED between those pairs of sides are equal, then the triangles are congruent: in symbols, $AB = A\u2032B\u2032$, $BC = B\u2032C\u2032$ and $\\angle B = \\angle B\u2032$ imply $\\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032$ \u2014 provided the angle $\\angle B$ sits at the vertex shared by the sides $AB$ and $BC$, and likewise for the primed copy. All six facts of the correspondence follow from these three.',
     },
     {
       kind: 'para',
@@ -1617,7 +1617,7 @@ export const lessonGeo302: Lesson = {
     {
       kind: 'derivation',
       title: 'Why SAS works: the superposition argument',
-      statement: 'Suppose $AB = A\u2032B\u2032$, $\angle B = \angle B\u2032$ and $BC = B\u2032C\u2032$, with each angle included between its two sides. Then $\triangle ABC \cong \triangle A\u2032B\u2032C\u2032$: every remaining fact follows from the three given.',
+      statement: 'Suppose $AB = A\u2032B\u2032$, $\\angle B = \\angle B\u2032$ and $BC = B\u2032C\u2032$, with each angle included between its two sides. Then $\\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032$: every remaining fact follows from the three given.',
       steps: [
         {
           label: 'Place the first vertex pair',
@@ -1648,23 +1648,23 @@ export const lessonGeo302: Lesson = {
     },
     {
       kind: 'para',
-      text: 'A concrete witness, built twice. Take the SAS data \u201csides 6 and 8 enclosing a right angle\u201d and build it with the 6 along the horizontal arm and the 8 along the vertical arm: vertices $(0, 0)$, $(6, 0)$, $(0, 8)$, third side $\sqrt{36 + 64} = 10$. Now swap the roles \u2014 8 along the horizontal, 6 along the vertical: vertices $(0, 0)$, $(8, 0)$, $(0, 6)$, and the third side is $\sqrt{64 + 36} = 10$ again. The two builds share the side multiset $\{6, 8, 10\}$ (the engine confirms both closures), and the correspondence $A \to A$, $B \to C$, $C \to B$ \u2014 realized by the reflection across $y = x$, lesson 3.1\u2019s mirror witness \u2014 carries one onto the other. The data had three numbers in it; the triangle came out with all six facts fixed. That is what a checkpoint set does, and it is why SAS is worth memorising as a shape, not just as an acronym.',
+      text: 'A concrete witness, built twice. Take the SAS data \u201csides 6 and 8 enclosing a right angle\u201d and build it with the 6 along the horizontal arm and the 8 along the vertical arm: vertices $(0, 0)$, $(6, 0)$, $(0, 8)$, third side $\\sqrt{36 + 64} = 10$. Now swap the roles \u2014 8 along the horizontal, 6 along the vertical: vertices $(0, 0)$, $(8, 0)$, $(0, 6)$, and the third side is $\\sqrt{64 + 36} = 10$ again. The two builds share the side multiset $\{6, 8, 10\}$ (the engine confirms both closures), and the correspondence $A \\to A$, $B \\to C$, $C \\to B$ \u2014 realized by the reflection across $y = x$, lesson 3.1\u2019s mirror witness \u2014 carries one onto the other. The data had three numbers in it; the triangle came out with all six facts fixed. That is what a checkpoint set does, and it is why SAS is worth memorising as a shape, not just as an acronym.',
     },
     {
       kind: 'callout',
       tone: 'theorem',
       title: 'ASA \u2014 angle-side-angle (Euclid I.26, first half)',
-      text: 'If one side of a triangle and the two angles ADJACENT to it (at its two endpoints) are equal to the corresponding side and adjacent angles of another triangle, the triangles are congruent: $\angle A = \angle A\u2032$, $AB = A\u2032B\u2032$ and $\angle B = \angle B\u2032$ imply $\triangle ABC \cong \triangle A\u2032B\u2032C\u2032$. Here the side is included between the two angles \u2014 the mirror image of SAS\u2019s demand.',
+      text: 'If one side of a triangle and the two angles ADJACENT to it (at its two endpoints) are equal to the corresponding side and adjacent angles of another triangle, the triangles are congruent: $\\angle A = \\angle A\u2032$, $AB = A\u2032B\u2032$ and $\\angle B = \\angle B\u2032$ imply $\\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032$. Here the side is included between the two angles \u2014 the mirror image of SAS\u2019s demand.',
     },
     {
       kind: 'para',
-      text: 'The proof idea, in our own words: lay the equal side on the equal side; at each endpoint, the equal adjacent angle pins the direction of the second side, so both remaining sides are rays with fixed starts and fixed directions; equal rays from two fixed endpoints meet in exactly one point, so the third vertex is forced and with it the third side and the third angle. Euclid proves this as the first half of I.26, and the proposition is deliberately doubled \u2014 the same proposition carries ASA and AAS together, which is the next stop. The pinned closure worth remembering: given $\angle B = 30^\circ$ and $\angle C = 60^\circ$ on a fixed side, the angle sum forces $\angle A = 180 - 30 - 60 = 90^\circ$, and the triangle closes as the half-equilateral with sides $1$, $\sqrt{3}$, $2$ \u2014 the engine checks $1^2 + (\sqrt{3})^2 = 4 = 2^2$ and the common sine ratio $2$. The angles were never three independent facts; two of them carry the third.',
+      text: 'The proof idea, in our own words: lay the equal side on the equal side; at each endpoint, the equal adjacent angle pins the direction of the second side, so both remaining sides are rays with fixed starts and fixed directions; equal rays from two fixed endpoints meet in exactly one point, so the third vertex is forced and with it the third side and the third angle. Euclid proves this as the first half of I.26, and the proposition is deliberately doubled \u2014 the same proposition carries ASA and AAS together, which is the next stop. The pinned closure worth remembering: given $\\angle B = 30^\\circ$ and $\\angle C = 60^\\circ$ on a fixed side, the angle sum forces $\\angle A = 180 - 30 - 60 = 90^\\circ$, and the triangle closes as the half-equilateral with sides $1$, $\\sqrt{3}$, $2$ \u2014 the engine checks $1^2 + (\\sqrt{3})^2 = 4 = 2^2$ and the common sine ratio $2$. The angles were never three independent facts; two of them carry the third.',
     },
     {
       kind: 'callout',
       tone: 'theorem',
       title: 'AAS \u2014 angle-angle-side (Euclid I.26, second half)',
-      text: 'If two angles of one triangle equal two angles of another, and ANY corresponding side of one equals the corresponding side of the other (included or not), the triangles are congruent: for instance $\angle A = \angle A\u2032$, $\angle B = \angle B\u2032$ and $BC = B\u2032C\u2032$ imply $\triangle ABC \cong \triangle A\u2032B\u2032C\u2032$ \u2014 even though the side $BC$ sits opposite the angle $A$, not between the two given angles.',
+      text: 'If two angles of one triangle equal two angles of another, and ANY corresponding side of one equals the corresponding side of the other (included or not), the triangles are congruent: for instance $\\angle A = \\angle A\u2032$, $\\angle B = \\angle B\u2032$ and $BC = B\u2032C\u2032$ imply $\\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032$ \u2014 even though the side $BC$ sits opposite the angle $A$, not between the two given angles.',
     },
     {
       kind: 'derivation',
@@ -1673,17 +1673,17 @@ export const lessonGeo302: Lesson = {
       steps: [
         {
           label: 'Count the freedom',
-          explanation: 'A triangle\u2019s angles sum to $180^\circ$ (lesson 2.4, Euclid I.32). Given two angles, the third is not data \u2014 it is arithmetic: $\angle C = 180^\circ - \angle A - \angle B$.',
+          explanation: 'A triangle\u2019s angles sum to $180^\\circ$ (lesson 2.4, Euclid I.32). Given two angles, the third is not data \u2014 it is arithmetic: $\\angle C = 180^\\circ - \\angle A - \\angle B$.',
         },
         {
           label: 'Force the third angle',
-          formula: '\\angle A = 50^\circ,\\ \\angle B = 60^\circ \\;\\Rightarrow\\; \\angle C = 70^\circ',
-          explanation: 'The pair $(50^\circ, 60^\circ)$ pins $\angle C = 70^\circ$ in every triangle that carries it \u2014 the engine\u2019s closure check. No measurement of $\angle C$ is ever needed.',
+          formula: '\\angle A = 50^\\circ,\\ \\angle B = 60^\\circ \\;\\Rightarrow\\; \\angle C = 70^\\circ',
+          explanation: 'The pair $(50^\\circ, 60^\\circ)$ pins $\\angle C = 70^\\circ$ in every triangle that carries it \u2014 the engine\u2019s closure check. No measurement of $\\angle C$ is ever needed.',
         },
         {
           label: 'Re-read the side\u2019s position',
           formula: '(A, B, a) \\;\\longrightarrow\\; (B, C, a)',
-          explanation: 'The side $a = BC$ was \u201cnon-included\u201d relative to the given pair $(A, B)$, because $\angle A$ sits away from it. But relative to the FOUND pair $(B, C)$, the side $a$ is exactly the included side \u2014 its endpoints are $B$ and $C$, the two vertices of the found angles.',
+          explanation: 'The side $a = BC$ was \u201cnon-included\u201d relative to the given pair $(A, B)$, because $\\angle A$ sits away from it. But relative to the FOUND pair $(B, C)$, the side $a$ is exactly the included side \u2014 its endpoints are $B$ and $C$, the two vertices of the found angles.',
         },
         {
           label: 'Invoke ASA',
@@ -1696,7 +1696,7 @@ export const lessonGeo302: Lesson = {
       kind: 'callout',
       tone: 'theorem',
       title: 'SSS \u2014 side-side-side (Euclid I.8)',
-      text: 'If the three sides of one triangle are equal to the three sides of another, correspondingly, then the triangles are congruent: $a = a\u2032$, $b = b\u2032$ and $c = c\u2032$ imply $\triangle ABC \cong \triangle A\u2032B\u2032C\u2032$. Lesson 3.1 ran this as the SSS distance check on the witness pair; here it enters the roster as a certified criterion.',
+      text: 'If the three sides of one triangle are equal to the three sides of another, correspondingly, then the triangles are congruent: $a = a\u2032$, $b = b\u2032$ and $c = c\u2032$ imply $\\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032$. Lesson 3.1 ran this as the SSS distance check on the witness pair; here it enters the roster as a certified criterion.',
     },
     {
       kind: 'para',
@@ -1706,12 +1706,12 @@ export const lessonGeo302: Lesson = {
       kind: 'callout',
       tone: 'theorem',
       title: 'RHS \u2014 right angle, hypotenuse, side (the right-triangle criterion)',
-      text: 'If the hypotenuse and one leg of a right triangle are equal to the hypotenuse and one leg of another right triangle, the triangles are congruent: right angle, $13 = 13$ on the hypotenuses and $5 = 5$ on one leg of each imply congruence. The other leg is not data \u2014 it is forced: $x = \sqrt{13^2 - 5^2} = \sqrt{169 - 25} = 12$, a unique length, so the pair closes to $\{5, 12, 13\}$ on both sides and SSS finishes the argument.',
+      text: 'If the hypotenuse and one leg of a right triangle are equal to the hypotenuse and one leg of another right triangle, the triangles are congruent: right angle, $13 = 13$ on the hypotenuses and $5 = 5$ on one leg of each imply congruence. The other leg is not data \u2014 it is forced: $x = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = 12$, a unique length, so the pair closes to $\{5, 12, 13\}$ on both sides and SSS finishes the argument.',
     },
     {
       kind: 'derivation',
       title: 'Why RHS works: the Pythagoras closure',
-      statement: 'In a right triangle, the hypotenuse $h$ and one leg $p$ force the other leg: $q = \sqrt{h^2 - p^2}$ is a single positive number, so a right triangle is determined by $(h, p)$ up to congruence.',
+      statement: 'In a right triangle, the hypotenuse $h$ and one leg $p$ force the other leg: $q = \\sqrt{h^2 - p^2}$ is a single positive number, so a right triangle is determined by $(h, p)$ up to congruence.',
       steps: [
         {
           label: 'Write the constraint',
@@ -1725,7 +1725,7 @@ export const lessonGeo302: Lesson = {
         },
         {
           label: 'Take the unique positive root',
-          formula: 'q = \sqrt{144} = 12',
+          formula: 'q = \\sqrt{144} = 12',
           explanation: 'A length must be positive, so the negative root is discarded as a number with no geometric meaning: the leg is $12$, exactly, in every triangle carrying the data. Uniqueness is the whole point \u2014 there is no second value for the leg to take.',
         },
         {
@@ -1733,11 +1733,11 @@ export const lessonGeo302: Lesson = {
           explanation: 'Both triangles now have side multiset $\{5, 12, 13\}$, and the SSS criterion (I.8) certifies the congruence. RHS is thus SSS in disguise, with Pythagoras doing the disguise\u2019s zip.',
         },
       ],
-      result: 'RHS holds: right angle + hypotenuse + one leg is a checkpoint set, because $\sqrt{h^2 - p^2}$ is a unique length. The school name RHS (right-angle-hypotenuse-side) is the NCERT Class 7 convention; the substance is classical.',
+      result: 'RHS holds: right angle + hypotenuse + one leg is a checkpoint set, because $\\sqrt{h^2 - p^2}$ is a unique length. The school name RHS (right-angle-hypotenuse-side) is the NCERT Class 7 convention; the substance is classical.',
     },
     {
       kind: 'para',
-      text: 'One more observation before the failures, and it is the sharpest one in the lesson: LOOK AT RHS\u2019S SHAPE. The right angle is opposite the hypotenuse \u2014 not between the hypotenuse and the named leg. Structurally, RHS is SSA-shaped data: an angle opposite one of the two named sides, exactly the shape we are about to execute. It works anyway, and the reason is worth saying out loud: the angle is not just any angle, it is a RIGHT angle, and Pythagoras converts the freedom that normally dooms SSA (two possible third sides) into a single forced length $\sqrt{h^2 - p^2}$. RHS is the one SSA-shaped exception that survives, and it survives for a reason you can compute. This is also why the criterion is a genuine shortcut on right triangles: name the right angle, match hypotenuse and one leg, and you never touch the second leg at all \u2014 it closes itself.',
+      text: 'One more observation before the failures, and it is the sharpest one in the lesson: LOOK AT RHS\u2019S SHAPE. The right angle is opposite the hypotenuse \u2014 not between the hypotenuse and the named leg. Structurally, RHS is SSA-shaped data: an angle opposite one of the two named sides, exactly the shape we are about to execute. It works anyway, and the reason is worth saying out loud: the angle is not just any angle, it is a RIGHT angle, and Pythagoras converts the freedom that normally dooms SSA (two possible third sides) into a single forced length $\\sqrt{h^2 - p^2}$. RHS is the one SSA-shaped exception that survives, and it survives for a reason you can compute. This is also why the criterion is a genuine shortcut on right triangles: name the right angle, match hypotenuse and one leg, and you never touch the second leg at all \u2014 it closes itself.',
     },
     {
       kind: 'callout',
@@ -1755,7 +1755,7 @@ export const lessonGeo302: Lesson = {
     },
     {
       kind: 'para',
-      text: 'AAA first, because it dies fastest. Take an equilateral triangle of side 1 and an equilateral triangle of side 2. Every angle in the first is $60^\circ$; every angle in the second is $60^\circ$; the two triangles therefore match on ALL THREE ANGLES \u2014 the AAA checkpoints pass completely. Are they congruent? No: a side of one is 1 and the corresponding side of the other is 2, and no rigid motion \u2014 which never stretches \u2014 can carry a segment of length 1 onto a segment of length 2. The perimeters disagree ($3$ against $6$), the areas disagree ($\sqrt{3}/4 \approx 0.433013$ against $\sqrt{3} \approx 1.732051$, a ratio of exactly $4$), and even the heights disagree ($\sqrt{3}/2 \approx 0.866025$ against $\sqrt{3}$). Equal angles fix the SHAPE of a triangle and say nothing \u2014 not one thing \u2014 about its SIZE.',
+      text: 'AAA first, because it dies fastest. Take an equilateral triangle of side 1 and an equilateral triangle of side 2. Every angle in the first is $60^\\circ$; every angle in the second is $60^\\circ$; the two triangles therefore match on ALL THREE ANGLES \u2014 the AAA checkpoints pass completely. Are they congruent? No: a side of one is 1 and the corresponding side of the other is 2, and no rigid motion \u2014 which never stretches \u2014 can carry a segment of length 1 onto a segment of length 2. The perimeters disagree ($3$ against $6$), the areas disagree ($\\sqrt{3}/4 \\approx 0.433013$ against $\\sqrt{3} \\approx 1.732051$, a ratio of exactly $4$), and even the heights disagree ($\\sqrt{3}/2 \\approx 0.866025$ against $\\sqrt{3}$). Equal angles fix the SHAPE of a triangle and say nothing \u2014 not one thing \u2014 about its SIZE.',
     },
     {
       kind: 'callout',
@@ -1765,11 +1765,11 @@ export const lessonGeo302: Lesson = {
     },
     {
       kind: 'para',
-      text: 'SSA dies more slowly, and the manner of its death is the most instructive construction in elementary geometry. The data: at a point $B$, an angle of $30^\circ$ opening from a base line; along the upper arm of that angle, a swing side of length $7$; along the base line itself, a side of length $10$ reaching to $C$. So far this is exactly SAS-shaped \u2014 two sides and an angle \u2014 but look at where the angle sits: it is at $B$, between the swing side $BA$ and the base side $BC$ in one reading, yet the letter-shaped description \u201ctwo sides and an angle opposite one of them\u201d is what SSA names, as the next section drills. Drop the altitude from the swing side\u2019s endpoint: its height is $h = 7 \sin 30^\circ = 3.5$, and its foot sits $7 \cos 30^\circ = 7\sqrt{3}/2 \approx 6.062178$ from $B$ along the base line. Now swing the length-7 side about $B$: its endpoint traces a circle of radius 7, and every point of that circle at height $3.5$ is a legal resting place for $A$. There are TWO such points \u2014 one with its foot inside the span $BC$, one with its foot on the far side of $B$ \u2014 and they are different points.',
+      text: 'SSA dies more slowly, and the manner of its death is the most instructive construction in elementary geometry. The data: at a point $B$, an angle of $30^\\circ$ opening from a base line; along the upper arm of that angle, a swing side of length $7$; along the base line itself, a side of length $10$ reaching to $C$. So far this is exactly SAS-shaped \u2014 two sides and an angle \u2014 but look at where the angle sits: it is at $B$, between the swing side $BA$ and the base side $BC$ in one reading, yet the letter-shaped description \u201ctwo sides and an angle opposite one of them\u201d is what SSA names, as the next section drills. Drop the altitude from the swing side\u2019s endpoint: its height is $h = 7 \\sin 30^\\circ = 3.5$, and its foot sits $7 \\cos 30^\\circ = 7\\sqrt{3}/2 \\approx 6.062178$ from $B$ along the base line. Now swing the length-7 side about $B$: its endpoint traces a circle of radius 7, and every point of that circle at height $3.5$ is a legal resting place for $A$. There are TWO such points \u2014 one with its foot inside the span $BC$, one with its foot on the far side of $B$ \u2014 and they are different points.',
     },
     {
       kind: 'para',
-      text: 'Two legal resting places means TWO TRIANGLES on one data set, and Figure 1 draws both on the same base: triangle $ABC$ with the foot of the altitude between $B$ and $C$, and triangle $A\u2032BC$ with the foot beyond $B$. Count what each triangle keeps: the swing side $BA = BA\u2032 = 7$, the base $BC = 10$, the angle at $B$ made with the base LINE equal to $30^\circ$ in both constructions. The third sides are the killers. For the first triangle, $c_1 = \sqrt{(10 - 6.062178)^2 + 3.5^2} = \sqrt{149 - 70\sqrt{3}} \approx 5.268438$. For the second, $c_2 = \sqrt{(10 + 6.062178)^2 + 3.5^2} = \sqrt{149 + 70\sqrt{3}} \approx 16.439086$. One data set, third sides $5.268438$ and $16.439086$: the triangles are visibly, wildly different, and the engine has recomputed both values by trigonometry AND by coordinates before we dared print them.',
+      text: 'Two legal resting places means TWO TRIANGLES on one data set, and Figure 1 draws both on the same base: triangle $ABC$ with the foot of the altitude between $B$ and $C$, and triangle $A\u2032BC$ with the foot beyond $B$. Count what each triangle keeps: the swing side $BA = BA\u2032 = 7$, the base $BC = 10$, the angle at $B$ made with the base LINE equal to $30^\\circ$ in both constructions. The third sides are the killers. For the first triangle, $c_1 = \\sqrt{(10 - 6.062178)^2 + 3.5^2} = \\sqrt{149 - 70\\sqrt{3}} \\approx 5.268438$. For the second, $c_2 = \\sqrt{(10 + 6.062178)^2 + 3.5^2} = \\sqrt{149 + 70\\sqrt{3}} \\approx 16.439086$. One data set, third sides $5.268438$ and $16.439086$: the triangles are visibly, wildly different, and the engine has recomputed both values by trigonometry AND by coordinates before we dared print them.',
     },
     {
       kind: 'figure',
@@ -1794,7 +1794,7 @@ export const lessonGeo302: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Honesty time, because the figure deserves a careful sentence and the engine insists on it. In the DRAWN pair, the interior angle at $B$ reads $30^\circ$ in the fat triangle and $150^\circ$ in the thin one \u2014 the two triangles share the angle\u2019s SINE, not the angle itself, and $\sin 30^\circ = \sin 150^\circ = 1/2$ is the exact fault line that the law of sines exposes in every SSA data set. Read the labels LITERALLY \u2014 interior angle $A = 30^\circ$ with the adjacent side $b = 7$ and the opposite side $a = 10$ \u2014 and the data has in fact a UNIQUE solution, because $a = 10 > b = 7$ leaves no room for a second interior fit: the law of cosines quadratic $c^2 - 7\sqrt{3} \\cdot c - 51 = 0$ has one positive root, $c = (7\\sqrt{3} + \\sqrt{351})/2 \\approx 15.429675$. The classic TWO-interior-solution ambiguity needs the opposite side strictly between the altitude and the adjacent side \u2014 the window $b \\sin A < a < b$ \u2014 and the cleanest way to see it is to keep $A = 30^\circ$ and $b = 7$ but shrink the opposite side to $a = 5$: now $3.5 < 5 < 7$, the quadratic becomes $c^2 - 7\\sqrt{3} \\cdot c + 24 = 0$, and BOTH roots are positive: $c = (7\\sqrt{3} \\pm \\sqrt{51})/2 \\approx 2.491464$ or $9.632892$. Two triangles, the same interior angle $30^\circ$ at $A$ in each, the same $b = 7$, the same $a = 5$ \u2014 the genuine ambiguous case, and Illustration 2 below walks it end to end.',
+      text: 'Honesty time, because the figure deserves a careful sentence and the engine insists on it. In the DRAWN pair, the interior angle at $B$ reads $30^\\circ$ in the fat triangle and $150^\\circ$ in the thin one \u2014 the two triangles share the angle\u2019s SINE, not the angle itself, and $\\sin 30^\\circ = \\sin 150^\\circ = 1/2$ is the exact fault line that the law of sines exposes in every SSA data set. Read the labels LITERALLY \u2014 interior angle $A = 30^\\circ$ with the adjacent side $b = 7$ and the opposite side $a = 10$ \u2014 and the data has in fact a UNIQUE solution, because $a = 10 > b = 7$ leaves no room for a second interior fit: the law of cosines quadratic $c^2 - 7\\sqrt{3} \\cdot c - 51 = 0$ has one positive root, $c = (7\\sqrt{3} + \\sqrt{351})/2 \\approx 15.429675$. The classic TWO-interior-solution ambiguity needs the opposite side strictly between the altitude and the adjacent side \u2014 the window $b \\sin A < a < b$ \u2014 and the cleanest way to see it is to keep $A = 30^\\circ$ and $b = 7$ but shrink the opposite side to $a = 5$: now $3.5 < 5 < 7$, the quadratic becomes $c^2 - 7\\sqrt{3} \\cdot c + 24 = 0$, and BOTH roots are positive: $c = (7\\sqrt{3} \\pm \\sqrt{51})/2 \\approx 2.491464$ or $9.632892$. Two triangles, the same interior angle $30^\\circ$ at $A$ in each, the same $b = 7$, the same $a = 5$ \u2014 the genuine ambiguous case, and Illustration 2 below walks it end to end.',
     },
     {
       kind: 'table',
@@ -1810,7 +1810,7 @@ export const lessonGeo302: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The census is the honest general condition, stated as a remark rather than a theorem: with $A$ acute, the SSA data $(A, b, a)$ builds no triangle when $a < b \sin A$, exactly one right triangle when $a = b \sin A$, two distinct triangles when $b \sin A < a < b$, and one again when $a \\ge b$. And when the given angle is right or obtuse the ambiguity vanishes altogether \u2014 the supplement of an obtuse angle cannot fit beside it inside $180^\circ$ \u2014 which is precisely the doorway RHS walks through. We do not ask you to memorise the regime for this lesson\u2019s exam; we ask you to remember the two-line summary: SSA is not a criterion because its data can be worn by two different triangles, and the window where that happens is $b \sin A < a < b$.',
+      text: 'The census is the honest general condition, stated as a remark rather than a theorem: with $A$ acute, the SSA data $(A, b, a)$ builds no triangle when $a < b \\sin A$, exactly one right triangle when $a = b \\sin A$, two distinct triangles when $b \\sin A < a < b$, and one again when $a \\ge b$. And when the given angle is right or obtuse the ambiguity vanishes altogether \u2014 the supplement of an obtuse angle cannot fit beside it inside $180^\\circ$ \u2014 which is precisely the doorway RHS walks through. We do not ask you to memorise the regime for this lesson\u2019s exam; we ask you to remember the two-line summary: SSA is not a criterion because its data can be worn by two different triangles, and the window where that happens is $b \\sin A < a < b$.',
     },
     {
       kind: 'callout',
@@ -1824,7 +1824,7 @@ export const lessonGeo302: Lesson = {
     { kind: 'heading', text: 'The included-angle discipline: one preposition decides' },
     {
       kind: 'para',
-      text: 'Here is the trap in its purest form, drawn in Figure 3. On the left: two sides named, $PQ = 5$ and $PR = 7$, and an angle of $50^\circ$ at $P$ \u2014 the vertex where those two sides MEET. That angle is included between the named sides, the data is SAS, and the third side is forced (the engine\u2019s two-build witness showed the forcing concretely: the 6-8-10 pair). On the right: two sides named, $PQ = 5$ and $QR = 7$, and an angle of $40^\circ$ at $P$ \u2014 a vertex where only ONE of the named sides lives. The angle is opposite the side $QR$; it is NOT included; the data is SSA, and the previous section\u2019s two triangles are what that freedom becomes. Same letters on the page, same count of sides and angles \u2014 three facts each \u2014 and one preposition separates a theorem from a falsehood. This is why examiners write \u201cthe angle INCLUDED between\u201d with ritual care, and why you should read every data set with a finger on the vertex: WHERE does the angle sit?',
+      text: 'Here is the trap in its purest form, drawn in Figure 3. On the left: two sides named, $PQ = 5$ and $PR = 7$, and an angle of $50^\\circ$ at $P$ \u2014 the vertex where those two sides MEET. That angle is included between the named sides, the data is SAS, and the third side is forced (the engine\u2019s two-build witness showed the forcing concretely: the 6-8-10 pair). On the right: two sides named, $PQ = 5$ and $QR = 7$, and an angle of $40^\\circ$ at $P$ \u2014 a vertex where only ONE of the named sides lives. The angle is opposite the side $QR$; it is NOT included; the data is SSA, and the previous section\u2019s two triangles are what that freedom becomes. Same letters on the page, same count of sides and angles \u2014 three facts each \u2014 and one preposition separates a theorem from a falsehood. This is why examiners write \u201cthe angle INCLUDED between\u201d with ritual care, and why you should read every data set with a finger on the vertex: WHERE does the angle sit?',
     },
     {
       kind: 'figure',
@@ -1837,7 +1837,7 @@ export const lessonGeo302: Lesson = {
     },
     {
       kind: 'para',
-      text: 'And when the data arrives in the WRONG shape \u2014 an angle opposite a named side, no inclusion anywhere \u2014 there is a repair move worth its weight in marks, and Exercise 9 and the illustration below both run it. Step one: find the missing angle by the angle sum, $180^\circ$ minus the two known angles. Step two: re-read the side\u2019s position relative to the NEW pair of angles \u2014 a side that was opposite a given angle is very often included between a given angle and a found one. Step three: cite the criterion the data has BECOME (usually ASA, sometimes SAS), never the shape it arrived in. The repair never adds information \u2014 the angle sum is arithmetic, not measurement \u2014 it only re-clothes information you already owned. What it buys is a licensed conclusion in place of a shrug.',
+      text: 'And when the data arrives in the WRONG shape \u2014 an angle opposite a named side, no inclusion anywhere \u2014 there is a repair move worth its weight in marks, and Exercise 9 and the illustration below both run it. Step one: find the missing angle by the angle sum, $180^\\circ$ minus the two known angles. Step two: re-read the side\u2019s position relative to the NEW pair of angles \u2014 a side that was opposite a given angle is very often included between a given angle and a found one. Step three: cite the criterion the data has BECOME (usually ASA, sometimes SAS), never the shape it arrived in. The repair never adds information \u2014 the angle sum is arithmetic, not measurement \u2014 it only re-clothes information you already owned. What it buys is a licensed conclusion in place of a shrug.',
     },
     /* -------------------------------------------------------------- */
     /* 5. the criteria map                                            */
@@ -1856,7 +1856,7 @@ export const lessonGeo302: Lesson = {
         ['ASA', 'two angles and the side INCLUDED between them (at their shared endpoints)', 'Euclid I.26, first half', 'congruent'],
         ['AAS', 'two angles and ANY corresponding side', 'Euclid I.26, second half, via the angle sum', 'congruent \u2014 ASA worn twice'],
         ['SSS', 'three sides', 'Euclid I.8, via the I.7 apex lemma', 'congruent'],
-        ['RHS', 'right angle, hypotenuse, one leg', 'Pythagoras: the other leg $\sqrt{h^2 - p^2}$ is unique', 'congruent \u2014 the SSA-shaped exception'],
+        ['RHS', 'right angle, hypotenuse, one leg', 'Pythagoras: the other leg $\\sqrt{h^2 - p^2}$ is unique', 'congruent \u2014 the SSA-shaped exception'],
         ['AAA', 'three angles', 'no proposition \u2014 the equilateral witness, side 1 vs side 2', 'NOT a criterion \u2014 similarity instead'],
         ['SSA', 'two sides and an angle OPPOSITE one of them', 'no proposition \u2014 the ambiguous case, two triangles on one data set', 'NOT a criterion \u2014 the ambiguous window $b \\sin A < a < b$'],
       ],
@@ -1880,15 +1880,15 @@ export const lessonGeo302: Lesson = {
     },
     {
       kind: 'example',
-      title: 'Correspondence-first: in the figure, $ABCD$ is a quadrilateral with $AB = DC$ and $\angle ABC = \angle DCB$, and $BC$ is of course common. Prove that triangle $ABC \cong$ triangle $DCB$, and find $\angle BAC$ when $\angle ABC = 55^\circ$ and $\angle ACB = 75^\circ$.',
+      title: 'Correspondence-first: in the figure, $ABCD$ is a quadrilateral with $AB = DC$ and $\\angle ABC = \\angle DCB$, and $BC$ is of course common. Prove that triangle $ABC \\cong$ triangle $DCB$, and find $\\angle BAC$ when $\\angle ABC = 55^\\circ$ and $\\angle ACB = 75^\\circ$.',
       steps: [
-        'Sol. Name the correspondence FIRST, before touching any equality: the shared side $BC$ of the first triangle answers the side $CB$ of the second, so $B \to C$ and $C \to B$ as a pair; the remaining vertices then pair as $A \to D$. The claim to prove is $\triangle ABC \cong \triangle DCB$ under exactly that map \u2014 write it down before checking anything.',
-        'Audit the checkpoints under the map: $AB$ (first triangle) answers $DC$ (second) \u2014 equal, given. $BC$ answers $CB$ \u2014 equal, the common side. $\angle ABC$ (at $B$, between $BA$ and $BC$) answers $\angle DCB$ (at $C$, between $CD$ and $CB$) \u2014 equal, given.',
+        'Sol. Name the correspondence FIRST, before touching any equality: the shared side $BC$ of the first triangle answers the side $CB$ of the second, so $B \\to C$ and $C \\to B$ as a pair; the remaining vertices then pair as $A \\to D$. The claim to prove is $\\triangle ABC \\cong \\triangle DCB$ under exactly that map \u2014 write it down before checking anything.',
+        'Audit the checkpoints under the map: $AB$ (first triangle) answers $DC$ (second) \u2014 equal, given. $BC$ answers $CB$ \u2014 equal, the common side. $\\angle ABC$ (at $B$, between $BA$ and $BC$) answers $\\angle DCB$ (at $C$, between $CD$ and $CB$) \u2014 equal, given.',
         'Check the shape of the data: the equal angles sit at the endpoints of the equal sides $BC$ and $CB$ \u2014 each angle is INCLUDED between a named side-pair ($BA$ with $BC$; $CD$ with $CB$). Two sides with the angle included between them: the SAS shape.',
-        'Cite and conclude: by SAS (Euclid I.4), $\triangle ABC \cong \triangle DCB$ under the correspondence $A \to D$, $B \to C$, $C \to B$ \u2014 the licence is signed, and every fact below rides it.',
-        'Now, ride the licence for the angle: the correspondence carries $\angle BAC$ (at $A$, between $AB$ and $AC$) onto $\angle CDB$ (at $D$, between $DC$ and $DB$), so $\angle BAC = \angle CDB$ is a licensed fact, free of further measurement.',
-        'Compute with the angle sum (lesson 2.4): $\angle BAC = 180^\circ - 55^\circ - 75^\circ = 50^\circ$.',
-        'Hence $\triangle ABC \cong \triangle DCB$ by SAS, and $\angle BAC = \angle CDB = 50^\circ$ \u2014 the second equality purely by correspondence, the value purely by arithmetic.',
+        'Cite and conclude: by SAS (Euclid I.4), $\\triangle ABC \\cong \\triangle DCB$ under the correspondence $A \\to D$, $B \\to C$, $C \\to B$ \u2014 the licence is signed, and every fact below rides it.',
+        'Now, ride the licence for the angle: the correspondence carries $\\angle BAC$ (at $A$, between $AB$ and $AC$) onto $\\angle CDB$ (at $D$, between $DC$ and $DB$), so $\\angle BAC = \\angle CDB$ is a licensed fact, free of further measurement.',
+        'Compute with the angle sum (lesson 2.4): $\\angle BAC = 180^\\circ - 55^\\circ - 75^\\circ = 50^\\circ$.',
+        'Hence $\\triangle ABC \\cong \\triangle DCB$ by SAS, and $\\angle BAC = \\angle CDB = 50^\\circ$ \u2014 the second equality purely by correspondence, the value purely by arithmetic.',
       ],
       figures: [
         {
@@ -1899,16 +1899,16 @@ export const lessonGeo302: Lesson = {
     },
     {
       kind: 'example',
-      title: 'The ambiguous case fully walked. Part one: the supplement pair \u2014 a $30^\circ$ opening at $B$ from the base line, swing side $7$ on the arm, base side $10$ along the line to $C$. Part two: the classic pair \u2014 interior angle $A = 30^\circ$, $b = 7$, $a = 5$. Construct every triangle each data set supports and compute the third sides.',
+      title: 'The ambiguous case fully walked. Part one: the supplement pair \u2014 a $30^\\circ$ opening at $B$ from the base line, swing side $7$ on the arm, base side $10$ along the line to $C$. Part two: the classic pair \u2014 interior angle $A = 30^\\circ$, $b = 7$, $a = 5$. Construct every triangle each data set supports and compute the third sides.',
       steps: [
-        'Sol. Part one, decompose the swing: the endpoint of the length-7 side rides a circle about $B$; its altitude above the base line is $h = 7 \sin 30^\circ = 3.5$ and its foot sits $7 \cos 30^\circ = 7\sqrt{3}/2 \approx 6.062178$ from $B$. Every legal resting place for the apex is a circle point at height $3.5$.',
-        'Place both apices: one foot INSIDE the span $BC$ (call it $A$), one foot BEYOND $B$ on the far side (call it $A\u2032$) \u2014 both keep the swing side at $7$ and the $30^\circ$ opening from the base LINE. Two triangles on one data set.',
-        'Compute the third sides by coordinates: $c_1 = \sqrt{(10 - 6.062178)^2 + 3.5^2} = \sqrt{149 - 70\sqrt{3}} \approx 5.268438$ for the fat triangle, and $c_2 = \sqrt{(10 + 6.062178)^2 + 3.5^2} = \sqrt{149 + 70\sqrt{3}} \approx 16.439086$ for the thin one \u2014 the engine\u2019s two routes (trig and coordinate) agree on both.',
-        'Name the fault honestly: the interior angle at $B$ reads $30^\circ$ in the fat triangle and $150^\circ$ in the thin one; $\sin 30^\circ = \sin 150^\circ = 1/2$, and that shared SINE \u2014 not a shared angle \u2014 is what the two triangles truly have in common. Read literally (interior $A = 30^\circ$, $b = 7$ adjacent, $a = 10$ opposite), the data is unique: $a > b$ forces one triangle, $c = (7\sqrt{3} + \sqrt{351})/2 \approx 15.429675$.',
-        'Part two, enter the classic window: keep $A = 30^\circ$ and $b = 7$ but shrink the opposite side to $a = 5$, which sits strictly between the altitude and the adjacent side: $3.5 < 5 < 7$. The law of cosines at $A$ becomes $c^2 - 7\sqrt{3} \cdot c + 24 = 0$.',
-        'Solve: $c = (7\sqrt{3} \pm \sqrt{51})/2$, that is $c \approx 2.491464$ or $c \approx 9.632892$ \u2014 two positive roots (sum $7\sqrt{3} \approx 12.124356$, product $24$), so two triangles.',
-        'Verify both keep the literal data: in each triangle the interior angle at $A$ is exactly $30^\circ$ and the side $CB = 5$ \u2014 the engine checks both closures \u2014 so this is the genuine ambiguous case, not a supplement trick.',
-        'Hence SSA fails twice over: the supplement pair wears third sides $\approx 5.268438$ and $16.439086$, the classic pair wears $\approx 2.491464$ and $9.632892$, and the ambiguity window is exactly $b \sin A < a < b$.',
+        'Sol. Part one, decompose the swing: the endpoint of the length-7 side rides a circle about $B$; its altitude above the base line is $h = 7 \\sin 30^\\circ = 3.5$ and its foot sits $7 \\cos 30^\\circ = 7\\sqrt{3}/2 \\approx 6.062178$ from $B$. Every legal resting place for the apex is a circle point at height $3.5$.',
+        'Place both apices: one foot INSIDE the span $BC$ (call it $A$), one foot BEYOND $B$ on the far side (call it $A\u2032$) \u2014 both keep the swing side at $7$ and the $30^\\circ$ opening from the base LINE. Two triangles on one data set.',
+        'Compute the third sides by coordinates: $c_1 = \\sqrt{(10 - 6.062178)^2 + 3.5^2} = \\sqrt{149 - 70\\sqrt{3}} \\approx 5.268438$ for the fat triangle, and $c_2 = \\sqrt{(10 + 6.062178)^2 + 3.5^2} = \\sqrt{149 + 70\\sqrt{3}} \\approx 16.439086$ for the thin one \u2014 the engine\u2019s two routes (trig and coordinate) agree on both.',
+        'Name the fault honestly: the interior angle at $B$ reads $30^\\circ$ in the fat triangle and $150^\\circ$ in the thin one; $\\sin 30^\\circ = \\sin 150^\\circ = 1/2$, and that shared SINE \u2014 not a shared angle \u2014 is what the two triangles truly have in common. Read literally (interior $A = 30^\\circ$, $b = 7$ adjacent, $a = 10$ opposite), the data is unique: $a > b$ forces one triangle, $c = (7\\sqrt{3} + \\sqrt{351})/2 \\approx 15.429675$.',
+        'Part two, enter the classic window: keep $A = 30^\\circ$ and $b = 7$ but shrink the opposite side to $a = 5$, which sits strictly between the altitude and the adjacent side: $3.5 < 5 < 7$. The law of cosines at $A$ becomes $c^2 - 7\\sqrt{3} \\cdot c + 24 = 0$.',
+        'Solve: $c = (7\\sqrt{3} \\pm \\sqrt{51})/2$, that is $c \\approx 2.491464$ or $c \\approx 9.632892$ \u2014 two positive roots (sum $7\\sqrt{3} \\approx 12.124356$, product $24$), so two triangles.',
+        'Verify both keep the literal data: in each triangle the interior angle at $A$ is exactly $30^\\circ$ and the side $CB = 5$ \u2014 the engine checks both closures \u2014 so this is the genuine ambiguous case, not a supplement trick.',
+        'Hence SSA fails twice over: the supplement pair wears third sides $\\approx 5.268438$ and $16.439086$, the classic pair wears $\\approx 2.491464$ and $9.632892$, and the ambiguity window is exactly $b \\sin A < a < b$.',
       ],
       figures: [
         {
@@ -1919,13 +1919,13 @@ export const lessonGeo302: Lesson = {
     },
     {
       kind: 'example',
-      title: 'The identity read. Two triangles carry $(\angle A, \angle B) = (\angle D, \angle E) = (50^\circ, 60^\circ)$ and the matching sides $a = d$ (each opposite its $50^\circ$ angle). Certify the congruence twice: once as AAS, once as ASA \u2014 and note what the doubling teaches.',
+      title: 'The identity read. Two triangles carry $(\\angle A, \\angle B) = (\\angle D, \\angle E) = (50^\\circ, 60^\\circ)$ and the matching sides $a = d$ (each opposite its $50^\\circ$ angle). Certify the congruence twice: once as AAS, once as ASA \u2014 and note what the doubling teaches.',
       steps: [
-        'Sol. Read the data as it arrives: two angles ($50^\circ$ at $A$, $60^\circ$ at $B$) and a side $a = BC$ that lies OPPOSITE the angle at $A$, not between the given angles. The certificate shape is AAS \u2014 two angles and a non-included side.',
-        'Force the third angle by the angle sum (lesson 2.4): $\angle C = 180^\circ - 50^\circ - 60^\circ = 70^\circ$; likewise $\angle F = 70^\circ$ in the second triangle. This is arithmetic, not new data.',
-        'Re-read the side\u2019s position: $a = BC$ has endpoints $B$ and $C$ \u2014 exactly the vertices of the angles $60^\circ$ and $70^\circ$. Relative to the FOUND pair, the side is included: the data has become (B, C, a) in ASA shape.',
-        'Conclude the AAS way: by AAS (Euclid I.26, second half), $\triangle ABC \cong \triangle DEF$ \u2014 the non-included side is legal for AAS.',
-        'Conclude the ASA way: by ASA (Euclid I.26, first half) on the angles $60^\circ$ and $70^\circ$ with the side $a$ between them, $\triangle ABC \cong \triangle DEF$ again.',
+        'Sol. Read the data as it arrives: two angles ($50^\\circ$ at $A$, $60^\\circ$ at $B$) and a side $a = BC$ that lies OPPOSITE the angle at $A$, not between the given angles. The certificate shape is AAS \u2014 two angles and a non-included side.',
+        'Force the third angle by the angle sum (lesson 2.4): $\\angle C = 180^\\circ - 50^\\circ - 60^\\circ = 70^\\circ$; likewise $\\angle F = 70^\\circ$ in the second triangle. This is arithmetic, not new data.',
+        'Re-read the side\u2019s position: $a = BC$ has endpoints $B$ and $C$ \u2014 exactly the vertices of the angles $60^\\circ$ and $70^\\circ$. Relative to the FOUND pair, the side is included: the data has become (B, C, a) in ASA shape.',
+        'Conclude the AAS way: by AAS (Euclid I.26, second half), $\\triangle ABC \\cong \\triangle DEF$ \u2014 the non-included side is legal for AAS.',
+        'Conclude the ASA way: by ASA (Euclid I.26, first half) on the angles $60^\\circ$ and $70^\\circ$ with the side $a$ between them, $\\triangle ABC \\cong \\triangle DEF$ again.',
         'Compare the two conclusions: same correspondence, same six facts, same verdict \u2014 two names for one licence, because the angle sum makes the third angle free and the \u201cnon-included\u201d side included relative to a found angle.',
         'Hence one conclusion, two certificates: AAS and ASA are one criterion worn twice \u2014 and in an exam either citation earns the marks, though ASA-after-repair shows the mechanism.',
       ],
@@ -1947,32 +1947,32 @@ export const lessonGeo302: Lesson = {
     {
       kind: 'formula',
       name: 'SAS \u2014 side-angle-side (included)',
-      latex: 'AB = A\u2032B\u2032,\\; \\angle B = \\angle B\u2032,\\; BC = B\u2032C\u2032 \\;\\Rightarrow\\; \triangle ABC \cong \triangle A\u2032B\u2032C\u2032',
+      latex: 'AB = A\u2032B\u2032,\\; \\angle B = \\angle B\u2032,\\; BC = B\u2032C\u2032 \\;\\Rightarrow\\; \\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032',
       note: 'the angle MUST sit at the shared vertex of the two named sides \u2014 Euclid I.4 by superposition; the 6-8-10 two-build witness shows the third side forced',
     },
     {
       kind: 'formula',
       name: 'ASA \u2014 angle-side-angle (side included)',
-      latex: '\\angle A = \\angle A\u2032,\\; AB = A\u2032B\u2032,\\; \\angle B = \\angle B\u2032 \\;\\Rightarrow\\; \triangle ABC \cong \triangle A\u2032B\u2032C\u2032',
+      latex: '\\angle A = \\angle A\u2032,\\; AB = A\u2032B\u2032,\\; \\angle B = \\angle B\u2032 \\;\\Rightarrow\\; \\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032',
       note: 'the side sits between the two angles, at their shared endpoints \u2014 Euclid I.26, first half',
     },
     {
       kind: 'formula',
       name: 'AAS \u2014 angle-angle-side (any side)',
-      latex: '\\angle A = \\angle A\u2032,\\; \\angle B = \\angle B\u2032,\\; a = a\u2032 \\;\\Rightarrow\\; \triangle ABC \cong \triangle A\u2032B\u2032C\u2032',
-      note: 'the third angle is forced: $\angle C = 180^\circ - \angle A - \angle B$, after which the side is included \u2014 Euclid I.26, second half; one criterion worn twice',
+      latex: '\\angle A = \\angle A\u2032,\\; \\angle B = \\angle B\u2032,\\; a = a\u2032 \\;\\Rightarrow\\; \\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032',
+      note: 'the third angle is forced: $\\angle C = 180^\\circ - \\angle A - \\angle B$, after which the side is included \u2014 Euclid I.26, second half; one criterion worn twice',
     },
     {
       kind: 'formula',
       name: 'SSS \u2014 side-side-side',
-      latex: 'a = a\u2032,\\; b = b\u2032,\\; c = c\u2032 \\;\\Rightarrow\\; \triangle ABC \cong \triangle A\u2032B\u2032C\u2032',
+      latex: 'a = a\u2032,\\; b = b\u2032,\\; c = c\u2032 \\;\\Rightarrow\\; \\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032',
       note: 'three lengths squeeze the triangle rigid \u2014 Euclid I.8 via the I.7 apex lemma; lesson 3.1\u2019s distance check',
     },
     {
       kind: 'formula',
       name: 'RHS \u2014 right angle, hypotenuse, side',
-      latex: '\\text{right angle} + \\text{hyp} = \\text{hyp} + \\text{leg} \\;\\Rightarrow\\; \cong, \\quad \\text{other leg} = \sqrt{h^2 - p^2}',
-      note: 'NCERT\u2019s name; the missing leg is a UNIQUE length ($\sqrt{169 - 25} = 12$), so SSS closes the pair \u2014 the one SSA-shaped shape that survives',
+      latex: '\\text{right angle} + \\text{hyp} = \\text{hyp} + \\text{leg} \\;\\Rightarrow\\; \\cong, \\quad \\text{other leg} = \\sqrt{h^2 - p^2}',
+      note: 'NCERT\u2019s name; the missing leg is a UNIQUE length ($\\sqrt{169 - 25} = 12$), so SSS closes the pair \u2014 the one SSA-shaped shape that survives',
     },
     {
       kind: 'formula',
@@ -1983,14 +1983,14 @@ export const lessonGeo302: Lesson = {
     {
       kind: 'formula',
       name: 'The two failures (AAA and SSA are not criteria)',
-      latex: 'AAA: \\text{equilateral side 1 vs side 2} \\;\\Rightarrow\\; \\text{similar only}; \\quad SSA: b \sin A < a < b \\Rightarrow \\text{two triangles}',
-      note: 'AAA fixes shape, not size (chapter 4\u2019s doorstep); SSA\u2019s pinned witness wears third sides $\approx 5.268438$ and $16.439086$, the classic pair $\approx 2.491464$ and $9.632892$',
+      latex: 'AAA: \\text{equilateral side 1 vs side 2} \\;\\Rightarrow\\; \\text{similar only}; \\quad SSA: b \\sin A < a < b \\Rightarrow \\text{two triangles}',
+      note: 'AAA fixes shape, not size (chapter 4\u2019s doorstep); SSA\u2019s pinned witness wears third sides $\\approx 5.268438$ and $16.439086$, the classic pair $\\approx 2.491464$ and $9.632892$',
     },
     {
       kind: 'callout',
       tone: 'exam',
       title: 'Exam corner: name the criterion, dodge the distractor, take the shortcut',
-      text: 'Three habits pay marks here. FIRST, cite the criterion BY NAME, every time: \u201cby SAS\u201d, \u201cby ASA\u201d, \u201cby RHS\u201d \u2014 never \u201cby congruency\u201d or \u201cthe triangles are congruent\u201d without the licence named; mark schemes allocate the citation mark to the NAME, and a proof that never names its criterion reads as a guess. SECOND, the SSA distractor: in multiple-choice questions on criteria, \u201cSSA\u201d (or \u201cASS\u201d) is the planted option for any two-sides-and-an-angle data \u2014 before choosing it, put a finger on the angle\u2019s vertex and ask INCLUDED or OPPOSITE; included means SAS, opposite means the distractor, unless the angle is a right angle and the sides are hypotenuse-and-leg, which is the RHS exception. THIRD, the RHS shortcut: the moment a problem says \u201cright triangle\u201d and gives the hypotenuse plus one leg, do NOT compute the other leg \u2014 cite RHS and finish; if a value is needed, it is $\sqrt{h^2 - p^2}$, one line, no criterion talk. And when a proof needs an angle you were not given, remember the repair: $180^\circ$ minus the two known angles, then re-read the side as included and cite ASA. Typical mark scheme: the correspondence is a mark, the criterion citation is a mark, the conclusion with its reason is a mark.',
+      text: 'Three habits pay marks here. FIRST, cite the criterion BY NAME, every time: \u201cby SAS\u201d, \u201cby ASA\u201d, \u201cby RHS\u201d \u2014 never \u201cby congruency\u201d or \u201cthe triangles are congruent\u201d without the licence named; mark schemes allocate the citation mark to the NAME, and a proof that never names its criterion reads as a guess. SECOND, the SSA distractor: in multiple-choice questions on criteria, \u201cSSA\u201d (or \u201cASS\u201d) is the planted option for any two-sides-and-an-angle data \u2014 before choosing it, put a finger on the angle\u2019s vertex and ask INCLUDED or OPPOSITE; included means SAS, opposite means the distractor, unless the angle is a right angle and the sides are hypotenuse-and-leg, which is the RHS exception. THIRD, the RHS shortcut: the moment a problem says \u201cright triangle\u201d and gives the hypotenuse plus one leg, do NOT compute the other leg \u2014 cite RHS and finish; if a value is needed, it is $\\sqrt{h^2 - p^2}$, one line, no criterion talk. And when a proof needs an angle you were not given, remember the repair: $180^\\circ$ minus the two known angles, then re-read the side as included and cite ASA. Typical mark scheme: the correspondence is a mark, the criterion citation is a mark, the conclusion with its reason is a mark.',
     },
     /* -------------------------------------------------------------- */
     /* 8. terms                                                       */
@@ -2003,11 +2003,11 @@ export const lessonGeo302: Lesson = {
         { term: 'SAS (side-angle-side)', def: 'Euclid I.4: two sides and the angle included between them certify congruence, proved by superposition \u2014 place the sides and the angle on their partners and the third vertex has nowhere else to go.' },
         { term: 'ASA and AAS', def: 'Euclid I.26, both halves: two angles with the included side (ASA), or two angles with any side (AAS). The angle sum makes them one criterion worn twice: the third angle is arithmetic, not data.' },
         { term: 'SSS (side-side-side)', def: 'Euclid I.8 via the I.7 apex lemma: three matching lengths squeeze the triangle rigid; lesson 3.1 ran it as the distance check (match the multiset, name the correspondence).' },
-        { term: 'RHS (right-angle-hypotenuse-side)', def: 'The right-triangle criterion: right angle, equal hypotenuses and one equal leg certify congruence, because Pythagoras forces the other leg to the unique length $\sqrt{h^2 - p^2}$. NCERT Class 7\u2019s name.' },
-        { term: 'the SSA failure (the ambiguous case)', def: 'Two sides and an angle OPPOSITE one of them do NOT certify congruence: the pinned witness (a $30^\circ$ opening, sides 7 and 10) is worn by two triangles with third sides $\approx 5.268438$ and $16.439086$; the classic two-solution window is $b \sin A < a < b$.' },
+        { term: 'RHS (right-angle-hypotenuse-side)', def: 'The right-triangle criterion: right angle, equal hypotenuses and one equal leg certify congruence, because Pythagoras forces the other leg to the unique length $\\sqrt{h^2 - p^2}$. NCERT Class 7\u2019s name.' },
+        { term: 'the SSA failure (the ambiguous case)', def: 'Two sides and an angle OPPOSITE one of them do NOT certify congruence: the pinned witness (a $30^\\circ$ opening, sides 7 and 10) is worn by two triangles with third sides $\\approx 5.268438$ and $16.439086$; the classic two-solution window is $b \\sin A < a < b$.' },
         { term: 'the AAA failure (similarity\u2019s doorstep)', def: 'Three matching angles do NOT certify congruence: the equilateral pair, side 1 against side 2, matches all angles and no sides. What AAA does guarantee is similarity \u2014 same shape, any size \u2014 the subject of chapter 4.' },
         { term: 'correspondence-first', def: 'The proof discipline: write the vertex map (which letter answers which) before any equality, check the criterion\u2019s checkpoints under that map, cite the criterion by name, and only then state what the licence covers.' },
-        { term: 'the supplement fault', def: 'The trigonometric seam SSA slips through: an angle and its supplement share a sine ($\sin 30^\circ = \sin 150^\circ = 1/2$), so data pinning a sine leaves two readings \u2014 the engine\u2019s fault line in every ambiguous case.' },
+        { term: 'the supplement fault', def: 'The trigonometric seam SSA slips through: an angle and its supplement share a sine ($\\sin 30^\\circ = \\sin 150^\\circ = 1/2$), so data pinning a sine leaves two readings \u2014 the engine\u2019s fault line in every ambiguous case.' },
       ],
     },
     /* -------------------------------------------------------------- */
@@ -2019,59 +2019,59 @@ export const lessonGeo302: Lesson = {
       title: 'Self-check quiz',
       items: [
         {
-          q: 'Triangles $PQR$ and $P\u2032Q\u2032R\u2032$ have $PQ = P\u2032Q\u2032 = 5$, $PR = P\u2032R\u2032 = 7$ and $\angle P = \angle P\u2032 = 40^\circ$. Which criterion certifies the congruence?',
+          q: 'Triangles $PQR$ and $P\u2032Q\u2032R\u2032$ have $PQ = P\u2032Q\u2032 = 5$, $PR = P\u2032R\u2032 = 7$ and $\\angle P = \\angle P\u2032 = 40^\\circ$. Which criterion certifies the congruence?',
           options: [
-            'SAS \u2014 the $40^\circ$ angle is included, sitting at $P$, the shared vertex of the two named sides',
+            'SAS \u2014 the $40^\\circ$ angle is included, sitting at $P$, the shared vertex of the two named sides',
             'SSA \u2014 two sides and an angle certify congruence wherever the angle happens to sit',
             'ASA \u2014 any data mixing sides and an angle reduces to the angle-side-angle pattern',
             'RHS \u2014 every triangle with sides 5 and 7 is secretly a right triangle',
           ],
           answer: 0,
-          explain: 'The named sides $PQ$ and $PR$ emanate from the SAME vertex $P$, and the given angle sits exactly there, between them \u2014 the included angle \u2014 so the data has the SAS shape and Euclid I.4 signs the licence. Option (b) is the trap the whole lesson arms you against: SSA\u2019s angle is OPPOSITE one of the named sides, and SSA is not a criterion (the ambiguous-case witness: third sides $\approx 5.268438$ and $16.439086$ on one data set). Option (c) miscounts the data: ASA needs two ANGLES and the side between them; here only one angle is given. Option (d) invents a right angle nobody granted \u2014 RHS needs the right angle named, plus hypotenuse and leg.',
+          explain: 'The named sides $PQ$ and $PR$ emanate from the SAME vertex $P$, and the given angle sits exactly there, between them \u2014 the included angle \u2014 so the data has the SAS shape and Euclid I.4 signs the licence. Option (b) is the trap the whole lesson arms you against: SSA\u2019s angle is OPPOSITE one of the named sides, and SSA is not a criterion (the ambiguous-case witness: third sides $\\approx 5.268438$ and $16.439086$ on one data set). Option (c) miscounts the data: ASA needs two ANGLES and the side between them; here only one angle is given. Option (d) invents a right angle nobody granted \u2014 RHS needs the right angle named, plus hypotenuse and leg.',
         },
         {
-          q: 'Triangles $ABC$ and $DEF$ have $\angle A = \angle D = 50^\circ$, $\angle B = \angle E = 60^\circ$, and $BC = EF$ (each side opposite its triangle\u2019s $50^\circ$ angle). Which criterion applies?',
+          q: 'Triangles $ABC$ and $DEF$ have $\\angle A = \\angle D = 50^\\circ$, $\\angle B = \\angle E = 60^\\circ$, and $BC = EF$ (each side opposite its triangle\u2019s $50^\\circ$ angle). Which criterion applies?',
           options: [
             'SSA \u2014 the side $BC$ is opposite the angle at $A$, so the data fails to certify anything',
             'SAS \u2014 two angles and a side always arrange themselves into the side-angle-side shape',
-            'AAS \u2014 two angles and a non-included side; the angle sum forces $\angle C = \angle F = 70^\circ$, after which the same facts read as ASA',
+            'AAS \u2014 two angles and a non-included side; the angle sum forces $\\angle C = \\angle F = 70^\\circ$, after which the same facts read as ASA',
             'AAA \u2014 matching angles alone already certify congruence',
           ],
           answer: 2,
-          explain: 'Two angles plus a side that is not between them is exactly the AAS certificate \u2014 Euclid I.26\u2019s second half \u2014 and the angle sum repairs it: $\angle C = 180 - 50 - 60 = 70^\circ$, after which $BC$ sits included between the $60^\circ$ and $70^\circ$ angles, the ASA reading of the same three facts. Option (a) confuses the label with the verdict: SSA is the FAILURE shape for two sides and an opposite angle, not for two angles and a side. Option (b) misstates the data: SAS needs the angle included between two named sides; here the givens are two angles. Option (d) is the equilateral trap: angles alone fix shape, not size \u2014 side 1 vs side 2 shares all angles and no sides.',
+          explain: 'Two angles plus a side that is not between them is exactly the AAS certificate \u2014 Euclid I.26\u2019s second half \u2014 and the angle sum repairs it: $\\angle C = 180 - 50 - 60 = 70^\\circ$, after which $BC$ sits included between the $60^\\circ$ and $70^\\circ$ angles, the ASA reading of the same three facts. Option (a) confuses the label with the verdict: SSA is the FAILURE shape for two sides and an opposite angle, not for two angles and a side. Option (b) misstates the data: SAS needs the angle included between two named sides; here the givens are two angles. Option (d) is the equilateral trap: angles alone fix shape, not size \u2014 side 1 vs side 2 shares all angles and no sides.',
         },
         {
-          q: 'The ambiguous-case data: a $30^\circ$ opening at $B$ from the base line, a swing side of $7$ on the arm, a base side of $10$ along the line. The two triangles this data supports have third sides \u2014',
+          q: 'The ambiguous-case data: a $30^\\circ$ opening at $B$ from the base line, a swing side of $7$ on the arm, a base side of $10$ along the line. The two triangles this data supports have third sides \u2014',
           options: [
             'both equal to $10$ \u2014 the two given sides pin the third',
-            '$\sqrt{149 - 70\sqrt{3}} \approx 5.268438$ and $\sqrt{149 + 70\sqrt{3}} \approx 16.439086$ \u2014 two genuinely different triangles, which is why SSA fails',
+            '$\\sqrt{149 - 70\\sqrt{3}} \\approx 5.268438$ and $\\sqrt{149 + 70\\sqrt{3}} \\approx 16.439086$ \u2014 two genuinely different triangles, which is why SSA fails',
             'both equal to $7$ \u2014 the swing side forces an isosceles pair',
             'no triangle exists at all, since the altitude $3.5$ is less than $7$',
           ],
           answer: 1,
-          explain: 'Drop the altitude from the swing endpoint: height $3.5$, foot offset $7\sqrt{3}/2 \approx 6.062178$ from $B$. The apex can rest with its foot inside the span (third side $\sqrt{(10 - 6.062178)^2 + 3.5^2} \approx 5.268438$) or beyond $B$ (third side $\sqrt{(10 + 6.062178)^2 + 3.5^2} \approx 16.439086$) \u2014 the engine recomputed both by trigonometry and by coordinates, and the interior angles at $B$ read $30^\circ$ and $150^\circ$ with a shared sine. Option (a) and (c) invent stability the data does not have: nothing pins the third side when the angle is not included. Option (d) misreads the regime: no triangle exists only when the opposite side falls below the altitude ($a < 3.5$ here); the classic two-solution window is $3.5 < a < 7$.',
+          explain: 'Drop the altitude from the swing endpoint: height $3.5$, foot offset $7\\sqrt{3}/2 \\approx 6.062178$ from $B$. The apex can rest with its foot inside the span (third side $\\sqrt{(10 - 6.062178)^2 + 3.5^2} \\approx 5.268438$) or beyond $B$ (third side $\\sqrt{(10 + 6.062178)^2 + 3.5^2} \\approx 16.439086$) \u2014 the engine recomputed both by trigonometry and by coordinates, and the interior angles at $B$ read $30^\\circ$ and $150^\\circ$ with a shared sine. Option (a) and (c) invent stability the data does not have: nothing pins the third side when the angle is not included. Option (d) misreads the regime: no triangle exists only when the opposite side falls below the altitude ($a < 3.5$ here); the classic two-solution window is $3.5 < a < 7$.',
         },
         {
           q: 'The AAA witness: an equilateral triangle of side 1 and an equilateral triangle of side 2. The verdict is \u2014',
           options: [
-            'congruent, since all three angles match at $60^\circ$ in both',
+            'congruent, since all three angles match at $60^\\circ$ in both',
             'congruent after a rotation lines up one vertex of each',
             'not comparable, because the two triangles have different angles',
-            'NOT congruent \u2014 every angle is $60^\circ$ in both, yet side 1 fails against side 2; the relation they DO satisfy is similarity, chapter 4\u2019s subject',
+            'NOT congruent \u2014 every angle is $60^\\circ$ in both, yet side 1 fails against side 2; the relation they DO satisfy is similarity, chapter 4\u2019s subject',
           ],
           answer: 3,
-          explain: 'Congruence demands all six facts; AAA supplies three and the other three fail: each side of the small triangle is 1 against 2, the perimeters are $3$ against $6$, the areas $\sqrt{3}/4 \approx 0.433013$ against $\sqrt{3} \approx 1.732051$ (ratio exactly $4$). No rigid motion \u2014 which never stretches \u2014 can close a gap of that size. Option (a) is the trap AAA sets in every exam: angles fix shape, not size. Option (b) is doubly wrong \u2014 rotation is a rigid motion, so it preserves size and cannot carry 1 onto 2. Option (c) is false on the facts: the angles are all $60^\circ$ in BOTH triangles; that is precisely why the pair is a witness against AAA and a doorstep to similarity.',
+          explain: 'Congruence demands all six facts; AAA supplies three and the other three fail: each side of the small triangle is 1 against 2, the perimeters are $3$ against $6$, the areas $\\sqrt{3}/4 \\approx 0.433013$ against $\\sqrt{3} \\approx 1.732051$ (ratio exactly $4$). No rigid motion \u2014 which never stretches \u2014 can close a gap of that size. Option (a) is the trap AAA sets in every exam: angles fix shape, not size. Option (b) is doubly wrong \u2014 rotation is a rigid motion, so it preserves size and cannot carry 1 onto 2. Option (c) is false on the facts: the angles are all $60^\\circ$ in BOTH triangles; that is precisely why the pair is a witness against AAA and a doorstep to similarity.',
         },
         {
           q: 'RHS in action: two right triangles each have hypotenuse $13$ and one leg $5$. The other leg \u2014',
           options: [
             'can be any length up to $13$, depending on the triangle\u2019s shape',
             'is $11$, since the leg is the hypotenuse minus the given leg',
-            'is forced to $\sqrt{169 - 25} = 12$, a unique length \u2014 so the triangles are congruent by RHS without ever measuring that leg',
+            'is forced to $\\sqrt{169 - 25} = 12$, a unique length \u2014 so the triangles are congruent by RHS without ever measuring that leg',
             'is $13$, making each triangle isosceles',
           ],
           answer: 2,
-          explain: 'Pythagoras closes the triangle: $q^2 = 13^2 - 5^2 = 169 - 25 = 144$, and a length must be positive, so $q = 12$ is the ONLY value the leg can take \u2014 uniqueness is what makes RHS a criterion (it is SSS in disguise, the disguise\u2019s zip being Pythagoras). Option (a) describes the freedom SSA would leave \u2014 exactly the freedom a right angle kills. Option (b) is the classic arithmetic slip: legs do not subtract; their SQUARES do ($169 - 25$, not $13 - 5 = 8$, and neither gives 11). Option (d) fails the closure check: a triangle with legs 5 and 13 has hypotenuse $\sqrt{194} \approx 13.93$, not 13 \u2014 the data would not even be right.',
+          explain: 'Pythagoras closes the triangle: $q^2 = 13^2 - 5^2 = 169 - 25 = 144$, and a length must be positive, so $q = 12$ is the ONLY value the leg can take \u2014 uniqueness is what makes RHS a criterion (it is SSS in disguise, the disguise\u2019s zip being Pythagoras). Option (a) describes the freedom SSA would leave \u2014 exactly the freedom a right angle kills. Option (b) is the classic arithmetic slip: legs do not subtract; their SQUARES do ($169 - 25$, not $13 - 5 = 8$, and neither gives 11). Option (d) fails the closure check: a triangle with legs 5 and 13 has hypotenuse $\\sqrt{194} \\approx 13.93$, not 13 \u2014 the data would not even be right.',
         },
       ],
     },
@@ -2087,11 +2087,11 @@ export const lessonGeo302: Lesson = {
           level: 'L1',
           questions: [
             {
-              q: 'Triangles $ABC$ and $A\u2032B\u2032C\u2032$ have $AB = A\u2032B\u2032$, $AC = A\u2032C\u2032$ and $\angle A = \angle A\u2032$. Name the criterion that certifies the congruence, and justify the naming in one sentence.',
+              q: 'Triangles $ABC$ and $A\u2032B\u2032C\u2032$ have $AB = A\u2032B\u2032$, $AC = A\u2032C\u2032$ and $\\angle A = \\angle A\u2032$. Name the criterion that certifies the congruence, and justify the naming in one sentence.',
               solution: [
                 'Sol. Ask where the angle sits: the named sides $AB$ and $AC$ both emanate from the vertex $A$ \u2014 they share that vertex \u2014 and the given angle is exactly at $A$.',
                 'So the angle is INCLUDED between the two named sides: the positional demand of the side-angle-side certificate is met.',
-                'Hence the criterion is SAS (Euclid I.4): two sides with the angle included between them force all six facts of the correspondence $A \to A\u2032$, $B \to B\u2032$, $C \to C\u2032$.',
+                'Hence the criterion is SAS (Euclid I.4): two sides with the angle included between them force all six facts of the correspondence $A \\to A\u2032$, $B \\to B\u2032$, $C \\to C\u2032$.',
               ],
               answer: 'SAS \u2014 the angle at $A$ is included between the named sides $AB$ and $AC$',
             },
@@ -2100,7 +2100,7 @@ export const lessonGeo302: Lesson = {
               solution: [
                 'Sol. Count the checkpoints: all three side pairs are matched \u2014 $6 = 6$, $8 = 8$, $10 = 10$ \u2014 with no angles given at all.',
                 'Three matching sides is the side-side-side certificate: the lengths squeeze each triangle rigid, so no corner can move without breaking a given length.',
-                'Hence $\triangle PQR \cong \triangle P\u2032Q\u2032R\u2032$ by SSS, the criterion backed by Euclid I.8 (whose proof leans on the I.7 apex lemma); lesson 3.1 ran this same check as the distance screen on the multiset $\{6, 8, 10\}$.',
+                'Hence $\\triangle PQR \\cong \\triangle P\u2032Q\u2032R\u2032$ by SSS, the criterion backed by Euclid I.8 (whose proof leans on the I.7 apex lemma); lesson 3.1 ran this same check as the distance screen on the multiset $\{6, 8, 10\}$.',
               ],
               answer: 'congruent by SSS \u2014 Euclid I.8 (via the I.7 lemma)',
             },
@@ -2108,10 +2108,10 @@ export const lessonGeo302: Lesson = {
               q: 'A right triangle has hypotenuse $13$ and one leg $5$. Compute the other leg, and say why its value makes RHS a criterion.',
               solution: [
                 'Sol. Write the Pythagoras constraint with the unknown leg $q$: $5^2 + q^2 = 13^2$.',
-                'Solve: $q^2 = 169 - 25 = 144$, so $q = \sqrt{144} = 12$ \u2014 and since a length must be positive, the negative root is not a length: the value is UNIQUE.',
-                'Hence the other leg is $12$; because $\sqrt{13^2 - 5^2}$ is a single fixed number, the data (right angle, hypotenuse, one leg) leaves no freedom \u2014 which is exactly what makes RHS a criterion rather than a gamble.',
+                'Solve: $q^2 = 169 - 25 = 144$, so $q = \\sqrt{144} = 12$ \u2014 and since a length must be positive, the negative root is not a length: the value is UNIQUE.',
+                'Hence the other leg is $12$; because $\\sqrt{13^2 - 5^2}$ is a single fixed number, the data (right angle, hypotenuse, one leg) leaves no freedom \u2014 which is exactly what makes RHS a criterion rather than a gamble.',
               ],
-              answer: 'the other leg is $\sqrt{169 - 25} = 12$ \u2014 unique, so RHS certifies',
+              answer: 'the other leg is $\\sqrt{169 - 25} = 12$ \u2014 unique, so RHS certifies',
             },
           ],
         },
@@ -2119,31 +2119,31 @@ export const lessonGeo302: Lesson = {
           level: 'L2',
           questions: [
             {
-              q: 'Triangles $ABC$ and $A\u2032B\u2032C\u2032$ have $\angle B = \angle B\u2032 = 45^\circ$, $\angle C = \angle C\u2032 = 65^\circ$ and $BC = B\u2032C\u2032$. Find $\angle A$ and name the criterion.',
+              q: 'Triangles $ABC$ and $A\u2032B\u2032C\u2032$ have $\\angle B = \\angle B\u2032 = 45^\\circ$, $\\angle C = \\angle C\u2032 = 65^\\circ$ and $BC = B\u2032C\u2032$. Find $\\angle A$ and name the criterion.',
               solution: [
-                'Sol. Force the missing angle by the angle sum (lesson 2.4): $\angle A = 180^\circ - 45^\circ - 65^\circ = 70^\circ$.',
+                'Sol. Force the missing angle by the angle sum (lesson 2.4): $\\angle A = 180^\\circ - 45^\\circ - 65^\\circ = 70^\\circ$.',
                 'Locate the side: $BC$ has endpoints $B$ and $C$ \u2014 exactly the vertices of the two given angles \u2014 so the side is INCLUDED between them.',
-                'Two angles with the side included between them is the ASA certificate (Euclid I.26, first half); the computed $\angle A = 70^\circ$ is a bonus fact, not needed for the citation.',
-                'Hence $\triangle ABC \cong \triangle A\u2032B\u2032C\u2032$ by ASA, and $\angle A = \angle A\u2032 = 70^\circ$ follows anyway.',
+                'Two angles with the side included between them is the ASA certificate (Euclid I.26, first half); the computed $\\angle A = 70^\\circ$ is a bonus fact, not needed for the citation.',
+                'Hence $\\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032$ by ASA, and $\\angle A = \\angle A\u2032 = 70^\\circ$ follows anyway.',
               ],
-              answer: '$\angle A = 70^\circ$; the criterion is ASA (the side $BC$ is included between the given angles)',
+              answer: '$\\angle A = 70^\\circ$; the criterion is ASA (the side $BC$ is included between the given angles)',
             },
             {
-              q: 'Triangles $ABC$ and $A\u2032B\u2032C\u2032$ have $\angle A = \angle A\u2032 = 50^\circ$, $\angle B = \angle B\u2032 = 60^\circ$ and $a = a\u2032$ (the sides opposite the $50^\circ$ angles). Repair the data to an ASA certificate and conclude.',
+              q: 'Triangles $ABC$ and $A\u2032B\u2032C\u2032$ have $\\angle A = \\angle A\u2032 = 50^\\circ$, $\\angle B = \\angle B\u2032 = 60^\\circ$ and $a = a\u2032$ (the sides opposite the $50^\\circ$ angles). Repair the data to an ASA certificate and conclude.',
               solution: [
-                'Sol. The data arrives as AAS: two angles and a side that is NOT between them ($a = BC$ lies opposite $\angle A$).',
-                'Repair by arithmetic: $\angle C = 180^\circ - 50^\circ - 60^\circ = 70^\circ$, and likewise $\angle C\u2032 = 70^\circ$ \u2014 the third angle is forced, not measured.',
-                'Re-read the side: $a = BC$ has endpoints $B$ and $C$, the vertices of the angles $60^\circ$ and $70^\circ$ \u2014 so relative to the found angle, the side IS included: the data has become ASA on $(B, C, a)$.',
-                'Hence $\triangle ABC \cong \triangle A\u2032B\u2032C\u2032$ \u2014 citable as AAS directly (I.26, second half) or as ASA after the one-line repair; one conclusion, two certificates.',
+                'Sol. The data arrives as AAS: two angles and a side that is NOT between them ($a = BC$ lies opposite $\\angle A$).',
+                'Repair by arithmetic: $\\angle C = 180^\\circ - 50^\\circ - 60^\\circ = 70^\\circ$, and likewise $\\angle C\u2032 = 70^\\circ$ \u2014 the third angle is forced, not measured.',
+                'Re-read the side: $a = BC$ has endpoints $B$ and $C$, the vertices of the angles $60^\\circ$ and $70^\\circ$ \u2014 so relative to the found angle, the side IS included: the data has become ASA on $(B, C, a)$.',
+                'Hence $\\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032$ \u2014 citable as AAS directly (I.26, second half) or as ASA after the one-line repair; one conclusion, two certificates.',
               ],
-              answer: '$\angle C = 70^\circ$; the AAS data $(A, B, a)$ is the ASA data $(B, C, a)$ \u2014 congruent either way',
+              answer: '$\\angle C = 70^\\circ$; the AAS data $(A, B, a)$ is the ASA data $(B, C, a)$ \u2014 congruent either way',
             },
             {
-              q: 'The naming trap. Configuration (i): sides $AB$ and $BC$ with $\angle B$. Configuration (ii): sides $AB$ and $BC$ with $\angle A$. Which configuration is SAS, and why does the other one earn no criterion at all?',
+              q: 'The naming trap. Configuration (i): sides $AB$ and $BC$ with $\\angle B$. Configuration (ii): sides $AB$ and $BC$ with $\\angle A$. Which configuration is SAS, and why does the other one earn no criterion at all?',
               solution: [
                 'Sol. Configuration (i): the sides $AB$ and $BC$ share the vertex $B$, and the angle sits exactly there \u2014 included between the named sides. That is the SAS shape.',
                 'Configuration (ii): the angle sits at $A$, an endpoint of $AB$ but a stranger to $BC$ \u2014 it is OPPOSITE the side $BC$, not between the named sides. That is the SSA shape.',
-                'SSA earns no criterion because its checkpoints can be worn by two different triangles \u2014 the ambiguous case: with a $30^\circ$ angle, swing side $7$ and opposite side $10$, the engine builds third sides $\approx 5.268438$ and $16.439086$ on the same data.',
+                'SSA earns no criterion because its checkpoints can be worn by two different triangles \u2014 the ambiguous case: with a $30^\\circ$ angle, swing side $7$ and opposite side $10$, the engine builds third sides $\\approx 5.268438$ and $16.439086$ on the same data.',
                 'Hence (i) is SAS and certifies; (ii) is SSA and certifies nothing \u2014 unless the angle is a right angle and the sides are hypotenuse and leg, the RHS exception.',
               ],
               answer: '(i) is SAS (the angle at $B$ is included); (ii) is SSA \u2014 the angle at $A$ is opposite $BC$, not a criterion',
@@ -2154,26 +2154,26 @@ export const lessonGeo302: Lesson = {
           level: 'L3',
           questions: [
             {
-              q: 'The classic ambiguous construction: interior angle $A = 30^\circ$, $b = 7$ (adjacent to the angle) and $a = 5$ (opposite it). Solve completely for the third side $c$.',
+              q: 'The classic ambiguous construction: interior angle $A = 30^\\circ$, $b = 7$ (adjacent to the angle) and $a = 5$ (opposite it). Solve completely for the third side $c$.',
               solution: [
-                'Sol. Check the regime first: the altitude of the data is $b \sin A = 7 \sin 30^\circ = 3.5$, and the opposite side $a = 5$ lies strictly between $3.5$ and $b = 7$ \u2014 the two-solution window $b \sin A < a < b$.',
-                'Write the law of cosines at $A$ with the unknown $c = AB$: $a^2 = b^2 + c^2 - 2bc \cos A$, that is $25 = 49 + c^2 - 7\sqrt{3} \cdot c$, or $c^2 - 7\sqrt{3} \cdot c + 24 = 0$.',
-                'Solve the quadratic: $c = (7\sqrt{3} \pm \sqrt{147 - 96})/2 = (7\sqrt{3} \pm \sqrt{51})/2$, which evaluates to $c \approx 2.491464$ or $c \approx 9.632892$.',
-                'Verify both roots keep the literal data: each triangle carries the interior angle $30^\circ$ at $A$, the side $b = 7$ and the side $a = 5$ (the engine checks both closures) \u2014 and the roots have sum $7\sqrt{3} \approx 12.124356$ and product $24$, as the quadratic promises.',
-                'Hence TWO triangles: $c \approx 2.491464$ or $c \approx 9.632892$ \u2014 which is precisely why SSA is not a criterion.',
+                'Sol. Check the regime first: the altitude of the data is $b \\sin A = 7 \\sin 30^\\circ = 3.5$, and the opposite side $a = 5$ lies strictly between $3.5$ and $b = 7$ \u2014 the two-solution window $b \\sin A < a < b$.',
+                'Write the law of cosines at $A$ with the unknown $c = AB$: $a^2 = b^2 + c^2 - 2bc \\cos A$, that is $25 = 49 + c^2 - 7\\sqrt{3} \\cdot c$, or $c^2 - 7\\sqrt{3} \\cdot c + 24 = 0$.',
+                'Solve the quadratic: $c = (7\\sqrt{3} \\pm \\sqrt{147 - 96})/2 = (7\\sqrt{3} \\pm \\sqrt{51})/2$, which evaluates to $c \\approx 2.491464$ or $c \\approx 9.632892$.',
+                'Verify both roots keep the literal data: each triangle carries the interior angle $30^\\circ$ at $A$, the side $b = 7$ and the side $a = 5$ (the engine checks both closures) \u2014 and the roots have sum $7\\sqrt{3} \\approx 12.124356$ and product $24$, as the quadratic promises.',
+                'Hence TWO triangles: $c \\approx 2.491464$ or $c \\approx 9.632892$ \u2014 which is precisely why SSA is not a criterion.',
               ],
-              answer: '$c = (7\sqrt{3} \pm \sqrt{51})/2 \approx 2.491464$ or $\approx 9.632892$ \u2014 two triangles on one data set',
+              answer: '$c = (7\\sqrt{3} \\pm \\sqrt{51})/2 \\approx 2.491464$ or $\\approx 9.632892$ \u2014 two triangles on one data set',
             },
             {
-              q: 'The supplement pair. At $B$, a $30^\circ$ opening from the base line; a swing side of $7$ along the arm; a base side of $10$ along the line to $C$. Compute the altitude $h$, the foot offset, and BOTH third sides; explain the two interior angles at $B$.',
+              q: 'The supplement pair. At $B$, a $30^\\circ$ opening from the base line; a swing side of $7$ along the arm; a base side of $10$ along the line to $C$. Compute the altitude $h$, the foot offset, and BOTH third sides; explain the two interior angles at $B$.',
               solution: [
-                'Sol. Decompose the swing side: its endpoint rides a circle of radius $7$ about $B$; the altitude above the base line is $h = 7 \sin 30^\circ = 3.5$, and the foot of that altitude sits $7 \cos 30^\circ = 7\sqrt{3}/2 \approx 6.062178$ from $B$ along the line.',
-                'Place both apices: one with the foot between $B$ and $C$, one with the foot beyond $B$ \u2014 both keep the swing side at $7$ and the $30^\circ$ opening from the base LINE, so both triangles carry the data.',
-                'Compute the third sides by coordinates: with the foot inside, $c_1 = \sqrt{(10 - 6.062178)^2 + 3.5^2} = \sqrt{149 - 70\sqrt{3}} \approx 5.268438$; with the foot beyond $B$, $c_2 = \sqrt{(10 + 6.062178)^2 + 3.5^2} = \sqrt{149 + 70\sqrt{3}} \approx 16.439086$.',
-                'Explain the angles: in the fat triangle the interior angle at $B$ is $30^\circ$; in the thin one it is the supplement $150^\circ$; the two share the SINE ($\sin 30^\circ = \sin 150^\circ = 1/2$), and that shared sine \u2014 not a shared angle \u2014 is the fault line.',
-                'Hence $h = 3.5$, foot offset $\approx 6.062178$, third sides $\approx 5.268438$ and $\approx 16.439086$ \u2014 two triangles, one data set, SSA executed.',
+                'Sol. Decompose the swing side: its endpoint rides a circle of radius $7$ about $B$; the altitude above the base line is $h = 7 \\sin 30^\\circ = 3.5$, and the foot of that altitude sits $7 \\cos 30^\\circ = 7\\sqrt{3}/2 \\approx 6.062178$ from $B$ along the line.',
+                'Place both apices: one with the foot between $B$ and $C$, one with the foot beyond $B$ \u2014 both keep the swing side at $7$ and the $30^\\circ$ opening from the base LINE, so both triangles carry the data.',
+                'Compute the third sides by coordinates: with the foot inside, $c_1 = \\sqrt{(10 - 6.062178)^2 + 3.5^2} = \\sqrt{149 - 70\\sqrt{3}} \\approx 5.268438$; with the foot beyond $B$, $c_2 = \\sqrt{(10 + 6.062178)^2 + 3.5^2} = \\sqrt{149 + 70\\sqrt{3}} \\approx 16.439086$.',
+                'Explain the angles: in the fat triangle the interior angle at $B$ is $30^\\circ$; in the thin one it is the supplement $150^\\circ$; the two share the SINE ($\\sin 30^\\circ = \\sin 150^\\circ = 1/2$), and that shared sine \u2014 not a shared angle \u2014 is the fault line.',
+                'Hence $h = 3.5$, foot offset $\\approx 6.062178$, third sides $\\approx 5.268438$ and $\\approx 16.439086$ \u2014 two triangles, one data set, SSA executed.',
               ],
-              answer: '$h = 3.5$, foot offset $\approx 6.062178$; $c_1 \approx 5.268438$ and $c_2 \approx 16.439086$ (interior angles $30^\circ$ and $150^\circ$ at $B$)',
+              answer: '$h = 3.5$, foot offset $\\approx 6.062178$; $c_1 \\approx 5.268438$ and $c_2 \\approx 16.439086$ (interior angles $30^\\circ$ and $150^\\circ$ at $B$)',
               figures: [
                 {
                   caption: 'The SSA supplement-pair construction for this exercise: both triangles on the same base BC = 10, the same swing side of 7 from B, the same 30-degree opening from the base line \u2014 with both altitudes at height 3.5, foot offset 6.062178, and the two third sides 5.268438 and 16.439086 marked.',
@@ -2185,14 +2185,14 @@ export const lessonGeo302: Lesson = {
               ],
             },
             {
-              q: 'The included-angle repair. Triangles $ABC$ and $A\u2032B\u2032C\u2032$ have $\angle A = \angle A\u2032 = 40^\circ$, $\angle C = \angle C\u2032 = 70^\circ$ and $a = a\u2032$ (the sides opposite the $40^\circ$ angles). Find $\angle B$ and re-read the data as a certified criterion.',
+              q: 'The included-angle repair. Triangles $ABC$ and $A\u2032B\u2032C\u2032$ have $\\angle A = \\angle A\u2032 = 40^\\circ$, $\\angle C = \\angle C\u2032 = 70^\\circ$ and $a = a\u2032$ (the sides opposite the $40^\\circ$ angles). Find $\\angle B$ and re-read the data as a certified criterion.',
               solution: [
                 'Sol. The data arrives in the wrong shape: the side $a = BC$ is opposite the given angle at $A$, so the certificate looks like AAS \u2014 legal, but let us repair it to see the machinery.',
-                'Find the missing angle: $\angle B = 180^\circ - 40^\circ - 70^\circ = 70^\circ$ \u2014 arithmetic, not measurement.',
-                'Re-read the side: $a = BC$ has endpoints $B$ and $C$, the vertices of the angles $70^\circ$ and $70^\circ$ \u2014 the side is now INCLUDED between two known angles.',
-                'Hence $\angle B = 70^\circ$ and the data is ASA on $(B, C, a)$: cite ASA (Euclid I.26) and conclude $\triangle ABC \cong \triangle A\u2032B\u2032C\u2032$; the repair bought a licensed conclusion from arithmetic alone.',
+                'Find the missing angle: $\\angle B = 180^\\circ - 40^\\circ - 70^\\circ = 70^\\circ$ \u2014 arithmetic, not measurement.',
+                'Re-read the side: $a = BC$ has endpoints $B$ and $C$, the vertices of the angles $70^\\circ$ and $70^\\circ$ \u2014 the side is now INCLUDED between two known angles.',
+                'Hence $\\angle B = 70^\\circ$ and the data is ASA on $(B, C, a)$: cite ASA (Euclid I.26) and conclude $\\triangle ABC \\cong \\triangle A\u2032B\u2032C\u2032$; the repair bought a licensed conclusion from arithmetic alone.',
               ],
-              answer: '$\angle B = 70^\circ$; the data re-reads as ASA on $(B, C, a)$ \u2014 the side is included between the found and given angles',
+              answer: '$\\angle B = 70^\\circ$; the data re-reads as ASA on $(B, C, a)$ \u2014 the side is included between the found and given angles',
               figures: [
                 {
                   caption: 'The included-angle repair drawn: the given angles 40 degrees (red, at A) and 70 degrees (green, at C), the found angle 70 degrees at B, and the side a = BC now sitting BETWEEN the angles at B and C \u2014 the ASA read that repairs the AAS data.',
@@ -2206,15 +2206,15 @@ export const lessonGeo302: Lesson = {
           level: 'L4',
           questions: [
             {
-              q: 'The RHS pair. Two right triangles each have hypotenuse $13$ and one leg $5$. Are they congruent? And what happens to the verdict if the second triangle\u2019s hypotenuse is some $c \ne 13$ instead?',
+              q: 'The RHS pair. Two right triangles each have hypotenuse $13$ and one leg $5$. Are they congruent? And what happens to the verdict if the second triangle\u2019s hypotenuse is some $c \\ne 13$ instead?',
               solution: [
-                'Sol. Run the closure on the first pair: the missing leg is $q = \sqrt{13^2 - 5^2} = \sqrt{169 - 25} = 12$ \u2014 a unique positive length \u2014 so both triangles carry the side multiset $\{5, 12, 13\}$.',
+                'Sol. Run the closure on the first pair: the missing leg is $q = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = 12$ \u2014 a unique positive length \u2014 so both triangles carry the side multiset $\{5, 12, 13\}$.',
                 'Cite: right angle, equal hypotenuses ($13 = 13$), one equal leg ($5 = 5$) \u2014 the RHS certificate; equivalently SSS finishes after the Pythagoras closure. The triangles are congruent.',
-                'Now break the hypotenuse: with hypotenuse $c \ne 13$, the second triangle\u2019s missing leg would be $\sqrt{c^2 - 25}$, and its side multiset $\{5, \sqrt{c^2 - 25}, c\}$ can only equal $\{5, 12, 13\}$ if $c = 13$ (the engine checks $c \in \{10, 11, 12, 14, 15\}$: none squares to $169$).',
-                'A concrete contrast: hypotenuse $12$ with leg $5$ gives the other leg $\sqrt{144 - 25} = \sqrt{119}$, a triangle whose sides are NOT $\{5, 12, 13\}$ \u2014 the 5-12-12 candidate fails the right-angle check itself, since $5^2 + 12^2 = 169 \ne 144$.',
-                'Hence the pair IS congruent by RHS (the forced leg $12$); for any $c \ne 13$ the certificate collapses and the triangles are not congruent.',
+                'Now break the hypotenuse: with hypotenuse $c \\ne 13$, the second triangle\u2019s missing leg would be $\\sqrt{c^2 - 25}$, and its side multiset $\{5, \\sqrt{c^2 - 25}, c\}$ can only equal $\{5, 12, 13\}$ if $c = 13$ (the engine checks $c \\in \{10, 11, 12, 14, 15\}$: none squares to $169$).',
+                'A concrete contrast: hypotenuse $12$ with leg $5$ gives the other leg $\\sqrt{144 - 25} = \\sqrt{119}$, a triangle whose sides are NOT $\{5, 12, 13\}$ \u2014 the 5-12-12 candidate fails the right-angle check itself, since $5^2 + 12^2 = 169 \\ne 144$.',
+                'Hence the pair IS congruent by RHS (the forced leg $12$); for any $c \\ne 13$ the certificate collapses and the triangles are not congruent.',
               ],
-              answer: 'congruent by RHS \u2014 the other leg is forced to $\sqrt{169 - 25} = 12$; for any $c \ne 13$ the data fails',
+              answer: 'congruent by RHS \u2014 the other leg is forced to $\\sqrt{169 - 25} = 12$; for any $c \\ne 13$ the data fails',
               figures: [
                 {
                   caption: 'The RHS pair drawn: two right triangles with hypotenuse 13 and leg 5, the legs swapped between them, both closing to the multiset {5, 12, 13} because the missing leg is the unique value \u221a(169 \u2212 25) = 12 \u2014 with the 5\u221212\u221212 contrast noted as a non-match.',
@@ -2223,16 +2223,16 @@ export const lessonGeo302: Lesson = {
               ],
             },
             {
-              q: 'Correspondence-first proof. $ABCD$ is a quadrilateral with $AB = DC$, $\angle ABC = \angle DCB$, and $BC$ common. Prove $\triangle ABC \cong \triangle DCB$, then find $\angle BAC$ when $\angle ABC = 55^\circ$ and $\angle ACB = 75^\circ$.',
+              q: 'Correspondence-first proof. $ABCD$ is a quadrilateral with $AB = DC$, $\\angle ABC = \\angle DCB$, and $BC$ common. Prove $\\triangle ABC \\cong \\triangle DCB$, then find $\\angle BAC$ when $\\angle ABC = 55^\\circ$ and $\\angle ACB = 75^\\circ$.',
               solution: [
-                'Sol. Name the correspondence first: the common side answers itself with ends swapped, $B \to C$ and $C \to B$; the leftover vertices pair as $A \to D$. The claim is $\triangle ABC \cong \triangle DCB$ under that map.',
-                'Audit the checkpoints: $AB$ answers $DC$ (given equal); $BC$ answers $CB$ (common, trivially equal); $\angle ABC$ answers $\angle DCB$ (given equal).',
-                'Check inclusion: each angle sits at an endpoint of the common side, between the common side and a named side \u2014 $\angle ABC$ between $BA$ and $BC$, $\angle DCB$ between $CD$ and $CB$ \u2014 so the angle is included: the SAS shape.',
-                'Conclude and ride: by SAS, $\triangle ABC \cong \triangle DCB$; the correspondence carries $\angle BAC$ onto $\angle CDB$, so the two are equal as a licensed fact.',
-                'Compute: $\angle BAC = 180^\circ - 55^\circ - 75^\circ = 50^\circ$, and therefore $\angle CDB = 50^\circ$ as well.',
-                'Hence $\triangle ABC \cong \triangle DCB$ by SAS, and $\angle BAC = \angle CDB = 50^\circ$.',
+                'Sol. Name the correspondence first: the common side answers itself with ends swapped, $B \\to C$ and $C \\to B$; the leftover vertices pair as $A \\to D$. The claim is $\\triangle ABC \\cong \\triangle DCB$ under that map.',
+                'Audit the checkpoints: $AB$ answers $DC$ (given equal); $BC$ answers $CB$ (common, trivially equal); $\\angle ABC$ answers $\\angle DCB$ (given equal).',
+                'Check inclusion: each angle sits at an endpoint of the common side, between the common side and a named side \u2014 $\\angle ABC$ between $BA$ and $BC$, $\\angle DCB$ between $CD$ and $CB$ \u2014 so the angle is included: the SAS shape.',
+                'Conclude and ride: by SAS, $\\triangle ABC \\cong \\triangle DCB$; the correspondence carries $\\angle BAC$ onto $\\angle CDB$, so the two are equal as a licensed fact.',
+                'Compute: $\\angle BAC = 180^\\circ - 55^\\circ - 75^\\circ = 50^\\circ$, and therefore $\\angle CDB = 50^\\circ$ as well.',
+                'Hence $\\triangle ABC \\cong \\triangle DCB$ by SAS, and $\\angle BAC = \\angle CDB = 50^\\circ$.',
               ],
-              answer: '$\triangle ABC \cong \triangle DCB$ by SAS; $\angle BAC = \angle CDB = 50^\circ$',
+              answer: '$\\triangle ABC \\cong \\triangle DCB$ by SAS; $\\angle BAC = \\angle CDB = 50^\\circ$',
             },
           ],
         },
@@ -2240,25 +2240,25 @@ export const lessonGeo302: Lesson = {
           level: 'L5',
           questions: [
             {
-              q: 'Structural naming, three configurations. (i) Three pairs of sides equal. (ii) Sides $AB$ and $BC$ equal to $A\u2032B\u2032$ and $B\u2032C\u2032$, with $\angle B = \angle B\u2032$. (iii) Sides $AB$ and $BC$ equal to $A\u2032B\u2032$ and $B\u2032C\u2032$, with $\angle A = \angle A\u2032$. Name the criterion (or the failure) for each, with the reason.',
+              q: 'Structural naming, three configurations. (i) Three pairs of sides equal. (ii) Sides $AB$ and $BC$ equal to $A\u2032B\u2032$ and $B\u2032C\u2032$, with $\\angle B = \\angle B\u2032$. (iii) Sides $AB$ and $BC$ equal to $A\u2032B\u2032$ and $B\u2032C\u2032$, with $\\angle A = \\angle A\u2032$. Name the criterion (or the failure) for each, with the reason.',
               solution: [
                 'Sol. Configuration (i): no angles, three sides \u2014 the SSS certificate, Euclid I.8; the multiset match squeezes the triangle rigid.',
                 'Configuration (ii): the named sides $AB$ and $BC$ share the vertex $B$ and the angle sits there \u2014 included \u2014 so this is SAS, Euclid I.4.',
-                'Configuration (iii): the angle sits at $A$, opposite the named side $BC$ \u2014 the SSA shape, which is NOT a criterion: the ambiguous case builds two triangles on such data (third sides $\approx 5.268438$ and $\approx 16.439086$ on the pinned witness).',
+                'Configuration (iii): the angle sits at $A$, opposite the named side $BC$ \u2014 the SSA shape, which is NOT a criterion: the ambiguous case builds two triangles on such data (third sides $\\approx 5.268438$ and $\\approx 16.439086$ on the pinned witness).',
                 'The moral: the same three letters S, A, S rearrange into a theorem or a falsehood purely by POSITION \u2014 inclusion is everything.',
                 'Hence (i) SSS, (ii) SAS, (iii) SSA \u2014 the failure \u2014 and the naming trap is the difference between (ii) and (iii).',
               ],
               answer: '(i) SSS by I.8; (ii) SAS by I.4 (angle included at the shared vertex $B$); (iii) SSA \u2014 not a criterion (angle at $A$ opposite $BC$)',
             },
             {
-              q: 'The regime census. Keep $A = 30^\circ$ and $b = 7$ fixed, and let the opposite side $a$ take the values $3$, $3.5$, $5$, $7$, $10$ in turn. For each value, state how many triangles the data supports and what happens geometrically.',
+              q: 'The regime census. Keep $A = 30^\\circ$ and $b = 7$ fixed, and let the opposite side $a$ take the values $3$, $3.5$, $5$, $7$, $10$ in turn. For each value, state how many triangles the data supports and what happens geometrically.',
               solution: [
-                'Sol. The altitude of the configuration is $h = b \sin A = 7 \sin 30^\circ = 3.5$; the law-of-cosines quadratic in $c$ is $c^2 - 7\sqrt{3} \cdot c + (49 - a^2) = 0$.',
-                'At $a = 3$: the opposite side is below the altitude; the discriminant is $147 - 4 \cdot 40 = -13 < 0$ \u2014 no triangle at all (the circle misses the line).',
-                'At $a = 3.5$: the side equals the altitude; the quadratic has the double root $c = 7\sqrt{3}/2 \approx 6.062178$ \u2014 exactly one triangle, a right triangle (the circle touches the line).',
-                'At $a = 5$: the side is strictly between the altitude and $b$ ($3.5 < 5 < 7$); both roots are positive, $c \approx 2.491464$ and $9.632892$ \u2014 TWO triangles, the ambiguous window.',
-                'At $a = 7$: the side equals $b$; the roots are $0$ (degenerate) and $7\sqrt{3} \approx 12.124356$ \u2014 one non-degenerate triangle, the isosceles merge.',
-                'At $a = 10$: the side exceeds $b$; the unique positive root is $c = (7\sqrt{3} + \sqrt{351})/2 \approx 15.429675$ \u2014 one triangle, the long-side regime. Hence the census reads 0 / 1 / 2 / 1 / 1.',
+                'Sol. The altitude of the configuration is $h = b \\sin A = 7 \\sin 30^\\circ = 3.5$; the law-of-cosines quadratic in $c$ is $c^2 - 7\\sqrt{3} \\cdot c + (49 - a^2) = 0$.',
+                'At $a = 3$: the opposite side is below the altitude; the discriminant is $147 - 4 \\cdot 40 = -13 < 0$ \u2014 no triangle at all (the circle misses the line).',
+                'At $a = 3.5$: the side equals the altitude; the quadratic has the double root $c = 7\\sqrt{3}/2 \\approx 6.062178$ \u2014 exactly one triangle, a right triangle (the circle touches the line).',
+                'At $a = 5$: the side is strictly between the altitude and $b$ ($3.5 < 5 < 7$); both roots are positive, $c \\approx 2.491464$ and $9.632892$ \u2014 TWO triangles, the ambiguous window.',
+                'At $a = 7$: the side equals $b$; the roots are $0$ (degenerate) and $7\\sqrt{3} \\approx 12.124356$ \u2014 one non-degenerate triangle, the isosceles merge.',
+                'At $a = 10$: the side exceeds $b$; the unique positive root is $c = (7\\sqrt{3} + \\sqrt{351})/2 \\approx 15.429675$ \u2014 one triangle, the long-side regime. Hence the census reads 0 / 1 / 2 / 1 / 1.',
               ],
               answer: 'triangle counts $0, 1, 2, 1, 1$ for $a = 3, 3.5, 5, 7, 10$ \u2014 none; one right; TWO (the window $3.5 < a < 7$); one merge; one long-side',
             },
@@ -2270,24 +2270,24 @@ export const lessonGeo302: Lesson = {
             {
               q: 'The AAA doorstep. An equilateral triangle has side $1$; a second has side $2$. Compare the angles, the perimeters and the areas; state the verdict and name the relation the pair DOES satisfy.',
               solution: [
-                'Sol. Angles: every angle of an equilateral triangle is $60^\circ$, so the two triangles match on all three angles \u2014 the AAA checkpoints pass completely.',
-                'Perimeters: $3 \cdot 1 = 3$ against $3 \cdot 2 = 6$ \u2014 unequal.',
-                'Areas: $\sqrt{3}/4 \cdot 1^2 \approx 0.433013$ against $\sqrt{3}/4 \cdot 2^2 = \sqrt{3} \approx 1.732051$ \u2014 unequal, with ratio exactly $4$ (the square of the side ratio, a preview of chapter 4).',
+                'Sol. Angles: every angle of an equilateral triangle is $60^\\circ$, so the two triangles match on all three angles \u2014 the AAA checkpoints pass completely.',
+                'Perimeters: $3 \\cdot 1 = 3$ against $3 \\cdot 2 = 6$ \u2014 unequal.',
+                'Areas: $\\sqrt{3}/4 \\cdot 1^2 \\approx 0.433013$ against $\\sqrt{3}/4 \\cdot 2^2 = \\sqrt{3} \\approx 1.732051$ \u2014 unequal, with ratio exactly $4$ (the square of the side ratio, a preview of chapter 4).',
                 'Verdict: not congruent \u2014 a rigid motion never stretches, so no motion carries a side of length 1 onto a side of length 2; AAA is thereby executed as a criterion.',
                 'Hence the pair is similar (same shape, different size) \u2014 the relation AAA genuinely guarantees, and the doorstep of chapter 4.',
               ],
-              answer: 'angles all $60^\circ$ in both; perimeters $3$ vs $6$; areas $\approx 0.433013$ vs $\approx 1.732051$ (ratio $4$) \u2014 similar, NOT congruent',
+              answer: 'angles all $60^\\circ$ in both; perimeters $3$ vs $6$; areas $\\approx 0.433013$ vs $\\approx 1.732051$ (ratio $4$) \u2014 similar, NOT congruent',
             },
             {
-              q: 'The obtuse sharpening. Solve the SSA data $A = 120^\circ$, $b = 7$, $a = 10$ completely: find $\angle B$ and the third side $c$, and explain why no second triangle appears.',
+              q: 'The obtuse sharpening. Solve the SSA data $A = 120^\\circ$, $b = 7$, $a = 10$ completely: find $\\angle B$ and the third side $c$, and explain why no second triangle appears.',
               solution: [
-                'Sol. Law of sines for $\angle B$: $\sin B = (b \sin A)/a = (7 \sin 120^\circ)/10 = 7\sqrt{3}/20 \approx 0.606218$.',
-                'The acute reading: $B \approx 37.316^\circ$. The supplement $180^\circ - 37.316^\circ \approx 142.684^\circ$ is forbidden: it would give $A + B \approx 262.684^\circ > 180^\circ$, leaving nothing for the third angle \u2014 so $B$ is acute, uniquely.',
-                'Close with the law of cosines at $A$: $a^2 = b^2 + c^2 - 2bc \cos A$ gives $100 = 49 + c^2 + 7c$, that is $c^2 + 7c - 51 = 0$.',
-                'Solve: $c = (-7 + \sqrt{49 + 204})/2 = (-7 + \sqrt{253})/2 \approx 4.452987$ \u2014 the negative root is not a length, so the solution is unique.',
-                'Hence $B \approx 37.316^\circ$ and $c \approx 4.452987$, ONE triangle \u2014 SSA becomes determinate when the given angle is right or obtuse, because the supplement cannot fit inside the angle-sum budget; this is the same doorway RHS exploits.',
+                'Sol. Law of sines for $\\angle B$: $\\sin B = (b \\sin A)/a = (7 \\sin 120^\\circ)/10 = 7\\sqrt{3}/20 \\approx 0.606218$.',
+                'The acute reading: $B \\approx 37.316^\\circ$. The supplement $180^\\circ - 37.316^\\circ \\approx 142.684^\\circ$ is forbidden: it would give $A + B \\approx 262.684^\\circ > 180^\\circ$, leaving nothing for the third angle \u2014 so $B$ is acute, uniquely.',
+                'Close with the law of cosines at $A$: $a^2 = b^2 + c^2 - 2bc \\cos A$ gives $100 = 49 + c^2 + 7c$, that is $c^2 + 7c - 51 = 0$.',
+                'Solve: $c = (-7 + \\sqrt{49 + 204})/2 = (-7 + \\sqrt{253})/2 \\approx 4.452987$ \u2014 the negative root is not a length, so the solution is unique.',
+                'Hence $B \\approx 37.316^\\circ$ and $c \\approx 4.452987$, ONE triangle \u2014 SSA becomes determinate when the given angle is right or obtuse, because the supplement cannot fit inside the angle-sum budget; this is the same doorway RHS exploits.',
               ],
-              answer: '$B \approx 37.316^\circ$ (acute only) and $c \approx 4.452987$ \u2014 a unique triangle',
+              answer: '$B \\approx 37.316^\\circ$ (acute only) and $c \\approx 4.452987$ \u2014 a unique triangle',
             },
           ],
         },
@@ -2769,8 +2769,8 @@ export const lessonGeo303: Lesson = {
       kind: 'list',
       items: [
         'Isosceles: $AB = AC$ \u2014 apex $A$, base $BC = a$, legs $b = c$, base angles $B$ and $C$.',
-        'The claim of I.5: $AB = AC$ implies $\angle ABC = \angle ACB$ \u2014 equal legs, equal base angles.',
-        'The claim of I.6: $\angle ABC = \angle ACB$ implies $AB = AC$ \u2014 the converse, equal base angles forcing equal legs.',
+        'The claim of I.5: $AB = AC$ implies $\\angle ABC = \\angle ACB$ \u2014 equal legs, equal base angles.',
+        'The claim of I.6: $\\angle ABC = \\angle ACB$ implies $AB = AC$ \u2014 the converse, equal base angles forcing equal legs.',
         'The equilateral corollary: $AB = AC = BC$ implies $A = B = C = 60^\\circ$.',
         'The apex axis package: with $M$ the midpoint of $BC$, the line $AM$ is median, altitude and bisector at once.',
       ],
@@ -2782,20 +2782,20 @@ export const lessonGeo303: Lesson = {
     { kind: 'heading', text: 'Pons asinorum: the base angles are equal' },
     {
       kind: 'para',
-      text: 'Here is the proposition that stopped medieval students in their tracks. In triangle $ABC$, suppose the two legs are equal: $AB = AC$. The claim is that the two base angles are equal: $\angle ABC = \angle ACB$. On a drawing this looks like the most obvious thing in the world \u2014 of course a symmetric-looking triangle has symmetric-looking angles. But stop and ask yourself how you would PROVE it with the tools assembled so far. The angle sum of Lesson 2.4 tells you $A + B + C = 180^\\circ$, which is one equation in three unknowns and settles nothing by itself. The congruence criteria compare TWO triangles \u2014 and we only have one. That is the wall the theorem asks you to climb, and the climb is a single beautiful idea: compare the triangle with itself.',
+      text: 'Here is the proposition that stopped medieval students in their tracks. In triangle $ABC$, suppose the two legs are equal: $AB = AC$. The claim is that the two base angles are equal: $\\angle ABC = \\angle ACB$. On a drawing this looks like the most obvious thing in the world \u2014 of course a symmetric-looking triangle has symmetric-looking angles. But stop and ask yourself how you would PROVE it with the tools assembled so far. The angle sum of Lesson 2.4 tells you $A + B + C = 180^\\circ$, which is one equation in three unknowns and settles nothing by itself. The congruence criteria compare TWO triangles \u2014 and we only have one. That is the wall the theorem asks you to climb, and the climb is a single beautiful idea: compare the triangle with itself.',
     },
     {
       kind: 'para',
-      text: 'The idea is called the doubled triangle. Take the one triangle $ABC$ and read it twice: once as $ABC$, and once as $ACB$ \u2014 the same figure named with the letters $B$ and $C$ exchanged. Under this swapped naming, the correspondence at work is $A \to A$, $B \to C$, $C \to B$: the apex is matched with itself, and the two base vertices are matched with each other. Now interrogate the SAS data \u2014 two sides and the included angle \u2014 of the two readings. First side: in triangle $ABC$ it is $AB$; in triangle $ACB$ the matching side is $AC$; and $AB = AC$ is precisely the hypothesis. Second side: in triangle $ABC$ it is $AC$; in triangle $ACB$ the matching side is $AB$; the hypothesis read in the other order gives $AC = AB$, the same statement. Included angle: in triangle $ABC$ it is the angle at $A$ between rays $AB$ and $AC$; in triangle $ACB$ it is the angle at $A$ between rays $AC$ and $AB$ \u2014 the very same angle, read in the opposite order. All three SAS slots match, without drawing anything. The derivation below runs the argument formally, and the figure behind it draws the correspondence as arrows swapping $B$ and $C$ while $A$ stays fixed.',
+      text: 'The idea is called the doubled triangle. Take the one triangle $ABC$ and read it twice: once as $ABC$, and once as $ACB$ \u2014 the same figure named with the letters $B$ and $C$ exchanged. Under this swapped naming, the correspondence at work is $A \\to A$, $B \\to C$, $C \\to B$: the apex is matched with itself, and the two base vertices are matched with each other. Now interrogate the SAS data \u2014 two sides and the included angle \u2014 of the two readings. First side: in triangle $ABC$ it is $AB$; in triangle $ACB$ the matching side is $AC$; and $AB = AC$ is precisely the hypothesis. Second side: in triangle $ABC$ it is $AC$; in triangle $ACB$ the matching side is $AB$; the hypothesis read in the other order gives $AC = AB$, the same statement. Included angle: in triangle $ABC$ it is the angle at $A$ between rays $AB$ and $AC$; in triangle $ACB$ it is the angle at $A$ between rays $AC$ and $AB$ \u2014 the very same angle, read in the opposite order. All three SAS slots match, without drawing anything. The derivation below runs the argument formally, and the figure behind it draws the correspondence as arrows swapping $B$ and $C$ while $A$ stays fixed.',
     },
     {
       kind: 'derivation',
       title: 'Euclid I.5, the pons asinorum, by the doubled triangle',
-      statement: 'In triangle $ABC$ with $AB = AC$, the base angles are equal: $\angle ABC = \angle ACB$.',
+      statement: 'In triangle $ABC$ with $AB = AC$, the base angles are equal: $\\angle ABC = \\angle ACB$.',
       steps: [
         {
           label: 'Fix the doubled correspondence',
-          formula: 'A \to A,\quad B \to C,\quad C \to B',
+          formula: 'A \\to A,\\quad B \\to C,\\quad C \\to B',
           explanation: 'Compare triangle $ABC$ with triangle $ACB$: the same figure, named with the two base vertices exchanged. Every statement below matches parts through this correspondence.',
         },
         {
@@ -2805,21 +2805,21 @@ export const lessonGeo303: Lesson = {
         },
         {
           label: 'Match the included angle',
-          formula: '\angle BAC = \angle CAB',
+          formula: '\\angle BAC = \\angle CAB',
           explanation: 'The angle at the apex between rays $AB$ and $AC$ is literally the same angle as the one between rays $AC$ and $AB$ \u2014 the shared apex angle is the INCLUDED angle in both readings, because it sits between the two matched sides in each.',
         },
         {
           label: 'Apply SAS (Lesson 3.2\u2019s I.4)',
-          formula: '\triangle ABC \cong \triangle ACB',
-          explanation: 'Two sides and the included angle match, so by the SAS criterion the two readings are congruent triangles under the doubled correspondence $A \to A$, $B \to C$, $C \to B$.',
+          formula: '\\triangle ABC \\cong \\triangle ACB',
+          explanation: 'Two sides and the included angle match, so by the SAS criterion the two readings are congruent triangles under the doubled correspondence $A \\to A$, $B \\to C$, $C \\to B$.',
         },
         {
           label: 'Read off the base angles',
-          formula: '\angle ABC = \angle ACB',
+          formula: '\\angle ABC = \\angle ACB',
           explanation: 'Congruent triangles have equal corresponding parts. The angle at $B$ in triangle $ABC$ corresponds to the angle at $C$ in triangle $ACB$ \u2014 but triangle $ACB$ is the same figure as triangle $ABC$, so this says the base angle at $B$ equals the base angle at $C$.',
         },
       ],
-      result: 'In any triangle with $AB = AC$, the base angles are equal: $\angle ABC = \angle ACB$. This is Euclid I.5 \u2014 proved by one application of SAS to the two namings of a single triangle, with no auxiliary construction at all.',
+      result: 'In any triangle with $AB = AC$, the base angles are equal: $\\angle ABC = \\angle ACB$. This is Euclid I.5 \u2014 proved by one application of SAS to the two namings of a single triangle, with no auxiliary construction at all.',
     },
     {
       kind: 'figure',
@@ -2834,7 +2834,7 @@ export const lessonGeo303: Lesson = {
       kind: 'callout',
       tone: 'insight',
       title: 'Pappus\u2019s shortcut',
-      text: 'The proof of I.5 you just read needs no construction at all: the two \u201ctriangles\u201d are the same triangle, and the SAS data match because the hypothesis $AB = AC$ read in one order is the hypothesis read in the other. This observation is the commentator Pappus\u2019s (fourth century), and it is worth pausing on WHY it works: a congruence is a correspondence, and nothing in the definition requires the two triangles to occupy different places on the page. A triangle is congruent to itself under any correspondence that preserves its parts \u2014 and the swap $B \leftrightarrow C$ preserves the parts exactly when the triangle is isosceles. The pons asinorum is the statement that the isosceles triangle is congruent to its own mirror reading.',
+      text: 'The proof of I.5 you just read needs no construction at all: the two \u201ctriangles\u201d are the same triangle, and the SAS data match because the hypothesis $AB = AC$ read in one order is the hypothesis read in the other. This observation is the commentator Pappus\u2019s (fourth century), and it is worth pausing on WHY it works: a congruence is a correspondence, and nothing in the definition requires the two triangles to occupy different places on the page. A triangle is congruent to itself under any correspondence that preserves its parts \u2014 and the swap $B \\leftrightarrow C$ preserves the parts exactly when the triangle is isosceles. The pons asinorum is the statement that the isosceles triangle is congruent to its own mirror reading.',
     },
     {
       kind: 'para',
@@ -2846,22 +2846,22 @@ export const lessonGeo303: Lesson = {
     { kind: 'heading', text: 'The converse: equal base angles force equal legs' },
     {
       kind: 'para',
-      text: 'Run the implication backwards. Suppose you are TOLD that the two base angles of a triangle are equal: $\angle ABC = \angle ACB$. Must the legs be equal? Intuition says yes \u2014 a triangle that leans the same way on both sides ought to stand on equal legs \u2014 but intuition is not a licence, and there is a genuinely different theorem hiding here. In problem after problem the data arrives as angles (a survey measures directions, a drawing specifies slopes) and the conclusion wanted is a length; the converse is the bridge across. It is Euclid\u2019s Proposition I.6, and the doubled triangle crosses it in one step, this time reading ASA instead of SAS.',
+      text: 'Run the implication backwards. Suppose you are TOLD that the two base angles of a triangle are equal: $\\angle ABC = \\angle ACB$. Must the legs be equal? Intuition says yes \u2014 a triangle that leans the same way on both sides ought to stand on equal legs \u2014 but intuition is not a licence, and there is a genuinely different theorem hiding here. In problem after problem the data arrives as angles (a survey measures directions, a drawing specifies slopes) and the conclusion wanted is a length; the converse is the bridge across. It is Euclid\u2019s Proposition I.6, and the doubled triangle crosses it in one step, this time reading ASA instead of SAS.',
     },
     {
       kind: 'derivation',
       title: 'Euclid I.6, the converse, by the doubled ASA reading',
-      statement: 'In triangle $ABC$ with $\angle ABC = \angle ACB$, the opposite sides are equal: $AB = AC$.',
+      statement: 'In triangle $ABC$ with $\\angle ABC = \\angle ACB$, the opposite sides are equal: $AB = AC$.',
       steps: [
         {
           label: 'Fix the same doubled correspondence',
-          formula: 'A \to A,\quad B \to C,\quad C \to B',
+          formula: 'A \\to A,\\quad B \\to C,\\quad C \\to B',
           explanation: 'Compare triangle $ABC$ with triangle $ACB$ again \u2014 the same figure, the base vertices swapped. The correspondence is the mirror of the one that proved I.5.',
         },
         {
           label: 'Match the two given angles',
-          formula: '\angle ABC = \angle ACB\ \\text{and}\ \angle ACB = \angle ABC',
-          explanation: 'The hypothesis $\angle ABC = \angle ACB$, read through the correspondence, supplies both angle matches at once: the $B$-slot of the first triangle meets the $C$-slot of the second, and the $C$-slot meets the $B$-slot. One given equality, two matches.',
+          formula: '\\angle ABC = \\angle ACB\ \\text{and}\ \\angle ACB = \\angle ABC',
+          explanation: 'The hypothesis $\\angle ABC = \\angle ACB$, read through the correspondence, supplies both angle matches at once: the $B$-slot of the first triangle meets the $C$-slot of the second, and the $C$-slot meets the $B$-slot. One given equality, two matches.',
         },
         {
           label: 'Match the side between them',
@@ -2870,7 +2870,7 @@ export const lessonGeo303: Lesson = {
         },
         {
           label: 'Apply ASA (Lesson 3.2\u2019s I.26)',
-          formula: '\triangle ABC \cong \triangle ACB',
+          formula: '\\triangle ABC \\cong \\triangle ACB',
           explanation: 'Two angles and the included side match, so by ASA the two readings are congruent under the doubled correspondence.',
         },
         {
@@ -2879,15 +2879,15 @@ export const lessonGeo303: Lesson = {
           explanation: 'Corresponding parts again: the side $AB$ of the first triangle meets the side $AC$ of the second, and both live in the same figure, so the legs are equal \u2014 the sides opposite the equal angles.',
         },
       ],
-      result: 'Equal base angles force equal legs: $\angle ABC = \angle ACB$ implies $AB = AC$. This is Euclid I.6, the converse of the pons asinorum, by one application of ASA to the doubled reading.',
+      result: 'Equal base angles force equal legs: $\\angle ABC = \\angle ACB$ implies $AB = AC$. This is Euclid I.6, the converse of the pons asinorum, by one application of ASA to the doubled reading.',
     },
     {
       kind: 'para',
-      text: 'Euclid\u2019s own proof of I.6 is different in spirit, and it is worth walking through because it is one of the first reductio arguments a geometry student meets. Suppose, for contradiction, that the legs are NOT equal; one is longer, and relabelling if necessary let it be $AB > AC$. Cut off, on the segment $AB$, a point $D$ with $DB = AC$ \u2014 possible precisely because $AB$ is the longer. Join $DC$. Now read the SAS data of triangle $DBC$ against triangle $ACB$: $DB = AC$ by construction, the angle $DBC$ equals the angle $ACB$ (because $D$ lies on $BA$, the angle at $B$ is the original base angle, and the base angles are equal by hypothesis), and $BC$ is common. SAS certifies triangle $DBC \cong$ triangle $ACB$ \u2014 so the two triangles have equal areas. But $D$ lies strictly between $A$ and $B$, which makes triangle $DBC$ a PROPER PART of triangle $ABC$: the part would be equal in area to the whole. Against the common notion that the whole is greater than the part, that is absurd, and the supposition $AB > AC$ dies; the mirror argument kills $AC > AB$; the only survivor is $AB = AC$.',
+      text: 'Euclid\u2019s own proof of I.6 is different in spirit, and it is worth walking through because it is one of the first reductio arguments a geometry student meets. Suppose, for contradiction, that the legs are NOT equal; one is longer, and relabelling if necessary let it be $AB > AC$. Cut off, on the segment $AB$, a point $D$ with $DB = AC$ \u2014 possible precisely because $AB$ is the longer. Join $DC$. Now read the SAS data of triangle $DBC$ against triangle $ACB$: $DB = AC$ by construction, the angle $DBC$ equals the angle $ACB$ (because $D$ lies on $BA$, the angle at $B$ is the original base angle, and the base angles are equal by hypothesis), and $BC$ is common. SAS certifies triangle $DBC \\cong$ triangle $ACB$ \u2014 so the two triangles have equal areas. But $D$ lies strictly between $A$ and $B$, which makes triangle $DBC$ a PROPER PART of triangle $ABC$: the part would be equal in area to the whole. Against the common notion that the whole is greater than the part, that is absurd, and the supposition $AB > AC$ dies; the mirror argument kills $AC > AB$; the only survivor is $AB = AC$.',
     },
     {
       kind: 'para',
-      text: 'The engine behind this lesson verifies both blades of the contradiction numerically on the witness data, and it is worth seeing the arithmetic. Congruence blade: with $DB = AC = 13$, $\angle DBC = 67.380135^\\circ$ and $BC = 10$, the cosine-rule computation gives $DC^2 = 13^2 + 10^2 - 2(13)(10)\\cos 67.380135^\\circ = 169$, so $DC = 13 = AB$, and the SAS-matched areas both come out $\\frac{1}{2}(13)(10)\\sin 67.380135^\\circ = 60$ \u2014 the congruence forces area $60$ for triangle $DBC$. Containment blade: slide $D$ along $AB$ at the quarter, half and three-quarter marks, and triangle $DBC$ has area $45$, $30$ and $15$ \u2014 always strictly below $60$, because the height of $C$ over the line $AB$ is shared and the base $DB$ is a proper part of $AB$. The assumption demands area exactly $60$ (blade one) and strictly less than $60$ (blade two) at the same time: $60 < 60$, which is false. No real triangle can satisfy the supposition \u2014 which is precisely what a proof by contradiction concludes.',
+      text: 'The engine behind this lesson verifies both blades of the contradiction numerically on the witness data, and it is worth seeing the arithmetic. Congruence blade: with $DB = AC = 13$, $\\angle DBC = 67.380135^\\circ$ and $BC = 10$, the cosine-rule computation gives $DC^2 = 13^2 + 10^2 - 2(13)(10)\\cos 67.380135^\\circ = 169$, so $DC = 13 = AB$, and the SAS-matched areas both come out $\\frac{1}{2}(13)(10)\\sin 67.380135^\\circ = 60$ \u2014 the congruence forces area $60$ for triangle $DBC$. Containment blade: slide $D$ along $AB$ at the quarter, half and three-quarter marks, and triangle $DBC$ has area $45$, $30$ and $15$ \u2014 always strictly below $60$, because the height of $C$ over the line $AB$ is shared and the base $DB$ is a proper part of $AB$. The assumption demands area exactly $60$ (blade one) and strictly less than $60$ (blade two) at the same time: $60 < 60$, which is false. No real triangle can satisfy the supposition \u2014 which is precisely what a proof by contradiction concludes.',
     },
     {
       kind: 'para',
@@ -2911,11 +2911,11 @@ export const lessonGeo303: Lesson = {
     {
       kind: 'derivation',
       title: 'The equilateral corollary',
-      statement: 'If $AB = AC = BC$, then $\angle A = \angle B = \angle C = 60^\\circ$.',
+      statement: 'If $AB = AC = BC$, then $\\angle A = \\angle B = \\angle C = 60^\\circ$.',
       steps: [
         {
           label: 'Apply I.5 three times',
-          formula: 'AB = AC \Rightarrow B = C;\\ AB = BC \Rightarrow A = C;\\ AC = BC \Rightarrow A = B',
+          formula: 'AB = AC \\Rightarrow B = C;\\ AB = BC \\Rightarrow A = C;\\ AC = BC \\Rightarrow A = B',
           explanation: 'Each equality of a pair of sides is an isosceles reading with its own apex, and each pays out the equality of the two angles opposite that pair. Together they make every pair of angles equal.',
         },
         {
@@ -2997,7 +2997,7 @@ export const lessonGeo303: Lesson = {
     {
       kind: 'derivation',
       title: 'The axis package: median, altitude and bisector in one line',
-      statement: 'In triangle $ABC$ with $AB = AC$ and $M$ the midpoint of $BC$, the segment $AM$ is at once the median, the altitude and the angle bisector: $BM = CM$, $AM \perp BC$ and $\angle BAM = \angle CAM$.',
+      statement: 'In triangle $ABC$ with $AB = AC$ and $M$ the midpoint of $BC$, the segment $AM$ is at once the median, the altitude and the angle bisector: $BM = CM$, $AM \\perp BC$ and $\\angle BAM = \\angle CAM$.',
       steps: [
         {
           label: 'Halve the base',
@@ -3011,21 +3011,21 @@ export const lessonGeo303: Lesson = {
         },
         {
           label: 'Apply SSS (Lesson 3.2\u2019s I.8)',
-          formula: '\triangle ABM \cong \triangle ACM',
+          formula: '\\triangle ABM \\cong \\triangle ACM',
           explanation: 'Three pairs of sides match, so the halves are congruent: every part of one equals the corresponding part of the other.',
         },
         {
           label: 'The linear pair at M turns equality into perpendicularity',
-          formula: '\angle AMB + \angle AMC = 180^\\circ\\ \\text{and}\\ \\angle AMB = \angle AMC',
-          explanation: 'The two angles at $M$ sit on the straight base, so they sum to $180^\\circ$; the congruence makes them equal; supplementary and equal forces each to be exactly $90^\\circ$. That is the ALTITUDE job: $AM \perp BC$.',
+          formula: '\\angle AMB + \\angle AMC = 180^\\circ\\ \\text{and}\\ \\angle AMB = \\angle AMC',
+          explanation: 'The two angles at $M$ sit on the straight base, so they sum to $180^\\circ$; the congruence makes them equal; supplementary and equal forces each to be exactly $90^\\circ$. That is the ALTITUDE job: $AM \\perp BC$.',
         },
         {
           label: 'The apex splits in half',
-          formula: '\angle BAM = \angle CAM = \\frac{1}{2}\\angle BAC',
+          formula: '\\angle BAM = \\angle CAM = \\frac{1}{2}\\angle BAC',
           explanation: 'The two angles at $A$ are corresponding parts of congruent triangles, so they are equal \u2014 the BISECTOR job. The axis cuts the apex angle into $t + t$ with $t = \\frac{1}{2}\\angle BAC$.',
         },
       ],
-      result: 'The apex axis is median, altitude and angle bisector simultaneously: $BM = CM$, $AM \perp BC$ and $\angle BAM = \angle CAM$ \u2014 one line, three jobs, by a single application of SSS to the halves.',
+      result: 'The apex axis is median, altitude and angle bisector simultaneously: $BM = CM$, $AM \\perp BC$ and $\\angle BAM = \\angle CAM$ \u2014 one line, three jobs, by a single application of SSS to the halves.',
     },
     {
       kind: 'para',
@@ -3033,7 +3033,7 @@ export const lessonGeo303: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Two warnings keep the package honest. First, the coincidence belongs to the APEX axis \u2014 the axis of symmetry. A median drawn from a BASE vertex of the same triangle is a perfectly good median and nothing else: in the 13-13-10 witness, the median from $B$ meets $AC$ at its midpoint and is neither perpendicular to $AC$ nor an angle bisector at $B$. The three jobs collapse into one line exactly when the two endpoints of that line are the apex and the base midpoint of an isosceles reading. Second \u2014 and this is the exam-grade strengthening \u2014 it is enough to know that the apex cevian does ANY TWO of the three jobs; the third follows. If a segment from $A$ bisects the base and is perpendicular to it, then the right triangles it creates are congruent by SAS ($BM = CM$, the right angles equal, $AM$ shared), so $AB = AC$ and the triangle is isosceles, so the segment is also the bisector. If it bisects the base and the apex angle, the halves are congruent by SAS ($BM = CM$, $\angle BAM = \angle CAM$, $AM$ shared), so the base angles at $M$ are equal \u2014 and supplementary \u2014 hence $90^\\circ$ each. The package is a three-way coincidence with two-way triggers.',
+      text: 'Two warnings keep the package honest. First, the coincidence belongs to the APEX axis \u2014 the axis of symmetry. A median drawn from a BASE vertex of the same triangle is a perfectly good median and nothing else: in the 13-13-10 witness, the median from $B$ meets $AC$ at its midpoint and is neither perpendicular to $AC$ nor an angle bisector at $B$. The three jobs collapse into one line exactly when the two endpoints of that line are the apex and the base midpoint of an isosceles reading. Second \u2014 and this is the exam-grade strengthening \u2014 it is enough to know that the apex cevian does ANY TWO of the three jobs; the third follows. If a segment from $A$ bisects the base and is perpendicular to it, then the right triangles it creates are congruent by SAS ($BM = CM$, the right angles equal, $AM$ shared), so $AB = AC$ and the triangle is isosceles, so the segment is also the bisector. If it bisects the base and the apex angle, the halves are congruent by SAS ($BM = CM$, $\\angle BAM = \\angle CAM$, $AM$ shared), so the base angles at $M$ are equal \u2014 and supplementary \u2014 hence $90^\\circ$ each. The package is a three-way coincidence with two-way triggers.',
     },
     {
       kind: 'para',
@@ -3227,12 +3227,12 @@ export const lessonGeo303: Lesson = {
       caption: 'The isosceles shortcut table: what each statement assumes, what it concludes, and the licence that pays for it. Cite the licence, not just the conclusion \u2014 the reason line is where the marks live.',
       head: ['Statement', 'Assumes', 'Concludes', 'Licence'],
       rows: [
-        ['Pons asinorum (I.5)', '$AB = AC$', '$\angle ABC = \angle ACB$', 'SAS on the doubled reading'],
-        ['The converse (I.6)', '$\angle ABC = \angle ACB$', '$AB = AC$', 'ASA on the doubled reading'],
-        ['Equilateral corollary', '$AB = AC = BC$', 'all angles $60^\circ$', 'I.5 three times + angle sum'],
-        ['The axis package', '$AB = AC$, $M$ midpoint of $BC$', '$AM \perp BC$, bisects the apex angle', 'SSS on the halves'],
+        ['Pons asinorum (I.5)', '$AB = AC$', '$\\angle ABC = \\angle ACB$', 'SAS on the doubled reading'],
+        ['The converse (I.6)', '$\\angle ABC = \\angle ACB$', '$AB = AC$', 'ASA on the doubled reading'],
+        ['Equilateral corollary', '$AB = AC = BC$', 'all angles $60^\\circ$', 'I.5 three times + angle sum'],
+        ['The axis package', '$AB = AC$, $M$ midpoint of $BC$', '$AM \\perp BC$, bisects the apex angle', 'SSS on the halves'],
         ['Exterior supplements', '$AB = AC$', 'exterior angles at $B$ and $C$ equal', 'supplements of equals'],
-        ['The height reflex', 'equilateral, side $s$', '$h = s\sqrt{3}/2$, area $s^2\sqrt{3}/4$', 'the 30-60-90 half'],
+        ['The height reflex', 'equilateral, side $s$', '$h = s\\sqrt{3}/2$, area $s^2\\sqrt{3}/4$', 'the 30-60-90 half'],
       ],
     },
 
@@ -3254,13 +3254,13 @@ export const lessonGeo303: Lesson = {
         { term: 'base angles', def: 'The two angles at the vertices of the base. Equal by I.5 whenever the legs are equal; their equality forces equal legs by I.6.' },
         { term: 'pons asinorum', def: 'The medieval nickname for Euclid I.5 \u2014 \u201cthe bridge of asses\u201d \u2014 the first genuinely difficult proposition of Book I: the base angles of an isosceles triangle are equal.' },
         { term: 'the converse', def: 'Euclid I.6: if two angles of a triangle are equal, the sides opposite them are equal. Proved directly by ASA on the doubled reading; Euclid\u2019s own proof is a reductio.' },
-        { term: 'doubled triangle', def: 'The device of reading one triangle as two \u2014 $ABC$ and $ACB$ under the correspondence $A \to A$, $B \to C$, $C \to B$ \u2014 so that a congruence criterion can be run on the two namings of a single figure.' },
+        { term: 'doubled triangle', def: 'The device of reading one triangle as two \u2014 $ABC$ and $ACB$ under the correspondence $A \\to A$, $B \\to C$, $C \\to B$ \u2014 so that a congruence criterion can be run on the two namings of a single figure.' },
         { term: 'equilateral triangle', def: 'A triangle with all three sides equal; by the corollary of this lesson, all three angles are then exactly $60^\\circ$.' },
         { term: 'equiangular', def: 'Having all angles equal. In a triangle, equiangular is equivalent to equilateral (I.5 one way, I.6 plus the angle sum the other).' },
         { term: 'apex axis', def: 'The segment from the apex $A$ to the midpoint $M$ of the base \u2014 the would-be fold line of the symmetry.' },
-        { term: 'the axis package', def: 'The coincidence that the apex axis is simultaneously the median, the altitude and the angle bisector: $BM = CM$, $AM \perp BC$, $\angle BAM = \angle CAM$ \u2014 by SSS on the halves.' },
-        { term: 'the 30-60-90 half', def: 'The right triangle obtained by dropping the axis of an equilateral triangle: half-base $s/2$, height $s\sqrt{3}/2$, leg $s$, with angles $30^\\circ$, $60^\\circ$, $90^\\circ$.' },
-        { term: 'the half-angle toolkit', def: 'For legs $\ell$ and apex angle $2t$: base angle $= 90^\\circ - t$, height $h = \ell \cos t$, base $a = 2\ell \sin t$ \u2014 the axis turns every isosceles computation into one right triangle.' },
+        { term: 'the axis package', def: 'The coincidence that the apex axis is simultaneously the median, the altitude and the angle bisector: $BM = CM$, $AM \\perp BC$, $\\angle BAM = \\angle CAM$ \u2014 by SSS on the halves.' },
+        { term: 'the 30-60-90 half', def: 'The right triangle obtained by dropping the axis of an equilateral triangle: half-base $s/2$, height $s\\sqrt{3}/2$, leg $s$, with angles $30^\\circ$, $60^\\circ$, $90^\\circ$.' },
+        { term: 'the half-angle toolkit', def: 'For legs $\\ell$ and apex angle $2t$: base angle $= 90^\\circ - t$, height $h = \\ell \\cos t$, base $a = 2\\ell \\sin t$ \u2014 the axis turns every isosceles computation into one right triangle.' },
       ],
     },
     {
@@ -3291,7 +3291,7 @@ export const lessonGeo303: Lesson = {
       kind: 'formula',
       name: 'The half-angle toolkit',
       latex: '\\text{base angle} = 90^\\circ - t, \\qquad h = \\ell \\cos t, \\qquad a = 2\\ell \\sin t',
-      note: 'for legs $\ell$ and apex angle $2t$ \u2014 draw the axis first, always',
+      note: 'for legs $\\ell$ and apex angle $2t$ \u2014 draw the axis first, always',
     },
     {
       kind: 'formula',
@@ -3307,7 +3307,7 @@ export const lessonGeo303: Lesson = {
       title: 'Self-check quiz',
       items: [
         {
-          q: 'In triangle $ABC$, $AB = AC$ and $\angle ABC = 40^\\circ$. The apex angle $\angle BAC$ equals \u2014',
+          q: 'In triangle $ABC$, $AB = AC$ and $\\angle ABC = 40^\\circ$. The apex angle $\\angle BAC$ equals \u2014',
           options: [
             '40\u00b0, because all three angles of an isosceles triangle are equal',
             '70\u00b0, because the apex is the average of the base angles',
@@ -3315,7 +3315,7 @@ export const lessonGeo303: Lesson = {
             '140\u00b0, because the apex is the supplement of one base angle',
           ],
           answer: 2,
-          explain: 'The legs are equal, so by I.5 the base angles are equal: both are $40^\\circ$. The angle sum then closes the apex: $\angle A = 180^\\circ - 40^\\circ - 40^\\circ = 100^\\circ$. Option (a) confuses isosceles with equilateral \u2014 only the ALL-equal-sided triangle has all angles equal, and $40 + 40 + 40$ is not even $180$. Option (b) computes $(180 - 40)/2$, which is the formula for a base angle when the APEX is $40^\\circ$ \u2014 the roles are swapped. Option (d) subtracts only one base angle; the apex must clear BOTH base angles out of the straight angle.',
+          explain: 'The legs are equal, so by I.5 the base angles are equal: both are $40^\\circ$. The angle sum then closes the apex: $\\angle A = 180^\\circ - 40^\\circ - 40^\\circ = 100^\\circ$. Option (a) confuses isosceles with equilateral \u2014 only the ALL-equal-sided triangle has all angles equal, and $40 + 40 + 40$ is not even $180$. Option (b) computes $(180 - 40)/2$, which is the formula for a base angle when the APEX is $40^\\circ$ \u2014 the roles are swapped. Option (d) subtracts only one base angle; the apex must clear BOTH base angles out of the straight angle.',
         },
         {
           q: 'The name pons asinorum \u2014 \u201cthe bridge of asses\u201d \u2014 was the medieval students\u2019 nickname for \u2014',
@@ -4031,7 +4031,7 @@ export const lessonGeo304: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The equivalence in the last sentence deserves one honest line of proof, because it halves the work of every application. Order the lengths so that $a \le b \le c$. Then the two inequalities not mentioning the longest side are automatic: $a + c \ge b + 1 > b$ and $b + c > a$ hold for any positive lengths with $c$ largest. So of the three pair-sum demands, only $a + b > c$ can ever fail — the screen may consult the longest side alone. The engine verifies this single-screen law across the entire census of the lesson: for every one of the $220$ ordered triples with $1 \le a \le b \le c \le 10$, the three-inequality verdict and the one-inequality verdict agree exactly.',
+      text: 'The equivalence in the last sentence deserves one honest line of proof, because it halves the work of every application. Order the lengths so that $a \\le b \\le c$. Then the two inequalities not mentioning the longest side are automatic: $a + c \\ge b + 1 > b$ and $b + c > a$ hold for any positive lengths with $c$ largest. So of the three pair-sum demands, only $a + b > c$ can ever fail — the screen may consult the longest side alone. The engine verifies this single-screen law across the entire census of the lesson: for every one of the $220$ ordered triples with $1 \\le a \\le b \\le c \\le 10$, the three-inequality verdict and the one-inequality verdict agree exactly.',
     },
     {
       kind: 'derivation',
@@ -4082,7 +4082,7 @@ export const lessonGeo304: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The inequality is STRICT, and the strictness is not pedantry — it is the boundary between geometry and its collapse. Suppose the three lengths satisfy $a + b = c$ with $a \le b \le c$. Place the sides of lengths $a$ and $b$ end to end along a line and they exactly span the length $c$: the would-be vertex $A$ lands ON the line $BC$, the three points are collinear, and the region enclosed is empty. The engine watches this collapse happen numerically on the witness family: hold $a = 3$ and $b = 5$ fixed and let the third side grow $c = 7$, $7.5$, $7.9$, $8$ — the apex slides down its arc of radius $5$ about $C$, its height above the line dying through $4.330127$, $3.353843$, $1.606168$ to exactly $0$. At $c = 8$ the area is $0$ and no triangle exists; for every $c$ strictly between $|5 - 3| = 2$ and $8$ the apex lifts off and the triangle is genuine.',
+      text: 'The inequality is STRICT, and the strictness is not pedantry — it is the boundary between geometry and its collapse. Suppose the three lengths satisfy $a + b = c$ with $a \\le b \\le c$. Place the sides of lengths $a$ and $b$ end to end along a line and they exactly span the length $c$: the would-be vertex $A$ lands ON the line $BC$, the three points are collinear, and the region enclosed is empty. The engine watches this collapse happen numerically on the witness family: hold $a = 3$ and $b = 5$ fixed and let the third side grow $c = 7$, $7.5$, $7.9$, $8$ — the apex slides down its arc of radius $5$ about $C$, its height above the line dying through $4.330127$, $3.353843$, $1.606168$ to exactly $0$. At $c = 8$ the area is $0$ and no triangle exists; for every $c$ strictly between $|5 - 3| = 2$ and $8$ the apex lifts off and the triangle is genuine.',
     },
     {
       kind: 'callout',
@@ -4097,7 +4097,7 @@ export const lessonGeo304: Lesson = {
     },
     {
       kind: 'para',
-      text: 'How generous is the existence law? The engine answers with a census. Take every ordered triple $1 \le a \le b \le c \le 10$ — there are $220$ of these candidates — and run the screen $a + b > c$ on each. Exactly $125$ pass: those, and only those, are the integer triangles with sides up to $10$. The other $95$ fail, every one of them through the longest side ($a + b \le c$; the single-screen law guarantees no other failure mode exists). The table below is the census by longest side, and its last column carries a compact surprise: the count of genuine triples with longest side $c$ is exactly $\\frac{(c+1)^2}{4}$ rounded down — the closed form $\\lfloor (c+1)^2/4 \\rfloor$ — which the engine verifies column by column.',
+      text: 'How generous is the existence law? The engine answers with a census. Take every ordered triple $1 \\le a \\le b \\le c \\le 10$ — there are $220$ of these candidates — and run the screen $a + b > c$ on each. Exactly $125$ pass: those, and only those, are the integer triangles with sides up to $10$. The other $95$ fail, every one of them through the longest side ($a + b \\le c$; the single-screen law guarantees no other failure mode exists). The table below is the census by longest side, and its last column carries a compact surprise: the count of genuine triples with longest side $c$ is exactly $\\frac{(c+1)^2}{4}$ rounded down — the closed form $\\lfloor (c+1)^2/4 \\rfloor$ — which the engine verifies column by column.',
     },
     {
       kind: 'table',
@@ -5362,12 +5362,12 @@ export const lessonGeo305: Lesson = {
     {
       kind: 'derivation',
       title: 'Menelaus\u2019s theorem by perpendicular telescoping',
-      statement: 'Let the transversal $\ell$ meet the lines $BC$, $CA$, $AB$ at $D$, $E$, $F$, none of them a vertex. Then the directed product $\\frac{BD}{DC} \\cdot \\frac{CE}{EA} \\cdot \\frac{AF}{FB}$ equals $-1$.',
+      statement: 'Let the transversal $\\ell$ meet the lines $BC$, $CA$, $AB$ at $D$, $E$, $F$, none of them a vertex. Then the directed product $\\frac{BD}{DC} \\cdot \\frac{CE}{EA} \\cdot \\frac{AF}{FB}$ equals $-1$.',
       steps: [
         {
           label: 'Drop perpendiculars to the transversal',
           formula: 'BB\u2032 \\perp \\ell, \\quad CC\u2032 \\perp \\ell, \\quad AA\u2032 \\perp \\ell',
-          explanation: 'From $B$, $C$ and $A$ drop perpendiculars to $\ell$, with feet $B\u2032$, $C\u2032$ and $A\u2032$. At the landing point $D$ the two lines $BC$ and $\ell$ cross, so the triangles $DBB\u2032$ and $DCC\u2032$ have right angles at $B\u2032$ and $C\u2032$ and vertical angles at $D$ \u2014 similar by AA. The same pairings form at $E$ (triangles $ECC\u2032$ and $EAA\u2032$) and at $F$ (triangles $AFA\u2032$ and $BFB\u2032$).',
+          explanation: 'From $B$, $C$ and $A$ drop perpendiculars to $\\ell$, with feet $B\u2032$, $C\u2032$ and $A\u2032$. At the landing point $D$ the two lines $BC$ and $\\ell$ cross, so the triangles $DBB\u2032$ and $DCC\u2032$ have right angles at $B\u2032$ and $C\u2032$ and vertical angles at $D$ \u2014 similar by AA. The same pairings form at $E$ (triangles $ECC\u2032$ and $EAA\u2032$) and at $F$ (triangles $AFA\u2032$ and $BFB\u2032$).',
         },
         {
           label: 'Read the three magnitude ratios',

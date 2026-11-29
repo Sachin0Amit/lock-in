@@ -5,20 +5,20 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Geometry — the fifth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (run 133, 2026-11-29 — chapters 1-6 CLOSED
- * COMPLETE: ch.6 'Quadrilaterals and Polygons' shipped all three
- * lessons by the run-133 first-wave swarm — the RE-AUTHOR the
- * pointer ordered after run 132's artifacts were destroyed, the
- * PROVEN re-banked specs re-executed exactly: 6.1 'Parallelograms
- * and Their Family Tree', 6.2 'The Midpoint Theorem and the
- * Trapezium', 6.3 'Polygons: Vertex, Side, Angle Sums, Convexity'
- * — every seat landed engine-green on the run-132 master pin set
- * (scripts/pin_check_geo132.py 58/58); ch.7 'The Circle' rides the
- * next fire).
+ * STATUS: IN-PROGRESS (runs 135+136, 2026-11-29 — chapters 1-7
+ * CLOSED COMPLETE: ch.7 'The Circle: Chords, Angles and Tangents'
+ * shipped all eight lessons by the run-135 wave (7.1-7.3, the
+ * staged-seat + smaller-retry pattern) and the run-136 wave (7.4-7.8,
+ * five green seats in one launch, with 7.6 banked whole by a seat
+ * that died at the gateway deadline AFTER its final staged writes) —
+ * every seat engine-green on the run-135 master pin set
+ * (scripts/pin_check_geo135.py 65/65); ch.8 'Ruler-and-Compass
+ * Constructions' rides the next fire).
  */
 const chapters: Chapter[] = [
   chapter1,
@@ -27,25 +27,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'the-circle',
-    title: 'The Circle: Chords, Angles and Tangents',
-    summary:
-      'The circle read the classical way: chords and arcs, the angle-at-the-centre theorem, angles in the same segment, the cyclic quadrilateral and its opposite angles, tangents and the alternate-segment theorem. Every result proved from congruence and the angle census — the theorems that olympiad geometry actually runs on.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Chords and Arcs: the First Circle Theorems',
-      'Angles in a Circle: Centre, Circumference, Segment',
-      'Tangents and the Alternate Segment Theorem',
-      'Cyclic Quadrilaterals',
-      'Power of a Point',
-      'Ptolemy\u2019s Theorem',
-      'Common Tangents and Centres of Similitude',
-      'The Nine-Point Circle and Euler\u2019s Line',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'ruler-and-compass-constructions',

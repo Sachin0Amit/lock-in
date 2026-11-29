@@ -3528,3 +3528,7 @@ Under the keys the ch.7 lessons carry (`geo-ncert9-circles-ground-135`, `geo-dri
 - **Power of a point** — the intersecting-chords/two-secants/tangent-secant product registers (the AoPS Introduction-to-Geometry ch.13 register via public summaries).
 
 STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN.
+
+## MATHS RUN 136 — ch.7 close (no new external sources)
+
+The chapter's reference ground was banked at run 135 under `geo-ncert9-circles-ground-135`, `geo-drive-m1-triangles-ground-135` and `geo-circle-canon-135`; RUN 136 consumed exactly that bank (specs cite the same three keys; the pinned numbers came from scripts/pin_check_geo135.py). The only new in-repo artifacts are the repair/verification machinery: scripts/fix_geo_tex_escapes.py (the eaten-TeX backslash repair, 3,032 fixes), scripts/audit-geo7-escapes2.ts (the control-char + lost-backslash auditor), scripts/assemble_run135.py, scripts/gen-geo136-e2e.py, scripts/sweep_vlm_geo136.sh + audit_vlm_geo136.sh + reshoot/reaudit. STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN.

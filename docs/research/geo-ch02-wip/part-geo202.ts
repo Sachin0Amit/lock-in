@@ -241,11 +241,11 @@ export const lessonGeo202: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Here is the plan of attack. First we define what parallel lines ARE, and immediately notice something unsettling: the definition makes a promise about the infinite — never meeting — and an infinite promise cannot be checked, only derived. Then we reread Euclid’s fifth postulate slowly, in our own words, and find that it is really a rule of ARITHMETIC with angles: add the two same-side interior angles a transversal creates, compare the sum with $180^\circ$, and the postulate tells you on which side the two lines are destined to meet. Then comes the history — Proclus complaining in 450 CE, Saccheri almost discovering another world in 1733, Playfair cleaning the statement up in 1795, and Lobachevsky and Bolyai walking through the door in 1829 and 1832. Finally we take the census the story produced — how many parallels pass through a point off a line: one, zero, or infinitely many — and ask what each answer does to the geometry built upon it.',
+      text: 'Here is the plan of attack. First we define what parallel lines ARE, and immediately notice something unsettling: the definition makes a promise about the infinite — never meeting — and an infinite promise cannot be checked, only derived. Then we reread Euclid’s fifth postulate slowly, in our own words, and find that it is really a rule of ARITHMETIC with angles: add the two same-side interior angles a transversal creates, compare the sum with $180^\\circ$, and the postulate tells you on which side the two lines are destined to meet. Then comes the history — Proclus complaining in 450 CE, Saccheri almost discovering another world in 1733, Playfair cleaning the statement up in 1795, and Lobachevsky and Bolyai walking through the door in 1829 and 1832. Finally we take the census the story produced — how many parallels pass through a point off a line: one, zero, or infinitely many — and ask what each answer does to the geometry built upon it.',
     },
     {
       kind: 'para',
-      text: 'A word about tone before we begin. Nothing in this lesson is decorative. Every angle sum is computed — the verify-engine behind this book re-derives each number before it reaches the page — the year gaps are counted, and every claim about what the fifth postulate does is either derived in front of you or honestly flagged as a sketch. The lesson has one hero and one villain. The hero is the quantifier $\exists!$ — "exactly one" — which Playfair’s axiom puts to real work. The villain is the temptation to believe that a picture can settle an infinite question. Keep both in sight and the lesson reads as one long story, because that is exactly what it is.',
+      text: 'A word about tone before we begin. Nothing in this lesson is decorative. Every angle sum is computed — the verify-engine behind this book re-derives each number before it reaches the page — the year gaps are counted, and every claim about what the fifth postulate does is either derived in front of you or honestly flagged as a sketch. The lesson has one hero and one villain. The hero is the quantifier $\\exists!$ — "exactly one" — which Playfair’s axiom puts to real work. The villain is the temptation to believe that a picture can settle an infinite question. Keep both in sight and the lesson reads as one long story, because that is exactly what it is.',
     },
 
     /* -------------------------------------------------------------- */
@@ -285,7 +285,7 @@ export const lessonGeo202: Lesson = {
       kind: 'callout',
       tone: 'insight',
       title: 'Why this definition hides a postulate',
-      text: 'Compare two definitions. "Perpendicular" says: meet, at $90^\circ$. You can check the meeting and measure the angle, so perpendicularity is decidable on the spot. "Parallel" says: never meet. No measurement reaches "never". A definition that outruns every possible experiment is not thereby wrong — but it silently demands that the theory supply a derivation route for the property it names. Euclid’s fifth postulate is exactly that supply line, and the lesson of history is that no cheaper supply line exists.',
+      text: 'Compare two definitions. "Perpendicular" says: meet, at $90^\\circ$. You can check the meeting and measure the angle, so perpendicularity is decidable on the spot. "Parallel" says: never meet. No measurement reaches "never". A definition that outruns every possible experiment is not thereby wrong — but it silently demands that the theory supply a derivation route for the property it names. Euclid’s fifth postulate is exactly that supply line, and the lesson of history is that no cheaper supply line exists.',
     },
 
     /* -------------------------------------------------------------- */
@@ -294,11 +294,11 @@ export const lessonGeo202: Lesson = {
     { kind: 'heading', text: 'The fifth postulate, restated as angle arithmetic' },
     {
       kind: 'para',
-      text: 'Here are Euclid’s own words, in the standard translation: "That, if a straight line falling on two straight lines makes the interior angles on the same side less than two right angles, the two straight lines, if produced indefinitely, meet on that side on which are the angles less than the two right angles." Read it twice, slowly — every clause is doing precise work. A "straight line falling on" two others is what this chapter calls a TRANSVERSAL. The "interior angles on the same side" are our same-side interior pair: at the upper crossing the angle below the transversal, at the lower crossing the angle above it, both on the same side. "Less than two right angles" is degree language wearing a toga — Euclid counted in right angles, we count in degrees, and two right angles is $180^\circ$. And the tail of the sentence, "if produced indefinitely", is the infinite promise from the last section wearing ITS formal clothes: the meeting, if the postulate delivers one, may happen beyond every drawable window.',
+      text: 'Here are Euclid’s own words, in the standard translation: "That, if a straight line falling on two straight lines makes the interior angles on the same side less than two right angles, the two straight lines, if produced indefinitely, meet on that side on which are the angles less than the two right angles." Read it twice, slowly — every clause is doing precise work. A "straight line falling on" two others is what this chapter calls a TRANSVERSAL. The "interior angles on the same side" are our same-side interior pair: at the upper crossing the angle below the transversal, at the lower crossing the angle above it, both on the same side. "Less than two right angles" is degree language wearing a toga — Euclid counted in right angles, we count in degrees, and two right angles is $180^\\circ$. And the tail of the sentence, "if produced indefinitely", is the infinite promise from the last section wearing ITS formal clothes: the meeting, if the postulate delivers one, may happen beyond every drawable window.',
     },
     {
       kind: 'para',
-      text: 'Stripped into our vocabulary, the postulate is a conditional with a built-in compass. IF a transversal cuts two lines and one side’s same-side interior angles sum to less than $180^\circ$, THEN the two lines meet on THAT side. The contrapositive costs nothing and is worth saying now: if two lines are parallel — never meeting — then NEITHER side can carry a sum under $180^\circ$. So a parallel pair must keep both side-sums at $180^\circ$ or above; and, as the next derivation shows, the two sums are locked together so tightly that "at or above" collapses to "exactly". Before we can state that law we need one piece of bookkeeping: the two same-side sums always add to $360^\circ$, whatever the lines are doing. That is pure 2.1 arithmetic — not a grain of the fifth postulate goes into it.',
+      text: 'Stripped into our vocabulary, the postulate is a conditional with a built-in compass. IF a transversal cuts two lines and one side’s same-side interior angles sum to less than $180^\\circ$, THEN the two lines meet on THAT side. The contrapositive costs nothing and is worth saying now: if two lines are parallel — never meeting — then NEITHER side can carry a sum under $180^\\circ$. So a parallel pair must keep both side-sums at $180^\\circ$ or above; and, as the next derivation shows, the two sums are locked together so tightly that "at or above" collapses to "exactly". Before we can state that law we need one piece of bookkeeping: the two same-side sums always add to $360^\\circ$, whatever the lines are doing. That is pure 2.1 arithmetic — not a grain of the fifth postulate goes into it.',
     },
     {
       kind: 'derivation',
@@ -314,7 +314,7 @@ export const lessonGeo202: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The 360 law turns the fifth postulate into a two-sided thermometer. Sweep one line slowly and watch the left sum move; the right sum is dragged to $360^\circ$ minus whatever the left shows. Take three readings from that sweep, each engine-checked. Left sum $170^\circ$: the right is forced to $190^\circ$, the left has fallen short, and the postulate sentences the lines to meet on the LEFT. Left sum $118.25^\circ$: the right is $241.75^\circ$, and again the meeting is on the left — only more steeply, because the shortfall is fatter. Left sum $90^\circ$: the right is $270^\circ$, and even this extreme case obeys the same one rule: meet on the side whose sum fell below $180^\circ$. And when the left sum lands exactly on $180^\circ$, the 360 law forces the right to $180^\circ$ as well — no other value is available — and that configuration, both sums exactly $180^\circ$, is the PARALLEL case: no meeting on either side, ever. The boundary between "must meet left" and "must meet right" is precisely the parallel configuration at 180.',
+      text: 'The 360 law turns the fifth postulate into a two-sided thermometer. Sweep one line slowly and watch the left sum move; the right sum is dragged to $360^\\circ$ minus whatever the left shows. Take three readings from that sweep, each engine-checked. Left sum $170^\\circ$: the right is forced to $190^\\circ$, the left has fallen short, and the postulate sentences the lines to meet on the LEFT. Left sum $118.25^\\circ$: the right is $241.75^\\circ$, and again the meeting is on the left — only more steeply, because the shortfall is fatter. Left sum $90^\\circ$: the right is $270^\\circ$, and even this extreme case obeys the same one rule: meet on the side whose sum fell below $180^\\circ$. And when the left sum lands exactly on $180^\\circ$, the 360 law forces the right to $180^\\circ$ as well — no other value is available — and that configuration, both sums exactly $180^\\circ$, is the PARALLEL case: no meeting on either side, ever. The boundary between "must meet left" and "must meet right" is precisely the parallel configuration at 180.',
     },
     {
       kind: 'figure',
@@ -351,7 +351,7 @@ export const lessonGeo202: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Every number printed on that figure is a witness, re-derived by the lesson’s engine before the page was allowed to show it. On the left of $t$: $a_4 = 65^\circ$ and $a_5 = 105^\circ$, sum $170^\circ$ — the shaded side, the side under $180^\circ$, the side where $M$ lives. On the right: $a_3 = 115^\circ$ and $a_6 = 75^\circ$, sum $190^\circ$ — over $180^\circ$, hence meeting-free. Notice what the arithmetic never needed: nobody located $M$, nobody extended a drawing, nobody measured the distance to the meeting. Two angle readings, one addition, one comparison against $180^\circ$ — and the infinite destiny of both lines is settled in both directions. Notice also the small number hiding at $M$: the deficit $180^\circ - 170^\circ = 10^\circ$ turns out to be EXACTLY the angle at which the two lines cross at their meeting point. Why a triangle’s angles should consense that way is the angle-sum theorem, which belongs to lesson 2.4; we plant the seed here, watch it in the figure, and cash it two lessons from now.',
+      text: 'Every number printed on that figure is a witness, re-derived by the lesson’s engine before the page was allowed to show it. On the left of $t$: $a_4 = 65^\\circ$ and $a_5 = 105^\\circ$, sum $170^\\circ$ — the shaded side, the side under $180^\\circ$, the side where $M$ lives. On the right: $a_3 = 115^\\circ$ and $a_6 = 75^\\circ$, sum $190^\\circ$ — over $180^\\circ$, hence meeting-free. Notice what the arithmetic never needed: nobody located $M$, nobody extended a drawing, nobody measured the distance to the meeting. Two angle readings, one addition, one comparison against $180^\\circ$ — and the infinite destiny of both lines is settled in both directions. Notice also the small number hiding at $M$: the deficit $180^\\circ - 170^\\circ = 10^\\circ$ turns out to be EXACTLY the angle at which the two lines cross at their meeting point. Why a triangle’s angles should consense that way is the angle-sum theorem, which belongs to lesson 2.4; we plant the seed here, watch it in the figure, and cash it two lessons from now.',
     },
     {
       kind: 'formula',
@@ -656,19 +656,19 @@ export const lessonGeo202: Lesson = {
     title: 'Self-check quiz',
     items: [
       {
-        q: 'Euclid’s fifth postulate speaks when a transversal cuts two lines and the same-side interior angles on one side sum to $158^\circ$. What does the postulate guarantee?',
+        q: 'Euclid’s fifth postulate speaks when a transversal cuts two lines and the same-side interior angles on one side sum to $158^\\circ$. What does the postulate guarantee?',
         options: [
-          'The lines are parallel, because $158^\circ$ is closer to $180^\circ$ than to $90^\circ$',
-          'The lines meet on THAT side of the transversal — the side carrying the $158^\circ$ sum',
-          'The lines meet on the other side of the transversal, where the same-side sum is $360^\circ - 158^\circ = 202^\circ$',
-          'Nothing can be concluded — the postulate only speaks when the sum is exactly $180^\circ$',
+          'The lines are parallel, because $158^\\circ$ is closer to $180^\\circ$ than to $90^\\circ$',
+          'The lines meet on THAT side of the transversal — the side carrying the $158^\\circ$ sum',
+          'The lines meet on the other side of the transversal, where the same-side sum is $360^\\circ - 158^\\circ = 202^\\circ$',
+          'Nothing can be concluded — the postulate only speaks when the sum is exactly $180^\\circ$',
         ],
         answer: 1,
         explain:
-          'The fifth postulate speaks exactly when a side dips under budget: if the same-side interior angles on one side of the transversal sum to less than two right angles, the two lines, produced indefinitely, meet on that side. Here $158^\circ < 180^\circ$, so the meeting is guaranteed on the side that carries the $158^\circ$ sum — option (b). Option (a) inverts the verdict: only the exact sum $180^\circ$ certifies parallel (that is I.28’s job), and "close to $180^\circ$" is not a licence geometry grants. Option (c) reads the postulate backwards — the meeting side is the one whose sum is UNDER $180^\circ$, while the other side’s $202^\circ = 360^\circ - 158^\circ$ is over budget and can never force a meeting. Option (d) shrinks the postulate’s range: the exactly-$180^\circ$ case is the special parallel case; the postulate’s whole job is to speak when a side is strictly less than $180^\circ$.',
+          'The fifth postulate speaks exactly when a side dips under budget: if the same-side interior angles on one side of the transversal sum to less than two right angles, the two lines, produced indefinitely, meet on that side. Here $158^\\circ < 180^\\circ$, so the meeting is guaranteed on the side that carries the $158^\\circ$ sum — option (b). Option (a) inverts the verdict: only the exact sum $180^\\circ$ certifies parallel (that is I.28’s job), and "close to $180^\\circ$" is not a licence geometry grants. Option (c) reads the postulate backwards — the meeting side is the one whose sum is UNDER $180^\\circ$, while the other side’s $202^\\circ = 360^\\circ - 158^\\circ$ is over budget and can never force a meeting. Option (d) shrinks the postulate’s range: the exactly-$180^\\circ$ case is the special parallel case; the postulate’s whole job is to speak when a side is strictly less than $180^\\circ$.',
       },
       {
-        q: 'Playfair’s axiom (1795) says that through a point $P$ not on a line $\ell$ there is exactly one line parallel to $\ell$. Logically, what does "exactly one" unpack into?',
+        q: 'Playfair’s axiom (1795) says that through a point $P$ not on a line $\\ell$ there is exactly one line parallel to $\\ell$. Logically, what does "exactly one" unpack into?',
         options: [
           'Existence alone — at least one parallel through $P$ is guaranteed, and more may follow',
           'Uniqueness alone — the parallel through $P$, if there is one, is the only one',
@@ -677,31 +677,31 @@ export const lessonGeo202: Lesson = {
         ],
         answer: 2,
         explain:
-          '"Exactly one" is the quantifier $\exists!$, and it splits into two independent claims: EXISTENCE (at least one parallel through $P$) and UNIQUENESS (at most one) — option (c) is the only one that demands both halves. Option (a) keeps existence and even invites extras; that is precisely the hyperbolic situation, where a whole fan of parallels passes through $P$, so "at least one" is strictly weaker than "exactly one". Option (b) keeps only uniqueness, quietly assuming a parallel is already there to be unique — on the sphere there are ZERO parallels through $P$ (any two great circles meet), and being unique about nothing is not "exactly one". Option (d) confuses truth with construction: the axiom asserts a count, not a drawing procedure — the double-perpendicular construction arrives later as the existence half’s certificate, not as part of the claim.',
+          '"Exactly one" is the quantifier $\\exists!$, and it splits into two independent claims: EXISTENCE (at least one parallel through $P$) and UNIQUENESS (at most one) — option (c) is the only one that demands both halves. Option (a) keeps existence and even invites extras; that is precisely the hyperbolic situation, where a whole fan of parallels passes through $P$, so "at least one" is strictly weaker than "exactly one". Option (b) keeps only uniqueness, quietly assuming a parallel is already there to be unique — on the sphere there are ZERO parallels through $P$ (any two great circles meet), and being unique about nothing is not "exactly one". Option (d) confuses truth with construction: the axiom asserts a count, not a drawing procedure — the double-perpendicular construction arrives later as the existence half’s certificate, not as part of the claim.',
       },
       {
-        q: 'In the Euclidean plane — the geometry you have used all your life — how many lines through a point $P$ not on a line $\ell$ run parallel to $\ell$?',
+        q: 'In the Euclidean plane — the geometry you have used all your life — how many lines through a point $P$ not on a line $\\ell$ run parallel to $\\ell$?',
         options: [
           'exactly one — the Euclidean entry of the parallel census',
-          'none — every line through $P$ eventually meets $\ell$',
-          'infinitely many — a whole fan of lines through $P$ avoids $\ell$',
-          'two — one on each side of the perpendicular from $P$ to $\ell$',
+          'none — every line through $P$ eventually meets $\\ell$',
+          'infinitely many — a whole fan of lines through $P$ avoids $\\ell$',
+          'two — one on each side of the perpendicular from $P$ to $\\ell$',
         ],
         answer: 0,
         explain:
-          'The Euclidean census line: through $P$ there is exactly ONE parallel to $\ell$ — option (a); this is Playfair’s axiom, and it is equivalent to Euclid’s fifth postulate, so it holds in precisely the geometry the Elements describe. Option (b) is the spherical count: on a sphere any two great circles meet (in a pair of antipodal points), so not even one parallel exists. Option (c) is the hyperbolic count: refuse the fifth postulate and a fan of non-meeting lines passes through $P$ — infinitely many. Option (d) is the subtle near-miss: a pair of "boundary" parallels through $P$ is a hyperbolic phenomenon (the two limiting parallels that bound the fan), and even there they do not exhaust the parallels; the Euclidean plane permits no second parallel of any kind, because uniqueness holds outright.',
+          'The Euclidean census line: through $P$ there is exactly ONE parallel to $\\ell$ — option (a); this is Playfair’s axiom, and it is equivalent to Euclid’s fifth postulate, so it holds in precisely the geometry the Elements describe. Option (b) is the spherical count: on a sphere any two great circles meet (in a pair of antipodal points), so not even one parallel exists. Option (c) is the hyperbolic count: refuse the fifth postulate and a fan of non-meeting lines passes through $P$ — infinitely many. Option (d) is the subtle near-miss: a pair of "boundary" parallels through $P$ is a hyperbolic phenomenon (the two limiting parallels that bound the fan), and even there they do not exhaust the parallels; the Euclidean plane permits no second parallel of any kind, because uniqueness holds outright.',
       },
       {
-        q: 'A transversal cuts two lines, and on the LEFT of the transversal the same-side interior angles measure $62^\circ$ and $105^\circ$. What is the honest verdict?',
+        q: 'A transversal cuts two lines, and on the LEFT of the transversal the same-side interior angles measure $62^\\circ$ and $105^\\circ$. What is the honest verdict?',
         options: [
-          'The lines are parallel — $62^\circ + 105^\circ = 167^\circ$ is close enough to $180^\circ$',
-          'The lines meet on the RIGHT of the transversal — the side whose sum is $360^\circ - 167^\circ = 193^\circ$',
+          'The lines are parallel — $62^\\circ + 105^\\circ = 167^\\circ$ is close enough to $180^\\circ$',
+          'The lines meet on the RIGHT of the transversal — the side whose sum is $360^\\circ - 167^\\circ = 193^\\circ$',
           'No verdict is possible — the fifth postulate applies only when the two angles are equal',
-          'The lines meet on the LEFT — the sum $62^\circ + 105^\circ = 167^\circ$ is less than 180 degrees',
+          'The lines meet on the LEFT — the sum $62^\\circ + 105^\\circ = 167^\\circ$ is less than 180 degrees',
         ],
         answer: 3,
         explain:
-          'Add the left-side pair: $62^\circ + 105^\circ = 167^\circ$, and $167^\circ < 180^\circ$, so the fifth postulate convicts the LEFT side — the lines must meet there — option (d). Option (a) invents a tolerance zone: geometry has no "close enough"; only the exact sum $180^\circ$ gives the parallel verdict (I.28). Option (b) picks the wrong side: the meeting happens on the side whose sum is UNDER $180^\circ$, while $360^\circ - 167^\circ = 193^\circ$ is over budget and can force nothing. Option (c) misstates the trigger: the postulate watches the SUM, not the equality of the two angles — $90^\circ$ and $90^\circ$ is merely one way of reaching $180^\circ$, and equality is neither required nor relevant.',
+          'Add the left-side pair: $62^\\circ + 105^\\circ = 167^\\circ$, and $167^\\circ < 180^\\circ$, so the fifth postulate convicts the LEFT side — the lines must meet there — option (d). Option (a) invents a tolerance zone: geometry has no "close enough"; only the exact sum $180^\\circ$ gives the parallel verdict (I.28). Option (b) picks the wrong side: the meeting happens on the side whose sum is UNDER $180^\\circ$, while $360^\\circ - 167^\\circ = 193^\\circ$ is over budget and can force nothing. Option (c) misstates the trigger: the postulate watches the SUM, not the equality of the two angles — $90^\\circ$ and $90^\\circ$ is merely one way of reaching $180^\\circ$, and equality is neither required nor relevant.',
       },
       {
         q: 'Proclus (c. 450 CE) reviewed Euclid’s postulates and argued that the fifth "ought even to be struck out of the postulates altogether". What was the complaint?',
@@ -728,29 +728,29 @@ export const lessonGeo202: Lesson = {
         level: 'L1',
         questions: [
           {
-            q: 'Lines $m$ and $n$ are cut by a transversal $t$. On one side of $t$ the two same-side interior angles measure $64^\circ$ and $116^\circ$. Give the verdict and name the licence.',
+            q: 'Lines $m$ and $n$ are cut by a transversal $t$. On one side of $t$ the two same-side interior angles measure $64^\\circ$ and $116^\\circ$. Give the verdict and name the licence.',
             solution: [
-              'Sol. Add the same-side interior pair: $64^\circ + 116^\circ = 180^\circ$ exactly.',
-              'Now, the side-sum law gives the other side too: $360^\circ - 180^\circ = 180^\circ$ — no side of the configuration dips under $180^\circ$.',
-              'A same-side sum of exactly $180^\circ$ delivers the parallel verdict, and the licence is Euclid I.28 — proved WITHOUT the fifth postulate, which is why this is the cheap direction.',
-              'Hence $m \\parallel n$: neither side ever falls under $180^\circ$, so no meeting is ever forced.',
+              'Sol. Add the same-side interior pair: $64^\\circ + 116^\\circ = 180^\\circ$ exactly.',
+              'Now, the side-sum law gives the other side too: $360^\\circ - 180^\\circ = 180^\\circ$ — no side of the configuration dips under $180^\\circ$.',
+              'A same-side sum of exactly $180^\\circ$ delivers the parallel verdict, and the licence is Euclid I.28 — proved WITHOUT the fifth postulate, which is why this is the cheap direction.',
+              'Hence $m \\parallel n$: neither side ever falls under $180^\\circ$, so no meeting is ever forced.',
             ],
-            answer: 'Parallel — $64^\circ + 116^\circ = 180^\circ$ exactly (licence: Euclid I.28, no fifth postulate spent)',
+            answer: 'Parallel — $64^\\circ + 116^\\circ = 180^\\circ$ exactly (licence: Euclid I.28, no fifth postulate spent)',
           },
           {
-            q: 'A transversal $t$ cuts line $n$ (above) and line $m$ (below). The same-side interior angles on the LEFT of $t$ measure $47^\circ$ and $121^\circ$. Give the verdict, compute the other side’s sum, and find the angle at which the lines close.',
+            q: 'A transversal $t$ cuts line $n$ (above) and line $m$ (below). The same-side interior angles on the LEFT of $t$ measure $47^\\circ$ and $121^\\circ$. Give the verdict, compute the other side’s sum, and find the angle at which the lines close.',
             solution: [
-              'Sol. Add the left-side pair: $47^\circ + 121^\circ = 168^\circ$.',
-              'Compare: $168^\circ < 180^\circ$, so the fifth postulate convicts the LEFT — the lines meet on that side.',
-              'The other side: $360^\circ - 168^\circ = 192^\circ$, over budget, unable to force anything.',
-              'The closing angle: the transversal and the two lines frame a triangle whose apex angle is the deficit $180^\circ - 168^\circ = 12^\circ$ — the diagram beside this solution draws the conviction, apex arc marked at the meeting point $M$.',
-              'Hence: meet on the left; the other side carries $192^\circ$; the lines close at $12^\circ$.',
+              'Sol. Add the left-side pair: $47^\\circ + 121^\\circ = 168^\\circ$.',
+              'Compare: $168^\\circ < 180^\\circ$, so the fifth postulate convicts the LEFT — the lines meet on that side.',
+              'The other side: $360^\\circ - 168^\\circ = 192^\\circ$, over budget, unable to force anything.',
+              'The closing angle: the transversal and the two lines frame a triangle whose apex angle is the deficit $180^\\circ - 168^\\circ = 12^\\circ$ — the diagram beside this solution draws the conviction, apex arc marked at the meeting point $M$.',
+              'Hence: meet on the left; the other side carries $192^\\circ$; the lines close at $12^\\circ$.',
             ],
-            answer: 'Meet on the left — $47^\circ + 121^\circ = 168^\circ < 180^\circ$; the other side carries $192^\circ$ (closing angle $12^\circ$)',
+            answer: 'Meet on the left — $47^\\circ + 121^\\circ = 168^\\circ < 180^\\circ$; the other side carries $192^\\circ$ (closing angle $12^\\circ$)',
             figures: [
               {
                 caption:
-                  'The conviction drawn to scale: lines $m$ and $n$ cut by the vertical transversal $t$, with the left-side interior angles $47^\circ$ at $A$ and $121^\circ$ at $B$; the tinted triangle closes at the meeting point $M$ on the left, where the apex angle is the deficit $180^\circ - 168^\circ = 12^\circ$, and the right side carries $360^\circ - 168^\circ = 192^\circ$.',
+                  'The conviction drawn to scale: lines $m$ and $n$ cut by the vertical transversal $t$, with the left-side interior angles $47^\\circ$ at $A$ and $121^\\circ$ at $B$; the tinted triangle closes at the meeting point $M$ on the left, where the apex angle is the deficit $180^\\circ - 168^\\circ = 12^\\circ$, and the right side carries $360^\\circ - 168^\\circ = 192^\\circ$.',
                 svg: (() => {
                   const A: [number, number] = [620, 120] // intersection with n (upper line)
                   const B: [number, number] = [620, 200] // intersection with m (lower line); t is vertical
@@ -805,14 +805,14 @@ export const lessonGeo202: Lesson = {
             ],
           },
           {
-            q: 'Lines $r$ and $s$ are parallel, and a transversal cuts them both. One angle of a same-side interior pair measures $71^\circ$. Find its partner, and name the logical direction the licence runs.',
+            q: 'Lines $r$ and $s$ are parallel, and a transversal cuts them both. One angle of a same-side interior pair measures $71^\\circ$. Find its partner, and name the logical direction the licence runs.',
             solution: [
-              'Sol. For parallels the same-side interior pair is supplementary: $71^\circ + x = 180^\circ$.',
-              'The licence runs the "parallels force the sum" direction — read the fifth postulate through its contrapositive (no meeting on a side forces that side’s sum up to at least $180^\circ$), then let the $360^\circ$ side law pin both sides at exactly $180^\circ$. Euclid’s own route to the same fact is I.29, the first proposition that spends the postulate.',
-              'Subtract: $x = 180^\circ - 71^\circ = 109^\circ$.',
-              'Hence the partner angle is $109^\circ$.',
+              'Sol. For parallels the same-side interior pair is supplementary: $71^\\circ + x = 180^\\circ$.',
+              'The licence runs the "parallels force the sum" direction — read the fifth postulate through its contrapositive (no meeting on a side forces that side’s sum up to at least $180^\\circ$), then let the $360^\\circ$ side law pin both sides at exactly $180^\\circ$. Euclid’s own route to the same fact is I.29, the first proposition that spends the postulate.',
+              'Subtract: $x = 180^\\circ - 71^\\circ = 109^\\circ$.',
+              'Hence the partner angle is $109^\\circ$.',
             ],
-            answer: 'The partner angle is $109^\circ$ (supplementary — the parallel-to-sum direction, Euclid’s I.29)',
+            answer: 'The partner angle is $109^\\circ$ (supplementary — the parallel-to-sum direction, Euclid’s I.29)',
           },
         ],
       },
@@ -820,36 +820,36 @@ export const lessonGeo202: Lesson = {
         level: 'L2',
         questions: [
           {
-            q: 'A transversal cuts two lines, and on one side of it the same-side interior angles measure $45^\circ$ and $73.25^\circ$. Give the verdict for that side, and compute what the other side carries.',
+            q: 'A transversal cuts two lines, and on one side of it the same-side interior angles measure $45^\\circ$ and $73.25^\\circ$. Give the verdict for that side, and compute what the other side carries.',
             solution: [
-              'Sol. Add the pair: $45^\circ + 73.25^\circ = 118.25^\circ$.',
-              'Compare: $118.25^\circ < 180^\circ$, so the fifth postulate convicts THIS side — the lines meet on it.',
-              'The other side: $360^\circ - 118.25^\circ = 241.75^\circ$, comfortably over $180^\circ$ — no meeting can be forced from there.',
-              'For the record, the meeting itself will be sharp: the deficit at the meeting point is $180^\circ - 118.25^\circ = 61.75^\circ$ (lesson 2.4 cashes this).',
-              'Hence the lines meet on the side carrying $118.25^\circ$; the other side carries $241.75^\circ$.',
+              'Sol. Add the pair: $45^\\circ + 73.25^\\circ = 118.25^\\circ$.',
+              'Compare: $118.25^\\circ < 180^\\circ$, so the fifth postulate convicts THIS side — the lines meet on it.',
+              'The other side: $360^\\circ - 118.25^\\circ = 241.75^\\circ$, comfortably over $180^\\circ$ — no meeting can be forced from there.',
+              'For the record, the meeting itself will be sharp: the deficit at the meeting point is $180^\\circ - 118.25^\\circ = 61.75^\\circ$ (lesson 2.4 cashes this).',
+              'Hence the lines meet on the side carrying $118.25^\\circ$; the other side carries $241.75^\\circ$.',
             ],
-            answer: 'The lines meet on that side — $118.25^\circ < 180^\circ$; the other side carries $241.75^\circ$',
+            answer: 'The lines meet on that side — $118.25^\\circ < 180^\\circ$; the other side carries $241.75^\\circ$',
           },
           {
-            q: 'Parallel lines are cut by a transversal, and the two same-side interior angles measure $(2x)^\circ$ and $(3x)^\circ$. Find $x$ and both angles.',
+            q: 'Parallel lines are cut by a transversal, and the two same-side interior angles measure $(2x)^\\circ$ and $(3x)^\\circ$. Find $x$ and both angles.',
             solution: [
-              'Sol. Parallels make the same-side pair supplementary, so $2x + 3x = 180^\circ$.',
-              'Combine: $5x = 180^\circ$, so $x = 36^\circ$.',
-              'Recover the angles: $2x = 72^\circ$ and $3x = 108^\circ$.',
-              'Check the ledger: $72^\circ + 108^\circ = 180^\circ$ — the supplementary budget balances exactly.',
-              'Hence $x = 36^\circ$, with angles $72^\circ$ and $108^\circ$.',
+              'Sol. Parallels make the same-side pair supplementary, so $2x + 3x = 180^\\circ$.',
+              'Combine: $5x = 180^\\circ$, so $x = 36^\\circ$.',
+              'Recover the angles: $2x = 72^\\circ$ and $3x = 108^\\circ$.',
+              'Check the ledger: $72^\\circ + 108^\\circ = 180^\\circ$ — the supplementary budget balances exactly.',
+              'Hence $x = 36^\\circ$, with angles $72^\\circ$ and $108^\\circ$.',
             ],
-            answer: '$x = 36$; the angles are $72^\circ$ and $108^\circ$',
+            answer: '$x = 36$; the angles are $72^\\circ$ and $108^\\circ$',
           },
           {
-            q: 'You can measure only ONE side of a transversal configuration: its two same-side interior angles sum to $205^\circ$. Compute what the unseen side carries, and give the verdict.',
+            q: 'You can measure only ONE side of a transversal configuration: its two same-side interior angles sum to $205^\\circ$. Compute what the unseen side carries, and give the verdict.',
             solution: [
-              'Sol. The side-sum law: the two same-side interior sums trade against each other through $360^\circ$ (two linear pairs along the transversal — exercise 9 proves it below).',
-              'So the unseen side carries $360^\circ - 205^\circ = 155^\circ$.',
-              'Compare with the budget: $155^\circ < 180^\circ$, so the fifth postulate convicts the UNSEEN side.',
-              'Hence the lines meet on the side you could not measure directly — the $155^\circ$ side; the measured $205^\circ$ side is over budget and could never force the meeting.',
+              'Sol. The side-sum law: the two same-side interior sums trade against each other through $360^\\circ$ (two linear pairs along the transversal — exercise 9 proves it below).',
+              'So the unseen side carries $360^\\circ - 205^\\circ = 155^\\circ$.',
+              'Compare with the budget: $155^\\circ < 180^\\circ$, so the fifth postulate convicts the UNSEEN side.',
+              'Hence the lines meet on the side you could not measure directly — the $155^\\circ$ side; the measured $205^\\circ$ side is over budget and could never force the meeting.',
             ],
-            answer: 'The unseen side carries $155^\circ$, and the lines meet on that side',
+            answer: 'The unseen side carries $155^\\circ$, and the lines meet on that side',
           },
         ],
       },
@@ -857,40 +857,40 @@ export const lessonGeo202: Lesson = {
         level: 'L3',
         questions: [
           {
-            q: 'Through a point $P$ not on a line $\ell$, a construction builds a candidate parallel: drop the perpendicular $PQ$ from $P$ to $\ell$, then erect the line $n$ through $P$ perpendicular to $PQ$. Prove that $n \parallel \ell$, and say which half of Playfair’s $\exists!$ the construction establishes — and which half it cannot.',
+            q: 'Through a point $P$ not on a line $\\ell$, a construction builds a candidate parallel: drop the perpendicular $PQ$ from $P$ to $\\ell$, then erect the line $n$ through $P$ perpendicular to $PQ$. Prove that $n \\parallel \\ell$, and say which half of Playfair’s $\\exists!$ the construction establishes — and which half it cannot.',
             solution: [
-              'Sol. By construction $PQ \perp \ell$ at $Q$ and $n \perp PQ$ at $P$: all four angles at the two feet are $90^\circ$.',
-              'Now, read $PQ$ as a transversal cutting $n$ at $P$ and $\ell$ at $Q$. On one side of $PQ$ the same-side interior angles are $90^\circ + 90^\circ = 180^\circ$; on the other side, the same addition gives $180^\circ$ again.',
-              'A same-side sum of exactly $180^\circ$ delivers the parallel verdict by Euclid I.28 — and I.28 is proved without the fifth postulate, so existence costs nothing.',
-              'What the construction establishes is therefore the EXISTENCE half, $\exists$: at least one parallel through $P$, with a drawable certificate.',
-              'It cannot establish UNIQUENESS: nothing here stops some other line through $P$ from also missing $\ell$ — ruling that out is the $\exists \leq 1$ half, and that is where the fifth postulate genuinely pays (exercise 8 runs the sweep).',
-              'Hence $n \parallel \ell$ by the double perpendicular — the existence half only.',
+              'Sol. By construction $PQ \\perp \\ell$ at $Q$ and $n \\perp PQ$ at $P$: all four angles at the two feet are $90^\\circ$.',
+              'Now, read $PQ$ as a transversal cutting $n$ at $P$ and $\\ell$ at $Q$. On one side of $PQ$ the same-side interior angles are $90^\\circ + 90^\\circ = 180^\\circ$; on the other side, the same addition gives $180^\\circ$ again.',
+              'A same-side sum of exactly $180^\\circ$ delivers the parallel verdict by Euclid I.28 — and I.28 is proved without the fifth postulate, so existence costs nothing.',
+              'What the construction establishes is therefore the EXISTENCE half, $\\exists$: at least one parallel through $P$, with a drawable certificate.',
+              'It cannot establish UNIQUENESS: nothing here stops some other line through $P$ from also missing $\\ell$ — ruling that out is the $\\exists \\leq 1$ half, and that is where the fifth postulate genuinely pays (exercise 8 runs the sweep).',
+              'Hence $n \\parallel \\ell$ by the double perpendicular — the existence half only.',
             ],
-            answer: '$n \parallel \ell$ by the double perpendicular ($90^\circ + 90^\circ = 180^\circ$ on both sides); the construction proves only the EXISTENCE half of Playfair’s $\exists!$',
+            answer: '$n \\parallel \\ell$ by the double perpendicular ($90^\\circ + 90^\\circ = 180^\\circ$ on both sides); the construction proves only the EXISTENCE half of Playfair’s $\\exists!$',
           },
           {
-            q: 'A point $P$ sits above a line $\ell$. Three candidate lines $a$, $b$, $c$ are drawn through $P$, and the perpendicular $PQ$ from $P$ to $\ell$ serves as the transversal: the same-side interior angles at $P$ and $Q$ (on one fixed side of $PQ$) sum to $155^\circ$ for $a$, $180^\circ$ for $b$ and $174^\circ$ for $c$. Give the verdict on each candidate — and say what the sweep proves about Playfair’s uniqueness half.',
+            q: 'A point $P$ sits above a line $\\ell$. Three candidate lines $a$, $b$, $c$ are drawn through $P$, and the perpendicular $PQ$ from $P$ to $\\ell$ serves as the transversal: the same-side interior angles at $P$ and $Q$ (on one fixed side of $PQ$) sum to $155^\\circ$ for $a$, $180^\\circ$ for $b$ and $174^\\circ$ for $c$. Give the verdict on each candidate — and say what the sweep proves about Playfair’s uniqueness half.',
             solution: [
-              'Sol. The frame is shared: $PQ \perp \ell$, so at the foot $Q$ every same-side interior angle with $\ell$ is $90^\circ$; each candidate contributes its own angle at $P$.',
-              'Candidate $a$: $65^\circ + 90^\circ = 155^\circ < 180^\circ$ — the fifth postulate convicts that side, so $a$ meets $\ell$.',
-              'Candidate $b$: $90^\circ + 90^\circ = 180^\circ$ on both sides of $PQ$ — the double perpendicular, and I.28 returns the parallel verdict: $b \parallel \ell$.',
-              'Candidate $c$: $84^\circ + 90^\circ = 174^\circ < 180^\circ$ — convicted again: $c$ meets $\ell$.',
-              'So exactly one of the three survives, and the sweep says more: EVERY tilted line through $P$ leaves some side summing under $180^\circ$, so every tilt is convicted — this is the uniqueness half $\exists \leq 1$, and it is the fifth postulate that pays for it.',
-              'Hence $b$ alone is parallel; $a$ and $c$ meet $\ell$.',
+              'Sol. The frame is shared: $PQ \\perp \\ell$, so at the foot $Q$ every same-side interior angle with $\\ell$ is $90^\\circ$; each candidate contributes its own angle at $P$.',
+              'Candidate $a$: $65^\\circ + 90^\\circ = 155^\\circ < 180^\\circ$ — the fifth postulate convicts that side, so $a$ meets $\\ell$.',
+              'Candidate $b$: $90^\\circ + 90^\\circ = 180^\\circ$ on both sides of $PQ$ — the double perpendicular, and I.28 returns the parallel verdict: $b \\parallel \\ell$.',
+              'Candidate $c$: $84^\\circ + 90^\\circ = 174^\\circ < 180^\\circ$ — convicted again: $c$ meets $\\ell$.',
+              'So exactly one of the three survives, and the sweep says more: EVERY tilted line through $P$ leaves some side summing under $180^\\circ$, so every tilt is convicted — this is the uniqueness half $\\exists \\leq 1$, and it is the fifth postulate that pays for it.',
+              'Hence $b$ alone is parallel; $a$ and $c$ meet $\\ell$.',
             ],
-            answer: 'Only $b$ (the double perpendicular) is parallel; $a$ and $c$ meet $\ell$ — their sums $155^\circ$ and $174^\circ$ both fall under $180^\circ$',
+            answer: 'Only $b$ (the double perpendicular) is parallel; $a$ and $c$ meet $\\ell$ — their sums $155^\\circ$ and $174^\\circ$ both fall under $180^\\circ$',
           },
           {
-            q: 'Prove the side-sum law this lesson has used throughout: when a transversal cuts two lines, the two same-side interior sums add to $360^\circ$. Then verify the law when the same-side interior angles on one side measure $65^\circ$ and $105^\circ$.',
+            q: 'Prove the side-sum law this lesson has used throughout: when a transversal cuts two lines, the two same-side interior sums add to $360^\\circ$. Then verify the law when the same-side interior angles on one side measure $65^\\circ$ and $105^\\circ$.',
             solution: [
               'Sol. Name the census positions (lesson 2.1): at the upper intersection the interior angles are $a_4$ (left of the transversal) and $a_3$ (right); at the lower intersection, $a_5$ (left) and $a_6$ (right).',
-              'The transversal makes a linear pair at each intersection: $a_3 + a_4 = 180^\circ$ above and $a_5 + a_6 = 180^\circ$ below (2.1’s licence).',
+              'The transversal makes a linear pair at each intersection: $a_3 + a_4 = 180^\\circ$ above and $a_5 + a_6 = 180^\\circ$ below (2.1’s licence).',
               'Add the left-side sum and the right-side sum: $(a_4 + a_5) + (a_3 + a_6)$ — regrouped, that is $(a_3 + a_4) + (a_5 + a_6)$, plain commutativity of addition.',
-              'Substitute the linear pairs: $180^\circ + 180^\circ = 360^\circ$ — the left sum and the right sum always trade against each other through $360^\circ$.',
-              'Witness check: left $= 65^\circ + 105^\circ = 170^\circ$, so right $= 360^\circ - 170^\circ = 190^\circ$; the linear pairs read $a_3 = 115^\circ$ (with $115 + 65 = 180$) and $a_6 = 75^\circ$ (with $105 + 75 = 180$), and indeed $170 + 190 = 360$.',
-              'Hence the side-sum law: same-side sum + other-side sum $= 360^\circ$, whatever the two lines go on to do.',
+              'Substitute the linear pairs: $180^\\circ + 180^\\circ = 360^\\circ$ — the left sum and the right sum always trade against each other through $360^\\circ$.',
+              'Witness check: left $= 65^\\circ + 105^\\circ = 170^\\circ$, so right $= 360^\\circ - 170^\\circ = 190^\\circ$; the linear pairs read $a_3 = 115^\\circ$ (with $115 + 65 = 180$) and $a_6 = 75^\\circ$ (with $105 + 75 = 180$), and indeed $170 + 190 = 360$.',
+              'Hence the side-sum law: same-side sum + other-side sum $= 360^\\circ$, whatever the two lines go on to do.',
             ],
-            answer: 'The two same-side sums add to $360^\circ$; witness: $170^\circ + 190^\circ = 360^\circ$',
+            answer: 'The two same-side sums add to $360^\\circ$; witness: $170^\\circ + 190^\\circ = 360^\\circ$',
           },
         ],
       },
@@ -898,19 +898,19 @@ export const lessonGeo202: Lesson = {
         level: 'L4',
         questions: [
           {
-            q: 'Two lines are cut by a transversal, and on one side the same-side interior angles measure $(3x - 10)^\circ$ and $(2x + 25)^\circ$. The lines MEET on that side. Find the range of $x$ (exam-style: the inequality is the postulate itself).',
+            q: 'Two lines are cut by a transversal, and on one side the same-side interior angles measure $(3x - 10)^\\circ$ and $(2x + 25)^\\circ$. The lines MEET on that side. Find the range of $x$ (exam-style: the inequality is the postulate itself).',
             solution: [
               'Sol. Write the sum: $(3x - 10) + (2x + 25) = 5x + 15$.',
               '"Meet on that side" is exactly the fifth postulate’s hypothesis: $5x + 15 < 180$.',
               'Solve: $5x < 165$, so $x < 33$.',
-              'Both angles must also be genuine (positive): $3x - 10 > 0$ gives $x > \frac{10}{3}$, while $2x + 25$ is positive throughout the range.',
-              'Check a witness inside: $x = 20$ gives $3(20) - 10 = 50^\circ$ and $2(20) + 25 = 65^\circ$, sum $115^\circ < 180^\circ$ — a genuine meeting side, as ordered.',
-              'Hence $\frac{10}{3} < x < 33$.',
+              'Both angles must also be genuine (positive): $3x - 10 > 0$ gives $x > \\frac{10}{3}$, while $2x + 25$ is positive throughout the range.',
+              'Check a witness inside: $x = 20$ gives $3(20) - 10 = 50^\\circ$ and $2(20) + 25 = 65^\\circ$, sum $115^\\circ < 180^\\circ$ — a genuine meeting side, as ordered.',
+              'Hence $\\frac{10}{3} < x < 33$.',
             ],
-            answer: '$\frac{10}{3} < x < 33$ (witness: $x = 20$, angles $50^\circ$ and $65^\circ$, sum $115^\circ$)',
+            answer: '$\\frac{10}{3} < x < 33$ (witness: $x = 20$, angles $50^\\circ$ and $65^\\circ$, sum $115^\\circ$)',
           },
           {
-            q: 'In the Euclidean plane, $m \parallel n$. At one place the perpendicular segment from $m$ down to $n$ measures $8$ cm. (i) What does the same construction measure at every other place between the two lines? (ii) Which famous equivalence does that "equidistant character" belong to? (iii) And what happens to the gap in the hyperbolic plane instead?',
+            q: 'In the Euclidean plane, $m \\parallel n$. At one place the perpendicular segment from $m$ down to $n$ measures $8$ cm. (i) What does the same construction measure at every other place between the two lines? (ii) Which famous equivalence does that "equidistant character" belong to? (iii) And what happens to the gap in the hyperbolic plane instead?',
             solution: [
               'Sol. (i) Erect the perpendicular from any point of $m$ down to $n$: in the Euclidean plane every such segment between the two parallels has the SAME length — the strip is everywhere $8$ cm wide. This constant width is the equidistant character of Euclidean parallels.',
               '(ii) The character is not a free gift of the definition: "parallels are equidistant" is EQUIVALENT to the fifth postulate — assume it in place of Euclid’s sentence and the same geometry returns, census line and all.',
@@ -974,16 +974,16 @@ export const lessonGeo202: Lesson = {
             ],
           },
           {
-            q: 'A transversal cuts two PARALLEL lines, and the two same-side interior angles measure $(2x + 15)^\circ$ and $(3x - 5)^\circ$. Find $x$ and both angles — then explain which logical direction your licence runs, and why that direction, unlike its converse, genuinely spends the fifth postulate.',
+            q: 'A transversal cuts two PARALLEL lines, and the two same-side interior angles measure $(2x + 15)^\\circ$ and $(3x - 5)^\\circ$. Find $x$ and both angles — then explain which logical direction your licence runs, and why that direction, unlike its converse, genuinely spends the fifth postulate.',
             solution: [
               'Sol. The lines are GIVEN parallel, so the same-side interior pair must be supplementary — the "parallels force the sum" direction.',
               'Write the ledger: $(2x + 15) + (3x - 5) = 180$.',
               'Combine: $5x + 10 = 180$, so $5x = 170$ and $x = 34$.',
-              'Recover the angles: $2(34) + 15 = 83^\circ$ and $3(34) - 5 = 97^\circ$; check the ledger: $83^\circ + 97^\circ = 180^\circ$.',
-              'Now, the direction is the deep part. "Sum $180^\circ$ forces parallel" (exercise 1’s licence) is I.28 — provable WITHOUT the fifth postulate. The direction used here, "parallel forces sum $180^\circ$", is I.29 — the first proposition of the Elements that actually SPENDS the fifth postulate; lesson 2.3 watches Euclid do it.',
-              'Hence $x = 34$, the angles are $83^\circ$ and $97^\circ$, and the licence is the fifth-costing direction, I.29.',
+              'Recover the angles: $2(34) + 15 = 83^\\circ$ and $3(34) - 5 = 97^\\circ$; check the ledger: $83^\\circ + 97^\\circ = 180^\\circ$.',
+              'Now, the direction is the deep part. "Sum $180^\\circ$ forces parallel" (exercise 1’s licence) is I.28 — provable WITHOUT the fifth postulate. The direction used here, "parallel forces sum $180^\\circ$", is I.29 — the first proposition of the Elements that actually SPENDS the fifth postulate; lesson 2.3 watches Euclid do it.',
+              'Hence $x = 34$, the angles are $83^\\circ$ and $97^\\circ$, and the licence is the fifth-costing direction, I.29.',
             ],
-            answer: '$x = 34$; the angles are $83^\circ$ and $97^\circ$ (licence: the I.29 direction — the one that spends the fifth postulate)',
+            answer: '$x = 34$; the angles are $83^\\circ$ and $97^\\circ$ (licence: the I.29 direction — the one that spends the fifth postulate)',
           },
         ],
       },
@@ -1003,20 +1003,20 @@ export const lessonGeo202: Lesson = {
             answer: 'Exactly $2$ antipodal meeting points; the spherical parallel count is $0$',
           },
           {
-            q: 'State the parallel census — the number of parallels through a point $P$ off a line $\ell$ in the Euclidean, spherical and hyperbolic geometries — and decompose each count against the two halves of Playfair’s $\exists!$: which half fails where? (The trio of panels beside this solution draws all three worlds.)',
+            q: 'State the parallel census — the number of parallels through a point $P$ off a line $\\ell$ in the Euclidean, spherical and hyperbolic geometries — and decompose each count against the two halves of Playfair’s $\\exists!$: which half fails where? (The trio of panels beside this solution draws all three worlds.)',
             solution: [
               'Sol. The census, banked in this lesson as chapter 11’s preview: EUCLIDEAN — exactly $1$; SPHERICAL — $0$; HYPERBOLIC — infinitely many.',
-              'Decompose $\exists!$ into its halves: EXISTENCE (at least one parallel through $P$) and UNIQUENESS (at most one).',
+              'Decompose $\\exists!$ into its halves: EXISTENCE (at least one parallel through $P$) and UNIQUENESS (at most one).',
               'Euclidean: existence holds — the double perpendicular of exercise 7 is the drawable certificate — and uniqueness holds — the tilt sweep of exercise 8 convicts every other candidate. Count: $1$.',
               'Spherical: existence FAILS — any two great circles meet in $2$ antipodal points (exercise 14), so not even one parallel can be found through $P$. Count: $0$.',
-              'Hyperbolic: existence holds in abundance, but uniqueness FAILS — through $P$ a whole fan of lines never meets $\ell$, bounded by the two dashed limiting parallels in the right panel. Count: infinitely many.',
-              'Hence the census $1 / 0 / \infty$, and the lesson’s moral: each half of $\exists!$ can be paid or refused, and each refusal builds an equally consistent world — which is exactly why the two-millennium proof hunt had to fail.',
+              'Hyperbolic: existence holds in abundance, but uniqueness FAILS — through $P$ a whole fan of lines never meets $\\ell$, bounded by the two dashed limiting parallels in the right panel. Count: infinitely many.',
+              'Hence the census $1 / 0 / \\infty$, and the lesson’s moral: each half of $\\exists!$ can be paid or refused, and each refusal builds an equally consistent world — which is exactly why the two-millennium proof hunt had to fail.',
             ],
             answer: 'Euclidean: exactly $1$; spherical: $0$; hyperbolic: infinitely many — existence fails on the sphere, uniqueness fails in the hyperbolic plane',
             figures: [
               {
                 caption:
-                  'The parallel census in three panels: EUCLIDEAN — the double perpendicular through $P$ (bold) is the unique parallel, and both dashed tilts meet $\ell$; SPHERICAL — two great circles share the poles, so they meet in exactly $2$ antipodal points and the parallel count is $0$; HYPERBOLIC — a whole fan of lines through $P$ avoids $\ell$, bounded by the two dashed limiting parallels, so the count is infinitely many.',
+                  'The parallel census in three panels: EUCLIDEAN — the double perpendicular through $P$ (bold) is the unique parallel, and both dashed tilts meet $\\ell$; SPHERICAL — two great circles share the poles, so they meet in exactly $2$ antipodal points and the parallel count is $0$; HYPERBOLIC — a whole fan of lines through $P$ avoids $\\ell$, bounded by the two dashed limiting parallels, so the count is infinitely many.',
                 svg: (() => {
                   const parts: string[] = []
                   // three census panels
@@ -1084,11 +1084,11 @@ export const lessonGeo202: Lesson = {
   { kind: 'heading', text: 'What you now own' },
   {
     kind: 'para',
-    text: 'This lesson set out to give the awkward postulate its own stage, and it leaves you holding the whole story. Parallel lines are defined by a promise no drawing can check — never meeting, all the way out to infinity — and the fifth postulate is the supply line that converts that promise into arithmetic: add the same-side interior angles, and any side summing under $180^\circ$ convicts the lines to a meeting on that very side, while the two sums always trade against each other through $360^\circ$. Proclus called the postulate repugnant in 450 CE; Saccheri nearly stumbled into the other world in 1733; Playfair compressed the claim to "exactly one parallel" in 1795; Lobachevsky and Bolyai walked through the door in 1829 and 1832. The census they forced on geometry — one parallel, zero, infinitely many — is now yours to read off any proposed world, together with the equidistant character that separates Euclidean strips of constant width from hyperbolic gaps that grow without bound.',
+    text: 'This lesson set out to give the awkward postulate its own stage, and it leaves you holding the whole story. Parallel lines are defined by a promise no drawing can check — never meeting, all the way out to infinity — and the fifth postulate is the supply line that converts that promise into arithmetic: add the same-side interior angles, and any side summing under $180^\\circ$ convicts the lines to a meeting on that very side, while the two sums always trade against each other through $360^\\circ$. Proclus called the postulate repugnant in 450 CE; Saccheri nearly stumbled into the other world in 1733; Playfair compressed the claim to "exactly one parallel" in 1795; Lobachevsky and Bolyai walked through the door in 1829 and 1832. The census they forced on geometry — one parallel, zero, infinitely many — is now yours to read off any proposed world, together with the equidistant character that separates Euclidean strips of constant width from hyperbolic gaps that grow without bound.',
   },
   {
     kind: 'para',
-    text: 'The next lesson cashes the first cheque. Lesson 2.3 follows Euclid to Book I, Proposition 29 — the exact place where, for the first time in the Elements, the fifth postulate is spent — and watches the transversal census fall out: alternate angles equal, corresponding angles equal, same-side interiors supplementary whenever parallels are cut. Everything there runs on what you built here, and the angle sum of the triangle (lesson 2.4) is the dividend after that. Keep the two faces of the postulate in view as you go: the quantifier $\exists!$ that Playfair made explicit, and the verdict arithmetic that Euclid hid inside his longest sentence. Two thousand years of geometers tried to make those faces go away; you now know precisely why they could not — and what worlds open the moment you refuse them.',
+    text: 'The next lesson cashes the first cheque. Lesson 2.3 follows Euclid to Book I, Proposition 29 — the exact place where, for the first time in the Elements, the fifth postulate is spent — and watches the transversal census fall out: alternate angles equal, corresponding angles equal, same-side interiors supplementary whenever parallels are cut. Everything there runs on what you built here, and the angle sum of the triangle (lesson 2.4) is the dividend after that. Keep the two faces of the postulate in view as you go: the quantifier $\\exists!$ that Playfair made explicit, and the verdict arithmetic that Euclid hid inside his longest sentence. Two thousand years of geometers tried to make those faces go away; you now know precisely why they could not — and what worlds open the moment you refuse them.',
   },
 
     /* === END OF BLOCKS — sections are appended above this line === */

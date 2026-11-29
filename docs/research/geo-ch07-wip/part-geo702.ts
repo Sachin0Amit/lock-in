@@ -740,11 +740,11 @@ export const lessonGeo702: Lesson = {
     { kind: 'heading', text: 'The arc as the angle’s shadow' },
     {
       kind: 'para',
-      text: 'Lesson 7.1 ended with a circle measured from the inside out: every chord pinned by the machine $c = 2\sqrt{r^2 - d^2}$, every arc pinned by its share of the circumference. But those were length measurements, and lengths are only half of what a circle has to say. The other half is angular. Two radii swing out from the centre and pinch an arc between their far ends; the pinching angle and the pinched arc are two views of one event, and this lesson is about learning to read both views at once — then discovering, with something close to shock, that a point on the circumference reads the very same arc at exactly half price.',
+      text: 'Lesson 7.1 ended with a circle measured from the inside out: every chord pinned by the machine $c = 2\\sqrt{r^2 - d^2}$, every arc pinned by its share of the circumference. But those were length measurements, and lengths are only half of what a circle has to say. The other half is angular. Two radii swing out from the centre and pinch an arc between their far ends; the pinching angle and the pinched arc are two views of one event, and this lesson is about learning to read both views at once — then discovering, with something close to shock, that a point on the circumference reads the very same arc at exactly half price.',
     },
     {
       kind: 'para',
-      text: 'Set the stage on the witness circle of the whole chapter, radius $r = 5$, centre $O$. Mark two points $A$ and $B$ on it so that the angle $\angle AOB$ at the centre — the angle between the two radii — is exactly $110°$. The 7.1 machines already tell us everything about this configuration: the chord is $c = 2 \cdot 5 \cdot \sin 55° = 8.1915204$, the minor arc it cuts has length $5 \cdot 110° \cdot \pi/180 = 9.5993109$, and the major arc around the far side measures $5 \cdot 250° \cdot \pi/180 = 21.8166156$. Those two arcs add to the full circumference $10\pi \approx 31.4159265$, as they must: $110° + 250° = 360°$, and $9.5993109 + 21.8166156 = 31.4159265$ to every quoted digit.',
+      text: 'Set the stage on the witness circle of the whole chapter, radius $r = 5$, centre $O$. Mark two points $A$ and $B$ on it so that the angle $\\angle AOB$ at the centre — the angle between the two radii — is exactly $110°$. The 7.1 machines already tell us everything about this configuration: the chord is $c = 2 \\cdot 5 \\cdot \\sin 55° = 8.1915204$, the minor arc it cuts has length $5 \\cdot 110° \\cdot \\pi/180 = 9.5993109$, and the major arc around the far side measures $5 \\cdot 250° \\cdot \\pi/180 = 21.8166156$. Those two arcs add to the full circumference $10\\pi \\approx 31.4159265$, as they must: $110° + 250° = 360°$, and $9.5993109 + 21.8166156 = 31.4159265$ to every quoted digit.',
     },
     {
       kind: 'figure',
@@ -753,25 +753,25 @@ export const lessonGeo702: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Look at what the figure actually records. The arc $AB$ on the right — the short way round, the amber one — is not a length here but a sweep: it is the shadow that the angle $\angle AOB = 110°$ throws onto the circumference. Say it as a definition and it becomes the first law of the lesson: the degree measure of an arc is the degree measure of the central angle that intercepts it. The major arc, the long violet way round through $P$, then measures $360° − 110° = 250°$ automatically. Nothing new is being computed; an angle at the centre and its arc are the same number wearing two units of clothing.',
+      text: 'Look at what the figure actually records. The arc $AB$ on the right — the short way round, the amber one — is not a length here but a sweep: it is the shadow that the angle $\\angle AOB = 110°$ throws onto the circumference. Say it as a definition and it becomes the first law of the lesson: the degree measure of an arc is the degree measure of the central angle that intercepts it. The major arc, the long violet way round through $P$, then measures $360° − 110° = 250°$ automatically. Nothing new is being computed; an angle at the centre and its arc are the same number wearing two units of clothing.',
     },
     {
       kind: 'callout',
       tone: 'definition',
       title: 'Central angle, intercepted arc, arc measure',
-      text: 'A central angle of a circle is an angle whose vertex is the centre. The arc lying in the interior of that angle is the intercepted arc, and the measure of the arc is defined to equal the measure of the central angle that intercepts it (the major arc gets the reflex partner, $360°$ minus the minor). On our stage: central $\angle AOB = 110°$ intercepts minor arc $AB$ of measure $110°$; the major arc $AB$ measures $250°$.',
+      text: 'A central angle of a circle is an angle whose vertex is the centre. The arc lying in the interior of that angle is the intercepted arc, and the measure of the arc is defined to equal the measure of the central angle that intercepts it (the major arc gets the reflex partner, $360°$ minus the minor). On our stage: central $\\angle AOB = 110°$ intercepts minor arc $AB$ of measure $110°$; the major arc $AB$ measures $250°$.',
     },
     {
       kind: 'para',
-      text: 'Now stand at $P$, a point on the major arc, and look back at the same chord $AB$. The segments $PA$ and $PB$ meet at $P$ and make an angle $\angle APB$ — an angle whose vertex sits on the circumference, an inscribed angle. The figure prints its value: $55°$. Check the arithmetic of the shock: $110 = 2 \times 55$, exactly, with no radius anywhere in sight. Move $P$ anywhere along the major arc and the reading stays $55°$; move it onto the minor arc and the reading flips to $125°$ — which is half of the OTHER arc, the $250°$ one, since from the minor arc it is the major arc that gets intercepted. These three facts — double at the centre, constant along an arc, half of the intercepted arc — are the entire lesson, and the next four sections earn them one at a time.',
+      text: 'Now stand at $P$, a point on the major arc, and look back at the same chord $AB$. The segments $PA$ and $PB$ meet at $P$ and make an angle $\\angle APB$ — an angle whose vertex sits on the circumference, an inscribed angle. The figure prints its value: $55°$. Check the arithmetic of the shock: $110 = 2 \\times 55$, exactly, with no radius anywhere in sight. Move $P$ anywhere along the major arc and the reading stays $55°$; move it onto the minor arc and the reading flips to $125°$ — which is half of the OTHER arc, the $250°$ one, since from the minor arc it is the major arc that gets intercepted. These three facts — double at the centre, constant along an arc, half of the intercepted arc — are the entire lesson, and the next four sections earn them one at a time.',
     },
     {
       kind: 'para',
-      text: 'Before earning anything, notice why the centre is a natural first reader. The triangle $OAB$ is isosceles — $OA = OB = 5$, both radii — so its base angles agree: $\angle OAB = \angle OBA = (180° − 110°)/2 = 35°$ each. This radii-forced symmetry is the lever that will crack the whole problem open in the next section: wherever a radius meets a chord, an isosceles triangle appears, and isosceles triangles come with equal base angles that can be counted. The centre is not merely one reader among many; it is the reader whose triangles are always isosceles.',
+      text: 'Before earning anything, notice why the centre is a natural first reader. The triangle $OAB$ is isosceles — $OA = OB = 5$, both radii — so its base angles agree: $\\angle OAB = \\angle OBA = (180° − 110°)/2 = 35°$ each. This radii-forced symmetry is the lever that will crack the whole problem open in the next section: wherever a radius meets a chord, an isosceles triangle appears, and isosceles triangles come with equal base angles that can be counted. The centre is not merely one reader among many; it is the reader whose triangles are always isosceles.',
     },
     {
       kind: 'equation',
-      latex: 'm(\text{arc } AB) = m\angle AOB, \qquad m(\text{major arc } AB) = 360° − m\angle AOB',
+      latex: 'm(\\text{arc } AB) = m\\angle AOB, \\qquad m(\\text{major arc } AB) = 360° − m\\angle AOB',
       note: 'the arc is the angle’s shadow: on the stage, 110° and 250°; with the chord 8.1915204 and arcs 9.5993109 and 21.8166156 from the 7.1 machines.',
     },
 
@@ -781,13 +781,13 @@ export const lessonGeo702: Lesson = {
     { kind: 'heading', text: 'Theorem 9: the centre reads double' },
     {
       kind: 'para',
-      text: 'Here is the theorem that every later circle fact quietly leans on. In the NCERT Grade-9 treatment of circles it stands as Theorem 9, and we acknowledge that source plainly: the angle subtended by an arc at the centre is double the angle subtended by it at any point of the remaining part of the circle. The phrasing is dense, so unfold it on our stage. The arc is the minor arc $AB$ of $110°$. The centre reads it as $\angle AOB = 110°$. Any point of the remaining arc — any point of the major arc, the part the theorem politely calls the remaining part — reads the same arc through a vertex on the circumference: $\angle APB = 55°$. Double, exactly, always.',
+      text: 'Here is the theorem that every later circle fact quietly leans on. In the NCERT Grade-9 treatment of circles it stands as Theorem 9, and we acknowledge that source plainly: the angle subtended by an arc at the centre is double the angle subtended by it at any point of the remaining part of the circle. The phrasing is dense, so unfold it on our stage. The arc is the minor arc $AB$ of $110°$. The centre reads it as $\\angle AOB = 110°$. Any point of the remaining arc — any point of the major arc, the part the theorem politely calls the remaining part — reads the same arc through a vertex on the circumference: $\\angle APB = 55°$. Double, exactly, always.',
     },
     {
       kind: 'callout',
       tone: 'theorem',
       title: 'Theorem 9 (the central double)',
-      text: 'The angle an arc subtends at the centre is double the angle it subtends at any point of the remaining arc: if arc $AB$ has central angle $\angle AOB$ and $P$ is any point of the other arc, then $\angle AOB = 2\,\angle APB$. Read right-to-left it is a halving machine: $\angle APB = \tfrac{1}{2}\,\angle AOB$. On the stage: $110° \to 55°$.',
+      text: 'The angle an arc subtends at the centre is double the angle it subtends at any point of the remaining arc: if arc $AB$ has central angle $\\angle AOB$ and $P$ is any point of the other arc, then $\\angle AOB = 2\,\\angle APB$. Read right-to-left it is a halving machine: $\\angle APB = \\tfrac{1}{2}\,\\angle AOB$. On the stage: $110° \\to 55°$.',
     },
     {
       kind: 'derivation',
@@ -796,36 +796,36 @@ export const lessonGeo702: Lesson = {
       steps: [
         {
           label: 'Draw the auxiliary radius',
-          formula: 'PX \text{ passes through } O',
-          explanation: 'Join $P$ to the centre $O$ and extend the line beyond $O$ until it meets the circle again at $X$. This one auxiliary line is the entire trick: it cuts $\angle APB$ into $\angle APO + \angle OPB$ and organises $\angle AOB$ into pieces we can chase through two small triangles.',
+          formula: 'PX \\text{ passes through } O',
+          explanation: 'Join $P$ to the centre $O$ and extend the line beyond $O$ until it meets the circle again at $X$. This one auxiliary line is the entire trick: it cuts $\\angle APB$ into $\\angle APO + \\angle OPB$ and organises $\\angle AOB$ into pieces we can chase through two small triangles.',
         },
         {
           label: 'Two isosceles triangles appear',
           formula: 'OA = OP = OB = r',
-          explanation: '$OA = OP$ (radii), so triangle $OAP$ is isosceles and its base angles agree: call them $\alpha$, so $\angle OAP = \angle APO = \alpha$. Likewise $OB = OP$ makes triangle $OBP$ isosceles with $\angle OBP = \angle OPB = \beta$. Every angle at the circumference is now a base angle of one of these triangles.',
+          explanation: '$OA = OP$ (radii), so triangle $OAP$ is isosceles and its base angles agree: call them $\\alpha$, so $\\angle OAP = \\angle APO = \\alpha$. Likewise $OB = OP$ makes triangle $OBP$ isosceles with $\\angle OBP = \\angle OPB = \\beta$. Every angle at the circumference is now a base angle of one of these triangles.',
         },
         {
           label: 'Exterior angle of triangle OAP',
-          formula: '\angle AOX = \alpha + \alpha = 2\alpha',
-          explanation: 'The angle $\angle AOX$ is exterior to triangle $OAP$ at $O$, and an exterior angle equals the sum of the two remote interior angles: $\angle AOX = \angle OAP + \angle APO = 2\alpha$. On the stage this is the $55°$ printed below the auxiliary line.',
+          formula: '\\angle AOX = \\alpha + \\alpha = 2\\alpha',
+          explanation: 'The angle $\\angle AOX$ is exterior to triangle $OAP$ at $O$, and an exterior angle equals the sum of the two remote interior angles: $\\angle AOX = \\angle OAP + \\angle APO = 2\\alpha$. On the stage this is the $55°$ printed below the auxiliary line.',
         },
         {
           label: 'Exterior angle of triangle OBP',
-          formula: '\angle XOB = \beta + \beta = 2\beta',
-          explanation: 'Identically, $\angle XOB$ is exterior to triangle $OBP$ at $O$, so $\angle XOB = 2\beta$ — the $55°$ above the line on the stage, where the symmetry of $A$ and $B$ makes $\alpha = \beta = 27.5°$.',
+          formula: '\\angle XOB = \\beta + \\beta = 2\\beta',
+          explanation: 'Identically, $\\angle XOB$ is exterior to triangle $OBP$ at $O$, so $\\angle XOB = 2\\beta$ — the $55°$ above the line on the stage, where the symmetry of $A$ and $B$ makes $\\alpha = \\beta = 27.5°$.',
         },
         {
           label: 'Add (case I: X inside the central angle)',
-          formula: '\angle AOB = 2\alpha + 2\beta = 2(\alpha + \beta) = 2\,\angle APB',
-          explanation: 'When the ray $OX$ falls inside $\angle AOB$, the central angle is the sum $\angle AOX + \angle XOB = 2\alpha + 2\beta$, while at the circumference $\angle APB = \angle APO + \angle OPB = \alpha + \beta$. One halving step finishes: $\angle AOB = 2\,\angle APB$. Numbers: $2\alpha = 2\beta = 55°$, $\alpha + \beta = 55°$, $55° + 55° = 110° = 2 \times 55°$.',
+          formula: '\\angle AOB = 2\\alpha + 2\\beta = 2(\\alpha + \\beta) = 2\,\\angle APB',
+          explanation: 'When the ray $OX$ falls inside $\\angle AOB$, the central angle is the sum $\\angle AOX + \\angle XOB = 2\\alpha + 2\\beta$, while at the circumference $\\angle APB = \\angle APO + \\angle OPB = \\alpha + \\beta$. One halving step finishes: $\\angle AOB = 2\,\\angle APB$. Numbers: $2\\alpha = 2\\beta = 55°$, $\\alpha + \\beta = 55°$, $55° + 55° = 110° = 2 \\times 55°$.',
         },
         {
           label: 'Case II (X outside): subtract instead',
-          formula: '\angle AOB = 2\beta - 2\alpha = 2(\beta - \alpha) = 2\,\angle APB',
-          explanation: 'If the ray $OX$ falls outside $\angle AOB$, subtraction replaces addition: $\angle AOB = \angle XOB - \angle XOA = 2\beta - 2\alpha$, while $\angle APB = \beta - \alpha$. The factor of two survives untouched. A concrete witness: $\alpha = 12.5°$, $\beta = 67.5°$, so $\angle XOB = 135°$ and $\angle XOA = 25°$, and $135° - 25° = 110° = 2 \times (67.5° - 12.5°) = 2 \times 55°$ — the same verdict by subtraction.',
+          formula: '\\angle AOB = 2\\beta - 2\\alpha = 2(\\beta - \\alpha) = 2\,\\angle APB',
+          explanation: 'If the ray $OX$ falls outside $\\angle AOB$, subtraction replaces addition: $\\angle AOB = \\angle XOB - \\angle XOA = 2\\beta - 2\\alpha$, while $\\angle APB = \\beta - \\alpha$. The factor of two survives untouched. A concrete witness: $\\alpha = 12.5°$, $\\beta = 67.5°$, so $\\angle XOB = 135°$ and $\\angle XOA = 25°$, and $135° - 25° = 110° = 2 \\times (67.5° - 12.5°) = 2 \\times 55°$ — the same verdict by subtraction.',
         },
       ],
-      result: 'The angle an arc subtends at the centre is double the angle it subtends at any point of the remaining arc: $\angle AOB = 2\,\angle APB$, in both cases, with nothing used but radii, isosceles triangles and the exterior angle law.',
+      result: 'The angle an arc subtends at the centre is double the angle it subtends at any point of the remaining arc: $\\angle AOB = 2\,\\angle APB$, in both cases, with nothing used but radii, isosceles triangles and the exterior angle law.',
     },
     {
       kind: 'figure',
@@ -840,10 +840,10 @@ export const lessonGeo702: Lesson = {
       kind: 'example',
       title: 'Illustration 1 · The stage read both ways',
       steps: [
-        'Given: the $r = 5$ stage with central $\angle AOB = 110°$; $P$ is a point on the major arc, $Q$ a point on the minor arc. Find both circumference readings $\angle APB$ and $\angle AQB$.',
-        'Theorem 9 left to right: the centre reads double, so the circumference reads half. From the major arc the intercepted arc is the minor one: $\angle APB = 110°/2 = 55°$.',
+        'Given: the $r = 5$ stage with central $\\angle AOB = 110°$; $P$ is a point on the major arc, $Q$ a point on the minor arc. Find both circumference readings $\\angle APB$ and $\\angle AQB$.',
+        'Theorem 9 left to right: the centre reads double, so the circumference reads half. From the major arc the intercepted arc is the minor one: $\\angle APB = 110°/2 = 55°$.',
         'From the minor arc, the intercepted arc flips to the major one: measure $360° − 110° = 250°$.',
-        'Theorem 9 again, on the new arc: $\angle AQB = 250°/2 = 125°$.',
+        'Theorem 9 again, on the new arc: $\\angle AQB = 250°/2 = 125°$.',
         'Check the bookkeeping: $55° + 125° = 180°$. The two readers, on opposite arcs, split a straight angle — a coincidence that section 5 will turn into a theorem.',
       ],
       answer: '∠APB = 55° and ∠AQB = 125°',
@@ -870,7 +870,7 @@ export const lessonGeo702: Lesson = {
       kind: 'callout',
       tone: 'theorem',
       title: 'Thales’ theorem (Theorem 9 at the extreme)',
-      text: 'An angle inscribed in a semicircle is a right angle: if $AB$ is a diameter of a circle and $P$ is any point of the circle other than $A$ and $B$, then $\angle APB = 90°$. Proof: the central angle over the semicircle is the straight angle $180°$, and $180°/2 = 90°$. The converse also holds and is proved below.',
+      text: 'An angle inscribed in a semicircle is a right angle: if $AB$ is a diameter of a circle and $P$ is any point of the circle other than $A$ and $B$, then $\\angle APB = 90°$. Proof: the central angle over the semicircle is the straight angle $180°$, and $180°/2 = 90°$. The converse also holds and is proved below.',
     },
     {
       kind: 'callout',
@@ -889,31 +889,31 @@ export const lessonGeo702: Lesson = {
       steps: [
         {
           label: 'Double the median',
-          formula: 'BM = MB’ \text{ by construction}',
+          formula: 'BM = MB’ \\text{ by construction}',
           explanation: 'Let $M$ be the midpoint of the hypotenuse $AC$ and join $B$ to $M$; extend $BM$ beyond $M$ to a point $B’$ with $MB’ = MB$, so that $M$ bisects both $AC$ and $BB’$ — the diagonals of the quadrilateral $ABCB’$.',
         },
         {
           label: 'A parallelogram with a right angle',
-          formula: 'ABCB’ \text{ is a rectangle}',
-          explanation: 'A quadrilateral whose diagonals bisect each other is a parallelogram (lesson 6.2); one right angle makes it a rectangle, and all four of its angles are right. In particular $\angle B’CB = 90°$ and $\angle AB’C = 90°$.',
+          formula: 'ABCB’ \\text{ is a rectangle}',
+          explanation: 'A quadrilateral whose diagonals bisect each other is a parallelogram (lesson 6.2); one right angle makes it a rectangle, and all four of its angles are right. In particular $\\angle B’CB = 90°$ and $\\angle AB’C = 90°$.',
         },
         {
           label: 'Rectangles have equal diagonals',
-          formula: 'AC = BB’, \;\text{so}\; MB = \tfrac{1}{2} BB’ = \tfrac{1}{2} AC',
+          formula: 'AC = BB’, \;\\text{so}\; MB = \\tfrac{1}{2} BB’ = \\tfrac{1}{2} AC',
           explanation: 'The diagonals of a rectangle are equal, so $BB’ = AC$; halving both (their common midpoint is $M$) gives $MB = MA = MC = AC/2$. The median to the hypotenuse is exactly half the hypotenuse.',
         },
         {
           label: 'B lands on the circle',
-          formula: 'MA = MB = MC = \tfrac{AC}{2}',
+          formula: 'MA = MB = MC = \\tfrac{AC}{2}',
           explanation: 'The three vertices $A$, $B$, $C$ are all at the same distance $AC/2$ from $M$ — so all three lie on the circle with centre $M$ and radius $AC/2$, which is precisely the circle with the hypotenuse $AC$ as diameter. The circumcircle of a right triangle has the hypotenuse as diameter and circumradius $AC/2$.',
         },
         {
           label: 'Witnesses',
-          formula: '3\text{-}4\text{-}5 \to R = 2.5; \quad 5\text{-}12\text{-}13 \to R = 6.5',
+          formula: '3\\text{-}4\\text{-}5 \\to R = 2.5; \\quad 5\\text{-}12\\text{-}13 \\to R = 6.5',
           explanation: 'For the $3$-$4$-$5$ triangle with right angle between the legs $3$ and $4$, the hypotenuse is $5$ and the circumradius is $2.5$ exactly: the midpoint of the hypotenuse sits at distance $2.5$ from all three corners. For the $5$-$12$-$13$ triangle the hypotenuse is $13$ and the circumradius is $6.5$ exactly. No square root is ever needed — halving the hypotenuse is the whole computation.',
         },
       ],
-      result: 'A triangle is right-angled if and only if one side is a diameter of its circumcircle; that side is the hypotenuse, and the circumradius is half of it: $R = \tfrac{\text{hypotenuse}}{2}$.',
+      result: 'A triangle is right-angled if and only if one side is a diameter of its circumcircle; that side is the hypotenuse, and the circumradius is half of it: $R = \\tfrac{\\text{hypotenuse}}{2}$.',
     },
     {
       kind: 'figure',
@@ -940,22 +940,22 @@ export const lessonGeo702: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The reason is one line of Theorem 9, applied three times. $\angle AP_1B$, $\angle AP_2B$ and $\angle AP_3B$ are all angles subtended by the same arc $AB$ at points of the remaining arc, so each equals half the same central angle: $110°/2 = 55°$. The points differ; the central angle they halve does not. That is the entire mechanism — the inscribed angle never measures the point where you stand, only the arc you look at. Formally: angles in the same segment of a circle are equal, or in the arc phrasing this book prefers, angles subtended by an arc at different points of its remaining arc are equal.',
+      text: 'The reason is one line of Theorem 9, applied three times. $\\angle AP_1B$, $\\angle AP_2B$ and $\\angle AP_3B$ are all angles subtended by the same arc $AB$ at points of the remaining arc, so each equals half the same central angle: $110°/2 = 55°$. The points differ; the central angle they halve does not. That is the entire mechanism — the inscribed angle never measures the point where you stand, only the arc you look at. Formally: angles in the same segment of a circle are equal, or in the arc phrasing this book prefers, angles subtended by an arc at different points of its remaining arc are equal.',
     },
     {
       kind: 'callout',
       tone: 'insight',
       title: 'One chord, one angle per segment',
-      text: 'A chord fixes exactly two angles in a circle: one for each segment. Every point of the major segment reads the chord under the same angle $\theta$; every point of the minor segment reads it under the supplement $180° − \theta$. On the stage: $55°$ for the whole major segment, $125°$ for the whole minor segment, and nothing else is available.',
+      text: 'A chord fixes exactly two angles in a circle: one for each segment. Every point of the major segment reads the chord under the same angle $\\theta$; every point of the minor segment reads it under the supplement $180° − \\theta$. On the stage: $55°$ for the whole major segment, $125°$ for the whole minor segment, and nothing else is available.',
     },
     {
       kind: 'example',
       title: 'Illustration 2 · The slide that changes nothing',
       steps: [
-        'Given: chord $AB$ of a circle, $\angle APB = 55°$ for a point $P$ of the major segment. A second point $R$ of the same segment reads the chord; a point $S$ of the other segment reads it too. Find both readings, and the central angle.',
-        'Same segment, same angle: $R$ sits where $P$ sits as far as the chord is concerned, so $\angle ARB = 55°$ — no computation, the segment is a constant-angle region.',
-        'The centre: Theorem 9 doubles the circumference reading, so $\angle AOB = 2 \times 55° = 110°$. (Equivalently the minor arc $AB$ measures $110°$.)',
-        'The other segment reads the other arc: the major arc measures $360° − 110° = 250°$, so $\angle ASB = 250°/2 = 125°$.',
+        'Given: chord $AB$ of a circle, $\\angle APB = 55°$ for a point $P$ of the major segment. A second point $R$ of the same segment reads the chord; a point $S$ of the other segment reads it too. Find both readings, and the central angle.',
+        'Same segment, same angle: $R$ sits where $P$ sits as far as the chord is concerned, so $\\angle ARB = 55°$ — no computation, the segment is a constant-angle region.',
+        'The centre: Theorem 9 doubles the circumference reading, so $\\angle AOB = 2 \\times 55° = 110°$. (Equivalently the minor arc $AB$ measures $110°$.)',
+        'The other segment reads the other arc: the major arc measures $360° − 110° = 250°$, so $\\angle ASB = 250°/2 = 125°$.',
         'Consistency check: $55° + 125° = 180°$, and $110° + 250° = 360°$ — both bookkeepings close exactly, as they must.',
       ],
       answer: '∠ARB = 55°, ∠AOB = 110°, ∠ASB = 125°',
@@ -980,26 +980,26 @@ export const lessonGeo702: Lesson = {
       steps: [
         {
           label: 'Name the two arcs',
-          formula: 'm(\text{minor } AB) + m(\text{major } AB) = 360°',
+          formula: 'm(\\text{minor } AB) + m(\\text{major } AB) = 360°',
           explanation: 'The chord $AB$ splits the circumference into a minor arc and a major arc whose measures sum to the full turn: on the stage, $110° + 250° = 360°$.',
         },
         {
           label: 'Halve each arc for its reader',
-          formula: '\angle APB = \tfrac{1}{2} m(\text{minor } AB), \quad \angle AQB = \tfrac{1}{2} m(\text{major } AB)',
-          explanation: '$P$ sits on the major arc, so its intercepted arc is the minor one, and Theorem 9 gives $\angle APB$ as half of $110°$. $Q$ sits on the minor arc, so it intercepts the major arc and $\angle AQB$ is half of $250°$. Each reader halves exactly the arc it does NOT sit on.',
+          formula: '\\angle APB = \\tfrac{1}{2} m(\\text{minor } AB), \\quad \\angle AQB = \\tfrac{1}{2} m(\\text{major } AB)',
+          explanation: '$P$ sits on the major arc, so its intercepted arc is the minor one, and Theorem 9 gives $\\angle APB$ as half of $110°$. $Q$ sits on the minor arc, so it intercepts the major arc and $\\angle AQB$ is half of $250°$. Each reader halves exactly the arc it does NOT sit on.',
         },
         {
           label: 'Add the two halves',
-          formula: '\angle APB + \angle AQB = \tfrac{1}{2}\bigl(110° + 250°\bigr) = \tfrac{360°}{2} = 180°',
+          formula: '\\angle APB + \\angle AQB = \\tfrac{1}{2}\\bigl(110° + 250°\\bigr) = \\tfrac{360°}{2} = 180°',
           explanation: 'The sum of the two readings is half the sum of the two arcs, and the two arcs are the whole circumference: half of a full turn is a straight angle. On the stage: $55° + 125° = 180°$, term by term.',
         },
         {
           label: 'Why the radius never mattered',
-          formula: '\theta + (180° - \theta) = 180°',
-          explanation: 'Nothing in the chain used the value $110°$: write the minor arc as $\theta$ and the major as $360° − \theta$, and the readings $\theta/2$ and $180° − \theta/2$ sum to $180°$ for every chord of every circle, long or short.',
+          formula: '\\theta + (180° - \\theta) = 180°',
+          explanation: 'Nothing in the chain used the value $110°$: write the minor arc as $\\theta$ and the major as $360° − \\theta$, and the readings $\\theta/2$ and $180° − \\theta/2$ sum to $180°$ for every chord of every circle, long or short.',
         },
       ],
-      result: 'Angles subtended by a chord at opposite segments are supplementary: $\angle APB + \angle AQB = 180°$. Equivalently, opposite angles of a cyclic quadrilateral sum to $180°$ — the seed of lesson 7.4.',
+      result: 'Angles subtended by a chord at opposite segments are supplementary: $\\angle APB + \\angle AQB = 180°$. Equivalently, opposite angles of a cyclic quadrilateral sum to $180°$ — the seed of lesson 7.4.',
     },
     {
       kind: 'figure',
@@ -1010,10 +1010,10 @@ export const lessonGeo702: Lesson = {
       kind: 'example',
       title: 'Illustration 3 · The supplement in action',
       steps: [
-        'Given: $\angle APB = 48°$ where $P$ is on the major arc of chord $AB$; $Q$ is any point of the minor arc. Find $\angle AQB$, the two arc measures, and the central angle.',
-        'Arc first: Theorem 9 backwards — the minor arc is twice the reading from the far side, so minor arc $AB = 2 \times 48° = 96°$.',
+        'Given: $\\angle APB = 48°$ where $P$ is on the major arc of chord $AB$; $Q$ is any point of the minor arc. Find $\\angle AQB$, the two arc measures, and the central angle.',
+        'Arc first: Theorem 9 backwards — the minor arc is twice the reading from the far side, so minor arc $AB = 2 \\times 48° = 96°$.',
         'The major arc completes the circle: $360° − 96° = 264°$.',
-        '$Q$ halves the arc it does not sit on: $\angle AQB = 264°/2 = 132°$. The central angle over the minor arc is $96°$ (it equals the minor arc by definition).',
+        '$Q$ halves the arc it does not sit on: $\\angle AQB = 264°/2 = 132°$. The central angle over the minor arc is $96°$ (it equals the minor arc by definition).',
         'Check: $48° + 132° = 180°$, and $96° + 264° = 360°$ — both partitions close.',
       ],
       answer: '∠AQB = 132°, minor arc 96°, major arc 264°, central angle 96°',
@@ -1022,7 +1022,7 @@ export const lessonGeo702: Lesson = {
       kind: 'callout',
       tone: 'warn',
       title: 'Same chord, opposite sides — or nothing',
-      text: 'The supplement belongs only to readings of the SAME chord from OPPOSITE sides. Two angles subtending different chords, or two points sitting on the same side, are not supplementary — the same-side pair is equal, not supplementary. Before writing $180° − \theta$, confirm in the diagram that the two vertices sit on opposite arcs cut by the one chord; if they sit on the same arc, copy $\theta$ instead.',
+      text: 'The supplement belongs only to readings of the SAME chord from OPPOSITE sides. Two angles subtending different chords, or two points sitting on the same side, are not supplementary — the same-side pair is equal, not supplementary. Before writing $180° − \\theta$, confirm in the diagram that the two vertices sit on opposite arcs cut by the one chord; if they sit on the same arc, copy $\\theta$ instead.',
     },
 
     /* -------------------------------------------------------------- */
@@ -1040,23 +1040,23 @@ export const lessonGeo702: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Earn each number from the arcs, the way the figure cannot. $\angle A$ intercepts the arc from $B$ to $D$ that avoids $A$: arc $BC$ + arc $CD = 120° + 20° = 140°$, and half of $140°$ is $70°$. $\angle B$ intercepts arc $CD$ + arc $DA = 20° + 180° = 200°$, halving to $100°$. $\angle C$ intercepts arc $DA$ + arc $AB = 180° + 40° = 220°$, halving to $110°$. $\angle D$ intercepts arc $AB$ + arc $BC = 40° + 120° = 160°$, halving to $80°$. The two sums then close themselves: $70° + 110° = 180°$ and $100° + 80° = 180°$, and all four angles total $360°$ exactly, as every quadrilateral’s must (lesson 6.1). The 7.1 chord machine prices the sides while it is here: chords of $40°$, $120°$, $20°$ and the diameter give $3.4202014$, $8.6602540$, $1.7364818$ and $10$ on the $r = 5$ circle.',
+      text: 'Earn each number from the arcs, the way the figure cannot. $\\angle A$ intercepts the arc from $B$ to $D$ that avoids $A$: arc $BC$ + arc $CD = 120° + 20° = 140°$, and half of $140°$ is $70°$. $\\angle B$ intercepts arc $CD$ + arc $DA = 20° + 180° = 200°$, halving to $100°$. $\\angle C$ intercepts arc $DA$ + arc $AB = 180° + 40° = 220°$, halving to $110°$. $\\angle D$ intercepts arc $AB$ + arc $BC = 40° + 120° = 160°$, halving to $80°$. The two sums then close themselves: $70° + 110° = 180°$ and $100° + 80° = 180°$, and all four angles total $360°$ exactly, as every quadrilateral’s must (lesson 6.1). The 7.1 chord machine prices the sides while it is here: chords of $40°$, $120°$, $20°$ and the diameter give $3.4202014$, $8.6602540$, $1.7364818$ and $10$ on the $r = 5$ circle.',
     },
     {
       kind: 'callout',
       tone: 'theorem',
       title: 'Cyclic quadrilateral (preview of lesson 7.4’s main law)',
-      text: 'Both pairs of opposite angles of a cyclic quadrilateral are supplementary: $\angle A + \angle C = 180°$ and $\angle B + \angle D = 180°$. On the figure: $70° + 110° = 180°$ and $100° + 80° = 180°$. The full statement, its converse and all its exam work belong to lesson 7.4; we preview it here because it is nothing but the opposite-segment supplement read twice.',
+      text: 'Both pairs of opposite angles of a cyclic quadrilateral are supplementary: $\\angle A + \\angle C = 180°$ and $\\angle B + \\angle D = 180°$. On the figure: $70° + 110° = 180°$ and $100° + 80° = 180°$. The full statement, its converse and all its exam work belong to lesson 7.4; we preview it here because it is nothing but the opposite-segment supplement read twice.',
     },
     {
       kind: 'para',
-      text: 'The converse deserves honest flagging rather than a quiet implication: if a quadrilateral has ONE pair of opposite angles supplementary, the fourth vertex is forced onto the circle through the other three — there is nowhere else for it to sit, because the segment angle is constant and the supplement pins it. That criterion (how to prove four points concyclic) is genuinely lesson 7.4’s business, and this lesson only records the forward direction. What we can already do is spot the diameter hiding in the figure: $DA$ is a diameter, so Thales fires at both vertices that read it — $\angle DBA = 90°$ and $\angle DCA = 90°$, two right angles the circle smuggled into a quadrilateral nobody asked to be right-angled anywhere.',
+      text: 'The converse deserves honest flagging rather than a quiet implication: if a quadrilateral has ONE pair of opposite angles supplementary, the fourth vertex is forced onto the circle through the other three — there is nowhere else for it to sit, because the segment angle is constant and the supplement pins it. That criterion (how to prove four points concyclic) is genuinely lesson 7.4’s business, and this lesson only records the forward direction. What we can already do is spot the diameter hiding in the figure: $DA$ is a diameter, so Thales fires at both vertices that read it — $\\angle DBA = 90°$ and $\\angle DCA = 90°$, two right angles the circle smuggled into a quadrilateral nobody asked to be right-angled anywhere.',
     },
     {
       kind: 'callout',
       tone: 'insight',
       title: 'Why quadrilaterals want circles',
-      text: 'A triangle always fits a circle (lesson 6.4 built the circumcircle). A quadrilateral usually does not: four arbitrary points are not concyclic. The cyclic ones are special precisely because their angles stop being free — the circle demands $\angle A + \angle C = 180°$. Supplementation is the membership fee, and lesson 7.4 will prove it is also the entry test.',
+      text: 'A triangle always fits a circle (lesson 6.4 built the circumcircle). A quadrilateral usually does not: four arbitrary points are not concyclic. The cyclic ones are special precisely because their angles stop being free — the circle demands $\\angle A + \\angle C = 180°$. Supplementation is the membership fee, and lesson 7.4 will prove it is also the entry test.',
     },
 
     /* -------------------------------------------------------------- */
@@ -1069,7 +1069,7 @@ export const lessonGeo702: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The regular hexagon first, on the $r = 5$ circle. Adjacent vertices sit $60°$ apart (six equal arcs of $360°/6$), so the side subtends a central angle of $60°$ — and, by the 7.1 machine, a chord of $2 \cdot 5 \cdot \sin 30° = 5$, exactly the radius: the hexagon’s side equals its circumradius, which is why hexagons tile. The inscribed angle on the far arc halves the $60°$: $30°$. And the hexagon’s interior angle? The vertex $V_2$ reading the side $V_0V_1$ intercepts the far arc of $360° − 60° = 240°$, so the interior angle is $240°/2 = 120°$ — the familiar hexagon angle, earned for the first time from a circle rather than from $(6-2) \times 180°/6$. Both roads land on $120°$, and neither ever mentions the other.',
+      text: 'The regular hexagon first, on the $r = 5$ circle. Adjacent vertices sit $60°$ apart (six equal arcs of $360°/6$), so the side subtends a central angle of $60°$ — and, by the 7.1 machine, a chord of $2 \\cdot 5 \\cdot \\sin 30° = 5$, exactly the radius: the hexagon’s side equals its circumradius, which is why hexagons tile. The inscribed angle on the far arc halves the $60°$: $30°$. And the hexagon’s interior angle? The vertex $V_2$ reading the side $V_0V_1$ intercepts the far arc of $360° − 60° = 240°$, so the interior angle is $240°/2 = 120°$ — the familiar hexagon angle, earned for the first time from a circle rather than from $(6-2) \\times 180°/6$. Both roads land on $120°$, and neither ever mentions the other.',
     },
     {
       kind: 'figure',
@@ -1078,11 +1078,11 @@ export const lessonGeo702: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The square, same stage. Adjacent vertices sit $90°$ apart, the side is a chord of $2 \cdot 5 \cdot \sin 45° = 5\sqrt{2} \approx 7.0710678$, and the far-vertex reading of a side is $90°/2 = 45°$. The interior angle is where the square pulls ahead: a vertex’s two neighbours are ends of a diameter ($180°$ apart — the diagonal through the vertex), so Thales fires and the interior angle is $90°$ exactly. The square is the polygon where the inscribed-angle engine and the right-angle engine give the same answer by different arguments — half of $180°$, or a diameter seen from the circle.',
+      text: 'The square, same stage. Adjacent vertices sit $90°$ apart, the side is a chord of $2 \\cdot 5 \\cdot \\sin 45° = 5\\sqrt{2} \\approx 7.0710678$, and the far-vertex reading of a side is $90°/2 = 45°$. The interior angle is where the square pulls ahead: a vertex’s two neighbours are ends of a diameter ($180°$ apart — the diagonal through the vertex), so Thales fires and the interior angle is $90°$ exactly. The square is the polygon where the inscribed-angle engine and the right-angle engine give the same answer by different arguments — half of $180°$, or a diameter seen from the circle.',
     },
     {
       kind: 'equation',
-      latex: '\text{inscribed angle} = \tfrac{1}{2} \times \text{intercepted arc measure}',
+      latex: '\\text{inscribed angle} = \\tfrac{1}{2} \\times \\text{intercepted arc measure}',
       note: 'the whole lesson in one line — with the centre reading the arc in full (Theorem 9), and the two readers on opposite arcs summing to half of 360° = 180°.',
     },
     {
@@ -1125,7 +1125,7 @@ export const lessonGeo702: Lesson = {
       kind: 'callout',
       tone: 'exam',
       title: 'How this lesson is examined',
-      text: 'Circle-geometry papers are built from exactly four moves: halve (centre to circumference), double (circumference to centre), copy (same segment), subtract from 180 (opposite segments) — with the diameter as a free right angle. A typical chain: give $\angle APB = 48°$, ask for $\angle AQB$ across the chord ($132°$), then the central angle ($96°$), then the arc measure ($96°$ again — the arc equals its central angle by definition, a free mark for knowing lesson 7.2’s first line). Draw the arc you are intercepting before you compute; most lost marks in this topic are intercepted-arc mix-ups, not arithmetic.',
+      text: 'Circle-geometry papers are built from exactly four moves: halve (centre to circumference), double (circumference to centre), copy (same segment), subtract from 180 (opposite segments) — with the diameter as a free right angle. A typical chain: give $\\angle APB = 48°$, ask for $\\angle AQB$ across the chord ($132°$), then the central angle ($96°$), then the arc measure ($96°$ again — the arc equals its central angle by definition, a free mark for knowing lesson 7.2’s first line). Draw the arc you are intercepting before you compute; most lost marks in this topic are intercepted-arc mix-ups, not arithmetic.',
     },
 
     /* -------------------------------------------------------------- */

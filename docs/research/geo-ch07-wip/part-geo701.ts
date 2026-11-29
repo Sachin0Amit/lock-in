@@ -165,7 +165,7 @@ const geo71Anatomy = (aria: string): string => {
 /* ------------------------------------------------------------------ */
 const geo71Witness = (aria: string): string => {
   const parts: string[] = []
-  const u = 36, ox = 320, oy = 196
+  const u = 33, ox = 320, oy = 210
   const px = (x: number): number => ox + x * u
   const py = (y: number): number => oy - y * u
   // grid + axes
@@ -186,13 +186,13 @@ const geo71Witness = (aria: string): string => {
   parts.push(geo71Dot(px(-4), py(-3), c71.ink, 4.5))
   parts.push(geo71Dot(px(4), py(-3), c71.ink, 4.5))
   parts.push(geo71Dot(px(0), py(-3), c71.red, 4))
-  parts.push(geo71Txt(307, 188, 'O', 12.5, c71.red, 'end'))
+  parts.push(geo71Txt(307, 202, 'O', 12.5, c71.red, 'end'))
   parts.push(geo71Txt(172, 328, 'A (−4, −3)', 12, c71.ink))
   parts.push(geo71Txt(468, 328, 'B (4, −3)', 12, c71.ink))
   parts.push(geo71Txt(320, 330, 'M (0, −3)', 12, c71.red))
-  parts.push(geo71Txt(302, 250, 'OM = 3', 11.5, c71.red, 'end'))
+  parts.push(geo71Txt(302, 264, 'OM = 3', 11.5, c71.red, 'end'))
   parts.push(geo71Txt(392, 322, 'MB = 4', 11.5, c71.teal))
-  parts.push(geo71Txt(400, 238, 'OB = r = 5', 11.5, c71.amber))
+  parts.push(geo71Txt(400, 252, 'OB = r = 5', 11.5, c71.amber))
   parts.push(geo71Txt(248, 294, 'AB = 8', 11.5, c71.ink))
   parts.push(geo71Txt(320, 414, 'the 3–4–5 right triangle OMB: legs 3 and 4, hypotenuse 5', 12, c71.teal))
   return geo71Svg(640, 430, aria, parts)
@@ -1142,10 +1142,10 @@ export const lessonGeo701: Lesson = {
             q: 'A circle has diameter 26. Name its radius, and state the length of its longest chord — together with the reason that length is a maximum.',
             solution: [
               'The radius is half the diameter, two radii laid end to end: $r = 26/2 = 13$.',
-              'For the longest chord, feed any chord of this circle into the machine: a chord at perpendicular distance $d$ has $c = 2\sqrt{r^2 - d^2}$.',
-              'The square root is at most $r$, with equality exactly when $d = 0$ — so $c \le 2r$, with equality precisely for the chord through the centre, which is the diameter itself.',
+              'For the longest chord, feed any chord of this circle into the machine: a chord at perpendicular distance $d$ has $c = 2\\sqrt{r^2 - d^2}$.',
+              'The square root is at most $r$, with equality exactly when $d = 0$ — so $c \\le 2r$, with equality precisely for the chord through the centre, which is the diameter itself.',
               'So the longest chord is the diameter, of length $2r = 26$ — and it is uniquely longest: any chord with $d > 0$ falls strictly short, since the inequality is then strict.',
-              'Hence radius $13$, and the longest chord is the diameter $26$, by the ceiling $c \le 2r$ of Section 4.',
+              'Hence radius $13$, and the longest chord is the diameter $26$, by the ceiling $c \\le 2r$ of Section 4.',
             ],
             answer: 'radius 13; longest chord 26 (the diameter, by c ≤ 2r).',
           },
@@ -1154,9 +1154,9 @@ export const lessonGeo701: Lesson = {
             solution: [
               'The diameter passes through the centre, so it cuts the circumference into two arcs of exactly equal standing.',
               'Each of the two arcs is a semicircle, of measure exactly $180°$ — neither minor nor major, because the two are equal.',
-              'Arc length: each semicircle is half the circumference, $\ell = \tfrac{1}{2} \cdot 2\pi r = \pi r$.',
-              'At $r = 5$: $\ell = 5\pi \approx 15.7079633$ apiece.',
-              'Hence two semicircles of $180°$ each, of length $5\pi \approx 15.7079633$ apiece at radius 5 — the pinned semicircle dial of the terms sheet.',
+              'Arc length: each semicircle is half the circumference, $\\ell = \\tfrac{1}{2} \\cdot 2\\pi r = \\pi r$.',
+              'At $r = 5$: $\\ell = 5\\pi \\approx 15.7079633$ apiece.',
+              'Hence two semicircles of $180°$ each, of length $5\\pi \\approx 15.7079633$ apiece at radius 5 — the pinned semicircle dial of the terms sheet.',
             ],
             answer: 'two semicircles, 180° each; length 5π ≈ 15.7079633 apiece at r = 5.',
           },
@@ -1167,7 +1167,7 @@ export const lessonGeo701: Lesson = {
             solution: [
               'Identify the givens: radius $r = 10$, chord $c = 16$; wanted, the distance $d$.',
               'The first theorem halves the chord for free: the perpendicular from the centre meets the chord at its midpoint, so the half-chord is $16/2 = 8$.',
-              'Run the distance machine: $d = \sqrt{r^2 - (c/2)^2} = \sqrt{100 - 64} = \sqrt{36} = 6$.',
+              'Run the distance machine: $d = \\sqrt{r^2 - (c/2)^2} = \\sqrt{100 - 64} = \\sqrt{36} = 6$.',
               'Sanity checks: the distance $6 < 10$ as it must be, and the chord $16 < 20 = 2r$ is legal; the triangle under the chord is the 6-8-10 right triangle — the 3-4-5 family scaled by 2.',
               'Hence $d = 6$, with the 6-8-10 triangle standing under the chord.',
             ],
@@ -1177,8 +1177,8 @@ export const lessonGeo701: Lesson = {
             q: 'In a circle of radius 25, a chord sits at distance 7 from the centre. What is the chord\u2019s length?',
             solution: [
               'Identify the givens: radius $r = 25$, distance $d = 7$; wanted, the chord $c$.',
-              'Machine forward: $c = 2\sqrt{r^2 - d^2} = 2\sqrt{625 - 49} = 2\sqrt{576}$.',
-              'Now, $\sqrt{576} = 24$, so $c = 2 \times 24 = 48$ — the perpendicular bisects the chord, and each half is 24.',
+              'Machine forward: $c = 2\\sqrt{r^2 - d^2} = 2\\sqrt{625 - 49} = 2\\sqrt{576}$.',
+              'Now, $\\sqrt{576} = 24$, so $c = 2 \\times 24 = 48$ — the perpendicular bisects the chord, and each half is 24.',
               'Read the triangle: legs 7 (distance) and 24 (half-chord), hypotenuse 25 — the 7-24-25 right triangle, doubled across its 24-leg into the full chord.',
               'Ceiling check: $48 < 50 = 2r$, comfortably legal. Hence $c = 48$.',
             ],
@@ -1188,10 +1188,10 @@ export const lessonGeo701: Lesson = {
             q: 'A central angle of 90° stands at the centre of a circle of radius 5. Find the length of the arc it cuts — once by the degree proportion, once in the radian form.',
             solution: [
               'Degree proportion: the arc is the same fraction of the circumference as its central angle is of the full turn.',
-              'So $\ell = \tfrac{90}{360} \cdot 2\pi r = \tfrac{1}{4} \cdot 10\pi = 2.5\pi$.',
-              'Radian form: $90° = \pi/2$ radians, so $\ell = r\theta = 5 \cdot \tfrac{\pi}{2} = 2.5\pi$ — the two forms agree, as they must.',
-              'Numerically, $2.5\pi \approx 7.8539816$ — one quarter of the circumference $10\pi \approx 31.4159265$, exactly as a quarter should be.',
-              'Hence the arc cut by the right angle is $\ell = 2.5\pi \approx 7.8539816$.',
+              'So $\\ell = \\tfrac{90}{360} \\cdot 2\\pi r = \\tfrac{1}{4} \\cdot 10\\pi = 2.5\\pi$.',
+              'Radian form: $90° = \\pi/2$ radians, so $\\ell = r\\theta = 5 \\cdot \\tfrac{\\pi}{2} = 2.5\\pi$ — the two forms agree, as they must.',
+              'Numerically, $2.5\\pi \\approx 7.8539816$ — one quarter of the circumference $10\\pi \\approx 31.4159265$, exactly as a quarter should be.',
+              'Hence the arc cut by the right angle is $\\ell = 2.5\\pi \\approx 7.8539816$.',
             ],
             answer: 'ℓ = 2.5π ≈ 7.8539816.',
           },
@@ -1202,7 +1202,7 @@ export const lessonGeo701: Lesson = {
             solution: [
               'Identify the givens: radius $r = 5$, chord $c = 6$; wanted, the distance $d$ that pins the chord\u2019s position.',
               'Halve the chord: the perpendicular from the centre bisects it (the first theorem), so the half-chord is $3$.',
-              'Run the machine: $d = \sqrt{r^2 - (c/2)^2} = \sqrt{25 - 9} = \sqrt{16} = 4$.',
+              'Run the machine: $d = \\sqrt{r^2 - (c/2)^2} = \\sqrt{25 - 9} = \\sqrt{16} = 4$.',
               'The triangle that fixes the position has legs 3 (half-chord) and 4 (distance) with hypotenuse 5 (radius) — the 3-4-5 triangle with its legs in working order, the same witness that carried Section 2.',
               'Position check: the chord 6 is shorter than the chord 8, so it must sit farther out — and $4 > 3$, matching the engine rows of Section 4.',
               'Hence $d = 4$, fixed by the 3-4-5 triangle under the chord.',
@@ -1218,9 +1218,9 @@ export const lessonGeo701: Lesson = {
           {
             q: 'In the circle of radius 5, the chords of lengths 6 and 8 each subtend a central angle at O. Compute both angles and show that they sum to exactly 180°.',
             solution: [
-              'Central-angle engine: halve the chord and halve the angle, and the half-chord stands opposite the half-angle with the radius as hypotenuse — $\theta = 2\arcsin(c/2r)$.',
-              'Chord 6: half-chord 3, so $\theta = 2\arcsin(3/5) = 73.7397953°$.',
-              'Chord 8: half-chord 4, so $\theta = 2\arcsin(4/5) = 106.2602047°$.',
+              'Central-angle engine: halve the chord and halve the angle, and the half-chord stands opposite the half-angle with the radius as hypotenuse — $\\theta = 2\\arcsin(c/2r)$.',
+              'Chord 6: half-chord 3, so $\\theta = 2\\arcsin(3/5) = 73.7397953°$.',
+              'Chord 8: half-chord 4, so $\\theta = 2\\arcsin(4/5) = 106.2602047°$.',
               'Sum: $73.7397953 + 106.2602047 = 180$ — exactly $180°$, to every printed digit.',
               'Why the sum is exact: the half-angles are $36.8698976°$ and $53.1301024°$, the two acute angles of the 3-4-5 triangle, which sum to exactly $90°$; doubling keeps the exactness.',
               'Hence $73.7397953° + 106.2602047° = 180°$ exactly — the pair of Figure F6, whose arcs would tile a semicircle.',
@@ -1231,10 +1231,10 @@ export const lessonGeo701: Lesson = {
             q: 'M is the midpoint of a chord AB of a circle with centre O, and the segment OM is drawn. What is the angle between OM and AB? Prove your claim.',
             solution: [
               'Claim: the angle is $90°$ — the join from the centre to a chord\u2019s midpoint is perpendicular to the chord (the first converse of Section 3).',
-              'Compare triangles $\triangle OMA$ and $\triangle OMB$: $OA = OB$ (both radii of the one circle), $AM = MB$ (M is the midpoint), and $OM$ is shared.',
+              'Compare triangles $\\triangle OMA$ and $\\triangle OMB$: $OA = OB$ (both radii of the one circle), $AM = MB$ (M is the midpoint), and $OM$ is shared.',
               'Three sides matched in order, so the triangles are congruent by SSS.',
-              'Congruent triangles have equal corresponding angles, so $\angle OMA = \angle OMB$; and these two sit adjacent on the straight line AB, so they sum to $180°$.',
-              'Equal and supplementary at once: each angle is $180/2 = 90°$. Hence $OM \perp AB$.',
+              'Congruent triangles have equal corresponding angles, so $\\angle OMA = \\angle OMB$; and these two sit adjacent on the straight line AB, so they sum to $180°$.',
+              'Equal and supplementary at once: each angle is $180/2 = 90°$. Hence $OM \\perp AB$.',
             ],
             answer: '90° — OM ⊥ AB, by SSS then equal supplements.',
           },
@@ -1246,7 +1246,7 @@ export const lessonGeo701: Lesson = {
               'Identify the givens: diameter 34, chord 30; wanted, the distance $d$.',
               'Move 1 — halve the diameter: $r = 34/2 = 17$.',
               'Move 2 — halve the chord: the perpendicular from the centre bisects it, so the half-chord is $30/2 = 15$.',
-              'Move 3 — run the machine: $d = \sqrt{17^2 - 15^2} = \sqrt{289 - 225} = \sqrt{64} = 8$.',
+              'Move 3 — run the machine: $d = \\sqrt{17^2 - 15^2} = \\sqrt{289 - 225} = \\sqrt{64} = 8$.',
               'The triangle under the chord is the 8-15-17 right triangle; and the ceiling check holds, $30 < 34$, as every proper chord must fall short of the diameter.',
               'Hence $d = 8$ — the exemplar drill, three moves on the figure, exactly as the exam callout promised.',
             ],
@@ -1262,9 +1262,9 @@ export const lessonGeo701: Lesson = {
             q: 'A chord sits at distance 5 from the centre of a circle of radius 13. Find its length, then run the machine backwards to confirm the distance returns.',
             solution: [
               'Identify the givens: radius $r = 13$, distance $d = 5$; wanted, the chord $c$.',
-              'Machine forward: $c = 2\sqrt{r^2 - d^2} = 2\sqrt{169 - 25} = 2\sqrt{144} = 2 \times 12 = 24$.',
+              'Machine forward: $c = 2\\sqrt{r^2 - d^2} = 2\\sqrt{169 - 25} = 2\\sqrt{144} = 2 \\times 12 = 24$.',
               'Read the triangle: legs 5 (distance) and 12 (half-chord), hypotenuse 13 — the 5-12-13 right triangle, doubled across its 12-leg into the full chord.',
-              'Reverse check: at $r = 13$, the chord 24 has half-chord 12, so its distance is $\sqrt{169 - 144} = \sqrt{25} = 5$ — the given distance returns exactly.',
+              'Reverse check: at $r = 13$, the chord 24 has half-chord 12, so its distance is $\\sqrt{169 - 144} = \\sqrt{25} = 5$ — the given distance returns exactly.',
               'Ceiling check: $24 < 26 = 2r$, comfortably legal.',
               'Hence $c = 24$, verified in both directions on the figure.',
             ],
@@ -1281,8 +1281,8 @@ export const lessonGeo701: Lesson = {
           {
             q: 'Two concentric circles have radii 13 and 15. A chord of the inner circle has length 24. (i) At what distance from the common centre does it sit? (ii) A chord of the outer circle, also of length 24 — at what distance? (iii) Why is there no contradiction with the equal-chords theorem?',
             solution: [
-              '(i) Inner circle, $r = 13$, $c = 24$: the half-chord is 12, so $d = \sqrt{169 - 144} = \sqrt{25} = 5$.',
-              '(ii) Outer circle, $r = 15$, same chord $c = 24$: the half-chord is 12 again, so $d = \sqrt{225 - 144} = \sqrt{81} = 9$.',
+              '(i) Inner circle, $r = 13$, $c = 24$: the half-chord is 12, so $d = \\sqrt{169 - 144} = \\sqrt{25} = 5$.',
+              '(ii) Outer circle, $r = 15$, same chord $c = 24$: the half-chord is 12 again, so $d = \\sqrt{225 - 144} = \\sqrt{81} = 9$.',
               'The two triangles under the two chords: 5-12-13 inside, 9-12-15 outside — the outer is the 3-4-5 family scaled by 3, the inner its own family.',
               '(iii) No contradiction, because the equidistance theorem speaks only of chords of ONE circle: equal chords of a fixed circle sit at equal distances, and here the two chords of length 24 belong to two DIFFERENT circles.',
               'The bookkeeping: the outer circle\u2019s extra radius, $15 - 13 = 2$, is absorbed as extra distance, $9 - 5 = 4$, because the shared half-chord 12 spends the budget differently against each radius.',
@@ -1293,11 +1293,11 @@ export const lessonGeo701: Lesson = {
           {
             q: 'A central angle of 72° stands at the centre of a circle of radius 5. Find the minor arc and the major arc it cuts, and check their sum.',
             solution: [
-              'Minor arc, by the degree proportion: $\ell = \tfrac{72}{360} \cdot 2\pi r = \tfrac{1}{5} \cdot 10\pi = 2\pi \approx 6.2831853$.',
-              'Major arc: the rest of the turn, so $\tfrac{288}{360} \cdot 10\pi = \tfrac{4}{5} \cdot 10\pi = 8\pi \approx 25.1327412$.',
-              'Sum: $2\pi + 8\pi = 10\pi \approx 31.4159265$ — the full circumference, as it must be, since the two arcs together ARE the whole circle.',
-              'Radian reading of the same pair: $\theta = 72° = 2\pi/5$, so the minor arc is $5 \cdot 2\pi/5 = 2\pi$ and the major is $5 \cdot 8\pi/5 = 8\pi$ — same answers, one cancellation each.',
-              'Hence the minor arc is $2\pi \approx 6.2831853$ and the major arc is $8\pi \approx 25.1327412$, summing to the circumference $10\pi \approx 31.4159265$.',
+              'Minor arc, by the degree proportion: $\\ell = \\tfrac{72}{360} \\cdot 2\\pi r = \\tfrac{1}{5} \\cdot 10\\pi = 2\\pi \\approx 6.2831853$.',
+              'Major arc: the rest of the turn, so $\\tfrac{288}{360} \\cdot 10\\pi = \\tfrac{4}{5} \\cdot 10\\pi = 8\\pi \\approx 25.1327412$.',
+              'Sum: $2\\pi + 8\\pi = 10\\pi \\approx 31.4159265$ — the full circumference, as it must be, since the two arcs together ARE the whole circle.',
+              'Radian reading of the same pair: $\\theta = 72° = 2\\pi/5$, so the minor arc is $5 \\cdot 2\\pi/5 = 2\\pi$ and the major is $5 \\cdot 8\\pi/5 = 8\\pi$ — same answers, one cancellation each.',
+              'Hence the minor arc is $2\\pi \\approx 6.2831853$ and the major arc is $8\\pi \\approx 25.1327412$, summing to the circumference $10\\pi \\approx 31.4159265$.',
             ],
             answer: 'minor 2π ≈ 6.2831853; major 8π ≈ 25.1327412; sum 10π ≈ 31.4159265.',
           },
@@ -1306,11 +1306,11 @@ export const lessonGeo701: Lesson = {
           {
             q: 'In a circle of radius 5, two parallel chords have lengths 6 and 8, both on the same side of the centre. Find the distance between them — then find it again for the case where the chords lie on opposite sides of the centre.',
             solution: [
-              'Distances first, one machine run per chord. Chord 6: half 3, so $d_1 = \sqrt{25 - 9} = 4$. Chord 8: half 4, so $d_2 = \sqrt{25 - 16} = 3$.',
+              'Distances first, one machine run per chord. Chord 6: half 3, so $d_1 = \\sqrt{25 - 9} = 4$. Chord 8: half 4, so $d_2 = \\sqrt{25 - 16} = 3$.',
               'Parallel chords of a circle are both perpendicular to one common diameter, so their positions on that diameter measure the gap between them.',
               'Same side: the chords sit at perpendicular distances 4 and 3 from the centre along the SAME direction, so the gap is $4 - 3 = 1$.',
               'Opposite sides: the distances now point in OPPOSITE directions along the diameter, so the gap is $4 + 3 = 7$.',
-              'Geometry checks: on the same side the longer chord 8 is the closer one, at 3, with the shorter chord 6 farther out at 4 — the ordering the machine promises; and the same-side pair cannot cross, exactly because $4 \neq 3$ fixes their heights.',
+              'Geometry checks: on the same side the longer chord 8 is the closer one, at 3, with the shorter chord 6 farther out at 4 — the ordering the machine promises; and the same-side pair cannot cross, exactly because $4 \\neq 3$ fixes their heights.',
               'Hence the distance between the chords is $1$ when they lie on the same side of the centre, and $7$ when they lie on opposite sides.',
             ],
             answer: '1 (same side of the centre); 7 (opposite sides).',
@@ -1318,12 +1318,12 @@ export const lessonGeo701: Lesson = {
           {
             q: 'A central angle of 72° in a circle of radius 5 cuts off a sector. Compute (i) the arc of the sector, (ii) the area of the sector, (iii) the chord spanning the same two endpoints, and (iv) explain — without any computation — why the arc must exceed the chord.',
             solution: [
-              '(i) Arc: $\ell = r\theta$ with $\theta = 72° = 2\pi/5$ radians, so $\ell = 5 \cdot 2\pi/5 = 2\pi \approx 6.2831853$.',
-              '(ii) Sector area: the central-angle fraction of the whole disc, $\tfrac{72}{360} \cdot \pi r^2 = \tfrac{1}{5} \cdot 25\pi = 5\pi \approx 15.7079633$.',
-              '(iii) Chord: the perpendicular from the centre bisects both the chord and the central angle, so the half-chord stands opposite $36°$ with the radius as hypotenuse: $c = 2 \cdot 5 \sin 36° \approx 5.8778525$.',
+              '(i) Arc: $\\ell = r\\theta$ with $\\theta = 72° = 2\\pi/5$ radians, so $\\ell = 5 \\cdot 2\\pi/5 = 2\\pi \\approx 6.2831853$.',
+              '(ii) Sector area: the central-angle fraction of the whole disc, $\\tfrac{72}{360} \\cdot \\pi r^2 = \\tfrac{1}{5} \\cdot 25\\pi = 5\\pi \\approx 15.7079633$.',
+              '(iii) Chord: the perpendicular from the centre bisects both the chord and the central angle, so the half-chord stands opposite $36°$ with the radius as hypotenuse: $c = 2 \\cdot 5 \\sin 36° \\approx 5.8778525$.',
               '(iv) The arc and the chord join the SAME two points of the circle; the straight segment is the shortest path between two points, and the arc is a curved path between those same two — so the arc is strictly longer, always, for every central angle short of zero.',
-              'Bend-tax check: $6.2831853 - 5.8778525 = 0.4053328$, the price of bending at 72° — modest here, and growing with the angle (at the diameter it reaches $5\pi - 10 \approx 5.7079633$).',
-              'Hence arc $2\pi \approx 6.2831853$, sector area $5\pi \approx 15.7079633$, chord $\approx 5.8778525$, and arc > chord by the shortest-path principle.',
+              'Bend-tax check: $6.2831853 - 5.8778525 = 0.4053328$, the price of bending at 72° — modest here, and growing with the angle (at the diameter it reaches $5\\pi - 10 \\approx 5.7079633$).',
+              'Hence arc $2\\pi \\approx 6.2831853$, sector area $5\\pi \\approx 15.7079633$, chord $\\approx 5.8778525$, and arc > chord by the shortest-path principle.',
             ],
             answer: 'arc 2π ≈ 6.2831853; sector 5π ≈ 15.7079633; chord ≈ 5.8778525; arc > chord always.',
           },

@@ -469,8 +469,8 @@ export const lessonGeo303: Lesson = {
       kind: 'list',
       items: [
         'Isosceles: $AB = AC$ \u2014 apex $A$, base $BC = a$, legs $b = c$, base angles $B$ and $C$.',
-        'The claim of I.5: $AB = AC$ implies $\angle ABC = \angle ACB$ \u2014 equal legs, equal base angles.',
-        'The claim of I.6: $\angle ABC = \angle ACB$ implies $AB = AC$ \u2014 the converse, equal base angles forcing equal legs.',
+        'The claim of I.5: $AB = AC$ implies $\\angle ABC = \\angle ACB$ \u2014 equal legs, equal base angles.',
+        'The claim of I.6: $\\angle ABC = \\angle ACB$ implies $AB = AC$ \u2014 the converse, equal base angles forcing equal legs.',
         'The equilateral corollary: $AB = AC = BC$ implies $A = B = C = 60^\\circ$.',
         'The apex axis package: with $M$ the midpoint of $BC$, the line $AM$ is median, altitude and bisector at once.',
       ],
@@ -482,20 +482,20 @@ export const lessonGeo303: Lesson = {
     { kind: 'heading', text: 'Pons asinorum: the base angles are equal' },
     {
       kind: 'para',
-      text: 'Here is the proposition that stopped medieval students in their tracks. In triangle $ABC$, suppose the two legs are equal: $AB = AC$. The claim is that the two base angles are equal: $\angle ABC = \angle ACB$. On a drawing this looks like the most obvious thing in the world \u2014 of course a symmetric-looking triangle has symmetric-looking angles. But stop and ask yourself how you would PROVE it with the tools assembled so far. The angle sum of Lesson 2.4 tells you $A + B + C = 180^\\circ$, which is one equation in three unknowns and settles nothing by itself. The congruence criteria compare TWO triangles \u2014 and we only have one. That is the wall the theorem asks you to climb, and the climb is a single beautiful idea: compare the triangle with itself.',
+      text: 'Here is the proposition that stopped medieval students in their tracks. In triangle $ABC$, suppose the two legs are equal: $AB = AC$. The claim is that the two base angles are equal: $\\angle ABC = \\angle ACB$. On a drawing this looks like the most obvious thing in the world \u2014 of course a symmetric-looking triangle has symmetric-looking angles. But stop and ask yourself how you would PROVE it with the tools assembled so far. The angle sum of Lesson 2.4 tells you $A + B + C = 180^\\circ$, which is one equation in three unknowns and settles nothing by itself. The congruence criteria compare TWO triangles \u2014 and we only have one. That is the wall the theorem asks you to climb, and the climb is a single beautiful idea: compare the triangle with itself.',
     },
     {
       kind: 'para',
-      text: 'The idea is called the doubled triangle. Take the one triangle $ABC$ and read it twice: once as $ABC$, and once as $ACB$ \u2014 the same figure named with the letters $B$ and $C$ exchanged. Under this swapped naming, the correspondence at work is $A \to A$, $B \to C$, $C \to B$: the apex is matched with itself, and the two base vertices are matched with each other. Now interrogate the SAS data \u2014 two sides and the included angle \u2014 of the two readings. First side: in triangle $ABC$ it is $AB$; in triangle $ACB$ the matching side is $AC$; and $AB = AC$ is precisely the hypothesis. Second side: in triangle $ABC$ it is $AC$; in triangle $ACB$ the matching side is $AB$; the hypothesis read in the other order gives $AC = AB$, the same statement. Included angle: in triangle $ABC$ it is the angle at $A$ between rays $AB$ and $AC$; in triangle $ACB$ it is the angle at $A$ between rays $AC$ and $AB$ \u2014 the very same angle, read in the opposite order. All three SAS slots match, without drawing anything. The derivation below runs the argument formally, and the figure behind it draws the correspondence as arrows swapping $B$ and $C$ while $A$ stays fixed.',
+      text: 'The idea is called the doubled triangle. Take the one triangle $ABC$ and read it twice: once as $ABC$, and once as $ACB$ \u2014 the same figure named with the letters $B$ and $C$ exchanged. Under this swapped naming, the correspondence at work is $A \\to A$, $B \\to C$, $C \\to B$: the apex is matched with itself, and the two base vertices are matched with each other. Now interrogate the SAS data \u2014 two sides and the included angle \u2014 of the two readings. First side: in triangle $ABC$ it is $AB$; in triangle $ACB$ the matching side is $AC$; and $AB = AC$ is precisely the hypothesis. Second side: in triangle $ABC$ it is $AC$; in triangle $ACB$ the matching side is $AB$; the hypothesis read in the other order gives $AC = AB$, the same statement. Included angle: in triangle $ABC$ it is the angle at $A$ between rays $AB$ and $AC$; in triangle $ACB$ it is the angle at $A$ between rays $AC$ and $AB$ \u2014 the very same angle, read in the opposite order. All three SAS slots match, without drawing anything. The derivation below runs the argument formally, and the figure behind it draws the correspondence as arrows swapping $B$ and $C$ while $A$ stays fixed.',
     },
     {
       kind: 'derivation',
       title: 'Euclid I.5, the pons asinorum, by the doubled triangle',
-      statement: 'In triangle $ABC$ with $AB = AC$, the base angles are equal: $\angle ABC = \angle ACB$.',
+      statement: 'In triangle $ABC$ with $AB = AC$, the base angles are equal: $\\angle ABC = \\angle ACB$.',
       steps: [
         {
           label: 'Fix the doubled correspondence',
-          formula: 'A \to A,\quad B \to C,\quad C \to B',
+          formula: 'A \\to A,\\quad B \\to C,\\quad C \\to B',
           explanation: 'Compare triangle $ABC$ with triangle $ACB$: the same figure, named with the two base vertices exchanged. Every statement below matches parts through this correspondence.',
         },
         {
@@ -505,21 +505,21 @@ export const lessonGeo303: Lesson = {
         },
         {
           label: 'Match the included angle',
-          formula: '\angle BAC = \angle CAB',
+          formula: '\\angle BAC = \\angle CAB',
           explanation: 'The angle at the apex between rays $AB$ and $AC$ is literally the same angle as the one between rays $AC$ and $AB$ \u2014 the shared apex angle is the INCLUDED angle in both readings, because it sits between the two matched sides in each.',
         },
         {
           label: 'Apply SAS (Lesson 3.2\u2019s I.4)',
-          formula: '\triangle ABC \cong \triangle ACB',
-          explanation: 'Two sides and the included angle match, so by the SAS criterion the two readings are congruent triangles under the doubled correspondence $A \to A$, $B \to C$, $C \to B$.',
+          formula: '\\triangle ABC \\cong \\triangle ACB',
+          explanation: 'Two sides and the included angle match, so by the SAS criterion the two readings are congruent triangles under the doubled correspondence $A \\to A$, $B \\to C$, $C \\to B$.',
         },
         {
           label: 'Read off the base angles',
-          formula: '\angle ABC = \angle ACB',
+          formula: '\\angle ABC = \\angle ACB',
           explanation: 'Congruent triangles have equal corresponding parts. The angle at $B$ in triangle $ABC$ corresponds to the angle at $C$ in triangle $ACB$ \u2014 but triangle $ACB$ is the same figure as triangle $ABC$, so this says the base angle at $B$ equals the base angle at $C$.',
         },
       ],
-      result: 'In any triangle with $AB = AC$, the base angles are equal: $\angle ABC = \angle ACB$. This is Euclid I.5 \u2014 proved by one application of SAS to the two namings of a single triangle, with no auxiliary construction at all.',
+      result: 'In any triangle with $AB = AC$, the base angles are equal: $\\angle ABC = \\angle ACB$. This is Euclid I.5 \u2014 proved by one application of SAS to the two namings of a single triangle, with no auxiliary construction at all.',
     },
     {
       kind: 'figure',
@@ -534,7 +534,7 @@ export const lessonGeo303: Lesson = {
       kind: 'callout',
       tone: 'insight',
       title: 'Pappus\u2019s shortcut',
-      text: 'The proof of I.5 you just read needs no construction at all: the two \u201ctriangles\u201d are the same triangle, and the SAS data match because the hypothesis $AB = AC$ read in one order is the hypothesis read in the other. This observation is the commentator Pappus\u2019s (fourth century), and it is worth pausing on WHY it works: a congruence is a correspondence, and nothing in the definition requires the two triangles to occupy different places on the page. A triangle is congruent to itself under any correspondence that preserves its parts \u2014 and the swap $B \leftrightarrow C$ preserves the parts exactly when the triangle is isosceles. The pons asinorum is the statement that the isosceles triangle is congruent to its own mirror reading.',
+      text: 'The proof of I.5 you just read needs no construction at all: the two \u201ctriangles\u201d are the same triangle, and the SAS data match because the hypothesis $AB = AC$ read in one order is the hypothesis read in the other. This observation is the commentator Pappus\u2019s (fourth century), and it is worth pausing on WHY it works: a congruence is a correspondence, and nothing in the definition requires the two triangles to occupy different places on the page. A triangle is congruent to itself under any correspondence that preserves its parts \u2014 and the swap $B \\leftrightarrow C$ preserves the parts exactly when the triangle is isosceles. The pons asinorum is the statement that the isosceles triangle is congruent to its own mirror reading.',
     },
     {
       kind: 'para',
@@ -546,22 +546,22 @@ export const lessonGeo303: Lesson = {
     { kind: 'heading', text: 'The converse: equal base angles force equal legs' },
     {
       kind: 'para',
-      text: 'Run the implication backwards. Suppose you are TOLD that the two base angles of a triangle are equal: $\angle ABC = \angle ACB$. Must the legs be equal? Intuition says yes \u2014 a triangle that leans the same way on both sides ought to stand on equal legs \u2014 but intuition is not a licence, and there is a genuinely different theorem hiding here. In problem after problem the data arrives as angles (a survey measures directions, a drawing specifies slopes) and the conclusion wanted is a length; the converse is the bridge across. It is Euclid\u2019s Proposition I.6, and the doubled triangle crosses it in one step, this time reading ASA instead of SAS.',
+      text: 'Run the implication backwards. Suppose you are TOLD that the two base angles of a triangle are equal: $\\angle ABC = \\angle ACB$. Must the legs be equal? Intuition says yes \u2014 a triangle that leans the same way on both sides ought to stand on equal legs \u2014 but intuition is not a licence, and there is a genuinely different theorem hiding here. In problem after problem the data arrives as angles (a survey measures directions, a drawing specifies slopes) and the conclusion wanted is a length; the converse is the bridge across. It is Euclid\u2019s Proposition I.6, and the doubled triangle crosses it in one step, this time reading ASA instead of SAS.',
     },
     {
       kind: 'derivation',
       title: 'Euclid I.6, the converse, by the doubled ASA reading',
-      statement: 'In triangle $ABC$ with $\angle ABC = \angle ACB$, the opposite sides are equal: $AB = AC$.',
+      statement: 'In triangle $ABC$ with $\\angle ABC = \\angle ACB$, the opposite sides are equal: $AB = AC$.',
       steps: [
         {
           label: 'Fix the same doubled correspondence',
-          formula: 'A \to A,\quad B \to C,\quad C \to B',
+          formula: 'A \\to A,\\quad B \\to C,\\quad C \\to B',
           explanation: 'Compare triangle $ABC$ with triangle $ACB$ again \u2014 the same figure, the base vertices swapped. The correspondence is the mirror of the one that proved I.5.',
         },
         {
           label: 'Match the two given angles',
-          formula: '\angle ABC = \angle ACB\ \\text{and}\ \angle ACB = \angle ABC',
-          explanation: 'The hypothesis $\angle ABC = \angle ACB$, read through the correspondence, supplies both angle matches at once: the $B$-slot of the first triangle meets the $C$-slot of the second, and the $C$-slot meets the $B$-slot. One given equality, two matches.',
+          formula: '\\angle ABC = \\angle ACB\ \\text{and}\ \\angle ACB = \\angle ABC',
+          explanation: 'The hypothesis $\\angle ABC = \\angle ACB$, read through the correspondence, supplies both angle matches at once: the $B$-slot of the first triangle meets the $C$-slot of the second, and the $C$-slot meets the $B$-slot. One given equality, two matches.',
         },
         {
           label: 'Match the side between them',
@@ -570,7 +570,7 @@ export const lessonGeo303: Lesson = {
         },
         {
           label: 'Apply ASA (Lesson 3.2\u2019s I.26)',
-          formula: '\triangle ABC \cong \triangle ACB',
+          formula: '\\triangle ABC \\cong \\triangle ACB',
           explanation: 'Two angles and the included side match, so by ASA the two readings are congruent under the doubled correspondence.',
         },
         {
@@ -579,15 +579,15 @@ export const lessonGeo303: Lesson = {
           explanation: 'Corresponding parts again: the side $AB$ of the first triangle meets the side $AC$ of the second, and both live in the same figure, so the legs are equal \u2014 the sides opposite the equal angles.',
         },
       ],
-      result: 'Equal base angles force equal legs: $\angle ABC = \angle ACB$ implies $AB = AC$. This is Euclid I.6, the converse of the pons asinorum, by one application of ASA to the doubled reading.',
+      result: 'Equal base angles force equal legs: $\\angle ABC = \\angle ACB$ implies $AB = AC$. This is Euclid I.6, the converse of the pons asinorum, by one application of ASA to the doubled reading.',
     },
     {
       kind: 'para',
-      text: 'Euclid\u2019s own proof of I.6 is different in spirit, and it is worth walking through because it is one of the first reductio arguments a geometry student meets. Suppose, for contradiction, that the legs are NOT equal; one is longer, and relabelling if necessary let it be $AB > AC$. Cut off, on the segment $AB$, a point $D$ with $DB = AC$ \u2014 possible precisely because $AB$ is the longer. Join $DC$. Now read the SAS data of triangle $DBC$ against triangle $ACB$: $DB = AC$ by construction, the angle $DBC$ equals the angle $ACB$ (because $D$ lies on $BA$, the angle at $B$ is the original base angle, and the base angles are equal by hypothesis), and $BC$ is common. SAS certifies triangle $DBC \cong$ triangle $ACB$ \u2014 so the two triangles have equal areas. But $D$ lies strictly between $A$ and $B$, which makes triangle $DBC$ a PROPER PART of triangle $ABC$: the part would be equal in area to the whole. Against the common notion that the whole is greater than the part, that is absurd, and the supposition $AB > AC$ dies; the mirror argument kills $AC > AB$; the only survivor is $AB = AC$.',
+      text: 'Euclid\u2019s own proof of I.6 is different in spirit, and it is worth walking through because it is one of the first reductio arguments a geometry student meets. Suppose, for contradiction, that the legs are NOT equal; one is longer, and relabelling if necessary let it be $AB > AC$. Cut off, on the segment $AB$, a point $D$ with $DB = AC$ \u2014 possible precisely because $AB$ is the longer. Join $DC$. Now read the SAS data of triangle $DBC$ against triangle $ACB$: $DB = AC$ by construction, the angle $DBC$ equals the angle $ACB$ (because $D$ lies on $BA$, the angle at $B$ is the original base angle, and the base angles are equal by hypothesis), and $BC$ is common. SAS certifies triangle $DBC \\cong$ triangle $ACB$ \u2014 so the two triangles have equal areas. But $D$ lies strictly between $A$ and $B$, which makes triangle $DBC$ a PROPER PART of triangle $ABC$: the part would be equal in area to the whole. Against the common notion that the whole is greater than the part, that is absurd, and the supposition $AB > AC$ dies; the mirror argument kills $AC > AB$; the only survivor is $AB = AC$.',
     },
     {
       kind: 'para',
-      text: 'The engine behind this lesson verifies both blades of the contradiction numerically on the witness data, and it is worth seeing the arithmetic. Congruence blade: with $DB = AC = 13$, $\angle DBC = 67.380135^\\circ$ and $BC = 10$, the cosine-rule computation gives $DC^2 = 13^2 + 10^2 - 2(13)(10)\\cos 67.380135^\\circ = 169$, so $DC = 13 = AB$, and the SAS-matched areas both come out $\\frac{1}{2}(13)(10)\\sin 67.380135^\\circ = 60$ \u2014 the congruence forces area $60$ for triangle $DBC$. Containment blade: slide $D$ along $AB$ at the quarter, half and three-quarter marks, and triangle $DBC$ has area $45$, $30$ and $15$ \u2014 always strictly below $60$, because the height of $C$ over the line $AB$ is shared and the base $DB$ is a proper part of $AB$. The assumption demands area exactly $60$ (blade one) and strictly less than $60$ (blade two) at the same time: $60 < 60$, which is false. No real triangle can satisfy the supposition \u2014 which is precisely what a proof by contradiction concludes.',
+      text: 'The engine behind this lesson verifies both blades of the contradiction numerically on the witness data, and it is worth seeing the arithmetic. Congruence blade: with $DB = AC = 13$, $\\angle DBC = 67.380135^\\circ$ and $BC = 10$, the cosine-rule computation gives $DC^2 = 13^2 + 10^2 - 2(13)(10)\\cos 67.380135^\\circ = 169$, so $DC = 13 = AB$, and the SAS-matched areas both come out $\\frac{1}{2}(13)(10)\\sin 67.380135^\\circ = 60$ \u2014 the congruence forces area $60$ for triangle $DBC$. Containment blade: slide $D$ along $AB$ at the quarter, half and three-quarter marks, and triangle $DBC$ has area $45$, $30$ and $15$ \u2014 always strictly below $60$, because the height of $C$ over the line $AB$ is shared and the base $DB$ is a proper part of $AB$. The assumption demands area exactly $60$ (blade one) and strictly less than $60$ (blade two) at the same time: $60 < 60$, which is false. No real triangle can satisfy the supposition \u2014 which is precisely what a proof by contradiction concludes.',
     },
     {
       kind: 'para',
@@ -611,11 +611,11 @@ export const lessonGeo303: Lesson = {
     {
       kind: 'derivation',
       title: 'The equilateral corollary',
-      statement: 'If $AB = AC = BC$, then $\angle A = \angle B = \angle C = 60^\\circ$.',
+      statement: 'If $AB = AC = BC$, then $\\angle A = \\angle B = \\angle C = 60^\\circ$.',
       steps: [
         {
           label: 'Apply I.5 three times',
-          formula: 'AB = AC \Rightarrow B = C;\\ AB = BC \Rightarrow A = C;\\ AC = BC \Rightarrow A = B',
+          formula: 'AB = AC \\Rightarrow B = C;\\ AB = BC \\Rightarrow A = C;\\ AC = BC \\Rightarrow A = B',
           explanation: 'Each equality of a pair of sides is an isosceles reading with its own apex, and each pays out the equality of the two angles opposite that pair. Together they make every pair of angles equal.',
         },
         {
@@ -697,7 +697,7 @@ export const lessonGeo303: Lesson = {
     {
       kind: 'derivation',
       title: 'The axis package: median, altitude and bisector in one line',
-      statement: 'In triangle $ABC$ with $AB = AC$ and $M$ the midpoint of $BC$, the segment $AM$ is at once the median, the altitude and the angle bisector: $BM = CM$, $AM \perp BC$ and $\angle BAM = \angle CAM$.',
+      statement: 'In triangle $ABC$ with $AB = AC$ and $M$ the midpoint of $BC$, the segment $AM$ is at once the median, the altitude and the angle bisector: $BM = CM$, $AM \\perp BC$ and $\\angle BAM = \\angle CAM$.',
       steps: [
         {
           label: 'Halve the base',
@@ -711,21 +711,21 @@ export const lessonGeo303: Lesson = {
         },
         {
           label: 'Apply SSS (Lesson 3.2\u2019s I.8)',
-          formula: '\triangle ABM \cong \triangle ACM',
+          formula: '\\triangle ABM \\cong \\triangle ACM',
           explanation: 'Three pairs of sides match, so the halves are congruent: every part of one equals the corresponding part of the other.',
         },
         {
           label: 'The linear pair at M turns equality into perpendicularity',
-          formula: '\angle AMB + \angle AMC = 180^\\circ\\ \\text{and}\\ \\angle AMB = \angle AMC',
-          explanation: 'The two angles at $M$ sit on the straight base, so they sum to $180^\\circ$; the congruence makes them equal; supplementary and equal forces each to be exactly $90^\\circ$. That is the ALTITUDE job: $AM \perp BC$.',
+          formula: '\\angle AMB + \\angle AMC = 180^\\circ\\ \\text{and}\\ \\angle AMB = \\angle AMC',
+          explanation: 'The two angles at $M$ sit on the straight base, so they sum to $180^\\circ$; the congruence makes them equal; supplementary and equal forces each to be exactly $90^\\circ$. That is the ALTITUDE job: $AM \\perp BC$.',
         },
         {
           label: 'The apex splits in half',
-          formula: '\angle BAM = \angle CAM = \\frac{1}{2}\\angle BAC',
+          formula: '\\angle BAM = \\angle CAM = \\frac{1}{2}\\angle BAC',
           explanation: 'The two angles at $A$ are corresponding parts of congruent triangles, so they are equal \u2014 the BISECTOR job. The axis cuts the apex angle into $t + t$ with $t = \\frac{1}{2}\\angle BAC$.',
         },
       ],
-      result: 'The apex axis is median, altitude and angle bisector simultaneously: $BM = CM$, $AM \perp BC$ and $\angle BAM = \angle CAM$ \u2014 one line, three jobs, by a single application of SSS to the halves.',
+      result: 'The apex axis is median, altitude and angle bisector simultaneously: $BM = CM$, $AM \\perp BC$ and $\\angle BAM = \\angle CAM$ \u2014 one line, three jobs, by a single application of SSS to the halves.',
     },
     {
       kind: 'para',
@@ -733,7 +733,7 @@ export const lessonGeo303: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Two warnings keep the package honest. First, the coincidence belongs to the APEX axis \u2014 the axis of symmetry. A median drawn from a BASE vertex of the same triangle is a perfectly good median and nothing else: in the 13-13-10 witness, the median from $B$ meets $AC$ at its midpoint and is neither perpendicular to $AC$ nor an angle bisector at $B$. The three jobs collapse into one line exactly when the two endpoints of that line are the apex and the base midpoint of an isosceles reading. Second \u2014 and this is the exam-grade strengthening \u2014 it is enough to know that the apex cevian does ANY TWO of the three jobs; the third follows. If a segment from $A$ bisects the base and is perpendicular to it, then the right triangles it creates are congruent by SAS ($BM = CM$, the right angles equal, $AM$ shared), so $AB = AC$ and the triangle is isosceles, so the segment is also the bisector. If it bisects the base and the apex angle, the halves are congruent by SAS ($BM = CM$, $\angle BAM = \angle CAM$, $AM$ shared), so the base angles at $M$ are equal \u2014 and supplementary \u2014 hence $90^\\circ$ each. The package is a three-way coincidence with two-way triggers.',
+      text: 'Two warnings keep the package honest. First, the coincidence belongs to the APEX axis \u2014 the axis of symmetry. A median drawn from a BASE vertex of the same triangle is a perfectly good median and nothing else: in the 13-13-10 witness, the median from $B$ meets $AC$ at its midpoint and is neither perpendicular to $AC$ nor an angle bisector at $B$. The three jobs collapse into one line exactly when the two endpoints of that line are the apex and the base midpoint of an isosceles reading. Second \u2014 and this is the exam-grade strengthening \u2014 it is enough to know that the apex cevian does ANY TWO of the three jobs; the third follows. If a segment from $A$ bisects the base and is perpendicular to it, then the right triangles it creates are congruent by SAS ($BM = CM$, the right angles equal, $AM$ shared), so $AB = AC$ and the triangle is isosceles, so the segment is also the bisector. If it bisects the base and the apex angle, the halves are congruent by SAS ($BM = CM$, $\\angle BAM = \\angle CAM$, $AM$ shared), so the base angles at $M$ are equal \u2014 and supplementary \u2014 hence $90^\\circ$ each. The package is a three-way coincidence with two-way triggers.',
     },
     {
       kind: 'para',
@@ -927,12 +927,12 @@ export const lessonGeo303: Lesson = {
       caption: 'The isosceles shortcut table: what each statement assumes, what it concludes, and the licence that pays for it. Cite the licence, not just the conclusion \u2014 the reason line is where the marks live.',
       head: ['Statement', 'Assumes', 'Concludes', 'Licence'],
       rows: [
-        ['Pons asinorum (I.5)', '$AB = AC$', '$\angle ABC = \angle ACB$', 'SAS on the doubled reading'],
-        ['The converse (I.6)', '$\angle ABC = \angle ACB$', '$AB = AC$', 'ASA on the doubled reading'],
-        ['Equilateral corollary', '$AB = AC = BC$', 'all angles $60^\circ$', 'I.5 three times + angle sum'],
-        ['The axis package', '$AB = AC$, $M$ midpoint of $BC$', '$AM \perp BC$, bisects the apex angle', 'SSS on the halves'],
+        ['Pons asinorum (I.5)', '$AB = AC$', '$\\angle ABC = \\angle ACB$', 'SAS on the doubled reading'],
+        ['The converse (I.6)', '$\\angle ABC = \\angle ACB$', '$AB = AC$', 'ASA on the doubled reading'],
+        ['Equilateral corollary', '$AB = AC = BC$', 'all angles $60^\\circ$', 'I.5 three times + angle sum'],
+        ['The axis package', '$AB = AC$, $M$ midpoint of $BC$', '$AM \\perp BC$, bisects the apex angle', 'SSS on the halves'],
         ['Exterior supplements', '$AB = AC$', 'exterior angles at $B$ and $C$ equal', 'supplements of equals'],
-        ['The height reflex', 'equilateral, side $s$', '$h = s\sqrt{3}/2$, area $s^2\sqrt{3}/4$', 'the 30-60-90 half'],
+        ['The height reflex', 'equilateral, side $s$', '$h = s\\sqrt{3}/2$, area $s^2\\sqrt{3}/4$', 'the 30-60-90 half'],
       ],
     },
 
@@ -954,13 +954,13 @@ export const lessonGeo303: Lesson = {
         { term: 'base angles', def: 'The two angles at the vertices of the base. Equal by I.5 whenever the legs are equal; their equality forces equal legs by I.6.' },
         { term: 'pons asinorum', def: 'The medieval nickname for Euclid I.5 \u2014 \u201cthe bridge of asses\u201d \u2014 the first genuinely difficult proposition of Book I: the base angles of an isosceles triangle are equal.' },
         { term: 'the converse', def: 'Euclid I.6: if two angles of a triangle are equal, the sides opposite them are equal. Proved directly by ASA on the doubled reading; Euclid\u2019s own proof is a reductio.' },
-        { term: 'doubled triangle', def: 'The device of reading one triangle as two \u2014 $ABC$ and $ACB$ under the correspondence $A \to A$, $B \to C$, $C \to B$ \u2014 so that a congruence criterion can be run on the two namings of a single figure.' },
+        { term: 'doubled triangle', def: 'The device of reading one triangle as two \u2014 $ABC$ and $ACB$ under the correspondence $A \\to A$, $B \\to C$, $C \\to B$ \u2014 so that a congruence criterion can be run on the two namings of a single figure.' },
         { term: 'equilateral triangle', def: 'A triangle with all three sides equal; by the corollary of this lesson, all three angles are then exactly $60^\\circ$.' },
         { term: 'equiangular', def: 'Having all angles equal. In a triangle, equiangular is equivalent to equilateral (I.5 one way, I.6 plus the angle sum the other).' },
         { term: 'apex axis', def: 'The segment from the apex $A$ to the midpoint $M$ of the base \u2014 the would-be fold line of the symmetry.' },
-        { term: 'the axis package', def: 'The coincidence that the apex axis is simultaneously the median, the altitude and the angle bisector: $BM = CM$, $AM \perp BC$, $\angle BAM = \angle CAM$ \u2014 by SSS on the halves.' },
-        { term: 'the 30-60-90 half', def: 'The right triangle obtained by dropping the axis of an equilateral triangle: half-base $s/2$, height $s\sqrt{3}/2$, leg $s$, with angles $30^\\circ$, $60^\\circ$, $90^\\circ$.' },
-        { term: 'the half-angle toolkit', def: 'For legs $\ell$ and apex angle $2t$: base angle $= 90^\\circ - t$, height $h = \ell \cos t$, base $a = 2\ell \sin t$ \u2014 the axis turns every isosceles computation into one right triangle.' },
+        { term: 'the axis package', def: 'The coincidence that the apex axis is simultaneously the median, the altitude and the angle bisector: $BM = CM$, $AM \\perp BC$, $\\angle BAM = \\angle CAM$ \u2014 by SSS on the halves.' },
+        { term: 'the 30-60-90 half', def: 'The right triangle obtained by dropping the axis of an equilateral triangle: half-base $s/2$, height $s\\sqrt{3}/2$, leg $s$, with angles $30^\\circ$, $60^\\circ$, $90^\\circ$.' },
+        { term: 'the half-angle toolkit', def: 'For legs $\\ell$ and apex angle $2t$: base angle $= 90^\\circ - t$, height $h = \\ell \\cos t$, base $a = 2\\ell \\sin t$ \u2014 the axis turns every isosceles computation into one right triangle.' },
       ],
     },
     {
@@ -991,7 +991,7 @@ export const lessonGeo303: Lesson = {
       kind: 'formula',
       name: 'The half-angle toolkit',
       latex: '\\text{base angle} = 90^\\circ - t, \\qquad h = \\ell \\cos t, \\qquad a = 2\\ell \\sin t',
-      note: 'for legs $\ell$ and apex angle $2t$ \u2014 draw the axis first, always',
+      note: 'for legs $\\ell$ and apex angle $2t$ \u2014 draw the axis first, always',
     },
     {
       kind: 'formula',
@@ -1007,7 +1007,7 @@ export const lessonGeo303: Lesson = {
       title: 'Self-check quiz',
       items: [
         {
-          q: 'In triangle $ABC$, $AB = AC$ and $\angle ABC = 40^\\circ$. The apex angle $\angle BAC$ equals \u2014',
+          q: 'In triangle $ABC$, $AB = AC$ and $\\angle ABC = 40^\\circ$. The apex angle $\\angle BAC$ equals \u2014',
           options: [
             '40\u00b0, because all three angles of an isosceles triangle are equal',
             '70\u00b0, because the apex is the average of the base angles',
@@ -1015,7 +1015,7 @@ export const lessonGeo303: Lesson = {
             '140\u00b0, because the apex is the supplement of one base angle',
           ],
           answer: 2,
-          explain: 'The legs are equal, so by I.5 the base angles are equal: both are $40^\\circ$. The angle sum then closes the apex: $\angle A = 180^\\circ - 40^\\circ - 40^\\circ = 100^\\circ$. Option (a) confuses isosceles with equilateral \u2014 only the ALL-equal-sided triangle has all angles equal, and $40 + 40 + 40$ is not even $180$. Option (b) computes $(180 - 40)/2$, which is the formula for a base angle when the APEX is $40^\\circ$ \u2014 the roles are swapped. Option (d) subtracts only one base angle; the apex must clear BOTH base angles out of the straight angle.',
+          explain: 'The legs are equal, so by I.5 the base angles are equal: both are $40^\\circ$. The angle sum then closes the apex: $\\angle A = 180^\\circ - 40^\\circ - 40^\\circ = 100^\\circ$. Option (a) confuses isosceles with equilateral \u2014 only the ALL-equal-sided triangle has all angles equal, and $40 + 40 + 40$ is not even $180$. Option (b) computes $(180 - 40)/2$, which is the formula for a base angle when the APEX is $40^\\circ$ \u2014 the roles are swapped. Option (d) subtracts only one base angle; the apex must clear BOTH base angles out of the straight angle.',
         },
         {
           q: 'The name pons asinorum \u2014 \u201cthe bridge of asses\u201d \u2014 was the medieval students\u2019 nickname for \u2014',
