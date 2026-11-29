@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 19:56:43 (Asia/Kolkata)",
+  "generated": "2026-11-29 19:58:30 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -53,8 +53,8 @@
                 "authoredOn": "2026-11-02",
                 "authoredInCommit": "1369d26",
                 "unit": "platform base (lesson 1.1 authored with the platform as pipeline validation)",
-                "words": 3072,
-                "readMins": 15,
+                "words": 3144,
+                "readMins": 16,
                 "concepts": [
                   "Number versus numeral versus digit",
                   "Positional (place-value) notation in base ten",
@@ -77,6 +77,7 @@
                   "heading": 5,
                   "list": 1,
                   "terms": 1,
+                  "image": 1,
                   "equation": 1,
                   "figure": 2,
                   "derivation": 1,
@@ -230,7 +231,7 @@
                 "termsDefined": 5
               }
             ],
-            "words": 10524
+            "words": 10596
           },
           {
             "number": 2,
@@ -58154,13 +58155,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 535,
-      "totalLines": 281041,
+      "totalLines": 281102,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 242360,
+        "src/data/library (content model + books)": 242421,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -90792,8 +90793,153 @@
       ]
     },
     {
-      "sha": "e2289e913eb659bcac640208ef8c878a1da80889",
-      "short": "e2289e9",
+      "sha": "f79462317121c0eae118a4c108f97217967c30a0",
+      "short": "f794623",
+      "date": "2026-11-29 12:41",
+      "message": "Lane creation: PHYSICS + CHEMISTRY authoring jobs (owner directive 2026-11-29) - six-lane no-collision schedule, physics :35 IST hours 2/8/14/20, chemistry :35 IST hours 5/11/17/23, exactly 3h apart; both lane pointers seeded (foundation-physics ch.1 'What Physics Measures', foundation-chemistry ch.1 'Matter and Its Purity'); RUN_PROTOCOL lane roster extended to SIX",
+      "filesChanged": 4,
+      "insertions": 33,
+      "deletions": 5,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 9,
+          "del": 5
+        }
+      ]
+    },
+    {
+      "sha": "3113c0c2d4cf82b6591e11d866d13a9d213b4272",
+      "short": "3113c0c",
+      "date": "2026-11-29 12:42",
+      "message": "WORKLOG: lane-creation push record (synced HEAD f794623)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ae5f42902dc0a871ce2588c64e20e7d0aa56c987",
+      "short": "ae5f429",
+      "date": "2026-11-29 13:33",
+      "message": "Figures lane: SEVENTH scheduled job created (owner directive 2026-11-29) + seed run fm-1-1 complete — RUN_PROTOCOL v9.3 (figures :35 IST hours 3/9/15/21, zero minute-collisions), FIGURE_VERIFICATION_PROTOCOL §11 (Pass A zero-overlap / Pass B rotating-style images / Pass C teaching SVGs), FIGURES_LANE_POINTER seeded (8 written books in registry order, 6-style rotation); seed run: 2 body figs re-audited PASS, ink-sketch watercolor ten-fingers hero added (VLM 5-point PASS), number-line-walk solution SVG added to L2 Q3 (7 badge-arc collisions caught by DOM detector and fixed by recomputation, 0 issues, VLM PASS light+dark); tsc 0 new, lint 0, pack PASS, KaTeX 0, mobile 390 overflowX 0",
+      "filesChanged": 11,
+      "insertions": 241,
+      "deletions": 19,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
+          "add": 69,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 7,
+          "del": 6
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-1-1-fingers.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 9,
+          "del": 2
+        },
+        {
+          "path": "scripts/figure-audit-capture.sh",
+          "add": 6,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-01.ts",
+          "add": 61,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ea2fba56eedf07f30b336100dd4ba071fb49bd66",
+      "short": "ea2fba5",
+      "date": "2026-11-29 13:33",
+      "message": "WORKLOG: figures-lane push record (synced HEAD ae5f429)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4e891ba0807ad86adcb74cca6673b9914523b5d9",
+      "short": "4e891ba",
+      "date": "2026-11-29 13:35",
+      "message": "WORKLOG: figures-lane cron job 554993 created (every 6h at :35 IST hours 3/9/15/21, PAT in payload only)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "70e40dd5caa2685e6b72934c3e50a094dea8d133",
+      "short": "70e40dd",
       "date": "2026-11-29 13:56",
       "message": "CS RUN 15: CF ch.8 'The Synthesis and the Doorstep' CLOSED COMPLETE 4/4 and the BOOK COMPLETES - all four seats green in one swarm after the amendment-5 fast-tier relaunch (the first-wave launch hit the gateway wall; cf81 139/139 12,588 words key [3,2,0,1,4], cf82 149/149 11,678 [0,4,3,2,1], cf83 134/134 12,801 [2,1,0,4,3], cf8R 167/167 13,342 [1,3,4,0,2]); pin_check_cs15 95/95 verify-first; assemble_cs15 terminator-safe -> ch-08.ts 3,786 lines, verify-cs-book2-ch08 Z census 49/49 ALL GREEN incl. the BOOK-COMPLETE block (8/8 chapters, 38 written lessons 4+4+9+5+4+4+4+4, book status complete, 386,036 book words; DLD still planned); scripts whitelisted; ground cs-cf-web-ground-ch08: APWG 2024+Q2-2025 + ITU FF 2024/2025 + GEM 2024 + WEF FoJ 2025 + NCERT XI IP Societal Impacts + Attention Is All You Need + the shipped chs 1-7 census",
       "filesChanged": 20,
@@ -90901,6 +91047,189 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "58a0e90286630eb53671d7a906aa513e0d078036",
+      "short": "58a0e90",
+      "date": "2026-11-29 14:27",
+      "message": "CS RUN 15 close-out + THE BOOK-COMPLETION bookkeeping: computer-fundamentals COMPLETE (8/8 chapters, 38 written lessons, 386,038 book words) - ledgers (WORKLOG/DETAILED_LOG/SOURCE_LOG cs-cf-web-ground-ch08/PROGRESS csRun15), WORK_INVENTORY regenerated on the merged registry (279 written lessons, 63 chapters), CS pointer re-pointed to digital-logic-design ch.1 'Binary Systems' (the registry's book #2); the RUN 14 sniff-board rider PAID at part level (width 352 at pitch 360, ch.7 re-assembled 122/122 + 45/45 with the time-capsule Z44/Z45 census updated, e2e 48/48, VLM re-audit PASS); full battery: tsc 0 CS-scoped, lint 0, lib:pack v4 + verify PASS, E2E grid 192/192, VLM sweep 70/70 light+dark",
+      "filesChanged": 23,
+      "insertions": 1577,
+      "deletions": 51,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 455,
+          "del": 35
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/part-cf72.ts",
+          "add": 5,
+          "del": 2
+        },
+        {
+          "path": "scripts/assemble_cs15.py",
+          "add": 5,
+          "del": 3
+        },
+        {
+          "path": "scripts/audit_vlm_cs15.sh",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-81.page.js",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-81.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-82.page.js",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-82.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-83.page.js",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-83.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-8R.page.js",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-8R.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-cs15-e2e.py",
+          "add": 236,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_cs15_census.sh",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_cs15.sh",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-book2-ch07.ts",
+          "add": 5,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-07.ts",
+          "add": 5,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "11cc37241588c0179cf691e37d6427827749cff2",
+      "short": "11cc372",
+      "date": "2026-11-29 14:27",
+      "message": "CS RUN 15 orchestrator integration fixes at the wip source: the 8.1 raw-dollar callout reworded ('s for the dollar glyph' - the e2e raw-$ catch), five seat-engine tautology comparisons widened for TS narrowing (String()/Number(), engines re-run green 139/149/134/167), the verifier's Z40b strict-null casts - tsc back to the 38 pre-existing hss-lane errors, 0 CS-scoped",
+      "filesChanged": 5,
+      "insertions": 9,
+      "deletions": 9,
+      "files": [
+        {
+          "path": "docs/research/cf-ch08-wip/part-cf81.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/v-cf81.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/v-cf82.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/v-cf8R.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-book2-ch08.ts",
+          "add": 4,
+          "del": 4
+        }
+      ]
+    },
+    {
+      "sha": "ec5ae257fb90637581767da5631be1417dd4d755",
+      "short": "ec5ae25",
+      "date": "2026-11-29 14:27",
+      "message": "CS RUN 15: ch-08.ts re-assembled from the fixed wip parts (the raw-dollar callout fix + the re-run-safe book-status path; Z census re-verified 49/49)",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-08.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
@@ -90910,7 +91239,7 @@
     "chaptersWritten": 63,
     "chaptersInProgress": 0,
     "lessonsWritten": 279,
-    "wordsAuthored": 1958760,
+    "wordsAuthored": 1958832,
     "termsDefined": 2606,
     "quizItems": 1395,
     "exerciseQuestions": 3946,
@@ -90920,6 +91249,7 @@
       "heading": 1895,
       "list": 349,
       "terms": 338,
+      "image": 13,
       "equation": 546,
       "figure": 829,
       "derivation": 663,
@@ -90928,8 +91258,7 @@
       "quiz": 279,
       "exercises": 279,
       "formula": 1243,
-      "algorithm": 64,
-      "image": 12
+      "algorithm": 64
     }
   }
 }
