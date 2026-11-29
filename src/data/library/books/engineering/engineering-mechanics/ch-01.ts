@@ -182,11 +182,11 @@ const mech1AIncline = (o: {
   // component: along the slope (down-slope, dashed) + right-angle tick
   const aL = 128
   parts.push(mech1AArrow(P[0], P[1], P[0] + u[0] * aL, P[1] + u[1] * aL, c11.amber, 2.4))
-  parts.push(mech1ATxt(P[0] + u[0] * (aL + 26) - 6, P[1] + u[1] * (aL + 26), o.alongLab, 12, c11.amber, 'middle'))
+  parts.push(mech1ATxt(P[0] + u[0] * aL + 24, 420, o.alongLab, 12, c11.amber, 'middle'))
   // component: into the slope (dashed)
   const nL = 104
   parts.push(mech1AArrow(P[0], P[1], P[0] + v[0] * nL, P[1] + v[1] * nL, c11.amber, 2.4))
-  parts.push(mech1ATxt(P[0] + v[0] * (nL + 30), P[1] + v[1] * (nL + 26), o.normLab, 12, c11.amber, 'middle'))
+  parts.push(mech1ATxt(P[0] + v[0] * (nL + 30) + 92, P[1] + v[1] * (nL + 26) - 30, o.normLab, 12, c11.amber))
   // right-angle mark between the two components
   const mx = P[0] + u[0] * 16 + v[0] * 16, my = P[1] + u[1] * 16 + v[1] * 16
   parts.push(mech1ALine(P[0] + u[0] * 16, P[1] + u[1] * 16, mx, my, c11.sep, 1.6) + mech1ALine(mx, my, P[0] + v[0] * 16, P[1] + v[1] * 16, c11.sep, 1.6))
@@ -198,7 +198,7 @@ const mech1AIncline = (o: {
   // pull up the slope (cable), friction up the slope (rough case)
   if (o.pullLab) {
     parts.push(mech1AArrow(P[0] - u[0] * 44, P[1] - u[1] * 44, P[0] - u[0] * 44 + Math.cos(th) * 118, P[1] - u[1] * 44 - Math.sin(th) * 118, c11.tealInk, 2.8))
-    parts.push(mech1ATxt(P[0] - u[0] * 44 + Math.cos(th) * 140, P[1] - u[1] * 44 - Math.sin(th) * 118, o.pullLab, 12.5, c11.tealInk, 'middle'))
+    parts.push(mech1ATxt(P[0] - u[0] * 44 + Math.cos(th) * 180, P[1] - u[1] * 44 - Math.sin(th) * 118 - 36, o.pullLab, 12.5, c11.tealInk, 'middle'))
   }
   if (o.fricLab) {
     parts.push(mech1AArrow(P[0] + u[0] * 50, P[1] + u[1] * 50, P[0] + u[0] * 50 - Math.cos(th) * 96, P[1] + u[1] * 50 - Math.sin(th) * 96, c11.red, 2.6))
@@ -278,8 +278,8 @@ const mech1ASling = (o: {
   // tension arrows along the slings, pointing AWAY from the ring
   parts.push(mech1AArrow(R[0], R[1], R[0] - 120 * Math.sin(th), R[1] - 120 * Math.cos(th), c11.teal, 2.8))
   parts.push(mech1AArrow(R[0], R[1], R[0] + 120 * Math.sin(th), R[1] - 120 * Math.cos(th), c11.teal, 2.8))
-  parts.push(mech1ATxt(R[0] - 132 * Math.sin(th), R[1] - 120 * Math.cos(th) - 14, o.tLab, 12, c11.tealInk))
-  parts.push(mech1ATxt(R[0] + 132 * Math.sin(th), R[1] - 120 * Math.cos(th) - 14, o.tLab, 12, c11.tealInk))
+  parts.push(mech1ATxt(R[0] - 132 * Math.sin(th) - 56 * Math.cos(th), R[1] - 120 * Math.cos(th) - 14 + 56 * Math.sin(th), o.tLab, 12, c11.tealInk))
+  parts.push(mech1ATxt(R[0] + 132 * Math.sin(th) + 56 * Math.cos(th), R[1] - 120 * Math.cos(th) - 14 + 56 * Math.sin(th), o.tLab, 12, c11.tealInk))
   // the ring (the particle) + the weight
   parts.push(mech1ADot(R[0], R[1], c11.ink, 7))
   if (o.ringLab) parts.push(mech1ATxt(R[0] - 16, R[1] + 26, o.ringLab, 12, c11.ink, 'end'))
@@ -290,8 +290,9 @@ const mech1ASling = (o: {
   const av = -Math.PI / 2
   parts.push(mech1AArc(R[0], R[1], 52, av, av + th, c11.amber, 2.2))
   parts.push(mech1AArc(R[0], R[1], 52, av, av - th, c11.amber, 2.2))
-  parts.push(mech1ATxt(R[0] - 66, R[1] - 96, `${o.theta}\u00b0`, 12, c11.amber))
-  parts.push(mech1ATxt(R[0] + 66, R[1] - 96, `${o.theta}\u00b0`, 12, c11.amber))
+  const amL = av - th / 2, amR = av + th / 2
+  parts.push(mech1ATxt(R[0] + 80 * Math.cos(amL), R[1] + 80 * Math.sin(amL), `${o.theta}\u00b0`, 12, c11.amber))
+  parts.push(mech1ATxt(R[0] + 80 * Math.cos(amR), R[1] + 80 * Math.sin(amR), `${o.theta}\u00b0`, 12, c11.amber))
   if (o.note) parts.push(mech1ATxt(320, 424, o.note, 12, c11.tealInk))
   return mech1ASvg(W, H, o.aria, parts)
 }
@@ -1729,12 +1730,12 @@ export const lessonMech102: Lesson = {
             mech1BArrow(200, 360, 350, 90, c11.green, 3),
             mech1BDot(200, 360, c11.ink, 4.5),
             mech1BTxt(188, 376, 'O', 12.5, c11.ink, 'middle', '700'),
-            mech1BTxt(330, 270, 'F1 = (400, 300) N', 12, c11.orange, 'start'),
+            mech1BTxt(390, 192, 'F1 = (400, 300) N', 12, c11.orange, 'start'),
             mech1BTxt(150, 226, 'F2 = (\u2212100, 240) N', 12, c11.tealInk, 'middle'),
             mech1BTxt(366, 100, 'R = (300, 540) N', 12, c11.ink, 'start'),
             mech1BTxt(302, 374, '400', 11.5, c11.amber),
             mech1BTxt(414, 290, '300', 11.5, c11.amber, 'start'),
-            mech1BTxt(172, 374, '\u2212100', 11.5, c11.amber),
+            mech1BTxt(152, 378, '\u2212100', 11.5, c11.amber),
             mech1BTxt(136, 300, '240', 11.5, c11.amber, 'end'),
             mech1BArc(200, 360, 64, 0, -60.945396 * Math.PI / 180, c11.green, 2),
             mech1BTxt(292, 322, '60.95°', 11.5, c11.ink, 'start'),
@@ -2470,8 +2471,8 @@ const mech1CFbd = (o: {
   parts.push(mech1CDot(A[0] + 22, A[1] - 12, c11.ink, 3.5) + mech1CDot(B[0] - 22, B[1] + 12, c11.ink, 3.5))
   parts.push(mech1CTxt(160, 108, 'cable A', 12.5, c11.tealInk))
   parts.push(mech1CTxt(500, 150, 'cable B', 12.5, c11.tealInk))
-  parts.push(mech1CTxt(A[0] + 6, A[1] + 34, o.aLab ?? 'T\u1D00 = 480 N', 12.5, c11.orange))
-  parts.push(mech1CTxt(B[0] - 6, B[1] + 40, o.bLab ?? 'T\u0299 = 360 N', 12.5, c11.orange))
+  parts.push(mech1CTxt(A[0] - 62, A[1] + 58, o.aLab ?? 'T\u1D00 = 480 N', 12.5, c11.orange))
+  parts.push(mech1CTxt(B[0] + 44, B[1] + 52, o.bLab ?? 'T\u0299 = 360 N', 12.5, c11.orange))
   // the ring (particle)
   parts.push(mech1CCircle(P[0], P[1], 11, c11.paper, c11.green, 3))
   parts.push(mech1CDot(P[0], P[1], c11.green, 2.5))
@@ -2517,11 +2518,11 @@ const mech1CTriangle = (o: {
   parts.push(mech1CArrow(A2[0], A2[1], O[0], O[1], c11.green, 3))
   parts.push(mech1CDot(O[0], O[1], c11.ink, 4) + mech1CDot(A1[0], A1[1], c11.ink, 4) + mech1CDot(A2[0], A2[1], c11.ink, 4))
   // side labels
-  parts.push(mech1CTxt((O[0] + A1[0]) / 2 - 34, (O[1] + A1[1]) / 2, o.aLab ?? 'T\u1D00 = 480 N', 13, c11.orange))
-  parts.push(mech1CTxt((A1[0] + A2[0]) / 2 + 44, (A1[1] + A2[1]) / 2 - 8, o.bLab ?? 'T\u0299 = 360 N', 13, c11.orange))
+  parts.push(mech1CTxt((O[0] + A1[0]) / 2 - 72, (O[1] + A1[1]) / 2, o.aLab ?? 'T\u1D00 = 480 N', 13, c11.orange))
+  parts.push(mech1CTxt(A2[0] + 76, A2[1] + 46, o.bLab ?? 'T\u0299 = 360 N', 13, c11.orange))
   parts.push(mech1CTxt(A2[0] + 20, (A2[1] + O[1]) / 2 + 26, o.wLab ?? 'W = 600 N', 13, c11.green, 'start'))
   // head-to-tail tick labels
-  parts.push(mech1CTxt(O[0] + 18, O[1] + 20, 'start', 11.5, c11.tealInk, 'start'))
+  parts.push(mech1CTxt(O[0] + 26, O[1] - 12, 'start', 11.5, c11.tealInk, 'start'))
   parts.push(mech1CTxt(A1[0] - 8, A1[1] - 12, 'head of T\u1D00 = tail of T\u0299', 11.5, c11.tealInk, 'end'))
   parts.push(mech1CTxt(A2[0] - 10, A2[1] - 12, 'head of T\u0299', 11.5, c11.tealInk, 'end'))
   // right angle at A1 between TA and TB (interior angle = 90° because the forces are perpendicular)
@@ -2560,13 +2561,13 @@ const mech1CPulley = (o: { aria: string; loadLab?: string; pullLab?: string }): 
   // load box + pull label
   parts.push(`<rect x="${L[0] - 34}" y="300" width="68" height="52" rx="8" fill="${c11.panel2}" stroke="${c11.green}" stroke-width="2.2"/>`)
   parts.push(mech1CTxt(L[0], 322, '80 kg', 12.5, c11.ink))
-  parts.push(mech1CTxt(L[0], 340, 'W = 784.532 N', 11.5, c11.tealInk))
+  parts.push(mech1CTxt(L[0], 371, 'W = 784.532 N', 11.5, c11.tealInk))
   parts.push(mech1CTxt(R[0] + 12, 326, o.pullLab ?? 'pull P', 12.5, c11.orange, 'start'))
   parts.push(mech1CTxt(R[0] + 12, 344, 'P = 784.532 N', 11.5, c11.orange, 'start'))
   // tension labels on both strands
   parts.push(mech1CTxt(L[0] - 14, 230, 'T = 784.532 N', 12, c11.amber, 'end'))
   parts.push(mech1CTxt(R[0] + 14, 230, 'T = 784.532 N', 12, c11.amber, 'start'))
-  parts.push(mech1CTxt(320, 384, 'the pulley bends the rope; the tension passes through unchanged', 12.5, c11.tealInk))
+  parts.push(mech1CTxt(320, 392, 'the pulley bends the rope; the tension passes through unchanged', 12.5, c11.tealInk))
   return mech1CSvg(W, H, o.aria, parts)
 }
 
@@ -2606,9 +2607,9 @@ const mech1CCage = (o: {
   parts.push(mech1CArrow(E1[0], E1[1], R[0] - 12, R[1] + 9, c11.orange, 2.8))
   parts.push(mech1CArrow(E2[0], E2[1], R[0] + 9, R[1] + 11, c11.orange, 2.8))
   parts.push(mech1CArrow(E3[0], E3[1], R[0] + 16, R[1] + 4, c11.orange, 2.8))
-  parts.push(mech1CTxt(252, 220, o.t1 ?? 'T\u2081', 12.5, c11.orange, 'end'))
-  parts.push(mech1CTxt(392, 210, o.t2 ?? 'T\u2082', 12.5, c11.orange, 'start'))
-  parts.push(mech1CTxt(446, 250, o.t3 ?? 'T\u2083', 12.5, c11.orange, 'start'))
+  parts.push(mech1CTxt(246, 260, o.t1 ?? 'T\u2081', 12.5, c11.orange, 'end'))
+  parts.push(mech1CTxt(452, 246, o.t2 ?? 'T\u2082', 12.5, c11.orange, 'start'))
+  parts.push(mech1CTxt(468, 218, o.t3 ?? 'T\u2083', 12.5, c11.orange, 'start'))
   // ring + weight + axes triad
   parts.push(mech1CCircle(R[0], R[1], 11, c11.paper, c11.green, 3))
   parts.push(mech1CTxt(R[0] - 20, R[1] + 34, 'ring', 12.5, c11.ink, 'end'))

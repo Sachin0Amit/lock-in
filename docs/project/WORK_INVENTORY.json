@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 06:21:31 (Asia/Kolkata)",
+  "generated": "2026-11-29 10:31:43 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -27360,25 +27360,222 @@
         "discipline": "engineering",
         "level": "First-year engineering mechanics → second-year strength of materials readiness",
         "description": "The shelf’s foundation stone: everything mechanical, electrical and civil that follows assumes this book’s discipline. Force vectors and the free-body diagram as the engineer’s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange’s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "the-statics-frame",
             "title": "The Statics Frame",
             "summary": "The engineer’s first discipline: units and the Newton (the honest SI census), force vectors in the plane and in space, the dot and cross products as working tools, resultants, and the free-body diagram — the single drawing habit that separates the engineer from the guesser. Equilibrium of a particle in two and three dimensions closes the frame.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Free-Body Diagram: the Engineer’s First Instrument",
-              "Force Vectors and Their Resultants",
-              "Equilibrium of a Particle: 2D and 3D",
-              "Identities"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mech-the-free-body-diagram-the-engineers-first-instrument",
+                "number": "1.1",
+                "title": "The Free-Body Diagram: the Engineer’s First Instrument",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10357,
+                "readMins": 52,
+                "concepts": [
+                  "free-body diagram",
+                  "particle idealization",
+                  "rigid body",
+                  "newton",
+                  "weight",
+                  "tension",
+                  "normal force",
+                  "equilibrium"
+                ],
+                "objectives": [
+                  "Say what mechanics studies and split it into statics and dynamics, and state the idealizations (particle, rigid body) that make the subject computable",
+                  "Define the newton from the second law and convert between mass, weight and the legacy kilogram-force with g = 9.80665 m/s²",
+                  "State Newton’s three laws and use the third to keep action-reaction pairs OFF the same free-body diagram",
+                  "Draw the four force species — weight, tension, normal, friction — with the correct direction rule for each",
+                  "Produce a complete free-body diagram with the five-step checklist and audit it against the three classic mistakes",
+                  "Turn a free-body diagram into equilibrium equations ΣF = 0 and solve single-body census problems"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 29,
+                  "callout": 11,
+                  "list": 2,
+                  "table": 4,
+                  "derivation": 2,
+                  "figure": 4,
+                  "example": 3,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 3,
+                  "warn": 2,
+                  "theorem": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-force-vectors-and-their-resultants",
+                "number": "1.2",
+                "title": "Force Vectors and Their Resultants",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9778,
+                "readMins": 49,
+                "concepts": [
+                  "vector",
+                  "resultant",
+                  "parallelogram law",
+                  "rectangular components",
+                  "unit vector",
+                  "direction cosines",
+                  "dot product",
+                  "cross product"
+                ],
+                "objectives": [
+                  "Classify scalars and vectors, and explain why a force needs a magnitude, a direction and a point of application",
+                  "Construct the resultant of two concurrent forces by the parallelogram law and compute it by the law of cosines and the law of sines",
+                  "Resolve any force into rectangular components using the exact Pythagorean families, and rebuild magnitude and direction with atan2 honesty",
+                  "Add many concurrent forces by summing components, in the plane and in space",
+                  "Build the unit vector along a line from two points, read a force as magnitude times unit vector, and verify direction cosines with the cos² identity",
+                  "Use the dot product for projections and the cross product for magnitudes, areas and unit normals, verifying every identity numerically"
+                ],
+                "prerequisites": [
+                  "mech-the-free-body-diagram-the-engineers-first-instrument"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 27,
+                  "callout": 10,
+                  "list": 4,
+                  "figure": 4,
+                  "derivation": 3,
+                  "example": 4,
+                  "table": 4,
+                  "equation": 2,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 6,
+                  "warn": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-equilibrium-of-a-particle-2d-and-3d",
+                "number": "1.3",
+                "title": "Equilibrium of a Particle: 2D and 3D",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8275,
+                "readMins": 41,
+                "concepts": [
+                  "equilibrium",
+                  "free-body diagram",
+                  "two-force member",
+                  "force triangle",
+                  "concurrent forces",
+                  "spatial equilibrium",
+                  "pulley",
+                  "tension"
+                ],
+                "objectives": [
+                  "State equilibrium formally as a vanishing resultant and convert $ΣF = 0$ into the two scalar equations of 2D and the three of 3D",
+                  "Draw the particle free-body diagram: replace every support and contact by its force species and name every unknown tension before any algebra",
+                  "Solve two-cable problems exactly in 2D, recognising perpendicular-cable structure and the 3-4-5 families that make answers exact",
+                  "Apply the frictionless-pulley law and the two-force-member fact as instant structural reads",
+                  "Solve spatial equilibrium problems by building each cable force from its unit vector, and self-audit the geometry with the direction-cosine identity",
+                  "Keep exact fractions through the whole chain and round once at the end"
+                ],
+                "prerequisites": [
+                  "mech-force-vectors-and-their-resultants"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 22,
+                  "callout": 9,
+                  "derivation": 3,
+                  "figure": 4,
+                  "example": 3,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 28410
           },
           {
             "number": 2,
@@ -56571,14 +56768,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 529,
-      "totalLines": 253114,
+      "srcFilesTracked": 530,
+      "totalLines": 256494,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 214433,
+        "src/data/library (content model + books)": 217813,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -88141,33 +88338,272 @@
           "del": 4
         }
       ]
+    },
+    {
+      "sha": "cf8232724c4b71a6f0833f024d3557c92d93ad88",
+      "short": "cf82327",
+      "date": "2026-11-29 00:51",
+      "message": "HSS RUN 4 staging bank: wh ch.3 verify-first (pin engine 55/55), master plan + 4 staged specs, seats wh301/wh302/wh304 banked in wip (wh304 harness 50/50)",
+      "filesChanged": 10,
+      "insertions": 2443,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/WH_CH03_MASTER_PLAN.md",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/part-wh301.ts",
+          "add": 448,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/part-wh302.ts",
+          "add": 457,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/part-wh304.ts",
+          "add": 446,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/pin_check_wh301.py",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/spec-wh301.md",
+          "add": 172,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/spec-wh302.md",
+          "add": 162,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/spec-wh303.md",
+          "add": 172,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/spec-wh304.md",
+          "add": 181,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/v-wh304.ts",
+          "add": 149,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f643765910cce0edf99124e012cdbea1ee62793c",
+      "short": "f643765",
+      "date": "2026-11-29 00:51",
+      "message": "HSS RUN 4 ledger close-out: reference-scan-first banked (SOURCE_LOG), RUN 4 entry (WORKLOG/DETAILED_LOG), pointer -> RUN 5 closes ch.3 from the staged bank per the 35-minute law",
+      "filesChanged": 5,
+      "insertions": 623,
+      "deletions": 11,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/HSS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 553,
+          "del": 7
+        }
+      ]
+    },
+    {
+      "sha": "f7ca8013b3e10af32a27eeeaf7183cd40109dd8e",
+      "short": "f7ca801",
+      "date": "2026-11-29 00:52",
+      "message": "HSS RUN 4 push record: b398e1d..f643765 synced (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2c96e2c17f2e1ca6285d44ea27e8007784782bf1",
+      "short": "2c96e2c",
+      "date": "2026-11-29 04:37",
+      "message": "ENG RUN 2: engineering-mechanics ch.1 'The Statics Frame' CLOSED COMPLETE 3 of 3 — mech103 append completion (quiz 480 N token, SVG minus-law, 15-exercise block, 106/106), assemble_eng1.py assembly (ch-01.ts 28,410 words, verify-eng-mech-ch01 342/342 ALL GREEN incl. CLOSED-Z census, book.ts swap with the Identities fold-leak trim), lane tsc clean, e2e pairs generated on calibrated pins",
+      "filesChanged": 23,
+      "insertions": 11389,
+      "deletions": 19,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/research/MECH_CH01_MASTER_PLAN.md",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech101.ts",
+          "add": 1225,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech102.ts",
+          "add": 1126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech103.ts",
+          "add": 1012,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/pin_check_mech101.py",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/spec-mech101.md",
+          "add": 62,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/spec-mech102.md",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/spec-mech103.md",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/v-mech101.ts",
+          "add": 517,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/v-mech102.ts",
+          "add": 496,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/v-mech103.ts",
+          "add": 508,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_eng1.py",
+          "add": 382,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-11.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-11.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-12.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-12.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-13.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-13.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-eng1-e2e.py",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-eng-mech-ch01.ts",
+          "add": 1616,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/book.ts",
+          "add": 15,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-01.ts",
+          "add": 3382,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 57,
+    "chaptersWritten": 58,
     "chaptersInProgress": 0,
-    "lessonsWritten": 255,
-    "wordsAuthored": 1699898,
-    "termsDefined": 2341,
-    "quizItems": 1275,
-    "exerciseQuestions": 3586,
+    "lessonsWritten": 258,
+    "wordsAuthored": 1728308,
+    "termsDefined": 2365,
+    "quizItems": 1290,
+    "exerciseQuestions": 3631,
     "blockTotals": {
-      "para": 4553,
-      "callout": 1899,
-      "heading": 1672,
-      "list": 316,
-      "terms": 314,
-      "equation": 509,
-      "figure": 686,
-      "derivation": 594,
-      "table": 453,
-      "example": 1548,
-      "quiz": 255,
-      "exercises": 255,
-      "formula": 1123,
+      "para": 4631,
+      "callout": 1929,
+      "heading": 1699,
+      "list": 323,
+      "terms": 317,
+      "equation": 511,
+      "figure": 698,
+      "derivation": 602,
+      "table": 462,
+      "example": 1558,
+      "quiz": 258,
+      "exercises": 258,
+      "formula": 1140,
       "algorithm": 56,
       "image": 12
     }

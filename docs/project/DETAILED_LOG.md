@@ -3964,3 +3964,13 @@ Step-0 pull ff 1d6527b..744eb56 (run-1 commits; mode-flip artifact reset). RIDER
 - Banked in docs/research/wh-ch03-wip/: spec-wh301..304.md, part-wh301.ts (448 L), part-wh302.ts (457 L, 7,907 words), part-wh304.ts (446 L) + v-wh304.ts (50/50 green, 8,070 words).
 - Gateway story: 13 Task calls, 10 deaths (empty responses x9 + one context deadline that still staged its file); the solo-sequential pattern is the only reliable mode this fire; recorded for RUN 5's seat plan.
 - Deferral: wh303 seat + v-wh301/v-wh302 + assemble_hss3.py + full battery + close ride RUN 5 per the 35-minute law; pointer re-pointed; nothing in src/ touched.
+
+## 2026-11-29 — ENG RUN 2 (the 07:35 IST fire): engineering-mechanics ch.1 'The Statics Frame' CLOSED COMPLETE 3 of 3
+
+- Step-0: fetch synced (local = origin f7ca801, the HSS RUN 4 push); 1,859-file mode-flip artifact reset; the untracked mech wip preserved; node_modules reinstalled after the sandbox recycle.
+- mech103 completed (RUN 1's 99/102): quiz '480 N' token, SVG '(3, 4, 5)' minus-law, the 15-exercise L1..L6 block with 3 computed-SVG solution figures (Ex7 FBD / Ex10 triangle / Ex13 cage) — 106/106, 8,275 words.
+- tsc catches fixed at source: the Arrow helpers' missing dash param (3 seven-arg calls), v-mech101's boolean-in-close(), v-mech103's tuple reduce — ENG lane tsc-clean repo-wide.
+- Assembled by scripts/assemble_eng1.py: ch-01.ts 3,382 lines / 28,410 words (10,357 + 9,778 + 8,275); verify-eng-mech-ch01 342/342 ALL GREEN (3 sections + CLOSED-Z census Z01-Z24); book.ts swap with the 'Identities' fold-leak trimmed, book in-progress.
+- Gates: lint 0; lib:pack + lib:check PASS (258 lessons); routes 200 x3; e2e 144/144 (3 lessons x 1280/390/dark x 16 checks; quiz keys 12031/20312/03120 scored 5/5 live); VLM sweep 46 crops light+dark — round 1 caught 9 label-placement defect sites (16 images; one arrowhead claim re-checked and dismissed as a false positive), all fixed at the helper level from recomputed geometry; round 2 re-audit 46/46 PASS both themes; e2e re-run 48/48.
+- Ship: COMMIT-EARLY 2c96e2c + the close-out commit; SOURCE_LOG ENG ch.1 reference block; WORK_INVENTORY regenerated; pointer re-pointed to ch.2 'Moments and Rigid-Body Equilibrium' (the honest 2-lesson shape).
+- Deferrals: none — the chapter closed COMPLETE in the run.

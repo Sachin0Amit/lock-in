@@ -111,8 +111,8 @@ const mech1CFbd = (o: {
   parts.push(mech1CDot(A[0] + 22, A[1] - 12, c11.ink, 3.5) + mech1CDot(B[0] - 22, B[1] + 12, c11.ink, 3.5))
   parts.push(mech1CTxt(160, 108, 'cable A', 12.5, c11.tealInk))
   parts.push(mech1CTxt(500, 150, 'cable B', 12.5, c11.tealInk))
-  parts.push(mech1CTxt(A[0] + 6, A[1] + 34, o.aLab ?? 'T\u1D00 = 480 N', 12.5, c11.orange))
-  parts.push(mech1CTxt(B[0] - 6, B[1] + 40, o.bLab ?? 'T\u0299 = 360 N', 12.5, c11.orange))
+  parts.push(mech1CTxt(A[0] - 62, A[1] + 58, o.aLab ?? 'T\u1D00 = 480 N', 12.5, c11.orange))
+  parts.push(mech1CTxt(B[0] + 44, B[1] + 52, o.bLab ?? 'T\u0299 = 360 N', 12.5, c11.orange))
   // the ring (particle)
   parts.push(mech1CCircle(P[0], P[1], 11, c11.paper, c11.green, 3))
   parts.push(mech1CDot(P[0], P[1], c11.green, 2.5))
@@ -158,11 +158,11 @@ const mech1CTriangle = (o: {
   parts.push(mech1CArrow(A2[0], A2[1], O[0], O[1], c11.green, 3))
   parts.push(mech1CDot(O[0], O[1], c11.ink, 4) + mech1CDot(A1[0], A1[1], c11.ink, 4) + mech1CDot(A2[0], A2[1], c11.ink, 4))
   // side labels
-  parts.push(mech1CTxt((O[0] + A1[0]) / 2 - 34, (O[1] + A1[1]) / 2, o.aLab ?? 'T\u1D00 = 480 N', 13, c11.orange))
-  parts.push(mech1CTxt((A1[0] + A2[0]) / 2 + 44, (A1[1] + A2[1]) / 2 - 8, o.bLab ?? 'T\u0299 = 360 N', 13, c11.orange))
+  parts.push(mech1CTxt((O[0] + A1[0]) / 2 - 72, (O[1] + A1[1]) / 2, o.aLab ?? 'T\u1D00 = 480 N', 13, c11.orange))
+  parts.push(mech1CTxt(A2[0] + 76, A2[1] + 46, o.bLab ?? 'T\u0299 = 360 N', 13, c11.orange))
   parts.push(mech1CTxt(A2[0] + 20, (A2[1] + O[1]) / 2 + 26, o.wLab ?? 'W = 600 N', 13, c11.green, 'start'))
   // head-to-tail tick labels
-  parts.push(mech1CTxt(O[0] + 18, O[1] + 20, 'start', 11.5, c11.tealInk, 'start'))
+  parts.push(mech1CTxt(O[0] + 26, O[1] - 12, 'start', 11.5, c11.tealInk, 'start'))
   parts.push(mech1CTxt(A1[0] - 8, A1[1] - 12, 'head of T\u1D00 = tail of T\u0299', 11.5, c11.tealInk, 'end'))
   parts.push(mech1CTxt(A2[0] - 10, A2[1] - 12, 'head of T\u0299', 11.5, c11.tealInk, 'end'))
   // right angle at A1 between TA and TB (interior angle = 90° because the forces are perpendicular)
@@ -201,13 +201,13 @@ const mech1CPulley = (o: { aria: string; loadLab?: string; pullLab?: string }): 
   // load box + pull label
   parts.push(`<rect x="${L[0] - 34}" y="300" width="68" height="52" rx="8" fill="${c11.panel2}" stroke="${c11.green}" stroke-width="2.2"/>`)
   parts.push(mech1CTxt(L[0], 322, '80 kg', 12.5, c11.ink))
-  parts.push(mech1CTxt(L[0], 340, 'W = 784.532 N', 11.5, c11.tealInk))
+  parts.push(mech1CTxt(L[0], 371, 'W = 784.532 N', 11.5, c11.tealInk))
   parts.push(mech1CTxt(R[0] + 12, 326, o.pullLab ?? 'pull P', 12.5, c11.orange, 'start'))
   parts.push(mech1CTxt(R[0] + 12, 344, 'P = 784.532 N', 11.5, c11.orange, 'start'))
   // tension labels on both strands
   parts.push(mech1CTxt(L[0] - 14, 230, 'T = 784.532 N', 12, c11.amber, 'end'))
   parts.push(mech1CTxt(R[0] + 14, 230, 'T = 784.532 N', 12, c11.amber, 'start'))
-  parts.push(mech1CTxt(320, 384, 'the pulley bends the rope; the tension passes through unchanged', 12.5, c11.tealInk))
+  parts.push(mech1CTxt(320, 392, 'the pulley bends the rope; the tension passes through unchanged', 12.5, c11.tealInk))
   return mech1CSvg(W, H, o.aria, parts)
 }
 
@@ -247,9 +247,9 @@ const mech1CCage = (o: {
   parts.push(mech1CArrow(E1[0], E1[1], R[0] - 12, R[1] + 9, c11.orange, 2.8))
   parts.push(mech1CArrow(E2[0], E2[1], R[0] + 9, R[1] + 11, c11.orange, 2.8))
   parts.push(mech1CArrow(E3[0], E3[1], R[0] + 16, R[1] + 4, c11.orange, 2.8))
-  parts.push(mech1CTxt(252, 220, o.t1 ?? 'T\u2081', 12.5, c11.orange, 'end'))
-  parts.push(mech1CTxt(392, 210, o.t2 ?? 'T\u2082', 12.5, c11.orange, 'start'))
-  parts.push(mech1CTxt(446, 250, o.t3 ?? 'T\u2083', 12.5, c11.orange, 'start'))
+  parts.push(mech1CTxt(246, 260, o.t1 ?? 'T\u2081', 12.5, c11.orange, 'end'))
+  parts.push(mech1CTxt(452, 246, o.t2 ?? 'T\u2082', 12.5, c11.orange, 'start'))
+  parts.push(mech1CTxt(468, 218, o.t3 ?? 'T\u2083', 12.5, c11.orange, 'start'))
   // ring + weight + axes triad
   parts.push(mech1CCircle(R[0], R[1], 11, c11.paper, c11.green, 3))
   parts.push(mech1CTxt(R[0] - 20, R[1] + 34, 'ring', 12.5, c11.ink, 'end'))

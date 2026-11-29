@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-11-28 (run 132 CLOSE-OUT: ch.6 was authored+assembled+verified 286/286 green but a rogue agent operation destroyed the uncommitted artifacts before the run-end commit — chapter NOT shipped, all specs/pins/verdicts re-banked PROVEN; ch.5 E2E grid RUN ALL PASS; ch.5 VLM sweep RUN (~24 defects, verdicts re-banked); geo504's six figure fixes landed harness-verified)",
+  "updated": "2026-11-29 (ENG RUN 2, the eng lane: engineering-mechanics ch.1 CLOSED COMPLETE 3 of 3 — 28,410 words, verify-eng-mech-ch01 342/342, e2e 144/144, VLM 46/46; the maths lane state below is from run 132 close-out, rides its own pointer)",
   "phase": "maths lane: run 132 closed out with ch.6 UNSHIPPED (authored green, destroyed uncommitted by a rogue concurrent agent, everything durable re-banked); run 133 = re-author ch.6 'Quadrilaterals and Polygons' from the PROVEN specs + re-assemble + CLOSE + COMMIT-EARLY (the new law) + FIX_QUEUE_132B remainder + ch.6 E2E/VLM; ch.7 'The Circle: Chords, Angles and Tangents' rides after ch.6 ships; cs lane: run 11 next per the CS pointer",
   "awaiting": "next maths fire (run 133, nightly job 552081): re-author + close ch.6 from the re-banked specs (COMMIT EARLY per the new law), riders FIX_QUEUE_132B remainder + ch.6 E2E + ch.6 VLM",
   "platform": {
@@ -2884,5 +2884,15 @@
     "shipped": "CF ch.6 'Connecting Computers' CLOSED COMPLETE 4/4 in one first-wave swarm (6.1 The Network Idea, 6.2 The Internet: a Network of Networks, 6.3 Browsing the Web: the Citizen's Vocabulary, 6.R review; 45,892 words; 15 body + 21 solution figures; Z census 41/41) + the deferred ch.5 VLM sweep rider paid whole (68 crops, 3 lessons ALL PASS, 5.2's uniforms-figure defects fixed at both levels and re-audited PASS)",
     "gates": "pin_check_cs11 64/64 pre-spec; V-CF61 132/132, V-CF62 122/122, V-CF63 98/98, V-CF6R 155/155; verify-cs-book2-ch06 41/41; tsc 0 repo-wide; lint 0 errors (5 standing warnings); lib:pack v4 249 written + verify PASS; 4 routes 200; chapter close committed immediately on ALL GREEN (the run-132 law)",
     "cadence": "CS RUN 12 opens exactly as the CS pointer sets it: riders-first (ch.6 E2E grid + ch.6 VLM sweep), then ch.7 'Files and Your Digital Space' whole"
+  },
+  "engRun2": {
+    "date": "2026-11-29",
+    "lane": "eng (the 07:35 IST fire)",
+    "what": "engineering-mechanics ch.1 'The Statics Frame' CLOSED COMPLETE 3 of 3 (the Engineering shelf's first written chapter)",
+    "seats": "1.1 'The Free-Body Diagram: the Engineer's First Instrument' (mech101, 103/103, 10,357 words) + 1.2 'Force Vectors and Their Resultants' (mech102, 101/101, 9,778 words) banked by RUN 1; 1.3 'Equilibrium of a Particle: 2D and 3D' (mech103) completed THIS run (the quiz '480 N' token, the SVG '(3, 4, 5)' minus-law fix, the 15-exercise L1..L6 block with 3 computed-SVG solution figures) — 106/106, 8,275 words",
+    "chapter": "28,410 words; verify-eng-mech-ch01 342/342 ALL GREEN (3 sections + CLOSED-Z census); book.ts swap with the Identities TOC-fold leak trimmed; book status in-progress",
+    "gates": "lane tsc clean (3 helper/type catches fixed at source); lint 0; lib:pack + lib:check PASS (258 lessons); routes 200 x3; e2e 144/144 (3 lessons x 1280/390/dark, quiz keys 12031/20312/03120 scored 5/5 live); VLM light+dark sweep 46 crops — round 1 caught 9 label-placement defect sites, all fixed at the helper level; round 2 re-audit 46/46 PASS",
+    "commits": "2c96e2c (COMMIT-EARLY chapter bank) + the close-out commit",
+    "next": "ENG RUN 3 (13:35 IST) opens ch.2 'Moments and Rigid-Body Equilibrium' WHOLE (honest 2-lesson shape: 'Moments, Couples and Their Algebra' + 'Distributed Loads and Their Resultants') per ENG_AUTHORING_POINTER.json"
   }
 }

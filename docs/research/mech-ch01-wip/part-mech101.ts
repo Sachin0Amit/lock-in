@@ -148,11 +148,11 @@ const mech1AIncline = (o: {
   // component: along the slope (down-slope, dashed) + right-angle tick
   const aL = 128
   parts.push(mech1AArrow(P[0], P[1], P[0] + u[0] * aL, P[1] + u[1] * aL, c11.amber, 2.4))
-  parts.push(mech1ATxt(P[0] + u[0] * (aL + 26) - 6, P[1] + u[1] * (aL + 26), o.alongLab, 12, c11.amber, 'middle'))
+  parts.push(mech1ATxt(P[0] + u[0] * aL + 24, 420, o.alongLab, 12, c11.amber, 'middle'))
   // component: into the slope (dashed)
   const nL = 104
   parts.push(mech1AArrow(P[0], P[1], P[0] + v[0] * nL, P[1] + v[1] * nL, c11.amber, 2.4))
-  parts.push(mech1ATxt(P[0] + v[0] * (nL + 30), P[1] + v[1] * (nL + 26), o.normLab, 12, c11.amber, 'middle'))
+  parts.push(mech1ATxt(P[0] + v[0] * (nL + 30) + 92, P[1] + v[1] * (nL + 26) - 30, o.normLab, 12, c11.amber))
   // right-angle mark between the two components
   const mx = P[0] + u[0] * 16 + v[0] * 16, my = P[1] + u[1] * 16 + v[1] * 16
   parts.push(mech1ALine(P[0] + u[0] * 16, P[1] + u[1] * 16, mx, my, c11.sep, 1.6) + mech1ALine(mx, my, P[0] + v[0] * 16, P[1] + v[1] * 16, c11.sep, 1.6))
@@ -164,7 +164,7 @@ const mech1AIncline = (o: {
   // pull up the slope (cable), friction up the slope (rough case)
   if (o.pullLab) {
     parts.push(mech1AArrow(P[0] - u[0] * 44, P[1] - u[1] * 44, P[0] - u[0] * 44 + Math.cos(th) * 118, P[1] - u[1] * 44 - Math.sin(th) * 118, c11.tealInk, 2.8))
-    parts.push(mech1ATxt(P[0] - u[0] * 44 + Math.cos(th) * 140, P[1] - u[1] * 44 - Math.sin(th) * 118, o.pullLab, 12.5, c11.tealInk, 'middle'))
+    parts.push(mech1ATxt(P[0] - u[0] * 44 + Math.cos(th) * 180, P[1] - u[1] * 44 - Math.sin(th) * 118 - 36, o.pullLab, 12.5, c11.tealInk, 'middle'))
   }
   if (o.fricLab) {
     parts.push(mech1AArrow(P[0] + u[0] * 50, P[1] + u[1] * 50, P[0] + u[0] * 50 - Math.cos(th) * 96, P[1] + u[1] * 50 - Math.sin(th) * 96, c11.red, 2.6))
@@ -244,8 +244,8 @@ const mech1ASling = (o: {
   // tension arrows along the slings, pointing AWAY from the ring
   parts.push(mech1AArrow(R[0], R[1], R[0] - 120 * Math.sin(th), R[1] - 120 * Math.cos(th), c11.teal, 2.8))
   parts.push(mech1AArrow(R[0], R[1], R[0] + 120 * Math.sin(th), R[1] - 120 * Math.cos(th), c11.teal, 2.8))
-  parts.push(mech1ATxt(R[0] - 132 * Math.sin(th), R[1] - 120 * Math.cos(th) - 14, o.tLab, 12, c11.tealInk))
-  parts.push(mech1ATxt(R[0] + 132 * Math.sin(th), R[1] - 120 * Math.cos(th) - 14, o.tLab, 12, c11.tealInk))
+  parts.push(mech1ATxt(R[0] - 132 * Math.sin(th) - 56 * Math.cos(th), R[1] - 120 * Math.cos(th) - 14 + 56 * Math.sin(th), o.tLab, 12, c11.tealInk))
+  parts.push(mech1ATxt(R[0] + 132 * Math.sin(th) + 56 * Math.cos(th), R[1] - 120 * Math.cos(th) - 14 + 56 * Math.sin(th), o.tLab, 12, c11.tealInk))
   // the ring (the particle) + the weight
   parts.push(mech1ADot(R[0], R[1], c11.ink, 7))
   if (o.ringLab) parts.push(mech1ATxt(R[0] - 16, R[1] + 26, o.ringLab, 12, c11.ink, 'end'))
@@ -256,8 +256,9 @@ const mech1ASling = (o: {
   const av = -Math.PI / 2
   parts.push(mech1AArc(R[0], R[1], 52, av, av + th, c11.amber, 2.2))
   parts.push(mech1AArc(R[0], R[1], 52, av, av - th, c11.amber, 2.2))
-  parts.push(mech1ATxt(R[0] - 66, R[1] - 96, `${o.theta}\u00b0`, 12, c11.amber))
-  parts.push(mech1ATxt(R[0] + 66, R[1] - 96, `${o.theta}\u00b0`, 12, c11.amber))
+  const amL = av - th / 2, amR = av + th / 2
+  parts.push(mech1ATxt(R[0] + 80 * Math.cos(amL), R[1] + 80 * Math.sin(amL), `${o.theta}\u00b0`, 12, c11.amber))
+  parts.push(mech1ATxt(R[0] + 80 * Math.cos(amR), R[1] + 80 * Math.sin(amR), `${o.theta}\u00b0`, 12, c11.amber))
   if (o.note) parts.push(mech1ATxt(320, 424, o.note, 12, c11.tealInk))
   return mech1ASvg(W, H, o.aria, parts)
 }

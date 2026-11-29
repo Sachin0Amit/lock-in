@@ -885,3 +885,5 @@ server.log
 !/scripts/e2e-mech-12.page.js
 !/scripts/e2e-mech-13.sh
 !/scripts/e2e-mech-13.page.js
+!/scripts/sweep_vlm_eng1.sh
+!/scripts/audit_vlm_eng1.sh
