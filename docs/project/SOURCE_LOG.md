@@ -3591,6 +3591,7 @@ Books AND internet both per v9.2 amendment 9. The banked ch.7 canon (CBSE IT-402
 8. **Sibling scan (the library's own)** — the shipped computer-fundamentals chs 1-7 (the census witnesses the 8.3 synthesis re-derives: I-P-O-S, the I/O census, hex/ASCII, the box, the manager layer, the 32 Mbps byte witness, the 8-family/37-extension census, 3-2-1, the entropy rows) + the CS shelf registry order in src/data/library/index.ts (the 9-door doorstep map).
 
 STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN; the illustrative attack rates in 8.1's ladder are OUR OWN labelled constants. Working copies: none kept (all references consumed as verified spec extracts; nothing to delete at unit completion).
+<<<<<<< HEAD
 
 ## physics-pf-ground-ch01 (PHYSICS RUN 1, 2026-11-29 — foundation-physics ch.1 'What Physics Measures')
 
@@ -3605,3 +3606,20 @@ The v9.2 reference-scan-first evidence base for the two banked seats (1.1, 1.2):
 8. **Web search records** — the AU/ly/pc exact values (149597870700 m IAU 2012; 9.4607304725808e15 m; 3.0857e16 m = 3.2616 ly) verified against the BIPM/NIST pages and astronomy references.
 
 STUDY-NEVER-REPRODUCE absolute: every roster, figure, quiz item and exercise shipped is OUR OWN; the pinned constants are values of nature fixed by convention (facts, not expression). Working copies: temporary-references/ holds the attempted (network-blocked) NCERT fetch only — no transcriptions kept; nothing to delete at unit completion.
+=======
+
+## 2026-11-29 — exam-gap lane run 1 (the world-exam research pass + statistics ch.1 ground)
+
+- **openstax-intro-statistics** — OpenStax *Introductory Statistics* (ch. 1 Sampling and Data: population/sample, parameter/statistic, levels of measurement, sampling vocabulary; ch. 2 Descriptive Statistics: frequency tables, relative/cumulative frequency, histograms, frequency polygons, ogives, dot plots, stem-and-leaf; shape/skew/modality/outliers vocabulary). The banked TOC register from the 2026-11-10 planning pass, re-verified against the live table of contents this run.
+- **ncert-11-statistics** — NCERT class 11 Mathematics, chapter 'Statistics' (rationalized): the grouped-frequency ground (class intervals, marks, tally-to-table); class 12's statistics half named for the dispersion engine. The banked register, re-confirmed.
+- **cengage-m2-toc** — the Drive Cengage M2 module ch. 11 'Statistics' TOC (mean/median/mode and their relation; range, mean deviation, variance, standard deviation) — the JEE presentation register. Banked in DRIVE_TOC_SURVEY.md.
+- **pearson-a-level-math-2017-spec** — Pearson Edexcel A Level Mathematics 2017 specification (qualifications.pearson.com, the official PDF): Statistics Topic 1 'Statistical sampling', Topic 2 'Data presentation and interpretation', Topics 3-5 (probability, distributions, hypothesis testing) — verified 2026-11-29.
+- **hkedb-m1-curriculum** — EDB Hong Kong 'Explanatory Notes to Senior Secondary Mathematics Curriculum' (edb.gov.hk, official PDF): the Extended Part Module 1 (Calculus and Statistics) / Module 2 (Algebra and Calculus) split; M1's statistics scope (permutation/combination in probability, binomial/geometric/Poisson/normal, estimation, hypothesis testing). Verified 2026-11-29.
+- **collegeboard-ap-statistics** — AP Central, AP Statistics course (apcentral.collegeboard.org): the course opens on exploratory data analysis (Units 1-2: one-variable data — shape, centre, spread, outliers). Verified 2026-11-29.
+- **sathee-jee-maths-syllabus** — SATHEE (IIT Kanpur) JEE Main 2026 mathematics syllabus listing (sathee.iitk.ac.in): the units register re-checked against the banked 2026 syllabus with the verified 2024 removals. Verified 2026-11-29.
+- **seab-h2-9758** — SEAB 2026 GCE A-Level syllabus list (seab.gov.sg, official) + the 9758 H2 Mathematics topic registers: functions/graphs, sequences and series, vectors, complex numbers, calculus, and the probability-and-statistics half (sampling, estimation, hypothesis testing, correlation and regression). Verified 2026-11-29.
+- **vit-official-2026** — VIT official 'VITEEE 2026 MATHEMATICS' PDF (vit.ac.in): matrices, trigonometry (heights and distances RETAINED), complex numbers, analytic geometry, calculus, statistics and probability, linear programming. Verified 2026-11-29.
+- **cambridge-igcse-0606** — Cambridge IGCSE Additional Mathematics 0606 syllabus for 2025-2027 (cambridgeinternational.org, official PDF): functions, quadratic functions, factors of polynomials, equations/inequalities, indices/surds/logarithms, coordinate geometry, trigonometry, calculus, binomial expansion, 2D vectors. Verified 2026-11-29.
+- **digital-sat-domains** — the digital SAT math domain weighting (College Board four-domain structure; weighting ~35/35/15/15 with 'Problem Solving and Data Analysis' ~15% of the 44 questions), cross-checked across the 2025-26 prep references. Verified 2026-11-29.
+- **exam-gap run 1 provenance**: every URL above was opened or snippet-verified through the platform's web search this run; the three lesson seats' exam corners quote only these verified facts, hedged where the sources are secondary.
+>>>>>>> origin/main

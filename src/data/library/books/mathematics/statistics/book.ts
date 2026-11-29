@@ -1,10 +1,12 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Statistics — the nineteenth book of the Mathematics shelf.
  *
- * STATUS: PLANNED (full-shelf planning pass, 2026-11-10) — 8 chapters /
- * 31 planned lessons, zero written. Lesson ids will use the `stat-`
+ * STATUS: IN-PROGRESS (exam-gap lane run 1, 2026-11-29) — ch.1 'Data and
+ * Its Shapes' COMPLETE (3 written lessons, exam-gap lane run 1); chapters
+ * 2-8 planned (28 planned lessons). Lesson ids will use the `stat-`
  * prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Foundation Mathematics ch. 10
@@ -45,20 +47,7 @@ import type { Book, Chapter } from '../../../types'
  *   university-problem style (L5) for chapters 4–8.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'data-and-its-shapes',
-    title: 'Data and Its Shapes',
-    summary:
-      'The subject introduced from its raw material: populations and samples (the distinction that disciplines everything after), types of data (categorical, ordinal, quantitative), frequency distributions and their tables, the visual census (histograms, frequency polygons, ogives — Foundation Mathematics\u2019s graphs grown up), and the shape vocabulary (symmetric, skewed, bimodal) read before any number is computed.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Populations, Samples and Data Types',
-      'Frequency Distributions and Their Graphs',
-      'Reading Shape before Numbers',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'central-tendency',
@@ -174,7 +163,7 @@ export const statistics: Book = {
   level: 'Class 11\u201312 statistics \u2192 first-year university inference',
   description:
     'The book that makes the sample speak. Data and its shapes; central tendency with every measure\u2019s failure mode shown; dispersion with the computational formula derived; bivariate data — Pearson\u2019s r bounded by derivation, Spearman\u2019s ranks, and the two regression lines with least squares derived twice (Differential Calculus\u2019s minimization and Linear Algebra\u2019s projection — the cross-references both books asked for); sampling distributions with the central-limit engine applied and Student\u2019s t introduced with its verified story; estimation with confidence intervals and the honest reading discipline; and the hypothesis-testing family — z, t, chi-square, ANOVA — with p-values read correctly and the multiple-comparisons hazard named. Cross-references Foundation Mathematics, Probability Theory, Differential Calculus and Linear Algebra; hands off to the data-science doorstep and the economics shelf.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#059669', '#047857'],
   chapters,
 }
