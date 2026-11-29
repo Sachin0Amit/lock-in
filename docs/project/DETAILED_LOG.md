@@ -3972,3 +3972,12 @@ Step-0 pull ff 1d6527b..744eb56 (run-1 commits; mode-flip artifact reset). RIDER
 - ch.7 opened: census 8 lessons; reference ground banked (NCERT class-9 Circles PDFs + Drive M1/M3 + AoPS/Brilliant); pin_check_geo135.py 65/65; master plan + 3 specs.
 - Swarm: first wave 3/3 deadline deaths but staged (A: 1050-line part; B/C: harnesses); retries A2/B3/C3 completed all three -> geo701 10523w/72-0, geo702 10097w/85-0, geo703 11886w/76-0; strict tsc 0 on the parts; staging bank 711d634.
 - Deferred to RUN 136: geo704-708 (specs + seats, the two-launch pattern), assemble_run135.py, verify-book5-ch07.ts, E2E + VLM battery, chapter close. No src/ files touched; WORK_INVENTORY unchanged.
+## 2026-11-29 — ENG RUN 2 (the 07:35 IST fire): engineering-mechanics ch.1 'The Statics Frame' CLOSED COMPLETE 3 of 3
+
+- Step-0: fetch synced (local = origin f7ca801, the HSS RUN 4 push); 1,859-file mode-flip artifact reset; the untracked mech wip preserved; node_modules reinstalled after the sandbox recycle.
+- mech103 completed (RUN 1's 99/102): quiz '480 N' token, SVG '(3, 4, 5)' minus-law, the 15-exercise L1..L6 block with 3 computed-SVG solution figures (Ex7 FBD / Ex10 triangle / Ex13 cage) — 106/106, 8,275 words.
+- tsc catches fixed at source: the Arrow helpers' missing dash param (3 seven-arg calls), v-mech101's boolean-in-close(), v-mech103's tuple reduce — ENG lane tsc-clean repo-wide.
+- Assembled by scripts/assemble_eng1.py: ch-01.ts 3,382 lines / 28,410 words (10,357 + 9,778 + 8,275); verify-eng-mech-ch01 342/342 ALL GREEN (3 sections + CLOSED-Z census Z01-Z24); book.ts swap with the 'Identities' fold-leak trimmed, book in-progress.
+- Gates: lint 0; lib:pack + lib:check PASS (258 lessons); routes 200 x3; e2e 144/144 (3 lessons x 1280/390/dark x 16 checks; quiz keys 12031/20312/03120 scored 5/5 live); VLM sweep 46 crops light+dark — round 1 caught 9 label-placement defect sites (16 images; one arrowhead claim re-checked and dismissed as a false positive), all fixed at the helper level from recomputed geometry; round 2 re-audit 46/46 PASS both themes; e2e re-run 48/48.
+- Ship: COMMIT-EARLY 2c96e2c + the close-out commit; SOURCE_LOG ENG ch.1 reference block; WORK_INVENTORY regenerated; pointer re-pointed to ch.2 'Moments and Rigid-Body Equilibrium' (the honest 2-lesson shape).
+- Deferrals: none — the chapter closed COMPLETE in the run.

@@ -3504,6 +3504,17 @@ Books AND internet both per v9.2 amendment 9; minimum two independent references
 
 STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN.
 
+## ENG ch.1 'The Statics Frame' reference block (engineering-mechanics, the Engineering shelf's first book; key: eng-mech-ground-ch01 — the RUN 1 scan carried whole into the RUN 2 close; no new fetches this run)
+
+The chapter was authored AGAINST the banked register (v9.2 amendment 9; the RUN 1 reference-scan-first pass), all of it on disk from the 2026-11-16 Engineering full-shelf planning pass + RUN 1's TOC reads:
+
+- **Beer, Johnston & Mazurek, Vector Mechanics for Engineers: Statics and Dynamics (9e)** — the LOC-banked TOC read (the register transcribed in docs/research/ENGINEERING_TOC_SURVEY.md and the book.ts research header): chs 1-3 supply the chapter's arc (Introduction → Statics of Particles → Rigid Bodies), with 2.9-2.11 + 2.15 the equilibrium-of-a-particle sections the 1.3 seat follows, and the dot/cross product sections folded into 1.2.
+- **Hibbeler, Engineering Mechanics: Statics (14e, SI)** — the Pearson TOC read (survey + live web check in RUN 1): force vectors, vector operations, particle equilibrium — the second pole for the 1.2/1.3 seat plans.
+- **NPTEL NOC 'Engineering Mechanics' (IIT Madras)** — the course-arc register: FBDs first, then the equilibrium equations (the lesson order 1.1 → 1.3 follows it).
+- **GATE 2026 ME Section 2 syllabus line** (ME_2026_Syllabus.pdf, extracted in the planning pass): 'Free-body diagrams and equilibrium; ...' — the exam register the chapter's exercise archetypes price.
+- **Sibling scan**: the geometry book's written lessons (the mechanics-adjacent vector/component work) cross-referenced for the 1.2 component machinery.
+
+STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN; the registers informed structure and topic coverage only.
 ## 2026-11-29 — maths RUN 135: ch.7 'The Circle' reference-scan-first ground (books AND internet, v9.2 amendment 9)
 
 Under the keys the ch.7 lessons carry (`geo-ncert9-circles-ground-135`, `geo-drive-m1-triangles-ground-135`, `geo-circle-canon-135`):

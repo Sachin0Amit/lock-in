@@ -874,3 +874,16 @@ server.log
 # RUN 133 (maths lane, GEOMETRY ch.6 'Quadrilaterals and Polygons' close): the chapter verifier + assembler (the established whitelist pattern)
 !/scripts/assemble_run133.py
 !/scripts/verify-book5-ch06.ts
+
+# ENG RUN 2 (eng lane, ENGINEERING MECHANICS ch.1 'The Statics Frame' close): the chapter verifier + assembler + e2e pairs (the established whitelist pattern)
+!/scripts/verify-eng-mech-ch01.ts
+!/scripts/assemble_eng1.py
+!/scripts/gen-eng1-e2e.py
+!/scripts/e2e-mech-11.sh
+!/scripts/e2e-mech-11.page.js
+!/scripts/e2e-mech-12.sh
+!/scripts/e2e-mech-12.page.js
+!/scripts/e2e-mech-13.sh
+!/scripts/e2e-mech-13.page.js
+!/scripts/sweep_vlm_eng1.sh
+!/scripts/audit_vlm_eng1.sh
