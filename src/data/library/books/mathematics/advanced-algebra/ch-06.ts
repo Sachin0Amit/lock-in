@@ -1131,10 +1131,10 @@ const lesson63: Lesson = {
       'Hence, 336 podium orders — the chain and the formula agree, as they must, since the formula IS the chain with bookkeeping.' ],
     },
     { kind: 'example', title: 'If 8P_r = 6720, recover r by matching consecutive factors', steps: [
-      'Set up the chain form: $^{8}P_{r} = 8 \cdot 7 \cdot 6 \cdot \ldots$ — exactly $r$ consecutive descending factors starting at 8, so the value 6720 must factor into such a chain.',
-      'Factor the value into the chain: $6720 = 8 \cdot 7 \cdot 6 \cdot 5 \cdot 4$ — check the running products: $8 \cdot 7 = 56$, then $56 \cdot 6 = 336$, then $336 \cdot 5 = 1680$, then $1680 \cdot 4 = 6720$.',
+      'Set up the chain form: $^{8}P_{r} = 8 \\cdot 7 \\cdot 6 \\cdot \\ldots$ — exactly $r$ consecutive descending factors starting at 8, so the value 6720 must factor into such a chain.',
+      'Factor the value into the chain: $6720 = 8 \\cdot 7 \\cdot 6 \\cdot 5 \\cdot 4$ — check the running products: $8 \\cdot 7 = 56$, then $56 \\cdot 6 = 336$, then $336 \\cdot 5 = 1680$, then $1680 \\cdot 4 = 6720$.',
       'Count the factors: five consecutive factors, so $r = 5$ — and the chain is the whole test, because no other run starting at 8 lands on 6720: four factors stop at $1680 = \\,^{8}P_{4}$, six factors reach $8 \\cdot 7 \\cdot 6 \\cdot 5 \\cdot 4 \\cdot 3 = 20160 = \\,^{8}P_{6}$, and only the whole pool $r = 8$ climbs to $8! = 40320$.',
-      'Cross-check by the factorial form: $^{8}P_{5} = \tfrac{8!}{(8-5)!} = \tfrac{40320}{3!} = \tfrac{40320}{6} = 6720$ — the tail $(8-5)! = 3! = 6$ cancels and leaves exactly the five top factors of $8!$.',
+      'Cross-check by the factorial form: $^{8}P_{5} = \\tfrac{8!}{(8-5)!} = \\tfrac{40320}{3!} = \\tfrac{40320}{6} = 6720$ — the tail $(8-5)! = 3! = 6$ cancels and leaves exactly the five top factors of $8!$.',
       'Hence, $r = 5$.' ],
     },
     { kind: 'example', title: 'A shelf of six different books: count the shelf orders, and witness nPn = n! and the 0! agreement', steps: [
@@ -1763,7 +1763,7 @@ const lesson64: Lesson = {
     { kind: 'table', caption: 'The model census — the whole lesson as one decision table: which count for which situation, and the trap that each row punishes. Every count in the third column is one the engines re-verified by literal enumeration before this prose was written.', head: ['The situation', 'The model', 'The count', 'The trap it punishes'], rows: [
       ['$n$ distinct in a row', 'labeled seats — every position distinct', '$n!$', 'none: the base model of lesson 6.3'],
       ['$n$ distinct at a round table', 'rotations identified, clockwise observable', '$(n-1)!$', 'quoting $n!$ prices numbered chairs — an overcount by $n$'],
-      ['$n$ distinct on a necklace or keyring', 'rotations AND the flip identified', '$\tfrac{(n-1)!}{2}$', 'forgetting the flip overcounts by exactly $2$'],
+      ['$n$ distinct on a necklace or keyring', 'rotations AND the flip identified', '$\\tfrac{(n-1)!}{2}$', 'forgetting the flip overcounts by exactly $2$'],
       ['$r$ particular always together (row)', 'bundle: bind, arrange, price the inside', '$(n-r+1)!\,r!$', 'forgetting the internal $r!$ undercounts'],
       ['$r$ particular never together (row)', 'gaps: seat the unrestricted first', '$(n-r)!\,{}^{n-r+1}P_{r}$', 'using ${}^{n}C_{r}$ where distinct objects take ${}^{n}P_{r}$'],
       ['alternation, $m = w$, at a round table', 'seat one side, fill every gap', '$(m-1)!\,m!$', 'doubling for the two parities — the row\u2019s reflex'],

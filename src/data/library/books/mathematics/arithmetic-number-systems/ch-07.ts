@@ -158,9 +158,9 @@ export const chapter07: Chapter = {
           kind: 'example',
           title: 'Count the 14 patterns yourself — the census arithmetic, derived',
           steps: [
-            'Take the absolute-value square: $|c|$ and $|d|$ each running from $1$ to $6$, with the deciding criterion $|c| \mid |d|$. Count the survivors column by column — that is, for each divisor size $|c|$, ask how many dividends it divides.',
+            'Take the absolute-value square: $|c|$ and $|d|$ each running from $1$ to $6$, with the deciding criterion $|c| \\mid |d|$. Count the survivors column by column — that is, for each divisor size $|c|$, ask how many dividends it divides.',
             'Now, the count: $|c| = 1$ divides all six dividends — six patterns. $|c| = 2$ divides $2, 4, 6$ — three. $|c| = 3$ divides $3, 6$ — two. And $|c| = 4, 5, 6$ divide only themselves — one each.',
-            'So, $6 + 3 + 2 + 1 + 1 + 1 = 14$ divisibility patterns — and each survives all four sign combinations of $(c, d)$, because the sign rules of 6.3 let a positive divisor divide a negative dividend: $14 \times 4 = 56$ live pairs out of $144$, exactly the table\u2019s census.',
+            'So, $6 + 3 + 2 + 1 + 1 + 1 = 14$ divisibility patterns — and each survives all four sign combinations of $(c, d)$, because the sign rules of 6.3 let a positive divisor divide a negative dividend: $14 \\times 4 = 56$ live pairs out of $144$, exactly the table\u2019s census.',
             'Hence the census is an inventory, not an estimate: $88$ of $144$ pairs die — three questions in five — and every dead pair is an intelligible question the integers cannot answer.',
           ],
         },

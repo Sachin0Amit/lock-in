@@ -2597,7 +2597,7 @@ export const chapter03: Chapter = {
           kind: 'example',
           title: 'An adder, run by hand: 1011 + 0110 through the gates',
           steps: [
-            'Split, the operands and the charter question first: $1011$ ($11$) + $0110$ ($6$) — the true sum $17$, and $2^4 \le 17 < 2^5$, so a 4-bit register cannot hold it. The gates must overflow honestly; watch where.',
+            'Split, the operands and the charter question first: $1011$ ($11$) + $0110$ ($6$) — the true sum $17$, and $2^4 \\le 17 < 2^5$, so a 4-bit register cannot hold it. The gates must overflow honestly; watch where.',
             'Now, column zero (the 1s seat): $1 + 0$ with carry in $0$ — sum bit $1$ (XOR), carry out $0$ (AND): the half-adder pair itself, no ripple yet.',
             'So, the ripple begins: column one takes $1 + 1$ → sum $0$, carry $1$; column two takes $0 + 1$ plus the arrived carry $1$ → sum $0$, carry $1$ (the majority vote $0, 1, 1$ says carry); column three takes $1 + 0$ with carry $1$ → sum $0$, carry $1$.',
             'Take the honest exit: the kept row reads $0001$, and the column-three carry leaves the register — $10001_2 = 17 = 11 + 6$ ✓, five bits, exactly as the charter demanded.',

@@ -990,3 +990,15 @@ server.log
 
 !scripts/record_cellbio_ship.py
 
+
+# maths lane run 138 (geometry ch.9 bank + the two debt-first riders) — whitelisted 2026-11-30
+!/scripts/fix-eaten-latex-run138.py
+!/scripts/pin_check_geo138.py
+!/scripts/gen-geo138-e2e.py
+!/scripts/e2e-geo-ch8.sh
+!/scripts/e2e-geo-81.page.js
+!/scripts/e2e-geo-82.page.js
+!/scripts/e2e-geo-83.page.js
+!/scripts/e2e-geo-84.page.js
+!/scripts/sweep_vlm_geo138.sh
+!/scripts/ledger_run138.py

@@ -736,13 +736,13 @@ export const chapter06: Chapter = {
                   answer: 'ℕ passes (iii) and trivially (ii)/(iv) as baseline; it fails demand (i) against the difference questions — the exact profile that forces chapter 6',
                 },
                 {
-                  q: 'A second proposed repair admits $0$ but refuses the mirrors: no $-1, -2, -3, \dots$ join $\mathbb{N}$. Audit it against the four demands — which dead questions does it now answer, which stay dead, and which demand does it breach?',
+                  q: 'A second proposed repair admits $0$ but refuses the mirrors: no $-1, -2, -3, \\dots$ join $\\mathbb{N}$. Audit it against the four demands — which dead questions does it now answer, which stay dead, and which demand does it breach?',
                   solution: [
                     'Split the audit into gains and residual failures, demand by demand.',
                     'Now, the gains: $x + 5 = 5$ answers $x = 0$, and with it the whole add-nothing family $x + b = b$ — the borderline subtraction $a - a$ comes alive for every $a$.',
                     'So, the residual: $x + 9 = 4$ is as dead as ever — the forced witness is $-4$, and the proposal refuses every mirror, so the far side of the wall stays empty.',
                     'Take the breach: demand (i), *the dead questions get answers*, is only half-met — the mirror twin of the 0-less audit in the previous level, read from the other side.',
-                    'Hence zero-without-mirrors repairs the hole in the middle and leaves the far wall standing — which is why the integers are built as one line, $\dots, -2, -1, 0, 1, 2, \dots$, zero and mirrors arriving together in Lesson 6.2.',
+                    'Hence zero-without-mirrors repairs the hole in the middle and leaves the far wall standing — which is why the integers are built as one line, $\\dots, -2, -1, 0, 1, 2, \\dots$, zero and mirrors arriving together in Lesson 6.2.',
                   ],
                   answer: 'fixes x + b = b via 0 but leaves x + b = a with a < b dead; breaches demand (i) — the mirror twin of the 0-less audit',
                 },
@@ -1239,8 +1239,8 @@ export const chapter06: Chapter = {
           steps: [
             'Split the summands into their boxes: the haves are $7$ and $9$; the owes are $3$ and $5$.',
             'Now, the boxes: have $7 + 9 = 16$, owe $3 + 5 = 8$ — so the net is $16 - 8 = 8$.',
-            'So, re-run the same sum in pairs, where no subtraction is needed at all: $-3 \mapsto [(1, 4)]$, $7 \mapsto [(8, 1)]$, $-5 \mapsto [(1, 6)]$, $9 \mapsto [(10, 1)]$.',
-            'Take the pair total: $[(1, 4)] + [(8, 1)] + [(1, 6)] + [(10, 1)] = [(20,\ 12)]$ — and $20 + 1 = 12 + 9 = 21$, so $(20, 12) \sim (9, 1)$, which names $8$.',
+            'So, re-run the same sum in pairs, where no subtraction is needed at all: $-3 \\mapsto [(1, 4)]$, $7 \\mapsto [(8, 1)]$, $-5 \\mapsto [(1, 6)]$, $9 \\mapsto [(10, 1)]$.',
+            'Take the pair total: $[(1, 4)] + [(8, 1)] + [(1, 6)] + [(10, 1)] = [(20,\ 12)]$ — and $20 + 1 = 12 + 9 = 21$, so $(20, 12) \\sim (9, 1)$, which names $8$.',
             'Hence both readings land on $8$: the have/owe split is the class rule in work clothes — a two-second audit of any lengthier signed sum, and the same split the box rule uses.',
           ],
         },
@@ -1558,9 +1558,9 @@ export const chapter06: Chapter = {
                   solution: [
                     'Split the sum by the class rule: $[(a, b)] + [(b, a)] = [(a + b,\ a + b)]$ — coordinate-wise addition with the boxes swapped.',
                     'Now, read the sum pair: have $a + b$, owe $a + b$ — equal entries, so the pair is diagonal: the zero class, every time, with no condition on $a$ or $b$ (at the printed instance, $[(2, 1)] + [(1, 2)] = [(3, 3)] = 0$).',
-                    'So, the mirror of the mirror: $-[(b, a)] = [(a, b)]$ — swapping the boxes twice restores the pair — which is the law $-(-x) = x$, witnessed at $[(1, 2)] \mapsto [(2, 1)] \mapsto [(1, 2)]$.',
+                    'So, the mirror of the mirror: $-[(b, a)] = [(a, b)]$ — swapping the boxes twice restores the pair — which is the law $-(-x) = x$, witnessed at $[(1, 2)] \\mapsto [(2, 1)] \\mapsto [(1, 2)]$.',
                     'Take the self-opposites: $[(a, b)] = [(b, a)]$ would force $a + a = b + b$, so $a = b$ by cancellation — only the diagonal class is its own opposite.',
-                    'Hence every class has an opposite — the property $\mathbb{N}$ lacked, and demand (i) of the repair criterion cashed: every wall case $x + b = 0$ now has its witness — and the mirrors pair up everything except zero.',
+                    'Hence every class has an opposite — the property $\\mathbb{N}$ lacked, and demand (i) of the repair criterion cashed: every wall case $x + b = 0$ now has its witness — and the mirrors pair up everything except zero.',
                   ],
                   answer: '[(a,b)] + [(b,a)] = [(a+b, a+b)] — diagonal, zero; −(−x) = x; only the diagonal is its own opposite',
                 },

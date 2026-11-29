@@ -161,7 +161,7 @@ import type { Chapter, Lesson } from '../../../types'
     ], result: '$G \\geq H \\quad \\text{with equality} \\iff a = b$ — the harmonic mean is the reciprocal arithmetic mean' },
     { kind: 'equation', latex: 'H(a,b) = \\dfrac{1}{A\\left(\\tfrac{1}{a}, \\tfrac{1}{b}\\right)}, \\qquad G(a,b) = \\dfrac{1}{G\\left(\\tfrac{1}{a}, \\tfrac{1}{b}\\right)} \\tag{4}', note: 'the mirror identities: every harmonic question is an arithmetic question on the reciprocals.' },
     { kind: 'formula', name: 'The mean chain', latex: 'A = \\dfrac{a+b}{2}, \\quad G = \\sqrt{ab}, \\quad H = \\dfrac{2ab}{a+b}; \\qquad A \\geq G \\geq H \\ (a, b > 0)', note: 'equality throughout iff a = b; the chain is the lesson — every later engine calls one of its three links.' },
-    { kind: 'callout', tone: 'insight', title: 'Every order in this lesson is a square in disguise', text: 'Look back at the two gaps: $A - G = \\dfrac{(\sqrt{a} - \sqrt{b})^2}{2}$ and $G - H = \\dfrac{\sqrt{ab}}{a+b}(\sqrt{a} - \sqrt{b})^2$. The SAME square $(\sqrt{a} - \sqrt{b})^2$ prices both links, scaled by $1/2$ and by $\\dfrac{\sqrt{ab}}{a+b}$ respectively — the order of the means is one square wearing two coats. This is the honest answer to "why is it true": no cleverness, no picture even, just a quantity that cannot be negative. When chapter 7\u2019s induction generalises the statement, it is this square that keeps being the engine at every floor.' },
+    { kind: 'callout', tone: 'insight', title: 'Every order in this lesson is a square in disguise', text: 'Look back at the two gaps: $A - G = \\dfrac{(\\sqrt{a} - \\sqrt{b})^2}{2}$ and $G - H = \\dfrac{\\sqrt{ab}}{a+b}(\\sqrt{a} - \\sqrt{b})^2$. The SAME square $(\\sqrt{a} - \\sqrt{b})^2$ prices both links, scaled by $1/2$ and by $\\dfrac{\\sqrt{ab}}{a+b}$ respectively — the order of the means is one square wearing two coats. This is the honest answer to "why is it true": no cleverness, no picture even, just a quantity that cannot be negative. When chapter 7\u2019s induction generalises the statement, it is this square that keeps being the engine at every floor.' },
     { kind: 'example', title: 'Price the gaps: for the pairs (2, 8), (4, 16) and (8, 32), compute A − G and G − H, and show what stays fixed and what scales', steps: [
       'The means of $(2, 8)$: $A = 5$, $G = 4$, $H = 3.2$; so $A - G = 1$ and $G - H = 0.8$.',
       'The means of $(4, 16)$: $A = 10$, $G = 8$, $H = 6.4$; so $A - G = 2$ and $G - H = 1.6$ — each gap has doubled.',
@@ -276,8 +276,8 @@ import type { Chapter, Lesson } from '../../../types'
       { term: 'Arithmetic mean of a pair', def: 'the sum-split average $A = (a+b)/2$ of two positive numbers — the pooling-fair reading; the top of the mean neighbourhood.' },
       { term: 'Geometric mean of a pair', def: 'the product-root average $G = \\sqrt{ab}$ — the compounding-fair reading; it sits between the harmonic and arithmetic means and equals both only at the coincident pair.' },
       { term: 'Harmonic mean of a pair', def: 'the reciprocal average $H = 2ab/(a+b)$: the reciprocal of the arithmetic mean of the reciprocals — the rate-fair reading, and the floor of the neighbourhood.' },
-      { term: 'AM-GM inequality (two numbers)', def: '$A \\geq G$ for positives, with the gap certified by $A - G = (\sqrt{a} - \sqrt{b})^2/2 \\geq 0$ — a square that cannot be negative; equality exactly when the numbers coincide.' },
-      { term: 'Equality certificate', def: 'the discipline that a claimed equality case must exhibit $(\sqrt{a} - \sqrt{b})^2 = 0$ (or its n-number analogue) — and that a bound whose equality case is blocked by a constraint is unattainable, its honest minimum strictly higher.' },
+      { term: 'AM-GM inequality (two numbers)', def: '$A \\geq G$ for positives, with the gap certified by $A - G = (\\sqrt{a} - \\sqrt{b})^2/2 \\geq 0$ — a square that cannot be negative; equality exactly when the numbers coincide.' },
+      { term: 'Equality certificate', def: 'the discipline that a claimed equality case must exhibit $(\\sqrt{a} - \\sqrt{b})^2 = 0$ (or its n-number analogue) — and that a bound whose equality case is blocked by a constraint is unattainable, its honest minimum strictly higher.' },
       { term: 'Doubling ladder', def: 'the propagation "AM-GM at $n$ numbers implies AM-GM at $2n$" — from the proved two-number case it certifies every power of two; the general-$n$ certificate is chapter 7\u2019s induction promise.' },
       { term: 'Mean neighbourhood', def: 'the ordered family of averages of one positive pair — $H \\leq G \\leq A \\leq Q$ (the root-mean-square forward-named for 4.2) — every member between the pair\u2019s endpoints, all collapsing to one point at the coincident pair.' },
       { term: 'Fixed-sum maximum (the equal-split principle)', def: 'given $a + b = s$, the product $ab \\leq s^2/4$ with equality at the equal split — the fencing discipline, priced by AM-GM with no vertex form.' },
@@ -285,16 +285,16 @@ import type { Chapter, Lesson } from '../../../types'
     ] },
 
     { kind: 'quiz', title: 'Check yourself: the arithmetic-geometric mean inequality', items: [
-      { q: 'For the pair $(4, 16)$, the three means are:', options: ['$A = 10$, $G = 8$, $H = 6.4$', '$A = 10$, $G = 8$, $H = 8$', '$A = 20$, $G = 8$, $H = 6.4$', '$A = 10$, $G = 4$, $H = 6.4$'], answer: 0, explain: 'Squares and sums first: $A = \\frac{4+16}{2} = 10$, $G = \\sqrt{64} = 8$, $H = \\frac{2 \\cdot 64}{20} = 6.4$ (option A). Option B is the "G = H" fraud — on distinct positives the gap is $G - H = \\frac{\\sqrt{ab}}{a+b}(\sqrt{a}-\sqrt{b})^2 > 0$, here $8 - 6.4 = 1.6$. Option C\u2019s $A = 20$ is the raw SUM $4 + 16$ reported as a mean — the halving was skipped. Option D\u2019s $G = 4$ reports the smaller entry itself as the geometric mean; a mean of distinct positives must sit strictly between them.' },
-      { q: 'The equality $A = G = H$ holds for a positive pair $(a, b)$ exactly when:', options: ['$ab = 1$', '$a + b$ is a perfect square', '$a = b$', 'nothing more than positivity — every positive pair has $A = G = H$'], answer: 2, explain: 'The certificate decides: $A - G = \\frac{(\sqrt{a} - \sqrt{b})^2}{2}$ vanishes only when $\sqrt{a} = \sqrt{b}$, that is $a = b$ (option C). Option A fails on the witness $(4, \tfrac{1}{4})$: $ab = 1$ yet $A = \\tfrac{17}{8} = 2.125 > 1 = G$ — strict. Option B fails on $(2, 7)$: the sum 9 is a perfect square yet $A = 4.5 > \sqrt{14} \\approx 3.74$. Option D fails on $(1, 9)$: $A = 5 > 3 = G$ — positivity is load-bearing but nowhere near sufficient.' },
+      { q: 'For the pair $(4, 16)$, the three means are:', options: ['$A = 10$, $G = 8$, $H = 6.4$', '$A = 10$, $G = 8$, $H = 8$', '$A = 20$, $G = 8$, $H = 6.4$', '$A = 10$, $G = 4$, $H = 6.4$'], answer: 0, explain: 'Squares and sums first: $A = \\frac{4+16}{2} = 10$, $G = \\sqrt{64} = 8$, $H = \\frac{2 \\cdot 64}{20} = 6.4$ (option A). Option B is the "G = H" fraud — on distinct positives the gap is $G - H = \\frac{\\sqrt{ab}}{a+b}(\\sqrt{a}-\\sqrt{b})^2 > 0$, here $8 - 6.4 = 1.6$. Option C\u2019s $A = 20$ is the raw SUM $4 + 16$ reported as a mean — the halving was skipped. Option D\u2019s $G = 4$ reports the smaller entry itself as the geometric mean; a mean of distinct positives must sit strictly between them.' },
+      { q: 'The equality $A = G = H$ holds for a positive pair $(a, b)$ exactly when:', options: ['$ab = 1$', '$a + b$ is a perfect square', '$a = b$', 'nothing more than positivity — every positive pair has $A = G = H$'], answer: 2, explain: 'The certificate decides: $A - G = \\frac{(\\sqrt{a} - \\sqrt{b})^2}{2}$ vanishes only when $\\sqrt{a} = \\sqrt{b}$, that is $a = b$ (option C). Option A fails on the witness $(4, \\tfrac{1}{4})$: $ab = 1$ yet $A = \\tfrac{17}{8} = 2.125 > 1 = G$ — strict. Option B fails on $(2, 7)$: the sum 9 is a perfect square yet $A = 4.5 > \\sqrt{14} \\approx 3.74$. Option D fails on $(1, 9)$: $A = 5 > 3 = G$ — positivity is load-bearing but nowhere near sufficient.' },
       { q: 'The least value of $x + \\dfrac{25}{x}$ for $x > 0$ is:', options: ['$25$', '$10$', '$5$', '$50$'], answer: 1, explain: 'AM-GM on the reciprocal pair: $x + \\frac{25}{x} \\geq 2\\sqrt{25} = 10$, attained at $x = 5$ — an honest interior seat (option B). Option A reports the constant 25 itself, the split $0 + 25$ gone wrong; option C is $\\sqrt{25}$ — the GEOMETRIC mean of the pair, i.e. half the sum at best; option D doubles the constant ($2 \\times 25$), pricing a pair that never assembles.' },
       { q: 'Among all rectangles of perimeter 40, the greatest area is:', options: ['$100$', '$400$', '$96$', '$84$'], answer: 0, explain: 'The sides $x$ and $20 - x$ carry the fixed sum 20, so the area is $x(20 - x) \\leq \\left(\\frac{20}{2}\\right)^2 = 100$, attained at the equal split $10 \\times 10$ (option A). Option B\u2019s 400 is $20^2$ — the half-perimeter squared, forgetting that the semiperimeter splits AGAIN (it prices the $20 \\times 20$ square, whose perimeter is 80). Options C and D are honest members of the family that lose to the square: $12 \\times 8$ gives 96 and $14 \\times 6$ gives 84, both perimeter 40, both strictly below.' },
-      { q: 'With weights $\\dfrac{3}{4}$ on 64 and $\\dfrac{1}{4}$ on 16, the weighted geometric mean $G_w$ is:', options: ['$32$', '$32\\sqrt{2}$', '$52$', '$\\dfrac{256}{7}$'], answer: 1, explain: 'The weighted geometric mean is $G_w = 64^{3/4} \\cdot 16^{1/4} = 2^{4.5} \\cdot 2 = 2^{5.5} = 32\\sqrt{2} \\approx 45.25$ (option B). Option A\u2019s 32 is the UNWEIGHTED $\\sqrt{64 \\cdot 16}$ — it ignores the weights entirely. Option C\u2019s 52 is the weighted ARITHMETIC mean $\\frac{3}{4} \\cdot 64 + \\frac{1}{4} \\cdot 16$ — the chain\u2019s ceiling, not the middle. Option D\u2019s $\\frac{256}{7} \\approx 36.6$ is the weighted HARMONIC mean — the chain\u2019s floor; the weighted order reads $\\frac{256}{7} \\leq 32\sqrt{2} \\leq 52$, strict since $64 \\neq 16$.' },
+      { q: 'With weights $\\dfrac{3}{4}$ on 64 and $\\dfrac{1}{4}$ on 16, the weighted geometric mean $G_w$ is:', options: ['$32$', '$32\\sqrt{2}$', '$52$', '$\\dfrac{256}{7}$'], answer: 1, explain: 'The weighted geometric mean is $G_w = 64^{3/4} \\cdot 16^{1/4} = 2^{4.5} \\cdot 2 = 2^{5.5} = 32\\sqrt{2} \\approx 45.25$ (option B). Option A\u2019s 32 is the UNWEIGHTED $\\sqrt{64 \\cdot 16}$ — it ignores the weights entirely. Option C\u2019s 52 is the weighted ARITHMETIC mean $\\frac{3}{4} \\cdot 64 + \\frac{1}{4} \\cdot 16$ — the chain\u2019s ceiling, not the middle. Option D\u2019s $\\frac{256}{7} \\approx 36.6$ is the weighted HARMONIC mean — the chain\u2019s floor; the weighted order reads $\\frac{256}{7} \\leq 32\\sqrt{2} \\leq 52$, strict since $64 \\neq 16$.' },
     ] },
 
     { kind: 'exercises', title: 'Exercises 4.1', sets: [
       { level: 'L1', questions: [
-        { q: 'For the pair $(6, 24)$: compute $A$, $G$ and $H$, verify the order $A \\geq G \\geq H$, and show the certificate $A - G = \\dfrac{(\sqrt{a} - \sqrt{b})^2}{2}$ as an exact number.', solution: [
+        { q: 'For the pair $(6, 24)$: compute $A$, $G$ and $H$, verify the order $A \\geq G \\geq H$, and show the certificate $A - G = \\dfrac{(\\sqrt{a} - \\sqrt{b})^2}{2}$ as an exact number.', solution: [
           'The means: $A = \\dfrac{6 + 24}{2} = 15$, $G = \\sqrt{144} = 12$ and $H = \\dfrac{2 \\cdot 144}{30} = \\dfrac{288}{30} = \\dfrac{48}{5} = 9.6$.',
           'The order: $15 \\geq 12 \\geq 9.6$ — strict at both links, since $6 \\neq 24$.',
           'The certificate: $A - G = 3$, while $(\\sqrt{24} - \\sqrt{6})^2 = 24 + 6 - 2\\sqrt{144} = 30 - 24 = 6$ — and half of it is exactly $3$.',
@@ -303,7 +303,7 @@ import type { Chapter, Lesson } from '../../../types'
         { q: 'Compute the three means of the pair $(5, 20)$ and state which is largest and which smallest, pricing both gaps.', solution: [
           'The means: $A = \\dfrac{5 + 20}{2} = \\dfrac{25}{2} = 12.5$, $G = \\sqrt{100} = 10$ and $H = \\dfrac{2 \\cdot 100}{25} = 8$.',
           'The order: $12.5 \\geq 10 \\geq 8$ — the arithmetic mean tops the neighbourhood, the harmonic mean floors it.',
-          'The gaps: $A - G = 2.5$ and $G - H = 2$ — both strict, both certified by the same square $(\sqrt{20} - \sqrt{5})^2 = 20 + 5 - 2 \\cdot 10 = 5$.',
+          'The gaps: $A - G = 2.5$ and $G - H = 2$ — both strict, both certified by the same square $(\\sqrt{20} - \\sqrt{5})^2 = 20 + 5 - 2 \\cdot 10 = 5$.',
         ], answer: '$A = 12.5$ largest, $H = 8$ smallest; gaps $2.5$ and $2$' },
       ] },
       { level: 'L2', questions: [
@@ -316,7 +316,7 @@ import type { Chapter, Lesson } from '../../../types'
         { q: 'Prove that for positive $x$ and $y$: $(1 + x)(1 + y) \\geq (1 + \\sqrt{xy})^2$, and witness the gap at $x = 4, y = 9$.', solution: [
           'Expand the left side: $(1 + x)(1 + y) = 1 + x + y + xy$.',
           'Now, AM-GM on the middle pair: $x + y \\geq 2\\sqrt{xy}$, so $1 + x + y + xy \\geq 1 + 2\\sqrt{xy} + xy = (1 + \\sqrt{xy})^2$.',
-          'So the inequality holds, with equality exactly when $x = y$ (the certificate $x + y = 2\sqrt{xy}$ dying).',
+          'So the inequality holds, with equality exactly when $x = y$ (the certificate $x + y = 2\\sqrt{xy}$ dying).',
           'Witness the gap at $(4, 9)$: the left side is $5 \\cdot 10 = 50$, the right side is $(1 + 6)^2 = 49$ — a gap of exactly 1, strict because $4 \\neq 9$.',
           'Hence, $(1 + x)(1 + y) \\geq (1 + \\sqrt{xy})^2$ — the two-number lemma the last exercise of this set climbs twice.',
         ], answer: 'proved; at $(4, 9)$: $50 \\geq 49$, gap 1' },
@@ -329,7 +329,7 @@ import type { Chapter, Lesson } from '../../../types'
           'Hence, the unique positive solution is $(x, y) = (3, 5)$ — a system whose each line sits precisely at its own AM-GM floor.',
         ], answer: '$x = 3$, $y = 5$' },
         { q: 'Positive numbers $a, b$ have $ab = 144$. Find the least possible value of $a + b$ and the pair attaining it; then say, with a reason, whether a greatest value of $a + b$ exists.', solution: [
-          'The fixed-product discipline: $a + b \\geq 2\sqrt{ab} = 2 \\sqrt{144} = 24$, with equality exactly at the equal pair $a = b = 12$.',
+          'The fixed-product discipline: $a + b \\geq 2\\sqrt{ab} = 2 \\sqrt{144} = 24$, with equality exactly at the equal pair $a = b = 12$.',
           'Check attainment: $12 \\cdot 12 = 144$ — the certificate is honest, so 24 is the minimum.',
           'Witness the climb away from it: the pairs $(2, 72)$, $(8, 18)$ and $(144, 1)$ on the same constraint have sums $74$, $26$ and $145$ — every departure from balance is paid in sum.',
           'Now, the greatest value: none exists — as $a \\to 0^+$ the partner $b = \\dfrac{144}{a} \\to \\infty$, so the sum grows without bound; the floor is real, the ceiling is not.',
@@ -343,34 +343,34 @@ import type { Chapter, Lesson } from '../../../types'
         ], answer: '$A_4 = 6.25$, $G_4 = 4$; both recovered by the ladder: $\\frac{2.5 + 10}{2} = 6.25$ and $\\sqrt{2 \\cdot 8} = 4$' },
       ] },
       { level: 'L4', questions: [
-        { q: 'Exam-style (Single Correct). The minimum value of $3^x + 3^{1 - x}$ over all real $x$ is: (A) $2\sqrt{3}$  (B) $3$  (C) $2$  (D) $6$. Find the answer with full reasoning.', solution: [
+        { q: 'Exam-style (Single Correct). The minimum value of $3^x + 3^{1 - x}$ over all real $x$ is: (A) $2\\sqrt{3}$  (B) $3$  (C) $2$  (D) $6$. Find the answer with full reasoning.', solution: [
           'Name the pair: the two terms $3^x$ and $3^{1 - x}$ are positive, and their product is $3^x \\cdot 3^{1 - x} = 3$ — a fixed product hunting its minimum sum.',
-          'Now, AM-GM: $3^x + 3^{1 - x} \\geq 2\sqrt{3^x \\cdot 3^{1-x}} = 2\sqrt{3}$.',
+          'Now, AM-GM: $3^x + 3^{1 - x} \\geq 2\\sqrt{3^x \\cdot 3^{1-x}} = 2\\sqrt{3}$.',
           'Check the certificate: equality needs $3^x = 3^{1 - x}$, that is $2x = 1$, so $x = \\dfrac{1}{2}$ — an honest real seat, so the bound is attained and IS the minimum.',
-          'So the answer is (A) $2\sqrt{3} \\approx 3.46$; (B)\u2019s 3 is the PRODUCT of the pair reported as a sum, (C)\u2019s 2 is the reciprocal-pair minimum ($c = 1$) pasted onto the wrong constant, and (D)\u2019s 6 doubles the product — every distractor is a mispriced piece of the same data.',
-        ], answer: '(A) $2\sqrt{3}$, attained at $x = \\dfrac{1}{2}$' },
-        { q: 'Exam-style (Multiple Correct). For positive $a, b$, which of the following hold? (A) $\sqrt{ab} \\leq \\dfrac{a+b}{2}$  (B) $\\dfrac{a+b}{2} \\leq \\sqrt{ab}$  (C) $\\dfrac{2ab}{a+b} \\leq \\sqrt{ab}$  (D) $a + b \\geq 2\sqrt{ab}$. Identify every true statement.', solution: [
-          '(A) is the two-number AM-GM itself — TRUE, certified by $\\dfrac{a+b}{2} - \\sqrt{ab} = \\dfrac{(\sqrt{a} - \sqrt{b})^2}{2} \\geq 0$.',
-          '(B) is the chain inverted — FALSE, and one witness kills it: at $(a, b) = (1, 9)$, $\\dfrac{a+b}{2} = 5 > 3 = \sqrt{ab}$.',
+          'So the answer is (A) $2\\sqrt{3} \\approx 3.46$; (B)\u2019s 3 is the PRODUCT of the pair reported as a sum, (C)\u2019s 2 is the reciprocal-pair minimum ($c = 1$) pasted onto the wrong constant, and (D)\u2019s 6 doubles the product — every distractor is a mispriced piece of the same data.',
+        ], answer: '(A) $2\\sqrt{3}$, attained at $x = \\dfrac{1}{2}$' },
+        { q: 'Exam-style (Multiple Correct). For positive $a, b$, which of the following hold? (A) $\\sqrt{ab} \\leq \\dfrac{a+b}{2}$  (B) $\\dfrac{a+b}{2} \\leq \\sqrt{ab}$  (C) $\\dfrac{2ab}{a+b} \\leq \\sqrt{ab}$  (D) $a + b \\geq 2\\sqrt{ab}$. Identify every true statement.', solution: [
+          '(A) is the two-number AM-GM itself — TRUE, certified by $\\dfrac{a+b}{2} - \\sqrt{ab} = \\dfrac{(\\sqrt{a} - \\sqrt{b})^2}{2} \\geq 0$.',
+          '(B) is the chain inverted — FALSE, and one witness kills it: at $(a, b) = (1, 9)$, $\\dfrac{a+b}{2} = 5 > 3 = \\sqrt{ab}$.',
           '(C) is the GM-HM link $G \\geq H$ — TRUE: $H = \\dfrac{1}{A(1/a, 1/b)} \\leq \\dfrac{1}{G(1/a, 1/b)} = G$.',
-          '(D) is the fixed-product floor (equation 7\u2019s dual) — TRUE: $a + b \\geq 2\sqrt{ab}$ with equality iff $a = b$.',
+          '(D) is the fixed-product floor (equation 7\u2019s dual) — TRUE: $a + b \\geq 2\\sqrt{ab}$ with equality iff $a = b$.',
           'Hence, (A), (C) and (D) hold; only the inverted (B) fails — the chain points DOWN from the arithmetic mean, always.',
         ], answer: '(A), (C) and (D) are true; (B) is the inverted chain and fails (witness $(1, 9)$: $5 > 3$)' },
         { q: 'Exam-style (Linked Comprehension). A rectangle has perimeter $P$ and area $K$, with positive sides. (i) Prove $K \\leq \\dfrac{P^2}{16}$. (ii) For $P = 24$, find the greatest possible $K$ and the rectangle attaining it. (iii) Show that if $K = 36$ then $P \\geq 24$ — the dual discipline.', solution: [
           '(i) Let the sides be $x$ and $\\dfrac{P}{2} - x$ — a fixed sum $\\dfrac{P}{2}$. The fixed-sum discipline gives $K = x\\left(\\dfrac{P}{2} - x\\right) \\leq \\left(\\dfrac{x + (P/2 - x)}{2}\\right)^2 = \\left(\\dfrac{P}{4}\\right)^2 = \\dfrac{P^2}{16}$, equality iff $x = \\dfrac{P}{4}$.',
           '(ii) For $P = 24$: $K \\leq \\dfrac{576}{16} = 36$, attained at $x = 6$ — the $6 \\times 6$ square; every non-square member (say $4 \\times 8$, area 32) loses strictly.',
-          '(iii) The dual: fix $K = 36$ with sides $x, \\dfrac{36}{x}$; then $P = 2\\left(x + \\dfrac{36}{x}\\right) \\geq 2 \\cdot 2\sqrt{36} = 24$, equality exactly at $x = 6$.',
+          '(iii) The dual: fix $K = 36$ with sides $x, \\dfrac{36}{x}$; then $P = 2\\left(x + \\dfrac{36}{x}\\right) \\geq 2 \\cdot 2\\sqrt{36} = 24$, equality exactly at $x = 6$.',
           'Hence, the rectangle engine is one line read three ways — the bound, its attainment, and the dual floor — all certified by the same square.',
         ], answer: '(i) $K \\leq P^2/16$ proved; (ii) greatest $K = 36$ at the $6 \\times 6$ square; (iii) $K = 36 \\Rightarrow P \\geq 24$, equality at the square' },
       ] },
       { level: 'L5', questions: [
         { q: 'Prove $G \\geq H$ for two positive numbers by BOTH routes — the reciprocal route (arithmetic mean of the reciprocals) and the direct certificate $G - H = \\dfrac{\\sqrt{ab}}{a+b}(\\sqrt{a} - \\sqrt{b})^2$ — and check both routes agree numerically at the pair $(12, 48)$.', solution: [
           'Route one (reciprocals): $A\\left(\\dfrac{1}{a}, \\dfrac{1}{b}\\right) = \\dfrac{a + b}{2ab} = \\dfrac{1}{H}$ while $G\\left(\\dfrac{1}{a}, \\dfrac{1}{b}\\right) = \\dfrac{1}{\\sqrt{ab}} = \\dfrac{1}{G}$; applying $A \\geq G$ to the reciprocal pair gives $\\dfrac{1}{H} \\geq \\dfrac{1}{G}$, and flipping (positives) gives $H \\leq G$.',
-          'Route two (direct): $G - H = \sqrt{ab} - \\dfrac{2ab}{a+b} = \\dfrac{\sqrt{ab}(a + b) - 2ab}{a+b} = \\dfrac{\sqrt{ab}(a + b - 2\sqrt{ab})}{a+b} = \\dfrac{\sqrt{ab}}{a+b}(\sqrt{a} - \sqrt{b})^2 \\geq 0$.',
+          'Route two (direct): $G - H = \\sqrt{ab} - \\dfrac{2ab}{a+b} = \\dfrac{\\sqrt{ab}(a + b) - 2ab}{a+b} = \\dfrac{\\sqrt{ab}(a + b - 2\\sqrt{ab})}{a+b} = \\dfrac{\\sqrt{ab}}{a+b}(\\sqrt{a} - \\sqrt{b})^2 \\geq 0$.',
           'Now, both routes at $(12, 48)$: route one reads $\\dfrac{1}{H} = \\dfrac{5}{96} \\approx 0.0521$ and $\\dfrac{1}{G} = \\dfrac{1}{24} \\approx 0.0417$ — the reciprocal order flips to $H = 19.2 \\leq G = 24$.',
-          'Route two at the same pair: $\\dfrac{\sqrt{576}}{60}(\\sqrt{48} - \sqrt{12})^2 = \\dfrac{24}{60} \\cdot 12 = 4.8$, and indeed $G - H = 24 - 19.2 = 4.8$.',
+          'Route two at the same pair: $\\dfrac{\\sqrt{576}}{60}(\\sqrt{48} - \\sqrt{12})^2 = \\dfrac{24}{60} \\cdot 12 = 4.8$, and indeed $G - H = 24 - 19.2 = 4.8$.',
           'Hence, both routes give $G \\geq H$ with the same gap 4.8 at the witness — one order, two honest proofs.',
-        ], answer: 'both routes prove $G \geq H$; at $(12, 48)$ each prices the gap $4.8$ exactly' },
+        ], answer: 'both routes prove $G \\geq H$; at $(12, 48)$ each prices the gap $4.8$ exactly' },
         { q: 'For four positive numbers $a_1, a_2, a_3, a_4$ with $S = a_1 + a_2 + a_3 + a_4$, prove $\\dfrac{S}{S - a_1} + \\dfrac{S}{S - a_2} + \\dfrac{S}{S - a_3} + \\dfrac{S}{S - a_4} \\geq \\dfrac{16}{3}$, with the equality case; witness the bound at $(1, 1, 1, 3)$.', solution: [
           'Name the four terms $x_i = \\dfrac{S}{S - a_i}$ — positive, since $S > a_i$ for positive lists.',
           'Now, their reciprocal sum: $\\dfrac{S - a_i}{S} = 1 - \\dfrac{a_i}{S}$, so $\\sum \\dfrac{1}{x_i} = \\dfrac{(S - a_1) + \\cdots + (S - a_4)}{S} = \\dfrac{4S - S}{S} = 3$ — a fixed reciprocal sum.',
@@ -391,18 +391,18 @@ import type { Chapter, Lesson } from '../../../types'
         { q: 'Prove the AM-GM inequality for $n = 4$ directly from the two-number case by the doubling ladder, tracking the equality discipline through both storeys; then witness the tight case at $(3, 3, 3, 3)$ and a strict case at $(1, 4, 4, 16)$.', solution: [
           'Split and bookkeep: for $a_1, a_2, a_3, a_4 > 0$, write $A_4 = \\dfrac{A(a_1, a_2) + A(a_3, a_4)}{2}$ — the mean of the whole is the mean of the two half-means.',
           'Now, storey one: the two-number case gives $A(a_1, a_2) \\geq G(a_1, a_2)$ and $A(a_3, a_4) \\geq G(a_3, a_4)$.',
-          'Storey two: the two-number case again, on the two half-means, gives $\\dfrac{A(a_1,a_2) + A(a_3,a_4)}{2} \\geq \sqrt{A(a_1,a_2) A(a_3,a_4)} \\geq \sqrt{G(a_1,a_2) G(a_3,a_4)} = \\sqrt[4]{a_1 a_2 a_3 a_4} = G_4$.',
+          'Storey two: the two-number case again, on the two half-means, gives $\\dfrac{A(a_1,a_2) + A(a_3,a_4)}{2} \\geq \\sqrt{A(a_1,a_2) A(a_3,a_4)} \\geq \\sqrt{G(a_1,a_2) G(a_3,a_4)} = \\sqrt[4]{a_1 a_2 a_3 a_4} = G_4$.',
           'The equality discipline through the storeys: equality needs $a_1 = a_2$, $a_3 = a_4$ AND $A(a_1,a_2) = A(a_3,a_4)$ with the geometric push tight — together, $a_1 = a_2 = a_3 = a_4$.',
           'Witness the tight case $(3,3,3,3)$: every two-number mean on every half is 3, so $A_4 = G_4 = 3$ — the certificate dies at every storey.',
           'Witness a strict case $(1,4,4,16)$: the first half alone is strict ($A(1,4) = 2.5 > 2 = G(1,4)$), so $A_4 = 6.25 > 4 = G_4$ — one loose storey loosens the whole ladder.',
           'Hence, AM-GM at four numbers is the two-number case run twice and once — with the equality discipline climbing with the statement.',
         ], answer: 'proved; equality iff all four coincide — tight at $(3,3,3,3)$ ($3 = 3$), strict at $(1,4,4,16)$ ($6.25 > 4$)' },
         { q: 'For positive $a, b, c, d$ with $abcd = 16$, prove $(1 + a)(1 + b)(1 + c)(1 + d) \\geq 81$, and state the equality case.', solution: [
-          'The lemma (the L2 exercise above): for positive $x, y$, $(1 + x)(1 + y) \\geq (1 + \sqrt{xy})^2$, equality iff $x = y$.',
-          'Apply it to the pair $(a, b)$ and to the pair $(c, d)$: $(1+a)(1+b) \\geq (1 + \sqrt{ab})^2$ and $(1+c)(1+d) \\geq (1 + \sqrt{cd})^2$.',
-          'Now, multiply and apply the lemma a SECOND time, to the pair $\sqrt{ab}, \sqrt{cd}$: the product is at least $\\left[(1 + \sqrt{ab})(1 + \sqrt{cd})\\right]^2 \\geq \\left[(1 + \sqrt[4]{abcd})^2\\right]^2 = (1 + \sqrt[4]{abcd})^4$.',
-          'Substitute the constraint: $\\sqrt[4]{abcd} = \sqrt[4]{16} = 2$, so the product is at least $(1 + 2)^4 = 81$.',
-          'The equality case: the lemma\u2019s certificate must die at all three applications — $a = b$, $c = d$, $\sqrt{ab} = \sqrt{cd}$ — which with $abcd = 16$ forces $a = b = c = d = 2$; there the product is $3^4 = 81$ exactly.',
+          'The lemma (the L2 exercise above): for positive $x, y$, $(1 + x)(1 + y) \\geq (1 + \\sqrt{xy})^2$, equality iff $x = y$.',
+          'Apply it to the pair $(a, b)$ and to the pair $(c, d)$: $(1+a)(1+b) \\geq (1 + \\sqrt{ab})^2$ and $(1+c)(1+d) \\geq (1 + \\sqrt{cd})^2$.',
+          'Now, multiply and apply the lemma a SECOND time, to the pair $\\sqrt{ab}, \\sqrt{cd}$: the product is at least $\\left[(1 + \\sqrt{ab})(1 + \\sqrt{cd})\\right]^2 \\geq \\left[(1 + \\sqrt[4]{abcd})^2\\right]^2 = (1 + \\sqrt[4]{abcd})^4$.',
+          'Substitute the constraint: $\\sqrt[4]{abcd} = \\sqrt[4]{16} = 2$, so the product is at least $(1 + 2)^4 = 81$.',
+          'The equality case: the lemma\u2019s certificate must die at all three applications — $a = b$, $c = d$, $\\sqrt{ab} = \\sqrt{cd}$ — which with $abcd = 16$ forces $a = b = c = d = 2$; there the product is $3^4 = 81$ exactly.',
           'Witness a strict neighbour: at $(1, 1, 2, 8)$ the constraint $abcd = 16$ still holds but the product is $2 \\cdot 2 \\cdot 3 \\cdot 9 = 108 > 81$ — the bound floors everyone, the equality seats only the balanced.',
           'Hence, $(1+a)(1+b)(1+c)(1+d) \\geq 81$ on $abcd = 16$, equality exactly at the all-2 quadruple — a four-variable inequality built entirely from the two-number lemma, climbed twice.',
         ], answer: 'proved; equality iff $a = b = c = d = 2$' },

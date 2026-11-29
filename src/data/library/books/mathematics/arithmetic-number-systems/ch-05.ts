@@ -1191,7 +1191,7 @@ export const chapter05: Chapter = {
           kind: 'callout',
           tone: 'insight',
           title: 'Why coprime? — the disjoint-prime-factors reading',
-          text: 'The fundamental theorem (chapter 4) writes every number as a vector of prime exponents. Two parts $a, b$ are coprime exactly when their prime-factor sets are *disjoint* — no prime appears in both vectors. Divisibility by $a$ clears the exponent bar for every prime in $a$’s vector; divisibility by $b$ clears the bar for every prime in $b$’s vector. If the sets are disjoint, the two clearances combine to clear every prime in the product $ab$ — each prime demanded exactly once, each prime guaranteed exactly once. If the sets overlap (say both contain the prime $p$), the product $ab$ demands $p$ raised to the *sum* of the two exponents, while divisibility by each part only guarantees $p$ raised to the *maximum* of the two — and the sum exceeds the maximum whenever both exponents are positive. That gap is the 18-trap in one line: $\gcd(2, 6) = 2$ means the prime $2$ sits in both parts, $12 = 2 \cdot 6$ demands $2^2$, but divisibility by $2$ and by $6$ only guarantees $2^1$ each — clearing the bar once, not twice.',
+          text: 'The fundamental theorem (chapter 4) writes every number as a vector of prime exponents. Two parts $a, b$ are coprime exactly when their prime-factor sets are *disjoint* — no prime appears in both vectors. Divisibility by $a$ clears the exponent bar for every prime in $a$’s vector; divisibility by $b$ clears the bar for every prime in $b$’s vector. If the sets are disjoint, the two clearances combine to clear every prime in the product $ab$ — each prime demanded exactly once, each prime guaranteed exactly once. If the sets overlap (say both contain the prime $p$), the product $ab$ demands $p$ raised to the *sum* of the two exponents, while divisibility by each part only guarantees $p$ raised to the *maximum* of the two — and the sum exceeds the maximum whenever both exponents are positive. That gap is the 18-trap in one line: $\\gcd(2, 6) = 2$ means the prime $2$ sits in both parts, $12 = 2 \\cdot 6$ demands $2^2$, but divisibility by $2$ and by $6$ only guarantees $2^1$ each — clearing the bar once, not twice.',
         },
         {
           kind: 'example',
@@ -1423,11 +1423,11 @@ export const chapter05: Chapter = {
                 {
                   q: 'Use the 1001 block engine to find the remainder when 1234567 is divided by 7, by 11, and by 13 — one pass, three remainders.',
                   solution: [
-                    'Split the blocks from the right: $1234567 = 1 \mid 234 \mid 567$ — three three-digit blocks.',
+                    'Split the blocks from the right: $1234567 = 1 \\mid 234 \\mid 567$ — three three-digit blocks.',
                     'Now, the alternating block sum: $567 - 234 + 1 = 334$ — the block value carries the residues for all three primes at once.',
-                    'So, read off each modulus: $334 = 7 \cdot 47 + 5$ — remainder $5$ mod $7$; $334 = 11 \cdot 30 + 4$ — remainder $4$ mod $11$; $334 = 13 \cdot 25 + 9$ — remainder $9$ mod $13$.',
-                    'Take the verification: $1234567 = 7 \cdot 176366 + 5$ ✓; $1234567 = 11 \cdot 112233 + 4$ ✓; $1234567 = 13 \cdot 94966 + 9$ ✓ — all three remainders match the block engine’s verdict.',
-                    'Hence $1234567 \equiv 5$ (mod $7$), $\equiv 4$ (mod $11$), $\equiv 9$ (mod $13$) — one block pass, three remainders, zero long divisions of the original seven-digit number.',
+                    'So, read off each modulus: $334 = 7 \\cdot 47 + 5$ — remainder $5$ mod $7$; $334 = 11 \\cdot 30 + 4$ — remainder $4$ mod $11$; $334 = 13 \\cdot 25 + 9$ — remainder $9$ mod $13$.',
+                    'Take the verification: $1234567 = 7 \\cdot 176366 + 5$ ✓; $1234567 = 11 \\cdot 112233 + 4$ ✓; $1234567 = 13 \\cdot 94966 + 9$ ✓ — all three remainders match the block engine’s verdict.',
+                    'Hence $1234567 \\equiv 5$ (mod $7$), $\\equiv 4$ (mod $11$), $\\equiv 9$ (mod $13$) — one block pass, three remainders, zero long divisions of the original seven-digit number.',
                   ],
                   answer: 'block sum 567 − 234 + 1 = 334; 334 mod 7 = 5, mod 11 = 4, mod 13 = 9',
                 },
@@ -1839,9 +1839,9 @@ export const chapter05: Chapter = {
           title: 'The cube census — every digit appears',
           steps: [
             'Split the task: cube each digit and read the unit digit — the verification script swept all ten before printing.',
-            'Now, the witnesses: $0^3 \to 0$, $1^3 \to 1$, $2^3 = 8$, $3^3 = 27 \to 7$, $4^3 = 64 \to 4$, $5^3 = 125 \to 5$, $6^3 = 216 \to 6$, $7^3 = 343 \to 3$, $8^3 = 512 \to 2$, $9^3 = 729 \to 9$.',
-            'So, read the map: $0 \to 0$, $1 \to 1$, $2 \to 8$, $3 \to 7$, $4 \to 4$, $5 \to 5$, $6 \to 6$, $7 \to 3$, $8 \to 2$, $9 \to 9$ — all ten digits appear, and the map is its own inverse on the non-fixed points ($2 \leftrightarrow 8$, $3 \leftrightarrow 7$).',
-            'Take the reason: cubing is a bijection modulo 2 (trivially — odd cubed is odd, even cubed is even) and modulo 5 (the cube columns of the mod-5 table hit every residue: $1^3 \equiv 1$, $2^3 \equiv 3$, $3^3 \equiv 2$, $4^3 \equiv 4$) — so it permutes the (mod 2, mod 5) pairs, hence the digits.',
+            'Now, the witnesses: $0^3 \\to 0$, $1^3 \\to 1$, $2^3 = 8$, $3^3 = 27 \\to 7$, $4^3 = 64 \\to 4$, $5^3 = 125 \\to 5$, $6^3 = 216 \\to 6$, $7^3 = 343 \\to 3$, $8^3 = 512 \\to 2$, $9^3 = 729 \\to 9$.',
+            'So, read the map: $0 \\to 0$, $1 \\to 1$, $2 \\to 8$, $3 \\to 7$, $4 \\to 4$, $5 \\to 5$, $6 \\to 6$, $7 \\to 3$, $8 \\to 2$, $9 \\to 9$ — all ten digits appear, and the map is its own inverse on the non-fixed points ($2 \\leftrightarrow 8$, $3 \\leftrightarrow 7$).',
+            'Take the reason: cubing is a bijection modulo 2 (trivially — odd cubed is odd, even cubed is even) and modulo 5 (the cube columns of the mod-5 table hit every residue: $1^3 \\equiv 1$, $2^3 \\equiv 3$, $3^3 \\equiv 2$, $4^3 \\equiv 4$) — so it permutes the (mod 2, mod 5) pairs, hence the digits.',
             'Hence every digit is a cube unit digit — unlike squares (which fold ten digits onto six), cubes permute them.',
           ],
         },

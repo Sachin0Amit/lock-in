@@ -994,7 +994,7 @@ export const lesson102: Lesson = {
     /* ---------------- the value ladder ---------------- */
     { kind: 'heading', text: 'The Value Ladder — the Master Craft' },
     { kind: 'para', text: 'Take the additive rule on the reals with one seed: $f(x+y) = f(x) + f(y)$ and $f(1) = 3$. No formula is given, and none is needed — the rule itself is a ladder-building machine. Climb it rung by rung and a single seed prices an infinite shelf of values.' },
-    { kind: 'para', text: 'Notice what the seed buys. The rule is one sentence, the seed is one number, and together they decide $f$ on a set no formula could enumerate — every rational, negative and positive, proper and improper. In the other direction the ladder is a *test*: a machine that claims additivity must survive the rungs, and most fail fast — the square machine dies at $(1,2)$, where $9 \ne 5$, before any cleverness is spent. This two-way power, generate and refute, is why the additive rule is the master craft: every other rule in this lesson is either a translation of it, a multiplicative cousin of it, or an iteration past it.' },
+    { kind: 'para', text: 'Notice what the seed buys. The rule is one sentence, the seed is one number, and together they decide $f$ on a set no formula could enumerate — every rational, negative and positive, proper and improper. In the other direction the ladder is a *test*: a machine that claims additivity must survive the rungs, and most fail fast — the square machine dies at $(1,2)$, where $9 \\ne 5$, before any cleverness is spent. This two-way power, generate and refute, is why the additive rule is the master craft: every other rule in this lesson is either a translation of it, a multiplicative cousin of it, or an iteration past it.' },
     { kind: 'derivation', title: 'Climbing the additive ladder from one seed', statement: 'Let $f$ satisfy $f(x+y) = f(x) + f(y)$ on the reals with $f(1) = 3$. Derive $f(0)$, the natural rungs, the negative rungs, and the rational rungs.', steps: [
       { label: 'The zero rung', formula: 'f(0) = f(0) + f(0)', explanation: 'Set $x = y = 0$: the value $f(0)$ equals its own double, and the only number that does is $0$. So $f(0) = 0$ — forced, never assumed.' },
       { label: 'The natural rungs', formula: 'f(n+1) = f(n) + f(1)', explanation: 'Set $y = 1$: each natural is the previous rung plus the seed. This is a recurrence, and the domino principle of \`aa-mathematical-induction-the-domino-principle\` runs it from $f(0) = 0$ to $f(n) = 3n$ for every natural $n$.' },
@@ -1104,7 +1104,7 @@ export const lesson102: Lesson = {
     { kind: 'list', marker: 'roman', items: [
       'the reflection $f(x) = c - x$ — every mirror read about the vertical axis $x = c/2$;',
       'the reciprocal $f(x) = 1/x$ — undoing itself on both sides of zero;',
-      'the coordinate swap $(x, y) \mapsto (y, x)$ — the transposition that chapter 1 used to define symmetry itself.',
+      'the coordinate swap $(x, y) \\mapsto (y, x)$ — the transposition that chapter 1 used to define symmetry itself.',
     ] },
     { kind: 'example', title: 'Illustration 8 — Verify that $f(x) = 7 - x$ and $f(x) = 1/x$ ($x \\ne 0$) are involutions, pricing $f(f(3))$ and $f(f(2))$ respectively.', steps: [
       'Split: the reflection — $f(3) = 4$ and $f(4) = 7 - 4 = 3$, so $f(f(3)) = 3$; symbolically $7 - (7 - x) = x$.',

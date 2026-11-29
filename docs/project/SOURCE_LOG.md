@@ -3681,3 +3681,31 @@ STUDY-NEVER-REPRODUCE absolute: every figure, Illustration, quiz item and exerci
 - **The Drive library — CHECKED this run:** docs/research/DRIVE_TOC_SURVEY.md is the Mathematics shelf's evidence base (42 Cengage modules + 11 classics); NO engineering friction book exists there; scripts/download_drive_file.sh unused for this chapter (the honest no-op). The two real-book registers (Beer 9e + Hibbeler 14e) live-verified online serve as the book references per the 'at least one a real book when any exists' clause.
 - **Sibling scan:** engineering-mechanics ch.1 (the FBD machinery; the frictionless-pulley idealization ch.4 prices honestly), ch.2 (moments/couples for tipping and disc-friction balances), ch.3 (two-force members not consumed here). Theory-of-machines holds the future belt-DRIVE design content (cross-referenced, not duplicated).
 - **Study-never-reproduce absolute:** every witness, figure, exercise and quiz item shipped in ch.4 is OUR OWN, engine-pinned (pin_check_mech401.py 120/120; verify-eng-mech-ch04.ts rides RUN 6's close).
+
+## 2026-11-30 — MATHS RUN 138 (GEOMETRY ch.9 'Areas: Heron's Formula and the Plane Region' — the reference scan)
+
+- **The real book (fetched):** NCERT Mathematics, class 9, chapter 12 "Heron's Formula" — the official
+  textbook PDF downloaded via the mirror (temporary-references/ncert9-ch12-heron.pdf, pdftotext-extracted
+  to ncert9-ch12.txt): Heron of Alexandria ~10-75 CE, Metrica Book I and the encyclopedic mensuration
+  canon; the s(s-a)(s-b)(s-c) statement with the semiperimeter; the right-triangle cross-check discipline
+  (the 24-32-40 park at 384 both ways); worked-example structures (two sides 8/11 + perimeter 32; the
+  120-80-50 park; ratio 3:5:7 with perimeter 300 -> 1500sqrt3; the 240-200-360 field split; the rally
+  two-triangle sweep) and exercise archetypes (the equilateral signal board with perimeter 180; the
+  122-22-120 advertisement wall). Every number shipped in ch.9 is OUR OWN; the book informs structure and
+  archetypes only (study-never-reproduce absolute).
+  https://ncert.nic.in/pdf/publication/exemplarproblem/classIX/mathematics/ieep212.pdf (exemplar listing);
+  https://static.qumath.in/static/website/old-cdn-static/ncert-solutions/ncert-books-class-9-maths-chapter-12.pdf (the chapter PDF fetched)
+- **Internet canon:** Wikipedia "Heron's formula" (the factored form 16K^2 = (a+b+c)(-a+b+c)(a-b+c)(a+b-c);
+  Brahmagupta's cyclic-quadrilateral generalization K = sqrt((s-a)(s-b)(s-c)(s-d)) as the stated door;
+  the formula's reduction to elementary algebra; the Archimedes-attribution scholarship named honestly).
+  https://en.wikipedia.org/wiki/Heron%27s_formula
+- **Sibling books (in-repo):** geometry chs 1-8 (the undefined words + postulates ground the area
+  postulates A1/A2; the Pythagoras lesson geo-pythagoras-proved-the-theorem-earned powers every
+  foot-split; the parallelogram family geo-parallelograms-and-their-family-tree anchors the cut-and-slide;
+  the ch.8 equilateral bisection banks the 30-60-90 ratios for 9.3's segment decompositions);
+  foundation-mathematics ch-08 and advanced-algebra ch-03 (earlier sector appearances, cross-checked for
+  the (theta/360)*pi*r^2 machine); advanced-algebra ch.3 (the surd craft the 9.2 irrational areas exercise).
+- **Verify-first record:** scripts/pin_check_geo138.py 98/98 GREEN (the Heron battery incl. 13-14-15 -> 84,
+  the AL algebra with the second base choice 8.4/11.2, the factored form, Brahmagupta 48, sector/segment
+  machines, the n-gon census to pi with Archimedes' bounds, the composite rosters, quiz keys 32014/41023/14302
+  distinct vs ALL 37 shipped); docs/research/geo-ch09-wip/v-geo901.ts 58/58 GREEN.

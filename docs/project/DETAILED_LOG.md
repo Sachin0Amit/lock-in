@@ -4122,3 +4122,20 @@ Step-0 pull reconciled the 1859-file mode-flip artifact + two untracked collider
 Swarm: wave 1 (4 fresh parallel) all dead — mech403 staged both files; wave 2 (3 fresh + the mech403 completion retry) — THE RETRY LANDED (v-mech403.ts 114/114 = 63 engine + 51 pins; part-mech403.ts 1,089 lines, 9,508 words, key [0,2,1,3,3], 5+4 figures, 15 exercises L1-L6, census table), three fresh seats dead; wave 3 (3 part-only seats) all dead, nothing staged; wave 4 (one solo) dead. 8 dead launches / 1 landed — the chemistry RUN 1 wall class. Engine-vs-spec: two 6-dp spec slips refused (1.874456, 0.772741), two label collisions fixed at part level.
 
 Budget close: ~40 min left with 3 seats + assembly + the full battery ahead — the 35-minute law: ship the bank + the one complete seat, end clean, no src/ touched (physics RUN 1 / chemistry RUN 1 precedent). RUN 6 re-briefs 401/402/404 from the same specs, then assemble_eng4.py + verify-eng-mech-ch04.ts + the battery + the chapter close.
+
+
+## RUN 138 — 2026-11-30 (the 02:05 IST fire, job 555200)
+
+Riders first: the eaten-TeX shelf debt (72 hits: advanced-algebra 54 + arithmetic-number-systems 18)
+CLOSED — fix-eaten-latex-run138.py (the run-137 fixer widened to mathematics), an off-by-one caught by
+the post-fix re-audit and fixed, 158 backslashes doubled across 10 files, re-audit 0 repo-wide, tsc
+lane-clean. The deferred ch.8 E2E grid CLOSED — the rider agent banked gen-geo138-e2e.py (live-DOM
+calibrated) before dying; e2e-geo-ch8.sh ran ALL GREEN (0 FAIL; quiz 5/5 live on all four pinned keys;
+dark pass included). The ch.9 bank opened: GEO_CH09_MASTER_PLAN.md, the NCERT class-9 ch.12 real book
+fetched and extracted, pin_check_geo138.py 98/98 (6 spec literals corrected by the engine), three
+self-contained seat specs. THE SWARM WALL: 7 consecutive dead Task calls (the 3-seat wave + rider, a
+2-seat relaunch, a fast-tier solo) — the amendment-5 ladder's final rung fired and lesson 9.1 was
+ORCHESTRATOR-WRITTEN whole: 10 sections, 2 Illustrations, 3 derivations, 1 tagged equation, 1 witness
+table, quiz [3,2,0,1,4] (distinct vs 37 shipped), 15 exercises L1-L6, 8 body + 3 solution SVGs, 6,520
+words; v-geo901.ts 58/58 ALL GREEN. Honest scope: ch.9 1 of 3 banked; no assembly, no book.ts swap
+(nothing half-gated ships — the chemistry RUN 1 precedent); RUN 139 closes the chapter from the bank.
