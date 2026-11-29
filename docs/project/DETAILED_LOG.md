@@ -4001,3 +4001,16 @@ Step-0 pull ff 1d6527b..744eb56 (run-1 commits; mode-flip artifact reset). RIDER
 - Gates: tsc 38 errors all pre-existing hss wh-ch03-wip (0 ENG); lint 0; lib:pack + lib:check PASS (260 lessons); routes 200 x3; e2e 96/96 (2 lessons x 1280/390/dark x 16 checks; quiz keys 31023/10231 scored 5/5 live); VLM 30 crops light+dark round 1 nine sites → round 3 30/30 PASS; e2e re-run 96/96.
 - Ship: COMMIT-EARLY + close-out; ledgers + WORK_INVENTORY; pointer re-pointed to ch.3 (with the leak-line trim note for RUN 4).
 - Deferrals: none — the chapter closed COMPLETE in the run.
+
+## 2026-11-29 — ENG RUN 4 (the 19:35 IST fire): engineering-mechanics ch.3 'Structural Analysis' OPENED + CLOSED COMPLETE 3 of 3 (the whole-chapter swarm, one seat relaunched after a gateway death)
+
+- Step-0: synced at 81df2d5; clean tree; no recycle.
+- Census: the 'Engineering Aptitude...' Drive-TOC leak line TRIMMED (the MECH_CH01 trim law landed); honest 3-lesson shape; Z23 asserts the line gone from book.ts.
+- Reference-scan-first: banked survey + LIVE catdir.loc.gov Beer 9e ch.6 full register (6.1-6.12) + Hibbeler 14e ch.5-6 + NPTEL truss arc; logged under eng-mech-ground-ch03.
+- Verify-first: pin_check_mech301.py with an exact Fraction truss solver — 70/70; four first-draft check-line slips + NINE spec pins refused by the seats' engines (the pulley-bracket rope x-component 800 → 1400, the portal-frame shape, Ex3/Ex11 1500/1200/−1125/900/375, the E influence −1/2, the 4-member 'cut', the bell crank's zero arm, two exercise signs) — every catch recorded in the master plan and the specs' correction notes.
+- Swarm: mech301 108/108 (8,223 words, 5 + 5 figures); mech303 117/117 (10,681 words, 5 + 3); mech302 died after staging (complete v-file + 922-line part with the @@MORE@@ placeholder) → the amendment-5 smaller-spec relaunch landed 107/107 (12,848 words, 15 exercises 2/3/3/3/2/2, 5 solution figures).
+- Integration: the v-file-relative part reads redirected to the wip part; the wrapper prints failing check names; the STATUS regex adapted.
+- Assembly: assemble_eng3.py → ch-03.ts 3,401 lines / 31,750 words; verify-eng-mech-ch03.ts 369/369 ALL GREEN (108 + 107 + 117 + Z 37); book.ts chapter3 swap with the leak line trimmed.
+- Gates: tsc 0 ENG (38 pre-existing hss); lint 0; lib:pack + lib:check PASS (263 lessons); routes 200 x3; live KaTeX errors 0 x3; e2e 144/144 (re-run 96/96 after fixes); VLM 42 crops — round 1 two PASS lessons + one site, round 2 one new label-vs-line site in 3.2, round 3 42/42 PASS.
+- Ship: COMMIT-EARLY + close-out; ledgers + WORK_INVENTORY; pointer re-pointed to ch.4 (the five-line friction census reconciled next run).
+- Deferrals: none.

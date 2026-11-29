@@ -3,16 +3,16 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Engineering Mechanics — the first book of the Engineering shelf (Mechanical branch, the shelf’s foundation).
  *
- * STATUS: IN-PROGRESS (ENG RUN 3, 2026-11-29 — chs 1-2 COMPLETE: ch.1
- * 'The Statics Frame' 3/3 (RUN 1-2, 28,410 words); ch.2 'Moments and
- * Rigid-Body Equilibrium' CLOSED COMPLETE 2 of 2 THIS RUN — 2.1 'Moments,
- * Couples and Their Algebra' (mech201, 130/130, 10,777 words) + 2.2
- * 'Distributed Loads and Their Resultants' (mech202, 103/103, 9,134
- * words); verify-eng-mech-ch02 2-section + CLOSED-Z census green; the
- * honest 2-lesson census (no unit-review seat); the ch.3 'Engineering
- * Aptitude...' plannedLessons line is a known Drive-TOC leak that rides
- * RUN 4's reconciliation per the MECH_CH01 trim law; 8 chapters remain
- * planned).
+ * STATUS: IN-PROGRESS (ENG RUN 4, 2026-11-29 — chs 1-3 COMPLETE: ch.1
+ * 'The Statics Frame' 3/3 (28,410 words); ch.2 'Moments and Rigid-Body
+ * Equilibrium' 2/2 (20,068 words); ch.3 'Structural Analysis' CLOSED
+ * COMPLETE 3 of 3 THIS RUN — 3.1 'Trusses: the Method of Joints' (mech301,
+ * 108/108, 8,223 words), 3.2 'Trusses: the Method of Sections' (mech302,
+ * 107/107, 12,848 words), 3.3 'Frames and Machines: Multi-force Members'
+ * (mech303, 117/117, 10,681 words); verify-eng-mech-ch03 3-section +
+ * CLOSED-Z census green; the 'Engineering Aptitude...' Drive-TOC leak line
+ * trimmed per the MECH_CH01 trim law — the honest 3-lesson shape; 7 chapters
+ * remain planned).
  *
  * POSITIONING (no-duplication contract): Engineering Mechanics owns the pure mechanics of rigid bodies — equilibrium and plane motion. Strength of Materials grows the deformable body from its statics; Theory of Machines applies its dynamics to links and gears; Lagrange’s equation hands off to the mathematics shelf’s variational arc (Mathematical Methods for Engineering). Physics mechanics belongs to the future Physics shelf (cross-reference when planned).
  *
@@ -31,27 +31,15 @@ import type { Book, Chapter } from '../../../types'
  */
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 const chapters: Chapter[] = [
   chapter1,
 
   chapter2,
 
-  {
-    number: 3,
-    slug: 'structural-analysis',
-    title: 'Structural Analysis',
-    summary:
-      'The classic determinate structures: plane trusses by the method of joints and the method of sections (zero-force members read honestly), space trusses, frames and machines analysed member-by-member — every member a two-force member or not, said out loud. The chapter the civil shelf\u2019s Structural Engineering book leans on for its determinate catalogue.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Trusses: the Method of Joints',
-      'Trusses: the Method of Sections',
-      'Frames and Machines: Multi-force Members',
-      'Engineering Aptitude Covering Logical Reasoning And Analytical Ability',
-    ],
-  },
+  chapter3,
+
   {
     number: 4,
     slug: 'friction-and-its-applications',
