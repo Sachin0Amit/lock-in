@@ -3,9 +3,11 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Anatomy — the first book of the Medical Sciences shelf.
  *
- * STATUS: PLANNED (Medical Sciences full-shelf planning pass, 2026-11-16) — 8 chapters /
- * 37 planned lessons, zero written. Lesson ids will use the `anat-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane run 4, 2026-11-30) — ch.1 'The
+ * Language and the Planes' COMPLETE (4 written lessons — the medical-
+ * sciences shelf's FIRST written chapter); chapters 2-8 planned (33
+ * planned lessons). Lesson ids use the `anat-` prefix (verified unused
+ * across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Anatomy owns the human regional-and-clinical register. The general-and-comparative architecture belongs to the biology shelf’s animal-anatomy (the sibling views — the general there, the human clinic here); the embryology’s full arc to developmental-biology with the congenital-abnormality register priced here for the clinic; the physiology belongs to medical-physiology; the histology to histology; the NEET-and-FMGE lines are priced here.
  *
@@ -14,22 +16,10 @@ import type { Book, Chapter } from '../../../types'
  * - Guyton-and-Hall’s unit arc cross-referenced for the physiological correlate (the Introduction-and-Cell unit read this pass).
  * - The NCERT class 11-12 human-structure lines as the school ladder (the NEET register).
  */
+import { chapter1 } from './ch-01'
+
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'language-planes',
-    title: 'The Language and the Planes',
-    summary:
-      'The professional register opened: the anatomical position as the convention that makes every description repeatable; the directional terms (proximal-and-distal, medial-and-lateral, superficial-and-deep, ipsilateral-and-contralateral) fixed by drill; the planes (the sagittal, coronal and transverse) with the imaging correlate — the axial CT slice and the MRI\u2019s three-plane honesty; the body\u2019s cavities and the nine-region abdominal map with the quadrant alternative; the structural hierarchy (bone, muscle, fascia, viscera) named for the dissection register; and the clinical craft — why the language matters (the surgical safety register: the correct-side and correct-site honesty priced straight).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Position and the Terms by Drill',
-      'The Three Planes with the Imaging Correlate',
-      'The Nine-Region Map Held',
-      'The Surgical-Safety Honesty',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'upper-limb',
@@ -146,7 +136,7 @@ export const anatomy: Book = {
   discipline: 'medical-sciences',
   level: 'Undergraduate MBBS core (the professional register; the general register owned by the biology shelf)',
   description: 'The medical anatomical discipline: the language and planes first (the anatomical position, the directional terms, the planes and the imaging cross-sections); the regional register — the upper limb from the shoulder\u2019s brachial plexus to the hand\u2019s thenar eminence; the thorax with its walls, the pleural cavities, the mediastinum and the heart\u2019s surface anatomy; the abdomen\u2019s nine-region map with the peritoneal reflections and the retroperitoneal organs; the pelvis and lower limb with the pelvic diaphragm and the femoral triangle; the head and neck with the triangles, the cranial nerves\u2019 exits and the cervical fascia; the neuroanatomy core (the spinal cord\u2019s tracts, the brainstem\u2019s levels, the basal ganglia, the ventricles and the cortical lobes with the internal capsule\u2019s honesty); the embryological view cross-referenced for the congenital register; the sectional-and-imaging correlate (the CT and MRI planes read with the landmarks); and the living-and-clinical craft — the surface projections, the percussion-and-auscultation landmarks and the common nerve-injury registers priced for the ward.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#dc2626', '#450a0a'],
   chapters,
 }

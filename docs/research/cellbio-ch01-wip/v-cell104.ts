@@ -71,7 +71,7 @@ for (const b of L.blocks) {
       break
     case 'quiz':
       for (const it of b.items) {
-        add(it.q + ' ' + it.explain + ' ' + (it.title ?? ''))
+        add(it.q + ' ' + it.explain)
         for (const o of it.options) add(o)
       }
       break

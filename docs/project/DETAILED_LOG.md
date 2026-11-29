@@ -4154,3 +4154,4 @@ palette, invented 'Trinity/Vega' content) — discarded. Orchestrator-writes del
 Harnesses: gen_pf_harnesses.py SEATS -> 4; v-pf103 13/13+56/56, v-pf104 13/13+56/56; v-pf101/v-pf102
 re-run green. Strict tsc (ignoreConfig, --strict) on both new parts: 0 errors. Budget: the 35-minute
 law deferred 1.5 + 1.R + assembly + the full battery to RUN 3; no src/ touched; tree clean.
+| 2026-11-30 | exam-gap RUN 4 | anatomy ch.1 'The Language and the Planes' CLOSED 4/4 (anat101 53/53 8,001w; anat102 50/50 orchestrator-built 6,106w; anat103 48/48 orchestrator-built 6,004w; anat104 46/46 slim-retry 6,632w; pin 42/42; verify 70/70; pack 301 written; routes 200; overlap audit 0; live quiz 5/5 x4 on keys; topic-coverage 758/758; toc 4023/4023) + the cell VLM sweep rider 58 crops with the equation-exclusion fix (1.1/1.2 PASS; 1.3/1.4 real figure defects found, fixes ride run 5) + mcat/fmge/usmle-step1 registry duty |

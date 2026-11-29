@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 04:09:18 (Asia/Kolkata)",
+  "generated": "2026-11-30 04:11:20 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -53626,25 +53626,269 @@
         "discipline": "medical-sciences",
         "level": "Undergraduate MBBS core (the professional register; the general register owned by the biology shelf)",
         "description": "The medical anatomical discipline: the language and planes first (the anatomical position, the directional terms, the planes and the imaging cross-sections); the regional register — the upper limb from the shoulder’s brachial plexus to the hand’s thenar eminence; the thorax with its walls, the pleural cavities, the mediastinum and the heart’s surface anatomy; the abdomen’s nine-region map with the peritoneal reflections and the retroperitoneal organs; the pelvis and lower limb with the pelvic diaphragm and the femoral triangle; the head and neck with the triangles, the cranial nerves’ exits and the cervical fascia; the neuroanatomy core (the spinal cord’s tracts, the brainstem’s levels, the basal ganglia, the ventricles and the cortical lobes with the internal capsule’s honesty); the embryological view cross-referenced for the congenital register; the sectional-and-imaging correlate (the CT and MRI planes read with the landmarks); and the living-and-clinical craft — the surface projections, the percussion-and-auscultation landmarks and the common nerve-injury registers priced for the ward.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "language-planes",
             "title": "The Language and the Planes",
-            "summary": "The professional register opened: the anatomical position as the convention that makes every description repeatable; the directional terms (proximal-and-distal, medial-and-lateral, superficial-and-deep, ipsilateral-and-contralateral) fixed by drill; the planes (the sagittal, coronal and transverse) with the imaging correlate — the axial CT slice and the MRI’s three-plane honesty; the body’s cavities and the nine-region abdominal map with the quadrant alternative; the structural hierarchy (bone, muscle, fascia, viscera) named for the dissection register; and the clinical craft — why the language matters (the surgical safety register: the correct-side and correct-site honesty priced straight).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Position and the Terms by Drill",
-              "The Three Planes with the Imaging Correlate",
-              "The Nine-Region Map Held",
-              "The Surgical-Safety Honesty"
+            "summary": "The professional register opened: the anatomical position as the convention that makes every description repeatable; the six directional pairs drilled; the three planes with the imaging correlate (the axial CT slice as the transverse section made physical, the Hounsfield scale’s linear arithmetic); the body’s cavities and the abdomen’s two maps — four quadrants from two planes, nine regions from four — held with the organ register and McBurney’s point’s one-third arithmetic; and the surgical-safety honesty — the Universal Protocol’s three components and the WHO checklist’s 19 items (7+7+5) with the Haynes trial’s numbers, the language priced as the safety instrument it is.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "anat-the-position-and-the-terms-by-drill",
+                "number": "1.1",
+                "title": "The Position and the Terms by Drill",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8001,
+                "readMins": 40,
+                "concepts": [
+                  "anatomical position",
+                  "directional pairs",
+                  "midline as datum",
+                  "proximal and distal",
+                  "supine, prone, lateral decubitus",
+                  "axial and appendicular"
+                ],
+                "objectives": [
+                  "State the 5 components of the anatomical position and explain why the convention exists at all.",
+                  "Use the 6 directional pairs correctly, including their registers (limb only proximal/distal; trunk register ventral/dorsal).",
+                  "Name the ward patient positions (supine, prone, lateral decubitus) and split the body into axial and appendicular divisions.",
+                  "Build locating sentences with the object + reference + term frame, and repair broken ones.",
+                  "Avoid the classic traps: patient left vs observer right, proximal/distal on the trunk, and unnamed references."
+                ],
+                "prerequisites": [],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 25,
+                  "callout": 6,
+                  "list": 3,
+                  "figure": 4,
+                  "terms": 1,
+                  "table": 1,
+                  "derivation": 1,
+                  "equation": 1,
+                  "formula": 1,
+                  "example": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 5
+              },
+              {
+                "id": "anat-the-three-planes-with-the-imaging-correlate",
+                "number": "1.2",
+                "title": "The Three Planes with the Imaging Correlate",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6106,
+                "readMins": 31,
+                "concepts": [
+                  "sagittal plane",
+                  "coronal plane",
+                  "transverse plane",
+                  "midsagittal",
+                  "axial CT slice",
+                  "Hounsfield unit",
+                  "windowing"
+                ],
+                "objectives": [
+                  "Name the three anatomical planes and state what each divides",
+                  "Distinguish the midsagittal plane from the parasagittal family",
+                  "Convert between an imaging label and the anatomical plane it names",
+                  "Compute Hounsfield values from the linear definition",
+                  "Explain the 262,144-sample arithmetic of a standard CT matrix"
+                ],
+                "prerequisites": [
+                  "anat-the-position-and-the-terms-by-drill"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 25,
+                  "callout": 5,
+                  "figure": 5,
+                  "list": 2,
+                  "heading": 2,
+                  "equation": 1,
+                  "derivation": 1,
+                  "formula": 1,
+                  "table": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "anat-the-nine-region-map-held",
+                "number": "1.3",
+                "title": "The Nine-Region Map Held",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6004,
+                "readMins": 30,
+                "concepts": [
+                  "body cavities",
+                  "diaphragm divider",
+                  "nine regions",
+                  "four quadrants",
+                  "subcostal plane",
+                  "transtubercular plane",
+                  "McBurney's point"
+                ],
+                "objectives": [
+                  "Reproduce the body’s cavity map and the diaphragm’s division",
+                  "Build the nine regions from their four planes and name all nine cold",
+                  "Choose honestly between the quadrant and region schemes",
+                  "Assign the major organs to their regions at survey depth",
+                  "Construct McBurney’s point from the one-third fraction"
+                ],
+                "prerequisites": [
+                  "anat-the-position-and-the-terms-by-drill",
+                  "anat-the-three-planes-with-the-imaging-correlate"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 27,
+                  "heading": 4,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "formula": 1,
+                  "example": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "anat-the-surgical-safety-honesty",
+                "number": "1.4",
+                "title": "The Surgical-Safety Honesty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6632,
+                "readMins": 33,
+                "concepts": [
+                  "wrong site surgery as a never event",
+                  "the Universal Protocol of 2004",
+                  "the WHO Surgical Safety Checklist 2009",
+                  "Sign In, Time Out and Sign Out phases",
+                  "the Haynes NEJM 2009 mortality evidence",
+                  "laterality as the marking grammar",
+                  "checklists as a floor, not a cure"
+                ],
+                "objectives": [
+                  "Recount the never event register for wrong site surgery with its honest denominators",
+                  "Name the three components of the Universal Protocol and the three phases of the WHO checklist with their item counts",
+                  "Recompute the Haynes 2009 absolute and relative reductions from the raw rates",
+                  "Run a complete Time Out script for an appendicectomy using exact laterality and region language",
+                  "State, without flinching, what a checklist can and cannot fix"
+                ],
+                "prerequisites": [
+                  "anat-the-three-planes-with-the-imaging-correlate",
+                  "anat-the-nine-region-map-held"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 16,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "formula": 2,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 26743
           },
           {
             "number": 2,
@@ -59358,14 +59602,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 540,
-      "totalLines": 299257,
+      "srcFilesTracked": 541,
+      "totalLines": 301998,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 260576,
+        "src/data/library (content model + books)": 263317,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -59646,13 +59890,13 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 37 researched with mathUnits + coverage maps, 10 adjacent, 12 not-applicable",
-      "entries": 59,
-      "researched": 37,
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 40 researched with mathUnits + coverage maps, 10 adjacent, 11 not-applicable",
+      "entries": 61,
+      "researched": 40,
       "adjacent": 10,
-      "notApplicable": 12,
-      "india": 23,
-      "intl": 36,
+      "notApplicable": 11,
+      "india": 24,
+      "intl": 37,
       "gate": "scripts/verify_topic_coverage.ts section I (standing gate — must stay green on every ship)"
     }
   },
@@ -94218,12 +94462,12 @@
       ]
     },
     {
-      "sha": "29d7d333efe62b01b627fd23d051fc9cedb8a0e6",
-      "short": "29d7d33",
+      "sha": "073fc8856e672d008defb9ea58af738fab820674",
+      "short": "073fc88",
       "date": "2026-11-29 22:38",
       "message": "figures lane RUN 3: FM lesson 1.3 fm-rounding-and-estimating enriched — Pass A clean (2 body figures DOM 0 issues + VLM light+dark PASS, two cosmetic nits logged), Pass B bus-depot isometric-diorama raster (style slot 3; rally scene rejected after 3 clipped generations per the pick-another-scene law; VLM 5-point PASS first pass; text-free per 3.3; prose reference clause added), Pass C five solution SVGs (L1Q1 rounding ladder 6,749->6,750/6,700/7,000 moves 1/49/251; L2Q1 bus capacity bracket zoomed axis 1,293 short-28/spare-27; L4Q2 wallet ladder 2,012/2,040/2,100; L5Q1 four-midpoint bound board error 200 attained; L6Q1 half-even cancellation +5-5+5-5=0) — generator scripts/gen-fm13-solution-figures.py recomputed coordinates, first drafts' 21 DOM collisions fixed at source (860-wide viewBox + annotation column), re-audit 0 issues x7, every drawn value code-verified; gates tsc 0 lane-scoped (sibling wip untouched), lint 0, pack v2 verify PASS, route 200, KaTeX 0/138, expanded DOM audit 0 x7, e2e-fm-13 updated ALL PASS 1280+390 (7 figs after expand, raster naturalWidth>0, quiz 5/5, console 0); ledgers (audit log +8, SOURCE_LOG 4-generation provenance, queue rebuilt + entry 7 figs, pointer -> fm-addition-carrying styleCursor 4, inventory + PROGRESS sync)",
       "filesChanged": 14,
-      "insertions": 2894,
+      "insertions": 3057,
       "deletions": 2159,
       "files": [
         {
@@ -94258,7 +94502,7 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 9,
+          "add": 172,
           "del": 8
         },
         {
@@ -94297,34 +94541,206 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "06a54b21e9d210e306cbd48612fc25c72838344f",
+      "short": "06a54b2",
+      "date": "2026-11-29 22:39",
+      "message": "WORKLOG: figures lane RUN 3 push record (FIRST-SHIPPED-STANDS onto the physics RUN 2 landing, synced HEAD 073fc88)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5444f298a017c2261692783a0b2602e8a563c678",
+      "short": "5444f29",
+      "date": "2026-11-29 22:38",
+      "message": "EXAM-GAP LANE RUN 4: anatomy ch.1 'The Language and the Planes' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 3 (medical-sciences, the shelf's FIRST written chapter) — STEP 0 pull-first onto a129424 (the run-3 push already on the remote; this delivery = the authorized re-fire per the MANUAL-RUN law; mode-noise silenced, stray auto-commit dropped); RIDERS: the cell-biology ch.1 VLM light+dark sweep with THE EQUATION-EXCLUSION FIX (border-l-2 solution-rail targeting, /katex/i ancestors excluded, mount retries) — 58 crops, 1.1 and 1.2 14/14 PASS each, 1.3/1.4 OVERALL FAIL surfacing FIVE real label defects in the shipped run-3 figures (fixes ride run 5, documented); THE CHAPTER: pin_check_anat101.py 42/42 verify-first (WHO 19=7+7+5, Haynes 1.5->0.8 / 11.0->7.0 with 46.7%/36.4% relatives, 3,733+3,955=7,688, Universal Protocol 2004-07-01, 1/113,000 + 40x52=2,080, Hounsfield 0/-1000/+1000/+500 + the 1000-HU contrast, 512x512=262,144, planes L3/L5/L1, McBurney 1/3 with 12->4+8); the swarm: anat101 53/53 8,001w (4+5), anat102 50/50 ORCHESTRATOR-BUILT after double empty seat deaths 6,106w (5+4), anat103 48/48 ORCHESTRATOR-BUILT 6,004w (4+3, one dedup pass + one key realignment), anat104 46/46 slim-retry 6,632w (4+3); assemble_anat1.py -> ch-01.ts 2,750 lines + book.ts swap + book status in-progress; verify-anat-ch01.ts 70/70 ALL GREEN (keys [[2,0,4,1,3],[0,3,2,4,1],[4,1,3,0,2],[1,4,0,2,3]] pairwise + safety-distinct; census 2/3/3/3/2/2 x4 steps-array; chapter 26,743 words); GATES: lint 0 errors, tsc 0 new (151 sibling-lane debt stands; our own run-3 v-cell104 engine error repaired it.title->it.q, engine re-green), pack v2 297->301 written + lib:check PASS, routes 200 x4 + book (dev server died post-pack and was restarted, the run-3 precedent), SVG overlap audit 0 x4, live battery quiz 5/5 x4 on pinned keys + KaTeX 0 + solutions expand + no overflow at 1280 (the full 3-viewport dark grid + the anat VLM sweep ride run 5), topic-coverage 764/764 + toc-as-lessons 4023/4023; RESEARCH DUTY (the new-discipline flagship verification): mcat upgraded researched with the honest indirect scope, fmge + usmle-step1 ADDED researched from NBEMS + usmle.org official materials — 61 exams / 40 researched; pointer -> rotation slot 4 (economics-commerce / microeconomics ch.1); scripts whitelisted",
+      "filesChanged": 29,
+      "insertions": 7323,
+      "deletions": 62,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 14,
+          "del": 9
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 71,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 8,
+          "del": 30
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anat-ch01-wip/ANAT_CH01_MASTER_PLAN.md",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anat-ch01-wip/part-anat101.ts",
+          "add": 1001,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anat-ch01-wip/part-anat102.ts",
+          "add": 507,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anat-ch01-wip/part-anat103.ts",
+          "add": 485,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anat-ch01-wip/part-anat104.ts",
+          "add": 712,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anat-ch01-wip/pin_check_anat101.py",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anat-ch01-wip/v-anat101.ts",
+          "add": 397,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anat-ch01-wip/v-anat102.ts",
+          "add": 142,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anat-ch01-wip/v-anat103.ts",
+          "add": 137,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anat-ch01-wip/v-anat104.ts",
+          "add": 172,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/v-cell104.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/assemble_anat1.py",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_cell1.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-11.page.js",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-12.page.js",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-13.page.js",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-14.page.js",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat1.sh",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_cell1.sh",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-anat-ch01.ts",
+          "add": 242,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/book.ts",
+          "add": 9,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-01.ts",
+          "add": 2750,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 68,
+    "chaptersWritten": 69,
     "chaptersInProgress": 0,
-    "lessonsWritten": 297,
-    "wordsAuthored": 2120364,
-    "termsDefined": 2782,
-    "quizItems": 1485,
-    "exerciseQuestions": 4216,
+    "lessonsWritten": 301,
+    "wordsAuthored": 2147107,
+    "termsDefined": 2805,
+    "quizItems": 1505,
+    "exerciseQuestions": 4276,
     "blockTotals": {
-      "para": 5727,
-      "callout": 2247,
-      "heading": 2048,
-      "list": 373,
-      "terms": 358,
+      "para": 5820,
+      "callout": 2268,
+      "heading": 2067,
+      "list": 379,
+      "terms": 362,
       "image": 15,
-      "equation": 558,
-      "figure": 921,
-      "derivation": 693,
-      "table": 569,
-      "example": 1750,
-      "quiz": 297,
-      "exercises": 297,
-      "formula": 1327,
+      "equation": 560,
+      "figure": 938,
+      "derivation": 697,
+      "table": 573,
+      "example": 1759,
+      "quiz": 301,
+      "exercises": 301,
+      "formula": 1332,
       "algorithm": 64
     }
   }

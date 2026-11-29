@@ -1010,11 +1010,27 @@
       "region": "International",
       "category": "medical-entrance",
       "conductor": "AAMC",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — no mathematics section (chem/phys/bio carry the arithmetic)",
+      "status": "researched",
+      "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: scope verified against the AAMC-corroborated content frame — the MCAT tests biological/biochemical, chemical/physical and psychological foundations; GROSS ANATOMY IS NOT A DEDICATED MCAT DOMAIN: the exam reaches this chapter's ground only through its organ-system passages. The anatomy book serves MCAT indirectly (the position/plane language in bio-passage framing); the physiology register belongs to the medical-physiology book per the shelf's no-duplication contract)",
       "mathSection": "-",
       "mathUnits": [],
-      "coverageMap": []
+      "coverageMap": [
+        "anatomy"
+      ],
+      "coverageDetail": [
+        {
+          "book": "anatomy",
+          "chapter": 1,
+          "lessons": [
+            "anat-the-position-and-the-terms-by-drill",
+            "anat-the-three-planes-with-the-imaging-correlate",
+            "anat-the-nine-region-map-held",
+            "anat-the-surgical-safety-honesty"
+          ],
+          "examUnit": "Biological foundations passages (indirect: the anatomical language of the bio/biochem frames)"
+        }
+      ],
+      "note": "upgraded from not-applicable at run 4 with the honest indirect-scope verdict (AAMC frame; no dedicated anatomy domain)"
     },
     {
       "id": "ucat",
@@ -1542,6 +1558,58 @@
         "statistics",
         "quantitative-aptitude"
       ]
+    },
+    {
+      "id": "fmge",
+      "name": "FMGE (Foreign Medical Graduate Examination)",
+      "region": "India",
+      "category": "medical-licensure",
+      "conductor": "NBEMS (National Board of Examinations in Medical Sciences)",
+      "status": "researched",
+      "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: the NBEMS screening test for foreign medical graduates runs twice yearly; the syllabus spans 19 MBBS subjects in two papers — Part A pre-clinical + para-clinical (ANATOMY FIRST AMONG THE PRE-CLINICAL), Part B clinical; anatomy-1 'The Language and the Planes' closes the language/planes/regions entry ground)",
+      "coverageMap": [
+        "anatomy"
+      ],
+      "coverageDetail": [
+        {
+          "book": "anatomy",
+          "chapter": 1,
+          "lessons": [
+            "anat-the-position-and-the-terms-by-drill",
+            "anat-the-three-planes-with-the-imaging-correlate",
+            "anat-the-nine-region-map-held",
+            "anat-the-surgical-safety-honesty"
+          ],
+          "examUnit": "Pre-clinical: Anatomy (the professional register: position, terms, planes, regions, quadrants)"
+        }
+      ],
+      "note": "added at run 4 from NBEMS + corroboration (Collegedunia/Shiksha/PW 2026 syllabus pages name Anatomy first in the pre-clinical register)"
+    },
+    {
+      "id": "usmle-step1",
+      "name": "USMLE Step 1",
+      "region": "International (United States)",
+      "category": "medical-licensure",
+      "conductor": "NBME / FSMB (the USMLE program)",
+      "status": "researched",
+      "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: verified from usmle.org official materials — Step 1 is constructed from an INTEGRATED CONTENT OUTLINE organizing basic-science material along two dimensions, organ system and physician task; foundational science is assessed within the organ-system domains; image-based stems open with the plane/region/anatomical-language ground this chapter closes)",
+      "coverageMap": [
+        "anatomy"
+      ],
+      "coverageDetail": [
+        {
+          "book": "anatomy",
+          "chapter": 1,
+          "lessons": [
+            "anat-the-position-and-the-terms-by-drill",
+            "anat-the-three-planes-with-the-imaging-correlate",
+            "anat-the-nine-region-map-held",
+            "anat-the-surgical-safety-honesty"
+          ],
+          "examUnit": "Foundational science within the organ-system domains (the plane/region language of image-based stems)"
+        }
+      ],
+      "note": "added at run 4 from usmle.org (Step 1 content outline and specifications pages)"
     }
   ],
   "coverageMaps": [

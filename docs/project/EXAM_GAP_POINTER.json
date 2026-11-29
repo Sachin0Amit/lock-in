@@ -1,7 +1,7 @@
 {
   "lane": "exam-gap (the eighth lane)",
   "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
-  "updated": "2026-11-30 (run 3 fire: cell-biology ch.1 CLOSED COMPLETE 4/4 — the rotation slot 2 visit; pointer advanced to rotation slot 3: medical-sciences / anatomy ch.1)",
+  "updated": "2026-11-30 (run 4 fire: anatomy ch.1 CLOSED COMPLETE 4/4 — the rotation slot 3 visit, the medical-sciences shelf's first written chapter; pointer advanced to rotation slot 4: economics-commerce / microeconomics ch.1)",
   "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
   "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
   "rotation": [
@@ -76,22 +76,22 @@
     }
   ],
   "researchPassState": {
-    "lastRun": 1,
+    "lastRun": 4,
     "date": "2026-11-29",
     "verdict": "the PLANNED shelf TOCs have zero hard topic gaps against the 35 researched exams (the 2026-11-10 guarantee held under the fresh 2025-26 re-check); the real gap is WRITTEN coverage - the rotation above exists to close it shelf by shelf",
-    "registryGrowth": "hkdse + singapore-h2-math + bitsat ADDED (researched); ap gained AP Precalculus; viteee + igcse upgraded adjacent->researched; 59 examinations / 35 researched",
+    "registryGrowth": "run 4: mcat scope-noted (AAMC-corroborated) + fmge ADDED researched (NBEMS two-paper pattern, Anatomy pre-clinical) + usmle-step1 ADDED researched (NBME/usmle.org integrated content outline); 59 examinations / 40 researched",
     "remainingResearch": "the adjacent entries still un-researched (clat, cds, ibps-po, sbi-po, state-pscs, state-cets, ipho, icho, ibio, ioi, ntse-inspire) - one or two per fire, only when a fire's authoring unit closes early; plus re-verify passes each quarter; the all-subjects law adds per-rotation duty: when a slot opens a NEW discipline, the researching fire first verifies that discipline's flagship exams in the registry (upgrade or add from official sources, logged in SOURCE_LOG.md)",
     "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
   },
   "current": {
-    "book": "anatomy",
+    "book": "microeconomics",
     "chapter": 1,
-    "title": "(resolve at STATE time from anatomy/book.ts plannedLessons)",
-    "discipline": "medical-sciences (rotation slot 3 — the second no-lane shelf)",
-    "why": "NEET PG / USMLE Step 1 / MCAT / FMGE / NEXT ground — no dedicated medical lane exists, so this lane serves it",
-    "plannedLessons": "(resolve at STATE time: read src/data/library/books/medical-sciences/anatomy/book.ts, take ch.1 plannedLessons whole)",
+    "title": "(resolve at STATE time from microeconomics/book.ts plannedLessons)",
+    "discipline": "economics-commerce (rotation slot 4 — the third no-lane shelf)",
+    "why": "CUET economics, UGC-NET Economics, A-Level Economics, IB Economics, AP Micro/Macro, IES ground — no dedicated econ lane exists, so this lane serves it",
+    "plannedLessons": "(resolve at STATE time: read src/data/library/books/economics-commerce/microeconomics/book.ts, take ch.1 plannedLessons whole)",
     "lessonIds": "(derive at STATE time; check the id prefix named in the book header)",
-    "method": "whole-chapter swarm per RUN_PROTOCOL v9.5; collision-check the sibling pointers at STATE time; riders: the cell-biology ch.1 VLM light+dark sweep with the equation-exclusion fix in the sweep targeting"
+    "method": "whole-chapter swarm per RUN_PROTOCOL v9.5; collision-check the sibling pointers at STATE time; NEW-DISCIPLINE duty: verify the econ flagship exams in the registry first; riders: (a) the anat ch.1 full E2E grid + VLM sweep, (b) the cell 1.3/1.4 figure fixes the run-4 sweep surfaced (five label-coordinate patches), (c) the cell 1.3/1.4 re-audit after the fix"
   },
   "queue": [
     {
@@ -200,6 +200,11 @@
       "run": 3,
       "date": "2026-11-30",
       "what": "STEP 0 pull-first found a scaffold-recycled sandbox (3-commit local history; 1,892 phantom mode-only diffs; zero novel) -> FIRST-SHIPPED-STANDS reset onto origin/main 509c8ee + DB rebuild; RIDERS cleared: the statistics ch.2 E2E grid 144/144 (two KaTeX-floor calibrations) + the VLM sweep/audit (2.2 and 2.3 10/10; 2.1 8/8 real-figure PASS + 2 capture artifacts on a KaTeX equation div — the sweep targeting needs an equation-exclusion fix, deferred to run 4 with the cell ch.1 VLM sweep); THE UNIT: biology cell-biology ch.1 CLOSED COMPLETE 4/4 (the biology shelf FIRST written lessons; 35,567 words; engines 89+39+128+183; verifier 66/66; pin check 86/86; cell E2E 192/192; pack v2 293 written; tsc 0 new from our files — 143 sibling-lane debt errors stand under FIRST-SHIPPED-STANDS); the cell102 seat died twice with empty responses -> the amendment-5 third relaunch (part-only) + the orchestrator-built engine; the plannedLessons AP-leak line dropped at close time and recorded; RESEARCH DUTY: neet-ug -> researched with the biology scope (bio = half the paper; Unit III), 59 exams / 37 researched; NEXT: rotation slot 3 medical-sciences/anatomy ch.1"
+    },
+    {
+      "run": 4,
+      "date": "2026-11-30",
+      "what": "STEP 0 pull-first found the run-3 push already on the remote (this delivery = the authorized re-fire of job 555249; the pointer had advanced) -> reset onto a129424 + mode-noise silenced; RIDERS: the cell ch.1 VLM sweep with THE EQUATION-EXCLUSION FIX (border-l-2 rail targeting, /katex/i exclusion, mount retries) — 58 crops, 1.1/1.2 14/14 PASS each, 1.3/1.4 OVERALL FAIL with FIVE real label defects in the shipped figures (fixes ride run 5); THE UNIT: anatomy ch.1 'The Language and the Planes' CLOSED COMPLETE 4/4 (26,743 words; pin 42/42; engines 53+50+48+46 — anat102/anat103 orchestrator-built after double empty seat deaths, the amendment-5 ladder; verifier 70/70; keys [[2,0,4,1,3],[0,3,2,4,1],[4,1,3,0,2],[1,4,0,2,3]]; pack 301 written; routes 200 x4; overlap audit 0; live quiz 5/5 x4 on keys; topic-coverage 758/758; toc 4023/4023; lint 0; tsc 0 new — one of our own run-3 engines repaired: v-cell104 it.title->it.q); RESEARCH DUTY: mcat scope-noted + fmge + usmle-step1 added researched, 59/40; NEXT: rotation slot 4 economics-commerce/microeconomics ch.1"
     }
   ]
 }
