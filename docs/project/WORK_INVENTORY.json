@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 13:00:48 (Asia/Kolkata)",
+  "generated": "2026-11-29 13:03:02 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -27890,7 +27890,7 @@
         "description": "The shelf’s foundation stone: everything mechanical, electrical and civil that follows assumes this book’s discipline. Force vectors and the free-body diagram as the engineer’s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange’s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -28110,14 +28110,150 @@
             "slug": "moments-and-rigid-equilibrium",
             "title": "Moments and Rigid-Body Equilibrium",
             "summary": "Moment of a force about a point and about an axis, couples and moment couples, moving a force along its line of action, distributed loads reduced to their resultants, and equilibrium of the rigid body in two and three dimensions — including two- and three-force members and the bearing reactions that real machines impose.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Moments, Couples and Their Algebra",
-              "Distributed Loads and Their Resultants"
+            "status": "complete",
+            "lessonsWritten": 2,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mech-moments-couples-and-their-algebra",
+                "number": "2.1",
+                "title": "Moments, Couples and Their Algebra",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10777,
+                "readMins": 54,
+                "concepts": [
+                  "moment",
+                  "moment arm",
+                  "Varignon's theorem",
+                  "couple",
+                  "equivalent systems",
+                  "rigid-body equilibrium",
+                  "two-force member",
+                  "statically determinate"
+                ],
+                "objectives": [
+                  "Compute the moment of a force about a point both as $Fd$ with the perpendicular distance and as $r \\times F$, and prove the two reads agree",
+                  "Apply Varignon’s theorem to split oblique forces into components whose moments add",
+                  "Recognise couples as free vectors and add, move and trade them algebraically",
+                  "Reduce a force system to one resultant and one couple, and locate the single-resultant line of action",
+                  "Write and solve the rigid-body equilibrium equations, choosing moment points that kill unknowns",
+                  "Classify supports and decide statical determinacy before solving"
+                ],
+                "prerequisites": [
+                  "mech-equilibrium-of-a-particle-2d-and-3d"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "heading": 15,
+                  "para": 33,
+                  "figure": 6,
+                  "callout": 11,
+                  "derivation": 5,
+                  "equation": 2,
+                  "example": 11,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "definition": 3,
+                  "warn": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-distributed-loads-and-their-resultants",
+                "number": "2.2",
+                "title": "Distributed Loads and Their Resultants",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9291,
+                "readMins": 46,
+                "concepts": [
+                  "distributed load",
+                  "load intensity",
+                  "resultant",
+                  "centroid of the load diagram",
+                  "triangular load",
+                  "trapezoidal load",
+                  "line of action",
+                  "equivalent system"
+                ],
+                "objectives": [
+                  "Define load intensity $w(x)$ and state the two reduction integrals — the resultant as the AREA of the load diagram, its line of action through the centroid",
+                  "Derive and memorise the rectangle and triangle receipts, and recover every other shape by splitting it into those two",
+                  "Replace a mixed distributed load by its resultants and solve for pin and roller reactions with the equilibrium machine of Lesson 2.1",
+                  "Compute cantilever fixed-end moments from resultants, with applied couples riding through unchanged",
+                  "Split a trapezoid both ways and prove the two splits agree on the resultant and its line of action",
+                  "Recognise where the resultant trick is exact — external reactions of a rigid body — and where it fails: internal shear and bending keep the real $w(x)$"
+                ],
+                "prerequisites": [
+                  "mech-moments-couples-and-their-algebra"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 30,
+                  "callout": 10,
+                  "derivation": 4,
+                  "equation": 2,
+                  "figure": 5,
+                  "table": 1,
+                  "example": 7,
+                  "formula": 7,
+                  "list": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 5,
+                  "definition": 1,
+                  "warn": 1,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 20068
           },
           {
             "number": 3,
@@ -57296,14 +57432,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 530,
-      "totalLines": 256476,
+      "srcFilesTracked": 532,
+      "totalLines": 270250,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 217795,
+        "src/data/library (content model + books)": 231569,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -89056,33 +89192,259 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "cf044f4211b374409fc7122d05800723953340c1",
+      "short": "cf044f4",
+      "date": "2026-11-29 07:31",
+      "message": "MATHS RUN 136: GEOMETRY ch.7 'The Circle: Chords, Angles and Tangents' CLOSED COMPLETE 8/8 — the five remaining seats green in one wave (geo704 76/0, geo705 76/0, geo706 93/0 banked whole by a seat that died after its final staged writes, geo707 84/0, geo708 86/0), assemble_run135.py -> ch-07.ts 83,349 words, verify-book5-ch07.ts 700/700 ALL GREEN with the CLOSED 8-of-8 census, book.ts swap; THE ESCAPE-REPAIR: the eaten-TeX disease (JS string escapes swallowing TeX backslashes in quoted prose) found live via the DOM probe (14 KaTeX errors on 7.2) and fixed at the SOURCE — fix_geo_tex_escapes.py repaired 3,032 backslash pairs across ch.7 parts + the SHIPPED ch-02/ch-03/ch-06 + the wip banks; all six geometry verifiers re-green (the five time-capsule Z19 census lines updated), strict tsc 0 lane-scoped, lib:pack v3 + check PASS, the live probe 0 KaTeX errors on all eight routes; E2E gen-geo136-e2e.py eight pairs 384/384 (16 checks x 3 viewports), VLM sweep 128 crops: 7.2/7.3/7.7 PASS round 1, the 9 flagged label-collision sites on 7.1/7.4/7.5/7.6/7.8 fixed from the figure geometry and re-audited 20/20 PASS; ledgers + pointer -> RUN 137 = ch.8 'Ruler-and-Compass Constructions'",
+      "filesChanged": 43,
+      "insertions": 23042,
+      "deletions": 1345,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 881,
+          "del": 402
+        },
+        {
+          "path": "docs/research/geo-ch02-wip/part-geo202-back.ts",
+          "add": 98,
+          "del": 98
+        },
+        {
+          "path": "docs/research/geo-ch02-wip/part-geo202.ts",
+          "add": 105,
+          "del": 105
+        },
+        {
+          "path": "docs/research/geo-ch02-wip/part-geo204.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/geo-ch03-wip/part-geo302.ts",
+          "add": 145,
+          "del": 145
+        },
+        {
+          "path": "docs/research/geo-ch03-wip/part-geo303.ts",
+          "add": 42,
+          "del": 42
+        },
+        {
+          "path": "docs/research/geo-ch03-wip/part-geo304.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/geo-ch03-wip/part-geo305.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/part-geo603.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/REPORT-geo708.md",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo701.ts",
+          "add": 41,
+          "del": 41
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo702.ts",
+          "add": 57,
+          "del": 57
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo703.ts",
+          "add": 94,
+          "del": 94
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo704.ts",
+          "add": 1264,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo705.ts",
+          "add": 1215,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo706.ts",
+          "add": 1346,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo707.ts",
+          "add": 1317,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo708.ts",
+          "add": 1397,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo704.md",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo705.md",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo706.md",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo707.md",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo708.md",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo74.ts",
+          "add": 649,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo75.ts",
+          "add": 595,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo76.ts",
+          "add": 747,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo77.ts",
+          "add": 625,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo78.ts",
+          "add": 719,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book5-ch01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch03.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch05.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch06.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/book.ts",
+          "add": 11,
+          "del": 29
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-02.ts",
+          "add": 106,
+          "del": 106
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-03.ts",
+          "add": 192,
+          "del": 192
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-06.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-07.ts",
+          "add": 11026,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 59,
+    "chaptersWritten": 60,
     "chaptersInProgress": 0,
-    "lessonsWritten": 266,
-    "wordsAuthored": 1811657,
-    "termsDefined": 2446,
-    "quizItems": 1330,
-    "exerciseQuestions": 3751,
+    "lessonsWritten": 268,
+    "wordsAuthored": 1831725,
+    "termsDefined": 2462,
+    "quizItems": 1340,
+    "exerciseQuestions": 3781,
     "blockTotals": {
-      "para": 4852,
-      "callout": 1978,
-      "heading": 1756,
-      "list": 326,
-      "terms": 325,
-      "equation": 514,
-      "figure": 774,
-      "derivation": 628,
-      "table": 479,
-      "example": 1584,
-      "quiz": 266,
-      "exercises": 266,
-      "formula": 1178,
+      "para": 4915,
+      "callout": 1999,
+      "heading": 1782,
+      "list": 329,
+      "terms": 327,
+      "equation": 518,
+      "figure": 785,
+      "derivation": 637,
+      "table": 481,
+      "example": 1602,
+      "quiz": 268,
+      "exercises": 268,
+      "formula": 1192,
       "algorithm": 56,
       "image": 12
     }

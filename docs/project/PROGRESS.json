@@ -2894,5 +2894,16 @@
     "gates": "lane tsc clean (3 helper/type catches fixed at source); lint 0; lib:pack + lib:check PASS (258 lessons); routes 200 x3; e2e 144/144 (3 lessons x 1280/390/dark, quiz keys 12031/20312/03120 scored 5/5 live); VLM light+dark sweep 46 crops — round 1 caught 9 label-placement defect sites, all fixed at the helper level; round 2 re-audit 46/46 PASS",
     "commits": "2c96e2c (COMMIT-EARLY chapter bank) + the close-out commit",
     "next": "ENG RUN 3 (13:35 IST) opens ch.2 'Moments and Rigid-Body Equilibrium' WHOLE (honest 2-lesson shape: 'Moments, Couples and Their Algebra' + 'Distributed Loads and Their Resultants') per ENG_AUTHORING_POINTER.json"
+  },
+  "engRun3": {
+    "date": "2026-11-29",
+    "lane": "eng (the 13:35 IST fire)",
+    "what": "engineering-mechanics ch.2 'Moments and Rigid-Body Equilibrium' OPENED AND CLOSED COMPLETE 2 of 2 in the single run (the whole-chapter swarm)",
+    "seats": "2.1 'Moments, Couples and Their Algebra' (mech201, 130/130, 10,777 words, 6 body + 6 solution SVG figures) + 2.2 'Distributed Loads and Their Resultants' (mech202, 103/103, 9,291 words, 5 + 5) — both authored THIS run, engines green first; the mech202 engine refused three spec label slips (engine truth shipped)",
+    "verifyFirst": "pin_check_mech201.py 96/96 with FIVE first-draft catches incl. a 3D boom witness redesign (ΣM_x = −18000 proved the first geometry could not balance) and a trapezoid-centroid end repair (20/7 → 15/7)",
+    "chapter": "20,068 words; verify-eng-mech-ch02 262/262 ALL GREEN (2 sections + CLOSED-Z census Z01-Z25); book.ts chapter2 swap; book in-progress, chs 1-2 complete / 8 planned",
+    "gates": "tsc 0 ENG errors (38 pre-existing hss); lint 0; lib:pack + lib:check PASS (260 lessons); routes 200 x3; e2e 96/96 (2 lessons x 1280/390/dark; quiz keys 31023/10231 scored 5/5 live); KaTeX escape catch (5 lone \\vec → vertical tabs) fixed at source; VLM 30 crops light+dark: round 1 nine label sites → round 3 30/30 PASS",
+    "commits": "COMMIT-EARLY chapter bank + the close-out commit (push record in WORKLOG)",
+    "next": "ENG RUN 4 (19:35 IST) opens ch.3 'Structural Analysis' WHOLE (the honest 3-lesson shape after the 'Engineering Aptitude...' Drive-TOC leak trim) per ENG_AUTHORING_POINTER.json"
   }
 }

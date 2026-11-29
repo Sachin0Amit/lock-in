@@ -887,3 +887,14 @@ server.log
 !/scripts/e2e-mech-13.page.js
 !/scripts/sweep_vlm_eng1.sh
 !/scripts/audit_vlm_eng1.sh
+# ENG RUN 3 (2026-11-29): engineering-mechanics ch.2 close — verifier, assembler, e2e pairs, VLM sweep/audit, ledger writer
+!/scripts/verify-eng-mech-ch02.ts
+!/scripts/assemble_eng2.py
+!/scripts/gen-eng2-e2e.py
+!/scripts/e2e-mech-21.sh
+!/scripts/e2e-mech-21.page.js
+!/scripts/e2e-mech-22.sh
+!/scripts/e2e-mech-22.page.js
+!/scripts/sweep_vlm_eng2.sh
+!/scripts/audit_vlm_eng2.sh
+!/scripts/log_eng3.py

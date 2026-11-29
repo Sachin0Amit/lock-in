@@ -3,16 +3,16 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Engineering Mechanics — the first book of the Engineering shelf (Mechanical branch, the shelf’s foundation).
  *
- * STATUS: IN-PROGRESS (ENG RUN 2, 2026-11-29 — ch.1 'The Statics Frame'
- * CLOSED COMPLETE 3 of 3: 1.1 'The Free-Body Diagram: the Engineer's
- * First Instrument' (mech101, 103/103, 10,357 words), 1.2 'Force Vectors
- * and Their Resultants' (mech102, 101/101, 9,778 words) and 1.3
- * 'Equilibrium of a Particle: 2D and 3D' (mech103, 106/106, 8,275 words
- * — RUN 2's append completion: the quiz token fix, the SVG minus-law fix
- * and the 15-exercise graded block); verify-eng-mech-ch01 3-section +
- * CLOSED-Z census green; the ch.1 'Identities' TOC-fold leak trimmed per
- * the pointer's census reconcile — the honest 3-lesson shape; 9 chapters
- * remain planned).
+ * STATUS: IN-PROGRESS (ENG RUN 3, 2026-11-29 — chs 1-2 COMPLETE: ch.1
+ * 'The Statics Frame' 3/3 (RUN 1-2, 28,410 words); ch.2 'Moments and
+ * Rigid-Body Equilibrium' CLOSED COMPLETE 2 of 2 THIS RUN — 2.1 'Moments,
+ * Couples and Their Algebra' (mech201, 130/130, 10,777 words) + 2.2
+ * 'Distributed Loads and Their Resultants' (mech202, 103/103, 9,134
+ * words); verify-eng-mech-ch02 2-section + CLOSED-Z census green; the
+ * honest 2-lesson census (no unit-review seat); the ch.3 'Engineering
+ * Aptitude...' plannedLessons line is a known Drive-TOC leak that rides
+ * RUN 4's reconciliation per the MECH_CH01 trim law; 8 chapters remain
+ * planned).
  *
  * POSITIONING (no-duplication contract): Engineering Mechanics owns the pure mechanics of rigid bodies — equilibrium and plane motion. Strength of Materials grows the deformable body from its statics; Theory of Machines applies its dynamics to links and gears; Lagrange’s equation hands off to the mathematics shelf’s variational arc (Mathematical Methods for Engineering). Physics mechanics belongs to the future Physics shelf (cross-reference when planned).
  *
@@ -30,23 +30,13 @@ import type { Book, Chapter } from '../../../types'
  *   second pole; the plane-mechanism dynamics wording follows the GATE register.
  */
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 const chapters: Chapter[] = [
   chapter1,
 
-  {
-    number: 2,
-    slug: 'moments-and-rigid-equilibrium',
-    title: 'Moments and Rigid-Body Equilibrium',
-    summary:
-      'Moment of a force about a point and about an axis, couples and moment couples, moving a force along its line of action, distributed loads reduced to their resultants, and equilibrium of the rigid body in two and three dimensions — including two- and three-force members and the bearing reactions that real machines impose.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Moments, Couples and Their Algebra',
-      'Distributed Loads and Their Resultants',
-    ],
-  },
+  chapter2,
+
   {
     number: 3,
     slug: 'structural-analysis',
