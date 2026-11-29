@@ -4139,3 +4139,18 @@ ORCHESTRATOR-WRITTEN whole: 10 sections, 2 Illustrations, 3 derivations, 1 tagge
 table, quiz [3,2,0,1,4] (distinct vs 37 shipped), 15 exercises L1-L6, 8 body + 3 solution SVGs, 6,520
 words; v-geo901.ts 58/58 ALL GREEN. Honest scope: ch.9 1 of 3 banked; no assembly, no book.ts swap
 (nothing half-gated ships — the chemistry RUN 1 precedent); RUN 139 closes the chapter from the bank.
+## PHYSICS RUN 2 — 2026-11-30 (job 554931, the 02:35 IST fire)
+
+Step-0: origin/main moved to 0eb2a77 (ENG RUN 5 landed); a mid-run recycle (~03:05 IST) wiped the
+clone in flight; re-derived twice — bank intact. Authoring wall: 4+1+3 Task calls EMPTY; one
+fast-tier draft non-compliant (written inside the recycle window from tool-results traces; foreign
+palette, invented 'Trinity/Vega' content) — discarded. Orchestrator-writes delivered:
+
+- pf103 'Estimation and Order of Magnitude': 6,065 words, key [0,1,3,2,3]; ly/pc/Eratosthenes/Fermi
+  pins; 2+2 figures; 12 exercises L1-L6; derivation statement+result fields present.
+- pf104 'The Physicist's Tool Kit': 6,068 words, key [3,0,2,1,2]; trig anchors, runner graph slope 5,
+  x=3t^2 avg 6 vs instant 12; 2+2 figures; 12 exercises L1-L6.
+
+Harnesses: gen_pf_harnesses.py SEATS -> 4; v-pf103 13/13+56/56, v-pf104 13/13+56/56; v-pf101/v-pf102
+re-run green. Strict tsc (ignoreConfig, --strict) on both new parts: 0 errors. Budget: the 35-minute
+law deferred 1.5 + 1.R + assembly + the full battery to RUN 3; no src/ touched; tree clean.

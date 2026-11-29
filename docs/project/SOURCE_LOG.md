@@ -3709,3 +3709,11 @@ STUDY-NEVER-REPRODUCE absolute: every figure, Illustration, quiz item and exerci
   the AL algebra with the second base choice 8.4/11.2, the factored form, Brahmagupta 48, sector/segment
   machines, the n-gon census to pi with Archimedes' bounds, the composite rosters, quiz keys 32014/41023/14302
   distinct vs ALL 37 shipped); docs/research/geo-ch09-wip/v-geo901.ts 58/58 GREEN.
+
+## physics-pf-ground-ch01 — RUN 2 note (PHYSICS RUN 2, 2026-11-30)
+
+Authored from the RUN 1 bank: no NEW external sources were consulted this run. The chapter's
+reference set stands as logged above (ncert-keph101-units, hrw-fop-measurement, bipm-si-defining-constants,
+nist-si-redefinition — two real-book anchors among them). The seat briefs spec-pf103.md / spec-pf104.md
+carry the pinned registers the seats wrote to; the pins were re-brute-forced in the extended
+gen_pf_harnesses.py engines (13 recomputing checks per new seat) and ran green before ship.
