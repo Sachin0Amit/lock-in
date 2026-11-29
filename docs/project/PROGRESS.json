@@ -2956,5 +2956,15 @@
     "research": "ibio adjacent -> researched (Wikipedia opened: 1990/annual/4-per-country/1M+ students/Vilnius 2026); coverageMap re-pointed to the biology shelf",
     "hygiene": "the run-1 rebase's two leftover conflict-marker blocks (.gitignore, SOURCE_LOG.md) union-resolved",
     "next": "run 3: RIDERS FIRST (the statistics ch.2 E2E grid + VLM sweep), then rotation slot 2: biology cell-biology ch.1 whole (the rotation's first non-maths subject)"
+  },
+  "hssRun5": {
+    "date": "2026-11-29",
+    "lane": "hss (the 22:35 IST fire, job 551675)",
+    "what": "world-history ch.3 'Land-Based Empires' CLOSED COMPLETE 4 of 4 from the RUN 4 staged bank (the whole-chapter cadence resumed)",
+    "seats": "3.1 'The Gunpowder Empires' (wh301, 54/54) + 3.2 'Ming-Qing China and the Tribute World' (wh302, 55/55) banked by RUN 4; 3.3 'The Aztec and Inca States' (wh303, 57/57, 7,036 words) authored THIS run by the solo pattern (the first launch died empty; the relaunch landed whole) + 3.4 'Empire's Legitimation Craft' (wh304, 50/50) banked by RUN 4; the orchestrator wrote v-wh301/v-wh302/v-wh303 as exact v-wh304 mirrors",
+    "chapter": "ch-03.ts 1,859 lines; verify-wh-ch03.ts 250/250 ALL GREEN (4 sections + the CLOSED-Z census Z01-Z22); book.ts chapter3 swap; book in-progress, chs 1-3 complete (13 lessons)",
+    "gates": "tsc 0 repo-wide; lint 0; pack+check PASS (286 lessons); routes 200 x4 (KaTeX 0, raw-$ 0); e2e 132/132 x2 runs (quiz 5/5 live x24); VLM 38 crops — round 1: the valley-map caption-on-ellipse fix + 15 duplicated 'Figure N.' caption prefixes stripped + one false positive dismissed; round 2: 38/38 PASS light+dark",
+    "commits": "COMMIT-EARLY 107f1e1 (the chapter bank) + the close-out commit (push record in WORKLOG)",
+    "next": "HSS RUN 6 opens ch.4 'Networks of Exchange' WHOLE — TWO known Drive-TOC leak lines ('ABOUT THE AUTHOR', 'Part I. The Pre-Socratics') to trim at step (a); the honest shape is the four route lessons"
   }
 }

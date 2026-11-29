@@ -948,3 +948,10 @@ server.log
 !/scripts/verify-wh-ch03.ts
 !/scripts/assemble_hss3.py
 !/scripts/log_hss5.py
+!/scripts/e2e-wh-ch3.sh
+!/scripts/e2e-wh-31.page.js
+!/scripts/e2e-wh-32.page.js
+!/scripts/e2e-wh-33.page.js
+!/scripts/e2e-wh-34.page.js
+!/scripts/sweep_vlm_wh_ch3.sh
+!/scripts/audit_vlm_wh_ch3.sh

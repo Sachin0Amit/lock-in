@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 23:14:14 (Asia/Kolkata)",
+  "generated": "2026-11-29 23:23:40 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -35332,7 +35332,7 @@
         "description": "The world’s story told as one arc rather than a parade of nations. The historian’s craft first — sources, periodisation, the BC/CE convention, the difference between a document and a ruin; then the pre-1200 world (the Neolithic revolution, the first cities of Mesopotamia, Egypt, the Indus and China, the classical Mediterranean, the Silk Roads); the early-modern crossings (the Ottoman-Safavid-Mughal-Ming-Qing land empires, the Indian Ocean and trans-Saharan exchange networks, the European voyages and the Columbian exchange); the Atlantic revolutions (the Enlightenment, America, France, Haiti, Latin America); the industrial revolution and capitalism’s forms; nationalism and the age of imperialism 1870-1914; the world wars with the Russian Revolution, fascism and the Holocaust; the Cold War, decolonisation and the redrawal of national boundaries; and globalisation with the political philosophies — communism, capitalism, socialism — the UPSC register prices. Cross-references Indian History (the colonial and imperial bridge where the two arcs meet) and hands off to Political Science (the nation-state’s ideas) and to the reader’s own present.",
         "status": "in-progress",
         "chaptersPlanned": 11,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -35760,17 +35760,277 @@
             "number": 3,
             "slug": "land-based-empires",
             "title": "Land-Based Empires",
-            "summary": "The early-modern land powers: the Ottoman, Safavid and Mughal gunpowder empires with their legitimation craft (the devshirme, the Safavid Shi’a state, Mughal syncretism); Ming-Qing China’s tribute system and the examination state; the Aztec and Inca empires of the Americas; the pastoral-nomadic and forest frontiers; and the fiscal-military logic that let these empires rule vast agrarian interiors before oceanic power rearranged the world.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Gunpowder Empires",
-              "Ming-Qing China and the Tribute World",
-              "The Aztec and Inca States",
-              "Empire’s Legitimation Craft"
+            "summary": "The land empires of 1450-1750 run without the ocean: the gunpowder thrones of the Ottomans, Safavids and Mughals; Ming-Qing China and its tribute world; the two American counter-cases the ocean-crossers met, the Aztec tribute empire and the Inca four-quarters state; and the legitimation craft every one of them practised — art, religion, and the exam hall.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "wh-gunpowder-empires",
+                "number": "3.1",
+                "title": "The Gunpowder Empires",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6553,
+                "readMins": 33,
+                "concepts": [
+                  "the gunpowder empires",
+                  "the Ottoman Empire",
+                  "the Safavid Empire",
+                  "the Mughal Empire",
+                  "devshirme",
+                  "janissaries",
+                  "the Battle of Chaldiran",
+                  "the First Battle of Panipat",
+                  "mansabdari",
+                  "Suleiman the Magnificent"
+                ],
+                "objectives": [
+                  "Explain what a gunpowder empire is as a state-form: big guns need big treasuries, standing armies and centralized taxation",
+                  "Narrate the three founding proofs — Constantinople 1453 after a 53-day siege, Tabriz 1501, and Panipat on 21 April 1526 — and order them: 1453 < 1501 < 1526",
+                  "Read the three-thrones timeline: the 67, 73 and 30-year gaps between conquests and accessions, with Chaldiran ticked between Tabriz and Panipat",
+                  "Describe devshirme and mansabdari as the two administrative solutions: a levy from outside and a ranking from within",
+                  "Explain Chaldiran (23 August 1514) as the battle where cannon beat cavalry, and why the Safavid state survived it for another 222 years",
+                  "Do the CE-span arithmetic cold: 46, 67, 13, 235, 73, 30, 49, 21 and 27, each derived from pinned years"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "wh-web-gunpowder",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 26,
+                  "callout": 3,
+                  "figure": 4,
+                  "example": 2,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "wh-ming-qing-tribute-world",
+                "number": "3.2",
+                "title": "Ming-Qing China and the Tribute World",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7899,
+                "readMins": 39,
+                "concepts": [
+                  "the Ming dynasty",
+                  "the Qing dynasty",
+                  "the tribute system",
+                  "Zheng He",
+                  "the Yongle Emperor",
+                  "the Forbidden City",
+                  "the imperial examination",
+                  "the eight-legged essay",
+                  "the Mandate of Heaven"
+                ],
+                "objectives": [
+                  "Narrate the Ming restoration of 1368 and read the dynasty timeline through the April 1644 pivot",
+                  "Recount Zheng He’s seven voyages (1405–1433 = 28 years) and explain why the court stopped them",
+                  "Explain the tribute system as a diplomatic order — missions, kowtow, enfeoffment, gifts — not merely a trade scheme",
+                  "Describe the examination ladder from county to palace and the eight-legged bagu wen form of about 700 characters",
+                  "Do the CE-span arithmetic of the period: 276, 268, 544, 28, 2, 22, 14 and 224 years",
+                  "Read the 1644 pivot as a change of dynasty inside a continuing state and social order"
+                ],
+                "prerequisites": [
+                  "wh-gunpowder-empires"
+                ],
+                "sources": [
+                  "wh-web-mingqing",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 28,
+                  "callout": 3,
+                  "figure": 4,
+                  "list": 1,
+                  "example": 2,
+                  "table": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "wh-aztec-and-inca-states",
+                "number": "3.3",
+                "title": "The Aztec and Inca States",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7028,
+                "readMins": 35,
+                "concepts": [
+                  "Tenochtitlan",
+                  "the Triple Alliance",
+                  "chinampas",
+                  "the tribute empire",
+                  "Tawantinsuyu",
+                  "mita",
+                  "quipu",
+                  "the Qhapaq Nan",
+                  "Pachacuti",
+                  "Cajamarca"
+                ],
+                "objectives": [
+                  "Narrate the two American empires the ocean-crossers met in 1519–1532 — the Aztec tribute empire around Lake Texcoco and the Inca labour-tax state of Tawantinsuyu",
+                  "Compare a tribute empire of goods with a labour-tax empire of bodies, and say why each design matched its own terrain",
+                  "Read the four-quarters diagram: Cusco as hub, the Qhapaq Nan’s 40,000 km of road, and the mita that staffed it",
+                  "Explain chinampas as engineered agriculture — artificial island gardens that fed a population of over 200,000",
+                  "Do the CE-span arithmetic: 196 and 93 for the Aztec case, 33 and 10 for the Inca case, 11 between the two falls",
+                  "Explain how an empire was administered without writing — knots, cords, censuses and storehouses"
+                ],
+                "prerequisites": [
+                  "wh-gunpowder-empires",
+                  "wh-ming-qing-tribute-world"
+                ],
+                "sources": [
+                  "wh-web-americas",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 19,
+                  "callout": 4,
+                  "figure": 4,
+                  "example": 2,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "wh-empires-legitimation-craft",
+                "number": "3.4",
+                "title": "Empire’s Legitimation Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8064,
+                "readMins": 40,
+                "concepts": [
+                  "legitimation",
+                  "devshirme",
+                  "millet",
+                  "sulh-i-kul",
+                  "Din-i-Ilahi",
+                  "the Mandate of Heaven",
+                  "the sun cult",
+                  "imperial architecture",
+                  "the examination orthodoxy",
+                  "the fiscal-military logic"
+                ],
+                "objectives": [
+                  "Define legitimation as the craft that makes obedience feel right — religion, law, art, ritual, administration and revenue design working together",
+                  "Compare the six empires’ craft tokens across the chapter and argue the census: one craft per state, none interchangeable",
+                  "Read the craft map, the court diagram and the exam ladder as arguments rather than decoration",
+                  "Explain architecture and ritual as state-building — the Taj as a ledger in marble, the festival calendar as tribute pricing",
+                  "Compute the chapter’s spans and gaps — 46, 21, 27, 23, 61 and 573 — and say what each number claims",
+                  "Close the chapter’s arc: the land empires, their undigested frontiers and the fiscal-military loop on the eve of the oceanic turn"
+                ],
+                "prerequisites": [
+                  "wh-gunpowder-empires",
+                  "wh-ming-qing-tribute-world",
+                  "wh-aztec-and-inca-states"
+                ],
+                "sources": [
+                  "wh-web-legitimacy",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 30,
+                  "callout": 3,
+                  "figure": 3,
+                  "example": 3,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 29544
           },
           {
             "number": 4,
@@ -58557,14 +58817,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 537,
-      "totalLines": 287675,
+      "srcFilesTracked": 538,
+      "totalLines": 289523,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 248994,
+        "src/data/library (content model + books)": 250842,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -58792,12 +59052,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -92118,34 +92740,333 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "7dea3df3a845f37e7e83b900e730c1f458cac8f3",
+      "short": "7dea3df",
+      "date": "2026-11-29 17:43",
+      "message": "EXAM-GAP LANE RUN 2: statistics ch.2 'Central Tendency' CLOSED COMPLETE 3 of 3 + the ALL-SUBJECTS ROTATION LAW (owner directive 2026-11-30) + cron recreated as job 555179 (corrected PAT, pull-FIRST/push-LAST named) — pin_check_stat201.py 79/79 verify-first (two self-catches), the swarm: stat201 104/104 (6,931w, key [3,1,4,0,2]), stat202 103/103 via the amendment-5 part-only retry seat + the orchestrator-built engine (7,198w, key [0,4,2,3,1]; THE ENGINE CAUGHT THE SPEC: the drop-the-12 median is UNMOVED at 5, not 4.5), stat203 98/98 via the orchestrator's census fix (16->15, key [2,0,1,4,3]); assemble_stat2.py -> ch-02.ts 3,000 lines, book.ts swap (runs 1-2, chapters 3-8 planned), verify-stat-ch02 51/51 ALL GREEN, tsc back to the 38 hss baseline, lint 0, lib:pack v4 285 written PASS, routes 200 x3, SVG overlap audit 0 issues after five label-collision fixes, topic-coverage 756/756 + toc 4023/4023; the pointer rotated to slot 2 (biology/cell-biology ch.1 — the rotation's first non-maths visit), ibio upgraded researched (IBO 2026 Vilnius, opened page), two run-1 conflict-marker blocks union-resolved; riders for run 3: the ch.2 E2E grid + VLM sweep",
+      "filesChanged": 22,
+      "insertions": 9576,
+      "deletions": 462,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 184,
+          "del": 24
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 6,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 392,
+          "del": 381
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 522,
+          "del": 35
+        },
+        {
+          "path": "docs/research/STAT_CH02_MASTER_PLAN.md",
+          "add": 77,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/part-stat201.ts",
+          "add": 948,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/part-stat202.ts",
+          "add": 1003,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/part-stat203.ts",
+          "add": 1043,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/pin_check_stat201.py",
+          "add": 205,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/spec-stat201.md",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/spec-stat202.md",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/spec-stat203.md",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/v-stat201.ts",
+          "add": 551,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/v-stat202.ts",
+          "add": 452,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/v-stat203.ts",
+          "add": 516,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_stat2.py",
+          "add": 184,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-stat-ch02.ts",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/book.ts",
+          "add": 5,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-02.ts",
+          "add": 3000,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "801546f7b12edb61dc27017571aba1841b3b2800",
+      "short": "801546f",
+      "date": "2026-11-29 17:45",
+      "message": "WORKLOG: exam-gap RUN 2 push record (the chat-transcribed PAT was the corrupt variant; the validated payload token pushed 9aad91e..7dea3df after the FIRST-SHIPPED-STANDS rebase onto the cron-maintenance landing; cron recreated as job 555249 with the working token, pull-first/push-last, ALL-SUBJECTS rotation)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c62b21f1e2f55a958ce32a1ec0cfc80e87986744",
+      "short": "c62b21f",
+      "date": "2026-11-29 17:36",
+      "message": "HSS RUN 5 COMMIT-EARLY: world-history ch.3 'Land-Based Empires' CLOSED COMPLETE 4 of 4 — the wh303 solo seat landed (57/57, 7,036 words) after an empty first response (the amendment-5 relaunch law), the orchestrator wrote v-wh301/v-wh302/v-wh303 as exact v-wh304 mirrors, all four harnesses green (54+55+57+50), assemble_hss3.py built ch-03.ts (1,859 lines) + verify-wh-ch03.ts (250/250 ALL GREEN incl. the CLOSED-Z census) + the book.ts chapter3 swap with the STATUS refresh",
+      "filesChanged": 9,
+      "insertions": 3859,
+      "deletions": 23,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/part-wh303.ts",
+          "add": 453,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/v-wh301.ts",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/v-wh302.ts",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/v-wh303.ts",
+          "add": 157,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hss3.py",
+          "add": 361,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-wh-ch03.ts",
+          "add": 704,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/book.ts",
+          "add": 11,
+          "del": 23
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-03.ts",
+          "add": 1859,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fa8fa151b6a6fcfd606ba350e36174cfac904e53",
+      "short": "fa8fa15",
+      "date": "2026-11-29 17:51",
+      "message": "HSS RUN 5 close-out: the caption-prefix strip (15 duplicated 'Figure N.' prefixes — the site renderer adds its own), the valley-map label fix (y 390 -> 414), the VLM round 2 38/38 PASS light+dark, e2e re-run 132/132, the ledgers (WORKLOG/DETAILED_LOG/SOURCE_LOG hss-wh-web-ground-ch03 note/PROGRESS hssRun5/WORK_INVENTORY), HSS pointer -> ch.4 'Networks of Exchange' with the two Drive-TOC leak lines recorded for the RUN 6 trim, scripts whitelisted",
+      "filesChanged": 19,
+      "insertions": 542,
+      "deletions": 37,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 1
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/HSS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 11,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/part-wh301.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/part-wh302.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/part-wh303.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/wh-ch03-wip/part-wh304.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/audit_vlm_wh_ch3.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-31.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-32.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-33.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-34.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-ch3.sh",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "scripts/log_hss5.py",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_wh_ch3.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-03.ts",
+          "add": 16,
+          "del": 16
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 65,
+    "chaptersWritten": 66,
     "chaptersInProgress": 0,
-    "lessonsWritten": 285,
-    "wordsAuthored": 2011521,
-    "termsDefined": 2673,
-    "quizItems": 1425,
-    "exerciseQuestions": 4036,
+    "lessonsWritten": 289,
+    "wordsAuthored": 2041065,
+    "termsDefined": 2713,
+    "quizItems": 1445,
+    "exerciseQuestions": 4096,
     "blockTotals": {
-      "para": 5431,
-      "callout": 2177,
-      "heading": 1967,
-      "list": 359,
-      "terms": 345,
+      "para": 5534,
+      "callout": 2190,
+      "heading": 1990,
+      "list": 360,
+      "terms": 349,
       "image": 14,
       "equation": 548,
-      "figure": 855,
-      "derivation": 676,
-      "table": 551,
-      "example": 1716,
-      "quiz": 285,
-      "exercises": 285,
-      "formula": 1270,
+      "figure": 870,
+      "derivation": 677,
+      "table": 552,
+      "example": 1725,
+      "quiz": 289,
+      "exercises": 289,
+      "formula": 1292,
       "algorithm": 64
     }
   }
