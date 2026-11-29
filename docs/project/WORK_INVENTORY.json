@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 01:24:21 (Asia/Kolkata)",
+  "generated": "2026-11-30 02:14:10 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -50229,26 +50229,292 @@
         "discipline": "biology",
         "level": "Secondary → undergraduate core (Cell and Molecular Biology registers)",
         "description": "The cell as biology’s atom: the theory and the tools that established it (light and electron microscopy, cell fractionation); the prokaryotic architecture against the eukaryotic; the plasma membrane’s fluid-mosaic structure and its transport census — diffusion, osmosis, facilitated diffusion and the active pumps; the endomembrane system (nuclear envelope, ER, Golgi, lysosomes) as the eukaryote’s manufacturing and shipping network; mitochondria and chloroplasts as the energy organelles with their own DNA and the endosymbiotic explanation; the cytoskeleton’s three fibres and the extracellular matrix; the cell cycle with mitosis as division of the nucleus, meiosis as division for sex; and cell signalling — how cells receive, transduce and respond to messages.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "theory-and-tools",
             "title": "The Theory and the Tools",
             "summary": "The cell doctrine and its evidence: Hooke’s cork, Leeuwenhoek’s animalcules, Schleiden and Schwann’s generalisation and Virchow’s omnis cellula e cellula; why the theory needed the microscope — resolution against magnification as the two separate limits; the light microscope’s craft and its staining register; the electron microscope’s two kinds (transmission for ultrastructure, scanning for surfaces); and cell fractionation — how the centrifuge assigns each organelle its own layer and each layer its own job.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Doctrine’s Arc",
-              "Resolution against Magnification",
-              "The Two Electron Microscopes",
-              "The Centrifuge’s Layers",
-              "Unit 3: Cellular Energetics"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cell-the-doctrines-arc",
+                "number": "1.1",
+                "title": "The Doctrine's Arc",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9630,
+                "readMins": 48,
+                "concepts": [
+                  "cell theory",
+                  "Hooke's cork cells (1665)",
+                  "Leeuwenhoek's animalcules",
+                  "omnis cellula e cellula",
+                  "spontaneous generation vs biogenesis",
+                  "the resolution ladder",
+                  "the cell size register"
+                ],
+                "objectives": [
+                  "Recount the arc from Hooke’s cork (1665) to Pasteur’s flasks (1859–1861) with the right names, dates and priority honesty",
+                  "Recompute Hooke’s counting chain — 60 → 1,080 → 1,166,400 → 1,259,712,000 — and say what it was the first estimate of",
+                  "State the three principles of cell theory formally, and audit each honest edge (viruses, abiogenesis, organelle DNA, syncytia) against them",
+                  "Reconstruct Redi, Spallanzani and Pasteur as one controlled argument for biogenesis, naming each control and the claim it kills",
+                  "Place the eye, the light microscope and the TEM on the resolution ladder, and decide which instrument resolves a given cell size"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "micrographia-1665",
+                  "leeuwenhoek-royal-society",
+                  "nobel-1974-cell-organization"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 9,
+                  "callout": 10,
+                  "figure": 4,
+                  "derivation": 1,
+                  "equation": 1,
+                  "terms": 2,
+                  "example": 4,
+                  "list": 2,
+                  "formula": 3,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "warn": 2,
+                  "insight": 3,
+                  "theorem": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "cell-resolution-against-magnification",
+                "number": "1.2",
+                "title": "Resolution against Magnification",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6214,
+                "readMins": 31,
+                "concepts": [
+                  "compound microscope anatomy",
+                  "total magnification product",
+                  "numerical aperture",
+                  "diffraction limit and Airy discs",
+                  "oil immersion",
+                  "phase contrast",
+                  "fluorescence and GFP",
+                  "super-resolution microscopy"
+                ],
+                "objectives": [
+                  "Name every optical element of the compound microscope and trace the light path from illuminator to eye",
+                  "Compute total magnification as objective times eyepiece and judge each pairing against the useful band",
+                  "Calculate the Abbe and Rayleigh limits from wavelength and numerical aperture, and explain the ~200 nm wall",
+                  "Match each contrast technique — staining, phase contrast, DIC, fluorescence, confocal — to the specimen it suits",
+                  "Describe how SIM, STED, PALM and STORM push past the diffraction limit to 20–100 nm"
+                ],
+                "prerequisites": [
+                  "cell-the-doctrines-arc"
+                ],
+                "sources": [
+                  "microscopyu-diffraction",
+                  "utah-em-tutorial",
+                  "nobel-1953-zernike",
+                  "nobel-2008-gfp",
+                  "nobel-2014-superresolution"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "heading": 5,
+                  "callout": 9,
+                  "table": 2,
+                  "figure": 4,
+                  "terms": 1,
+                  "example": 2,
+                  "derivation": 2,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 2,
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 5
+              },
+              {
+                "id": "cell-the-two-electron-microscopes",
+                "number": "1.3",
+                "title": "The Two Electron Microscopes",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9567,
+                "readMins": 48,
+                "concepts": [
+                  "de Broglie wavelength of accelerated electrons",
+                  "transmission electron microscope (TEM)",
+                  "scanning electron microscope (SEM)",
+                  "ultramicrotomy and heavy-metal staining",
+                  "secondary electrons and sputter coating",
+                  "vitrification and cryo-EM single-particle reconstruction",
+                  "ultrastructure",
+                  "the LM/TEM/SEM/cryo-EM complementarity"
+                ],
+                "objectives": [
+                  "Recompute the electron wavelength ladder (3.70 pm at 100 kV, 2.51 pm at 200 kV, 1.96 pm at 300 kV) and place it honestly against the 550 nm of green light",
+                  "Walk the TEM preparation chain station by station, and explain why each station — fixation, dehydration, embedding, sectioning, staining — is both necessary and an artifact risk",
+                  "Distinguish TEM from SEM by signal geometry: the beam through a <100 nm section versus the beam rastering a coated surface, with secondary electrons as the standard SEM signal",
+                  "State the working resolution of each craft (LM 200 nm, bio-TEM 0.2 nm = 2 Å, SEM 1–10 nm, cryo-EM 0.25 nm = 2.5 Å) and what limits each",
+                  "Explain vitrification and single-particle reconstruction, and price the 2017 Nobel chemistry and the apoferritin 2.5 Å map",
+                  "Choose the right microscope for a stated biological question, and name the honest edges no electron beam crosses"
+                ],
+                "prerequisites": [
+                  "cell-resolution-against-magnification"
+                ],
+                "sources": [
+                  "utah-em-tutorial",
+                  "nanoscience-tem",
+                  "nobel-2017-cryoem"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "equation": 1,
+                  "table": 4,
+                  "derivation": 2,
+                  "example": 3,
+                  "callout": 7,
+                  "figure": 4,
+                  "terms": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "cell-the-centrifuges-layers",
+                "number": "1.4",
+                "title": "The Centrifuge's Layers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10156,
+                "readMins": 51,
+                "concepts": [
+                  "cell fractionation: homogenization + centrifugation",
+                  "the differential ladder: 1,000 → 20,000 → 80,000 g",
+                  "RCF arithmetic: g = 1.118 × 10⁻⁵ × r × RPM²",
+                  "rate-zonal (size) vs isopycnic (density) gradients",
+                  "marker enzymes and specific activity",
+                  "fold purification vs yield",
+                  "latency: how the lysosome was discovered"
+                ],
+                "objectives": [
+                  "Explain why homogenization must be gentle, and how 0.25 M sucrose, pH 7.4 and 0–4 °C protect organelles as working packages.",
+                  "Run the differential ladder — 1,000 g/10 min for nuclei, 20,000 g/20 min for mitochondria, 80,000 g/60 min for microsomes — and say what stays above each pellet.",
+                  "Interconvert RCF and RPM with RCF = 1.118 × 10⁻⁵ × r(cm) × RPM², and explain why the RPM² law makes published protocols quote g.",
+                  "Choose between rate-zonal and isopycnic gradients, and state honestly why 60S + 40S ≠ 80S.",
+                  "Assign marker enzymes to seven fractions and compute specific activity, fold purification and yield.",
+                  "Retrace how latency led de Duve to the lysosome and the centrifuge to two Nobel-recognized organelle discoveries."
+                ],
+                "prerequisites": [
+                  "cell-resolution-against-magnification",
+                  "cell-the-two-electron-microscopes"
+                ],
+                "sources": [
+                  "campbell-ch6-fractionation",
+                  "nobel-1974-cell-organization",
+                  "sabatini-deduve-obituary"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 20,
+                  "callout": 6,
+                  "figure": 5,
+                  "terms": 1,
+                  "table": 3,
+                  "list": 1,
+                  "equation": 1,
+                  "derivation": 1,
+                  "example": 3,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 35567
           },
           {
             "number": 2,
@@ -59091,14 +59357,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 539,
-      "totalLines": 295051,
+      "srcFilesTracked": 540,
+      "totalLines": 299024,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 256370,
+        "src/data/library (content model + books)": 260343,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -59379,11 +59645,11 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 36 researched with mathUnits + coverage maps, 10 adjacent, 13 not-applicable",
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 37 researched with mathUnits + coverage maps, 10 adjacent, 12 not-applicable",
       "entries": 59,
-      "researched": 36,
+      "researched": 37,
       "adjacent": 10,
-      "notApplicable": 13,
+      "notApplicable": 12,
       "india": 23,
       "intl": 36,
       "gate": "scripts/verify_topic_coverage.ts section I (standing gate — must stay green on every ship)"
@@ -92974,6 +93240,192 @@
       ]
     },
     {
+      "sha": "db7fbb809b26ea3bea58831c2e4e1d09834154e6",
+      "short": "db7fbb8",
+      "date": "2026-11-29 19:10",
+      "message": "CHEMISTRY RUN 1 COMMIT-EARLY: the fchem-ch01 bank — pin_check_fchem101.py 65/65 GREEN, SPEC_CORE + six seat briefs, part-fchem102.ts banked COMPLETE by the seat-2 agent (7k words, key [3,0,2,1,3], 4 body + 2 solution figures), part-fchem101.ts banked PARTIAL by the timed-out seat-1 retry (24 KB, ends at the __PART2__ marker — orchestrator completes)",
+      "filesChanged": 1,
+      "insertions": 113,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem101.ts",
+          "add": 113,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "cab92e66b33138f2ef127ccf10314932d77ecbd0",
+      "short": "cab92e6",
+      "date": "2026-11-29 19:14",
+      "message": "CHEMISTRY RUN 1: the fchem-ch01 bank restored after the second sandbox recycle (the first bank commit db7fbb8 had caught only the partial part-fchem101.ts) — pin_check_fchem101.py 65/65 GREEN re-run, SPEC_CORE + all six seat briefs re-emitted verbatim; the seat-2 part file (part-fchem102.ts) and the first db bank's other files were LOST to the recycle and ride RUN 2",
+      "filesChanged": 8,
+      "insertions": 405,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch01-wip/SPEC_CORE.md",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/pin_check_fchem101.py",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/spec-fchem101.md",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/spec-fchem102.md",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/spec-fchem103.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/spec-fchem104.md",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/spec-fchem105.md",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/spec-fchem1R.md",
+          "add": 22,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "54de25db1c520453fcd4fac12e03245be3c8f503",
+      "short": "54de25d",
+      "date": "2026-11-29 19:20",
+      "message": "CHEMISTRY RUN 1: seat 1.1 'The Classification' COMPLETE + harness ALL GREEN (v-fchem101 ENGINE 12/12 + PINS 21/21, 6,042 words, quiz key [1,3,0,2,0] option-repositioned to the planned keys, 4 body + 2 solution figures); gen_fchem_harnesses.py generates all six v-fchem harnesses for RUN 2; solo-relaunch wave hit the physics-RUN-1 wall (5/6 empty, 1 timeout) — orchestrator-completed the timed-out seat's partial",
+      "filesChanged": 7,
+      "insertions": 821,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem101.ts",
+          "add": 167,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/v-fchem101.ts",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/v-fchem102.ts",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/v-fchem103.ts",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/v-fchem104.ts",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/v-fchem105.ts",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/v-fchem1R.ts",
+          "add": 108,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "831e268a2f9ea31d24a434fa665b86c50783e356",
+      "short": "831e268",
+      "date": "2026-11-29 19:20",
+      "message": "CHEMISTRY RUN 1: whitelist gen_fchem_harnesses.py (the lane's harness generator, the gen_pf_harnesses.py precedent)",
+      "filesChanged": 1,
+      "insertions": 216,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/gen_fchem_harnesses.py",
+          "add": 216,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "194bc5e4ca3279080f091fe569a92e956e413d6e",
+      "short": "194bc5e",
+      "date": "2026-11-29 19:21",
+      "message": "CHEMISTRY RUN 1 close-out: the ledgers (WORKLOG run entry, PROGRESS chemistryRun1, SOURCE_LOG chemistry block — the two NCERT book anchors + three web verifications, DETAILED_LOG) and the pointer re-pointed to RUN 2 (close ch.1 from the bank: seats 1.2-1.5 + 1.R, the six-harness gate, assemble_fchem1.py + verify-book-fchem1.ts, the seven-leak trim, the full battery); WORK_INVENTORY regenerated",
+      "filesChanged": 6,
+      "insertions": 4559,
+      "deletions": 25844,
+      "files": [
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 4500,
+          "del": 25838
+        }
+      ]
+    },
+    {
+      "sha": "edbb20be47f0dbbf9fc2114fb516f21a44c8a0f9",
+      "short": "edbb20b",
+      "date": "2026-11-29 19:22",
+      "message": "WORKLOG: CHEMISTRY RUN 1 push record (509c8ee..194bc5e synced, ls-remote verified) — 1 of 6 seats banked (1.1 COMPLETE, harness ALL GREEN), the bank + ledgers shipped, the 35-minute law deferred 1.2-1.5 + 1R to RUN 2",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "c3248d1156a2f1e8cb2a85b968a15177847643bb",
       "short": "c3248d1",
       "date": "2026-11-29 19:52",
@@ -93159,34 +93611,246 @@
           "del": 404
         }
       ]
+    },
+    {
+      "sha": "6bf1baab5bff3e5226499f4a9469d250ae3f701f",
+      "short": "6bf1baa",
+      "date": "2026-11-29 19:54",
+      "message": "Merge: MATHS RUN 137 close onto the CHEMISTRY RUN 1 landing (FIRST-SHIPPED-STANDS reconcile) — SOURCE_LOG resolved never-fork (the chemistry block then this lane's run-137 block, zero markers), PROGRESS resolved (origin's tree stands + this lane's run-137 fields re-applied on top), WORK_INVENTORY regenerated on the merged registry; src/ untouched by the merge; re-gates follow",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "009c7418ffb4d8b07ead1a8e3521aafd59e37f88",
+      "short": "009c741",
+      "date": "2026-11-29 19:55",
+      "message": "MATHS RUN 137 push record: edbb20b..6bf1baa synced (ls-remote verified) — the FIRST-SHIPPED-STANDS reconcile onto the CHEMISTRY RUN 1 landing (SOURCE_LOG both blocks kept, PROGRESS rebuilt from the parents, WORK_INVENTORY regenerated, ch.8 verifier re-green 365/365); pointer lastPush refreshed",
+      "filesChanged": 2,
+      "insertions": 5,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "676db55fc9016edd3fe99cd5d947c6a6ff23bcc6",
+      "short": "676db55",
+      "date": "2026-11-29 20:41",
+      "message": "EXAM-GAP LANE RUN 3: biology cell-biology ch.1 'The Theory and the Tools' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 2 (the biology shelf's FIRST written lessons) — STEP 0 pull-first onto origin/main 509c8ee after the scaffold-recycled sandbox (FIRST-SHIPPED-STANDS reset; DB rebuilt, pack verify PASS); RIDERS cleared: the statistics ch.2 E2E grid 144/144 (scripts/e2e-stat2.sh + the three .page.js, pins calibrated live) + the VLM sweep/audit (2.2 and 2.3 10/10 PASS each; 2.1 8/8 real figures PASS with 2 capture artifacts on a KaTeX equation div — documented); THE CHAPTER: pin_check_cell101.py 86/86 verify-first (Hooke's exact 1,259,712,000 chain from the Micrographia original, the Campbell 1,000/20,000/80,000 g ladder, the Abbe/Rayleigh 239.6/196.4/174.3 nm arithmetic, the Utah 3.70/2.51/1.96 pm EM ladder, RCF = 1.118e-5 r RPM^2 with the 20,124 g instance and the quadruple law); the swarm: cell101 89/89 9,630w (4+3 figures), cell102 39/39 6,214w via the ORCHESTRATOR-BUILT ENGINE after two empty seat deaths (amendment-5 part-only third relaunch), cell103 128/128 9,567w (4+4), cell104 183/183 10,156w (5+4); assemble_cellbio1.py -> ch-01.ts 3,983 lines + book.ts swap (the AP-leak planned line dropped and recorded); verify-cellbio-ch01.ts 66/66 ALL GREEN (chapter 35,567 words; four quiz keys pairwise-distinct + safety-distinct from statistics; 15-exercise census 2/3/3/3/2/2 x4 steps-array; prerequisites resolve; palette + KaTeX hygiene); GATES: lint 0 errors, tsc 0 new from our files (143 sibling-lane debt stands under FIRST-SHIPPED-STANDS), pack v2 293 written + lib:check PASS, routes 200x4, SVG overlap audit 0, cell E2E 192/192, topic-coverage 756/756 + toc 4023/4023; RESEARCH DUTY: neet-ug upgraded researched with the biology scope (bio = half the paper; Unit III), 59 exams / 37 researched + the SOURCE_LOG run-3 provenance; pointer -> rotation slot 3 (medical-sciences / anatomy ch.1); scripts whitelisted",
+      "filesChanged": 34,
+      "insertions": 12919,
+      "deletions": 2038,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 16
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 1973,
+          "del": 1961
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 521,
+          "del": 38
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell101.ts",
+          "add": 1092,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell102.ts",
+          "add": 587,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell103.ts",
+          "add": 1046,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell104.ts",
+          "add": 1209,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/pin_check_cell101.py",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/v-cell101.ts",
+          "add": 339,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/v-cell102.ts",
+          "add": 141,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/v-cell103.ts",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/v-cell104.ts",
+          "add": 379,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cellbio1.py",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_stat2.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/census_ch02.py",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-11.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-12.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-13.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-14.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell1.sh",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat-21.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat-22.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat-23.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat2.sh",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "scripts/record_cellbio_ship.py",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_stat2.sh",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cellbio-ch01.ts",
+          "add": 249,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/book.ts",
+          "add": 9,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/ch-01.ts",
+          "add": 3983,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 67,
+    "chaptersWritten": 68,
     "chaptersInProgress": 0,
-    "lessonsWritten": 293,
-    "wordsAuthored": 2084362,
-    "termsDefined": 2754,
-    "quizItems": 1465,
-    "exerciseQuestions": 4156,
+    "lessonsWritten": 297,
+    "wordsAuthored": 2119929,
+    "termsDefined": 2782,
+    "quizItems": 1485,
+    "exerciseQuestions": 4216,
     "blockTotals": {
-      "para": 5637,
-      "callout": 2215,
-      "heading": 2019,
-      "list": 370,
-      "terms": 353,
+      "para": 5727,
+      "callout": 2247,
+      "heading": 2048,
+      "list": 373,
+      "terms": 358,
       "image": 14,
-      "equation": 555,
-      "figure": 904,
-      "derivation": 687,
-      "table": 559,
-      "example": 1738,
-      "quiz": 293,
-      "exercises": 293,
-      "formula": 1312,
+      "equation": 558,
+      "figure": 921,
+      "derivation": 693,
+      "table": 569,
+      "example": 1750,
+      "quiz": 297,
+      "exercises": 297,
+      "formula": 1327,
       "algorithm": 64
     }
   }

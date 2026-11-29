@@ -3,9 +3,11 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Cell Biology — the second book of the Biology shelf.
  *
- * STATUS: PLANNED (Biology full-shelf planning pass, 2026-11-16) — 9 chapters /
- * 45 planned lessons, zero written. Lesson ids will use the `cell-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane run 3, 2026-11-30) — ch.1 'The
+ * Theory and the Tools' COMPLETE (4 written lessons — the biology
+ * shelf's FIRST written lessons); chapters 2-9 planned (41 planned
+ * lessons). Lesson ids use the `cell-` prefix (verified unused across
+ * all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Cell Biology owns the general register of cell structure and division. The metabolism itself (glycolysis through oxidative phosphorylation) belongs to the chemistry shelf’s biochemistry book; the central dogma machinery (replication, transcription, translation) belongs to molecular-biology; the bacterial cell’s deep physiology belongs to microbiology; cytokinesis specifics of plants are cross-referenced from plant-anatomy; NEET’s cell-division unit is priced here.
  *
@@ -14,23 +16,10 @@ import type { Book, Chapter } from '../../../types'
  * - The NCERT class 11 cell-the basis-of-life and cell-cycle-and-cell-division chapters priced as the school ladder.
  * - Alberts’ Molecular Biology of the Cell named as the university pole (the endomembrane and cytoskeleton registers).
  */
+import { chapter1 } from './ch-01'
+
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'theory-and-tools',
-    title: 'The Theory and the Tools',
-    summary:
-      'The cell doctrine and its evidence: Hooke\u2019s cork, Leeuwenhoek\u2019s animalcules, Schleiden and Schwann\u2019s generalisation and Virchow\u2019s omnis cellula e cellula; why the theory needed the microscope — resolution against magnification as the two separate limits; the light microscope\u2019s craft and its staining register; the electron microscope\u2019s two kinds (transmission for ultrastructure, scanning for surfaces); and cell fractionation — how the centrifuge assigns each organelle its own layer and each layer its own job.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Doctrine\u2019s Arc',
-      'Resolution against Magnification',
-      'The Two Electron Microscopes',
-      'The Centrifuge\u2019s Layers',
-      'Unit 3: Cellular Energetics',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'prokaryote-architecture',
@@ -161,7 +150,7 @@ export const cellBiology: Book = {
   discipline: 'biology',
   level: 'Secondary → undergraduate core (Cell and Molecular Biology registers)',
   description: 'The cell as biology\u2019s atom: the theory and the tools that established it (light and electron microscopy, cell fractionation); the prokaryotic architecture against the eukaryotic; the plasma membrane\u2019s fluid-mosaic structure and its transport census — diffusion, osmosis, facilitated diffusion and the active pumps; the endomembrane system (nuclear envelope, ER, Golgi, lysosomes) as the eukaryote\u2019s manufacturing and shipping network; mitochondria and chloroplasts as the energy organelles with their own DNA and the endosymbiotic explanation; the cytoskeleton\u2019s three fibres and the extracellular matrix; the cell cycle with mitosis as division of the nucleus, meiosis as division for sex; and cell signalling — how cells receive, transduce and respond to messages.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#16a34a', '#166534'],
   chapters,
 }

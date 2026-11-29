@@ -1,7 +1,7 @@
 {
   "lane": "exam-gap (the eighth lane)",
   "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
-  "updated": "2026-11-29 (run 2 fire: owner directive 2026-11-30 'add one more thing in corn: first task to pull from github and last to push, and it should NOT be specific to any one subject - it should be ALL subjects' -> the ALL-SUBJECTS ROTATION LAW below; the cron payload recreated with the corrected PAT + pull-FIRST/push-LAST as the named first and last tasks)",
+  "updated": "2026-11-30 (run 3 fire: cell-biology ch.1 CLOSED COMPLETE 4/4 — the rotation slot 2 visit; pointer advanced to rotation slot 3: medical-sciences / anatomy ch.1)",
   "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
   "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
   "rotation": [
@@ -84,24 +84,16 @@
     "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
   },
   "current": {
-    "book": "cell-biology",
+    "book": "anatomy",
     "chapter": 1,
-    "title": "(see the book plan - resolve at STATE time from cell-biology/book.ts plannedLessons)",
-    "discipline": "biology (rotation slot 2 - the first non-mathematics visit under the ALL-SUBJECTS LAW)",
-    "why": "NEET's biology halves the paper (~2.4M candidates), IBO 2026 Vilnius July 12-19 (upgraded to researched this run), A-Level/IB/AP Biology, MCAT biological foundations - biology has NO dedicated authoring lane, so this lane serves it",
-    "plannedLessons": "(resolve at STATE time: read src/data/library/books/biology/cell-biology/book.ts, take ch.1's plannedLessons whole)",
-    "lessonIds": "(derive at STATE time: cell-biology ch.1's planned lesson ids, kebab-case, stable forever)",
-    "method": "whole-chapter swarm per RUN_PROTOCOL v9.4: STATE (read the sibling pointers first - collision-skip rule), pin_check_<cellbio-ch1-id>.py FIRST, one seat per lesson, assemble + verify + the full gate battery; the DEFERRED RIDERS from run 2 go FIRST (the ch.2 E2E grid on the e2e-stat1.sh pattern + the VLM light+dark sweep of statistics ch.2)"
+    "title": "(resolve at STATE time from anatomy/book.ts plannedLessons)",
+    "discipline": "medical-sciences (rotation slot 3 — the second no-lane shelf)",
+    "why": "NEET PG / USMLE Step 1 / MCAT / FMGE / NEXT ground — no dedicated medical lane exists, so this lane serves it",
+    "plannedLessons": "(resolve at STATE time: read src/data/library/books/medical-sciences/anatomy/book.ts, take ch.1 plannedLessons whole)",
+    "lessonIds": "(derive at STATE time; check the id prefix named in the book header)",
+    "method": "whole-chapter swarm per RUN_PROTOCOL v9.5; collision-check the sibling pointers at STATE time; riders: the cell-biology ch.1 VLM light+dark sweep with the equation-exclusion fix in the sweep targeting"
   },
   "queue": [
-    {
-      "rotationSlot": 3,
-      "discipline": "medical-sciences",
-      "book": "anatomy",
-      "chapter": 1,
-      "title": "(see the book plan)",
-      "note": "NEET PG/USMLE/MCAT ground - the second no-lane shelf"
-    },
     {
       "rotationSlot": 4,
       "discipline": "economics-commerce",
@@ -203,6 +195,11 @@
       "run": 2,
       "date": "2026-11-29/30",
       "what": "the ALL-SUBJECTS ROTATION LAW implemented + cron recreated as job 555179 (corrected PAT, pull-FIRST/push-LAST named) + statistics ch.2 'Central Tendency' CLOSED COMPLETE 3/3 (stat201 104/104 6,931w; stat202 103/103 7,198w via the amendment-5 retry + orchestrator engine; stat203 98/98 via the orchestrator's census fix; the ENGINE CAUGHT THE SPEC: the drop-the-12 median is UNMOVED at 5; verify-stat-ch02 51/51; routes 200; SVG audit 0 issues after five label-collision fixes; pack 285 written; tsc back to the 38 baseline) + ibio upgraded researched (IBO 2026 Vilnius) + two run-1 conflict-marker blocks union-resolved; riders for run 3: the ch.2 E2E grid + VLM sweep"
+    },
+    {
+      "run": 3,
+      "date": "2026-11-30",
+      "what": "STEP 0 pull-first found a scaffold-recycled sandbox (3-commit local history; 1,892 phantom mode-only diffs; zero novel) -> FIRST-SHIPPED-STANDS reset onto origin/main 509c8ee + DB rebuild; RIDERS cleared: the statistics ch.2 E2E grid 144/144 (two KaTeX-floor calibrations) + the VLM sweep/audit (2.2 and 2.3 10/10; 2.1 8/8 real-figure PASS + 2 capture artifacts on a KaTeX equation div — the sweep targeting needs an equation-exclusion fix, deferred to run 4 with the cell ch.1 VLM sweep); THE UNIT: biology cell-biology ch.1 CLOSED COMPLETE 4/4 (the biology shelf FIRST written lessons; 35,567 words; engines 89+39+128+183; verifier 66/66; pin check 86/86; cell E2E 192/192; pack v2 293 written; tsc 0 new from our files — 143 sibling-lane debt errors stand under FIRST-SHIPPED-STANDS); the cell102 seat died twice with empty responses -> the amendment-5 third relaunch (part-only) + the orchestrator-built engine; the plannedLessons AP-leak line dropped at close time and recorded; RESEARCH DUTY: neet-ug -> researched with the biology scope (bio = half the paper; Unit III), 59 exams / 37 researched; NEXT: rotation slot 3 medical-sciences/anatomy ch.1"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-11-30 (MATHS RUN 137: geometry ch.8 'Ruler-and-Compass Constructions' CLOSED COMPLETE 4/4 — 43,297 words, verify-book5-ch08 365/365, pin engine 73/73, pack census 293 written; rider: the cs lane's eaten-TeX hits fixed 31->0; CHEMISTRY RUN 1 landed seat 1.1 in parallel; e2e+VLM riders deferred to maths RUN 138)",
-  "phase": "geometry ch.1-8 COMPLETE (eight of twelve chapters; ch.8 closed by the run-137 whole-chapter swarm — one banked-whole seat, one empty-die relaunch, one completion retry); cs lane per CS pointer (ch.8 closing chapter rides its Tue/Thu/Sat nights); eng lane: mech ch.1 complete, ch.2 next; hss lane: wh ch.3 closing; exam-gap lane: statistics ch.2 closed, rotation at biology slot",
+  "updated": "2026-11-30 (exam-gap RUN 3: biology cell-biology ch.1 CLOSED COMPLETE 4/4 — 35,567 words, verify-cellbio-ch01 66/66, cell E2E 192/192; riders cleared: the statistics ch.2 E2E grid 144/144 + the VLM sweep; neet-ug upgraded with the biology scope)",
+  "phase": "geometry ch.1-8 COMPLETE (eight of twelve chapters; ch.8 closed by the run-137 whole-chapter swarm — one banked-whole seat, one empty-die relaunch, one completion retry); cs lane per CS pointer (ch.8 closing chapter rides its Tue/Thu/Sat nights); eng lane: mech ch.1 complete, ch.2 next; hss lane: wh ch.3 closing; exam-gap lane: statistics ch.2 + biology cell-biology ch.1 closed, rotation at medical-sciences slot 3",
   "awaiting": "next maths fire (RUN 138, job 555200 Mon/Wed/Fri nights): ch.9 'Areas: Heron's Formula and the Plane Region' WHOLE per the re-pointed RESUME_POINTER — RIDERS FIRST (debt-first): (a) the ch.8 E2E grid + VLM light+dark sweep (the gen-geo129-e2e.py + sweep_vlm_geo135.sh patterns, live-DOM-calibrated), (b) the 72 mathematics-shelf eaten-TeX hits (advanced-algebra 54 + arithmetic-number-systems 18, list banked in /tmp/eaten-tex-audit-after.txt — re-derive via scripts/audit-escape-eaten-latex.py)",
   "platform": {
     "status": "working — v3 arrangement & visual overhaul (v2 routed architecture underneath)",
@@ -2976,5 +2976,18 @@
     "gates": "v-fchem101 ALL GREEN; the TS harnesses v-fchem102..1R pre-generated for RUN 2 by scripts/gen_fchem_harnesses.py (whitelisted); full battery deferred with the seats",
     "hazards": "the run hit the physics-RUN-1 wall (Task tool: 5/6 empty responses + 1 context deadline across two waves) AND two full sandbox recycles (the clone wiped twice; the first bank commit caught only the partial part-fchem101.ts; part-fchem102.ts lost with the first bank) — the orchestrator re-derived the tree twice from origin/main and re-emitted the bank verbatim",
     "next": "CHEMISTRY RUN 2 closes ch.1 from the bank: seats 1.2/1.3/1.4/1.5/1.R from the briefs, harnesses green, assemble_fchem1.py, verify-book-fchem1.ts, book.ts swap, full gates, pointer re-point to ch.2"
+  },
+  "examGapRun3": {
+    "run": 3,
+    "date": "2026-11-30",
+    "fire": "03:20 IST job 555249",
+    "pullFirst": "scaffold-recycled sandbox -> FIRST-SHIPPED-STANDS reset onto origin/main 509c8ee; DB rebuilt (289 -> pack verify PASS)",
+    "riders": "statistics ch.2 E2E grid 144/144 + VLM sweep 30 crops (2.2 and 2.3 10/10 each; 2.1 8/8 real-figure PASS + 2 capture artifacts on a KaTeX equation div)",
+    "unit": "biology cell-biology ch.1 The Theory and the Tools CLOSED COMPLETE 4/4 (cell101 89/89 9630w; cell102 39/39 6214w via the double-empty-death retry + orchestrator engine; cell103 128/128 9567w; cell104 183/183 10156w; chapter 35,567 words; figures 4+3/4+3/4+4/5+4)",
+    "verifier": "verify-cellbio-ch01 66/66; pin_check_cell101 86/86",
+    "gates": "lint 0 err; tsc 0 new from our files (143 sibling-lane debt, FIRST-SHIPPED-STANDS); pack v2 293 written + check PASS; routes 200x4; svg audit 0; cell E2E 192/192; coverage 756/756 + toc 4023/4023",
+    "research": "neet-ug upgraded researched with the biology scope (Unit III; bio = half the paper); 59 exams / 37 researched",
+    "next": "rotation slot 3: medical-sciences / anatomy ch.1; riders: cell ch.1 VLM sweep (with the equation-exclusion fix)",
+    "updated": "2026-11-30"
   }
 }
