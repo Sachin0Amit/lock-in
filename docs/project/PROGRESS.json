@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-11-30 (figures lane run 2: FM lesson 1.2 fm-comparing-ordering-numbers enriched - 2 body figures re-audited clean, +1 storybook-watercolor towers raster, +4 solution SVGs, all gates green; written-lesson census unchanged at 282)",
+  "updated": "2026-11-30 (figures lane run 2: FM lesson 1.2 fm-comparing-ordering-numbers enriched - 2 body figures re-audited clean, +1 storybook-watercolor towers raster, +4 solution SVGs, all gates green; written-lesson census recomputed at 282 by the pack; the exam-gap and physics RUN 1 landings recorded in WORKLOG)",
   "phase": "geometry ch.1-7 COMPLETE (seven of twelve chapters; ch.7 closed by the run-136 five-seat wave + one banked corpse \u2014 geo706's seat died at the deadline AFTER writing its whole part); cs lane per CS pointer; eng lane: mech ch.1 complete, ch.2 next; hss lane: wh ch.3 closing",
   "awaiting": "next maths fire (RUN 137, nightly job 552081): ch.8 'Ruler-and-Compass Constructions' WHOLE per the re-pointed RESUME_POINTER \u2014 reference-scan-first, pin engine first, the 4-lesson swarm; RIDERS: run the eaten-TeX audit (scripts/audit-geo7-escapes2.ts pattern) against the cs/eng/hss lanes' shipped books",
   "platform": {
@@ -2939,5 +2939,11 @@
     "assembly": "scripts/assemble_stat1.py -> ch-01.ts (3,376 lines, 30,753 words), book.ts swap (chapter1 import, ch.1 complete, 7 chapters still planned)",
     "gates": "verify-stat-ch01 50/50 ALL GREEN (three engines re-run + shipped==parts pass-through + the Z census); tsc 0 new errors (38 pre-existing wh-lane); lint 0 errors (5 standing warnings); lib:pack + lib:check PASS (278 written lessons, +3); 4 routes 200; e2e-stat1.sh 144/144 (quiz 5/5 live x9 viewport-runs on keys [1,3,0,2,1]/[2,0,3,1,3]/[0,2,1,3,2]; KaTeX errors 0; the 1.3 mobile-390 overflow found and FIXED at the source - three 526px inline data lists split into wrappable chunks); SVG overlap audit 15/15 body figures issues=0",
     "next": "exam-gap lane run 2 per EXAM_GAP_POINTER.json: statistics ch.2 'Central Tendency' whole (3 lessons, stat-201..203) + the registry's remaining adjacent exams + the written-coverage census upkeep"
+  },
+  "physicsRun1": {
+    "run": "PHYSICS RUN 1 (2026-11-29, the 20:35 IST fire, job 554931 \u2014 the physics lane's first honored fire)",
+    "shipped": "foundation-physics ch.1 'What Physics Measures' OPENED, 2 of 6 seats BANKED COMPLETE in docs/research/pf-ch01-wip/ \u2014 part-pf101.ts (1.1 'The Scope of Physics', 6,001 words, quiz key [2,0,1,3,0], 2 body + 2 solution figures) and part-pf102.ts (1.2 'The SI System: Length, Time, Mass', 6,004 words, key [1,3,2,0,1], 2 body + 2 solution figures); harnesses v-pf101 (ENGINE 12/12 + PINS 62/62) and v-pf102 (ENGINE 15/15 + PINS 64/64) ALL GREEN; scripts/pin_check_pf101.py 57/57 ALL GREEN; PHYSICS_CH01_MASTER_PLAN.md + SPEC_CORE.md + six seat briefs banked",
+    "note": "The sandbox recycled before this fire (fresh clone at 0611f83). The gateway Task tool was DEGRADED \u2014 8/8 calls EMPTY (the HSS RUN 4 wall) \u2014 so ORCHESTRATOR-WRITES under the staged-seats law; the 35-minute law deferred seats 1.3/1.4/1.5/1R to RUN 2. No src/ files touched; nothing half-gated.",
+    "next": "PHYSICS RUN 2: author 1.3/1.4/1.5/1R from the banked briefs, harnesses, assemble_pf1.py, gates, close the chapter, ledgers, push"
   }
 }
