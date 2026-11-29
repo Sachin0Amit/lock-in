@@ -792,7 +792,14 @@ export const chapter01: Chapter = {
         { kind: 'heading', text: 'Ordering a whole list: ascending and descending' },
         {
           kind: 'para',
-          text: 'Ordering a list is where beginners waste time comparing every pair. The efficient habit: **bucket by digit count first, then order within each bucket.** Take the list $9{,}843$, $98{,}341$, $9{,}84{,}310$, $98{,}43{,}100$ (Indian comma grouping). Digit counts: 4, 5, 6, 7 — so the descending order is already visible: $98{,}43{,}100 > 9{,}84{,}310 > 98{,}341 > 9{,}843$. Not one seat-by-seat comparison was needed. When two numbers share a digit count, only then do we walk their seats from the left. In $5{,}06{,}078$ versus $5{,}06{,}780$, the lakhs, ten-thousands and thousands seats all agree; the tens seat reads $7$ versus $8$, so $5{,}06{,}780$ is larger — and the pair slots into place.',
+          text: 'Ordering a list is where beginners waste time comparing every pair. The efficient habit: **bucket by digit count first, then order within each bucket.** Take the list $9{,}843$, $98{,}341$, $9{,}84{,}310$, $98{,}43{,}100$ (Indian comma grouping). Digit counts: 4, 5, 6, 7 — so the descending order is already visible: $98{,}43{,}100 > 9{,}84{,}310 > 98{,}341 > 9{,}843$. Not one seat-by-seat comparison was needed. When two numbers share a digit count, only then do we walk their seats from the left. In $5{,}06{,}078$ versus $5{,}06{,}780$, the lakhs, ten-thousands and thousands seats all agree; the tens seat reads $7$ versus $8$, so $5{,}06{,}780$ is larger — and the pair slots into place. The skyline below fixes the habit in memory: ordering is tower-arranging, the digit count announces each tower\'s height class before any seat is read, and only equal-height towers ask for the deciding seat.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-1-2-towers.webp',
+          alt: 'Soft storybook watercolor of a row of round stone towers with terracotta roofs on a green ridge, stepping down in height from tallest on the far left to smallest on the far right, a warm glowing window in the tallest tower, ducks on a pond below, golden-hour sky.',
+          caption:
+            'Descending order as a storybook skyline: towers stepping down one storey-class at a time, tallest seat on the left. The digit count reads each tower\u2019s height class at a glance; when two towers stand equally tall, the deciding seat — not the ornament — tips the verdict, exactly as the bucket-then-scan method prescribes.',
         },
         {
           kind: 'example',
@@ -918,6 +925,68 @@ export const chapter01: Chapter = {
                     'Total: $300 - 30 = 270$ ✓.',
                     'Note how the domination bound predicted the *sign* instantly, while the exact difference needed the lower seats too — comparison is cheaper than subtraction.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The seat scan behind this solution: the hundreds seat differs first (3 over 0, tinted), so the sign is read off instantly — and the exact difference re-adds the lower seats: +300 from hundreds, −30 from tens, 0 from ones, totalling 270.',
+                      svg: (() => {
+                        // five seats; cell x = 90 + i*128 (w 120, gap 8), viewBox 800x300
+                        const colX = (i: number) => 90 + i * 128
+                        const seats = ['ten-thousands', 'thousands', 'hundreds', 'tens', 'ones']
+                        const rows = [
+                          { label: '45,306', digits: [4, 5, 3, 0, 6], y: 52 },
+                          { label: '45,036', digits: [4, 5, 0, 3, 6], y: 112 },
+                        ]
+                        const rowSvg = rows
+                          .map((r) =>
+                            r.digits
+                              .map((d, i) => {
+                                const hot = i === 2
+                                const box = hot
+                                  ? `<rect x="${colX(i)}" y="${r.y}" width="120" height="44" rx="6" fill="#ea580c" fill-opacity="0.14" stroke="#ea580c" stroke-width="2"/>`
+                                  : `<rect x="${colX(i)}" y="${r.y}" width="120" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.45"/>`
+                                const glyph = `<text x="${colX(i) + 60}" y="${r.y + 30}" text-anchor="middle" font-size="21" font-weight="700"${hot ? ' fill="#ea580c"' : ''}>${d}</text>`
+                                return `${box}\n    ${glyph}`
+                              })
+                              .join('\n    ')
+                          )
+                          .join('\n    ')
+                        const chips = [
+                          { x: 90, w: 190, t: 'hundreds: +300' },
+                          { x: 296, w: 140, t: 'tens: −30' },
+                          { x: 452, w: 110, t: 'ones: 0' },
+                        ]
+                        const chipSvg = chips
+                          .map(
+                            (c) =>
+                              `<rect x="${c.x}" y="190" width="${c.w}" height="36" rx="7" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.3"/>\n    <text x="${c.x + c.w / 2}" y="213" text-anchor="middle" font-size="14" fill="currentColor">${c.t}</text>`
+                          )
+                          .join('\n    ')
+                        const seatSvg = seats
+                          .map(
+                            (s, i) =>
+                              `<text x="${colX(i) + 60}" y="40" text-anchor="middle" font-size="12.5" fill="currentColor" opacity="0.72">${s}</text>`
+                          )
+                          .join('\n    ')
+                        return `<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seat scan comparing 45,306 with 45,036. The hundreds seat differs first, 3 over 0, and is tinted; contribution chips re-add the lower seats, plus 300 from hundreds, minus 30 from tens, 0 from ones, for a total difference of 270.">
+  <defs>
+    <marker id="scan-arrow" markerWidth="8" markerHeight="6" refX="6.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  ${seatSvg}
+  <text x="78" y="83" text-anchor="end" font-size="14" fill="currentColor" opacity="0.75">45,306</text>
+  <text x="78" y="143" text-anchor="end" font-size="14" fill="currentColor" opacity="0.75">45,036</text>
+  ${rowSvg}
+  ${chipSvg}
+  <line x1="568" y1="208" x2="600" y2="208" stroke="#ea580c" stroke-width="1.5" marker-end="url(#scan-arrow)"/>
+  <rect x="612" y="190" width="118" height="36" rx="7" fill="#f59e0b"/>
+  <text x="671" y="213" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">total 270</text>
+  <text x="400" y="266" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.8">first differing seat: hundreds — the sign is known before any subtraction begins</text>
+</svg>`
+                      })(),
+                    },
+                  ],
                 },
                 {
                   q: 'Arrange in ascending order: $88$, $8{,}008$, $808$, $8{,}080$.',
@@ -926,6 +995,50 @@ export const chapter01: Chapter = {
                     'Within the four-digit bucket: thousands $8 = 8$, hundreds $0 = 0$, tens $0$ vs $8$ — the tens seat decides, so $8{,}008 < 8{,}080$.',
                     'Ascending order: $88 < 808 < 8{,}008 < 8{,}080$.',
                     'Observe how three of the four positions were settled by digit count alone — always count digits before comparing anything.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'This solution as buckets: digit count drops every number into its bucket — 2-digit {88}, 3-digit {808}, 4-digit {8,008, 8,080} — the buckets arrive already ordered, and one seat scan at the tens seat (0 < 8) settles the only intra-bucket question.',
+                      svg: (() => {
+                        // three bucket panels x = 40 + i*240 (w 220), y 56 h 118; viewBox 780x270
+                        const panels = [
+                          { x: 40, label: '2-digit bucket', items: ['88'] },
+                          { x: 280, label: '3-digit bucket', items: ['808'] },
+                          { x: 520, label: '4-digit bucket', items: ['8,008', '8,080'] },
+                        ]
+                        const chip = (x: number, t: string) =>
+                          `<rect x="${x}" y="92" width="86" height="42" rx="7" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4"/>\n    <text x="${x + 43}" y="119" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${t}</text>`
+                        const panelSvg = panels
+                          .map((p, i) => {
+                            const head = `<rect x="${p.x}" y="56" width="220" height="118" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.3"/>\n    <text x="${p.x + 110}" y="80" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">${p.label}</text>`
+                            const chips =
+                              p.items.length === 1
+                                ? chip(p.x + 67, p.items[0])
+                                : `${chip(p.x + 12, p.items[0])}\n    <text x="${p.x + 110}" y="119" text-anchor="middle" font-size="15" fill="currentColor" opacity="0.8">&lt;</text>\n    ${chip(p.x + 122, p.items[1])}`
+                            const note =
+                              i === 2
+                                ? `\n    <text x="${p.x + 110}" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ea580c">tens seat: 0 &lt; 8</text>`
+                                : ''
+                            return `${head}\n    ${chips}${note}`
+                          })
+                          .join('\n    ')
+                        const gapSvg = [270, 510]
+                          .map((gx) => `<text x="${gx}" y="122" text-anchor="middle" font-size="15" fill="currentColor" opacity="0.8">&lt;</text>`)
+                          .join('\n    ')
+                        return `<svg viewBox="0 0 780 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bucket sort of 88, 808, 8,008 and 8,080: the two-digit bucket holds 88, the three-digit bucket 808, and the four-digit bucket holds 8,008 before 8,080 because at the tens seat 0 is less than 8; the ascending order runs along the arrow below.">
+  <defs>
+    <marker id="bucket-arrow" markerWidth="8" markerHeight="6" refX="6.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  ${panelSvg}
+  ${gapSvg}
+  <line x1="70" y1="224" x2="706" y2="224" stroke="#ea580c" stroke-width="1.5" marker-end="url(#bucket-arrow)"/>
+  <text x="390" y="254" text-anchor="middle" font-size="14" fill="currentColor" opacity="0.85">ascending order: 88 &lt; 808 &lt; 8,008 &lt; 8,080</text>
+</svg>`
+                      })(),
+                    },
                   ],
                 },
               ],
@@ -941,6 +1054,46 @@ export const chapter01: Chapter = {
                     'then 0: $1{,}04{,}579$.',
                     'Difference: $9{,}75{,}410 - 1{,}04{,}579 = 8{,}70{,}831$.',
                     'Check the rearrangement fingerprint: both numbers have digit sum $9+0+1+5+4+7 = 26$, and the difference\'s digit sum is $8+7+0+8+3+1 = 27 = 9 \\times 3$, a multiple of 9 — as the L5/L6 problems below will prove it must always be.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The slotting board for this solution: the same six digits poured two ways — descending into the seats gives the greatest, 9,75,410; ascending with the 1 promoted ahead of the 0 gives the smallest, 1,04,579; the difference 8,70,831 carries the multiple-of-9 fingerprint (digit sums 26, 26, 27 = 9 × 3).',
+                      svg: (() => {
+                        // seats x = 250 + i*72 (w 60), result box x 684 w 100; viewBox 800x310
+                        const seatX = (i: number) => 250 + i * 72
+                        const boards = [
+                          { label: 'greatest — digits descending', digits: [9, 7, 5, 4, 1, 0], value: '9,75,410', y: 84, colors: [] as string[] },
+                          { label: 'smallest — 1 promoted, 0 after', digits: [1, 0, 4, 5, 7, 9], value: '1,04,579', y: 150, colors: ['#16a34a', '#0f766e'] },
+                        ]
+                        const boardSvg = boards
+                          .map((b) => {
+                            const cells = b.digits
+                              .map((d, i) => {
+                                const color = b.colors[i]
+                                const style = color ? ` fill="${color}"` : ''
+                                return `<rect x="${seatX(i)}" y="${b.y}" width="60" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.45"/>\n    <text x="${seatX(i) + 30}" y="${b.y + 28}" text-anchor="middle" font-size="20" font-weight="700"${style}>${d}</text>`
+                              })
+                              .join('\n    ')
+                            return `<text x="30" y="${b.y + 27}" font-size="13.5" fill="currentColor" opacity="0.85">${b.label}</text>\n    ${cells}\n    <rect x="684" y="${b.y}" width="100" height="42" rx="7" fill="currentColor" fill-opacity="0.05" stroke="#f59e0b" stroke-opacity="0.9"/>\n    <text x="734" y="${b.y + 27}" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">${b.value}</text>`
+                          })
+                          .join('\n    ')
+                        const givenChips = [9, 0, 1, 5, 4, 7]
+                          .map(
+                            (d, i) =>
+                              `<rect x="${150 + i * 44}" y="14" width="34" height="34" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4"/>\n    <text x="${150 + i * 44 + 17}" y="37" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">${d}</text>`
+                          )
+                          .join('\n    ')
+                        return `<svg viewBox="0 0 800 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slotting board for the digits 9, 0, 1, 5, 4, 7: descending order into the seats gives the greatest number 9,75,410; ascending order with the 1 promoted ahead of the 0 gives the smallest, 1,04,579; their difference is 8,70,831, and the digit sums 26, 26 and 27 carry the multiple-of-9 fingerprint.">
+  ${givenChips}
+  <text x="30" y="37" font-size="13" fill="currentColor" opacity="0.72">given digits</text>
+  ${boardSvg}
+  <rect x="150" y="216" width="290" height="38" rx="7" fill="#f59e0b"/>
+  <text x="295" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">9,75,410 − 1,04,579 = 8,70,831</text>
+  <text x="400" y="284" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.8">digit sums 26 · 26 · 27 — and 27 = 9 × 3, the rearrangement fingerprint</text>
+</svg>`
+                      })(),
+                    },
                   ],
                 },
                 {
@@ -975,6 +1128,71 @@ export const chapter01: Chapter = {
                     'Ascending: $257 < 572 < 725$ — each step moves a larger digit one seat left (the 7 travels from ones to tens to hundreds), which the domination bound guarantees is an increase.',
                     'Largest minus smallest: $725 - 257 = 468$, and $468 = 9 \\times 52$ ✓.',
                     'Same fingerprint as the previous problem: identical digit multiset $\{2,5,7\}$, digit sum $14$ for all three, so every pairwise difference is a multiple of 9.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The rotation walk drawn out: each left rotation lifts the 7 one seat higher (ones → tens → hundreds, tinted), so every step — 315 = 9 × 35, then 153 = 9 × 17 — and the whole span 468 = 9 × 52 come out multiples of 9, exactly as the solution argues.',
+                      svg: (() => {
+                        // three boards x = 70/310/550, cells w 46 pitch 50; viewBox 780x260
+                        const boardX = [70, 310, 550]
+                        const nums = [
+                          { digits: ['2', '5', '7'], hot: 2, label: '257' },
+                          { digits: ['5', '7', '2'], hot: 1, label: '572' },
+                          { digits: ['7', '2', '5'], hot: 0, label: '725' },
+                        ]
+                        const heads = ['hundreds', 'tens', 'ones']
+                        const boardSvg = nums
+                          .map((n, bi) => {
+                            const bx = boardX[bi]
+                            const headRow = heads
+                              .map(
+                                (h, j) =>
+                                  `<text x="${bx + j * 50 + 23}" y="44" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.7">${h}</text>`
+                              )
+                              .join('\n    ')
+                            const cells = n.digits
+                              .map((d, j) => {
+                                const hot = j === n.hot
+                                const box = hot
+                                  ? `<rect x="${bx + j * 50}" y="52" width="46" height="42" rx="6" fill="#ea580c" fill-opacity="0.16" stroke="#ea580c" stroke-width="2"/>`
+                                  : `<rect x="${bx + j * 50}" y="52" width="46" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.45"/>`
+                                const glyph = `<text x="${bx + j * 50 + 23}" y="81" text-anchor="middle" font-size="19" font-weight="700"${hot ? ' fill="#ea580c"' : ''}>${d}</text>`
+                                return `${box}\n    ${glyph}`
+                              })
+                              .join('\n    ')
+                            return `${headRow}\n    ${cells}\n    <text x="${bx + 73}" y="121" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">${n.label}</text>`
+                          })
+                          .join('\n    ')
+                        const stepArrows = [226, 466]
+                          .map(
+                            (x) =>
+                              `<line x1="${x}" y1="73" x2="${x + 70}" y2="73" stroke="#ea580c" stroke-width="1.5" marker-end="url(#rot-arrow)"/>`
+                          )
+                          .join('\n    ')
+                        const stepLabels = [
+                          { cx: 263, t: '572 − 257 = 315 = 9 × 35' },
+                          { cx: 503, t: '725 − 572 = 153 = 9 × 17' },
+                        ]
+                          .map(
+                            (s) =>
+                              `<text x="${s.cx}" y="170" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.85">${s.t}</text>`
+                          )
+                          .join('\n    ')
+                        return `<svg viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotation walk of 257: three place-value boards show 257, 572 and 725 with the digit 7 tinted as it travels from ones to tens to hundreds; 572 minus 257 is 315, which is 9 times 35, and 725 minus 572 is 153, which is 9 times 17; the whole span 725 minus 257 is 468, which is 9 times 52.">
+  <defs>
+    <marker id="rot-arrow" markerWidth="8" markerHeight="6" refX="6.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  ${boardSvg}
+  ${stepArrows}
+  ${stepLabels}
+  <rect x="230" y="196" width="330" height="40" rx="7" fill="#f59e0b"/>
+  <text x="395" y="221" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">largest − smallest: 725 − 257 = 468 = 9 × 52</text>
+</svg>`
+                      })(),
+                    },
                   ],
                 },
               ],
