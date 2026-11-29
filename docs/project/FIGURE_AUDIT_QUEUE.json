@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-11-29",
  "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
  "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
  "cursor": 65,
@@ -8,17 +8,17 @@
   "figureTotal": 246,
   "done": 77,
   "pending": 54,
-  "lastUpdated": "2026-11-25"
+  "lastUpdated": "2026-11-29"
  },
  "items": [
   {
    "lessonId": "fm-numbers-digits-place-value",
    "bookId": "foundation-mathematics",
    "chapter": 1,
-   "figures": 2,
+   "figures": 3,
    "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+   "lastAudited": "2026-11-29",
+   "note": "figures lane run 1: 2 body figs re-audited DOM+VLM light+dark PASS (0 issues); +1 ink-sketch watercolor hero raster (VLM 5-point PASS); +1 number-line-walk solution SVG (first draft 7 badge-arc collisions caught by DOM detector, fixed by recomputation, re-audit 0 issues, VLM PASS); mobile 390 overflowX 0"
   },
   {
    "lessonId": "fm-comparing-ordering-numbers",

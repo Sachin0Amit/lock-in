@@ -238,3 +238,72 @@ committing: `bun run scripts/build_work_inventory.ts` (WORK_INVENTORY.json),
 phase/plan/status fields belong to the authoring job), a `DETAILED_LOG.md`
 line, and `SOURCE_LOG.md` provenance for any AI-generated image.
 `RESUME_POINTER.json` is NEVER touched by this job.
+
+## 11. The figures lane — the seventh scheduled job (owner directive 2026-11-29)
+
+> Owner directive, verbatim: *"creat a corn job for image generation of
+> diffrent style for already written theory start from first amd svgs
+> imrovement with zero overlap and if there is need to add more svgs of
+> theory for better undersstanding in theory or solutions of prsctice
+> question you can also do that and make svg very clean no overlapping and
+> it should be of very good quality"*.
+
+The **figures job** fires every 6 hours at :35 IST on hours 3/9/15/21 (the
+no-collision slot between the physics and hss lanes) and walks the
+ALREADY-WRITTEN books in registry order — `foundation-mathematics` first,
+lesson 1.1 first — one lesson per fire (two when the first audits clean and
+the budget holds), state in `docs/project/FIGURES_LANE_POINTER.json`. It
+enriches; it never authors whole lessons or chapters. Per lesson, three
+passes IN THIS ORDER:
+
+### 11.1 Pass A — zero-overlap SVG improvement (the absolute bar)
+
+Audit EVERY figure of the lesson (body + solutions) with layer 1 (the DOM
+overlap/clip detector `scripts/audit-svg-overlaps.sh` — 0 issues required)
+and layer 2 (strict VLM, light + dark). Fix every overlap, clip, wrong
+label, wrong geometry, raw-TeX leak, palette breach and dark-mode failure
+AT THE SOURCE (the `ch-XX.ts` part file) with recomputed coordinates — never
+eyeballed nudges. A figure that cannot be made clean in-SVG is regenerated
+(§3.2) or replaced. **A lesson never ships with a figure the detector or the
+VLM flags.**
+
+### 11.2 Pass B — different-style image generation for the theory
+
+Where a rich scene genuinely aids the lesson's theory — a photograph-class
+or storybook-class picture an SVG cannot express — generate ONE text-free
+AI illustration in the lane's ROTATING STYLE (six-style cycle in the
+pointer: flat vector → ink sketch → watercolor → isometric diorama →
+paper-cut collage → retro screen-print; the cursor advances per lesson so
+consecutive lessons carry visibly different styles), embed it as a raster
+figure with the §3.3 law (no text/math inside the raster; labels and
+captions in the SVG overlay/HTML/KaTeX beside it; visually verified light +
+dark before shipping; provenance in `SOURCE_LOG.md`). Graphs, diagrams,
+number lines, charts, geometric constructions stay SVG — ALWAYS. 1–2
+generated images per lesson maximum; never decoration-only; every image
+referenced by the surrounding prose.
+
+### 11.3 Pass C — added teaching SVGs (theory + practice-question solutions)
+
+Where the theory or an exercise solution would genuinely understand better
+with a diagram that does not exist yet — place-value boards, number-line
+walks, Venn/table/process diagrams, arrow flows, comparison panels,
+construction steps, timelines, memory layouts — ADD a clean computed SVG per
+the §10.1 discipline: 0–2 per exercise, every drawn value computed from the
+solution's OWN numbers, caption states what THIS diagram shows for THIS
+solution, house palette, `aria-label`, dark-mode safe, then re-run layer 1 +
+layer 2 on every new figure. Never change the solution's reasoning, steps or
+answers; quiz keys and exercise answers stay untouched unless a REAL
+arithmetic error is proven (then fix, re-pin the verifier, log the catch).
+
+### 11.4 Lane rules (standing)
+
+- Step-0 pull-first, FIRST-SHIPPED-STANDS, the ~2 h time budget, the §10.3
+  doc sync and the run-end PAT push per `RUN_PROTOCOL.md` — all unchanged.
+- NEVER touch the six authoring-lane pointers or their in-flight lesson
+  files; `RESUME_POINTER.json` is never written by this lane; the shared
+  ledgers are APPENDED, never forked.
+- After any content change: `tsc --noEmit` clean, lint clean,
+  `bun run lib:pack`, the lesson route 200, KaTeX 0 errors, E2E on the
+  touched lesson (the `.page.js` pattern), and the §10.3 census sync.
+- Commit with the figures-lane prefix (`figures lane:`); push at run end
+  per RUN_PROTOCOL step 7.

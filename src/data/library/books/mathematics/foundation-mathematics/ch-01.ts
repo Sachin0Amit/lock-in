@@ -181,6 +181,13 @@ export const chapter01: Chapter = {
           text: 'The trick that makes the system inexhaustible is positional notation. Instead of inventing a new symbol whenever quantities grow, we reuse the same ten digits and let the position of each one announce its size. Working right to left, each seat on the stage is worth ten times the seat before it: first the ones, then the tens, then the hundreds, then the thousands. Almost certainly this "base ten" comes from our ten fingers — the original counting hardware. Other bases are perfectly legitimate (computers run on base two, and the ancient Mesopotamians computed in base sixty, which is why your clock counts to sixty), and we will revisit the idea properly later in the library. For now, watch the principle work on a concrete number. Thus the same digit $5$ is worth $5$, or $50$, or $500$ according to the seat it occupies — a discipline of exact reuse that the derivation below makes precise:',
         },
         {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-1-1-fingers.webp',
+          alt: 'Two open hands drawn as a sepia ink sketch with warm watercolor wash, all ten fingers spread and countable, with counting pebbles and tally marks sketched in the background.',
+          caption:
+            'The original counting hardware: ten fingers, the reason our number system settled on base ten. Count on all ten and you are forced to start over — the overflow that creates the next seat is built into your hands.',
+        },
+        {
           kind: 'equation',
           latex: '4725 \\;=\\; 4\\times 10^{3} \\;+\\; 7\\times 10^{2} \\;+\\; 2\\times 10^{1} \\;+\\; 5\\times 10^{0}',
           note: 'Each digit of 4725, weighted by the power of ten attached to its position. Reading right to left the exponents run 0, 1, 2, 3 — and $10^0 = 1$, which is exactly the ones place.',
@@ -470,6 +477,60 @@ export const chapter01: Chapter = {
                     'Count aloud as you walk: from −4, step to −3 (1), −2 (2), −1 (3), 0 (4), 1 (5), 2 (6), 3 (7).',
                     'You land on $3$.',
                     'Formally this is $-4 + 7 = 3$, and the number line picture *is* the explanation of why adding a positive number means walking right — a fact we will lean on heavily in the integers chapter.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The walk itself: seven one-unit hops rightward from −4, each hop numbered, landing on 3 — the start dot is teal, the landing dot amber. The picture is the proof that $-4 + 7 = 3$.',
+                      svg: (() => {
+                        // ticks -5..5; x(v) = 90 + (v+5)*60  (pitch 60, viewBox 740x190)
+                        const x = (v: number) => 90 + (v + 5) * 60
+                        // hop arcs: uniform, springing off y=74, ry=22 -> peak y=52;
+                        // step badges at cy=30 (bottom edge 39) clear every peak by 13px
+                        const hops = Array.from({ length: 7 }, (_, i) => {
+                          const v = -4 + i
+                          return { x1: x(v), x2: x(v + 1), midX: (x(v) + x(v + 1)) / 2, n: i + 1 }
+                        })
+                        return `<svg viewBox="0 0 740 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from minus 5 to 5. A teal dot sits at minus 4 and seven numbered one-unit hops move right, landing on an amber dot at 3.">
+  <defs>
+    <marker id="hop-arrow" markerWidth="8" markerHeight="6" refX="6.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <!-- the line -->
+  <line x1="60" y1="80" x2="712" y2="80" stroke="currentColor" stroke-width="2"/>
+  <!-- ticks -->
+  <g stroke="currentColor" stroke-width="1.5">
+    ${Array.from({ length: 11 }, (_, i) => {
+      const v = i - 5
+      const major = v % 5 === 0
+      const h = major ? 13 : 8
+      return `<line x1="${x(v)}" y1="${80 - h}" x2="${x(v)}" y2="${80 + h}"/>`
+    }).join('\n    ')}
+  </g>
+  <!-- tick labels -->
+  <g font-size="14" fill="currentColor" text-anchor="middle">
+    ${Array.from({ length: 11 }, (_, i) => {
+      const v = i - 5
+      const attrs = v === -4 || v === 3 ? 'font-weight="700" fill="#ea580c"' : v % 5 === 0 ? 'font-weight="700"' : 'opacity="0.7"'
+      return `<text x="${x(v)}" y="118" ${attrs}>${v}</text>`
+    }).join('\n    ')}
+  </g>
+  <!-- the seven hops: uniform arcs, peak y=52 -->
+  <g fill="none" stroke="#ea580c" stroke-width="2">
+    ${hops.map(hp => `<path d="M ${hp.x1} 74 A 30 22 0 0 1 ${hp.x2} 74" marker-end="url(#hop-arrow)"/>`).join('\n    ')}
+  </g>
+  <!-- step badges clear above the arcs -->
+  ${hops.map(hp => `<circle cx="${hp.midX}" cy="30" r="9" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text x="${hp.midX}" y="34" font-size="11" font-weight="700" fill="#c2410c" text-anchor="middle">${hp.n}</text>`).join('\n  ')}
+  <!-- start and landing dots -->
+  <circle cx="${x(-4)}" cy="80" r="6" fill="#0f766e"/>
+  <text x="${x(-4)}" y="145" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">start</text>
+  <circle cx="${x(3)}" cy="80" r="7" fill="#ea580c"/>
+  <text x="${x(3)}" y="145" font-size="12" font-weight="700" fill="#ea580c" text-anchor="middle">landing</text>
+  <text x="370" y="176" font-size="12.5" fill="currentColor" opacity="0.75" text-anchor="middle">−4 + 7 = 3 : seven unit hops right carry −4 to 3, passing −3, −2, −1, 0, 1 and 2 on the way</text>
+</svg>`
+                      })(),
+                    },
                   ],
                 },
               ],

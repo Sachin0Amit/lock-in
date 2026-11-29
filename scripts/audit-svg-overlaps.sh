@@ -5,7 +5,10 @@ set -u
 BASE=${LESSON_BASE:-http://localhost:3000/book/foundation-mathematics/lesson}
 OUT=/tmp/overlap-audit
 mkdir -p "$OUT"
-PAGE_JS=$(cat /home/z/my-project/scripts/audit-svg-overlaps.page.js)
+# repo root = the directory holding this script's scripts/ folder (works for both
+# sandbox layouts: repo cloned at /home/z/my-project or /home/z/my-project/lock-in)
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+PAGE_JS=$(cat "$SCRIPT_DIR/audit-svg-overlaps.page.js")
 
 ALL_LESSONS=(
   fm-numbers-digits-place-value
@@ -27,11 +30,15 @@ if [ "$#" -gt 0 ]; then LESSONS=("$@"); else LESSONS=("${ALL_LESSONS[@]}"); fi
 
 for L in "${LESSONS[@]}"; do
   echo "== $L =="
-  # infer the book from the lesson-id prefix (ans-* lessons live in book #2)
+  # infer the book from the lesson-id prefix (figures lane walks all 8 written books)
   case "$L" in
     ans-*) BOOK_BASE="http://localhost:3000/book/arithmetic-and-number-systems/lesson" ;;
     al-*) BOOK_BASE="http://localhost:3000/book/elementary-algebra/lesson" ;;
     aa-*) BOOK_BASE="http://localhost:3000/book/advanced-algebra/lesson" ;;
+    geo-*) BOOK_BASE="http://localhost:3000/book/geometry/lesson" ;;
+    cf-*) BOOK_BASE="http://localhost:3000/book/computer-fundamentals/lesson" ;;
+    mech-*) BOOK_BASE="http://localhost:3000/book/engineering-mechanics/lesson" ;;
+    wh-*) BOOK_BASE="http://localhost:3000/book/world-history/lesson" ;;
     *) BOOK_BASE="$BASE" ;;
   esac
   agent-browser open "$BOOK_BASE/$L" >/dev/null 2>&1

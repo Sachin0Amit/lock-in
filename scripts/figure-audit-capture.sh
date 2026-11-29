@@ -14,7 +14,8 @@ case "$L" in
 esac
 OUT=/tmp/fig
 mkdir -p "$OUT"
-PAGE_JS=$(cat /home/z/my-project/scripts/figure-audit-bboxes.page.js)
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+PAGE_JS=$(cat "$SCRIPT_DIR/figure-audit-bboxes.page.js")
 
 agent-browser set viewport 1280 900 >/dev/null 2>&1 || true
 agent-browser open "$BB/$L" >/dev/null 2>&1
@@ -38,10 +39,10 @@ if [ "$MODE" = "dark" ]; then
   agent-browser eval "document.documentElement.classList.remove('dark'); 'light'" >/dev/null 2>&1
 fi
 
-python3 - "$L" "$MODE" "$OUT" <<'PYEOF'
-import json, sys
+python3 - "$L" "$MODE" "$OUT" "$SCRIPT_DIR" <<'PYEOF'
+import json, sys, os
 from PIL import Image
-lesson, mode, out = sys.argv[1], sys.argv[2], sys.argv[3]
+lesson, mode, out, sdir = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 raw = open(f"{out}/{lesson}.{mode}.bboxes.json").read().strip()
 s = raw
 for _ in range(3):
@@ -64,5 +65,5 @@ print(f"{lesson} {mode}: {len(crops)} figure crops; page {im.width}x{im.height}"
 if crops:
     import subprocess
     sheet = f"{out}/{lesson}.{mode}.sheet.png"
-    subprocess.run(["python3", "/home/z/my-project/scripts/figure-audit-montage.py", sheet] + crops)
+    subprocess.run(["python3", os.path.join(sdir, "figure-audit-montage.py"), sheet] + crops)
 PYEOF
