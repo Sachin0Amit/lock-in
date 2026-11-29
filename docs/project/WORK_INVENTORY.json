@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 01:23:18 (Asia/Kolkata)",
+  "generated": "2026-11-30 01:24:21 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -93116,6 +93116,47 @@
           "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
           "add": 5538,
           "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "45b0cb44e98fbb3ea72ad3410247457c9ec65eb1",
+      "short": "45b0cb4",
+      "date": "2026-11-29 19:53",
+      "message": "MATHS RUN 137 close-out: the ledgers (WORKLOG run-137 block, PROGRESS run-137, RESUME_POINTER -> RUN 138 = ch.9 'Areas: Heron's Formula and the Plane Region' whole with the two debt-first rider groups named — the deferred ch.8 e2e+VLM battery and the 72 mathematics-shelf eaten-TeX hits, SOURCE_LOG run-137 reference block, DETAILED_LOG row, WORK_INVENTORY regenerated)",
+      "filesChanged": 6,
+      "insertions": 539,
+      "deletions": 411,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 483,
+          "del": 404
         }
       ]
     }
