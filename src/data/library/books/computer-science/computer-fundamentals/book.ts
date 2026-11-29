@@ -5,17 +5,19 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Computer Fundamentals — the first book of the Computer Science shelf
  * (the shelf's own 'Foundation Mathematics').
  *
- * STATUS: chapters 1-6 COMPLETE (26 written lessons: ch.1 4 lessons, ch.2 4,
- * ch.3 8, ch.4 5, ch.5 4 by CS RUN 10, ch.6 4 by CS RUN 11 — 6.1 'The
- * Network Idea', 6.2 'The Internet: a Network of Networks', 6.3 'Browsing
- * the Web: the Citizen's Vocabulary' + the 6.R review, the whole-chapter
- * cadence honored in ONE first-wave swarm, 2026-11-28), chapters 7-8
- * planned (6 planned body lessons + their unit reviews). */
+ * STATUS: chapters 1-7 COMPLETE (34 written lessons: ch.1 4, ch.2 4,
+ * ch.3 9, ch.4 5, ch.5 4 by CS RUN 10, ch.6 4 by CS RUN 11, ch.7 4 by
+ * CS RUN 14 — 7.1 'File Management: Files, Folders and the Desktop
+ * Metaphor', 7.2 'File Formats: the Extension Contracts', 7.3
+ * 'Managing and Protecting Your Digital Space' + the 7.R review, the
+ * whole-chapter cadence honored in ONE first-wave swarm, 2026-11-29),
+ * chapter 8 planned (3 planned body lessons + its unit review). */
 const chapters: Chapter[] = [
   chapter01,
   chapter02,
@@ -23,20 +25,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'files-and-your-digital-space',
-    title: 'Files and Your Digital Space',
-    summary:
-      'The file abstraction: folders and the desktop metaphor, file formats and extensions as honest contracts, managing a digital workspace (naming, backup, versioning instincts), and compression as the everyday magic — with the deep file-system machinery handed off to Operating Systems and Databases.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'File Management: Files, Folders and the Desktop Metaphor',
-      'File Formats: the Extension Contracts',
-      'Managing and Protecting Your Digital Space',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'the-synthesis-and-the-doorstep',
