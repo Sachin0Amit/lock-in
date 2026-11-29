@@ -943,3 +943,8 @@ server.log
 # exam-gap lane run 2 (statistics ch.2) — whitelisted 2026-11-29/30
 !/scripts/assemble_stat2.py
 !/scripts/verify-stat-ch02.ts
+
+# HSS RUN 5 (2026-11-29): world-history ch.3 close — verifier, assembler, ledger writer
+!/scripts/verify-wh-ch03.ts
+!/scripts/assemble_hss3.py
+!/scripts/log_hss5.py

@@ -3,14 +3,14 @@ import type { Book, Chapter } from '../../../types'
 /**
  * World History — the first book of the Humanities & Social Sciences shelf (History branch).
  *
- * STATUS: IN-PROGRESS (HSS RUN 3, 2026-11-28 — ch.2 'The World Before
- * 1200' CLOSED COMPLETE 3 of 3 in ONE first-wave swarm: 2.1 'The First
- * Farmers and Cities' (66/66, 7,091 words), 2.2 'The Classical World:
- * Greece and Rome' (71/71, 8,379 words), 2.3 'The Silk Roads and the
- * Medieval World' (62/62, 7,168 words, the chapter-closing seat);
- * verify-wh-ch02 3-section + CLOSED-Z census green; the two ch.2 leak
- * lines trimmed per the pointer's census reconcile — the honest 3-lesson
- * shape).
+ * STATUS: IN-PROGRESS (HSS RUN 5, 2026-11-29 — ch.3 'Land-Based
+ * Empires' CLOSED COMPLETE 4 of 4: 3.1 'The Gunpowder Empires'
+ * (wh301, 54/54), 3.2 'Ming-Qing China and the Tribute World' (wh302,
+ * 55/55), 3.3 'The Aztec and Inca States' (wh303, 57/57, authored
+ * solo this run after RUN 4's empty first response) and 3.4 'Empire's
+ * Legitimation Craft' (wh304, 50/50); verify-wh-ch03 4-section +
+ * CLOSED-Z census green; ch.2's two leak lines already trimmed; chs
+ * 1-3 complete, chs 4-10 remain planned).
 
 
  *
@@ -25,26 +25,14 @@ import type { Book, Chapter } from '../../../types'
  */
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
 
-  {
-    number: 3,
-    slug: 'land-based-empires',
-    title: 'Land-Based Empires',
-    summary:
-      'The early-modern land powers: the Ottoman, Safavid and Mughal gunpowder empires with their legitimation craft (the devshirme, the Safavid Shi\u2019a state, Mughal syncretism); Ming-Qing China\u2019s tribute system and the examination state; the Aztec and Inca empires of the Americas; the pastoral-nomadic and forest frontiers; and the fiscal-military logic that let these empires rule vast agrarian interiors before oceanic power rearranged the world.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Gunpowder Empires',
-      'Ming-Qing China and the Tribute World',
-      'The Aztec and Inca States',
-      'Empire\u2019s Legitimation Craft',
-    ],
-  },
+  chapter3,
+
   {
     number: 4,
     slug: 'networks-of-exchange',
