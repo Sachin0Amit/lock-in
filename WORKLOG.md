@@ -113,3 +113,7 @@
 
 **COMMITTED IMMEDIATELY on ALL GREEN per the run-132 law** (c3248d1, explicit adds, scripts whitelisted in .gitignore). DEFERRAL (the 35-minute law, absolute): the ch.8 E2E grid + VLM light+dark sweep ride RUN 138 RIDERS-FIRST, together with the 72 mathematics-shelf eaten-TeX hits.
 
+
+## 2026-11-30 — RUN 137 push record (no token)
+
+**Push verified:** the first push was rejected non-ff by the CHEMISTRY RUN 1 landing (edbb20b, a sibling shipped while this run was in flight) — the sanctioned reconcile per the RUN 136 precedent: anonymous fetch, merge (SOURCE_LOG resolved never-fork keeping BOTH lanes' blocks — the chemistry block then this lane's run-137 block, zero markers; PROGRESS.json rebuilt from the two PARENT versions with origin's tree standing and this lane's run-137 fields re-applied on top; WORK_INVENTORY regenerated on the merged registry; src/ untouched by the merge), verify-book5-ch08 re-run 365/365 green on the merged tree, then the retry pushed clean as edbb20b..6bf1baa. ls-remote confirms refs/heads/main == 6bf1baab5bff3e5226499f4a9469d250ae3f701f == local HEAD — **SYNCED**. The PAT lived only inside the single-use HTTPS URLs of the two push commands (never written to any file, config, log or message, never echoed). RUN 138: ch.9 'Areas: Heron's Formula and the Plane Region' opens WHOLE, RIDERS FIRST (the deferred ch.8 e2e+VLM battery + the 72 mathematics-shelf eaten-TeX hits).
