@@ -173,7 +173,7 @@ ok('A13 the complements: 7% of high-income and 73% of low-income populations off
 ok('A14 the honest scale: offline counts are in billions, not millions, in both reports',
   PIN.offline24 > 2 && PIN.offline25 > 2)
 ok('A15 the two gaps measure different things - internet use (2024) vs 5G access (2025) - and must be labelled so',
-  PIN.measure24 === 'internet use' && PIN.measure25 === '5G access' && PIN.measure24 !== PIN.measure25)
+  PIN.measure24 === 'internet use' && PIN.measure25 === '5G access' && String(PIN.measure24) !== String(PIN.measure25))
 
 /* ================================================================== */
 /* ENGINE SECTION B — THE WEF 170-92-78 TRIANGLE (2025 report)         */

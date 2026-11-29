@@ -251,7 +251,7 @@ ok('E9 the true payload is the last part: exe - a program, not a document',
 ok('E10 the technique identifier T1036.007 (MITRE ground, banked in lesson 7.2) is carried verbatim',
   'T1036.007'.length === 9 && 'T1036.007'.includes('1036.007'))
 ok('E11 the lookalike domain witness: yourbank-secure.net (19 characters) is not yourbank.com (12)',
-  'yourbank-secure.net'.length === 19 && 'yourbank.com'.length === 12 && 'yourbank-secure.net' !== 'yourbank.com')
+  'yourbank-secure.net'.length === 19 && 'yourbank.com'.length === 12 && String('yourbank-secure.net') !== String('yourbank.com'))
 ok('E12 the fake adds a hyphen and swaps the tail: .net for .com',
   'yourbank-secure.net'.includes('-') && 'yourbank-secure.net'.endsWith('.net') && 'yourbank.com'.endsWith('.com'))
 

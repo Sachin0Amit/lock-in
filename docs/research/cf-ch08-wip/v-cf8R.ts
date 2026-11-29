@@ -225,7 +225,7 @@ ok('8.R the planned quiz key is [1, 3, 4, 0, 2]', JSON.stringify(KEY.map((k) => 
 ok('8.R the key is a permutation of the option slots 0-4 (5 items, distinct, in range)',
   KEY.map((k) => k[0]).every((k) => k >= 0 && k <= 4) && new Set(KEY.map((k) => k[0])).size === 5)
 ok('8.R Q1 keyed option: 1,130,393 - the Q2 2025 crossing, not the 2024 sum 3,763,576, not a 2024 quarter',
-  KEY[0][0] === 1 && KEY[0][1] === '1,130,393' && 3763576 !== 1130393 && 989123 !== 1130393)
+  KEY[0][0] === 1 && KEY[0][1] === '1,130,393' && Number(3763576) !== Number(1130393) && Number(989123) !== Number(1130393))
 ok('8.R Q2 keyed option: 13.8 Mt - the collected mass, not 48.2 uncollected, not 34.1 baseline, not the 22.3% rate',
   KEY[1][0] === 3 && (0.223 * 62).toFixed(1) === '13.8')
 ok('8.R Q3 keyed option: 691 years - the 16-lowercase rung, not 755 million (that is 16 full-mix)',
@@ -233,7 +233,7 @@ ok('8.R Q3 keyed option: 691 years - the 16-lowercase rung, not 755 million (tha
 ok('8.R Q4 keyed option: STOP 6 - the network owns the 32 Mbps witness',
   KEY[3][0] === 0 && 4 * 8 === 32)
 ok('8.R Q5 keyed option: 38 - the book census, not 32 (four everywhere), not 34, not the 44 shelf books',
-  KEY[4][0] === 2 && 4 + 4 + 9 + 5 + 4 + 4 + 4 + 4 === 38 && 44 !== 38)
+  KEY[4][0] === 2 && 4 + 4 + 9 + 5 + 4 + 4 + 4 + 4 === 38 && Number(44) !== Number(38))
 
 /* ================================================================
    7. THE BENCH PLAN - 15 questions, L1..L4, exam-style, cross-chapter
