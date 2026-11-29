@@ -3503,3 +3503,17 @@ Books AND internet both per v9.2 amendment 9; minimum two independent references
 - The Qing territorial peak extent; Aztec tribute-list economics; the exact chinampa yield figures.
 
 STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN.
+
+## 2026-11-29 — maths RUN 135: ch.7 'The Circle' reference-scan-first ground (books AND internet, v9.2 amendment 9)
+
+Under the keys the ch.7 lessons carry (`geo-ncert9-circles-ground-135`, `geo-drive-m1-triangles-ground-135`, `geo-circle-canon-135`):
+
+- **NCERT Grade 9 'Circles' (Ganita Manjari series, official PDF)** — ncert.nic.in/textbook/pdf/iemh105.pdf: the chord theorems (perpendicular from the centre bisects the chord, equal chords/equal distances), Theorem 9 (the angle at the centre is double the angle at the circumference), cyclic quadrilaterals. TOC/theorem-statement level only.
+- **NCERT class IX exemplar 'CIRCLES'** — ncert.nic.in/pdf/publication/exemplarproblem/classIX/mathematics/ieep210.pdf: drill archetypes (the diameter-34/chord-30 distance drill re-authored as our own Figure F10 + exercise in geo701).
+- **Banked Drive M1 Trigonometry 'Properties of Triangles'** (DRIVE_TOC_SURVEY 5.17-5.34): circumcircle/circumcentre properties, incircle + lengths of tangents from vertices, orthocentre/pedal triangle, excentres, radii of inscribed/circumscribed circles of regular polygons — the register for geo704/705/707/708 (TOC-level this run; page downloads when those seats need figure ground).
+- **Banked Drive M3 Coordinate Geometry '4. Circle'** (4.1-4.50): coordinate cross-reference only — the book stays synthetic.
+- **Alternate segment theorem** — byjus.com/maths/alternate-segment-theorem + brilliant.org/wiki/alternate-segment-theorem-2: statement verification for the spec pin.
+- **Ptolemy's theorem** — artofproblemsolving.com/wiki (Ptolemy) + brilliant.org/wiki/ptolemys-theorem: the equality case and Ptolemy's inequality.
+- **Power of a point** — the intersecting-chords/two-secants/tangent-secant product registers (the AoPS Introduction-to-Geometry ch.13 register via public summaries).
+
+STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN.

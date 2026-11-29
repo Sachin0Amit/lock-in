@@ -3964,3 +3964,11 @@ Step-0 pull ff 1d6527b..744eb56 (run-1 commits; mode-flip artifact reset). RIDER
 - Banked in docs/research/wh-ch03-wip/: spec-wh301..304.md, part-wh301.ts (448 L), part-wh302.ts (457 L, 7,907 words), part-wh304.ts (446 L) + v-wh304.ts (50/50 green, 8,070 words).
 - Gateway story: 13 Task calls, 10 deaths (empty responses x9 + one context deadline that still staged its file); the solo-sequential pattern is the only reliable mode this fire; recorded for RUN 5's seat plan.
 - Deferral: wh303 seat + v-wh301/v-wh302 + assemble_hss3.py + full battery + close ride RUN 5 per the 35-minute law; pointer re-pointed; nothing in src/ touched.
+
+## 2026-11-29 — MATHS RUN 135 (maths lane, job 552081): FIX_QUEUE_135 riders + ch.7 wave-1 staging bank
+
+- Step-0: PAT fetch (SSH dead); remote f7ca801 (HSS RUN 4) merged clean into local 54d9717.
+- Riders: 5 label collisions fixed part-level + twin-mirrored (geo504 x2, geo502 F7, geo602 fig2, geo603 fig5); harnesses 92/96/71/71; the P09h width pin vetoed one orchestrator placement (caught live); lane tsc 0 (full-repo tsc OOM-137 at the 4GB cap, honest note); lib:pack PASS 255; VLM re-audit 10/10 PASS both themes via sweep_vlm_geo135/audit_vlm_geo135 (banked past the /scripts/* ignore).
+- ch.7 opened: census 8 lessons; reference ground banked (NCERT class-9 Circles PDFs + Drive M1/M3 + AoPS/Brilliant); pin_check_geo135.py 65/65; master plan + 3 specs.
+- Swarm: first wave 3/3 deadline deaths but staged (A: 1050-line part; B/C: harnesses); retries A2/B3/C3 completed all three -> geo701 10523w/72-0, geo702 10097w/85-0, geo703 11886w/76-0; strict tsc 0 on the parts; staging bank 711d634.
+- Deferred to RUN 136: geo704-708 (specs + seats, the two-launch pattern), assemble_run135.py, verify-book5-ch07.ts, E2E + VLM battery, chapter close. No src/ files touched; WORK_INVENTORY unchanged.
