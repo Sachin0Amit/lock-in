@@ -916,3 +916,15 @@ server.log
 !/scripts/verify-cs-book2-ch08.ts
 !/scripts/gen-cs15-e2e.py
 !/scripts/sweep_vlm_cs15.sh
+!/scripts/probe_cs15_census.sh
+!/scripts/gen-cs15-e2e.py
+!/scripts/e2e-cf-81.sh
+!/scripts/e2e-cf-81.page.js
+!/scripts/e2e-cf-82.sh
+!/scripts/e2e-cf-82.page.js
+!/scripts/e2e-cf-83.sh
+!/scripts/e2e-cf-83.page.js
+!/scripts/e2e-cf-8R.sh
+!/scripts/e2e-cf-8R.page.js
+!/scripts/sweep_vlm_cs15.sh
+!/scripts/audit_vlm_cs15.sh

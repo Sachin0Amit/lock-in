@@ -72,13 +72,15 @@ ok('Z40 every lesson has prereqs', L.every((l: any) => (l.prerequisites || []).l
 const total = L.reduce((a: number, l: any) => a + countLessonWords(l), 0)
 ok('Z41 chapter word total >= 40,000', total >= 40000, `got ${total}`)
 
-// the book swap census: ch.7 closed, ch.8 still planned, 30 written lessons
+// the book swap census: TIME-CAPSULE UPDATE (CS RUN 15, 2026-11-29) - ch.8
+// closed the book after this verifier shipped, so the census lines now assert
+// the POST-ch.8 state (the maths lane's Z19 time-capsule law)
 const bch = computerFundamentals.chapters
 ok('Z42 book carries 8 chapters', bch.length === 8, `got ${bch.length}`)
 ok('Z43 ch.7 complete in the book registry', bch[6].status === 'complete')
-ok('Z44 ch.8 still planned', bch[7].status === 'planned' && (bch[7].plannedLessons ?? []).length === 3)
+ok('Z44 ch.8 complete too (closed by CS RUN 15 - the time-capsule update)', bch[7].status === 'complete')
 const written = bch.filter((c: any) => c.status === 'complete').map((c: any) => c.lessons.length)
-ok('Z45 book written-lesson census = 34 (4+4+9+5+4+4+4)', written.reduce((a: number, b: number) => a + b, 0) === 34, `got ${written.join('+')}`)
+ok('Z45 book written-lesson census = 38 (4+4+9+5+4+4+4+4, post-ch.8 - the time-capsule update)', written.reduce((a: number, b: number) => a + b, 0) === 38, `got ${written.join('+')}`)
 
 console.log(`VERIFY-CS-BOOK2-CH07: ${P}/${P + F} GREEN`)
 console.log(`  chapter words: ${total}`)

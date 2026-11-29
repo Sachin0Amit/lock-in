@@ -1196,9 +1196,12 @@ const cf72SniffSvg = (): string => {
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f72}" role="img" aria-label="The magic-number sniff board: four cards, each showing a file's leading bytes and the format they prove. Bytes 89 50 4E 47 prove a PNG image; FF D8 FF proves a JPEG photograph; 25 50 44 46 reads percent P D F and proves a PDF document; 50 4B 03 04 spells P K and proves a ZIP archive or an office document package.">`)
   s.push(cf72T(W / 2, 26, 11.5, c72.teal, 'middle', 'THE SNIFF BOARD - FOUR FILES, FOUR SIGNATURES', true))
   cards.forEach((c, k) => {
-    const x0 = 24 + (k % 2) * 352
+    /* the RUN 15 cosmetic rider: pitch 352 < width 356 fused the strokes at
+       the column junction (376 < 380); width 352 at pitch 360 now leaves an
+       8-unit gap with symmetric 24-unit side margins (24 + 352 + 8 + 352 + 24 = 760) */
+    const x0 = 24 + (k % 2) * 360
     const y0 = 48 + Math.floor(k / 2) * 88
-    s.push(`<rect x="${x0}" y="${y0}" width="356" height="76" rx="8" fill="${c72.white}" stroke="${c72.struct}" stroke-width="2"/>`)
+    s.push(`<rect x="${x0}" y="${y0}" width="352" height="76" rx="8" fill="${c72.white}" stroke="${c72.struct}" stroke-width="2"/>`)
     s.push(cf72T(x0 + 16, y0 + 30, 11, c72.tealInk, 'start', c[0], true))
     s.push(cf72T(x0 + 16, y0 + 52, 9.5, c72.tealInk, 'start', c[1]))
     s.push(`<rect x="${x0 + 236}" y="${y0 + 18}" width="104" height="40" rx="6" fill="${c72.faint}" stroke="${c72.tealInk}" stroke-width="1.8"/>`)

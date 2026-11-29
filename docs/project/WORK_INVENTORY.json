@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 16:05:50 (Asia/Kolkata)",
+  "generated": "2026-11-29 19:56:43 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19766,9 +19766,9 @@
         "discipline": "computer-science",
         "level": "Absolute beginner → comfortable computer literacy",
         "description": "The zero-rung entry to the Computer Science shelf (its Foundation Mathematics). The information processing cycle priced on real machines; a census of hardware from desktops to embedded chips; interacting with computers — input and output devices and the first usability instincts; data representation as a first meeting (bits, codes, text/image/sound) that hands its theory to Arithmetic and Number Systems and Digital Logic Design; inside the box — motherboard, processor named honestly, the first memory hierarchy; the software families and the manager layer that Operating Systems will theorize; the network idea that Computer Networks takes over; files and digital space; and the synthesis with user-level security. Cross-references every core CS book as its doorstep; no prior knowledge assumed.",
-        "status": "in-progress",
+        "status": "complete",
         "chaptersPlanned": 8,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -22103,16 +22103,277 @@
             "number": 8,
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
-            "summary": "The closing synthesis: security basics every user must own (threats, passwords, backups — the theory lives in Cybersecurity), the computer in society (work, privacy, AI named honestly as the doorstep of the AI family), the whole-machine map from cycle to cloud, and the shelf’s roadmap — which door opens next for this reader.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Security Basics for Every User",
-              "The Computer in Society: an Honest Look",
-              "The Whole-Machine Map and the Shelf Doorstep"
+            "summary": "The closing synthesis: security basics every user must own (threats, passwords, backups — the theory lives in Cybersecurity), the computer in society (work, privacy, AI named honestly as the doorstep of the AI family), the whole-machine map from cycle to cloud, and the shelf's roadmap — which door opens next for this reader.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cf-security-basics-for-every-user",
+                "number": "8.1",
+                "title": "Security Basics for Every User",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12590,
+                "readMins": 63,
+                "concepts": [
+                  "phishing and social engineering: hacking the human, not the machine",
+                  "the red-flag census: five warnings printed on every suspicious message",
+                  "homoglyphs, lookalike domains and the hidden extension",
+                  "the entropy law carried forward: length beats complexity",
+                  "the attack-time ladder and the honest rates behind it",
+                  "the factor census and why two-factor breaks the phishing economics",
+                  "patching, the exposure window and 3-2-1 as the ransomware answer"
+                ],
+                "objectives": [
+                  "By the end of this lesson you can read the APWG phishing ladder honestly - 963,994 / 877,536 / 932,923 / 989,123 attacks across the four quarters of 2024, summing to 3,763,576, every 2024 quarter below one million - and place Q2 2025's 1,130,393, up 13 per cent (126,469 attacks) on Q1 2025's 1,003,924, in its context.",
+                  "By the end of this lesson you can triage any incoming message against the red-flag census - sender mismatch, urgency pressure, generic greeting, unexpected link or attachment, lookalike domain - and say what to do when any one flag appears: stop and verify out-of-band.",
+                  "By the end of this lesson you can catch a homoglyph at a glance's expense - the rn-for-m swap that turns modern into modem, the digit 1 standing in for the letter l - and unmask the hidden extension invoice.pdf.exe that displays as invoice.pdf (MITRE T1036.007 ground).",
+                  "By the end of this lesson you can carry the entropy law $E = L \\times \\log_2 N$ forward, compute rows such as 47.63 / 71.45 / 75.21 / 94.01 / 95.27 bits, defend the verdict LENGTH BEATS COMPLEXITY (16 lowercase at 75.21 bits beats 8 full-mix at 47.63 bits), and place any password on the attack-time ladder at honestly labelled illustrative rates.",
+                  "By the end of this lesson you can state the factor census - knowledge, possession, inherence - classify any login's checks against it, explain why two-factor authentication breaks the phishing economics, and say honestly why SMS codes are the weakest common channel (SIM swap risk).",
+                  "By the end of this lesson you can run a 3-2-1 backup audit (3 copies, 2 media, 1 offsite - the offline copy being the one the malware cannot reach), explain the exposure window between disclosure and your update, and name the five habits of the safe-habits census."
+                ],
+                "prerequisites": [
+                  "cf-unit-7-completion-review"
+                ],
+                "sources": [
+                  "cs-cf-web-ground-ch08"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 39,
+                  "callout": 20,
+                  "list": 3,
+                  "table": 6,
+                  "example": 10,
+                  "figure": 4,
+                  "algorithm": 1,
+                  "equation": 3,
+                  "derivation": 2,
+                  "formula": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 6,
+                  "definition": 6,
+                  "historical": 1,
+                  "warn": 5,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 6,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 13
+              },
+              {
+                "id": "cf-the-computer-in-society-an-honest-look",
+                "number": "8.2",
+                "title": "The Computer in Society: an Honest Look",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11678,
+                "readMins": 58,
+                "concepts": [
+                  "digital divide",
+                  "meaningful connectivity",
+                  "automation and the jobs balance",
+                  "the AI milestone ladder",
+                  "the four limits of an LLM",
+                  "e-waste and the 3-R ladder",
+                  "digital citizenship and netiquette"
+                ],
+                "objectives": [
+                  "By the end of this lesson you can compute and interpret percentage-point gaps from the ITU divide reports of 2024 and 2025.",
+                  "By the end of this lesson you can read the WEF 170-92-78 triangle and correct dishonest automation headlines.",
+                  "By the end of this lesson you can date the AI milestone ladder, compute its gaps and state what an LLM actually predicts.",
+                  "By the end of this lesson you can name the four limits of an LLM and apply them to real claims.",
+                  "By the end of this lesson you can do the e-waste arithmetic - totals, shares, per-capita figures and projections.",
+                  "By the end of this lesson you can practise netiquette and manage your active and passive digital footprints."
+                ],
+                "prerequisites": [
+                  "cf-security-basics-for-every-user"
+                ],
+                "sources": [
+                  "cs-cf-web-ground-ch08"
+                ],
+                "blockCounts": {
+                  "para": 50,
+                  "callout": 22,
+                  "heading": 8,
+                  "list": 5,
+                  "example": 12,
+                  "table": 6,
+                  "figure": 4,
+                  "equation": 4,
+                  "derivation": 3,
+                  "algorithm": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 6,
+                  "definition": 10,
+                  "warn": 3,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 5,
+                  "L2": 5,
+                  "L3": 5
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "cf-the-whole-machine-map-and-the-shelf-doorstep",
+                "number": "8.3",
+                "title": "The Whole-Machine Map and the Shelf Doorstep",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12801,
+                "readMins": 64,
+                "concepts": [
+                  "the whole-machine map: eight stops, one per chapter, redrawn from memory",
+                  "the carried-witness law: every number restated and re-derived at the bench",
+                  "the vertical slice: one photo followed through all eight stops",
+                  "the shelf doorstep: nine doors, each labelled with its feeding chapter",
+                  "the reader's three honest paths: registry order, interest-led, exam-led",
+                  "the 1024 rung and the binary ladder it anchors",
+                  "the entropy law as the steward's arithmetic",
+                  "the book-complete ritual: every layer named, with a number attached"
+                ],
+                "objectives": [
+                  "By the end of this lesson you can redraw THE WHOLE-MACHINE MAP from memory - eight stops, one per chapter, each carrying its witness: I-P-O-S at the cycle, the input-output census with the QWERTY rows $10 + 9 + 7 = 26$ at the devices, one hex digit as 4 bits and ASCII's 128 codes at the bits, the plot census of 12 and the $24 + 8 = 32$ power pins at the box, system versus application at the software, the $4 \\times 8 = 32$ Mbps rate witness at the network, the 5-file 6-folder tree with 8 families holding 37 extensions and the 3-2-1 rule at the files, and the steward who completes the machine.",
+                  "By the end of this lesson you can re-derive the book's carried witnesses at bench speed - the byte arithmetic, the 1024 rung from $2^{10}$ to $2^{40}$ with its widening gap ladder, the six entropy rows of $E = L \\log_2 N$, the magic-number census, and the format census - and you can say, for any number this book taught, which chapter owns it and how the derivation runs.",
+                  "By the end of this lesson you can run the vertical slice for one photograph from camera card to cloud - 12 megapixels as $4000 \\times 3000$ photosites, 36,000,000 raw bytes, 34.33 MiB on the binary ladder, 4 MiB stored as 4,194,304 bytes, 33,554,432 bits on the line, 1.05 seconds at 32 Mbps - and adapt the same eight-leg journey to a different artefact such as a song file.",
+                  "By the end of this lesson you can read the shelf doorstep: name all nine CS doors with their feeding chapters, place the maths-shelf door Arithmetic and Number Systems beside them, explain why the registry order names Digital Logic Design as the next book, and choose honestly among the three reader paths.",
+                  "By the end of this lesson you can perform the book-complete ritual: at any moment, name every layer of the machine you are touching - in order, with a number attached to each - and close with the map redrawn in five sentences."
+                ],
+                "prerequisites": [
+                  "cf-security-basics-for-every-user",
+                  "cf-the-computer-in-society-an-honest-look"
+                ],
+                "sources": [
+                  "cs-cf-web-ground-ch08"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 42,
+                  "callout": 10,
+                  "figure": 3,
+                  "table": 7,
+                  "example": 10,
+                  "derivation": 3,
+                  "algorithm": 1,
+                  "equation": 3,
+                  "formula": 4,
+                  "list": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 4,
+                  "theorem": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 5,
+                  "L2": 5,
+                  "L3": 5
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "cf-unit-8-completion-review",
+                "number": "8.R",
+                "title": "Unit 8 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 13342,
+                "readMins": 67,
+                "concepts": [
+                  "the chapter in one map: the steward (8.1), the honest register (8.2), the synthesis (8.3) - three lessons plus this closing review",
+                  "the census re-run: the APWG register, the attack-time ladder, the divide rows, the WEF triangle, the e-waste register",
+                  "the key families: security, society, honesty, synthesis, carried - hear the clue, reach for the family, quote the witness",
+                  "the book-complete retrospective: 8 chapters, 38 written lessons, one carried witness per chapter",
+                  "the 8-stop whole-machine map with I-P-O-S as its spine, and the 9-door shelf doorstep",
+                  "the mixed bench: fifteen questions across 8.1, 8.2 and 8.3, graded L1 to L4",
+                  "the whole-book exam corner, honestly labelled, and the terms bank of ten"
+                ],
+                "objectives": [
+                  "By the end of this lesson you can redraw the chapter's one map from memory - 8.1's censuses and ladder, 8.2's registers, 8.3's stops and doors - and say what each quadrant owns.",
+                  "By the end of this lesson you can restate the chapter's engine-pinned numbers cold: the APWG year, the five ladder rungs, the divide rows, the WEF triangle and the e-waste register.",
+                  "By the end of this lesson you can re-derive the chapter's arithmetic on demand: an attack-time cell, a divide gap, an e-waste share, and the ~66-bit bar.",
+                  "By the end of this lesson you can place any fact from the book at its stop on the whole-machine map and name the shelf door it feeds.",
+                  "By the end of this lesson you can recite the book census - 8 chapters, 38 lessons, one carried witness each - and close the book honestly.",
+                  "By the end of this lesson you can sit the mixed bench: fifteen questions across the chapter and the book, at least three of them honest exam-style asks."
+                ],
+                "prerequisites": [
+                  "cf-security-basics-for-every-user",
+                  "cf-the-computer-in-society-an-honest-look",
+                  "cf-the-whole-machine-map-and-the-shelf-doorstep"
+                ],
+                "sources": [
+                  "cs-cf-web-ground-ch08"
+                ],
+                "blockCounts": {
+                  "para": 33,
+                  "callout": 7,
+                  "list": 1,
+                  "heading": 12,
+                  "table": 10,
+                  "figure": 3,
+                  "example": 7,
+                  "equation": 3,
+                  "formula": 7,
+                  "derivation": 2,
+                  "algorithm": 1,
+                  "exercises": 1,
+                  "terms": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 5,
+                  "L2": 4,
+                  "L3": 4,
+                  "L4": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 50411
           }
         ]
       },
@@ -57892,14 +58153,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 534,
-      "totalLines": 277263,
+      "srcFilesTracked": 535,
+      "totalLines": 281041,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 238582,
+        "src/data/library (content model + books)": 242360,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -90481,34 +90742,193 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "8e856616381ba5d54bed4f545f3a88a1dc7526cc",
+      "short": "8e85661",
+      "date": "2026-11-29 10:35",
+      "message": "WORK_INVENTORY regenerated on the merged registry (275 written lessons)",
+      "filesChanged": 1,
+      "insertions": 468,
+      "deletions": 33,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 468,
+          "del": 33
+        }
+      ]
+    },
+    {
+      "sha": "a691015439a39c4b8be34a72e9ecaa60fc0228ac",
+      "short": "a691015",
+      "date": "2026-11-29 10:37",
+      "message": "WORKLOG: CS RUN 14 entry + push record (chapter close, riders, the ENG merge reconcile, synced HEAD 8e85661)",
+      "filesChanged": 1,
+      "insertions": 22,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 22,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a6547b32ecf6a1c0dd323cab0ad6157a121421b4",
+      "short": "a6547b3",
+      "date": "2026-11-29 11:47",
+      "message": "CS lane maintenance: both authoring cron jobs recreated with the MANUAL-RUN LAW (owner directive 2026-11-29) - manual run-now triggers executed at the gateway but produced no work; the night-window/3-per-day framing now governs the automatic schedule only; step-0 fallback prefers the anonymous HTTPS fetch",
+      "filesChanged": 1,
+      "insertions": 10,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e2289e913eb659bcac640208ef8c878a1da80889",
+      "short": "e2289e9",
+      "date": "2026-11-29 13:56",
+      "message": "CS RUN 15: CF ch.8 'The Synthesis and the Doorstep' CLOSED COMPLETE 4/4 and the BOOK COMPLETES - all four seats green in one swarm after the amendment-5 fast-tier relaunch (the first-wave launch hit the gateway wall; cf81 139/139 12,588 words key [3,2,0,1,4], cf82 149/149 11,678 [0,4,3,2,1], cf83 134/134 12,801 [2,1,0,4,3], cf8R 167/167 13,342 [1,3,4,0,2]); pin_check_cs15 95/95 verify-first; assemble_cs15 terminator-safe -> ch-08.ts 3,786 lines, verify-cs-book2-ch08 Z census 49/49 ALL GREEN incl. the BOOK-COMPLETE block (8/8 chapters, 38 written lessons 4+4+9+5+4+4+4+4, book status complete, 386,036 book words; DLD still planned); scripts whitelisted; ground cs-cf-web-ground-ch08: APWG 2024+Q2-2025 + ITU FF 2024/2025 + GEM 2024 + WEF FoJ 2025 + NCERT XI IP Societal Impacts + Attention Is All You Need + the shipped chs 1-7 census",
+      "filesChanged": 20,
+      "insertions": 10960,
+      "deletions": 22,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/CF_CH08_MASTER_PLAN.md",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/SPEC_CORE.md",
+          "add": 162,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/part-cf81.ts",
+          "add": 958,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/part-cf82.ts",
+          "add": 925,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/part-cf83.ts",
+          "add": 1040,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/part-cf8R.ts",
+          "add": 827,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/spec-cf81.md",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/spec-cf82.md",
+          "add": 118,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/spec-cf83.md",
+          "add": 133,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/spec-cf8R.md",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/v-cf81.ts",
+          "add": 544,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/v-cf82.ts",
+          "add": 690,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/v-cf83.ts",
+          "add": 552,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/v-cf8R.ts",
+          "add": 518,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs15.py",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_cs15.py",
+          "add": 201,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-book2-ch08.ts",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/book.ts",
+          "add": 10,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-08.ts",
+          "add": 3786,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 62,
+    "chaptersWritten": 63,
     "chaptersInProgress": 0,
-    "lessonsWritten": 275,
-    "wordsAuthored": 1908349,
-    "termsDefined": 2564,
-    "quizItems": 1375,
-    "exerciseQuestions": 3886,
+    "lessonsWritten": 279,
+    "wordsAuthored": 1958760,
+    "termsDefined": 2606,
+    "quizItems": 1395,
+    "exerciseQuestions": 3946,
     "blockTotals": {
-      "para": 5114,
-      "callout": 2072,
-      "heading": 1854,
-      "list": 337,
-      "terms": 334,
-      "equation": 533,
-      "figure": 815,
-      "derivation": 653,
-      "table": 509,
-      "example": 1653,
-      "quiz": 275,
-      "exercises": 275,
-      "formula": 1224,
-      "algorithm": 60,
+      "para": 5278,
+      "callout": 2131,
+      "heading": 1895,
+      "list": 349,
+      "terms": 338,
+      "equation": 546,
+      "figure": 829,
+      "derivation": 663,
+      "table": 538,
+      "example": 1692,
+      "quiz": 279,
+      "exercises": 279,
+      "formula": 1243,
+      "algorithm": 64,
       "image": 12
     }
   }

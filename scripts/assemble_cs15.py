@@ -87,9 +87,11 @@ def main() -> None:
         bt = bt[:m.start()] + '  chapter8,\n' + bt[m.end():]
     else:
         assert re.search(r'^  chapter8,$', bt, re.M), 'chapter8 entry missing after swap'
-    # the BOOK completes with this chapter close
-    assert bt.count("status: 'in-progress',") == 1, 'expected exactly one in-progress (the book status)'
-    bt = bt.replace("status: 'in-progress',", "status: 'complete',", 1)
+    # the BOOK completes with this chapter close (re-run-safe: already flipped)
+    if bt.count("status: 'in-progress',") == 1:
+        bt = bt.replace("status: 'in-progress',", "status: 'complete',", 1)
+    else:
+        assert "status: 'complete'," in bt, 'book status missing after flip'
     # STATUS header refresh (TERMINATOR-SAFE: replace between the FIRST /** and its closing */ by index, not regex)
     i0 = bt.find('/**')
     i1 = bt.find('*/', i0)
