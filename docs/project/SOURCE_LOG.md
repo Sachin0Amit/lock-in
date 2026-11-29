@@ -3544,3 +3544,19 @@ The chapter was authored AGAINST the banked registers plus a live web pass (v9.2
 - **Drive library**: temporary-references/ was empty this run (working copies deleted at unit completion per the standing step-(2d) law); the banked DRIVE_TOC_SURVEY.md register + the two book poles above supplied the book ground — no new Drive downloads were needed for this chapter.
 
 STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN; the registers informed structure and topic coverage only. No AI rasters in ch.2 — every figure is a computed SVG in the site design system.
+
+## CS RUN 14 (2026-11-29) — ch.7 'Files and Your Digital Space' authoring ground DEEPENED (key: cs-cf-web-ground-ch07; on the RUN 13 staged base, live-verified this fire)
+
+Books AND internet both per v9.2 amendment 9. The staged RUN 13 base (CBSE IT-402 IX + CBSE Computer Applications 165 IX, both real books, cbseacademic.nic.in) carried the unit structure; THIS run's deepening scans (all verified live 2026-11-29, every load-bearing number pinned in scripts/pin_check_cs14.py 122/122 GREEN):
+
+1. **filesignature.org** (filesignature.org/guides/validate-file-type-by-magic-bytes) — the magic-byte table used verbatim: PNG 89 50 4E 47 0D 0A 1A 0A; PDF 25 50 44 46 (%PDF); GIF 47 49 46 38 (GIF8); ZIP 50 4B 03 04 (PK); plus the JPEG FF D8 FF (corroborated by forensicspot.com/glossary/file-signature-magic-bytes); the extension/MIME-as-labels-vs-signature-as-truth principle.
+2. **MITRE ATT&CK T1036.007 'Masquerading: Double File Extension'** (attack.mitre.org/techniques/T1036/007) — Windows hides known extensions by default; the invoice.pdf.exe display trick; the disable-the-default advice.
+3. **CISA 'Data Backup Options' + Backblaze 'The 3-2-1 Backup Strategy' + QNAP reference** — 3 copies (1 original + 2 backups), 2 media kinds, 1 offsite; the ransomware-era 3-2-1-1-0 and 4-3-2 extensions (eon.io corroboration) noted honestly as refinements.
+4. **Microsoft Learn 'Maximum Path Length Limitation'** — MAX_PATH 260 = drive + colon + backslash + 256 + NUL; NTFS 255-char components.
+5. **IEC 80000-13 / the kibibyte resolution** (IEC 1998 binary prefixes; forret.com 'Binary confusion' + NIST notes corroborated) — KiB = 1024 B vs kB = 1000 B; the drive-maker decimal ladder; pinned: 1 TB = 931.32 GiB, 500 GB = 465.66 GiB, gap ladder 2.34/4.63/6.87/9.05%.
+6. **Wikipedia 'Xerox Star' + '8.3 filename'** (+ makeuseof/dosdays corroboration) — Xerox 8010 Star 1981, first commercial GUI with icons and the desktop metaphor (David Canfield Smith credited); CP/M 1974 8+3 names on 8-inch floppies; MS-DOS/FAT inheritance; VFAT/Windows 95 lifting to 255 chars.
+7. **NIST SP 800-63B memorized-secret guidance** (agilicus.com + lepide.com summaries of the standard) — minimum 8 characters, allow at least 64, no forced composition rules or rotation without breach; entropy rows E = L log2(N) pinned by our own computation.
+8. **CS Field Guide (csfieldguide.org.nz) 'Lossy vs lossless compression'** — lossy detail cannot be rebuilt; JPEG/MP3 discard what the eye/ear barely misses; lossless (PNG/ZIP/FLAC) preserves every bit.
+9. **OASIS OpenDocument v1.0/v1.2 specification** (docs.oasis-open.org/office) — ODF files are ZIP packages (the office-is-ZIP rename witness; OOXML .docx/.xlsx/.pptx the same).
+
+STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN. Working copies: none kept (all references consumed as verified spec extracts; nothing to delete at unit completion).

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 13:03:02 (Asia/Kolkata)",
+  "generated": "2026-11-29 16:04:05 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19768,7 +19768,7 @@
         "description": "The zero-rung entry to the Computer Science shelf (its Foundation Mathematics). The information processing cycle priced on real machines; a census of hardware from desktops to embedded chips; interacting with computers — input and output devices and the first usability instincts; data representation as a first meeting (bits, codes, text/image/sound) that hands its theory to Arithmetic and Number Systems and Digital Logic Design; inside the box — motherboard, processor named honestly, the first memory hierarchy; the software families and the manager layer that Operating Systems will theorize; the network idea that Computer Networks takes over; files and digital space; and the synthesis with user-level security. Cross-references every core CS book as its doorstep; no prior knowledge assumed.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -21831,15 +21831,273 @@
             "slug": "files-and-your-digital-space",
             "title": "Files and Your Digital Space",
             "summary": "The file abstraction: folders and the desktop metaphor, file formats and extensions as honest contracts, managing a digital workspace (naming, backup, versioning instincts), and compression as the everyday magic — with the deep file-system machinery handed off to Operating Systems and Databases.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "File Management: Files, Folders and the Desktop Metaphor",
-              "File Formats: the Extension Contracts",
-              "Managing and Protecting Your Digital Space"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cf-file-management-files-folders-and-the-desktop-metaphor",
+                "number": "7.1",
+                "title": "File Management: Files, Folders and the Desktop Metaphor",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10144,
+                "readMins": 51,
+                "concepts": [
+                  "the file as a named sequence of bytes plus its metadata",
+                  "folders, nesting and the tree: one root, one parent, unique sibling names",
+                  "the pinned tree /home/mira: 5 files, 6 folders, depths to 5",
+                  "the desktop metaphor, honestly historicized: Xerox Star 1981 to Windows 1.0 1985",
+                  "absolute and relative paths, the CWD and the dot-dot walk",
+                  "naming instincts: 8.3, 255, MAX_PATH 260, forbidden characters",
+                  "the version-sort trap and the zero-pad and ISO date repairs"
+                ],
+                "objectives": [
+                  "By the end of this lesson you can define a file as a named sequence of bytes stored as one unit, list its six metadata fields - name, size in bytes, created and modified timestamps, type, permissions - and say which part of a file the metadata is not.",
+                  "By the end of this lesson you can draw any folder structure as a tree and run the census on the pinned /home/mira tree: 6 folders (home, mira, Documents, school, Pictures, Music), 5 files, 11 nodes, 10 edges, with the school files sitting at depth 5.",
+                  "By the end of this lesson you can retell the history of the desktop metaphor honestly - Xerox 8010 Star 1981, Apple Lisa 1983, Macintosh 1984, Windows 1.0 1985, with David Canfield Smith credited with naming it - and state why the metaphor is a convenience layered over the tree rather than the truth of the system.",
+                  "By the end of this lesson you can resolve any path against a current working directory using the stack machine: each .. pops one name, each ordinary name pushes, . changes nothing - so ../Pictures/picnic.png from /home/mira/Documents lands on /home/mira/Pictures/picnic.png, and ../../Music/song.mp3 from the school folder lands on /home/mira/Music/song.mp3 after exactly 2 ups.",
+                  "By the end of this lesson you can judge filenames like a craft: the 8.3 ceiling of 12 characters, the 255-character name rung, the MAX_PATH 260 = 3 + 256 + 1 decomposition, the 9 forbidden Windows characters against Linux's 2, and the case verdicts - Essay.ODT equals essay.odt on Windows but not on Linux.",
+                  "By the end of this lesson you can catch and repair the version-sort trap - lexicographic order puts v10 before v2 because the character 1 (0x31) sorts before 2 (0x32) - using zero-padding (v09 before v10) or ISO dates (2026-11-09 sorting before 2026-11-10), and name the good habits: no spaces, hyphens or underscores, padded numbers, date-stamped names."
+                ],
+                "prerequisites": [
+                  "cf-unit-6-completion-review"
+                ],
+                "sources": [
+                  "cs-cf-web-ground-ch07"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 33,
+                  "callout": 13,
+                  "table": 3,
+                  "example": 10,
+                  "list": 1,
+                  "figure": 4,
+                  "derivation": 2,
+                  "equation": 3,
+                  "algorithm": 1,
+                  "formula": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "insight": 3,
+                  "theorem": 1,
+                  "historical": 1,
+                  "warn": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 6,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 16
+              },
+              {
+                "id": "cf-file-formats-the-extension-contracts",
+                "number": "7.2",
+                "title": "File Formats: the Extension Contracts",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11862,
+                "readMins": 59,
+                "concepts": [
+                  "the extension as a promise about file contents",
+                  "the format-family census: 8 families, 37 extensions",
+                  "plain text versus binary files",
+                  "lossless versus lossy compression",
+                  "run-length encoding and its honest failure",
+                  "magic numbers: signatures at the head of the file",
+                  "office documents as ZIP packages",
+                  "the double-extension trick and hidden extensions"
+                ],
+                "objectives": [
+                  "By the end of this lesson you can state what a file extension is - the suffix after the final dot of a filename, a promise about the format of the contents that the OS and applications read to choose the icon and the opening program - and you can explain why it is a label rather than a guarantee, proving with the renaming witness that report.pdf renamed to report.txt changes zero content bytes.",
+                  "By the end of this lesson you can recite the format-family census - 8 families holding 37 extensions in the working set: documents 5, spreadsheets 3, presentations 2, images 7 (the largest), audio 5, video 5, archives 5, data and code 5 - and place any of the 37 extensions into its family on sight, noting that .jpg and .jpeg are one format under two spellings.",
+                  "By the end of this lesson you can separate plain text files from binary files by their bytes, run the final-dot rule on any filename however many dots it carries, and explain why text survives sloppy round trips that corrupt binary files.",
+                  "By the end of this lesson you can classify formats as lossless (PNG, GIF, FLAC, ZIP - every bit returns) or lossy (JPEG, MP3, AAC - discarded detail never returns), compute run-length encoding arithmetic (12 bytes to 3 bytes at 4:1 saving 75%, and the ABABABAB failure at 2x expansion), and price a raw bitmap at $1920 \\times 1080 \\times 3 = 6{,}220{,}800$ bytes $= 5.93$ MiB $= 6.22$ MB.",
+                  "By the end of this lesson you can identify a file from its magic number - PNG 89 50 4E 47 0D 0A 1A 0A, JPEG FF D8 FF, PDF 25 50 44 46, ZIP 50 4B 03 04, GIF 47 49 46 38, EXE 4D 5A, ID3 49 44 33 - and explain why file-type checkers and antivirus read the signature rather than the label.",
+                  "By the end of this lesson you can explain that the six office extensions .docx, .xlsx, .pptx, .odt, .ods and .odp all sniff as PK because office documents are ZIP packages of XML parts, and defend yourself against the double-extension trick (invoice.pdf.exe, MITRE ATT&CK T1036.007) by showing extensions in your file manager."
+                ],
+                "prerequisites": [
+                  "cf-file-management-files-folders-and-the-desktop-metaphor"
+                ],
+                "sources": [
+                  "cs-cf-web-ground-ch07"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 35,
+                  "callout": 12,
+                  "list": 1,
+                  "example": 10,
+                  "table": 3,
+                  "figure": 4,
+                  "derivation": 3,
+                  "equation": 4,
+                  "formula": 4,
+                  "algorithm": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "theorem": 2,
+                  "historical": 1,
+                  "warn": 3,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 6,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "cf-managing-and-protecting-your-digital-space",
+                "number": "7.3",
+                "title": "Managing and Protecting Your Digital Space",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10818,
+                "readMins": 54,
+                "concepts": [
+                  "the workspace craft: folder architecture, naming, honest versioning",
+                  "the storage-unit ladder: binary 1,024 rungs and decimal 1,000 rungs",
+                  "the marketing witness: 1 TB = 931.32 GiB and the gap ladder",
+                  "backup and the 3-2-1 rule: three copies, two media, one offsite",
+                  "password entropy and the NIST guidance: length beats complexity",
+                  "encryption, the malware census and your digital footprint"
+                ],
+                "objectives": [
+                  "By the end of this lesson you can design a folder architecture you can navigate months later - projects by subject, then by date - name files in lowercase with hyphens, zero-pad versions v01..v10, and write ISO dates such as 2026-11-29 that sort chronologically as strings, refusing the report-final-FINAL-v2 anti-pattern.",
+                  "By the end of this lesson you can climb the storage-unit ladder in both systems: $1$ KiB $= 1{,}024$ B, $1$ MiB $= 1{,}048{,}576$ B, $1$ GiB $= 1{,}073{,}741{,}824$ B and $1$ TiB $= 1{,}099{,}511{,}627{,}776$ B, each rung $\\times 1{,}024$, against the decimal kB, MB, GB, TB whose rungs go $\\times 1{,}000$ - and read an older book's KB honestly by context.",
+                  "By the end of this lesson you can run the marketing witness: a drive sold as 1 TB holds $10^{12}/2^{30} = 931.32$ GiB, a gap of $92.68$ GiB; a 500 GB drive shows $465.66$ GiB; and the gap ladder grows $2.34\\%$, $4.63\\%$, $6.87\\%$, $9.05\\%$ up the rungs - nobody stole anything.",
+                  "By the end of this lesson you can audit any arrangement against the 3-2-1 rule - 3 copies (1 original + 2 backups) on at least 2 kinds of media with 1 copy offsite - name the six-kind media census, and price the optical ladder: CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB.",
+                  "By the end of this lesson you can compute password entropy with $E = L \\times \\log_2 N$ (8 lowercase $= 37.60$ bits, 8 full-mix $= 47.63$, 16 lowercase $= 75.21$, 16 full-mix $= 95.27$), state why length beats complexity, and apply the NIST SP 800-63B guidance: minimum 8 characters, allow at least 64, no forced composition or rotation.",
+                  "By the end of this lesson you can define encryption, plaintext, ciphertext and key, classify all six members of the malware census - virus, worm, trojan, ransomware, spyware, adware - and sort your digital footprint into active and passive while reciting the four-item privacy hygiene census."
+                ],
+                "prerequisites": [
+                  "cf-file-management-files-folders-and-the-desktop-metaphor",
+                  "cf-file-formats-the-extension-contracts"
+                ],
+                "sources": [
+                  "cs-cf-web-ground-ch07"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 30,
+                  "table": 8,
+                  "example": 11,
+                  "algorithm": 2,
+                  "callout": 17,
+                  "list": 2,
+                  "equation": 4,
+                  "figure": 4,
+                  "derivation": 2,
+                  "formula": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "insight": 6,
+                  "definition": 6,
+                  "historical": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 5,
+                  "L2": 5,
+                  "L3": 5
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 24
+              },
+              {
+                "id": "cf-unit-7-completion-review",
+                "number": "7.R",
+                "title": "Unit 7 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12050,
+                "readMins": 60,
+                "concepts": [
+                  "the chapter in one map: the tree, the contracts, the protection - three lessons, one teaching chain",
+                  "the census re-run: the 5-file 6-folder tree, the 8-family 37-extension format census, the 6-member malware census",
+                  "the honest re-checks: the RLE witness 12 to 3 at 4:1, the 6,220,800-byte bitmap, the 931.32 GiB drive, the entropy rows",
+                  "the trap board: 1000 versus 1024, the hidden double extension, v10 before v2, the lossy-zip myth",
+                  "the key-families drill: hear the clue, reach for the family, quote the witness",
+                  "the mixed bench: fifteen exam-style questions across all three lessons",
+                  "the doorsteps recap: what chapter 7 deliberately left closed"
+                ],
+                "objectives": [
+                  "By the end of this lesson you can redraw the chapter's one map - 7.1's tree and paths, 7.2's extension census and magic numbers, 7.3's storage ladder and protections - from memory.",
+                  "By the end of this lesson you can restate the chapter's engine-pinned censuses cold: the 5 files and 6 folders of /home/mira, the 8 families and 37 extensions, the 6 media kinds and the 6 malware members.",
+                  "By the end of this lesson you can re-derive the chapter's arithmetic witnesses: the RLE ratio 4:1 and its 2x failure, the 5.93 MiB bitmap, the 931.32 GiB marketing gap, and the entropy ladder 37.60 to 95.27 bits.",
+                  "By the end of this lesson you can spot the four classic traps on sight - 1000 versus 1024, the hidden extension, the version sort, the lossy-zip myth - and say the repair for each.",
+                  "By the end of this lesson you can sit the mixed bench: fifteen questions across all three lessons, at least three of them honest exam-style asks."
+                ],
+                "prerequisites": [
+                  "cf-file-management-files-folders-and-the-desktop-metaphor",
+                  "cf-file-formats-the-extension-contracts",
+                  "cf-managing-and-protecting-your-digital-space"
+                ],
+                "sources": [
+                  "cs-cf-web-ground-ch07"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "callout": 10,
+                  "heading": 13,
+                  "table": 10,
+                  "figure": 3,
+                  "example": 8,
+                  "derivation": 2,
+                  "equation": 1,
+                  "list": 1,
+                  "formula": 8,
+                  "exercises": 1,
+                  "terms": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "insight": 4,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 5,
+                  "L2": 5,
+                  "L3": 5
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 26
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 44874
           },
           {
             "number": 8,
@@ -57432,14 +57690,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 532,
-      "totalLines": 270250,
+      "srcFilesTracked": 533,
+      "totalLines": 273873,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 231569,
+        "src/data/library (content model + books)": 235192,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -89194,6 +89452,168 @@
       ]
     },
     {
+      "sha": "8e5daac8be73e46453cf87bca322e41febbe802a",
+      "short": "8e5daac",
+      "date": "2026-11-29 06:27",
+      "message": "ENG RUN 3 close-out: engineering-mechanics ch.2 'Moments and Rigid-Body Equilibrium' OPENED + CLOSED COMPLETE 2 of 2 — the whole-chapter swarm (mech201 130/130 10,777 words + mech202 103/103 9,291 words, engines first), pin_check_mech201.py 96/96 (five first-draft catches incl. the 3D boom redesign), assemble_eng2.py assembly (ch-02.ts 20,068 words, verify-eng-mech-ch02 262/262 ALL GREEN incl. CLOSED-Z census), book.ts swap, the 5-site KaTeX escape fix, the 9-site VLM label-fix round (30/30 PASS light+dark), e2e 96/96, ledgers (WORKLOG/DETAILED_LOG/SOURCE_LOG eng-mech-ground-ch02/PROGRESS engRun3/WORK_INVENTORY), ENG pointer re-pointed to ch.3 'Structural Analysis' (leak-line trim rides RUN 4), scripts whitelisted",
+      "filesChanged": 27,
+      "insertions": 10232,
+      "deletions": 58,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 13,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 610,
+          "del": 31
+        },
+        {
+          "path": "docs/research/MECH_CH02_MASTER_PLAN.md",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech201.ts",
+          "add": 1450,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech202.ts",
+          "add": 1275,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/pin_check_mech201.py",
+          "add": 420,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech201.md",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech202.md",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech201.ts",
+          "add": 513,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech202.ts",
+          "add": 604,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_eng2.py",
+          "add": 374,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_eng2.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-21.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-21.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-22.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-22.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-eng2-e2e.py",
+          "add": 207,
+          "del": 0
+        },
+        {
+          "path": "scripts/log_eng3.py",
+          "add": 123,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_eng2.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-eng-mech-ch02.ts",
+          "add": 1226,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/book.ts",
+          "add": 13,
+          "del": 23
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-02.ts",
+          "add": 2756,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "81df2d5ebd4690441474f57c9a638fd554d660cf",
+      "short": "81df2d5",
+      "date": "2026-11-29 06:29",
+      "message": "ENG RUN 3 push record: 7dfee8e..8e5daac synced (ls-remote verified) — the FIRST-SHIPPED-STANDS rebase onto the MATHS RUN 135 line (one SOURCE_LOG append conflict resolved with both lanes' rows kept), inventory regenerated on the merged tree, verifier 262/262 re-run green; ch.3 not opened (38 min < the 45-min amendment-8 bar)",
+      "filesChanged": 1,
+      "insertions": 8,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "cf044f4211b374409fc7122d05800723953340c1",
       "short": "cf044f4",
       "date": "2026-11-29 07:31",
@@ -89418,34 +89838,242 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "a4f60608046cf2f23e95ac2326abc05eaf956e8d",
+      "short": "a4f6060",
+      "date": "2026-11-29 07:33",
+      "message": "Merge remote-tracking branch 'refs/remotes/origin/main'",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "4419f5eae4fca032381f7d87ecd965678c54879f",
+      "short": "4419f5e",
+      "date": "2026-11-29 07:34",
+      "message": "chore(bookkeeping): maths RUN 136 push record (anonymous ls-remote verified a4f6060 — SYNCED; the first push rejected non-ff by the sibling lanes' landings, the sanctioned retry merged 81df2d5 first with the never-fork conflict resolutions (SOURCE_LOG both blocks, PROGRESS maths row, WORK_INVENTORY regenerated 268 lessons, verify-book5-ch07 re-green, lib:pack v5 re-synced); next: maths RUN 137 = ch.8 'Ruler-and-Compass Constructions', riders = the eaten-TeX audit across the other lanes)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b09d471ffd6d227614d0aee6372e8de644187496",
+      "short": "b09d471",
+      "date": "2026-11-29 08:58",
+      "message": "CS RUN 14: CF ch.7 'Files and Your Digital Space' CLOSED COMPLETE 4/4 — all four seats green in ONE first-wave swarm (cf71 130/130 10,144 words key [4,1,0,3,2], cf72 122/122 11,862 words key [0,4,2,1,3], cf73 120/120 10,818 words key [2,3,0,4,1], cf7R 152/152 12,050 words key [1,0,3,4,2]); pin_check_cs14 122/122 verify-first with 5 first-draft catches; assemble_cs14.py terminator-safe splice -> ch-07.ts 3,633 lines, verify-cs-book2-ch07 Z census 45/45 ALL GREEN (34 written lessons 4+4+9+5+4+4+4, chapter 44,874 words); tsc 0 CS-scoped (38 pre-existing in the HSS wh-ch03-wip, lane-isolated untouched), lint 0 errors, lib:pack v7 272 written + verify PASS, all four routes 200 after repack; ground cs-cf-web-ground-ch07: CBSE IT-402 IX + CBSE CA-165 IX real books + filesignature.org/MITRE T1036.007/CISA 3-2-1/Microsoft MAX_PATH/IEC 80000-13/NIST SP 800-63B/CS Field Guide/OASIS ODF/Wikipedia",
+      "filesChanged": 19,
+      "insertions": 10556,
+      "deletions": 20,
+      "files": [
+        {
+          "path": "docs/research/cf-ch07-wip/SPEC_CORE.md",
+          "add": 162,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/part-cf71.ts",
+          "add": 902,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/part-cf72.ts",
+          "add": 903,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/part-cf73.ts",
+          "add": 922,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/part-cf7R.ts",
+          "add": 867,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/pin_check_cf13.py.bak",
+          "add": 260,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/spec-cf71.md",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/spec-cf72.md",
+          "add": 128,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/spec-cf73.md",
+          "add": 129,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/spec-cf7R.md",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/v-cf71.ts",
+          "add": 579,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/v-cf72.ts",
+          "add": 529,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/v-cf73.ts",
+          "add": 504,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/v-cf7R.ts",
+          "add": 341,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs14.py",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_cs14.py",
+          "add": 260,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-book2-ch07.ts",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/book.ts",
+          "add": 9,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-07.ts",
+          "add": 3633,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "96521b65cab4257c9d18311451079e616b5d2173",
+      "short": "96521b6",
+      "date": "2026-11-29 10:32",
+      "message": "CS RUN 14 riders: ch.7 E2E grid 192/192 ALL PASS (4 lessons x 3 viewports, the Promise-settled count fix for the solution-expansion race) + VLM light+dark sweep 72 crops — 7.1 18/18 PASS (retry seat after the context wall), 7.3 18/18, 7.R 18/18, 7.2 two real defects FIXED at part level and re-audited 4/4 PASS (the magic-number verdict banner moved y 256->284 with viewBox 308->336 un-hiding the ZIP hex row; the sniff board column pitch 380->352 restoring the right margin); engine 122/122 + Z census 45/45 re-green after the fix, tsc 0 CS-scoped, pack verify PASS",
+      "filesChanged": 13,
+      "insertions": 1003,
+      "deletions": 10,
+      "files": [
+        {
+          "path": "docs/research/cf-ch07-wip/part-cf72.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "scripts/e2e-cf-71.page.js",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-71.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-72.page.js",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-72.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-73.page.js",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-73.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-7R.page.js",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cf-7R.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-cs14-e2e.py",
+          "add": 234,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_cs14_census.sh",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_cs14.sh",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-07.ts",
+          "add": 5,
+          "del": 5
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 60,
+    "chaptersWritten": 61,
     "chaptersInProgress": 0,
-    "lessonsWritten": 268,
-    "wordsAuthored": 1831725,
-    "termsDefined": 2462,
-    "quizItems": 1340,
-    "exerciseQuestions": 3781,
+    "lessonsWritten": 272,
+    "wordsAuthored": 1876599,
+    "termsDefined": 2540,
+    "quizItems": 1360,
+    "exerciseQuestions": 3841,
     "blockTotals": {
-      "para": 4915,
-      "callout": 1999,
-      "heading": 1782,
-      "list": 329,
-      "terms": 327,
-      "equation": 518,
-      "figure": 785,
-      "derivation": 637,
-      "table": 481,
-      "example": 1602,
-      "quiz": 268,
-      "exercises": 268,
-      "formula": 1192,
-      "algorithm": 56,
+      "para": 5041,
+      "callout": 2051,
+      "heading": 1824,
+      "list": 334,
+      "terms": 331,
+      "equation": 530,
+      "figure": 800,
+      "derivation": 646,
+      "table": 505,
+      "example": 1641,
+      "quiz": 272,
+      "exercises": 272,
+      "formula": 1210,
+      "algorithm": 60,
       "image": 12
     }
   }
