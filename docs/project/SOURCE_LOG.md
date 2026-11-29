@@ -3528,3 +3528,16 @@ Under the keys the ch.7 lessons carry (`geo-ncert9-circles-ground-135`, `geo-dri
 - **Power of a point** — the intersecting-chords/two-secants/tangent-secant product registers (the AoPS Introduction-to-Geometry ch.13 register via public summaries).
 
 STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN.
+
+## ENG ch.2 'Moments and Rigid-Body Equilibrium' reference block (engineering-mechanics; key: eng-mech-ground-ch02 — the ENG RUN 3 reference-scan-first pass, 2026-11-29)
+
+The chapter was authored AGAINST the banked registers plus a live web pass (v9.2 amendment 9 — books AND internet both):
+
+- **Beer, Johnston & Mazurek, Vector Mechanics for Engineers (9e)** — the full section register for chs 3-5 RE-VERIFIED LIVE this run at the Library of Congress catalog TOC page https://catdir.loc.gov/catdir/toc/ecip0610/2006008101.html — ch.3 'Rigid Bodies: Equivalent Systems of Forces' (3.3 principle of transmissibility, 3.6 moment of a force about a point, 3.7 Varignon's theorem, 3.8 rectangular components of the moment, 3.11 moment about a given axis, 3.12-3.15 couples, 3.16 resolution into a force and a couple, 3.17-3.21 reduction/equivalent systems/the wrench); ch.4 'Equilibrium of Rigid Bodies' (4.2 FBD, 4.3-4.5 supports, 2D equilibrium, static indeterminacy, 4.6-4.7 two-/three-force bodies, 4.8-4.9 3D equilibrium + 3D supports); ch.5 section 5.8 'Distributed Loads on Beams' + 5.2-5.6 (centroids, first moments, composite plates, integration). The two lessons' arcs follow this register.
+- **Hibbeler, Engineering Mechanics: Statics (14e, SI)** — the banked Pearson TOC (ENGINEERING_TOC_SURVEY.md) + this run's live check of the ch.4 'Force System Resultants' arc (moment of a force — scalar and vector formulations; moment about a specified axis; moment of a couple; simplification to an equivalent force-couple system; distributed loads reduced to a resultant) and ch.5 'Rigid Body Equilibrium' — the second pole for both seats.
+- **NPTEL NOC 'Engineering Mechanics' (IIT Madras, Prof. K. Ramesh)** — https://nptel.ac.in/courses/112106286 read live this run: Week 1 Force Systems I/II (moment of a force, Varignon's theorem, moment of a couple, resolution of a force into a force and a couple), Week 2 Equilibrium of Rigid Bodies I/II, Week 3 Beams I-IV — the lesson order 2.1 → 2.2 follows it.
+- **GATE 2026 ME Section 2 syllabus line** (banked, ME_2026_Syllabus.pdf): 'Free-body diagrams and equilibrium; ...' — the exam register the exercise archetypes price.
+- **Sibling scan**: engineering-mechanics ch.1 (written — the FBD/component/equilibrium machinery is the direct prerequisite base; 2.1's prerequisites cite lesson 1.3) and the geometry book's area lessons (the distributed-load integrals' shape).
+- **Drive library**: temporary-references/ was empty this run (working copies deleted at unit completion per the standing step-(2d) law); the banked DRIVE_TOC_SURVEY.md register + the two book poles above supplied the book ground — no new Drive downloads were needed for this chapter.
+
+STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN; the registers informed structure and topic coverage only. No AI rasters in ch.2 — every figure is a computed SVG in the site design system.

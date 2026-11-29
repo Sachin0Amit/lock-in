@@ -3981,3 +3981,16 @@ Step-0 pull ff 1d6527b..744eb56 (run-1 commits; mode-flip artifact reset). RIDER
 - Gates: lint 0; lib:pack + lib:check PASS (258 lessons); routes 200 x3; e2e 144/144 (3 lessons x 1280/390/dark x 16 checks; quiz keys 12031/20312/03120 scored 5/5 live); VLM sweep 46 crops light+dark — round 1 caught 9 label-placement defect sites (16 images; one arrowhead claim re-checked and dismissed as a false positive), all fixed at the helper level from recomputed geometry; round 2 re-audit 46/46 PASS both themes; e2e re-run 48/48.
 - Ship: COMMIT-EARLY 2c96e2c + the close-out commit; SOURCE_LOG ENG ch.1 reference block; WORK_INVENTORY regenerated; pointer re-pointed to ch.2 'Moments and Rigid-Body Equilibrium' (the honest 2-lesson shape).
 - Deferrals: none — the chapter closed COMPLETE in the run.
+
+## 2026-11-29 — ENG RUN 3 (the 13:35 IST fire): engineering-mechanics ch.2 'Moments and Rigid-Body Equilibrium' OPENED + CLOSED COMPLETE 2 of 2 (the whole-chapter swarm)
+
+- Step-0: fetch synced at 1514dc0 (the RUN 2 push); clean tree; no recycle; node_modules intact.
+- Census: the honest 2-lesson shape confirmed (no leaks); recorded in MECH_CH02_MASTER_PLAN.md.
+- Reference-scan-first: banked survey records + LIVE catdir.loc.gov Beer 9e chs 3-5 section register + Hibbeler 14e ch.4 arc + NPTEL 112106286 week 1-3 arc; sibling scan of the written ch.1 + the geometry area lessons; temporary-references/ empty (standing delete law) — logged under eng-mech-ground-ch02.
+- Verify-first: pin_check_mech201.py 96/96 — FIVE first-draft catches (float contamination x3; the 3D boom witness redesigned after ΣM_x = −18000 proved no equilibrium with below-tip anchors → T = 1125 N integer, O = (0, 1500, 0) axial; the trapezoid centroid end repaired 20/7 → 15/7).
+- Swarm: two seats in one message — mech201 130/130 (10,777 words, 6 body + 6 solution figures) and mech202 103/103 (9,291 words, 5 + 5); both engines first; the mech202 engine refused three spec label slips (the 2700 N centroid ends, the 'rising' triangle, the trapezoid end order) — the lesson carries the engine truth; zero agent deaths.
+- Orchestrator catches: five lone `\vec`/`\Sigma` in TS string literals (JS `\v` = vertical tab → 5 live KaTeX errors) — escaped at source, a repo-wide lone-command scan clean; the 9-site VLM round (two rounds of label relocations computed from the SVG coordinates) → 30/30 PASS light+dark.
+- Assembly: assemble_eng2.py → ch-02.ts 2,756 lines / 20,068 words; verify-eng-mech-ch02.ts 262/262 ALL GREEN (MECH201 130 + MECH202 103 + Z 25); book.ts chapter2 swap + STATUS refresh.
+- Gates: tsc 38 errors all pre-existing hss wh-ch03-wip (0 ENG); lint 0; lib:pack + lib:check PASS (260 lessons); routes 200 x3; e2e 96/96 (2 lessons x 1280/390/dark x 16 checks; quiz keys 31023/10231 scored 5/5 live); VLM 30 crops light+dark round 1 nine sites → round 3 30/30 PASS; e2e re-run 96/96.
+- Ship: COMMIT-EARLY + close-out; ledgers + WORK_INVENTORY; pointer re-pointed to ch.3 (with the leak-line trim note for RUN 4).
+- Deferrals: none — the chapter closed COMPLETE in the run.

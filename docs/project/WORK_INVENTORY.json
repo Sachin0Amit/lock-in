@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 10:31:43 (Asia/Kolkata)",
+  "generated": "2026-11-29 11:58:40 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -27362,7 +27362,7 @@
         "description": "The shelf’s foundation stone: everything mechanical, electrical and civil that follows assumes this book’s discipline. Force vectors and the free-body diagram as the engineer’s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange’s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -27582,14 +27582,150 @@
             "slug": "moments-and-rigid-equilibrium",
             "title": "Moments and Rigid-Body Equilibrium",
             "summary": "Moment of a force about a point and about an axis, couples and moment couples, moving a force along its line of action, distributed loads reduced to their resultants, and equilibrium of the rigid body in two and three dimensions — including two- and three-force members and the bearing reactions that real machines impose.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Moments, Couples and Their Algebra",
-              "Distributed Loads and Their Resultants"
+            "status": "complete",
+            "lessonsWritten": 2,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mech-moments-couples-and-their-algebra",
+                "number": "2.1",
+                "title": "Moments, Couples and Their Algebra",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10777,
+                "readMins": 54,
+                "concepts": [
+                  "moment",
+                  "moment arm",
+                  "Varignon's theorem",
+                  "couple",
+                  "equivalent systems",
+                  "rigid-body equilibrium",
+                  "two-force member",
+                  "statically determinate"
+                ],
+                "objectives": [
+                  "Compute the moment of a force about a point both as $Fd$ with the perpendicular distance and as $r \\times F$, and prove the two reads agree",
+                  "Apply Varignon’s theorem to split oblique forces into components whose moments add",
+                  "Recognise couples as free vectors and add, move and trade them algebraically",
+                  "Reduce a force system to one resultant and one couple, and locate the single-resultant line of action",
+                  "Write and solve the rigid-body equilibrium equations, choosing moment points that kill unknowns",
+                  "Classify supports and decide statical determinacy before solving"
+                ],
+                "prerequisites": [
+                  "mech-equilibrium-of-a-particle-2d-and-3d"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "heading": 15,
+                  "para": 33,
+                  "figure": 6,
+                  "callout": 11,
+                  "derivation": 5,
+                  "equation": 2,
+                  "example": 11,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "definition": 3,
+                  "warn": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-distributed-loads-and-their-resultants",
+                "number": "2.2",
+                "title": "Distributed Loads and Their Resultants",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9291,
+                "readMins": 46,
+                "concepts": [
+                  "distributed load",
+                  "load intensity",
+                  "resultant",
+                  "centroid of the load diagram",
+                  "triangular load",
+                  "trapezoidal load",
+                  "line of action",
+                  "equivalent system"
+                ],
+                "objectives": [
+                  "Define load intensity $w(x)$ and state the two reduction integrals — the resultant as the AREA of the load diagram, its line of action through the centroid",
+                  "Derive and memorise the rectangle and triangle receipts, and recover every other shape by splitting it into those two",
+                  "Replace a mixed distributed load by its resultants and solve for pin and roller reactions with the equilibrium machine of Lesson 2.1",
+                  "Compute cantilever fixed-end moments from resultants, with applied couples riding through unchanged",
+                  "Split a trapezoid both ways and prove the two splits agree on the resultant and its line of action",
+                  "Recognise where the resultant trick is exact — external reactions of a rigid body — and where it fails: internal shear and bending keep the real $w(x)$"
+                ],
+                "prerequisites": [
+                  "mech-moments-couples-and-their-algebra"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 30,
+                  "callout": 10,
+                  "derivation": 4,
+                  "equation": 2,
+                  "figure": 5,
+                  "table": 1,
+                  "example": 7,
+                  "formula": 7,
+                  "list": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 5,
+                  "definition": 1,
+                  "warn": 1,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 20068
           },
           {
             "number": 3,
@@ -56768,14 +56904,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 530,
-      "totalLines": 256494,
+      "srcFilesTracked": 531,
+      "totalLines": 259241,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 217813,
+        "src/data/library (content model + books)": 220560,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -88340,6 +88476,27 @@
       ]
     },
     {
+      "sha": "54d97176d93ef06927859037d60b60eba13d691c",
+      "short": "54d9717",
+      "date": "2026-11-28 22:04",
+      "message": "chore(bookkeeping): maths RUN 134 push record (anonymous ls-remote verified b398e1d — SYNCED; carried the rider-fix landing 92e395b + the close-out b398e1d; pointer lastPush recorded; next: maths RUN 135 = FIX_QUEUE_135 riders then ch.7 'The Circle' whole, CS RUN 14 = ch.7 whole from CF_CH07_MASTER_PLAN.md)",
+      "filesChanged": 2,
+      "insertions": 5,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "cf8232724c4b71a6f0833f024d3557c92d93ad88",
       "short": "cf82327",
       "date": "2026-11-29 00:51",
@@ -88448,6 +88605,83 @@
         {
           "path": "docs/project/WORKLOG.md",
           "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9fb79ab9863956f7ad07d2910b1c72a25cc803ca",
+      "short": "9fb79ab",
+      "date": "2026-11-29 03:51",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "8cb18cf01611ecdc18e031d35425331174970fda",
+      "short": "8cb18cf",
+      "date": "2026-11-29 04:06",
+      "message": "MATHS RUN 135 riders: FIX_QUEUE_135 items 1-4 — five label-collision defects FIXED at part level + byte-equivalent twin mirror (geo504 k=1/area-6 pair off the orange hypotenuse to (252,330)/(252,346) + upright copies off the inv diagonals to (460,350); geo502 F7 collapsed-mirror label off the dashed ascent arrow to (376,140) start-anchored after the P09h width pin vetoed x=450; geo602 fig2 MN=NP off the dashed PB + AC edge crossing to (115,135); geo603 fig5 V2 off the 72-degree label + exterior arc to v2-(20,26)) — harnesses 92/96/71/71 ALL GREEN, lane-scoped tsc EXIT 0 (full-repo tsc OOM 137 at the 4GB sandbox cap, honestly noted), lib:pack PASS 255 lessons; the Sigma banner stays routed to the site chrome lane; FIX_QUEUE_135 dispositions recorded",
+      "filesChanged": 7,
+      "insertions": 51,
+      "deletions": 23,
+      "files": [
+        {
+          "path": "docs/research/geo-ch05-wip/part-geo502.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/geo-ch05-wip/part-geo504.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/FIX_QUEUE_135.md",
+          "add": 39,
+          "del": 11
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/part-geo602.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/geo-ch06-wip/part-geo603.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-05.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-06.ts",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "fd79f1649463ba4525cd1b80aa41e8f5f80e2151",
+      "short": "fd79f16",
+      "date": "2026-11-29 04:10",
+      "message": "MATHS RUN 135: the re-shoot + both-theme vision re-audit machinery banked for real (sweep_vlm_geo135.sh + audit_vlm_geo135.sh, the targeted 131 pattern force-added past the /scripts/* ignore like their 131/127 ancestors — only the five fixed figures, light+dark, 10 crops) — verdicts 52:4/4 51:2/2 62:2/2 63:2/2 ALL PASS both themes, the geo502 F7 below-SVG caption confirmed fully rendered (the run-134 clip was a crop-boundary artifact as suspected)",
+      "filesChanged": 2,
+      "insertions": 75,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/audit_vlm_geo135.sh",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_geo135.sh",
+          "add": 53,
           "del": 0
         }
       ]
@@ -88577,33 +88811,378 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "6f7680e134ec6668eaf93e43d9f7c472a137add9",
+      "short": "6f7680e",
+      "date": "2026-11-29 05:02",
+      "message": "ENG RUN 2 close-out: the 9-site VLM label-fix round (incline/sling/FBD/triangle/pulley/cage labels repositioned into verified-clear zones, re-audit 46/46 PASS light+dark; e2e re-run 48/48), sweep+audit scripts whitelisted, ledgers (WORKLOG/DETAILED_LOG/SOURCE_LOG eng-mech-ground-ch01 block/PROGRESS engRun2/WORK_INVENTORY), ENG pointer re-pointed to ch.2 'Moments and Rigid-Body Equilibrium'",
+      "filesChanged": 13,
+      "insertions": 645,
+      "deletions": 77,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 470,
+          "del": 34
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech101.ts",
+          "add": 8,
+          "del": 7
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech102.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech103.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "scripts/audit_vlm_eng1.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_eng1.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-01.ts",
+          "add": 20,
+          "del": 19
+        }
+      ]
+    },
+    {
+      "sha": "1514dc05f41037522dedcc232b75c71eca1aa730",
+      "short": "1514dc0",
+      "date": "2026-11-29 05:03",
+      "message": "ENG RUN 2 push record: f7ca801..6f7680e synced (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "711d63435b86a4986eec37a9c160f08ccdc12a4b",
+      "short": "711d634",
+      "date": "2026-11-29 05:45",
+      "message": "MATHS RUN 135 ch.7 staging bank: 'The Circle' OPENED verify-first with the full reference-scan pass — wave 1 (geo701/702/703) banked ALL GREEN, 5 of 8 lessons honestly deferred per the budget law. Banked: GEO_CH07_MASTER_PLAN.md (8-lesson census reconciled, the NCERT-class9 + Drive-M1/M3 + AoPS/Brilliant reference ground, seat map with quiz keys 13042|41302|20413|02134|34210|10324|23041|42103, assembly/gates plan) + pin_check_geo135.py 65/65 ALL GREEN (the 3-4-5 chord/tangent witnesses, 73.7397953/106.2602047 central pair, Thales, the Brahmagupta 4sqrt105, the power products 3*4=2*6=12, the golden identity phi^2=1+phi via the pentagon, the 4sqrt6/2sqrt21 common tangents, the A(0,0)B(6,0)C(2,4) nine-point engine with all nine points at distance^2 2.5 exactly) + three staged specs + part-geo701.ts (10523 words, 13 SVGs, harness 72/0) + part-geo702.ts (10097 words, 14 SVGs, harness 85/0) + part-geo703.ts (11886 words, 14 SVGs, harness 76/0) + harnesses v-geo71/72/73.ts. The swarm story: the first 3-seat wave died at the gateway deadline AFTER staging (A banked a 1050-line part; B/C banked engines+harnesses only) — the amendment-5 smaller-retry pattern then completed all three (A2 exercises-completion; B3/C3 quiz+exercises+terms+formula completions on the banked sections; C3 also fixed the P09f zero-width strokes + three invalid block kinds). Strict tsc 0 on all three parts. RIDES RUN 136: lessons 704-708 (specs to write), assemble_run135.py, verify-book5-ch07.ts, the full battery + E2E grid + VLM sweep, the chapter close",
+      "filesChanged": 11,
+      "insertions": 6451,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/GEO_CH07_MASTER_PLAN.md",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo701.ts",
+          "add": 1336,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo702.ts",
+          "add": 1488,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/part-geo703.ts",
+          "add": 1598,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo701.md",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo702.md",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/spec-geo703.md",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo71.ts",
+          "add": 436,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo72.ts",
+          "add": 650,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch07-wip/v-geo73.ts",
+          "add": 526,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_geo135.py",
+          "add": 186,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "af4569267c9db1c8bf11df0b5ecc5c90663c01ed",
+      "short": "af45692",
+      "date": "2026-11-29 05:48",
+      "message": "MATHS RUN 135 close-out: the riders + ch.7 wave-1 ledger row (WORKLOG/DETAILED_LOG/SOURCE_LOG under the three ground keys geo-ncert9-circles-ground-135 / geo-drive-m1-triangles-ground-135 / geo-circle-canon-135), RESUME_POINTER -> RUN 136 = finish ch.7 from the staged bank (the five remaining specs+seats via the proven two-launch pattern, assemble_run135.py, verify-book5-ch07.ts, the full battery, the chapter close); WORK_INVENTORY honestly unchanged (no src/ lesson landed — wave 1 is wip-staged until assembly)",
+      "filesChanged": 4,
+      "insertions": 41,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7dfee8ea389976cfaf3d14d6501ba1aa66c9c657",
+      "short": "7dfee8e",
+      "date": "2026-11-29 05:49",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "0710ecde9be133ca43ce5ca2a70be4a7eb532da8",
+      "short": "0710ecd",
+      "date": "2026-11-29 06:27",
+      "message": "ENG RUN 3 close-out: engineering-mechanics ch.2 'Moments and Rigid-Body Equilibrium' OPENED + CLOSED COMPLETE 2 of 2 — the whole-chapter swarm (mech201 130/130 10,777 words + mech202 103/103 9,291 words, engines first), pin_check_mech201.py 96/96 (five first-draft catches incl. the 3D boom redesign), assemble_eng2.py assembly (ch-02.ts 20,068 words, verify-eng-mech-ch02 262/262 ALL GREEN incl. CLOSED-Z census), book.ts swap, the 5-site KaTeX escape fix, the 9-site VLM label-fix round (30/30 PASS light+dark), e2e 96/96, ledgers (WORKLOG/DETAILED_LOG/SOURCE_LOG eng-mech-ground-ch02/PROGRESS engRun3/WORK_INVENTORY), ENG pointer re-pointed to ch.3 'Structural Analysis' (leak-line trim rides RUN 4), scripts whitelisted",
+      "filesChanged": 27,
+      "insertions": 9880,
+      "deletions": 57,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 13,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 258,
+          "del": 30
+        },
+        {
+          "path": "docs/research/MECH_CH02_MASTER_PLAN.md",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech201.ts",
+          "add": 1450,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech202.ts",
+          "add": 1275,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/pin_check_mech201.py",
+          "add": 420,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech201.md",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech202.md",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech201.ts",
+          "add": 513,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech202.ts",
+          "add": 604,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_eng2.py",
+          "add": 374,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_eng2.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-21.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-21.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-22.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-22.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-eng2-e2e.py",
+          "add": 207,
+          "del": 0
+        },
+        {
+          "path": "scripts/log_eng3.py",
+          "add": 123,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_eng2.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-eng-mech-ch02.ts",
+          "add": 1226,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/book.ts",
+          "add": 13,
+          "del": 23
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-02.ts",
+          "add": 2756,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 58,
+    "chaptersWritten": 59,
     "chaptersInProgress": 0,
-    "lessonsWritten": 258,
-    "wordsAuthored": 1728308,
-    "termsDefined": 2365,
-    "quizItems": 1290,
-    "exerciseQuestions": 3631,
+    "lessonsWritten": 260,
+    "wordsAuthored": 1748376,
+    "termsDefined": 2381,
+    "quizItems": 1300,
+    "exerciseQuestions": 3661,
     "blockTotals": {
-      "para": 4631,
-      "callout": 1929,
-      "heading": 1699,
-      "list": 323,
-      "terms": 317,
-      "equation": 511,
-      "figure": 698,
-      "derivation": 602,
-      "table": 462,
-      "example": 1558,
-      "quiz": 258,
-      "exercises": 258,
-      "formula": 1140,
+      "para": 4694,
+      "callout": 1950,
+      "heading": 1725,
+      "list": 326,
+      "terms": 319,
+      "equation": 515,
+      "figure": 709,
+      "derivation": 611,
+      "table": 464,
+      "example": 1576,
+      "quiz": 260,
+      "exercises": 260,
+      "formula": 1154,
       "algorithm": 56,
       "image": 12
     }
