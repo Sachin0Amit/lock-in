@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-11-30 (figures lane run 2: FM lesson 1.2 fm-comparing-ordering-numbers enriched - 2 body figures re-audited clean, +1 storybook-watercolor towers raster, +4 solution SVGs, all gates green; written-lesson census recomputed at 282 by the pack; the exam-gap and physics RUN 1 landings recorded in WORKLOG)",
+  "updated": "2026-11-30",
   "phase": "geometry ch.1-7 COMPLETE (seven of twelve chapters; ch.7 closed by the run-136 five-seat wave + one banked corpse — geo706's seat died at the deadline AFTER writing its whole part); cs lane per CS pointer; eng lane: mech ch.1 complete, ch.2 next; hss lane: wh ch.3 closing",
   "awaiting": "next maths fire (RUN 137, nightly job 552081): ch.8 'Ruler-and-Compass Constructions' WHOLE per the re-pointed RESUME_POINTER — reference-scan-first, pin engine first, the 4-lesson swarm; RIDERS: run the eaten-TeX audit (scripts/audit-geo7-escapes2.ts pattern) against the cs/eng/hss lanes' shipped books",
   "platform": {
@@ -2966,5 +2966,15 @@
     "gates": "tsc 0 repo-wide; lint 0; pack+check PASS (286 lessons); routes 200 x4 (KaTeX 0, raw-$ 0); e2e 132/132 x2 runs (quiz 5/5 live x24); VLM 38 crops — round 1: the valley-map caption-on-ellipse fix + 15 duplicated 'Figure N.' caption prefixes stripped + one false positive dismissed; round 2: 38/38 PASS light+dark",
     "commits": "COMMIT-EARLY 107f1e1 (the chapter bank) + the close-out commit (push record in WORKLOG)",
     "next": "HSS RUN 6 opens ch.4 'Networks of Exchange' WHOLE — TWO known Drive-TOC leak lines ('ABOUT THE AUTHOR', 'Part I. The Pre-Socratics') to trim at step (a); the honest shape is the four route lessons"
+  },
+  "chemistryRun1": {
+    "date": "2026-11-29/30",
+    "lane": "CHEMISTRY shelf authoring, RUN 1 (the 23:35 IST fire, cron job 554933; the lane created 2026-11-29 exactly 3 hours from the physics lane per the owner's lane-gap law)",
+    "what": "foundation-chemistry opened: the fchem-ch01 bank seeded (SPEC_CORE + six seat briefs + pin register) and seat 1.1 'The Classification' banked COMPLETE with its harness ALL GREEN; seats 1.2-1.5 + 1.R ride RUN 2",
+    "seats": "fchem101 (1.1) COMPLETE: v-fchem101 ENGINE 12/12 + PINS 21/21, 6,042 words, key [1,3,0,2,0], 4 body figures + 2 solution figures; fchem102 was authored whole by a swarm seat (~7k words) but was LOST to the run's second sandbox recycle and re-briefs for RUN 2",
+    "verifyFirst": "pin_check_fchem101.py 65/65 GREEN (brute-forces every chapter-1 number: states census, expansion x1244, v_rms 515, ring 59.4/40.6 cm, air census, water 1:7.94, FeS 11.0 g, KNO3/NaCl tables + 78.4 g yield, Rf 0.70/0.45, MgO 40.304, benzoic acid 122.4); the swarm's quiz keys fixed pairwise-distinct in the pin register",
+    "gates": "v-fchem101 ALL GREEN; the TS harnesses v-fchem102..1R pre-generated for RUN 2 by scripts/gen_fchem_harnesses.py (whitelisted); full battery deferred with the seats",
+    "hazards": "the run hit the physics-RUN-1 wall (Task tool: 5/6 empty responses + 1 context deadline across two waves) AND two full sandbox recycles (the clone wiped twice; the first bank commit caught only the partial part-fchem101.ts; part-fchem102.ts lost with the first bank) — the orchestrator re-derived the tree twice from origin/main and re-emitted the bank verbatim",
+    "next": "CHEMISTRY RUN 2 closes ch.1 from the bank: seats 1.2/1.3/1.4/1.5/1.R from the briefs, harnesses green, assemble_fchem1.py, verify-book-fchem1.ts, book.ts swap, full gates, pointer re-point to ch.2"
   }
 }

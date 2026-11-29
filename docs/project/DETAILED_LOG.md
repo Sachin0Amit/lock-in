@@ -4086,3 +4086,19 @@ Step-0 pull ff 1d6527b..744eb56 (run-1 commits; mode-flip artifact reset). RIDER
 - (d) Battery: COMMIT-EARLY 107f1e1; tsc 0 repo-wide; lint 0; pack+check PASS (286 lessons); routes 200 x4 with KaTeX 0 and raw-$ 0; e2e 132/132 (re-run 132/132); VLM 38 crops — round 1: the valley-map caption-on-ellipse defect fixed (y 390 -> 414), the wh302 'truncated band' claim DISMISSED as a false positive (true-to-scale), and the 15 duplicated 'Figure N. ' caption prefixes stripped; round 2: 38/38 PASS light+dark.
 - Ship: the close-out commit; ledgers + WORK_INVENTORY; pointer -> ch.4 (the 'ABOUT THE AUTHOR'/'Part I. The Pre-Socratics' leak lines recorded for the RUN 6 trim).
 - Deferrals: none.
+
+## CHEMISTRY RUN 1 — foundation-chemistry ch.1 'Matter and Its Purity' opened (2026-11-29/30, the 23:35 IST fire, job 554933)
+
+**Step-0 twice.** The sandbox recycled mid-run twice: the fresh clone (origin/main 509c8ee) was wiped after the swarm wave, then re-derived again after the first bank commit — each re-clone IS the step-0 pull (local main lands exactly at origin/main). The first bank commit (db7fbb8) caught only the partial part-fchem101.ts; the restored bank re-emitted everything else verbatim (cab92e6).
+
+**Reference-scan-first (v9.2 amendment 9).** Two real-book anchors (NCERT class 9 matter-and-purity register jesc102/iesc105; NCERT class 11 unit 1 kech101) + three web verifications (Wikipedia solubility table: KNO3 13.3→246, NaCl 35.7→39.2; Wikipedia atmosphere: 78.08/20.95/0.93/0.04; CK-12 colloid window 1–1000 nm). Direct NCERT PDF download was network-blocked; the NCERT section structure was verified through the NCERT-hosted search snippets (the iesc105 size census quoted verbatim). Logged under the chemistry RUN 1 key in SOURCE_LOG.md.
+
+**Verify-first.** pin_check_fchem101.py 65/65 GREEN before any prose: the full chapter-1 pin register (states census, ×1244 expansion, v_rms 515 m/s, 3.34e22 molecules, ring ratio 1.463 → 59.4/40.6 cm, latent heats 334/2257, air census 100.00, water 11.19%/1:7.94, FeS 11.0 g limiting, brass/stainless, seawater 35 g/L, KNO3/NaCl tables + yields 78.4/137.4/392 g, Rf 0.70/0.45, tower 375°C, MgO 40.304 + the 4.86 g exercise, benzoic acid 122.4, six pairwise-distinct quiz keys).
+
+**The swarm and the wall.** One parallel wave of six seats: only seat 2 returned (part-fchem102.ts ~7k words, complete); seats 1/3/4/5/R came back EMPTY (the physics RUN 1 wall, 5/6). A solo fast-tier relaunch of seat 1 hit the context deadline — but had written a 24 KB partial part-fchem101.ts (ending at its own __PART2__ marker) before dying. Orchestrator-completed that partial (the states census + property table, the state-change triangle, the density ladder, the road map, the quiz with option-repositioning to the planned key [1,3,0,2,0], the six-exercise battery with two solution figures).
+
+**The recycle loss.** The second recycle struck between the swarm wave and the bank commit: part-fchem102.ts (the one complete seat) was lost with the wiped clone. Its harness (v-fchem102) documents the seat's planned pins; the seat re-briefs for RUN 2 from the same spec file.
+
+**Gates banked.** v-fchem101 ENGINE 12/12 + PINS 21/21 ALL GREEN (6,042 words over the 6,000 floor; quiz key exact; 4 body figures + 2 solution figures; no $ in SVGs; prose $ pairs; no leak lines). gen_fchem_harnesses.py generates all six v-fchem harnesses (whitelisted into scripts/). Full battery (tsc/lint/lib:pack/routes/E2E/VLM) rides RUN 2 with the remaining seats — nothing half-gated ships.
+
+**Budget close (honest).** The 35-minute law landed before seat 1.3 could start: the run ships 1 of 6 seats COMPLETE + the whole bank, and ends clean with the tree committed. No src/ files touched this run (the chapter swap waits for all six seats, the physics RUN 1 precedent).
