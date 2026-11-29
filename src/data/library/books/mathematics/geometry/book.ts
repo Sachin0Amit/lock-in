@@ -6,19 +6,22 @@ import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
 
 /**
  * Geometry — the fifth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (runs 135+136, 2026-11-29 — chapters 1-7
- * CLOSED COMPLETE: ch.7 'The Circle: Chords, Angles and Tangents'
- * shipped all eight lessons by the run-135 wave (7.1-7.3, the
- * staged-seat + smaller-retry pattern) and the run-136 wave (7.4-7.8,
- * five green seats in one launch, with 7.6 banked whole by a seat
- * that died at the gateway deadline AFTER its final staged writes) —
- * every seat engine-green on the run-135 master pin set
- * (scripts/pin_check_geo135.py 65/65); ch.8 'Ruler-and-Compass
- * Constructions' rides the next fire).
+ * STATUS: IN-PROGRESS (run 137, 2026-11-30 — chapters 1-8 CLOSED
+ * COMPLETE: ch.8 'Ruler-and-Compass Constructions' shipped all four
+ * lessons by the run-137 whole-chapter swarm — 8.1 'The
+ * Compass-and-Straightedge Discipline' (geo801 73/73), 8.2
+ * 'Bisectors, Perpendiculars and Standard Triangles' (geo802 80/80,
+ * banked whole by a deadline-dying seat), 8.3 'Tangents and Similar
+ * Figures by Construction' (geo803 98/98 via the completion retry),
+ * 8.4 'Inscribed, Circumscribed and the Regular Polygons' (geo804
+ * 78/78) — every seat engine-green on the run-137 master pin set
+ * (scripts/pin_check_geo137.py 73/73); ch.9 'Areas: Heron's Formula
+ * and the Plane Region' rides the next fire).
  */
 const chapters: Chapter[] = [
   chapter1,
@@ -28,21 +31,7 @@ const chapters: Chapter[] = [
   chapter5,
   chapter6,
   chapter7,
-  {
-    number: 8,
-    slug: 'ruler-and-compass-constructions',
-    title: 'Ruler-and-Compass Constructions',
-    summary:
-      'The discipline the rationalized textbook dropped and the classic canon keeps: constructions with unmarked straightedge and collapsing compass — bisectors, perpendiculars, triangles from given parts, tangents to circles, similar figures. Each construction ends with its PROOF that the figure has the required property; the impossible constructions (trisecting a general angle) are named honestly and deferred to the algebra that explains them.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Compass-and-Straightedge Discipline',
-      'Bisectors, Perpendiculars and Standard Triangles',
-      'Tangents and Similar Figures by Construction',
-      'Inscribed, Circumscribed and the Regular Polygons',
-    ],
-  },
+  chapter8,
   {
     number: 9,
     slug: 'areas-in-geometry',

@@ -955,3 +955,8 @@ server.log
 !/scripts/e2e-wh-34.page.js
 !/scripts/sweep_vlm_wh_ch3.sh
 !/scripts/audit_vlm_wh_ch3.sh
+# MATHS RUN 137 (2026-11-30): geometry ch.8 close — pin engine, assembler, verifier, rider fixer
+!/scripts/assemble_run137.py
+!/scripts/pin_check_geo137.py
+!/scripts/verify-book5-ch08.ts
+!/scripts/fix-eaten-latex-run137.py

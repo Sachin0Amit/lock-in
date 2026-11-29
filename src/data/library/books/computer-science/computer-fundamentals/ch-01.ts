@@ -3050,8 +3050,8 @@ const lesson1R: Lesson = {
       { label: 'Doublings', formula: '20 = \\frac{40}{2}', explanation: 'the revised 1975 cadence — one doubling every two years — turns forty years into twenty doublings.' },
       { label: 'Growth factor', formula: '2^{20} = 1{,}048{,}576', explanation: 'twenty doublings, engine-built by repeated doubling from one — the same ladder the address bus rides.' },
       { label: 'The count', formula: 'N = 2{,}300 \\times 1{,}048{,}576 = 2{,}411{,}724{,}800', explanation: 'the engine-computed product, checked digit by digit — 2,411,724,800 in plain digits.' },
-    ], result: 'forty years of the revised cadence force $2{,}300 \times 2^{20} = 2{,}411{,}724{,}800 \approx 2.4 \times 10^{9}$ — about 2.4 billion transistors.' },
-    { kind: 'callout', tone: 'insight', title: 'What to carry to chapter 2', text: 'Chapter 2, ‘Interacting with Your Computer’, takes the human side of the map: the input and output devices that carry the cycle’s first and third beats. What travels: the $I \to P \to O \to S$ spine, because every device chapter 2 meets serves one beat of it; the OS’s device management, because the manager’s fourth duty is exactly what those devices plug into; the census axes, because devices get filed by the same four questions; and the two laws — $2^{n}$ and $1/f$ — which price reach and tempo wherever you meet a bus or a clock.' },
+    ], result: 'forty years of the revised cadence force $2{,}300 \\times 2^{20} = 2{,}411{,}724{,}800 \\approx 2.4 \\times 10^{9}$ — about 2.4 billion transistors.' },
+    { kind: 'callout', tone: 'insight', title: 'What to carry to chapter 2', text: 'Chapter 2, ‘Interacting with Your Computer’, takes the human side of the map: the input and output devices that carry the cycle’s first and third beats. What travels: the $I \\to P \\to O \\to S$ spine, because every device chapter 2 meets serves one beat of it; the OS’s device management, because the manager’s fourth duty is exactly what those devices plug into; the census axes, because devices get filed by the same four questions; and the two laws — $2^{n}$ and $1/f$ — which price reach and tempo wherever you meet a bus or a clock.' },
 
     // ---------- the chapter timeline ----------
     { kind: 'heading', text: 'The Chapter Timeline' },
@@ -3085,7 +3085,7 @@ const lesson1R: Lesson = {
     { kind: 'callout', tone: 'exam', title: 'Exam corner — the chapter’s typology, honestly labelled', text: 'Banking and SSC computer-awareness papers, and school and board computer-science papers, draw on this chapter with a stable typology across all three lessons: (i) ordering the information processing cycle; (ii) unit identification — which unit computes (the ALU), which directs (the control unit), which holds the running program (primary memory); (iii) the stored-program concept — instructions in the same memory as data; (iv) address arithmetic — $2^{n}$ locations from $n$ lines, with $2^{16} = 65{,}536$ the perennial favourite; (v) generation matching — ENIAC the tube witness, the 4004 the microprocessor door; (vi) census counts — roughly 50–100 ECUs in a typical car, up to about 150 in premium vehicles; (vii) software classification — the OS, a utility, a driver, an application; (viii) the boot order; and (ix) the license families. The exercise sets below include items in exactly this style, labelled exam-style — original items in the examination idiom, not real past-paper questions.' },
     { kind: 'para', text: 'From the above discussion, it follows that the word *computer* now names three things at once. It names a **structure**: the information processing cycle running on five von Neumann units joined by three buses, pointed by the program counter through the fetch–decode–execute loop, measured by clock rate ($T = 1/f$), word, bus width and address space ($2^{n}$ locations). It names a **census**: eleven families sorted by four axes, five generations dated from tubes to microprocessors, Moore’s two-year doubling behind the sweep, embedded machines the quiet majority. And it names an **invisible half**: the operating system managing processes, memory, files and devices through drivers, booted in a fixed order, licensed in four honest families. The chapter’s own essay question — how a box of switches comes to seem thoughtful — has the same answer three ways: it is fast, structured and re-taskable; it is shareable; it is everywhere. Not one word of which is *understands*.' },
     { kind: 'list', marker: 'roman', items: [
-      'the machine is the cycle on a structure — $I \to P \to O \to S$ on five units joined by buses;',
+      'the machine is the cycle on a structure — $I \\to P \\to O \\to S$ on five units joined by buses;',
       'behaviour lives in memory, not wiring — the stored program is the hinge that re-tasks the box overnight;',
       'the measurable machine is tempo, parcel and reach — $T = 1/f$, the word, $2^{n}$;',
       'the census is compromise — four axes, eleven families, each row citing the axis it sacrifices;',
@@ -3146,14 +3146,14 @@ const lesson1R: Lesson = {
         { q: 'Moore arithmetic drill: from the Intel 4004’s 2,300 transistors (15 November 1971), how many doublings does the revised cadence force across the forty years to 2011 — and what growth factor is that?', solution: [
           'Take the revised cadence: one doubling every two years.',
           'So, the span: $2011 - 1971 = 40$ years.',
-          'Now, the doublings: $40 \div 2 = 20$ of them.',
+          'Now, the doublings: $40 \\div 2 = 20$ of them.',
           'Hence the growth factor: $2^{20} = 1{,}048{,}576$ — the number the full computation rides.',
         ], answer: '20 doublings; a growth factor of 2^20 = 1,048,576.' },
         { q: 'Clock drill: a modern machine runs at 2 GHz. (i) What is its cycle time? (ii) A short program runs 200 instructions, each needing 2 clock cycles — how long does the program take in total?', solution: [
           'Take the cycle-time law: $T = 1/f$.',
           'So, at $f = 2$ GHz: one beat lasts $T = 0.5$ ns.',
-          'Now, the program’s work: $200 \times 2 = 400$ cycles.',
-          'Hence the total: $400 \times 0.5 = 200$ ns — engine-checked as $200 \times 2 \times 0.5$.',
+          'Now, the program’s work: $200 \\times 2 = 400$ cycles.',
+          'Hence the total: $400 \\times 0.5 = 200$ ns — engine-checked as $200 \\times 2 \\times 0.5$.',
         ], answer: '(i) 0.5 ns; (ii) 200 ns in total.' },
       ] },
       { level: 'L4', questions: [
@@ -3185,7 +3185,7 @@ const lesson1R: Lesson = {
           'Take the program’s life in map order: the keystrokes cross in at the input unit — and the OS arbitrates the turn.',
           'So, primary memory holds the program (at 100, 101, 102) and the marks — the stored program at work.',
           'Now, the control unit walks the fetch–decode–execute lap: PC = 100 (fetch the load), PC = 101 (fetch the add), PC = 102 (fetch the store) — the PC advancing one per lap.',
-          'Then the ALU does the arithmetic: $62 + 48 + 91 + 77 + 54 = 332$, and $332 \div 5 = 66.4$, with the highest mark 91 found by comparison.',
+          'Then the ALU does the arithmetic: $62 + 48 + 91 + 77 + 54 = 332$, and $332 \\div 5 = 66.4$, with the highest mark 91 found by comparison.',
           'Hence the summary reaches the screen at the output unit, and the file is kept in storage — one program, five doors, the strip below.',
         ], answer: 'the input unit (marks in) → primary memory (program at 100–102) → fetch–decode–execute (PC 100 → 101 → 102) → the ALU (sum 332, average 66.4, highest 91) → the output unit (the summary) — storage keeps the file, and the OS arbitrates throughout.', figures: [
           { caption: 'One program’s life through the five unit doors: the keystrokes in at the input unit, the program held at 100–102 in memory, the control unit’s PC walk, the ALU’s sum 332 and average 66.4, the summary out — the OS arbitrating from above.', svg: programLifeStripSvg() },
