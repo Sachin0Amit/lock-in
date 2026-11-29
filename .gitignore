@@ -911,3 +911,8 @@ server.log
 !/scripts/sweep_vlm_eng3.sh
 !/scripts/audit_vlm_eng3.sh
 !/scripts/log_eng4.py
+!/scripts/pin_check_cs15.py
+!/scripts/assemble_cs15.py
+!/scripts/verify-cs-book2-ch08.ts
+!/scripts/gen-cs15-e2e.py
+!/scripts/sweep_vlm_cs15.sh
