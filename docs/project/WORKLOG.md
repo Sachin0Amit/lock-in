@@ -8051,3 +8051,7 @@ scripts/.zai-runtime/ and scripts/.hero-audit/.
 ## 2026-11-29 — Figures lane push record (no token)
 
 **Push verified:** the lane-creation + seed-run commit pushed clean as 3113c0c..ae5f429; ls-remote confirms refs/heads/main == ae5f42902dc0a871ce2588c64e20e7d0aa56c987 == local HEAD — **SYNCED**. The PAT lived only inside the single-use HTTPS URL of the one push command (never written to any file, config, log or message, never echoed or printed). NEXT per FIGURES_LANE_POINTER: figures lane run 2 = foundation-mathematics 1.2 'Comparing and Ordering Numbers' (style slot 2: soft storybook watercolor).
+
+## 2026-11-29 — Figures lane job creation record (no token)
+
+**The cron job is LIVE: job 554993** — "LOCKIN FIGURES LANE JOB (every 6 hours)", firing every 6 hours at :35 IST on hours 3/9/15/21 (Asia/Kolkata), priority 10. The payload carries the full lane protocol: step-0 pull-from-GitHub-first (anonymous fetch first, one-time PAT-URL fetch on failure), the pointer-file WHAT (FIGURES_LANE_POINTER.json — currently foundation-mathematics 1.2, style slot 2), the three passes (A zero-overlap, B rotating-style images, C teaching SVGs), the gates battery, the shared-ledger laws, the time budget, and the run-end push (PAT embedded in the payload only, used solely inside one-time HTTPS URLs, never in any file/config/log/message). The gateway's 4-fires/day warning matches every :35 lane — ~3 executions honored, missed fires normal, state in the pointer.
