@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 19:58:30 (Asia/Kolkata)",
+  "generated": "2026-11-29 20:55:50 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -18342,24 +18342,226 @@
         "discipline": "mathematics",
         "level": "Class 11–12 statistics → first-year university inference",
         "description": "The book that makes the sample speak. Data and its shapes; central tendency with every measure’s failure mode shown; dispersion with the computational formula derived; bivariate data — Pearson’s r bounded by derivation, Spearman’s ranks, and the two regression lines with least squares derived twice (Differential Calculus’s minimization and Linear Algebra’s projection — the cross-references both books asked for); sampling distributions with the central-limit engine applied and Student’s t introduced with its verified story; estimation with confidence intervals and the honest reading discipline; and the hypothesis-testing family — z, t, chi-square, ANOVA — with p-values read correctly and the multiple-comparisons hazard named. Cross-references Foundation Mathematics, Probability Theory, Differential Calculus and Linear Algebra; hands off to the data-science doorstep and the economics shelf.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "data-and-its-shapes",
             "title": "Data and Its Shapes",
             "summary": "The subject introduced from its raw material: populations and samples (the distinction that disciplines everything after), types of data (categorical, ordinal, quantitative), frequency distributions and their tables, the visual census (histograms, frequency polygons, ogives — Foundation Mathematics’s graphs grown up), and the shape vocabulary (symmetric, skewed, bimodal) read before any number is computed.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Populations, Samples and Data Types",
-              "Frequency Distributions and Their Graphs",
-              "Reading Shape before Numbers"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "stat-populations-samples-data-types",
+                "number": "1.1",
+                "title": "Populations, Samples and Data Types",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11402,
+                "readMins": 57,
+                "concepts": [
+                  "population and sample",
+                  "census",
+                  "parameter vs statistic",
+                  "categorical vs quantitative data",
+                  "nominal vs ordinal",
+                  "discrete vs continuous",
+                  "sampling bias",
+                  "random sample"
+                ],
+                "objectives": [
+                  "Define population, sample and census formally, and identify all three in any stated survey frame",
+                  "Distinguish parameter from statistic, and label N, μ, σ against n, x̄, s in the school frame",
+                  "Classify any variable as nominal, ordinal, discrete or continuous, and choose the matching picture and centre",
+                  "Compute a sample fraction n/N and explain why it certifies size, not fairness (the coverage condition)",
+                  "Diagnose convenience sampling and undercoverage in a described survey, and prescribe the random-draw cure"
+                ],
+                "prerequisites": [
+                  "fm-collecting-and-tallying-data",
+                  "fm-mean-median-and-mode"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "pearson-a-level-math-2017-spec"
+                ],
+                "blockCounts": {
+                  "heading": 13,
+                  "para": 28,
+                  "callout": 6,
+                  "list": 3,
+                  "formula": 3,
+                  "figure": 4,
+                  "table": 4,
+                  "derivation": 2,
+                  "terms": 2,
+                  "example": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 2,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 16
+              },
+              {
+                "id": "stat-frequency-distributions-and-their-graphs",
+                "number": "1.2",
+                "title": "Frequency Distributions and Their Graphs",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9832,
+                "readMins": 49,
+                "concepts": [
+                  "frequency distribution",
+                  "class limits and class boundaries",
+                  "class mark",
+                  "cumulative frequency",
+                  "histogram",
+                  "frequency polygon",
+                  "ogive",
+                  "relative frequency"
+                ],
+                "objectives": [
+                  "Tally a discrete dataset by value, cash the check-sum law $\\Sigma f = N$ on every table you meet, and read relative frequencies as shares of the whole",
+                  "Group a continuous dataset into classes: state the limits, boundaries, width and mark, and place any value — whole, decimal, or on the seam — in its one home",
+                  "Choose a defensible class count with the power-of-two rule and the Sturges formula, then finish the choice with judgement",
+                  "Draw and read a histogram — touching bars, area carrying frequency — and contrast it with the bar chart of Lesson 10.2",
+                  "Draw the frequency polygon with its axis anchors, and the ogive of cumulative frequency through its knots",
+                  "Read the ogive backwards — median, quartiles, percentiles — with the interpolation formula derived from similar triangles"
+                ],
+                "prerequisites": [
+                  "stat-populations-samples-data-types",
+                  "fm-bar-charts-line-graphs-and-pie-charts"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-toc"
+                ],
+                "blockCounts": {
+                  "heading": 14,
+                  "para": 31,
+                  "callout": 9,
+                  "table": 4,
+                  "equation": 1,
+                  "derivation": 2,
+                  "terms": 1,
+                  "formula": 5,
+                  "list": 1,
+                  "figure": 5,
+                  "example": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 3,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "stat-reading-shape-before-numbers",
+                "number": "1.3",
+                "title": "Reading Shape before Numbers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9522,
+                "readMins": 48,
+                "concepts": [
+                  "symmetric distribution",
+                  "right skew",
+                  "left skew",
+                  "modality: unimodal, bimodal, uniform",
+                  "outlier",
+                  "tail",
+                  "mean-median position under skew",
+                  "shape-first discipline"
+                ],
+                "objectives": [
+                  "Name the shape of a distribution from its plot — symmetric, right-skewed, left-skewed — by locating the TAIL, never the peak",
+                  "Predict and check the mean-median order under each shape, and quote the centre the shape justifies",
+                  "Count modes (unimodal, bimodal, uniform) and read a real histogram and dot plot aloud in exam language",
+                  "Price an outlier's effect on the mean with the shift bound $\\frac{v - \\bar{x}}{n+1}$, and say why the median resists",
+                  "Run the shape-first checklist on any new dataset before computing a single centre"
+                ],
+                "prerequisites": [
+                  "stat-frequency-distributions-and-their-graphs",
+                  "fm-reading-graphs-critically"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "hkedb-m1-curriculum",
+                  "collegeboard-ap-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 25,
+                  "callout": 7,
+                  "terms": 1,
+                  "figure": 5,
+                  "list": 2,
+                  "formula": 4,
+                  "derivation": 2,
+                  "example": 4,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 30756
           },
           {
             "number": 2,
@@ -58154,14 +58356,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 535,
-      "totalLines": 281102,
+      "srcFilesTracked": 536,
+      "totalLines": 284468,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 242421,
+        "src/data/library (content model + books)": 245787,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -58442,13 +58644,13 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 30 researched with mathUnits + coverage maps, 13 adjacent, 13 not-applicable",
-      "entries": 56,
-      "researched": 30,
-      "adjacent": 13,
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 35 researched with mathUnits + coverage maps, 11 adjacent, 13 not-applicable",
+      "entries": 59,
+      "researched": 35,
+      "adjacent": 11,
       "notApplicable": 13,
-      "india": 22,
-      "intl": 34,
+      "india": 23,
+      "intl": 36,
       "gate": "scripts/verify_topic_coverage.ts section I (standing gate — must stay green on every ship)"
     }
   },
@@ -91230,34 +91432,216 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "0611f83a3d0e3ab031d305aa5f621dae51816fda",
+      "short": "0611f83",
+      "date": "2026-11-29 14:29",
+      "message": "CS RUN 15 push record: ec5ae25 synced (ls-remote verified) - the FIRST-SHIPPED-STANDS rebase onto the physics+chemistry+figures lane creations (one SOURCE_LOG conflict resolved never-fork, WORK_INVENTORY regenerated on the merged tree 279 lessons, re-gated green); the CS shelf's first book COMPLETE",
+      "filesChanged": 2,
+      "insertions": 348,
+      "deletions": 11,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 340,
+          "del": 11
+        }
+      ]
+    },
+    {
+      "sha": "3a08ae787749e6dc25f6e24243fb72f418265de1",
+      "short": "3a08ae7",
+      "date": "2026-11-29 15:24",
+      "message": "EXAM-GAP LANE RUN 1 (the eighth lane): statistics ch.1 'Data and Its Shapes' OPENED + CLOSED COMPLETE 3 of 3 — the internet-research world-exam pass (zero hard topic gaps in the planned shelf; the real gap is written coverage), the registry grown to 59 exams / 35 researched (hkdse + singapore-h2-math + bitsat added, AP Precalculus added, viteee + igcse upgraded from official sources), pin_check_stat101.py 84/84 verify-first, the three-seat swarm (stat101 80/80 11,402w via the staged-salvage law, stat102 111/111 9,832w, stat103 111/111 9,519w), assemble_stat1.py -> ch-01.ts 30,753 words, verify-stat-ch01 50/50, e2e 144/144 (the 1.3 mobile overflow fixed at the source), SVG audit 15/15, lib pack 278 lessons, EXAM_GAP_POINTER seeded (next: ch.2 Central Tendency), RUN_PROTOCOL v9.4, the standing coverage gate 750/750",
+      "filesChanged": 30,
+      "insertions": 15085,
+      "deletions": 3717,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 1957,
+          "del": 1824
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 2936,
+          "del": 1857
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 6,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 258,
+          "del": 16
+        },
+        {
+          "path": "docs/research/STAT_CH01_MASTER_PLAN.md",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/part-stat101.ts",
+          "add": 1111,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/part-stat102.ts",
+          "add": 1247,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/part-stat103.ts",
+          "add": 1013,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/pin_check_stat101.py",
+          "add": 350,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/spec-stat101-S2.md",
+          "add": 62,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/spec-stat101.md",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/spec-stat102.md",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/spec-stat103.md",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/v-stat101.ts",
+          "add": 494,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/v-stat102.ts",
+          "add": 657,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/v-stat103.ts",
+          "add": 506,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_stat1.py",
+          "add": 173,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat-11.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat-12.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat-13.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat1.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-stat-ch01.ts",
+          "add": 234,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/book.ts",
+          "add": 6,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-01.ts",
+          "add": 3376,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 63,
+    "chaptersWritten": 64,
     "chaptersInProgress": 0,
-    "lessonsWritten": 279,
-    "wordsAuthored": 1958832,
-    "termsDefined": 2606,
-    "quizItems": 1395,
-    "exerciseQuestions": 3946,
+    "lessonsWritten": 282,
+    "wordsAuthored": 1989588,
+    "termsDefined": 2642,
+    "quizItems": 1410,
+    "exerciseQuestions": 3991,
     "blockTotals": {
-      "para": 5278,
-      "callout": 2131,
-      "heading": 1895,
-      "list": 349,
-      "terms": 338,
+      "para": 5362,
+      "callout": 2153,
+      "heading": 1933,
+      "list": 355,
+      "terms": 342,
       "image": 13,
-      "equation": 546,
-      "figure": 829,
-      "derivation": 663,
-      "table": 538,
-      "example": 1692,
-      "quiz": 279,
-      "exercises": 279,
-      "formula": 1243,
+      "equation": 547,
+      "figure": 843,
+      "derivation": 669,
+      "table": 547,
+      "example": 1704,
+      "quiz": 282,
+      "exercises": 282,
+      "formula": 1255,
       "algorithm": 64
     }
   }

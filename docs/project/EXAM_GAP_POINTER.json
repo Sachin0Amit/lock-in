@@ -1,0 +1,48 @@
+{
+  "lane": "exam-gap (the eighth lane)",
+  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
+  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses like AP Precalculus, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units (the queue below), one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
+  "researchPassState": {
+    "lastRun": 1,
+    "date": "2026-11-29",
+    "verdict": "the PLANNED shelf TOCs have zero hard topic gaps against the 35 researched exams (the 2026-11-10 guarantee held under the fresh 2025-26 re-check); the real gap is WRITTEN coverage - 23 of 28 mathematics books unwritten",
+    "registryGrowth": "hkdse + singapore-h2-math + bitsat ADDED (researched); ap gained AP Precalculus; viteee + igcse upgraded adjacent->researched; 59 examinations / 35 researched",
+    "remainingResearch": "the adjacent entries still un-researched (clat, cds, ibps-po, sbi-po, state-pscs, state-cets, ipho, icho, ibio, ioi, ntse-inspire) - one or two per fire, only when a fire's authoring unit closes early; plus re-verify passes each quarter",
+    "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
+  },
+  "current": {
+    "book": "statistics",
+    "chapter": 2,
+    "title": "Central Tendency",
+    "why": "the most exam-universal unwritten family continues: JEE Main 2026 unit 'Statistics' (mean/median/mode of grouped and ungrouped data), A-Level Statistics Topic 2, IB AI, HKDSE M1, BITSAT, digital-SAT data analysis",
+    "plannedLessons": [
+      "The Mean, Ungrouped and Grouped",
+      "Median and Mode",
+      "The Empirical Relation and Combined Means"
+    ],
+    "lessonIds": ["stat-the-mean-ungrouped-and-grouped", "stat-median-and-mode", "stat-the-empirical-relation-and-combined-means"],
+    "method": "whole-chapter swarm per RUN_PROTOCOL v9.4: pin_check_stat201.py FIRST (pin the assumed-mean craft, the grouped interpolation, the empirical relation witnesses, combined-means algebra, every quiz key and exercise answer), then one seat per lesson with self-contained specs, then assemble + verify-stat-ch02 + the full gate battery (lint, tsc baseline 38 wh-lane, lib:pack, routes, e2e per lesson on the e2e-stat1.sh pattern, SVG overlap audit, dark mode)"
+  },
+  "queue": [
+    { "book": "statistics", "chapter": 3, "title": "Dispersion", "note": "JEE variance/SD/MD of grouped and ungrouped data; the box-plot ground SAT/A-Level/IB/HKDSE all test" },
+    { "book": "probability-theory", "chapter": 1, "title": "(see the book plan)", "note": "the second pillar of the unwritten exam-universal family - SAT PSDA probability, JEE, A-Level Topic 3, IB, CUET" },
+    { "book": "coordinate-geometry", "chapter": 1, "title": "(see the book plan)", "note": "JEE coordinate geometry unit; HKDSE compulsory; BITSAT/VITEEE 2D ground; AP Precalculus polar/parametric lives here and in trigonometry" },
+    { "book": "trigonometry", "chapter": 1, "title": "(see the book plan)", "note": "JEE trigonometry; AP Precalculus unit 3 (trig and polar); BITSAT/VITEEE retain heights and distances" },
+    { "book": "quantitative-aptitude", "chapter": 1, "title": "(see the book plan)", "note": "CAT/SSC/banking/aptitude lane - the arithmetic book is written, the QA craft book is not" }
+  ],
+  "enrichmentQueue": [
+    "the written-coverage census upkeep: after every authored unit, re-run the registry coverage maps against the written-lesson set and record which exams' topics still lack a written owner (the queue above is re-derived from it)",
+    "pre-written-lesson exam corners: where a written lesson's exam callout cites an exam whose scope moved (syllabus changes), update the callout add-only",
+    "the enrichment of pre-written lessons follows the figures-lane non-collision law: check FIGURES_LANE_POINTER.json's current lesson; never edit a lesson the figures lane holds in flight; the shared ledgers are appended, never forked"
+  ],
+  "rules": [
+    "one COMPLETE chapter per fire (the whole-chapter swarm, one seat per lesson, verify-first engines before prose)",
+    "never touch another lane's in-flight files: maths (geometry ch.8 geo801-804), cs (computer-fundamentals ch.8), eng (engineering-mechanics ch.4+), hss (world-history), physics, chemistry, figures (foundation-mathematics walk)",
+    "step-0 pull-first; FIRST-SHIPPED-STANDS on any collision; the shared ledgers (WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG/WORK_INVENTORY) are appended, never forked",
+    "the PAT lives only in the cron payload; one-time HTTPS URLs only; never in any file, config, log or message",
+    "time budget: if fewer than ~35 minutes remain, finish/gate/log what is complete and defer; never thin, never half-gate"
+  ],
+  "history": [
+    { "run": 1, "date": "2026-11-29", "what": "the research pass + statistics ch.1 'Data and Its Shapes' CLOSED COMPLETE 3/3 (stat101 80/80 + stat102 111/111 + stat103 111/111; 30,753 words; verify-stat-ch01 50/50; e2e 144/144; registry grown to 59/35)" }
+  ]
+}

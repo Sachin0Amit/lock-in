@@ -39,6 +39,7 @@ for L in "${LESSONS[@]}"; do
     cf-*) BOOK_BASE="http://localhost:3000/book/computer-fundamentals/lesson" ;;
     mech-*) BOOK_BASE="http://localhost:3000/book/engineering-mechanics/lesson" ;;
     wh-*) BOOK_BASE="http://localhost:3000/book/world-history/lesson" ;;
+    stat-*) BOOK_BASE="http://localhost:3000/book/statistics/lesson" ;;
     *) BOOK_BASE="$BASE" ;;
   esac
   agent-browser open "$BOOK_BASE/$L" >/dev/null 2>&1
