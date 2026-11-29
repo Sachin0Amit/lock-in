@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-11-30 (exam-gap RUN 3: biology cell-biology ch.1 CLOSED COMPLETE 4/4 — 35,567 words, verify-cellbio-ch01 66/66, cell E2E 192/192; riders cleared: the statistics ch.2 E2E grid 144/144 + the VLM sweep; neet-ug upgraded with the biology scope)",
+  "updated": "2026-11-30",
   "phase": "geometry ch.1-8 COMPLETE (eight of twelve chapters; ch.8 closed by the run-137 whole-chapter swarm — one banked-whole seat, one empty-die relaunch, one completion retry); cs lane per CS pointer (ch.8 closing chapter rides its Tue/Thu/Sat nights); eng lane: mech ch.1 complete, ch.2 next; hss lane: wh ch.3 closing; exam-gap lane: statistics ch.2 + biology cell-biology ch.1 closed, rotation at medical-sciences slot 3",
   "awaiting": "next maths fire (RUN 138, job 555200 Mon/Wed/Fri nights): ch.9 'Areas: Heron's Formula and the Plane Region' WHOLE per the re-pointed RESUME_POINTER — RIDERS FIRST (debt-first): (a) the ch.8 E2E grid + VLM light+dark sweep (the gen-geo129-e2e.py + sweep_vlm_geo135.sh patterns, live-DOM-calibrated), (b) the 72 mathematics-shelf eaten-TeX hits (advanced-algebra 54 + arithmetic-number-systems 18, list banked in /tmp/eaten-tex-audit-after.txt — re-derive via scripts/audit-escape-eaten-latex.py)",
   "platform": {
@@ -2989,5 +2989,17 @@
     "research": "neet-ug upgraded researched with the biology scope (Unit III; bio = half the paper); 59 exams / 37 researched",
     "next": "rotation slot 3: medical-sciences / anatomy ch.1; riders: cell ch.1 VLM sweep (with the equation-exclusion fix)",
     "updated": "2026-11-30"
+  },
+  "engRun5": {
+    "date": "2026-11-30",
+    "lane": "eng (the 01:35 IST fire, job 551676)",
+    "what": "engineering-mechanics ch.4 'Friction and Its Applications' OPENED: the verify-first bank + 1 of 4 seats banked COMPLETE; the gateway's empty-response wall (8 dead launches, the chemistry RUN 1 class) ended the run clean per the 35-minute law; the ch.4 swap waits for all four seats (no src/ files touched)",
+    "censusReconcile": "the plannedLessons' fifth line 'Pulleys Connected with a Belt' TRIMMED as a Drive-TOC duplicate of the third (the GATE line lists 'belt-pulley' once; the phrase exists nowhere else; Beer folds belts into 8.10; Hibbeler's flat/V distinction priced INSIDE lesson 4.3) — the honest FOUR-lesson shape; the Z census at the RUN 6 close asserts the line gone from book.ts",
+    "verifyFirst": "pin_check_mech401.py 120/120 GREEN (exact Fraction wedge solver with the self-locking boundary tan alpha* = 8/15; screw tangent algebra with the collar's honest tax eff 0.283502 -> 0.137038; capstan exponentials 6-dp; disc/rolling rationals priced exactly — rolling 180x cheaper, rail 360x); first draft 31 catches (30 hand-rounding slips + 1 real Fraction slip caught by the checker's own two-path disagreement)",
+    "seats": "4.3 'Belt-Pulley Systems and Brake/Clutch Friction' (mech403) BANKED COMPLETE: v-mech403.ts 114/114 GREEN (63 engine + 51 pins), part-mech403.ts 9,508 words, quiz key [0,2,1,3,3], 5 body + 4 solution figures, 15 exercises L1-L6, witness-census table; seats 401/402/404 re-brief for RUN 6 from the SAME specs",
+    "engineWins": "mech403's engine refused two spec 6-dp slips (1.874456 not 1.874460; 0.772741 not 0.772736) and two staged label-clearance collisions (fixed by moving labels only)",
+    "references": "SOURCE_LOG eng-mech-ground-ch04: Beer 9e ch.8 8.1-8.10 LIVE at catdir.loc.gov; Hibbeler 14e ch.8 register; NPTEL 112103108 M4/M5 LIVE; NOC 112106286 week 6-7; GATE census line; the Drive library honestly checked (maths-only, no engineering friction book)",
+    "bank": "docs/research/MECH_CH04_MASTER_PLAN.md + docs/research/mech-ch04-wip/ (pin checker, 4 specs + the R2 completion spec, v-mech403.ts + part-mech403.ts banked whole)",
+    "next": "RUN 6 (the 07:35 IST fire): seats 401/402/404 re-brief solo or two-at-a-time, then assemble_eng4.py + verify-eng-mech-ch04.ts + the full battery + the chapter close + the pointer to ch.5"
   }
 }
