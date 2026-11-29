@@ -3463,3 +3463,43 @@ STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item an
 - **CBSE Computer Applications 165 Class IX, curriculum 2024-25** (REAL publication): https://cbseacademic.nic.in/web_material/CurriculumMain25/Sec/Computer_Applications_Sec_2024-25.pdf — Unit 1 'Basics of Information Technology' (computer system: memory + storage devices; folder/file management; virus scanner/cleaner; encryption/decryption tools) — the 7.1 + 7.3 seats' real-book ground.
 - **Banked sibling ground (the run-132/CS-RUN-11 pass, key cs-cf-web-ground-ch06):** NCERT XII Computer Science ch 10-12 + XII IP ch 5 (file handling + OS concepts), Kurose & Tanenbaum arcs, MDN (formats), Cloudflare/ISOC (privacy, digital footprint), Wikipedia (file-system census), CBSE 165 — re-used as the sibling chapter's canon; the authoring run re-verifies each fact it ships.
 - Honest census: the Drive reference library (temporary-references/) holds NO file-management / OS-basics / digital-space source — the internet + official-publication pole above is the sanctioned fallback per the pointer; the authoring run MUST deepen with its own scans (books AND internet both) before prose.
+
+## HSS RUN 4 reference block (world-history ch.3 'Land-Based Empires', the 04:35 IST fire 2026-11-29; key: hss-wh-web-ground-ch03)
+
+Books AND internet both per v9.2 amendment 9; minimum two independent references with at least one a real book — satisfied with three real books + the AP exam register + live web ground. Every fact the seats ship carries its source; the arithmetic is brute-forced in docs/research/wh-ch03-wip/pin_check_wh301.py (55/55 ALL GREEN).
+
+### Real books (the >= 1 real book law)
+
+1. **NCERT, Themes in World History (class 11)** (the banked open-canon real book; ch.2's pass): Theme 4 'Nomadic Empires' (the pastoral frontiers behind the gunpowder empires) and Theme 7 'Paths to Modernisation' (the Ming-Qing state, the examination system) are this chapter's NCERT anchors.
+2. **Satish Chandra, History of Medieval India 800-1707** (the banked real-book record, crpmahavidyalaya.in PDF contents pass): the Mughals register — establishment, consolidation, climax, disintegration — grounds the Mughal seat and the UPSC-tuned Indian pole.
+3. **Strayer & Nelson, Ways of the World (Vol 2, chs 12-15)** (the banked global-history arc, store.macmillanlearning.com pass): the land-empires-before-the-oceanic-turn arc.
+
+### Exam register spine
+
+4. **College Board AP World History: Modern Unit 3 'Land-Based Empires' (1450-1750)** (apstudents.collegeboard.org, banked pass + re-read this fire): the chapter title's source — Ottoman/Safavid/Mughal administration, legitimation through art and religion, belief-system evolution, empire comparison.
+
+### Internet ground (verified live this fire, used verbatim in the seats)
+
+- **Wikipedia 'Fall of Constantinople' + historycollection.com**: the city fell 29 May 1453 after a 53-day siege (6 April -> 29 May, 53 = (30-6)+29 exclusive of the start day); Mehmed II aged 21; Orban's giant cannon; the fleet dragged overland into the Golden Horn 22 April.
+- **Wikipedia + Britannica 'Battle of Chaldiran'**: 23 August 1514, Selim I's cannon + Janissaries decisively beat Ismail I's Safavids.
+- **Brewminate 'The Safavid Empire, 1501-1736'**: Ismail declared Tabriz capital and himself Shah May 1501; the empire spans 1501-1736.
+- **Wikipedia 'First Battle of Panipat' + historytoday.com 'Panipat: The Rise of the Mughals'**: 21 April 1526, Babur's matchlockmen + field artillery beat Ibrahim Khan Lodi's larger cavalry.
+- **Britannica 'Mansabdar'**: Akbar organized the mansabdari system (ranked multiethnic nobility).
+- **EBSCO 'Reign of Süleyman'**: the tenth sultan reigned 1520-1566 = 46 years; 'Kanuni' the lawgiver.
+- **Wikipedia 'Devshirme' + Britannica 'Devşirme' + kibin Ottoman study pack**: the levy of Balkan Christian boys staffing the Janissary corps and administration, crucial in the 15th-16th centuries; the millet system granting communal autonomy.
+- **Wikipedia 'Timeline of the Ming treasure voyages' + 'Ming treasure voyages' + afe.easia.columbia.edu**: seven voyages 1405-1433; the Yongle Emperor ordered the fleet built 1403; six voyages under Yongle (r. 1402-1424); the route reached the African coast.
+- **Wikipedia 'Forbidden City' + smarthistory.org + UNESCO whc.unesco.org/en/list/439**: built 1406-1420; the Ming seat 1420-1644; 24 emperors across Ming-Qing; Li Zicheng's rebels captured it April 1644; Qing 1644-1912.
+- **Wikipedia 'Imperial examination' + brewminate + Princeton (Elman) 'Eight-Legged Essay' PDF**: keju civil-service ladder; the bagu wen eight-section ~700-character essay defines the Ming-Qing examinations.
+- **Wikipedia 'Aztec Empire' + history.com 'Aztec capital falls to Cortés August 13, 1521' + doaks.org**: Tenochtitlan founded c. 1325; the Triple Alliance (Tenochtitlan-Texcoco-Tlacopan) formed 1428; the capital fell 13 August 1521 after a siege from May.
+- **Chinampas records (multiple)**: artificial island gardens on Lake Texcoco feeding 200,000+.
+- **Smithsonian americanindian.si.edu 'The Great Inka Road' + Wikipedia 'Inca road system'**: the Qhapaq Nan ~40,000 km crossing six modern nations; the mita labour tax owed by every household head.
+- **Britannica + worldhistory.org 'Pachacuti'**: the ninth Sapa Inca (r. 1438-1471 = 33 years) transformed the kingdom of Cusco into Tawantinsuyu, 'the four quarters together'.
+- **Wikipedia 'Ransom Room' + thoughtco 'Ransom of Atahualpa' + wmf.org**: Atahualpa captured at Cajamarca November 1532; offered a room 6.7 m x 5.17 m (22 x 17 ft) filled once with gold and twice with silver; executed 1533.
+- **Digitalkodomo world-history + standard record**: the quipu — knotted cords, an empire administered without writing.
+
+### VERIFY-DUTY register (standard textbook dates passed to the seats; soften to 'c.' on a failed fetch, never invent)
+
+- Kangxi r. 1661-1722 = 61 years (carried into part-wh304 with the explicit verify-duty flag and 'c.' framing).
+- The Qing territorial peak extent; Aztec tribute-list economics; the exact chinampa yield figures.
+
+STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN.
