@@ -3,9 +3,16 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Engineering Mechanics — the first book of the Engineering shelf (Mechanical branch, the shelf’s foundation).
  *
- * STATUS: PLANNED (Engineering full-shelf planning pass, 2026-11-16) — 10 chapters /
- * 136 planned lessons, zero written. Lesson ids will use the `mech-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (ENG RUN 2, 2026-11-29 — ch.1 'The Statics Frame'
+ * CLOSED COMPLETE 3 of 3: 1.1 'The Free-Body Diagram: the Engineer's
+ * First Instrument' (mech101, 103/103, 10,357 words), 1.2 'Force Vectors
+ * and Their Resultants' (mech102, 101/101, 9,778 words) and 1.3
+ * 'Equilibrium of a Particle: 2D and 3D' (mech103, 106/106, 8,275 words
+ * — RUN 2's append completion: the quiz token fix, the SVG minus-law fix
+ * and the 15-exercise graded block); verify-eng-mech-ch01 3-section +
+ * CLOSED-Z census green; the ch.1 'Identities' TOC-fold leak trimmed per
+ * the pointer's census reconcile — the honest 3-lesson shape; 9 chapters
+ * remain planned).
  *
  * POSITIONING (no-duplication contract): Engineering Mechanics owns the pure mechanics of rigid bodies — equilibrium and plane motion. Strength of Materials grows the deformable body from its statics; Theory of Machines applies its dynamics to links and gears; Lagrange’s equation hands off to the mathematics shelf’s variational arc (Mathematical Methods for Engineering). Physics mechanics belongs to the future Physics shelf (cross-reference when planned).
  *
@@ -22,22 +29,11 @@ import type { Book, Chapter } from '../../../types'
  * - Beer & Johnston's Vector Mechanics for Engineers (both halves) web-checked as the
  *   second pole; the plane-mechanism dynamics wording follows the GATE register.
  */
+import { chapter1 } from './ch-01'
+
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-statics-frame',
-    title: 'The Statics Frame',
-    summary:
-      'The engineer\u2019s first discipline: units and the Newton (the honest SI census), force vectors in the plane and in space, the dot and cross products as working tools, resultants, and the free-body diagram — the single drawing habit that separates the engineer from the guesser. Equilibrium of a particle in two and three dimensions closes the frame.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Free-Body Diagram: the Engineer\u2019s First Instrument',
-      'Force Vectors and Their Resultants',
-      'Equilibrium of a Particle: 2D and 3D',
-      'Identities',
-    ],
-  },
+  chapter1,
+
   {
     number: 2,
     slug: 'moments-and-rigid-equilibrium',
@@ -174,7 +170,7 @@ export const engineeringMechanics: Book = {
   discipline: 'engineering',
   level: 'First-year engineering mechanics → second-year strength of materials readiness',
   description: 'The shelf\u2019s foundation stone: everything mechanical, electrical and civil that follows assumes this book\u2019s discipline. Force vectors and the free-body diagram as the engineer\u2019s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange\u2019s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#b45309', '#7c2d12'],
   chapters,
 }
