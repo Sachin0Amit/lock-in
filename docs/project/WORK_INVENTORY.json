@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-29 16:04:05 (Asia/Kolkata)",
+  "generated": "2026-11-29 16:05:50 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28148,7 +28148,7 @@
         "description": "The shelf’s foundation stone: everything mechanical, electrical and civil that follows assumes this book’s discipline. Force vectors and the free-body diagram as the engineer’s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange’s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -28518,16 +28518,218 @@
             "slug": "structural-analysis",
             "title": "Structural Analysis",
             "summary": "The classic determinate structures: plane trusses by the method of joints and the method of sections (zero-force members read honestly), space trusses, frames and machines analysed member-by-member — every member a two-force member or not, said out loud. The chapter the civil shelf’s Structural Engineering book leans on for its determinate catalogue.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Trusses: the Method of Joints",
-              "Trusses: the Method of Sections",
-              "Frames and Machines: Multi-force Members",
-              "Engineering Aptitude Covering Logical Reasoning And Analytical Ability"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mech-trusses-the-method-of-joints",
+                "number": "3.1",
+                "title": "Trusses: the Method of Joints",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8223,
+                "readMins": 41,
+                "concepts": [
+                  "truss",
+                  "two-force member",
+                  "pin joint",
+                  "tension",
+                  "compression",
+                  "method of joints",
+                  "zero-force member",
+                  "static determinacy"
+                ],
+                "objectives": [
+                  "State the three assumptions that make every truss member a two-force member, and say why the pin forces must act along the member",
+                  "Write the two equilibrium equations at a joint, assume tension throughout, and read compression from a negative sign",
+                  "Order the joints so each one carries at most two unknowns, and solve a plane truss joint by joint",
+                  "Apply both zero-force-member rules — and recognise the joints where they do NOT apply",
+                  "Run the determinacy census $m + 3 = 2j$ before solving, and classify a given count as determinate, a mechanism or indeterminate",
+                  "Extend the count to space trusses and solve the simple tripod"
+                ],
+                "prerequisites": [
+                  "mech-moments-couples-and-their-algebra",
+                  "mech-distributed-loads-and-their-resultants"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 23,
+                  "callout": 4,
+                  "terms": 1,
+                  "equation": 1,
+                  "formula": 4,
+                  "figure": 5,
+                  "example": 4,
+                  "derivation": 2,
+                  "list": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-trusses-the-method-of-sections",
+                "number": "3.2",
+                "title": "Trusses: the Method of Sections",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12848,
+                "readMins": 64,
+                "concepts": [
+                  "method of sections",
+                  "section cut",
+                  "moment centre",
+                  "three-member rule",
+                  "compound truss",
+                  "influence coefficient",
+                  "hold-down reaction",
+                  "chord force"
+                ],
+                "objectives": [
+                  "Cut a truss through at most three members and draw the kept part’s free-body diagram with the cut forces in tension",
+                  "Choose the moment centre that eliminates two cut members at once and read the third directly",
+                  "Audit a section answer against the joint-by-joint census and against the other body",
+                  "Recognise when a four-member cut is saved by concurrency or parallelism — and when it is truly indeterminate",
+                  "Read a negative support reaction as a hold-down and explain the uplift it demands of the design",
+                  "Build influence coefficients for a chord member and use them to reconstruct a result or set a load limit"
+                ],
+                "prerequisites": [
+                  "mech-trusses-the-method-of-joints"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 23,
+                  "callout": 8,
+                  "terms": 1,
+                  "derivation": 2,
+                  "figure": 5,
+                  "example": 4,
+                  "table": 2,
+                  "formula": 4,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-frames-and-machines-multi-force-members",
+                "number": "3.3",
+                "title": "Frames and Machines: Multi-force Members",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10679,
+                "readMins": 53,
+                "concepts": [
+                  "frame",
+                  "machine",
+                  "multi-force member",
+                  "two-force member",
+                  "crown hinge",
+                  "action-reaction at pins",
+                  "mechanical advantage",
+                  "pulley force"
+                ],
+                "objectives": [
+                  "Apply the two-force test to every member of a structure before drawing its free-body diagram, and name the members that fail it as multi-force members",
+                  "Disassemble a frame at its pins, draw a free-body diagram for each member, and apply Newton’s third law at every pin",
+                  "Count unknowns against equations for a frame, and explain why an internal hinge adds exactly one equation",
+                  "Solve a three-hinged frame member by member and compute the bending moment at a point of a multi-force member",
+                  "Compute the force a frictionless pulley exerts on its pin as the vector sum of the rope tensions, and carry it into the joint equilibrium equations",
+                  "Analyse simple machines (pliers, a toggle press, a bell crank) and compute the input-output ratio from the geometry of the moment arms"
+                ],
+                "prerequisites": [
+                  "mech-trusses-the-method-of-sections"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 27,
+                  "callout": 9,
+                  "derivation": 3,
+                  "list": 1,
+                  "figure": 5,
+                  "equation": 2,
+                  "example": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 2,
+                  "warn": 3,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 3
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 31750
           },
           {
             "number": 4,
@@ -57690,14 +57892,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 533,
-      "totalLines": 273873,
+      "srcFilesTracked": 534,
+      "totalLines": 277263,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 235192,
+        "src/data/library (content model + books)": 238582,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -89866,6 +90068,193 @@
       ]
     },
     {
+      "sha": "d270b4e72934ae433d39918d9b6a779821446cb2",
+      "short": "d270b4e",
+      "date": "2026-11-29 08:21",
+      "message": "ENG RUN 4 close-out: engineering-mechanics ch.3 'Structural Analysis' OPENED + CLOSED COMPLETE 3 of 3 — the three-seat swarm (mech301 108/108 8,223w; mech302 107/107 12,848w, the seat died after staging and the amendment-5 relaunch completed it; mech303 117/117 10,681w), the 'Engineering Aptitude...' Drive-TOC leak line TRIMMED (Z23), pin_check_mech301.py 70/70 with an exact Fraction truss solver (nine spec pins refused by the seats' engines, all right), assemble_eng3.py (ch-03.ts 31,750 words, verify-eng-mech-ch03 369/369), full battery (tsc 0 ENG, lint 0, pack PASS 263, routes 200 x3, KaTeX 0 x3, e2e 144/144, VLM 42/42 after 3 rounds), ledgers + pointer -> ch.4, scripts whitelisted",
+      "filesChanged": 32,
+      "insertions": 13920,
+      "deletions": 64,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 955,
+          "del": 37
+        },
+        {
+          "path": "docs/research/MECH_CH03_MASTER_PLAN.md",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch03-wip/part-mech301.ts",
+          "add": 1053,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch03-wip/part-mech302.ts",
+          "add": 1217,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch03-wip/part-mech303.ts",
+          "add": 1113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch03-wip/pin_check_mech301.py",
+          "add": 292,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch03-wip/spec-mech301.md",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch03-wip/spec-mech302.md",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch03-wip/spec-mech303.md",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch03-wip/v-mech301.ts",
+          "add": 678,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch03-wip/v-mech302.ts",
+          "add": 846,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch03-wip/v-mech303.ts",
+          "add": 568,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_eng3.py",
+          "add": 382,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_eng3.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-31.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-31.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-32.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-32.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-33.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-33.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-eng3-e2e.py",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "scripts/log_eng4.py",
+          "add": 114,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_eng3.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-eng-mech-ch03.ts",
+          "add": 2198,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/book.ts",
+          "add": 13,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-03.ts",
+          "add": 3401,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0a370fa3a5f4db459860f5cc7e0eed7626bb6e4d",
+      "short": "0a370fa",
+      "date": "2026-11-29 08:23",
+      "message": "ENG RUN 4 push record: 4419f5e..d270b4e synced (ls-remote verified) — the second FIRST-SHIPPED-STANDS rebase onto the MATHS RUN 136 line (one WORK_INVENTORY conflict regenerated; pack rebuilt on the merged registry 271 lessons; verifier 369/369 re-run green)",
+      "filesChanged": 1,
+      "insertions": 8,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "b09d471ffd6d227614d0aee6372e8de644187496",
       "short": "b09d471",
       "date": "2026-11-29 08:58",
@@ -90046,33 +90435,79 @@
           "del": 5
         }
       ]
+    },
+    {
+      "sha": "7d6f0955874a4d901e5eeb05a12f936af564096d",
+      "short": "7d6f095",
+      "date": "2026-11-29 10:34",
+      "message": "CS RUN 14 bookkeeping: ledgers + pointer re-point (RUN 15 = CF ch.8 'The Synthesis and the Doorstep' whole, the book's closing chapter with the book-completion census) + WORK_INVENTORY regenerated",
+      "filesChanged": 5,
+      "insertions": 699,
+      "deletions": 36,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 661,
+          "del": 33
+        }
+      ]
+    },
+    {
+      "sha": "b5e5d67aa57d0002c080ab97d060227e855201c9",
+      "short": "b5e5d67",
+      "date": "2026-11-29 10:35",
+      "message": "Merge the ENG RUN 4 line before the CS RUN 14 push retry (SOURCE_LOG both blocks kept, PROGRESS both rows, WORK_INVENTORY regenerated on the merged registry 275 lessons; never-fork)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 61,
+    "chaptersWritten": 62,
     "chaptersInProgress": 0,
-    "lessonsWritten": 272,
-    "wordsAuthored": 1876599,
-    "termsDefined": 2540,
-    "quizItems": 1360,
-    "exerciseQuestions": 3841,
+    "lessonsWritten": 275,
+    "wordsAuthored": 1908349,
+    "termsDefined": 2564,
+    "quizItems": 1375,
+    "exerciseQuestions": 3886,
     "blockTotals": {
-      "para": 5041,
-      "callout": 2051,
-      "heading": 1824,
-      "list": 334,
-      "terms": 331,
-      "equation": 530,
-      "figure": 800,
-      "derivation": 646,
-      "table": 505,
-      "example": 1641,
-      "quiz": 272,
-      "exercises": 272,
-      "formula": 1210,
+      "para": 5114,
+      "callout": 2072,
+      "heading": 1854,
+      "list": 337,
+      "terms": 334,
+      "equation": 533,
+      "figure": 815,
+      "derivation": 653,
+      "table": 509,
+      "example": 1653,
+      "quiz": 275,
+      "exercises": 275,
+      "formula": 1224,
       "algorithm": 60,
       "image": 12
     }
