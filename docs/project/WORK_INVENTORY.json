@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 03:45:32 (Asia/Kolkata)",
+  "generated": "2026-11-30 04:09:18 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -174,8 +174,8 @@
                 "authoredOn": "2026-11-03",
                 "authoredInCommit": "a29d1b8",
                 "unit": "unit 1",
-                "words": 3790,
-                "readMins": 19,
+                "words": 4225,
+                "readMins": 21,
                 "concepts": [
                   "Rounding to the nearest ten, hundred and thousand",
                   "The midpoint convention: ties round up",
@@ -208,6 +208,7 @@
                   "terms": 1,
                   "algorithm": 1,
                   "example": 3,
+                  "image": 1,
                   "derivation": 1,
                   "formula": 2,
                   "table": 1,
@@ -232,7 +233,7 @@
                 "termsDefined": 5
               }
             ],
-            "words": 10872
+            "words": 11307
           },
           {
             "number": 2,
@@ -59358,13 +59359,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 540,
-      "totalLines": 299024,
+      "totalLines": 299257,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 260343,
+        "src/data/library (content model + books)": 260576,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -94133,6 +94134,169 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "75a59b443379a4b31df58ac5f166570737d60eb2",
+      "short": "75a59b4",
+      "date": "2026-11-29 22:13",
+      "message": "PHYSICS RUN 2: foundation-physics ch.1 bank doubled to 4 of 6 — part-pf103 (1.3 Estimation, 6,065w, [0,1,3,2,3]) + part-pf104 (1.4 Tool Kit, 6,068w, [3,0,2,1,2]) banked COMPLETE via orchestrator-writes after the authoring wall (9 empty Task calls; one non-compliant fast-tier draft discarded) + a mid-run recycle survived (re-derived at 0eb2a77); gen_pf_harnesses SEATS -> 4, v-pf103 13/13+56/56 + v-pf104 13/13+56/56 GREEN, v-pf101/v-pf102 re-green; strict tsc clean both parts; ledgers + WORK_INVENTORY + pointer -> RUN 3 (105 + 1R + assembly + full battery); 35-min law: no src/ touched, nothing half-gated",
+      "filesChanged": 11,
+      "insertions": 872,
+      "deletions": 10,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 27,
+          "del": 6
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf103.ts",
+          "add": 256,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf104.ts",
+          "add": 250,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/v-pf103.ts",
+          "add": 128,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/v-pf104.ts",
+          "add": 128,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_pf_harnesses.py",
+          "add": 32,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "cd560bf177887e064df39ee0c1c5a5caf7e3a036",
+      "short": "cd560bf",
+      "date": "2026-11-29 22:15",
+      "message": "PHYSICS RUN 2 push record: 41efa1a..75a59b4 synced (ls-remote verified) — the FIRST-SHIPPED-STANDS rebase onto the MATHS RUN 138 landing (SOURCE_LOG both blocks kept, PROGRESS mathsRun138+physicsRun2 union, WORK_INVENTORY regenerated, v-pf101..104 re-green 53/53 + 238/238 on the merged tree); pointer -> RUN 3 closes ch.1 from the 4-of-6 bank",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "29d7d333efe62b01b627fd23d051fc9cedb8a0e6",
+      "short": "29d7d33",
+      "date": "2026-11-29 22:38",
+      "message": "figures lane RUN 3: FM lesson 1.3 fm-rounding-and-estimating enriched — Pass A clean (2 body figures DOM 0 issues + VLM light+dark PASS, two cosmetic nits logged), Pass B bus-depot isometric-diorama raster (style slot 3; rally scene rejected after 3 clipped generations per the pick-another-scene law; VLM 5-point PASS first pass; text-free per 3.3; prose reference clause added), Pass C five solution SVGs (L1Q1 rounding ladder 6,749->6,750/6,700/7,000 moves 1/49/251; L2Q1 bus capacity bracket zoomed axis 1,293 short-28/spare-27; L4Q2 wallet ladder 2,012/2,040/2,100; L5Q1 four-midpoint bound board error 200 attained; L6Q1 half-even cancellation +5-5+5-5=0) — generator scripts/gen-fm13-solution-figures.py recomputed coordinates, first drafts' 21 DOM collisions fixed at source (860-wide viewBox + annotation column), re-audit 0 issues x7, every drawn value code-verified; gates tsc 0 lane-scoped (sibling wip untouched), lint 0, pack v2 verify PASS, route 200, KaTeX 0/138, expanded DOM audit 0 x7, e2e-fm-13 updated ALL PASS 1280+390 (7 figs after expand, raster naturalWidth>0, quiz 5/5, console 0); ledgers (audit log +8, SOURCE_LOG 4-generation provenance, queue rebuilt + entry 7 figs, pointer -> fm-addition-carrying styleCursor 4, inventory + PROGRESS sync)",
+      "filesChanged": 14,
+      "insertions": 2894,
+      "deletions": 2159,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 22,
+          "del": 15
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 2235,
+          "del": 2131
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 9,
+          "del": 8
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-1-3-buses.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm-13.page.js",
+          "add": 10,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-fm-13.sh",
+          "add": 5,
+          "del": 2
+        },
+        {
+          "path": "scripts/gen-fm13-solution-figures.py",
+          "add": 247,
+          "del": 0
+        },
+        {
+          "path": "scripts/insert-fm13-figures.py",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "scripts/replace-fm13-svgs.py",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-01.ts",
+          "add": 234,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
@@ -94142,7 +94306,7 @@
     "chaptersWritten": 68,
     "chaptersInProgress": 0,
     "lessonsWritten": 297,
-    "wordsAuthored": 2119929,
+    "wordsAuthored": 2120364,
     "termsDefined": 2782,
     "quizItems": 1485,
     "exerciseQuestions": 4216,
@@ -94152,7 +94316,7 @@
       "heading": 2048,
       "list": 373,
       "terms": 358,
-      "image": 14,
+      "image": 15,
       "equation": 558,
       "figure": 921,
       "derivation": 693,

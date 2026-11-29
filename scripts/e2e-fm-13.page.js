@@ -17,6 +17,12 @@ Array.prototype.forEach.call(figs, function (s) {
 });
 r.hasNL = !!nl;
 r.hasTrap = !!trap;
+/* the bus-diorama raster (Pass B) — body-level, present at load */
+var limgs = Array.prototype.slice.call(document.querySelectorAll('.lesson-body img'));
+r.rasterSrc = limgs.map(function (i) { return i.getAttribute('src') || ''; }).join('|');
+r.rasterLoaded = limgs.some(function (i) {
+  return /fm-1-3-buses\.webp/.test(i.getAttribute('src') || '') && i.complete && i.naturalWidth > 0;
+});
 if (nl) {
   r.nlLines = nl.querySelectorAll('line').length; // axis + 11 ticks = 12
   r.nlTexts = nl.querySelectorAll('text').length; // 11 labels + 2 arrows + midpoint = 14
@@ -92,11 +98,14 @@ if (quizSection) {
 r.quizClicked = clicked;
 r.scoreText = (document.body.textContent.match(/You scored[^·]*/g) || []).slice(0, 1);
 
-/* exercises — expand all solutions (pill count read in the delayed 2nd eval) */
+/* exercises — expand all solutions, THEN count figures (solution SVGs
+   mount on expansion; the body's 2 figures exist at load) */
 var showBtns = Array.prototype.slice.call(document.querySelectorAll('button'))
   .filter(function (b) { return /show solution/i.test(b.textContent || ''); });
 r.showButtons = showBtns.length;
 Array.prototype.forEach.call(showBtns, function (b) { b.click(); });
+/* solution SVGs mount asynchronously after the clicks — the runner's delayed
+   second eval counts them (sc.figs2) */
 
 /* layout integrity at this viewport */
 r.docScrollW = document.documentElement.scrollWidth;

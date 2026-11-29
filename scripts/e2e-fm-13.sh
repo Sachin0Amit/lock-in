@@ -18,7 +18,7 @@ run_checks () {  # $1 = label
   agent-browser eval "window.__e2eErrors=[];var _ce=console.error;console.error=function(){window.__e2eErrors.push([].slice.call(arguments).join(' '));_ce.apply(console,arguments)};'installed'"
   agent-browser eval "$PAGE_JS" > "$OUT/$1.json" 2>"$OUT/$1.err"
   agent-browser wait 800 >/dev/null 2>&1 || true
-  agent-browser eval "JSON.stringify({scoreText:(document.body.textContent.match(/You scored[^·]*/g)||[]).slice(0,1),solPills:Array.prototype.slice.call(document.querySelectorAll('span')).filter(function(s){return s.textContent.trim()==='Sol.';}).length,consoleErrors:(window.__e2eErrors||[]).length})" > "$OUT/$1.score" 2>"$OUT/$1.score.err"
+  agent-browser eval "JSON.stringify({scoreText:(document.body.textContent.match(/You scored[^·]*/g)||[]).slice(0,1),solPills:Array.prototype.slice.call(document.querySelectorAll('span')).filter(function(s){return s.textContent.trim()==='Sol.';}).length,consoleErrors:(window.__e2eErrors||[]).length,figs2:(function(){var c={};Array.prototype.slice.call(document.querySelectorAll('figure svg')).forEach(function(x){var v=x.getAttribute('viewBox')||'';c[v]=(c[v]||0)+1});return c})(),figs2total:document.querySelectorAll('figure svg').length})" > "$OUT/$1.score" 2>"$OUT/$1.score.err"
   node -e "
     const fs=require('fs');
     const parse=(p)=>{let raw=fs.readFileSync(p,'utf8').trim();let d=JSON.parse(raw);if(typeof d==='string')d=JSON.parse(d);return d};
@@ -28,7 +28,10 @@ run_checks () {  # $1 = label
     let fails=0;
     const f=(c,m)=>{pass(c,m);if(!c)fails++};
     f(d.hasBody,'lesson body');
-    f(d.figureCount===2,'exactly 2 figures (got '+d.figureCount+')');
+    f(d.figureCount===2,'2 body figures at load (got '+d.figureCount+')');
+    f((sc.figs2total||0)===7,'7 figures after solutions expand (got '+sc.figs2total+')');
+    f(sc.figs2 && sc.figs2['0 0 860 322']===1 && sc.figs2['0 0 760 246']===1 && sc.figs2['0 0 760 256']===1 && sc.figs2['0 0 760 330']===2,'solution figures ladder/bus/wallet/2 strips (got '+JSON.stringify(sc.figs2)+')');
+    f(d.rasterLoaded===true,'bus-diorama raster loads (naturalWidth>0)');
     f(d.hasNL && d.hasTrap,'number line + trap figure present');
     if(d.nlLines!==undefined){
       f(d.nlLines===12,'nl: 12 lines (axis + 11 ticks, got '+d.nlLines+')');

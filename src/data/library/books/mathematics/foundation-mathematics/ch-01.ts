@@ -1482,7 +1482,14 @@ export const chapter01: Chapter = {
         { kind: 'heading', text: 'Overestimates, underestimates, and when to round up on purpose' },
         {
           kind: 'para',
-          text: 'Every rounding has a *direction*: up creates an overestimate, down an underestimate. In a sum, directions can cancel — one number rounded up, another down, errors pulling against each other. But some situations forbid one direction outright. If you are buying, you need at least enough money, so round prices *up*. If a school is hiring buses for $1{,}293$ students and each bus seats $55$, the division $1{,}293 \\div 55 \\approx 23.5$ is arithmetically fine and practically meaningless: $23$ buses seat $55 \\times 23 = 1{,}265$ students — twenty-eight left standing. The answer is $24$ buses, because "half a bus" does not exist. Mathematicians name this operation *rounding up regardless of distance* (the "ceiling"), to distinguish it from nearest-rounding; the skill is knowing which one the real world is asking for.',
+          text: 'Every rounding has a *direction*: up creates an overestimate, down an underestimate. In a sum, directions can cancel — one number rounded up, another down, errors pulling against each other. But some situations forbid one direction outright. If you are buying, you need at least enough money, so round prices *up*. If a school is hiring buses for $1{,}293$ students and each bus seats $55$, the division $1{,}293 \\div 55 \\approx 23.5$ is arithmetically fine and practically meaningless: $23$ buses seat $55 \\times 23 = 1{,}265$ students — twenty-eight left standing. The answer is $24$ buses, because "half a bus" does not exist. Mathematicians name this operation *rounding up regardless of distance* (the "ceiling"), to distinguish it from nearest-rounding; the skill is knowing which one the real world is asking for. The diorama below keeps the cast in view — buses in the row, students in the queue, and the unbreakable rule that the queue must empty.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-1-3-buses.webp',
+          alt: 'Isometric miniature diorama of a school bus depot: rounded amber school buses parked on a cream tarmac platform with a queue of tiny students in amber, orange and teal waiting beside them.',
+          caption:
+            'The bus problem, staged. Every student in the queue must end up with a seat — a shortfall is a failure while a spare seat costs little — so the practical question "how many buses?" is a rounding-up (ceiling) question, not a nearest-rounding one. The worked example below brackets the answer.',
         },
         {
           kind: 'example',
@@ -1616,6 +1623,79 @@ export const chapter01: Chapter = {
                     'Nearest thousand: keep the thousands digit (6), inspect hundreds $7 \\ge 5$ — step up: $7{,}000$.',
                     'Note the three answers move by different amounts (1, 49, 251) — the finer the place, the smaller the guaranteed error, and the more the answer depends on the digit structure.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The three-way ladder for 6,749, tile by tile. Row 1: nearest ten — deciding digit 9 (orange) forces the kept tens 4 up to 5, ones zeroed: 6,750 (up by 1). Row 2: nearest hundred — deciding digit 4 is below 5, so the kept 7 stands and the tail zeros: 6,700 (down 49). Row 3: nearest thousand — deciding digit 7 steps the 6 up: 7,000 (up 251). One glance at one orange tile settles each row.',
+                      svg: `<svg viewBox="0 0 860 322" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rounding ladder for 6,749: to the nearest ten the deciding digit 9 steps the tens up to 6,750; to the nearest hundred the deciding digit 4 keeps 6,700; to the nearest thousand the deciding digit 7 steps 6 up to 7,000.">
+  <defs><marker id="lad-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>
+  <text x="120" y="62.0" font-size="14" fill="currentColor" text-anchor="middle" opacity="0.85">to the</text>
+  <text x="120" y="81.0" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">nearest ten</text>
+  <rect x="210" y="38" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
+  <text x="233.0" y="70.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">6</text>
+  <rect x="264" y="38" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
+  <text x="287.0" y="70.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">7</text>
+  <rect x="318" y="38" width="46" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="341.0" y="70.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">4</text>
+  <rect x="372" y="38" width="46" height="46" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="395.0" y="70.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">9</text>
+  <line x1="452" y1="65.0" x2="502" y2="65.0" stroke="#ea580c" stroke-width="2" marker-end="url(#lad-arrow)"/>
+  <rect x="512" y="38" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="535.0" y="70.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">6</text>
+  <rect x="566" y="38" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="589.0" y="70.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">7</text>
+  <rect x="620" y="38" width="46" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="643.0" y="70.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">5</text>
+  <rect x="674" y="38" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="697.0" y="70.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
+  <text x="842" y="63.0" font-size="13" font-weight="700" fill="#166534" text-anchor="end">moves up by 1</text>
+  <text x="842" y="82.0" font-size="12.5" fill="#ea580c" text-anchor="end">rounds up</text>
+  <text x="120" y="158.0" font-size="14" fill="currentColor" text-anchor="middle" opacity="0.85">to the</text>
+  <text x="120" y="177.0" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">nearest hundred</text>
+  <rect x="210" y="134" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
+  <text x="233.0" y="166.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">6</text>
+  <rect x="264" y="134" width="46" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="287.0" y="166.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">7</text>
+  <rect x="318" y="134" width="46" height="46" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="341.0" y="166.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">4</text>
+  <rect x="372" y="134" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
+  <text x="395.0" y="166.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">9</text>
+  <line x1="452" y1="161.0" x2="502" y2="161.0" stroke="#ea580c" stroke-width="2" marker-end="url(#lad-arrow)"/>
+  <rect x="512" y="134" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="535.0" y="166.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">6</text>
+  <rect x="566" y="134" width="46" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="589.0" y="166.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">7</text>
+  <rect x="620" y="134" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="643.0" y="166.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
+  <rect x="674" y="134" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="697.0" y="166.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
+  <text x="842" y="159.0" font-size="13" font-weight="700" fill="#166534" text-anchor="end">stays (down 49)</text>
+  <text x="842" y="178.0" font-size="12.5" fill="#ea580c" text-anchor="end">rounds down</text>
+  <text x="120" y="254.0" font-size="14" fill="currentColor" text-anchor="middle" opacity="0.85">to the</text>
+  <text x="120" y="273.0" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">nearest thousand</text>
+  <rect x="210" y="230" width="46" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="233.0" y="262.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">6</text>
+  <rect x="264" y="230" width="46" height="46" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="287.0" y="262.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">7</text>
+  <rect x="318" y="230" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
+  <text x="341.0" y="262.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">4</text>
+  <rect x="372" y="230" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
+  <text x="395.0" y="262.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">9</text>
+  <line x1="452" y1="257.0" x2="502" y2="257.0" stroke="#ea580c" stroke-width="2" marker-end="url(#lad-arrow)"/>
+  <rect x="512" y="230" width="46" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="535.0" y="262.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">7</text>
+  <rect x="566" y="230" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="589.0" y="262.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
+  <rect x="620" y="230" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="643.0" y="262.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
+  <rect x="674" y="230" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="697.0" y="262.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
+  <text x="842" y="255.0" font-size="13" font-weight="700" fill="#166534" text-anchor="end">steps up by 251</text>
+  <text x="842" y="274.0" font-size="12.5" fill="#ea580c" text-anchor="end">rounds up</text>
+  <text x="430.0" y="310" font-size="13" fill="currentColor" text-anchor="middle">amber tile = the kept place · orange tile = the deciding digit · green tile = the digit that stepped up</text>
+  </svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Estimate $3{,}912 + 4{,}882$ to the nearest hundred, then compute the exact sum and the error.',
@@ -1639,6 +1719,33 @@ export const chapter01: Chapter = {
                     'Answer: $24$ buses.',
                     'Plain nearest-rounding of the quotient $1{,}293 \\div 55 \\approx 23.5$ happens to give 24 here, but for an accidental reason: the exact quotient sits almost exactly at a midpoint, and if it had been $23.4$ the "nearest" rule would have delivered 23 buses and twenty-eight stranded students.',
                     'Capacity questions demand the ceiling — the first whole number that works — because the cost of a shortfall (stranded students) is not symmetric with the cost of a spare bus.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The capacity bracket, drawn on a zoomed axis (1,200–1,400). The dashed green line is the requirement, 1,293 students. Twenty-three buses (bar 1) stop at 1,265 — the red bracket marks the 28-student shortfall, an unacceptable failure. Twenty-four buses (bar 2) clear the line to 1,320 with 27 seats spare. The first bar that reaches the dashed line is the answer: 24.',
+                      svg: `<svg viewBox="0 0 760 246" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bus capacity bracket at zoomed scale: 23 buses seat 1,265 students, 28 short of the 1,293 required; 24 buses seat 1,320, with 27 seats to spare. The first whole number of buses that clears the requirement line is 24.">
+  <line x1="130" y1="204" x2="690" y2="204" stroke="currentColor" stroke-width="2"/>
+  <line x1="130.0" y1="198" x2="130.0" y2="210" stroke="currentColor" stroke-width="2"/>
+  <text x="130.0" y="228" font-size="13" fill="currentColor" text-anchor="middle">1,200</text>
+  <line x1="410.0" y1="198" x2="410.0" y2="210" stroke="currentColor" stroke-width="2"/>
+  <text x="410.0" y="228" font-size="13" fill="currentColor" text-anchor="middle">1,300</text>
+  <line x1="690.0" y1="198" x2="690.0" y2="210" stroke="currentColor" stroke-width="2"/>
+  <text x="690.0" y="228" font-size="13" fill="currentColor" text-anchor="middle">1,400</text>
+  <line x1="390.4" y1="34" x2="390.4" y2="204" stroke="#166534" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="400.4" y="44" font-size="14" font-weight="700" fill="#166534">the requirement: 1,293 students</text>
+  <rect x="130" y="61.0" width="182.0" height="34" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="140" y="83" font-size="14" font-weight="700" fill="currentColor">23 buses seat 1,265</text>
+  <line x1="312.0" y1="54" x2="312.0" y2="102" stroke="#dc2626" stroke-width="2"/>
+  <path d="M312.0,48 L312.0,38 L390.4,38 L390.4,48" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="130" y="32" font-size="13.5" font-weight="700" fill="#dc2626">short 28 — a failure</text>
+  <rect x="130" y="131.0" width="336.0" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="140" y="153" font-size="14" font-weight="700" fill="currentColor">24 buses seat 1,320</text>
+  <path d="M390.4,118 L390.4,108 L466.0,108 L466.0,118" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="428.2" y="102" font-size="13.5" font-weight="700" fill="#166534" text-anchor="middle">spare 27 — everyone seated</text>
+  <text x="380.0" y="240" font-size="12.5" fill="currentColor" text-anchor="middle">scale zoomed to 1,200–1,400 so the 28-student shortfall stays visible; the bracket bars start at the 1,200 gridline</text>
+  </svg>`,
+                    },
                   ],
                 },
                 {
@@ -1676,6 +1783,32 @@ export const chapter01: Chapter = {
                     'the guaranteed-safe bound is the ceiling-style $300 + 400 + 100 + 1{,}300 = 2{,}100$.',
                     'Direction, not closeness, is what "safe" means.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The wallet ladder for the ₹249 + ₹375 + ₹89 + ₹1,299 bill, on a zoomed axis. The dashed green line is the exact total, 2,012. The nearest-grain estimate (2,040) happens to clear this particular bill by 28 — but only by luck of the digits, because estimates straddle the truth. Rounding every price up gives 2,100, which clears it by 88 no matter what the digits do: that is the guaranteed-safe figure.',
+                      svg: `<svg viewBox="0 0 760 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wallet ladder on a zoomed axis: the exact bill is 2,012; the nearest-grain estimate 2,040 clears it by 28 only by luck; rounding every price up gives 2,100, which is guaranteed safe by 88.">
+  <line x1="273.1" y1="30" x2="273.1" y2="206" stroke="#166534" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <text x="273.1" y="22" font-size="13.5" font-weight="700" fill="#166534" text-anchor="middle">the bill: ₹2,012</text>
+  <text x="204" y="60" font-size="14" fill="currentColor" text-anchor="end">exact total</text>
+  <text x="204" y="77" font-size="13" fill="currentColor" text-anchor="end" font-weight="700">2,012</text>
+  <rect x="236" y="47.0" width="37.1" height="30" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <line x1="273.1" y1="42.0" x2="273.1" y2="82.0" stroke="#f59e0b" stroke-width="2"/>
+  <text x="283.1" y="67" font-size="13" font-weight="700" fill="currentColor">the bill, to the rupee</text>
+  <text x="204" y="108" font-size="14" fill="currentColor" text-anchor="end">nearest-grain estimate</text>
+  <text x="204" y="125" font-size="13" fill="currentColor" text-anchor="end" font-weight="700">2,040</text>
+  <rect x="236" y="95.0" width="123.7" height="30" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+  <line x1="359.7" y1="90.0" x2="359.7" y2="130.0" stroke="#ea580c" stroke-width="2"/>
+  <text x="369.7" y="115" font-size="13" font-weight="700" fill="currentColor">clears this bill by 28 — luck of the digits</text>
+  <text x="204" y="156" font-size="14" fill="currentColor" text-anchor="end">round-everything-up</text>
+  <text x="204" y="173" font-size="13" fill="currentColor" text-anchor="end" font-weight="700">2,100</text>
+  <rect x="236" y="143.0" width="309.3" height="30" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="545.3" y1="138.0" x2="545.3" y2="178.0" stroke="#16a34a" stroke-width="2"/>
+  <text x="555.3" y="163" font-size="13" font-weight="700" fill="currentColor">clears it by 88 — guaranteed safe</text>
+  <text x="380.0" y="248" font-size="12.5" fill="currentColor" text-anchor="middle">scale zoomed to 2,000–2,150; bars start at the 2,000 gridline — direction of the error, not its size, is what "wallet-safe" means</text>
+  </svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1690,6 +1823,54 @@ export const chapter01: Chapter = {
                     '(b) Take four exact midpoints: $150 + 250 + 350 + 450 = 1{,}200$, while each rounds up to its next hundred: $200 + 300 + 400 + 500 = 1{,}400$.',
                     'The estimate exceeds the truth by exactly $4 \\times 50 = 200$ — the bound is attained, so no smaller ceiling is guaranteed.',
                     '(One hundred-grain refinement: with round-half-to-even, 250 and 450 would round *down*, and this worst case would soften to +100 — conventions have consequences.)',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The worst case, lived out strip by strip. Each of 150, 250, 350 and 450 sits exactly on its midpoint (amber dot) and the ties-round-up convention sends each up by the full 50 (orange arrow): 200, 300, 400, 500. Summing, the true total 1,200 becomes 1,400 — an error of exactly 200, the guaranteed ceiling 4 × 50 reached precisely. No four hundred-rounded numbers can mislead you by more.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four midpoint numbers 150, 250, 350 and 450, each sitting exactly on the midpoint of its hundred and rounding up by 50 to 200, 300, 400 and 500; the exact sum 1,200 becomes 1,400 — an error of exactly 200, the guaranteed bound attained.">
+  <defs><marker id="bd-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>
+  <line x1="170" y1="44" x2="560" y2="44" stroke="currentColor" stroke-width="2"/>
+  <line x1="170" y1="37" x2="170" y2="51" stroke="currentColor" stroke-width="2.4"/>
+  <line x1="560" y1="37" x2="560" y2="51" stroke="currentColor" stroke-width="2.4"/>
+  <text x="160" y="49" font-size="13.5" fill="currentColor" text-anchor="end">100</text>
+  <text x="570" y="49" font-size="13.5" fill="currentColor">200</text>
+  <circle cx="365" cy="44" r="5.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="365" y="32" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">150</text>
+  <line x1="373" y1="58" x2="556" y2="58" stroke="#ea580c" stroke-width="2" marker-end="url(#bd-arrow)"/>
+  <text x="462" y="76" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="middle">+50</text>
+  <line x1="170" y1="98" x2="560" y2="98" stroke="currentColor" stroke-width="2"/>
+  <line x1="170" y1="91" x2="170" y2="105" stroke="currentColor" stroke-width="2.4"/>
+  <line x1="560" y1="91" x2="560" y2="105" stroke="currentColor" stroke-width="2.4"/>
+  <text x="160" y="103" font-size="13.5" fill="currentColor" text-anchor="end">200</text>
+  <text x="570" y="103" font-size="13.5" fill="currentColor">300</text>
+  <circle cx="365" cy="98" r="5.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="365" y="86" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">250</text>
+  <line x1="373" y1="112" x2="556" y2="112" stroke="#ea580c" stroke-width="2" marker-end="url(#bd-arrow)"/>
+  <text x="462" y="130" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="middle">+50</text>
+  <line x1="170" y1="152" x2="560" y2="152" stroke="currentColor" stroke-width="2"/>
+  <line x1="170" y1="145" x2="170" y2="159" stroke="currentColor" stroke-width="2.4"/>
+  <line x1="560" y1="145" x2="560" y2="159" stroke="currentColor" stroke-width="2.4"/>
+  <text x="160" y="157" font-size="13.5" fill="currentColor" text-anchor="end">300</text>
+  <text x="570" y="157" font-size="13.5" fill="currentColor">400</text>
+  <circle cx="365" cy="152" r="5.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="365" y="140" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">350</text>
+  <line x1="373" y1="166" x2="556" y2="166" stroke="#ea580c" stroke-width="2" marker-end="url(#bd-arrow)"/>
+  <text x="462" y="184" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="middle">+50</text>
+  <line x1="170" y1="206" x2="560" y2="206" stroke="currentColor" stroke-width="2"/>
+  <line x1="170" y1="199" x2="170" y2="213" stroke="currentColor" stroke-width="2.4"/>
+  <line x1="560" y1="199" x2="560" y2="213" stroke="currentColor" stroke-width="2.4"/>
+  <text x="160" y="211" font-size="13.5" fill="currentColor" text-anchor="end">400</text>
+  <text x="570" y="211" font-size="13.5" fill="currentColor">500</text>
+  <circle cx="365" cy="206" r="5.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="365" y="194" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">450</text>
+  <line x1="373" y1="220" x2="556" y2="220" stroke="#ea580c" stroke-width="2" marker-end="url(#bd-arrow)"/>
+  <text x="462" y="238" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="middle">+50</text>
+  <rect x="170" y="254" width="490" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="415" y="279" font-size="14.5" font-weight="700" fill="currentColor" text-anchor="middle">150+250+350+450 = 1,200 &nbsp;→&nbsp; 200+300+400+500 = 1,400</text>
+  <text x="415" y="316" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">error = 1,400 − 1,200 = 200 — the bound 4 × 50, attained exactly</text>
+  </svg>`,
+                    },
                   ],
                 },
               ],
@@ -1711,6 +1892,58 @@ export const chapter01: Chapter = {
                     'A systematic +0.5-per-operation bias would grow without bound, quietly inflating totals and skewing statistics',
                     'an unbiased rule makes the rounding noise behave like random noise that grows only as the square root of the count.',
                     'The "even" target is chosen because it needs no extra information beyond the digits already present — an odd/even test is the cheapest possible tie-breaker.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'Round-half-to-even, tie by tie. The amber dots are the midpoints 15, 25, 35, 45; the teal tick marks the even neighbour each tie must go to. So 15 and 35 step right (+5, +5) while 25 and 45 step left (−5, −5) — the errors cancel in pairs and sum to 0, where the school rule\'s four ties would all add +5. That cancellation is why IEEE 754 arithmetic can round billions of times without drifting upward.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Round-half-to-even on the four midpoint ties: 15 goes right to 20 (error +5), 25 goes left to 20 (error -5), 35 goes right to 40 (error +5), 45 goes left to 40 (error -5); the errors cancel in pairs and sum to zero.">
+  <defs><marker id="he-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0f766e"/></marker></defs>
+  <line x1="170" y1="44" x2="560" y2="44" stroke="currentColor" stroke-width="2"/>
+  <line x1="170" y1="37" x2="170" y2="51" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+  <line x1="560" y1="37" x2="560" y2="51" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+  <circle cx="365" cy="44" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="365" y="32" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">15</text>
+  <line x1="560" y1="35" x2="560" y2="53" stroke="#0f766e" stroke-width="3"/>
+  <line x1="373" y1="58" x2="556" y2="58" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
+  <text x="462" y="76" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">+5</text>
+  <text x="160" y="49" font-size="13.5" fill="currentColor" text-anchor="end">10</text>
+  <text x="570" y="49" font-size="13.5" fill="currentColor">20</text>
+  <line x1="170" y1="98" x2="560" y2="98" stroke="currentColor" stroke-width="2"/>
+  <line x1="170" y1="91" x2="170" y2="105" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+  <line x1="560" y1="91" x2="560" y2="105" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+  <circle cx="365" cy="98" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="365" y="86" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">25</text>
+  <line x1="170" y1="89" x2="170" y2="107" stroke="#0f766e" stroke-width="3"/>
+  <line x1="357" y1="112" x2="174" y2="112" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
+  <text x="268" y="130" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">-5</text>
+  <text x="160" y="103" font-size="13.5" fill="currentColor" text-anchor="end">20</text>
+  <text x="570" y="103" font-size="13.5" fill="currentColor">30</text>
+  <line x1="170" y1="152" x2="560" y2="152" stroke="currentColor" stroke-width="2"/>
+  <line x1="170" y1="145" x2="170" y2="159" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+  <line x1="560" y1="145" x2="560" y2="159" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+  <circle cx="365" cy="152" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="365" y="140" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">35</text>
+  <line x1="560" y1="143" x2="560" y2="161" stroke="#0f766e" stroke-width="3"/>
+  <line x1="373" y1="166" x2="556" y2="166" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
+  <text x="462" y="184" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">+5</text>
+  <text x="160" y="157" font-size="13.5" fill="currentColor" text-anchor="end">30</text>
+  <text x="570" y="157" font-size="13.5" fill="currentColor">40</text>
+  <line x1="170" y1="206" x2="560" y2="206" stroke="currentColor" stroke-width="2"/>
+  <line x1="170" y1="199" x2="170" y2="213" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+  <line x1="560" y1="199" x2="560" y2="213" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+  <circle cx="365" cy="206" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="365" y="194" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">45</text>
+  <line x1="170" y1="197" x2="170" y2="215" stroke="#0f766e" stroke-width="3"/>
+  <line x1="357" y1="220" x2="174" y2="220" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
+  <text x="268" y="238" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">-5</text>
+  <text x="160" y="211" font-size="13.5" fill="currentColor" text-anchor="end">40</text>
+  <text x="570" y="211" font-size="13.5" fill="currentColor">50</text>
+  <rect x="170" y="254" width="490" height="40" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="415" y="279" font-size="14.5" font-weight="700" fill="currentColor" text-anchor="middle">+5 &nbsp;− 5 &nbsp;+5 &nbsp;− 5 &nbsp;=&nbsp; 0 — the midpoint drift cancels in pairs</text>
+  <text x="415" y="316" font-size="13.5" fill="currentColor" text-anchor="middle">teal tick = the even neighbour the tie goes to · compare the school rule, where all four errors are +5</text>
+  </svg>`,
+                    },
                   ],
                 },
               ],

@@ -3717,3 +3717,12 @@ reference set stands as logged above (ncert-keph101-units, hrw-fop-measurement, 
 nist-si-redefinition — two real-book anchors among them). The seat briefs spec-pf103.md / spec-pf104.md
 carry the pinned registers the seats wrote to; the pins were re-brute-forced in the extended
 gen_pf_harnesses.py engines (13 recomputing checks per new seat) and ran green before ship.
+- **figures lane run 3 (2026-11-30) — fm-rounding-and-estimating hero raster provenance:** generated OUR asset with the z-ai image CLI (1344x768), four
+  generations total, converted to webp q88 (public/figures/foundation-mathematics/fm-1-3-buses.webp). Attempt 1-3 (rally-crowd scene, isometric diorama,
+  prompts with escalating margin/palette constraints) all FAILED the strict 5-point VLM audit on edge clipping (crowd cut at left/bottom/right) and in
+  attempt 2 also a palette breach (magenta/blue/purple clothing) — rejected per the §3.3/§11.2 regenerate-≤2-then-pick-another-scene law; files discarded,
+  never shipped. Attempt 4 (bus-depot scene: identical rounded amber school buses on a cream tarmac platform, tiny student queue in amber/orange/teal,
+  whole model centered with wide margins, 'no text, no letters, no numbers, no words, no labels, no signs, no banners, no writing anywhere') PASSED the
+  strict 5-point audit first pass (no text; scene correct; style correct; composition clean; no artifacts). No text was ever requested or found inside any
+  raster; all labels/captions live in HTML beside the image. The five Pass-C solution SVGs are code-generated originals
+  (scripts/gen-fm13-solution-figures.py — every coordinate computed from the solutions' own verified numbers; no AI generation involved).

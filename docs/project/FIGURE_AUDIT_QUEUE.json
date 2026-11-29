@@ -1,2133 +1,2237 @@
 {
- "updated": "2026-11-30",
- "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
- "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
- "cursor": 73,
- "stats": {
-  "lessonsWithFigures": 282,
-  "figureTotal": 843,
-  "done": 79,
-  "pending": 203,
-  "lastUpdated": "2026-11-30"
- },
- "items": [
-  {
-   "lessonId": "fm-numbers-digits-place-value",
-   "bookId": "foundation-mathematics",
-   "chapter": 1,
-   "figures": 3,
-   "status": "done",
-   "lastAudited": "2026-11-29",
-   "note": "figures lane run 1: 2 body figs re-audited DOM+VLM light+dark PASS (0 issues); +1 ink-sketch watercolor hero raster (VLM 5-point PASS); +1 number-line-walk solution SVG (first draft 7 badge-arc collisions caught by DOM detector, fixed by recomputation, re-audit 0 issues, VLM PASS); mobile 390 overflowX 0"
-  },
-  {
-   "lessonId": "fm-comparing-ordering-numbers",
-   "bookId": "foundation-mathematics",
-   "chapter": 1,
-   "figures": 6,
-   "status": "done",
-   "lastAudited": "2026-11-30",
-   "note": "figures lane run 2: 2 body figs re-audited DOM 0 issues + strict VLM light+dark PASS (both PASS, no fixes needed); +1 storybook-watercolor towers raster (style slot 2, VLM 5-point PASS first pass, in-context light+dark PASS, 390/1280 fit); +4 solution SVGs (L1Q1 seat scan 45,306/45,036; L1Q2 bucket sort; L2Q1 slotting board 9,75,410/1,04,579; L4Q2 rotation walk 257-572-725) - all DOM 0 issues, VLM light+dark PASS, every drawn value code-verified; e2e 27/27 both viewports"
-  },
-  {
-   "lessonId": "fm-rounding-and-estimating",
-   "bookId": "foundation-mathematics",
-   "chapter": 1,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-addition-carrying",
-   "bookId": "foundation-mathematics",
-   "chapter": 2,
-   "figures": 4,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1: 2 figs PASS after fix (carry pills moved to receiving columns tens/hundreds/thousands, leaders re-attached birthing->landing; ch-02.ts)"
-  },
-  {
-   "lessonId": "fm-subtraction-borrowing",
-   "bookId": "foundation-mathematics",
-   "chapter": 2,
-   "figures": 4,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-multiplication-repeated-addition",
-   "bookId": "foundation-mathematics",
-   "chapter": 2,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-division-remainders-zero",
-   "bookId": "foundation-mathematics",
-   "chapter": 2,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-order-of-operations",
-   "bookId": "foundation-mathematics",
-   "chapter": 2,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-divisibility-and-its-tests",
-   "bookId": "foundation-mathematics",
-   "chapter": 3,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1: fig PASS after fix (caption+aria six->seven screens to match the 7 drawn boxes; ch-03.ts)"
-  },
-  {
-   "lessonId": "fm-prime-numbers-factorisation",
-   "bookId": "foundation-mathematics",
-   "chapter": 3,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-highest-common-factor",
-   "bookId": "foundation-mathematics",
-   "chapter": 3,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-lowest-common-multiple",
-   "bookId": "foundation-mathematics",
-   "chapter": 3,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-hcf-lcm-and-how-they-relate",
-   "bookId": "foundation-mathematics",
-   "chapter": 3,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-idea-of-a-fraction",
-   "bookId": "foundation-mathematics",
-   "chapter": 4,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-equivalent-fractions-simplification",
-   "bookId": "foundation-mathematics",
-   "chapter": 4,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-comparing-fractions",
-   "bookId": "foundation-mathematics",
-   "chapter": 4,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-adding-subtracting-fractions",
-   "bookId": "foundation-mathematics",
-   "chapter": 4,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-multiplying-dividing-fractions",
-   "bookId": "foundation-mathematics",
-   "chapter": 4,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-decimal-places-and-the-point",
-   "bookId": "foundation-mathematics",
-   "chapter": 5,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-decimals-and-fractions-two-ways",
-   "bookId": "foundation-mathematics",
-   "chapter": 5,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-operating-on-decimals",
-   "bookId": "foundation-mathematics",
-   "chapter": 5,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-percent-and-its-meaning",
-   "bookId": "foundation-mathematics",
-   "chapter": 5,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-percentage-change-discounts-simple-interest",
-   "bookId": "foundation-mathematics",
-   "chapter": 5,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-ratio-as-a-comparison",
-   "bookId": "foundation-mathematics",
-   "chapter": 6,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-12",
-   "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
-  },
-  {
-   "lessonId": "fm-rates-and-unit-rates",
-   "bookId": "foundation-mathematics",
-   "chapter": 6,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-proportion-and-cross-multiplication",
-   "bookId": "foundation-mathematics",
-   "chapter": 6,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-direct-and-inverse-variation",
-   "bookId": "foundation-mathematics",
-   "chapter": 6,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-scaling-maps-models-and-recipes",
-   "bookId": "foundation-mathematics",
-   "chapter": 6,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-negative-numbers-why-they-exist",
-   "bookId": "foundation-mathematics",
-   "chapter": 7,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-adding-subtracting-integers",
-   "bookId": "foundation-mathematics",
-   "chapter": 7,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-multiplying-integers-sign-rules",
-   "bookId": "foundation-mathematics",
-   "chapter": 7,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-absolute-value-as-distance",
-   "bookId": "foundation-mathematics",
-   "chapter": 7,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-points-lines-and-planes",
-   "bookId": "foundation-mathematics",
-   "chapter": 8,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-angles-and-their-measurement",
-   "bookId": "foundation-mathematics",
-   "chapter": 8,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-parallel-lines-and-transversals",
-   "bookId": "foundation-mathematics",
-   "chapter": 8,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-triangles-and-the-angle-sum",
-   "bookId": "foundation-mathematics",
-   "chapter": 8,
-   "figures": 3,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
-  },
-  {
-   "lessonId": "fm-perimeter-and-area-rectangles-triangles-circles",
-   "bookId": "foundation-mathematics",
-   "chapter": 8,
-   "figures": 4,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "job 527779 fire 1 (v2): 3 body figs PASS + enrichment pass C added the parallelogram/rhombus body fig (VLM PASS after bracket fix) + 4 solution visual aids (VLM PASS); verify-unit-8 BA pins green"
-  },
-  {
-   "lessonId": "fm-units-as-agreements",
-   "bookId": "foundation-mathematics",
-   "chapter": 9,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "job 527779 fire 1: both figs PASS (DOM 0 + domvalues CLEAN + VLM strict); one montage scale-claim DISMISSED on pixel+source evidence (rows all x=167..531 flush); pass B: no solution figures \u2014 the two body figs already carry the exercise patterns, decoration refused"
-  },
-  {
-   "lessonId": "fm-the-metric-system",
-   "bookId": "foundation-mathematics",
-   "chapter": 9,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "job 527779 fire 1: staircase FIXED (3 layer-1 TEXT/PATH overlaps \u2014 hops re-anchored to platform right-ends + takeoff dots) then VLM PASS; rails PASS; pass B added the courier-box solution figure (VLM PASS)"
-  },
-  {
-   "lessonId": "fm-converting-units-without-memorising-tables",
-   "bookId": "foundation-mathematics",
-   "chapter": 9,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "job 527779 fire 1: both figs PASS; pass B added the return-pipeline solution figure (caption escape-repair: quadruple backslashes halved) \u2014 VLM PASS"
-  },
-  {
-   "lessonId": "fm-precision-accuracy-and-rounding-in-measurement",
-   "bookId": "foundation-mathematics",
-   "chapter": 9,
-   "figures": 3,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "job 527779 fire 2 (v2): 2 body figs PASS + NEW sig-fig-rounding body fig (digit-strip, layer-1 clean); pass B added 3 solution figs (nested interval strips, walls number-line, double-round routes \u2014 2 label collisions FIXED in audit); verify-unit-9 extended 534\u2192542 (AP1-AP8 pins green BEFORE prose); 9.4 sig-fig-rounding subsection authored (2 paras + fig + Illustration)."
-  },
-  {
-   "lessonId": "fm-collecting-and-tallying-data",
-   "bookId": "foundation-mathematics",
-   "chapter": 10,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "job 527779 fire 2 (v2): both figs PASS (DOM 0 + domvalues CLEAN + VLM light+dark); pass B added the live-regroup solution fig (footer collision FIXED + teal stroke-count corrected in audit: strokes 9/10/11 only); scope guards held (no grouped intervals \u2014 deliberate)."
-  },
-  {
-   "lessonId": "fm-bar-charts-line-graphs-and-pie-charts",
-   "bookId": "foundation-mathematics",
-   "chapter": 10,
-   "figures": 5,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "job 527779 fire 2 (v2): 4 body figs PASS + NEW pictograph body fig (absolute coords after layer-1 CLIP fix on translate-groups); pass B added 3 solution figs (sapling stair-steps, two-pies same-angle, cross-chart scale trap); verify-unit-10 extended 301\u2192311 (AQ pictograph pins green BEFORE prose); 10.2 pictograph subsection authored (key law, half-symbol, unequal-symbol Caution, NCERT-6 fegp104 ground)."
-  },
-  {
-   "lessonId": "fm-reading-graphs-critically",
-   "bookId": "foundation-mathematics",
-   "chapter": 10,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "job 527779 fire 2 (v2): both figs PASS (DOM 0 + VLM light+dark, one pixel-scale nitpick dismissed); pass B added 2 solution figs (cross-chart twin-scales, heat third-variable); no enrichment warranted (scope guards match sources)."
-  },
-  {
-   "lessonId": "fm-mean-median-and-mode",
-   "bookId": "foundation-mathematics",
-   "chapter": 10,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "job 527779 fire 2 (v2): both figs PASS (DOM 0 + VLM light+dark); pass B added 2 solution figs (outlier drag before/after \u2014 flag overlap FIXED; combined-mean seesaw \u2014 summary lines enlarged font 13 after a legibility-rooted misread); no enrichment warranted (rich vs sources)."
-  },
-  {
-   "lessonId": "fm-patterns-and-rules",
-   "bookId": "foundation-mathematics",
-   "chapter": 11,
-   "figures": 3,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "fm-patterns-to-formulas",
-   "bookId": "foundation-mathematics",
-   "chapter": 11,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "fm-letter-for-the-unknown",
-   "bookId": "foundation-mathematics",
-   "chapter": 11,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-architecture-of-counting-successors-order",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 1,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-induction-proving-for-every-number",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 1,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-least-number-principle-recursion",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 1,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-division-with-rest-the-division-algorithm",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 2,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-17",
-   "note": "VLM strict PASS (08:30 fire 2026-11-17: body fig PASS untouched with one pixel-dismissed nit; B: 4 sol figs added, 1 real fix on the clock join + 1 pixel-evidence dismissal; accuracy catch: the clock walk\u2019s four wrapped transitions corrected to the true 12-cycle; C: 3 enrichments)"
-  },
-  {
-   "lessonId": "ans-the-algebra-of-divisibility",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 2,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-euclidean-algorithm-proven-bezout-identity",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 2,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-linear-diophantine-equations",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 2,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-18",
-   "note": "fire 2026-11-18 08:30 IST: body lattice figure PASS untouched (DOM 0 + VLM strict + dark-mode crop PASS; 40 px/unit vertical and 30 px/unit horizontal schematic scales re-derived by the auditor); B: 3 sol figs added (t-axis empty-window grips on L2-Q1 first-pass PASS; the \u20b9100 pay lattice on example 3 FAIL\u21922 fixes\u2192PASS \u2014 gridline endpoints vs the \"(20, 0)\" label box on the DOM gate, then the step arrow\u2019s skewed offset on the strict VLM; C: 3 enrichments (full-pipeline example 14x+21y=77 as Illustration 4; gatekeeper-gcd insight callout; count-at-a-glance insight callout)"
-  },
-  {
-   "lessonId": "ans-representation-theorem-unique-name",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 3,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-converting-between-bases",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 3,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-arithmetic-in-other-bases",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 3,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-binary-hex-machine",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 3,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-primes-never-end-euclid-and-the-sieve",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 4,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-20",
-   "note": "VLM strict PASS (run 2026-11-20: body figure 1 fixed then PASS over two rounds \u2014 legend wording + unit-1 boxed-in-grey; DOM gate 0 expanded)"
-  },
-  {
-   "lessonId": "ans-fundamental-theorem-of-arithmetic",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 4,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-21",
-   "note": "run 2026-11-21: body figure VLM strict PASS first time (light+dark, DOM 0); 4 solution figures added (cascade 2025 \u2014 3 fix rounds; lattice 100 first-pass; trial band 2047 \u2014 1 fix round; pairing mirror 36 first-pass), expanded DOM gate 0; verifier section AS 392/0"
-  },
-  {
-   "lessonId": "ans-divisors-from-dna-divisor-counts",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 4,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-21",
-   "note": "run 2026-11-21 16:30 IST: body figure VLM strict PASS after 1 fix round (footer clip; light+dark; DOM 0); 5 solution figures added (amicable loop on example-2, shape tree k=12 on example-4, divisor-pair rectangles on L1-Q1, min\u2013max exponent duel on L2-Q2, census bars on L2-Q3 \u2014 2 first-pass, 3 after fix rounds incl. 2 browser-font catches), expanded DOM gate 0 on all 6 svgs; verifier section AT 423/0; pack v28; next: ANS 4.4"
-  },
-  {
-   "lessonId": "ans-how-the-primes-are-distributed",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 4,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-21",
-   "note": "run 2026-11-21 17:00 IST: body figure VLM strict PASS after 1 fix round (triplet label clip; bracket + dot flags outvoted by pixel evidence; light+dark; DOM 0); 4 solution figures added (Bertrand windows on L2-Q3, first-gaps bands on L3-Q1, \u03c0-difference bars on example-2, seven-twins line on L1-Q3 \u2014 2 first-pass, 2 after 1 round), expanded DOM gate 0 on all 5 svgs; verifier section AU 435/0 incl. fresh \u03c0(10\u2077) sieve; pack v30; ANS ch-4 complete 4/4"
-  },
-  {
-   "lessonId": "ans-remainders-become-numbers-congruence-defined",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 5,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-21",
-   "note": "job 538572 fire 3 (cron 0,30 * * * ? IST): 2 body figs audited (FIXED\u2192PASS one round each via viewBox widening to give clipped SVG-internal captions \u226520px margin) + 3 Pass B solution figs added (Ex1 clock 3+1000\u21927, L1-Q2 dual-arc clock both\u21924, L2-Q1 residue-class column [4] mod 9) + 3 Pass C enrichments (calendar mod-7 example, negative-residue example, L4-Q3 calendar 365 days). VLM strict PASS \u00d75; static XML DOM gate 0 issues modulo 2 false-positive heuristic flags (pixel measurement overruled); audit-svg-overlaps.sh dev-server-blocked (offline substitution)."
-  },
-  {
-   "lessonId": "ans-why-the-divisibility-tests-work",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 5,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-21",
-   "note": "job 538572 fire (cron 0,30 * * * ? IST): 1 body fig audited (VLM PASS first time, untouched) + 3 Pass B solution figs added (Ex4 alternating-sum 918082, Ex5 truncation chain 3584, L6-Q1 mod-7 weights 3584 \u2014 2 first-pass PASS + 1 FIXED box-padding one round) + 2 Pass C enrichments (insight callout \"Why coprime? disjoint prime factors\", L4-Q3 block engine on 1234567). VLM strict PASS x4; static DOM gate 0; audit-svg-overlaps.sh dev-server-blocked (offline substitution)."
-  },
-  {
-   "lessonId": "ans-unit-digit-cycles-of-powers",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 5,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-21",
-   "note": "job 538572 fire (cron 0,30 * * * ? IST): 1 body fig PASS first time + 3 Pass B solution figs (2 first-pass + 1 FIXED labels) + 2 Pass C enrichments (cube census example + L5 7^7^7 power tower). VLM PASS x4."
-  },
-  {
-   "lessonId": "ans-linear-congruences-glimpse-of-fermat",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 5,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-21",
-   "note": "job 538572 fire (cron 0,30 * * * ? IST): 1 body fig PASS first time + 3 Pass B solution figs (all first-pass PASS) + 2 Pass C enrichments (non-coprime CRT questions) + 1 accuracy catch (fixed previous fire duplicate-kind TS defect). VLM PASS x4."
-  },
-  {
-   "lessonId": "ans-closure-failures-that-force-extension",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 6,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-constructing-the-integers-from-the-naturals",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 6,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-11"
-  },
-  {
-   "lessonId": "ans-the-laws-of-integer-arithmetic",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 6,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-24",
-   "note": "VLM strict PASS (body mirror map untouched; 4 solution figs added, 2 first-time 2 one-fix-round; run 2026-11-24)"
-  },
-  {
-   "lessonId": "ans-from-fractions-to-the-rational-system",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 7,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-25",
-   "note": "audit-bot v2 run 2026-11-25: body figure VLM strict PASS light+dark untouched (margins >=8, static XML 0); 4 solution figures added and PASS (generator /home/z/my-project/scripts/audit-figs-7-1.py); offline gates used (dev-server DOM gate NAV FAIL precedent)"
-  },
-  {
-   "lessonId": "ans-the-field-laws-division-joins-the-family",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 7,
-   "figures": 1,
-   "status": "done",
-   "lastAudited": "2026-11-26",
-   "note": "fire 2026-11-26 (job 538572): body mirror-map FIXED (7 of 11 labels anchored to the mirror pair instead of the dot's own pair; diagonal drawn at screen slope -1.326 instead of the true mirror line through (1,1) \u2014 rebuilt at equal 48px/48px axis scales so the seat-swap is a Euclidean reflection, arrows re-rimmed rim-to-rim, axis-caption/dot collision caught by the offline DOM gate; VLM strict round-2 PASS light) + 5 solution figures added (4 first-pass VLM PASS, 1 after one clarity fix round); offline static XML + pixel-margin substitution (audit-svg-overlaps.sh NAV FAIL, 11th consecutive)"
-  },
-  {
-   "lessonId": "ans-density-and-the-decimal-mirror-proven",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 7,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-26",
-   "note": "job 548524 fire (cron 0,30 * * * ? IST, v2 + authoring directive): 2 body figs audited (both FIXED\u2192PASS: fig1 caption collision + 4\u21920 arrow re-attached to r=4; fig2 scale-note hundredth\u2192thousandth mislabel removed as scale-ambiguous + callout re-anchored) + 2 Pass B solution figs added (L2-Q1 5/12 tail-then-self-loop machine with digit strip \u2014 1 real label-collision fix; L3-Q2 two-names-one-point line \u2014 first-pass) + 2 Pass C enrichments (new L5 set: full-box sweep 7/17/19 + 0.(6)+0.(1) two routes; cyclic-142857 insight callout) + 1 accuracy catch (4 scrambled quiz option-references reworded to ordinals, keys untouched). VLM strict PASS x4; offline gates; verifier 281\u2192295/295; tsc 0."
-  },
-  {
-   "lessonId": "ans-the-diagonal-that-broke-the-rationals",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 8,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "ans-the-family-of-irrationals",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 8,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "ans-how-irrationals-behave",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 8,
-   "figures": 1,
-   "status": "pending"
-  },
-  {
-   "lessonId": "ans-completeness-the-line-without-holes",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 8,
-   "figures": 1,
-   "status": "pending"
-  },
-  {
-   "lessonId": "ans-square-and-cube-root-crafts",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 8,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "VLM strict PASS (audit turn: gnomon + division panel, 2 clipping catches fixed)"
-  },
-  {
-   "lessonId": "ans-tallies-groupings-and-additive-systems",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 9,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "ans-place-value-before-its-time-babylon-and-mesoamerica",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 9,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "ans-the-indian-decimal-revolution-and-zero",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 9,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "ans-the-great-extension-story",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 10,
-   "figures": 1,
-   "status": "pending"
-  },
-  {
-   "lessonId": "ans-numbers-that-guard-data-checksums-and-casting-out-nines",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 10,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "ans-the-toolkit-synthesis",
-   "bookId": "arithmetic-and-number-systems",
-   "chapter": 10,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-from-arithmetic-to-algebra",
-   "bookId": "elementary-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-expressions-terms-like-terms",
-   "bookId": "elementary-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-evaluating-expressions-substitution-and-formulas",
-   "bookId": "elementary-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-translating-words-into-symbols",
-   "bookId": "elementary-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-powers-and-the-laws-of-exponents",
-   "bookId": "elementary-algebra",
-   "chapter": 2,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-zero-and-negative-exponents-another-repair",
-   "bookId": "elementary-algebra",
-   "chapter": 2,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-scientific-notation-and-orders-of-magnitude",
-   "bookId": "elementary-algebra",
-   "chapter": 2,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-what-a-polynomial-is-terms-degree-and-family",
-   "bookId": "elementary-algebra",
-   "chapter": 3,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-adding-subtracting-and-multiplying-polynomials",
-   "bookId": "elementary-algebra",
-   "chapter": 3,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-special-products-the-identities-proved",
-   "bookId": "elementary-algebra",
-   "chapter": 3,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-dividing-polynomials-long-division-and-the-remainder-theorem",
-   "bookId": "elementary-algebra",
-   "chapter": 3,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-common-factors-and-grouping",
-   "bookId": "elementary-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-factoring-quadratic-trinomials",
-   "bookId": "elementary-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-identities-as-factorizations",
-   "bookId": "elementary-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-factor-theorem-and-cubics",
-   "bookId": "elementary-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-hcf-and-lcm-of-expressions",
-   "bookId": "elementary-algebra",
-   "chapter": 4,
-   "figures": 3,
-   "status": "done",
-   "lastAudited": "2026-11-13",
-   "note": "job 527779 fire 1 (priority insert, run 95 fresh lesson): 3 body figs PASS (DOM 0 + domvalues CLEAN + VLM strict incl the Euclid disloyal-scalar chain); pass B added the three-shelf trap solution figure (VLM PASS)"
-  },
-  {
-   "lessonId": "al-what-an-equation-is-the-balance-principle",
-   "bookId": "elementary-algebra",
-   "chapter": 5,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-solving-linear-equations",
-   "bookId": "elementary-algebra",
-   "chapter": 5,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-the-three-verdicts-one-none-infinitely-many",
-   "bookId": "elementary-algebra",
-   "chapter": 5,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-equations-in-two-variables",
-   "bookId": "elementary-algebra",
-   "chapter": 6,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-substitution-and-elimination",
-   "bookId": "elementary-algebra",
-   "chapter": 6,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-consistency-the-geometry-of-two-lines",
-   "bookId": "elementary-algebra",
-   "chapter": 6,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-one-linear-one-quadratic",
-   "bookId": "elementary-algebra",
-   "chapter": 6,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-order-and-the-solution-set",
-   "bookId": "elementary-algebra",
-   "chapter": 7,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-solving-linear-inequalities",
-   "bookId": "elementary-algebra",
-   "chapter": 7,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-compound-inequalities-and-applications",
-   "bookId": "elementary-algebra",
-   "chapter": 7,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-rational-expressions-simplify-first",
-   "bookId": "elementary-algebra",
-   "chapter": 8,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-operating-on-algebraic-fractions",
-   "bookId": "elementary-algebra",
-   "chapter": 8,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-fractional-equations-and-extraneous-roots",
-   "bookId": "elementary-algebra",
-   "chapter": 8,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-quadratics-and-factoring-solutions",
-   "bookId": "elementary-algebra",
-   "chapter": 9,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-completing-the-square-derived",
-   "bookId": "elementary-algebra",
-   "chapter": 9,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-the-quadratic-formula-and-the-discriminant",
-   "bookId": "elementary-algebra",
-   "chapter": 9,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-roots-and-coefficients-viete-relations",
-   "bookId": "elementary-algebra",
-   "chapter": 9,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-the-coordinate-plane-and-linear-graphs",
-   "bookId": "elementary-algebra",
-   "chapter": 10,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-slope-the-steepness-theorem",
-   "bookId": "elementary-algebra",
-   "chapter": 10,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-the-parabola-quadratic-graphs-and-vertices",
-   "bookId": "elementary-algebra",
-   "chapter": 10,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-word-problems-the-toolkit-at-work",
-   "bookId": "elementary-algebra",
-   "chapter": 11,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-competition-algebra-identities-and-substitutions",
-   "bookId": "elementary-algebra",
-   "chapter": 11,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-the-function-idea-the-doorstep",
-   "bookId": "elementary-algebra",
-   "chapter": 11,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-ratio-laws-and-the-componendo-family",
-   "bookId": "elementary-algebra",
-   "chapter": 12,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-variation-the-algebra-of-constants",
-   "bookId": "elementary-algebra",
-   "chapter": 12,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-continued-proportion-and-mean-proportionals",
-   "bookId": "elementary-algebra",
-   "chapter": 12,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "al-unit-review-ratio-proportion-and-variation",
-   "bookId": "elementary-algebra",
-   "chapter": 12,
-   "figures": 1,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-relations-the-set-of-pairs-view",
-   "bookId": "advanced-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "VLM strict PASS (run 90: arrow diagram + mod-5 classes)"
-  },
-  {
-   "lessonId": "aa-one-one-and-onto-classifying-the-machines",
-   "bookId": "advanced-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "VLM strict PASS (run 90: probe twins + pigeonhole panel)"
-  },
-  {
-   "lessonId": "aa-composition-machines-in-series",
-   "bookId": "advanced-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "VLM strict PASS (run 91, 4 passes: conveyor + inheritance wirings)"
-  },
-  {
-   "lessonId": "aa-inverse-functions-the-machine-undone",
-   "bookId": "advanced-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "done",
-   "lastAudited": "2026-11-11",
-   "note": "VLM strict PASS (run 91: three-panel verdict rebuilt honestly + mirror)"
-  },
-  {
-   "lessonId": "aa-function-zoo-modulus-signum-gif-elementary-catalog",
-   "bookId": "advanced-algebra",
-   "chapter": 1,
-   "figures": 7,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-even-and-odd-functions-and-extensions",
-   "bookId": "advanced-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-graph-transformations-shifts-stretches-flips-gif",
-   "bookId": "advanced-algebra",
-   "chapter": 1,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-period-census-periods-of-transformed-and-composite-functions",
-   "bookId": "advanced-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-unit-review-functions-as-objects",
-   "bookId": "advanced-algebra",
-   "chapter": 1,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-vertex-form-at-work-maxima-and-minima",
-   "bookId": "advanced-algebra",
-   "chapter": 2,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-quadratic-inequalities-and-the-sign-diagram",
-   "bookId": "advanced-algebra",
-   "chapter": 2,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-symmetric-reads-and-common-roots",
-   "bookId": "advanced-algebra",
-   "chapter": 2,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-location-of-roots-doors-in-intervals",
-   "bookId": "advanced-algebra",
-   "chapter": 2,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-unit-review-the-quadratic-at-depth",
-   "bookId": "advanced-algebra",
-   "chapter": 2,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-closure-failure-that-forces-i",
-   "bookId": "advanced-algebra",
-   "chapter": 3,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-conjugate-and-modulus",
-   "bookId": "advanced-algebra",
-   "chapter": 3,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-negative-discriminants-the-doors-turn-complex",
-   "bookId": "advanced-algebra",
-   "chapter": 3,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-argand-plane-polar-form-and-the-argument",
-   "bookId": "advanced-algebra",
-   "chapter": 3,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-de-moivre-roots-of-unity-and-the-complex-loci",
-   "bookId": "advanced-algebra",
-   "chapter": 3,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-complex-numbers-unit-3-review",
-   "bookId": "advanced-algebra",
-   "chapter": 3,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-arithmetic-geometric-mean-inequality",
-   "bookId": "advanced-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-weighted-am-gm-and-its-consequences",
-   "bookId": "advanced-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-cauchy-schwarz-and-engels-form",
-   "bookId": "advanced-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-rearrangement-and-chebyshev-inequalities",
-   "bookId": "advanced-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-jensens-inequality-and-convexity",
-   "bookId": "advanced-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-absolute-value-at-depth-the-triangle-inequality",
-   "bookId": "advanced-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-classical-inequalities-unit-4-review",
-   "bookId": "advanced-algebra",
-   "chapter": 4,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-arithmetic-progressions-the-constant-climb",
-   "bookId": "advanced-algebra",
-   "chapter": 5,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-geometric-progressions-and-the-infinite-tail",
-   "bookId": "advanced-algebra",
-   "chapter": 5,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-harmonic-and-arithmetico-geometric-progressions",
-   "bookId": "advanced-algebra",
-   "chapter": 5,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-special-series-and-the-method-of-differences",
-   "bookId": "advanced-algebra",
-   "chapter": 5,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-sigma-notation-and-the-classical-power-sums",
-   "bookId": "advanced-algebra",
-   "chapter": 5,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-recurring-series-and-the-scale-of-relation",
-   "bookId": "advanced-algebra",
-   "chapter": 5,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-sequences-and-series-unit-5-review",
-   "bookId": "advanced-algebra",
-   "chapter": 5,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-fundamental-principle-of-counting",
-   "bookId": "advanced-algebra",
-   "chapter": 6,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-factorials-and-the-counting-toolkit",
-   "bookId": "advanced-algebra",
-   "chapter": 6,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-permutations-the-arrangement-count",
-   "bookId": "advanced-algebra",
-   "chapter": 6,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-circular-and-restricted-permutations",
-   "bookId": "advanced-algebra",
-   "chapter": 6,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-combinations-the-selection-count",
-   "bookId": "advanced-algebra",
-   "chapter": 6,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-distributions-and-the-classic-counting-puzzles",
-   "bookId": "advanced-algebra",
-   "chapter": 6,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-counting-permutations-combinations-unit-6-review",
-   "bookId": "advanced-algebra",
-   "chapter": 6,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-mathematical-induction-the-domino-principle",
-   "bookId": "advanced-algebra",
-   "chapter": 7,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-binomial-theorem-proved",
-   "bookId": "advanced-algebra",
-   "chapter": 7,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-binomial-theorem-any-index",
-   "bookId": "advanced-algebra",
-   "chapter": 7,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-multinomial-theorem",
-   "bookId": "advanced-algebra",
-   "chapter": 7,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-binomial-coefficients-at-work",
-   "bookId": "advanced-algebra",
-   "chapter": 7,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-binomial-applications-and-approximations",
-   "bookId": "advanced-algebra",
-   "chapter": 7,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-induction-binomial-theorem-unit-7-review",
-   "bookId": "advanced-algebra",
-   "chapter": 7,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-how-many-roots-degree-n-n-roots",
-   "bookId": "advanced-algebra",
-   "chapter": 8,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-descartes-rule-of-signs",
-   "bookId": "advanced-algebra",
-   "chapter": 8,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-cubics-and-quartics-the-symmetric-functions",
-   "bookId": "advanced-algebra",
-   "chapter": 8,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-cardan-and-ferrari-the-cubic-and-quartic-solved",
-   "bookId": "advanced-algebra",
-   "chapter": 8,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-transformation-of-equations",
-   "bookId": "advanced-algebra",
-   "chapter": 8,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-reciprocal-equations",
-   "bookId": "advanced-algebra",
-   "chapter": 8,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-theory-of-equations-unit-8-review",
-   "bookId": "advanced-algebra",
-   "chapter": 8,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-exponential-family-every-real-index",
-   "bookId": "advanced-algebra",
-   "chapter": 9,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-logarithms-the-inverse-machine",
-   "bookId": "advanced-algebra",
-   "chapter": 9,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-laws-of-logarithms-and-the-change-of-base",
-   "bookId": "advanced-algebra",
-   "chapter": 9,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-logarithmic-and-exponential-equations",
-   "bookId": "advanced-algebra",
-   "chapter": 9,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-exponential-and-logarithmic-series",
-   "bookId": "advanced-algebra",
-   "chapter": 9,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-logarithm-tables-characteristic-mantissa-and-antilogarithm",
-   "bookId": "advanced-algebra",
-   "chapter": 9,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-exponentials-and-logarithms-unit-9-review",
-   "bookId": "advanced-algebra",
-   "chapter": 9,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-competition-algebra-the-advanced-craft",
-   "bookId": "advanced-algebra",
-   "chapter": 10,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-functional-equations-building-functions-from-rules",
-   "bookId": "advanced-algebra",
-   "chapter": 10,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-book-in-one-page-synthesis",
-   "bookId": "advanced-algebra",
-   "chapter": 10,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-doorstep-limits-and-the-changing-output",
-   "bookId": "advanced-algebra",
-   "chapter": 10,
-   "figures": 6,
-   "status": "pending"
-  },
-  {
-   "lessonId": "aa-the-synthesis-and-the-doorstep-unit-10-review",
-   "bookId": "advanced-algebra",
-   "chapter": 10,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-the-undefined-words-and-the-defined-ones",
-   "bookId": "geometry",
-   "chapter": 1,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-euclids-five-postulates-the-rules-of-the-game",
-   "bookId": "geometry",
-   "chapter": 1,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-axioms-theorems-and-the-shape-of-a-proof",
-   "bookId": "geometry",
-   "chapter": 1,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-incidence-how-points-lines-and-planes-interlock",
-   "bookId": "geometry",
-   "chapter": 1,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-angles-types-pairs-and-measures",
-   "bookId": "geometry",
-   "chapter": 2,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-parallel-lines-and-the-fifth-postulate",
-   "bookId": "geometry",
-   "chapter": 2,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-the-transversal-the-eight-angle-census",
-   "bookId": "geometry",
-   "chapter": 2,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-angle-sum-of-a-triangle-and-its-consequences",
-   "bookId": "geometry",
-   "chapter": 2,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-congruence-the-idea-of-same-shape-and-size",
-   "bookId": "geometry",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-the-congruence-criteria-sas-asa-aas-sss-rhs",
-   "bookId": "geometry",
-   "chapter": 3,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-isosceles-triangles-the-classic-consequences",
-   "bookId": "geometry",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-inequalities-in-a-triangle-sides-and-angles",
-   "bookId": "geometry",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-the-cevian-theorems-ceva-and-menelaus",
-   "bookId": "geometry",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-stewarts-theorem-and-the-median-relation",
-   "bookId": "geometry",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-similar-figures-same-shape-at-any-scale",
-   "bookId": "geometry",
-   "chapter": 4,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-the-basic-proportionality-theorem-thales",
-   "bookId": "geometry",
-   "chapter": 4,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-the-similarity-criteria-aa-sas-sss",
-   "bookId": "geometry",
-   "chapter": 4,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-pythagoras-proved-the-theorem-earned",
-   "bookId": "geometry",
-   "chapter": 4,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-rigid-motions-slides-flips-and-turns",
-   "bookId": "geometry",
-   "chapter": 5,
-   "figures": 9,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-composing-transformations-and-the-isometry-idea",
-   "bookId": "geometry",
-   "chapter": 5,
-   "figures": 11,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-line-and-rotational-symmetry",
-   "bookId": "geometry",
-   "chapter": 5,
-   "figures": 10,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-dilations-scale-factors-and-similarity-re-read",
-   "bookId": "geometry",
-   "chapter": 5,
-   "figures": 10,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-parallelograms-and-their-family-tree",
-   "bookId": "geometry",
-   "chapter": 6,
-   "figures": 10,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-the-midpoint-theorem-and-the-trapezium",
-   "bookId": "geometry",
-   "chapter": 6,
-   "figures": 9,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-polygons-vertex-side-angle-sums-convexity",
-   "bookId": "geometry",
-   "chapter": 6,
-   "figures": 10,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-chords-and-arcs-the-first-circle-theorems",
-   "bookId": "geometry",
-   "chapter": 7,
-   "figures": 10,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-angles-in-a-circle-centre-circumference-segment",
-   "bookId": "geometry",
-   "chapter": 7,
-   "figures": 9,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-tangents-and-the-alternate-segment-theorem",
-   "bookId": "geometry",
-   "chapter": 7,
-   "figures": 10,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-cyclic-quadrilaterals",
-   "bookId": "geometry",
-   "chapter": 7,
-   "figures": 9,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-power-of-a-point",
-   "bookId": "geometry",
-   "chapter": 7,
-   "figures": 9,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-ptolemy-s-theorem",
-   "bookId": "geometry",
-   "chapter": 7,
-   "figures": 10,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-common-tangents-and-centres-of-similitude",
-   "bookId": "geometry",
-   "chapter": 7,
-   "figures": 9,
-   "status": "pending"
-  },
-  {
-   "lessonId": "geo-the-nine-point-circle-and-euler-s-line",
-   "bookId": "geometry",
-   "chapter": 7,
-   "figures": 10,
-   "status": "pending"
-  },
-  {
-   "lessonId": "stat-populations-samples-data-types",
-   "bookId": "statistics",
-   "chapter": 1,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "stat-frequency-distributions-and-their-graphs",
-   "bookId": "statistics",
-   "chapter": 1,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "stat-reading-shape-before-numbers",
-   "bookId": "statistics",
-   "chapter": 1,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-the-basic-structure-and-operation-of-the-computer",
-   "bookId": "computer-fundamentals",
-   "chapter": 1,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-a-census-of-hardware-desktops-to-embedded-chips",
-   "bookId": "computer-fundamentals",
-   "chapter": 1,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-software-the-invisible-half-of-the-machine",
-   "bookId": "computer-fundamentals",
-   "chapter": 1,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-unit-1-completion-review",
-   "bookId": "computer-fundamentals",
-   "chapter": 1,
-   "figures": 2,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-input-devices-the-human-handshake",
-   "bookId": "computer-fundamentals",
-   "chapter": 2,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-output-devices-screens-printers-and-sound",
-   "bookId": "computer-fundamentals",
-   "chapter": 2,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-interacting-well-the-first-usability-instincts",
-   "bookId": "computer-fundamentals",
-   "chapter": 2,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-unit-2-completion-review",
-   "bookId": "computer-fundamentals",
-   "chapter": 2,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-bits-why-two-symbols-carry-everything",
-   "bookId": "computer-fundamentals",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-the-numbering-systems-binary-octal-hexadecimal",
-   "bookId": "computer-fundamentals",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-codes-ascii-unicode-and-bcd",
-   "bookId": "computer-fundamentals",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-text-images-and-sound-as-bits",
-   "bookId": "computer-fundamentals",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-compression-lossless-and-lossy",
-   "bookId": "computer-fundamentals",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-decimal-to-binary-conversion",
-   "bookId": "computer-fundamentals",
-   "chapter": 3,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-binary-to-decimal-conversion",
-   "bookId": "computer-fundamentals",
-   "chapter": 3,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-decimal-and-binary-number-system",
-   "bookId": "computer-fundamentals",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-unit-3-completion-review",
-   "bookId": "computer-fundamentals",
-   "chapter": 3,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-the-motherboard-the-city-plan",
-   "bookId": "computer-fundamentals",
-   "chapter": 4,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-the-processor-named-honestly",
-   "bookId": "computer-fundamentals",
-   "chapter": 4,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-the-first-memory-hierarchy",
-   "bookId": "computer-fundamentals",
-   "chapter": 4,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-buses-and-ports-how-the-pieces-talk",
-   "bookId": "computer-fundamentals",
-   "chapter": 4,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-unit-4-completion-review",
-   "bookId": "computer-fundamentals",
-   "chapter": 4,
-   "figures": 7,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-system-software-the-manager-layer",
-   "bookId": "computer-fundamentals",
-   "chapter": 5,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-application-software-the-worker-families",
-   "bookId": "computer-fundamentals",
-   "chapter": 5,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-installing-updating-and-licensing-honestly",
-   "bookId": "computer-fundamentals",
-   "chapter": 5,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-unit-5-completion-review",
-   "bookId": "computer-fundamentals",
-   "chapter": 5,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-the-network-idea",
-   "bookId": "computer-fundamentals",
-   "chapter": 6,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-the-internet-a-network-of-networks",
-   "bookId": "computer-fundamentals",
-   "chapter": 6,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-browsing-the-web-the-citizens-vocabulary",
-   "bookId": "computer-fundamentals",
-   "chapter": 6,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-unit-6-completion-review",
-   "bookId": "computer-fundamentals",
-   "chapter": 6,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-file-management-files-folders-and-the-desktop-metaphor",
-   "bookId": "computer-fundamentals",
-   "chapter": 7,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-file-formats-the-extension-contracts",
-   "bookId": "computer-fundamentals",
-   "chapter": 7,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-managing-and-protecting-your-digital-space",
-   "bookId": "computer-fundamentals",
-   "chapter": 7,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-unit-7-completion-review",
-   "bookId": "computer-fundamentals",
-   "chapter": 7,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-security-basics-for-every-user",
-   "bookId": "computer-fundamentals",
-   "chapter": 8,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-the-computer-in-society-an-honest-look",
-   "bookId": "computer-fundamentals",
-   "chapter": 8,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-the-whole-machine-map-and-the-shelf-doorstep",
-   "bookId": "computer-fundamentals",
-   "chapter": 8,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "cf-unit-8-completion-review",
-   "bookId": "computer-fundamentals",
-   "chapter": 8,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "mech-the-free-body-diagram-the-engineers-first-instrument",
-   "bookId": "engineering-mechanics",
-   "chapter": 1,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "mech-force-vectors-and-their-resultants",
-   "bookId": "engineering-mechanics",
-   "chapter": 1,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "mech-equilibrium-of-a-particle-2d-and-3d",
-   "bookId": "engineering-mechanics",
-   "chapter": 1,
-   "figures": 4,
-   "status": "pending"
-  },
-  {
-   "lessonId": "mech-moments-couples-and-their-algebra",
-   "bookId": "engineering-mechanics",
-   "chapter": 2,
-   "figures": 6,
-   "status": "pending"
-  },
-  {
-   "lessonId": "mech-distributed-loads-and-their-resultants",
-   "bookId": "engineering-mechanics",
-   "chapter": 2,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "mech-trusses-the-method-of-joints",
-   "bookId": "engineering-mechanics",
-   "chapter": 3,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "mech-trusses-the-method-of-sections",
-   "bookId": "engineering-mechanics",
-   "chapter": 3,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "mech-frames-and-machines-multi-force-members",
-   "bookId": "engineering-mechanics",
-   "chapter": 3,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "wh-how-history-is-written",
-   "bookId": "world-history",
-   "chapter": 1,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "wh-sources-literary-and-archaeological",
-   "bookId": "world-history",
-   "chapter": 1,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "wh-time-periodisation-and-the-calendar",
-   "bookId": "world-history",
-   "chapter": 1,
-   "figures": 5,
-   "status": "pending"
-  },
-  {
-   "lessonId": "wh-first-farmers-and-cities",
-   "bookId": "world-history",
-   "chapter": 2,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "wh-classical-world-greece-and-rome",
-   "bookId": "world-history",
-   "chapter": 2,
-   "figures": 3,
-   "status": "pending"
-  },
-  {
-   "lessonId": "wh-silk-roads-and-the-medieval-world",
-   "bookId": "world-history",
-   "chapter": 2,
-   "figures": 4,
-   "status": "pending"
-  }
- ]
+  "updated": "2026-11-30",
+  "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
+  "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
+  "cursor": 73,
+  "stats": {
+    "lessonsWithFigures": 297,
+    "figureTotal": 921,
+    "done": 79,
+    "pending": 218
+  },
+  "items": [
+    {
+      "lessonId": "fm-numbers-digits-place-value",
+      "bookId": "foundation-mathematics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-29",
+      "note": "figures lane run 1: 2 body figs re-audited DOM+VLM light+dark PASS (0 issues); +1 ink-sketch watercolor hero raster (VLM 5-point PASS); +1 number-line-walk solution SVG (first draft 7 badge-arc collisions caught by DOM detector, fixed by recomputation, re-audit 0 issues, VLM PASS); mobile 390 overflowX 0"
+    },
+    {
+      "lessonId": "fm-comparing-ordering-numbers",
+      "bookId": "foundation-mathematics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-30",
+      "note": "figures lane run 2: 2 body figs re-audited DOM 0 issues + strict VLM light+dark PASS (both PASS, no fixes needed); +1 storybook-watercolor towers raster (style slot 2, VLM 5-point PASS first pass, in-context light+dark PASS, 390/1280 fit); +4 solution SVGs (L1Q1 seat scan 45,306/45,036; L1Q2 bucket sort; L2Q1 slotting board 9,75,410/1,04,579; L4Q2 rotation walk 257-572-725) - all DOM 0 issues, VLM light+dark PASS, every drawn value code-verified; e2e 27/27 both viewports"
+    },
+    {
+      "lessonId": "fm-rounding-and-estimating",
+      "bookId": "foundation-mathematics",
+      "chapter": 1,
+      "figures": 7,
+      "status": "done",
+      "lastAudited": "2026-11-30",
+      "note": "figures lane run 3: 2 body figs re-audited DOM 0 issues + strict VLM light+dark PASS (cosmetic nits logged, no fixes); +1 bus-depot isometric-diorama hero raster (style slot 3, VLM 5-point PASS first pass, rally scene rejected after 3 clipped gens per the pick-another-scene law); +5 solution SVGs (L1Q1 rounding ladder 860x322; L2Q1 bus capacity bracket zoomed axis; L4Q2 wallet ladder 2,012/2,040/2,100; L5Q1 four-midpoint bound board; L6Q1 half-even cancellation pairs) - first drafts caught 21 DOM collisions (19 ladder annotations + 2 bracket labels) fixed by recomputed coordinates at the generator source, re-audit 0 issues x7; wallet ladder dark round-1 FAIL adjudicated design-artifact (cream cards ARE the dark-mode card design, page bg RGB(21,17,15) pixel-verified, 32px label gap, #166534 stroke by code); every drawn value code-verified; e2e-fm-13 ALL PASS both viewports (7 figs after expand, raster naturalWidth>0, quiz 5/5, KaTeX 0, console 0)"
+    },
+    {
+      "lessonId": "fm-addition-carrying",
+      "bookId": "foundation-mathematics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "fire 1: 2 figs PASS after fix (carry pills moved to receiving columns tens/hundreds/thousands, leaders re-attached birthing->landing; ch-02.ts)"
+    },
+    {
+      "lessonId": "fm-subtraction-borrowing",
+      "bookId": "foundation-mathematics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-multiplication-repeated-addition",
+      "bookId": "foundation-mathematics",
+      "chapter": 2,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-division-remainders-zero",
+      "bookId": "foundation-mathematics",
+      "chapter": 2,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-order-of-operations",
+      "bookId": "foundation-mathematics",
+      "chapter": 2,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-divisibility-and-its-tests",
+      "bookId": "foundation-mathematics",
+      "chapter": 3,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "fire 1: fig PASS after fix (caption+aria six->seven screens to match the 7 drawn boxes; ch-03.ts)"
+    },
+    {
+      "lessonId": "fm-prime-numbers-factorisation",
+      "bookId": "foundation-mathematics",
+      "chapter": 3,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-highest-common-factor",
+      "bookId": "foundation-mathematics",
+      "chapter": 3,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-lowest-common-multiple",
+      "bookId": "foundation-mathematics",
+      "chapter": 3,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-hcf-lcm-and-how-they-relate",
+      "bookId": "foundation-mathematics",
+      "chapter": 3,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-idea-of-a-fraction",
+      "bookId": "foundation-mathematics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-equivalent-fractions-simplification",
+      "bookId": "foundation-mathematics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-comparing-fractions",
+      "bookId": "foundation-mathematics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-adding-subtracting-fractions",
+      "bookId": "foundation-mathematics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-multiplying-dividing-fractions",
+      "bookId": "foundation-mathematics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-decimal-places-and-the-point",
+      "bookId": "foundation-mathematics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-decimals-and-fractions-two-ways",
+      "bookId": "foundation-mathematics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-operating-on-decimals",
+      "bookId": "foundation-mathematics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-percent-and-its-meaning",
+      "bookId": "foundation-mathematics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-percentage-change-discounts-simple-interest",
+      "bookId": "foundation-mathematics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-ratio-as-a-comparison",
+      "bookId": "foundation-mathematics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-12",
+      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+    },
+    {
+      "lessonId": "fm-rates-and-unit-rates",
+      "bookId": "foundation-mathematics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-proportion-and-cross-multiplication",
+      "bookId": "foundation-mathematics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-direct-and-inverse-variation",
+      "bookId": "foundation-mathematics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-scaling-maps-models-and-recipes",
+      "bookId": "foundation-mathematics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-negative-numbers-why-they-exist",
+      "bookId": "foundation-mathematics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-adding-subtracting-integers",
+      "bookId": "foundation-mathematics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-multiplying-integers-sign-rules",
+      "bookId": "foundation-mathematics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-absolute-value-as-distance",
+      "bookId": "foundation-mathematics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-points-lines-and-planes",
+      "bookId": "foundation-mathematics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-angles-and-their-measurement",
+      "bookId": "foundation-mathematics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-parallel-lines-and-transversals",
+      "bookId": "foundation-mathematics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-triangles-and-the-angle-sum",
+      "bookId": "foundation-mathematics",
+      "chapter": 8,
+      "figures": 3,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+    },
+    {
+      "lessonId": "fm-perimeter-and-area-rectangles-triangles-circles",
+      "bookId": "foundation-mathematics",
+      "chapter": 8,
+      "figures": 4,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "job 527779 fire 1 (v2): 3 body figs PASS + enrichment pass C added the parallelogram/rhombus body fig (VLM PASS after bracket fix) + 4 solution visual aids (VLM PASS); verify-unit-8 BA pins green"
+    },
+    {
+      "lessonId": "fm-units-as-agreements",
+      "bookId": "foundation-mathematics",
+      "chapter": 9,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "job 527779 fire 1: both figs PASS (DOM 0 + domvalues CLEAN + VLM strict); one montage scale-claim DISMISSED on pixel+source evidence (rows all x=167..531 flush); pass B: no solution figures — the two body figs already carry the exercise patterns, decoration refused"
+    },
+    {
+      "lessonId": "fm-the-metric-system",
+      "bookId": "foundation-mathematics",
+      "chapter": 9,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "job 527779 fire 1: staircase FIXED (3 layer-1 TEXT/PATH overlaps — hops re-anchored to platform right-ends + takeoff dots) then VLM PASS; rails PASS; pass B added the courier-box solution figure (VLM PASS)"
+    },
+    {
+      "lessonId": "fm-converting-units-without-memorising-tables",
+      "bookId": "foundation-mathematics",
+      "chapter": 9,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "job 527779 fire 1: both figs PASS; pass B added the return-pipeline solution figure (caption escape-repair: quadruple backslashes halved) — VLM PASS"
+    },
+    {
+      "lessonId": "fm-precision-accuracy-and-rounding-in-measurement",
+      "bookId": "foundation-mathematics",
+      "chapter": 9,
+      "figures": 3,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "job 527779 fire 2 (v2): 2 body figs PASS + NEW sig-fig-rounding body fig (digit-strip, layer-1 clean); pass B added 3 solution figs (nested interval strips, walls number-line, double-round routes — 2 label collisions FIXED in audit); verify-unit-9 extended 534→542 (AP1-AP8 pins green BEFORE prose); 9.4 sig-fig-rounding subsection authored (2 paras + fig + Illustration)."
+    },
+    {
+      "lessonId": "fm-collecting-and-tallying-data",
+      "bookId": "foundation-mathematics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "job 527779 fire 2 (v2): both figs PASS (DOM 0 + domvalues CLEAN + VLM light+dark); pass B added the live-regroup solution fig (footer collision FIXED + teal stroke-count corrected in audit: strokes 9/10/11 only); scope guards held (no grouped intervals — deliberate)."
+    },
+    {
+      "lessonId": "fm-bar-charts-line-graphs-and-pie-charts",
+      "bookId": "foundation-mathematics",
+      "chapter": 10,
+      "figures": 5,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "job 527779 fire 2 (v2): 4 body figs PASS + NEW pictograph body fig (absolute coords after layer-1 CLIP fix on translate-groups); pass B added 3 solution figs (sapling stair-steps, two-pies same-angle, cross-chart scale trap); verify-unit-10 extended 301→311 (AQ pictograph pins green BEFORE prose); 10.2 pictograph subsection authored (key law, half-symbol, unequal-symbol Caution, NCERT-6 fegp104 ground)."
+    },
+    {
+      "lessonId": "fm-reading-graphs-critically",
+      "bookId": "foundation-mathematics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "job 527779 fire 2 (v2): both figs PASS (DOM 0 + VLM light+dark, one pixel-scale nitpick dismissed); pass B added 2 solution figs (cross-chart twin-scales, heat third-variable); no enrichment warranted (scope guards match sources)."
+    },
+    {
+      "lessonId": "fm-mean-median-and-mode",
+      "bookId": "foundation-mathematics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "job 527779 fire 2 (v2): both figs PASS (DOM 0 + VLM light+dark); pass B added 2 solution figs (outlier drag before/after — flag overlap FIXED; combined-mean seesaw — summary lines enlarged font 13 after a legibility-rooted misread); no enrichment warranted (rich vs sources)."
+    },
+    {
+      "lessonId": "fm-patterns-and-rules",
+      "bookId": "foundation-mathematics",
+      "chapter": 11,
+      "figures": 3,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "fm-patterns-to-formulas",
+      "bookId": "foundation-mathematics",
+      "chapter": 11,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "fm-letter-for-the-unknown",
+      "bookId": "foundation-mathematics",
+      "chapter": 11,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-architecture-of-counting-successors-order",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 1,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-induction-proving-for-every-number",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 1,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-least-number-principle-recursion",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 1,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-division-with-rest-the-division-algorithm",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 2,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-17",
+      "note": "VLM strict PASS (08:30 fire 2026-11-17: body fig PASS untouched with one pixel-dismissed nit; B: 4 sol figs added, 1 real fix on the clock join + 1 pixel-evidence dismissal; accuracy catch: the clock walk’s four wrapped transitions corrected to the true 12-cycle; C: 3 enrichments)"
+    },
+    {
+      "lessonId": "ans-the-algebra-of-divisibility",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 2,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-euclidean-algorithm-proven-bezout-identity",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 2,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-linear-diophantine-equations",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 2,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-18",
+      "note": "fire 2026-11-18 08:30 IST: body lattice figure PASS untouched (DOM 0 + VLM strict + dark-mode crop PASS; 40 px/unit vertical and 30 px/unit horizontal schematic scales re-derived by the auditor); B: 3 sol figs added (t-axis empty-window grips on L2-Q1 first-pass PASS; the ₹100 pay lattice on example 3 FAIL→2 fixes→PASS — gridline endpoints vs the \"(20, 0)\" label box on the DOM gate, then the step arrow’s skewed offset on the strict VLM; C: 3 enrichments (full-pipeline example 14x+21y=77 as Illustration 4; gatekeeper-gcd insight callout; count-at-a-glance insight callout)"
+    },
+    {
+      "lessonId": "ans-representation-theorem-unique-name",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 3,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-converting-between-bases",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 3,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-arithmetic-in-other-bases",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 3,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-binary-hex-machine",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 3,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-primes-never-end-euclid-and-the-sieve",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 4,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-20",
+      "note": "VLM strict PASS (run 2026-11-20: body figure 1 fixed then PASS over two rounds — legend wording + unit-1 boxed-in-grey; DOM gate 0 expanded)"
+    },
+    {
+      "lessonId": "ans-fundamental-theorem-of-arithmetic",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 4,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-21",
+      "note": "run 2026-11-21: body figure VLM strict PASS first time (light+dark, DOM 0); 4 solution figures added (cascade 2025 — 3 fix rounds; lattice 100 first-pass; trial band 2047 — 1 fix round; pairing mirror 36 first-pass), expanded DOM gate 0; verifier section AS 392/0"
+    },
+    {
+      "lessonId": "ans-divisors-from-dna-divisor-counts",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 4,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-21",
+      "note": "run 2026-11-21 16:30 IST: body figure VLM strict PASS after 1 fix round (footer clip; light+dark; DOM 0); 5 solution figures added (amicable loop on example-2, shape tree k=12 on example-4, divisor-pair rectangles on L1-Q1, min–max exponent duel on L2-Q2, census bars on L2-Q3 — 2 first-pass, 3 after fix rounds incl. 2 browser-font catches), expanded DOM gate 0 on all 6 svgs; verifier section AT 423/0; pack v28; next: ANS 4.4"
+    },
+    {
+      "lessonId": "ans-how-the-primes-are-distributed",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 4,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-21",
+      "note": "run 2026-11-21 17:00 IST: body figure VLM strict PASS after 1 fix round (triplet label clip; bracket + dot flags outvoted by pixel evidence; light+dark; DOM 0); 4 solution figures added (Bertrand windows on L2-Q3, first-gaps bands on L3-Q1, π-difference bars on example-2, seven-twins line on L1-Q3 — 2 first-pass, 2 after 1 round), expanded DOM gate 0 on all 5 svgs; verifier section AU 435/0 incl. fresh π(10⁷) sieve; pack v30; ANS ch-4 complete 4/4"
+    },
+    {
+      "lessonId": "ans-remainders-become-numbers-congruence-defined",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 5,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-21",
+      "note": "job 538572 fire 3 (cron 0,30 * * * ? IST): 2 body figs audited (FIXED→PASS one round each via viewBox widening to give clipped SVG-internal captions ≥20px margin) + 3 Pass B solution figs added (Ex1 clock 3+1000→7, L1-Q2 dual-arc clock both→4, L2-Q1 residue-class column [4] mod 9) + 3 Pass C enrichments (calendar mod-7 example, negative-residue example, L4-Q3 calendar 365 days). VLM strict PASS ×5; static XML DOM gate 0 issues modulo 2 false-positive heuristic flags (pixel measurement overruled); audit-svg-overlaps.sh dev-server-blocked (offline substitution)."
+    },
+    {
+      "lessonId": "ans-why-the-divisibility-tests-work",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 5,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-21",
+      "note": "job 538572 fire (cron 0,30 * * * ? IST): 1 body fig audited (VLM PASS first time, untouched) + 3 Pass B solution figs added (Ex4 alternating-sum 918082, Ex5 truncation chain 3584, L6-Q1 mod-7 weights 3584 — 2 first-pass PASS + 1 FIXED box-padding one round) + 2 Pass C enrichments (insight callout \"Why coprime? disjoint prime factors\", L4-Q3 block engine on 1234567). VLM strict PASS x4; static DOM gate 0; audit-svg-overlaps.sh dev-server-blocked (offline substitution)."
+    },
+    {
+      "lessonId": "ans-unit-digit-cycles-of-powers",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 5,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-21",
+      "note": "job 538572 fire (cron 0,30 * * * ? IST): 1 body fig PASS first time + 3 Pass B solution figs (2 first-pass + 1 FIXED labels) + 2 Pass C enrichments (cube census example + L5 7^7^7 power tower). VLM PASS x4."
+    },
+    {
+      "lessonId": "ans-linear-congruences-glimpse-of-fermat",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 5,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-21",
+      "note": "job 538572 fire (cron 0,30 * * * ? IST): 1 body fig PASS first time + 3 Pass B solution figs (all first-pass PASS) + 2 Pass C enrichments (non-coprime CRT questions) + 1 accuracy catch (fixed previous fire duplicate-kind TS defect). VLM PASS x4."
+    },
+    {
+      "lessonId": "ans-closure-failures-that-force-extension",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 6,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-constructing-the-integers-from-the-naturals",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 6,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-11"
+    },
+    {
+      "lessonId": "ans-the-laws-of-integer-arithmetic",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 6,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-24",
+      "note": "VLM strict PASS (body mirror map untouched; 4 solution figs added, 2 first-time 2 one-fix-round; run 2026-11-24)"
+    },
+    {
+      "lessonId": "ans-from-fractions-to-the-rational-system",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 7,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-25",
+      "note": "audit-bot v2 run 2026-11-25: body figure VLM strict PASS light+dark untouched (margins >=8, static XML 0); 4 solution figures added and PASS (generator /home/z/my-project/scripts/audit-figs-7-1.py); offline gates used (dev-server DOM gate NAV FAIL precedent)"
+    },
+    {
+      "lessonId": "ans-the-field-laws-division-joins-the-family",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 7,
+      "figures": 1,
+      "status": "done",
+      "lastAudited": "2026-11-26",
+      "note": "fire 2026-11-26 (job 538572): body mirror-map FIXED (7 of 11 labels anchored to the mirror pair instead of the dot's own pair; diagonal drawn at screen slope -1.326 instead of the true mirror line through (1,1) — rebuilt at equal 48px/48px axis scales so the seat-swap is a Euclidean reflection, arrows re-rimmed rim-to-rim, axis-caption/dot collision caught by the offline DOM gate; VLM strict round-2 PASS light) + 5 solution figures added (4 first-pass VLM PASS, 1 after one clarity fix round); offline static XML + pixel-margin substitution (audit-svg-overlaps.sh NAV FAIL, 11th consecutive)"
+    },
+    {
+      "lessonId": "ans-density-and-the-decimal-mirror-proven",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 7,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-26",
+      "note": "job 548524 fire (cron 0,30 * * * ? IST, v2 + authoring directive): 2 body figs audited (both FIXED→PASS: fig1 caption collision + 4→0 arrow re-attached to r=4; fig2 scale-note hundredth→thousandth mislabel removed as scale-ambiguous + callout re-anchored) + 2 Pass B solution figs added (L2-Q1 5/12 tail-then-self-loop machine with digit strip — 1 real label-collision fix; L3-Q2 two-names-one-point line — first-pass) + 2 Pass C enrichments (new L5 set: full-box sweep 7/17/19 + 0.(6)+0.(1) two routes; cyclic-142857 insight callout) + 1 accuracy catch (4 scrambled quiz option-references reworded to ordinals, keys untouched). VLM strict PASS x4; offline gates; verifier 281→295/295; tsc 0."
+    },
+    {
+      "lessonId": "ans-the-diagonal-that-broke-the-rationals",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ans-the-family-of-irrationals",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ans-how-irrationals-behave",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 8,
+      "figures": 1,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ans-completeness-the-line-without-holes",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 8,
+      "figures": 1,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ans-square-and-cube-root-crafts",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 8,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "VLM strict PASS (audit turn: gnomon + division panel, 2 clipping catches fixed)"
+    },
+    {
+      "lessonId": "ans-tallies-groupings-and-additive-systems",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ans-place-value-before-its-time-babylon-and-mesoamerica",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ans-the-indian-decimal-revolution-and-zero",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ans-the-great-extension-story",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 10,
+      "figures": 1,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ans-numbers-that-guard-data-checksums-and-casting-out-nines",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ans-the-toolkit-synthesis",
+      "bookId": "arithmetic-and-number-systems",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-from-arithmetic-to-algebra",
+      "bookId": "elementary-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-expressions-terms-like-terms",
+      "bookId": "elementary-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-evaluating-expressions-substitution-and-formulas",
+      "bookId": "elementary-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-translating-words-into-symbols",
+      "bookId": "elementary-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-powers-and-the-laws-of-exponents",
+      "bookId": "elementary-algebra",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-zero-and-negative-exponents-another-repair",
+      "bookId": "elementary-algebra",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-scientific-notation-and-orders-of-magnitude",
+      "bookId": "elementary-algebra",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-what-a-polynomial-is-terms-degree-and-family",
+      "bookId": "elementary-algebra",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-adding-subtracting-and-multiplying-polynomials",
+      "bookId": "elementary-algebra",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-special-products-the-identities-proved",
+      "bookId": "elementary-algebra",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-dividing-polynomials-long-division-and-the-remainder-theorem",
+      "bookId": "elementary-algebra",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-common-factors-and-grouping",
+      "bookId": "elementary-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-factoring-quadratic-trinomials",
+      "bookId": "elementary-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-identities-as-factorizations",
+      "bookId": "elementary-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-factor-theorem-and-cubics",
+      "bookId": "elementary-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-hcf-and-lcm-of-expressions",
+      "bookId": "elementary-algebra",
+      "chapter": 4,
+      "figures": 3,
+      "status": "done",
+      "lastAudited": "2026-11-13",
+      "note": "job 527779 fire 1 (priority insert, run 95 fresh lesson): 3 body figs PASS (DOM 0 + domvalues CLEAN + VLM strict incl the Euclid disloyal-scalar chain); pass B added the three-shelf trap solution figure (VLM PASS)"
+    },
+    {
+      "lessonId": "al-what-an-equation-is-the-balance-principle",
+      "bookId": "elementary-algebra",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-solving-linear-equations",
+      "bookId": "elementary-algebra",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-the-three-verdicts-one-none-infinitely-many",
+      "bookId": "elementary-algebra",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-equations-in-two-variables",
+      "bookId": "elementary-algebra",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-substitution-and-elimination",
+      "bookId": "elementary-algebra",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-consistency-the-geometry-of-two-lines",
+      "bookId": "elementary-algebra",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-one-linear-one-quadratic",
+      "bookId": "elementary-algebra",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-order-and-the-solution-set",
+      "bookId": "elementary-algebra",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-solving-linear-inequalities",
+      "bookId": "elementary-algebra",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-compound-inequalities-and-applications",
+      "bookId": "elementary-algebra",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-rational-expressions-simplify-first",
+      "bookId": "elementary-algebra",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-operating-on-algebraic-fractions",
+      "bookId": "elementary-algebra",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-fractional-equations-and-extraneous-roots",
+      "bookId": "elementary-algebra",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-quadratics-and-factoring-solutions",
+      "bookId": "elementary-algebra",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-completing-the-square-derived",
+      "bookId": "elementary-algebra",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-the-quadratic-formula-and-the-discriminant",
+      "bookId": "elementary-algebra",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-roots-and-coefficients-viete-relations",
+      "bookId": "elementary-algebra",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-the-coordinate-plane-and-linear-graphs",
+      "bookId": "elementary-algebra",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-slope-the-steepness-theorem",
+      "bookId": "elementary-algebra",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-the-parabola-quadratic-graphs-and-vertices",
+      "bookId": "elementary-algebra",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-word-problems-the-toolkit-at-work",
+      "bookId": "elementary-algebra",
+      "chapter": 11,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-competition-algebra-identities-and-substitutions",
+      "bookId": "elementary-algebra",
+      "chapter": 11,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-the-function-idea-the-doorstep",
+      "bookId": "elementary-algebra",
+      "chapter": 11,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-ratio-laws-and-the-componendo-family",
+      "bookId": "elementary-algebra",
+      "chapter": 12,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-variation-the-algebra-of-constants",
+      "bookId": "elementary-algebra",
+      "chapter": 12,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-continued-proportion-and-mean-proportionals",
+      "bookId": "elementary-algebra",
+      "chapter": 12,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "al-unit-review-ratio-proportion-and-variation",
+      "bookId": "elementary-algebra",
+      "chapter": 12,
+      "figures": 1,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-relations-the-set-of-pairs-view",
+      "bookId": "advanced-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "VLM strict PASS (run 90: arrow diagram + mod-5 classes)"
+    },
+    {
+      "lessonId": "aa-one-one-and-onto-classifying-the-machines",
+      "bookId": "advanced-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "VLM strict PASS (run 90: probe twins + pigeonhole panel)"
+    },
+    {
+      "lessonId": "aa-composition-machines-in-series",
+      "bookId": "advanced-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "VLM strict PASS (run 91, 4 passes: conveyor + inheritance wirings)"
+    },
+    {
+      "lessonId": "aa-inverse-functions-the-machine-undone",
+      "bookId": "advanced-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "done",
+      "lastAudited": "2026-11-11",
+      "note": "VLM strict PASS (run 91: three-panel verdict rebuilt honestly + mirror)"
+    },
+    {
+      "lessonId": "aa-function-zoo-modulus-signum-gif-elementary-catalog",
+      "bookId": "advanced-algebra",
+      "chapter": 1,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-even-and-odd-functions-and-extensions",
+      "bookId": "advanced-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-graph-transformations-shifts-stretches-flips-gif",
+      "bookId": "advanced-algebra",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-period-census-periods-of-transformed-and-composite-functions",
+      "bookId": "advanced-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-unit-review-functions-as-objects",
+      "bookId": "advanced-algebra",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-vertex-form-at-work-maxima-and-minima",
+      "bookId": "advanced-algebra",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-quadratic-inequalities-and-the-sign-diagram",
+      "bookId": "advanced-algebra",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-symmetric-reads-and-common-roots",
+      "bookId": "advanced-algebra",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-location-of-roots-doors-in-intervals",
+      "bookId": "advanced-algebra",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-unit-review-the-quadratic-at-depth",
+      "bookId": "advanced-algebra",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-closure-failure-that-forces-i",
+      "bookId": "advanced-algebra",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-conjugate-and-modulus",
+      "bookId": "advanced-algebra",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-negative-discriminants-the-doors-turn-complex",
+      "bookId": "advanced-algebra",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-argand-plane-polar-form-and-the-argument",
+      "bookId": "advanced-algebra",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-de-moivre-roots-of-unity-and-the-complex-loci",
+      "bookId": "advanced-algebra",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-complex-numbers-unit-3-review",
+      "bookId": "advanced-algebra",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-arithmetic-geometric-mean-inequality",
+      "bookId": "advanced-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-weighted-am-gm-and-its-consequences",
+      "bookId": "advanced-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-cauchy-schwarz-and-engels-form",
+      "bookId": "advanced-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-rearrangement-and-chebyshev-inequalities",
+      "bookId": "advanced-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-jensens-inequality-and-convexity",
+      "bookId": "advanced-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-absolute-value-at-depth-the-triangle-inequality",
+      "bookId": "advanced-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-classical-inequalities-unit-4-review",
+      "bookId": "advanced-algebra",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-arithmetic-progressions-the-constant-climb",
+      "bookId": "advanced-algebra",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-geometric-progressions-and-the-infinite-tail",
+      "bookId": "advanced-algebra",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-harmonic-and-arithmetico-geometric-progressions",
+      "bookId": "advanced-algebra",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-special-series-and-the-method-of-differences",
+      "bookId": "advanced-algebra",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-sigma-notation-and-the-classical-power-sums",
+      "bookId": "advanced-algebra",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-recurring-series-and-the-scale-of-relation",
+      "bookId": "advanced-algebra",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-sequences-and-series-unit-5-review",
+      "bookId": "advanced-algebra",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-fundamental-principle-of-counting",
+      "bookId": "advanced-algebra",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-factorials-and-the-counting-toolkit",
+      "bookId": "advanced-algebra",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-permutations-the-arrangement-count",
+      "bookId": "advanced-algebra",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-circular-and-restricted-permutations",
+      "bookId": "advanced-algebra",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-combinations-the-selection-count",
+      "bookId": "advanced-algebra",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-distributions-and-the-classic-counting-puzzles",
+      "bookId": "advanced-algebra",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-counting-permutations-combinations-unit-6-review",
+      "bookId": "advanced-algebra",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-mathematical-induction-the-domino-principle",
+      "bookId": "advanced-algebra",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-binomial-theorem-proved",
+      "bookId": "advanced-algebra",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-binomial-theorem-any-index",
+      "bookId": "advanced-algebra",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-multinomial-theorem",
+      "bookId": "advanced-algebra",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-binomial-coefficients-at-work",
+      "bookId": "advanced-algebra",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-binomial-applications-and-approximations",
+      "bookId": "advanced-algebra",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-induction-binomial-theorem-unit-7-review",
+      "bookId": "advanced-algebra",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-how-many-roots-degree-n-n-roots",
+      "bookId": "advanced-algebra",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-descartes-rule-of-signs",
+      "bookId": "advanced-algebra",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-cubics-and-quartics-the-symmetric-functions",
+      "bookId": "advanced-algebra",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-cardan-and-ferrari-the-cubic-and-quartic-solved",
+      "bookId": "advanced-algebra",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-transformation-of-equations",
+      "bookId": "advanced-algebra",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-reciprocal-equations",
+      "bookId": "advanced-algebra",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-theory-of-equations-unit-8-review",
+      "bookId": "advanced-algebra",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-exponential-family-every-real-index",
+      "bookId": "advanced-algebra",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-logarithms-the-inverse-machine",
+      "bookId": "advanced-algebra",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-laws-of-logarithms-and-the-change-of-base",
+      "bookId": "advanced-algebra",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-logarithmic-and-exponential-equations",
+      "bookId": "advanced-algebra",
+      "chapter": 9,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-exponential-and-logarithmic-series",
+      "bookId": "advanced-algebra",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-logarithm-tables-characteristic-mantissa-and-antilogarithm",
+      "bookId": "advanced-algebra",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-exponentials-and-logarithms-unit-9-review",
+      "bookId": "advanced-algebra",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-competition-algebra-the-advanced-craft",
+      "bookId": "advanced-algebra",
+      "chapter": 10,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-functional-equations-building-functions-from-rules",
+      "bookId": "advanced-algebra",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-book-in-one-page-synthesis",
+      "bookId": "advanced-algebra",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-doorstep-limits-and-the-changing-output",
+      "bookId": "advanced-algebra",
+      "chapter": 10,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "aa-the-synthesis-and-the-doorstep-unit-10-review",
+      "bookId": "advanced-algebra",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-the-undefined-words-and-the-defined-ones",
+      "bookId": "geometry",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-euclids-five-postulates-the-rules-of-the-game",
+      "bookId": "geometry",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-axioms-theorems-and-the-shape-of-a-proof",
+      "bookId": "geometry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-incidence-how-points-lines-and-planes-interlock",
+      "bookId": "geometry",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-angles-types-pairs-and-measures",
+      "bookId": "geometry",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-parallel-lines-and-the-fifth-postulate",
+      "bookId": "geometry",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-the-transversal-the-eight-angle-census",
+      "bookId": "geometry",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-angle-sum-of-a-triangle-and-its-consequences",
+      "bookId": "geometry",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-congruence-the-idea-of-same-shape-and-size",
+      "bookId": "geometry",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-the-congruence-criteria-sas-asa-aas-sss-rhs",
+      "bookId": "geometry",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-isosceles-triangles-the-classic-consequences",
+      "bookId": "geometry",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-inequalities-in-a-triangle-sides-and-angles",
+      "bookId": "geometry",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-the-cevian-theorems-ceva-and-menelaus",
+      "bookId": "geometry",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-stewarts-theorem-and-the-median-relation",
+      "bookId": "geometry",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-similar-figures-same-shape-at-any-scale",
+      "bookId": "geometry",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-the-basic-proportionality-theorem-thales",
+      "bookId": "geometry",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-the-similarity-criteria-aa-sas-sss",
+      "bookId": "geometry",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-pythagoras-proved-the-theorem-earned",
+      "bookId": "geometry",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-rigid-motions-slides-flips-and-turns",
+      "bookId": "geometry",
+      "chapter": 5,
+      "figures": 9,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-composing-transformations-and-the-isometry-idea",
+      "bookId": "geometry",
+      "chapter": 5,
+      "figures": 11,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-line-and-rotational-symmetry",
+      "bookId": "geometry",
+      "chapter": 5,
+      "figures": 10,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-dilations-scale-factors-and-similarity-re-read",
+      "bookId": "geometry",
+      "chapter": 5,
+      "figures": 10,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-parallelograms-and-their-family-tree",
+      "bookId": "geometry",
+      "chapter": 6,
+      "figures": 10,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-the-midpoint-theorem-and-the-trapezium",
+      "bookId": "geometry",
+      "chapter": 6,
+      "figures": 9,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-polygons-vertex-side-angle-sums-convexity",
+      "bookId": "geometry",
+      "chapter": 6,
+      "figures": 10,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-chords-and-arcs-the-first-circle-theorems",
+      "bookId": "geometry",
+      "chapter": 7,
+      "figures": 10,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-angles-in-a-circle-centre-circumference-segment",
+      "bookId": "geometry",
+      "chapter": 7,
+      "figures": 9,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-tangents-and-the-alternate-segment-theorem",
+      "bookId": "geometry",
+      "chapter": 7,
+      "figures": 10,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-cyclic-quadrilaterals",
+      "bookId": "geometry",
+      "chapter": 7,
+      "figures": 9,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-power-of-a-point",
+      "bookId": "geometry",
+      "chapter": 7,
+      "figures": 9,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-ptolemy-s-theorem",
+      "bookId": "geometry",
+      "chapter": 7,
+      "figures": 10,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-common-tangents-and-centres-of-similitude",
+      "bookId": "geometry",
+      "chapter": 7,
+      "figures": 9,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-the-nine-point-circle-and-euler-s-line",
+      "bookId": "geometry",
+      "chapter": 7,
+      "figures": 10,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-the-compass-and-straightedge-discipline",
+      "bookId": "geometry",
+      "chapter": 8,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-bisectors-perpendiculars-and-standard-triangles",
+      "bookId": "geometry",
+      "chapter": 8,
+      "figures": 9,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-tangents-and-similar-figures-by-construction",
+      "bookId": "geometry",
+      "chapter": 8,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-inscribed-circumscribed-and-the-regular-polygons",
+      "bookId": "geometry",
+      "chapter": 8,
+      "figures": 9,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-populations-samples-data-types",
+      "bookId": "statistics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-frequency-distributions-and-their-graphs",
+      "bookId": "statistics",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-reading-shape-before-numbers",
+      "bookId": "statistics",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-the-mean-ungrouped-and-grouped",
+      "bookId": "statistics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-median-and-mode",
+      "bookId": "statistics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-the-empirical-relation-and-combined-means",
+      "bookId": "statistics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-the-basic-structure-and-operation-of-the-computer",
+      "bookId": "computer-fundamentals",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-a-census-of-hardware-desktops-to-embedded-chips",
+      "bookId": "computer-fundamentals",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-software-the-invisible-half-of-the-machine",
+      "bookId": "computer-fundamentals",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-unit-1-completion-review",
+      "bookId": "computer-fundamentals",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-input-devices-the-human-handshake",
+      "bookId": "computer-fundamentals",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-output-devices-screens-printers-and-sound",
+      "bookId": "computer-fundamentals",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-interacting-well-the-first-usability-instincts",
+      "bookId": "computer-fundamentals",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-unit-2-completion-review",
+      "bookId": "computer-fundamentals",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-bits-why-two-symbols-carry-everything",
+      "bookId": "computer-fundamentals",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-the-numbering-systems-binary-octal-hexadecimal",
+      "bookId": "computer-fundamentals",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-codes-ascii-unicode-and-bcd",
+      "bookId": "computer-fundamentals",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-text-images-and-sound-as-bits",
+      "bookId": "computer-fundamentals",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-compression-lossless-and-lossy",
+      "bookId": "computer-fundamentals",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-decimal-to-binary-conversion",
+      "bookId": "computer-fundamentals",
+      "chapter": 3,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-binary-to-decimal-conversion",
+      "bookId": "computer-fundamentals",
+      "chapter": 3,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-decimal-and-binary-number-system",
+      "bookId": "computer-fundamentals",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-unit-3-completion-review",
+      "bookId": "computer-fundamentals",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-the-motherboard-the-city-plan",
+      "bookId": "computer-fundamentals",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-the-processor-named-honestly",
+      "bookId": "computer-fundamentals",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-the-first-memory-hierarchy",
+      "bookId": "computer-fundamentals",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-buses-and-ports-how-the-pieces-talk",
+      "bookId": "computer-fundamentals",
+      "chapter": 4,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-unit-4-completion-review",
+      "bookId": "computer-fundamentals",
+      "chapter": 4,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-system-software-the-manager-layer",
+      "bookId": "computer-fundamentals",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-application-software-the-worker-families",
+      "bookId": "computer-fundamentals",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-installing-updating-and-licensing-honestly",
+      "bookId": "computer-fundamentals",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-unit-5-completion-review",
+      "bookId": "computer-fundamentals",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-the-network-idea",
+      "bookId": "computer-fundamentals",
+      "chapter": 6,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-the-internet-a-network-of-networks",
+      "bookId": "computer-fundamentals",
+      "chapter": 6,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-browsing-the-web-the-citizens-vocabulary",
+      "bookId": "computer-fundamentals",
+      "chapter": 6,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-unit-6-completion-review",
+      "bookId": "computer-fundamentals",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-file-management-files-folders-and-the-desktop-metaphor",
+      "bookId": "computer-fundamentals",
+      "chapter": 7,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-file-formats-the-extension-contracts",
+      "bookId": "computer-fundamentals",
+      "chapter": 7,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-managing-and-protecting-your-digital-space",
+      "bookId": "computer-fundamentals",
+      "chapter": 7,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-unit-7-completion-review",
+      "bookId": "computer-fundamentals",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-security-basics-for-every-user",
+      "bookId": "computer-fundamentals",
+      "chapter": 8,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-the-computer-in-society-an-honest-look",
+      "bookId": "computer-fundamentals",
+      "chapter": 8,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-the-whole-machine-map-and-the-shelf-doorstep",
+      "bookId": "computer-fundamentals",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cf-unit-8-completion-review",
+      "bookId": "computer-fundamentals",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-the-free-body-diagram-the-engineers-first-instrument",
+      "bookId": "engineering-mechanics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-force-vectors-and-their-resultants",
+      "bookId": "engineering-mechanics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-equilibrium-of-a-particle-2d-and-3d",
+      "bookId": "engineering-mechanics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-moments-couples-and-their-algebra",
+      "bookId": "engineering-mechanics",
+      "chapter": 2,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-distributed-loads-and-their-resultants",
+      "bookId": "engineering-mechanics",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-trusses-the-method-of-joints",
+      "bookId": "engineering-mechanics",
+      "chapter": 3,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-trusses-the-method-of-sections",
+      "bookId": "engineering-mechanics",
+      "chapter": 3,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-frames-and-machines-multi-force-members",
+      "bookId": "engineering-mechanics",
+      "chapter": 3,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-how-history-is-written",
+      "bookId": "world-history",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-sources-literary-and-archaeological",
+      "bookId": "world-history",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-time-periodisation-and-the-calendar",
+      "bookId": "world-history",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-first-farmers-and-cities",
+      "bookId": "world-history",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-classical-world-greece-and-rome",
+      "bookId": "world-history",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-silk-roads-and-the-medieval-world",
+      "bookId": "world-history",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-gunpowder-empires",
+      "bookId": "world-history",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-ming-qing-tribute-world",
+      "bookId": "world-history",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-aztec-and-inca-states",
+      "bookId": "world-history",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-empires-legitimation-craft",
+      "bookId": "world-history",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cell-the-doctrines-arc",
+      "bookId": "cell-biology",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cell-resolution-against-magnification",
+      "bookId": "cell-biology",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cell-the-two-electron-microscopes",
+      "bookId": "cell-biology",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cell-the-centrifuges-layers",
+      "bookId": "cell-biology",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    }
+  ]
 }

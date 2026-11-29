@@ -1,13 +1,13 @@
 {
-  "updated": "2026-11-30 (run 2 done)",
+  "updated": "2026-11-30 (run 3 done)",
   "lane": "figures",
-  "purpose": "The FIGURES authoring lane \u2014 the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order \u2014 foundation-mathematics first (the first written book), lesson 1.1 first \u2014 and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
+  "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
-    "chapter": 1,
-    "lessonId": "fm-rounding-and-estimating",
-    "lessonTitle": "Rounding and Estimating",
+    "chapter": 2,
+    "lessonId": "fm-addition-carrying",
+    "lessonTitle": "Addition and Carrying",
     "status": "pending"
   },
   "order": [
@@ -44,7 +44,7 @@
       "writtenLessons": 6
     }
   ],
-  "orderNote": "the written-lesson counts are the 2026-11-29 census (registry walk, 275 written total); RECOMPUTED at every fire by walking src/data/library/index.ts \u2014 books that gain written lessons later are appended in registry order when the lane reaches them; a lesson already marked done in FIGURE_AUDIT_QUEUE.json is skipped.",
+  "orderNote": "the written-lesson counts are the 2026-11-29 census (registry walk, 275 written total); RECOMPUTED at every fire by walking src/data/library/index.ts — books that gain written lessons later are appended in registry order when the lane reaches them; a lesson already marked done in FIGURE_AUDIT_QUEUE.json is skipped.",
   "styleRotation": [
     "flat vector textbook illustration, warm amber-orange-teal palette on cream",
     "hand-drawn ink sketch with warm watercolor wash",
@@ -53,25 +53,25 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 3,
-  "styleCursorNote": "run 2 used slot 2 (soft storybook watercolor) for fm-comparing-ordering-numbers; cursor now points at slot 3 (isometric miniature diorama) for fm-rounding-and-estimating.",
+  "styleCursor": 4,
+  "styleCursorNote": "run 3 used slot 3 (isometric miniature diorama, bus-depot scene) for fm-rounding-and-estimating; cursor now points at slot 4 (paper-cut layered collage) for fm-addition-carrying.",
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
     "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
-    "PASS A \u2014 SVG improvement: audit every existing figure of the lesson (DOM overlap detector + strict VLM); fix every overlap, clip, wrong label, wrong geometry, raw-TeX leak, palette breach and dark-mode failure at the source (the ch-XX.ts part file); recomputed coordinates, never eyeballed nudges.",
-    "PASS B \u2014 different-style image generation: for each lesson, where a rich scene genuinely aids the theory, generate ONE text-free AI illustration in the rotating style (styleRotation[styleCursor mod 6], cursor advanced per lesson) and embed it as a raster figure with SVG/HTML label overlay per the section 3.3 law; graphs, diagrams, number lines, charts stay SVG always; 1-2 generated images per lesson maximum; never decoration-only; provenance logged in SOURCE_LOG.md (tool, prompt, date, verdict).",
-    "PASS C \u2014 added SVGs: where the theory or a practice-question solution would genuinely understand better with a diagram that does not exist yet, ADD a clean computed SVG (place-value boards, number-line walks, Venn/table/process diagrams, arrow flows, comparison panels, construction steps \u2014 amendments 10-11 of RUN_PROTOCOL.md); 0-2 per exercise, every drawn value computed from the solution's own numbers, caption states what THIS diagram shows for THIS solution; never change a solution's reasoning, steps or answers.",
+    "PASS A — SVG improvement: audit every existing figure of the lesson (DOM overlap detector + strict VLM); fix every overlap, clip, wrong label, wrong geometry, raw-TeX leak, palette breach and dark-mode failure at the source (the ch-XX.ts part file); recomputed coordinates, never eyeballed nudges.",
+    "PASS B — different-style image generation: for each lesson, where a rich scene genuinely aids the theory, generate ONE text-free AI illustration in the rotating style (styleRotation[styleCursor mod 6], cursor advanced per lesson) and embed it as a raster figure with SVG/HTML label overlay per the section 3.3 law; graphs, diagrams, number lines, charts stay SVG always; 1-2 generated images per lesson maximum; never decoration-only; provenance logged in SOURCE_LOG.md (tool, prompt, date, verdict).",
+    "PASS C — added SVGs: where the theory or a practice-question solution would genuinely understand better with a diagram that does not exist yet, ADD a clean computed SVG (place-value boards, number-line walks, Venn/table/process diagrams, arrow flows, comparison panels, construction steps — amendments 10-11 of RUN_PROTOCOL.md); 0-2 per exercise, every drawn value computed from the solution's own numbers, caption states what THIS diagram shows for THIS solution; never change a solution's reasoning, steps or answers.",
     "Never renumber lessons, never change lesson ids, never touch quiz keys or exercise answers unless a REAL error is proven (then fix, re-pin the verifier, log as an accuracy catch).",
     "NEVER touch the six authoring-lane pointers (RESUME_POINTER, CS_, ENG_, HSS_, PHYSICS_, CHEMISTRY_AUTHORING_POINTER) or their in-flight lesson files; the shared ledgers (WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG/WORK_INVENTORY) are appended, never forked; RESUME_POINTER.json is never written by this lane.",
     "Doc sync per FIGURE_VERIFICATION_PROTOCOL section 10.3 after any content change: bun run scripts/build_figure_audit_queue.ts (statuses preserved) + bun run lib:pack + tsc/lint gates + the lesson route 200 + KaTeX 0 errors.",
-    "Time budget: the gateway caps a run at ~2 hours; if fewer than ~35 minutes remain, do not start the NEXT lesson \u2014 finish, gate, log and ship the lesson in hand, note the deferral in WORKLOG.md, and end with the tree clean.",
+    "Time budget: the gateway caps a run at ~2 hours; if fewer than ~35 minutes remain, do not start the NEXT lesson — finish, gate, log and ship the lesson in hand, note the deferral in WORKLOG.md, and end with the tree clean.",
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-comparing-ordering-numbers",
+    "lessonId": "fm-rounding-and-estimating",
     "date": "2026-11-30",
-    "run": "figures lane run 2 (job 554993 fire, step-0 pull reset onto origin/main 8edb93b)",
-    "summary": "Pass A: 2 body figures re-audited DOM+VLM light+dark, 0 issues, PASS clean (no fixes needed). Pass B: storybook-watercolor towers hero raster generated (1344x768, text-free, style slot 2), strict VLM 5-point PASS first pass, in-context light+dark verified, embedded after the bucket-by-digit-count para with a prose reference clause. Pass C: 4 solution SVGs added (L1Q1 seat scan 45,306/45,036 -> 270; L1Q2 bucket sort {88}/{808}/{8,008<8,080}; L2Q1 slotting board 9,75,410/1,04,579/8,70,831 fingerprint 26-26-27; L4Q2 rotation walk 257/572/725, 315+153=468=9x52) - first-draft clean: DOM 0 issues on all 6 figures, VLM light+dark 4/4 PASS each, every drawn value code-verified. Gates: tsc 0 new (38 pre-existing wh-ch03-wip), lint 0 errors, pack v2 verify PASS, route 200, KaTeX 0 errors, e2e-fm-12 27/27 both viewports, raster loads 1280+390."
+    "run": "figures lane run 3 (job 554993 fire, step-0 pull reset onto origin/main 41efa1a)",
+    "summary": "Pass A: 2 body figures re-audited DOM+VLM light+dark, 0 issues, PASS clean (two cosmetic nits logged). Pass B: rally scene rejected after 3 clipped generations per the pick-another-scene law; bus-depot isometric-diorama raster generated (1344x768, text-free, style slot 3), strict VLM 5-point PASS first pass, in-context light+dark verified, embedded in the ceiling section with a prose reference clause. Pass C: 5 solution SVGs added (L1Q1 rounding ladder 6,749->6,750/6,700/7,000 moves 1/49/251; L2Q1 bus capacity bracket zoomed axis 1,293 line short-28/spare-27; L4Q2 wallet ladder 2,012/2,040/2,100; L5Q1 four-midpoint bound board error 200 attained; L6Q1 half-even cancellation +5-5+5-5=0) - first drafts caught 21 DOM collisions fixed by recomputed coordinates at the generator source (viewBox 860 + annotation column), re-audit 0 issues x7; wallet ladder dark round-1 FAIL fixed (32px label column, full-contrast values), round-2 'dark-paper' FAIL adjudicated design artifact (cream cards = the dark-mode design, page bg RGB(21,17,15) pixel-verified). Gates: tsc 0 lane errors, lint 0 errors, pack v2 verify PASS, route 200, KaTeX 0/138, DOM 0 x7, e2e-fm-13 ALL PASS both viewports (7 figs after expand, raster naturalWidth>0, quiz 5/5, console 0)."
   },
   "history": [
     {
@@ -87,6 +87,13 @@
       "lesson": "fm-comparing-ordering-numbers",
       "verdict": "done",
       "figures": "2 body re-audited + 1 raster added + 4 solution SVGs added"
+    },
+    {
+      "run": 3,
+      "date": "2026-11-30",
+      "lesson": "fm-rounding-and-estimating",
+      "verdict": "done",
+      "figures": "2 body re-audited + 1 raster added (after 1 scene rejected) + 5 solution SVGs added"
     }
   ]
 }
