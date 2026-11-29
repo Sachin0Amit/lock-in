@@ -3591,3 +3591,17 @@ Books AND internet both per v9.2 amendment 9. The banked ch.7 canon (CBSE IT-402
 8. **Sibling scan (the library's own)** — the shipped computer-fundamentals chs 1-7 (the census witnesses the 8.3 synthesis re-derives: I-P-O-S, the I/O census, hex/ASCII, the box, the manager layer, the 32 Mbps byte witness, the 8-family/37-extension census, 3-2-1, the entropy rows) + the CS shelf registry order in src/data/library/index.ts (the 9-door doorstep map).
 
 STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise shipped is OUR OWN; the illustrative attack rates in 8.1's ladder are OUR OWN labelled constants. Working copies: none kept (all references consumed as verified spec extracts; nothing to delete at unit completion).
+
+## physics-pf-ground-ch01 (PHYSICS RUN 1, 2026-11-29 — foundation-physics ch.1 'What Physics Measures')
+
+The v9.2 reference-scan-first evidence base for the two banked seats (1.1, 1.2):
+1. **NCERT Class 11 Physics Part 1, ch. 'Units and Measurement(s)'** (ncert.nic.in, keph101/keph1ps — a real book; located via web search, the direct PDF fetch was network-blocked in this sandbox, structure confirmed via the indexed mirror + search records) — the canonical school register: the seven SI base quantities and units table, the prefix ladder, the 2019 redefinition register.
+2. **Halliday, Resnick & Walker, Fundamentals of Physics, ch.1 'Measurement'** (Stanford SearchWorks TOC record + Wiley 12th-edition record — a real book, the university arc) — 'Measuring Things' opening register: measuring quantities including lengths, time, mass as the chapter's three parts; the chapter confirms the roster 1.1/1.2/1.3 and the SI-standards teaching order.
+3. **BIPM, 'SI defining constants'** (bipm.org/en/measurement-units/si-defining-constants — the primary source) — the seven exact values verbatim: ΔνCs 9192631770 Hz; c 299792458 m/s; h 6.62607015e-34 J s; e 1.602176634e-19 C; k 1.380649e-23 J/K; NA 6.02214076e23 /mol; Kcd 683 lm/W.
+4. **NIST, 'Meet the Constants'** (nist.gov/si-redefinition/meet-constants — cross-check) — the same seven exact values, independently confirmed.
+5. **BIPM CGPM Resolution 1 (2018)** + the 2022 prefix additions (ronna/quetta/ronto/quecto) — the R/Q/r/q register pinned in 1.2's prefix table.
+6. **Sibling scan (the library's own)** — computer-fundamentals ch.1 (the 4-lessons + unit-review consolidation pattern, the Cengage solution-chain style) and world-history ch.2/3 wips (the part-file + v-harness pattern); the mathematics ladder's registry order for the no-duplication cross-references.
+7. **scripts/ledger_data/physics_exams.json** — the exam-topic register (jee-main/neet-ug/cuet-ug/gate-ph) consulted for the exam-callout framing.
+8. **Web search records** — the AU/ly/pc exact values (149597870700 m IAU 2012; 9.4607304725808e15 m; 3.0857e16 m = 3.2616 ly) verified against the BIPM/NIST pages and astronomy references.
+
+STUDY-NEVER-REPRODUCE absolute: every roster, figure, quiz item and exercise shipped is OUR OWN; the pinned constants are values of nature fixed by convention (facts, not expression). Working copies: temporary-references/ holds the attempted (network-blocked) NCERT fetch only — no transcriptions kept; nothing to delete at unit completion.
