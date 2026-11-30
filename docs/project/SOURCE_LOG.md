@@ -3801,3 +3801,17 @@ STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration, quiz item an
 - `swan-peu` + `norman-lewis-wpme` (NAMED KEYS, carried from the 2026-11-16 planning pass records) — the usage pole and the vocabulary pole; banked for seats 1.2/1.4.
 
 STUDY-NEVER-REPRODUCE absolute: descriptors, score tables and register texts are paraphrased; every figure, example, quiz item and exercise is OUR OWN.
+
+### cs-dld-mano-ch1 — Mano, Digital Logic and Computer Design, ch.1 'Binary Systems' (CS RUN 16, 2026-12-01)
+- Real book. Drive file cs-14, id `1rudENcdgf3_O9ZbbzXV4570gErc6KqEw` (link-shared; downloaded per scripts/download_drive_file.sh to temporary-references/mano-dld.pdf, 34 MB, text layer present).
+- Used via pdftotext pages 1-60 (temporary-references/mano-ch1.txt): the ch.1 arc (binary, conversions, complements, binary codes, storage and registers, binary logic) informed the SEAT ARCS of lessons 1.1-1.4; classic worked-example structures (division/multiplication ladders, complement subtraction two-case flow) re-created as OUR OWN with OUR OWN pinned numbers. Study-never-reproduce: no sentence, table or exercise copied.
+
+### cs-dld-csapp-ch2 — Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective 3e, ch.2 (CS RUN 16, 2026-12-01)
+- Real book. Drive file cs-09, id `1mMO7HSkVW_-mFE2hayMpjbbJruGaYH3T` (pdftotext pages 100-175 to temporary-references/csapp-ch2.txt).
+- Used for the signed-representation and floating-point seats: UMax/TMin/TMax naming credited in lesson 1.3 prose; the two's-complement asymmetry and IEEE 754 field treatment informed seats 1.3-1.4. OUR OWN encodings recomputed by the pins engine (struct-pack verification).
+
+### cs-dld-gate-s2 — GATE CS syllabus, Digital Logic section (CS RUN 16, 2026-12-01)
+- Internet reference (the syllabus register the lane keeps); the exam-tone callouts in seats 1.2-1.4 name the section's question archetypes (straight conversion, grouping, count formula, carry-vs-overflow, bias arithmetic). OUR OWN phrasing throughout.
+
+### cs-dld-ieee754 — IEEE 754-2019 floating-point anchors (CS RUN 16, 2026-12-01)
+- Standard reference for the seat 1.4 field map, bias law (127/1023), reserved exponent fields (0/255, 0/2047), subnormal ladder (2^-126 floor, 2^-149 min subnormal single), machine epsilon (2^-23/2^-52) and the round-to-nearest ties-to-even default. All values recomputed by scripts/pins_dld1.py via Python struct packing — engine of record.

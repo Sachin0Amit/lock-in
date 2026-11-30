@@ -1,9 +1,12 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Digital Logic Design — the second book of the Computer Science shelf.
  *
- * STATUS: PLANNED (CS full-shelf planning pass, 2026-11-15) — 10 chapters /
+ * STATUS: IN-PROGRESS (CS RUN 16, 2026-12-01) - ch.1 staged close
+ *   4/8 seats shipped (1.1-1.4); seats 1.5-1.7 + 1.R ride the next
+ *   fires; computer-fundamentals is COMPLETE (CS shelf book #1).
  * 40 planned lessons, zero written. Lesson ids will use the `dld-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -36,24 +39,7 @@ import type { Book, Chapter } from '../../../types'
  *   scripts/verify-cs-exam-coverage.ts.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'binary-systems',
-    title: 'Binary Systems',
-    summary:
-      'The digital idea: why two levels price better than ten. Binary numbers and base conversions (the honest craft, cross-referenced to Arithmetic and Number Systems), octal and hexadecimal as compression of binary, complements and signed representation with fixed-point pricing, floating-point representation (the fraction and the exponent — the IEEE 754 guard bits cross-referenced to Computer Organization and Architecture\u2019s arithmetic chapter), binary codes (BCD, Gray, excess-3), error detection and correction codes (parity and the Hamming distance priced — COA grows it onto memory), and storage registers — the medium the whole shelf is written in.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Digital Idea: Why Two Levels',
-      'Number Base Conversions: the Honest Craft',
-      'Complements and Signed Representation',
-      'Floating-Point: the Fraction and the Exponent',
-      'Error Detection and Correction: Parity, Hamming',
-      'Binary Codes and Storage Registers',
-      'Digital Electronics: Analog and Digital Circuits',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'boolean-algebra-and-logic-gates',
@@ -200,7 +186,7 @@ export const digitalLogicDesign: Book = {
   level: 'First serious digital-electronics course → register-level design readiness',
   description:
     'The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don\u2019t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#b91c1c', '#7f1d1d'],
   chapters,
 }

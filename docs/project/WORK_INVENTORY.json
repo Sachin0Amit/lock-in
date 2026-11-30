@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 23:35:21 (Asia/Kolkata)",
+  "generated": "2026-12-01 02:27:48 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -23267,7 +23267,7 @@
         "discipline": "computer-science",
         "level": "First serious digital-electronics course → register-level design readiness",
         "description": "The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don’t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
         "chaptersWritten": 0,
         "chapters": [
@@ -23275,20 +23275,246 @@
             "number": 1,
             "slug": "binary-systems",
             "title": "Binary Systems",
-            "summary": "The digital idea: why two levels price better than ten. Binary numbers and base conversions (the honest craft, cross-referenced to Arithmetic and Number Systems), octal and hexadecimal as compression of binary, complements and signed representation with fixed-point pricing, floating-point representation (the fraction and the exponent — the IEEE 754 guard bits cross-referenced to Computer Organization and Architecture’s arithmetic chapter), binary codes (BCD, Gray, excess-3), error detection and correction codes (parity and the Hamming distance priced — COA grows it onto memory), and storage registers — the medium the whole shelf is written in.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "summary": "The digital idea: why two levels price better than ten. Binary numbers and base conversions (the honest craft, cross-referenced to Arithmetic and Number Systems), octal and hexadecimal as compression of binary, complements and signed representation with fixed-point pricing, floating-point representation (the fraction and the exponent - the IEEE 754 guard bits cross-referenced to Computer Organization and Architecture's arithmetic chapter), binary codes (BCD, Gray, excess-3), error detection and correction codes (parity and the Hamming distance priced - COA grows it onto memory), and storage registers - the medium the whole shelf is written in.",
+            "status": "in-progress",
+            "lessonsWritten": 4,
             "plannedLessons": [
-              "The Digital Idea: Why Two Levels",
-              "Number Base Conversions: the Honest Craft",
-              "Complements and Signed Representation",
-              "Floating-Point: the Fraction and the Exponent",
               "Error Detection and Correction: Parity, Hamming",
               "Binary Codes and Storage Registers",
-              "Digital Electronics: Analog and Digital Circuits"
+              "Digital Electronics: Analog and Digital Circuits",
+              "Unit 1 Completion Review"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "dld-why-two-levels",
+                "number": "1.1",
+                "title": "The Digital Idea: Why Two Levels",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6130,
+                "readMins": 31,
+                "concepts": [
+                  "two-level signals",
+                  "noise margin",
+                  "the 2^n ladder",
+                  "bits per decimal digit",
+                  "ADC resolution",
+                  "binary vs decimal wires",
+                  "the digital idea"
+                ],
+                "objectives": [
+                  "explain why hardware prices two distinguishable levels over ten",
+                  "compute state counts, margins and ADC resolution",
+                  "state the founding trade: wires spent for certainty"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-dld-mano-ch1",
+                  "cs-dld-gate-s2"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 13,
+                  "table": 3,
+                  "figure": 3,
+                  "callout": 5,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 5
+              },
+              {
+                "id": "dld-number-base-conversions",
+                "number": "1.2",
+                "title": "Number Base Conversions: the Honest Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5149,
+                "readMins": 26,
+                "concepts": [
+                  "positional notation",
+                  "the division ladder",
+                  "the multiplication ladder",
+                  "octal and hex grouping",
+                  "base-r conversion",
+                  "check-back verification"
+                ],
+                "objectives": [
+                  "convert integers and fractions between bases 2, 8, 10, 16 and general r",
+                  "use octal/hex as lossless binary compression",
+                  "verify every conversion by the check-back"
+                ],
+                "prerequisites": [
+                  "dld-why-two-levels"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch1",
+                  "cs-dld-gate-s2"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 17,
+                  "equation": 1,
+                  "terms": 2,
+                  "table": 1,
+                  "callout": 4,
+                  "figure": 2,
+                  "derivation": 1,
+                  "example": 7,
+                  "list": 1,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 2,
+                  "L3": 1
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "dld-complements-and-signed-representation",
+                "number": "1.3",
+                "title": "Complements and Signed Representation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5770,
+                "readMins": 29,
+                "concepts": [
+                  "r's and (r-1)'s complements",
+                  "two's-complement subtraction",
+                  "TMin/TMax/UMax ranges",
+                  "three signed encodings",
+                  "sign extension",
+                  "overflow detection"
+                ],
+                "objectives": [
+                  "compute complements in any base and subtract by adding",
+                  "read signed and unsigned bytes honestly",
+                  "detect overflow by its signature"
+                ],
+                "prerequisites": [
+                  "dld-number-base-conversions"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch1",
+                  "cs-dld-csapp-ch2",
+                  "cs-dld-gate-s2"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 15,
+                  "terms": 1,
+                  "callout": 10,
+                  "formula": 4,
+                  "derivation": 1,
+                  "table": 5,
+                  "example": 11,
+                  "equation": 1,
+                  "figure": 3,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 4,
+                  "warn": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 4
+              },
+              {
+                "id": "dld-floating-point-fraction-and-exponent",
+                "number": "1.4",
+                "title": "Floating-Point: the Fraction and the Exponent",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5474,
+                "readMins": 27,
+                "concepts": [
+                  "IEEE 754 fields",
+                  "bias 127/1023",
+                  "normalization",
+                  "machine epsilon",
+                  "the 0.1+0.2 witness",
+                  "exactness ceilings 2^24/2^53",
+                  "subnormals"
+                ],
+                "objectives": [
+                  "encode and decode IEEE 754 singles by hand",
+                  "state epsilon and the integer exactness ceilings",
+                  "read the 0.1+0.2 residue honestly"
+                ],
+                "prerequisites": [
+                  "dld-complements-and-signed-representation"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch1",
+                  "cs-dld-csapp-ch2",
+                  "cs-dld-ieee754"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 18,
+                  "callout": 6,
+                  "equation": 1,
+                  "formula": 3,
+                  "figure": 3,
+                  "example": 7,
+                  "derivation": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              }
+            ],
+            "words": 22523
           },
           {
             "number": 2,
@@ -59864,13 +60090,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 547,
-      "totalLines": 308742,
+      "totalLines": 308728,
       "byArea": {
         "src/app (routes, pages)": 2445,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 267810,
+        "src/data/library (content model + books)": 267796,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -60098,374 +60324,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -97131,6 +96995,38 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "4ebfde471b64befb7811efc8d82a37448e054a6d",
+      "short": "4ebfde4",
+      "date": "2026-11-30 18:05",
+      "message": "LANG RUN 1 ship rider: WORK_INVENTORY regenerated on the FIRST-SHIPPED-STANDS rebase tree (the maths RUN 140 / figures RUN 5 precedent), pin check 57/57 + verifier 37/37 re-run green on the merged tree",
+      "filesChanged": 1,
+      "insertions": 619,
+      "deletions": 47,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 619,
+          "del": 47
+        }
+      ]
+    },
+    {
+      "sha": "cb695b68c36edef5de209dbfbad3c6721efcc8c5",
+      "short": "cb695b6",
+      "date": "2026-11-30 18:05",
+      "message": "LANG RUN 1 push record: 648b88b..4ebfde4 synced (ls-remote verified 4ebfde4) — the first push rejected by the maths/figures lanes' concurrent landings; FIRST-SHIPPED-STANDS rebase, both ledgers union-resolved, gates re-run green on the merged tree; the lane ends its first fire clean",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -97138,28 +97034,28 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 70,
-    "chaptersInProgress": 1,
-    "lessonsWritten": 305,
-    "wordsAuthored": 2181044,
-    "termsDefined": 2843,
-    "quizItems": 1525,
-    "exerciseQuestions": 4329,
+    "chaptersInProgress": 2,
+    "lessonsWritten": 309,
+    "wordsAuthored": 2203567,
+    "termsDefined": 2860,
+    "quizItems": 1545,
+    "exerciseQuestions": 4353,
     "blockTotals": {
-      "para": 5920,
-      "callout": 2289,
-      "heading": 2096,
-      "list": 382,
-      "terms": 366,
+      "para": 5983,
+      "callout": 2314,
+      "heading": 2131,
+      "list": 383,
+      "terms": 370,
       "image": 17,
-      "equation": 563,
-      "figure": 968,
-      "derivation": 706,
-      "table": 580,
-      "example": 1770,
-      "quiz": 305,
-      "exercises": 305,
-      "formula": 1353,
-      "algorithm": 64
+      "equation": 566,
+      "figure": 979,
+      "derivation": 709,
+      "table": 591,
+      "example": 1797,
+      "quiz": 309,
+      "exercises": 309,
+      "formula": 1362,
+      "algorithm": 65
     }
   }
 }
