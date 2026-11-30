@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "phase": "geometry ch.1-8 COMPLETE (eight of twelve chapters; ch.8 closed by the run-137 whole-chapter swarm — one banked-whole seat, one empty-die relaunch, one completion retry); cs lane per CS pointer (ch.8 closing chapter rides its Tue/Thu/Sat nights); eng lane: mech ch.1 complete, ch.2 next; hss lane: wh ch.3 closing; exam-gap lane: statistics ch.2 + biology cell-biology ch.1 closed, rotation at medical-sciences slot 3",
   "awaiting": "next maths fire (RUN 138, job 555200 Mon/Wed/Fri nights): ch.9 'Areas: Heron's Formula and the Plane Region' WHOLE per the re-pointed RESUME_POINTER — RIDERS FIRST (debt-first): (a) the ch.8 E2E grid + VLM light+dark sweep (the gen-geo129-e2e.py + sweep_vlm_geo135.sh patterns, live-DOM-calibrated), (b) the 72 mathematics-shelf eaten-TeX hits (advanced-algebra 54 + arithmetic-number-systems 18, list banked in /tmp/eaten-tex-audit-after.txt — re-derive via scripts/audit-escape-eaten-latex.py)",
   "platform": {

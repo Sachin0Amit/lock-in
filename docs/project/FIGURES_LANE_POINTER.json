@@ -1,13 +1,13 @@
 {
-  "updated": "2026-11-30 (run 4 done)",
+  "updated": "2026-12-01 (run 5 done)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
     "chapter": 2,
-    "lessonId": "fm-subtraction-borrowing",
-    "lessonTitle": "Subtraction and Borrowing",
+    "lessonId": "fm-multiplication-repeated-addition",
+    "lessonTitle": "Multiplication as Repeated Addition — and Beyond",
     "status": "pending"
   },
   "order": [
@@ -53,8 +53,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 5,
-  "styleCursorNote": "run 4 used slot 4 (paper-cut layered collage, merging-flocks scene) for fm-addition-carrying; cursor now points at slot 5 (retro screen-print) for fm-subtraction-borrowing.",
+  "styleCursor": 0,
+  "styleCursorNote": "run 5 used slot 5 (retro screen-print with grain, herder-at-the-pasture-gate scene) for fm-subtraction-borrowing; cursor advances to slot 0 (flat vector textbook illustration) for fm-multiplication-repeated-addition.",
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
     "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
@@ -68,10 +68,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-addition-carrying",
-    "date": "2026-11-30",
-    "run": "figures lane run 4 (job 554993 fire, step-0 pull fast-forwarded cd560bf..03d159c)",
-    "summary": "Pass A: 4 body figures re-audited DOM 0 issues + strict VLM light+dark, all PASS first pass, no fixes needed. Pass B: merging-flocks paper-cut-collage raster generated (1344x768, text-free, style slot 4), strict VLM 5-point PASS first pass (2 cosmetic nits logged: right-edge sheep + corner foliage, both non-focal), embedded after the opening paragraph with a prose reference clause, caption claims no flock counts. Pass C: 5 solution SVGs added (L1Q1 342+158 zero-column walk; L2Q2 7,052+3,148 final-carry walk + mod-9 fingerprint chain; L4Q1 mirror-pair arches 2,847+7,482; L4Q2 wall-of-nines bounds 18/19; L6Q1 checksum blind-spot three-cards panel) - 860-wide viewBoxes, inline IIFE-computed coordinates, 28/28 drawn values code-verified, DOM 0 issues x9, strict VLM light+dark PASS (2 round-1 flags adjudicated FALSE POSITIVES at native resolution - montage-scale misreads of correct chips/labels). Gates: tsc 0 foundation-mathematics errors (the fchem/cellbio/pf wip errors arrived with the pull, lane-isolated, untouched), lint 0 errors, pack v2 verify PASS, route 200, KaTeX 0/120, expanded DOM audit 0 x9, e2e-fm-21 ALL PASS 1280+390 (9 figs after expand, raster naturalWidth>0, quiz 5/5 intended 0/1/2/1/2, console 0)."
+    "lessonId": "fm-subtraction-borrowing",
+    "date": "2026-12-01",
+    "run": "figures lane run 5 (job 554993 fire, step-0 pull fast-forwarded 381ed2e..9196cf8)",
+    "summary": "Pass A: 4 body figures audited — DOM found 2 TEXT/LINE grazes in the journey bar (end-label baselines vs tick tops), fixed at source with recomputed coordinates (56->50, 34->28), re-audit DOM 0 issues x4; VLM light FAIL adjudicated FALSE POSITIVE at native res (segment-center label anchors misread as milestones; the auditor's own scale check passed all 5 milestones), dark PASS. Pass B: lending-flock retro screen-print raster (1344x768, text-free, style slot 5) — attempt 1 REJECTED (illegible flock counts), attempt 2 strict 5-point PASS, embedded after the opening para with prose reference clause, caption asserts no flock counts. Pass C: 6 solution SVGs (L1Q1 no-borrow baseline; L1Q2 load-bearing zero; L2Q2 ripple walk; L4Q2 three-borrow cascade; L5Q1 borrow ceiling + carry-vs-borrow panels; L6Q1 end-around carry machine x2) — every drawn value code-verified, font-glyph fix cycle (ASCII hyphen -> U+2212, U+2192 notes -> ASCII ->, clause dashes -> colons; caught by strict VLM + verified by direct inspection; re-audits required lib:pack before capture because the dev server serves the packed db), solutions/quiz untouched. Gates: tsc 0 new (155 pre-existing lane-isolated wip errors untouched), lint 0, pack v2 verify PASS, route 200, KaTeX 185/0, DOM 0 x10, e2e-fm-22 (rewritten for run 5) ALL PASS 1280+390 (10 figs after expand, raster naturalWidth>0, quiz 5/5 intended 2/1/2/1/2, console 0)."
   },
   "history": [
     {
@@ -101,6 +101,13 @@
       "lesson": "fm-addition-carrying",
       "verdict": "done",
       "figures": "4 body re-audited + 1 raster added + 5 solution SVGs added"
+    },
+    {
+      "run": 5,
+      "date": "2026-12-01",
+      "lesson": "fm-subtraction-borrowing",
+      "verdict": "done",
+      "figures": "4 body re-audited (1 fixed) + 1 raster added (after 1 rejection) + 6 solution SVGs added"
     }
   ]
 }

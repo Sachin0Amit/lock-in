@@ -828,7 +828,14 @@ export const chapter02: Chapter = {
       blocks: [
         {
           kind: 'para',
-          text: 'Turn Lesson 2.1\'s machinery around and a question appears that addition never asked. The herder knows the flock stood at seven animals this morning — and that three of them were lent to a neighbour for the day. How many are *mine* right now? The question is not "how many altogether" but "how many remain": start from 7 and *undo* an addition of 3. Subtraction is the operation of removing a quantity — and, looked at more closely, of running addition backwards: $a - b$ is **the number that must be added to $b$ to reach $a$**. That one sentence, the *inverse definition*, is the spine of this whole lesson: the column algorithm, the error checks and the shopkeeper\'s technique at the end are all that sentence wearing different clothes.',
+          text: 'Turn Lesson 2.1\'s machinery around and a question appears that addition never asked. The herder knows the flock stood at seven animals this morning — and that three of them were lent to a neighbour for the day. How many are *mine* right now? The question is not "how many altogether" but "how many remain": start from 7 and *undo* an addition of 3. Subtraction is the operation of removing a quantity — and, looked at more closely, of running addition backwards: $a - b$ is **the number that must be added to $b$ to reach $a$**. That one sentence, the *inverse definition*, is the spine of this whole lesson: the column algorithm, the error checks and the shopkeeper\'s technique at the end are all that sentence wearing different clothes. The screen-print below freezes the morning\'s moment: the flock divides at the pasture gate, the neighbour\'s share already through it, the herder left facing the question this lesson answers — what remains? (The picture stages the roles, not the tally; the counting is the arithmetic\'s job.)',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-2-2-lending-flock.webp',
+          alt: 'A retro screen-print of a herder standing at a wooden pasture gate on a rolling hillside, sheep grazing the home meadow on one side of the fence and others already on the neighbour\'s meadow beyond it, halftone grain in a warm amber, orange, olive and cream palette with a low morning sun.',
+          caption:
+            'The herder\'s subtraction question, drawn as a retro screen-print. The flock divides at the pasture gate: some animals stay on the home meadow, the neighbour\'s share has passed through to the far side, and the herder is left counting what remains. The picture fixes the three roles this lesson tracks — the minuend (the flock as it stood this morning), the subtrahend (the part lent away) and the difference (the animals still mine) — while deliberately counting no animal: the tally is exactly what the arithmetic below computes.',
         },
         {
           kind: 'callout',
@@ -1171,9 +1178,9 @@ export const chapter02: Chapter = {
             'The shopkeeper\'s route for $4{,}589 - 2{,}764$, drawn to true scale: the bar between the two numbers is the gap itself — $1{,}825$ wide — and the four hand-overs partition it exactly ($+36$ to $2{,}800$, $+200$ to $3{,}000$, $+1{,}500$ to $4{,}500$, $+89$ to $4{,}589$; the segment widths are exactly proportional to the hand-overs). The $+1{,}500$ hop does the heavy lifting — it alone spans $1{,}500$ of the $1{,}825$ — while $+36$ and $+89$ are the fine change, and every milestone is a round number chosen for an easy step. The hand-overs total exactly the difference, the same $1{,}825$ the column algorithm found — and not one borrow was made. Counting up is subtraction run as the missing-addend addition, which is why a shopkeeper making change never borrows.',
           svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A journey bar from 2,764 to 4,589 drawn to true scale, partitioned into four hand-overs of widths 36, 200, 1,500 and 89: the counting-up method reaches the difference 1,825 by adding up from the subtrahend to the minuend without a single borrow">
   <g font-size="14" fill="currentColor">
-    <text x="30" y="34" opacity="0.75" text-anchor="start">the shopkeeper's climb:</text>
+    <text x="30" y="28" opacity="0.75" text-anchor="start">the shopkeeper's climb:</text>
     <line x1="60" y1="60" x2="60" y2="96" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
-    <text x="60" y="56" font-size="15" font-weight="700" text-anchor="middle">2,764</text>
+    <text x="60" y="50" font-size="15" font-weight="700" text-anchor="middle">2,764</text>
     <line x1="73.02" y1="82" x2="73.02" y2="96" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <text x="73.02" y="78" font-size="13" text-anchor="start">2,800</text>
     <line x1="145.35" y1="82" x2="145.35" y2="96" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
@@ -1181,7 +1188,7 @@ export const chapter02: Chapter = {
     <line x1="687.81" y1="82" x2="687.81" y2="96" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <text x="687.81" y="78" font-size="13" text-anchor="middle">4,500</text>
     <line x1="720" y1="60" x2="720" y2="96" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
-    <text x="720" y="56" font-size="15" font-weight="700" text-anchor="middle">4,589</text>
+    <text x="720" y="50" font-size="15" font-weight="700" text-anchor="middle">4,589</text>
     <rect x="60" y="96" width="660" height="40" fill="#ea580c" opacity="0.13" stroke="#ea580c" stroke-width="1.5"/>
     <g stroke="#ea580c" stroke-width="1.5" opacity="0.7">
       <line x1="73.02" y1="96" x2="73.02" y2="136"/>
@@ -1292,6 +1299,50 @@ export const chapter02: Chapter = {
                     'inverse check: $326 + 432 = 758$.',
                     'A no-borrow subtraction is the baseline case: know where the borrows are (here, nowhere) before you trust the layout.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The no-borrow baseline of 758 - 432: every column pays outright - ones 8 - 2 = 6, tens 5 - 3 = 2, hundreds 7 - 4 = 3 - so the difference 326 falls out column by column with no lender needed anywhere; the inverse check 326 + 432 = 758 closes the walk.',
+                      svg: (() => {
+                        const cols = [
+                          { name: 'hundreds', cx: 120, top: '7', bot: '4', diff: '3' },
+                          { name: 'tens', cx: 260, top: '5', bot: '3', diff: '2' },
+                          { name: 'ones', cx: 400, top: '8', bot: '2', diff: '6' },
+                        ]
+                        const notes = [
+                          { chip: 'ones', l1: '8 \u2212 2 = 6', l2: 'pays outright', y: 88 },
+                          { chip: 'tens', l1: '5 \u2212 3 = 2', l2: 'pays outright', y: 148 },
+                          { chip: 'hundreds', l1: '7 \u2212 4 = 3', l2: 'pays outright', y: 208 },
+                        ]
+                        return `<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column subtraction of 758 minus 432: every column pays outright, ones 8 minus 2 is 6, tens 5 minus 3 is 2, hundreds 7 minus 4 is 3, zero borrows, difference 326">
+  <g fill="currentColor">
+    <text x="260" y="56" font-size="13" opacity="0.8" text-anchor="middle">the baseline case: every column pays outright</text>
+    <text x="58" y="117" font-size="14" opacity="0.75" text-anchor="end">758</text>
+    <text x="58" y="173" font-size="14" opacity="0.75" text-anchor="end">432</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.5" fill="none">
+    ${cols.map(c => `<rect x="${c.cx - 55}" y="88" width="110" height="44" rx="6"/><rect x="${c.cx - 55}" y="144" width="110" height="44" rx="6"/>`).join('\n    ')}
+  </g>
+  <g font-size="22" font-weight="700" fill="currentColor" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="117">${c.top}</text><text x="${c.cx}" y="173">${c.bot}</text>`).join('\n    ')}
+  </g>
+  <line x1="50" y1="208" x2="470" y2="208" stroke="currentColor" stroke-width="2"/>
+  <g font-size="22" font-weight="700" fill="#ea580c" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="250">${c.diff}</text>`).join('\n    ')}
+  </g>
+  <g font-size="12" fill="#0f766e" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="278">${c.name}</text>`).join('\n    ')}
+  </g>
+  <g>
+    ${notes.map(n => `<rect x="520" y="${n.y}" width="88" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="564" y="${n.y + 16}" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">${n.chip}</text><text x="618" y="${n.y + 16}" font-size="13" fill="currentColor">${n.l1}</text><text x="618" y="${n.y + 34}" font-size="13" fill="currentColor" opacity="0.85">${n.l2}</text>`).join('\n    ')}
+  </g>
+  <rect x="520" y="254" width="112" height="26" rx="13" fill="#16a34a" opacity="0.12" stroke="#16a34a" stroke-width="1"/>
+  <text x="576" y="272" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">0 borrows</text>
+  <text x="644" y="272" font-size="12.5" fill="currentColor" opacity="0.8">every column pays outright</text>
+</svg>`
+                      })(),
+                    },
+                  ],
                 },
                 {
                   q: 'Compute $607 - 296$ by column subtraction, and say what the zero in the minuend contributed.',
@@ -1302,6 +1353,55 @@ export const chapter02: Chapter = {
                     'Difference: $311$, one borrow',
                     'inverse check: $311 + 296 = 607$.',
                     'The zero in 607 was a load-bearing placeholder: it sat in the tens seat, received the incoming 10, and paid the 9 — a genuine digit doing genuine work, not an absence (Lesson 1.1).',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The load-bearing zero of 607 - 296: the tens seat holds 0 but owes 9, so it borrows - the hundreds seat lends 1 (6 becomes 5), the tens seat receives 10 and pays 9, writing 1; the ones column pays outright (7 - 6 = 1) and the reduced hundreds finish (5 - 2 = 3). Difference 311, exactly one borrow.',
+                      svg: (() => {
+                        const cols = [
+                          { name: 'hundreds', cx: 120, top: '6 \u2192 5', bot: '2', diff: '3' },
+                          { name: 'tens', cx: 260, top: '0 \u2192 10', bot: '9', diff: '1' },
+                          { name: 'ones', cx: 400, top: '7', bot: '6', diff: '1' },
+                        ]
+                        const notes = [
+                          { chip: 'ones', l1: '7 \u2212 6 = 1', l2: 'pays outright', y: 88 },
+                          { chip: 'tens', l1: '0 < 9: must borrow', l2: 'receives 10: 10 \u2212 9 = 1', y: 148 },
+                          { chip: 'hundreds', l1: 'lends 1: 6 -> 5', l2: 'then 5 \u2212 2 = 3', y: 208 },
+                        ]
+                        return `<svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column subtraction of 607 minus 296: the tens seat holds 0 and must borrow, the hundreds seat lends 1 so 6 becomes 5, the tens seat receives 10 and pays 9, the ones pay outright 7 minus 6 is 1, difference 311 with exactly one borrow">
+  <defs><marker id="l1q2-lend" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>
+  <g fill="currentColor">
+    <text x="260" y="30" font-size="13" opacity="0.8" text-anchor="middle">one borrow, carried by the load-bearing zero</text>
+    <text x="190" y="52" font-size="11.5" fill="#ea580c" text-anchor="middle">lend 1</text>
+    <text x="58" y="117" font-size="14" opacity="0.75" text-anchor="end">607</text>
+    <text x="58" y="173" font-size="14" opacity="0.75" text-anchor="end">296</text>
+  </g>
+  <path d="M 172 84 Q 190 58 208 84" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#l1q2-lend)"/>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.5" fill="none">
+    ${cols.map(c => `<rect x="${c.cx - 55}" y="88" width="110" height="44" rx="6"/><rect x="${c.cx - 55}" y="144" width="110" height="44" rx="6"/>`).join('\n    ')}
+  </g>
+  <g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="116">${c.top}</text>`).join('\n    ')}
+  </g>
+  <g font-size="22" font-weight="700" fill="currentColor" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="173">${c.bot}</text>`).join('\n    ')}
+  </g>
+  <line x1="50" y1="208" x2="470" y2="208" stroke="currentColor" stroke-width="2"/>
+  <g font-size="22" font-weight="700" fill="#ea580c" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="250">${c.diff}</text>`).join('\n    ')}
+  </g>
+  <g font-size="12" fill="#0f766e" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="278">${c.name}</text>`).join('\n    ')}
+  </g>
+  <g>
+    ${notes.map(n => `<rect x="520" y="${n.y}" width="88" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="564" y="${n.y + 16}" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">${n.chip}</text><text x="618" y="${n.y + 16}" font-size="13" fill="currentColor">${n.l1}</text><text x="618" y="${n.y + 34}" font-size="13" fill="currentColor" opacity="0.85">${n.l2}</text>`).join('\n    ')}
+  </g>
+  <text x="520" y="262" font-size="12.5" font-weight="700" fill="#0f766e">the zero was load-bearing:</text>
+  <text x="520" y="280" font-size="12.5" fill="currentColor" opacity="0.8">it received the 10 and paid the 9</text>
+</svg>`
+                      })(),
+                    },
                   ],
                 },
               ],
@@ -1337,6 +1437,51 @@ export const chapter02: Chapter = {
                     'inverse check: $3{,}353 + 1{,}847 = 5{,}200$.',
                     'A mini-ripple and a regular borrow in one sum — read the walk aloud and the bookkeeping stays honest.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The ripple-and-borrow walk of 5,200 - 1,847: the ones seat borrows through the broke tens (chip 0 -> 10 -> 9) with the hundreds lending first (2 -> 1), paying 10 - 7 = 3 and 9 - 4 = 5; then the reduced hundreds (1 < 8) borrow from the thousands (5 -> 4), and 11 - 8 = 3, 4 - 1 = 3 finish. Difference 3,353 — one ripple plus one ordinary borrow.',
+                      svg: (() => {
+                        const cols = [
+                          { name: 'thousands', cx: 130, top: '5', bot: '1', diff: '3', chip: '5 \u2192 4' },
+                          { name: 'hundreds', cx: 250, top: '2', bot: '8', diff: '3', chip: '2 \u2192 1 \u2192 11' },
+                          { name: 'tens', cx: 370, top: '0', bot: '4', diff: '5', chip: '0 \u2192 10 \u2192 9' },
+                          { name: 'ones', cx: 490, top: '0', bot: '7', diff: '3', chip: '0 \u2192 10' },
+                        ]
+                        const notes = [
+                          { chip: 'ones', l1: 'holds 0, owes 7 \u2212 borrows', l2: '10 \u2212 7 = 3, post-ripple', y: 88 },
+                          { chip: 'tens', l1: '0 cannot lend: asks up', l2: 'gets 10, lends 1, keeps 9', y: 148 },
+                          { chip: 'hundreds', l1: '2 lends 1, then borrows', l2: '2 -> 11; 11 \u2212 8 = 3', y: 208 },
+                          { chip: 'thousands', l1: '5 -> 4, then 4 \u2212 1 = 3', l2: 'lends once, pays reduced', y: 268 },
+                        ]
+                        return `<svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column subtraction of 5,200 minus 1,847: the ones seat borrows through the zero tens with the hundreds lending first, chips show thousands 5 becomes 4, hundreds 2 becomes 11, tens 0 becomes 10 then 9, ones 0 becomes 10, difference 3,353">
+  <g fill="currentColor">
+    <text x="70" y="117" font-size="14" opacity="0.75" text-anchor="end">5,200</text>
+    <text x="70" y="173" font-size="14" opacity="0.75" text-anchor="end">1,847</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">
+    ${cols.map(c => `<rect x="${c.cx - 45}" y="40" width="90" height="28" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="${c.cx}" y="59">${c.chip}</text>`).join('\n    ')}
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.5" fill="none">
+    ${cols.map(c => `<rect x="${c.cx - 50}" y="88" width="100" height="44" rx="6"/><rect x="${c.cx - 50}" y="144" width="100" height="44" rx="6"/>`).join('\n    ')}
+  </g>
+  <g font-size="22" font-weight="700" fill="currentColor" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="117">${c.top}</text><text x="${c.cx}" y="173">${c.bot}</text>`).join('\n    ')}
+  </g>
+  <line x1="80" y1="208" x2="540" y2="208" stroke="currentColor" stroke-width="2"/>
+  <g font-size="22" font-weight="700" fill="#ea580c" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="250">${c.diff}</text>`).join('\n    ')}
+  </g>
+  <g font-size="12" fill="#0f766e" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="278">${c.name}</text>`).join('\n    ')}
+  </g>
+  <g>
+    ${notes.map(n => `<rect x="578" y="${n.y}" width="88" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="622" y="${n.y + 16}" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">${n.chip}</text><text x="676" y="${n.y + 16}" font-size="13" fill="currentColor">${n.l1}</text><text x="676" y="${n.y + 34}" font-size="13" fill="currentColor" opacity="0.85">${n.l2}</text>`).join('\n    ')}
+  </g>
+</svg>`
+                      })(),
+                    },
+                  ],
                 },
               ],
             },
@@ -1371,6 +1516,54 @@ export const chapter02: Chapter = {
                     'Then ones $10 - 9 = 1$, tens $9 - 9 = 0$, hundreds $9 - 9 = 0$, thousands $1 - 1 = 0$: the answer $0001 = 1$.',
                     'The lesson: a trivial-looking difference can conceal the maximum bookkeeping — never judge a subtraction by the size of its answer.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The three-borrow cascade of 2,000 - 1,999: borrow 1 sends the thousands 2 to 1 and the hundreds 0 to 10, borrow 2 sends those hundreds 10 to 9 and the tens 0 to 10, borrow 3 sends the tens 10 to 9 and the ones 0 to 10; then the payout gives ones 10 - 9 = 1 and zeros everywhere else. Difference 1 — from the largest possible bookkeeping.',
+                      svg: (() => {
+                        const cols = [
+                          { name: 'thousands', cx: 140, top: '2', bot: '1', diff: '0', chip: '2 \u2192 1' },
+                          { name: 'hundreds', cx: 260, top: '0', bot: '9', diff: '0', chip: '0 \u2192 10 \u2192 9' },
+                          { name: 'tens', cx: 380, top: '0', bot: '9', diff: '0', chip: '0 \u2192 10 \u2192 9' },
+                          { name: 'ones', cx: 500, top: '0', bot: '9', diff: '1', chip: '0 \u2192 10' },
+                        ]
+                        const events = [
+                          { t: 'borrow 1: thousands to hundreds', y: 100 },
+                          { t: 'borrow 2: hundreds to tens', y: 130 },
+                          { t: 'borrow 3: tens to ones', y: 160 },
+                          { t: 'then the payout:', y: 200 },
+                          { t: 'ones 10 \u2212 9 = 1', y: 230 },
+                          { t: 'tens 9 \u2212 9 = 0, hundreds 9 \u2212 9 = 0', y: 258 },
+                          { t: 'thousands 1 \u2212 1 = 0', y: 286 },
+                        ]
+                        return `<svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column subtraction of 2,000 minus 1,999: three borrow events cascade from the thousands through the hundreds and tens to the ones, chips show thousands 2 becomes 1, hundreds and tens 0 become 10 then 9, ones 0 becomes 10, payout gives 1 in the ones and zeros elsewhere, difference 1">
+  <g fill="currentColor">
+    <text x="80" y="117" font-size="14" opacity="0.75" text-anchor="end">2,000</text>
+    <text x="80" y="173" font-size="14" opacity="0.75" text-anchor="end">1,999</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">
+    ${cols.map(c => `<rect x="${c.cx - 45}" y="40" width="90" height="28" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="${c.cx}" y="59">${c.chip}</text>`).join('\n    ')}
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.5" fill="none">
+    ${cols.map(c => `<rect x="${c.cx - 50}" y="88" width="100" height="44" rx="6"/><rect x="${c.cx - 50}" y="144" width="100" height="44" rx="6"/>`).join('\n    ')}
+  </g>
+  <g font-size="22" font-weight="700" fill="currentColor" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="117">${c.top}</text><text x="${c.cx}" y="173">${c.bot}</text>`).join('\n    ')}
+  </g>
+  <line x1="90" y1="208" x2="550" y2="208" stroke="currentColor" stroke-width="2"/>
+  <g font-size="22" font-weight="700" fill="#ea580c" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="250">${c.diff}</text>`).join('\n    ')}
+  </g>
+  <g font-size="12" fill="#0f766e" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="278">${c.name}</text>`).join('\n    ')}
+  </g>
+  <g>
+    ${events.map(e => `<text x="590" y="${e.y}" font-size="12.5" font-weight="${e.t.startsWith('borrow') || e.t.startsWith('then') ? 700 : 400}" fill="${e.t.startsWith('borrow') ? '#ea580c' : e.t.startsWith('then') ? '#0f766e' : 'currentColor'}" opacity="${e.t.startsWith('borrow') || e.t.startsWith('then') ? 1 : 0.85}">${e.t}</text>`).join('\n    ')}
+  </g>
+</svg>`
+                      })(),
+                    },
+                  ],
                 },
               ],
             },
@@ -1393,6 +1586,57 @@ export const chapter02: Chapter = {
                     'Addition grows digit counts',
                     'subtraction only shrinks or preserves them — so carries max out at $k$ for k-digit numbers, borrows at $k - 1$.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'Why the borrow ceiling is 3 for 4-digit numbers: the chain shows the only three possible borrow events (ones, tens, hundreds each have a lender to their left); the thousands seat has nobody to its left and never borrows. The panels compare ceilings: addition allows k carries because the last carry mints a new seat (9,999 + 9,999 = 19,998), subtraction allows only k - 1 because it can never create a seat.',
+                      svg: (() => {
+                        const boxes = [
+                          { name: 'thousands', cx: 150, note: 'never borrows' },
+                          { name: 'hundreds', cx: 320, note: '' },
+                          { name: 'tens', cx: 490, note: '' },
+                          { name: 'ones', cx: 660, note: '' },
+                        ]
+                        const arrows = [
+                          { x1: 219, x2: 251, label: 'borrow 3', lx: 235 },
+                          { x1: 389, x2: 421, label: 'borrow 2', lx: 405 },
+                          { x1: 559, x2: 591, label: 'borrow 1', lx: 575 },
+                        ]
+                        return `<svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The borrow chain for 4-digit subtraction: arrows from thousands to hundreds, hundreds to tens and tens to ones mark the only three possible borrow events, the thousands seat never borrows, and two panels compare addition's ceiling of 4 carries with subtraction's ceiling of 3 borrows">
+  <defs><marker id="l5q1-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>
+  <g fill="currentColor">
+    <text x="85" y="60" font-size="13" opacity="0.8">why the ceiling is 3: only three seats have a lender</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.6" fill="none">
+    ${boxes.map(b => `<rect x="${b.cx - 65}" y="95" width="130" height="44" rx="8"/>`).join('\n    ')}
+  </g>
+  <g font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">
+    ${boxes.map(b => `<text x="${b.cx}" y="122">${b.name}</text>`).join('\n    ')}
+  </g>
+  <g stroke="#ea580c" stroke-width="1.5" fill="none">
+    ${arrows.map(a => `<line x1="${a.x1}" y1="117" x2="${a.x2}" y2="117" stroke-dasharray="4 3" marker-end="url(#l5q1-arrow)"/>`).join('\n    ')}
+  </g>
+  <g font-size="11.5" text-anchor="middle">
+    ${arrows.map(a => `<text x="${a.lx}" y="158" fill="#ea580c" font-weight="700">${a.label}</text>`).join('\n    ')}
+    <text x="150" y="158" fill="currentColor" opacity="0.75">never borrows</text>
+  </g>
+  <g>
+    <rect x="85" y="200" width="300" height="100" rx="8" fill="#fef3c7" opacity="0.5" stroke="#f59e0b" stroke-width="1"/>
+    <text x="105" y="224" font-size="13.5" font-weight="700" fill="#b45309">addition's ceiling: 4 carries</text>
+    <text x="105" y="248" font-size="12.5" fill="currentColor">every column of 9,999 + 9,999 carries</text>
+    <text x="105" y="270" font-size="12.5" fill="currentColor">the last carry mints a brand-new seat</text>
+    <text x="105" y="292" font-size="12.5" fill="currentColor">k-digit addends allow k carries</text>
+    <rect x="425" y="200" width="300" height="100" rx="8" fill="#0f766e" opacity="0.07" stroke="#0f766e" stroke-width="1"/>
+    <text x="445" y="224" font-size="13.5" font-weight="700" fill="#0f766e">subtraction's ceiling: 3 borrows</text>
+    <text x="445" y="248" font-size="12.5" fill="currentColor">only ones, tens, hundreds have a lender</text>
+    <text x="445" y="270" font-size="12.5" fill="currentColor">the thousands seat never borrows</text>
+    <text x="445" y="292" font-size="12.5" fill="currentColor">k-digit subtraction allows k \u2212 1</text>
+  </g>
+  <text x="405" y="322" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="middle">carries max k; borrows max k \u2212 1 \u2014 subtraction only shrinks</text>
+</svg>`
+                      })(),
+                    },
+                  ],
                 },
               ],
             },
@@ -1411,6 +1655,67 @@ export const chapter02: Chapter = {
                     '(c) Now $2{,}764 - 4{,}589$: complement the new subtrahend, $9{,}999 - 4{,}589 = 5{,}410$, and add: $2{,}764 + 5{,}410 = 8{,}174$ — **no leading carry appears**.',
                     'The method is signalling a negative difference: the answer is $-(9{,}999 - 8{,}174) = -1{,}825$, exactly the off-the-edge quantity the number line showed at the top of this lesson.',
                     'Early computers exploited precisely this — complement arithmetic lets one adder serve both operations, with negatives stored as complements — the idea that returns when this library reaches integers in Chapter 7.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The end-around carry machine, both runs. Left (b): 4,589 + 7,235 = 11,824 — the leading 1 IS the 10,000 we owe, so dropping it and adding it back around the end lands on 1,825, the same difference the column walk found, with zero borrows. Right (c): 2,764 + 5,410 = 8,174 — no leading 1 ever appears, the method reports a negative, and -(9,999 - 8,174) = -1,825 recovers exactly the off-the-edge quantity.',
+                      svg: (() => {
+                        return `<svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two end-around carry machines: left, 4,589 plus 7,235 equals 11,824, drop the leading 1 and add it back around to get 1,825; right, 2,764 plus 5,410 equals 8,174 with no leading carry, so the method reports negative 1,825">
+  <defs><marker id="l6q1-flow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0f766e"/></marker></defs>
+  <g font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">
+    <text x="250" y="42">(b) 4,589 \u2212 2,764</text>
+    <text x="610" y="42">(c) 2,764 \u2212 4,589</text>
+  </g>
+  <g font-size="11.5" opacity="0.8" fill="currentColor" text-anchor="middle">
+    <text x="250" y="64">7,235 = the nines complement of 2,764</text>
+    <text x="610" y="64">5,410 = the nines complement of 4,589</text>
+  </g>
+  <g font-size="15.5" font-weight="700" fill="currentColor" text-anchor="middle">
+    <text x="250" y="88">4,589 + 7,235 = 11,824</text>
+    <text x="610" y="88">2,764 + 5,410 = 8,174</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.6" fill="none">
+    <rect x="190" y="104" width="120" height="34" rx="6"/>
+    <rect x="550" y="104" width="120" height="34" rx="6"/>
+  </g>
+  <g font-size="16" font-weight="700" fill="currentColor" text-anchor="middle">
+    <text x="250" y="126">11,824</text>
+    <text x="610" y="126">8,174</text>
+  </g>
+  <g stroke="#0f766e" stroke-width="1.5" fill="none">
+    <line x1="250" y1="138" x2="250" y2="160" marker-end="url(#l6q1-flow)"/>
+    <line x1="250" y1="194" x2="250" y2="216" marker-end="url(#l6q1-flow)"/>
+    <line x1="250" y1="250" x2="250" y2="272" marker-end="url(#l6q1-flow)"/>
+    <line x1="610" y1="138" x2="610" y2="160" marker-end="url(#l6q1-flow)"/>
+    <line x1="610" y1="194" x2="610" y2="216" marker-end="url(#l6q1-flow)"/>
+  </g>
+  <g font-size="11.5" fill="currentColor" opacity="0.85">
+    <text x="262" y="152">the leading 1 is the 10,000 owed</text>
+    <text x="262" y="208">bring it back around: + 1</text>
+    <text x="622" y="152">no leading 1 appears:</text>
+    <text x="622" y="208">the method reports a negative</text>
+  </g>
+  <g>
+    <rect x="190" y="166" width="110" height="28" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="245" y="185" font-size="13.5" font-weight="700" fill="#b45309" text-anchor="middle">\u2212 10,000</text>
+    <rect x="183" y="222" width="134" height="28" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="250" y="241" font-size="13.5" font-weight="700" fill="#b45309" text-anchor="middle">+ 1 end-around</text>
+    <rect x="545" y="166" width="130" height="28" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
+    <text x="610" y="185" font-size="13" font-weight="700" fill="#ea580c" text-anchor="middle">no leading carry</text>
+  </g>
+  <rect x="185" y="278" width="130" height="36" rx="8" fill="#16a34a" opacity="0.1" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="250" y="302" font-size="16" font-weight="700" fill="#166534" text-anchor="middle">= 1,825</text>
+  <rect x="500" y="222" width="220" height="36" rx="8" fill="#ea580c" opacity="0.08" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="610" y="246" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">\u2212 (9,999 \u2212 8,174) = \u22121,825</text>
+  <g font-size="12" fill="currentColor" opacity="0.8" text-anchor="middle">
+    <text x="250" y="336">zero borrows - the same 1,825</text>
+    <text x="610" y="294">8,174 &lt; 10,000: the difference is negative</text>
+    <text x="430" y="368" font-size="12.5">one adder served both operations — how early computers handled negatives</text>
+  </g>
+</svg>`
+                      })(),
+                    },
                   ],
                 },
               ],

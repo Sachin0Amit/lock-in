@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 09:57:42 (Asia/Kolkata)",
+  "generated": "2026-11-30 22:21:58 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -314,8 +314,8 @@
                 "authoredOn": "2026-11-03",
                 "authoredInCommit": "181f614",
                 "unit": "unit 2 (lesson 2.2 of 5; chapter 2 in progress)",
-                "words": 4968,
-                "readMins": 25,
+                "words": 5514,
+                "readMins": 28,
                 "concepts": [
                   "Subtraction as the inverse of addition",
                   "Minuend, subtrahend and difference",
@@ -340,6 +340,7 @@
                 ],
                 "blockCounts": {
                   "para": 15,
+                  "image": 1,
                   "callout": 4,
                   "list": 1,
                   "terms": 1,
@@ -567,7 +568,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 22661
+            "words": 23207
           },
           {
             "number": 3,
@@ -59603,16 +59604,16 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 541,
-      "totalLines": 302208,
+      "srcFilesTracked": 545,
+      "totalLines": 304764,
       "byArea": {
-        "src/app (routes, pages)": 2361,
-        "other": 14962,
+        "src/app (routes, pages)": 2445,
+        "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 263527,
+        "src/data/library (content model + books)": 263832,
         "src/hooks": 214,
-        "src/lib": 9819
+        "src/lib": 10336
       },
       "libraryComponents": [
         {
@@ -95014,6 +95015,745 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "9dd17c49d2292b05e7479db00ad2609f5a3b7b1a",
+      "short": "9dd17c4",
+      "date": "2026-11-30 04:30",
+      "message": "figures lane RUN 4: FM lesson 2.1 fm-addition-carrying enriched — Pass A clean (4 body figures DOM 0 issues + VLM light+dark PASS first pass), Pass B merging-flocks paper-cut-collage raster (style slot 4; VLM 5-point PASS first pass, 2 cosmetic nits logged; text-free per 3.3; prose reference clause added, caption asserts no flock counts), Pass C five solution SVGs (L1Q1 342+158 zero-column walk; L2Q2 7,052+3,148 final-carry walk + mod-9 fingerprint chain 14-5/16-7/12-3 vs answer 3; L4Q1 mirror-pair arches 2,847+7,482; L4Q2 wall-of-nines bounds 18/19 six carries; L6Q1 checksum blind-spot panel 7,353/7,335/7,362 all fp 9) — inline IIFE-computed coordinates, 28/28 drawn values code-verified, DOM 0 issues x9, strict VLM light+dark PASS (2 round-1 flags adjudicated false positives at native resolution), solutions/quiz untouched; gates tsc 0 foundation-mathematics errors (fchem/cellbio/pf wip arrived with the pull, lane-isolated), lint 0, pack v2 verify PASS, route 200, KaTeX 0/120, expanded DOM audit 0 x9, e2e-fm-21 ALL PASS 1280+390 (9 figs after expand, raster naturalWidth>0, quiz 5/5, console 0); ledgers (audit log +10, SOURCE_LOG provenance, queue rebuilt + entry refreshed, pointer -> fm-subtraction-borrowing styleCursor 5, WORK_INVENTORY regenerated, WORKLOG run-4 entry)",
+      "filesChanged": 9,
+      "insertions": 404,
+      "deletions": 176,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 16,
+          "del": 9
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 35,
+          "del": 7
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 41,
+          "del": 8
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-2-1-merging-flocks.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm-21.page.js",
+          "add": 42,
+          "del": 84
+        },
+        {
+          "path": "scripts/e2e-fm-21.sh",
+          "add": 41,
+          "del": 67
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-02.ts",
+          "add": 211,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "381ed2e957e75e5191804c03b56b7c9226998a63",
+      "short": "381ed2e",
+      "date": "2026-11-30 04:30",
+      "message": "figures lane RUN 4 push record: 03d159c..9dd17c4 synced (ls-remote verified), first-try push, no rebase; mode-flip artifact kept out of the run commit (10 lane files staged, exec bits stripped in index)",
+      "filesChanged": 1,
+      "insertions": 17,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 17,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "371bc09b5f11b7cff920c44532a8065dc55f1afa",
+      "short": "371bc09",
+      "date": "2026-11-30 00:08",
+      "message": "7436a83f-7548-44be-9e3d-0b8322f3e74f-cron",
+      "filesChanged": 1,
+      "insertions": 1311,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/geo-ch09-wip/part-geo903.ts",
+          "add": 1311,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "30316f91dcb0391a482f4daeb2e5b6e6abb4ce99",
+      "short": "30316f9",
+      "date": "2026-11-30 04:55",
+      "message": "SVG AUDIT TURN (owner chat directive 2026-11-30): full-shelf overlap audit of all 301 authored lessons / 1,620 figures — 1,509 layer-1 defects found, 323 cleared at source (literal-SVG label moves + ~250 generator call-site numeric rewrites + 2 hand fixes), FM book 0 issues, 19 lessons fully clean, 1,186 FAIL-OPEN residue recorded per-lesson (queue notes + FIGURE_AUDIT_LOG) for the figures lane's §11.1 cadence; VLM strict samples PASS on patched figures (geo nine-point + cf buses + ans); no AI-image/internet replacements — every defect was label-geometry fixed in-SVG per §3.3; machinery banked (bulk-svg-audit.sh, svg-overlap-fixer2.py, render-harness.py harness loop, render-vlm-sheets.py, update-audit-queue.py); tsc 0 new errors",
+      "filesChanged": 25,
+      "insertions": 2616,
+      "deletions": 2475,
+      "files": [
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 2387,
+          "del": 2264
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/ch-01.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-01.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-02.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-03.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-01.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-05.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-06.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-10.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-05.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-07.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-10.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-01.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-02.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-03.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-04.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-05.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-06.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-07.ts",
+          "add": 52,
+          "del": 52
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
+          "add": 25,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-01.ts",
+          "add": 16,
+          "del": 16
+        }
+      ]
+    },
+    {
+      "sha": "8cbc58f31f80c4bd732762928eabdd74263afc96",
+      "short": "8cbc58f",
+      "date": "2026-11-30 08:10",
+      "message": "FIGURE-LAW DOC TURN (owner chat directive 2026-11-30): THREE-INSTRUMENT FIGURE LAW codified as RUN_PROTOCOL v9.6 amendments 12-13 — SVG default for graphs/diagrams/constructions, AI-generated text-free raster when SVG cannot express, INTERNET-DOWNLOADED photo via kind:'image' with the NO-WATERMARK GATE (strict native-res check, reject-and-resource on any mark, provenance URL/date/licence in SOURCE_LOG.md, never raw book pages) — picked per concept AT AUTHORING TIME, binding on all six authoring lanes + figures lane from the next authored lesson; FIGURE_VERIFICATION_PROTOCOL: scope rows for AI hero rasters + internet class, fix-ladder rung 4 internet-image fallback (FAIL-OPEN -> rung 5), Pass B may ship AI raster OR watermark-free internet photo; BOOK_FORMAT: kind:'image' block documented (was undocumented since figures-lane run 3), raster house-style bullet, watermark+provenance checklist; WORKLOG entry",
+      "filesChanged": 4,
+      "insertions": 61,
+      "deletions": 17,
+      "files": [
+        {
+          "path": "docs/project/BOOK_FORMAT.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
+          "add": 36,
+          "del": 12
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 9,
+          "del": 5
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "cc7ea4d9043464c2a9ab18c24514239d2df5e412",
+      "short": "cc7ea4d",
+      "date": "2026-11-30 08:11",
+      "message": "figure-law doc turn push record: 381ed2e..8cbc58f synced (ls-remote verified), first-try push, carried the deferred SVG-audit turn + cron marker + the v9.6 three-instrument figure law",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8193182c1f5ee542a1426f98a3f8f72bf521fa48",
+      "short": "8193182",
+      "date": "2026-11-30 08:52",
+      "message": "FEATURE TURN (owner chat directive 2026-11-30): EXAM COMPOSER + four feature upgrades, all gated. (1) Practice Compose tab: 44 registry exams / 215 syllabus units mapped to the written library via the builder matcher (honest covered/partly/not-written chips + matched lessons + pool counts), learner-composed papers scoped lesson-precise to selected units via a stable composed: preset-key codec (deterministic generation, server re-grading, sittings + attempt history unchanged), per-unit syllabus coverage report on every attempt (composer.ts + composed.ts + registry-units.ts + gen-exam-units.ts + compose-tab.tsx + GET /api/practice/compose). (2) My Books shelf tools: search, 4 sort orders, honest overview stats strip. (3) Custom books library-growth re-match: New library content button re-runs the original coverage topics against the current library, curated checklist, dated growth chapter (rematchCustomBook + GET rematch route + dialog). (4) Revision cram sweeps: Weakest 10 + per-book sweep buttons, SRS-honest. (5) Focus daily goal: dailyGoalMin setting (presets, clamped) + Today's-goal card, 6 new verifier asserts. Gates: tsc 0 new, eslint 0 errors, focus verifier 120/120, browser e2e on all five surfaces (compose paper+submit+unit breakdown live, rematch 13 added+saved), 390/1280 layout clean, 0 console errors; docs updated (PRACTICE_HUB/CUSTOM_BOOK_BUILDER/REVISION_HUB/PROPOSED_FEATURES)",
+      "filesChanged": 30,
+      "insertions": 2634,
+      "deletions": 26,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CUSTOM_BOOK_BUILDER.md",
+          "add": 15,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PRACTICE_HUB.md",
+          "add": 47,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROPOSED_FEATURES.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/REVISION_HUB.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-compose.page.js",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-compose.sh",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-enhancements.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-exam-units.ts",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-focus-planner.ts",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "src/app/api/custom-books/[bookId]/rematch/route.ts",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "src/app/api/practice/compose/route.ts",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "src/components/builder/book-detail-view.tsx",
+          "add": 158,
+          "del": 4
+        },
+        {
+          "path": "src/components/builder/my-books-view.tsx",
+          "add": 140,
+          "del": 6
+        },
+        {
+          "path": "src/components/focus/focus-hub.tsx",
+          "add": 40,
+          "del": 1
+        },
+        {
+          "path": "src/components/focus/pomodoro-timer.tsx",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "src/components/practice/compose-tab.tsx",
+          "add": 533,
+          "del": 0
+        },
+        {
+          "path": "src/components/practice/exam-runner.tsx",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "src/components/practice/practice-hub.tsx",
+          "add": 15,
+          "del": 7
+        },
+        {
+          "path": "src/components/revision/overview-tab.tsx",
+          "add": 49,
+          "del": 1
+        },
+        {
+          "path": "src/data/exams/composed.ts",
+          "add": 167,
+          "del": 0
+        },
+        {
+          "path": "src/data/exams/presets.ts",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "src/data/exams/registry-units.ts",
+          "add": 592,
+          "del": 0
+        },
+        {
+          "path": "src/lib/builder/books-service.ts",
+          "add": 104,
+          "del": 0
+        },
+        {
+          "path": "src/lib/focus/focus-engine.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "src/lib/focus/types.ts",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "src/lib/practice/composer.ts",
+          "add": 263,
+          "del": 0
+        },
+        {
+          "path": "src/lib/practice/practice-service.ts",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "src/lib/practice/types.ts",
+          "add": 50,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "208b9ae8c64dbc78ef56ee4d2743860710ded6fc",
+      "short": "208b9ae",
+      "date": "2026-11-30 08:52",
+      "message": "feature turn push record: cc7ea4d..8193182 synced (ls-remote verified), first-try push",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "24a85f6ecf2d7d3c28a00990a07b9142fcd50751",
+      "short": "24a85f6",
+      "date": "2026-11-30 12:41",
+      "message": "PRACTICE CONSOLIDATION (owner chat directive 2026-11-30): the five Practice tabs are ONE surface — Launch Deck x Mistake Bank x Progress, zero tabs. (1) Launch Deck: scope (weakest chapters / one book / whole library / an exam syllabus with the searchable 44-exam registry census + honest unit map) x mode (quick drill 5-10-20 / timed paper with the real researched format or My format) with the honest matrix (weakest+book drill-only, library papers as Library Sweep, real-format papers never gated on unit selection because presets scope by researched chapters while 35/44 registry exams map 0 units through the fine matcher) + ONE difficulty-band selector (was duplicated on two tabs). (2) NEW unit-scoped drills: drill.focus 'units' scopes lesson-precise to chosen syllabus units via composer.lessonsOfUnits (stable drill:units:<examId>:<maskB36> keys, honest unit-name focus labels) so the exam scope pairs with both modes. (3) Mistake Bank zone carried whole; (4) Progress zone merges readiness (library + per-book compact rows, per-chapter expand) with the unified attempt history; exam-readiness numbers ride the census rows + format panel. Removed as duplicative: the tab shell + launch plumbing, the 28-card preset wall, separate readiness exam cards, per-tab intros, dead PracticeLoading. BONUS FIX: the composed-key codec had shipped with a DOUBLE COLON (composeKey joined 'composed:' with ':' -> keys failed parseComposedKey -> every UI-composed paper 400'd since landing; the old e2e only tested hand-built API keys; codec fixed + verify-practice B2g round-trip gate forever). EXAM_CATEGORY_GROUPS extended to registry-only categories (law-entrance, banking, pg-entrance-mathematics) so the census never shows an Other bucket; /practice?book= deep link opens the deck with One-book scope pre-selected. Gates: tsc 0 new (pre-existing docs/research + wh-ch03 untouched), eslint 0 errors, verify-practice 286/286 ALL GREEN (+12 asserts: B2g codec round-trip, B3g units drills), e2e-practice-sections 88/88 + e2e-exam-presets 68/68 + e2e-compose 10/10 (all rewritten for the deck), smoke-practice-http ALL OK, deep-link verified, 0 console errors 1280+390. Pre-existing on HEAD untouched: verify-exam-coverage 2417/2433 (registry 56->61 + AA ch.4-10 post-EXPECTED drift). Docs: PRACTICE_HUB/PROPOSED_FEATURES/WORKLOG",
+      "filesChanged": 22,
+      "insertions": 2069,
+      "deletions": 1751,
+      "files": [
+        {
+          "path": "docs/project/PRACTICE_HUB.md",
+          "add": 157,
+          "del": 61
+        },
+        {
+          "path": "docs/project/PROPOSED_FEATURES.md",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-compose.sh",
+          "add": 68,
+          "del": 18
+        },
+        {
+          "path": "scripts/e2e-exam-presets.sh",
+          "add": 114,
+          "del": 60
+        },
+        {
+          "path": "scripts/e2e-practice-sections.sh",
+          "add": 63,
+          "del": 27
+        },
+        {
+          "path": "scripts/e2e-revision-progress.sh",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/verify-practice.ts",
+          "add": 97,
+          "del": 0
+        },
+        {
+          "path": "src/app/api/practice/paper/route.ts",
+          "add": 27,
+          "del": 7
+        },
+        {
+          "path": "src/components/practice/compose-tab.tsx",
+          "add": 0,
+          "del": 533
+        },
+        {
+          "path": "src/components/practice/drill-tab.tsx",
+          "add": 0,
+          "del": 224
+        },
+        {
+          "path": "src/components/practice/exams-tab.tsx",
+          "add": 0,
+          "del": 471
+        },
+        {
+          "path": "src/components/practice/launch-deck.tsx",
+          "add": 1062,
+          "del": 0
+        },
+        {
+          "path": "src/components/practice/{mistakes-tab.tsx => mistakes-zone.tsx}",
+          "add": 3,
+          "del": 2
+        },
+        {
+          "path": "src/components/practice/practice-hub.tsx",
+          "add": 177,
+          "del": 69
+        },
+        {
+          "path": "src/components/practice/progress-zone.tsx",
+          "add": 206,
+          "del": 0
+        },
+        {
+          "path": "src/components/practice/readiness-tab.tsx",
+          "add": 0,
+          "del": 249
+        },
+        {
+          "path": "src/data/exams/composed.ts",
+          "add": 16,
+          "del": 14
+        },
+        {
+          "path": "src/data/exams/presets.ts",
+          "add": 7,
+          "del": 4
+        },
+        {
+          "path": "src/lib/practice/client-api.ts",
+          "add": 3,
+          "del": 1
+        },
+        {
+          "path": "src/lib/practice/composer.ts",
+          "add": 24,
+          "del": 4
+        },
+        {
+          "path": "src/lib/practice/practice-service.ts",
+          "add": 38,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "68b096268a1433d665431c60372406153f9d7719",
+      "short": "68b0962",
+      "date": "2026-11-30 12:42",
+      "message": "practice consolidation push record: 208b9ae..24a85f6 synced (ls-remote verified), first-try push",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a6197f6acd3227dff15906ee3fb7769a8d7d433f",
+      "short": "a6197f6",
+      "date": "2026-11-30 15:24",
+      "message": "WIDTH TURN (owner chat directive 2026-11-30): use the left and right empty space — two-token width system, book text column +36%",
+      "filesChanged": 18,
+      "insertions": 45,
+      "deletions": 36,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "src/components/builder/book-detail-view.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/builder/builder-app.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/builder/my-books-view.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/builder/reader-view.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/focus/focus-hub.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/blocks.tsx",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/components/library/book-view.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/flashcards.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/glossary-view.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/home-view.tsx",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/library/site-chrome.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/practice/drill-runner.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/practice/exam-runner.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/practice/practice-hub.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/revision/revision-hub.tsx",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "0ab1ee88796f24770bed90d64444af582a37f981",
+      "short": "0ab1ee8",
+      "date": "2026-11-30 15:25",
+      "message": "width turn push record: 68b0962..a6197f6 synced (ls-remote verified), first-try push",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d071ede5e86bb6d68415fec5079e5720cfe3d97e",
+      "short": "d071ede",
+      "date": "2026-11-30 15:56",
+      "message": "READING-COLUMN PULL-BACK (owner chat directive 2026-11-30): book page a bit less stretched — --container-reading 82rem -> 72rem (1312 -> 1152px), shells stay 1680",
+      "filesChanged": 2,
+      "insertions": 10,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 8,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "9196cf8206dd34cba24bd83799aad05e0fb39a65",
+      "short": "9196cf8",
+      "date": "2026-11-30 15:57",
+      "message": "reading-column pull-back push record: 0ab1ee8..d071ede synced (ls-remote verified), first-try push",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -95023,7 +95763,7 @@
     "chaptersWritten": 69,
     "chaptersInProgress": 0,
     "lessonsWritten": 301,
-    "wordsAuthored": 2147460,
+    "wordsAuthored": 2148006,
     "termsDefined": 2805,
     "quizItems": 1505,
     "exerciseQuestions": 4276,
@@ -95033,7 +95773,7 @@
       "heading": 2067,
       "list": 379,
       "terms": 362,
-      "image": 16,
+      "image": 17,
       "equation": 560,
       "figure": 938,
       "derivation": 697,
