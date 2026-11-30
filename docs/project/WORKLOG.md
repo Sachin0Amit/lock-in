@@ -8326,3 +8326,5 @@ scripts/.zai-runtime/ and scripts/.hero-audit/.
 **Ledgers:** PROGRESS/SOURCE_LOG/DETAILED_LOG/WORK_INVENTORY updated with this entry's blocks; CS_AUTHORING_POINTER re-pointed at the staged close-out.
 
 **Integration fixes owned by the orchestrator:** the assembler's re-run-safety bug (first run flipped chapter 2's planned status via the blunt status-replace; repaired precisely, assembler re-anchored to the book literal); the missing Block import in the assembled header (12 tsc errors -> 0); three messy solo-drafted spots rewritten clean (12-c quiz item 2 + exercise 1, 14-c decode exercise).
+
+**CS RUN 16 push record:** pushed clean first-try as one fast-forward `cb695b6..46a600d` (the staged close commit; no sibling landing this time — the :35 lanes' next fire is 02:35 physics, outside this window). Anonymous ls-remote confirms refs/heads/main == `46a600d` == local HEAD — **SYNCED**. The PAT lived only inside the single push command's one-time HTTPS URL — never written to any file, config, log or message, never echoed or printed. The lane ends CS RUN 16 clean: staged close shipped, tree clean, pointer re-pointed at the staged close-out for the 03:05 fire.
