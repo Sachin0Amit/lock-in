@@ -8,9 +8,15 @@
      right empty space"): one page token every shell shares, plus a
      reading token for long-form text columns (lesson + custom-book
      reader). 105rem = 1680px leaves only a small gutter on 1920px
-     screens instead of the old ~450px dead margins. */
+     screens instead of the old ~450px dead margins.
+     Follow-up (owner chat 2026-11-30 — "book page a bit less, too
+     stretched"): reading token 82rem -> 72rem (1312 -> 1152px). The
+     full-bleed 1312px column ran ~165 characters per line; 1152px is
+     still +20% over the pre-widening 962px measure but restores a
+     readable line length. Shells stay at 105rem — only the book text
+     column narrows. */
   --container-page: 105rem;
-  --container-reading: 82rem;
+  --container-reading: 72rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
