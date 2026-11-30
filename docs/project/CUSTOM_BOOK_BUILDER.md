@@ -63,10 +63,23 @@ bookmarks, notes and reading progress.
    state persists in `localStorage` (`lockin-builder-draft`) for resuming.
 4. **`/my-books` — bookshelf** — covers, counts, honest coverage %,
    reading progress, status; actions: read, continue, edit, coverage
-   report, duplicate, archive, delete.
+   report, duplicate, archive, delete. **Shelf tools (2026-11-30):**
+   live search over titles and descriptions, four sort orders (most
+   recent · title A–Z · reading progress · library coverage), and an
+   honest shelf-overview strip (books · curated topics · average reading
+   · average coverage with the not-in-library count) — every number
+   derived from the same summaries the cards render.
 5. **`/my-books/[bookId]`** — structure editor (explicit save), full
    coverage report, settings (metadata, publish/archive, duplicate,
-   delete-with-warning).
+   delete-with-warning). **Library-growth re-match (2026-11-30):** the
+   **New library content** button re-runs the book's ORIGINAL topic
+   request (the stored coverage rows) against the CURRENT written
+   library through the same discovery matcher (`GET
+   /api/custom-books/[bookId]/rematch`) and offers every newly-matched
+   lesson in a curated checklist — nothing is auto-added; picked
+   lessons land in a dated “Library growth” chapter for review and
+   explicit save. As the authoring lanes write more lessons, books
+   built earlier grow with them.
 6. **`/my-books/[bookId]/read` — the reader** — left collapsible TOC
    (desktop sidebar / mobile sheet), the referenced library lesson rendered
    with the library's own `BlockRenderer` (KaTeX, quizzes, figures, tables,

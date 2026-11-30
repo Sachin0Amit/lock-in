@@ -4,19 +4,21 @@
  * Practice — the hub shell.
  *
  * The fifth primary surface of the app (Library · Builder · My Books ·
- * Revision Hub · Practice): open to everyone, no account needed. Four
- * tabs — Mock Exams (timed, negative-marked papers generated from the
- * library's own questions), Adaptive Drill (ledger-driven practice on
- * your weakest chapters), Mistake Bank (every wrong answer becomes a
- * spaced-repetition card), and Readiness (coverage × mastery × freshness
- * per book and per exam).
+ * Revision Hub · Practice): open to everyone, no account needed. Five
+ * tabs — Exam Composer (map any registry exam's syllabus units to your
+ * written library and compose your own paper), Mock Exams (timed,
+ * negative-marked papers generated from the library's own questions),
+ * Adaptive Drill (ledger-driven practice on your weakest chapters),
+ * Mistake Bank (every wrong answer becomes a spaced-repetition card), and
+ * Readiness (coverage × mastery × freshness per book and per exam).
  */
 import Link from 'next/link'
-import { ClipboardList, Flame, GraduationCap, Loader2, Target } from 'lucide-react'
+import { ClipboardList, Flame, GraduationCap, Loader2, NotebookPen, Target } from 'lucide-react'
 import { useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ExamsTab } from './exams-tab'
+import { ComposeTab } from './compose-tab'
 import { DrillTab } from './drill-tab'
 import { MistakesTab } from './mistakes-tab'
 import { ReadinessTab } from './readiness-tab'
@@ -58,6 +60,9 @@ export function PracticeHub() {
 
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="mb-6 h-auto w-full flex-wrap justify-start gap-1 sm:h-9 sm:w-auto sm:justify-center">
+          <TabsTrigger value="compose" className="gap-1.5">
+            <NotebookPen className="h-4 w-4" aria-hidden /> Compose
+          </TabsTrigger>
           <TabsTrigger value="exams" className="gap-1.5">
             <GraduationCap className="h-4 w-4" aria-hidden /> Mock exams
           </TabsTrigger>
@@ -71,6 +76,9 @@ export function PracticeHub() {
             <Target className="h-4 w-4" aria-hidden /> Readiness
           </TabsTrigger>
         </TabsList>
+        <TabsContent value="compose">
+          <ComposeTab />
+        </TabsContent>
         <TabsContent value="exams">
           <ExamsTab
             launchPreset={launchPreset}

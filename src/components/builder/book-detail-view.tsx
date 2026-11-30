@@ -18,9 +18,11 @@ import {
   FileSearch,
   Loader2,
   PlayCircle,
+  PlusCircle,
   RefreshCw,
   Save,
   Send,
+  Sprout,
   Trash2,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -42,12 +44,39 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { useToast } from '@/hooks/use-toast'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { api, formatDate, formatWords, jsonBody, type BookDetailView } from '@/lib/builder/client-api'
 import type { TocChapterDraft } from '@/lib/builder/types'
 import { CoverageReport, type RecordInfo } from './coverage-report'
 import { CustomCover } from './custom-cover'
 import { TocEditor } from './toc-editor'
 import { useRecordInfo } from './record-info'
+
+/* the library-growth re-match payload (books-service RematchResult) */
+interface RematchHit {
+  recordId: string
+  lessonTitle: string
+  location: string
+  url: string
+  score: number
+  via: string
+}
+interface RematchTopic {
+  topic: string
+  status: 'exact' | 'equivalent' | 'partial' | 'not_available'
+  newRecords: RematchHit[]
+}
+interface RematchResult {
+  topics: RematchTopic[]
+  newCount: number
+}
 
 export function BookDetailView() {
   const { bookId } = useParams<{ bookId: string }>()
@@ -63,6 +92,52 @@ export function BookDetailView() {
   const [metaDescription, setMetaDescription] = useState('')
   const [deleteOpen, setDeleteOpen] = useState(false)
   const { info: libraryInfo } = useRecordInfo()
+
+  /* library-growth re-match: the book's original request against the
+   * current library — new lessons are offered for curation, never
+   * auto-added (the builder's honesty rule) */
+  const [rematchOpen, setRematchOpen] = useState(false)
+  const [rematch, setRematch] = useState<RematchResult | null>(null)
+  const [rematchBusy, setRematchBusy] = useState(false)
+  const [picked, setPicked] = useState<Set<string>>(new Set())
+
+  const checkGrowth = async () => {
+    if (!book) return
+    setRematchBusy(true)
+    try {
+      const data = await api<RematchResult>(`/api/custom-books/${book.id}/rematch`)
+      setRematch(data)
+      setPicked(new Set(data.topics.flatMap((t) => t.newRecords.map((r) => r.recordId))))
+      setRematchOpen(true)
+    } catch (e) {
+      toast({ title: 'Could not check for new content', description: e instanceof Error ? e.message : undefined, variant: 'destructive' })
+    } finally {
+      setRematchBusy(false)
+    }
+  }
+
+  const addPickedToContents = () => {
+    if (picked.size === 0) return
+    /* group the picks under the topic that found them, appended as one
+     * dated growth chapter — the learner can re-order in the editor */
+    const items: TocChapterDraft['items'] = []
+    for (const t of rematch?.topics ?? []) {
+      for (const r of t.newRecords) {
+        if (picked.has(r.recordId)) {
+          items.push({ recordId: r.recordId, requestedTopic: t.topic, via: r.via || 'library growth re-match', confidence: r.score })
+        }
+      }
+    }
+    if (items.length > 0) {
+      setToc([...toc, { title: `Library growth — ${new Date().toLocaleDateString()}`, items }])
+      setDirty(true)
+      toast({
+        title: `${items.length} lesson${items.length === 1 ? '' : 's'} added to your structure`,
+        description: 'Review the new chapter below, then Save structure to keep it.',
+      })
+    }
+    setRematchOpen(false)
+  }
 
   /* the book's structure is open to everyone — no account required */
   useEffect(() => {
@@ -279,10 +354,22 @@ export function BookDetailView() {
             <p className="text-sm text-muted-foreground">
               Reorder, rename, remove and add library topics. {dirty && <strong className="text-foreground">Unsaved changes.</strong>}
             </p>
-            <Button onClick={() => void saveStructure()} disabled={saving || !dirty} className="gap-2">
-              {saving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Save className="h-4 w-4" aria-hidden />}
-              Save structure
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                onClick={() => void checkGrowth()}
+                disabled={rematchBusy}
+                className="gap-2"
+                title="Re-run your original topic request against the library as it stands today"
+              >
+                {rematchBusy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Sprout className="h-4 w-4" aria-hidden />}
+                New library content
+              </Button>
+              <Button onClick={() => void saveStructure()} disabled={saving || !dirty} className="gap-2">
+                {saving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Save className="h-4 w-4" aria-hidden />}
+                Save structure
+              </Button>
+            </div>
           </div>
           <TocEditor
             toc={toc}
@@ -384,6 +471,73 @@ export function BookDetailView() {
           </div>
         </TabsContent>
       </Tabs>
+
+      {/* the library-growth re-match dialog — new lessons, curated never auto-added */}
+      <Dialog open={rematchOpen} onOpenChange={setRematchOpen}>
+        <DialogContent className="max-h-[80vh] max-w-2xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Sprout className="h-5 w-5 text-primary" aria-hidden /> New library content
+            </DialogTitle>
+            <DialogDescription>
+              Your original topic request, re-run against the library as it stands today. Pick the
+              lessons to add — nothing is added automatically, and your coverage report stays honest.
+            </DialogDescription>
+          </DialogHeader>
+          {rematch && rematch.newCount === 0 ? (
+            <p className="rounded-lg border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+              No new lessons yet — every match your request found is already in this book. The
+              library grows every day; check again after new lessons land.
+            </p>
+          ) : (
+            <div className="space-y-4">
+              {(rematch?.topics ?? [])
+                .filter((t) => t.newRecords.length > 0)
+                .map((t) => (
+                  <div key={t.topic} className="rounded-lg border">
+                    <p className="border-b bg-muted/40 px-3 py-2 text-sm font-semibold">{t.topic}</p>
+                    <ul className="divide-y">
+                      {t.newRecords.map((r) => (
+                        <li key={r.recordId} className="flex items-center gap-3 px-3 py-2">
+                          <input
+                            type="checkbox"
+                            checked={picked.has(r.recordId)}
+                            onChange={() => {
+                              setPicked((prev) => {
+                                const next = new Set(prev)
+                                if (next.has(r.recordId)) next.delete(r.recordId)
+                                else next.add(r.recordId)
+                                return next
+                              })
+                            }}
+                            aria-label={`Add ${r.lessonTitle}`}
+                            className="h-4 w-4 shrink-0 accent-[var(--primary)]"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-medium">{r.lessonTitle}</p>
+                            <p className="truncate text-xs text-muted-foreground">{r.location}</p>
+                          </div>
+                          <Badge variant="outline" className="shrink-0 font-normal tabular-nums">
+                            {Math.round(r.score * 100)}%
+                          </Badge>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+            </div>
+          )}
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button variant="outline" onClick={() => setRematchOpen(false)}>
+              Not now
+            </Button>
+            <Button onClick={addPickedToContents} disabled={picked.size === 0} className="gap-1.5">
+              <PlusCircle className="h-4 w-4" aria-hidden />
+              Add {picked.size} lesson{picked.size === 1 ? '' : 's'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <AlertDialogContent>

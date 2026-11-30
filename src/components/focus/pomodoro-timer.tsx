@@ -311,6 +311,29 @@ function SettingsPopover({
           </div>
         </div>
         <div className="mt-4 space-y-2.5 border-t pt-3">
+          <div className="grid gap-1.5">
+            <Label className="text-xs">Daily focus goal</Label>
+            <div className="grid grid-cols-6 gap-1">
+              {[0, 30, 60, 90, 120, 180].map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => onChange({ dailyGoalMin: m })}
+                  aria-pressed={settings.dailyGoalMin === m}
+                  className={`rounded-md border px-1 py-1 text-[11px] font-semibold transition-colors ${
+                    settings.dailyGoalMin === m
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'hover:bg-accent'
+                  }`}
+                >
+                  {m === 0 ? 'Off' : `${m}m`}
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] leading-4 text-muted-foreground">
+              A honest minutes-of-focus meter for today — stopped sessions count their seconds too.
+            </p>
+          </div>
           <label className="flex items-center justify-between text-xs">
             <span>Auto-start breaks</span>
             <Switch checked={settings.autoStartBreaks} onCheckedChange={(v) => onChange({ autoStartBreaks: v })} aria-label="Auto-start breaks" />

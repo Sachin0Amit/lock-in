@@ -1019,3 +1019,11 @@ server.log
 !scripts/e2e-anat-13.page.js
 
 !scripts/e2e-anat-14.page.js
+
+!scripts/gen-exam-units.ts
+
+!scripts/e2e-compose.sh
+
+!scripts/e2e-compose.page.js
+
+!scripts/e2e-enhancements.sh

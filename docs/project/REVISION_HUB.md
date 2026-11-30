@@ -66,6 +66,13 @@ content is ever copied, generated or invented.
    self-ratings (Again / Hard / Good / Easy; keyboard 1–4) that feed the
    schedule immediately and show the next revision date. Skip advances
    without writing; the end screen summarises what was cleared.
+   **Cram sweeps (2026-11-30):** alongside the full session and the
+   time-boxed 10/20-minute subsets, the hero now offers schedule-free
+   pre-exam practice — **Weakest 10** (the queue's ten lowest-mastery
+   items, any book) and one-click **book sweeps** (up to 12 queued
+   items of the most-queued books). A sweep is a normal session over a
+   chosen subset: every rating still feeds the SRS ledger normally —
+   only the item selection ignores the schedule.
 6. **The reader shows its promise** — completing a lesson in the library
    or custom-book reader displays "Revision pass N · next revision
    {date} (mastery M/100)" with a "Log revision now" action.

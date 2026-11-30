@@ -243,8 +243,58 @@ export interface SubmitResponse {
   band?: DifficultyBand
   /** multi-section papers: per-section scores with their own marking */
   sectionScores?: SectionScore[]
+  /** composed papers: per-syllabus-unit performance (the coverage report) */
+  unitBreakdown?: UnitBreakdown[]
   /** mean seconds per answered question (when the client tracked time) */
   avgSecsPerQuestion?: number | null
+}
+
+/** Per-unit tally of a graded composed paper (syllabus coverage report). */
+export interface UnitBreakdown {
+  label: string
+  total: number
+  correct: number
+  wrong: number
+}
+
+/* ------------------------------------------------------------------ */
+/* Exam Composer (the Compose tab)                                     */
+/* ------------------------------------------------------------------ */
+
+/** One lesson a syllabus unit maps to (matcher score included). */
+export interface ComposeLessonHit {
+  recordId: string
+  lessonTitle: string
+  location: string
+  url: string
+  score: number
+  via: string
+}
+
+/** One syllabus unit of a registry exam, mapped to the written library. */
+export interface ComposeUnitView {
+  index: number
+  label: string
+  covered: boolean
+  status: 'exact' | 'equivalent' | 'partial' | 'not_available'
+  confidence: number
+  lessons: ComposeLessonHit[]
+  poolCount: number
+}
+
+/** A registry exam with every unit mapped (the Compose tab payload). */
+export interface ComposeExamView {
+  id: string
+  name: string
+  region: string
+  category: string
+  units: ComposeUnitView[]
+  poolTotal: number
+  coveredUnits: number
+}
+
+export interface ComposeOverviewResponse {
+  exams: ComposeExamView[]
 }
 
 export interface AttemptView {

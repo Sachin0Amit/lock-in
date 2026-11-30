@@ -34,6 +34,8 @@ export interface FocusSettings {
   autoStartFocus: boolean
   sound: boolean
   notify: boolean
+  /** the daily focus-minutes goal (0 = goal hidden; 15..480 when set) */
+  dailyGoalMin: number
 }
 
 /** The task's deep-link target, resolved against the live catalog (server). */

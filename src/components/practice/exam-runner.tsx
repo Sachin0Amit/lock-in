@@ -1710,6 +1710,46 @@ function ExamResults({
           </p>
         )}
 
+        {/* composed papers: the syllabus-unit coverage report */}
+        {result.unitBreakdown && result.unitBreakdown.length > 0 && (
+          <section className="mb-8">
+            <h3 className="mb-3 font-reading text-lg font-bold">Syllabus units</h3>
+            <p className="mb-3 text-xs text-muted-foreground">
+              Per-unit coverage of this attempt — the units you composed from.
+            </p>
+            <div className="overflow-hidden rounded-xl border">
+              {result.unitBreakdown.map((u) => {
+                const accuracy = u.total > 0 ? Math.round((u.correct / u.total) * 100) : 0
+                const tone =
+                  accuracy >= 75
+                    ? 'bg-emerald-500'
+                    : accuracy >= 50
+                      ? 'bg-amber-500'
+                      : accuracy > 0
+                        ? 'bg-rose-500'
+                        : 'bg-muted-foreground/40'
+                return (
+                  <div
+                    key={u.label}
+                    className="flex flex-wrap items-center gap-3 border-b bg-muted/20 px-4 py-2.5 last:border-b-0"
+                  >
+                    <span className="min-w-0 flex-1 truncate text-sm">{u.label}</span>
+                    <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+                      {u.correct}/{u.total} correct
+                    </span>
+                    <div className="h-1.5 w-20 overflow-hidden rounded-full bg-muted" aria-hidden>
+                      <div className={`h-full ${tone}`} style={{ width: `${accuracy}%` }} />
+                    </div>
+                    <span className="w-10 shrink-0 text-right text-xs font-semibold tabular-nums">
+                      {u.total > 0 ? `${accuracy}%` : '—'}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
         {/* per-chapter weakness breakdown */}
         {result.breakdown.length > 0 && (
           <section className="mb-8">

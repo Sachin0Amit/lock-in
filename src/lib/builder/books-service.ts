@@ -581,3 +581,107 @@ export async function bookRecordIds(userId: string, bookId: string): Promise<Set
   if (!book) return null
   return new Set(book.chapters.flatMap((c) => c.items.map((i) => i.sourceLibraryRecordId)))
 }
+
+/* ------------------------------------------------------------------ */
+/* Library-growth re-match (owner chat directive 2026-11-30)           */
+/* ------------------------------------------------------------------ */
+
+export interface RematchHit {
+  recordId: string
+  lessonTitle: string
+  location: string
+  url: string
+  score: number
+  via: string
+}
+
+export interface RematchTopic {
+  topic: string
+  status: 'exact' | 'equivalent' | 'partial' | 'not_available'
+  newRecords: RematchHit[]
+}
+
+export interface RematchResult {
+  topics: RematchTopic[]
+  newCount: number
+}
+
+/**
+ * Re-runs the ORIGINAL topic request of a custom book against the CURRENT
+ * written library (the same discovery matcher the builder uses) and reports
+ * which lessons are newly available — matched now but not in the book. As
+ * the authoring lanes write more lessons, a book built earlier can grow:
+ * previously not_available topics may now be covered, and partial topics
+ * may have gained stronger matches. Nothing is auto-added: the caller
+ * offers the new records to the learner, who curates.
+ */
+export async function rematchCustomBook(
+  userId: string,
+  bookId: string,
+): Promise<RematchResult | ServiceError | null> {
+  const book = await db.customBook.findFirst({
+    where: { id: bookId, userId },
+    include: {
+      chapters: { include: { items: true } },
+      coverage: { orderBy: { id: 'asc' } },
+    },
+  })
+  if (!book) return null
+  if (book.coverage.length === 0) {
+    return err(400, 'This book has no stored topic request to re-match (it was built by direct library selection).')
+  }
+
+  const existing = new Set(
+    book.chapters.flatMap((c) => c.items.map((i) => i.sourceLibraryRecordId)),
+  )
+  /* the original request, de-duplicated in first-seen order */
+  const topics: string[] = []
+  for (const row of book.coverage) {
+    if (!topics.includes(row.requestedTopic)) topics.push(row.requestedTopic)
+  }
+
+  const { matchRequirements } = await import('./matcher')
+  const { CATALOG } = await import('./catalog')
+  const matches = matchRequirements({
+    rootName: book.title,
+    nodes: topics.map((topic) => ({ topic })),
+  })
+
+  const out: RematchTopic[] = []
+  let newCount = 0
+  for (const topic of topics) {
+    const m = matches.find((x) => x.requested === topic)
+    const hitIds = new Map<string, { score: number; via: string }>()
+    if (m) {
+      if (m.best) hitIds.set(m.best.recordId, { score: m.best.score, via: m.best.via })
+      if (m.expanded) {
+        for (const id of m.expanded.recordIds) {
+          if (!hitIds.has(id)) hitIds.set(id, { score: m.confidence, via: `${m.expanded.kind} match` })
+        }
+      }
+      for (const alt of m.alternatives) {
+        if (alt.score >= 0.6 && !hitIds.has(alt.recordId)) {
+          hitIds.set(alt.recordId, { score: alt.score, via: alt.via })
+        }
+      }
+    }
+    const newRecords: RematchHit[] = []
+    for (const [id, hit] of hitIds) {
+      if (existing.has(id)) continue
+      const rec = CATALOG.lessonById.get(id)
+      if (!rec) continue
+      newRecords.push({
+        recordId: id,
+        lessonTitle: rec.lessonTitle,
+        location: `${rec.bookTitle} · Chapter ${rec.chapterNumber} · ${rec.chapterTitle}`,
+        url: rec.url,
+        score: Math.round(hit.score * 100) / 100,
+        via: hit.via,
+      })
+    }
+    newRecords.sort((a, b) => b.score - a.score || a.lessonTitle.localeCompare(b.lessonTitle))
+    newCount += newRecords.length
+    out.push({ topic, status: m?.status ?? 'not_available', newRecords })
+  }
+  return { topics: out, newCount }
+}

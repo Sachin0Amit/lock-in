@@ -5,7 +5,7 @@
  * queue, the activity calendar, mastery distribution and neglect callouts.
  * Every number is computed from the ledger — nothing is decorative.
  */
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   Activity,
@@ -18,6 +18,7 @@ import {
   RotateCcw,
   Sparkles,
   TrendingUp,
+  Zap,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
@@ -165,6 +166,25 @@ export function OverviewTab({ overview, onChanged, onOpenSession }: Props) {
   const tenMinCount = budgetSubset(10).length
   const twentyMinCount = budgetSubset(20).length
 
+  /* cram sweeps (owner chat directive 2026-11-30 — "make them more
+   * advanced and powerful"): pre-exam practice that ignores the schedule.
+   * "Weakest 10" = the lowest-mastery items anywhere in the ledger's
+   * queue; a book sweep = that book's queued items, capped at 12 so a
+   * sweep stays a session, not a marathon. The SRS ratings still apply —
+   * a sweep is a normal session over a chosen subset. */
+  const weakestTen = [...queue].sort((a, b) => a.mastery - b.mastery).slice(0, 10)
+  const queueBooks = useMemo(() => {
+    const byBook = new Map<string, { bookId: string; bookTitle: string; count: number }>()
+    for (const q of queue) {
+      const b = byBook.get(q.bookId) ?? { bookId: q.bookId, bookTitle: q.bookTitle, count: 0 }
+      b.count++
+      byBook.set(q.bookId, b)
+    }
+    return [...byBook.values()].sort((a, b) => b.count - a.count).slice(0, 4)
+  }, [queue])
+  const sweepOfBook = (bookId: string): QueueItem[] =>
+    queue.filter((q) => q.bookId === bookId).slice(0, 12)
+
   const quickRevise = async (item: QueueItem) => {
     setBusyRef(item.refId)
     const results = await mark({ scope: item.scope, refId: item.refId }, 'revise', {
@@ -223,6 +243,34 @@ export function OverviewTab({ overview, onChanged, onOpenSession }: Props) {
                 >
                   20 min · {twentyMinCount} item{twentyMinCount === 1 ? '' : 's'}
                 </Button>
+              </div>
+              {/* cram sweeps — schedule-free pre-exam practice over a chosen subset */}
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <Zap className="h-3 w-3" aria-hidden /> Cram
+                </span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => onOpenSession(weakestTen)}
+                  aria-label={`Sweep your 10 weakest items by mastery`}
+                >
+                  Weakest 10
+                </Button>
+                {queueBooks.map((b) => {
+                  const sweep = sweepOfBook(b.bookId)
+                  return (
+                    <Button
+                      key={b.bookId}
+                      variant="outline"
+                      size="sm"
+                      onClick={() => onOpenSession(sweep)}
+                      aria-label={`Sweep up to 12 queued items from ${b.bookTitle}`}
+                    >
+                      {b.bookTitle} · {sweep.length}
+                    </Button>
+                  )
+                })}
               </div>
             </div>
           )}

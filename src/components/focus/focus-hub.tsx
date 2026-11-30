@@ -10,9 +10,10 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { BarChart3, Lightbulb, ListTodo, Loader2, Timer } from 'lucide-react'
+import { BarChart3, Crosshair, Lightbulb, ListTodo, Loader2, Timer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Progress } from '@/components/ui/progress'
 import { useRevisionBadge } from '@/components/revision/revision-store'
 import { fetchFocusOverview } from '@/lib/focus/client-api'
 import { buildInsights, buildStats } from '@/lib/focus/focus-engine'
@@ -37,6 +38,8 @@ export function FocusHub() {
   const [error, setError] = useState<string | null>(null)
   const taskId = useFocusTimer((s) => s.taskId)
   const startTimer = useFocusTimer((s) => s.start)
+  const settings = useFocusTimer((s) => s.settings)
+  const updateSettings = useFocusTimer((s) => s.updateSettings)
 
   const reload = useCallback(async () => {
     const data = await fetchFocusOverview()
@@ -158,6 +161,42 @@ export function FocusHub() {
 
         <aside className="order-1 space-y-4 lg:order-2 lg:sticky lg:top-20" aria-label="Pomodoro timer">
           <PomodoroTimer tasks={overview.tasks} />
+
+          {/* the daily goal — the honest minutes-of-focus meter (0 = hidden) */}
+          {settings.dailyGoalMin > 0 && stats && (
+            <section aria-label="Daily goal" className="rounded-xl border bg-card p-4">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="flex items-center gap-1.5 text-sm font-semibold">
+                  <Crosshair className="h-4 w-4 text-primary" aria-hidden /> Today&apos;s goal
+                </p>
+                <span className="text-xs tabular-nums text-muted-foreground">
+                  {stats.today.focusMins}/{settings.dailyGoalMin} min
+                </span>
+              </div>
+              <Progress
+                value={Math.min(100, Math.round((stats.today.focusMins / settings.dailyGoalMin) * 100))}
+                aria-label={`Daily focus goal ${stats.today.focusMins} of ${settings.dailyGoalMin} minutes`}
+                className="h-2"
+              />
+              <p className="mt-2 text-[11px] leading-4 text-muted-foreground">
+                {stats.today.focusMins >= settings.dailyGoalMin ? (
+                  <>Goal met — every further minute is surplus. Great day.</>
+                ) : (
+                  <>
+                    {Math.max(1, settings.dailyGoalMin - stats.today.focusMins)} min to go — stopped
+                    sessions count their honest seconds too.
+                  </>
+                )}{' '}
+                <button
+                  type="button"
+                  onClick={() => updateSettings({ dailyGoalMin: 0 })}
+                  className="underline underline-offset-2 hover:text-foreground"
+                >
+                  Turn off
+                </button>
+              </p>
+            </section>
+          )}
 
           <section aria-label="What the engine suggests" className="rounded-xl border bg-card p-4">
             <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold">

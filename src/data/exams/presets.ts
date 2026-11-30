@@ -26,6 +26,8 @@
  *    re-runs on every pass.
  */
 
+import { composedPreset } from './composed'
+
 export interface ExamSection {
   label: string
   questionCount: number
@@ -973,6 +975,10 @@ export const EXAM_PRESETS: ExamPreset[] = [
 ]
 
 export function findExamPreset(key: string): ExamPreset | undefined {
+  /* composed keys (the Practice Compose tab) parse back into a full preset
+   * view — same sections/marking contract, so submit-time re-grading,
+   * sitting persistence and attempt history work unchanged */
+  if (key.startsWith('composed:')) return composedPreset(key) ?? undefined
   return EXAM_PRESETS.find((p) => p.key === key)
 }
 

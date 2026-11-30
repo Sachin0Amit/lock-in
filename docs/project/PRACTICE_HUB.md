@@ -1,12 +1,14 @@
-# Practice — mock exams, adaptive drills, Mistake Bank, readiness
+# Practice — exam composer, mock exams, adaptive drills, Mistake Bank, readiness
 
 Added 2026-11-08 (feature run, after the Revision Hub and the palette
 brightening), advanced 2026-11-09 (per-exam sections, numerical type-in
 questions, the CAT calculator, per-question timing and refresh-safe
-sittings). The fifth primary surface of the app (`/practice`, nav
-"Practice"): **practice the library's own questions under honest exam
-conditions, drill your weakest chapters, and never lose a mistake
-again** — all fed by the same data spine as the Revision Hub.
+sittings), advanced 2026-11-30 (the **Exam Composer** tab — owner chat
+directive "implement exam composer"). The fifth primary surface of the app
+(`/practice`, nav "Practice"): **practice the library's own questions under
+honest exam conditions, compose your own syllabus-scoped paper, drill your
+weakest chapters, and never lose a mistake again** — all fed by the same
+data spine as the Revision Hub.
 
 **CORE PRINCIPLE: NO NEW CONTENT, ONLY NEW COMBINATION.** Papers are
 re-combinations of the written library's own quiz and exercise
@@ -14,6 +16,46 @@ questions (referenced by stable keys), graded server-side, with every
 derived number traceable to a pure function. Nothing is copied from
 real past papers; exam formats are approximate and labelled; scopes are
 provisional and their gaps are listed, never hidden.
+
+## The Exam Composer (added 2026-11-30, the Compose tab)
+
+Map any researched exam's syllabus to your written library and compose
+your own paper from it:
+
+- **Syllabus → lesson mapping (honest):** every registry exam with a
+  researched mathematics section (44 exams / 215 syllabus units at the
+  2026-11-30 census, from `EXAM_REGISTRY.json` via the generated
+  `src/data/exams/registry-units.ts` — regenerate with
+  `bun run scripts/gen-exam-units.ts`) has each unit matched against
+  the written library by the Custom Book Builder's own discovery
+  matcher (exact title → academic synonyms → concept/term hits →
+  partial overlap; whole-chapter/book expansions included). Each unit
+  shows its status chip (covered / partly covered / not written yet),
+  its matched lessons with locations and scores, and its question-pool
+  count. Unwritten units are listed openly and contribute nothing.
+- **Compose your format:** pick the units (covered ones pre-selected),
+  set MCQ count (5–60), numerical-value count (0–20, type-in graded),
+  duration (5–240 min), marks per correct (1–8), negative marking
+  (0–4), and the difficulty band — then compose. The paper draws ONLY
+  from the selected units' lessons (lesson-precision scope, not
+  chapter-wide).
+- **The composed key codec** (`src/data/exams/composed.ts`): the whole
+  spec serializes into one stable preset key
+  (`composed:<examId>:<unitMaskB36>:<mcq>-<numeric>:<mins>:<marks>-<negative>`)
+  — so the existing machinery works unchanged: deterministic seeded
+  generation, server-side re-grading on submit (per-section marking),
+  refresh-safe sittings, attempt history (`findExamPreset` parses
+  composed keys back into a full preset view).
+- **Per-unit coverage report:** every finished composed attempt reports
+  per-syllabus-unit tallies (correct/wrong/total with accuracy bars) in
+  the results screen — `unitBreakdownOf` maps each question's lesson
+  back to its owning unit.
+- **Engine:** `src/lib/practice/composer.ts` (server, memoised);
+  API `GET /api/practice/compose` (the overview), papers via the
+  existing `POST /api/practice/paper` with the composed key; UI
+  `src/components/practice/compose-tab.tsx`. Honesty rules unchanged:
+  exam-style items only, never past-paper questions; formats are the
+  learner's own and labelled "Custom · <exam>" everywhere.
 
 ## What the user gets
 

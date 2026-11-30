@@ -59,6 +59,7 @@ eq('default settings', DEFAULT_SETTINGS, {
   autoStartFocus: false,
   sound: true,
   notify: true,
+  dailyGoalMin: 0,
 })
 
 eq('clampSettings repairs a zero focus length', clampSettings({ focusMin: 0 }).focusMin, 1)
@@ -69,6 +70,14 @@ eq('clampSettings caps longEvery', clampSettings({ longEvery: 64 }).longEvery, 8
 eq('clampSettings on garbage → defaults', clampSettings(null), DEFAULT_SETTINGS)
 eq('clampSettings keeps booleans', clampSettings({ autoStartBreaks: true, sound: false }),
   { ...DEFAULT_SETTINGS, autoStartBreaks: true, sound: false })
+
+/* daily goal (the 2026-11-30 enhancement): 0 = off, snapped to 5s, floored at 15, capped at 480 */
+eq('clampSettings keeps the goal off', clampSettings({ dailyGoalMin: 0 }).dailyGoalMin, 0)
+eq('clampSettings snaps the goal to 5-minute steps', clampSettings({ dailyGoalMin: 62 }).dailyGoalMin, 60)
+eq('clampSettings floors a tiny goal at 15', clampSettings({ dailyGoalMin: 7 }).dailyGoalMin, 15)
+eq('clampSettings caps a runaway goal', clampSettings({ dailyGoalMin: 9_999 }).dailyGoalMin, 480)
+eq('clampSettings survives goal NaN by falling back to off', clampSettings({ dailyGoalMin: Number.NaN }).dailyGoalMin, 0)
+eq('clampSettings keeps a legal goal', clampSettings({ dailyGoalMin: 90 }).dailyGoalMin, 90)
 
 eq('phaseLength focus', phaseLengthSecs('focus', DEFAULT_SETTINGS), 1500)
 eq('phaseLength short', phaseLengthSecs('short', DEFAULT_SETTINGS), 300)

@@ -5,8 +5,15 @@
  * coverage, reading progress, status, and the full action set: read,
  * continue reading, edit structure, coverage report, duplicate, archive,
  * delete (which never touches Main Library content).
+ *
+ * Shelf tools (owner chat directive 2026-11-30 — “make them more advanced
+ * and powerful and very fully functional”): live search over titles and
+ * descriptions, four sort orders (recent, title, reading progress,
+ * coverage), and an honest shelf-overview stats strip (books, topics,
+ * average reading, average coverage, words) computed from the same
+ * summaries the cards show.
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
@@ -19,11 +26,14 @@ import {
   MoreVertical,
   PencilLine,
   PlayCircle,
+  Search,
   Trash2,
   Archive,
   ArchiveRestore,
+  ArrowUpDown,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import {
@@ -45,9 +55,25 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { useToast } from '@/hooks/use-toast'
 import { api, formatDate, formatWords, jsonBody, type BookSummaryView } from '@/lib/builder/client-api'
 import { CustomCover } from './custom-cover'
+
+type SortKey = 'recent' | 'title' | 'reading' | 'coverage'
+
+const SORT_LABELS: Record<SortKey, string> = {
+  recent: 'Most recent',
+  title: 'Title A–Z',
+  reading: 'Reading progress',
+  coverage: 'Library coverage',
+}
 
 export function MyBooksView() {
   const { toast } = useToast()
@@ -56,6 +82,8 @@ export function MyBooksView() {
   const [filter, setFilter] = useState<'all' | 'published' | 'draft' | 'archived'>('all')
   const [deleteTarget, setDeleteTarget] = useState<BookSummaryView | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
+  const [query, setQuery] = useState('')
+  const [sort, setSort] = useState<SortKey>('recent')
 
   /* the shelf is open to everyone — no account required */
   useEffect(() => {
@@ -125,6 +153,36 @@ export function MyBooksView() {
     }
   }
 
+  /* hooks live above the loading gate — rules-of-hooks */
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    const list = (books ?? []).filter(
+      (b) =>
+        (filter === 'all' ? b.status !== 'archived' : b.status === filter) &&
+        (q === '' ||
+          b.title.toLowerCase().includes(q) ||
+          (b.description ?? '').toLowerCase().includes(q)),
+    )
+    const sorted = [...list]
+    if (sort === 'title') sorted.sort((a, b) => a.title.localeCompare(b.title))
+    else if (sort === 'reading') sorted.sort((a, b) => b.readingPercent - a.readingPercent)
+    else if (sort === 'coverage') sorted.sort((a, b) => b.coveragePercent - a.coveragePercent)
+    else sorted.sort((a, b) => new Date(b.updatedAt ?? b.createdAt).getTime() - new Date(a.updatedAt ?? a.createdAt).getTime())
+    return sorted
+  }, [books, filter, query, sort])
+
+  /* honest shelf overview — every number derives from the same summaries
+   * the cards render; hidden until the shelf exists */
+  const stats = useMemo(() => {
+    const shelf = (books ?? []).filter((b) => b.status !== 'archived')
+    if (shelf.length === 0) return null
+    const topics = shelf.reduce((n, b) => n + b.topics, 0)
+    const reading = Math.round(shelf.reduce((n, b) => n + b.readingPercent, 0) / shelf.length)
+    const coverage = Math.round(shelf.reduce((n, b) => n + b.coveragePercent, 0) / shelf.length)
+    const missing = shelf.reduce((n, b) => n + b.notAvailable, 0)
+    return { count: shelf.length, topics, reading, coverage, missing }
+  }, [books])
+
   if (books === null) {
     return (
       <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6" aria-busy="true">
@@ -135,9 +193,6 @@ export function MyBooksView() {
     )
   }
 
-  const visible = (books ?? []).filter((b) =>
-    filter === 'all' ? b.status !== 'archived' : b.status === filter,
-  )
   const counts = {
     all: (books ?? []).filter((b) => b.status !== 'archived').length,
     published: (books ?? []).filter((b) => b.status === 'published').length,
@@ -166,7 +221,7 @@ export function MyBooksView() {
       </div>
 
       {(books ?? []).length > 0 && (
-        <Tabs value={filter} onValueChange={(v) => setFilter(v as typeof filter)} className="mb-6">
+        <Tabs value={filter} onValueChange={(v) => setFilter(v as typeof filter)} className="mb-4">
           <TabsList>
             <TabsTrigger value="all">All ({counts.all})</TabsTrigger>
             <TabsTrigger value="published">Published ({counts.published})</TabsTrigger>
@@ -176,7 +231,86 @@ export function MyBooksView() {
         </Tabs>
       )}
 
-      {books === null ? null : visible.length === 0 ? (
+      {/* shelf tools: live search + sort + the honest overview strip */}
+      {(books ?? []).length > 0 && (
+        <div className="mb-6 space-y-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative min-w-56 flex-1">
+              <Search
+                className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden
+              />
+              <Input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search your books…"
+                aria-label="Search your books"
+                className="pl-8"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
+              <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
+                <SelectTrigger className="h-9 w-44" aria-label="Sort books">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
+                    <SelectItem key={k} value={k}>
+                      {SORT_LABELS[k]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          {stats && (
+            <div
+              role="group"
+              aria-label="Shelf overview"
+              className="grid grid-cols-2 gap-3 rounded-xl border bg-card px-4 py-3 shadow-sm sm:grid-cols-4"
+            >
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Books</p>
+                <p className="font-reading text-lg font-bold tabular-nums">{stats.count}</p>
+              </div>
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Curated topics</p>
+                <p className="font-reading text-lg font-bold tabular-nums">{stats.topics}</p>
+              </div>
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Avg reading</p>
+                <p className="font-reading text-lg font-bold tabular-nums">{stats.reading}%</p>
+              </div>
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Avg coverage</p>
+                <p className="font-reading text-lg font-bold tabular-nums">
+                  {stats.coverage}%
+                  {stats.missing > 0 && (
+                    <span className="ml-1 text-xs font-normal text-muted-foreground">
+                      ({stats.missing} topic{stats.missing === 1 ? '' : 's'} not in library)
+                    </span>
+                  )}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {books === null ? null : visible.length === 0 && query.trim() !== '' ? (
+        <Card className="border-dashed">
+          <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+            <Search className="h-8 w-8 text-muted-foreground" aria-hidden />
+            <p className="text-sm text-muted-foreground">
+              No book matches “{query.trim()}” in this view — try another word, or clear the search.
+            </p>
+            <Button variant="outline" size="sm" onClick={() => setQuery('')}>
+              Clear search
+            </Button>
+          </CardContent>
+        </Card>
+      ) : visible.length === 0 ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center gap-4 py-14 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--book-sage)] text-[var(--book-green-ink)]">

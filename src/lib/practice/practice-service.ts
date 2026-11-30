@@ -28,6 +28,7 @@ import {
 import { computeRisk, scoreQueueItem, type QueueCandidate } from '@/lib/revision/srs'
 import { markStudy } from '@/lib/revision/ledger-service'
 import { allPracticeQuestions, findPracticeQuestions, questionsInScope } from './questions'
+import { buildComposedPaper, unitBreakdownOf } from './composer'
 import {
   aggregateReadiness,
   aggregateReadinessWeighted,
@@ -307,6 +308,25 @@ export async function buildExamPaper(
   if (!preset) throw new BadInput(`unknown exam preset: ${presetKey}`)
   const useBand: DifficultyBand = band ?? 'standard'
 
+  /* composed papers (the Practice Compose tab): lesson-precision scope
+   * from the selected syllabus units — the codec + matcher engine own
+   * the draw; difficulty still calibrates from pooled attempts */
+  if (presetKey.startsWith('composed:')) {
+    const stats = await pooledDifficultyStats()
+    const difficulty = difficultyFor(allPracticeQuestions(), stats)
+    const difficultyById = new Map(
+      [...difficulty.entries()].map(([id, d]) => [id, d.difficulty] as const),
+    )
+    const built = buildComposedPaper(
+      presetKey,
+      seed ?? Math.floor(Math.random() * 2 ** 31),
+      useBand,
+      difficultyById,
+    )
+    if (!built) throw new BadInput('composed scope resolved to no written lessons')
+    return { paper: built.paper, meta: built.meta, preset: presetView(presetKey) }
+  }
+
   const scope = resolveScope(preset.scope)
   if (scope.length === 0) throw new BadInput('preset scope resolved to no written chapters')
 
@@ -467,6 +487,16 @@ export async function submitAttempt(userId: string, req: SubmitRequest): Promise
     scorePaper(questions, req.answers, marking)
   const breakdown = chapterBreakdown(results)
 
+  /* composed papers: the syllabus-unit view of the same results — the
+   * Compose tab's per-unit coverage report on every attempt */
+  const unitBreakdown =
+    req.kind === 'exam' && req.presetKey.startsWith('composed:')
+      ? unitBreakdownOf(
+          req.presetKey,
+          results.map((r) => ({ lessonId: r.lessonId, outcome: r.outcome })),
+        )
+      : undefined
+
   /* difficulty calibration: attach each question's pooled difficulty
    * (data-driven where attempts exist) and the attempt's weighted acc */
   const stats = await pooledDifficultyStats()
@@ -626,6 +656,7 @@ export async function submitAttempt(userId: string, req: SubmitRequest): Promise
     paperDifficultyMean,
     band: echoBand,
     sectionScores,
+    unitBreakdown,
     avgSecsPerQuestion,
   }
 }

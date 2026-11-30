@@ -40,6 +40,7 @@ export const DEFAULT_SETTINGS: FocusSettings = {
   autoStartFocus: false,
   sound: true,
   notify: true,
+  dailyGoalMin: 0,
 }
 
 export const SETTINGS_BOUNDS = {
@@ -47,6 +48,7 @@ export const SETTINGS_BOUNDS = {
   shortMin: [1, 30],
   longMin: [5, 60],
   longEvery: [2, 8],
+  dailyGoalMin: [0, 480],
 } as const
 
 const clamp = (v: number, lo: number, hi: number, fb: number): number =>
@@ -64,6 +66,12 @@ export function clampSettings(raw: Partial<FocusSettings> | null | undefined): F
     autoStartFocus: Boolean(base.autoStartFocus),
     sound: Boolean(base.sound),
     notify: Boolean(base.notify),
+    /* the goal is a multiple of 5 between 15 and 480, or 0 (hidden) —
+     * 15 is the honest floor for “a goal I can hit today” */
+    dailyGoalMin:
+      base.dailyGoalMin === 0
+        ? 0
+        : clamp(Math.round(base.dailyGoalMin / 5) * 5, 15, SETTINGS_BOUNDS.dailyGoalMin[1], 0),
   }
 }
 
