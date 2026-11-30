@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 22:40:47 (Asia/Kolkata)",
+  "generated": "2026-11-30 23:35:21 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -39273,7 +39273,7 @@
         "discipline": "languages",
         "level": "Absolute beginner (A1) → advanced exam readiness (IELTS 7+/TOEFL 100+, CEFR B2-C1)",
         "description": "English as a first foreign or second language, taught as a complete course from the alphabet’s phonics to the exam registers. The CEFR ladder priced up front as the book’s own spine (A1 the beginner’s can-dos, B1 the independent user, C1 the proficient); the grammar core in two waves — the sentence’s anatomy and the tenses’ full engine, then the modals, conditionals, reported speech and the article-preposition craft; the vocabulary building’s method (the word formation’s roots and affixes, the phrasal verbs, the collocations, the register’s formal-informal axis — the Word Power method honoured); the four skills each with its craft — reading’s comprehension levels, writing’s paragraph-to-essay arc, listening’s accents census, speaking’s pronunciation-stress-fluency register; the usage traps’ honest census (the commonly confused pairs, the error-spotting grammar, the punctuation, the Indian English features priced without shame); the academic and professional registers; and the exam door — the IELTS four-skill band 0-9 ladder with per-skill strategy, the TOEFL iBT’s sections, the C1-C2 can-dos. Cross-references the Humanities shelf’s law-and-legal-studies (the CLAT English register) and hands off to the whole library — English as the library’s own reading key.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
         "chaptersWritten": 0,
         "chapters": [
@@ -39282,26 +39282,83 @@
             "slug": "the-ladder-and-the-basics",
             "title": "The Ladder and the Basics",
             "summary": "The course’s own map: the CEFR’s six levels as the book’s staircase (what a reader can actually DO at A1, A2, B1, B2, C1 — the can-do sentences read and priced); the placement question (where the reader starts — the honest self-test); the sentence’s first anatomy (the subject-verb-object core, the capital letter and the full stop’s covenant); and the learning method’s register (the comprehensible input’s craft, the spaced repetition’s honesty, the four-skill habit from day one).",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "in-progress",
+            "lessonsWritten": 1,
             "plannedLessons": [
-              "The CEFR’s Six Rungs",
               "Where the Reader Starts",
               "The Sentence’s First Anatomy",
-              "The Learning Method’s Register",
-              "Ing and to …",
-              "Be/get used to … (I’m used to …)",
-              "Countable and uncountable",
-              "The phonetic alphabet",
-              "Apposition",
-              "Fractions and decimals",
-              "Addresses",
-              "The order of other elements in the sentence: general principles",
-              "Points",
-              "Describing Where Things Are"
+              "The Learning Method’s Register"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "eng-cefr-six-rungs",
+                "number": "1.1",
+                "title": "The CEFR’s Six Rungs",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6024,
+                "readMins": 30,
+                "concepts": [
+                  "CEFR",
+                  "can-do descriptors",
+                  "Basic User",
+                  "Independent User",
+                  "Proficient User",
+                  "Companion Volume 2020",
+                  "IELTS band scale",
+                  "guided learning hours"
+                ],
+                "objectives": [
+                  "State what the CEFR is, when it was published (2001) and extended (Companion Volume 2020)",
+                  "Name the six levels A1-C2 and the three broad bands they group into",
+                  "Read a can-do descriptor as a claim about what a learner can DO, not what they have studied",
+                  "Place IELTS, TOEFL and the Cambridge exams on the ladder, and compute an IELTS overall band from four skill scores",
+                  "Use the guided-learning-hours table as a clock, honestly"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cefr-coe-table1",
+                  "cefr-companion-2020",
+                  "ielts-scoring",
+                  "ielts-cefr",
+                  "toefl-2026-scale",
+                  "cambridge-glh",
+                  "murphy-egu-5e"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 28,
+                  "callout": 6,
+                  "figure": 4,
+                  "table": 2,
+                  "terms": 1,
+                  "example": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "warn": 2,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 1,
+                  "L2": 1,
+                  "L3": 1,
+                  "L4": 3,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 8,
+                "termsDefined": 5
+              }
+            ],
+            "words": 6024
           },
           {
             "number": 2,
@@ -59806,14 +59863,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 546,
-      "totalLines": 308195,
+      "srcFilesTracked": 547,
+      "totalLines": 308742,
       "byArea": {
         "src/app (routes, pages)": 2445,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 267263,
+        "src/data/library (content model + books)": 267810,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -60041,12 +60098,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -96045,13 +96464,13 @@
       ]
     },
     {
-      "sha": "e2561890876e177db3a27a00fe50802641776975",
-      "short": "e256189",
+      "sha": "d27176cc5ddf15f7e63c20bcee4d6f19746a0a90",
+      "short": "d27176c",
       "date": "2026-11-30 17:09",
       "message": "MATHS RUN 140 (owner cron job 555200, manual fire 2026-11-30 21:53 IST): GEOMETRY ch.9 'Areas: Heron's Formula and the Plane Region' CLOSED COMPLETE — chapters 1-9 of 12",
       "filesChanged": 101,
-      "insertions": 5122,
-      "deletions": 75,
+      "insertions": 5716,
+      "deletions": 97,
       "files": [
         {
           "path": ".gitignore",
@@ -96085,8 +96504,8 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 243,
-          "del": 10
+          "add": 837,
+          "del": 32
         },
         {
           "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig0-dark.png",
@@ -96559,6 +96978,159 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "648b88b4527624940ac712f4cd67eb48b6df32c5",
+      "short": "648b88b",
+      "date": "2026-11-30 17:11",
+      "message": "maths RUN 140 push record: ea6fe49..d27176c synced (ls-remote verified) — first push rejected by the figures lane's concurrent RUN 5; FIRST-SHIPPED-STANDS rebase, shared ledgers union-resolved, WORK_INVENTORY regenerated on the merged tree, verify-book5-ch09 304/304 re-run green on the rebase",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "eb4ef5566ca8f8c63584640e493a9e3ea961eb5e",
+      "short": "eb4ef55",
+      "date": "2026-11-30 16:46",
+      "message": "LANG RUN 1 bank: english ch.1 'The Ladder and the Basics' OPENEED bank-first — the honest FOUR-lesson census reconcile DONE (10 TOC-leak lines dispositioned: Murphy units to chs 2-3, phonetic alphabet to ch.7, 2 Drive artifacts); pin_check_eng101.py 57/57 GREEN (the engine corrected three spec slips: no single-exponential fit claimed, SM-2 1/6/15/38/95, IELTS nearest-half-band with .25/.75 ties UP); ENG_CH01_MASTER_PLAN.md + 4 self-contained specs banked (quiz keys [1,3,0,2,3]/[2,0,1,3,0]/[3,1,2,0,2]/[0,2,3,1,1]); reference scan LIVE (CEFR Table 1 + Companion 2020, IELTS scoring+CEFR mapping, TOEFL Jan-2026 1-6 scale, Cambridge GLH, WALS 81A 1376-language census, Krashen 1982, Murre-Dros 2015, SM-2, Murphy 145 units); LANG_AUTHORING_POINTER.json seeded; language cron recreated 0/6/12/18 :35 IST (job 556586) after the chemistry-lane collision was caught",
+      "filesChanged": 7,
+      "insertions": 759,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/LANG_AUTHORING_POINTER.json",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/ENG_CH01_MASTER_PLAN.md",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/pin_check_eng101.py",
+          "add": 179,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/spec-eng101.md",
+          "add": 140,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/spec-eng102.md",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/spec-eng103.md",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/spec-eng104.md",
+          "add": 89,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6ad2b44d49b6bb13a77dcbe3356770179a88b03c",
+      "short": "6ad2b44",
+      "date": "2026-11-30 18:04",
+      "message": "LANG RUN 1: english ch.1 OPENED, seat 1.1 'The CEFR's Six Rungs' SHIPPED (eng-cefr-six-rungs) — the language lane's first fire. Step-0 pull synced 9196cf8; the lane registered at 0/6/12/18 :35 IST (job 556586) after the chemistry collision was caught in the v9.6 lanes table; reference scan LIVE (CEFR coe.int Table 1 + Companion 2020, IELTS scoring + CEFR mapping incl. the rounding law + official worked examples, TOEFL Jan-2026 1-6 scale, Cambridge GLH, WALS 81A 1376-language census, Krashen 1982, Murre-Dros 2015, SM-2, Murphy 5e 145 units — SOURCE_LOG 12 keys); census reconcile DONE (honest 4-lesson shape, 10 TOC leaks trimmed + dispositioned); pin_check 57/57 GREEN (the engine corrected three spec slips); THE EMPTY-RESPONSE WALL broken by the micro-chunk doctrine (whole-seat launches died 4x empty, one-Write chunk tasks landed 8/12, orchestrator-solo finished the rest); seat shipped 6,000+ words, 5 body + 3 solution figures all computed SVG, quiz keys [1,3,0,2,3], exercises L1-L6; verifier 37/37, tsc lane 0 errors, lint 0 errors, lib:pack v49 PASS (302 written), data layer serves the lesson, KaTeX 0; riders deferred honestly: dev-route stale-cache 404 re-probe + e2e x3 viewports + VLM sweep ride RUN 2's battery; seats 1.2-1.4 author from the banked specs",
+      "filesChanged": 16,
+      "insertions": 1483,
+      "deletions": 389,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-a.ts",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-b.ts",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-c.ts",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-d.ts",
+          "add": 77,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-e.ts",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-f.ts",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-g.ts",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-h.ts",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-i.ts",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/part-eng101.ts",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_eng1.py",
+          "add": 205,
+          "del": 363
+        },
+        {
+          "path": "scripts/verify-english-ch01.ts",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/languages/english/book.ts",
+          "add": 3,
+          "del": 26
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-01.ts",
+          "add": 569,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -96566,26 +97138,26 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 70,
-    "chaptersInProgress": 0,
-    "lessonsWritten": 304,
-    "wordsAuthored": 2175020,
-    "termsDefined": 2838,
-    "quizItems": 1520,
-    "exerciseQuestions": 4321,
+    "chaptersInProgress": 1,
+    "lessonsWritten": 305,
+    "wordsAuthored": 2181044,
+    "termsDefined": 2843,
+    "quizItems": 1525,
+    "exerciseQuestions": 4329,
     "blockTotals": {
-      "para": 5892,
-      "callout": 2283,
-      "heading": 2089,
-      "list": 381,
-      "terms": 365,
+      "para": 5920,
+      "callout": 2289,
+      "heading": 2096,
+      "list": 382,
+      "terms": 366,
       "image": 17,
       "equation": 563,
-      "figure": 964,
+      "figure": 968,
       "derivation": 706,
-      "table": 578,
-      "example": 1769,
-      "quiz": 304,
-      "exercises": 304,
+      "table": 580,
+      "example": 1770,
+      "quiz": 305,
+      "exercises": 305,
       "formula": 1353,
       "algorithm": 64
     }
