@@ -3195,10 +3195,10 @@ function pieVennLadderSvg(): string {
   <text x="545" y="262" font-size="12" font-weight="700" fill="#0f766e">C</text>
   <g font-size="9.5" font-weight="700" fill="#166534">
     <text x="446" y="146">A only: +1</text>
-    <text x="612" y="146">B only: +1</text>
+    <text x="609.0" y="145.6">B only: +1</text>
     <text x="520" y="128">A∩B: +2−1</text>
     <text x="554" y="201">B∩C: +2−1</text>
-    <text x="470" y="190">A∩C: +2−1</text>
+    <text x="484.0" y="194.6">A∩C: +2−1</text>
   </g>
   <!-- Q3 QA run-115: the triple accounting re-seated to the free lower-left
        canvas (it used to sit inside the triple region where the B-circle arc
@@ -3209,7 +3209,7 @@ function pieVennLadderSvg(): string {
   <!-- Q3 QA: "C only: +1" re-seated fully inside the C-only region (below the
        B∩C lens, above the big C letter) so it no longer straddles B's arc -->
   <text x="545" y="238" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">C only: +1</text>
-  <text x="555" y="284" font-size="10" fill="#0f766e" text-anchor="middle">singles in, pairs out, the triple back in — alternation to the end</text>
+  <text x="569.2" y="294.4" font-size="10" fill="#0f766e" text-anchor="middle">singles in, pairs out, the triple back in — alternation to the end</text>
   <text x="360" y="318" font-size="10" text-anchor="middle" fill="#0f766e">a point in exactly k of the sets is counted C(k,1) − C(k,2) + ⋯ times = exactly once — the alternating binomial collapse</text>
 </svg>`
 }

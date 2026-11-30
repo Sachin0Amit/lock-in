@@ -255,7 +255,7 @@ export const lessonGeo201: Lesson = {
         /* the wrong-scale label moved below the ray, clear of the 30 tick and the
            inner-scale arc (VLM fix, run 127): a thin leader ties it to the X mark */
         parts.push(geo21Line(553, 190, 560, 238, c21.red, 1.4))
-        parts.push(geo21Txt(566, 252, 'wrong scale: 130°', 12, c21.red, 'start', '700'))
+        parts.push(geo21Txt(560.0, 260.2, 'wrong scale: 130°', 12, c21.red, 'start', '700'))
         parts.push(geo21Txt(450, 356, 'outer scale runs 0 → 180 left to right; inner scale runs 180 → 0 — one reading is right, the other is its supplement', 12, c21.tealInk))
         return geo21Svg(900, 370, 'A half-circle protractor with two rim scales and a ray at fifty degrees: the correct outer-scale reading of fifty degrees in green and the wrong inner-scale reading of one hundred thirty degrees crossed out in red.', parts)
       })(),
@@ -1038,7 +1038,7 @@ export const lessonGeo201: Lesson = {
                     parts.push(geo21Line(cx, cy, mx, my, c21.orange, 3.5))
                     parts.push(geo21Line(cx, cy, hx, hy, c21.red, 4.5))
                     parts.push(geo21Dot(cx, cy, c21.ink, 5))
-                    parts.push(geo21Txt(88, 252, 'minute hand', 11, c21.orange, 'end', '700'))
+                    parts.push(geo21Txt(64.0, 251.5, 'minute hand', 11, c21.orange, 'end', '700'))
                     parts.push(geo21Txt(256, 214, 'hour hand', 11, c21.red, 'start', '700'))
                     parts.push(geo21Arc(cx, cy, 45, 150, 20, c21.amber, 2.5))
                     const [lx, ly] = pt(64, 85)
@@ -1570,8 +1570,8 @@ export const lessonGeo202: Lesson = {
         geo22Txt(514, 202, 'Q', 12, c22.ink),
         geo22Txt(66, 192, 'M', 12, c22.orange),
         geo22Txt(230, 214, 'they meet at M — the angle there is 10°', 11.5, c22.orange),
-        geo22Txt(505, 128, 'a4 = 65°', 12, c22.ink),
-        geo22Txt(470, 156, 'a5 = 105°', 12, c22.ink),
+        geo22Txt(491.7, 137.8, 'a4 = 65°', 12, c22.ink),
+        geo22Txt(462.9, 161.3, 'a5 = 105°', 12, c22.ink),
         geo22Txt(598, 134, 'a3 = 115°', 12, c22.tealInk),
         geo22Txt(575, 153, 'a6 = 75°', 12, c22.tealInk),
         geo22Txt(370, 148, 'a4 + a5 = 170°', 12.5, c22.ink, 'middle', '700'),
@@ -1821,7 +1821,7 @@ export const lessonGeo202: Lesson = {
         geo22Txt(344, 168, 'd', 12.5, c22.tealInk, 'middle', '700'),
         geo22Txt(228, 272, 'all four perpendiculars have the same length d', 12, c22.ink),
         geo22Rect(464, 44, 416, 240, c22.panel2, c22.orange),
-        geo22Txt(672, 66, 'the sphere’s latitudes', 12.5, c22.ink, 'middle', '700'),
+        geo22Txt(671.5, 58.5, 'the sphere’s latitudes', 12.5, c22.ink, 'middle', '700'),
         geo22Circ(672, 164, 82, c22.ink, 3),
         geo22Line(590, 164, 754, 164, c22.green, 3),
         geo22Line(595.7, 134, 748.3, 134, c22.amber, 2.2, '6,6'),
@@ -2292,7 +2292,7 @@ export const lessonGeo202: Lesson = {
                   parts.push(`<path d="M 566 172 Q 601 130 635 128 Q 669 130 704 172" fill="none" stroke="${c22b.tealInk}" stroke-width="2.2"/>`)
                   parts.push(`<path d="M 560 100 Q 597 132 635 128 Q 673 132 710 100" fill="none" stroke="${c22b.green}" stroke-width="2.2"/>`)
                   parts.push(geo22bDot(635, 128, c22b.ink, 4.5))
-                  parts.push(geo22bTxt(645, 124, 'P', 12.5, c22b.ink))
+                  parts.push(geo22bTxt(644.2, 121.1, 'P', 12.5, c22b.ink))
                   parts.push(geo22bTxt(738, 244, 'ℓ', 12.5, c22b.ink))
                   parts.push(geo22bTxt(635, 88, 'fan of parallels', 11, c22b.tealInk))
                   // verdicts

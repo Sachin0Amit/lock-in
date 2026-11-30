@@ -591,7 +591,7 @@ const stat2BSolLadder = (): string => {
   p.push(stat2BTxt(96, base - 6 * s - 6, 'cf = 6', 11, c21.teal, 'end', '700'))
   p.push(stat2BLine(212, 154, 212, 190, c21.orange, 2))
   p.push(stat2BTxt(224, 176, 'f = 8', 11, c21.orange, 'start', '700'))
-  p.push(stat2BTxt(190, 226, 'L = 15', 11, c21.amber, 'end', '700'))
+  p.push(stat2BTxt(173.6, 226.4, 'L = 15', 11, c21.amber, 'end', '700'))
   p.push(stat2BTxt(350, 288, 'median = 15 + ((14 − 6) ÷ 8) × 10 = 25', 12.5, c21.tealInk, 'middle', '700'))
   return stat2BSvg(W, H, 'Solution ladder for exercise 6: four rising bars labelled 6, 14, 24 and 28 with the dashed line at n half equals 14 grazing the top of the highlighted 15 to 25 bar, annotated with L 15, cf 6 and f 8, landing the median at 25', p)
 }

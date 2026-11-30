@@ -3517,7 +3517,7 @@ function cf4RMapSvg(): string {
   s.push(cf4RArrowH(242, 268, 88, c4R.mid))
   s.push(cf4RArrowH(492, 518, 88, c4R.mid))
   s.push(cf4RT(255, 78, 'hosts', 9.5, c4R.mid, 'middle'))
-  s.push(cf4RT(505, 78, 'served by', 9.5, c4R.mid, 'middle'))
+  s.push(cf4RT(505, 38, 'served by', 9.5, c4R.mid, 'middle'))
   s.push(cf4RBox(20, 200, 720, 66, c4R.white, c4R.accent))
   s.push(cf4RT(380, 226, 'THE ROADS - 4.4: BUSES AND PORTS', 12.5, c4R.accent, 'middle', 'bold'))
   s.push(cf4RT(380, 244, 'address bus asks WHERE - data bus carries WHAT - control bus times WHEN', 10, c4R.ink))

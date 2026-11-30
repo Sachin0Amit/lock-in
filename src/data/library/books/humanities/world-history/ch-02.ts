@@ -509,12 +509,12 @@ const wh2BF1 = (): string => {
   b.push(wh2BTxt(507, 240, 'peak \u2192 fall = 359 years', 12, c22.orange))
   b.push(wh2BDot(411, 210, c22.red, 5))
   // year strip
-  b.push(wh2BTxt(76, 258, '509 BCE', 11.5, c22.ink))
-  b.push(wh2BTxt(218, 258, '264', 11.5, c22.ink))
-  b.push(wh2BTxt(271, 258, '146', 11.5, c22.ink))
-  b.push(wh2BTxt(334, 258, '27 BCE', 11.5, c22.ink))
-  b.push(wh2BTxt(411, 258, '117', 11.5, c22.ink))
-  b.push(wh2BTxt(604, 258, '476', 11.5, c22.ink))
+  b.push(wh2BTxt(75.5, 261.0, '509 BCE', 11.5, c22.ink))
+  b.push(wh2BTxt(216.8, 260.7, '264', 11.5, c22.ink))
+  b.push(wh2BTxt(271.7, 260.9, '146', 11.5, c22.ink))
+  b.push(wh2BTxt(323.9, 260.3, '27 BCE', 11.5, c22.ink))
+  b.push(wh2BTxt(411.7, 260.9, '117', 11.5, c22.ink))
+  b.push(wh2BTxt(604.1, 261.0, '476', 11.5, c22.ink))
   // Augustus label
   b.push(wh2BLine(345, 250, 345, 266, c22.amber, 1.6))
   b.push(wh2BTxt(345, 280, 'Augustus 27 BCE \u2013 14 CE = 40 years', 11.5, c22.amber))
@@ -620,7 +620,7 @@ const wh2BF5 = (): string => {
   b.push(wh2BTxt(100, 64, 'peak, 117 CE', 11.5, c22.tealInk))
   b.push(`<polyline points="100,80 200,90 300,105 400,130 460,150 540,170" fill="none" stroke="${c22.red}" stroke-width="3"/>`)
   b.push(wh2BDot(540, 170, c22.red, 5))
-  b.push(wh2BTxt(540, 188, 'fall, 476 CE', 11.5, c22.red))
+  b.push(wh2BTxt(503.7, 168.2, 'fall, 476 CE', 11.5, c22.red))
   b.push(wh2BTxt(470, 96, 'the east carries on as Byzantium', 11.5, c22.mid))
   b.push(wh2BLine(100, 86, 100, 204, c22.ink, 1.4, '4 3'))
   b.push(wh2BLine(540, 176, 540, 204, c22.ink, 1.4, '4 3'))
@@ -1059,7 +1059,7 @@ const wh2CF5 = (): string => {
 
 const wh2CF6 = (): string => {
   const b: string[] = []
-  b.push(wh2CTxt(330, 26, 'The 1200 starting line, re-drawn for the answer', 13, c23.ink))
+  b.push(wh2CTxt(330.0, 20.0, 'The 1200 starting line, re-drawn for the answer', 13, c23.ink))
   b.push(wh2CLine(330, 44, 330, 262, c23.red, 2.4, '6 5'))
   b.push(wh2CTxt(330, 38, '1200', 13, c23.red))
   const left: Array<[number, string]> = [

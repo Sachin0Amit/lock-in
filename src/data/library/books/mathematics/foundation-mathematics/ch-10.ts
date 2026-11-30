@@ -1347,7 +1347,7 @@ export const chapter10: Chapter = {
     <text x="325" y="146">16</text>
     <text x="427" y="134">18</text>
     <text x="529" y="92">25</text>
-    <text x="631" y="74">28</text>
+    <text x="631.0" y="75.5">28</text>
     <text x="121" y="270">day 0</text>
     <text x="223" y="270">day 2</text>
     <text x="325" y="270">day 4</text>
@@ -1359,14 +1359,14 @@ export const chapter10: Chapter = {
     <text x="121" y="128">+3</text>
     <text x="223" y="128">+5</text>
     <text x="325" y="128">+2</text>
-    <text x="427" y="128">+7</text>
+    <text x="427" y="118">+7</text>
     <text x="529" y="128">+3</text>
   </g>
   <g stroke="currentColor" stroke-width="1" fill="none">
     <path d="M106 118 L106 108 L136 108 L136 118"/>
     <path d="M208 118 L208 108 L238 108 L238 118"/>
     <path d="M310 118 L310 108 L340 108 L340 118"/>
-    <path d="M412 118 L412 108 L442 108 L442 118"/>
+    <path d="M412 108 L412 98 L442 98 L442 108"/>
     <path d="M514 118 L514 108 L544 108 L544 118"/>
   </g>
   <path d="M70 62 L682 62" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 3"/>
@@ -1410,15 +1410,15 @@ export const chapter10: Chapter = {
     <path d="M210 60 A90 90 0 0 1 210 240 L210 150 Z" fill="#0d9488" stroke="currentColor" stroke-width="1.4"/>
     <path d="M210 60 A90 90 0 0 0 210 240 L210 150 Z" fill="#fcd34d" stroke="currentColor" stroke-width="1.4"/>
     <line x1="210" y1="60" x2="210" y2="240" stroke="currentColor" stroke-width="1.4"/>
-    <text x="150" y="118" font-size="12" fill="currentColor" text-anchor="middle">the half:</text>
-    <text x="150" y="136" font-size="12" fill="currentColor" text-anchor="middle">180° = 50%</text>
+    <text x="152.9" y="118.9" font-size="12" fill="currentColor" text-anchor="middle">the half:</text>
+    <text x="154.5" y="136.3" font-size="12" fill="currentColor" text-anchor="middle">180° = 50%</text>
   </g>
   <g>
     <path d="M550 60 A90 90 0 0 1 550 240 L550 150 Z" fill="#0d9488" stroke="currentColor" stroke-width="1.4"/>
     <path d="M550 60 A90 90 0 0 0 550 240 L550 150 Z" fill="#fcd34d" stroke="currentColor" stroke-width="1.4"/>
     <line x1="550" y1="60" x2="550" y2="240" stroke="currentColor" stroke-width="1.4"/>
-    <text x="612" y="118" font-size="12" fill="currentColor" text-anchor="middle">the same half:</text>
-    <text x="612" y="136" font-size="12" fill="currentColor" text-anchor="middle">180° = 50%</text>
+    <text x="587.5" y="118.9" font-size="12" fill="currentColor" text-anchor="middle">the same half:</text>
+    <text x="606.0" y="144.1" font-size="12" fill="currentColor" text-anchor="middle">180° = 50%</text>
   </g>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
     <text x="210" y="262">class of 20 → the half is 10 students</text>
@@ -2055,7 +2055,7 @@ export const chapter10: Chapter = {
     <line x1="540" y1="44" x2="533" y2="37"/><line x1="580" y1="44" x2="587" y2="37"/>
     <line x1="540" y1="84" x2="533" y2="91"/><line x1="580" y1="84" x2="587" y2="91"/>
   </g>
-  <text x="560" y="126" font-size="12" fill="currentColor" text-anchor="middle">the summer heat — the third variable</text>
+  <text x="583.0" y="126.8" font-size="12" fill="currentColor" text-anchor="middle">the summer heat — the third variable</text>
   <line x1="130" y1="190" x2="350" y2="110" stroke="#0d9488" stroke-width="2.4"/>
   <line x1="130" y1="225" x2="350" y2="185" stroke="#dc2626" stroke-width="2.4"/>
   <circle cx="130" cy="190" r="3.4" fill="#0d9488"/><circle cx="350" cy="110" r="3.4" fill="#0d9488"/>
@@ -2069,7 +2069,7 @@ export const chapter10: Chapter = {
   <polygon points="372,116 382,112 378,122" fill="currentColor"/>
   <polygon points="372,176 382,172 378,182" fill="currentColor"/>
   <line x1="350" y1="112" x2="350" y2="183" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <text x="368" y="152" font-size="12" fill="#dc2626" text-anchor="start">✗ causation — refused</text>
+  <text x="344" y="170" font-size="12" fill="#dc2626" text-anchor="end">✗ causation — refused</text>
   <text x="280" y="272" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">correlation: real — both climb · causation: refused · the heat raises both; remove it and the pair falls together</text>
 </svg>`,
                     },
@@ -2708,7 +2708,7 @@ export const chapter10: Chapter = {
     <rect x="270" y="246" width="40" height="44" fill="currentColor" opacity="0.35"/>
     <rect x="330" y="82" width="40" height="208" fill="#dc2626" opacity="0.75"/>
     <g font-size="11.5" fill="currentColor" text-anchor="middle">
-      <text x="110" y="252">40</text>
+      <text x="112.2" y="270.7">40</text>
       <text x="170" y="248">45</text>
       <text x="230" y="244">50</text>
       <text x="290" y="240">55</text>

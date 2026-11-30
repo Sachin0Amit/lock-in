@@ -149,7 +149,7 @@ function anat1AFig1({ aria }: { aria: string }): string {
   p.push(anat1ATxt(290, 52, 'midline', { size: 11, fill: anat1APAL.tealInk, anchor: 'start' }))
   // floor
   p.push(anat1ALine(186, 434, 374, 434, anat1APAL.grid, 1.4, '6 5'))
-  p.push(anat1ATxt(280, 452, 'floor', { size: 11, fill: anat1APAL.mid, anchor: 'middle' }))
+  p.push(anat1ATxt(280.1, 455.0, 'floor', { size: 11, fill: anat1APAL.mid, anchor: 'middle' }))
   // stick figure
   p.push(`<circle cx="280" cy="96" r="24" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="2.2"/>`)
   p.push(anat1ADot(272, 92, 2.6, anat1APAL.inkOnPaper))
@@ -218,18 +218,18 @@ function anat1AFig2({ aria }: { aria: string }): string {
   p.push(anat1ADot(278, 212, 2.6, anat1APAL.accent))
   // right annotations
   p.push(anat1AArrow2(560, 70, 606, 70, anat1APAL.accent))
-  p.push(anat1ATxt(438, 62, 'proximal / distal', { size: 13.5, bold: true, anchor: 'end' }))
-  p.push(anat1ATxt(438, 92, 'anchored at the trunk', { size: 12, fill: anat1APAL.mid, anchor: 'end' }))
+  p.push(anat1ATxt(458.9, 63.8, 'proximal / distal', { size: 13.5, bold: true, anchor: 'end' }))
+  p.push(anat1ATxt(450.0, 91.7, 'anchored at the trunk', { size: 12, fill: anat1APAL.mid, anchor: 'end' }))
   p.push(anat1ALine(560, 74, 372, 210, anat1APAL.conn, 1.2))
   p.push(anat1ADot(372, 210, 2.6, anat1APAL.accent))
   p.push(anat1AArrow2(560, 186, 606, 186, anat1APAL.accent))
-  p.push(anat1ATxt(438, 178, 'superficial / deep', { size: 13.5, bold: true, anchor: 'end' }))
-  p.push(anat1ATxt(438, 208, 'surface vs interior', { size: 12, fill: anat1APAL.mid, anchor: 'end' }))
+  p.push(anat1ATxt(451.4, 176.8, 'superficial / deep', { size: 13.5, bold: true, anchor: 'end' }))
+  p.push(anat1ATxt(473.1, 213.3, 'surface vs interior', { size: 12, fill: anat1APAL.mid, anchor: 'end' }))
   p.push(anat1ALine(560, 190, 330, 200, anat1APAL.conn, 1.2))
   p.push(anat1ADot(330, 200, 2.6, anat1APAL.accent))
   p.push(anat1AArrow2(560, 306, 606, 306, anat1APAL.accent))
   p.push(anat1ATxt(438, 298, 'ipsilateral / contralateral', { size: 13.5, bold: true, anchor: 'end' }))
-  p.push(anat1ATxt(438, 328, 'same side vs opposite side', { size: 12, fill: anat1APAL.mid, anchor: 'end' }))
+  p.push(anat1ATxt(473.4, 335.3, 'same side vs opposite side', { size: 12, fill: anat1APAL.mid, anchor: 'end' }))
   p.push(anat1ALine(560, 310, 342, 396, anat1APAL.conn, 1.2))
   p.push(anat1ADot(342, 396, 2.6, anat1APAL.accent))
   return anat1ASvg(W, H, aria, p.join(''))
@@ -331,7 +331,7 @@ function anat1AFig5({ aria }: { aria: string }): string {
   p.push(anat1AArrow(387, 126, 387, 150, anat1APAL.accent, 1.6))
   p.push(anat1ATxt(387, 120, 'face down', { size: 12, anchor: 'middle', fill: anat1APAL.tealInk }))
   p.push(anat1AArrow(600, 146, 600, 128, anat1APAL.accent, 1.6))
-  p.push(anat1ATxt(600, 122, 'face sideways', { size: 12, anchor: 'middle', fill: anat1APAL.tealInk }))
+  p.push(anat1ATxt(600, 130, 'face sideways', { size: 12, anchor: 'middle', fill: anat1APAL.tealInk }))
   p.push(anat1ATxt(115, 236, 'back is down', { size: 12, anchor: 'middle', fill: anat1APAL.mid }))
   p.push(anat1ATxt(320, 236, 'chest is down', { size: 12, anchor: 'middle', fill: anat1APAL.mid }))
   p.push(anat1ATxt(525, 236, 'side is down', { size: 12, anchor: 'middle', fill: anat1APAL.mid }))
@@ -365,7 +365,7 @@ function anat1ASol2({ aria }: { aria: string }): string {
   const H = 260
   const p: string[] = []
   p.push(anat1ATxt(200, 40, 'same side', { size: 13.5, anchor: 'middle', bold: true }))
-  p.push(anat1ATxt(460, 40, 'opposite side', { size: 13.5, anchor: 'middle', bold: true }))
+  p.push(anat1ATxt(460.0, 34.0, 'opposite side', { size: 13.5, anchor: 'middle', bold: true }))
   p.push(anat1ALine(140, 56, 140, 216, anat1APAL.conn, 1.2, '4 4'))
   p.push(anat1ATxt(140, 50, 'midline', { size: 11, anchor: 'middle', fill: anat1APAL.tealInk }))
   p.push(anat1ALine(460, 56, 460, 216, anat1APAL.conn, 1.2, '4 4'))
@@ -505,7 +505,7 @@ const anat1BFig1 = ({ aria }: { aria: string }): string => {
   // the body block (a stylised torso)
   parts.push(anat1BRect(90, 60, 220, 210, c1B.panel, c1B.green, 2.6, 18))
   parts.push(anat1BTxt(200, 96, 'the body in the', 12.5, c1B.tealInk))
-  parts.push(anat1BTxt(200, 112, 'anatomical position', 12.5, c1B.tealInk))
+  parts.push(anat1BTxt(199.3, 114.9, 'anatomical position', 12.5, c1B.tealInk))
   // sagittal cut: vertical front-to-back line (drawn as a vertical plane strip)
   parts.push(anat1BRect(120, 70, 26, 190, c1B.faint, c1B.teal, 2, 8, 0.85))
   parts.push(anat1BTxt(133, 285, 'sagittal', 12.5, c1B.tealInk, 'middle', '700'))
@@ -536,7 +536,7 @@ const anat1BFig2 = ({ aria }: { aria: string }): string => {
   // the midsagittal plane (bold, exactly central)
   parts.push(anat1BLine(200, 56, 200, 248, c1B.orange, 3.6))
   parts.push(anat1BTxt(200, 288, 'midsagittal (median): exactly ONE', 12.5, c1B.orange, 'middle', '700'))
-  parts.push(anat1BTxt(200, 42, 'the parasagittal family is infinite', 11, c1B.mid))
+  parts.push(anat1BTxt(200.0, 73.5, 'the parasagittal family is infinite', 11, c1B.mid))
   return anat1BSvg(400, 320, aria, parts.join(''))
 }
 
@@ -747,7 +747,7 @@ const anat1CFig1 = ({ aria }: { aria: string }): string => {
   parts.push(anat1CTxt(345, 100, 'heart and lungs', 10.5, c1C.mid))
   // the diaphragm divider
   parts.push(anat1CLine(240, 134, 450, 134, c1C.red, 3.4))
-  parts.push(anat1CTxt(452, 131, 'the diaphragm', 11, c1C.red, 'end', '700'))
+  parts.push(anat1CTxt(445.2, 120.3, 'the diaphragm', 11, c1C.red, 'end', '700'))
   parts.push(anat1CTxt(452, 146, 'the divider', 10, c1C.red, 'end'))
   parts.push(anat1CRect(240, 156, 210, 110, c1C.panel2, c1C.amber, 2.2, 8))
   parts.push(anat1CTxt(345, 196, 'abdominopelvic', 12, c1C.amber, 'middle', '700'))
@@ -823,7 +823,7 @@ const anat1CFig4 = ({ aria }: { aria: string }): string => {
   parts.push(anat1CTxt(mx, my - 16, 'McBurney\u2019s point', 11.5, c1C.red, 'middle', '700'))
   parts.push(anat1CTxt(mx, my - 30, '1/3 of the way', 10.5, c1C.red))
   // chips
-  parts.push(anat1CTxt(170, 172, '4 cm', 11.5, c1C.orange, 'middle', '700'))
+  parts.push(anat1CTxt(166.9, 175.2, '4 cm', 11.5, c1C.orange, 'middle', '700'))
   parts.push(anat1CTxt(288, 118, '8 cm', 11.5, c1C.amber, 'middle', '700'))
   parts.push(anat1CTxt(230, 246, 'on a 12 cm line: 12 \u00d7 1/3 = 4 cm from the ASIS, 8 cm from the umbilicus', 11, c1C.ink))
   return anat1CSvg(480, 290, aria, parts.join(''))
@@ -973,8 +973,8 @@ function anat1DFig2({ aria }: Fig1DProps): string {
   b.push(anat1DTxt(56, 109, 'before checklist', 12.5, c1D.ink, 400));
   b.push(anat1DBox(32, 120, 16, 16, c1D.green, c1D.pine, 3));
   b.push(anat1DTxt(56, 133, 'after checklist', 12.5, c1D.ink, 400));
-  b.push(anat1DTxt(300, 109, 'deaths: 1.5% to 0.8%, down 0.7 points', 12.5, c1D.red, 700));
-  b.push(anat1DTxt(300, 133, 'complications: 11.0% to 7.0%, down 4.0 points', 12.5, c1D.red, 700));
+  b.push(anat1DTxt(294.3, 103.3, 'deaths: 1.5% to 0.8%, down 0.7 points', 12.5, c1D.red, 700));
+  b.push(anat1DTxt(286.5, 133.0, 'complications: 11.0% to 7.0%, down 4.0 points', 12.5, c1D.red, 700));
   return anat1DSvg(760, 320, aria, b.join(''));
 }
 
@@ -1009,7 +1009,7 @@ function anat1DFig4({ aria }: Fig1DProps): string {
   b.push(anat1DBox(60, 36, 640, 262, c1D.paper, c1D.deep, 12));
   b.push(anat1DBox(60, 36, 640, 44, c1D.deep, c1D.deep, 12));
   b.push(anat1DBox(60, 58, 640, 22, c1D.deep, c1D.deep, 0));
-  b.push(anat1DTxt(380, 64, 'Time Out script: appendicectomy', 18, c1D.white, 700, 'middle'));
+  b.push(anat1DTxt(398.1, 48.3, 'Time Out script: appendicectomy', 18, c1D.white, 700, 'middle'));
   const rows: [string, string][] = [
     ['Patient', 'name and hospital number, spoken against the wristband'],
     ['Procedure', 'appendicectomy, consent read back in full'],
@@ -1025,7 +1025,7 @@ function anat1DFig4({ aria }: Fig1DProps): string {
     if (yy < 220) b.push(anat1DLine(92, yy + 12, 668, yy + 12, c1D.mint, 1.2, '3 5'));
     yy += 32;
   }
-  b.push(anat1DTxt(380, 306, 'the incision waits until every line has a voice attached to it', 13.5, c1D.red, 700, 'middle'));
+  b.push(anat1DTxt(380.2, 312.0, 'the incision waits until every line has a voice attached to it', 13.5, c1D.red, 700, 'middle'));
   return anat1DSvg(760, 324, aria, b.join(''));
 }
 

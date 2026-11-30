@@ -345,12 +345,12 @@ const geo41HexInv = (aria: string): string => {
   // small hexagon, s = 4
   parts.push(geo41Poly(geo41HexPts(180, 160, 32), c41.panel, 0.7, c41.tealInk, 2.4))
   parts.push(geo41Arc(180, 128, 12, d2r(30), d2r(150), c41.red, 2))
-  parts.push(geo41Txt(180, 150, '120°', 11.5, c41.red))
+  parts.push(geo41Txt(180.0, 153.0, '120°', 11.5, c41.red))
   parts.push(geo41Txt(180, 218, 's = 4', 12.5, c41.tealInk, 'middle', '700'))
   // large hexagon, s = 10
   parts.push(geo41Poly(geo41HexPts(460, 160, 64), c41.panel2, 0.7, c41.orange, 2.4))
   parts.push(geo41Arc(460, 96, 20, d2r(30), d2r(150), c41.red, 2))
-  parts.push(geo41Txt(460, 126, '120°', 11.5, c41.red))
+  parts.push(geo41Txt(460.0, 129.0, '120°', 11.5, c41.red))
   parts.push(geo41Txt(460, 250, 's = 10', 12.5, c41.orange, 'middle', '700'))
   parts.push(geo41Txt(320, 278, 'same angles at every scale — the shape is fixed, only the size moves', 12.5, c41.tealInk))
   return geo41Svg(640, 292, aria, parts)
@@ -1563,7 +1563,7 @@ const geo42Intercept = (aria: string): string => {
 /* ------------------------------------------------------------------ */
 const geo42Refute = (aria: string): string => {
   const parts: string[] = []
-  parts.push(geo42Txt(320, 22, 'THE REFUTATION: 3/4 AGAINST 4/5', 13, c42.ink, 'middle', '700'))
+  parts.push(geo42Txt(320.3, 16.0, 'THE REFUTATION: 3/4 AGAINST 4/5', 13, c42.ink, 'middle', '700'))
   const A: [number, number] = [320, 44], B: [number, number] = [140, 270], C: [number, number] = [500, 270]
   const on = (P: [number, number], Q: [number, number], t: number): [number, number] =>
     [P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]
@@ -1590,7 +1590,7 @@ const geo42Refute = (aria: string): string => {
 /* ------------------------------------------------------------------ */
 const geo42TwoPar = (aria: string): string => {
   const parts: string[] = []
-  parts.push(geo42Txt(320, 22, 'TWO PARALLELS: k = 2/5 AND k = 4/5, BC = 30', 13, c42.ink, 'middle', '700'))
+  parts.push(geo42Txt(320.3, 16.0, 'TWO PARALLELS: k = 2/5 AND k = 4/5, BC = 30', 13, c42.ink, 'middle', '700'))
   const A: [number, number] = [320, 44], B: [number, number] = [110, 300], C: [number, number] = [530, 300]
   const on = (P: [number, number], Q: [number, number], t: number): [number, number] =>
     [P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]
@@ -2635,7 +2635,7 @@ const geo43SASPair = (aria: string): string => {
   parts.push(geo43Txt(424, 302, '60\u00b0', 12.5, c43.amber))
   parts.push(geo43Tick(P2[0], P2[1], R2[0], R2[1], 1, c43.orange))
   parts.push(geo43Tick(P2[0], P2[1], Q2[0], Q2[1], 2, c43.tealInk))
-  parts.push(geo43Txt(344, 240, '6', 13, c43.ink))
+  parts.push(geo43Txt(356.2, 246.4, '6', 13, c43.ink))
   parts.push(geo43Txt(487, 344, '9', 13, c43.ink))
   parts.push(geo43Txt(520, 224, '\u221a63 \u2248 7.9372539', 12, c43.tealInk))
   parts.push(geo43Txt(354, 344, 'P\u2032', 13, c43.ink))
@@ -2676,7 +2676,7 @@ const geo43SSSCensus = (aria: string): string => {
   const C2: [number, number] = [390, 96]
   parts.push(geo43Poly([O2, B2, C2], c43.orange, 0.09, c43.orange, 2.6))
   parts.push(geo43RA(O2[0], O2[1], 1, 0, 0, -1, 12, c43.orange))
-  parts.push(geo43Txt(360, 190, '9', 13, c43.ink))
+  parts.push(geo43Txt(358.7, 183.1, '9', 13, c43.ink))
   parts.push(geo43Txt(510, 298, '12', 13, c43.ink))
   parts.push(geo43Txt(545, 176, '15', 13, c43.ink))
   parts.push(geo43Txt(374, 294, 'O\u2032', 12.5, c43.ink))
@@ -2893,7 +2893,7 @@ const geo43Workshop = (aria: string): string => {
   parts.push(geo43Txt(282, g - 18 * m + 18, 'same sun \u2014 same ratios', 11.5, c43.orange))
   // the proportion panel
   parts.push(geo43Rect(170, 52, 300, 42, c43.panel, 0.9, c43.tealInk, 2))
-  parts.push(geo43Txt(320, 78, 'h/24 = 2.4/3.2 = 3/4, so h = 18 m', 13, c43.tealInk, 'middle', '700'))
+  parts.push(geo43Txt(332.1, 83.9, 'h/24 = 2.4/3.2 = 3/4, so h = 18 m', 13, c43.tealInk, 'middle', '700'))
   return geo43Svg(640, 314, aria, parts)
 }
 
@@ -2951,7 +2951,7 @@ const geo43AANumeric = (aria: string): string => {
   parts.push(geo43Txt(150, 306, '50\u00b0', 12.5, c43.amber))
   parts.push(geo43Txt(76, 348, 'A', 13, c43.ink))
   parts.push(geo43Txt(396, 348, 'B', 13, c43.ink))
-  parts.push(geo43Txt(258, 122, 'C', 13, c43.ink))
+  parts.push(geo43Txt(253.3, 116.1, 'C', 13, c43.ink))
   parts.push(geo43Txt(210, 348, 'D', 13, c43.orange))
   parts.push(geo43Txt(148, 262, 'E', 13, c43.orange))
   parts.push(geo43Dot(A[0], A[1], c43.ink, 4))
@@ -2962,7 +2962,7 @@ const geo43AANumeric = (aria: string): string => {
   parts.push(geo43Txt(150, 366, 'AD = 4', 12, c43.orange))
   parts.push(geo43Txt(300, 366, 'AB = 10', 12, c43.green))
   parts.push(geo43Txt(64, 230, 'AC = 9', 12, c43.green, 'end'))
-  parts.push(geo43Txt(112, 292, 'AE = 3.6', 12, c43.orange))
+  parts.push(geo43Txt(109.8, 290.0, 'AE = 3.6', 12, c43.orange))
   parts.push(geo43Txt(330, 200, 'BC \u2248 8.0807320', 12, c43.green))
   parts.push(geo43Txt(262, 274, 'DE \u2248 3.2322928', 12, c43.orange))
   parts.push(geo43Rect(150, 62, 340, 40, c43.panel, 0.9, c43.tealInk, 2))
@@ -3825,7 +3825,7 @@ const geo44Split = (aria: string): string => {
   parts.push(geo44Txt(108, 128, 'A', 13, c44.ink, 'end', '700'))
   parts.push(geo44Txt(290, 350, 'B', 13, c44.ink, 'start', '700'))
   parts.push(geo44Txt(108, 358, 'C', 13, c44.ink, 'end', '700'))
-  parts.push(geo44Txt(228, 260, 'H', 13, c44.amber, 'start', '700'))
+  parts.push(geo44Txt(230.6, 258.6, 'H', 13, c44.amber, 'start', '700'))
   // side + segment + altitude labels
   parts.push(geo44Txt(198, 364, '3', 12.5, c44.amber))
   parts.push(geo44Txt(104, 240, '4', 12.5, c44.amber, 'end'))
@@ -3876,7 +3876,7 @@ const geo44Mean = (aria: string): string => {
   parts.push(geo44Txt(155, 296, 'p = 1.8', 12.5, c44.orange))
   parts.push(geo44Txt(282, 296, 'q = 3.2', 12.5, c44.orange))
   parts.push(geo44Txt(216, 196, 'h = 2.4', 12.5, c44.tealInk, 'start'))
-  parts.push(geo44Txt(136, 196, '3', 12.5, c44.amber, 'end'))
+  parts.push(geo44Txt(136.8, 197.3, '3', 12.5, c44.amber, 'end'))
   parts.push(geo44Txt(304, 196, '4', 12.5, c44.amber, 'start'))
   parts.push(geo44Txt(235, 226, '5', 12.5, c44.amber))
   parts.push(geo44Txt(235, 318, 'the semicircle on AB: the right angle rides the arc', 12, c44.tealInk))

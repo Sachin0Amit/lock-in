@@ -944,7 +944,7 @@ function fn102ExGaussSvg(): string {
   })
   out.push(`<rect x="452" y="52" width="164" height="66" rx="9" fill="${c102.panelB}" stroke="${c102.teal}" stroke-width="1.4"/>`)
   out.push(fn102Txt(534, 76, 'the same law, far out:', 11.5, c102.mid))
-  out.push(fn102Txt(534, 98, 'f(100) = 5050', 14, c102.ink, 'middle', '600'))
+  out.push(fn102Txt(539.7, 103.7, 'f(100) = 5050', 14, c102.ink, 'middle', '600'))
   out.push(fn102Txt(W / 2, H - 10, 'each stair adds one more than the last — f(n+1) = f(n) + n + 1', 12, c102.mid))
   out.push(`</svg>`)
   return out.join('')
@@ -1937,7 +1937,7 @@ const dr104SecantLadder = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
   <path d="M 123.75 471 L 187.5 444 L 251.25 399 L 315 336 L 378.75 255 L 442.5 156 L 506.25 39" fill="none" stroke="#16a34a" stroke-width="2.4"/>
   <text x="430" y="55" font-size="13" fill="#16a34a">y = x²</text>
   <line x1="251.25" y1="399" x2="410.63" y2="219" stroke="#d97706" stroke-width="1.8"/>
-  <text x="392" y="238" font-size="11.5" fill="#d97706">h = 1 · slope 4</text>
+  <text x="405.9" y="238.8" font-size="11.5" fill="#d97706">h = 1 · slope 4</text>
   <line x1="251.25" y1="399" x2="346.88" y2="304.5" stroke="#ea580c" stroke-width="1.8"/>
   <text x="347" y="322" font-size="11.5" fill="#ea580c">h = 0.5 · slope 3.5</text>
   <line x1="251.25" y1="399" x2="308.63" y2="346.35" stroke="#dc2626" stroke-width="1.6"/>
@@ -1945,7 +1945,7 @@ const dr104SecantLadder = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
   <line x1="155.63" y1="480" x2="391.5" y2="280.2" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="7 4"/>
   <text x="163" y="330" font-size="11.5" fill="#0d9488">tangent · slope 3 = 2·1.5</text>
   <circle cx="251.25" cy="399" r="4.5" fill="#0f766e"/>
-  <text x="222" y="424" font-size="12" fill="#0f766e">P(1.5, 2.25)</text>
+  <text x="237.3" y="425.6" font-size="12" fill="#0f766e">P(1.5, 2.25)</text>
   <text x="472" y="300" font-size="12" fill="#65a30d">slopes:</text>
   <text x="472" y="318" font-size="12" fill="#65a30d">4 → 3.5 → 3.25 → 3</text>
 </svg>`
@@ -1989,8 +1989,8 @@ const dr104JumpChart = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600
   <circle cx="261.25" cy="126.2" r="3.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
   <circle cx="261.25" cy="78.6" r="3.5" fill="#0f766e"/>
   <text x="152" y="206" font-size="10.5" fill="#dc2626">jump 1</text>
-  <text x="209" y="158" font-size="10.5" fill="#dc2626">jump 1</text>
-  <text x="267" y="111" font-size="10.5" fill="#dc2626">jump 1</text>
+  <text x="207.9" y="152.1" font-size="10.5" fill="#dc2626">jump 1</text>
+  <text x="267.6" y="105.0" font-size="10.5" fill="#dc2626">jump 1</text>
   <text x="146" y="268" font-size="11.5" text-anchor="middle" fill="#166534">1</text>
   <text x="204" y="268" font-size="11.5" text-anchor="middle" fill="#166534">2</text>
   <text x="261" y="268" font-size="11.5" text-anchor="middle" fill="#166534">3</text>
@@ -2025,9 +2025,9 @@ const dr104TailBars = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 
   <line x1="60" y1="67.85" x2="560" y2="67.85" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5 4"/>
   <line x1="60" y1="55.95" x2="560" y2="55.95" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5 4"/>
   <line x1="60" y1="61.9" x2="560" y2="61.9" stroke="#0f766e" stroke-width="1.6"/>
-  <text x="8" y="58" font-size="9.5" fill="#d97706">9.1</text>
+  <text x="15.9" y="53.6" font-size="9.5" fill="#d97706">9.1</text>
   <text x="8" y="64" font-size="9.5" fill="#0f766e">9</text>
-  <text x="8" y="70" font-size="9.5" fill="#d97706">8.9</text>
+  <text x="15.8" y="74.5" font-size="9.5" fill="#d97706">8.9</text>
   <text x="105" y="241" font-size="10.5" text-anchor="middle" fill="#166534">5.8618940</text>
   <text x="195" y="119" font-size="10.5" text-anchor="middle" fill="#166534">7.9058101</text>
   <text x="285" y="77" font-size="10.5" text-anchor="middle" fill="#166534">8.6184796</text>
@@ -2053,7 +2053,7 @@ const dr104SqrtLadderSol = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
   <rect x="200" y="106.3" width="64" height="153.7" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.4"/>
   <rect x="320" y="94.6" width="64" height="165.4" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.4"/>
   <line x1="60" y1="93.3" x2="430" y2="93.3" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4"/>
-  <text x="352" y="82" font-size="11" fill="#dc2626">1/4 = 0.25</text>
+  <text x="350.8" y="71.7" font-size="11" fill="#dc2626">1/4 = 0.25</text>
   <text x="112" y="214" font-size="11" text-anchor="middle" fill="#166534">0.2484567</text>
   <text x="232" y="98" font-size="11" text-anchor="middle" fill="#166534">0.2498439</text>
   <text x="352" y="87" font-size="11" text-anchor="middle" fill="#166534">0.2499844</text>
@@ -2737,7 +2737,7 @@ function rv10RBridgeSvg(): string {
     out.push(rv10RTxt(x0 + w(v) + 12, top + i * dy + 18, `${v}`, 12.5, c10R.tealInk, 'start', i === 4 ? '600' : '400'))
   })
   out.push(`<rect x="446" y="226" width="176" height="44" rx="9" fill="${c10R.panelB}" stroke="${c10R.teal}" stroke-width="1.4"/>`)
-  out.push(rv10RTxt(534, 244, 'the same ladder, further out:', 11, c10R.mid))
+  out.push(rv10RTxt(553.4, 245.6, 'the same ladder, further out:', 11, c10R.mid))
   out.push(rv10RTxt(534, 262, 's8 = 1331714 — 7 digits', 12.5, c10R.ink, 'middle', '600'))
   out.push(rv10RTxt(W / 2, H - 10, 'Vieta seeds the ladder; the ladder prices every power sum; the digit law counts the far rungs', 12, c10R.mid))
   out.push(`</svg>`)

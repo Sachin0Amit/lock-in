@@ -2375,7 +2375,7 @@ export const chapter07: Chapter = {
   <circle cx="260.0" cy="95" r="5" fill="#ea580c"/>
   <text x="250" y="40" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="end">0.3 = 3/10 — terminating name</text>
   <line x1="252" y1="46" x2="259.0" y2="88" stroke="#ea580c" stroke-width="1.1"/>
-  <text x="266.0" y="150" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="start">0.2999… — the recurring-9 name</text>
+  <text x="274.0" y="150.0" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="start">0.2999… — the recurring-9 name</text>
   <line x1="266.0" y1="142" x2="262.0" y2="102" stroke="#ea580c" stroke-width="1.1"/>
   <text x="450" y="40" font-size="12" fill="currentColor" opacity="0.75" text-anchor="end">one point, two numerals</text>
   <text x="260.0" y="176" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="middle">the recurring nine was a terminating decimal in costume</text>

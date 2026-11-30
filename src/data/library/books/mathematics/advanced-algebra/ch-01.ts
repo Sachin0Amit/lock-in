@@ -410,7 +410,7 @@ const lesson11: Lesson = {
 
 /** 1.2 — the horizontal probe: one-one vs many-one twin graphs */
 function horizontalProbeSvg(): string {
-  return `<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two graphs: a one-one curve cut once by every horizontal probe, and a many-one curve cut twice by the probe y equals 5">
+  return `<svg viewBox="-18 0 757 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two graphs: a one-one curve cut once by every horizontal probe, and a many-one curve cut twice by the probe y equals 5">
   <!-- left panel: y = x^3 + x + 1 -->
   <text x="185" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">y = x³ + x + 1 — every probe cuts once</text>
   <line x1="30" y1="160" x2="330" y2="160" stroke="#65a30d" stroke-width="1.4"/>
@@ -2055,7 +2055,7 @@ function mirrorHalfTurnSvg(): string {
   <circle cx="148" cy="106" r="4" fill="#fef3c7" stroke="#ea580c" stroke-width="1.6"/>
   <path d="M212 106 L148 106" stroke="#d97706" stroke-width="1.1" stroke-dasharray="5 4"/>
   <path d="M180 104V84" stroke="#d97706" stroke-width="1.1" opacity="0.8"/>
-  <text x="180" y="76" font-size="11" fill="currentColor" opacity="0.85">same height</text>
+  <text x="183.0" y="76.0" font-size="11" fill="currentColor" opacity="0.85">same height</text>
   <text x="238" y="102" font-size="11.5" fill="currentColor">x</text>
   <text x="112" y="102" font-size="11.5" fill="currentColor">−x</text>
   <path d="M448 252 C480 240 510 210 540 170 C570 130 600 100 632 88" fill="none" stroke="#0f766e" stroke-width="2.6"/>
@@ -2063,9 +2063,9 @@ function mirrorHalfTurnSvg(): string {
   <circle cx="504" cy="228" r="4" fill="#fef3c7" stroke="#0f766e" stroke-width="1.6"/>
   <path d="M576 112 L504 228" stroke="#0f766e" stroke-width="1.1" stroke-dasharray="5 4"/>
   <circle cx="540" cy="170" r="3.4" fill="#0f766e"/>
-  <text x="546" y="164" font-size="11" fill="currentColor" opacity="0.85">through the origin</text>
-  <text x="588" y="106" font-size="11.5" fill="currentColor">(x, y)</text>
-  <text x="452" y="242" font-size="11.5" fill="currentColor">(−x, −y)</text>
+  <text x="560.0" y="164.6" font-size="11" fill="currentColor" opacity="0.85">through the origin</text>
+  <text x="577.1" y="98.2" font-size="11.5" fill="currentColor">(x, y)</text>
+  <text x="428.6" y="233.4" font-size="11.5" fill="currentColor">(−x, −y)</text>
   <g fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">
     <text x="180" y="286">y = x²: the point (x, y) drags (−x, y) with it — f(−x) = f(x)</text>
     <text x="540" y="286">y = x³: every (x, y) owns (−x, −y) — f(−x) = −f(x)</text>
@@ -2091,16 +2091,16 @@ function extensionMirrorSvg(): string {
   <circle cx="360" cy="190" r="3.4" fill="#fef3c7" stroke="#0f766e" stroke-width="1.6"/>
   <text x="620" y="72" font-size="11.5" fill="currentColor" text-anchor="middle">f(x) = x + 1 on (0, 3]</text>
   <text x="96" y="80" font-size="11.5" fill="#d97706" text-anchor="start">even mirror: f_e(x) = f(−x)</text>
-  <text x="96" y="272" font-size="11.5" fill="#0f766e" text-anchor="start">odd mirror: f_o(x) = −f(−x)</text>
+  <text x="100.1" y="278.2" font-size="11.5" fill="#0f766e" text-anchor="start">odd mirror: f_o(x) = −f(−x)</text>
   <circle cx="273" cy="131" r="3.2" fill="#d97706"/>
   <circle cx="273" cy="209" r="3.2" fill="#0f766e"/><path d="M273 209V172" stroke="#0f766e" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/><path d="M273 131V172" stroke="#d97706" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>
   <g fill="currentColor" font-size="11.5">
-    <text x="64" y="112">f_e(−1) = f(1) = 2</text>
-    <text x="64" y="262">f_o(−1) = −f(1) = −2</text>
+    <text x="65.2" y="118.6">f_e(−1) = f(1) = 2</text>
+    <text x="67.7" y="261.6">f_o(−1) = −f(1) = −2</text>
   </g>
   <path d="M170 116L268 128" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
   <path d="M170 256L266 215" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
-  <text x="352" y="172" font-size="10.5" fill="currentColor" opacity="0.9" text-anchor="end">open hinge (0, 1)</text><path d="M354 168L357 156" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.7"/>
+  <text x="352.0" y="164.5" font-size="10.5" fill="currentColor" opacity="0.9" text-anchor="end">open hinge (0, 1)</text><path d="M354 168L357 156" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.7"/>
   <text x="386" y="196" font-size="10.5" fill="currentColor" opacity="0.9">teal lands at (0, −1)</text>
   <g fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">
     <text x="360" y="294">amber re-runs the heights; teal re-runs them NEGATED — the hinge keeps open seats unless filled by declaration</text>

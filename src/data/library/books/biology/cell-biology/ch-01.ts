@@ -284,7 +284,7 @@ const cell1AFig3 = (o: { aria: string }): string => {
     const rr = 18 + (i % 3) * 9
     parts.push(cell1ADot(720 + rr * Math.cos((a * Math.PI) / 180), 284 + 13 * Math.sin((a * Math.PI) / 180), c11.orange, 2.4))
   }
-  parts.push(cell1ATxt(720, 288, 'broth: cloudy', 10.5, c11.orange, 'middle', '700'))
+  parts.push(cell1ATxt(703.7, 264.6, 'broth: cloudy', 10.5, c11.orange, 'middle', '700'))
   /* broken stub of neck */
   parts.push(cell1APath('M 712 200 L 712 128', c11.green, 9))
   parts.push(cell1APath('M 712 200 L 712 128', c11.white, 4))
@@ -425,7 +425,7 @@ const cell1AS2 = (o: { aria: string }): string => {
   parts.push(cell1ALine(617, 84, 633, 84, c11.ink, 1.2))
   parts.push(cell1ALine(657, 88, 673, 88, c11.ink, 1.2))
   parts.push(cell1ATxt(645, 66, 'flies come — and stop at the gauze', 11.5, c11.orange, 'middle', '700'))
-  parts.push(cell1ATxt(645, 86, 'air still enters', 11.5, c11.tealInk, 'middle'))
+  parts.push(cell1ATxt(676.2, 81.7, 'air still enters', 11.5, c11.tealInk, 'middle'))
   parts.push(cell1ATxt(645, 296, 'GAUZE BOUND', 12.5, c11.ink, 'middle', '700'))
   parts.push(cell1ATxt(645, 314, 'no maggots: the fly, not the air', 12, c11.green, 'middle', '700'))
   return cell1ASvg(W, H, o.aria, parts)
@@ -912,7 +912,7 @@ const cell1CFig1 = (o: { aria: string }): string => {
   p.push(cell1CTxt(392, 474, 'projector lenses — magnify onto the screen', 12, c1c.ink, 'start'))
   p.push(cell1CTxt(360, 608, 'fluorescent screen / digital camera — the image is read here', 12, c1c.tealInk, 'middle'))
   p.push(cell1CTxt(360, 640, 'electromagnetic lenses bend electrons the way glass bends light —', 12, c1c.tealInk, 'middle'))
-  p.push(cell1CTxt(360, 658, 'and the whole stack sits under high vacuum, or air scatters the beam away', 12, c1c.tealInk, 'middle'))
+  p.push(cell1CTxt(363.9, 662.5, 'and the whole stack sits under high vacuum, or air scatters the beam away', 12, c1c.tealInk, 'middle'))
   return cell1CSvg(W, H, o.aria, p)
 }
 
@@ -941,7 +941,7 @@ const cell1CFig2 = (o: { aria: string }): string => {
   p.push(cell1CTxt(670, 90, 'SEM — THE BEAM OFF', 13, c1c.ink, 'middle', '700'))
   p.push(cell1CTxt(670, 112, 'scanning: the beam rasters the surface', 12, c1c.tealInk, 'middle'))
   p.push(cell1CArrow(670, 136, 670, 236, c1c.orange, 2.6))
-  p.push(cell1CTxt(684, 186, 'beam, rastered line by line', 12, c1c.orange, 'start', '700'))
+  p.push(cell1CTxt(708.5, 185.7, 'beam, rastered line by line', 12, c1c.orange, 'start', '700'))
   p.push(cell1CRect(560, 240, 220, 92, c1c.sep, c1c.amber, 2.4))
   p.push(cell1CLine(560, 240, 780, 240, c1c.amber, 2.8))
   p.push(cell1CDot(670, 240, c1c.red, 5.5))
@@ -1314,7 +1314,7 @@ const cell1DFig1 = (o: { aria: string }): string => {
   /* panel B — Dounce */
   p.push(cell1DRrect(315, 56, 270, 330, 16, c1d.panel2, c1d.amber, 2.2))
   p.push(cell1DTxt(450, 88, 'DOUNCE', 13, c1d.ink, 'middle', '700'))
-  p.push(cell1DTxt(450, 110, 'glass pestle, hand-operated', 12, c1d.tealInk))
+  p.push(cell1DTxt(454.9, 106.5, 'glass pestle, hand-operated', 12, c1d.tealInk))
   p.push(cell1DTube(412, 150, 62, 160, c1d.white, c1d.amber, 2.4))
   p.push(cell1DLine(442, 112, 442, 250, c1d.tealInk, 5))
   p.push(cell1DRcellTip())

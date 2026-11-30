@@ -249,12 +249,12 @@ const geo51Turns = (aria: string): string => {
   parts.push(geo51Txt(B[0] + 8, B[1] - 6, '(2, 5)', 12, c51.ink, 'start'))
   parts.push(geo51Txt(Bp[0] - 10, Bp[1] + 14, '(−2, −5)', 12, c51.orange, 'end'))
   parts.push(geo51Txt(Cp[0] + 10, Cp[1] + 12, '(1, −4)', 12, c51.amber, 'start'))
-  parts.push(geo51Txt(268, 86, '90° CCW', 11.5, c51.teal, 'start', '700'))
-  parts.push(geo51Txt(96, 128, '270° CCW', 11.5, c51.amber, 'end', '700'))
+  parts.push(geo51Txt(266.5, 94.4, '90° CCW', 11.5, c51.teal, 'start', '700'))
+  parts.push(geo51Txt(96.0, 125.0, '270° CCW', 11.5, c51.amber, 'end', '700'))
   parts.push(geo51Txt(104, 250, '180°', 11.5, c51.orange, 'end', '700'))
-  parts.push(geo51Txt(500, 110, '(x, y) → (−y, x)', 13, c51.teal, 'middle', '700'))
-  parts.push(geo51Txt(500, 130, '90° anticlockwise', 11.5, c51.teal, 'middle'))
-  parts.push(geo51Txt(500, 175, '(x, y) → (−x, −y)', 13, c51.orange, 'middle', '700'))
+  parts.push(geo51Txt(518.0, 110.1, '(x, y) → (−y, x)', 13, c51.teal, 'middle', '700'))
+  parts.push(geo51Txt(516.5, 130.4, '90° anticlockwise', 11.5, c51.teal, 'middle'))
+  parts.push(geo51Txt(509.5, 175.2, '(x, y) → (−x, −y)', 13, c51.orange, 'middle', '700'))
   parts.push(geo51Txt(500, 195, 'half turn', 11.5, c51.orange, 'middle'))
   parts.push(geo51Txt(500, 240, '(x, y) → (y, −x)', 13, c51.amber, 'middle', '700'))
   parts.push(geo51Txt(500, 260, '270° CCW = 90° CW', 11.5, c51.amber, 'middle'))
@@ -1489,7 +1489,7 @@ const geo52DoubleIdentity = (aria: string): string => {
   p.push(geo52Txt(320, 32, 'THE DOUBLE MIRROR: F THEN F AGAIN IS THE IDENTITY', 13, c52.ink, 'middle', '700'))
   const M = geo52Map(120, 150, 30)
   p.push(geo52Line(60, 150, 580, 150, c52.green, 3))
-  p.push(geo52Txt(600, 154, 'y = 0', 11.5, c52.green, 'end'))
+  p.push(geo52Txt(606.0, 154.3, 'y = 0', 11.5, c52.green, 'end'))
   // witness (3,2) round trip
   p.push(geo52Dot(M([3, 2])[0], M([3, 2])[1], c52.ink, 4.5))
   p.push(geo52Txt(M([3, 2])[0], M([3, 2])[1] - 16, '(3, 2)', 11.5, c52.ink))
@@ -1514,7 +1514,7 @@ const geo52Footprints = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'FOOTPRINTS: MIRROR + SLIDE ALONG THE MIRROR = THE GLIDE', 13, c52.ink, 'middle', '700'))
   p.push(geo52Line(50, 170, 590, 170, c52.green, 3))
-  p.push(geo52Txt(596, 174, 'the glide axis', 11.5, c52.green, 'end'))
+  p.push(geo52Txt(593.0, 182.3, 'the glide axis', 11.5, c52.green, 'end'))
   const xs = [90, 170, 250, 330, 410, 490]
   xs.forEach((x, i) => {
     const above = i % 2 === 0
@@ -1626,7 +1626,7 @@ const geo52Sandwich = (aria: string): string => {
   p.push(geo52Txt(166, 144, '√10 ≈ 3.16', 11.5, c52.amber, 'end'))
   // net slide arrow
   p.push(geo52Arrow(146, 296, 146, 194, c52.orange, 2.2))
-  p.push(geo52Txt(120, 246, 'shift 4', 11.5, c52.orange, 'end'))
+  p.push(geo52Txt(122.3, 256.2, 'shift 4', 11.5, c52.orange, 'end'))
   p.push(geo52Txt(320, 416, 'y = 0 first, then y = 2: up 4 = 2 × gap 2, every side length intact', 12, c52.mid))
   return geo52Svg(640, 430, aria, p)
 }
@@ -3042,7 +3042,7 @@ const geo53RectDiagWitness = (aria: string): string => {
   const parts: string[] = []
   const T = (p: [number, number]): [number, number] => [140 + 40 * p[0], 250 - 40 * p[1]]
   const A = T([0, 0]), B = T([6, 0]), C = T([6, 4]), D = T([0, 4])
-  parts.push(geo53Txt(320, 22, 'WHY THE RECTANGLE DIAGONAL FAILS: THE VERTEX CHASE', 13, c53.ink, 'middle', '700'))
+  parts.push(geo53Txt(323.2, 17.0, 'WHY THE RECTANGLE DIAGONAL FAILS: THE VERTEX CHASE', 13, c53.ink, 'middle', '700'))
   parts.push(geo53Rect(140, 90, 240, 160, c53.panel, 0.4, c53.ink, 2.8))
   parts.push(geo53Line(A[0], A[1], C[0], C[1], c53.red, 2, '7 5'))
   parts.push(geo53Txt(282, 182, 'attempted mirror AC', 12, c53.red, 'middle'))
@@ -3053,7 +3053,7 @@ const geo53RectDiagWitness = (aria: string): string => {
   parts.push(geo53Txt(Dim[0] + 12, Dim[1] - 6, 'D → (3.69, −1.54)', 12, c53.red, 'start', '700'))
   parts.push(geo53Dot(A[0], A[1], c53.ink, 4)); parts.push(geo53Dot(B[0], B[1], c53.ink, 4))
   parts.push(geo53Dot(C[0], C[1], c53.ink, 4)); parts.push(geo53Dot(D[0], D[1], c53.ink, 4))
-  parts.push(geo53Txt(320, 296, 'both chased vertices land OFF the rectangle: the diagonal is NOT a mirror', 12.5, c53.red, 'middle', '700'))
+  parts.push(geo53Txt(317.8, 288.8, 'both chased vertices land OFF the rectangle: the diagonal is NOT a mirror', 12.5, c53.red, 'middle', '700'))
   parts.push(geo53Txt(320, 314, 'only the midlines x = 3 and y = 2 survive — order 2 about (3,2)', 12, c53.mid, 'middle'))
   return geo53Svg(640, 326, aria, parts)
 }
@@ -4223,7 +4223,7 @@ const geo54Foreign = (aria: string): string => {
   parts.push(geo54Txt(208, 236, '2 × (P − O) = (4,8)', 11.5, c54.teal, 'start'))
   parts.push(geo54Txt(108, 318, 'O (1,1)', 11.5, c54.ink, 'end'))
   parts.push(geo54Txt(160, 244, 'P (3,5)', 11.5, c54.ink, 'end'))
-  parts.push(geo54Txt(250, 176, 'image (5,9)', 11.5, c54.orange, 'start'))
+  parts.push(geo54Txt(260.9, 176.6, 'image (5,9)', 11.5, c54.orange, 'start'))
   parts.push(geo54Txt(320, 340, '(3,5) → (5,9): subtract, scale, add back — the inverse runs it in reverse', 12, c54.teal))
   return geo54Svg(640, 360, aria, parts)
 }
@@ -4268,7 +4268,7 @@ const geo54SimSol = (aria: string): string => {
   parts.push(geo54Dot(312.5, 180, c54.ink, 5))
   parts.push(geo54Txt(40, 206, 'X (−5,0)', 11.5, c54.red, 'middle', '700'))
   parts.push(geo54Txt(181, 206, 'N (2.5,0)', 11.5, c54.orange, 'middle', '700'))
-  parts.push(geo54Txt(127, 142, 'O1', 11.5, c54.ink, 'middle', '700'))
+  parts.push(geo54Txt(127.1, 139.0, 'O1', 11.5, c54.ink, 'middle', '700'))
   parts.push(geo54Txt(312, 68, 'O2', 11.5, c54.ink, 'middle', '700'))
   parts.push(geo54Txt(84, 172, '5', 11.5, c54.red))
   parts.push(geo54Txt(220, 168, '15', 11.5, c54.red))
