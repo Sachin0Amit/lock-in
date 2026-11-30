@@ -1,4 +1,5 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * English — the first book of the Languages shelf.
@@ -17,31 +18,7 @@ import type { Book, Chapter } from '../../../types'
  * - The IELTS official register (ielts.org — the band scale 0-9 with 9 Expert through 4 Limited read this pass; the four skills' structure from takeielts.britishcouncil.org) + the TOEFL iBT content page (ets.org — the four sections read this pass) as the exam spines.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-ladder-and-the-basics',
-    title: 'The Ladder and the Basics',
-    summary:
-      'The course\u2019s own map: the CEFR\u2019s six levels as the book\u2019s staircase (what a reader can actually DO at A1, A2, B1, B2, C1 — the can-do sentences read and priced); the placement question (where the reader starts — the honest self-test); the sentence\u2019s first anatomy (the subject-verb-object core, the capital letter and the full stop\u2019s covenant); and the learning method\u2019s register (the comprehensible input\u2019s craft, the spaced repetition\u2019s honesty, the four-skill habit from day one).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The CEFR\u2019s Six Rungs',
-      'Where the Reader Starts',
-      'The Sentence\u2019s First Anatomy',
-      'The Learning Method\u2019s Register',
-      'Ing and to \u2026',
-      'Be/get used to \u2026 (I\u2019m used to \u2026)',
-      'Countable and uncountable',
-      'The phonetic alphabet',
-      'Apposition',
-      'Fractions and decimals',
-      'Addresses',
-      'The order of other elements in the sentence: general principles',
-      'Points',
-      'Describing Where Things Are',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'grammar-core-i',
@@ -220,7 +197,7 @@ export const english: Book = {
   discipline: 'languages',
   level: 'Absolute beginner (A1) → advanced exam readiness (IELTS 7+/TOEFL 100+, CEFR B2-C1)',
   description: 'English as a first foreign or second language, taught as a complete course from the alphabet\u2019s phonics to the exam registers. The CEFR ladder priced up front as the book\u2019s own spine (A1 the beginner\u2019s can-dos, B1 the independent user, C1 the proficient); the grammar core in two waves — the sentence\u2019s anatomy and the tenses\u2019 full engine, then the modals, conditionals, reported speech and the article-preposition craft; the vocabulary building\u2019s method (the word formation\u2019s roots and affixes, the phrasal verbs, the collocations, the register\u2019s formal-informal axis — the Word Power method honoured); the four skills each with its craft — reading\u2019s comprehension levels, writing\u2019s paragraph-to-essay arc, listening\u2019s accents census, speaking\u2019s pronunciation-stress-fluency register; the usage traps\u2019 honest census (the commonly confused pairs, the error-spotting grammar, the punctuation, the Indian English features priced without shame); the academic and professional registers; and the exam door — the IELTS four-skill band 0-9 ladder with per-skill strategy, the TOEFL iBT\u2019s sections, the C1-C2 can-dos. Cross-references the Humanities shelf\u2019s law-and-legal-studies (the CLAT English register) and hands off to the whole library — English as the library\u2019s own reading key.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#1d4ed8', '#1e3a8a'],
   chapters,
 }
