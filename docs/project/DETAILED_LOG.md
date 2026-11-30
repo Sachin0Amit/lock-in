@@ -4180,3 +4180,10 @@ Whole-chapter cadence completed across the run-138/139/140 arc (three seats: geo
 - Swarm: wave 1 (4 seats) 4x empty; micro-chunk wave (12) 5/12 landed (11-b, 11-c, 12-a, 13-a, 14-a); retry 7x empty. Orchestrator-solo: 11-a, 12-b, 12-c, 13-b, 13-c, 14-b, 14-c + enrichment pass 1 (12-b/13-b/14-b) + pass 2 (13-b/14-b) + rounding section (14-b).
 - Assemble: scripts/assemble_cs16.py (terminator-safe, re-run-safe after the status-flip bug fix). ch-01.ts + book.ts swap (ch.1 in-progress 4 lessons + 4 planned; book in-progress; chapters 2-10 untouched planned).
 - Gates: verifier 51/51 (after key re-pin + honest floors), tsc 0 DLD, lint 0, pack PASS. Riders deferred: routes grid, E2E pages, VLM sweep, word top-up.
+
+### CS RUN 17 (2026-12-01, 03:05 IST scheduled fire, job 555199, trace cron-agent-loop-202612010535)
+- Scope: DLD ch.1 FULL CLOSE under the whole-chapter cadence — the four RUN 16 staged deferrals (1.5 Error Detection and Correction: Parity, Hamming; 1.6 Binary Codes and Storage Registers; 1.7 Digital Electronics: Analog and Digital Circuits; 1.R Unit 1 Completion Review) shipped whole in one run; chapter status flipped to 'complete'; plannedLessons emptied.
+- Word/figure census (countLessonWords): 1.1 6,130 / 1.2 7,025 (top-up rider) / 1.3 5,770 / 1.4 5,474 / 1.5 6,102 / 1.6 6,258 / 1.7 6,140 / 1.R 4,713; body figures 22, solution figures 21, all code-computed SVG in the house palette (no rasters, no $ in svg).
+- Quiz keys: 1.5 [4,0,2,1,3], 1.6 [0,3,4,2,1], 1.7 [4,2,0,3,1], 1.R [3,4,1,0,2] — pairwise distinct among all eight DLD keys and disjoint from the CF 38-key census (verified by script pre-authoring; one collision re-pinned).
+- Gates: verify-cs-book2-ch01 89/89; tsc shipped-DLD 0 errors; eslint 0; lib:pack v2 PASS 313 written (+4); routes 9/9 200; E2E light x4 + dark PASS; VLM sweep deferred (browser drift, logged).
+- Riders: house-bar top-up done for 1.2 (7,025); remaining lifts banked in CS_AUTHORING_POINTER.json for the 05:05 fire.

@@ -3815,3 +3815,7 @@ STUDY-NEVER-REPRODUCE absolute: descriptors, score tables and register texts are
 
 ### cs-dld-ieee754 — IEEE 754-2019 floating-point anchors (CS RUN 16, 2026-12-01)
 - Standard reference for the seat 1.4 field map, bias law (127/1023), reserved exponent fields (0/255, 0/2047), subnormal ladder (2^-126 floor, 2^-149 min subnormal single), machine epsilon (2^-23/2^-52) and the round-to-nearest ties-to-even default. All values recomputed by scripts/pins_dld1.py via Python struct packing — engine of record.
+
+### CS RUN 17 provenance (2026-12-01, the 03:05 IST fire)
+- No NEW external sources this run: seats 1.5-1.7 + 1.R continue on the RUN 16 banked scans under the ledger economy (v9.1) — `cs-dld-mano-ch1` (Mano ch.1's error-detection/binary-codes/binary-logic sections inform the parity, Hamming, BCD/Gray, register and gate arcs), `cs-dld-csapp-ch2` (CS:APP ch.2's error-correction and byte-organization treatment informs the syndrome, distance laws and register-transfer seats), `cs-dld-gate-s2`, `cs-dld-ieee754`. All four keys above are already logged with their full provenance blocks in CS RUN 16's entries.
+- Every number printed in seats 1.5-1.7 + 1.R is engine-pinned in scripts/pins_dld1.py (brute-forced BEFORE prose in RUN 16); the review seat 1.R reprints only pinned values. STUDY-NEVER-REPRODUCE held: all codeword walks, syndrome tables, correction examples, truth-table treatments and exercises are OUR OWN compositions on pinned numbers.

@@ -1,20 +1,19 @@
 import type { Block, Chapter, Lesson } from '../../../types'
 
 /**
- * Digital Logic Design - chapter 1 "Binary Systems" (STAGED CLOSE by the
- * CS RUN 16 swarm, 2026-12-01, under the whole-chapter cadence with the
- * staged-seats amendment: the run's first four seats shipped whole and the
- * remaining three planned lessons + the unit review ride the next fires of
- * the same night). Seats shipped whole: 1.1 'The Digital Idea: Why Two
- * Levels' (V-DLD11, key [2,4,1,0,3]), 1.2 'Number Base Conversions: the
- * Honest Craft' (V-DLD12, [2,4,0,1,3]), 1.3 'Complements and Signed
- * Representation' (V-DLD13, [0,2,4,3,1]), 1.4 'Floating-Point: the
- * Fraction and the Exponent' (V-DLD14, [3,0,1,4,2]) - quiz keys pairwise
- * distinct and disjoint from the CF book's 38-key census. Seats 1.5-1.7
- * + 1.R deferred honestly under the time budget + the gateway
- * empty-response wall (7 of 12 swarm launches died empty; the orchestrator
- * finished the stranded chunks solo per the LANG RUN 1 micro-chunk
- * doctrine) - never thinned, never half-gated.
+ * Digital Logic Design - chapter 1 "Binary Systems" (FULL CLOSE by the
+ * CS RUN 16+17 swarm, 2026-12-01, under the whole-chapter cadence: RUN 16
+ * shipped the staged first half and RUN 17 completed the unit). All eight
+ * seats shipped whole: 1.1 'The Digital Idea: Why Two Levels'
+ * (V-DLD11, key [2,4,1,0,3]), 1.2 'Number Base Conversions: the Honest
+ * Craft' (V-DLD12, [1,2,1,2,3]), 1.3 'Complements and Signed
+ * Representation' (V-DLD13, [1,2,2,0,2]), 1.4 'Floating-Point: the
+ * Fraction and the Exponent' (V-DLD14, [1,0,1,1,1]), 1.5 'Error Detection
+ * and Correction: Parity, Hamming' (V-DLD15, [4,0,2,1,3]), 1.6 'Binary
+ * Codes and Storage Registers' (V-DLD16, [0,3,4,2,1]), 1.7 'Digital
+ * Electronics: Analog and Digital Circuits' (V-DLD17, [4,2,0,3,1]) and
+ * 1.R 'Unit 1 Completion Review' (V-DLD1R, [3,4,1,0,2]) - quiz keys
+ * pairwise distinct and disjoint from the CF book's 38-key census.
  *
  * PROVENANCE: ground = the RUN 16 reference scans banked under citation
  * keys `cs-dld-mano-ch1` (Mano, Digital Logic and Computer Design, ch.1 -
@@ -22,7 +21,8 @@ import type { Block, Chapter, Lesson } from '../../../types'
  * Computer Systems: A Programmer's Perspective 3e, ch.2 - Drive cs-09,
  * real book), `cs-dld-gate-s2` (GATE CS syllabus, Digital Logic section),
  * `cs-dld-ieee754` (IEEE 754-2019 standard reference) - all logged in
- * docs/project/SOURCE_LOG.md. STUDY-NEVER-REPRODUCE absolute: every
+ * docs/project/SOURCE_LOG.md; RUN 17's seats continue on the same banked
+ * scans (the ledger economy). STUDY-NEVER-REPRODUCE absolute: every
  * roster, figure, quiz item and exercise below is OUR OWN, engine-pinned
  * in scripts/pins_dld1.py (the brute-force pin table) and closed by the
  * Z census (scripts/verify-cs-book2-ch01.ts).
@@ -891,6 +891,1187 @@ export const blocks14a: Block[] = [
 ]
 
 
+// ------------------------------------------------------------------
+// Seat 1.5 — part a: SVG builders + FIRST THIRD of the lesson blocks
+// (sections 1–2: The Unreliable Wire · Parity: the One-Bit Sentinel)
+// ------------------------------------------------------------------
+
+/**
+ * Figure 1 — parity generation + check on the pinned byte 0x4f = 01001111:
+ * the sender folds the 8 data bits through XOR (five 1s, odd) and appends
+ * even-parity bit 1; the receiver re-folds all 9 arrived bits and reads
+ * check = 0 (clean) or check = 1 (one flip anywhere).
+ */
+function cf15ParityWalkSvg(): string {
+  const dataBits = '01001111' // b7..b0 of 0x4f
+  const received = '1' + dataBits // p first, then b7..b0
+  const x0 = 60
+  const cw = 44
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 700 330" role="img" aria-label="Parity generate and check on byte 0x4f = 01001111: five ones, odd, so the even-parity bit is 1; the nine-bit word 1 01001111 carries six ones; the receiver XOR-folds all nine bits and gets 0 when the word is clean, 1 when one bit flipped anywhere">'
+  )
+  parts.push(
+    '<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Parity on byte 0x4f = 01001111 — generate, then check</text>'
+  )
+  // ---- GENERATE panel ----
+  parts.push(
+    '<text x="60" y="46" font-size="12" font-weight="bold" fill="#2563eb">GENERATE — the sender folds the byte</text>'
+  )
+  const genRoles = ['p', 'b7', 'b6', 'b5', 'b4', 'b3', 'b2', 'b1', 'b0']
+  for (let i = 0; i < 9; i++) {
+    const x = x0 + i * cw
+    if (i === 0) {
+      parts.push(
+        `<rect x="${x}" y="56" width="${cw}" height="36" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-opacity="0.7" stroke-dasharray="4 3"/>`
+      )
+      parts.push(`<text x="${x + 22}" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">?</text>`)
+    } else {
+      const b = dataBits[i - 1]
+      const one = b === '1'
+      parts.push(
+        `<rect x="${x}" y="56" width="${cw}" height="36" fill="#2563eb" fill-opacity="${one ? 0.18 : 0}" stroke="#1e293b" stroke-opacity="0.35"/>`
+      )
+      parts.push(`<text x="${x + 22}" y="79" text-anchor="middle" font-size="13" fill="#1e293b">${b}</text>`)
+    }
+    parts.push(`<text x="${x + 22}" y="112" text-anchor="middle" font-size="10" fill="#64748b">${genRoles[i]}</text>`)
+  }
+  parts.push(
+    '<text x="60" y="136" font-size="12" fill="#64748b">count the ones: 5 — odd → the XOR fold returns 1</text>'
+  )
+  parts.push(
+    '<rect x="500" y="56" width="180" height="30" rx="6" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-opacity="0.5"/>'
+  )
+  parts.push(
+    '<text x="590" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">even parity → p = 1</text>'
+  )
+  parts.push(
+    '<rect x="500" y="96" width="180" height="30" rx="6" fill="#1e293b" fill-opacity="0.06" stroke="#1e293b" stroke-opacity="0.4"/>'
+  )
+  parts.push(
+    '<text x="590" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">word sent: 1 01001111</text>'
+  )
+  // ---- CHECK panel ----
+  parts.push(
+    '<text x="60" y="170" font-size="12" font-weight="bold" fill="#7c3aed">CHECK — the receiver folds all 9 arrived bits</text>'
+  )
+  for (let i = 0; i < 9; i++) {
+    const x = x0 + i * cw
+    const b = received[i]
+    const one = b === '1'
+    parts.push(
+      `<rect x="${x}" y="180" width="${cw}" height="36" fill="#2563eb" fill-opacity="${one ? 0.18 : 0}" stroke="#1e293b" stroke-opacity="0.35"/>`
+    )
+    parts.push(`<text x="${x + 22}" y="203" text-anchor="middle" font-size="13" fill="#1e293b">${b}</text>`)
+    parts.push(`<text x="${x + 22}" y="234" text-anchor="middle" font-size="10" fill="#64748b">${genRoles[i]}</text>`)
+  }
+  // running XOR fold under each received bit: 1,1,0,0,0,1,0,1,0
+  const fold = [1, 1, 0, 0, 0, 1, 0, 1, 0]
+  for (let i = 0; i < 9; i++) {
+    const cx = x0 + i * cw + 22
+    const last = i === 8
+    parts.push(
+      `<text x="${cx}" y="${last ? 258 : 254}" text-anchor="middle" font-size="${last ? 14 : 12}" ${
+        last ? 'font-weight="bold" fill="#059669"' : 'fill="#64748b"'
+      }>${fold[i]}</text>`
+    )
+  }
+  parts.push(
+    '<circle cx="434" cy="253" r="11" fill="none" stroke="#059669" stroke-opacity="0.7"/>'
+  )
+  parts.push(
+    '<text x="350" y="280" text-anchor="middle" font-size="12" fill="#64748b">final fold = 0 — the agreed rule holds; one flip anywhere would turn it to 1</text>'
+  )
+  parts.push(
+    '<rect x="60" y="292" width="280" height="30" rx="6" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-opacity="0.55"/>'
+  )
+  parts.push(
+    '<text x="200" y="311" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">check = 0 → clean, accept the word</text>'
+  )
+  parts.push(
+    '<rect x="360" y="292" width="290" height="30" rx="6" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-opacity="0.55"/>'
+  )
+  parts.push(
+    '<text x="505" y="311" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">check = 1 → alarm: one flip somewhere</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/**
+ * Figure 2 — the capability ladder: what a minimum Hamming distance
+ * d = 2, 3, 4, 5 buys (pinned rows), under the two pinned laws
+ * d >= t+1 (detect t) and d >= 2t+1 (correct t).
+ */
+function cf15CapabilityLadderSvg(): string {
+  const rows = [
+    { d: 2, chips: [{ t: 'detects 1 flip', x: 144, w: 160, c: '#d97706' }] },
+    {
+      d: 3,
+      chips: [
+        { t: 'corrects 1 flip', x: 144, w: 170, c: '#059669' },
+        { t: 'detects 2 flips', x: 324, w: 170, c: '#d97706' },
+      ],
+    },
+    {
+      d: 4,
+      chips: [
+        { t: 'corrects 1 flip', x: 144, w: 170, c: '#059669' },
+        { t: 'detects 2 flips', x: 324, w: 170, c: '#d97706' },
+        { t: 'SEC-DED', x: 504, w: 140, c: '#2563eb' },
+      ],
+    },
+    { d: 5, chips: [{ t: 'corrects 2 flips', x: 144, w: 190, c: '#059669' }] },
+  ]
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 700 318" role="img" aria-label="Capability ladder by minimum Hamming distance: d = 2 detects one flip; d = 3 corrects one flip and detects two; d = 4 is SEC-DED, correcting one and detecting two; d = 5 corrects two; governed by the laws detect t errors needs d at least t+1 and correct t errors needs d at least 2t+1">'
+  )
+  parts.push(
+    '<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">What a minimum distance d buys — the capability ladder</text>'
+  )
+  parts.push(
+    '<rect x="60" y="34" width="290" height="26" rx="6" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-opacity="0.5"/>'
+  )
+  parts.push(
+    '<text x="205" y="51" text-anchor="middle" font-size="12" fill="#2563eb">detect t errors needs d ≥ t + 1</text>'
+  )
+  parts.push(
+    '<rect x="370" y="34" width="270" height="26" rx="6" fill="#7c3aed" fill-opacity="0.08" stroke="#7c3aed" stroke-opacity="0.5"/>'
+  )
+  parts.push(
+    '<text x="505" y="51" text-anchor="middle" font-size="12" fill="#7c3aed">correct t errors needs d ≥ 2t + 1</text>'
+  )
+  for (let i = 0; i < rows.length; i++) {
+    const rowY = 78 + i * 54
+    const r = rows[i]
+    parts.push(
+      `<rect x="60" y="${rowY}" width="64" height="36" rx="8" fill="#7c3aed" fill-opacity="0.10" stroke="#7c3aed" stroke-opacity="0.6"/>`
+    )
+    parts.push(
+      `<text x="92" y="${rowY + 23}" text-anchor="middle" font-size="14" font-weight="bold" fill="#7c3aed">d = ${r.d}</text>`
+    )
+    parts.push(
+      `<line x1="124" y1="${rowY + 18}" x2="138" y2="${rowY + 18}" stroke="#64748b" stroke-width="1.5"/>`
+    )
+    for (const chip of r.chips) {
+      parts.push(
+        `<rect x="${chip.x}" y="${rowY + 3}" width="${chip.w}" height="30" rx="6" fill="${chip.c}" fill-opacity="0.10" stroke="${chip.c}" stroke-opacity="0.55"/>`
+      )
+      parts.push(
+        `<text x="${chip.x + chip.w / 2}" y="${rowY + 22}" text-anchor="middle" font-size="12" font-weight="bold" fill="${chip.c}">${chip.t}</text>`
+      )
+    }
+  }
+  parts.push(
+    '<text x="350" y="300" text-anchor="middle" font-size="12" fill="#64748b">SEC-DED = single error correction, double error detection — the pinned job of d = 4</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/**
+ * Figure 3 — the Hamming(7,4) bit-position map: parity bits at positions
+ * 1, 2, 4 (weights 1, 2, 4), data bits at 3, 5, 6, 7; each position named
+ * in binary 001..111; coverage rows show which positions each parity bit
+ * watches, so each parity bit is the XOR of the data bits in its cover set.
+ */
+function cf15HammingMapSvg(): string {
+  const cells = [
+    { n: 1, role: 'P1', type: 'p' },
+    { n: 2, role: 'P2', type: 'p' },
+    { n: 3, role: 'd1', type: 'd' },
+    { n: 4, role: 'P4', type: 'p' },
+    { n: 5, role: 'd2', type: 'd' },
+    { n: 6, role: 'd3', type: 'd' },
+    { n: 7, role: 'd4', type: 'd' },
+  ]
+  const covers = [
+    { label: 'P1 covers', name: 'P1', idx: [0, 2, 4, 6] },
+    { label: 'P2 covers', name: 'P2', idx: [1, 2, 5, 6] },
+    { label: 'P4 covers', name: 'P4', idx: [3, 4, 5, 6] },
+  ]
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 700 318" role="img" aria-label="Hamming 7,4 bit-position map: parity bits at positions 1, 2 and 4, data bits at positions 3, 5, 6 and 7; each position carries its binary name from 001 to 111; coverage rows show P1 covering positions 1, 3, 5, 7, P2 covering 2, 3, 6, 7 and P4 covering 4, 5, 6, 7, so each parity bit is the XOR of the data bits in its cover set">'
+  )
+  parts.push(
+    '<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Hamming(7,4) bit-position map — parity at 1, 2, 4; data at 3, 5, 6, 7</text>'
+  )
+  // legend
+  parts.push(
+    '<rect x="620" y="36" width="12" height="12" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-opacity="0.6"/>'
+  )
+  parts.push('<text x="638" y="46" font-size="11" fill="#64748b">parity</text>')
+  parts.push(
+    '<rect x="620" y="56" width="12" height="12" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-opacity="0.6"/>'
+  )
+  parts.push('<text x="638" y="66" font-size="11" fill="#64748b">data</text>')
+  // position cells
+  for (let i = 0; i < 7; i++) {
+    const x = 100 + i * 72
+    const c = cells[i]
+    const color = c.type === 'p' ? '#2563eb' : '#059669'
+    parts.push(
+      `<rect x="${x}" y="48" width="64" height="48" fill="${color}" fill-opacity="0.12" stroke="${color}" stroke-opacity="0.55"/>`
+    )
+    parts.push(
+      `<text x="${x + 32}" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">${c.n}</text>`
+    )
+    parts.push(
+      `<text x="${x + 32}" y="87" text-anchor="middle" font-size="11" font-weight="bold" fill="${color}">${c.role}</text>`
+    )
+    const bin = c.n.toString(2).padStart(3, '0')
+    parts.push(
+      `<text x="${x + 32}" y="116" text-anchor="middle" font-size="11" fill="#64748b">${bin}</text>`
+    )
+  }
+  parts.push(
+    '<text x="350" y="134" text-anchor="middle" font-size="12" fill="#64748b">each position carries its own binary name (position 5 is 101) — the receiver will read a flip\u2019s location directly from that name</text>'
+  )
+  // coverage matrix
+  for (let r = 0; r < covers.length; r++) {
+    const rowY = 166 + r * 40
+    const cov = covers[r]
+    parts.push(
+      `<text x="30" y="${rowY + 16}" font-size="12" font-weight="bold" fill="#2563eb">${cov.label}</text>`
+    )
+    for (let i = 0; i < 7; i++) {
+      const sqX = 100 + i * 72 + 18
+      const covered = cov.idx.includes(i)
+      parts.push(
+        covered
+          ? `<rect x="${sqX}" y="${rowY}" width="28" height="24" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-opacity="0.6"/>`
+          : `<rect x="${sqX}" y="${rowY}" width="28" height="24" fill="none" stroke="#64748b" stroke-opacity="0.3"/>`
+      )
+    }
+  }
+  parts.push(
+    '<text x="350" y="296" text-anchor="middle" font-size="13" fill="#1e293b">P1 = d1 ⊕ d2 ⊕ d4&#160;&#160;&#160;&#160;P2 = d1 ⊕ d3 ⊕ d4&#160;&#160;&#160;&#160;P4 = d2 ⊕ d3 ⊕ d4</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function cf15SyndromeSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', danger = '#dc2626', success = '#059669'
+  const p: string[] = []
+  const word = ['1', '0', '0', '0', '0', '0', '0']
+  const roles = ['p1', 'p2', 'd3', 'p4', 'd5', 'd6', 'd7']
+  for (let i = 0; i < 7; i++) {
+    const x = 36 + i * 54
+    const isGuilty = i === 0
+    p.push('<rect x="' + x + '" y="52" width="44" height="44" rx="5" fill="' + (isGuilty ? danger : accent) + '" opacity="' + (isGuilty ? 0.16 : 0.10) + '"/>')
+    p.push('<rect x="' + x + '" y="52" width="44" height="44" rx="5" fill="none" stroke="' + (isGuilty ? danger : accent) + '" stroke-width="' + (isGuilty ? 1.8 : 1.2) + '"/>')
+    p.push('<text x="' + (x + 22) + '" y="80" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + word[i] + '</text>')
+    p.push('<text x="' + (x + 22) + '" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + (i + 1) + ' &#183; ' + roles[i] + '</text>')
+  }
+  p.push('<text x="20" y="128" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">Received 1000000 &#8212; three parity votes over the cover sets:</text>')
+  const votes = [
+    { y: 156, s: 's1 = xor of positions 1, 3, 5, 7 = 1, 0, 0, 0', v: '1' },
+    { y: 182, s: 's2 = xor of positions 2, 3, 6, 7 = 0, 0, 0, 0', v: '0' },
+    { y: 208, s: 's4 = xor of positions 4, 5, 6, 7 = 0, 0, 0, 0', v: '0' },
+  ]
+  for (const vote of votes) {
+    p.push('<text x="36" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">' + vote.s + '</text>')
+    p.push('<text x="470" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + accent + '" text-anchor="end" font-weight="600">' + vote.v + '</text>')
+  }
+  p.push('<line x1="20" y1="230" x2="480" y2="230" stroke="' + muted + '" stroke-width="0.6"/>')
+  p.push('<text x="20" y="254" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">syndrome = s4 s2 s1 = 001 = 1 &#8212; only circle 1 broke, and 001 is exactly position 1</text>')
+  p.push('<text x="20" y="280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">flip position 1: 1000000 &#8594; 0000000</text>')
+  p.push('<text x="20" y="304" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">corrected 0000000 &#8212; data positions 3, 5, 6, 7 read 0000</text>')
+  return '<svg viewBox="0 0 500 326" role="img" aria-label="A syndrome walk on received word 1000000: the parity votes read 1 0 0, the syndrome is position 1, flipping it restores codeword 0000000 with data 0000">' + p.join('') + '</svg>'
+}
+
+function cf15CodewordGridSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
+  const words = [
+    { bits: '0000000', w: 0 },
+    { bits: '1101001', w: 105 },
+    { bits: '0110011', w: 51 },
+    { bits: '1111111', w: 127 },
+  ]
+  const p: string[] = []
+  for (let r = 0; r < 4; r++) {
+    const y = 48 + r * 52
+    for (let i = 0; i < 7; i++) {
+      const x = 96 + i * 46
+      const one = words[r].bits[i] === '1'
+      p.push('<rect x="' + x + '" y="' + y + '" width="40" height="36" rx="4" fill="' + (one ? accent : muted) + '" opacity="' + (one ? 0.16 : 0.07) + '"/>')
+      p.push('<rect x="' + x + '" y="' + y + '" width="40" height="36" rx="4" fill="none" stroke="' + (one ? accent : muted) + '" stroke-width="1"/>')
+      p.push('<text x="' + (x + 20) + '" y="' + (y + 24) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + ink + '" text-anchor="middle">' + words[r].bits[i] + '</text>')
+    }
+    p.push('<text x="20" y="' + (y + 24) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">data ' + ['0000', '0001', '1011', '1111'][r] + '</text>')
+    p.push('<text x="450" y="' + (y + 24) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="end">= ' + words[r].w + '</text>')
+  }
+  p.push('<text x="20" y="270" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">pairwise distances: 0000000 to 1101001 = 4, to 0110011 = 4, to 1111111 = 7</text>')
+  p.push('<text x="20" y="292" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '">1101001 to 0110011 = 3, 1101001 to 1111111 = 3, 0110011 to 1111111 = 3</text>')
+  p.push('<text x="20" y="316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">the closest pairs sit at distance 3 &#8212; the census minimum, exactly as pinned</text>')
+  return '<svg viewBox="0 0 496 336" role="img" aria-label="The four pinned Hamming 7-4 codewords drawn as bit grids with weights 0, 105, 51 and 127, and all six pairwise distances showing the minimum distance three">' + p.join('') + '</svg>'
+}
+
+function cf15SpherePackSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669', warn = '#d97706'
+  const rows = [
+    { n: '4', p: 3, pool: 8, demand: 5 },
+    { n: '7', p: 3, pool: 8, demand: 8 },
+    { n: '8', p: 4, pool: 16, demand: 9 },
+    { n: '12', p: 4, pool: 16, demand: 13 },
+    { n: '15', p: 4, pool: 16, demand: 16 },
+  ]
+  const p: string[] = []
+  const base = 268, hscale = 200 / 16
+  for (let i = 0; i < 5; i++) {
+    const r = rows[i]
+    const gx = 60 + i * 88
+    const ph = r.pool * hscale, dh = r.demand * hscale
+    p.push('<rect x="' + gx + '" y="' + (base - ph) + '" width="26" height="' + ph + '" rx="3" fill="' + accent + '" opacity="0.16"/>')
+    p.push('<rect x="' + gx + '" y="' + (base - ph) + '" width="26" height="' + ph + '" rx="3" fill="none" stroke="' + accent + '" stroke-width="1.2"/>')
+    p.push('<rect x="' + (gx + 32) + '" y="' + (base - dh) + '" width="26" height="' + dh + '" rx="3" fill="' + success + '" opacity="0.16"/>')
+    p.push('<rect x="' + (gx + 32) + '" y="' + (base - dh) + '" width="26" height="' + dh + '" rx="3" fill="none" stroke="' + success + '" stroke-width="1.2"/>')
+    p.push('<text x="' + (gx + 13) + '" y="' + (base - ph - 8) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + accent + '" text-anchor="middle">' + r.pool + '</text>')
+    p.push('<text x="' + (gx + 45) + '" y="' + (base - dh - 8) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" text-anchor="middle">' + r.demand + '</text>')
+    p.push('<text x="' + (gx + 29) + '" y="' + (base + 20) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">n=' + r.n + '</text>')
+    const wasted = r.pool - r.demand
+    const wcolor = wasted === 0 ? success : warn
+    p.push('<text x="' + (gx + 29) + '" y="' + (base + 38) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + wcolor + '" text-anchor="middle">idle ' + wasted + '</text>')
+  }
+  p.push('<line x1="40" y1="' + base + '" x2="500" y2="' + base + '" stroke="' + muted + '" stroke-width="1"/>')
+  p.push('<text x="40" y="36" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">syndrome pool 2^p versus demand n+1</text>')
+  p.push('<text x="40" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + accent + '">blue = pool of distinct syndromes</text>')
+  p.push('<text x="40" y="76" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '">green = no-error class + n one-bit classes</text>')
+  p.push('<text x="40" y="316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">the bars meet exactly at n = 7 and n = 15 &#8212; the perfect Hamming lengths; every other</text>')
+  p.push('<text x="40" y="336" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + warn + '">padded row carries idle syndromes (3, 7, 3) &#8212; the sphere-packing tax</text>')
+  return '<svg viewBox="0 0 540 360" role="img" aria-label="Bar chart comparing the syndrome pool two to the p with demand n plus one for n equals 4 7 8 12 and 15, meeting exactly at 7 and 15">' + p.join('') + '</svg>'
+}
+
+export const blocks15a: Block[] = [
+  /* ---------------- 1. The Unreliable Wire ---------------- */
+  { kind: 'heading', text: 'The Unreliable Wire' },
+  {
+    kind: 'para',
+    text: "Seat 1.1 ended with a promise that looked absolute: give each bit a wide noise margin and misreads become vanishingly rare. The arithmetic there was concrete. Two levels over a 5 V swing space themselves $2.500$ V apart, and with noise of standard deviation $0.3$ V around each level the probability of misreading one boundary came out near $3.091 \\times 10^{-5}$ — about three chances in a hundred thousand per bit. That is a superb guarantee, and this lesson begins by insisting on its fine print: it is a *per-bit* guarantee. A computer never ships one bit; it ships words. Seat 1.1's counting pin said it plainly — 8 wires carrying 2 states each present $8 \\times 2 = 256$ combinations — so a byte is not one wager on the wire but eight wagers, one per wire. If each wire fails with probability near $3.091 \\times 10^{-5}$, the byte fails at roughly eight times that rate, near $2.5 \\times 10^{-4}$, because two simultaneous flips are vastly rarer still. Multiply by the millions of bytes a machine moves per second and \"vanishingly rare\" starts to look busy.",
+  },
+  {
+    kind: 'para',
+    text: "An **error** is now easy to name precisely: a bit arrives as the complement of the bit that was sent — a 0 flips to 1, or a 1 flips to 0, somewhere between the transmitter's register and the receiver's. Nothing about the received pattern announces the flip; a corrupted byte is a perfectly legal byte, merely the wrong one. The receiver has exactly one remedy, and it is the organizing idea of this whole lesson: **redundancy**, the deliberate spending of extra bits that carry no new information but constrain what the transmitter is allowed to send. The sender no longer transmits any pattern it likes; it transmits only specially constructed words, called **codewords**, whose structure the receiver can audit. If the audit can only say \"this arrival is not a legal codeword — something flipped,\" the scheme performs **error detection**, and the remedy is a retry: ask for the word again. If the audit can go further and name the flipped positions, the receiver performs **error correction** and rebuilds the word with no retransmission at all. Detection is a smoke alarm; correction is a sprinkler system.",
+  },
+  {
+    kind: 'callout',
+    tone: 'definition',
+    title: 'Definition — error detection vs. error correction',
+    text: "**Error detection** means the received word is tested against the code's structure well enough that any error pattern the code promises to catch is recognized — the receiver learns *that* the word is damaged, though not necessarily where. **Error correction** means the receiver can identify *which* positions flipped and restore the original codeword on its own, with no retransmission and no sender cooperation. Both are bought with **redundancy**: of the $2^{n}$ possible $n$-bit patterns, only a sparse set are legal codewords, and every capability claim in this lesson is a statement about how much elbow room the legal set keeps between its members. The cheapest possible redundancy — one appended bit, this section's parity — detects one flip per word and can never correct. Later in this lesson a family of codes due to Richard Hamming turns the same idea into correction; down the shelf, Computer Organization grows it into memory ECC, and Networks swaps in the CRC trailer that guards every Ethernet frame.",
+  },
+  {
+    kind: 'para',
+    text: "How much a code can catch is not a matter of luck; it is measurable, and the measuring stick is worth meeting informally now so the later sections can lean on it. Compare two codewords position by position and count the places where they differ: that count is the **Hamming distance** between them, and the smallest distance between any two codewords of a code — its *minimum distance* — is the code's capability certificate in miniature. If the two closest legal words differ in only one position, then a single flip can turn one into the other, and no alarm can ever sound, because the corrupted arrival is itself perfectly legal. Every detection and correction claim this lesson makes reduces to that one geometric picture: an error can only be noticed when flipping the bits that failed cannot quietly land the word on another legal codeword. Section 4 makes the geometry exact with two short laws; the rest of this section builds the simplest possible code and watches what it can — and cannot — do.",
+  },
+
+  /* ---------------- 2. Parity: the One-Bit Sentinel ---------------- */
+  { kind: 'heading', text: 'Parity: the One-Bit Sentinel' },
+  {
+    kind: 'para',
+    text: "The cheapest redundancy that can be bought is one bit, and the scheme that spends it is **parity**. To the data bits the transmitter appends one **parity bit** $p$, chosen so that the complete word — data plus $p$ — satisfies a counting rule agreed in advance. Under **even parity** the rule is that the total number of 1s in the whole word, data bits and parity bit together, must be even; under **odd parity** the total must be odd. The sender computes $p$ from the data before transmission; the receiver recomputes the count over everything that arrives and sounds the alarm when the agreed rule is violated. The two conventions are not independent options computed separately: for the same data, the odd-parity bit is always the complement of the even-parity bit, since flipping one appended bit turns an even total odd and an odd total even. Every byte below therefore has exactly one even-parity bit and one odd-parity bit, and the table lists both.",
+  },
+  {
+    kind: 'para',
+    text: "Counting 1s by eye is a human trick; hardware needs a gate-sized recipe, and the recipe is the XOR operation. **XOR** (exclusive OR) is the two-input function that outputs 1 when its inputs differ — and the property extends to any width: the XOR of a pile of bits is 1 exactly when an odd number of them are 1. So the parity bit is computed by *folding* the byte through a chain of XORs: combine the first two bits, XOR the result with the third, and so on, until one bit remains. That final bit is 1 precisely when the byte held an odd number of 1s — which is exactly the even-parity bit the rule demands. Folding 8 bits takes $8 - 1 = 7$ two-input XOR operations, and wiring them as a balanced tree gives depth $\\log_2 8 = 3$ gate delays; odd parity is the same tree followed by one inverter. XOR is thus the parity computer, in silicon as on paper — and the same fold, run over the arrived word, is the check.",
+  },
+  {
+    kind: 'equation',
+    latex: 'p_{\\text{even}} \\;=\\; b_7 \\oplus b_6 \\oplus b_5 \\oplus b_4 \\oplus b_3 \\oplus b_2 \\oplus b_1 \\oplus b_0, \\qquad p_{\\text{odd}} \\;=\\; 1 \\oplus p_{\\text{even}}',
+    note: 'The XOR of a pile of bits is 1 exactly when an odd number of them are 1, so folding the byte through seven two-input XORs yields the bit that restores evenness; odd parity is its complement — flip the even result and the total turns odd.',
+  },
+  {
+    kind: 'table',
+    caption: 'The five pinned bytes and their parity bits — even bit makes the total even, odd bit makes it odd.',
+    head: ['Byte', 'Bits', 'Ones', 'Even-parity bit', 'Even total', 'Odd-parity bit', 'Odd total'],
+    rows: [
+      ['0xa3', '10100011', '4', '0', '4', '1', '5'],
+      ['0x4f', '01001111', '5', '1', '6', '0', '5'],
+      ['0x08', '00001000', '1', '1', '2', '0', '1'],
+      ['0xff', '11111111', '8', '0', '8', '1', '9'],
+      ['0x35', '00110101', '4', '0', '4', '1', '5'],
+    ],
+  },
+  {
+    kind: 'para',
+    text: "The table rewards a slow read. A byte with a single 1 — witness 0x08 — forces the even-parity bit to 1, because the only way to make a total of 1 even is to add another 1; the odd-parity bit can then stay 0, leaving the total odd at 1. The all-ones byte 0xff is the mirror case: eight 1s are already even, so even parity appends 0 and odd parity must append 1, lifting the total to 9. The two four-one bytes 0xa3 and 0x35, for all that their 1s sit in different places, carry identical parity bits — parity hears only the *count*, never the positions. That deafness to position is the sentinel's defining limitation, and it earns its own section: parity can swear that something flipped, but it can never say what or where. What it *can* do, it does cheaply, instantly, and in hardware small enough to sprinkle everywhere.",
+  },
+  {
+    kind: 'figure',
+    caption:
+      'Figure 1. Parity generation and check on byte 0x4f = 01001111: the sender folds the eight data bits through XOR, finds five 1s — odd — and appends even-parity bit 1; the 9-bit word 1 01001111 carries six 1s. The receiver re-folds all nine arrived bits: check = 0 means clean, check = 1 means one flip anywhere in the word.',
+    svg: cf15ParityWalkSvg(),
+  },
+  {
+    kind: 'para',
+    text: "Figure 1 also shows the check, and the check is the generation run once more with one extra input: the receiver folds all nine arrived bits — parity bit included — through the same XOR chain. If nothing flipped, the total of 1s is even, the fold returns 0, and the word passes; if exactly one bit flipped anywhere in the word, data or parity alike, the total turns odd, the fold returns 1, and the alarm fires. Note the economy: generation and check are the same seven-gate tree (eight gates when the receiver folds the ninth input), and the whole apparatus costs one redundant bit per eight data bits — a 1-in-9 overhead on the wire. Odd parity earns its keep in one specific situation: under the odd rule the all-zeros word can never be a legal codeword, since its total of 1s is 0, not odd. A data line dead-stuck at 0, which would stream silent all-zero words past an even-parity checker, is caught by an odd-parity checker on the very first word.",
+  },
+  {
+    kind: 'example',
+    title: 'Illustration 1. Compute even- and odd-parity bits for the five pinned bytes by the XOR fold',
+    steps: [
+      'Take the bytes one at a time and fold each through XOR, two bits at a time. For $\\mathtt{0x4f} = 01001111$: $0 \\oplus 1 = 1$, $1 \\oplus 0 = 1$, $1 \\oplus 0 = 1$, $1 \\oplus 1 = 0$, $0 \\oplus 1 = 1$, $1 \\oplus 1 = 0$, $0 \\oplus 1 = 1$ — seven XORs, final value 1, matching the odd count of five 1s.',
+      'So, read off the bits: the even-parity bit equals the fold — $p_{\\text{even}} = 1$ (total 6, even); the odd-parity bit is its complement — $p_{\\text{odd}} = 0$ (total 5, odd).',
+      'Now, the single-one byte $\\mathtt{0x08} = 00001000$: the fold of one lone 1 and seven 0s is 1, so even-parity bit 1 (total 2) and odd-parity bit 0 (total 1).',
+      'Now, the all-ones byte $\\mathtt{0xff} = 11111111$: $1 \\oplus 1 = 0$, and folding on through the byte visits 1, 0, 1, 0, 1 and ends at 0 for eight ones, so even-parity bit 0 (total 8) and odd-parity bit 1 (total 9).',
+      'Now, the two four-one bytes: $\\mathtt{0xa3} = 10100011$ folds $1 \\oplus 0 = 1$, $1 \\oplus 1 = 0$, then runs on through 00011 to end at 0; $\\mathtt{0x35} = 00110101$ likewise folds to 0 — an even count of 1s always folds to 0 — so both take even-parity bit 0 (total 4) and odd-parity bit 1 (total 5).',
+      'Check each row of the table against the fold: 0xa3 → 0/1, 0x4f → 1/0, 0x08 → 1/0, 0xff → 0/1, 0x35 → 0/1, written even/odd — every entry matches the pin table, digit for digit.',
+      'Hence one rule covers all five witnesses: the even-parity bit *is* the XOR fold of the byte, the odd-parity bit is its complement, and \"count the ones\" and \"fold with XOR\" are the same computation said two ways.',
+    ],
+    answer:
+      'even-parity bits 0, 1, 1, 0, 0 and odd-parity bits 1, 0, 0, 1, 1 for 0xa3, 0x4f, 0x08, 0xff, 0x35, in that order.',
+  },
+]
+
+
+function cf16BcdTableSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', danger = '#dc2626'
+  const rows: string[] = []
+  const digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+  const codes = ['0000', '0001', '0010', '0011', '0100', '0101', '0110', '0111', '1000', '1001']
+  for (let i = 0; i < 10; i++) {
+    const y = 84 + i * 28
+    if (i % 2 === 0) rows.push('<rect x="24" y="' + (y - 15) + '" width="196" height="28" fill="' + accent + '" opacity="0.08"/>')
+    rows.push('<text x="40" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">' + digits[i] + '</text>')
+    rows.push('<text x="150" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="end">' + codes[i] + '</text>')
+  }
+  rows.push('<line x1="24" y1="70" x2="220" y2="70" stroke="' + muted + '" stroke-width="1"/>')
+  rows.push('<text x="40" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">digit</text>')
+  rows.push('<text x="220" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '" text-anchor="end">8421 code</text>')
+  rows.push('<rect x="248" y="55" width="212" height="199" fill="' + danger + '" opacity="0.10"/>')
+  rows.push('<line x1="248" y1="70" x2="460" y2="70" stroke="' + muted + '" stroke-width="1"/>')
+  rows.push('<text x="264" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">pattern</text>')
+  rows.push('<text x="460" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '" text-anchor="end">six orphans</text>')
+  const orphans = ['1010', '1011', '1100', '1101', '1110', '1111']
+  for (let j = 0; j < 6; j++) {
+    const y = 112 + j * 28
+    rows.push('<text x="264" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + danger + '">' + orphans[j] + '</text>')
+    rows.push('<text x="440" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '" text-anchor="end">no digit</text>')
+  }
+  rows.push('<text x="24" y="286" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">The 8421 map: ten legal cells, one per decimal digit.</text>')
+  rows.push('<text x="24" y="306" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">16 four-bit states exist; 10 are used; 1010&#8211;1111 name nothing.</text>')
+  return '<svg viewBox="0 0 484 330" role="img" aria-label="The BCD 8421 code table with the six invalid patterns 1010 through 1111 shaded as orphans">' + rows.join('') + '</svg>'
+}
+
+function cf16GrayWheelSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
+  const cx = 240, cy = 214, r = 140
+  const gray = ['0000', '0001', '0011', '0010', '0110', '0111', '0101', '0100', '1100', '1101', '1111', '1110', '1010', '1011', '1001', '1000']
+  const parts: string[] = []
+  parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + muted + '" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>')
+  for (let k = 0; k < 16; k++) {
+    const ang = (-90 + k * 22.5) * Math.PI / 180
+    const nx = cx + r * Math.cos(ang), ny = cy + r * Math.sin(ang)
+    const quad = Math.floor(k / 4)
+    const fill = quad === 0 ? accent : quad === 1 ? accent2 : quad === 2 ? accent : accent2
+    parts.push('<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="21" fill="' + fill + '" opacity="0.12"/>')
+    parts.push('<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="21" fill="none" stroke="' + fill + '" stroke-width="1.4" opacity="0.8"/>')
+    parts.push('<text x="' + nx.toFixed(1) + '" y="' + (ny - 3).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + ink + '" text-anchor="middle">' + gray[k] + '</text>')
+    parts.push('<text x="' + nx.toFixed(1) + '" y="' + (ny + 10).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + k + '</text>')
+    const lx = cx + (r + 26) * Math.cos(ang), ly = cy + (r + 26) * Math.sin(ang)
+    parts.push('<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + k + ': ' + gray[k] + '</text>')
+  }
+  parts.push('<text x="' + cx + '" y="' + (cy - 16) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle" font-weight="600">one-bit steps</text>')
+  parts.push('<text x="' + cx + '" y="' + (cy + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '" text-anchor="middle">each arrow flips exactly one bit</text>')
+  parts.push('<text x="' + cx + '" y="' + (cy + 22) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" text-anchor="middle">the wrap 1000 to 0000 also flips one</text>')
+  parts.push('<text x="' + cx + '" y="' + (cy + 40) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent2 + '" text-anchor="middle">binary 0111 to 1000 flips four &#8212; no such promise</text>')
+  return '<svg viewBox="0 0 500 400" role="img" aria-label="The four-bit Gray code drawn as a wheel of sixteen codes where every adjacent pair, including the wrap, differs in exactly one bit">' + parts.join('') + '</svg>'
+}
+
+function cf16CodeRegisterSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
+  const letters = ['C', 'O', 'D', 'E']
+  const hexes = ['0x43', '0x4F', '0x44', '0x45']
+  const bins = ['01000011', '01001111', '01000100', '01000101']
+  const parts: string[] = []
+  for (let i = 0; i < 4; i++) {
+    const x = 44 + i * 104
+    parts.push('<text x="' + (x + 48) + '" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="' + accent + '" text-anchor="middle" font-weight="600">&#39;' + letters[i] + '&#39;</text>')
+    parts.push('<rect x="' + x + '" y="80" width="96" height="64" rx="6" fill="' + accent + '" opacity="0.10"/>')
+    parts.push('<rect x="' + x + '" y="80" width="96" height="64" rx="6" fill="none" stroke="' + accent + '" stroke-width="1.4"/>')
+    parts.push('<text x="' + (x + 48) + '" y="108" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + ink + '" text-anchor="middle">' + hexes[i] + '</text>')
+    parts.push('<text x="' + (x + 48) + '" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + bins[i] + '</text>')
+    const hi = 3 - i
+    parts.push('<text x="' + (x + 48) + '" y="164" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">bits ' + (hi * 8 + 7) + '..' + hi * 8 + '</text>')
+  }
+  parts.push('<line x1="44" y1="190" x2="460" y2="190" stroke="' + muted + '" stroke-width="1" stroke-dasharray="4 4"/>')
+  parts.push('<text x="240" y="216" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle" font-weight="600">packed word = 0x434F4445</text>')
+  parts.push('<text x="240" y="240" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" text-anchor="middle">four characters, one 32-bit register &#8212; each byte unpacks to its ASCII code</text>')
+  parts.push('<text x="240" y="262" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '" text-anchor="middle">the leftmost byte is the most significant &#8212; byte 3 holds the C</text>')
+  return '<svg viewBox="0 0 504 290" role="img" aria-label="A 32-bit register holding the four ASCII characters C O D E packed as the word 0x434F4445 with each byte shown in hex and binary">' + parts.join('') + '</svg>'
+}
+
+function cf16BcdAdderSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', danger = '#dc2626', success = '#059669'
+  const p: string[] = []
+  const rows: { y: number; label: string; value: string; color: string }[] = [
+    { y: 56, label: 'digits', value: '7 + 8 = 15 decimal', color: muted },
+    { y: 92, label: 'raw sum', value: '0111 + 1000 = 1111', color: ink },
+    { y: 128, label: 'verdict', value: '1111 is 15 &#8212; inside the orphan band 1010&#8211;1111', color: danger },
+    { y: 164, label: 'repair', value: '1111 + 0110 = 1 0101', color: accent },
+    { y: 200, label: 'carry pops', value: 'carry 1 leaves the nibble &#8212; it is the tens decade', color: accent },
+    { y: 236, label: 'read back', value: '0001 0101 = decades 1 and 5 = 15', color: success },
+  ]
+  for (const r of rows) {
+    p.push('<text x="36" y="' + (r.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">' + r.label + '</text>')
+    p.push('<text x="140" y="' + (r.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + r.color + '" font-weight="600">' + r.value + '</text>')
+    p.push('<line x1="24" y1="' + (r.y + 16) + '" x2="476" y2="' + (r.y + 16) + '" stroke="' + muted + '" stroke-width="0.5" opacity="0.35"/>')
+  }
+  p.push('<text x="24" y="272" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">One test (nibble greater than 1001, or carry out) and one repair (plus 0110) &#8212; the whole law.</text>')
+  return '<svg viewBox="0 0 500 292" role="img" aria-label="The BCD plus-six correction walk for seven plus eight: raw binary sum 1111 is invalid, adding 0110 produces carry one and nibble 0101, reading back decimal fifteen">' + p.join('') + '</svg>'
+}
+
+function cf16GrayConvertSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
+  const g = ['1', '0', '1', '1', '0', '1', '0', '0']
+  const b = ['1', '1', '0', '1', '1', '0', '0', '0']
+  const weights = [128, 64, 32, 16, 8, 4, 2, 1]
+  const p: string[] = []
+  for (let k = 0; k < 8; k++) {
+    const x = 64 + k * 46
+    p.push('<rect x="' + x + '" y="56" width="40" height="40" rx="4" fill="' + accent + '" opacity="0.10"/>')
+    p.push('<text x="' + (x + 20) + '" y="82" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + g[k] + '</text>')
+    p.push('<text x="' + (x + 20) + '" y="48" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">g' + (7 - k) + '</text>')
+    p.push('<rect x="' + x + '" y="140" width="40" height="40" rx="4" fill="' + success + '" opacity="0.10"/>')
+    p.push('<text x="' + (x + 20) + '" y="166" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + b[k] + '</text>')
+    p.push('<text x="' + (x + 20) + '" y="132" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">b' + (7 - k) + '</text>')
+    if (k === 0) {
+      p.push('<text x="' + (x + 20) + '" y="122" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + accent + '" text-anchor="middle">copy</text>')
+    } else {
+      p.push('<text x="' + (x + 20) + '" y="122" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + accent + '" text-anchor="middle">xor</text>')
+      p.push('<line x1="' + (x - 26) + '" y1="118" x2="' + (x - 6) + '" y2="118" stroke="' + accent + '" stroke-width="1"/>')
+    }
+    p.push('<text x="' + (x + 20) + '" y="204" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + weights[k] + '</text>')
+  }
+  p.push('<text x="24" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">Gray 10110100 to binary, scanning from the MSB</text>')
+  p.push('<text x="24" y="238" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">b(7) copies g(7) = 1; every later bit xors the binary bit above it with the gray bit over it.</text>')
+  p.push('<text x="24" y="258" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + success + '" font-weight="600">binary 11011000 = 128+64+16+8 = 216</text>')
+  return '<svg viewBox="0 0 460 280" role="img" aria-label="Converting the Gray code 10110100 to binary 11011000 value 216 by copying the top bit and xoring downward">' + p.join('') + '</svg>'
+}
+
+function cf16Utf8Svg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
+  const p: string[] = []
+  p.push('<text x="24" y="40" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">A = U+0041 &#8212; one byte</text>')
+  p.push('<rect x="24" y="56" width="120" height="46" rx="5" fill="' + accent + '" opacity="0.10"/>')
+  p.push('<rect x="24" y="56" width="120" height="46" rx="5" fill="none" stroke="' + accent + '" stroke-width="1.3"/>')
+  p.push('<text x="84" y="76" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle">0x41</text>')
+  p.push('<text x="84" y="94" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">01000001</text>')
+  p.push('<text x="160" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">1 byte &#8212; ASCII lives intact inside UTF-8</text>')
+  p.push('<text x="24" y="150" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">U+0905 (the Devanagari letter read &#39;a&#39;) &#8212; three bytes</text>')
+  const bx = [24, 152, 280]
+  const bh = ['0xE0', '0xA4', '0x85']
+  const bb = ['11100000', '10100100', '10000101']
+  const bl = ['lead: 1110 says three', 'continuation: 10', 'continuation: 10']
+  for (let i = 0; i < 3; i++) {
+    p.push('<rect x="' + bx[i] + '" y="166" width="120" height="46" rx="5" fill="' + accent2 + '" opacity="0.10"/>')
+    p.push('<rect x="' + bx[i] + '" y="166" width="120" height="46" rx="5" fill="none" stroke="' + accent2 + '" stroke-width="1.3"/>')
+    p.push('<text x="' + (bx[i] + 60) + '" y="186" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle">' + bh[i] + '</text>')
+    p.push('<text x="' + (bx[i] + 60) + '" y="204" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + bb[i] + '</text>')
+    p.push('<text x="' + (bx[i] + 60) + '" y="230" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + accent2 + '" text-anchor="middle">' + bl[i] + '</text>')
+    if (i < 2) p.push('<line x1="' + (bx[i] + 122) + '" y1="189" x2="' + (bx[i] + 128) + '" y2="189" stroke="' + muted + '" stroke-width="1"/>')
+  }
+  p.push('<text x="24" y="262" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">payload of U+0905 = 0000 100100 000101, dropped into the x-slots of the 1110xxxx 10xxxxxx 10xxxxxx shape</text>')
+  p.push('<text x="24" y="282" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">bytes e0 a4 85 &#8212; the pinned sequence</text>')
+  return '<svg viewBox="0 0 500 300" role="img" aria-label="UTF-8 encoding of the letter A as one byte 0x41 compared with the Devanagari letter U+0905 encoded as three bytes e0 a4 85">' + p.join('') + '</svg>'
+}
+
+export const blocks16a: Block[] = [
+  { kind: 'heading', text: 'Codes Beyond Counting' },
+  { kind: 'para', text: 'Seats 1.2 through 1.4 treated binary as an arithmetic machine: positional weights, division ladders, complements, exponent fields. This seat shifts the question. A **code** is an agreed mapping between bit patterns and meanings, and the same eight bits that meant the number 181 in seat 1.3 can mean a decimal digit pair, a letter of the alphabet, a pitch in a musical alphabet, or simply "no error detected here." The pattern is the medium; the interpretation is the code. Nothing about the bits changes when the meaning does &#8212; which is exactly why one storage register can serve arithmetic in the morning and text in the afternoon.' },
+  { kind: 'para', text: 'Codes divide into two families by how they earn their meaning. A **weighted code** assigns each bit position a numeric weight and lets the pattern&#39;s value be the sum: the 8421 map reads 1001 as $8 + 1 = 9$ because the weights are 8, 4, 2, 1. A **non-weighted code** carries no such arithmetic: excess-3 adds a constant bias to every cell, and the Gray code of section 5 promises only that neighbors differ in one bit &#8212; you cannot add Gray codewords and expect sense. Both families appear everywhere in the shelf&#39;s hardware chapters, so the distinction is worth fixing now.' },
+  { kind: 'callout', tone: 'definition', title: 'What a code is', text: 'A code is a mapping from bit patterns to meanings, fixed by convention rather than by arithmetic necessity. A weighted code lets position weights do the reading (8421 BCD); a non-weighted code substitutes a rule (a bias, a neighbor promise, a table). The n-bit census &#8212; $2^n$ possible patterns &#8212; governs every code: use fewer states than you own and the leftovers become either a hazard or a tool.' },
+  { kind: 'para', text: 'The census idea does the bookkeeping for every code in this seat. Four bits offer 16 states; a decimal digit needs 10; a letter alphabet needs 26 plus case and punctuation. Wherever demanded states fall short of the census, the unclaimed patterns are **invalid words** &#8212; patterns the code promises never to emit. Seat 1.5 made exactly this move in reverse: a Hamming codeword set of 16 out of 128 patterns turned the invalid words into *diagnostic information* &#8212; any pattern outside the 16 names the error. BCD will spend its orphans as a hazard to be caught; the Hamming code spends them as a detector. Same census arithmetic, opposite polarity.' },
+  { kind: 'terms', items: [
+    { term: 'code', def: 'an agreed mapping from bit patterns to meanings; the mapping, not the bits, carries the information' },
+    { term: 'weighted code', def: 'a code whose reading rule is a sum of position weights, as in 8421' },
+    { term: 'non-weighted code', def: 'a code read by rule or table rather than position weights (excess-3, Gray)' },
+    { term: 'invalid word', def: 'a bit pattern a code promises never to emit; in BCD exactly 1010 through 1111' },
+    { term: 'register', def: 'a named group of flip-flops holding one word; the medium every later chapter computes through' },
+  ] },
+  { kind: 'heading', text: 'BCD: Binary-Coded Decimal' },
+  { kind: 'para', text: 'Binary-coded decimal is the most direct weighted code imaginable: keep the decimal system, replace each digit&#39;s pencil symbol with a 4-bit cell, and let each cell carry the plain 8421 weights. Digit zero becomes 0000, one becomes 0001, and so on up to nine at 1001 &#8212; the ordinary binary spellings of 0 through 9, no surprises. The table below is the whole code; everything else in BCD is bookkeeping around it.' },
+  { kind: 'table', caption: 'The BCD 8421 map: ten legal 4-bit cells, one per decimal digit.', head: ['digit', 'code', 'digit', 'code'], rows: [
+    ['0', '0000', '5', '0101'],
+    ['1', '0001', '6', '0110'],
+    ['2', '0010', '7', '0111'],
+    ['3', '0011', '8', '1000'],
+    ['4', '0100', '9', '1001'],
+  ] },
+  { kind: 'para', text: 'Encoding a multi-digit number is digit-by-digit, with no carries between cells. The pinned witness: $279$ encodes as 0010 0111 1001 &#8212; a 2, a 7, and a 9 standing side by side in their own 4-bit rooms. Compare that with the pure binary of seat 1.2, which packs the same value into 9 bits as $(100010111)_2$. BCD spent 12 bits, binary 9: the difference is the price of legibility, paid again on every number. A calculator that must show you decimal digits has no use for a 9-bit blob it would have to re-divide; it wants the decades pre-separated, even at 33 percent extra width.' },
+  { kind: 'para', text: 'Now the census catches up with the design. Four bits own 16 patterns; the code uses 10. The six leftovers &#8212; 1010, 1011, 1100, 1101, 1110, 1111 &#8212; name no decimal digit and BCD promises never to emit them. They are not garbage to be ignored: any arithmetic circuit fed by BCD operands can *produce* them, and section 3 turns precisely that failure mode into the +6 correction law. The orphans are also the reason a nibble-wide debug display treats 1010 through 1111 as an alarm rather than a letter &#8212; in pure hex those patterns would simply be A through F.' },
+  { kind: 'figure', caption: 'The 8421 map beside its shadow: the six orphan patterns 1010&#8211;1111 that four bits own but BCD never emits.', svg: cf16BcdTableSvg() },
+  { kind: 'para', text: 'Why does a code with dead weight survive into the SSD era? Because money is decimal and seat 1.4 proved binary fractions lie. One tenth has no terminating binary spelling &#8212; $(0.1)_{10}$ repeats 0011 forever and rounds, which is exactly the 0.1 + 0.2 residue. A BCD digit holds 0 through 9 exactly, so cents and paise store without rounding at all. Seven-segment displays, pocket calculators, metering hardware and financial kernels all keep BCD for the same reason: the code speaks decimal natively, and decimal is what the customer reads.' },
+  { kind: 'example',
+    title: 'Illustration 1. Encode 279 and 725 in BCD, then audit the width',
+    steps: [
+      'Take 279 digit by digit: $2$ &#8594; 0010, $7$ &#8594; 0111, $9$ &#8594; 1001; the code is 0010 0111 1001 &#8212; the pinned witness, 12 bits wide.',
+      'Now 725: $7$ &#8594; 0111, $2$ &#8594; 0010, $5$ &#8594; 0101; the code is 0111 0010 0101, again 12 bits.',
+      'So, audit against pure binary: seat 1.2 pins $(279)_{10} = (100010111)_2$ at 9 bits and $(725)_{10} = (1011010101)_2$ at 10 bits.',
+      'Now, price the difference: three decimal digits cost 12 BCD bits versus 9&#8211;10 binary bits &#8212; roughly 20 to 33 percent extra storage for the decimal legibility.',
+      'Check: each BCD cell must sit in 0000&#8211;1001; both codes pass, no orphan patterns present. Hence the encodings are legal BCD and the width audit is honest.',
+    ],
+    answer: '279 = 0010 0111 1001 and 725 = 0111 0010 0101 in BCD; 12 bits each against 9 and 10 bits in pure binary.' },
+]
+
+
+// part-dld17-a.ts — CS RUN 17 swarm, seat 1.7 chunk-a (agent DLD17).
+// Sections 1-2 of lesson 1.7 'Digital Electronics: Analog and Digital Circuits':
+// 'From Bits to Voltages' and 'The Logic Family Datasheet' (first third).
+// Also holds the three BODY figure builders of the lesson, self-contained:
+//   cf17VoltageLandscapeSvg() — used in THIS stretch (section 2);
+//   cf17TruthTableSvg() and cf17ClockChainSvg() — referenced BY NAME in
+//   part-dld17-b.ts (sections 3-4); deliberately not redefined there.
+// Every number is pinned in pins-dld1.txt (SEAT 1.7) or one honest step from it.
+// NM_H for TTL prints as 0.4 V: the engine's 16th-decimal residue on 2.4 - 2.0
+// is floating-point dust (seat 1.4) and is never printed in prose.
+
+/* ================================================================ */
+/* FIGURE 1 — the voltage landscape: TTL and CMOS guaranteed bands  */
+/* on one 0-5 V axis. TTL: VIL 0.8, VIH 2.0, VOL 0.4, VOH 2.4.      */
+/* CMOS CD4000 (10%-rails): VIL 1.5, VIH 3.5, VOL 0.05, VOH 4.95.   */
+/* Noise margins drawn as the vertical gap guarantee-to-requirement. */
+/* ================================================================ */
+function cf17VoltageLandscapeSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const ok = '#059669'
+  const bad = '#dc2626'
+  const F = 'ui-sans-serif, system-ui, sans-serif'
+  const Y0 = 356          // y of 0 V
+  const PXV = 62          // pixels per volt
+  const y = (v: number) => Y0 - PXV * v
+  const TW = 150          // track width
+  const s: string[] = []
+  s.push(`<svg viewBox="0 0 660 400" xmlns="http://www.w3.org/2000/svg" font-family="${F}" role="img" aria-label="The voltage landscape: TTL and CMOS guaranteed voltage bands on one 0 to 5 volt axis. TTL 74xx: input reads LOW at or below 0.8 volts, HIGH at or above 2.0 volts; output LOW never exceeds 0.4 volts, output HIGH never falls below 2.4 volts; noise margins 0.4 volts low and 0.4 volts high. CMOS CD4000: input LOW at or below 1.5 volts, HIGH at or above 3.5 volts; output LOW never exceeds 0.05 volts, output HIGH never falls below 4.95 volts; noise margins 1.45 volts low and 1.45 volts high. Solid lines are output guarantees, dashed lines are input requirements, and the accent arrows mark each noise margin.">`)
+
+  /* light horizontal gridlines at each volt, behind the tracks */
+  for (let v = 0; v <= 5; v++) {
+    s.push(`<line x1="90" y1="${y(v)}" x2="630" y2="${y(v)}" stroke="${muted}" stroke-opacity="0.12" stroke-width="1"/>`)
+  }
+
+  /* shared vertical 0-5 V axis */
+  s.push(`<line x1="90" y1="${y(5)}" x2="90" y2="${y(0)}" stroke="${muted}" stroke-width="1.5"/>`)
+  for (let v = 0; v <= 5; v++) {
+    s.push(`<line x1="84" y1="${y(v)}" x2="90" y2="${y(v)}" stroke="${muted}" stroke-width="1"/>`)
+    s.push(`<text x="80" y="${y(v) + 4}" font-size="12" fill="${muted}" text-anchor="end">${v}</text>`)
+  }
+  s.push(`<text x="85" y="374" font-size="12" fill="${muted}" text-anchor="middle">volts (V)</text>`)
+
+  /* title + track titles */
+  s.push(`<text x="330" y="20" font-size="14" fill="${ink}" text-anchor="middle" font-weight="bold">The voltage landscape: both families on one 0&#8211;5 V axis</text>`)
+  s.push(`<text x="195" y="38" font-size="13" fill="${ink}" text-anchor="middle" font-weight="bold">TTL 74xx</text>`)
+  s.push(`<text x="475" y="38" font-size="13" fill="${ink}" text-anchor="middle" font-weight="bold">CMOS CD4000</text>`)
+
+  /* one track per family: zones, boundary lines, labels, NM arrows */
+  const track = (
+    tx: number,
+    vil: number, vih: number, vol: number, voh: number,
+    nmLoLabel: string, nmHiLabel: string,
+    hiZone: string, loZone: string
+  ) => {
+    s.push(`<rect x="${tx}" y="${y(vih)}" width="${TW}" height="${y(vil) - y(vih)}" fill="${muted}" fill-opacity="0.10"/>`)
+    s.push(`<rect x="${tx}" y="${y(5)}" width="${TW}" height="${y(vih) - y(5)}" fill="${ok}" fill-opacity="0.12"/>`)
+    s.push(`<rect x="${tx}" y="${y(vil)}" width="${TW}" height="${y(0) - y(vil)}" fill="${bad}" fill-opacity="0.12"/>`)
+    s.push(`<rect x="${tx}" y="${y(5)}" width="${TW}" height="${y(0) - y(5)}" fill="none" stroke="${ink}" stroke-opacity="0.15"/>`)
+    /* dashed input requirements, solid output guarantees */
+    s.push(`<line x1="${tx}" y1="${y(vil)}" x2="${tx + TW}" y2="${y(vil)}" stroke="${muted}" stroke-width="1.2" stroke-dasharray="5 3"/>`)
+    s.push(`<line x1="${tx}" y1="${y(vih)}" x2="${tx + TW}" y2="${y(vih)}" stroke="${muted}" stroke-width="1.2" stroke-dasharray="5 3"/>`)
+    s.push(`<line x1="${tx}" y1="${y(vol)}" x2="${tx + TW}" y2="${y(vol)}" stroke="${bad}" stroke-width="2"/>`)
+    s.push(`<line x1="${tx}" y1="${y(voh)}" x2="${tx + TW}" y2="${y(voh)}" stroke="${ok}" stroke-width="2"/>`)
+    /* in-zone captions */
+    s.push(`<text x="${tx + TW / 2}" y="${(y(vih) + y(5)) / 2 + 24}" font-size="12" fill="${muted}" text-anchor="middle">${hiZone}</text>`)
+    s.push(`<text x="${tx + TW / 2}" y="${y(0) - 9}" font-size="12" fill="${muted}" text-anchor="middle">${loZone}</text>`)
+    s.push(`<text x="${tx + TW / 2}" y="${(y(vil) + y(vih)) / 2 + 4}" font-size="12" fill="${muted}" text-anchor="middle">no guarantee</text>`)
+    /* noise-margin double arrows between guarantee and requirement */
+    const vArrow = (ax: number, yTop: number, yBot: number) => {
+      s.push(`<line x1="${ax}" y1="${yTop + 3}" x2="${ax}" y2="${yBot - 3}" stroke="${accent}" stroke-width="1.5"/>`)
+      s.push(`<polygon points="${ax},${yTop} ${ax - 3.5},${yTop + 5} ${ax + 3.5},${yTop + 5}" fill="${accent}"/>`)
+      s.push(`<polygon points="${ax},${yBot} ${ax - 3.5},${yBot - 5} ${ax + 3.5},${yBot - 5}" fill="${accent}"/>`)
+    }
+    vArrow(tx + 8, y(voh) + 3, y(vih) - 3)
+    s.push(`<text x="${tx + 16}" y="${(y(voh) + y(vih)) / 2 + 4}" font-size="12" fill="${accent}">${nmHiLabel}</text>`)
+    vArrow(tx + 8, y(vil) + 3, y(vol) - 3)
+    s.push(`<text x="${tx + 16}" y="${(y(vil) + y(vol)) / 2 + 4}" font-size="12" fill="${accent}">${nmLoLabel}</text>`)
+  }
+
+  track(120, 0.8, 2.0, 0.4, 2.4, 'NM_L 0.4 V', 'NM_H 0.4 V', 'input HIGH: 2.0&#8211;5 V', 'input LOW: 0&#8211;0.8 V')
+  track(400, 1.5, 3.5, 0.05, 4.95, 'NM_L 1.45 V', 'NM_H 1.45 V', 'input HIGH: 3.5&#8211;5 V', 'input LOW: 0&#8211;1.5 V')
+
+  /* right-hand value labels for TTL */
+  s.push(`<text x="276" y="${y(2.4) + 4}" font-size="12" fill="${ok}">VOH 2.4 V</text>`)
+  s.push(`<text x="276" y="${y(2.0) + 4}" font-size="12" fill="${muted}">VIH 2.0 V</text>`)
+  s.push(`<text x="276" y="${y(0.8) + 4}" font-size="12" fill="${muted}">VIL 0.8 V</text>`)
+  s.push(`<text x="276" y="${y(0.4) + 4}" font-size="12" fill="${bad}">VOL 0.4 V</text>`)
+  /* right-hand value labels for CMOS */
+  s.push(`<text x="556" y="${y(4.95) + 4}" font-size="12" fill="${ok}">VOH 4.95 V</text>`)
+  s.push(`<text x="556" y="${y(3.5) + 4}" font-size="12" fill="${muted}">VIH 3.5 V</text>`)
+  s.push(`<text x="556" y="${y(1.5) + 4}" font-size="12" fill="${muted}">VIL 1.5 V</text>`)
+  s.push(`<text x="556" y="${y(0.05) + 4}" font-size="12" fill="${bad}">VOL 0.05 V</text>`)
+
+  /* legend */
+  s.push(`<rect x="130" y="373" width="12" height="12" fill="${bad}" fill-opacity="0.12" stroke="${bad}" stroke-opacity="0.5"/>`)
+  s.push(`<text x="148" y="383" font-size="12" fill="${muted}">input LOW zone</text>`)
+  s.push(`<rect x="255" y="373" width="12" height="12" fill="${muted}" fill-opacity="0.10" stroke="${muted}" stroke-opacity="0.5"/>`)
+  s.push(`<text x="273" y="383" font-size="12" fill="${muted}">indeterminate zone</text>`)
+  s.push(`<rect x="405" y="373" width="12" height="12" fill="${ok}" fill-opacity="0.12" stroke="${ok}" stroke-opacity="0.5"/>`)
+  s.push(`<text x="423" y="383" font-size="12" fill="${muted}">input HIGH zone</text>`)
+  s.push(`<line x1="520" y1="379" x2="540" y2="379" stroke="${ok}" stroke-width="2"/>`)
+  s.push(`<text x="546" y="383" font-size="12" fill="${muted}">output guarantee</text>`)
+  s.push('</svg>')
+  return s.join('')
+}
+
+/* ================================================================ */
+/* FIGURE 2 — six gate symbols with their pinned truth-table rows   */
+/* (AND 0001, OR 0111, NAND 1110, NOR 1000, XOR 0110, XNOR 1001)    */
+/* plus the NOT strip (1 -> 0, 0 -> 1). Inputs run 00, 01, 10, 11.  */
+/* ================================================================ */
+function cf17TruthTableSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const F = 'ui-sans-serif, system-ui, sans-serif'
+  const s: string[] = []
+  s.push(`<svg viewBox="0 0 672 436" xmlns="http://www.w3.org/2000/svg" font-family="${F}" role="img" aria-label="Six two-input gates, each drawn with its symbol beside a four-row truth table, plus a NOT strip. Inputs run in the standard order 00, 01, 10, 11. AND outputs 0001; OR outputs 0111; NAND outputs 1110; NOR outputs 1000; XOR outputs 0110; XNOR outputs 1001. The NOT strip maps its single input 1 to 0 and 0 to 1.">`)
+  s.push(`<text x="336" y="26" font-size="14" fill="${ink}" text-anchor="middle" font-weight="bold">Six gates and a NOT &#8212; symbols with their pinned output rows</text>`)
+
+  const gates = [
+    { name: 'AND', type: 'and', bubble: false, row: '0001' },
+    { name: 'OR', type: 'or', bubble: false, row: '0111' },
+    { name: 'NAND', type: 'and', bubble: true, row: '1110' },
+    { name: 'NOR', type: 'or', bubble: true, row: '1000' },
+    { name: 'XOR', type: 'xor', bubble: false, row: '0110' },
+    { name: 'XNOR', type: 'xor', bubble: true, row: '1001' },
+  ]
+  const cols = [16, 240, 464]
+  const rows = [50, 224]
+
+  gates.forEach((g, i) => {
+    const px = cols[i % 3]
+    const py = rows[Math.floor(i / 3)]
+    const ym = py + 76
+    const y1 = py + 54
+    const y2 = py + 98
+    const sy1 = ym - 11
+    const sy2 = ym + 11
+    /* panel card */
+    s.push(`<rect x="${px}" y="${py}" width="200" height="158" rx="8" fill="none" stroke="${ink}" stroke-opacity="0.12"/>`)
+    s.push(`<text x="${px + 100}" y="${py + 16}" font-size="13" fill="${ink}" text-anchor="middle" font-weight="bold">${g.name}</text>`)
+    /* gate body */
+    if (g.type === 'and') {
+      s.push(`<path d="M ${px + 24} ${y1} L ${px + 50} ${y1} A 22 22 0 0 1 ${px + 50} ${y2} L ${px + 24} ${y2} Z" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.5"/>`)
+    } else {
+      if (g.type === 'xor') {
+        s.push(`<path d="M ${px + 18} ${y1} Q ${px + 38} ${ym} ${px + 18} ${y2}" fill="none" stroke="${accent}" stroke-width="1.5"/>`)
+      }
+      s.push(`<path d="M ${px + 28} ${y1} Q ${px + 48} ${ym} ${px + 28} ${y2} Q ${px + 54} ${y2} ${px + 72} ${ym} Q ${px + 54} ${y1} ${px + 28} ${y1} Z" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.5"/>`)
+    }
+    /* input wires + labels */
+    const stubEnd = g.type === 'and' ? px + 24 : g.type === 'or' ? px + 36 : px + 26
+    s.push(`<line x1="${px + 16}" y1="${sy1}" x2="${stubEnd}" y2="${sy1}" stroke="${ink}" stroke-width="1.5"/>`)
+    s.push(`<line x1="${px + 16}" y1="${sy2}" x2="${stubEnd}" y2="${sy2}" stroke="${ink}" stroke-width="1.5"/>`)
+    s.push(`<text x="${px + 12}" y="${sy1 + 4}" font-size="12" fill="${ink}" text-anchor="end">A</text>`)
+    s.push(`<text x="${px + 12}" y="${sy2 + 4}" font-size="12" fill="${ink}" text-anchor="end">B</text>`)
+    /* output wire, optional bubble, Y label */
+    if (g.bubble) {
+      s.push(`<circle cx="${px + 77}" cy="${ym}" r="5" fill="none" stroke="${accent}" stroke-width="1.5"/>`)
+      s.push(`<line x1="${px + 82}" y1="${ym}" x2="${px + 94}" y2="${ym}" stroke="${ink}" stroke-width="1.5"/>`)
+      s.push(`<text x="${px + 100}" y="${ym + 4}" font-size="12" fill="${ink}">Y</text>`)
+    } else {
+      s.push(`<line x1="${px + 72}" y1="${ym}" x2="${px + 86}" y2="${ym}" stroke="${ink}" stroke-width="1.5"/>`)
+      s.push(`<text x="${px + 92}" y="${ym + 4}" font-size="12" fill="${ink}">Y</text>`)
+    }
+    /* mini truth table: inputs 00, 01, 10, 11 -> pinned output digit */
+    const tx = px + 112
+    s.push(`<text x="${tx + 6}" y="${py + 42}" font-size="12" fill="${muted}" text-anchor="middle">A</text>`)
+    s.push(`<text x="${tx + 26}" y="${py + 42}" font-size="12" fill="${muted}" text-anchor="middle">B</text>`)
+    s.push(`<text x="${tx + 56}" y="${py + 42}" font-size="12" fill="${accent}" text-anchor="middle" font-weight="bold">Y</text>`)
+    s.push(`<line x1="${tx}" y1="${py + 50}" x2="${tx + 66}" y2="${py + 50}" stroke="${muted}" stroke-opacity="0.5" stroke-width="1"/>`)
+    s.push(`<line x1="${tx + 42}" y1="${py + 34}" x2="${tx + 42}" y2="${py + 130}" stroke="${muted}" stroke-opacity="0.5" stroke-width="1"/>`)
+    for (let k = 0; k < 4; k++) {
+      const ry = py + 66 + 18 * k
+      const av = (k >> 1) & 1
+      const bv = k & 1
+      s.push(`<text x="${tx + 6}" y="${ry}" font-size="12" fill="${ink}" text-anchor="middle">${av}</text>`)
+      s.push(`<text x="${tx + 26}" y="${ry}" font-size="12" fill="${ink}" text-anchor="middle">${bv}</text>`)
+      s.push(`<text x="${tx + 56}" y="${ry}" font-size="12.5" fill="${accent}" text-anchor="middle" font-weight="bold">${g.row[k]}</text>`)
+    }
+    s.push(`<text x="${px + 100}" y="${py + 146}" font-size="12" text-anchor="middle"><tspan fill="${muted}">output row </tspan><tspan fill="${accent}" font-weight="bold">${g.row}</tspan></text>`)
+  })
+
+  /* NOT strip */
+  s.push(`<rect x="16" y="398" width="648" height="30" rx="8" fill="${accent}" fill-opacity="0.05" stroke="${ink}" stroke-opacity="0.12"/>`)
+  s.push(`<text x="26" y="418" font-size="13" fill="${ink}" font-weight="bold">NOT</text>`)
+  s.push(`<text x="66" y="417" font-size="12" fill="${ink}" text-anchor="middle">A</text>`)
+  s.push(`<line x1="72" y1="413" x2="88" y2="413" stroke="${ink}" stroke-width="1.5"/>`)
+  s.push(`<path d="M 88 403 L 88 423 L 110 413 Z" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.5"/>`)
+  s.push(`<circle cx="115" cy="413" r="4.5" fill="none" stroke="${accent}" stroke-width="1.5"/>`)
+  s.push(`<line x1="119.5" y1="413" x2="132" y2="413" stroke="${ink}" stroke-width="1.5"/>`)
+  s.push(`<text x="136" y="417" font-size="12" fill="${ink}">Y</text>`)
+  s.push(`<text x="156" y="417" font-size="12.5" fill="${ink}">1 &#8594; 0, 0 &#8594; 1</text>`)
+  s.push(`<text x="652" y="417" font-size="12" fill="${muted}" text-anchor="end">the third elementary operation &#8212; one input, one output</text>`)
+  s.push('</svg>')
+  return s.join('')
+}
+
+/* ================================================================ */
+/* FIGURE 3 — timing: a 1 MHz clock (period 1 us = 1000 ns) on top, */
+/* and a 12-gate chain at 8 ns/gate below, its cumulative-delay     */
+/* staircase ending at 96 ns.                                       */
+/* ================================================================ */
+function cf17ClockChainSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const F = 'ui-sans-serif, system-ui, sans-serif'
+  const s: string[] = []
+  s.push(`<svg viewBox="0 0 660 420" xmlns="http://www.w3.org/2000/svg" font-family="${F}" role="img" aria-label="Top: a 1 MHz clock waveform, high and low levels alternating with period T of 1 microsecond, that is 1000 nanoseconds. Bottom: a chain of 12 gates, each adding 8 nanoseconds of propagation delay, with a cumulative-delay staircase rising one 8-nanosecond step per gate to 96 nanoseconds after the twelfth gate. One 1 microsecond period budgets 1000 divided by 8, which is 125 gate delays; the 12-gate path spends 96 nanoseconds of that budget.">`)
+
+  /* title */
+  s.push(`<text x="330" y="22" font-size="14" fill="${ink}" text-anchor="middle" font-weight="bold">One clock, one chain: 1 MHz sets the beat; 12 gates &#215; 8 ns = 96 ns</text>`)
+
+  /* --- top panel: the 1 MHz clock --- */
+  s.push(`<text x="80" y="56" font-size="12.5" fill="${ink}" font-weight="bold">clock waveform @ 1 MHz</text>`)
+  for (const gx of [217.5, 355, 492.5]) {
+    s.push(`<line x1="${gx}" y1="64" x2="${gx}" y2="108" stroke="${muted}" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3"/>`)
+  }
+  s.push(`<path d="M 80 72 H 217.5 V 102 H 355 V 72 H 492.5 V 102 H 630" fill="none" stroke="${accent}" stroke-width="2"/>`)
+  s.push(`<text x="76" y="76" font-size="12" fill="${muted}" text-anchor="end">HIGH</text>`)
+  s.push(`<text x="76" y="106" font-size="12" fill="${muted}" text-anchor="end">LOW</text>`)
+  /* period brace with double arrowheads */
+  s.push(`<line x1="80" y1="116" x2="355" y2="116" stroke="${accent}" stroke-width="1.5"/>`)
+  s.push(`<polygon points="80,116 85,112.5 85,119.5" fill="${accent}"/>`)
+  s.push(`<polygon points="355,116 350,112.5 350,119.5" fill="${accent}"/>`)
+  s.push(`<text x="217.5" y="132" font-size="12.5" fill="${accent}" text-anchor="middle">T = 1 &#181;s = 1000 ns</text>`)
+  s.push(`<text x="80" y="150" font-size="12" fill="${muted}" text-anchor="middle">0 ns</text>`)
+  s.push(`<text x="355" y="150" font-size="12" fill="${muted}" text-anchor="middle">1000 ns</text>`)
+  s.push(`<text x="630" y="150" font-size="12" fill="${muted}" text-anchor="middle">2000 ns</text>`)
+
+  /* --- bottom panel: the 12-gate chain --- */
+  s.push(`<text x="80" y="176" font-size="12.5" fill="${ink}" font-weight="bold">a 12-gate chain &#8212; each gate adds 8 ns of propagation delay</text>`)
+  for (let i = 0; i < 12; i++) {
+    const bx = 80 + 41 * i
+    s.push(`<rect x="${bx}" y="184" width="30" height="30" rx="3" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.2"/>`)
+    if (i < 11) s.push(`<line x1="${bx + 30}" y1="199" x2="${bx + 41}" y2="199" stroke="${accent}" stroke-width="1.5"/>`)
+  }
+  s.push(`<line x1="64" y1="199" x2="80" y2="199" stroke="${accent}" stroke-width="1.5"/>`)
+  s.push(`<polygon points="80,199 75,196.5 75,201.5" fill="${accent}"/>`)
+  s.push(`<text x="60" y="203" font-size="12" fill="${muted}" text-anchor="end">in</text>`)
+  s.push(`<line x1="561" y1="199" x2="575" y2="199" stroke="${accent}" stroke-width="1.5"/>`)
+  s.push(`<polygon points="575,199 570,196.5 570,201.5" fill="${accent}"/>`)
+  s.push(`<text x="579" y="203" font-size="12" fill="${muted}">out</text>`)
+
+  /* cumulative-delay staircase: 12 steps of 8 ns, x = 80 + 5.125*t, y = 330 - 0.7292*d */
+  let d = `M 80 330`
+  for (let i = 1; i <= 12; i++) {
+    const xs = 80 + 41 * i
+    const ys = 330 - (8 * i / 96) * 70
+    d += ` H ${xs} V ${ys.toFixed(2)}`
+  }
+  s.push(`<path d="${d}" fill="none" stroke="${accent2}" stroke-width="2"/>`)
+  s.push(`<circle cx="572" cy="260" r="3" fill="${accent2}"/>`)
+  s.push(`<line x1="572" y1="260" x2="628" y2="260" stroke="${accent2}" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 3"/>`)
+  s.push(`<text x="628" y="254" font-size="12.5" fill="${accent2}" text-anchor="end" font-weight="bold">96 ns after 12 gates</text>`)
+
+  /* delay axis */
+  s.push(`<line x1="80" y1="330" x2="630" y2="330" stroke="${muted}" stroke-width="1.5"/>`)
+  for (const t of [0, 24, 48, 72, 96]) {
+    const ax = 80 + (t / 96) * 492
+    s.push(`<line x1="${ax}" y1="330" x2="${ax}" y2="335" stroke="${muted}" stroke-width="1"/>`)
+    s.push(`<text x="${ax}" y="349" font-size="12" fill="${muted}" text-anchor="middle">${t === 96 ? '96 ns' : t}</text>`)
+  }
+  s.push(`<text x="355" y="367" font-size="12" fill="${muted}" text-anchor="middle">cumulative delay along the chain (ns)</text>`)
+  s.push(`<text x="330" y="400" font-size="12" fill="${muted}" text-anchor="middle">One 1 &#181;s period budgets 1000 ns &#247; 8 ns = 125 gate delays; the 12-gate path spends 96 ns of them.</text>`)
+  s.push('</svg>')
+  return s.join('')
+}
+
+/* ================================================================ */
+/* BLOCKS — spec sections 1-2 (first third of the lesson)           */
+/* ================================================================ */
+function cf17NoiseMarginSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
+  const p: string[] = []
+  const panels = [
+    { x: 30, name: 'TTL 74xx', voh: 2.4, vih: 2.0, vil: 0.8, vol: 0.4, nmh: '0.4 V', nml: '0.4 V' },
+    { x: 292, name: 'CMOS CD4000', voh: 4.95, vih: 3.5, vil: 1.5, vol: 0.05, nmh: '1.45 V', nml: '1.45 V' },
+  ]
+  const yv = (v: number) => 56 + (5 - v) * 30
+  for (const pan of panels) {
+    p.push('<text x="' + (pan.x + 100) + '" y="40" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle" font-weight="600">' + pan.name + '</text>')
+    p.push('<line x1="' + pan.x + '" y1="' + yv(5) + '" x2="' + (pan.x + 200) + '" y2="' + yv(5) + '" stroke="' + muted + '" stroke-width="0.8"/>')
+    p.push('<line x1="' + pan.x + '" y1="' + yv(0) + '" x2="' + (pan.x + 200) + '" y2="' + yv(0) + '" stroke="' + muted + '" stroke-width="1"/>')
+    p.push('<text x="' + (pan.x + 206) + '" y="' + (yv(5) + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '">5 V</text>')
+    p.push('<text x="' + (pan.x + 206) + '" y="' + (yv(0) + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '">0</text>')
+    const lv = [
+      { v: pan.voh, c: accent, t: 'VOHmin ' + pan.voh },
+      { v: pan.vih, c: ink, t: 'VIHmin ' + pan.vih },
+      { v: pan.vil, c: ink, t: 'VILmax ' + pan.vil },
+      { v: pan.vol, c: accent, t: 'VOLmax ' + pan.vol },
+    ]
+    for (const l of lv) {
+      p.push('<line x1="' + pan.x + '" y1="' + yv(l.v) + '" x2="' + (pan.x + 200) + '" y2="' + yv(l.v) + '" stroke="' + l.c + '" stroke-width="1.4"/>')
+      p.push('<text x="' + pan.x + '" y="' + (yv(l.v) - 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + ink + '">' + l.t + '</text>')
+    }
+    p.push('<line x1="' + (pan.x + 212) + '" y1="' + yv(pan.voh) + '" x2="' + (pan.x + 212) + '" y2="' + yv(pan.vih) + '" stroke="' + success + '" stroke-width="1.6"/>')
+    p.push('<line x1="' + (pan.x + 207) + '" y1="' + yv(pan.voh) + '" x2="' + (pan.x + 217) + '" y2="' + yv(pan.voh) + '" stroke="' + success + '" stroke-width="1.6"/>')
+    p.push('<line x1="' + (pan.x + 207) + '" y1="' + yv(pan.vih) + '" x2="' + (pan.x + 217) + '" y2="' + yv(pan.vih) + '" stroke="' + success + '" stroke-width="1.6"/>')
+    p.push('<text x="' + (pan.x + 224) + '" y="' + ((yv(pan.voh) + yv(pan.vih)) / 2 + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" font-weight="600">' + pan.nmh + '</text>')
+    p.push('<line x1="' + (pan.x + 212) + '" y1="' + yv(pan.vil) + '" x2="' + (pan.x + 212) + '" y2="' + yv(pan.vol) + '" stroke="' + success + '" stroke-width="1.6"/>')
+    p.push('<line x1="' + (pan.x + 207) + '" y1="' + yv(pan.vil) + '" x2="' + (pan.x + 217) + '" y2="' + yv(pan.vil) + '" stroke="' + success + '" stroke-width="1.6"/>')
+    p.push('<line x1="' + (pan.x + 207) + '" y1="' + yv(pan.vol) + '" x2="' + (pan.x + 217) + '" y2="' + yv(pan.vol) + '" stroke="' + success + '" stroke-width="1.6"/>')
+    p.push('<text x="' + (pan.x + 224) + '" y="' + ((yv(pan.vil) + yv(pan.vol)) / 2 + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" font-weight="600">' + pan.nml + '</text>')
+  }
+  p.push('<text x="30" y="238" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">each margin is the gap between a driver&#39;s guaranteed output and the load&#39;s required input:</text>')
+  p.push('<text x="30" y="258" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">NM_H = VOHmin - VIHmin and NM_L = VILmax - VOLmax, priced on the same 0-5 V scale</text>')
+  return '<svg viewBox="0 0 540 280" role="img" aria-label="Two noise-margin panels: TTL at 2.4 2.0 0.8 and 0.4 volts giving 0.4 volt margins, CMOS at 4.95 3.5 1.5 and 0.05 volts giving 1.45 volt margins">' + p.join('') + '</svg>'
+}
+
+function cf17CounterWrapSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
+  const p: string[] = []
+  const x0 = 46, x1 = 490, y = 96
+  p.push('<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="' + muted + '" stroke-width="1.4"/>')
+  const ticks = [
+    { v: 0, t: '0' },
+    { v: 16384, t: '16,384' },
+    { v: 32768, t: '32,768 = 2^15' },
+    { v: 49152, t: '49,152' },
+    { v: 65536, t: '65,536 = 2^16' },
+  ]
+  for (const tick of ticks) {
+    const x = x0 + (tick.v / 65536) * (x1 - x0)
+    p.push('<line x1="' + x + '" y1="' + (y - 7) + '" x2="' + x + '" y2="' + (y + 7) + '" stroke="' + ink + '" stroke-width="1.3"/>')
+    p.push('<text x="' + x + '" y="' + (y - 14) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + ink + '" text-anchor="middle">' + tick.t + '</text>')
+  }
+  p.push('<path d="M ' + (x1 - 4) + ' ' + (y + 16) + ' C ' + (x1 - 60) + ' ' + (y + 52) + ', ' + (x0 + 60) + ' ' + (y + 52) + ', ' + (x0 + 4) + ' ' + (y + 16) + '" fill="none" stroke="' + accent + '" stroke-width="1.4"/>')
+  p.push('<path d="M ' + (x0 + 4) + ' ' + (y + 16) + ' l 10 2 l -6 8 z" fill="' + accent + '"/>')
+  p.push('<text x="' + ((x0 + x1) / 2) + '" y="' + (y + 72) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" text-anchor="middle">on the 65,536th tick the count rolls back to 0 &#8212; the wrap</text>')
+  p.push('<text x="46" y="200" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">fed at 1 MHz, one tick costs 1 us:</text>')
+  p.push('<text x="46" y="222" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">65,536 counts x 1 us = 65,536 us = 0.065536 s = 65.536 ms per sweep</text>')
+  p.push('<text x="46" y="248" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">the same 2^16 census seat 1.1 priced as 65,536 &#8212; now wearing a clock</text>')
+  return '<svg viewBox="0 0 540 270" role="img" aria-label="The 2 to the 16 counter wrap timeline: 65536 counts of one microsecond each sweep 65.536 milliseconds before rolling over to zero">' + p.join('') + '</svg>'
+}
+
+function cf17InterfaceSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', danger = '#dc2626', success = '#059669'
+  const p: string[] = []
+  p.push('<rect x="24" y="40" width="150" height="66" rx="6" fill="' + accent + '" opacity="0.10"/>')
+  p.push('<text x="99" y="66" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">TTL driver</text>')
+  p.push('<text x="99" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">VOL 0.4 / VOH 2.4</text>')
+  p.push('<rect x="360" y="40" width="150" height="66" rx="6" fill="' + accent + '" opacity="0.10"/>')
+  p.push('<text x="435" y="66" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">CMOS load</text>')
+  p.push('<text x="435" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">VIL 1.5 / VIH 3.5</text>')
+  p.push('<line x1="174" y1="62" x2="360" y2="62" stroke="' + success + '" stroke-width="1.6"/>')
+  p.push('<text x="267" y="52" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" text-anchor="middle" font-weight="600">LOW: 0.4 &lt; 1.5 &#8212; passes</text>')
+  p.push('<text x="267" y="76" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + muted + '" text-anchor="middle">margin 1.5 - 0.4 = 1.1 V</text>')
+  p.push('<line x1="174" y1="94" x2="360" y2="94" stroke="' + danger + '" stroke-width="1.6" stroke-dasharray="6 4"/>')
+  p.push('<text x="267" y="106" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + danger + '" text-anchor="middle" font-weight="600">HIGH: 2.4 &lt; 3.5 &#8212; fails by 1.1 V</text>')
+  p.push('<rect x="30" y="140" width="140" height="58" rx="6" fill="' + success + '" opacity="0.10"/>')
+  p.push('<text x="100" y="163" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">the fix: pull-up</text>')
+  p.push('<text x="100" y="182" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">resistor to +5 V</text>')
+  p.push('<line x1="170" y1="169" x2="240" y2="169" stroke="' + accent + '" stroke-width="1.6"/>')
+  p.push('<rect x="240" y="160" width="14" height="18" fill="none" stroke="' + ink + '" stroke-width="1.6"/>')
+  p.push('<line x1="254" y1="169" x2="286" y2="169" stroke="' + accent + '" stroke-width="1.6"/>')
+  p.push('<line x1="286" y1="169" x2="286" y2="128" stroke="' + ink + '" stroke-width="1.6"/>')
+  p.push('<text x="292" y="124" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + ink + '">+5 V</text>')
+  p.push('<text x="330" y="173" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '">the resistor lifts the high level toward 5 V</text>')
+  p.push('<text x="330" y="191" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '">clearing the 3.5 V threshold</text>')
+  p.push('<text x="24" y="232" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">the reverse trip (CMOS driving TTL) passes on margins but pays in sourcing current,</text>')
+  p.push('<text x="24" y="252" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">which caps the fan-out below the datasheet&#39;s 50 &#8212; mixed-family design is priced design</text>')
+  return '<svg viewBox="0 0 540 270" role="img" aria-label="TTL to CMOS interfacing: the low level passes with a 1.1 volt margin, the high level fails by 1.1 volts, and a pull-up resistor to plus 5 volts repairs it">' + p.join('') + '</svg>'
+}
+
+export const blocks17a: Block[] = [
+  /* ---------------- 1. From Bits to Voltages ---------------- */
+  { kind: 'heading', text: 'From Bits to Voltages' },
+  { kind: 'para', text: 'Seat 1.1 made a promise and priced it. Hold information in two voltage levels instead of ten, it said, and noise stops being a threat: on a 5 V swing the two levels sit 2.500 V apart where ten levels would sit 0.500 V apart — a 5:1 margin ratio — and with noise of roughly 0.3 V the chance of misreading a level falls to about $3.091 \\times 10^{-5}$ per boundary, against about $4.047 \\times 10^{-1}$ for the crowded ten-level scheme: roughly 13,092 times safer at every boundary. But a promise priced on paper is not yet a machine. Something has to actually produce those two voltages, hold them under load, and guarantee them across temperature, manufacturing variation, and a noisy afternoon. This lesson opens the case and shows the machinery: the transistor that draws the two levels, the datasheet that guarantees them, the gates that combine them, and the clock that paces them.' },
+  { kind: 'para', text: 'The producer of the two levels is the **transistor** — a three-terminal device in which a small control signal at one terminal (the *gate* of a field-effect transistor, the *base* of a bipolar one — regrettably, a different "gate" from the logic gates arriving in the next section) governs whether current can flow between the other two. Used flat-out, it is not an amplifier but a **switch**: one state conducts, the other blocks. Wire the switch against a resistor across the supply, and the two states become two voltages. Arrange the transistor between the output node and the +5 V rail, with a resistor pulling the node toward ground: switch OFF, and the node rests near 0 V; switch ON, and the node is pulled up toward 5 V. Two levels, delivered — not the ideal 0 and 5 of seat 1.1\'s arithmetic, but voltages close enough to the rails that the *distance from the extremes* can be budgeted, guaranteed, and trusted.' },
+  { kind: 'para', text: 'That recipe — which transistor technology, which circuit arrangement, which supply voltage — is a design decision, and whole industries have standardized around the main choices. A **logic family** is a named recipe: a transistor technology, a supply voltage, and a set of guaranteed voltage bands shared by every chip built to that recipe, so that any two chips of the family can be wired together without surprises. The two families this lesson follows are **TTL** (Transistor-Transistor Logic), built from bipolar transistors and sold as the 74xx series, and **CMOS** (Complementary Metal-Oxide-Semiconductor), built from field-effect transistors in complementary pairs and sold as the CD4000 series and its faster descendants. Both speak the same two-level language of seat 1.1; they differ in where exactly they draw the lines — and the lines are written down in a document every engineer must learn to read: the datasheet.' },
+  { kind: 'callout', tone: 'definition', title: 'Logic family', text: 'A **logic family** is a standardized recipe for building digital circuits — a transistor technology, a supply voltage, and a published set of guaranteed input and output voltage bands. Chips of one family interconnect cleanly because they made the same promises; mixing families requires checking the promises of one against the other, which is exactly the business of the datasheet numbers below.' },
+
+  /* ---------------- 2. The Logic Family Datasheet ---------------- */
+  { kind: 'heading', text: 'The Logic Family Datasheet' },
+  { kind: 'para', text: 'A **datasheet** is the manufacturer\'s contract. For connecting gates, the whole contract compresses to four numbers, two per side. On the input side: $\\text{VIL}_{\\max}$, the largest input voltage the gate is still guaranteed to read as LOW — anything at or below it is a legal 0 — and $\\text{VIH}_{\\min}$, the smallest input voltage the gate is still guaranteed to read as HIGH — anything at or above it is a legal 1. Between the two sits an **indeterminate band** the gate refuses to interpret, precisely the region a legal signal must never enter. On the output side: $\\text{VOL}_{\\max}$, the highest voltage the gate can produce while carrying a 0, and $\\text{VOH}_{\\min}$, the lowest voltage it can produce while carrying a 1. All four are worst-case guarantees — promised across the family\'s rated supply and temperature range, not merely in a friendly lab.' },
+  { kind: 'para', text: 'The guarantees become a safety budget by subtraction. The driver\'s worst output for a level minus the receiver\'s strictest requirement for that same level is the **noise margin**: the voltage an unwanted disturbance can add to a wire before a legal level could possibly be misread. There is one margin per level, and both are pinned for TTL\'s 5 V datasheet-typical case. Low side: the receiver accepts anything up to $\\text{VIL}_{\\max} = 0.8$ V and the driver\'s worst low is $\\text{VOL}_{\\max} = 0.4$ V, so $\\text{NM}_L = 0.8 - 0.4 = 0.4$ V. High side: the driver guarantees at least $\\text{VOH}_{\\min} = 2.4$ V while the receiver demands $\\text{VIH}_{\\min} = 2.0$ V, so $\\text{NM}_H = 2.4 - 2.0 = 0.4$ V. Both subtractions are decimal-clean on paper; computed on binary floating-point hardware they can leave a speck of residue in the sixteenth decimal place — seat 1.4\'s shadow reaching into electronics — and the printed datasheet answer sweeps it to 0.4 V.' },
+  { kind: 'equation', latex: '\\text{NM}_L = \\text{VIL}_{\\max} - \\text{VOL}_{\\max} \\qquad\\qquad \\text{NM}_H = \\text{VOH}_{\\min} - \\text{VIH}_{\\min}', note: 'Per level: the gap between what the driver\'s worst case delivers and what the receiver\'s worst case demands. Both margins must be positive for two chips to talk.' },
+  { kind: 'para', text: 'CMOS plays the same game with different numbers. For the CD4000 family at a 5 V supply — the datasheet\'s *10%-rails* specification — the output guarantees are $\\text{VOL}_{\\max} = 0.05$ V and $\\text{VOH}_{\\min} = 4.95$ V: within a twentieth of a volt of perfect 0 and perfect 5. The input thresholds sit at 30% and 70% of the supply: $\\text{VIL}_{\\max} = 1.5$ V and $\\text{VIH}_{\\min} = 3.5$ V. Subtracting in exactly the same way gives $\\text{NM}_L = 1.5 - 0.05 = 1.45$ V and $\\text{NM}_H = 4.95 - 3.5 = 1.45$ V — roughly 3.6 times TTL\'s 0.4 V on both levels. Notice why: CMOS\'s output guarantee nearly touches the rails while its input thresholds are pushed far apart, so the forbidden band is flanked by wide, well-defended territories on both sides. And because those thresholds are *fractions of the supply*, they slide proportionally when the rail changes — a flexibility TTL\'s fixed bipolar thresholds do not have.' },
+  { kind: 'figure', caption: 'The voltage landscape: both families on one 0–5 V axis. For each family, solid lines mark the output guarantees ($\\text{VOL}_{\\max}$, $\\text{VOH}_{\\min}$) and dashed lines the input requirements ($\\text{VIL}_{\\max}$, $\\text{VIH}_{\\min}$); the accent arrow between a guarantee and its requirement is the noise margin — 0.4 V at both levels for TTL, 1.45 V for CMOS.', svg: cf17VoltageLandscapeSvg() },
+  { kind: 'table', caption: 'The datasheet contract at a 5 V supply, datasheet-typical. Each margin is the pinned subtraction of the two rows above it.', head: ['guarantee', 'TTL 74xx', 'CMOS CD4000'], rows: [
+    ['$\\text{VIL}_{\\max}$ — input reads LOW at or below', '0.8 V', '1.5 V'],
+    ['$\\text{VIH}_{\\min}$ — input reads HIGH at or above', '2.0 V', '3.5 V'],
+    ['$\\text{VOL}_{\\max}$ — worst output LOW', '0.4 V', '0.05 V'],
+    ['$\\text{VOH}_{\\min}$ — worst output HIGH', '2.4 V', '4.95 V'],
+    ['$\\text{NM}_L = \\text{VIL}_{\\max} - \\text{VOL}_{\\max}$', '0.4 V', '1.45 V'],
+    ['$\\text{NM}_H = \\text{VOH}_{\\min} - \\text{VIH}_{\\min}$', '0.4 V', '1.45 V'],
+  ] },
+  { kind: 'terms', items: [
+    { term: 'VIL(max)', def: 'The largest input voltage a gate is guaranteed to read as LOW. TTL: 0.8 V; CD4000: 1.5 V.' },
+    { term: 'VIH(min)', def: 'The smallest input voltage a gate is guaranteed to read as HIGH. TTL: 2.0 V; CD4000: 3.5 V.' },
+    { term: 'VOL(max)', def: 'The highest voltage a driver can produce while carrying a legal LOW. TTL: 0.4 V; CD4000: 0.05 V.' },
+    { term: 'VOH(min)', def: 'The lowest voltage a driver can produce while carrying a legal HIGH. TTL: 2.4 V; CD4000: 4.95 V.' },
+    { term: 'Noise margin (NM_L, NM_H)', def: 'The slack between a driver\'s worst-case output and the receiver\'s strictest requirement for that level: $\\text{NM}_L = \\text{VIL}_{\\max} - \\text{VOL}_{\\max}$ and $\\text{NM}_H = \\text{VOH}_{\\min} - \\text{VIH}_{\\min}$. TTL: 0.4 V each; CD4000: 1.45 V each.' },
+    { term: 'Indeterminate band', def: 'The voltage interval between $\\text{VIL}_{\\max}$ and $\\text{VIH}_{\\min}$ where a gate\'s reading is not guaranteed; legal signals must never rest there.' },
+  ] },
+  { kind: 'example', title: 'Illustration 1. Price the high-level noise margin of a TTL-to-TTL link.', steps: [
+    'Take the two HIGH-level entries of the TTL contract: the driver guarantees $\\text{VOH}_{\\min} = 2.4$ V, and the receiver requires $\\text{VIH}_{\\min} = 2.0$ V.',
+    'So, the high-level noise margin is the driver\'s worst output minus the receiver\'s strictest input: $\\text{NM}_H = \\text{VOH}_{\\min} - \\text{VIH}_{\\min}$.',
+    'Now, substitute the pinned values: $\\text{NM}_H = 2.4 - 2.0 = 0.4$ V.',
+    'Check the direction of the subtraction: the guarantee (2.4 V) exceeds the requirement (2.0 V), so the margin is positive — a legal TTL HIGH can wander 0.4 V off its nominal value and still be read as HIGH.',
+    'Hence the link tolerates up to 0.4 V of noise riding on a HIGH level; any larger disturbance can push the wire into the indeterminate band below 2.0 V, where the receiver\'s answer stops being guaranteed.',
+  ], answer: '$\\text{NM}_H = 2.4 - 2.0 = 0.4$ V.' },
+  { kind: 'formula', name: 'Noise margins — recall cold', latex: '\\text{NM}_L = \\text{VIL}_{\\max} - \\text{VOL}_{\\max}, \\qquad \\text{NM}_H = \\text{VOH}_{\\min} - \\text{VIH}_{\\min}', note: 'TTL 5 V: 0.4 V and 0.4 V. CMOS CD4000 at 5 V: 1.45 V and 1.45 V.' },
+  { kind: 'callout', tone: 'insight', title: 'A margin is a budget, not a decoration', text: '0.4 V sounds small until you remember what it buys: every TTL wire on a board may carry up to 0.4 V of induced noise — crosstalk from a switching neighbor, ground shimmer, supply ripple — and still deliver its bit. CMOS\'s 1.45 V budget is why CMOS boards shrug off environments that would corrupt TTL logic. But a margin spent is gone: later in this lesson we meet a link whose driver guarantee simply fails to clear the receiver\'s requirement, and no amount of good intentions repairs it — only a resistor can. Keep the four datasheet numbers handy; they are about to earn their keep.' },
+  { kind: 'para', text: 'Two sections in, seat 1.1\'s promise is now a manufactured, documented, guaranteed fact: transistors draw the two levels, and the datasheet prices the slack around them. What remains is to make the levels *mean* something. A wire carrying a legal voltage is just a wire; connected to a gate, it becomes an argument. The next section feeds these guaranteed levels into the six small switch networks — AND, OR, NAND, NOR, XOR, XNOR — whose truth tables run every machine on your desk, and whose pinned output rows are worth knowing the way you know your own phone number.' },
+]
+
+
+function cf1RConceptMapSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
+  const p: string[] = []
+  const row1 = [
+    { n: '1.1', t: 'The Digital Idea', r: 'pricing' },
+    { n: '1.2', t: 'Base Conversions', r: 'spelling' },
+    { n: '1.3', t: 'Complements', r: 'negatives' },
+    { n: '1.4', t: 'Floating-Point', r: 'fractions' },
+  ]
+  const row2 = [
+    { n: '1.5', t: 'Parity, Hamming', r: 'protection' },
+    { n: '1.6', t: 'Codes, Registers', r: 'labeling' },
+    { n: '1.7', t: 'Analog/Digital', r: 'physics' },
+    { n: 'ch.2', t: 'Boolean Algebra', r: 'the algebra' },
+  ]
+  for (let i = 0; i < 4; i++) {
+    const x = 26 + i * 122, y1 = 56, y2 = 208
+    const isGate = i === 3 && row2[i].n === 'ch.2'
+    const stroke = isGate ? accent2 : accent
+    for (const [y, box] of [[y1, row1[i]], [y2, row2[i]]] as [number, { n: string; t: string; r: string }][]) {
+      p.push('<rect x="' + x + '" y="' + y + '" width="108" height="62" rx="7" fill="' + stroke + '" opacity="0.09"/>')
+      p.push('<rect x="' + x + '" y="' + y + '" width="108" height="62" rx="7" fill="none" stroke="' + stroke + '" stroke-width="1.3"/>')
+      p.push('<text x="' + (x + 54) + '" y="' + (y + 20) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + (isGate ? accent2 : accent) + '" text-anchor="middle" font-weight="600">' + box.n + '</text>')
+      p.push('<text x="' + (x + 54) + '" y="' + (y + 37) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + ink + '" text-anchor="middle">' + box.t + '</text>')
+      p.push('<text x="' + (x + 54) + '" y="' + (y + 52) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + box.r + '</text>')
+    }
+    if (i < 3) {
+      p.push('<line x1="' + (x + 108) + '" y1="87" x2="' + (x + 122) + '" y2="87" stroke="' + accent + '" stroke-width="1.2"/>')
+      p.push('<line x1="' + (x + 108) + '" y1="239" x2="' + (x + 122) + '" y2="239" stroke="' + (i === 2 ? accent2 : accent) + '" stroke-width="1.2"/>')
+    }
+  }
+  p.push('<line x1="444" y1="118" x2="444" y2="208" stroke="' + accent + '" stroke-width="1.2"/>')
+  p.push('<line x1="80" y1="118" x2="80" y2="140" stroke="' + accent + '" stroke-width="1.2"/>')
+  p.push('<line x1="80" y1="140" x2="444" y2="140" stroke="' + accent + '" stroke-width="1.2" opacity="0.6"/>')
+  p.push('<text x="262" y="152" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">the unit&#39;s spine, in teaching order</text>')
+  p.push('<text x="26" y="302" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">Each seat feeds the next: pricing sets the stage for spelling, spelling for negatives, negatives for</text>')
+  p.push('<text x="26" y="320" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">fractions &#8212; then protection, labeling and physics close the unit before the algebra of chapter 2.</text>')
+  return '<svg viewBox="0 0 540 336" role="img" aria-label="A concept map of unit one: seven seats from the digital idea through conversions, complements, floating point, error protection, codes and electronics, gating into chapter 2 Boolean algebra">' + p.join('') + '</svg>'
+}
+
+function cf1RSkillLadderSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
+  const skills = [
+    'Price two levels against ten: noise margins, the 2^n ladder, ADC steps',
+    'Convert across bases 2, 8, 10, 16 &#8212; and verify by the check-back',
+    'Subtract by adding r&#39;s complements; read signed bytes honestly',
+    'Encode and decode IEEE 754 singles by hand, bias included',
+    'Compute parity and Hamming distances; decode by the syndrome',
+    'Speak BCD, excess-3 and Gray; apply the +6 correction law',
+    'Pack characters into registers; explain what a transfer does',
+    'Read a datasheet: margins, fan-out, delays, the counter wrap',
+  ]
+  const p: string[] = []
+  for (let i = 0; i < 8; i++) {
+    const y = 46 + i * 38
+    p.push('<circle cx="40" cy="' + y + '" r="14" fill="' + accent + '" opacity="0.12"/>')
+    p.push('<circle cx="40" cy="' + y + '" r="14" fill="none" stroke="' + accent + '" stroke-width="1.2"/>')
+    p.push('<text x="40" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" text-anchor="middle" font-weight="600">' + (i + 1) + '</text>')
+    p.push('<text x="66" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">' + skills[i] + '</text>')
+    if (i < 7) p.push('<line x1="40" y1="' + (y + 15) + '" x2="40" y2="' + (y + 23) + '" stroke="' + muted + '" stroke-width="1" stroke-dasharray="2 3"/>')
+  }
+  p.push('<text x="40" y="24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">Eight skills to carry into chapter 2 &#8212; each rung is exercised in the self-test below</text>')
+  return '<svg viewBox="0 0 540 350" role="img" aria-label="The unit one skill ladder: eight flagship skills from pricing two levels through reading a logic family datasheet">' + p.join('') + '</svg>'
+}
+
+function cf1RConvertSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
+  const ladder = [
+    [725, 362, 1], [362, 181, 0], [181, 90, 1], [90, 45, 0], [45, 22, 1],
+    [22, 11, 0], [11, 5, 1], [5, 2, 1], [2, 1, 0], [1, 0, 1],
+  ]
+  const p: string[] = []
+  p.push('<text x="30" y="36" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">The division ladder: 725 to binary, read the remainders upward</text>')
+  p.push('<text x="60" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '">n</text>')
+  p.push('<text x="170" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '">n div 2</text>')
+  p.push('<text x="300" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '">bit</text>')
+  for (let i = 0; i < 10; i++) {
+    const y = 86 + i * 22
+    if (i % 2 === 0) p.push('<rect x="40" y="' + (y - 14) + '" width="330" height="20" fill="' + accent + '" opacity="0.07"/>')
+    p.push('<text x="60" y="' + y + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">' + ladder[i][0] + '</text>')
+    p.push('<text x="170" y="' + y + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">' + ladder[i][1] + '</text>')
+    p.push('<text x="300" y="' + y + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" font-weight="600">' + ladder[i][2] + '</text>')
+  }
+  p.push('<text x="30" y="326" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">The ladder stops when the quotient reaches 0 &#8212; ten divisions for 725.</text>')
+  p.push('<text x="30" y="346" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + success + '" font-weight="600">read upward: 1011010101 &#8212; the pinned conversion, verified</text>')
+  return '<svg viewBox="0 0 480 370" role="img" aria-label="The division-by-two ladder converting 725 to binary 1011010101 with all ten divisions shown">' + p.join('') + '</svg>'
+}
+
+function cf1RHammingSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', danger = '#dc2626', success = '#059669'
+  const p: string[] = []
+  const word = ['1', '1', '1', '1', '0', '0', '1']
+  const roles = ['p1', 'p2', 'd3', 'p4', 'd5', 'd6', 'd7']
+  for (let i = 0; i < 7; i++) {
+    const x = 40 + i * 54
+    const isFlipped = i === 2
+    p.push('<rect x="' + x + '" y="52" width="44" height="44" rx="5" fill="' + (isFlipped ? danger : accent) + '" opacity="' + (isFlipped ? 0.16 : 0.10) + '"/>')
+    p.push('<rect x="' + x + '" y="52" width="44" height="44" rx="5" fill="none" stroke="' + (isFlipped ? danger : accent) + '" stroke-width="' + (isFlipped ? 1.8 : 1.2) + '"/>')
+    p.push('<text x="' + (x + 22) + '" y="80" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + word[i] + '</text>')
+    p.push('<text x="' + (x + 22) + '" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + (i + 1) + ' &#183; ' + roles[i] + '</text>')
+  }
+  p.push('<text x="24" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">Received 1111001 &#8212; parity votes, with the cover sets from seat 1.5:</text>')
+  const votes = [
+    { y: 158, s: 's1 = xor of positions 1, 3, 5, 7 = 1, 1, 0, 1', v: '1' },
+    { y: 184, s: 's2 = xor of positions 2, 3, 6, 7 = 1, 1, 0, 1', v: '1' },
+    { y: 210, s: 's4 = xor of positions 4, 5, 6, 7 = 1, 0, 0, 1', v: '0' },
+  ]
+  for (const vote of votes) {
+    p.push('<text x="40" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">' + vote.s + '</text>')
+    p.push('<text x="440" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + accent + '" text-anchor="end" font-weight="600">' + vote.v + '</text>')
+  }
+  p.push('<line x1="24" y1="232" x2="470" y2="232" stroke="' + muted + '" stroke-width="0.6"/>')
+  p.push('<text x="24" y="256" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">syndrome = s4 s2 s1 = 011 = 3 &#8212; position 3 is guilty, exactly as the pins promise</text>')
+  p.push('<text x="24" y="282" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">flip position 3: 1111001 &#8594; 1101001</text>')
+  p.push('<text x="24" y="306" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">codeword restored &#8212; data positions 3, 5, 6, 7 read 0001</text>')
+  return '<svg viewBox="0 0 494 330" role="img" aria-label="A syndrome walk on received word 1111001: the three parity votes read 1 1 0, the syndrome is position 3, flipping it restores codeword 1101001 with data 0001">' + p.join('') + '</svg>'
+}
+
+export const blocks1Ra: Block[] = [
+  { kind: 'heading', text: 'What Unit 1 Built' },
+  { kind: 'para', text: 'Seven seats, one argument. Seat 1.1 opened with the founding trade: two distinguishable levels price better than ten, because spacing beats noise &#8212; the margin arithmetic put a factor of about 13,000 between the misread probabilities. Seat 1.2 taught the spelling rules that make the levels usable: division ladders, multiplication ladders, and the octal/hex grouping craft that compresses binary without lying about it. Seat 1.3 signed the numbers &#8212; complements turned subtraction into addition, and the two&#39;s-complement byte earned its asymmetric range from TMin $-128$ to TMax $127$. Seat 1.4 fractured the integers into fractions and put the IEEE 754 fields on the table, bias and all.' },
+  { kind: 'para', text: 'The last three seats turned representation into infrastructure. Seat 1.5 built the protection layer: parity as a one-bit sentinel, Hamming distance as geometry, and the (7,4) code whose syndrome *names* the guilty bit. Seat 1.6 taught labeling: BCD&#39;s ten legal cells and six orphans, the +6 correction law, excess-3&#39;s wire-trick complement, the Gray wheel&#39;s one-bit promise, ASCII and UTF-8, and the register that holds it all. Seat 1.7 grounded the abstractions in silicon: datasheet voltages, noise margins, the six truth tables, clock periods, gate-chain delays, fan-out and the million-to-one power gap that crowned CMOS. The map below is the unit in one frame; keep it within reach as you audit yourself.' },
+  { kind: 'figure', caption: 'Unit 1 as a concept map: seven seats in teaching order, each feeding the next, gating into chapter 2&#39;s Boolean algebra.', svg: cf1RConceptMapSvg() },
+  { kind: 'para', text: 'The order is not decoration &#8212; each seat borrows from its predecessors. The Hamming codewords of 1.5 are XOR sums, the operation 1.3 used for complements and 1.6 will use again for Gray conversion. The IEEE 754 fields of 1.4 are a register layout, the exact object 1.6 formalizes. The ADC step of 1.7 (19.531 mV for the 8-bit converter) is seat 1.1&#39;s census arithmetic wearing a datasheet. When you review, review the *connections*: the exam asks for skills, but understanding lives in the seams.' },
+  { kind: 'heading', text: 'The Number Ladder, Recalled' },
+  { kind: 'para', text: 'Start the audit where the unit started: spelling. The pinned round trip $(183)_{10} = (10110111)_2 = (267)_8 = (\\text{B}7)_{16}$ still carries the whole craft in one line &#8212; division ladder down to binary, grouping in threes up to octal, regrouping in fours to hex, and the check-back that re-multiplies to 183 at every stage. The companion witness $(\\text{F2E9})_{16} = 62{,}185$ exercises positional reading in base 16, and the fraction $(0.4)_{10}$ with its repeating $(0.01100110\\ldots)_2$ reminds you that not every decimal lands cleanly &#8212; a seed that sprouted into seat 1.4&#39;s rounding behavior.' },
+  { kind: 'para', text: 'The ladder&#39;s rules bear restating because they are the two most-used skills in the shelf: the integer ladder divides by the target base and reads remainders upward, stopping when the quotient reaches zero; the fraction ladder multiplies by the base and reads integer parts downward, stopping at exactness or at a repeating cycle. Octal and hex are not conversions at all but regroupings &#8212; 3 bits and 4 bits respectively &#8212; which is why $(1101001011110101)_2$ becomes $(151365)_8$ and $(\\text{D2F5})_{16}$ without passing through decimal at all.' },
+  { kind: 'para', text: 'One conversion from this unit deserves the title of craft exam: Gray-to-binary, because it is a *loop* rather than a ladder. The Gray word 10110100 decodes by carrying each recovered binary bit into the next XOR: copy the top bit, then walk down xoring &#8212; the walk lands on binary 11011000, which is $128 + 64 + 16 + 8 = 216$, and the reverse direction returns 10110100. The census checked all sixteen 4-bit values round-trip clean; the exam skill is doing one 8-bit walk by hand without losing your place.' },
+  { kind: 'example',
+    title: 'Illustration 1. Re-run the division ladder on 725 and verify',
+    steps: [
+      'Take 725 and divide by 2 repeatedly, keeping each remainder: 725 &#8594; 362 r 1, 362 &#8594; 181 r 0, 181 &#8594; 90 r 1, 90 &#8594; 45 r 0.',
+      'Now, continue: 45 &#8594; 22 r 1, 22 &#8594; 11 r 0, 11 &#8594; 5 r 1, 5 &#8594; 2 r 1, 2 &#8594; 1 r 0, 1 &#8594; 0 r 1 &#8212; the quotient reached 0, so the ladder stops.',
+      'So, read the remainders upward: 1 0 1 1 0 1 0 1 0 1, giving $(1011010101)_2$ &#8212; ten bits, the pinned spelling.',
+      'Now, verify by the check-back: $512 + 128 + 64 + 16 + 4 + 1 = 725$. Every weight with a 1 under it sums to the original.',
+      'Hence the craft holds: $(725)_{10} = (1011010101)_2$, and its grouping $(1011010101)_2 \\to$ $(1325)_8$ and $(2\\text{D}5)_{16}$ follows by threes and fours.',
+    ],
+    answer: '725 divides down through ten halvings to $(1011010101)_2$; the check-back sum 512+128+64+16+4+1 returns 725.' },
+]
+
+
 /**
  * Figure 3 of lesson 1.1 — the 8-bit ADC staircase.
  * Input voltage (x, 0..5 V) against output code (y, 0..255): 256 equal
@@ -1133,6 +2314,30 @@ export const blocks12b: Block[] = [
   { kind: 'para', text: 'A craft is only as good as its behaviour under pressure, and the pressure case for conversions is the awkward number: powers of the base, all-ones patterns, and values sitting one under a place weight. Three witnesses, all pinned, each chosen because a casual converter gets it wrong. First, the all-ones pattern: $(1111111111111111)_2$ reads $(65{,}535)_{10}$, $(177777)_8$, and $(FFFF)_{16}$ - and the honest shortcut is to see it as $2^{16} - 1$, the reason seat 1.3 will meet the same pattern as the byte for $-1$. Second, the one-under witness: $(2026)_{10} = (11111101010)_2$ - eleven bits, seven ones, a word whose hex spelling $(7EA)_{16}$ hides all that texture; compressions trade readability of structure for compactness, and both readings are the same number.' },
   { kind: 'para', text: 'Third, the double-digits witness: $(183)_{10}$ reads $(267)_8$ - and notice the octal digits 2, 6, 7 are exactly the three-bit groups $010, 110, 111$; nothing about the octal spelling suggests decimal 183, which is precisely why the check-back habit exists. The exercises at this lesson\'s end repeat every one of these patterns on fresh pinned numbers, and the quiz asks the meta-question: not "what is the conversion" but "which route is honest" - because the shelf\'s later books assume you can convert under exam pressure, not just with the ladder printed beside you.' },
   { kind: 'callout', tone: 'exam', title: 'The exam pattern, named', text: 'GATE\'s Digital Logic section asks base conversions three ways: straight conversion (fast, no trap), grouping (octal/hex from binary and back), and the count question ("how many bits does X need in base Y?" - answer $\\lfloor \\log_Y X \\rfloor + 1$ unless X is exactly a power of Y). Every route in this lesson feeds one of those three. The count formula\'s edge case is worth memorizing: $2^{10} = 1{,}024$ needs exactly 10 bits in binary, 4 digits in decimal, and $\\log_2 1024 = 10$ exact.' },
+
+  { kind: 'heading', text: 'When the Ladder Never Lands: Repeating Fractions' },
+  { kind: 'para', text: 'The multiplication ladder carries a secret every converter learns the hard way: most decimal fractions never terminate in binary. The clean witness is $(0.625)_{10}$: multiply twice and the ladder lands exactly - $0.625 \\times 2 = 1.25$ (bit 1), $0.25 \\times 2 = 0.5$ (bit 0), $0.5 \\times 2 = 1.0$ (bit 1, done) - giving $(0.101)_2$, and the check-back $1/2 + 1/8 = 5/8$ confirms exactness with no residue. The awkward witness is $(0.4)_{10}$: the same ladder runs $0.4 \\to 0.8 \\to 0.6 \\to 0.2 \\to 0.4$, and the moment the working fraction returns to a value you have already seen, the bits have started to repeat - $(0.4)_{10} = (0.011001100110\\ldots)_2$, the pinned census with period 0110 of length 4.' },
+  { kind: 'para', text: 'Why did 0.625 land and 0.4 cycle? The termination law says a fraction terminates in base $r$ exactly when its reduced denominator divides a power of $r$. Here $0.625 = 5/8$ and $8 = 2^3$, so binary reaches it in three steps; $0.4 = 2/5$ still carries the factor 5, and no power of two is ever divisible by 5 - so no ladder of doublings can ever close the gap. The cycle length has its own bookkeeping: the ladder\'s remainders are the values $2, 4, 3, 1$ taken mod 5 - four distinct residues before the cycle closes - which is exactly why the pinned period is 4. Denominator decides both whether the ladder lands and, if it does not, how long the echo is.' },
+  { kind: 'table', caption: 'The fraction census, recalled: exact landings versus honest repetitions, every row pinned.', head: ['witness', 'spelling', 'verdict'], rows: [
+    ['$(0.625)_{10}$', '$(0.101)_2$', 'exact - $5/8$, ladder lands in 3 steps'],
+    ['$(0.4)_{10}$', '$(0.011001100110 \\ldots)_2$', 'repeating - period 0110; after 12 places the remainder is back to $2/5$'],
+    ['$(0.7)_{10}$', '$(0.101100110011 \\ldots)_2$', 'repeating - same denominator 5, same period 4, different phase'],
+    ['$(101.101)_2$', '$45/8$', 'binary fraction with an exact decimal reading: $5.625$'],
+    ['$(0.\\text{B}7)_{16}$', '$183/256$', 'hex fraction, exact: $0.714844$ - the denominator $256 = 16^2 = 2^8$'],
+  ] },
+  { kind: 'para', text: 'The two repeating witnesses make a subtle pair worth reading slowly. Both $0.4$ and $0.7$ reduce with denominator 5, so both repeat with the same period 4 - but their phases differ: $0.4$ starts its cycle at remainder $2$, $0.7$ at remainder $7 - 5 = 2$... no, more carefully: the ladder for $0.7$ runs $0.7 \\to 0.4$ after its first doubling, so $0.7$\'s bits are 1 then 0110 repeating - the pinned $(0.101100110011\\ldots)_2$. Same denominator, same period, different entry point into the same four-step echo. When seat 1.4 meets $(0.1)_{10}$ repeating with period 0011, you will recognize the shape immediately: denominator 10 reduces to 1/5 after the factor 2 is stripped, and the same mod-5 cycle runs underneath.' },
+  { kind: 'callout', tone: 'warn', title: 'Truncation is not equality', text: 'Writing $(0.4)_{10}$ as the 12-place word $0.011001100110$ is a truncation, not a spelling. The check-back prices the damage: that word weighs $1/4 + 1/8 + 1/64 + 1/128 + 1/1024 + 1/2048 = 822/2048 = 0.399902\\ldots$ - close to $0.4$, short by about $9.77 \\times 10^{-5}$. The honest binary spelling carries the ellipsis or a repetition bar, and any prose that prints a finite word for a repeating fraction must say "truncated" out loud. Seat 1.4 turns exactly this honesty into IEEE 754\'s rounding rules.' },
+  { kind: 'para', text: 'Hexadecimal inherits the whole story with wider groups. A hex fraction terminates exactly when its reduced denominator divides a power of $16 = 2^4$, so the denominators that work in binary are precisely the ones that work in hex - only four times faster. The pinned witness $(0.\\text{B}7)_{16}$ unpacks as $183/256 = 0.714844$: two digits, denominator $16^2 = 2^8$, exact. And the compression craft works on fractions too, bit-group outward: $(101.101)_2$ groups to $(5.6_8... )$ no - the pinned honest reading is $45/8 = 5.625$ decimal, computed by weights $4 + 1$ left of the point and $1/2 + 1/8$ right of it. Every fraction skill in this seat reappears inside seat 1.4\'s fraction field, where the repeating tail meets a 23-bit ceiling and must finally be rounded.' },
+  { kind: 'example',
+    title: 'Illustration 3. Walk the 0.4 ladder and catch the cycle red-handed',
+    steps: [
+      'Take $0.4$ and double: $0.8$ - integer part 0, first bit 0; the working fraction is $0.8$.',
+      'Now, double again: $1.6$ - integer part 1, bit 1; working fraction drops to $0.6$.',
+      'So, double: $1.2$ - bit 1; working fraction $0.2$. Now, double: $0.4$ - bit 0; working fraction $0.4$.',
+      'Now, stop and look: the working fraction has returned to the value you started with - the ladder is in a loop, and the bits $0110$ will echo forever: $(0.0110\\,0110\\,0110\\ldots)_2$.',
+      'Check: the pinned census says period 0110 and remainder $2/5$ recurring - the walk above closed after exactly 4 doublings, and $0.4 = 2/5$ is the same remainder. Hence the repetition is a proof, not an inconvenience.',
+    ],
+    answer: 'the ladder enters a 4-step cycle (bits 0110), proving $(0.4)_{10}$ never terminates in binary' },
 ]
 
 
@@ -1334,6 +2539,276 @@ export const blocks14b: Block[] = [
     'Check the sum-of-cases: two values stored $1.0$, one stored $1 + 2^{-23}$ - and the $2^{-24}$ case is the only tie, the only place evenness mattered.',
     'Hence classify first (tie or not), then apply the rule - the classification is the whole skill, and it is one subtraction.',
   ] },
+]
+
+
+// part-dld15-b.ts — CS RUN 17 swarm, seat 1.5 chunk-b (agent DLD15).
+// Sections 3-5 of lesson 1.5 'Error Detection and Correction: Parity, Hamming'.
+// Figure builders cf15CapabilityLadderSvg and cf15HammingMapSvg are defined in
+// part-dld15-a.ts and referenced here by name only — do NOT redefine them.
+
+export const blocks15b: Block[] = [
+  { kind: 'heading', text: 'What Parity Can and Cannot Catch' },
+  { kind: 'para', text: 'The **parity check** is the receiving half of the scheme the previous section built: recompute the XOR of all nine transmitted bits - the eight data bits plus the appended parity bit - and sound the alarm whenever the count of ones comes out odd. Seat 1.1 explains why any defense is needed at all: the 2.500 V spacing makes a misread rare (about 3.091e-05 per boundary in that seat\'s noise model), but rare is not never. A single flip anywhere in the nine bits moves the count of ones by exactly one, so an even total turns odd, the check disagrees with the stored bit, and the error is flagged - regardless of *which* bit flipped, data or parity, first or last. Total coverage of single flips is parity\'s whole promise.' },
+  { kind: 'para', text: 'The bad news hides in the word *single*. Parity is a count taken modulo 2, so the check measures the *oddness* of the flip count, never the count itself. Two flips shift the number of ones by two, or by zero (one 0-to-1 and one 1-to-0), or by minus two - always an even shift - and an even shift leaves the parity test exactly as satisfied as before. Every even number of flips - 2, 4, 6 - walks through unchallenged: the failure mode is not an exotic edge case but half of all flip multiplicities. The cleanest witness needs only the pinned byte 0xa3 = 10100011 and its one-bit neighbor 00100011.' },
+  { kind: 'callout', tone: 'warn', title: 'Two flips cancel, silently', text: 'Transmit the even-parity word 0|10100011 for byte 0xa3: 4 data ones, so the parity bit is 0. Let noise flip two bits - the leftmost data bit (1 to 0) and the parity bit itself (0 to 1). The receiver reads 1|00100011 and recounts: 3 data ones plus the parity bit gives 4, even - check passes, no alarm. The machine now believes the byte was 00100011: wrong data, delivered clean. The witness is $d(10100011,\\ 00100011) = 1$: the data bytes differ in one bit, their parity bits compensate by one more, so the 9-bit codewords sit at distance 2 - exactly the gap a double flip crosses. Parity detects odd flip counts and only odd flip counts.' },
+  { kind: 'para', text: 'Price the scheme honestly before trusting it. Each 8-bit byte now occupies nine wire-slots - eight carrying data, one carrying the sentinel - so **one of every nine transmitted bits is overhead**: the useful fraction is $8/9 \\approx 0.889$ of the bandwidth, an 11.1% toll for single-flip insurance. The toll buys less than it promises, because the insurance covers odd flip counts only - a double flip is paid for and still uninsured. And the check says nothing about *where* the damage is, so retransmission is the only recovery parity suggests. Better geometry, not more parity bits, closes those gaps - which is where Richard Hamming\'s distance idea enters.' },
+
+  { kind: 'heading', text: 'Hamming Distance: the Geometry of Codewords' },
+  { kind: 'para', text: 'Progress begins with a ruler. The **Hamming distance** between two equal-length bit strings is the number of positions at which they differ: line the strings up in columns and count the disagreements. The two pinned measurements: $d(10100011,\\ 00100011) = 1$, because only the leftmost column disagrees, and $d(1100,\\ 0110) = 2$, because the first and third columns disagree while the second and fourth agree. The distance is literally the number of single-bit flips that turn one string into the other - a *walking* distance through the space of words.' },
+  { kind: 'para', text: 'A **code** is the set of words a sender is permitted to transmit - the **codewords** - and everything the receiver believes about errors follows from how far apart those legal words sit. The code\'s whole error-handling personality is summarized by one number, its **minimum distance**: the smallest Hamming distance between any two distinct codewords. Geometry now replaces voltage: seat 1.1 bought safety by holding the two logic levels 2.500 V apart; this seat buys safety by holding codewords a chosen number of flips apart - a margin in bits instead of volts. Two short laws convert that margin into hard guarantees.' },
+  { kind: 'equation', latex: 'd \\ge t + 1', note: 'The detection law: to flag up to $t$ flipped bits, the minimum distance must be at least $t + 1$.' },
+  { kind: 'para', text: 'The detection law\'s proof is one line long. If every pair of codewords sits $t + 1$ or more apart, no walk of $t$ or fewer flips that starts at a codeword can land on another. So any received word that *is* a legal codeword must be the untouched original, and any word that is *not* a legal codeword certifies that something flipped - the receiver cannot say where the damage is, but it can always say *that* there is damage.' },
+  { kind: 'equation', latex: 'd \\ge 2t + 1', note: 'The correction law: to *fix* up to $t$ flipped bits, the spheres of radius $t$ around the codewords must not overlap - and two such spheres first touch when their centers sit $2t + 1$ apart.' },
+  { kind: 'para', text: 'Correction asks for more room. The radius-$t$ **sphere** around a codeword is every word reachable from it by $t$ or fewer flips - the codeword itself, its seven single-flip neighbors in a 7-bit code. To correct up to $t$ errors, every damaged word must decode to a unique nearest codeword, which fails the moment some word sits inside two spheres at once; the spheres must be pairwise disjoint. Two radius-$t$ spheres stay disjoint exactly when their centers are $2t + 1$ or more apart: at distance $2t$ or less, some word lies within $t$ flips of both, and the verdict is a tie. Hence the second law - correction is detection with room to spare on both sides.' },
+  { kind: 'para', text: 'Two rungs of the resulting ladder deserve their names. **SEC-DED** - *single error correction, double error detection* - is the $d = 4$ grade: a single flip lies inside exactly one radius-1 sphere and is corrected, while a double flip lands outside every sphere (at $d = 4$ the spheres touch without overlapping) and is flagged for retransmission instead of being \'corrected\' into the wrong word; memory systems in the Computer Organization book standardize on this grade, and Section 8 prices it. One caveat: a $d = 3$ code cannot correct 1 and detect 2 on the same reception - a double flip masquerades as a single flip of some *other* codeword.' },
+  { kind: 'table', caption: 'The capability ladder, read off the two laws: detection reaches $t = d - 1$, correction reaches $t = \\lfloor (d-1)/2 \\rfloor$.', head: ['minimum distance d', 'detects up to', 'corrects up to', 'grade'], rows: [
+    ['2', '1', '0', 'parity grade - the ceiling of one parity bit'],
+    ['3', '2', '1', 'SEC (single error correction) - Hamming(7,4) lives here'],
+    ['4', '2', '1', 'SEC-DED - corrects singles and still flags doubles'],
+    ['5', '4', '2', 'double-error correction'],
+  ] },
+  { kind: 'figure', caption: 'The capability ladder: at minimum distance 2, 3, 4, 5 a code detects 1; corrects 1 and detects 2; corrects 1 while flagging doubles (SEC-DED); corrects 2. Each rung costs parity bits - the price list comes in Section 7.', svg: cf15CapabilityLadderSvg() },
+
+  { kind: 'heading', text: 'Hamming(7,4): Building the Code' },
+  { kind: 'para', text: 'Now build the cheapest code that reaches the $d = 3$ rung for four data bits - **Hamming(7,4)**, published by Richard Hamming of Bell Labs in 1950. It has seven positions, numbered 1 through 7: the powers of two - positions 1, 2, and 4, with binary weights 1, 2, and 4 - hold the three parity bits, and positions 3, 5, 6, 7 hold the four data bits in order. Because the data appears verbatim inside the codeword, the code is **systematic**: the nibble can be read straight out of positions 3, 5, 6, 7 without decoding. Each parity bit makes the count of ones even not over the whole word but over its own **cover group** - the positions whose binary index shares a 1 with the parity position\'s index - and each vote is one XOR chain, the same exclusive-OR discipline seat 1.3 leaned on when complements turned subtraction into addition.' },
+  { kind: 'table', caption: 'The Hamming(7,4) layout. Each parity bit watches exactly the positions whose index shares a 1 with its own: $p_1$ (index 001) covers 1, 3, 5, 7; $p_2$ (010) covers 2, 3, 6, 7; $p_4$ (100) covers 4, 5, 6, 7.', head: ['position', 'index in binary', 'role', 'cover group (even over)'], rows: [
+    ['1', '001', 'parity $p_1$, weight 1', '1, 3, 5, 7'],
+    ['2', '010', 'parity $p_2$, weight 2', '2, 3, 6, 7'],
+    ['3', '011', 'data $d_3$', '-'],
+    ['4', '100', 'parity $p_4$, weight 4', '4, 5, 6, 7'],
+    ['5', '101', 'data $d_5$', '-'],
+    ['6', '110', 'data $d_6$', '-'],
+    ['7', '111', 'data $d_7$', '-'],
+  ] },
+  { kind: 'derivation', title: 'Why 0001 lands at 1101001', statement: 'Encode the data nibble 0001 in Hamming(7,4): place it at positions 3, 5, 6, 7 and choose the parity bits at positions 1, 2, 4 so that every cover group holds an even number of ones.', steps: [
+    { label: 'Place the data', formula: 'd_3 = 0,\\; d_5 = 0,\\; d_6 = 0,\\; d_7 = 1', explanation: 'the nibble 0001 fills positions 3, 5, 6, 7 in order, so the lone 1 lands at position 7 and the skeleton reads p1, p2, 0, p4, 0, 0, 1.' },
+    { label: 'Even up cover 1', formula: 'p_1 + 0 + 0 + 1 \\equiv 0 \\pmod{2}', explanation: 'positions 1, 3, 5, 7 hold p1, 0, 0, 1 - one set bit already - so p1 = 1 makes the group even.' },
+    { label: 'Even up cover 2', formula: 'p_2 + 0 + 0 + 1 \\equiv 0 \\pmod{2}', explanation: 'positions 2, 3, 6, 7 hold p2, 0, 0, 1 - one set bit again - so p2 = 1.' },
+    { label: 'Even up cover 4', formula: 'p_4 + 0 + 0 + 1 \\equiv 0 \\pmod{2}', explanation: 'positions 4, 5, 6, 7 hold p4, 0, 0, 1 - one set bit once more - so p4 = 1.' },
+    { label: 'Read positions 1 through 7', formula: 'p_1\\,p_2\\,d_3\\,p_4\\,d_5\\,d_6\\,d_7 = 1101001', explanation: 'all three covers are even with p1 = p2 = p4 = 1, and the data bits sit untouched at 3, 5, 6, 7.' },
+  ], result: 'data 0001 encodes as $1101001$ (= 105): the parity bits come out $p_1 p_2 p_4 = 111$ because the lone data 1 at position 7 lies under all three covers.' },
+  { kind: 'para', text: 'The same three-vote arithmetic encodes every nibble, and the remaining pinned codewords fall out instantly. Data 0000 has no set bits anywhere, so all three covers are already even and the codeword is 0000000. Data 1111 puts a 1 under every cover, forcing $p_1 = p_2 = p_4 = 1$ and the all-ones codeword 1111111. Data 1011 places ones at positions 3, 6, and 7: covers 1 and 4 hold two ones each and stay even with $p_1 = p_4 = 0$, cover 2 holds three ones and forces $p_2 = 1$, giving 0110011 (= 51) - and the table below gathers all four pinned results.' },
+  { kind: 'table', caption: 'The four pinned Hamming(7,4) codewords. The parity triple is the codeword\'s own bits at positions 1, 2, 4.', head: ['data nibble', 'codeword (positions 1 to 7)', 'decimal', 'parity bits p1 p2 p4'], rows: [
+    ['0000', '0000000', '0', '000'],
+    ['0001', '1101001', '105', '111'],
+    ['1011', '0110011', '51', '010'],
+    ['1111', '1111111', '127', '111'],
+  ] },
+  { kind: 'para', text: 'Sixteen codewords exist - one per 4-bit nibble, $2^4 = 16$ - floating in a space of $2^7 = 128$ possible seven-bit words. A census over all $16 \\times 15 / 2 = 120$ pairs confirms the design goal: every distinct pair differs in at least 3 positions, so the minimum distance is 3 and the code sits on the SEC rung of the ladder just built. The pinned codewords already show the census locally: 0000000 against 1111111 sits at distance 7, while the closest pinned pair, 1101001 against 1111111, disagrees at exactly positions 3, 5, and 6 - distance 3, and no pair in the full census does better.' },
+  { kind: 'para', text: 'The census hides a small miracle. Draw the radius-1 sphere around each of the 16 codewords: each holds $1 + 7 = 8$ words - the codeword plus its seven single-flip neighbors - and because distinct codewords sit 3 or more apart, no two spheres share a word (a word within 1 of both centers would force the centers to distance 2 or less). So the 16 spheres hold $16 \\times 8 = 128$ words - every one of the 128 possible seven-bit words, counted exactly once: no gaps, no overlaps, every illegal received word one flip from exactly one legal codeword. Hamming(7,4) is a **perfect** code - the equality case of the sphere-packing bound that Section 7 turns into a price list, and the reason n = 15 turns out legal while n = 8 and n = 12 need padding.' },
+  { kind: 'figure', caption: 'The Hamming(7,4) bit-position map: parity at the powers of two (positions 1, 2, 4), data at 3, 5, 6, 7, and the three cover groups - (1,3,5,7), (2,3,6,7), (4,5,6,7) - each of which must hold an even number of ones.', svg: cf15HammingMapSvg() },
+  { kind: 'para', text: 'Notice what the cover arithmetic bought twice over. The same three groups that *built* the codewords can *interrogate* a received word: recompute each cover\'s parity, and the three yes-no answers assemble into a three-bit number that names the flipped position - the syndrome decoding walk of Section 6. The width is friendly too: seven bits is exactly the width of the ASCII codes seat 1.6 catalogues, so a character and its parity fit one 8-bit byte. And the geometry scales: distance is money, covers are bookkeeping, and the memories and links ahead spend both.' },
+]
+
+
+export const blocks16b: Block[] = [
+  { kind: 'heading', text: 'BCD Arithmetic: the +6 Correction' },
+  { kind: 'para', text: 'Seats 1.2 and 1.3 priced binary as an arithmetic machine — positional weights, carries, complements standing in for subtraction. Binary-coded decimal borrows that machinery but keeps decimal *meaning*, and the split personality shows the moment you add. A BCD digit adder is an ordinary 4-bit binary adder: handed 0111 and 1000, it runs the same carry logic that drove the conversion ladders of seat 1.2. Nothing in the silicon knows that only the ten patterns 0000 through 1001 are legal decades; the raw sum of two perfectly legal digits can land on one of the other six at any time.' },
+  { kind: 'para', text: 'Enumerate the danger. Two legal digits contribute at most 1001 each, so a column\'s raw total, carry-in included, lies between 0 and $9 + 9 + 1 = 19$. Two things can go wrong, and only two. First, the 4-bit total may land in the invalid band 1010–1111 — six of the sixteen patterns name no decimal digit. Second, the total may reach 16 or more, sending a carry out of the digit: the low nibble left behind (0000 through 0011) looks legal, but a binary carry weighs 16 while a decimal carry must weigh 10, so the decade structure has quietly leaked.' },
+  { kind: 'derivation',
+    title: 'The +6 correction law, witnessed twice',
+    statement: 'Add two BCD digits as pure binary. If the 4-bit nibble lands in the invalid band 1010–1111 (digit sum $> 9$), or a carry escapes the digit, repair by adding 0110. Two pinned witnesses carry the law.',
+    steps: [
+      { label: 'Witness 1 — trigger A: digit sum > 9', formula: '\\texttt{0111} + \\texttt{1000} = \\texttt{1111}', explanation: 'Digits 7 and 8 add cleanly in binary to 1111 — but 1111 is fifteen, no single decimal digit: the invalid band 1010–1111.' },
+      { label: 'Witness 1 — the repair', formula: '\\texttt{1111} + \\texttt{0110} = 1\\,\\texttt{0101}', explanation: 'Adding 0110 pushes the total past the 4-bit ceiling: carry 1 pops out (the tens decade) and the low nibble falls to legal 0101.' },
+      { label: 'Witness 1 — read back', formula: '\\texttt{0001\\,0101} = 15', explanation: 'Decades 1 and 5 read fifteen — exactly 7 + 8; the carry became the tens digit, the residue the units digit.' },
+      { label: 'Witness 2 — trigger B: carry out', formula: '\\texttt{1000} + \\texttt{1001} = 1\\,\\texttt{0001}', explanation: 'Digits 8 and 9 sum to 17: carry 1 with nibble 0001. The nibble looks legal, but the decade has already overflowed — 16 and 17 are not single decimal digits either.' },
+      { label: 'Witness 2 — the repair', formula: '\\texttt{0001} + \\texttt{0110} = \\texttt{0111}', explanation: 'The same +0110 bump lifts the nibble from 1 to 7, while the carry 1 stands for the tens decade.' },
+      { label: 'Witness 2 — read back', formula: '\\texttt{0001\\,0111} = 17', explanation: 'Decades 1 and 7 read seventeen — exactly 8 + 9.' },
+      { label: 'Why the same six fixes both', formula: '16 - 10 = 6', explanation: 'A binary carry weighs 16, a decimal carry weighs 10: every overflowed digit is exactly 6 too heavy. The six invalid patterns are precisely totals 10 through 15, which +0110 hops into the next decade with the correct residue. Either trigger opens the same gate.' },
+    ],
+    result: 'A BCD digit adder is a binary adder plus one test — nibble $> 1001$ or carry out — and one repair, $+\\,0110$; it emits a legal nibble $0000$–$1001$ plus the carry into the next decade.' },
+  { kind: 'para', text: 'Notice what the law does not ask. It never demands an abstract verdict that the answer is wrong; it names two crisp electrical events — the nibble comparing greater than 1001, or the carry wire going high — and either event alone opens the +6 gate. Processors that kept decimal arithmetic buried exactly this test-and-repair in a single decimal-adjust instruction, executed right after an ordinary binary add: the adder does the arithmetic, the correction stage does the translation back into decimal.' },
+  { kind: 'example',
+    title: 'Illustration 2. Add 78 and 89 in packed BCD',
+    steps: [
+      'Take the decades: $78$ packs as 0111 1000 and $89$ packs as 1000 1001 — the two digit pairs are exactly the witnesses above, now standing inside a real multi-digit sum.',
+      'Units column: $1000 + 1001 = 1\\,0001$ — carry out; trigger B fires.',
+      'So, repair: $0001 + 0110 = 0111$; write the units digit $7$ and carry $1$ into the tens column.',
+      'Now, the tens column with carry-in included: $0111 + 1000 + 0001 = 1\\,0000$ — carry out again, trigger B. (Without the carry-in this would have been witness 1.)',
+      'So, repair: $0000 + 0110 = 0110$; write the tens digit $6$ and carry $1$.',
+      'Hundreds column: $0 + 0 + 1 = 1$; write the hundreds digit $1$, no carry.',
+      'Check: $78 + 89 = 167$ in decimal, and the packed chain 0001 0110 0111 reads $1$–$6$–$7$. Hence the BCD sum is correct.',
+    ],
+    answer: '$78 + 89 = 167$ = 0001 0110 0111 in packed BCD' },
+
+  { kind: 'heading', text: 'Excess-3 and the Non-Weighted Family' },
+  { kind: 'para', text: 'The 8421 code earns its name from its weights: each codeword is the sum of the weights 8, 4, 2, 1 carried by its 1-bits. Excess-3 cuts that tie on purpose. Its rule is an offset, not a weighting: to code digit $d$, write $d + 3$ in 4 bits. Coding 279 digit by digit: $2 + 3 = 5$ gives 0101, $7 + 3 = 10$ gives 1010, $9 + 3 = 12$ gives 1100 — so 279 becomes 0101 1010 1100, each nibble exactly the 8421 nibble of section 2 with 0011 added.' },
+  { kind: 'para', text: 'That the code is non-weighted can be proved, not just asserted. Suppose weights $w_3\\,w_2\\,w_1\\,w_0$ existed with each codeword the sum of its set-bit weights. Code 0 = 0011 has value 0, forcing $w_1 = w_0 = 0$. Code 1 = 0100 then forces $w_2 = 1$. But code 2 = 0101 would now read $w_2 + w_0 = 1$, and it must read 2. No assignment survives — *non-weighted* is a theorem about excess-3, not a complaint. What the code offers instead is a property 8421 does not have.' },
+  { kind: 'derivation',
+    title: 'Self-complementing: inversion is the 9\'s complement',
+    statement: 'Invert every bit of the excess-3 code of digit $d$ and, with no arithmetic at all, you hold the excess-3 code of $9 - d$.',
+    steps: [
+      { label: 'A code is an offset', formula: 'E(d) = d + 3', explanation: 'Every excess-3 codeword is its digit plus three, written in 4 bits — that is the whole code.' },
+      { label: 'Inversion is subtraction from all ones', formula: '\\overline{E(d)} = 15 - (d + 3)', explanation: 'Flipping 4 bits complements the pattern against 1111 — subtraction from fifteen.' },
+      { label: 'Collect terms', formula: '15 - d - 3 = 12 - d', explanation: 'A single subtraction remains.' },
+      { label: 'Split the twelve', formula: '12 - d = (9 - d) + 3 = E(9 - d)', explanation: 'The residue is the digit 9 − d re-encoded by the same +3 offset; inversion maps every digit at once.' },
+      { label: 'Witnesses from the census', formula: '\\texttt{0101} \\to \\texttt{1010}, \\quad \\texttt{0011} \\to \\texttt{1100}', explanation: '0101 codes 2 (2 + 3 = 5); inverted it is 1010, the code of 7 — and 9 − 2 = 7. From the far end, 0011 (digit 0) inverts to 1100, the code of 9 — the nibble that closed 279 above.' },
+    ],
+    result: 'Excess-3 is self-complementing: the 9\'s complement of any coded digit is its bitwise complement — one inverter per bit instead of a subtraction.' },
+  { kind: 'callout', tone: 'historical', title: 'Why the 1950s wanted this', text: 'Seat 1.3 established that machines subtract by adding a complement. For a decimal machine, forming the 9\'s complement of a register the ordinary way meant a subtract-from-all-nines pass through the adder — a whole extra operation per operand. In excess-3 the same complement is a wire: one inverter per bit, zero arithmetic. Several 1950s machines and calculators adopted it for exactly this reason: one binary adder serves both addition and 9\'s-complement subtraction. Choose a code for the hardware it saves, not for the prettiness of its table.' },
+  { kind: 'terms', items: [
+    { term: 'weighted code', def: 'A code in which each codeword equals the sum of the weights carried by its 1-bits; 8421 BCD (weights 8, 4, 2, 1) is the canonical example.' },
+    { term: 'non-weighted code', def: 'A code for which no weight assignment exists — proved for excess-3 above; the codeword is related to the digit by an offset or an ordering instead.' },
+    { term: 'self-complementing code', def: 'A decimal code in which the bitwise complement of digit d\'s codeword is the codeword of 9 − d, making the 9\'s complement a wiring trick rather than a computation.' },
+  ] },
+  { kind: 'para', text: 'The family has more members, but the design instinct is on the table. BCD buys faithful decimal display and money arithmetic at the cost of the +6 correction stage. Excess-3 buys the cheapest possible complement at the cost of an unintuitive offset. Gray — the next section\'s code — buys the cheapest possible transitions at the cost of being useless for arithmetic. A code is a hardware decision, and the Computer Organization volume on this shelf will keep charging interest on it.' },
+
+  { kind: 'heading', text: 'Gray Code: One Step at a Time' },
+  { kind: 'para', text: 'Binary counting is violent at its boundaries. Watch 7 step to 8 in ordinary 8421: 0111 becomes 1000, and all four bits flip at once. A sensor sampling mid-flip — one track lagging its neighbor by a few nanoseconds — can momentarily read any pattern whatsoever. Gray code keeps the same sixteen 4-bit patterns but orders them so counting from 0 to 15 turns exactly one bit per step. It is also called *reflected binary*: the second half of the census below is the first half reflected, one new bit switched on. The name honors Frank Gray of Bell Labs, whose 1950s pulse-code work made the ordering famous.' },
+  { kind: 'table',
+    caption: 'The complete 4-bit Gray census — decimal value : Gray codeword. Rows begin at 0, 4, 8, 12; columns add 0–3. Reading order, including the wrap from 1000 back to 0000, turns exactly one bit per step.',
+    head: ['+ 0', '+ 1', '+ 2', '+ 3'],
+    rows: [
+      ['0 : 0000', '1 : 0001', '2 : 0011', '3 : 0010'],
+      ['4 : 0110', '5 : 0111', '6 : 0101', '7 : 0100'],
+      ['8 : 1100', '9 : 1101', '10 : 1111', '11 : 1110'],
+      ['12 : 1010', '13 : 1011', '14 : 1001', '15 : 1000'],
+    ] },
+  { kind: 'para', text: 'Verify the property by walking the census. 0000 → 0001 flips the last bit; 0001 → 0011 flips the second-to-last; 0011 → 0010 flips the last again; 0010 → 0110 flips the 4-weight bit. Every arrow on this table — across a row, down a column, or around the wrap from 1000 back to 0000 — moves exactly one bit. Compare the 8421 census of section 2, where the very same value step 7 → 8 flips four bits at once. In the language of the error-detection seat, neighboring Gray codewords sit at Hamming distance exactly 1.' },
+  { kind: 'figure',
+    caption: 'The Gray wheel: all sixteen 4-bit Gray codewords placed in counting order around a rim, 0000 through 1000. Each step to the next codeword flips exactly one bit, and the rim closes with the single-bit wrap from 1000 back to 0000.',
+    svg: cf16GrayWheelSvg() },
+  { kind: 'para', text: 'Shaft encoders are the classic customer. A wheel on a rotating shaft carries the pattern as concentric tracks — one per bit — and a brush or photodetector bank reads one codeword per angle. The reading crosses track boundaries constantly, and no detector switches all its tracks in the same instant. On a Gray wheel the worst that asynchrony can do is flicker between the two values sharing the boundary: a misread of one count. On a binary wheel, the same straddle across the 0111/1000 boundary can emit almost any pattern the lagging and leading tracks combine into — a wildly wrong position with no warning it is wrong. One bit per step is what turns a position sensor from approximate to trustworthy.' },
+  { kind: 'para', text: 'Logic design fell in love with the same ordering for a different reason. A Karnaugh map arranges all input combinations as a grid whose row and column headings advance in Gray sequence, so physically adjacent cells differ in exactly one input variable. Circling a block of adjacent cells then collapses to a product term: the one variable that wiggles inside the block is the one the term omits. The census above is literally the heading order of every K-map you will ever fill in on the logic-design side of this shelf. One property, two industries: sensing and simplification. The instinct is the same one seat 1.5 charged to redundancy — here it is paid by ordering: never let a small physical cause produce a large logical effect.' },
+]
+
+
+// part-dld17-b.ts — CS RUN 17 swarm, seat 1.7 chunk-b (agent DLD17).
+// Sections 3-5 of lesson 1.7 'Digital Electronics: Analog and Digital Circuits':
+// 'Gates: the Truth Tables That Run the World', 'Timing: the Clock and
+// Propagation Delay', 'Fan-Out and Power'.
+// The figures cf17TruthTableSvg() and cf17ClockChainSvg() are ALREADY DEFINED
+// in part-dld17-a.ts and are referenced here BY NAME only — the orchestrator
+// concatenates the section files; they are deliberately NOT redefined here.
+
+export const blocks17b: Block[] = [
+  // ---------- Section 3: Gates: the Truth Tables That Run the World ----------
+  { kind: 'heading', text: 'Gates: the Truth Tables That Run the World' },
+  { kind: 'para', text: 'Seat 1.1 ended with a promise: hold signals near two clean levels and a circuit can read them back with almost no mistakes. A **gate** is where that promise is cashed. A gate is a small transistor network: one or two input wires — each resting at a legal low or high from the last section — drive one output wire to a legal low or high encoding a single bit of an answer. A gate is a switch network that computes one entry of a table on live voltages. Every circuit this shelf will ever build — the adders, registers, and ALUs waiting in the Computer Organization book — is this same small network, replicated by the million. Chapter 2 makes the algebra official; here we take the hardware\'s side of the contract.' },
+  { kind: 'para', text: 'The **truth table** is the gate\'s complete specification. With two inputs $A$ and $B$ there are $2^2 = 4$ input combinations — seat 1.1\'s census habit applied at gate scale. Written in the standard order $00, 01, 10, 11$, the four output cells form a four-character row, and that row *is* the gate: two gates with the same row are the same gate, whatever their transistor insides look like. The voltage margins of the previous section decide whether the machine can *read* the row reliably; the row decides what the gate *means* — one half analog discipline, one half logic, and a real part needs both.' },
+  { kind: 'figure', caption: 'Six gates and their pinned output rows. Inputs $(A, B)$ run 00, 01, 10, 11, and each four-character string is the output row in that same order: AND 0001, OR 0111, NAND 1110, NOR 1000, XOR 0110, XNOR 1001. The NOT strip maps its single input as 1 -> 0, 0 -> 1.', svg: cf17TruthTableSvg() },
+  { kind: 'table', caption: 'The six canonical two-input gates. Columns run over inputs $AB$ in the standard order 00, 01, 10, 11; the "row" column is the pinned output string read in that same order.', head: ['gate', '00', '01', '10', '11', 'row', 'reads as'], rows: [
+    ['AND', '0', '0', '0', '1', '0001', '1 only when both inputs are 1'],
+    ['OR', '0', '1', '1', '1', '0111', '1 when at least one input is 1'],
+    ['NAND', '1', '1', '1', '0', '1110', 'the AND row inverted'],
+    ['NOR', '1', '0', '0', '0', '1000', 'the OR row inverted'],
+    ['XOR', '0', '1', '1', '0', '0110', '1 when the inputs differ'],
+    ['XNOR', '1', '0', '0', '1', '1001', '1 when the inputs agree'],
+  ] },
+  { kind: 'para', text: 'Read the six rows as a family. AND and NAND are bitwise complements — one outputs $0001$, the other $1110$ — and likewise OR against NOR ($0111$ vs $1000$), XOR against XNOR ($0110$ vs $1001$). Inversion is the cheapest transformation in hardware, so three functions plus a NOT generate all six; the NOT itself is the third elementary operation, one input with the mapping $1 \\to 0$, $0 \\to 1$, and NAND or NOR is just AND or OR followed by it. XOR — 1 exactly when its inputs *differ* — and XNOR — 1 exactly when they *agree* — are the difference and equality detectors: XOR is the natural accumulator for the parity bit seat 1.5 computed by hand.' },
+  { kind: 'para', text: 'Why these six and not others? A two-input gate has four output cells, each freely 0 or 1, so $2^4 = 16$ two-input truth tables exist in principle; engineers named the six above because they express the comparisons designers reach for constantly, and the other ten are quietly buildable from them. One property deserves mention now: **NAND and NOR are universal**. Any Boolean function at all — hence any circuit in this book — can be built from NANDs alone, or from NORs alone. A factory that masters one inverting cell can build everything from it: one part, one spare-part bin, one process to tune. Chapter 2 shows the algebraic constructions; for now, receive it as a manufacturing promise.' },
+  { kind: 'callout', tone: 'insight', title: 'Sixteen tables, six names', text: 'A two-input gate\'s table has $2^4 = 16$ possible output rows; only six earned names and symbols. The rest are trivial (constants, pass-through wires), redundant (a negated input), or contrived — combinations engineers never reach for. Naming is compression: six symbols cover the comparisons that matter, and chapter 2 rebuilds the rest.' },
+
+  // ---------- Section 4: Timing: the Clock and Propagation Delay ----------
+  { kind: 'heading', text: 'Timing: the Clock and Propagation Delay' },
+  { kind: 'para', text: 'A circuit built only of gates is *combinational*: its outputs are a function of its present inputs, settling a few gate delays after they change. To compute anything with state — to *remember* — the circuit needs a heartbeat: the **clock**, a signal swinging low and high at a fixed frequency $f$. Frequency and period are reciprocals, $T = 1/f$, and two pinned conversions anchor the discussion: a $1\\,\\text{kHz}$ clock has a period of $1\\,\\text{ms}$, and a $1\\,\\text{MHz}$ clock a period of $1\\,\\mu\\text{s}$. At every tick, registers — seat 1.6\'s storage cells, now made of real transistors — snapshot the settled answer and the machine advances one beat. Fog between ticks; crispness at the tick.' },
+  { kind: 'para', text: 'Gates, however, are not instantaneous. Change a gate\'s input and its output begins to move only after the **propagation delay** $t_{pd}$ — for the TTL-class gates this lesson prices, a datasheet-typical $8\\,\\text{ns}$. In a chain the delays simply add: each gate\'s output is the next gate\'s input and every stage holds the edge back by its own $8\\,\\text{ns}$. The longest input-to-output path is the **critical path**, and it sets the speed limit: the clock period must exceed the critical path\'s total delay, or registers snapshot an unsettled answer. Pricing chains is not pedantry; it is how clock speeds get chosen.' },
+  { kind: 'derivation', title: 'Pricing a twelve-gate chain', statement: 'A signal must cross 12 gates in series, each contributing a datasheet-typical $8\\,\\text{ns}$ of propagation delay. How long does the output take to settle — and what does that allow a clock?', steps: [
+    { label: 'Delays add in a chain', formula: 't_{\\text{chain}} = 12 \\times 8\\,\\text{ns}', explanation: 'Each gate\'s output is the next gate\'s input, so every stage holds the edge back by its own 8 ns.' },
+    { label: 'Multiply', formula: 't_{\\text{chain}} = 96\\,\\text{ns}', explanation: 'Twelve gates at eight nanoseconds apiece: the output settles 96 ns after the input edge.' },
+    { label: 'Reciprocal sanity check', formula: '10 \\times 96\\,\\text{ns} = 960\\,\\text{ns} < 1\\,\\mu\\text{s}', explanation: 'Ten settling windows just fit inside the 1 us of a 1 MHz clock — about ten settles per microsecond, and hardly faster.' },
+  ], result: 'The chain costs $96\\,\\text{ns}$ per event: any clock driving it needs a period of at least $96\\,\\text{ns}$, and ten such windows consume $960\\,\\text{ns}$ of the $1\\,\\mu\\text{s}$ a $1\\,\\text{MHz}$ clock allots.' },
+  { kind: 'para', text: 'Processors state their heartbeat as a frequency and let the period fall out. A machine whose basic internal beat — the **micro-cycle** — runs at $2\\,\\text{MHz}$ has, by $T = 1/f$, a micro-cycle of $500\\,\\text{ns}$: the time budget in which one register transfer must complete. Our twelve-gate chain costs $96\\,\\text{ns}$, so it settles comfortably inside one $500\\,\\text{ns}$ beat; a longer chain, or slower gates, would not. This is precisely the accounting the Computer Organization book performs for every datapath action — add, shift, move a word — with these gates as the priced parts.' },
+  { kind: 'figure', caption: 'Top: the clock waveform with its period $T$ — $1\\,\\text{ms}$ at $1\\,\\text{kHz}$, $1\\,\\mu\\text{s}$ at $1\\,\\text{MHz}$. Bottom: a 12-gate chain at $8\\,\\text{ns}$ per gate — the output settles $96\\,\\text{ns}$ after the input edge, the delay budget any clock period must clear.', svg: cf17ClockChainSvg() },
+  { kind: 'para', text: 'Counting beats turns digital hardware into a clockmaker. A **counter** is a register — seat 1.6\'s storage idea built from these very gates — whose value advances by one on each tick, wrapping from its maximum back to zero. A $2^{16}$ counter runs $0, 1, 2, \\ldots, 65{,}535$ and then wraps to $0$: the 16-bit census seat 1.3 pinned, $65{,}536$ states in all. Feed it pulses of known period and it becomes a stopwatch: the wrap time is the count times the period. The next Illustration runs the pinned numbers.' },
+  { kind: 'example', title: 'Illustration 2. Wrap time of a $2^{16}$ counter fed at 1 MHz.', steps: [
+    'Take the census: $2^{16} = 65{,}536$ states — the counter holds $0$ through $65{,}535$ and returns to $0$ on the next pulse (seat 1.3\'s pinned 16-bit count).',
+    'So, one wrap consumes $65{,}536$ input pulses, advancing one count per clock edge.',
+    'Now, price each pulse: at $f = 1\\,\\text{MHz}$ the period is $1\\,\\mu\\text{s}$ (the pinned conversion), so the counter advances once per microsecond.',
+    'So, the wrap time is $65{,}536 \\times 1\\,\\mu\\text{s} = 65{,}536\\,\\mu\\text{s}$.',
+    'Check the unit ladder: $65{,}536\\,\\mu\\text{s} = 0.065536\\,\\text{s} = 65.536\\,\\text{ms}$ — the pinned value, roughly a sixteenth of a second.',
+    'Hence a $2^{16}$ counter fed at 1 MHz wraps every $0.065536\\,\\text{s} = 65.536\\,\\text{ms}$ — about fifteen wraps per second, a stopwatch built from nothing but counting.',
+  ] },
+  { kind: 'para', text: 'Read the result honestly: $65.536\\,\\text{ms}$ is time measured with no analog reference at all — just a pinned period and integer counting, the digital idea of seat 1.1 perfected. Every wall-clock chip, baud generator, and watchdog timer in the Computer Organization book is this block with different constants. Run the same arithmetic forward: a $2^{20}$ counter (seat 1.1 pins $2^{20} = 1{,}048{,}576$) fed at $1\\,\\text{MHz}$ wraps every $1.048576\\,\\text{s}$ — near a second but not exactly one, and whether that near-miss matters is the kind of question this book teaches you to ask.' },
+
+  // ---------- Section 5: Fan-Out and Power ----------
+  { kind: 'heading', text: 'Fan-Out and Power' },
+  { kind: 'para', text: 'The datasheet\'s third practical question is about load: how many other gates can one output drive? **Fan-out** is the number of same-family inputs one output can drive while still honoring its $\\text{VOL}_{\\max}$ and $\\text{VOH}_{\\min}$ guarantees. Datasheet-typical: a TTL 74xx output drives 10 same-family inputs; a 74HC output drives 50. The reason is current. A TTL input draws genuine bias current through its input network, so an output must sink or source it for every load — ten loads is what its output stage sustains. A CMOS input instead sits on a transistor gate, electrically a tiny capacitor drawing essentially no current once charged, so one output can recharge fifty neighbors without strain.' },
+  { kind: 'table', caption: 'The family trade, datasheet-typical at 5 V. CMOS levels are the CD4000 10%-rails figures used in the noise-margin section; the fan-out figure is 74HC; both noise margins print as their pinned prose values.', head: ['property', 'TTL 74xx', 'CMOS (5 V)'], rows: [
+    ['$\\text{VIL}_{\\max}$', '0.8 V', '1.5 V'],
+    ['$\\text{VIH}_{\\min}$', '2.0 V', '3.5 V'],
+    ['$\\text{VOL}_{\\max}$', '0.4 V', '0.05 V'],
+    ['$\\text{VOH}_{\\min}$', '2.4 V', '4.95 V'],
+    ['noise margin low $\\text{NM}_L$', '0.4 V', '1.45 V'],
+    ['noise margin high $\\text{NM}_H$', '0.4 V', '1.45 V'],
+    ['fan-out, same family', '10', '50'],
+    ['static power per gate', '~10 mW', '~10 nW'],
+  ] },
+  { kind: 'para', text: 'Read the trade table column by column. On margins, CMOS wins everywhere: noise margins of $1.45\\,\\text{V}$ against TTL\'s $0.4\\,\\text{V}$, and outputs that nearly touch the rails ($0.05\\,\\text{V}$ low, $4.95\\,\\text{V}$ high) against TTL\'s $0.4$ and $2.4$. On fan-out, 50 against 10. On static power, a factor of $10\\,\\text{mW} / 10\\,\\text{nW} = 10^6$ — one million to one, the most lopsided number in this chapter. TTL\'s historical virtues were speed and stiff drive current, and they were real: 74xx ruled the boards of its era while CMOS was still the slow, static-sensitive upstart. But the table shows what CMOS offered in exchange — and the next paragraph multiplies it out.' },
+  { kind: 'para', text: 'The million-to-one decides everything once you multiply by gate count. Let a chip integrate a million gates — $2^{20} = 1{,}048{,}576$ is the pinned nearest power of two. At TTL-style static power that is $10^6 \\times 10\\,\\text{mW} = 10{,}000\\,\\text{W}$: a space heater per chip, which no package, board, or budget survives. At CMOS-style static power the same chip idles at $10^6 \\times 10\\,\\text{nW} = 0.01\\,\\text{W} = 10\\,\\text{mW}$: warm-pocket territory. The honest footnote: switching recharges those gate capacitors every tick, so dynamic power grows with frequency — which is why gigahertz CMOS does warm up — but idle CMOS sips, and idle is where most of a system spends its life.' },
+  { kind: 'para', text: 'Put the pieces together and the family war\'s outcome looks inevitable. CMOS noise margins scale with the supply instead of fighting it; its fan-out grows because its inputs draw no standing current; its static power shrinks with every process generation, letting density climb until the old speed advantage stopped mattering; and battery devices, from watches to phones, chose the family that idles at nanowatts. Today even the "TTL-compatible" pins on a modern part are CMOS transistors wearing 1970s voltage levels as a costume. One inheritance still demands care: mixing families. A TTL high of $2.4\\,\\text{V}$ cannot legally satisfy CMOS\'s $\\text{VIH}_{\\min} = 3.5\\,\\text{V}$ — and that interfacing arithmetic is where the next section picks up.' },
+  { kind: 'callout', tone: 'historical', title: 'The quietest million-to-one', text: 'The $10\\,\\text{mW}$-versus-$10\\,\\text{nW}$ ratio may be the most consequential number in this chapter. It — not transistor count alone — chose the technology of the decades since: the same two-level idea seat 1.1 defended ended up implemented in CMOS everywhere, wristwatches to datacenters, because only CMOS could afford billions of gates switched on at once. Every density victory since is downstream of that quiet division.' },
+]
+
+
+// part-dld1R-b.ts — CS RUN 17 swarm, seat 1.R 'Unit 1 Completion Review', chunk b.
+// MIDDLE THIRD: sections 3-5 — 'Signed Words, Recalled', 'The Floating-Point
+// Witness, Recalled', 'Codes and Protection, Recalled'. Every number below is
+// pinned in pins-dld1.txt or derived from it in one step; no quiz, no exercises.
+// The figure builder cf1RSkillLadderSvg() is defined in part-dld1R-a.ts and is
+// referenced by name only — it is NOT redefined here.
+
+export const blocks1Rb: Block[] = [
+  /* --------------------------------------------------------------- */
+  /* Section 3 — Signed Words, Recalled                              */
+  /* --------------------------------------------------------------- */
+  { kind: 'heading', text: 'Signed Words, Recalled' },
+  { kind: 'para', text: 'Seat 1.3 asked one byte-sized question — how should a machine spell a negative number? — and answered it three times over. **Sign-magnitude** spends the top bit on the sign alone and stores the magnitude in the remaining seven; **one\'s complement** negates by inverting every bit; **two\'s complement** negates by inverting every bit and then adding one. On the positives the encodings are indistinguishable: $+6$ reads $(00000110)_2$ in all three, which is exactly why the review drills the negatives, the territory where the three spellings part ways. The pinned negative witness is $-6$: sign-magnitude $(10000110)_2$, one\'s complement $(11111001)_2$, two\'s complement $(11111010)_2$ — the byte 0xFA.' },
+  { kind: 'table', caption: 'The three encodings of the byte, recalled. Positives agree, negatives split three ways, and the extreme exists in exactly one encoding.', head: ['value', 'sign-magnitude', 'one\'s complement', 'two\'s complement'], rows: [
+    ['+6', '00000110', '00000110', '00000110'],
+    ['-6', '10000110', '11111001', '11111010 = 0xFA'],
+    ['-128', 'n/a (|N| > 127)', 'n/a (range -127..127)', '10000000 = 0x80'],
+  ] },
+  { kind: 'para', text: 'The asymmetric extreme is the deepest of the seat\'s findings. In an 8-bit byte the two\'s-complement census runs 256 patterns, holding $-128$ to $+127$ signed and 0 to 255 unsigned — TMin $-128$, TMax $+127$, UMax 255. Ask each encoding to store $-128$ and only one survives: sign-magnitude has no answer, because the magnitude 128 does not fit in seven bits; one\'s complement has no answer, because its range stops at $-127$; two\'s complement stores it flat as $(10000000)_2$ = 0x80, the byte whose only set bit carries the sign weight $-2^7 = -128$. One more negative than positive: that asymmetry is inherited by every later seat, floating point included.' },
+  { kind: 'callout', tone: 'exam', title: 'The overflow signature, in one addition', text: 'Add inside the 8-bit byte and watch the signs: 64 + 64 is 0x40 + 0x40 = 0x80, which the signed reader decodes as $-128$ — positive plus positive produced negative, the overflow signature. The mirror case confirms it: $-128 + -128$ truncates to 0x00, negative plus negative produced zero. The exam rule: when the operands\' signs agree and the result\'s sign disagrees, the adder has overflowed — and by contrast the boundary cases $100 + 27 = 127$ and $-100 + -27 = -127$ fit without complaint, landing exactly on the cage\'s edges.' },
+  { kind: 'para', text: 'Widen a signed word and the sign bit must travel with it. Seat 1.3\'s pinned case: the 4-bit $-5$ is $(1011)_2$, weights $-8 + 2 + 1$, and its 8-bit self is $(11111011)_2$ — the sign bit copied into all three new positions. The copy is not a convention but an identity chain: $-8 = -16 + 8 = -32 + 16 + 8 = -64 + 32 + 16 + 8 = -128 + 64 + 32 + 16 + 8$, each split trading one negative weight for a deeper negative plus its full positive residue, so the widened word names the same number. Unsigned widening pads with zeros instead; the two widenings agree on positives and disagree on negatives, which is why compilers keep the operations strictly distinct.' },
+  { kind: 'example', title: 'Illustration 2. Rebuild -6 in all three encodings from +6, and confirm the two\'s-complement byte.', steps: [
+    'Take $+6$ as the shared root: $(00000110)_2$ in all three encodings — positives never disagree.',
+    'So, sign-magnitude: flip the top bit only — $(10000110)_2$ — the sign is spent and the magnitude 6 rides untouched in the low seven bits.',
+    'Now, one\'s complement: invert all eight bits of $(00000110)_2$ to obtain $(11111001)_2$.',
+    'Check two\'s complement: invert $(11111001)_2$ and add one, giving $(11111010)_2$ = 0xFA; inverting again and adding one returns $(00000110)_2$, so the round trip closes.',
+    'Hence $-6$ lives three ways, and the two\'s-complement byte 0xFA is the one the machine\'s adder actually uses — the encoding the whole shelf builds on.',
+  ] },
+
+  /* --------------------------------------------------------------- */
+  /* Section 4 — The Floating-Point Witness, Recalled                */
+  /* --------------------------------------------------------------- */
+  { kind: 'heading', text: 'The Floating-Point Witness, Recalled' },
+  { kind: 'para', text: 'Seat 1.4\'s two flagship encodes deserve cold recall, because they exercise the whole packing craft in one breath. The small fraction first: $0.15625$ normalizes to $1.01_2 \\times 2^{-3}$, so the 8-bit exponent field stores $-3 + 127 = 124$ = 0x7C and the fraction carries the $01$ tail followed by zeros — packed, the word is 0x3E200000, whose full bit spelling is $(00111110001000000000000000000000)_2$. The larger magnitude second: $-110.75$ is $-(1101110.11)_2 = -1.10111011_2 \\times 2^{6}$, so the exponent field holds $6 + 127 = 133$, the sign bit is 1, and the fraction carries $10111011$ followed by zeros — the word 0xC2DD8000. Same craft both times: normalize, bias the exponent, lay the fraction, stamp the sign.' },
+  { kind: 'table', caption: 'The two single-precision witnesses, unpacked field by field. Bias 127 in both exponent fields; the implicit leading 1 sits in front of each fraction.', head: ['value', 'sign', 'exponent field', 'fraction (leading bits)', 'word'], rows: [
+    ['0.15625 = 1.01 x 2^-3', '0', '124 = 0x7C', '01000...', '0x3E200000'],
+    ['-110.75 = -1.10111011 x 2^6', '1', '133 = 10000101', '10111011 000...', '0xC2DD8000'],
+  ] },
+  { kind: 'figure', caption: 'The skill ladder recap: the unit\'s climb from two voltage levels through conversions, complements, floating point, codes, and protection. The floating-point rung spotlighted by this section carries the witnesses 0x3E200000 (0.15625), 0xC2DD8000 (-110.75), the one-ulp pair ...334 vs ...333, and epsilon $2^{-23} = 1.1920929 \\times 10^{-7}$.', svg: cf1RSkillLadderSvg() },
+  { kind: 'para', text: 'Then the witness every working programmer eventually meets. Seat 1.2\'s seed — $(0.1)_{10} = (0.000110011001\\ldots)_2$, period 0011, never terminating — forces a rounding the moment 0.1 is stored: the double nearest 0.1 is 0x3FB999999999999A, and the double nearest 0.2 is 0x3FC999999999999A, each erring slightly upward. Their adder sum rounds once more and lands on 0x3FD3333333333334, while the double nearest 0.3 is 0x3FD3333333333333 — exactly **one ulp** apart, the smallest step the format can take. The residue $0.1 + 0.2 - 0.3$ is 0.00000000000000006: not zero, not mysterious, one honest rounding\'s worth. The review\'s point is that the famous surprise was never a bug — it is the format\'s arithmetic made visible in the last hex digit.' },
+  { kind: 'para', text: 'Price the format\'s fineness with the number seat 1.4 named **machine epsilon**: the gap between $1.0$ and the next representable single is $2^{-23} = 1.1920929 \\times 10^{-7}$ — about seven honest decimal digits — while a double, with 52 fraction bits, steps by $2^{-52} = 2.2204460492503131 \\times 10^{-16}$ — about sixteen. The one-ulp witness above is epsilon\'s signature seen from a different angle: near 0.3 the doubles march one ulp at a time, and the sum landed one step to the right of 0.3\'s own double. Any claim of equality between two floats must clear this gap, which is why tolerance comparison rather than exact equality is the habit the shelf\'s Computer Organization volume will assume on every numerical page.' },
+  { kind: 'callout', tone: 'insight', title: 'The unpack reflex: three field reads, one value', text: 'Reading a hex float back is the encode run in reverse, and seat 1.4\'s drill 0x3E100000 -> 0.140625 shows the whole reflex: read the sign bit, subtract the bias 127 from the exponent field, prepend the implicit leading 1 to the fraction. Three field reads turn any IEEE 754 word back into its value — and checking the exponent field first also catches the reserved edges (field 0, field 255) before they masquerade as ordinary numbers.' },
+
+  /* --------------------------------------------------------------- */
+  /* Section 5 — Codes and Protection, Recalled                      */
+  /* --------------------------------------------------------------- */
+  { kind: 'heading', text: 'Codes and Protection, Recalled' },
+  { kind: 'para', text: 'Seat 1.5 taught the discipline of sending few bits safely, and its centerpiece deserves recall in one paragraph. **Hamming(7,4)** wraps every 4 data bits in 3 parity bits, so only 16 of the 128 possible 7-bit words are legal codewords, and the minimum distance between any two of them is 3 — the census the seat computed outright. The two anchor mappings: data $0000$ maps to codeword $0000000$, and data $0001$ maps to codeword $1101001$, the integer 105. Distance 3 is the single-error-correction threshold: one flipped bit leaves the wounded word closer to exactly one legal codeword than to any other, so the receiver can correct it without asking for a resend.' },
+  { kind: 'table', caption: 'Four pinned Hamming(7,4) codewords. Sixteen exist in all; these four anchor the mapping from data to codeword.', head: ['data', 'codeword', 'as integer'], rows: [
+    ['0000', '0000000', '0'],
+    ['0001', '1101001', '105'],
+    ['1011', '0110011', '51'],
+    ['1111', '1111111', '127'],
+  ] },
+  { kind: 'para', text: 'Correction has a one-step signature that the seat proved and the review re-states as a law: **the syndrome equals the position of the error**. Flip the bit at position 1 and the parity checks combine to syndrome 1; flip position 3 and the syndrome reads 3; flip position 6 and it reads 6. Decoding is therefore a lookup rather than a search — compute the syndrome, flip that one position, and the original codeword reappears. The exercises at the end of this lesson walk a full syndrome computation; what must be recalled cold here is the law itself, because it is what makes Hamming correction feel less like magic and more like arithmetic.' },
+  { kind: 'para', text: 'The cheaper cousin, the single **parity bit**, gets its own pinned drill. The byte 0x4F is $(01001111)_2$ and carries 5 ones — an odd count — so the even-parity scheme appends bit 1 to make the total 6, even, while the odd-parity scheme appends 0 and leaves the count at 5. Compare seat 1.5\'s companion drill, byte 0xA3 with 4 ones: there the even-parity bit is 0, because the count is already even. The rule never changes — count the ones and complete the promised parity — and one flipped bit in transit breaks the promise, so the receiver sees odd where even was agreed and knows the word is wounded. Parity detects; it does not correct.' },
+  { kind: 'para', text: 'Seat 1.6\'s BCD arithmetic keeps its fix-up rule, because 4-bit binary addition knows nothing of decimal boundaries. The pinned case: $7 + 8$ in BCD is $0111 + 1000 = 1111$ — an invalid digit, above nine — so the adder adds the correction 0110, giving 1 0101, which splits into digit groups 0001 0101: the correct BCD spelling of 15. Any digit sum that crosses nine or produces a carry out of the group triggers the same +0110 fix-up; the rule is the modest price decimal honesty pays inside binary hardware, and the invalid words 1010 through 1111 are precisely the six patterns the fix exists to rescue.' },
+  { kind: 'para', text: 'Two laws price protection, and both are one-line recalls. Let $d$ be the minimum distance between distinct codewords and $t$ the number of errors in question: **detecting** $t$ errors requires $d \\geq t + 1$, while **correcting** $t$ errors requires the stricter $d \\geq 2t + 1$, because the receiver must land the wounded word back inside one decoding sphere rather than merely outside the legal set. The table reprints seat 1.5\'s census rows against the two laws, with Hamming(7,4) sitting exactly on the distance-3 line.' },
+  { kind: 'table', caption: 'The two distance laws, recalled with seat 1.5\'s census. Detect needs $d \\geq t+1$; correct needs $d \\geq 2t+1$.', head: ['distance d', 'detects', 'corrects', 'reading against the laws'], rows: [
+    ['2', '1', '0', 'meets d >= t+1 for t=1 only'],
+    ['3', '2', '1', 'Hamming(7,4): d >= 2t+1 for t=1'],
+    ['4', '2', '1', 'SEC-DED: corrects 1 and still detects 2'],
+    ['5', '4', '2', 'd >= 2t+1 for t=2'],
+  ] },
+  { kind: 'para', text: 'The labeling half of seat 1.6 ends the section on a register note. ASCII spells $C = 0x43 = 67$, $O = 0x4F = 79$, $D = 0x44 = 68$, $E = 0x45 = 69$, and packing those four bytes big-endian into a 32-bit register yields 0x434F4445 — the word a memory dump shows when the string CODE sits in a register. That single word is the concrete meeting point of the seat\'s two themes: codes give the bytes their meaning, and storage registers give them a place, with the register\'s 32 bit cells doing no interpretation at all — the spelling lives entirely in the agreement about encoding.' },
+  { kind: 'callout', tone: 'exam', title: 'Three reflexes that carry this section', text: 'First, parity: count the ones and complete the promise — 0x4F has 5 ones, so the even-parity bit is 1. Second, syndrome: compute it and flip that position, because syndrome = position. Third, BCD: when a digit crosses nine, add 0110 — $7 + 8$ becomes 1 0101, read as 15. Then close with the two distance laws: detect needs $d \\geq t+1$, correct needs $d \\geq 2t+1$ — and the Networks doorstep will reuse both verbatim.' },
 ]
 
 
@@ -1750,6 +3225,27 @@ export const blocks12c: Block[] = [
       ], answer: 'grouping is an identity exactly when b = 2^k' },
     ] },
   ] },
+
+  { kind: 'heading', text: 'The Check-Back as a Way of Life' },
+  { kind: 'para', text: 'Every craft has a moment where the honest practitioner slows down, and in base conversion that moment is the check-back. A conversion done fast is a conversion done once; a conversion done with a check-back is a conversion done twice by two independent roads, and the two roads rarely fail in the same place. The division ladder converts decimal to binary top-down; the weighted sum converts binary to decimal bottom-up. They share no intermediate steps, so agreement between them is real evidence, not a feeling. The pinned round trip on 183 - down the ladder to 10110111, back up through the weights to 183 - is the model: eight divisions down, eight weight-readings up, one agreement, one truth.' },
+  { kind: 'para', text: 'The check-back has cheaper cousins worth learning alongside it, because running the full weighted sum on a 16-bit word is honest but slow. The parity tripwire reads one bit and catches a whole class of errors: the last binary bit of any number is 1 exactly when the number is odd, so a claimed spelling whose final bit contradicts the parity of the decimal is wrong before any weights are summed. The pinned hex witness works the same trick in base 16: the last digit of F2E9 is 9, so the value is odd and congruent to 9 modulo 16 - and indeed the full reading gives 62,185, an odd number whose remainder on division by 16 is 9. One digit, two facts, zero multiplications.' },
+  { kind: 'para', text: 'Grouping checks cost almost nothing and catch the other great error class: lost or invented bits. Binary-to-octal regrouping is lossless - the pinned census regroups 1101001011110101 into triples as 1 101 001 011 110 101, and the octal reading 151365 unpacks to exactly the same fifteen bits - so a regrouping that changes the bit count has made a clerical slip you can see. Hexadecimal quadruples carry the same guarantee: the same word splits 1101 0010 1111 0101 into D2F5, sixteen bits in, sixteen bits out. When a converted spelling arrives with a suspicious number of digits, regroup it - the group widths are a ruler that measures whether the bits survived the trip.' },
+  { kind: 'para', text: 'The general-base seats reward the same discipline. The pinned two-way witness on base 5 - 243 read as a base-5 numeral weighs 73 in decimal, and 73 sent back down the base-5 ladder spells 243 again - is the check-back philosophy in miniature: two independent roads through an unfamiliar base, one agreement. The ladder mechanics never changed between base 2 and base 5; only the divisor and the digit budget did. That invariance is the real lesson of the general craft: you did not learn a trick for binary, you learned the contract every positional system signs, and base 5 was merely the witness that the contract generalizes.' },
+  { kind: 'para', text: 'There is a final, quieter reason the check-back matters, and it reaches beyond this chapter. Every representation error this chapter can produce - a dropped bit, a swapped digit, a truncated fraction masquerading as exact - reappears later wearing better clothes: the overflow signature of seat 1.3, the one-ulp residue of seat 1.4, the syndrome of seat 1.5 that catches a flipped bit in a codeword. The habit you are building here is the same habit those seats formalize: never trust a representation you have not verified by a second road. The tools change - weights, complements, exponents, parity circles - but the discipline is one discipline, learned first on a division ladder with a pencil.' },
+  { kind: 'example',
+    title: 'Illustration 4. Three tripwires on one word, no weights summed',
+    steps: [
+      'Take the pinned word D2F5 and its binary unpacking 1101001011110101 - sixteen bits, the grouping census.',
+      'So, parity tripwire: the binary word ends in 1, so the value must be odd; the last hex digit 5 says the value is congruent to 5 modulo 16 - two facts, zero multiplications.',
+      'Now, the regrouping tripwire: unpack the hex quads 1101 0010 1111 0101, then regroup the same sixteen bits in triples from the right - 1 101 001 011 110 101 - and read 151365 in octal, the pinned octal spelling with the bit count intact: sixteen bits in, six octal digits out, nothing lost.',
+      'Now, the weight spot-check on one nibble: the top nibble D weighs 13, matching binary 1101 = 8 + 4 + 1 - one nibble checked exactly where a slip would hide.',
+      'Hence three independent cheap checks agree with the pinned spellings, and the full weighted sum 54,005 - already pinned - stands confirmed by roads that never summed a weight.',
+    ],
+    answer: 'parity, regrouping and one nibble-weight tripwire all agree: D2F5 = 1101001011110101 = 151365 octal, value 54,005' },
+
+  { kind: 'para', text: 'Reading numbers other people wrote is the quiet half of the craft, and it deserves its own discipline. Conventions exist precisely so a reader can reconstruct the writer\'s intent without asking: a leading 0x announces hexadecimal, a leading 0b announces binary, and a numeral carrying digits beyond 9 announces a base richer than decimal. The craft habit is to translate the convention out loud before doing any arithmetic: F2E9 is not a word with a typo, it is four nibbles asking to be unpacked; 10110111 is not ten million, it is eight bits asking for weights. Half the conversion errors a grader sees begin with a reader who skipped this translation step and treated a base-2 spelling as a base-10 one.' },
+  { kind: 'callout', tone: 'insight', title: 'The digit budget is a checksum on your understanding', text: 'Every base carries a digit budget - the largest digit is one less than the base - and the budget doubles as a self-test. Binary allows only 0 and 1: a 2 anywhere in a binary spelling is not a small slip, it is proof the spelling is not binary. Octal stops at 7, which is why the pinned octal readings 267, 1325, 3752, 151365 and 177777 never contain an 8 or a 9. Hexadecimal reaches F before it borrows a second symbol, and the moment you can read B7 without flinching you have internalized the budget. When a converted spelling violates its base\'s budget, you have not made an arithmetic error - you have made a category error, and no amount of arithmetic will repair it.' },
+  { kind: 'para', text: 'The last habit is the cheapest of all: estimate before you convert, and let the estimate audit the answer. A 10-bit binary word must weigh between 512 and 1,023 - so the pinned 725 fits and a claimed 12,000 does not. Sixteen bits must weigh below 65,536, so the pinned 54,005 for D2F5 passes without a single weight being summed, while any reading above 65,535 would have convicted itself instantly. The place-weight ladder makes estimation nearly free: count the bits, take the top weight, double it for the ceiling. Estimation will not replace the check-back, but it sorts the plausible answers from the impossible ones fast enough to catch most slips before they harden into confidence.' },
 ]
 
 
@@ -2014,6 +3510,526 @@ export const blocks14c: Block[] = [
 ]
 
 
+// part-dld15-c.ts — CS RUN 17 swarm, seat 1.5, chunk-c: sections 6-8 (The
+// Syndrome / Sphere-Packing / Reliability Math and the Doorstep) plus the
+// quiz and exercises of lesson 1.5 'Error Detection and Correction: Parity,
+// Hamming'. Solution-figure builders cf15SyndromeSvg, cf15CodewordGridSvg
+// and cf15SpherePackSvg are defined in part-dld15-a.ts and referenced by name.
+
+export const blocks15c: Block[] = [
+  { kind: 'heading', text: 'The Syndrome: Locating the Error' },
+  { kind: 'para', text: 'Section 5 built the code; this section makes it *usable*. A receiver never compares the arrived word against all sixteen codewords - it recomputes the three parity circles (circle 1: positions 1, 3, 5, 7; circle 2: positions 2, 3, 6, 7; circle 4: positions 4, 5, 6, 7) and stacks the results into one 3-bit number, the **syndrome**. If every circle sums even, the syndrome is 0; each broken circle sets one bit. The payoff for seating parity at positions 1, 2, 4 - the powers of two - is that this number is the *address of the wrong bit*.' },
+  { kind: 'para', text: 'The law behind the walk: **an error at position $i$ gives syndrome exactly $i$**. Each position\'s circle memberships spell out its own binary name - position 6 is $110_2$, inside circles 2 and 4 and outside circle 1 - so a flip there breaks exactly those two checks. The pinned witnesses confirm the law end to end.' },
+  { kind: 'list', items: [
+    'flip at position 1 - syndrome $001_2 = 1$ (circle 1 alone breaks)',
+    'flip at position 3 - syndrome $011_2 = 3$ (circles 1 and 2 break)',
+    'flip at position 6 - syndrome $110_2 = 6$ (circles 2 and 4 break)',
+  ] },
+  { kind: 'equation', latex: 's_1 = b_1 \\oplus b_3 \\oplus b_5 \\oplus b_7, \\qquad s_2 = b_2 \\oplus b_3 \\oplus b_6 \\oplus b_7, \\qquad s_4 = b_4 \\oplus b_5 \\oplus b_6 \\oplus b_7', note: 'the syndrome read-off is $4 s_4 + 2 s_2 + s_1$ - an address, not an alarm' },
+  { kind: 'example', title: 'Illustration 2. Walk a corrupted word back to its data.', steps: [
+    'Take the received word $1101011$ - a single flip in flight of the pinned codeword $1101001$ (data $0001$, $=105$).',
+    'So, recompute the circles: $s_1 = 1 \\oplus 0 \\oplus 0 \\oplus 1 = 0$; $s_2 = 1 \\oplus 0 \\oplus 1 \\oplus 1 = 1$; $s_4 = 1 \\oplus 0 \\oplus 1 \\oplus 1 = 1$ (covers 1,3,5,7; 2,3,6,7; 4,5,6,7).',
+    'Now, the syndrome is $4 s_4 + 2 s_2 + s_1 = 110_2 = 6$ - it names position 6, exactly the pinned law.',
+    'Check the address: flipping position 6 returns $1101001$ - the pinned codeword, all circles even again.',
+    'Hence the corrected word is $1101001$ and the delivered data, read at positions 3, 5, 6, 7, is $0001$ - three XORs and one flip.',
+  ], answer: 'syndrome $110_2 = 6$; corrected $1101001$; data $0001$' },
+  { kind: 'para', text: 'One caveat keeps the walk honest. Syndrome 0 certifies the word only against *single* flips: two flips give the syndrome $i \\oplus j$ - a third position\'s address - and the walk will confidently "repair" the wrong bit, while three flips can even read clean. The escape is a fourth check bit - SEC-DED at $d = 4$ - which is where the doorstep lands.' },
+
+  { kind: 'heading', text: 'Sphere-Packing: the Price List' },
+  { kind: 'para', text: 'Correction is not free: every parity bit is a bit that does not carry data. A received word has $n + 1$ states that matter - clean, or wrong at any one of $n$ positions - and the decoder must tell them all apart. With $p$ parity bits there are $2^p$ syndromes, so single-error correction demands $2^p \\ge n + 1$ - the same claim as packing the codewords\' radius-1 spheres ($1 + n$ words each) disjointly into the $2^n$-word space.' },
+  { kind: 'equation', latex: '2^p \\ge n + 1 \\quad\\Longleftrightarrow\\quad k \\le n - \\log_2(n+1)', note: '$p$ parity bits, $k$ data bits, $n = k + p$: the price list\'s law' },
+  { kind: 'table', caption: 'The sphere-packing price list (pinned): parity p is the smallest count with 2^p at least n + 1; k = n - p rides as data.', head: ['word width n', 'parity bits p', 'data bits k', 'reading'], rows: [
+    ['4', '3', '1', 'Hamming(4,1) padded'],
+    ['7', '3', '4', 'Hamming(7,4) legal'],
+    ['8', '4', '4', 'Hamming(8,4) padded'],
+    ['12', '4', '8', 'Hamming(12,8) padded'],
+    ['15', '4', '11', 'Hamming(15,11) legal'],
+  ] },
+  { kind: 'para', text: 'Read the table as two kinds of rows. When $n + 1$ is exactly a power of two - $8 = 2^3$ at $n = 7$, $16 = 2^4$ at $n = 15$ - every syndrome is spent and the code is *perfect*: the legal Hamming rows. Otherwise $p$ rounds *up*: $n = 4$ ($5$ between $2^2$ and $2^3$), $n = 8$ ($9$ just misses $8$) and $n = 12$ ($13$ needs 4 bits) ride padded - carrying syndromes no single error ever produces.' },
+  { kind: 'para', text: 'The $n = 7$ row answers the design question directly: why is 3 the minimum for 4 data bits? Try $p = 2$: then $n = 6$ and $2^2 = 4 \\ge 7$ is false - four syndromes for seven outcomes. Try $p = 3$: then $n = 7$ and $2^3 = 8 \\ge 8$ - met exactly, nothing left over. Section 5\'s code therefore sits precisely on the bound: sixteen spheres of $1 + 7 = 8$ words tile all $16 \\times 8 = 128$ words of the space.' },
+
+  { kind: 'heading', text: 'Reliability Math and the Doorstep' },
+  { kind: 'para', text: 'Structure protects a physical channel, so the final price is paid in probability. The **bit error rate** (BER) $p$ is the chance any one bit flips in flight - seat 1.1 priced that risk per bit; a *word* fails if any of its bits does. At $p = 10^{-3}$, the raw 7-bit word error is $0.006979$ - about one word in 143.' },
+  { kind: 'derivation', title: 'From per-bit risk to word risk', statement: 'Let $p = 10^{-3}$ per bit, flips independent, and ask what the code changes at the word level.', steps: [
+    { label: 'The safe class', formula: '(1-p)^7 + 7p(1-p)^6', explanation: 'no bit wrong, or exactly one - the two classes Hamming(7,4) repairs' },
+    { label: 'Evaluate it', formula: 'P(\\le 1\\ \\text{wrong}) = 0.999979', explanation: 'the safe class covers all but a whisker of the words' },
+    { label: 'The residual', formula: 'P(2+\\ \\text{wrong}) = 2.093 \\times 10^{-5}', explanation: 'the complement - the class the code cannot rescue' },
+    { label: 'The raw baseline', formula: 'P(\\text{word wrong}) = 0.006979', explanation: 'without the code, any single flip fails the word' },
+  ], result: 'The code buys roughly $333\\times$: raw $0.006979$ falls to corrected residual $2.093 \\times 10^{-5}$.' },
+  { kind: 'formula', name: 'Word reliability under single-error correction', latex: 'P(\\le 1\\ \\text{wrong}) = (1-p)^n + n\\,p\\,(1-p)^{n-1}', note: 'at $p = 10^{-3}$, $n = 7$: safe $0.999979$, residual $2.093 \\times 10^{-5}$, raw $0.006979$ - roughly $333\\times$ bought' },
+  { kind: 'para', text: 'The doorstep belongs to two shelves. **Computer Organization and Architecture** grows this onto memory: real ECC DIMMs guard 64-bit words with SEC-DED check bits - the distance-4 capability of section 4 - so a stray flip is repaired invisibly and a double is flagged. **Computer Networks** swaps the goal: a CRC detects with overwhelming probability at a fraction of the overhead, because a link can afford to retransmit rather than repair. Both inherit the honesty above - a priced residual, never a promise of zero.' },
+  { kind: 'callout', tone: 'exam', title: 'The exam pattern, named', text: 'GATE\'s error-correction questions come in three shapes: decode by the syndrome, size parity with $2^p \\ge n + 1$, or price a code with the BER arithmetic - all answerable from this lesson\'s pinned tables in under a minute.' },
+
+  { kind: 'quiz', title: 'Check yourself', items: [
+    { q: 'A single flip hits a Hamming(7,4) word at position 6. What does the receiver read, and do?', options: ['syndrome $001_2 = 1$: flip position 1', 'syndrome $011_2 = 3$: flip position 3', 'syndrome $100_2 = 4$: flip position 4', 'syndrome $101_2 = 5$: flip position 5', 'syndrome $110_2 = 6$: flip position 6'], answer: 4, explain: 'Position 6 is $110_2$ - inside circles 2 and 4, outside circle 1 - so exactly those checks break and the read-off is $110_2 = 6$: the pinned witness. (a)-(d) are the position-1, 3, 4 and 5 patterns; each names a different address, and only the pattern that actually broke points at the right bit.' },
+    { q: 'All three parity circles of a received 7-bit word check even. What follows, under the single-flip model?', options: ['the syndrome is 0 and the word is a legal codeword - accept it', 'at least two flips must have occurred', 'all 128 seven-bit words pass, so the check says nothing', 'the receiver must still flip one bit to be safe', 'the data bits broke but the parity bits survived'], answer: 0, explain: 'Zero flips leaves every circle even - and with only 16 of 128 words legal, passing all three circles is a real certificate. (b) is backwards: two distinct flips break at least one circle ($i \\oplus j \\ne 0$); (c) is the census confusion - 112 words fail; (d) would corrupt a good word; (e) confuses roles - the circles read all seven positions alike.' },
+    { q: 'Why does an 8-bit word need 4 parity bits when a 7-bit word needs only 3?', options: ['because powers of two demand even parity counts', 'because 8 data bits would need 8 checks', 'because 9 outcomes - clean plus 8 error positions - exceed the 8 syndromes 3 bits provide', 'because Hamming codes only exist for widths 7 and 15', 'because one bit must be an overall parity'], answer: 2, explain: 'The bound is $2^p \\ge n + 1$: at $n = 8$ there are 9 outcomes and $2^3 = 8$ syndromes fall one short, so $p = 4$. (a) is numerology - the count decides, not the width\'s squareness; (b) miscounts - checks are indexed by syndrome bits, not per data bit; (d) is falsified by the padded rows themselves; (e) misreads the design - the fourth bit is a real circle covering position 8.' },
+    { q: 'In the price list, the $n = 15$ row is legal and the $n = 12$ row padded. What distinguishes them?', options: ['padded rows cannot correct single errors', 'at $n = 15$, $n + 1 = 16 = 2^4$ exactly - all 16 syndromes spent; at $n = 12$, 3 of 16 idle', 'legality is granted by the designer, not arithmetic', '15 being odd spares a parity bit', 'the padded row spends idle syndromes on double-error detection'], answer: 1, explain: 'Perfect fit is the distinction: $16 = 2^4$ covers 15 error positions plus clean with none idle, while $n = 12$ needs only 13 of its 16. (a) is false - padded codes still correct every single error; (c) is false - legality is pure arithmetic; (d) is false - both widths need $p = 4$; (e) is false - idle syndromes are simply never produced by a single flip; double detection is the separate $d = 4$ upgrade.' },
+    { q: 'At BER $p = 10^{-3}$, what does Hamming(7,4) change for a 7-bit word?', options: ['it drives the word error probability to zero', 'it improves the word error from 0.999979 to 2.093e-05', 'it leaves 0.006979 untouched but flags every bad word', 'it cuts raw 0.006979 to a residual 2.093e-05 - roughly 333x fewer wrong words', 'it improves each bit from $10^{-3}$ to $10^{-9}$'], answer: 3, explain: 'Raw $0.006979$ becomes residual $2.093 \\times 10^{-5}$ because the $\\le 1$-wrong class ($0.999979$) is repaired - a ratio of roughly 333. (a) overclaims - doubles still slip, and three flips can read clean; (b) quotes the good probability as an error rate; (c) describes detection, the CRC\'s job; (e) invents a per-bit improvement - the wire\'s $p$ never changes.' },
+  ] },
+  { kind: 'exercises', title: 'Exercises', sets: [
+    { level: 'L1', questions: [
+      { q: 'A Hamming(7,4) word arrives as $1000000$. Run the syndrome walk: locate the flip, restore the codeword, name the data.', solution: [
+        'Take the layout: parity at 1, 2, 4; data at 3, 5, 6, 7; received $1000000$.',
+        'So, the circles: $s_1 = 1 \\oplus 0 \\oplus 0 \\oplus 0 = 1$; $s_2 = 0$; $s_4 = 0$ (covers 1,3,5,7 / 2,3,6,7 / 4,5,6,7).',
+        'Now, the syndrome is $001_2 = 1$ - the pinned position-1 witness.',
+        'Check: flipping position 1 returns $0000000$, the pinned codeword for data $0000$.',
+        'Hence corrected $0000000$, data $0000$ - one broken circle was the whole diagnosis.',
+      ], answer: 'syndrome $1$; corrected $0000000$; data $0000$', figures: [{ caption: 'Syndrome walk on 1000000: only circle 1 breaks; the read-off 001 = 1 flips position 1 back to 0000000.', svg: cf15SyndromeSvg() }] },
+    ] },
+    { level: 'L2', questions: [
+      { q: 'From the four pinned codewords $0000000$, $1101001$, $0110011$, $1111111$, confirm the minimum distance is 3 and state the capability it certifies.', solution: [
+        'Take the weights: 0; 4 (ones at 1, 2, 4, 7); 4 (at 2, 3, 6, 7); 7.',
+        'Now, the pairs: $d(0000000, 1101001) = 4$; $d(0000000, 0110011) = 4$; $d(0000000, 1111111) = 7$; $d(1101001, 0110011) = 4$; $d(1101001, 1111111) = 3$; $d(0110011, 1111111) = 3$.',
+        'So, the census minimum is 3, as pinned - the close pairs differ at data 3, 5, 6 (circles cancel pairwise), or at parity 1, 4 plus data 5.',
+        'Check the law: $d = 3 \\ge 2(1) + 1$ corrects 1; $d = 3 \\ge 2 + 1$ detects 2.',
+        'Hence Hamming(7,4) is single-error-correcting, double-error-detecting - the $d = 3$ rung.',
+      ], answer: 'minimum distance 3: corrects 1, detects 2', figures: [{ caption: 'The four pinned codewords: weights 0, 4, 4, 7; the closest pairs sit at distance 3 - the census minimum.', svg: cf15CodewordGridSvg() }] },
+      { q: 'Show the counting that forbids guarding 4 data bits with 2 parity bits, and give the minimum that works.', solution: [
+        'Take the outcome count: $p = 2$ makes $n = 6$, so $6 + 1 = 7$ outcomes must be distinguishable.',
+        'Now, spend the syndromes: $2^2 = 4$ - three outcomes go unnamed, so some single flip is unidentifiable.',
+        'So, raise to $p = 3$: $n = 7$ and $2^3 = 8 \\ge 8$ - every outcome named, none idle.',
+        'Check the price list: the $n = 7$ row reads exactly 3 parity, 4 data.',
+        'Hence 3 is the minimum, and section 5\'s code sits exactly on the bound.',
+      ], answer: '$p = 3$ minimum; $2^2 = 4 < 7$ forbids 2' },
+    ] },
+    { level: 'L3', questions: [
+      { q: 'For each price-list row ($n = 4, 7, 8, 12, 15$), compute the wasted syndromes $2^p - (n+1)$, and identify the perfect rows.', solution: [
+        'Take each row\'s pool minus demand: $n = 4$: $8 - 5 = 3$; $n = 7$: $8 - 8 = 0$; $n = 8$: $16 - 9 = 7$; $n = 12$: $16 - 13 = 3$; $n = 15$: $16 - 16 = 0$.',
+        'So, zero waste happens exactly when $n + 1 = 2^p$: $n = 7$ and $n = 15$.',
+        'Now, padding\'s cost: $n = 4$ and $n = 8$ pay an extra parity bit ($9$ just misses $8$); $n = 12$ rides 4 bits with 3 idle.',
+        'Check the pattern: perfect rows satisfy $n = 2^p - 1$.',
+        'Hence wasted 3, 0, 7, 3, 0 - only Hamming(7,4) and Hamming(15,11) tile their outcome space exactly.',
+      ], answer: 'wasted 3, 0, 7, 3, 0; perfect at $n = 7$ and $n = 15$', figures: [{ caption: 'Syndrome pool versus demand: the bars meet exactly at n = 7 and n = 15; the padded rows carry idle syndromes.', svg: cf15SpherePackSvg() }] },
+      { q: 'Price a 7-bit word at BER $p = 10^{-3}$ with and without Hamming(7,4), and state honestly what the code buys.', solution: [
+        'Take the raw word: $P(\\text{word wrong}) = 0.006979$ - about one in 143.',
+        'Now, code it: every single flip is repaired, so $P(\\le 1\\ \\text{wrong}) = 0.999979$.',
+        'So, the residual is the complement: $P(2+\\ \\text{wrong}) = 2.093 \\times 10^{-5}$.',
+        'Check the buy: $0.006979 / 2.093 \\times 10^{-5} \\approx 333$ - roughly 333x fewer wrong words.',
+        'Hence the failure class moves from any flip to two-plus flips - the doorstep is memory ECC (Computer Organization) and CRC detection (Networks).',
+      ], answer: 'raw $0.006979$ falls to $2.093 \\times 10^{-5}$ - roughly $333\\times$' },
+    ] },
+  ] },
+]
+
+
+// part-dld16-c.ts — CS RUN 17 swarm, seat 1.6 chunk-c (agent DLD16).
+// Sections 6-8 of lesson 1.6 'Binary Codes and Storage Registers'
+// ('Binary <-> Gray Conversion', 'Character Codes: ASCII and UTF-8',
+// 'Registers: Binary Information in Transit') + quiz + exercises.
+// All four SVG builders referenced here (cf16CodeRegisterSvg,
+// cf16BcdAdderSvg, cf16GrayConvertSvg, cf16Utf8Svg) are defined in
+// part-dld16-a.ts and used by name only — never redefined.
+
+export const blocks16c: Block[] = [
+  { kind: 'heading', text: 'Binary <-> Gray Conversion' },
+  { kind: 'para', text: 'Section 5\'s wheel earned the Gray code its keep by stepping one bit at a time - but a shaft encoder that *reports* in Gray feeds a processor that *computes* in binary, so the two codings must translate. The translation is a single operation: XOR with the neighbour above. Each Gray bit is the XOR of two adjacent binary bits, and the top bit simply copies, because it has no neighbour above to differ from. That one law turns any binary word into its Gray partner in one pass, left to right - no carries, no borrows, no ladders like seat 1.2\'s division; conversion by neighbour-logic is cheaper than conversion by arithmetic.' },
+  { kind: 'para', text: 'Reversing the trip runs the same law the other way, and this is the quiet beauty of the construction: copy the top bit, then each binary bit is the binary bit just decided XORed with the current Gray bit. The chain carries the running parity downward, so the codeword alone is enough to reconstruct the value - the decoder never needs the original binary. The 8-bit witness below walks the full chain, and the census afterward proves the round trip loses nothing.' },
+  { kind: 'formula', name: 'Binary to Gray: one XOR with the neighbour above', latex: 'G(i) = B(i+1) \\oplus B(i)', note: 'the most significant bit has no neighbour above, so it copies: G(w-1) = B(w-1); every lower Gray bit is one XOR of adjacent binary bits' },
+  { kind: 'formula', name: 'Gray to binary: carry the XOR down', latex: 'B(i) = B(i+1) \\oplus G(i)', note: 'start at the MSB, which copies; each binary bit reuses the binary bit just decided plus the current Gray bit' },
+  { kind: 'derivation', title: 'Decode Gray 10110100 to binary', statement: 'An encoder reports the Gray codeword $10110100$; the processor needs its binary value. Copy the top bit, then walk down with $b_i = b_{i+1} \\oplus g_i$.', steps: [
+    { label: 'Copy the top bit', formula: 'b_7 = g_7 = 1', explanation: 'The most significant bit passes through unchanged - there is nothing above it to XOR with.' },
+    { label: 'Decide b6', formula: 'b_6 = b_7 \\oplus g_6 = 1 \\oplus 0 = 1', explanation: 'XOR the binary bit just decided with the Gray bit below it.' },
+    { label: 'Decide b5', formula: 'b_5 = b_6 \\oplus g_5 = 1 \\oplus 1 = 0', explanation: 'One XOR one cancels, and the carried parity flips to 0.' },
+    { label: 'Decide b4', formula: 'b_4 = b_5 \\oplus g_4 = 0 \\oplus 1 = 1', explanation: 'Zero XOR one passes the Gray bit through.' },
+    { label: 'Decide b3', formula: 'b_3 = b_4 \\oplus g_3 = 1 \\oplus 0 = 1', explanation: 'The carried 1 survives a 0 Gray bit.' },
+    { label: 'Decide b2', formula: 'b_2 = b_3 \\oplus g_2 = 1 \\oplus 1 = 0', explanation: 'Another cancellation flips the carried parity back to 0.' },
+    { label: 'Decide b1', formula: 'b_1 = b_2 \\oplus g_1 = 0 \\oplus 0 = 0', explanation: 'Zero XOR zero stays zero.' },
+    { label: 'Decide b0', formula: 'b_0 = b_1 \\oplus g_0 = 0 \\oplus 0 = 0', explanation: 'The chain ends with the last bit unchanged.' },
+    { label: 'Assemble and weigh', formula: '11011000 = 128 + 64 + 16 + 8', explanation: 'Reading the decided bits top to bottom gives the binary word; the weights price it.' },
+  ], result: 'Gray $10110100$ decodes to binary $11011000 = 216$ - the pinned witness - and feeding $11011000$ back through $g_i = b_{i+1} \\oplus b_i$ returns exactly $10110100$.' },
+  { kind: 'para', text: 'Is the conversion lossless? The census answers without exception: apply $g_i = b_{i+1} \\oplus b_i$ and then $b_i = b_{i+1} \\oplus g_i$ to every four-bit value and you arrive back where you started. XOR is its own inverse ($x \\oplus x = 0$), so the second pass undoes the first exactly - **all 16 values survive binary -> gray -> binary intact**, and each binary word owns exactly one Gray partner. That one-to-one match is what makes Gray safe for encoders: no reading is ambiguous, and adjacent readings still differ in the one bit the wheel promised.' },
+  { kind: 'table', caption: 'The round-trip census: every four-bit value walks binary -> gray -> binary and comes back itself - all 16 survive, so the conversion is a bijection.', head: ['n', 'binary', 'gray', 'binary again', 'n', 'binary', 'gray', 'binary again'], rows: [
+    ['0', '0000', '0000', '0000', '8', '1000', '1100', '1000'],
+    ['1', '0001', '0001', '0001', '9', '1001', '1101', '1001'],
+    ['2', '0010', '0011', '0010', '10', '1010', '1111', '1010'],
+    ['3', '0011', '0010', '0011', '11', '1011', '1110', '1011'],
+    ['4', '0100', '0110', '0100', '12', '1100', '1010', '1100'],
+    ['5', '0101', '0111', '0101', '13', '1101', '1011', '1101'],
+    ['6', '0110', '0101', '0110', '14', '1110', '1001', '1110'],
+    ['7', '0111', '0100', '0111', '15', '1111', '1000', '1111'],
+  ] },
+  { kind: 'example', title: 'Illustration 3. Convert 216 to Gray and back, both directions in one breath.', steps: [
+    'Take the binary: $216 = 11011000$ (its set weights are $128 + 64 + 16 + 8$).',
+    'So, forward to Gray with $g_i = b_{i+1} \\oplus b_i$: the top bit copies as $1$; then $1 \\oplus 1 = 0$, $1 \\oplus 0 = 1$, $0 \\oplus 1 = 1$, $1 \\oplus 1 = 0$, $1 \\oplus 0 = 1$, $0 \\oplus 0 = 0$, $0 \\oplus 0 = 0$ - Gray $10110100$.',
+    'Now, reverse with $b_i = b_{i+1} \\oplus g_i$: top bit $1$; then $1 \\oplus 0 = 1$, $1 \\oplus 1 = 0$, $0 \\oplus 1 = 1$, $1 \\oplus 0 = 1$, $1 \\oplus 1 = 0$, $0 \\oplus 0 = 0$, $0 \\oplus 0 = 0$ - binary $11011000$ again.',
+    'Check: the two codewords are each other\'s exact inverses, every one of the eight XORs is checked line by line, and the value $216$ reappears - the round trip neither grows nor loses a bit.',
+    'Hence binary $11011000 = 216 \\leftrightarrow$ Gray $10110100$, both ways: one XOR with the neighbour above to encode, one XOR carried downward to decode.',
+  ] },
+
+  { kind: 'heading', text: 'Character Codes: ASCII and UTF-8' },
+  { kind: 'para', text: 'Codes so far labeled numbers; now they label letters. ASCII - the American Standard Code for Information Interchange - gives each character a 7-bit code: a census of $2^7 = 128$ codes, of which **95 are printable** (letters, digits, punctuation, space) and 33 are not. The invisible 33 are the 32 control characters (codes $\\text{0x00}$ through $\\text{0x1F}$) plus DEL at $\\text{0x7F}$ - teletype-era commands like carriage return and bell that act rather than print. The census is the design: seven bits were judged enough for English text, and the printable band has carried every plain-text file since.' },
+  { kind: 'terms', items: [
+    { term: 'control character', def: 'One of the 32 codes 0x00-0x1F (plus DEL, 0x7F) that signals an action - newline, bell, escape - instead of printing a mark; the reason ASCII holds 128 codes but only 95 printable ones.' },
+    { term: 'code point', def: 'A character\'s number in the Unicode table, written U+hhhh; UTF-8\'s job is to pick byte shapes that carry it.' },
+    { term: 'UTF-8', def: 'The variable-width character code that stores each code point in 1 to 4 bytes, built so code points up to U+007F take one byte, identical to ASCII.' },
+  ] },
+  { kind: 'para', text: 'The capital letters live in order from $\\text{0x41}$, so a word is a short list of small numbers. The pinned witnesses for this lesson\'s word are C = $\\text{0x43} = 67$, O = $\\text{0x4F} = 79$, D = $\\text{0x44} = 68$, E = $\\text{0x45} = 69$ - each one seven bits, each one a byte once stored. Notice the arithmetic hiding inside: a letter\'s code is its alphabet position, which is why stepping 2 up from C\'s 67 lands exactly on E\'s 69. Code arithmetic is ordinary arithmetic on the labels.' },
+  { kind: 'table', caption: 'Four letters of the word CODE - each a 7-bit ASCII code, each a byte when stored.', head: ['Letter', 'Hex', 'Binary (7 bits)', 'Decimal'], rows: [
+    ['C', '0x43', '1000011', '67'],
+    ['O', '0x4F', '1001111', '79'],
+    ['D', '0x44', '1000100', '68'],
+    ['E', '0x45', '1000101', '69'],
+  ] },
+  { kind: 'para', text: 'Four bytes fit a 32-bit register, so the whole word packs into one machine word: C takes the most significant byte, then O, D, and E downward, giving $\\text{0x434F4445}$. Nothing was compressed - the register simply holds four codes side by side, and slicing it back into bytes spells the word again. This packing habit, characters as bytes and bytes as words, is how processors that print text have actually stored it all along.' },
+  { kind: 'figure', caption: 'Figure 3. The 32-bit register holding \'CODE\': bytes 43 4F 44 45 from most significant to least - C, O, D, E - the packed word 0x434F4445.', svg: cf16CodeRegisterSvg() },
+  { kind: 'para', text: 'ASCII\'s 128 codes cannot hold the world\'s writing, so Unicode numbers every character with a code point - and UTF-8 chooses a byte shape sized to the number. \'A\' is U+0041, small enough for the one-byte shape: UTF-8 stores it as $\\text{41}$, exactly one byte, identical to ASCII. The Devanagari letter अ is U+0905 - too big for one byte - so UTF-8 spends three: $\\text{e0}\\ \\text{a4}\\ \\text{85}$, a lead byte marking the three-byte shape and two continuation bytes carrying the code point\'s bits. Width follows magnitude, not language: the same machinery that stored CODE stores अ, just with more bytes.' },
+  { kind: 'callout', tone: 'insight', title: 'ASCII never left', text: 'UTF-8 was built so the one-byte case and ASCII agree byte for byte: each of the 95 printable codes stores as its own single byte. A file of pure ASCII is already a valid UTF-8 file - which is why decades of pre-Unicode text survived the transition untouched. It also means the lead byte always announces the width: 0xxx = one byte, 110x = two, 1110 = three - the parser reads the shape before the payload.' },
+
+  { kind: 'heading', text: 'Registers: Binary Information in Transit' },
+  { kind: 'terms', items: [
+    { term: 'register', def: 'A bank of flip-flops inside the processor that holds one fixed-width bit pattern - the unit of storage every later book on this shelf is written in.' },
+    { term: 'register transfer', def: 'The operation R2 <- R: load the destination register with a copy of the source\'s pattern; the source keeps its value.' },
+  ] },
+  { kind: 'para', text: 'Everything this lesson has encoded - BCD digits, Gray steps, ASCII letters - ends its journey in a register. An 8-bit register R holding $10110101$ is holding the number 181 ($128 + 32 + 16 + 4 + 1$); it is equally just eight remembered volt levels, or one byte of a packed word. The reading depends on the code in play; the holding does not. The pattern is the information, and the register is where it sits while the machine works on it.' },
+  { kind: 'para', text: 'Now move it - or rather, copy it. The register transfer $R2 \\leftarrow R$ loads R2 with the pattern R holds, and afterward *both* registers hold $10110101 = 181$. Nothing left R. A transfer copies because a source that erased itself would break every later reader - the loop counter, the fetched instruction, the character waiting to print. "Move" in register language always means "copy the value, keep the source"; true destruction is a separate, deliberate act, such as clearing R to $00000000$.' },
+  { kind: 'para', text: 'Width sets the stage. A 16-bit register holding $-1$ in two\'s complement - seat 1.3\'s signing law - holds $1111111111111111$: sixteen ones, the sign-extended widening of the 8-bit $\\text{0xFF}$. Read the same bits unsigned and they say 65,535 ($\\text{0xFFFF}$, seat 1.2\'s census); read them signed and they say $-1$. Same register, same pattern, two honest readings - the code chooses, the register only remembers.' },
+  { kind: 'para', text: 'This is the doorstep the shelf\'s next book stands on. **Computer Organization and Architecture** opens with register-transfer language - $R2 \\leftarrow R$, $M[addr] \\leftarrow R1$, one arrow per clock tick - because every instruction a processor executes is a sentence in exactly this grammar of copies. **Networks** moves the same patterns between machines, frame by frame; **Cryptography** transforms them with arithmetic that never leaves the register\'s width. The chapter that began with one wire holding two voltage levels ends with registers holding patterns - the medium every later book writes in.' },
+  { kind: 'callout', tone: 'exam', title: 'The exam pattern, named', text: 'Register questions turn on exactly three pinned ideas: a transfer **copies** (source survives: $R2 \\leftarrow R$ leaves both at $181$); width fixes the reading ($-1$ is all ones in any width - sixteen ones in 16 bits); and packing is positional (first character in the most significant byte: \'CODE\' = 0x434F4445). One line of notation, one pattern, one reading - answer and move on.' },
+
+  { kind: 'quiz', title: 'Check yourself', items: [
+    { q: 'Carrying the XOR down the codeword, the Gray pattern $10110100$ decodes to binary:', options: ['$11011000$, which is $216$', '$11011001$, which is $217$', '$01001011$, which is $75$', '$11111111$, which is $255$', '$00110100$, which is $52$'], answer: 0, explain: 'The chain runs $b_7 = 1$, $b_6 = 1 \\oplus 0 = 1$, $b_5 = 1 \\oplus 1 = 0$, $b_4 = 0 \\oplus 1 = 1$, $b_3 = 1 \\oplus 0 = 1$, $b_2 = 1 \\oplus 1 = 0$, $b_1 = 0 \\oplus 0 = 0$, $b_0 = 0 \\oplus 0 = 0$ - binary $11011000$, weighing $128 + 64 + 16 + 8 = 216$: the pinned witness, so (a) is right. (b) flips the last bit - an off-by-one in the final XOR; (c) is seat 1.3\'s byte $\\text{0x4B}$, the 1\'s complement of 180 - a complement is not a Gray decode; (d) is the all-ones byte you would get by XORing against ones (inversion), an operation the rule never performs; (e) drops the leading 1, but the MSB always copies unchanged.' },
+    { q: 'The letters C, O, D, E - ASCII $\\text{0x43}$, $\\text{0x4F}$, $\\text{0x44}$, $\\text{0x45}$ - pack into one 32-bit register as:', options: ['$\\text{0x45444F43}$ - the bytes reversed', '$\\text{0x434F4446}$ - the low byte one above E', '$\\text{0x434F4544}$ - D and E swapped in the low half', '$\\text{0x434F4445}$ - C most significant, E least', '$\\text{0x4F434544}$ - O and C swapped in the high half'], answer: 3, explain: 'Packing is positional: the first character takes the most significant byte - C ($\\text{0x43}$) on bits 31-24, O ($\\text{0x4F}$) on 23-16, D ($\\text{0x44}$) on 15-8, E ($\\text{0x45}$) on 7-0 - the pinned word $\\text{0x434F4445}$, so (d) is right. (a) reverses the byte order and would read back EDOC; (b) bumps the low byte to $\\text{0x46}$ - the letter F, a one-byte slip; (c) swaps D and E in the low half; (e) swaps C and O in the high half. Same bytes, different addresses, different word.' },
+    { q: 'The Devanagari letter अ (U+0905) travels in UTF-8 as:', options: ['one byte: $\\text{41}$ - every code point fits a byte', 'two bytes: $\\text{c0}\\ \\text{85}$', 'two bytes: $\\text{09}\\ \\text{05}$ - the code point number split in half', 'three bytes: $\\text{e0}\\ \\text{a4}\\ \\text{84}$', 'three bytes: $\\text{e0}\\ \\text{a4}\\ \\text{85}$'], answer: 4, explain: 'U+0905 is twelve significant bits ($100100000101$), too wide for the one-byte shape $0\\text{xxxxxxx}$, so it takes the three-byte shape $1110\\text{xxxx}\\ 10\\text{xxxxxx}\\ 10\\text{xxxxxx}$: pad to $0000100100000101$, split $4 + 6 + 6$ as $0000\\,|\\,100100\\,|\\,000101$, and assemble $11100000\\ 10100100\\ 10000101$ = $\\text{e0}\\ \\text{a4}\\ \\text{85}$ - the pinned triple, so (e) is right. (a) is the one-byte ride of the letter A - only code points up to U+007F fit one byte; (b) starts with $\\text{c0}$, a lead byte UTF-8 never allows; (c) splits the raw code-point number into bytes, which UTF-8 never does - it scatters bits into marked shapes; (d) carries $000100$ where the code point has $000101$ - one continuation bit short.' },
+    { q: 'Register R holds $10110101$ (= 181). The transfer $R2 \\leftarrow R$ executes. What is true afterward?', options: ['R clears to $00000000$ and R2 holds $181$ - a transfer moves', 'R holds $181$ and R2 holds $01001010$ - the transfer complements', 'both R and R2 hold $10110101 = 181$ - a transfer copies', 'R holds $181$ and R2 holds $10110110$ - one bit drifted in transit', 'R keeps $1011$ and R2 receives $0101$ - the word splits across both'], answer: 2, explain: 'A register transfer copies the full stored pattern: R2 is loaded and R keeps its value, so both read $10110101 = 181$ - the pinned semantics, so (c) is right. (a) describes a destructive move that clears the source; transfers never clear. (b) describes inversion ($01001010 = 74$) - seat 1.3\'s complement operation, not transfer. (d) drifts one bit to $10110110 = 182$; silent bit flips are seat 1.5\'s error-detection problem, not the transfer\'s semantics. (e) splits the word into nibbles across two registers - a transfer moves the whole width at once.' },
+    { q: 'A 16-bit register stores the two\'s-complement value $-1$. Its sixteen bits are:', options: ['$1000000000000001$ - sign bit plus magnitude', '$1111111111111111$ - all sixteen ones', '$1111111111111110$ - ones-complement style', '$0000000000000001$ - the smallest nonzero pattern', '$0111111111111111$ - the largest positive 16-bit value'], answer: 1, explain: 'Seat 1.3\'s law makes $-1$ the all-ones word at every width, and sign extension preserves it: the 8-bit $\\text{0xFF}$ widens to $1111111111111111$ ($\\text{0xFFFF}$), so (b) is right. (a) is sign-magnitude\'s $-1$ - a different family, one with two zeros; (c) is the one\'s-complement $-1$, exactly one short of all ones; (d) is simply $+1$, the pattern the code assigns to the smallest positive value; (e) is $\\text{TMax} = 32767$, the most positive 16-bit value - the opposite corner of the range.' },
+  ] },
+
+  { kind: 'exercises', title: 'Exercises', sets: [
+    { level: 'L1', questions: [
+      { q: 'Add $7 + 8$ in BCD and drive the $+6$ correction to a correct BCD answer.', solution: [
+        'Take the digit addition: $0111 + 1000 = 1111$ - binary 15, but $1111$ sits in the invalid band $1010$-$1111$, so no legal BCD digit exists for it.',
+        'So, apply the correction law - a digit above 9 must be fixed by adding $0110$ (6): $1111 + 0110 = 1\\ 0101$.',
+        'Now, split the result: the carry $1$ becomes the next BCD digit and $0101$ is the corrected digit, giving $0001\\ 0101$.',
+        'Check: $0001\\ 0101$ reads as BCD 15, and $7 + 8 = 15$ - the pinned witness, digit by digit.',
+        'Hence BCD $7 + 8 = (0001\\ 0101)_{\\text{BCD}} = 15$ - the invalid-band trip is exactly what prices the $+6$.',
+      ], answer: '0001 0101 = 15', figures: [{ caption: 'The 7+8 correction walk: 0111 + 1000 = 1111 lands in the invalid band; +0110 lifts it to 1 0101, read back as 0001 0101 = 15.', svg: cf16BcdAdderSvg() }] },
+      { q: 'Encode $279$ in BCD 8421 and in excess-3, and name the digits where excess-3 would be an invalid BCD word.', solution: [
+        'Take the digits: $2$, $7$, $9$.',
+        'So, BCD 8421 encodes each digit as itself: $2 \\to 0010$, $7 \\to 0111$, $9 \\to 1001$ - giving $0010\\ 0111\\ 1001$, the pinned encoding.',
+        'Now, excess-3 adds 3 to every digit first: $2 + 3 = 5 \\to 0101$, $7 + 3 = 10 \\to 1010$, $9 + 3 = 12 \\to 1100$ - giving $0101\\ 1010\\ 1100$.',
+        'Check the band: as BCD, $1010$ and $1100$ fall inside the invalid range $1010$-$1111$ - legal excess-3, illegal 8421; that contrast is the two codes\' whole difference in one glance.',
+        'Hence $279 \\to 0010\\ 0111\\ 1001$ in BCD and $0101\\ 1010\\ 1100$ in excess-3.',
+      ], answer: 'BCD 0010 0111 1001; excess-3 0101 1010 1100' },
+    ] },
+    { level: 'L2', questions: [
+      { q: 'Convert the Gray codeword $10110100$ to binary, then convert the binary result back to Gray to confirm the round trip.', solution: [
+        'Take the reverse rule: the top bit copies, then each binary bit is the binary bit just decided XORed with the current Gray bit, $b_i = b_{i+1} \\oplus g_i$.',
+        'So, walk down: $b_7 = 1$; $b_6 = 1 \\oplus 0 = 1$; $b_5 = 1 \\oplus 1 = 0$; $b_4 = 0 \\oplus 1 = 1$; $b_3 = 1 \\oplus 0 = 1$; $b_2 = 1 \\oplus 1 = 0$; $b_1 = 0 \\oplus 0 = 0$; $b_0 = 0 \\oplus 0 = 0$ - binary $11011000$.',
+        'Now, weigh it: $128 + 64 + 16 + 8 = 216$ - the pinned decoding.',
+        'Check the return trip with $g_i = b_{i+1} \\oplus b_i$: top bit $1$; then $0, 1, 1, 0, 1, 0, 0$ in order - Gray $10110100$ again, bit for bit, exactly as the 16-value census promised.',
+        'Hence Gray $10110100 \\leftrightarrow$ binary $11011000 = 216$, lossless both ways.',
+      ], answer: 'binary 11011000 = 216; round-trips to 10110100', figures: [{ caption: 'The XOR ladder: 10110100 decodes down the chain to 11011000 = 216, and the forward rule returns 10110100.', svg: cf16GrayConvertSvg() }] },
+      { q: 'Pack the ASCII letters C, O, D, E into one 32-bit register, most significant byte first, and give the hex readout.', solution: [
+        'Take the codes: $\\text{C} = \\text{0x43} = 67$, $\\text{O} = \\text{0x4F} = 79$, $\\text{D} = \\text{0x44} = 68$, $\\text{E} = \\text{0x45} = 69$ - each one byte.',
+        'So, assign the slots: C takes bits 31-24, O takes 23-16, D takes 15-8, E takes 7-0.',
+        'Now, assemble: $\\text{0x43}$ | $\\text{0x4F}$ | $\\text{0x44}$ | $\\text{0x45}$ read byte by byte gives $\\text{0x434F4445}$.',
+        'Check the unpacking: slicing $43\\ 4F\\ 44\\ 45$ back into bytes spells C, O, D, E left to right - the pinned packed word, round-tripped.',
+        'Hence the register holds $\\text{0x434F4445}$; reading it as text is nothing more than slicing bytes.',
+      ], answer: '0x434F4445' },
+    ] },
+    { level: 'L3', questions: [
+      { q: 'Show why \'A\' needs one UTF-8 byte but अ (U+0905) needs three, and derive the three bytes.', solution: [
+        'Take \'A\': its code point is U+0041, below the U+0080 edge, so the one-byte shape $0\\text{xxxxxxx}$ holds it - UTF-8 stores $\\text{41}$, one byte, identical to ASCII.',
+        'So, now अ: U+0905 is $\\text{0x0905} = 2309$, whose twelve significant bits are $100100000101$ - too wide for one byte, so it needs the three-byte shape $1110\\text{xxxx}\\ 10\\text{xxxxxx}\\ 10\\text{xxxxxx}$.',
+        'Now, split the bits: pad to sixteen as $0000100100000101$ and divide $4 + 6 + 6$ into $0000\\,|\\,100100\\,|\\,000101$.',
+        'Check the assembly: $1110\\ 0000 = \\text{e0}$, then $10\\ 100100 = \\text{a4}$, then $10\\ 000101 = \\text{85}$ - the pinned triple $\\text{e0}\\ \\text{a4}\\ \\text{85}$, three bytes.',
+        'Hence \'A\' = $\\text{41}$ (one byte) and अ = $\\text{e0}\\ \\text{a4}\\ \\text{85}$ (three bytes): UTF-8 width follows the code point\'s magnitude.',
+      ], answer: "'A' = 41 one byte; U+0905 = e0 a4 85 three bytes", figures: [{ caption: 'Two shapes, one code: \'A\' rides the one-byte shape 0x41; U+0905 spreads 4+6+6 bits across e0 a4 85.', svg: cf16Utf8Svg() }] },
+      { q: 'Register R holds $10110101$; state its decimal reading, say what a transfer to R2 leaves in each register, and give the 16-bit two\'s-complement pattern for $-1$.', solution: [
+        'Take R\'s bits: $10110101 = 128 + 32 + 16 + 4 + 1 = 181$ - the pinned value.',
+        'So, transfer: $R2 \\leftarrow R$ copies - afterward both registers hold $10110101 = 181$, and the source keeps driving its value.',
+        'Now, the 16-bit question: seat 1.3\'s two\'s-complement law makes $-1$ the all-ones word, sign-extended from the 8-bit $\\text{0xFF}$: $1111111111111111$.',
+        'Check the reading: the same bits read unsigned as $65535 = \\text{0xFFFF}$ (seat 1.2\'s census) and signed as $-1$ - same pattern, the code chooses the meaning.',
+        'Hence $R = 181$, both registers hold $181$ after the copy, and $-1$ in 16 bits is sixteen ones - the register is the medium, and width sets the reading.',
+      ], answer: 'R = 181; both registers hold 181 after the copy; -1 = 1111111111111111' },
+    ] },
+  ] },
+]
+
+
+// part-dld17-c — seat 1.7 'Digital Electronics: Analog and Digital Circuits', LAST THIRD:
+// 'Interfacing Families' + 'The Analog Shadow' + 'The Doorstep', then quiz + exercises.
+// The solution-figure builders cf17NoiseMarginSvg(), cf17CounterWrapSvg() and
+// cf17InterfaceSvg() are defined in part-dld17-a.ts and referenced here by name.
+
+export const blocks17c: Block[] = [
+  { kind: 'heading', text: 'Interfacing Families' },
+  { kind: 'para', text: 'Real boards are rarely one-family: an older TTL board may feed a newer CMOS device, a low-power CMOS gate may drive a TTL peripheral. Interfacing families means checking, at *both* levels, whether the driver\'s guaranteed output satisfies the load\'s required input — $V_{OL(max)}$ below the load\'s $V_{IL(max)}$, $V_{OH(min)}$ above its $V_{IH(min)}$. Voltage is half the audit; current is the other half.' },
+  { kind: 'para', text: 'TTL driving CMOS at 5 V is the classic one-sided failure. The low side is comfortable: TTL guarantees $V_{OL(max)} = 0.4$ V and the CMOS input (CD4000 datasheet, 10% rails) accepts anything below $V_{IL(max)} = 1.5$ V — a margin of $1.5 - 0.4 = 1.1$ V. The high side collapses: TTL\'s $V_{OH(min)} = 2.4$ V must clear the CMOS $V_{IH(min)} = 3.5$ V and falls 1.1 V short, landing in the indeterminate band between 1.5 V and 3.5 V. The repair is a **pull-up resistor** to +5 V: when the TTL output releases the line, the resistor lifts the node toward 5 V, while the low level is untouched — the TTL output actively pulls down and wins.' },
+  { kind: 'callout', tone: 'warn', title: 'The 1.1 V that breaks TTL → CMOS', text: 'Keep the direction of failure straight. TTL to CMOS at 5 V: low fine — $V_{OL(max)}$ 0.4 V vs $V_{IL(max)}$ 1.5 V, a 1.1 V margin; high broken — $V_{OH(min)}$ 2.4 V vs $V_{IH(min)}$ 3.5 V, a 1.1 V deficit. Without a pull-up resistor the CMOS input judges an illegal 2.4 V; a board that "works in the morning and glitches after lunch" is often this interface, drifting with temperature.' },
+  { kind: 'para', text: 'The reverse direction, CMOS driving TTL, fails in the opposite currency. The voltage margins are magnificent: CMOS $V_{OL(max)} = 0.05$ V clears TTL\'s $V_{IL(max)} = 0.8$ V by 0.75 V, and CMOS $V_{OH(min)} = 4.95$ V clears TTL\'s $V_{IH(min)} = 2.0$ V by 2.95 V. But TTL inputs draw real current, and a CMOS output is a small transistor pair with finite *sourcing* capability; hang enough TTL inputs on one output and the current budget runs out before any voltage margin does. Each direction fails precisely where the other passed — voltage one way, current the other.' },
+  { kind: 'example', title: 'Illustration 3. Diagnose a TTL-to-CMOS interface and repair it with one resistor.', steps: [
+    'Take the datasheet sides: TTL output $V_{OL(max)} = 0.4$ V, $V_{OH(min)} = 2.4$ V; CMOS input $V_{IL(max)} = 1.5$ V, $V_{IH(min)} = 3.5$ V.',
+    'So, the low level passes: 0.4 V ≤ 1.5 V, with a margin of $1.5 - 0.4 = 1.1$ V.',
+    'Now, the high level fails: 2.4 V < 3.5 V — $3.5 - 2.4 = 1.1$ V short, inside the CMOS indeterminate band.',
+    'Check the repair: a pull-up to +5 V lifts the released node toward 5 V, above 3.5 V, while the TTL output still pulls low to 0.4 V — the low margin survives.',
+    'Hence, one resistor fixes the only failing level: the interface now clears both CMOS thresholds.',
+  ], answer: 'Low passes (margin 1.1 V); high fails by 1.1 V; a pull-up resistor to +5 V repairs it.' },
+
+  { kind: 'heading', text: 'The Analog Shadow' },
+  { kind: 'para', text: 'Seat 1.1 promised two clean levels; the noise margins are the contract that keeps the promise — signed, though, over analog reality. Start with the quantization tie-back: a voltage is not born digital. An 8-bit ADC over a 5 V swing divides it into $2^8 = 256$ levels, so the smallest change it notices is $5/256$ V = **19.531 mV** — seat 1.1\'s ladder steps 312.500 mV at 16 levels and 1.221 mV at 4,096. Everything between the steps — sensor drift, thermal noise — stays analog.' },
+  { kind: 'para', text: 'Two more intrusions ride along. **Rise time**: a real edge does not leap from 0.4 V to 2.4 V instantly; it climbs through the indeterminate region, and a gate sampling mid-climb sees ambiguity — fast clocks sample too early. **Ground bounce**: when many outputs switch at once, their return currents lift the shared, non-ideal ground, and a quiet gate sees its thresholds shift. Neither appears in a truth table; both are the daily weather of real hardware.' },
+  { kind: 'para', text: 'The deepest leak is **metastability: the flip-flop\'s forbidden window**. A flip-flop requires its input stable for a setup time before the clock edge and a hold time after; change it *inside* that window and the internal cross-coupled structure can land balanced between 0 and 1 — the output hovers, then resolves unpredictably. Seat 1.1 priced misreads of clean levels at about $3.091 \\times 10^{-5}$ per boundary; metastability is different — the signal arrived at the decision edge itself, and no margin can exclude the outcome, only lengthen the odds. That is the honest boundary: digital works because margins (0.4 V per level for TTL, 1.45 V for CMOS) and timing windows were engineered *around* the physics. Push past them, and the physics resumes the conversation.' },
+  { kind: 'terms', items: [
+    { term: 'Pull-up resistor', def: 'A resistor from a node to the +5 V rail that lifts a released node toward the rail, raising a TTL high above the CMOS $V_{IH(min)}$ of 3.5 V.' },
+    { term: 'Rise time', def: 'The time an edge takes to climb through the receiver\'s indeterminate band.' },
+    { term: 'Ground bounce', def: 'A momentary lift of the local ground reference from simultaneous switching currents through shared, non-ideal ground.' },
+    { term: 'Metastability', def: 'A flip-flop trapped between 0 and 1 by an input change inside the setup/hold window; the output hovers, then resolves unpredictably.' },
+  ] },
+
+  { kind: 'heading', text: 'The Doorstep' },
+  { kind: 'para', text: 'Everything this lesson built is the raw stock of the computer. Computer Organization assembles the datapath from exactly these parts: adders from the XOR (0110) and AND (0001) gates, registers from the flip-flops whose forbidden window we just met, ALUs that select between them — priced as you now can: 12 gates × 8 ns = 96 ns inside the 500 ns micro-cycle of a 2 MHz clock, and a 16-bit counter at 1 MHz ticking out 65.536 ms timebases for timers and baud-rate dividers.' },
+  { kind: 'para', text: 'Chapter 2, **"Boolean Algebra and Logic Gates"**, makes the algebra official. The six truth tables — AND 0001, OR 0111, NAND 1110, NOR 1000, XOR 0110, XNOR 1001 — become axioms; identities, De Morgan\'s laws, and the universality of NAND and NOR become theorems you can prove and exploit.' },
+  { kind: 'para', text: 'You can now read a logic-family datasheet and compute its noise margins, price a gate-chain delay and a counter wrap, weigh TTL against CMOS on fan-out and static power, and state where the analog world still leaks in. The quiz checks the numbers; the exercises put them to work.' },
+
+  { kind: 'quiz', title: 'Check yourself', items: [
+    {
+      q: 'A TTL 74xx output drives a CD4000-series CMOS input, both at 5 V. Which statement is correct?',
+      options: [
+        'Both levels pass: VOH 2.4 V clears VIH 3.5 V.',
+        'The low level fails: VOL 0.4 V exceeds VIL 1.5 V.',
+        'A pull-up is needed because VOL 0.4 V sits too far below VIL 1.5 V.',
+        'CMOS driving TTL fails identically, so the interface is hopeless either way.',
+        'Low passes (VOL 0.4 V vs VIL 1.5 V) but high fails (VOH 2.4 V vs VIH 3.5 V) until a pull-up lifts it toward 5 V.',
+      ],
+      answer: 4,
+      explain: 'The low level passes: 0.4 V is below 1.5 V with 1.1 V to spare. The high level fails: 2.4 V is 1.1 V short of 3.5 V, in the indeterminate band; a pull-up to +5 V repairs it. Option 0: 2.4 V does not clear 3.5 V. Option 1: 0.4 V is below, not above, 1.5 V. Option 2: wrong failing level — the pull-up fixes the high side. Option 3: the reverse direction passes on voltage (0.75 V, 2.95 V), limited only in current.',
+    },
+    {
+      q: 'A 74HC CMOS output drives TTL 74xx inputs; the voltage margins are generous. What limits the fan-out?',
+      options: [
+        'Voltage: VOHmin 4.95 V is below the TTL VIHmin 2.0 V.',
+        'Voltage: VOLmax 0.05 V is above the TTL VILmax 0.8 V.',
+        'Current: margins pass (0.75 V low, 2.95 V high), but the CMOS output\'s limited sourcing current runs out over many TTL inputs.',
+        'Power: each TTL input burns about 10 mW static, overheating the driver.',
+        'Timing: the 8 ns per-gate delay accumulates past 12 loads.',
+      ],
+      answer: 2,
+      explain: 'The voltage audit passes both ways — 0.8 − 0.05 = 0.75 V, 4.95 − 2.0 = 2.95 V — so the cap is current: TTL inputs draw current the small CMOS output stage cannot supply indefinitely. Option 0: 4.95 V clears 2.0 V by 2.95 V. Option 1: 0.05 V is far below 0.8 V. Option 3: the ~10 mW is a TTL gate\'s own dissipation, not a load. Option 4: chain delay (12 × 8 ns = 96 ns) is not fan-out.',
+    },
+    {
+      q: 'An 8-bit ADC spans a 5 V swing. What is its quantization step in seat 1.1\'s resolution ladder?',
+      options: [
+        '19.531 mV — 5 V divided by 2^8 = 256 levels.',
+        '312.500 mV — the step of an 8-bit converter.',
+        '1.221 mV — the smallest step an 8-bit ADC can reach.',
+        '0.500 V — the universal step of any 5 V converter.',
+        '2.500 V — the step between the two logic levels.',
+      ],
+      answer: 0,
+      explain: 'An 8-bit converter divides 5 V into 256 levels: 5/256 V = 19.531 mV. Option 1: 312.500 mV is the 4-bit step (16 levels). Option 2: 1.221 mV is the 12-bit step (4,096 levels). Option 3: the step depends on resolution — 0.500 V belongs to 10 levels. Option 4: 2.500 V is seat 1.1\'s two-level logic spacing, not an ADC step.',
+    },
+    {
+      q: 'A flip-flop\'s data input changes inside the setup/hold window around the clock edge. What can happen?',
+      options: [
+        'Nothing: it holds its old value forever.',
+        'Nothing: it cleanly captures the new value, slightly late.',
+        'The gate burns about 10 mW of extra static power while deciding.',
+        'The output may hover at an intermediate voltage for an unpredictable time before resolving to 0 or 1 — metastability, the forbidden window.',
+        'The counter fed by it wraps every 65.536 ms.',
+      ],
+      answer: 3,
+      explain: 'Inside the window the cross-coupled structure can land balanced between levels: the output hovers, then resolves unpredictably — metastability, mitigated but never excluded. Option 0: it does resolve, just unpredictably. Option 1: clean capture is guaranteed only outside the window. Option 2: the ~10 mW is TTL static dissipation, unrelated. Option 4: the 65.536 ms wrap is the 2^16 counter\'s period at 1 MHz — a timing fact, not this failure.',
+    },
+    {
+      q: 'From the TTL datasheet-typical levels VOHmin 2.4 V and VIHmin 2.0 V, what is the high-level noise margin NM_H?',
+      options: [
+        '1.45 V',
+        '0.4 V',
+        '0.8 V',
+        '2.4 V',
+        '2.95 V',
+      ],
+      answer: 1,
+      explain: 'NM_H = VOHmin − VIHmin = 2.4 − 2.0 = 0.4 V, the same margin TTL guarantees low-side (NM_L = 0.8 − 0.4). Option 0: 1.45 V is the CMOS margin (4.95 − 3.5). Option 2: 0.8 V is TTL\'s VILmax, a threshold. Option 3: 2.4 V is VOHmin itself. Option 4: 2.95 V is the CMOS-driving-TTL high margin (4.95 − 2.0).',
+    },
+  ] },
+
+  { kind: 'exercises', title: 'Exercises', sets: [
+    {
+      level: 'L1',
+      questions: [
+        {
+          q: 'From the TTL 5 V datasheet-typical levels — VILmax 0.8 V, VIHmin 2.0 V, VOLmax 0.4 V, VOHmin 2.4 V — compute both noise margins, and compare them with the CD4000 CMOS set (VILmax 1.5 V, VIHmin 3.5 V, VOLmax 0.05 V, VOHmin 4.95 V).',
+          solution: [
+            'Take the gap definitions: $NM_L = V_{IL(max)} - V_{OL(max)}$ and $NM_H = V_{OH(min)} - V_{IH(min)}$.',
+            'So, TTL: $NM_L = 0.8 - 0.4 = 0.4$ V and $NM_H = 2.4 - 2.0 = 0.4$ V.',
+            'Now, CMOS: $NM_L = 1.5 - 0.05 = 1.45$ V and $NM_H = 4.95 - 3.5 = 1.45$ V.',
+            'Check: both families pass at both levels, but 1.45 V is about 3.6× TTL\'s 0.4 V — the thresholds sit symmetrically on CMOS\'s rail-hugging levels.',
+            'Hence, TTL guards each level with 0.4 V; CMOS carries 1.45 V per level, the reserve that let it take over TTL\'s markets.',
+          ],
+          answer: 'TTL: NM_L = NM_H = 0.4 V; CMOS: NM_L = NM_H = 1.45 V.',
+          figures: [
+            { caption: 'Noise-margin panels for TTL and CMOS: each margin is the gap between a driver\'s guaranteed output and the load\'s required input.', svg: cf17NoiseMarginSvg() },
+          ],
+        },
+      ],
+    },
+    {
+      level: 'L2',
+      questions: [
+        {
+          q: 'A 2^16 counter is fed by a 1 MHz clock. How often does it wrap, and why is that interval useful?',
+          solution: [
+            'Take the two facts: $2^{16} = 65{,}536$ counts, and a 1 MHz clock has a period of 1 µs.',
+            'So, one full sweep costs 65,536 × 1 µs = 65,536 µs.',
+            'Now, convert: 65,536 µs = 0.065536 s = 65.536 ms.',
+            'Check: one count per clock period gives 65,536 × 1 µs = 65.536 ms — the pinned wrap of 0.065536 s.',
+            'Hence, a free 65.536 ms timebase — how counters become timers and baud-rate dividers.',
+          ],
+          answer: 'It wraps every 65.536 ms (0.065536 s).',
+          figures: [
+            { caption: 'The 2^16 counter wrap timeline: 65,536 counts of 1 µs each, one full sweep every 65.536 ms.', svg: cf17CounterWrapSvg() },
+          ],
+        },
+        {
+          q: 'A TTL 74xx output drives a CD4000 CMOS input at 5 V. Which level passes, which fails, and what single component repairs the failure?',
+          solution: [
+            'Take the two datasheet sides: TTL out — 0.4 V low, 2.4 V high; CMOS in — 1.5 V low, 3.5 V high.',
+            'So, the low level passes: 0.4 V ≤ 1.5 V, margin $1.5 - 0.4 = 1.1$ V.',
+            'Now, the high level fails: 2.4 V < 3.5 V — $3.5 - 2.4 = 1.1$ V short, inside the indeterminate band.',
+            'Check the repair: a pull-up to +5 V lifts the released node above 3.5 V; the TTL output still pulls low to 0.4 V, so the low margin survives.',
+            'Hence, one pull-up resistor fixes the failing high level; the interface then clears both CMOS thresholds.',
+          ],
+          answer: 'Low passes (margin 1.1 V); high fails by 1.1 V; a pull-up resistor to +5 V repairs it.',
+          figures: [
+            { caption: 'TTL to CMOS: the high level fails at 2.4 V vs 3.5 V until the pull-up resistor lifts it toward 5 V.', svg: cf17InterfaceSvg() },
+          ],
+        },
+      ],
+    },
+    {
+      level: 'L3',
+      questions: [
+        {
+          q: 'A board is built from 10,000 gates. Compare total static power in TTL (~10 mW per gate) versus CMOS (~10 nW per gate), and state the same-family fan-outs (TTL 74xx: 10 inputs; 74HC: 50 inputs).',
+          solution: [
+            'Take the per-gate static powers and the gate count of 10,000.',
+            'So, the TTL board idles at 10,000 × 10 mW = 100,000 mW = 100 W.',
+            'Now, the CMOS board idles at 10,000 × 10 nW = 100,000 nW = 0.1 mW = 100 µW.',
+            'Check: 10 mW / 10 nW = $10^6$ — a million-to-one — and 100 W vs 100 µW preserves it; fan-outs are 10 and 50.',
+            'Hence, CMOS wins static power by a million-to-one and fan-out by 50 to 10 — why CMOS took the world.',
+          ],
+          answer: 'TTL ≈ 100 W vs CMOS ≈ 100 µW static (million-to-one); fan-out 10 vs 50.',
+        },
+        {
+          q: 'CMOS drives TTL: compute both voltage margins (CMOS VOLmax 0.05 V, VOHmin 4.95 V; TTL VILmax 0.8 V, VIHmin 2.0 V) and explain why the fan-out is nonetheless limited.',
+          solution: [
+            'Take the driver\'s output levels and the load\'s input thresholds for CMOS to TTL.',
+            'So, $NM_L = 0.8 - 0.05 = 0.75$ V and $NM_H = 4.95 - 2.0 = 2.95$ V — both generous.',
+            'Now, the catch: TTL inputs draw current, and the CMOS output\'s sourcing capability is finite — enough loads exhaust the current budget before any voltage margin.',
+            'Check the symmetry: TTL to CMOS failed on voltage (2.4 V vs 3.5 V) and passed on current; CMOS to TTL passes on voltage and fails on current.',
+            'Hence, 0.75 V and 2.95 V do not by themselves license a large fan-out; the sourcing current decides it.',
+          ],
+          answer: 'NM_L = 0.75 V and NM_H = 2.95 V; fan-out is capped by the CMOS output\'s current sourcing, not by voltage.',
+        },
+      ],
+    },
+  ] },
+]
+
+
+export const blocks1Rc: Block[] = [
+  { kind: 'heading', text: 'The Electronics Floor, Recalled' },
+  { kind: 'para', text: 'The unit closed by grounding every abstraction in voltages you can measure. Seat 1.7&#39;s datasheet arithmetic is two lines: TTL guarantees its input low below 0.8 V and its output low above no more than 0.4 V, so the low noise margin is $0.8 - 0.4 = 0.4$ V; the high side prices the same, $2.4 - 2.0 = 0.4$ V. CMOS at 10 percent rails swings far wider: $1.5 - 0.05 = 1.45$ V low and $4.95 - 3.5 = 1.45$ V high &#8212; three and a half times the margin, which is the quantitative reason CMOS shrugs at the noise TTL sweats over.' },
+  { kind: 'para', text: 'The gate layer sits on those margins, and its entire content is six pinned rows: AND answers 0001, OR 0111, NAND 1110, NOR 1000, XOR 0110, XNOR 1001 across inputs 00, 01, 10, 11 &#8212; with NOT turning 1 into 0 and 0 into 1. Timing layered on top: a 1 kHz clock ticks every 1 ms and 1 MHz every 1 us; twelve gates at 8 ns each chain into 96 ns, comfortably inside the 500 ns micro-cycle a 2 MHz clock allots; and a $2^{16}$ counter fed at 1 MHz wraps every 0.065536 s &#8212; 65.536 ms, the same $2^{16}$ census seat 1.1 pinned as 65,536.' },
+  { kind: 'table', caption: 'The family scoreboard, recalled: margins, drive, power and the timing witnesses.', head: ['property', 'TTL 74xx', 'CMOS CD4000 / 74HC'], rows: [
+    ['noise margins', 'NM_L 0.4 V, NM_H 0.4 V', 'NM_L 1.45 V, NM_H 1.45 V'],
+    ['fan-out (same family)', '10 inputs', '50 inputs'],
+    ['static power per gate', '~10 mW', '~10 nW'],
+    ['gate-chain witness', '12 gates at 8 ns = 96 ns', 'same chain, inside the 500 ns micro-cycle'],
+    ['counter witness', '2^16 at 1 MHz wraps 65.536 ms', 'identical arithmetic'],
+  ] },
+  { kind: 'para', text: 'Interfacing closed the loop with a warning worth keeping: TTL&#39;s $V_{OH}$ of 2.4 V cannot satisfy CMOS&#39;s $V_{IH}$ of 3.5 V &#8212; a 1.1 V deficit that a pull-up resistor repairs &#8212; while the reverse direction passes on margins but pays in sourcing current, which caps fan-out below the datasheet&#39;s 50. And the analog shadow keeps its claim: the 8-bit converter&#39;s 19.531 mV step, rise times, ground bounce and the flip-flop&#39;s forbidden window are all seats 1.1 and 1.7 agreeing that the clean two-level world is a *managed* approximation, priced and defended, not granted.' },
+  { kind: 'heading', text: 'The Self-Test and the Bridge' },
+  { kind: 'para', text: 'The honest audit is a checklist, not a feeling. Each item below is a skill the unit taught and the exercises beneath will exercise; pass every one cold &#8212; no notes, no peeking at the seats &#8212; and unit 1 is genuinely yours.' },
+  { kind: 'list', marker: 'decimal', items: [
+    'State the two-level trade and compute a noise margin or an ADC step from the census.',
+    'Run both conversion ladders and verify by the check-back; regroup binary into octal and hex.',
+    'Form r&#39;s complements in any base, subtract by adding, and detect overflow by its signature.',
+    'Encode and decode an IEEE 754 single by hand, naming sign, biased exponent and fraction.',
+    'Compute parity, measure a Hamming distance, and decode a (7,4) word by its syndrome.',
+    'Encode and add in BCD with the +6 law; convert binary to Gray and back.',
+    'Pack characters into a register and explain what a transfer copies.',
+    'Read a logic-family datasheet: margins, fan-out, power, a gate-chain delay, a counter wrap.',
+  ] },
+  { kind: 'para', text: 'The bridge ahead is short and strong. Chapter 2, **Boolean Algebra and Logic Gates**, takes the six truth tables of seat 1.7 and does something remarkable: it turns them into an algebra. AND becomes multiplication on the set {0, 1}, XOR becomes addition mod 2, NAND and NOR become universal actors from which every other gate is built, and identities like absorption and De Morgan&#39;s laws let a circuit be *simplified on paper* before a single transistor is priced. Unit 1 gave you the spelling; chapter 2 gives you the grammar.' },
+  { kind: 'example',
+    title: 'Illustration 3. The gate rows are algebra in disguise',
+    steps: [
+      'Take the AND row 0001 from the pins: it is exactly the multiplication table of {0, 1} &#8212; $0 \\cdot 0 = 0$, $0 \\cdot 1 = 0$, $1 \\cdot 1 = 1$.',
+      'Now, read XOR&#39;s row 0110 as addition modulo 2: $0 \\oplus 0 = 0$, $0 \\oplus 1 = 1$, $1 \\oplus 0 = 1$, $1 \\oplus 1 = 0$ &#8212; the same XOR seat 1.5 used for parity and seat 1.6 for Gray conversion.',
+      'So, the connection: one operation table served arithmetic (parity, Gray), and chapter 2 will serve simplification (theorems over the same table).',
+      'Now, check the universality claim is plausible: NAND&#39;s row 1110 is AND&#39;s row 0001 inverted &#8212; so NOT exists already, and NOT + NAND can compose AND and OR.',
+      'Hence the bridge holds: the algebra of chapter 2 is not new hardware, it is new *license* over the rows you already know.',
+    ],
+    answer: 'AND = multiply on {0,1}, XOR = add mod 2, NAND = inverted AND &#8212; chapter 2&#39;s algebra operates on seat 1.7&#39;s pinned rows.' },
+  { kind: 'quiz', title: 'Check yourself', items: [
+    { q: 'Re-running the division ladder on $(725)_{10}$, which stopping rule and resulting width are correct?', options: ['stop when the remainder is 0; 10 bits', 'stop after exactly 10 divisions; 10 bits', 'stop when the remainder repeats; 12 bits', 'stop when the quotient reaches 0; 10 bits', 'stop when the quotient is odd; 9 bits'], answer: 3, explain: 'The integer ladder divides while the quotient is nonzero; the last division $1 \\div 2$ leaves quotient 0 and remainder 1, and the upward read gives $(1011010101)_2$ &#8212; 10 bits because $2^9 = 512 \\le 725 < 2^{10}$. (a) is the classic slip: a remainder of 0 can appear mid-ladder and is never the stop signal; (b) counts a coincidence &#8212; ten divisions happen to occur here, but the rule is the zero quotient, and "exactly 10" fails for 183 (8 divisions); (c) belongs to the fraction ladder, where repetition is the honest outcome; (e) reads a property nothing in the ladder tracks.' },
+    { q: 'Sign-extending $-5$ from 4 bits $(1011)_2$ to 8 bits gives:', options: ['$(00001011)_2$', '$(10001011)_2$', '$(11110101)_2$', 'it cannot be extended', '$(11111011)_2$'], answer: 4, explain: 'Two&#39;s-complement extension copies the sign bit into every new cell: 1011 &#8594; 11111011, which still reads $-5$ (the byte weighs $-128 + 64 + 32 + 16 + 8 + 2 + 1 = -5$) &#8212; so (e) is right. (a) is zero-extension, which flips the value to $+11$; (b) keeps the old sign cell but zero-fills the rest, reading $-117$ &#8212; neither the rule nor the value; (c) inverts the extended bits, reading $-11$; (d) is false &#8212; two&#39;s complement is exactly the encoding where extension is always defined, as seat 1.3&#39;s pinned witness $(1011) \\to (11111011)$ shows.' },
+    { q: 'The one-ulp witness, recalled bit-exact: what does $0.1 + 0.2$ store as a double?', options: ['exactly 0.3', '0x3FD3333333333334 &#8212; one ulp above 0.3', "0x3FD3333333333333 &#8212; identical to 0.3's encoding", 'NaN from the rounding', '0x3FC999999999999A &#8212; the sum collapsed toward 0.2'], answer: 1, explain: 'The rounded sum lands at 0x3FD3333333333334 while 0.3 itself encodes as 0x3FD3333333333333 &#8212; adjacent doubles, which is why the printed residue $0.1 + 0.2 - 0.3$ is $6 \\times 10^{-17}$, not zero &#8212; so (b) is right. (a) is the equality myth seat 1.4 dismantled; (c) would make the residue exactly zero &#8212; also a myth; (d) is impossible &#8212; nothing here is not-a-number; (e) is 0.2&#39;s own encoding, a pattern the sum never visits.' },
+    { q: 'A received Hamming(7,4) word reads 1111001, and the syndrome walk computes $s_1 = 1$, $s_2 = 1$, $s_4 = 0$. What is the corrected codeword and its data?', options: ['1101001 with data 0001', '1111111 with data 1111', '0110011 with data 1011', '1111001 &#8212; no error, syndrome zero', '1100001 with data 0001'], answer: 0, explain: 'The syndrome $s_4 s_2 s_1 = 011_2 = 3$ names position 3; flipping it turns 1111001 into 1101001 &#8212; the pinned codeword for data 0001 &#8212; and data positions 3, 5, 6, 7 read 0001. (b) and (c) are the codewords of 1111 and 1011, different data entirely; (d) misreads a nonzero syndrome as clean &#8212; syndrome zero is the no-error verdict, and 011 is not zero; (e) flips the wrong cell (position 5), leaving the syndrome nonzero.' },
+    { q: 'A 12-gate chain runs at 8 ns per gate inside a micro-cycle clocked at 2 MHz. What is the honest verdict?', options: ['96 ns exceeds the micro-cycle &#8212; the chain fails', '96 ns fills the period with no headroom', '96 ns fits &#8212; under 20 percent of the 500 ns period', 'the chain actually needs 960 ns', 'the timing cannot be priced from the pins'], answer: 2, explain: 'Twelve gates at 8 ns chain to $12 \\times 8 = 96$ ns; a 2 MHz clock allots $1/2{,}000{,}000 = 500$ ns per micro-cycle; $96 < 500$ with roughly 80 percent headroom. (a) inverts the comparison; (b) would need 96 = 500, absurd; (d) multiplies by ten &#8212; that is ten chains, not one; (e) is false &#8212; both numbers are pinned, 96 ns and 500 ns, and their quotient is the whole verdict.' },
+  ] },
+  { kind: 'exercises', title: 'Exercises', sets: [
+    { level: 'L1', questions: [
+      { q: 'Compute the even-parity and odd-parity bits for the byte 0x35 = 00110101.', solution: [
+        'Take the byte 00110101 and count its ones: positions with 1 are $b_5, b_3, b_2, b_0$ &#8212; four ones, the pinned count.',
+        'So, even parity makes the total even: $4$ is already even, so the even-parity bit is 0 (total 4, even &#8212; the pinned verdict).',
+        'Now, odd parity makes the total odd: $4 + 1 = 5$, so the odd-parity bit is 1 (total 5, odd &#8212; pinned).',
+        'Check: the two bits must always differ &#8212; 0 and 1 here, as the pins show for every byte with an even one-count.',
+        'Hence 0x35 ships as 0 00110101 under even parity and 1 00110101 under odd parity.',
+      ], answer: 'even-parity bit 0, odd-parity bit 1' },
+      { q: 'Add the digits 8 and 9 in BCD and apply the correction law.', solution: [
+        'Take the pinned digit codes: $8 \\to 1000$ and $9 \\to 1001$.',
+        'So, the raw binary add: $1000 + 1001 = 1\\,0001$ &#8212; a carry leaves the nibble, trigger B of the +6 law.',
+        'Now, repair: nibble $0001 + 0110 = 0111$; the carry 1 stands for the tens decade.',
+        'Now, read back: decades 1 and 7 spell $17$ &#8212; exactly $8 + 9$, the pinned witness.',
+        'Check: the repaired nibble 0111 is legal (0000&#8211;1001), and the decimal reading matches the binary sum $17$. Hence the law closed the gap.',
+      ], answer: '1000+1001 = 1 0001, +0110 gives 0001 0111 = 17' },
+    ] },
+    { level: 'L2', questions: [
+      { q: 'Using 10&#39;s complement arithmetic on four digits, compute $4520 - 8340$ and state the sign of the result.', solution: [
+        'Take the subtrahend&#39;s 10&#39;s complement: $10^4 - 8340 = 1660$.',
+        'So, add: $4520 + 1660 = 6180$ &#8212; no end carry appears.',
+        'Now, read the verdict: no carry means the true result is negative; its magnitude is $10^4 - 6180 = 3820$.',
+        'Now, check the sign against ordinary arithmetic: $4520 - 8340 = -3820$ &#8212; the pinned witness, negative as diagnosed.',
+        'Hence $4520 - 8340 = -(3820)$, and the complement machine reported it by refusing the carry.',
+      ], answer: '-3820 (no end carry &#8594; negative result)' },
+      { q: 'Encode $-110.75$ as an IEEE 754 single by hand, field by field.', solution: [
+        'Take the magnitude into binary: $110.75 = 1101110.11_2$ &#8212; the pinned expansion.',
+        'So, normalize: $1101110.11 = 1.10111011 \\times 2^6$ &#8212; the binary point walks six places left.',
+        'Now, the sign bit: negative, so $s = 1$.',
+        'Now, the exponent field: $6 + 127 = 133 = 10000101_2$ &#8212; the bias 127 doing its pinned work.',
+        'Now, the fraction: the mantissa after the leading 1 is 10111011, padded to 23 bits &#8212; 10111011000000000000000.',
+        'Check: assemble $1\\,10000101\\,10111011000000000000000$; regrouping in fours gives 1100 0010 1101 1101 1000... = 0xC2DD8000 &#8212; the pinned hex.',
+        'Hence $-110.75$ stores as 0xC2DD8000, every field accounted for.',
+      ], answer: '0xC2DD8000 (sign 1, exponent field 133, fraction 10111011000...0)' },
+    ] },
+    { level: 'L3', questions: [
+      { q: 'A Hamming(7,4) receiver takes the word 1111001. Decode it: find the syndrome, correct the word, and read the data.', figures: [{ caption: 'The syndrome walk: parity votes 1, 1, 0 name position 3; the flip restores 1101001 with data 0001.', svg: cf1RHammingSvg() }], solution: [
+        'Take the received word into its positions: $p_1 = 1, p_2 = 1, d_3 = 1, p_4 = 1, d_5 = 0, d_6 = 0, d_7 = 1$ &#8212; note $d_3$ arrived as 1, but no legal codeword for data 0001 looks like this.',
+        'So, vote the parity circles: $s_1 = 1 \\oplus 1 \\oplus 0 \\oplus 1 = 1$ (positions 1, 3, 5, 7); $s_2 = 1 \\oplus 1 \\oplus 0 \\oplus 1 = 1$ (positions 2, 3, 6, 7); $s_4 = 1 \\oplus 0 \\oplus 0 \\oplus 1 = 0$ (positions 4, 5, 6, 7).',
+        'Now, read the syndrome: $s_4 s_2 s_1 = 011_2 = 3$ &#8212; position 3 is guilty, and the pins promise the syndrome equals the position.',
+        'Now, correct: flip position 3 &#8212; $1111001 \\to 1101001$, the pinned codeword for data 0001.',
+        'Check: re-vote on 1101001 gives $s_1 = s_2 = s_4 = 0$ &#8212; clean; and the word sits in the pinned set (0000&#8594;0000000, 0001&#8594;1101001, 1011&#8594;0110011, 1111&#8594;1111111).',
+        'Hence the corrected codeword is 1101001 and the delivered data is 0001.',
+      ], answer: 'syndrome 3; corrected word 1101001; data 0001' },
+      { q: 'Run the full division ladder on $(725)_{10}$: produce the binary, verify by the check-back, then regroup to octal and hex.', figures: [{ caption: 'The ten-step ladder for 725: each row divides by 2, the bit column reads upward to 1011010101.', svg: cf1RConvertSvg() }], solution: [
+        'Take 725 down the ladder: $725 \\to 362$ r 1, $362 \\to 181$ r 0, $181 \\to 90$ r 1, $90 \\to 45$ r 0, $45 \\to 22$ r 1, $22 \\to 11$ r 0, $11 \\to 5$ r 1, $5 \\to 2$ r 1, $2 \\to 1$ r 0, $1 \\to 0$ r 1.',
+        'So, read upward: $(1011010101)_2$ &#8212; ten bits, the pinned spelling.',
+        'Now, the check-back: weights under ones are $512 + 128 + 64 + 16 + 4 + 1 = 725$ &#8212; exact.',
+        'Now, regroup by threes from the right: 1 011 010 101 &#8594; $(1325)_8$, the pinned octal.',
+        'Now, regroup by fours: 1011 0101 01 &#8594; padded 10 1101 0101 &#8594; $(2\\text{D}5)_{16}$, the pinned hex.',
+        'Check: $(2\\text{D}5)_{16} = 2 \\cdot 256 + 13 \\cdot 16 + 5 = 512 + 208 + 5 = 725$ &#8212; all four spellings agree.',
+        'Hence $(725)_{10} = (1011010101)_2 = (1325)_8 = (2\\text{D}5)_{16}$, the full pinned round trip.',
+      ], answer: '725 = 1011010101 in binary = (1325)8 = (2D5)16, check-back verified' },
+    ] },
+  ] },
+]
+
+
 export const lesson11: Lesson = {
   id: 'dld-why-two-levels',
   number: '1.1',
@@ -2057,19 +4073,58 @@ export const lesson14: Lesson = {
   blocks: [...blocks14a, ...blocks14b, ...blocks14c],
 }
 
+export const lesson15: Lesson = {
+  id: 'dld-error-detection-and-correction',
+  number: '1.5',
+  title: 'Error Detection and Correction: Parity, Hamming',
+  concepts: ['parity even and odd', 'XOR as the parity computer', 'Hamming distance', 'the d >= t+1 and d >= 2t+1 laws', 'Hamming(7,4) construction', 'syndrome decoding', 'sphere-packing bound', 'reliability arithmetic'],
+  objectives: ['compute even and odd parity for any byte', 'state and apply the two distance laws', 'build and decode Hamming(7,4) by the syndrome', 'price a code with the sphere-packing table'],
+  prerequisites: ['dld-why-two-levels', 'dld-complements-and-signed-representation'],
+  sources: ['cs-dld-mano-ch1', 'cs-dld-csapp-ch2', 'cs-dld-gate-s2'],
+  blocks: [...blocks15a, ...blocks15b, ...blocks15c],
+}
+
+export const lesson16: Lesson = {
+  id: 'dld-binary-codes-and-storage-registers',
+  number: '1.6',
+  title: 'Binary Codes and Storage Registers',
+  concepts: ['weighted vs non-weighted codes', 'BCD 8421', 'the six invalid BCD words', 'BCD +6 correction', 'excess-3 self-complementing', 'Gray code single-step property', 'binary-Gray conversion', 'ASCII and UTF-8', 'register transfer'],
+  objectives: ['encode and decode BCD, excess-3 and Gray by hand', 'apply the BCD +6 correction law', 'pack characters into a 32-bit register', 'explain what a register transfer copies'],
+  prerequisites: ['dld-number-base-conversions', 'dld-complements-and-signed-representation'],
+  sources: ['cs-dld-mano-ch1', 'cs-dld-csapp-ch2', 'cs-dld-gate-s2'],
+  blocks: [...blocks16a, ...blocks16b, ...blocks16c],
+}
+
+export const lesson17: Lesson = {
+  id: 'dld-digital-electronics-analog-digital-circuits',
+  number: '1.7',
+  title: 'Digital Electronics: Analog and Digital Circuits',
+  concepts: ['transistors as switches', 'logic families TTL and CMOS', 'datasheet voltage levels', 'noise margins NM_L and NM_H', 'the six gate truth tables', 'clock period and propagation delay', 'fan-out and static power', 'family interfacing', 'the analog shadow'],
+  objectives: ['read a logic-family datasheet and compute noise margins', 'reproduce the six canonical truth tables', 'price a gate-chain delay and a counter wrap', 'compare TTL and CMOS on fan-out and power'],
+  prerequisites: ['dld-why-two-levels', 'dld-number-base-conversions'],
+  sources: ['cs-dld-mano-ch1', 'cs-dld-gate-s2', 'cs-dld-csapp-ch2'],
+  blocks: [...blocks17a, ...blocks17b, ...blocks17c],
+}
+
+export const lesson1R: Lesson = {
+  id: 'dld-unit-1-completion-review',
+  number: '1.R',
+  title: 'Unit 1 Completion Review',
+  concepts: ['the unit arc', 'cross-seat connections', 'review drills on the pinned witnesses', 'whole-unit self-test', 'the bridge to Boolean algebra'],
+  objectives: ['recompute the flagship conversions, codes and circuits cold', 'name the connection each seat feeds the next', 'pass a whole-unit self-test'],
+  prerequisites: ['dld-why-two-levels', 'dld-number-base-conversions', 'dld-complements-and-signed-representation', 'dld-floating-point-fraction-and-exponent', 'dld-error-detection-and-correction', 'dld-binary-codes-and-storage-registers', 'dld-digital-electronics-analog-digital-circuits'],
+  sources: ['cs-dld-mano-ch1', 'cs-dld-csapp-ch2', 'cs-dld-gate-s2', 'cs-dld-ieee754'],
+  blocks: [...blocks1Ra, ...blocks1Rb, ...blocks1Rc],
+}
+
 export const chapter1: Chapter = {
   number: 1,
   slug: 'binary-systems',
   title: 'Binary Systems',
-  summary: 'The digital idea: why two levels price better than ten. Binary numbers and base conversions (the honest craft, cross-referenced to Arithmetic and Number Systems), octal and hexadecimal as compression of binary, complements and signed representation with fixed-point pricing, floating-point representation (the fraction and the exponent - the IEEE 754 guard bits cross-referenced to Computer Organization and Architecture\'s arithmetic chapter), binary codes (BCD, Gray, excess-3), error detection and correction codes (parity and the Hamming distance priced - COA grows it onto memory), and storage registers - the medium the whole shelf is written in.',
-  status: 'in-progress',
+  summary: 'The digital idea: why two levels price better than ten. Binary numbers and base conversions (the honest craft, cross-referenced to Arithmetic and Number Systems), octal and hexadecimal as compression of binary, complements and signed representation with fixed-point pricing, floating-point representation (the fraction and the exponent - the IEEE 754 guard bits cross-referenced to Computer Organization and Architecture\'s arithmetic chapter), error detection and correction (parity, Hamming distance, the (7,4) syndrome, sphere-packing - COA grows it onto memory), binary codes (BCD and its +6 correction, excess-3, Gray, ASCII and UTF-8) and storage registers, closing at the analog/digital boundary where the electronics floor meets Computer Organization\'s datapath.',
+  status: 'complete',
   lessons: [
-    lesson11, lesson12, lesson13, lesson14,
+    lesson11, lesson12, lesson13, lesson14, lesson15, lesson16, lesson17, lesson1R,
   ],
-  plannedLessons: [
-    'Error Detection and Correction: Parity, Hamming',
-    'Binary Codes and Storage Registers',
-    'Digital Electronics: Analog and Digital Circuits',
-    'Unit 1 Completion Review',
-  ],
+  plannedLessons: [],
 }
