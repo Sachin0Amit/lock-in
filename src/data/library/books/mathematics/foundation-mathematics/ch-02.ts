@@ -47,7 +47,14 @@ export const chapter02: Chapter = {
       blocks: [
         {
           kind: 'para',
-          text: 'Addition is the first operation humanity ever performed on numbers — older than numerals, older than writing. The herder from Lesson 1.1 who tallied the flock at dawn and again at dusk faced an addition problem the moment two herds merged: how many animals *altogether*? Notice what the question asks. It does not ask for the sheep one by one; it asks for a **new number built from two old ones**. Addition is the operation of combining quantities, and the number it produces is called the **sum**.',
+          text: 'Addition is the first operation humanity ever performed on numbers — older than numerals, older than writing. The herder from Lesson 1.1 who tallied the flock at dawn and again at dusk faced an addition problem the moment two herds merged: how many animals *altogether*? Notice what the question asks. It does not ask for the sheep one by one; it asks for a **new number built from two old ones**. Addition is the operation of combining quantities, and the number it produces is called the **sum**. The collage below freezes that dawn moment: two flocks still on their own hills, the merge — and the evening recount — still ahead.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-2-1-merging-flocks.webp',
+          alt: 'A paper-cut collage of two flocks of sheep descending opposite torn-paper hills, amber and olive-green layered paper, toward a single herder holding a staff where the flocks meet in the center valley.',
+          caption:
+            'The herder\'s addition problem, drawn as a paper-cut collage. Two flocks descend their own hills and converge where the herder stands — the moment two quantities become one question: *how many altogether?* The picture fixes the three roles this lesson tracks: the two separate flocks are the addends, the merge is the operation, and the combined herd the evening count will name is the sum.',
         },
         {
           kind: 'para',
@@ -471,6 +478,56 @@ export const chapter02: Chapter = {
                     'Sum: $500$, with two carries, each a 1.',
                     'Notice both written digits in the middle are zeros — genuine placeholder digits, and a favourite quick-check target: whenever a column total hits exactly 10, the written digit is 0 and the carry is 1.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The column walk of 342 + 158: ones 2 + 8 = 10 and tens 4 + 5 + 1 = 10, so both middle written digits are zeros and each of those columns hands exactly one carry leftward; the hundreds column 3 + 1 + 1 = 5 finishes carry-free. Sum: 500.',
+                      svg: (() => {
+                        const cols = [
+                          { name: 'hundreds', cx: 120, top: '3', bot: '1', sum: '5', carry: true },
+                          { name: 'tens', cx: 260, top: '4', bot: '5', sum: '0', carry: true },
+                          { name: 'ones', cx: 400, top: '2', bot: '8', sum: '0', carry: false },
+                        ]
+                        const notes = [
+                          { chip: 'ones', l1: '2 + 8 = 10', l2: 'write 0, carry 1', y: 88 },
+                          { chip: 'tens', l1: '4 + 5 + 1 = 10', l2: 'write 0, carry 1', y: 148 },
+                          { chip: 'hundreds', l1: '3 + 1 + 1 = 5', l2: 'no carry', y: 208 },
+                        ]
+                        return `<svg viewBox="0 0 860 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column addition of 342 and 158: the ones column totals 10 and the tens column totals 10, so both middle written digits are zeros with a carry of 1 each, and the sum is 500">
+  <defs><marker id="l1q1-carry" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>
+  <g fill="currentColor">
+    <text x="58" y="117" font-size="14" opacity="0.75" text-anchor="end">342</text>
+    <text x="58" y="173" font-size="14" opacity="0.75" text-anchor="end">158</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.5" fill="none">
+    ${cols.map(c => `<rect x="${c.cx - 55}" y="88" width="110" height="44" rx="6"/><rect x="${c.cx - 55}" y="144" width="110" height="44" rx="6"/>`).join('\n    ')}
+  </g>
+  <g font-size="22" font-weight="700" fill="currentColor" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="117">${c.top}</text><text x="${c.cx}" y="173">${c.bot}</text>`).join('\n    ')}
+  </g>
+  <g fill="#ea580c">
+    ${cols.filter(c => c.carry).map(c => `<rect x="${c.cx - 22}" y="22" width="44" height="30" rx="15" opacity="0.16" stroke="#ea580c" stroke-width="1.5"/><text x="${c.cx}" y="43" font-size="15" font-weight="700" text-anchor="middle">1</text>`).join('\n    ')}
+  </g>
+  <g stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3" fill="none" opacity="0.8">
+    <path d="M 400 86 Q 330 62 260 56" marker-end="url(#l1q1-carry)"/>
+    <path d="M 260 86 Q 190 62 120 56" marker-end="url(#l1q1-carry)"/>
+  </g>
+  <line x1="50" y1="208" x2="470" y2="208" stroke="currentColor" stroke-width="2"/>
+  <g font-size="22" font-weight="700" fill="#ea580c" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="250">${c.sum}</text>`).join('\n    ')}
+  </g>
+  <g font-size="12" fill="#0f766e" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="278">${c.name}</text>`).join('\n    ')}
+  </g>
+  <g>
+    ${notes.map(n => `<rect x="520" y="${n.y}" width="88" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="564" y="${n.y + 16}" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">${n.chip}</text><text x="618" y="${n.y + 16}" font-size="13" fill="currentColor">${n.l1}</text><text x="618" y="${n.y + 34}" font-size="13" fill="currentColor" opacity="0.85">${n.l2}</text>`).join('\n    ')}
+  </g>
+  <text x="618" y="274" font-size="12.5" fill="currentColor" opacity="0.8">every total hit exactly 10 —</text>
+  <text x="618" y="292" font-size="12.5" fill="currentColor" opacity="0.8">the written zeros are real digits</text>
+</svg>`
+                      })(),
+                    },
+                  ],
                 },
                 {
                   q: 'Compute $607 + 296$ by column addition, and state every carry.',
@@ -515,6 +572,59 @@ export const chapter02: Chapter = {
                     'Match — the sum survives the check.',
                     '(And this sum demonstrates the final-carry door: four-digit addends produced a five-digit sum through exactly one leading 1.)',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The same addition read twice. Left: the column walk where the thousands total 7 + 3 = 10 fires the final carry that becomes the new leading seat of 10,200. Right: the mod-9 fingerprint chain — 14 → 5 and 16 → 7, combined 12 → 3 — matched by the answer\'s own fingerprint 3.',
+                      svg: (() => {
+                        const cols = [
+                          { name: 'new seat', cx: 80, top: null, bot: null, sum: '1', halo: true },
+                          { name: 'thousands', cx: 158, top: '7', bot: '3', sum: '0' },
+                          { name: 'hundreds', cx: 236, top: '0', bot: '1', sum: '2' },
+                          { name: 'tens', cx: 314, top: '5', bot: '4', sum: '0' },
+                          { name: 'ones', cx: 392, top: '2', bot: '8', sum: '0' },
+                        ]
+                        const rows = [
+                          { card: '7,052', chain: '7+0+5+2 = 14 → 5', y: 76 },
+                          { card: '3,148', chain: '3+1+4+8 = 16 → 7', y: 124 },
+                          { card: '5 + 7', chain: '= 12 → 3', y: 172 },
+                          { card: '10,200', chain: '1+0+2+0+0 = 3', y: 220 },
+                        ]
+                        return `<svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: column addition of 7,052 and 3,148 where the thousands column totals 10 and the final carry creates the new leading seat, sum 10,200. Right: the mod-9 fingerprint chain 14 to 5, 16 to 7, combined 12 to 3, matching the answer's fingerprint 3">
+  <defs><marker id="l2q2-carry" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>
+  <rect x="47" y="88" width="66" height="100" rx="6" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.5" fill="none">
+    ${cols.filter(c => c.top).map(c => `<rect x="${c.cx - 33}" y="88" width="66" height="44" rx="6"/><rect x="${c.cx - 33}" y="144" width="66" height="44" rx="6"/>`).join('\n    ')}
+  </g>
+  <g font-size="21" font-weight="700" fill="currentColor" text-anchor="middle">
+    ${cols.filter(c => c.top).map(c => `<text x="${c.cx}" y="117">${c.top}</text><text x="${c.cx}" y="173">${c.bot}</text>`).join('\n    ')}
+  </g>
+  <g fill="#ea580c">
+    ${[80, 236, 314].map(cx => `<rect x="${cx - 20}" y="22" width="40" height="28" rx="14" opacity="0.16" stroke="#ea580c" stroke-width="1.5"/><text x="${cx}" y="41" font-size="14" font-weight="700" text-anchor="middle">1</text>`).join('\n    ')}
+  </g>
+  <g stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3" fill="none" opacity="0.8">
+    <path d="M 392 86 Q 353 64 314 54" marker-end="url(#l2q2-carry)"/>
+    <path d="M 314 86 Q 275 64 236 54" marker-end="url(#l2q2-carry)"/>
+    <path d="M 158 86 Q 119 64 80 54" marker-end="url(#l2q2-carry)"/>
+  </g>
+  <line x1="40" y1="208" x2="430" y2="208" stroke="currentColor" stroke-width="2"/>
+  <rect x="47" y="220" width="66" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <g font-size="21" font-weight="700" fill="#ea580c" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="250">${c.sum}</text>`).join('\n    ')}
+  </g>
+  <g font-size="11.5" fill="#0f766e" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="278">${c.name}</text>`).join('\n    ')}
+  </g>
+  <text x="657" y="40" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">the mod-9 fingerprint chain</text>
+  <g>
+    ${rows.map(r => `<rect x="470" y="${r.y - 17}" width="115" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="527" y="${r.y + 5}" font-size="13.5" font-weight="700" fill="#b45309" text-anchor="middle">${r.card}</text><text x="597" y="${r.y + 5}" font-size="13.5" fill="currentColor">${r.chain}</text>`).join('\n    ')}
+  </g>
+  <rect x="545" y="254" width="225" height="32" rx="16" fill="#16a34a"/>
+  <text x="657" y="275" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">fingerprints match — 3 = 3</text>
+</svg>`
+                      })(),
+                    },
+                  ],
                 },
               ],
             },
@@ -536,6 +646,41 @@ export const chapter02: Chapter = {
                     'Here $d = 21 \\to 3$, and $3 + 3 = 6$, matching $1+0+3+2+9 = 15 \\to 6$.',
                     'No computation was needed to know the check would pass — that is the difference between checking and understanding.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'Why the check had to pass: the mirrored digit pairs of 2,847 and 7,482 — thousands 2+7 against ones 7+2, hundreds 8+4 against tens 4+8 — are the same digits in both seats, so both addends carry the identical fingerprint 21 → 3, and 3 + 3 = 6 must equal the answer\'s 15 → 6.',
+                      svg: (() => {
+                        const cols = [
+                          { name: 'thousands', cx: 310, top: '2', bot: '7', pair: 'A' },
+                          { name: 'hundreds', cx: 390, top: '8', bot: '4', pair: 'B' },
+                          { name: 'tens', cx: 470, top: '4', bot: '8', pair: 'B' },
+                          { name: 'ones', cx: 550, top: '7', bot: '2', pair: 'A' },
+                        ]
+                        return `<svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The mirrored digit pairs of 2,847 and 7,482: an arch joins the thousands pair 2 plus 7 to the ones pair 7 plus 2, and a second arch joins the hundreds pair 8 plus 4 to the tens pair 4 plus 8 — same digits in both seats, so both addends share the fingerprint 21 to 3">
+  <text x="430" y="22" font-size="12.5" fill="currentColor" text-anchor="middle">thousands pair 2+7 — ones pair 7+2: same digits, total 9</text>
+  <text x="430" y="42" font-size="12.5" fill="currentColor" text-anchor="middle">hundreds pair 8+4 — tens pair 4+8: same digits, total 12</text>
+  <path d="M 310 120 Q 430 -8 550 120" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3" opacity="0.85"/>
+  <path d="M 390 120 Q 430 28 470 120" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3" opacity="0.85"/>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.55" fill="none">
+    ${cols.map(c => `<rect x="${c.cx - 32}" y="120" width="64" height="44" rx="6" fill="${c.pair === 'A' ? '#ffedd5' : '#fef3c7'}" stroke-opacity="0.55"/><rect x="${c.cx - 32}" y="172" width="64" height="44" rx="6" fill="${c.pair === 'A' ? '#ffedd5' : '#fef3c7'}" stroke-opacity="0.55"/>`).join('\n    ')}
+  </g>
+  <g font-size="21" font-weight="700" fill="currentColor" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="149">${c.top}</text><text x="${c.cx}" y="201">${c.bot}</text>`).join('\n    ')}
+  </g>
+  <g font-size="11.5" fill="#0f766e" text-anchor="middle">
+    ${cols.map(c => `<text x="${c.cx}" y="228">${c.name}</text>`).join('\n    ')}
+  </g>
+  <rect x="150" y="240" width="280" height="32" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
+  <text x="290" y="261" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">thousands 2+7 = 9 · ones 7+2 = 9</text>
+  <rect x="450" y="240" width="280" height="32" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="590" y="261" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">hundreds 8+4 = 12 · tens 4+8 = 12</text>
+  <text x="430" y="300" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">same digits reshuffled — both addends share the fingerprint 21 → 3</text>
+  <text x="430" y="318" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">answer 10,329: 1+0+3+2+9 = 15 → 6 = 3 + 3 — the check was guaranteed</text>
+</svg>`
+                      })(),
+                    },
+                  ],
                 },
                 {
                   q: '(Exam-style, foundation level) How many carry events occur in $999{,}999 + 999{,}999$, and what is the sum?',
@@ -545,6 +690,48 @@ export const chapter02: Chapter = {
                     'Sum: $1{,}999{,}998$.',
                     'This is the maximal-carry configuration for six-digit addends: the column bound $9+9+1 = 19$ is attained five times and the base bound $9+9 = 18$ once.',
                     'A useful exam reflex: a wall of nines is the fastest place to count carries, because the outcome never depends on which digits sit opposite.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The wall of nines, column by column: 999,999 + 999,999 overflows in every one of its six columns — the ones column at the base bound 9 + 9 = 18, the other five at the worst-case bound 9 + 9 + 1 = 19 — producing six carry events and the leading 1 of 1,999,998.',
+                      svg: (() => {
+                        const cx = [90, 170, 250, 330, 410, 490, 570]
+                        const names = ['new seat', '9+9+1 = 19', '9+9+1 = 19', '9+9+1 = 19', '9+9+1 = 19', '9+9+1 = 19', '9+9 = 18']
+                        const sum = ['1', '9', '9', '9', '9', '9', '8']
+                        return `<svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column addition of 999,999 and 999,999: all six columns overflow, the ones at the base bound 18 and the other five at the worst-case bound 19, six carry events produce the leading 1, sum 1,999,998">
+  <defs><marker id="l4q2-carry" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>
+  <rect x="58" y="88" width="64" height="96" rx="6" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.5" fill="none">
+    ${cx.slice(1).map(c => `<rect x="${c - 32}" y="88" width="64" height="44" rx="6"/><rect x="${c - 32}" y="144" width="64" height="44" rx="6"/>`).join('\n    ')}
+  </g>
+  <g font-size="21" font-weight="700" fill="currentColor" text-anchor="middle">
+    ${cx.slice(1).map(c => `<text x="${c}" y="117">9</text><text x="${c}" y="173">9</text>`).join('\n    ')}
+  </g>
+  <g fill="#ea580c">
+    ${cx.slice(0, 6).map(c => `<rect x="${c - 20}" y="30" width="40" height="28" rx="14" opacity="0.16" stroke="#ea580c" stroke-width="1.5"/><text x="${c}" y="49" font-size="14" font-weight="700" text-anchor="middle">1</text>`).join('\n    ')}
+  </g>
+  <g stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3" fill="none" opacity="0.8">
+    ${[[570, 490], [490, 410], [410, 330], [330, 250], [250, 170], [170, 90]].map(([a, b]) => `<path d="M ${a} 86 Q ${(a + b) / 2} 62 ${b} 60" marker-end="url(#l4q2-carry)"/>`).join('\n    ')}
+  </g>
+  <line x1="50" y1="208" x2="610" y2="208" stroke="currentColor" stroke-width="2"/>
+  <rect x="58" y="220" width="64" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <g font-size="21" font-weight="700" fill="#ea580c" text-anchor="middle">
+    ${cx.map((c, i) => `<text x="${c}" y="250">${sum[i]}</text>`).join('\n    ')}
+  </g>
+  <g font-size="11.5" fill="#0f766e" text-anchor="middle">
+    ${cx.map((c, i) => `<text x="${c}" y="285">${names[i]}</text>`).join('\n    ')}
+  </g>
+  <text x="640" y="100" font-size="13.5" font-weight="700" fill="currentColor">six carry events —</text>
+  <text x="640" y="118" font-size="13" fill="currentColor" opacity="0.85">one per column</text>
+  <text x="640" y="156" font-size="13" fill="currentColor">ones column: 9+9 = 18</text>
+  <text x="640" y="174" font-size="13" fill="currentColor" opacity="0.85">the base bound, once</text>
+  <text x="640" y="212" font-size="13" fill="currentColor">every other column:</text>
+  <text x="640" y="230" font-size="13" fill="currentColor" opacity="0.85">9+9+1 = 19, five times</text>
+  <text x="330" y="318" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">sum 1,999,998 — the maximal-carry configuration for six-digit addends</text>
+</svg>`
+                      })(),
+                    },
                   ],
                 },
               ],
@@ -582,6 +769,29 @@ export const chapter02: Chapter = {
                     'So the fingerprint of $T + e$ differs from the fingerprint of $T$ (by $e$ mod 9), while the addends\' fingerprints are unchanged: the mismatch is detected.',
                     'Why worthwhile: exam-day additions go wrong overwhelmingly through dropped carries, transcribed digits and one-off slips — error classes that either change the remainder by a small non-multiple of 9 (caught instantly) or require genuinely unlucky structure (a transposition *and* a compensating slip together) to escape.',
                     'The guard costs ten seconds and catches nearly everything that actually happens; perfection was never its claim.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The checksum\'s blind spot as a panel: the true sum 7,353, the transposed 7,335 and the +9 slip 7,362 all reduce to fingerprint 9 — three numbers, one fingerprint — while any error of ±1 through ±8 must flip the fingerprint and is caught.',
+                      svg: (() => {
+                        const cards = [
+                          { cx: 155, head: 'TRUE SUM', headFill: '#166534', num: '7,353', ds: '7+3+5+3 = 18', ok: true },
+                          { cx: 430, head: 'WRONG — TRANSPOSED', headFill: '#dc2626', num: '7,335', ds: '7+3+3+5 = 18', ok: false },
+                          { cx: 705, head: 'WRONG — +9 SLIP', headFill: '#dc2626', num: '7,362', ds: '7+3+6+2 = 18', ok: false },
+                        ]
+                        return `<svg viewBox="0 0 860 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three number cards: the true sum 7,353, the transposed wrong answer 7,335 and the plus-nine slip 7,362 all reduce to fingerprint 9, so the checksum passes all three; a green strip notes that errors of plus or minus 1 through 8 always flip the fingerprint">
+  <g>
+    ${cards.map(c => `<rect x="${c.cx - 115}" y="36" width="230" height="120" rx="10" fill="${c.ok ? '#16a34a' : '#dc2626'}" fill-opacity="${c.ok ? 0.08 : 0.07}" stroke="${c.ok ? '#16a34a' : '#dc2626'}" stroke-width="1.5"${c.ok ? '' : ' stroke-dasharray="5 3"'}/><text x="${c.cx}" y="58" font-size="12.5" font-weight="700" fill="${c.headFill}" text-anchor="middle">${c.head}</text><text x="${c.cx}" y="96" font-size="26" font-weight="700" fill="currentColor" text-anchor="middle">${c.num}</text><text x="${c.cx}" y="120" font-size="13" fill="currentColor" opacity="0.85" text-anchor="middle">${c.ds}</text><rect x="${c.cx - 62}" y="128" width="124" height="22" rx="11" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="${c.cx}" y="143" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">fingerprint 9</text>`).join('\n    ')}
+  </g>
+  <rect x="110" y="184" width="640" height="32" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="430" y="205" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">all three fingerprints are 9 — the checksum passes all three</text>
+  <rect x="110" y="236" width="640" height="32" rx="8" fill="#16a34a" fill-opacity="0.08" stroke="#16a34a" stroke-width="1"/>
+  <text x="430" y="257" font-size="13" fill="#166534" text-anchor="middle">an error of ±1 … ±8 always flips the fingerprint — no magnitude below 9 is a multiple of 9</text>
+  <text x="430" y="294" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="middle">match ⇒ only probably right · mismatch ⇒ certainly wrong</text>
+</svg>`
+                      })(),
+                    },
                   ],
                 },
               ],

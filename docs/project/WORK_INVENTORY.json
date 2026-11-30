@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 08:21:24 (Asia/Kolkata)",
+  "generated": "2026-11-30 09:57:42 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -251,8 +251,8 @@
                 "authoredOn": "2026-11-03",
                 "authoredInCommit": "64b938c",
                 "unit": "unit 2 (lesson 2.1 of 5; chapter 2 in progress)",
-                "words": 4120,
-                "readMins": 21,
+                "words": 4473,
+                "readMins": 22,
                 "concepts": [
                   "Addition as counting on",
                   "Addend and sum",
@@ -277,6 +277,7 @@
                 ],
                 "blockCounts": {
                   "para": 11,
+                  "image": 1,
                   "terms": 1,
                   "heading": 7,
                   "figure": 4,
@@ -566,7 +567,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 22308
+            "words": 22661
           },
           {
             "number": 3,
@@ -59603,13 +59604,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 541,
-      "totalLines": 301998,
+      "totalLines": 302208,
       "byArea": {
         "src/app (routes, pages)": 2361,
         "other": 14962,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 263317,
+        "src/data/library (content model + books)": 263527,
         "src/hooks": 214,
         "src/lib": 9819
       },
@@ -94981,6 +94982,38 @@
           "del": 399
         }
       ]
+    },
+    {
+      "sha": "9b1bcb8b5b1bd1449bcb75478ffe3d21748fa27e",
+      "short": "9b1bcb8",
+      "date": "2026-11-30 02:51",
+      "message": "CHEMISTRY RUN 2 rebase: WORK_INVENTORY regenerated on the merged tree (a581357 + the run-2 bank + ledgers); five harnesses re-green 21/21 each on the merged tree",
+      "filesChanged": 1,
+      "insertions": 103,
+      "deletions": 367,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 103,
+          "del": 367
+        }
+      ]
+    },
+    {
+      "sha": "03d159c27fea8fb9e7cca26875d176374f577477",
+      "short": "03d159c",
+      "date": "2026-11-30 02:52",
+      "message": "CHEMISTRY RUN 2 push record: a581357..9b1bcb8 synced (ls-remote verified) — the FIRST-SHIPPED-STANDS rebase onto MATHS RUN 139 + HSS RUN 6 (PROGRESS union with chemistryRun2 re-applied, WORK_INVENTORY regenerated, five harnesses re-green 21/21 on the merged tree); pointer stands at RUN 3 closes ch.1 (re-author 1.2 FIRST + immediate bank commit, then assembly + full battery)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -94990,7 +95023,7 @@
     "chaptersWritten": 69,
     "chaptersInProgress": 0,
     "lessonsWritten": 301,
-    "wordsAuthored": 2147107,
+    "wordsAuthored": 2147460,
     "termsDefined": 2805,
     "quizItems": 1505,
     "exerciseQuestions": 4276,
@@ -95000,7 +95033,7 @@
       "heading": 2067,
       "list": 379,
       "terms": 362,
-      "image": 15,
+      "image": 16,
       "equation": 560,
       "figure": 938,
       "derivation": 697,

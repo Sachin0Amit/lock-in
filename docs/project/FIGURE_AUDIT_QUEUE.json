@@ -4,10 +4,10 @@
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 297,
-    "figureTotal": 921,
+    "lessonsWithFigures": 301,
+    "figureTotal": 938,
     "done": 79,
-    "pending": 218
+    "pending": 222
   },
   "items": [
     {
@@ -32,7 +32,7 @@
       "lessonId": "fm-rounding-and-estimating",
       "bookId": "foundation-mathematics",
       "chapter": 1,
-      "figures": 7,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-11-30",
       "note": "figures lane run 3: 2 body figs re-audited DOM 0 issues + strict VLM light+dark PASS (cosmetic nits logged, no fixes); +1 bus-depot isometric-diorama hero raster (style slot 3, VLM 5-point PASS first pass, rally scene rejected after 3 clipped gens per the pick-another-scene law); +5 solution SVGs (L1Q1 rounding ladder 860x322; L2Q1 bus capacity bracket zoomed axis; L4Q2 wallet ladder 2,012/2,040/2,100; L5Q1 four-midpoint bound board; L6Q1 half-even cancellation pairs) - first drafts caught 21 DOM collisions (19 ladder annotations + 2 bracket labels) fixed by recomputed coordinates at the generator source, re-audit 0 issues x7; wallet ladder dark round-1 FAIL adjudicated design-artifact (cream cards ARE the dark-mode card design, page bg RGB(21,17,15) pixel-verified, 32px label gap, #166534 stroke by code); every drawn value code-verified; e2e-fm-13 ALL PASS both viewports (7 figs after expand, raster naturalWidth>0, quiz 5/5, KaTeX 0, console 0)"
@@ -43,8 +43,8 @@
       "chapter": 2,
       "figures": 4,
       "status": "done",
-      "lastAudited": "2026-11-11",
-      "note": "fire 1: 2 figs PASS after fix (carry pills moved to receiving columns tens/hundreds/thousands, leaders re-attached birthing->landing; ch-02.ts)"
+      "lastAudited": "2026-11-30",
+      "note": "figures lane run 4: 4 body figs re-audited DOM 0 issues + strict VLM light+dark PASS (all PASS, no fixes needed); +1 merging-flocks paper-cut-collage raster (style slot 4, VLM 5-point PASS first pass with 2 cosmetic nits logged: right-edge sheep clipped, corner foliage cropped, both secondary/decorative); +5 solution SVGs (L1Q1 342+158 zero-column walk 860x306; L2Q2 7,052+3,148 final-carry walk + mod-9 fingerprint chain 860x320; L4Q1 mirror-pair arches 2,847+7,482 860x330; L4Q2 wall-of-nines 999,999x2 bounds 18/19 860x330; L6Q1 checksum blind-spot three-cards panel 860x308) - all DOM 0 issues x9, strict VLM light+dark PASS (2 round-1 flags adjudicated false positives at native resolution: montage-scale misreads of correct chips), every drawn value code-verified (28/28 checks); e2e-fm-21 ALL PASS both viewports (9 figs after expand, raster naturalWidth>0, quiz 5/5, KaTeX 0/120, console 0)"
     },
     {
       "lessonId": "fm-subtraction-borrowing",
@@ -2231,6 +2231,34 @@
       "bookId": "cell-biology",
       "chapter": 1,
       "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-position-and-the-terms-by-drill",
+      "bookId": "anatomy",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-three-planes-with-the-imaging-correlate",
+      "bookId": "anatomy",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-nine-region-map-held",
+      "bookId": "anatomy",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-surgical-safety-honesty",
+      "bookId": "anatomy",
+      "chapter": 1,
+      "figures": 4,
       "status": "pending"
     }
   ]

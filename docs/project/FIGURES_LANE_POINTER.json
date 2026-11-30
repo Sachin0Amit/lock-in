@@ -1,13 +1,13 @@
 {
-  "updated": "2026-11-30 (run 3 done)",
+  "updated": "2026-11-30 (run 4 done)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
     "chapter": 2,
-    "lessonId": "fm-addition-carrying",
-    "lessonTitle": "Addition and Carrying",
+    "lessonId": "fm-subtraction-borrowing",
+    "lessonTitle": "Subtraction and Borrowing",
     "status": "pending"
   },
   "order": [
@@ -53,8 +53,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 4,
-  "styleCursorNote": "run 3 used slot 3 (isometric miniature diorama, bus-depot scene) for fm-rounding-and-estimating; cursor now points at slot 4 (paper-cut layered collage) for fm-addition-carrying.",
+  "styleCursor": 5,
+  "styleCursorNote": "run 4 used slot 4 (paper-cut layered collage, merging-flocks scene) for fm-addition-carrying; cursor now points at slot 5 (retro screen-print) for fm-subtraction-borrowing.",
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
     "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
@@ -68,10 +68,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-rounding-and-estimating",
+    "lessonId": "fm-addition-carrying",
     "date": "2026-11-30",
-    "run": "figures lane run 3 (job 554993 fire, step-0 pull reset onto origin/main 41efa1a)",
-    "summary": "Pass A: 2 body figures re-audited DOM+VLM light+dark, 0 issues, PASS clean (two cosmetic nits logged). Pass B: rally scene rejected after 3 clipped generations per the pick-another-scene law; bus-depot isometric-diorama raster generated (1344x768, text-free, style slot 3), strict VLM 5-point PASS first pass, in-context light+dark verified, embedded in the ceiling section with a prose reference clause. Pass C: 5 solution SVGs added (L1Q1 rounding ladder 6,749->6,750/6,700/7,000 moves 1/49/251; L2Q1 bus capacity bracket zoomed axis 1,293 line short-28/spare-27; L4Q2 wallet ladder 2,012/2,040/2,100; L5Q1 four-midpoint bound board error 200 attained; L6Q1 half-even cancellation +5-5+5-5=0) - first drafts caught 21 DOM collisions fixed by recomputed coordinates at the generator source (viewBox 860 + annotation column), re-audit 0 issues x7; wallet ladder dark round-1 FAIL fixed (32px label column, full-contrast values), round-2 'dark-paper' FAIL adjudicated design artifact (cream cards = the dark-mode design, page bg RGB(21,17,15) pixel-verified). Gates: tsc 0 lane errors, lint 0 errors, pack v2 verify PASS, route 200, KaTeX 0/138, DOM 0 x7, e2e-fm-13 ALL PASS both viewports (7 figs after expand, raster naturalWidth>0, quiz 5/5, console 0)."
+    "run": "figures lane run 4 (job 554993 fire, step-0 pull fast-forwarded cd560bf..03d159c)",
+    "summary": "Pass A: 4 body figures re-audited DOM 0 issues + strict VLM light+dark, all PASS first pass, no fixes needed. Pass B: merging-flocks paper-cut-collage raster generated (1344x768, text-free, style slot 4), strict VLM 5-point PASS first pass (2 cosmetic nits logged: right-edge sheep + corner foliage, both non-focal), embedded after the opening paragraph with a prose reference clause, caption claims no flock counts. Pass C: 5 solution SVGs added (L1Q1 342+158 zero-column walk; L2Q2 7,052+3,148 final-carry walk + mod-9 fingerprint chain; L4Q1 mirror-pair arches 2,847+7,482; L4Q2 wall-of-nines bounds 18/19; L6Q1 checksum blind-spot three-cards panel) - 860-wide viewBoxes, inline IIFE-computed coordinates, 28/28 drawn values code-verified, DOM 0 issues x9, strict VLM light+dark PASS (2 round-1 flags adjudicated FALSE POSITIVES at native resolution - montage-scale misreads of correct chips/labels). Gates: tsc 0 foundation-mathematics errors (the fchem/cellbio/pf wip errors arrived with the pull, lane-isolated, untouched), lint 0 errors, pack v2 verify PASS, route 200, KaTeX 0/120, expanded DOM audit 0 x9, e2e-fm-21 ALL PASS 1280+390 (9 figs after expand, raster naturalWidth>0, quiz 5/5 intended 0/1/2/1/2, console 0)."
   },
   "history": [
     {
@@ -94,6 +94,13 @@
       "lesson": "fm-rounding-and-estimating",
       "verdict": "done",
       "figures": "2 body re-audited + 1 raster added (after 1 scene rejected) + 5 solution SVGs added"
+    },
+    {
+      "run": 4,
+      "date": "2026-11-30",
+      "lesson": "fm-addition-carrying",
+      "verdict": "done",
+      "figures": "4 body re-audited + 1 raster added + 5 solution SVGs added"
     }
   ]
 }

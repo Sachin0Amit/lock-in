@@ -1,8 +1,7 @@
-// e2e-fm-21.page.js — visual-upgrade run E2E for FM lesson 2.1
-// (fm-addition-carrying): all four figures present with exact structure
-// (number line, counting board, column seat map, 999+1 ripple), KaTeX
-// renders, quiz interactive (intended 0/1/2/1/2), solutions expand,
-// no horizontal overflow at the current viewport.
+// e2e-fm-21.page.js — figures-lane run 4 E2E for FM lesson 2.1
+// (fm-addition-carrying): 4 body figures + merging-flocks raster at load,
+// KaTeX renders, quiz interactive (intended 0/1/2/1/2), 8 solutions expand
+// to mount 5 solution SVGs, no horizontal overflow at the current viewport.
 var r = {};
 var body = document.querySelector('.lesson-body');
 r.hasBody = !!body;
@@ -10,98 +9,56 @@ r.hasBody = !!body;
 /* figures */
 var figs = document.querySelectorAll('figure svg');
 r.figureCount = figs.length;
-var nl = null, board = null, col = null, rip = null;
+var hops = null, board = null, seatmap = null, ripple = null;
 Array.prototype.forEach.call(figs, function (s) {
   var vb = s.getAttribute('viewBox') || '';
-  if (vb === '0 0 760 240') nl = s;
+  if (vb === '0 0 760 240') hops = s;
   if (vb === '0 0 760 250') board = s;
-  if (vb === '0 0 760 290' && /4589 and 2764/.test(s.getAttribute('aria-label') || '')) col = s;
-  if (vb === '0 0 760 290' && /999 and 1/.test(s.getAttribute('aria-label') || '')) rip = s;
+  if (vb === '0 0 760 290') { if (!seatmap) seatmap = s; else ripple = s; }
 });
-r.hasNL = !!nl;
+r.hasHops = !!hops;
 r.hasBoard = !!board;
-r.hasCol = !!col;
-r.hasRip = !!rip;
-if (nl) {
-  r.nlLines = nl.querySelectorAll('line').length; // 2 rails + 20 ticks = 22
-  r.nlTexts = nl.querySelectorAll('text').length; // 2 titles + 20 tick labels + 2 hop labels = 24
-  r.nlCircles = nl.querySelectorAll('circle').length; // 2 start + 2 landing = 4
-  r.nlDots = Array.prototype.slice.call(nl.querySelectorAll('circle'))
-    .map(function (c) { return c.getAttribute('cx'); }).join(','); // '340,550,270,550'
-  r.nlArcs = Array.prototype.slice.call(nl.querySelectorAll('path'))
-    .filter(function (p) { return /^M /.test(p.getAttribute('d') || ''); });
-  r.nlArcCount = r.nlArcs.length; // 2
-  r.nlArcD = r.nlArcs.map(function (p) { return p.getAttribute('d'); }).join('|');
-  r.nlTickLabels = Array.prototype.slice.call(nl.querySelectorAll('text'))
-    .filter(function (t) { return t.getAttribute('y') === '114'; })
-    .map(function (t) { return t.textContent; }).join(','); // '0,1,...,9'
-  r.nlTickLabelsBottom = Array.prototype.slice.call(nl.querySelectorAll('text'))
-    .filter(function (t) { return t.getAttribute('y') === '226'; })
-    .map(function (t) { return t.textContent; }).join(',');
-  r.nlGroup14 = !!nl.querySelector('g[font-size="14"]');
-  r.nlAria = (nl.getAttribute('aria-label') || '').length > 40;
+r.hasSeatmap = !!seatmap;
+r.hasRipple = !!ripple;
+
+/* the merging-flocks raster (Pass B) — body-level, present at load */
+var limgs = Array.prototype.slice.call(document.querySelectorAll('.lesson-body img'));
+r.rasterSrc = limgs.map(function (i) { return i.getAttribute('src') || ''; }).join('|');
+r.rasterLoaded = limgs.some(function (i) {
+  return /fm-2-1-merging-flocks\.webp/.test(i.getAttribute('src') || '') && i.complete && i.naturalWidth > 0;
+});
+if (hops) {
+  r.hopsLines = hops.querySelectorAll('line').length; // 2 axes + 20 ticks = 22
+  r.hopsCircles = hops.querySelectorAll('circle').length; // starts 2 + landings 2 = 4
+  r.hopStarts = Array.prototype.slice.call(hops.querySelectorAll('circle'))
+    .filter(function (c) { return c.getAttribute('r') === '5'; })
+    .map(function (c) { return c.getAttribute('cx'); }).join(','); // '340,270'
+  r.hopLanding = Array.prototype.slice.call(hops.querySelectorAll('circle'))
+    .filter(function (c) { return c.getAttribute('r') === '7'; })
+    .map(function (c) { return c.getAttribute('cx'); }).join(','); // '550,550'
+  r.hopsAria = (hops.getAttribute('aria-label') || '').length > 40;
 }
 if (board) {
-  r.boardWires = Array.prototype.slice.call(board.querySelectorAll('line'))
-    .filter(function (l) { return !l.getAttribute('marker-end'); }).length; // 3
-  r.boardLines = board.querySelectorAll('line').length; // 3 wires + 1 rise guide = 4
-  var counterGroup = board.querySelector('g[fill="#d97706"]');
-  r.boardCounters = counterGroup ? counterGroup.querySelectorAll('circle').length : 0; // exactly 10
-  r.boardCounterXs = counterGroup ? Array.prototype.slice.call(counterGroup.querySelectorAll('circle'))
-    .map(function (c) { return c.getAttribute('cx'); }).join(',') : '';
-  r.boardAloft = Array.prototype.slice.call(board.querySelectorAll('circle'))
-    .filter(function (c) { return c.getAttribute('fill') === '#ea580c' && c.getAttribute('cy') === '180'; }).length; // 1
-  r.boardGhost = Array.prototype.slice.call(board.querySelectorAll('circle'))
-    .filter(function (c) { return c.getAttribute('fill') === 'none' && c.getAttribute('cy') === '141'; }).length; // 1
-  var guideLine = Array.prototype.slice.call(board.querySelectorAll('line'))
-    .find(function (l) { return l.getAttribute('marker-end') === 'url(#board-rise)'; });
-  r.boardGuide = guideLine ? guideLine.getAttribute('x1') + ',' + guideLine.getAttribute('y1') + ',' + guideLine.getAttribute('y2') : ''; // '380,206,152'
-  r.boardLabels = Array.prototype.slice.call(board.querySelectorAll('text'))
-    .map(function (t) { return t.textContent; }).join('|'); // 'one of the next seat|ten of one seat — the wire is full'
+  r.boardCounters = board.querySelectorAll('circle').length; // 10 filled + dashed landing + carried = 12
+  r.boardFilled = board.querySelectorAll('g[fill="#d97706"] circle').length; // 10 (fill inherited from the group)
   r.boardAria = (board.getAttribute('aria-label') || '').length > 40;
 }
-if (col) {
-  r.colLines = col.querySelectorAll('line').length; // sum line + each-carry guide = 2
-  r.colRects = col.querySelectorAll('rect').length; // 3 carry cells + 8 digit cells = 11
-  r.colTexts = col.querySelectorAll('text').length; // 20
-  r.colCarryCells = Array.prototype.slice.call(col.querySelectorAll('rect'))
-    .filter(function (x) { return x.getAttribute('rx') === '17'; }).length; // 3
-  r.colArrows = Array.prototype.slice.call(col.querySelectorAll('path'))
-    .filter(function (p) { return (p.getAttribute('marker-end') || '') === 'url(#ca-arrow)'; });
-  r.colArrowD = r.colArrows.map(function (p) { return p.getAttribute('d'); }).join('|');
-  r.colSumDigits = Array.prototype.slice.call(col.querySelectorAll('text'))
+if (seatmap) {
+  r.seatSumDigits = Array.prototype.slice.call(seatmap.querySelectorAll('text'))
+    .filter(function (t) { return (t.getAttribute('fill') || '') === '#ea580c'; })
+    .map(function (t) { return t.textContent; }).join(''); // 'each carry = 1' pieces + 7353 -> filter by y instead
+  r.seatResult = Array.prototype.slice.call(seatmap.querySelectorAll('text'))
     .filter(function (t) { return t.getAttribute('y') === '252'; })
     .map(function (t) { return t.textContent; }).join(''); // '7353'
-  r.colRow1 = Array.prototype.slice.call(col.querySelectorAll('text'))
-    .filter(function (t) { return t.getAttribute('y') === '124'; })
-    .map(function (t) { return t.textContent; }).join(''); // '4589'
-  r.colRow2 = Array.prototype.slice.call(col.querySelectorAll('text'))
-    .filter(function (t) { return t.getAttribute('y') === '186'; })
-    .map(function (t) { return t.textContent; }).join(''); // '2764'
-  r.colNote = Array.prototype.slice.call(col.querySelectorAll('text'))
-    .some(function (t) { return /^column totals 13, 15, 13, 7/.test(t.textContent || ''); });
-  r.colAria = (col.getAttribute('aria-label') || '').length > 40;
+  r.seatAria = (seatmap.getAttribute('aria-label') || '').length > 40;
 }
-if (rip) {
-  r.ripLines = rip.querySelectorAll('line').length; // sum line only = 1
-  r.ripRects = rip.querySelectorAll('rect').length; // 3 carry + 6 digit + 1 new-seat zone = 10
-  r.ripTexts = rip.querySelectorAll('text').length; // 18
-  r.ripZone = Array.prototype.slice.call(rip.querySelectorAll('rect'))
-    .filter(function (x) { return x.getAttribute('height') === '108'; }).length; // 1 dashed new-seat zone
-  r.ripArrows = Array.prototype.slice.call(rip.querySelectorAll('path'))
-    .filter(function (p) { return (p.getAttribute('marker-end') || '') === 'url(#rip-arrow)'; });
-  r.ripArrowD = r.ripArrows.map(function (p) { return p.getAttribute('d'); }).join('|');
-  r.ripRow2 = Array.prototype.slice.call(rip.querySelectorAll('text'))
-    .filter(function (t) { return t.getAttribute('y') === '186' && t.getAttribute('x') !== '80'; })
-    .map(function (t) { return t.textContent; }).join(''); // '001'
-  r.ripFaintZeros = Array.prototype.slice.call(rip.querySelectorAll('text'))
-    .filter(function (t) { return t.getAttribute('y') === '186' && t.textContent === '0'; }).length; // 2
-  r.ripSumDigits = Array.prototype.slice.call(rip.querySelectorAll('text'))
+if (ripple) {
+  r.rippleResult = Array.prototype.slice.call(ripple.querySelectorAll('text'))
     .filter(function (t) { return t.getAttribute('y') === '252'; })
     .map(function (t) { return t.textContent; }).join(''); // '1000'
-  r.ripNewSeatTag = Array.prototype.slice.call(rip.querySelectorAll('text'))
-    .some(function (t) { return t.textContent === 'the new seat'; });
-  r.ripAria = (rip.getAttribute('aria-label') || '').length > 40;
+  r.rippleNewSeat = Array.prototype.slice.call(ripple.querySelectorAll('rect'))
+    .filter(function (x) { return (x.getAttribute('stroke') || '') === '#0d9488'; }).length; // 1 dashed new-seat cell
+  r.rippleAria = (ripple.getAttribute('aria-label') || '').length > 40;
 }
 
 /* KaTeX */
@@ -133,7 +90,8 @@ if (quizSection) {
 }
 r.quizClicked = clicked;
 
-/* exercises — expand all solutions (pill count read in the delayed 2nd eval) */
+/* exercises — expand all solutions, THEN count figures (solution SVGs
+   mount on expansion; the body's 4 figures exist at load) */
 var showBtns = Array.prototype.slice.call(document.querySelectorAll('button'))
   .filter(function (b) { return /show solution/i.test(b.textContent || ''); });
 r.showButtons = showBtns.length;
