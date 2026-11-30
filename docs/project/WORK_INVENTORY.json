@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-01 04:03:38 (Asia/Kolkata)",
+  "generated": "2026-12-01 04:12:12 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -379,8 +379,8 @@
                 "authoredOn": "2026-11-03",
                 "authoredInCommit": "(hourly run 4 ship commit)",
                 "unit": "unit 2 (lesson 2.3 of 5; chapter 2 in progress)",
-                "words": 4101,
-                "readMins": 21,
+                "words": 4728,
+                "readMins": 24,
                 "concepts": [
                   "Multiplication as repeated addition",
                   "Equal jumps on the number line",
@@ -410,6 +410,7 @@
                   "terms": 1,
                   "heading": 8,
                   "figure": 2,
+                  "image": 1,
                   "table": 1,
                   "algorithm": 1,
                   "example": 1,
@@ -568,7 +569,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 23207
+            "words": 23834
           },
           {
             "number": 3,
@@ -60334,13 +60335,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 548,
-      "totalLines": 312859,
+      "totalLines": 313137,
       "byArea": {
         "src/app (routes, pages)": 2445,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 271927,
+        "src/data/library (content model + books)": 272205,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -97443,6 +97444,239 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "0c2ad55ad05e4af7bb62887fae5b90567d7e497b",
+      "short": "0c2ad55",
+      "date": "2026-11-30 22:34",
+      "message": "CS RUN 17 (scheduled 03:05 IST fire, job 555199): DLD ch.1 'Binary Systems' FULL CLOSE 8/8 — the RUN 16 staged deferrals 1.5/1.6/1.7/1.R shipped whole (swarm wave 9/12 chunks landed; orchestrator-solo finished 16a/1Ra/1Rc + the 6 missing solution-figure builders + a 1Rc quiz-key slip fix per the micro-chunk doctrine); chapter status 'complete', plannedLessons emptied. Quiz keys [4,0,2,1,3]/[0,3,4,2,1]/[4,2,0,3,1]/[3,4,1,0,2] verified pairwise distinct + CF-census-disjoint pre-authoring. Gates: verify-cs-book2-ch01 89/89 (Z census 51->89), tsc 0 shipped-DLD errors, lint 0, lib:pack PASS 313 written (+4 exactly). Riders: routes 9/9, E2E light x4 + dark PASS (quiz 5/5 pinned keys, KaTeX 0 errors, expanded svgs rendered, no overflow, console clean), house-bar top-up seat 1.2 DONE 5,149->7,025 (floor locked 6,900), VLM sweep deferred honestly (browser-session drift; geometry E2E stands in). Ledgers: WORKLOG/PROGRESS csRun17/SOURCE_LOG provenance/DETAILED_LOG/WORK_INVENTORY regenerated/pointer -> 05:05 rider fire",
+      "filesChanged": 28,
+      "insertions": 5079,
+      "deletions": 104,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 460,
+          "del": 44
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld12-b.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld12-c.ts",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld15-a.ts",
+          "add": 435,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld15-b.ts",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld15-c.ts",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld16-a.ts",
+          "add": 191,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld16-b.ts",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld16-c.ts",
+          "add": 135,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld17-a.ts",
+          "add": 414,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld17-b.ts",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld17-c.ts",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld1R-a.ts",
+          "add": 141,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld1R-b.ts",
+          "add": 69,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld1R-c.ts",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/spec-dld15.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/spec-dld16.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/spec-dld17.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/spec-dld1R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs17.py",
+          "add": 192,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs17.sh",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-book2-ch01.ts",
+          "add": 60,
+          "del": 32
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
+          "add": 2079,
+          "del": 24
+        }
+      ]
+    },
+    {
+      "sha": "834804ee9182f0367008ed860ddd6f4375b176fa",
+      "short": "834804e",
+      "date": "2026-11-30 22:34",
+      "message": "CS RUN 17 push record: 93c5253..0c2ad55 synced (ls-remote verified) — first-try push, no rebase; the lane ends its full-close fire clean",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1470ede13e6be682e7a91b03f9ac64e9ce737ffe",
+      "short": "1470ede",
+      "date": "2026-11-30 22:41",
+      "message": "figures lane RUN 6: FM lesson 2.3 fm-multiplication-repeated-addition enriched — Pass A body-figure caption nit fixed at source (the two-audit '(tinted)' quibble -> 'orange-marked landing dot'; DOM 0 x8, VLM light+dark PASS x2), Pass B hillside-ORCHARD-ARRAY flat-vector raster (style slot 0; 5-point PASS on attempt 1 after 4 rejects across two count-based scenes — pens/window-grid pivoted to the lesson's own rectangle/area paragraph; caption asserts structure-only counts), Pass C six solution SVGs (L1Q1 carry board 34x7; L1Q2 fingerprint chain 58x6 + MATCH; L2Q2 seat map 63x45 + both-are-9 strip; L4Q1 true-scale correction bar 198x7; L4Q2 halve-and-double ladder 24x25; L6Q1 Russian-peasant table + binary strip 11110111) — every drawn value code-verified, solutions/quiz untouched; fix cycles recomputed at source (L1Q2 arrow-inside-chip + 4 DOM grazes baselines 46->38/226->218; L4Q2 orphaned lane header removed); 3 VLM FAILs adjudicated FALSE POSITIVE at native-res zoom (clipped-9 / MATCH-overhang / 11101101 misread); gates tsc 0 FM (161 pre-existing), lint 0, pack v3 verify PASS, route 200, KaTeX 158/0, expanded DOM 0 x8, e2e-fm-23 (new run-6 pair) ALL PASS 1280+390 (quiz 5/5 intended 2/1/0/1/1, 8 figs after expand, raster naturalWidth>0, 0 console errors), dark screenshots OK; ledgers appended (audit +9, SOURCE_LOG provenance with rejection history, queue rebuilt + entry 2->8 figures, pointer -> fm-division-remainders-zero styleCursor 1, WORK_INVENTORY regenerated, DETAILED_LOG, WORKLOG run-6 entry)",
+      "filesChanged": 11,
+      "insertions": 611,
+      "deletions": 309,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 15,
+          "del": 8
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 64,
+          "del": 8
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 48,
+          "del": 291
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-2-3-orchard-array.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm-23.page.js",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm-23.sh",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-02.ts",
+          "add": 280,
+          "del": 2
+        }
+      ]
     }
   ],
   "totals": {
@@ -97452,7 +97686,7 @@
     "chaptersWritten": 71,
     "chaptersInProgress": 1,
     "lessonsWritten": 313,
-    "wordsAuthored": 2228656,
+    "wordsAuthored": 2229283,
     "termsDefined": 2883,
     "quizItems": 1565,
     "exerciseQuestions": 4375,
@@ -97462,7 +97696,7 @@
       "heading": 2164,
       "list": 385,
       "terms": 376,
-      "image": 17,
+      "image": 18,
       "equation": 572,
       "figure": 990,
       "derivation": 715,

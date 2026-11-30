@@ -1,13 +1,13 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01 (figures lane run 6: fm-multiplication-repeated-addition re-audited, 8 SVGs + 1 raster, all PASS)",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 301,
-    "figureTotal": 938,
+    "lessonsWithFigures": 309,
+    "figureTotal": 979,
     "done": 79,
-    "pending": 222
+    "pending": 230
   },
   "items": [
     {
@@ -50,7 +50,7 @@
       "lessonId": "fm-subtraction-borrowing",
       "bookId": "foundation-mathematics",
       "chapter": 2,
-      "figures": 10,
+      "figures": 4,
       "status": "done",
       "lastAudited": "2026-12-01",
       "note": "figures lane run 5 (job 554993, 2026-12-01 fire): the three §11 passes whole — Pass A DOM 0 issues x10 (journey bar end-label graze fixed at source, recomputed baselines 56->50/34->28) + VLM light/dark (1 light FAIL adjudicated FALSE POSITIVE at native res: below-bar ticks are segment-center label anchors, the auditor's own scale check passed all 5 milestones); Pass B retro screen-print raster fm-2-2-lending-flock.webp (style slot 5; attempt 1 REJECTED on illegible flock counts, attempt 2 PASS 5-point, caption asserts no counts); Pass C six solution SVGs (L1Q1 baseline, L1Q2 load-bearing zero, L2Q2 ripple walk, L4Q2 three-borrow cascade, L5Q1 borrow ceiling, L6Q1 end-around carry machine x2) — font-glyph fix cycle: arithmetic hyphens -> U+2212, note arrows -> ASCII ->, clause dashes -> colons (font-13 serif renders ASCII hyphen dot-short and U+2192 dash-subtle; caught by strict VLM, verified by direct inspection); every drawn value code-verified; E2E ALL PASS 1280+390."
@@ -59,10 +59,10 @@
       "lessonId": "fm-multiplication-repeated-addition",
       "bookId": "foundation-mathematics",
       "chapter": 2,
-      "figures": 2,
+      "figures": 8,
       "status": "done",
-      "lastAudited": "2026-11-11",
-      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+      "lastAudited": "2026-12-01",
+      "note": "figures lane run 6 (job 554993): 2 body SVGs + 6 new solution SVGs + 1 raster (orchard array); DOM 0 issues x8 expanded; strict VLM light+dark PASS on all (3 audit FAILs adjudicated false positive at native res, logged in FIGURE_AUDIT_LOG.md); caption \"(tinted)\" nit fixed at source"
     },
     {
       "lessonId": "fm-division-remainders-zero",
@@ -1773,6 +1773,27 @@
       "status": "pending"
     },
     {
+      "lessonId": "geo-areas-of-rectangles-parallelograms-and-triangles",
+      "bookId": "geometry",
+      "chapter": 9,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-herons-formula-derived",
+      "bookId": "geometry",
+      "chapter": 9,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-sectors-segments-and-combinations-of-figures",
+      "bookId": "geometry",
+      "chapter": 9,
+      "figures": 10,
+      "status": "pending"
+    },
+    {
       "lessonId": "stat-populations-samples-data-types",
       "bookId": "statistics",
       "chapter": 1,
@@ -2081,6 +2102,34 @@
       "status": "pending"
     },
     {
+      "lessonId": "dld-why-two-levels",
+      "bookId": "digital-logic-design",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-number-base-conversions",
+      "bookId": "digital-logic-design",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-complements-and-signed-representation",
+      "bookId": "digital-logic-design",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-floating-point-fraction-and-exponent",
+      "bookId": "digital-logic-design",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
       "lessonId": "mech-the-free-body-diagram-the-engineers-first-instrument",
       "bookId": "engineering-mechanics",
       "chapter": 1,
@@ -2204,6 +2253,13 @@
       "bookId": "world-history",
       "chapter": 3,
       "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-cefr-six-rungs",
+      "bookId": "english",
+      "chapter": 1,
+      "figures": 4,
       "status": "pending"
     },
     {

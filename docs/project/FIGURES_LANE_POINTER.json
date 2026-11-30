@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-01 (run 5 done)",
+  "updated": "2026-12-01 (run 6 done)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
     "chapter": 2,
-    "lessonId": "fm-multiplication-repeated-addition",
-    "lessonTitle": "Multiplication as Repeated Addition — and Beyond",
+    "lessonId": "fm-division-remainders-zero",
+    "lessonTitle": "Division, Remainders and Why Zero Never Divides",
     "status": "pending"
   },
   "order": [
@@ -53,8 +53,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 0,
-  "styleCursorNote": "run 5 used slot 5 (retro screen-print with grain, herder-at-the-pasture-gate scene) for fm-subtraction-borrowing; cursor advances to slot 0 (flat vector textbook illustration) for fm-multiplication-repeated-addition.",
+  "styleCursor": 1,
+  "styleCursorNote": "run 6 used slot 0 (flat vector textbook illustration, orchard-array scene) for fm-multiplication-repeated-addition; cursor advances to slot 1 (hand-drawn ink sketch with warm watercolor wash) for fm-division-remainders-zero.",
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
     "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
@@ -68,10 +68,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-subtraction-borrowing",
+    "lessonId": "fm-multiplication-repeated-addition",
     "date": "2026-12-01",
-    "run": "figures lane run 5 (job 554993 fire, step-0 pull fast-forwarded 381ed2e..9196cf8)",
-    "summary": "Pass A: 4 body figures audited — DOM found 2 TEXT/LINE grazes in the journey bar (end-label baselines vs tick tops), fixed at source with recomputed coordinates (56->50, 34->28), re-audit DOM 0 issues x4; VLM light FAIL adjudicated FALSE POSITIVE at native res (segment-center label anchors misread as milestones; the auditor's own scale check passed all 5 milestones), dark PASS. Pass B: lending-flock retro screen-print raster (1344x768, text-free, style slot 5) — attempt 1 REJECTED (illegible flock counts), attempt 2 strict 5-point PASS, embedded after the opening para with prose reference clause, caption asserts no flock counts. Pass C: 6 solution SVGs (L1Q1 no-borrow baseline; L1Q2 load-bearing zero; L2Q2 ripple walk; L4Q2 three-borrow cascade; L5Q1 borrow ceiling + carry-vs-borrow panels; L6Q1 end-around carry machine x2) — every drawn value code-verified, font-glyph fix cycle (ASCII hyphen -> U+2212, U+2192 notes -> ASCII ->, clause dashes -> colons; caught by strict VLM + verified by direct inspection; re-audits required lib:pack before capture because the dev server serves the packed db), solutions/quiz untouched. Gates: tsc 0 new (155 pre-existing lane-isolated wip errors untouched), lint 0, pack v2 verify PASS, route 200, KaTeX 185/0, DOM 0 x10, e2e-fm-22 (rewritten for run 5) ALL PASS 1280+390 (10 figs after expand, raster naturalWidth>0, quiz 5/5 intended 2/1/2/1/2, console 0)."
+    "run": "figures lane run 6 (job 554993 fire, step-0 pull fast-forwarded ea6fe49..93c5253)",
+    "summary": "Pass A: 2 body figures audited (DOM 0 issues collapsed + expanded; VLM light+dark PASS x2) — caption '(tinted)' nit fixed at source (two audits quibbled the wording; rewritten to 'the orange-marked landing dot'). Pass B: hillside-orchard-ARRAY raster (1344x768, text-free, style slot 0 flat vector) after 2 scene pivots and 4 rejected attempts (image models cannot count pens/sheep/window-cells reliably; scene 3 passed 5-point on attempt 1) — embedded after the rectangle/area paragraph (previously figure-less) with a prose reference clause; caption asserts structure-only, no counts. Pass C: 6 solution SVGs (L1Q1 carry board 34x7; L1Q2 fingerprint chain 58x6 with MATCH badge; L2Q2 seat map 63x45 + both-are-9 fingerprint strip; L4Q1 true-scale correction bar 198x7; L4Q2 halve-and-double ladder 24x25; L6Q1 Russian-peasant table + binary strip 11110111) — every drawn value code-verified, solutions/quiz untouched; L2Q1 and L5Q1 skipped deliberately (body figure + body derivation already cover those solutions' content). Fix cycles: L1Q2 row-3 arrow inside combine chip + 2 labels -> recomputed coordinates, then expanded-DOM caught 4 TEXT/RECT grazes -> baselines 46->38/226->218; L4Q2 orphaned lane header removed at source. 3 VLM FAILs adjudicated FALSE POSITIVE at native-res zoom (f4 'clipped 9' fully inside chip; f3 MATCH badge inside frame; f7 '11101101' misread of correct 11110111 cells) — all logged. Gates: tsc 0 foundation-mathematics errors (161 pre-existing lane-isolated wip untouched), lint 0 (5 pre-existing script warnings), pack v3 verify PASS, route 200, KaTeX 158/0, expanded DOM 0 issues x8, e2e-fm-23 (new, run-6 pattern) ALL PASS 1280+390 (2 body figs + raster naturalWidth>0, quiz 5/5 intended 2/1/0/1/1, 8 solutions -> 8 figures, viewBox ladder exact, 0 console errors, dark screenshots OK). Ledgers: audit log +9 entries, SOURCE_LOG provenance with full rejection history, queue rebuilt + entry refreshed (2->8 figures), pointer -> fm-division-remainders-zero styleCursor 1, WORK_INVENTORY regenerated, DETAILED_LOG line, WORKLOG run-6 entry."
   },
   "history": [
     {
@@ -108,6 +108,13 @@
       "lesson": "fm-subtraction-borrowing",
       "verdict": "done",
       "figures": "4 body re-audited (1 fixed) + 1 raster added (after 1 rejection) + 6 solution SVGs added"
+    },
+    {
+      "run": 6,
+      "date": "2026-12-01",
+      "lesson": "fm-multiplication-repeated-addition",
+      "verdict": "done",
+      "figures": "2 body re-audited (1 caption nit fixed) + 1 raster added (after 4 rejects across 2 pivoted scenes) + 6 solution SVGs added"
     }
   ]
 }

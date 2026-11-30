@@ -1813,7 +1813,7 @@ export const chapter02: Chapter = {
         {
           kind: 'figure',
           caption:
-            'Multiplication as equal jumps. Top: 4 × 6 — four jumps of 6 land on 24 (tinted). Bottom: 6 × 4 — six jumps of 4 land on the same 24. The hop length and the hop count swap roles, but the landing point is fixed: the commutative property, drawn as choreography. Contrast Lesson 2.1\'s addition figure, where the hops could all differ — multiplication\'s hops are equal by definition.',
+            'Multiplication as equal jumps. Top: 4 × 6 — four jumps of 6 land on 24 (the orange-marked landing dot). Bottom: 6 × 4 — six jumps of 4 land on the same orange-marked 24. The hop length and the hop count swap roles, but the landing point is fixed: the commutative property, drawn as choreography. Contrast Lesson 2.1\'s addition figure, where the hops could all differ — multiplication\'s hops are equal by definition.',
           svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line showing 4 times 6 as four jumps of six, and 6 times 4 as six jumps of four, both landing on 24">
   <g font-size="13" fill="currentColor">
     <text x="30" y="15" opacity="0.75" text-anchor="start">4 x 6: four jumps of 6</text>
@@ -1838,7 +1838,14 @@ export const chapter02: Chapter = {
         },
         {
           kind: 'para',
-          text: 'The rectangle says the same thing in space. Lay the twenty-four sheep out as a grid: four rows of six, or six rows of four — the *same rectangle*, stood upright. This is why the times table is symmetric: the row for 4 and the column for 4 carry identical entries, because $4 \\times b$ and $b \\times 4$ are the same rectangle rotated. Learn half the table and you know all of it — the first dividend commutativity ever pays. The rectangle also previews where multiplication is going: a product is not only a total, it is an **area** (rows times columns), and Chapter 8 will collect that debt with interest.',
+          text: 'The rectangle says the same thing in space. Lay the twenty-four sheep out as a grid: four rows of six, or six rows of four — the *same rectangle*, stood upright. This is why the times table is symmetric: the row for 4 and the column for 4 carry identical entries, because $4 \\times b$ and $b \\times 4$ are the same rectangle rotated. Learn half the table and you know all of it — the first dividend commutativity ever pays. The rectangle also previews where multiplication is going: a product is not only a total, it is an **area** (rows times columns), and Chapter 8 will collect that debt with interest. The orchard below plants the same structure in the world: straight rows crossed by straight columns, a product you can walk through.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-2-3-orchard-array.webp',
+          alt: 'A flat vector illustration of a hillside orchard with young fruit trees planted in a regular rectangular grid of straight rows and columns of identical evenly spaced trees, warm amber fruit on teal-green crowns, a small farmhouse and rolling hills in the distance under a cream sky.',
+          caption:
+            'The rectangle model, planted in the world. The orchard\'s trees stand in straight rows crossed by straight columns — the same rectangular array the twenty-four sheep make when laid out as four rows of six or six rows of four. This is the *beyond* of the lesson\'s title taking root: a product is not only a total but an area, rows × columns — a grid you can walk through rather than a sum you must crawl through. (The illustration shows the rows-and-columns structure itself; the exact row and column counts belong to the mathematics beside it.)',
         },
         { kind: 'heading', text: 'The laws that return — and the new one that joins' },
         {
@@ -2096,6 +2103,51 @@ export const chapter02: Chapter = {
                     'Product: $238$.',
                     'Two carry events, one of them (the 2) growing a digit — carries here are already livelier than any addition carry, as the bound predicts.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The carry board of 34 × 7: the ones column 7 × 4 = 28 writes 8 and hands a carry of 2 to the tens; the tens column 7 × 3 + 2 = 23 writes 3, and its final carry 2 has no column left, so it becomes the new leading digit (dashed circle): product 238. Two carry events — one of them digit-growing, already livelier than any addition carry, exactly as the carry bound allows.',
+                      svg: `<svg viewBox="0 0 860 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column multiplication of 34 and 7: ones 7 times 4 = 28 writes 8 carries 2, tens 7 times 3 + 2 = 23 writes 3 and the final carry 2 becomes the new leading digit, product 238">
+  <defs><marker id="fm23-l1q1-carry" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>
+  <g fill="currentColor" opacity="0.75">
+    <text x="58" y="117" font-size="14" text-anchor="end">34</text>
+    <text x="325" y="173" font-size="14" text-anchor="end">x</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.5" fill="none">
+    <rect x="205" y="88" width="110" height="44" rx="6"/>
+    <rect x="345" y="88" width="110" height="44" rx="6"/>
+    <rect x="345" y="144" width="110" height="44" rx="6"/>
+  </g>
+  <g font-size="22" font-weight="700" fill="currentColor" text-anchor="middle">
+    <text x="260" y="117">3</text>
+    <text x="400" y="117">4</text>
+    <text x="400" y="173">7</text>
+  </g>
+  <g fill="#ea580c">
+    <rect x="238" y="22" width="44" height="30" rx="15" opacity="0.16" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="260" y="43" font-size="15" font-weight="700" text-anchor="middle">2</text>
+  </g>
+  <path d="M 398 86 Q 330 58 288 54" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3" fill="none" opacity="0.8" marker-end="url(#fm23-l1q1-carry)"/>
+  <line x1="50" y1="208" x2="470" y2="208" stroke="currentColor" stroke-width="2"/>
+  <g font-size="22" font-weight="700" fill="#ea580c" text-anchor="middle">
+    <text x="120" y="250">2</text>
+    <text x="260" y="250">3</text>
+    <text x="400" y="250">8</text>
+  </g>
+  <circle cx="120" cy="243" r="14" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="3 3" opacity="0.8"/>
+  <g font-size="12" fill="#0f766e" text-anchor="middle">
+    <text x="120" y="282">lead digit</text>
+    <text x="260" y="282">tens</text>
+    <text x="400" y="282">ones</text>
+  </g>
+  <g>
+    <rect x="500" y="76" width="72" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="536" y="92" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">ones</text><text x="584" y="92" font-size="13" fill="currentColor">7 x 4 = 28</text><text x="584" y="110" font-size="13" fill="currentColor" opacity="0.85">write 8, carry 2</text>
+    <rect x="500" y="136" width="72" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="536" y="152" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">tens</text><text x="584" y="152" font-size="13" fill="currentColor">7 x 3 + 2 = 23</text><text x="584" y="170" font-size="13" fill="currentColor" opacity="0.85">write 3, carry 2 leads</text>
+    <rect x="500" y="196" width="72" height="24" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/><text x="536" y="212" font-size="12" font-weight="700" fill="#ea580c" text-anchor="middle">why</text><text x="584" y="212" font-size="13" fill="currentColor">the final carry 2 has no column</text><text x="584" y="230" font-size="13" fill="currentColor" opacity="0.85">left, so it becomes the lead digit</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Compute $58 \\times 6$ by column multiplication, and check the answer by the digit-sum fingerprint.',
@@ -2108,6 +2160,53 @@ export const chapter02: Chapter = {
                     'expected $4 \\times 6 = 24 \\to 6$.',
                     'Actual: $3+4+8 = 15 \\to 6$.',
                     'Match — the product survives the check.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The fingerprint chain of 58 × 6: factor 58 reduces 5 + 8 = 13, then 1 + 3 = 4; factor 6 is already one digit. The expected fingerprint multiplies the two: 4 × 6 = 24, then 2 + 4 = 6. The product 348 reduces 3 + 4 + 8 = 15, then 1 + 5 = 6. Expected 6, actual 6: match — the product survives the check.',
+                      svg: `<svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fingerprint check of 58 times 6: factor 58 fingerprints to 4, factor 6 to 6, expected 4 x 6 = 24 fingerprints to 6, product 348 fingerprints to 6, match">
+  <defs><marker id="fm23-l1q2-arr" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/></marker></defs>
+  <g stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.8">
+    <line x1="196" y1="64" x2="234" y2="64" marker-end="url(#fm23-l1q2-arr)"/>
+    <line x1="306" y1="64" x2="344" y2="64" marker-end="url(#fm23-l1q2-arr)"/>
+    <line x1="274" y1="184" x2="346" y2="184" marker-end="url(#fm23-l1q2-arr)"/>
+    <line x1="196" y1="244" x2="234" y2="244" marker-end="url(#fm23-l1q2-arr)"/>
+    <line x1="306" y1="244" x2="344" y2="244" marker-end="url(#fm23-l1q2-arr)"/>
+  </g>
+  <g font-size="12" fill="currentColor" opacity="0.75" text-anchor="middle">
+    <text x="217" y="38">5 + 8 = 13</text>
+    <text x="327" y="46">1 + 3</text>
+    <text x="310" y="166">2 + 4</text>
+    <text x="217" y="218">3 + 4 + 8 = 15</text>
+    <text x="327" y="226">1 + 5</text>
+  </g>
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <rect x="130" y="46" width="64" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="162" y="70" fill="currentColor">58</text>
+    <rect x="240" y="46" width="64" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="272" y="70" fill="currentColor">13</text>
+    <rect x="350" y="46" width="56" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="2" opacity="0.75"/><text x="378" y="70" fill="currentColor">4</text>
+    <rect x="130" y="106" width="64" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="162" y="130" fill="currentColor">6</text>
+    <rect x="130" y="166" width="140" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="200" y="190" fill="#b45309">4 x 6 = 24</text>
+    <rect x="350" y="166" width="56" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="2"/><text x="378" y="190" fill="#b45309">6</text>
+    <rect x="130" y="226" width="64" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="162" y="250" fill="currentColor">348</text>
+    <rect x="240" y="226" width="64" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="272" y="250" fill="currentColor">15</text>
+    <rect x="350" y="226" width="56" height="36" rx="8" fill="none" stroke="#0f766e" stroke-width="2"/><text x="378" y="250" fill="#0f766e">6</text>
+  </g>
+  <g font-size="12.5" fill="currentColor" opacity="0.8">
+    <text x="418" y="52">factor 58 fingerprints to 4</text>
+    <text x="206" y="130">factor 6 is already one digit: fingerprint 6</text>
+    <text x="430" y="192">expected fingerprint: 6</text>
+  </g>
+  <g stroke="#0f766e" stroke-width="1.5" fill="none" opacity="0.7">
+    <path d="M 406 184 L 420 184 L 420 252 L 440 252"/>
+    <path d="M 406 244 L 426 244 L 426 258 L 440 258"/>
+  </g>
+  <rect x="440" y="222" width="110" height="60" rx="10" fill="#0f766e"/>
+  <text x="495" y="248" font-size="14" font-weight="700" fill="#ecfeff" text-anchor="middle">MATCH</text>
+  <text x="495" y="268" font-size="11.5" fill="#ecfeff" opacity="0.9" text-anchor="middle">expected 6 = actual 6</text>
+  <text x="60" y="322" font-size="12.5" fill="currentColor" opacity="0.8">the product survives the check: 348 fingerprints to 6, exactly what the factors' fingerprints demand</text>
+</svg>`,
+                    },
                   ],
                 },
               ],
@@ -2143,6 +2242,48 @@ export const chapter02: Chapter = {
                     'actual $2+8+3+5 = 18 \\to 9$.',
                     'A nice special case: the checksum knew the answer had to be a multiple of 9 before any multiplication happened.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The partial products of 63 × 45, laid out in seats: 63 × 5 = 315 sits outright; 63 × 4 = 252 enters one seat left as 2,520 because the 4 of 45 is four tens (its trailing 0, dashed circle, fills the ones seat). The column addition gives 2,835. Below, the fingerprint strip: both factors reduce to 9 — both are multiples of 9 — so the product had to be one too: expected 9 × 9 = 81 -> 9; actual 2 + 8 + 3 + 5 = 18 -> 9. Match.',
+                      svg: `<svg viewBox="0 0 860 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column multiplication of 63 and 45: partial products 315 and shifted 2520, product 2835, and the fingerprint strip showing both factors are multiples of 9 so the product must fingerprint to 9, which 2835 does">
+  <g font-size="13" fill="currentColor">
+    <g font-size="22" font-weight="700" text-anchor="middle">
+      <text x="580" y="110">6</text><text x="710" y="110">3</text>
+      <text x="710" y="172">5</text>
+    </g>
+    <text x="650" y="172" font-size="22" font-weight="700" text-anchor="middle">x</text>
+    <text x="580" y="172" font-size="22" font-weight="700" text-anchor="middle">4</text>
+    <text x="180" y="172" font-size="12" opacity="0.75" text-anchor="start">45 = 40 + 5</text>
+    <line x1="280" y1="200" x2="740" y2="200" stroke="currentColor" stroke-width="2"/>
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c" opacity="0.85">
+      <text x="450" y="240">3</text><text x="580" y="240">1</text><text x="710" y="240">5</text>
+    </g>
+    <text x="180" y="240" font-size="12" opacity="0.75" text-anchor="start">= 63 x 5</text>
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c" opacity="0.85">
+      <text x="320" y="302">2</text><text x="450" y="302">5</text><text x="580" y="302">2</text><text x="710" y="302">0</text>
+    </g>
+    <text x="180" y="302" font-size="12" opacity="0.75" text-anchor="start">= 63 x 40, shifted</text>
+    <circle cx="710" cy="295" r="14" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="3 3" opacity="0.8"/>
+    <text x="740" y="265" font-size="11.5" fill="#ea580c" text-anchor="end">0 marks the shift</text>
+    <line x1="280" y1="330" x2="740" y2="330" stroke="currentColor" stroke-width="2"/>
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c">
+      <text x="320" y="368">2</text><text x="450" y="368">8</text><text x="580" y="368">3</text><text x="710" y="368">5</text>
+    </g>
+    <text x="180" y="368" font-size="12" opacity="0.75" text-anchor="start">product</text>
+    <text x="60" y="400" font-size="12" opacity="0.8" text-anchor="start">63 x 45 = 63 x (40 + 5) = 63 x 5 + 63 x 40 = 315 + 2,520 = 2,835</text>
+    <text x="60" y="430" font-size="12.5" font-weight="700" opacity="0.9" text-anchor="start">the fingerprint, multiplied: both factors are multiples of 9</text>
+  </g>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="60" y="444" width="110" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="115" y="464" fill="currentColor">63 -&gt; 9</text>
+    <rect x="186" y="444" width="110" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="241" y="464" fill="currentColor">45 -&gt; 9</text>
+    <rect x="312" y="444" width="176" height="30" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="400" y="464" fill="#b45309">expected 9 x 9 = 81 -&gt; 9</text>
+    <rect x="504" y="444" width="150" height="30" rx="8" fill="none" stroke="#0f766e" stroke-width="2"/><text x="579" y="464" fill="#0f766e">actual 18 -&gt; 9</text>
+    <rect x="670" y="444" width="96" height="30" rx="15" fill="#0f766e"/><text x="718" y="464" fill="#ecfeff">MATCH</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2158,6 +2299,25 @@ export const chapter02: Chapter = {
                     'actual $1+3+8+6 = 18 \\to 9$.',
                     'The speed route and the checksum agree.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The close-number route as a correction bar: 198 is two short of 200, so 198 × 7 = 200 × 7 − 2 × 7 = 1,400 − 14 = 1,386. The amber bar is the friendly product 200 × 7; the orange sliver at its right end is the two extra sevens being taken back (drawn to scale: 14 is exactly 1/100 of 1,400); the green bar below, ending exactly where the sliver begins, is what remains: 198 × 7 = 1,386. Distributivity with a subtraction inside, drawn.',
+                      svg: `<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Correction bar diagram for 198 times 7: the 200 x 7 = 1400 bar with a 14 sliver taken back, leaving 198 x 7 = 1386, drawn to scale">
+  <text x="680" y="52" font-size="13" fill="#ea580c" font-weight="700" text-anchor="end">take back: 2 x 7 = 14</text>
+  <line x1="676" y1="58" x2="676" y2="68" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="60" y="70" width="620" height="44" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="673.8" y="70" width="6.2" height="44" fill="#ea580c" opacity="0.85"/>
+  <text x="366" y="98" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">200 x 7 = 1,400</text>
+  <text x="370" y="152" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">1,400 − 14 = 1,386</text>
+  <rect x="60" y="180" width="613.8" height="44" rx="4" fill="#16a34a" opacity="0.18"/>
+  <rect x="60" y="180" width="613.8" height="44" rx="4" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="366" y="208" font-size="15" font-weight="700" fill="#166534" text-anchor="middle">198 x 7 = 1,386</text>
+  <line x1="673.8" y1="60" x2="673.8" y2="238" stroke="#ea580c" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+  <text x="60" y="262" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="start">bars drawn to scale: the sliver is 14/1,400 = exactly 1/100 of the 1,400 bar, and the green bar ends where the sliver begins</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: '(Exam-style, foundation level) Compute $24 \\times 25$ two ways: by halving-and-doubling, and by using associativity with the factorisation $25 = 4 \\times 6 \\ldots$ or any grouping you find friendlier. Confirm both routes land on the same product and say which law guarantees that.',
@@ -2166,6 +2326,58 @@ export const chapter02: Chapter = {
                     'Route two: $24 \\times 25 = 24 \\times (4 \\times 6) \\ldots$ friendlier still: $25 \\times 4 = 100$ first — $24 \\times 25 = 24 \\times (25) = 6 \\times (4 \\times 25) = 6 \\times 100 = 600$, where the regrouping $24 \\times (4 \\times 25)$ from $(24 \\times 4) \\times 25$ uses associativity (with a commutative reorder along the way).',
                     'Same product, 600, guaranteed by commutativity + associativity: multiplication\'s grouping and order are free, so every route must land together.',
                     '(In full: $24 \\times 25 = (6 \\times 4) \\times 25 = 6 \\times (4 \\times 25) = 6 \\times 100$.)',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'Halve one factor, double the other, and the product cannot move: 24 × 25 = 600, then 12 × 50 = 600, then 6 × 100 = 600 — three checkpoints of one unchanged product (dashed connectors tie each halving chip to its doubling partner through the shared 600). This is commutativity and associativity earning their keep: order and grouping are free, so the route that ends at 6 × 100 = 600 is lawful at every step.',
+                      svg: `<svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Halve and double ladder for 24 times 25: 24 x 25 = 600, 12 x 50 = 600, 6 x 100 = 600, three checkpoints of one unchanged product">
+  <defs><marker id="fm23-l4q2-arr" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/></marker></defs>
+  <g stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.8">
+    <line x1="152" y1="92" x2="226" y2="92" marker-end="url(#fm23-l4q2-arr)"/>
+    <line x1="302" y1="92" x2="376" y2="92" marker-end="url(#fm23-l4q2-arr)"/>
+    <line x1="152" y1="202" x2="226" y2="202" marker-end="url(#fm23-l4q2-arr)"/>
+    <line x1="302" y1="202" x2="376" y2="202" marker-end="url(#fm23-l4q2-arr)"/>
+  </g>
+  <text x="189" y="66" font-size="12" fill="currentColor" opacity="0.75" text-anchor="middle">halve</text>
+  <text x="339" y="66" font-size="12" fill="currentColor" opacity="0.75" text-anchor="middle">halve</text>
+  <text x="189" y="246" font-size="12" fill="currentColor" opacity="0.75" text-anchor="middle">double</text>
+  <text x="339" y="246" font-size="12" fill="currentColor" opacity="0.75" text-anchor="middle">double</text>
+  <g stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3" fill="none" opacity="0.7">
+    <line x1="115" y1="114" x2="115" y2="140"/>
+    <line x1="115" y1="170" x2="115" y2="180"/>
+    <line x1="265" y1="114" x2="265" y2="140"/>
+    <line x1="265" y1="170" x2="265" y2="180"/>
+    <line x1="415" y1="114" x2="415" y2="140"/>
+    <line x1="415" y1="170" x2="415" y2="180"/>
+  </g>
+  <g font-size="18" font-weight="700" text-anchor="middle">
+    <rect x="80" y="70" width="70" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="115" y="98" fill="currentColor">24</text>
+    <rect x="230" y="70" width="70" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="265" y="98" fill="currentColor">12</text>
+    <rect x="380" y="70" width="70" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="415" y="98" fill="#b45309">6</text>
+    <rect x="80" y="180" width="70" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="115" y="208" fill="currentColor">25</text>
+    <rect x="230" y="180" width="70" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="265" y="208" fill="currentColor">50</text>
+    <rect x="380" y="180" width="70" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="415" y="208" fill="#b45309">100</text>
+  </g>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="80" y="140" width="70" height="30" rx="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="115" y="160" fill="#0f766e">600</text>
+    <rect x="230" y="140" width="70" height="30" rx="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="265" y="160" fill="#0f766e">600</text>
+    <rect x="380" y="140" width="70" height="30" rx="15" fill="#0f766e"/><text x="415" y="160" fill="#ecfeff">600</text>
+  </g>
+  <g font-size="13" fill="currentColor">
+    <text x="510" y="88" font-weight="700">why the product holds</text>
+    <text x="510" y="112">one factor halved, the other</text>
+    <text x="510" y="130">doubled: the two changes cancel</text>
+    <text x="510" y="168" font-weight="700">the associative route</text>
+    <text x="510" y="192">6 x (4 x 25) = 6 x 100 = 600,</text>
+    <text x="510" y="210">grouping freely (associativity,</text>
+    <text x="510" y="228">with a commutative reorder)</text>
+    <text x="510" y="264" opacity="0.8">order and grouping are free,</text>
+    <text x="510" y="282" opacity="0.8">so every route lands together</text>
+  </g>
+  <text x="80" y="298" font-size="12.5" fill="currentColor" opacity="0.8">halve one factor, double the other: every pairing lands on 600, 24 x 25 = 12 x 50 = 6 x 100, the product invariant</text>
+</svg>`,
+                    },
                   ],
                 },
               ],
@@ -2205,6 +2417,72 @@ export const chapter02: Chapter = {
                     '(c) The discarded row is $36 \\times 8 = 288$, the power $2^{3}$ — and the halving column knows because 30 is even: $247$\'s halving chain hits $30$ exactly when the accumulated odd/even pattern has encoded a 0 in position $2^{3}$ of the binary expansion.',
                     'Oddness of the half is the bit',
                     'the method is long multiplication in base two, which is why processors still do it this way.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'Russian peasant multiplication as a machine: halve 247 down the left column (remainders discarded), double 36 down the second, and keep exactly the rows whose half is odd — all but the 30 row (tinted), whose double 288 is dropped. The right panel shows why: 247 = 11110111 in base two, the kept doubles are 36 times exactly the powers of two in that expansion, and the lone 0 bit sits in the 8 seat, dropping 36 × 8 = 288. The kept rows sum to 8,892 = 247 × 36.',
+                      svg: `<svg viewBox="0 0 860 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Russian peasant multiplication of 247 and 36: the halving and doubling table with kept rows and the dropped 30 row, beside the binary expansion 11110111 showing each kept double is 36 times a power of two">
+  <g font-size="13" fill="currentColor">
+    <rect x="60" y="180" width="410" height="40" fill="#ffedd5" opacity="0.6"/>
+    <g stroke="currentColor" stroke-width="1" opacity="0.35">
+      <line x1="60" y1="60" x2="60" y2="380"/>
+      <line x1="60" y1="380" x2="470" y2="380"/>
+      <line x1="60" y1="60" x2="470" y2="60"/>
+      <line x1="200" y1="60" x2="200" y2="380"/>
+      <line x1="370" y1="60" x2="370" y2="380"/>
+      <line x1="60" y1="100" x2="470" y2="100"/><line x1="60" y1="140" x2="470" y2="140"/><line x1="60" y1="180" x2="470" y2="180"/><line x1="60" y1="220" x2="470" y2="220"/><line x1="60" y1="260" x2="470" y2="260"/><line x1="60" y1="300" x2="470" y2="300"/><line x1="60" y1="340" x2="470" y2="340"/>
+    </g>
+    <g font-size="12.5" font-weight="700" text-anchor="middle" opacity="0.85">
+      <text x="130" y="48">half of 247</text>
+      <text x="285" y="48">double of 36</text>
+      <text x="425" y="48">verdict</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="130" y="86">247</text><text x="285" y="86">36</text><text x="130" y="126">123</text><text x="285" y="126">72</text><text x="130" y="166">61</text><text x="285" y="166">144</text><text x="130" y="206">30</text><text x="285" y="206">288</text><text x="130" y="246">15</text><text x="285" y="246">576</text><text x="130" y="286">7</text><text x="285" y="286">1,152</text><text x="130" y="326">3</text><text x="285" y="326">2,304</text><text x="130" y="366">1</text><text x="285" y="366">4,608</text>
+    </g>
+    <g font-size="12" font-weight="700" text-anchor="middle">
+      <rect x="395" y="70" width="60" height="22" rx="11" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="425" y="85" fill="#0f766e">keep</text>
+      <rect x="395" y="110" width="60" height="22" rx="11" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="425" y="125" fill="#0f766e">keep</text>
+      <rect x="395" y="150" width="60" height="22" rx="11" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="425" y="165" fill="#0f766e">keep</text>
+      <rect x="395" y="190" width="60" height="22" rx="11" fill="#ea580c" opacity="0.9"/><text x="425" y="205" fill="#fff7ed">drop</text>
+      <rect x="395" y="230" width="60" height="22" rx="11" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="425" y="245" fill="#0f766e">keep</text>
+      <rect x="395" y="270" width="60" height="22" rx="11" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="425" y="285" fill="#0f766e">keep</text>
+      <rect x="395" y="310" width="60" height="22" rx="11" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="425" y="325" fill="#0f766e">keep</text>
+      <rect x="395" y="350" width="60" height="22" rx="11" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="425" y="365" fill="#0f766e">keep</text>
+    </g>
+    <text x="60" y="410" font-size="12.5" font-weight="700" fill="#0f766e">kept rows: 36 + 72 + 144 + 576 + 1,152 + 2,304 + 4,608 = 8,892 = 247 x 36</text>
+    <text x="500" y="48" font-size="13" font-weight="700">why the kept rows are the product</text>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="520" y="60" width="36" height="36" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="538" y="84" fill="currentColor">1</text>
+    <rect x="560" y="60" width="36" height="36" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="578" y="84" fill="currentColor">1</text>
+    <rect x="600" y="60" width="36" height="36" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="618" y="84" fill="currentColor">1</text>
+    <rect x="640" y="60" width="36" height="36" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="658" y="84" fill="currentColor">1</text>
+    <rect x="680" y="60" width="36" height="36" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="698" y="84" fill="#ea580c">0</text>
+    <rect x="720" y="60" width="36" height="36" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="738" y="84" fill="currentColor">1</text>
+    <rect x="760" y="60" width="36" height="36" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="778" y="84" fill="currentColor">1</text>
+    <rect x="800" y="60" width="36" height="36" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="818" y="84" fill="currentColor">1</text>
+  </g>
+  <g font-size="11" fill="currentColor" opacity="0.75" text-anchor="middle">
+    <text x="538" y="112">128</text><text x="578" y="112">64</text><text x="618" y="112">32</text><text x="658" y="112">16</text><text x="698" y="112">8</text><text x="738" y="112">4</text><text x="778" y="112">2</text><text x="818" y="112">1</text>
+    <text x="538" y="132">4,608</text><text x="578" y="132">2,304</text><text x="618" y="132">1,152</text><text x="658" y="132">576</text><text x="698" y="132">288</text><text x="738" y="132">144</text><text x="778" y="132">72</text><text x="818" y="132">36</text>
+  </g>
+  <text x="520" y="156" font-size="11.5" fill="#ea580c" font-weight="700" text-anchor="start">the 8 seat: bit 0 drops 36 x 8 = 288</text>
+  <g font-size="13" fill="currentColor">
+    <text x="520" y="190">247 = 11110111 in base two: a 1</text>
+    <text x="520" y="210">keeps its row, the lone 0 drops it</text>
+    <text x="520" y="248">the kept doubles are 36 times the</text>
+    <text x="520" y="266">powers of two hiding in 247</text>
+    <text x="520" y="304">oddness of the half is the bit:</text>
+    <text x="520" y="322">30 is even, so its double 288 drops</text>
+    <text x="520" y="360" opacity="0.8">halving reads base two; doubling</text>
+    <text x="520" y="378" opacity="0.8">builds the product additively</text>
+    <text x="520" y="410" opacity="0.8">binary 11110111 = 128 + 64 + 32</text>
+    <text x="520" y="428" opacity="0.8">+ 16 + 4 + 2 + 1 (the 8 seat empty)</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
               ],
