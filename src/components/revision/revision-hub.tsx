@@ -100,7 +100,7 @@ export function RevisionHub() {
   if (!overview) return null
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6">
+    <div className="mx-auto w-full max-w-page px-4 pb-16 pt-8 sm:px-6">
       <header className="mb-6">
         <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1.5 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground hover:underline">

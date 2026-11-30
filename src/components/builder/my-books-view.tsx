@@ -185,7 +185,7 @@ export function MyBooksView() {
 
   if (books === null) {
     return (
-      <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6" aria-busy="true">
+      <div className="mx-auto w-full max-w-page px-4 py-16 sm:px-6" aria-busy="true">
         <div className="mx-auto flex max-w-md items-center gap-2 text-sm text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Loading your bookshelf…
         </div>
@@ -201,7 +201,7 @@ export function MyBooksView() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-8 sm:px-6">
+    <div className="mx-auto w-full max-w-page px-4 pb-16 pt-8 sm:px-6">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="mb-1 text-sm font-bold uppercase tracking-[0.18em] text-[var(--book-green-ink)]">

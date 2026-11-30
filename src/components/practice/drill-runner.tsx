@@ -89,7 +89,7 @@ export function DrillRunner({ paper, meta, onClose, onFinished }: Props) {
       ? Math.round((result.correctCount / (result.correctCount + result.wrongCount)) * 100)
       : 0
     return (
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-3xl">
         <div className="mb-6 flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground">
             <PartyPopper className="h-5 w-5" aria-hidden />
@@ -180,7 +180,7 @@ export function DrillRunner({ paper, meta, onClose, onFinished }: Props) {
   const correct = answered?.chosen === q.answerIndex
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-3xl">
       {/* progress header */}
       <div className="mb-6">
         <div className="mb-1.5 flex items-center justify-between text-xs text-muted-foreground">

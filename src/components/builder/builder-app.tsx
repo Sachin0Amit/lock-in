@@ -440,7 +440,7 @@ export function BuilderApp() {
 
   return (
     <div
-      className="mx-auto w-full max-w-7xl px-4 pb-16 pt-8 sm:px-6"
+      className="mx-auto w-full max-w-page px-4 pb-16 pt-8 sm:px-6"
       onKeyDown={(e) => {
         if (step === 'compose' && (e.ctrlKey || e.metaKey) && e.key === 'Enter') {
           e.preventDefault()
@@ -959,7 +959,7 @@ export function BuilderApp() {
 
       {/* ================= STEP 2 · REVIEW ================= */}
       {step === 'review' && result && (
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-6xl">
           <button type="button" onClick={() => setStep('compose')} className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" aria-hidden /> Back to your sources
           </button>

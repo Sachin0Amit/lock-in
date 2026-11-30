@@ -276,7 +276,7 @@ export function BookDetailView() {
   const canPublish = totalTopics > 0
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-8 sm:px-6">
+    <div className="mx-auto w-full max-w-page px-4 pb-16 pt-8 sm:px-6">
       {/* header */}
       <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-sm text-muted-foreground">
         <Link href="/my-books" className="hover:text-foreground hover:underline">My Custom Books</Link>

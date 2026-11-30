@@ -283,7 +283,7 @@ export function FlashcardsView({ book }: { book: Book }) {
   const knownCount = allCards.filter((c) => knownTerms[c.key]).length
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pb-16 pt-8 sm:px-6">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 sm:px-6">
       <Link
         href={paths.book(book.id)}
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"

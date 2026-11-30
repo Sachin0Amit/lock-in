@@ -164,10 +164,10 @@ function SolutionFigures({ figures }: { figures: SolutionFigure[] }) {
       {figures.map((f, i) => (
         <figure key={i}>
           <div
-            className="overflow-x-auto rounded-lg border border-stone-300 bg-[#fffdf5] px-3 py-3.5 text-[#1c1917] shadow-sm dark:border-stone-500 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-xl"
+            className="overflow-x-auto rounded-lg border border-stone-300 bg-[#fffdf5] px-3 py-3.5 text-[#1c1917] shadow-sm dark:border-stone-500 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-2xl"
             dangerouslySetInnerHTML={{ __html: f.svg }}
           />
-          <figcaption className="mx-auto mt-1.5 max-w-xl text-center text-[13px] leading-5 text-muted-foreground">
+          <figcaption className="mx-auto mt-1.5 max-w-2xl text-center text-[13px] leading-5 text-muted-foreground">
             <RichText text={f.caption} host={`sf${i}`} />
           </figcaption>
         </figure>
@@ -786,7 +786,7 @@ export function BlockRenderer({ blocks, lessonId }: { blocks: Block[]; lessonId?
               <div key={i}>
                 <Math tex={b.latex} display />
                 {b.note && (
-                  <p className="mx-auto -mt-2 mb-6 max-w-xl text-center text-sm leading-6 text-muted-foreground">
+                  <p className="mx-auto -mt-2 mb-6 max-w-2xl text-center text-sm leading-6 text-muted-foreground">
                     <RichText text={b.note} host={`${i}.n`} />
                   </p>
                 )}
@@ -819,10 +819,10 @@ export function BlockRenderer({ blocks, lessonId }: { blocks: Block[]; lessonId?
             return (
               <figure key={i} className="my-8">
                 <div
-                  className="overflow-x-auto rounded-lg border border-stone-300 bg-[#fffdf5] px-4 py-5 text-[#1c1917] shadow-sm dark:border-stone-500 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-3xl"
+                  className="overflow-x-auto rounded-lg border border-stone-300 bg-[#fffdf5] px-4 py-5 text-[#1c1917] shadow-sm dark:border-stone-500 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-4xl"
                   dangerouslySetInnerHTML={{ __html: b.svg }}
                 />
-                <figcaption className="mx-auto mt-2.5 max-w-3xl text-center text-sm leading-6 text-muted-foreground">
+                <figcaption className="mx-auto mt-2.5 max-w-4xl text-center text-sm leading-6 text-muted-foreground">
                   <span className="font-semibold text-foreground/80">Figure {no}</span> —{' '}
                   <RichText text={b.caption} host={`${i}.f`} />
                 </figcaption>
@@ -834,16 +834,16 @@ export function BlockRenderer({ blocks, lessonId }: { blocks: Block[]; lessonId?
             // VLM-audited) — deliberately outside the Figure N numbering.
             return (
               <figure key={i} className="my-8">
-                <div className="relative mx-auto aspect-[2/1] w-full max-w-3xl overflow-hidden rounded-lg border border-stone-300/80 bg-muted shadow-sm dark:border-stone-700">
+                <div className="relative mx-auto aspect-[2/1] w-full max-w-4xl overflow-hidden rounded-lg border border-stone-300/80 bg-muted shadow-sm dark:border-stone-700">
                   <Image
                     src={b.src}
                     alt={b.alt}
                     fill
-                    sizes="(min-width: 768px) 768px, 100vw"
+                    sizes="(min-width: 768px) 896px, 100vw"
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="mx-auto mt-2.5 max-w-3xl text-center text-sm leading-6 text-muted-foreground">
+                <figcaption className="mx-auto mt-2.5 max-w-4xl text-center text-sm leading-6 text-muted-foreground">
                   <RichText text={b.caption} host={`${i}.im`} />
                 </figcaption>
               </figure>

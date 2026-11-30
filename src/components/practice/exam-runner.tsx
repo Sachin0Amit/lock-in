@@ -562,7 +562,7 @@ export function ExamRunner({ preset, paper, meta, resume, onClose, onFinished, o
       {/* body: question pane + palette sidebar */}
       <div className="flex min-h-0 flex-1">
         <main className="min-w-0 flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
+          <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
             <div className="mb-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b pb-3">
               <h2 className="font-reading text-xl font-bold">Question No. {idx + 1}</h2>
               <span className="text-xs font-medium text-muted-foreground">of {total}</span>
@@ -1334,7 +1334,7 @@ function InstructionsView({
   const hasNumeric = sections.some((s) => s.type === 'numeric')
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-background">
-      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
         <div className="mb-6 flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-sm">
             <ClipboardCheck className="h-5 w-5" aria-hidden />
@@ -1573,7 +1573,7 @@ function ExamResults({
   const slowestIdx = (r: QuestionResult) => result.questions.indexOf(r)
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-background">
-      <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6">
+      <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6">
         <div className="mb-6 flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground">
             <CheckCircle2 className="h-5 w-5" aria-hidden />

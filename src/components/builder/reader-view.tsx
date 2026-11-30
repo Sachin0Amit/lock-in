@@ -366,7 +366,7 @@ export function ReaderView() {
         {current ? `Topic ${current.item.lessonNumber} ${current.item.lessonTitle}` : 'Loading'}
       </div>
 
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-0 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-0 lg:grid-cols-[300px_minmax(0,1fr)]">
         {/* desktop sidebar */}
         {tocOpen && (
           <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] border-r lg:block">
@@ -378,7 +378,7 @@ export function ReaderView() {
         <div className="min-w-0">
           {/* toolbar */}
           <div className="sticky top-14 z-30 border-b bg-background/90 backdrop-blur-md">
-            <div className="mx-auto flex h-12 w-full max-w-4xl items-center gap-1.5 px-4 sm:px-6">
+            <div className="mx-auto flex h-12 w-full max-w-reading items-center gap-1.5 px-4 sm:px-6">
               <Button variant="ghost" size="icon" className="hidden lg:inline-flex" onClick={() => setTocOpen((o) => !o)} aria-label={tocOpen ? 'Hide contents' : 'Show contents'}>
                 {tocOpen ? <PanelLeftClose className="h-4 w-4" aria-hidden /> : <PanelLeftOpen className="h-4 w-4" aria-hidden />}
               </Button>
@@ -420,7 +420,7 @@ export function ReaderView() {
             </div>
           </div>
 
-          <article className="mx-auto w-full max-w-4xl px-4 pt-6 sm:px-6">
+          <article className="mx-auto w-full max-w-reading px-4 pt-6 sm:px-6">
             {/* breadcrumb */}
             <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
               <Link href="/my-books" className="hover:text-foreground hover:underline">My Custom Books</Link>

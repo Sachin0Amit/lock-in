@@ -143,8 +143,8 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
   return (
     <div className="relative w-full pb-16 pt-6">
       <ReadingProgress />
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 xl:grid-cols-[minmax(0,1fr)_230px]">
-        <article className="mx-auto w-full max-w-4xl xl:mx-0 xl:max-w-none">
+      <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-10 px-4 sm:px-6 xl:grid-cols-[minmax(0,1fr)_230px]">
+        <article className="mx-auto w-full max-w-reading">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"

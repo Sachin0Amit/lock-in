@@ -123,7 +123,7 @@ function Hero({ snapshot }: { snapshot: LibrarySnapshot }) {
             <br />
             <span className="text-primary">from absolute zero to mastery.</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">
+          <p className="mt-4 max-w-3xl text-lg leading-8 text-muted-foreground">
             Complete digital textbooks with derivations, figures, worked examples and graded
             exercises — written to be understood from a standing start, broad enough for
             competitive examinations, honest enough for university study.
@@ -317,7 +317,7 @@ export function HomeView({ snapshot }: { snapshot: LibrarySnapshot }) {
   )
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
+    <div className="mx-auto w-full max-w-page px-4 pb-16 sm:px-6">
       <Hero snapshot={snapshot} />
       <RevisionBanner />
       <YourDesk snapshot={snapshot} />
@@ -345,7 +345,7 @@ export function HomeView({ snapshot }: { snapshot: LibrarySnapshot }) {
                   {books.length} live
                 </Badge>
               </div>
-              <div className="grid gap-4 lg:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {books.map((b) => (
                   <BookCard
                     key={b.id}
@@ -368,7 +368,7 @@ export function HomeView({ snapshot }: { snapshot: LibrarySnapshot }) {
               {plannedShelves.length} shelves open as their books are written
             </p>
           </div>
-          <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {plannedShelves.map((d) => {
               const Icon = DISCIPLINE_ICONS[d.id]
               return (
