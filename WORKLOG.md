@@ -1,3 +1,7 @@
+## 2026-11-30 — CHEMISTRY RUN 2 push record (no token)
+
+- **First push rejected non-ff** — five sibling commits shipped in flight (MATHS RUN 139 + its push record; HSS RUN 6's three landing commits). FIRST-SHIPPED-STANDS reconcile per the standing law: anonymous fetch, rebase — the bank commit rebased clean; the ledger commit conflicted on exactly PROGRESS.json + WORK_INVENTORY.json, resolved NEVER-FORK (PROGRESS rebuilt as origin's tree + chemistryRun2 re-applied, 83 keys; WORK_INVENTORY regenerated on the merged tree). Five harnesses re-green 21/21 each on the merged tree. Retry pushed clean: **a581357..9b1bcb8 synced; anonymous ls-remote confirms refs/heads/main == 9b1bcb8 == local HEAD**. The PAT lived only inside the single-use HTTPS URLs of the two push commands (never written to any file, config, log or message, never echoed).
+
 ## 2026-11-30 — CHEMISTRY RUN 2 (the 05:35 IST fire, job 554933) — FOUR of the five owed seats banked ALL GREEN + the seat 1.2 loss (the RUN 1 recycle failure mode, twice now); chapter close rides RUN 3 (no token)
 
 - **Step-0 pull-first:** anonymous fetch 41efa1a..a44a6a9 (four sibling commits: the EXAM-GAP RUN 4 anatomy close + its push record, the FIGURES RUN 3 fm-1.3 enrichment + its push record); the tree showed the 2138-file 100644->100755 stash-dance artifact with ZERO content diffs — `git checkout -- .` reset, ff-merge clean to a44a6a9, tree clean. Pointer + protocol + the six briefs + the banked mirror read before any writing.
