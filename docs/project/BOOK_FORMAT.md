@@ -95,6 +95,7 @@ joins so prose breaks carry the line.
 | `derivation` | step-by-step proofs | green-ruled title, steps on a green rail (no step numbers — owner directive 2026-11-03), boxed Result — the book's reasoned-argument presentation |
 | `example` | worked examples | rendered as **Illustrations** (Cengage): auto-numbered green pill `ILLUSTRATION n`, the `title` on a sage tinted band, then the **Cengage solution chain** — `Sol.` pill inline on the first line + connective tag column, unnumbered (owner directive 2026-11-03). `title` must be a crisp problem statement |
 | `figure` | inline SVG | self-contained, viewBox, labels match prose text; **vivid palette below** (owner directive 2026-11-08 — the old muted olive/gray set was retired for poor visibility); structure strokes ≥1.2 px, plain labels |
+| `image` | raster figure (AI-generated or internet-downloaded) | `src` under `public/figures/<book>/`, teaching `alt` + `caption`; the v9.6 three-instrument figure law (RUN_PROTOCOL amendments 12–13): use when an SVG cannot express the content — AI-generated rasters are TEXT-FREE (labels/captions live in the block fields / SVG / KaTeX beside it), internet downloads clear the NO-WATERMARK GATE before shipping; provenance in `SOURCE_LOG.md`; referenced by surrounding prose, never decoration-only |
 | `table` | tabular data | sage header row in ink-green + alternating tinted rows; cells support `$math$` |
 | `list` | bullet/ordered lists | `marker: 'roman'` renders the Cengage `(i) (ii) (iii)` example-run enumeration |
 | `quiz` | self-check MCQs | green bar header; interactive in the reader; `answer` = option index; `explain` says why wrong options fail; best score persisted per lesson |
@@ -117,6 +118,17 @@ joins so prose breaks carry the line.
 - **Derivations**: every non-trivial formula gets a `derivation` block.
 - **Figures**: original SVG, labelled axes/units, caption that teaches.
   Figure numbers are auto-assigned by the reader.
+- **Raster figures (v9.6 three-instrument law, owner directive 2026-11-30)**:
+  not every concept can be explained with SVG — pick the instrument per
+  concept, AT AUTHORING TIME: (a) code-computed SVG for graphs, diagrams,
+  number lines, charts, constructions — ALWAYS; (b) AI-generated text-free
+  raster (`kind: 'image'`) for rich scenes an SVG cannot express; (c)
+  internet-downloaded real-world photo (`kind: 'image'`) when a genuine
+  photograph serves better — downloaded, WATERMARK-FREE (strict check
+  before shipping; any watermark/logo/credit overlay ⇒ reject and
+  re-source), provenance (URL, date, licence note) in `SOURCE_LOG.md`,
+  never a raw copyrighted book page. Captions and labels live beside the
+  image, not baked into it; every raster referenced by the prose.
 - **Figure colour palette (owner directive 2026-11-08: "bright colour — the
   old colours were dull, visibility was less")**: every figure SVG uses the
   **vivid figure palette** below. Warm-academic hues only — green, lime,
@@ -214,6 +226,8 @@ joins so prose breaks carry the line.
 
 - [ ] All math recomputed by script or by hand (no copy-paste errors)
 - [ ] Every figure label appears in the prose terminology
+- [ ] Every raster (AI or internet) is watermark-free, provenance-logged in
+      `SOURCE_LOG.md`, and embedded as `kind: 'image'` with teaching alt + caption
 - [ ] Every figure SVG uses the vivid palette table (no retired muted hexes:
       `#3f6212 #365314 #6b7a72 #b45309 #9a6b2f #4d7c0f #1f5c4d #123f35
       #7c2d12 #9a3412 #fdf8ef #f5eddd #d8d2c2 #b9c6bd #b9c4bd #7c5a2e`)

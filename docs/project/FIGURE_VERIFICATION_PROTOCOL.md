@@ -23,6 +23,8 @@
 | Class | Where it lives | Count (2026-11-11) |
 |---|---|---|
 | Inline SVG diagrams (`kind: 'figure'` blocks, `svg:` string) | `src/data/library/books/**/ch-*.ts` | **221** (live queue 2026-11-11: FM 92 + ANS 47 + AL 74 + AA 8) |
+| AI-generated lesson/hero rasters (text-free `.webp`/`.png`) | `public/figures/<book>/*.webp` | growing (figures lane Pass B + §3.3) |
+| Internet-downloaded reference photos (watermark-free `.webp`/`.jpg`, v9.6 amendment 12) | `public/figures/<book>/*.{webp,jpg}` | new class 2026-11-30 — provenance in `SOURCE_LOG.md`, NO-WATERMARK GATE mandatory |
 | AI-generated book-cover art (raster `.webp`) | `public/covers/*.webp` | **28** |
 | FX-02 "graph it" canvases (runtime-rendered from display equations) | `src/components/library/*graph*` | audited indirectly (e2e renders + no-error gate) |
 | KaTeX typeset math | inline | **not** a figure (audited by KaTeX-error gates) |
@@ -98,7 +100,26 @@ Dark mode: same crop, verify legibility (fills/strokes visible on dark paper).
    - overlay labels via an SVG `<image>` + `<text>` wrapper in the figure block;
    - record provenance in `SOURCE_LOG.md` (tool, prompt date, verification
      verdict) — generated art is OUR asset, never scraped.
-4. **FAIL-OPEN** (cannot fix this run): record in `FIGURE_AUDIT_LOG.md` +
+4. **Internet-image fallback** (v9.6 amendment 12, owner directive 2026-11-30:
+   *"they need ai generated image and online image also … downloaded and …
+   apply the image keeping in mind of no water marks"*) — when a real-world
+   photograph or reference picture serves the concept better than either an
+   SVG or a generated image (historical artefacts, lab apparatus, biological
+   specimens, famous sites, photographic textures):
+   - download from the open internet (WebSearch/WebFetch/image search), NEVER a
+     raw copyrighted book page (study-never-reproduce stands);
+   - run the **NO-WATERMARK GATE**: strict VLM pass at native resolution for
+     watermarks, site logos, overlaid credit text, semi-transparent overlay
+     marks — ANY watermark ⇒ REJECT and re-source (different source, or fall
+     back to rung 3); no watermark ever ships;
+   - convert to `.webp` (q≈88) under `public/figures/<book>/`, embed via a
+     `kind: 'image'` block with a teaching `alt` + `caption` (the caption
+     carries labels and the source reference — do not bake text onto the
+     photo);
+   - log provenance in `SOURCE_LOG.md` (source URL, retrieval date, licence
+     note, watermark-gate verdict);
+   - verify in context (light + dark, 390px AND 1280px, `naturalWidth > 0`).
+5. **FAIL-OPEN** (cannot fix this run): record in `FIGURE_AUDIT_LOG.md` +
    `WORKLOG.md`; the next fire's sweep MUST take it first (§6).
 
 ## 5. Cover-art audit (the raster class)
@@ -270,17 +291,20 @@ VLM flags.**
 ### 11.2 Pass B — different-style image generation for the theory
 
 Where a rich scene genuinely aids the lesson's theory — a photograph-class
-or storybook-class picture an SVG cannot express — generate ONE text-free
-AI illustration in the lane's ROTATING STYLE (six-style cycle in the
-pointer: flat vector → ink sketch → watercolor → isometric diorama →
-paper-cut collage → retro screen-print; the cursor advances per lesson so
-consecutive lessons carry visibly different styles), embed it as a raster
-figure with the §3.3 law (no text/math inside the raster; labels and
-captions in the SVG overlay/HTML/KaTeX beside it; visually verified light +
-dark before shipping; provenance in `SOURCE_LOG.md`). Graphs, diagrams,
-number lines, charts, geometric constructions stay SVG — ALWAYS. 1–2
-generated images per lesson maximum; never decoration-only; every image
-referenced by the surrounding prose.
+or storybook-class picture an SVG cannot express — ship ONE raster in the
+lane's ROTATING STYLE (six-style cycle in the pointer: flat vector → ink
+sketch → watercolor → isometric diorama → paper-cut collage → retro
+screen-print; the cursor advances per lesson so consecutive lessons carry
+visibly different styles), EITHER AI-generated under the §3.3 law (no
+text/math inside the raster; labels and captions in the SVG overlay/HTML/
+KaTeX beside it; visually verified light + dark before shipping; provenance
+in `SOURCE_LOG.md`) OR an internet-downloaded real-world photo under the
+§3.4 internet-image fallback (v9.6 amendment 12: NO-WATERMARK GATE
+mandatory, provenance + licence note in `SOURCE_LOG.md`, `kind: 'image'`
+embed) when a genuine photograph serves the concept better than any
+stylised generation. Graphs, diagrams, number lines, charts, geometric
+constructions stay SVG — ALWAYS. 1–2 raster images per lesson maximum;
+never decoration-only; every image referenced by the surrounding prose.
 
 ### 11.3 Pass C — added teaching SVGs (theory + practice-question solutions)
 
