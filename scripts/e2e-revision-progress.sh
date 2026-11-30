@@ -233,9 +233,9 @@ agent-browser open "$BASE/practice?book=foundation-mathematics" >/dev/null 2>&1 
 agent-browser wait --load networkidle >/dev/null 2>&1 || true
 agent-browser wait 2000 >/dev/null 2>&1 || true
 ev "$TRAP" >/dev/null 2>&1 || true
-chk "deep link opens on the Adaptive drill tab" "(function(){var t=[].slice.call(document.querySelectorAll('[role=tab]')).find(function(x){return x.getAttribute('aria-selected')==='true'});return !!t && t.textContent.indexOf('Adaptive drill')>-1})()"
-chk "deep link pre-selects One book focus" "(function(){var t=document.body.textContent;return t.indexOf('One book')>-1})()"
-chk "deep link pre-selects Foundation Mathematics" "document.getElementById('drill-book') && document.getElementById('drill-book').value==='foundation-mathematics'"
+chk "deep link opens the unified deck" "(function(){return document.querySelectorAll('[aria-label=\\"Build your practice\\"]').length===1})()"
+chk "deep link pre-selects One book scope" "(function(){var b=[].slice.call(document.querySelectorAll('button[role=radio]')).find(function(x){return (x.getAttribute('aria-label')||'')==='One book'});return !!b && b.getAttribute('aria-checked')==='true'})()"
+chk "deep link pre-selects Foundation Mathematics" "document.getElementById('deck-book') && document.getElementById('deck-book').value==='foundation-mathematics'"
 agent-browser screenshot "$OUT/05-deep-link.png" >/dev/null 2>&1 || true
 
 echo "== console errors + mobile + dark =="

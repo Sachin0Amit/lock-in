@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # e2e-exam-presets.sh — E2E for the 2026-11-15 exam-topic coverage pass
-# (owner directive: "make sure different exams topics are also
-# covered"): the preset census grew 6 → 28 across every registry family;
-# the Exams tab groups them; sampled new presets generate real papers
-# through the existing CBT shell. Desktop 1280 first, then mobile 390.
+# (owner directive: "make sure different exams topics are also covered"),
+# updated for the 2026-11-30 UNIFIED Practice surface: the Launch Deck's
+# exam census lists all 44 registry exams grouped by family; sampled
+# presets show their real formats in the format panel and generate real
+# papers through the existing CBT shell. Desktop 1280 first, then mobile 390.
 set -u
 BASE=http://localhost:3000
 OUT=/tmp/e2e-exam-presets
@@ -39,62 +40,102 @@ ab wait --load networkidle >/dev/null 2>&1 || true
 ab wait 2500 >/dev/null 2>&1 || true
 ab eval "window.__e2eErrors=[];var _ce=console.error;console.error=function(){window.__e2eErrors.push([].slice.call(arguments).join(' '));_ce.apply(console,arguments)};'installed'" >/dev/null 2>&1
 
-HUB=$(ab eval "document.body.textContent.indexOf('Mock exams')>=0 && document.body.textContent.indexOf('exam families researched in the registry')>=0" 2>/dev/null | jqish '.')
+HUB=$(ab eval "document.body.textContent.indexOf('Build your practice')>=0 && document.body.textContent.indexOf('1 · Practise what?')>=0" 2>/dev/null | jqish '.')
 echo "E1 hub loads:"
-ck "$HUB" "practice hub + registry-families intro present"
+ck "$HUB" "unified practice deck present"
 
-# ---------- E2. grouped preset census: headings + 28 cards ----------
-CENSUS=$(ab eval "var cards=Array.prototype.slice.call(document.querySelectorAll('button')).filter(function(b){return /Start paper/.test(b.textContent||'')});var headings=Array.prototype.slice.call(document.querySelectorAll('section[aria-label] h2')).map(function(h){return h.textContent.replace(/[0-9]+$/,'').trim()});var t=document.body.textContent;JSON.stringify([cards.length===28,Array.prototype.every.call(['General practice','University entrance','Engineering entrance','School-leaving','Postgraduate','Management entrance','Government & defence','Professional','Mathematics entrance','Olympiad & contests'],function(l){return headings.indexOf(l)>=0}),headings.indexOf('General practice')>=0,headings.indexOf('University entrance')>=0,headings.indexOf('Engineering entrance')>=0,headings.indexOf('School-leaving')>=0,headings.indexOf('Postgraduate')>=0,headings.indexOf('Management entrance')>=0,headings.indexOf('Government & defence')>=0,headings.indexOf('Professional')>=0,headings.indexOf('Mathematics entrance')>=0,headings.indexOf('Olympiad & contests')>=0, t.indexOf('Other exams')<0])" 2>/dev/null | jqish '.')
-echo "E2 grouped census:"
-ck "$(echo "$CENSUS" | jqish '.[0]')" "28 preset cards render"
-ck "$(echo "$CENSUS" | jqish '.[1]')" "all 10 group headings render"
-ck "$(echo "$CENSUS" | jqish '.[2]')" "General practice group"
-ck "$(echo "$CENSUS" | jqish '.[3]')" "University entrance group"
-ck "$(echo "$CENSUS" | jqish '.[4]')" "Engineering entrance group"
-ck "$(echo "$CENSUS" | jqish '.[5]')" "School-leaving group"
-ck "$(echo "$CENSUS" | jqish '.[6]')" "Postgraduate group"
-ck "$(echo "$CENSUS" | jqish '.[7]')" "Management entrance group"
-ck "$(echo "$CENSUS" | jqish '.[8]')" "Government & defence group"
-ck "$(echo "$CENSUS" | jqish '.[9]')" "Professional group"
-ck "$(echo "$CENSUS" | jqish '.[10]')" "Mathematics entrance group"
-ck "$(echo "$CENSUS" | jqish '.[11]')" "Olympiad & contests group"
-ck "$(echo "$CENSUS" | jqish '.[12]')" "no orphan 'Other exams' fallback group"
+# ---------- E2. the exam census: 44 registry exams, grouped, no Other ----------
+ab eval "var s=Array.from(document.querySelectorAll('button[role=radio]')).find(function(x){return (x.getAttribute('aria-label')||'')==='An exam syllabus'});if(s){s.click()};'scope'" >/dev/null 2>&1
+ab wait 2500 >/dev/null 2>&1 || true
+CENSUS=$(ab eval "var census=document.querySelector('[aria-label=Examination]');var rows=census?census.querySelectorAll('li').length:0;var heads=Array.prototype.slice.call(census?census.querySelectorAll('p'):[]).map(function(h){return h.textContent});var t=census?census.textContent:'';JSON.stringify([rows===44,Array.prototype.every.call(['University entrance','Engineering entrance','School-leaving','Postgraduate','Management entrance','Government & defence','Professional','Mathematics entrance','Olympiad & contests'],function(l){return heads.indexOf(l)>=0}),heads.indexOf('General practice')<0,t.indexOf('Other')<0,t.indexOf('CLAT')>=0,t.indexOf('IBPS PO')>=0,t.indexOf('IIT JAM')>=0])" 2>/dev/null | jqish '.')
+echo "E2 registry census:"
+ck "$(echo "$CENSUS" | jqish '.[0]')" "44 registry exam rows render"
+ck "$(echo "$CENSUS" | jqish '.[1]')" "all 9 registry-served group headings render"
+ck "$(echo "$CENSUS" | jqish '.[2]')" "no empty General practice group"
+ck "$(echo "$CENSUS" | jqish '.[3]')" "no orphan 'Other' fallback group"
+ck "$(echo "$CENSUS" | jqish '.[4]')" "registry-only exam CLAT listed"
+ck "$(echo "$CENSUS" | jqish '.[5]')" "registry-only exam IBPS PO listed"
+ck "$(echo "$CENSUS" | jqish '.[6]')" "registry-only exam IIT JAM listed"
+ab screenshot "$OUT/exam-census.png" >/dev/null 2>&1
 
-# ---------- E3. sampled new preset cards carry structure + caveats ----------
-NEWS=$(ab eval "var get=function(re){var card=Array.prototype.slice.call(document.querySelectorAll('div.rounded-xl')).find(function(c){return re.test(c.textContent||'')&&/Start paper/.test(c.textContent||'')});return card?card.textContent:''};var sat=get(/SAT · Mathematics/),gate=get(/GATE · Engineering Mathematics/),aime=get(/AIME · Integer-answer/),gaokao=get(/Gaokao · Mathematics/),adv=get(/JEE Advanced · Mathematics/),imo=get(/IMO · Topic set/),upsc=get(/UPSC CSAT/);var t=document.body.textContent;JSON.stringify([/Grid-in/.test(sat),/15 questions/.test(sat),/Trigonometry & radian/.test(sat),/NAT/.test(gate),/6 questions/.test(gate),/5 questions/.test(gate),/\+2/.test(gate),/Linear algebra/.test(gate),/type-in/.test(aime),/Fill-in/.test(gaokao),/MCQ/.test(gaokao),/Matrices & determinants/.test(adv),/proof/.test(imo)||/Proof/.test(imo),/alligation/.test(upsc),t.indexOf('Korean CSAT')>=0,t.indexOf('EJU')>=0,t.indexOf('A-Level')>=0,t.indexOf('IB ·')>=0,t.indexOf('GRE ·')>=0,t.indexOf('GMAT ·')>=0,t.indexOf('TMUA')>=0,t.indexOf('Oxford MAT')>=0,t.indexOf('STEP ·')>=0,t.indexOf('Euclid')>=0,t.indexOf('CA Foundation')>=0,t.indexOf('ISI')>=0,t.indexOf('UGC NET')>=0,t.indexOf('AMC 12')>=0,t.indexOf('ACT ·')>=0])" 2>/dev/null | jqish '.')
-echo "E3 sampled new preset cards:"
-ck "$(echo "$NEWS" | jqish '.[0]')" "SAT card: grid-in type chip"
-ck "$(echo "$NEWS" | jqish '.[1]')" "SAT card: student-produced-response section"
-ck "$(echo "$NEWS" | jqish '.[2]')" "SAT card: trigonometry caveat listed"
-ck "$(echo "$NEWS" | jqish '.[3]')" "GATE card: NAT section"
-ck "$(echo "$NEWS" | jqish '.[4]')" "GATE card: 1-mark MCQ section"
-ck "$(echo "$NEWS" | jqish '.[5]')" "GATE card: 2-mark MCQ section"
-ck "$(echo "$NEWS" | jqish '.[6]')" "GATE card: linear-algebra caveat listed"
-ck "$(echo "$NEWS" | jqish '.[7]')" "AIME card: type-in section"
-ck "$(echo "$NEWS" | jqish '.[8]')" "Gaokao card: fill-in section"
-ck "$(echo "$NEWS" | jqish '.[9]')" "Gaokao card: multiple-choice section"
-ck "$(echo "$NEWS" | jqish '.[10]')" "JEE Advanced card: matrices caveat"
-ck "$(echo "$NEWS" | jqish '.[11]')" "IMO card: proof caveat"
-ck "$(echo "$NEWS" | jqish '.[12]')" "UPSC card: alligation caveat"
-ck "$(echo "$NEWS" | jqish '.[13]')" "Korean CSAT card present"
-ck "$(echo "$NEWS" | jqish '.[14]')" "EJU card present"
-ck "$(echo "$NEWS" | jqish '.[15]')" "A-Level card present"
-ck "$(echo "$NEWS" | jqish '.[16]')" "IB card present"
-ck "$(echo "$NEWS" | jqish '.[17]')" "GRE card present"
-ck "$(echo "$NEWS" | jqish '.[18]')" "GMAT card present"
-ck "$(echo "$NEWS" | jqish '.[19]')" "TMUA card present"
-ck "$(echo "$NEWS" | jqish '.[20]')" "Oxford MAT card present"
-ck "$(echo "$NEWS" | jqish '.[21]')" "STEP card present"
-ck "$(echo "$NEWS" | jqish '.[22]')" "Euclid card present"
-ck "$(echo "$NEWS" | jqish '.[23]')" "CA Foundation card present"
-ck "$(echo "$NEWS" | jqish '.[24]')" "ISI card present"
-ck "$(echo "$NEWS" | jqish '.[25]')" "UGC NET card present"
-ck "$(echo "$NEWS" | jqish '.[26]')" "AMC 12 card present"
-ck "$(echo "$NEWS" | jqish '.[27]')" "ACT card present"
+# search narrows the census honestly
+ab eval "var i=document.querySelector('input[aria-label=\"Search examinations\"]');if(i){var setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;setter.call(i,'gaokao');i.dispatchEvent(new Event('input',{bubbles:true}))};'searched'" >/dev/null 2>&1
+ab wait 800 >/dev/null 2>&1 || true
+SEARCH=$(ab eval "var census=document.querySelector('[aria-label=Examination]');var rows=census?census.querySelectorAll('li').length:0;JSON.stringify([rows===1])" 2>/dev/null | jqish '.')
+echo "E2b census search:"
+ck "$(echo "$SEARCH" | jqish '.[0]')" "searching 'gaokao' narrows to 1 exam"
+ab eval "var i=document.querySelector('input[aria-label=\"Search examinations\"]');if(i){var setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;setter.call(i,'');i.dispatchEvent(new Event('input',{bubbles:true}))};'cleared'" >/dev/null 2>&1
+ab wait 800 >/dev/null 2>&1 || true
+
+# switch to Timed paper once — the format panel follows every exam pick
+ab eval "var m=Array.from(document.querySelectorAll('button[role=radio]')).find(function(x){return (x.textContent||'').indexOf('Timed paper')>=0});if(m){m.click()};'mode'" >/dev/null 2>&1
+ab wait 1200 >/dev/null 2>&1 || true
+
+# ---------- E3. sampled real formats in the panel ----------
+# helper: pick an exam row in the census, wait for the format panel
+pick_exam () {
+  ab eval "var ex=Array.from(document.querySelectorAll('[aria-label=Examination] li button')).find(function(b){return b.textContent.indexOf('$1')>=0});if(ex){ex.click()};'picked'" >/dev/null 2>&1
+  ab wait 1000 >/dev/null 2>&1 || true
+}
+pick_exam "SAT (digital)"
+SATP=$(ab eval "var fs=document.querySelector('[aria-label=\"Paper format summary\"]');var t=fs?fs.textContent:'';JSON.stringify([/SAT · Mathematics/.test(t),/Grid-in|Student-produced/.test(t),/15 questions/.test(t),/Trigonometry & radian/.test(t)])" 2>/dev/null | jqish '.')
+echo "E3 SAT panel:"
+ck "$(echo "$SATP" | jqish '.[0]')" "SAT format panel title"
+ck "$(echo "$SATP" | jqish '.[1]')" "grid-in section chip"
+ck "$(echo "$SATP" | jqish '.[2]')" "15-question module"
+ck "$(echo "$SATP" | jqish '.[3]')" "trigonometry caveat listed"
+pick_exam "GATE"
+GATEP=$(ab eval "var fs=document.querySelector('[aria-label=\"Paper format summary\"]');var t=fs?fs.textContent:'';JSON.stringify([/GATE · Engineering Mathematics/.test(t),/NAT/.test(t),/6 questions/.test(t),/5 questions/.test(t),/\+2/.test(t),/Linear algebra/.test(t)])" 2>/dev/null | jqish '.')
+echo "E3 GATE panel:"
+ck "$(echo "$GATEP" | jqish '.[0]')" "GATE format panel title"
+ck "$(echo "$GATEP" | jqish '.[1]')" "NAT section chip"
+ck "$(echo "$GATEP" | jqish '.[2]')" "1-mark MCQ section"
+ck "$(echo "$GATEP" | jqish '.[3]')" "2-mark MCQ section"
+ck "$(echo "$GATEP" | jqish '.[4]')" "+2 marking shown"
+ck "$(echo "$GATEP" | jqish '.[5]')" "linear-algebra caveat listed"
+pick_exam "Gaokao"
+GAOKAOP=$(ab eval "var fs=document.querySelector('[aria-label=\"Paper format summary\"]');var t=fs?fs.textContent:'';JSON.stringify([/Gaokao · Mathematics/.test(t),/Fill-in/.test(t),/MCQ|Multiple choice/.test(t)])" 2>/dev/null | jqish '.')
+echo "E3 Gaokao panel:"
+ck "$(echo "$GAOKAOP" | jqish '.[0]')" "Gaokao format panel title"
+ck "$(echo "$GAOKAOP" | jqish '.[1]')" "fill-in section"
+ck "$(echo "$GAOKAOP" | jqish '.[2]')" "multiple-choice section"
+pick_exam "JEE Advanced"
+JADVP=$(ab eval "var fs=document.querySelector('[aria-label=\"Paper format summary\"]');var t=fs?fs.textContent:'';JSON.stringify([/JEE Advanced · Mathematics/.test(t),/Matrices & determinants/.test(t)])" 2>/dev/null | jqish '.')
+echo "E3 JEE Advanced panel:"
+ck "$(echo "$JADVP" | jqish '.[0]')" "JEE Advanced format panel title"
+ck "$(echo "$JADVP" | jqish '.[1]')" "matrices caveat"
+pick_exam "IMO (International"
+IMOP=$(ab eval "var fs=document.querySelector('[aria-label=\"Paper format summary\"]');var t=fs?fs.textContent:'';JSON.stringify([/IMO · Topic set/.test(t),/proof/.test(t)||/Proof/.test(t)])" 2>/dev/null | jqish '.')
+echo "E3 IMO panel:"
+ck "$(echo "$IMOP" | jqish '.[0]')" "IMO format panel title"
+ck "$(echo "$IMOP" | jqish '.[1]')" "proof honesty caveat"
+pick_exam "UPSC Civil Services"
+UPSCP=$(ab eval "var fs=document.querySelector('[aria-label=\"Paper format summary\"]');var t=fs?fs.textContent:'';JSON.stringify([/UPSC CSAT/.test(t),/alligation/.test(t)])" 2>/dev/null | jqish '.')
+echo "E3 UPSC panel:"
+ck "$(echo "$UPSCP" | jqish '.[0]')" "UPSC CSAT format panel title"
+ck "$(echo "$UPSCP" | jqish '.[1]')" "alligation caveat"
+PRESENCE=$(ab eval "var t=document.querySelector('[aria-label=Examination]').textContent;JSON.stringify([t.indexOf('Korean CSAT')>=0,t.indexOf('EJU')>=0,t.indexOf('A-Level')>=0,t.indexOf('International Baccalaureate')>=0,t.indexOf('GRE')>=0,t.indexOf('GMAT')>=0,t.indexOf('TMUA')>=0,t.indexOf('Oxford MAT')>=0,t.indexOf('STEP')>=0,t.indexOf('Euclid')>=0,t.indexOf('CA Foundation')>=0,t.indexOf('ISI')>=0,t.indexOf('UGC NET')>=0,t.indexOf('AMC 10/12')>=0,t.indexOf('ACT')>=0])" 2>/dev/null | jqish '.')
+echo "E3b census presence:"
+ck "$(echo "$PRESENCE" | jqish '.[0]')" "Korean CSAT exam present"
+ck "$(echo "$PRESENCE" | jqish '.[1]')" "EJU exam present"
+ck "$(echo "$PRESENCE" | jqish '.[2]')" "A-Level exam present"
+ck "$(echo "$PRESENCE" | jqish '.[3]')" "IB exam present"
+ck "$(echo "$PRESENCE" | jqish '.[4]')" "GRE exam present"
+ck "$(echo "$PRESENCE" | jqish '.[5]')" "GMAT exam present"
+ck "$(echo "$PRESENCE" | jqish '.[6]')" "TMUA exam present"
+ck "$(echo "$PRESENCE" | jqish '.[7]')" "Oxford MAT exam present"
+ck "$(echo "$PRESENCE" | jqish '.[8]')" "STEP exam present"
+ck "$(echo "$PRESENCE" | jqish '.[9]')" "Euclid exam present"
+ck "$(echo "$PRESENCE" | jqish '.[10]')" "CA Foundation exam present"
+ck "$(echo "$PRESENCE" | jqish '.[11]')" "ISI exam present"
+ck "$(echo "$PRESENCE" | jqish '.[12]')" "UGC NET exam present"
+ck "$(echo "$PRESENCE" | jqish '.[13]')" "AMC ladder exam present"
+ck "$(echo "$PRESENCE" | jqish '.[14]')" "ACT exam present"
 ab screenshot "$OUT/exams-tab.png" >/dev/null 2>&1
 
-# ---------- E4. start the SAT paper -> instructions -> sections ----------
-ab eval "var card=Array.prototype.slice.call(document.querySelectorAll('div.rounded-xl')).find(function(c){return /SAT · Mathematics/.test(c.textContent||'')&&/Start paper/.test(c.textContent||'')});var b=Array.prototype.slice.call(card.querySelectorAll('button')).find(function(x){return /Start paper/.test(x.textContent||'')});b.click();'clicked'" >/dev/null 2>&1
+# ---------- E4. start the SAT paper through the deck -> instructions -> sections ----------
+pick_exam "SAT (digital)"
+ab eval "var b=Array.from(document.querySelectorAll('button')).find(function(x){return (x.textContent||'').trim()==='Start paper'});if(b){b.click()};'start'" >/dev/null 2>&1
 ab wait 3000 >/dev/null 2>&1 || true
 INSTR=$(ab eval "var ov=document.querySelector('div.fixed.inset-0');var t=ov?ov.textContent:'';JSON.stringify([/SAT · Mathematics/.test(t),/Module · Multiple choice/.test(t),/Module · Student-produced response/.test(t),/Type-in questions/.test(t),/15/.test(t),/20 questions|20/.test(t)])" 2>/dev/null | jqish '.')
 echo "E4 SAT instructions:"
@@ -132,7 +173,18 @@ ab eval "var b=document.querySelector('button[aria-label=\"Abandon paper\"]');if
 ab wait 1000 >/dev/null 2>&1 || true
 
 # ---------- E5. AIME paper: answers-only, numeric entry from question 1 ----------
-ab eval "var card=Array.prototype.slice.call(document.querySelectorAll('div.rounded-xl')).find(function(c){return /AIME · Integer-answer/.test(c.textContent||'')&&/Start paper/.test(c.textContent||'')});var b=Array.prototype.slice.call(card.querySelectorAll('button')).find(function(x){return /Start paper/.test(x.textContent||'')});b.click();'clicked'" >/dev/null 2>&1
+ab eval "var s=Array.from(document.querySelectorAll('button[role=radio]')).find(function(x){return (x.getAttribute('aria-label')||'')==='An exam syllabus'});if(s){s.click()};'scope'" >/dev/null 2>&1
+ab wait 1500 >/dev/null 2>&1 || true
+pick_exam "AMC 10/12"
+ab eval "var m=Array.from(document.querySelectorAll('button[role=radio]')).find(function(x){return (x.textContent||'').indexOf('Timed paper')>=0});if(m){m.click()};'mode'" >/dev/null 2>&1
+ab wait 1200 >/dev/null 2>&1 || true
+# the AMC ladder registry entry carries TWO presets — the picker shows both
+LADDER=$(ab eval "var picks=Array.from(document.querySelectorAll('button')).filter(function(b){return /AMC 12 · Competition set/.test(b.textContent||'')||/AIME · Integer-answer set/.test(b.textContent||'')});JSON.stringify([picks.length===2])" 2>/dev/null | jqish '.')
+echo "E5 AMC ladder preset picker:"
+ck "$(echo "$LADDER" | jqish '.[0]')" "both AMC 12 + AIME presets offered"
+ab eval "var b=Array.from(document.querySelectorAll('button')).find(function(x){return /AIME · Integer-answer set/.test(x.textContent||'')});if(b){b.click()};'aime'" >/dev/null 2>&1
+ab wait 1000 >/dev/null 2>&1 || true
+ab eval "var b=Array.from(document.querySelectorAll('button')).find(function(x){return (x.textContent||'').trim()==='Start paper'});if(b){b.click()};'start'" >/dev/null 2>&1
 ab wait 3000 >/dev/null 2>&1 || true
 ab eval "var cb=document.querySelector('[role=checkbox]');if(cb){cb.click()};'declared'" >/dev/null 2>&1
 ab wait 500 >/dev/null 2>&1 || true
@@ -159,9 +211,11 @@ ab set viewport 390 844 >/dev/null 2>&1
 ab open "$BASE/practice" >/dev/null 2>&1
 ab wait --load networkidle >/dev/null 2>&1 || true
 ab wait 2500 >/dev/null 2>&1 || true
-MOB=$(ab eval "var cards=Array.prototype.slice.call(document.querySelectorAll('button')).filter(function(b){return /Start paper/.test(b.textContent||'')});JSON.stringify([cards.length===28,document.documentElement.scrollWidth<=390,document.body.textContent.indexOf('Olympiad & contests')>=0])" 2>/dev/null | jqish '.')
+ab eval "var s=Array.from(document.querySelectorAll('button[role=radio]')).find(function(x){return (x.getAttribute('aria-label')||'')==='An exam syllabus'});if(s){s.click()};'scope'" >/dev/null 2>&1
+ab wait 2500 >/dev/null 2>&1 || true
+MOB=$(ab eval "var census=document.querySelector('[aria-label=Examination]');JSON.stringify([census?census.querySelectorAll('li').length===44:false,document.documentElement.scrollWidth<=390,census?census.textContent.indexOf('Olympiad & contests')>=0:false])" 2>/dev/null | jqish '.')
 echo "E7 mobile 390px:"
-ck "$(echo "$MOB" | jqish '.[0]')" "28 preset cards on mobile"
+ck "$(echo "$MOB" | jqish '.[0]')" "44-exam census on mobile"
 ck "$(echo "$MOB" | jqish '.[1]')" "no horizontal overflow"
 ck "$(echo "$MOB" | jqish '.[2]')" "group headings render on mobile"
 ab screenshot "$OUT/exams-mobile.png" >/dev/null 2>&1

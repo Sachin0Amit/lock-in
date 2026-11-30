@@ -1,12 +1,13 @@
 /**
  * Exam Composer — the composed-paper key codec (isomorphic, pure).
  *
- * A composed paper is a mock the learner assembles in the Practice Compose
- * tab: an exam from the registry, a subset of its syllabus units, and their
- * own format (question counts, duration, marking). The WHOLE spec is
- * encoded into one stable preset key so the existing practice machinery —
- * deterministic paper generation, server-side re-grading on submit,
- * sitting persistence, attempt history — works unchanged:
+ * A composed paper is a mock the learner assembles in the unified Practice
+ * deck (exam scope → Timed paper → My format): an exam from the registry,
+ * a subset of its syllabus units, and their own format (question counts,
+ * duration, marking). The WHOLE spec is encoded into one stable preset
+ * key so the existing practice machinery — deterministic paper
+ * generation, server-side re-grading on submit, sitting persistence,
+ * attempt history — works unchanged:
  *
  *   composed:<examId>:<unitMaskB36>:<mcq>-<numeric>:<mins>:<marks>-<negative>
  *
@@ -81,14 +82,15 @@ function b36ToMask(s: string): number {
 /** Serialize a spec into its stable preset key. */
 export function composeKey(spec: ComposedSpec): string {
   const s = clampSpec(spec)
-  return [
-    COMPOSED_PREFIX,
-    s.examId,
-    maskToB36(s.unitIdx),
-    `${s.mcq}-${s.numeric}`,
-    String(s.durationMins),
-    `${s.marks}-${s.negative}`,
-  ].join(':')
+  /* NOTE: the prefix already carries its colon — the parts join AFTER it,
+   * never with the prefix inside the join (that produced the
+   * double-colon `composed::<id>` bug the 2026-11-30 unified-deck e2e
+   * caught: the key failed to parse back and every UI-composed paper
+   * 400'd, while hand-built API keys worked) */
+  return (
+    COMPOSED_PREFIX +
+    [s.examId, maskToB36(s.unitIdx), `${s.mcq}-${s.numeric}`, String(s.durationMins), `${s.marks}-${s.negative}`].join(':')
+  )
 }
 
 /** Parse a composed key; null when the key is not a composed key. */

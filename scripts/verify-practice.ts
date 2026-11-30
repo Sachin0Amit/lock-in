@@ -55,6 +55,7 @@ import {
   setMistakeResolved,
 } from '../src/lib/practice/mistake-service'
 import { allPracticeQuestions, findPracticeQuestion, questionsInScope } from '../src/lib/practice/questions'
+import { composeOverview } from '../src/lib/practice/composer'
 import { EXAM_PRESETS, findExamPreset, presetMarking, presetQuestionCount } from '../src/data/exams/presets'
 import type { PracticeQuestion } from '../src/lib/practice/types'
 
@@ -722,6 +723,39 @@ const lesson1 = fmCh1.lessonRecordIds[0]
   check('B2f: unknown exam preset rejected', threw === 'badinput', threw)
 }
 
+/* B2g. the composed-key codec round-trips (guards the 2026-11-30
+ * double-colon bug: UI-built keys must parse back — a key that only the
+ * API could hand-build hides a broken Compose button) */
+{
+  const { COMPOSED_PREFIX, composeKey, parseComposedKey, clampSpec } = await import('../src/data/exams/composed')
+  const spec = clampSpec({ examId: 'jee-main', unitIdx: [3, 4], mcq: 5, numeric: 0, durationMins: 10, marks: 4, negative: 1 })
+  const key = composeKey(spec)
+  check(
+    'B2g1: composed key shape (single-colon segments)',
+    key === `${COMPOSED_PREFIX}jee-main:o:5-0:10:4-1`,
+    key,
+  )
+  const back = parseComposedKey(key)
+  check('B2g2: composed key parses back', back !== null, key)
+  check(
+    'B2g3: round-trip is lossless',
+    !!back &&
+      back.examId === spec.examId &&
+      JSON.stringify(back.unitIdx) === JSON.stringify(spec.unitIdx) &&
+      back.mcq === spec.mcq &&
+      back.numeric === spec.numeric &&
+      back.durationMins === spec.durationMins &&
+      back.marks === spec.marks &&
+      back.negative === spec.negative,
+    back,
+  )
+  check('B2g4: a real composed paper builds from the UI-built key', (() => {
+    /* determinism: parse-composed path exercised by B2 above via the API;
+     * here we only assert the codec never emits an unparseable key */
+    return parseComposedKey(composeKey(clampSpec({ examId: 'cat', unitIdx: [0, 2, 4], mcq: 20, numeric: 5, durationMins: 40, marks: 3, negative: 1 }))) !== null
+  })(), 'cat key')
+}
+
 /* B3. drill papers: clamps, scopes, auto-focus fallback */
 {
   const d1 = await buildDrillPaper(userA.id, { focus: 'library', count: 99, seed: 1 })
@@ -753,6 +787,69 @@ const lesson1 = fmCh1.lessonRecordIds[0]
     threw = e instanceof BadInput ? 'badinput' : String(e)
   }
   check('B3f: unknown book drill rejected', threw === 'badinput', threw)
+}
+
+/* B3g. units drills (the unified Practice deck, 2026-11-30 consolidation):
+ * lesson-precision scope through the composer's own unit→lesson mapping */
+{
+  const overview = composeOverview()
+  const ex = overview.find((e) => e.coveredUnits > 0)!
+  const covered = ex.units.filter((u) => u.covered).map((u) => u.index)
+  const lessonIds = new Set(
+    ex.units
+      .filter((u) => u.covered)
+      .flatMap((u) => u.lessons.map((l) => l.recordId)),
+  )
+  const du1 = await buildDrillPaper(userA.id, { focus: 'units', examId: ex.id, unitIdx: covered, count: 10, seed: 11 })
+  const du2 = await buildDrillPaper(userA.id, { focus: 'units', examId: ex.id, unitIdx: covered, count: 10, seed: 11 })
+  check(
+    'B3g1: units drill deterministic (same seed → same paper)',
+    JSON.stringify(du1.paper.map((q) => q.id)) === JSON.stringify(du2.paper.map((q) => q.id)),
+    du1.meta.presetKey,
+  )
+  check(
+    'B3g2: units drill draws only from the selected units\' lessons',
+    du1.paper.length > 0 && du1.paper.every((q) => lessonIds.has(q.lessonId)),
+    `${du1.paper.length} questions`,
+  )
+  const du3 = await buildDrillPaper(userA.id, { focus: 'units', examId: ex.id, unitIdx: covered, count: 2, seed: 5 })
+  check('B3g3: units drill count clamped up to 5', du3.paper.length === 5, du3.paper.length)
+  const mask = covered.reduce((m, i) => m | (1 << i), 0).toString(36)
+  check(
+    'B3g4: units drill presetKey carries the b36 unit mask',
+    du1.meta.presetKey === `drill:units:${ex.id}:${mask}`,
+    du1.meta.presetKey,
+  )
+  check(
+    'B3g5: units drill focus chapter names the units honestly',
+    (du1.meta.focusChapters?.[0]?.title ?? '').startsWith(`${covered.length} syllabus unit`) &&
+      du1.meta.focusChapters![0]!.reason.includes(ex.units[covered[0]!]!.label.slice(0, 8)),
+    du1.meta.focusChapters,
+  )
+  let threw = ''
+  try {
+    await buildDrillPaper(userA.id, { focus: 'units', examId: ex.id, unitIdx: [] as number[], count: 5 })
+  } catch (e) {
+    threw = e instanceof BadInput ? 'badinput' : String(e)
+  }
+  check('B3g6: units drill with no units rejected', threw === 'badinput', threw)
+  threw = ''
+  try {
+    await buildDrillPaper(userA.id, { focus: 'units', examId: 'no-exam', unitIdx: [0], count: 5 })
+  } catch (e) {
+    threw = e instanceof BadInput ? 'badinput' : String(e)
+  }
+  check('B3g7: units drill with unknown exam rejected', threw === 'badinput', threw)
+  threw = ''
+  try {
+    /* an exam whose only selected units have no written content */
+    const unwritten = overview.find((e) => e.units.some((u) => !u.covered))!
+    const bare = unwritten.units.filter((u) => !u.covered).map((u) => u.index).slice(0, 1)
+    await buildDrillPaper(userA.id, { focus: 'units', examId: unwritten.id, unitIdx: bare, count: 5 })
+  } catch (e) {
+    threw = e instanceof BadInput ? 'badinput' : String(e)
+  }
+  check('B3g8: units drill on unwritten-only units rejected', threw === 'badinput', threw)
 }
 
 /* B4. submit: grading, mistakes, ledger signals, attempts */

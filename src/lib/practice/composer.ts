@@ -3,10 +3,11 @@
  *
  * Maps every registry exam's syllabus units to WRITTEN library lessons with
  * the Custom Book Builder's own discovery matcher (exact → synonym →
- * concept/term → partial), so the Practice Compose tab can show honest
- * per-unit coverage, and a composed paper draws ONLY from the lessons the
- * selected units actually own. Nothing is invented or fetched: a unit with
- * no written content is reported `covered: false` and contributes nothing.
+ * concept/term → partial), so the unified Practice deck's exam scope can
+ * show honest per-unit coverage, and a composed paper (or a unit-scoped
+ * drill) draws ONLY from the lessons the selected units actually own.
+ * Nothing is invented or fetched: a unit with no written content is
+ * reported `covered: false` and contributes nothing.
  */
 import { CATALOG, type LibraryLessonRecord } from '@/lib/builder/catalog'
 import { matchRequirements } from '@/lib/builder/matcher'
@@ -179,6 +180,25 @@ function lessonsOfSpec(spec: { examId: string; unitIdx: number[] }): {
     }
   }
   return { lessonIds, unitOfLesson }
+}
+
+/**
+ * Lesson-precision scope of chosen syllabus units — shared by the composed
+ * PAPER engine above and the UNITS-SCOPED DRILL (the unified Practice deck
+ * lets any scope pair with any mode). Empty when nothing maps.
+ */
+export function lessonsOfUnits(
+  examId: string,
+  unitIdx: readonly number[],
+): { lessonIds: Set<string>; unitOfLesson: Map<string, string>; unitLabels: string[] } {
+  const units = unitsOfExam(examId)
+  const valid = unitIdx.filter((i) => Number.isInteger(i) && i >= 0 && i < units.length)
+  const { lessonIds, unitOfLesson } = lessonsOfSpec({ examId, unitIdx: valid })
+  return {
+    lessonIds,
+    unitOfLesson,
+    unitLabels: valid.map((i) => units[i]!.label),
+  }
 }
 
 export function buildComposedPaper(

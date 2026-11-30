@@ -28,7 +28,7 @@ import {
 import { computeRisk, scoreQueueItem, type QueueCandidate } from '@/lib/revision/srs'
 import { markStudy } from '@/lib/revision/ledger-service'
 import { allPracticeQuestions, findPracticeQuestions, questionsInScope } from './questions'
-import { buildComposedPaper, unitBreakdownOf } from './composer'
+import { buildComposedPaper, lessonsOfUnits, unitBreakdownOf } from './composer'
 import {
   aggregateReadiness,
   aggregateReadinessWeighted,
@@ -198,8 +198,12 @@ export function presetView(presetKey: string): ExamPresetView | null {
 /* ------------------------------------------------------------------ */
 
 export interface DrillRequest {
-  focus: 'auto' | 'book' | 'library'
+  focus: 'auto' | 'book' | 'library' | 'units'
   bookId?: string
+  /** units focus only: the registry exam whose syllabus units scope the drill */
+  examId?: string
+  /** units focus only: indices into the exam's mathUnits */
+  unitIdx?: number[]
   count?: number
   seed?: number
 }
@@ -420,6 +424,38 @@ export async function buildDrillPaper(
     chapters = catalogChapterInputs().filter((c) => c.bookId === book.bookId)
     if (chapters.length === 0) throw new BadInput('book has no written chapters')
     presetKey = `drill:book:${book.bookId}`
+  } else if (req.focus === 'units') {
+    /* syllabus-unit drill (the unified Practice deck): lesson-precision
+     * scope through the same composer mapping the papers use — any scope
+     * can pair with any mode, nothing is re-derived differently */
+    const { lessonIds, unitLabels } = lessonsOfUnits(req.examId ?? '', req.unitIdx ?? [])
+    if (lessonIds.size === 0) {
+      throw new BadInput('the selected units have no written library content')
+    }
+    const pool = allPracticeQuestions().filter((q) => lessonIds.has(q.lessonId))
+    if (pool.length === 0) throw new BadInput('no questions available in the selected units')
+    const paper = generatePaper({ questions: pool, count, seed: useSeed, mcqOnly: false })
+    if (paper.length === 0) throw new BadInput('no questions available in the selected units')
+    const chaptersTouched = new Set(paper.map((q) => q.chapterKey))
+    /* stable display key for attempt history (mask = b36 unit bitmask) */
+    let mask = 0
+    for (const i of req.unitIdx ?? []) mask |= 1 << i
+    presetKey = `drill:units:${req.examId}:${mask.toString(36)}`
+    const meta: PaperMeta = {
+      seed: useSeed,
+      presetKey,
+      kind: 'drill',
+      scopeChapters: chaptersTouched.size,
+      questionCount: paper.length,
+      focusChapters: [
+        {
+          key: presetKey,
+          title: `${unitLabels.length} syllabus unit${unitLabels.length === 1 ? '' : 's'}`,
+          reason: unitLabels.join(' · '),
+        },
+      ],
+    }
+    return { paper, meta, preset: null }
   } else {
     chapters = catalogChapterInputs()
     presetKey = 'drill:library'

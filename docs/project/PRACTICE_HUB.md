@@ -1,14 +1,18 @@
-# Practice — exam composer, mock exams, adaptive drills, Mistake Bank, readiness
+# Practice — ONE unified surface: Launch Deck · Mistake Bank · Progress
 
 Added 2026-11-08 (feature run, after the Revision Hub and the palette
 brightening), advanced 2026-11-09 (per-exam sections, numerical type-in
 questions, the CAT calculator, per-question timing and refresh-safe
-sittings), advanced 2026-11-30 (the **Exam Composer** tab — owner chat
-directive "implement exam composer"). The fifth primary surface of the app
-(`/practice`, nav "Practice"): **practice the library's own questions under
-honest exam conditions, compose your own syllabus-scoped paper, drill your
-weakest chapters, and never lose a mistake again** — all fed by the same
-data spine as the Revision Hub.
+sittings), advanced 2026-11-30 twice — first the **Exam Composer**
+(owner chat directive "implement exam composer"), then the
+**CONSOLIDATION** (owner chat directive: "remove those 4 [tabs] and make a
+single which have all those features integrated, removing the useless
+things and keeping the useful things"). The fifth primary surface of the
+app (`/practice`, nav "Practice") is now ONE page with three zones and
+**no tabs**: a **Launch Deck** (scope × mode → one Start button — every
+launch path the old Compose / Mock exams / Drill tabs had, plus new
+unit-scoped drills), the **Mistake Bank**, and **Progress** (readiness +
+attempt history) — all fed by the same data spine as the Revision Hub.
 
 **CORE PRINCIPLE: NO NEW CONTENT, ONLY NEW COMBINATION.** Papers are
 re-combinations of the written library's own quiz and exercise
@@ -17,7 +21,28 @@ derived number traceable to a pure function. Nothing is copied from
 real past papers; exam formats are approximate and labelled; scopes are
 provisional and their gaps are listed, never hidden.
 
-## The Exam Composer (added 2026-11-30, the Compose tab)
+## The consolidation (2026-11-30, owner directive: one single feature)
+
+The five former tabs (Compose · Mock exams · Adaptive drill · Mistake
+Bank · Readiness) became **one surface**. Kept: every launch path, the
+honest unit map, the SRS mistake review, the readiness arithmetic, the
+sitting resume, the attempt history. Removed as duplicative: the tab
+shell and its cross-tab launch plumbing, the 28-card preset census wall
+(the deck's exam census + real-format panel carry the same facts at the
+moment of choice), the separate Readiness exam cards, the intro
+paragraph per tab, and the **duplicated difficulty-band selector**
+(exactly one now, inside the deck). The deck's matrix is honest about
+where modes exist: timed papers need an exam format (any registry exam
+with a researched preset, or the whole-library Library Sweep); weakest
+chapters and one book are drill-only scopes; **unit-scoped drills**
+(new) let the exam syllabus scope pair with the quick-drill mode too.
+Real-format papers never depend on unit selection — the preset's
+researched chapter scope owns the draw (most registry exams map 0 units
+through the fine matcher while their preset chapters are written);
+My-format papers and unit drills draw lesson-precise from the selected
+units.
+
+## The Exam Composer capability (2026-11-30, now the deck's exam scope + My format)
 
 Map any researched exam's syllabus to your written library and compose
 your own paper from it:
@@ -50,18 +75,27 @@ your own paper from it:
   per-syllabus-unit tallies (correct/wrong/total with accuracy bars) in
   the results screen — `unitBreakdownOf` maps each question's lesson
   back to its owning unit.
-- **Engine:** `src/lib/practice/composer.ts` (server, memoised);
-  API `GET /api/practice/compose` (the overview), papers via the
-  existing `POST /api/practice/paper` with the composed key; UI
-  `src/components/practice/compose-tab.tsx`. Honesty rules unchanged:
-  exam-style items only, never past-paper questions; formats are the
-  learner's own and labelled "Custom · <exam>" everywhere.
+- **Engine:** `src/lib/practice/composer.ts` (server, memoised; also
+  exports `lessonsOfUnits` — the lesson-precision scope shared by
+  composed papers AND unit-scoped drills); API `GET
+  /api/practice/compose` (the overview), papers via the existing
+  `POST /api/practice/paper` with the composed key; UI the Launch Deck
+  (`src/components/practice/launch-deck.tsx` — exam scope + Timed paper
+  + My format). Honesty rules unchanged: exam-style items only, never
+  past-paper questions; formats are the learner's own and labelled
+  "Custom · <exam>" everywhere. **Codec fix (2026-11-30):** `composeKey`
+  had emitted `composed::<examId>:…` (double colon) since its landing —
+  keys built by the UI failed to parse back and every UI-composed paper
+  400'd while hand-built API keys worked; the unified-deck e2e (which
+  clicks the real button) caught it, the codec now joins parts AFTER the
+  prefix, and `verify-practice` B2g asserts the round-trip forever.
 
 ## What the user gets
 
-1. **Mock exams** — **28 preset papers (2026-11-15 census)** across
-   every exam family the registry research covers, grouped on the tab
-   by family (General practice · University entrance · Engineering
+1. **Timed papers** (the deck's paper mode) — **28 preset papers
+   (2026-11-15 census)** across every exam family the registry research
+   covers, selectable in the deck's exam census (searchable, grouped by
+   family, readiness chips) (General practice · University entrance · Engineering
    entrance · School-leaving · Postgraduate · Management · Government &
    defence · Professional · Mathematics entrance · Olympiad & contests):
    the original six (Library Sweep, JEE Main, CUET UG, CAT, SSC CGL,
@@ -141,34 +175,43 @@ your own paper from it:
    over the WRITTEN library (FM · ANS · EA · AA) with every pending
    topic in `caveats`; explicit scope lists are reviewed per library
    expansion.
-2. **Adaptive drill** — targets the study ledger's weakest chapters
-   (server-side `autoFocusChapters` reuses `scoreQueueItem`: forgetting
-   risk, overdue days, low mastery — top 5, with the queue's own reason
-   strings shown), or one book, or the whole library; 5/10/20 questions,
-   MCQ + free-response mix. One question at a time: MCQs grade
+2. **Quick drills** (the deck's drill mode) — targets the study
+   ledger's weakest chapters (server-side `autoFocusChapters` reuses
+   `scoreQueueItem`: forgetting risk, overdue days, low mastery — top 5,
+   with the queue's own reason strings shown), one book, the whole
+   library, **or the selected syllabus units of any registry exam (NEW
+   2026-11-30: `drill.focus: 'units'` scopes lesson-precise through
+   `lessonsOfUnits`, the same mapping the composer uses — attempts store
+   the stable `drill:units:<examId>:<maskB36>` key and the runner names
+   the chosen units honestly)**; 5/10/20 questions, MCQ + free-response
+   mix. One question at a time: MCQs grade
    instantly with the explanation; exercises reveal the worked solution
    and trust an honest self-mark ("I got it" / "I missed it"). End
    summary: accuracy, chapters touched, misses → Mistake Bank,
    per-lesson quiz-quality signals → the study ledger (same path as
    reader quizzes).
-3. **Mistake Bank** — every wrong quiz answer in the reader, every
-   drill/exam miss, and every self-reported exercise miss becomes ONE
-   spaced-repetition card per question (SM-2-lite via the same
-   `srs.ts`; Again/Hard/Good/Easy buttons; "Again" resets, two
-   CONSECUTIVE good reviews retire a card; a correct retake in the
-   reader retires it immediately — same stable question key). Due /
-   upcoming / retired views with stats and a resolution progress bar.
-4. **Readiness** — per book and per exam: **readiness = coverage ×
-   mastery × freshness** (coverage = share of lessons in the ledger, a
-   chapter-level mark covers its whole chapter; freshness = 100 −
-   forgetting risk; unstudied → exactly 0, the number never flatters).
-   Per-chapter drill-down per book; exam cards carry provisional-scope
-   caveats (pending topics listed) and launch straight into a mock
-   paper. A second, **difficulty-weighted readiness** re-weighs those
-   chapter scores by question-pool difficulty (harder chapters weigh
-   up to 2×), alongside the pool difficulty mix, the calibrated-
-   question count and YOUR difficulty-weighted accuracy on attempted
-   in-scope questions.
+3. **Mistake Bank** (a zone of the unified surface) — every wrong quiz
+   answer in the reader, every drill/exam miss, and every self-reported
+   exercise miss becomes ONE spaced-repetition card per question
+   (SM-2-lite via the same `srs.ts`; Again/Hard/Good/Easy buttons;
+   "Again" resets, two CONSECUTIVE good reviews retire a card; a correct
+   retake in the reader retires it immediately — same stable question
+   key). Due / upcoming / retired views with stats and a resolution
+   progress bar.
+4. **Progress** (a zone of the unified surface, merging the old
+   Readiness tab with attempt history) — per book and per library:
+   **readiness = coverage × mastery × freshness** (coverage = share of
+   lessons in the ledger, a chapter-level mark covers its whole chapter;
+   freshness = 100 − forgetting risk; unstudied → exactly 0, the number
+   never flatters). Per-chapter drill-down per book (compact rows); the
+   exam-side readiness numbers (plain + difficulty-weighted, pool mix,
+   calibrated count, YOUR weighted accuracy, caveats) ride the deck's
+   census rows and the real-format panel at the moment of choice instead
+   of separate cards. The **difficulty-weighted readiness** re-weighs
+   chapter scores by question-pool difficulty (harder chapters weigh up
+   to 2×). Recent attempts from BOTH modes (papers + drills) share one
+   history list; a saved sitting surfaces as the page-level resume
+   banner.
 
 5. **Difficulty calibration (data-derived)** — no new data collection:
    every finished `PracticeAttempt` already stores per-question
@@ -213,7 +256,18 @@ src/data/exams/presets.ts      28 exam presets across every registry
                                GATE 1/2-mark + NAT, SAT MCQ + grid-in,
                                Gaokao choice + fill-in, AIME/STEP/Euclid
                                answers-only) + EXAM_CATEGORY_GROUPS
-                               display grouping
+                               display grouping (2026-11-30: extended to
+                               the registry-only categories —
+                               law-entrance → University, banking →
+                               Government & defence, pg-entrance-
+                               mathematics → Mathematics entrance — so
+                               the deck's 44-exam census never shows an
+                               'Other' bucket; the preset partition the
+                               coverage verifier pins stays exact)
+src/data/exams/composed.ts     the composed-key codec (composeKey /
+                               parseComposedKey / composedPreset; the
+                               2026-11-30 double-colon fix + B2g
+                               round-trip gate)
 src/lib/practice/
   types.ts                     isomorphic contracts (+ DifficultyBand,
                                DifficultyInfo, difficulty fields on
@@ -246,7 +300,10 @@ src/lib/practice/
                                wall-clock countdown; expiry discard)
   mistake-service.ts           record/review/resolve/list + validation
                                (questionKey must belong to lessonId)
-  practice-service.ts          paper building (exam + drill/auto-focus,
+  practice-service.ts          paper building (exam + drill/auto-focus
+                               + UNITS drills (lesson-precision via
+                               composer.lessonsOfUnits, stable
+                               drill:units:<examId>:<mask> attempt keys),
                                band parameter + difficulty targeting;
                                per-section generation without cross-
                                section repeats), pooledDifficultyStats
@@ -264,17 +321,26 @@ prisma/schema.prisma           PracticeAttempt (answers+scores, meta
                                snapshots, unique per user+questionKey)
 src/app/api/practice/          readiness · paper (+band) · submit · attempts
 src/app/api/mistakes/          list+record · review · resolve
-src/components/practice/       hub shell, 4 tabs, the CBT exam runner
+src/components/practice/       the unified surface (2026-11-30
+                               consolidation): practice-hub.tsx (the
+                               shell — data spine, sitting resume
+                               banner, runner overlays), launch-deck.tsx
+                               (scope × mode × format + the ONE band
+                               selector), mistakes-zone.tsx (SRS
+                               review), progress-zone.tsx (readiness +
+                               attempts), the CBT exam runner
                                (instructions → paper → results) with
                                section tabs, numeric type-in + keypad,
                                the CAT on-screen calculator, per-question
                                timing and sitting autosave/resume, drill
                                runner, shared bits (dials, option grid,
-                               DifficultyChip, formatHMS)
+                               DifficultyChip, formatHMS). The five
+                               former tab files are GONE.
 Integration: site-chrome (nav + footer), reader blocks.tsx (quiz
 finish → wrong answers recorded, correct retakes resolve; exercise
-solutions → honest self-report buttons), readiness CTA launches the
-exams tab.
+solutions → honest self-report buttons), Revision Progress
+recommendations deep-link /practice?book=<id> → the deck opens with
+that book pre-selected (One-book scope).
 ```
 
 ### Question keys — the shared spine
@@ -314,9 +380,17 @@ The difficulty-weighted variant re-weighs chapters by `1 + mean
 chapter difficulty/100` (up to 2×) — shown beside the plain number,
 never replacing it.
 
-## Quality gates (all green, 2026-11-15)
+## Quality gates (updated 2026-11-30 for the consolidation)
 
-- `bun run scripts/verify-practice.ts` — **208/208**: pool shape + key
+- `bun run scripts/verify-practice.ts` — **286/286 ALL GREEN**
+  (2026-11-30; the historical 208/208 + the B2g composed-key
+  round-trip gate + the B3g units-drill block: determinism,
+  lesson-precision draw, count clamps, the b36-mask attempt key,
+  honest focus labels, empty/unknown/unwritten rejections). NOTE: the
+  B7d band-ordering check is data-dependent (it re-reads the pooled
+  attempt stats and can drift on a dev install with accumulated
+  attempts — it failed 2026-11-30 mid-session and passed again after
+  the e2e attempts shifted the pool): pool shape + key
   uniqueness, determinism (same seed → same paper; different seed →
   different), count clamps, no duplicates, mcqOnly, chapter balance,
   marking (negative, skips, self-marks unscored), breakdown ordering,
@@ -344,7 +418,10 @@ never replacing it.
   paper/submit/mistakes/review/attempts/resolve flows, negative
   marking math, ledger quiz signals, band parameter.
 - Browser E2E via agent-browser (`scripts/e2e-practice-sections.sh`,
-  **72/72**): hub + tabs, JEE card per-section chips, full sectioned
+  **88/88, rewritten for the unified surface 2026-11-30**): the deck
+  (scope/mode steps, zero tablists), the exam census + unit map +
+  real-format panel, then the same CBT coverage as before — JEE
+  per-section chips, full sectioned
   CBT sitting (instructions with sections table + type-in explainer →
   declaration → begin → section tabs → palette scoped to the ACTIVE
   section → answer (green) → mark (violet) → Section B numeric entry
@@ -371,20 +448,39 @@ never replacing it.
   chapters), book breadth vs the pigeonhole bound), determinism on
   the new presets, numeric-pool sufficiency, and the AIME 15-question
   answers-only shape.
-- Browser E2E `scripts/e2e-exam-presets.sh` — **66/66**: grouped
-  census renders (10 family headings, 28 cards, no orphan fallback
-  group), sampled new cards carry their section chips + caveats
-  (SAT grid-in, GATE NAT tiers, Gaokao fill-in, JEE Advanced
-  matrices, IMO proof honesty), a full SAT sitting (instructions →
-  module tabs → 15 MCQ palette → grid-in module with numeric entry
+- Browser E2E `scripts/e2e-exam-presets.sh` — **68/68, rewritten for
+  the deck 2026-11-30**: the 44-exam registry census grouped by family
+  (9 headings, no 'Other' bucket, registry-only exams CLAT/IBPS/IIT
+  JAM listed), census search narrows honestly, sampled real-format
+  panels carry their section chips + caveats (SAT grid-in, GATE NAT
+  tiers, Gaokao fill-in, JEE Advanced matrices, IMO proof honesty,
+  UPSC alligation) + the census presence sweep, the AMC-ladder
+  two-preset picker (AMC 12 + AIME), a full SAT sitting (instructions
+  → module tabs → 15 MCQ palette → grid-in module with numeric entry
   and no radios), a full AIME sitting (15 type-in questions, on-screen
   keypad, no radios), zero console errors at 1280px, mobile 390px
-  with 28 cards + no horizontal overflow. VLM visual review of the
-  grouped tab and the AIME runner: PASS.
-- Regression: `verify-practice` 274/274 · `verify-revision` 88/88 ·
-  `smoke-revision` 42/42 · `bunx tsc --noEmit` (only the 3 pre-existing
-  app-shell.tsx TS2322 errors documented on HEAD) · `bunx eslint .`
-  0 errors (5 pre-existing warnings).
+  with the full census + no horizontal overflow.
+- Browser E2E `scripts/e2e-compose.sh` — **10/10, rewritten for the
+  deck 2026-11-30** (and the script that EXPOSED the double-colon
+  composed-key bug by clicking the real Compose button): deck census +
+  13-unit JEE map + covered pre-selection + unit expand, My-format
+  inputs bound, a REAL composed paper through the UI (Custom · JEE
+  Main, 5 questions from the selected units only), the same key
+  regenerating deterministically through the API, server re-grading
+  with negative marking, per-unit syllabus breakdown, attempt history
+  name, zero console errors.
+- `scripts/e2e-revision-progress.sh` — the `/practice?book=` deep-link
+  checks updated for the deck (One-book scope pre-selected, the book
+  pre-chosen).
+- Regression: `verify-revision` 88/88 · `smoke-revision` 42/42 ·
+  `bunx tsc --noEmit` 0 new errors (pre-existing docs/research WIP +
+  wh-ch03 lane errors on HEAD untouched) · `bunx eslint .` 0 errors on
+  the practice surface. `verify-exam-coverage` 2417/2433 — all 16
+  failures PRE-EXIST identically on HEAD before this turn's diff: the
+  registry census grew 56 → 61 researched exams and AA ch.4–10 shipped
+  after the EXPECTED tables were pinned (10 preset-scope rows +
+  6 registry-accounting rows), all awaiting the coverage lane's next
+  EXPECTED refresh.
 
 ## Known limitations (honest)
 

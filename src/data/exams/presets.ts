@@ -1013,18 +1013,21 @@ export interface ExamCategoryGroup {
 /**
  * Coarse display groups over the registry's categories, in reading order.
  * Every preset category must land in exactly one group —
- * scripts/verify-exam-coverage.ts enforces the mapping is total.
+ * scripts/verify-exam-coverage.ts enforces the mapping is total. The
+ * registry-only categories (law-entrance, banking, pg-entrance-mathematics
+ * — exams with no format preset yet) map here too so the unified Practice
+ * deck's exam census never shows an 'Other' bucket.
  */
 export const EXAM_CATEGORY_GROUPS: readonly ExamCategoryGroup[] = [
   { key: 'general', label: 'General practice', match: ['general-practice'] },
-  { key: 'university', label: 'University entrance', match: ['university-entrance'] },
+  { key: 'university', label: 'University entrance', match: ['university-entrance', 'law-entrance'] },
   { key: 'engineering', label: 'Engineering entrance', match: ['engineering-entrance'] },
   { key: 'school', label: 'School-leaving', match: ['school-leaving'] },
   { key: 'pg', label: 'Postgraduate', match: ['pg-entrance', 'pg-entrance-engineering', 'pg-fellowship'] },
   { key: 'management', label: 'Management entrance', match: ['management-entrance'] },
-  { key: 'govt', label: 'Government & defence', match: ['govt-recruitment', 'civil-service', 'defence-entrance'] },
+  { key: 'govt', label: 'Government & defence', match: ['govt-recruitment', 'civil-service', 'defence-entrance', 'banking'] },
   { key: 'professional', label: 'Professional', match: ['professional-qualification', 'professional-licensing'] },
-  { key: 'maths-entrance', label: 'Mathematics entrance', match: ['university-entrance-mathematics'] },
+  { key: 'maths-entrance', label: 'Mathematics entrance', match: ['university-entrance-mathematics', 'pg-entrance-mathematics'] },
   { key: 'olympiad', label: 'Olympiad & contests', match: ['olympiad'] },
 ]
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# e2e-practice-sections.sh — E2E for the sectioned CBT exam upgrade:
-# JEE Section A/B (MCQ + numerical type-in), CAT calculator + TITA,
-# per-section palette/submit modal/results, sitting autosave + resume,
-# mobile 390px. Desktop 1280 first, then mobile.
-# NOTE: all tab queries are scoped to the exam overlay (the underlying
-# Practice Hub tablist also uses role=tab and would pollute counts).
+# e2e-practice-sections.sh — E2E for the sectioned CBT exam upgrade, on
+# the UNIFIED Practice surface (2026-11-30 consolidation: no tabs — the
+# Launch Deck answers scope × mode, then Start). Covers: JEE Section A/B
+# (MCQ + numerical type-in), CAT calculator + TITA, per-section
+# palette/submit modal/results, sitting autosave + resume, mobile 390px.
+# Desktop 1280 first, then mobile.
 set -u
 BASE=http://localhost:3000
 OUT=/tmp/e2e-practice-sections
@@ -16,6 +16,20 @@ pass=0; fail=0
 ck () {
   if [ "$1" = "1" ] || [ "$1" = "true" ] || [ "$1" = "PASS" ]; then pass=$((pass+1)); echo "  PASS $2";
   else fail=$((fail+1)); echo "  FAIL $2  (got: $1)"; fi
+}
+
+# launch a timed REAL-format paper for a registry exam through the deck:
+# scope "An exam syllabus" → pick the exam in the census → mode "Timed
+# paper" (real format is the default) → Start paper
+launch_exam () {
+  ab eval "var s=Array.from(document.querySelectorAll('button[role=radio]')).find(function(x){return (x.getAttribute('aria-label')||'')==='An exam syllabus'});if(s){s.click()};'scope'" >/dev/null 2>&1
+  ab wait 1500 >/dev/null 2>&1 || true
+  ab eval "var ex=Array.from(document.querySelectorAll('[aria-label=Examination] button')).find(function(b){return b.textContent.indexOf('$1')>=0});if(ex){ex.click()};'exam'" >/dev/null 2>&1
+  ab wait 1000 >/dev/null 2>&1 || true
+  ab eval "var m=Array.from(document.querySelectorAll('button[role=radio]')).find(function(x){return (x.textContent||'').indexOf('Timed paper')>=0});if(m){m.click()};'mode'" >/dev/null 2>&1
+  ab wait 1200 >/dev/null 2>&1 || true
+  ab eval "var b=Array.from(document.querySelectorAll('button')).find(function(x){return (x.textContent||'').trim()==='Start paper'});if(b){b.click()};'start'" >/dev/null 2>&1
+  ab wait 3000 >/dev/null 2>&1 || true
 }
 
 jqish () {
@@ -33,30 +47,52 @@ console.log(JSON.stringify(out===undefined?null:out))
 " "$1"
 }
 
-# ---------- E1. hub loads ----------
+# ---------- E1. unified surface loads (no tabs — one deck, three zones) ----------
 ab set viewport 1280 800 >/dev/null 2>&1
 ab open "$BASE/practice" >/dev/null 2>&1
 ab wait --load networkidle >/dev/null 2>&1 || true
 ab wait 2000 >/dev/null 2>&1 || true
 ab eval "window.__e2eErrors=[];var _ce=console.error;console.error=function(){window.__e2eErrors.push([].slice.call(arguments).join(' '));_ce.apply(console,arguments)};'installed'" >/dev/null 2>&1
-HUB=$(ab eval "JSON.stringify(['Mock exams','Adaptive drill','Mistake Bank','Readiness'].map(function(t){return document.body.textContent.indexOf(t)>=0}).concat([document.body.textContent.indexOf('JEE Main')>=0,document.body.textContent.indexOf('calculator')>=0]))" 2>/dev/null | jqish '.')
-echo "E1 hub:"
-ck "$(echo "$HUB" | jqish '.[0]')" "Mock exams tab present"
-ck "$(echo "$HUB" | jqish '.[1]')" "Adaptive drill tab present"
-ck "$(echo "$HUB" | jqish '.[2]')" "Mistake Bank tab present"
-ck "$(echo "$HUB" | jqish '.[3]')" "Readiness tab present"
-ck "$(echo "$HUB" | jqish '.[4]')" "JEE Main card present"
-ck "$(echo "$HUB" | jqish '.[5]')" "CAT card shows calculator badge"
+HUB=$(ab eval "JSON.stringify(['Build your practice','1 · Practise what?','2 · Practise how?','Quick drill','Timed paper','Weakest chapters','Whole library','Recent attempts','Your books'].map(function(t){return document.body.textContent.indexOf(t)>=0}).concat([document.querySelectorAll('[role=tab]').length===0,document.querySelectorAll('[aria-label=\"Build your practice\"]').length===1,document.body.textContent.indexOf('Mistake Bank')>=0||document.body.textContent.indexOf('No mistakes banked yet')>=0]))" 2>/dev/null | jqish '.')
+echo "E1 unified hub:"
+ck "$(echo "$HUB" | jqish '.[0]')" "Launch deck present"
+ck "$(echo "$HUB" | jqish '.[1]')" "scope step present"
+ck "$(echo "$HUB" | jqish '.[2]')" "mode step present"
+ck "$(echo "$HUB" | jqish '.[3]')" "Quick drill option"
+ck "$(echo "$HUB" | jqish '.[4]')" "Timed paper option"
+ck "$(echo "$HUB" | jqish '.[5]')" "Weakest chapters scope"
+ck "$(echo "$HUB" | jqish '.[6]')" "Whole library scope"
+ck "$(echo "$HUB" | jqish '.[7]')" "attempts zone present"
+ck "$(echo "$HUB" | jqish '.[8]')" "books readiness zone present"
+ck "$(echo "$HUB" | jqish '.[9]')" "NO tablist anywhere (single surface)"
+ck "$(echo "$HUB" | jqish '.[10]')" "deck section exactly once"
+ck "$(echo "$HUB" | jqish '.[11]')" "Mistake Bank zone renders"
 
-# ---------- E2. JEE card exposes per-section structure ----------
-JEECARD=$(ab eval "var card=Array.prototype.slice.call(document.querySelectorAll('div.rounded-xl')).find(function(c){return /JEE Main/.test(c.textContent||'')&&/Start paper/.test(c.textContent||'')});JSON.stringify([!!card&&/MCQ/.test(card.textContent),!!card&&/Numerical value/.test(card.textContent),!!card&&/20 questions/.test(card.textContent)])" 2>/dev/null | jqish '.')
-echo "E2 JEE card sections:"
-ck "$(echo "$JEECARD" | jqish '.[0]')" "MCQ section chip"
-ck "$(echo "$JEECARD" | jqish '.[1]')" "Numerical-value section chip"
-ck "$(echo "$JEECARD" | jqish '.[2]')" "section counts shown"
-
-# ---------- E3. start JEE paper -> instructions ----------
-ab eval "var card=Array.prototype.slice.call(document.querySelectorAll('div.rounded-xl')).find(function(c){return /JEE Main/.test(c.textContent||'')&&/Start paper/.test(c.textContent||'')});var b=Array.prototype.slice.call(card.querySelectorAll('button')).find(function(x){return /Start paper/.test(x.textContent||'')});b.click();'clicked'" >/dev/null 2>&1
+# ---------- E2. exam scope: census + unit map + real-format panel ----------
+ab eval "var s=Array.from(document.querySelectorAll('button[role=radio]')).find(function(x){return (x.getAttribute('aria-label')||'')==='An exam syllabus'});if(s){s.click()};'scope'" >/dev/null 2>&1
+ab wait 2500 >/dev/null 2>&1 || true
+EXAMSCOPE=$(ab eval "var census=document.querySelector('[aria-label=Examination]');var search=census?census.querySelector('input[aria-label=\"Search examinations\"]'):null;var units=document.querySelector('[aria-label=\"Syllabus units\"]');var jee=Array.from(document.querySelectorAll('[aria-label=Examination] button')).find(function(b){return b.textContent.indexOf('JEE Main')>=0});var t=document.body.textContent;JSON.stringify([!!census&&!!search&&(search.getAttribute('placeholder')||'').indexOf('Search exams')>=0,!!jee&&(jee.getAttribute('aria-pressed')==='true'),!!units&&/syllabus units/.test(units.textContent),units?units.querySelectorAll('input[type=checkbox]:checked').length>0:false,units?Array.from(units.querySelectorAll('span')).filter(function(s){return /covered|not written yet/.test(s.textContent)}).length>0:false,/questions available/.test(t)])" 2>/dev/null | jqish '.')
+echo "E2 exam scope:"
+ck "$(echo "$EXAMSCOPE" | jqish '.[0]')" "census renders with search"
+ck "$(echo "$EXAMSCOPE" | jqish '.[1]')" "JEE Main default-selected (first covered exam)"
+ck "$(echo "$EXAMSCOPE" | jqish '.[2]')" "unit map renders"
+ck "$(echo "$EXAMSCOPE" | jqish '.[3]')" "covered units pre-selected"
+ck "$(echo "$EXAMSCOPE" | jqish '.[4]')" "honest status chips"
+ck "$(echo "$EXAMSCOPE" | jqish '.[5]')" "pool count summary"
+# switch to Timed paper — the real researched format panel renders
+ab eval "var m=Array.from(document.querySelectorAll('button[role=radio]')).find(function(x){return (x.textContent||'').indexOf('Timed paper')>=0});if(m){m.click()};'mode'" >/dev/null 2>&1
+ab wait 1500 >/dev/null 2>&1 || true
+JEECARD=$(ab eval "var fs=document.querySelector('[aria-label=\"Paper format summary\"]');var t=fs?fs.textContent:'';JSON.stringify([!!fs,/MCQ/.test(t),/Numerical value/.test(t),/20 questions/.test(t),/JEE Main · Mathematics/.test(t),/25 questions/.test(t),/75 min/.test(t)])" 2>/dev/null | jqish '.')
+echo "E2b JEE real-format panel:"
+ck "$(echo "$JEECARD" | jqish '.[0]')" "format summary panel present"
+ck "$(echo "$JEECARD" | jqish '.[1]')" "MCQ section chip"
+ck "$(echo "$JEECARD" | jqish '.[2]')" "Numerical-value section chip"
+ck "$(echo "$JEECARD" | jqish '.[3]')" "section counts shown"
+ck "$(echo "$JEECARD" | jqish '.[4]')" "format panel carries the exam name"
+ck "$(echo "$JEECARD" | jqish '.[5]')" "total question count (25)"
+ck "$(echo "$JEECARD" | jqish '.[6]')" "duration shown"
+# ---------- E3. start JEE paper through the deck -> instructions ----------
+ab eval "var b=Array.from(document.querySelectorAll('button')).find(function(x){return (x.textContent||'').trim()==='Start paper'});if(b){b.click()};'start'" >/dev/null 2>&1
 ab wait 3000 >/dev/null 2>&1 || true
 INSTR=$(ab eval "var ov=document.querySelector('div.fixed.inset-0');var t=ov?ov.textContent:'';JSON.stringify([/Sections of this paper/.test(t),/Section A · Mathematics/.test(t),/Section B · Numerical Value/.test(t),/Type-in questions/.test(t),!/on-screen calculator/.test(t),/per section/.test(t)])" 2>/dev/null | jqish '.')
 echo "E3 instructions:"
@@ -152,7 +188,7 @@ ab screenshot "$OUT/results.png" >/dev/null 2>&1
 # ---------- E10. CAT: calculator + TITA no-negative chip ----------
 ab eval "var b=Array.prototype.slice.call(document.querySelectorAll('button')).find(function(x){return /^Done$/.test((x.textContent||'').trim())});if(b){b.click()};'done'" >/dev/null 2>&1
 ab wait 1000 >/dev/null 2>&1 || true
-ab eval "var card=Array.prototype.slice.call(document.querySelectorAll('div.rounded-xl')).find(function(c){return /CAT ·/.test(c.textContent||'')&&/Start paper/.test(c.textContent||'')});var b=Array.prototype.slice.call(card.querySelectorAll('button')).find(function(x){return /Start paper/.test(x.textContent||'')});b.click();'cat-started'" >/dev/null 2>&1
+launch_exam "CAT"
 ab wait 3000 >/dev/null 2>&1 || true
 ab eval "var cb=document.querySelector('[role=checkbox]');if(cb){cb.click()};'declared'" >/dev/null 2>&1
 ab wait 500 >/dev/null 2>&1 || true
@@ -191,7 +227,7 @@ ab eval "var ov=document.querySelector('div.fixed.inset-0');var b=Array.prototyp
 ab wait 1000 >/dev/null 2>&1 || true
 
 # ---------- E11. sitting autosave + resume ----------
-ab eval "var card=Array.prototype.slice.call(document.querySelectorAll('div.rounded-xl')).find(function(c){return /JEE Main/.test(c.textContent||'')&&/Start paper/.test(c.textContent||'')});var b=Array.prototype.slice.call(card.querySelectorAll('button')).find(function(x){return /Start paper/.test(x.textContent||'')});b.click();'restart'" >/dev/null 2>&1
+launch_exam "JEE Main"
 ab wait 3000 >/dev/null 2>&1 || true
 ab eval "var cb=document.querySelector('[role=checkbox]');if(cb){cb.click()};'d'" >/dev/null 2>&1
 ab wait 400 >/dev/null 2>&1 || true
@@ -235,7 +271,7 @@ ab open "$BASE/practice" >/dev/null 2>&1
 ab wait --load networkidle >/dev/null 2>&1 || true
 ab wait 2000 >/dev/null 2>&1 || true
 ab eval "window.__e2eM=[];var _ce=console.error;console.error=function(){window.__e2eM.push([].slice.call(arguments).join(' '));_ce.apply(console,arguments)};'installed'" >/dev/null 2>&1
-ab eval "var card=Array.prototype.slice.call(document.querySelectorAll('div.rounded-xl')).find(function(c){return /JEE Main/.test(c.textContent||'')&&/Start paper/.test(c.textContent||'')});var b=Array.prototype.slice.call(card.querySelectorAll('button')).find(function(x){return /Start paper/.test(x.textContent||'')});b.click();'m-start'" >/dev/null 2>&1
+launch_exam "JEE Main"
 ab wait 3000 >/dev/null 2>&1 || true
 ab eval "var cb=document.querySelector('[role=checkbox]');if(cb){cb.click()};'d'" >/dev/null 2>&1
 ab wait 400 >/dev/null 2>&1 || true

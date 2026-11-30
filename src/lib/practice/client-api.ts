@@ -52,8 +52,10 @@ export function startExamPaper(
 }
 
 export function startDrillPaper(opts: {
-  focus: 'auto' | 'book' | 'library'
+  focus: 'auto' | 'book' | 'library' | 'units'
   bookId?: string
+  examId?: string
+  unitIdx?: number[]
   count?: number
 }): Promise<PaperResponse | null> {
   return jsonFetch<PaperResponse>('/api/practice/paper', {

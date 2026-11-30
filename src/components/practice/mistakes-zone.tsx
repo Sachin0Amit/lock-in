@@ -1,7 +1,8 @@
 'use client'
 
 /**
- * Practice — the Mistake Bank tab.
+ * Practice — the Mistake Bank zone of the unified surface (was its own
+ * tab until the 2026-11-30 consolidation directive).
  *
  * Every wrong quiz answer and self-reported exercise miss lives here as
  * a spaced-repetition card (the same SM-2-lite engine as the study
@@ -37,7 +38,7 @@ const RATINGS: { quality: number; label: string; hint: string }[] = [
   { quality: 5, label: 'Easy', hint: 'Long interval' },
 ]
 
-export function MistakesTab() {
+export function MistakesZone() {
   const [data, setData] = useState<MistakesResponse | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
 
