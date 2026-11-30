@@ -2998,5 +2998,48 @@
     "registry": "mcat scope note + fmge + usmle-step1 added researched (official sources); 59 exams / 40 researched",
     "lastCompleted": "anatomy ch.1 4 of 4 lessons",
     "next": "rotation slot 4: economics-commerce / microeconomics ch.1"
+  },
+  "engRun5": {
+    "date": "2026-11-30",
+    "lane": "eng (the 01:35 IST fire, job 551676)",
+    "what": "engineering-mechanics ch.4 'Friction and Its Applications' OPENED: the verify-first bank + 1 of 4 seats banked COMPLETE; the gateway's empty-response wall (8 dead launches, the chemistry RUN 1 class) ended the run clean per the 35-minute law; the ch.4 swap waits for all four seats (no src/ files touched)",
+    "censusReconcile": "the plannedLessons' fifth line 'Pulleys Connected with a Belt' TRIMMED as a Drive-TOC duplicate of the third (the GATE line lists 'belt-pulley' once; the phrase exists nowhere else; Beer folds belts into 8.10; Hibbeler's flat/V distinction priced INSIDE lesson 4.3) — the honest FOUR-lesson shape; the Z census at the RUN 6 close asserts the line gone from book.ts",
+    "verifyFirst": "pin_check_mech401.py 120/120 GREEN (exact Fraction wedge solver with the self-locking boundary tan alpha* = 8/15; screw tangent algebra with the collar's honest tax eff 0.283502 -> 0.137038; capstan exponentials 6-dp; disc/rolling rationals priced exactly — rolling 180x cheaper, rail 360x); first draft 31 catches (30 hand-rounding slips + 1 real Fraction slip caught by the checker's own two-path disagreement)",
+    "seats": "4.3 'Belt-Pulley Systems and Brake/Clutch Friction' (mech403) BANKED COMPLETE: v-mech403.ts 114/114 GREEN (63 engine + 51 pins), part-mech403.ts 9,508 words, quiz key [0,2,1,3,3], 5 body + 4 solution figures, 15 exercises L1-L6, witness-census table; seats 401/402/404 re-brief for RUN 6 from the SAME specs",
+    "engineWins": "mech403's engine refused two spec 6-dp slips (1.874456 not 1.874460; 0.772741 not 0.772736) and two staged label-clearance collisions (fixed by moving labels only)",
+    "references": "SOURCE_LOG eng-mech-ground-ch04: Beer 9e ch.8 8.1-8.10 LIVE at catdir.loc.gov; Hibbeler 14e ch.8 register; NPTEL 112103108 M4/M5 LIVE; NOC 112106286 week 6-7; GATE census line; the Drive library honestly checked (maths-only, no engineering friction book)",
+    "bank": "docs/research/MECH_CH04_MASTER_PLAN.md + docs/research/mech-ch04-wip/ (pin checker, 4 specs + the R2 completion spec, v-mech403.ts + part-mech403.ts banked whole)",
+    "next": "RUN 6 (the 07:35 IST fire): seats 401/402/404 re-brief solo or two-at-a-time, then assemble_eng4.py + verify-eng-mech-ch04.ts + the full battery + the chapter close + the pointer to ch.5"
+  },
+  "mathsRun138": {
+    "run": 138,
+    "date": "2026-11-30",
+    "fire": "02:05 IST, job 555200 (the second alternating-night fire)",
+    "step0": "anon HTTPS fetch; origin/main == local HEAD 009c741 at open; REBASED onto the ENG RUN 5 + exam-gap RUN 3 landing at push time",
+    "riderEatenTeX": "72 → 0 repo-wide; 158 doublings across 10 files; off-by-one caught+fixed; tsc lane-clean",
+    "riderCh8E2E": "ALL GREEN 0 FAIL (4 lessons × 1280/390/dark; keys live 5/5; KaTeX clean; console 0)",
+    "referenceScan": "NCERT class-9 ch.12 Heron (real book) + Wikipedia + sibling books; GEO_CH09_MASTER_PLAN.md",
+    "verifyFirst": "pin_check_geo138.py 98/98 ALL GREEN",
+    "swarmWall": "7 consecutive dead Task calls; orchestrator-writes per the amendment-5 ladder",
+    "seat901": "part-geo901.ts complete (10 sections, quiz [3,2,0,1,4], 15 exercises L1-L6, 8 body + 3 solution SVGs, 6,520 words); v-geo901.ts 58/58",
+    "deferred": "geo902/geo903; assemble_run138.py; verify-book5-ch09.ts; book.ts ch.9 swap; VLM sweeps; pack/routes/E2E battery — RUN 139",
+    "next": "MATHS RUN 139 (04:05 IST) closes ch.9 from the bank per the re-pointed pointer"
+  },
+  "physicsRun2": {
+    "run": "PHYSICS RUN 2 (2026-11-30, the 02:35 IST fire, job 554931)",
+    "shipped": "foundation-physics ch.1 bank DOUBLED to 4 of 6 seats BANKED COMPLETE in docs/research/pf-ch01-wip/ — NEW: part-pf103.ts (1.3 'Estimation and Order of Magnitude', 6,065 words, quiz key [0,1,3,2,3]) and part-pf104.ts (1.4 'The Physicist’s Tool Kit', 6,068 words, key [3,0,2,1,2]); harnesses extended: v-pf103 (ENGINE 13/13 + PINS 56/56), v-pf104 (ENGINE 13/13 + PINS 56/56); v-pf101 + v-pf102 re-run green post-merge; strict tsc clean on both new parts; no src/ files touched",
+    "note": "A MID-RUN sandbox recycle wiped the clone at ~03:05 IST; the bank was re-derived from origin/main 0eb2a77 (ENG RUN 5 had landed). The authoring wall recurred (parallel 4/4 EMPTY, solo EMPTY, one non-compliant fast-tier draft discarded) — orchestrator-writes per the RUN 1 fallback. The 35-minute law deferred 1.5 + 1.R + assembly + full gates to RUN 3."
+  },
+  "mathsRun139": {
+    "date": "2026-11-30",
+    "fire": "04:05 IST job 555200 (third honored maths fire of the alternating-night schedule)",
+    "banked": [
+      "geometry 9.2 'Heron's Formula, Derived' COMPLETE (orchestrator-written whole after the 4th consecutive authoring wall) — part-geo902.ts + v-geo902.ts 73/73, word proxy 8,073, quiz [4,1,0,2,3], 8 body + 3 solution figures in palette c92",
+      "geometry 9.1 + harness RETROFIT to the shipped block shapes (DerivationStep objects + statement/result; exercises sets/ExerciseQuestion; terms/formula shipped shapes) — the RUN 138 latent type debt closed, v-geo901 58/58",
+      "lane-scoped strict tsc 0 on both geo part files"
+    ],
+    "riders": "ch.8 VLM sweep re-attempted, died silently (0 crops) — standing debt for RUN 140",
+    "stray": "part-geo903.ts draft (1,311 lines, unverified) left untracked by a timed-out agent — validate-or-discard at RUN 140",
+    "deferred": "9.3 gate, ch-09 assembly, verify-book5-ch09, book.ts swap, full battery (E2E + VLM) — RUN 140"
   }
 }

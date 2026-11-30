@@ -91,10 +91,10 @@ if (existsSync(PART)) {
   const quizSeg = src.slice(src.indexOf("kind: 'quiz'"))
   const optionsCount = (quizSeg.slice(0, quizSeg.indexOf("kind: 'exercises'")).match(/options: \[/g) || []).length
   chk('quiz has 5 option-arrays', optionsCount === 5, optionsCount)
-  chk('15 exercises', (src.match(/level: 'L\d'/g) || []).length === 15, (src.match(/level: 'L\d'/g) || []).length)
+  chk('15 exercises', (src.slice(src.indexOf("kind: 'exercises'")).match(/q: '/g) || []).length === 15, (src.slice(src.indexOf("kind: 'exercises'")).match(/q: '/g) || []).length)
   const levels = (src.match(/level: 'L(\d)'/g) || []).join(',')
   chk('levels spread L1..L6', ['L1', 'L2', 'L3', 'L4', 'L5', 'L6'].every((l) => levels.includes(l)), levels)
-  chk('every exercise has a solution', (src.match(/solution: \{/g) || []).length === 15)
+  chk('every exercise has a solution', (src.match(/solution: \[/g) || []).length === 15)
   chk('8 body figures + 3 solution figures', (src.match(/kind: 'figure'/g) || []).length === 8 && (src.match(/svg: geo91Fig/g) || []).length === 11, [(src.match(/kind: 'figure'/g) || []).length, (src.match(/svg: geo91Fig/g) || []).length])
   chk('terms block present', src.includes("kind: 'terms'"))
   chk('formula cards present', src.includes("kind: 'formula'"))

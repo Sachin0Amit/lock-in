@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 04:11:20 (Asia/Kolkata)",
+  "generated": "2026-11-30 05:36:08 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -94559,13 +94559,13 @@
       ]
     },
     {
-      "sha": "5444f298a017c2261692783a0b2602e8a563c678",
-      "short": "5444f29",
+      "sha": "43e7197b75fbf9e53d93de16d94ab65765fa6ee4",
+      "short": "43e7197",
       "date": "2026-11-29 22:38",
       "message": "EXAM-GAP LANE RUN 4: anatomy ch.1 'The Language and the Planes' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 3 (medical-sciences, the shelf's FIRST written chapter) — STEP 0 pull-first onto a129424 (the run-3 push already on the remote; this delivery = the authorized re-fire per the MANUAL-RUN law; mode-noise silenced, stray auto-commit dropped); RIDERS: the cell-biology ch.1 VLM light+dark sweep with THE EQUATION-EXCLUSION FIX (border-l-2 solution-rail targeting, /katex/i ancestors excluded, mount retries) — 58 crops, 1.1 and 1.2 14/14 PASS each, 1.3/1.4 OVERALL FAIL surfacing FIVE real label defects in the shipped run-3 figures (fixes ride run 5, documented); THE CHAPTER: pin_check_anat101.py 42/42 verify-first (WHO 19=7+7+5, Haynes 1.5->0.8 / 11.0->7.0 with 46.7%/36.4% relatives, 3,733+3,955=7,688, Universal Protocol 2004-07-01, 1/113,000 + 40x52=2,080, Hounsfield 0/-1000/+1000/+500 + the 1000-HU contrast, 512x512=262,144, planes L3/L5/L1, McBurney 1/3 with 12->4+8); the swarm: anat101 53/53 8,001w (4+5), anat102 50/50 ORCHESTRATOR-BUILT after double empty seat deaths 6,106w (5+4), anat103 48/48 ORCHESTRATOR-BUILT 6,004w (4+3, one dedup pass + one key realignment), anat104 46/46 slim-retry 6,632w (4+3); assemble_anat1.py -> ch-01.ts 2,750 lines + book.ts swap + book status in-progress; verify-anat-ch01.ts 70/70 ALL GREEN (keys [[2,0,4,1,3],[0,3,2,4,1],[4,1,3,0,2],[1,4,0,2,3]] pairwise + safety-distinct; census 2/3/3/3/2/2 x4 steps-array; chapter 26,743 words); GATES: lint 0 errors, tsc 0 new (151 sibling-lane debt stands; our own run-3 v-cell104 engine error repaired it.title->it.q, engine re-green), pack v2 297->301 written + lib:check PASS, routes 200 x4 + book (dev server died post-pack and was restarted, the run-3 precedent), SVG overlap audit 0 x4, live battery quiz 5/5 x4 on pinned keys + KaTeX 0 + solutions expand + no overflow at 1280 (the full 3-viewport dark grid + the anat VLM sweep ride run 5), topic-coverage 764/764 + toc-as-lessons 4023/4023; RESEARCH DUTY (the new-discipline flagship verification): mcat upgraded researched with the honest indirect scope, fmge + usmle-step1 ADDED researched from NBEMS + usmle.org official materials — 61 exams / 40 researched; pointer -> rotation slot 4 (economics-commerce / microeconomics ch.1); scripts whitelisted",
-      "filesChanged": 29,
-      "insertions": 7323,
-      "deletions": 62,
+      "filesChanged": 30,
+      "insertions": 7784,
+      "deletions": 107,
       "files": [
         {
           "path": ".gitignore",
@@ -94601,6 +94601,11 @@
           "path": "docs/project/SOURCE_LOG.md",
           "add": 10,
           "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 461,
+          "del": 45
         },
         {
           "path": "docs/research/anat-ch01-wip/ANAT_CH01_MASTER_PLAN.md",
@@ -94710,6 +94715,83 @@
         {
           "path": "src/data/library/books/medical-sciences/anatomy/ch-01.ts",
           "add": 2750,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a44a6a93b09dd3b6354b1d74da336fc52bc6575d",
+      "short": "a44a6a9",
+      "date": "2026-11-29 22:41",
+      "message": "WORKLOG: exam-gap RUN 4 push record (06a54b2..43e7197 synced — the FIRST-SHIPPED-STANDS reconciles onto the MATHS RUN 138 + PHYSICS RUN 2 + FIGURES RUN 3 landings; three shared-ledger unions + PROGRESS rebuilt from origin's tree + WORK_INVENTORY regenerated on the merged tree; re-gates green 70/70 + pack 301 + coverage 764/764)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6bf976d3cb3aeb805a69000892ba7aab4681f180",
+      "short": "6bf976d",
+      "date": "2026-11-30 00:03",
+      "message": "MATHS RUN 139: seat 9.2 'Heron's Formula, Derived' banked whole (orchestrator-writes after the 4th consecutive authoring wall: 2+1+1 dead calls) — part-geo902.ts word proxy 8,073, quiz [4,1,0,2,3], 8+3 computed figures in c92, v-geo902 73/73; 9.1+harness retrofitted to the shipped block shapes (DerivationStep objects + statement/result, exercises sets/ExerciseQuestion, terms/formula shipped shapes) closing the RUN 138 latent type debt, v-geo901 58/58, lane-scoped strict tsc 0 on both geo files; ch.8 VLM sweep rider died silently (0 crops, standing debt); stray unverified part-geo903.ts left untracked with validate-or-discard directive; ch.9 is 2 of 3 banked, assembly + full battery deferred to RUN 140; ledgers + pointer re-pointed",
+      "filesChanged": 10,
+      "insertions": 1540,
+      "deletions": 239,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 43,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 19
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/part-geo901.ts",
+          "add": 286,
+          "del": 216
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/part-geo902.ts",
+          "add": 1019,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/v-geo901.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/v-geo902.ts",
+          "add": 152,
           "del": 0
         }
       ]

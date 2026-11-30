@@ -3717,22 +3717,7 @@ reference set stands as logged above (ncert-keph101-units, hrw-fop-measurement, 
 nist-si-redefinition — two real-book anchors among them). The seat briefs spec-pf103.md / spec-pf104.md
 carry the pinned registers the seats wrote to; the pins were re-brute-forced in the extended
 gen_pf_harnesses.py engines (13 recomputing checks per new seat) and ran green before ship.
-- **figures lane run 3 (2026-11-30) — fm-rounding-and-estimating hero raster provenance:** generated OUR asset with the z-ai image CLI (1344x768), four
-  generations total, converted to webp q88 (public/figures/foundation-mathematics/fm-1-3-buses.webp). Attempt 1-3 (rally-crowd scene, isometric diorama,
-  prompts with escalating margin/palette constraints) all FAILED the strict 5-point VLM audit on edge clipping (crowd cut at left/bottom/right) and in
-  attempt 2 also a palette breach (magenta/blue/purple clothing) — rejected per the §3.3/§11.2 regenerate-≤2-then-pick-another-scene law; files discarded,
-  never shipped. Attempt 4 (bus-depot scene: identical rounded amber school buses on a cream tarmac platform, tiny student queue in amber/orange/teal,
-  whole model centered with wide margins, 'no text, no letters, no numbers, no words, no labels, no signs, no banners, no writing anywhere') PASSED the
-  strict 5-point audit first pass (no text; scene correct; style correct; composition clean; no artifacts). No text was ever requested or found inside any
-  raster; all labels/captions live in HTML beside the image. The five Pass-C solution SVGs are code-generated originals
-  (scripts/gen-fm13-solution-figures.py — every coordinate computed from the solutions' own verified numbers; no AI generation involved).
-## 2026-11-30 exam-gap lane run 4 (anatomy ch.1 + the medical flagship duty)
 
-- WHO, Safe Surgery Saves Lives tools and resources (official): the 19-item surgical safety checklist; three pauses — before anaesthesia, before skin incision, before the patient leaves the OR. https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources — ground for anat104 (19 = 7+7+5 phases).
-- Haynes AB et al., 'A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population', NEJM 2009 (NEJMsa0810119; PubMed 19144931): deaths 1.5% -> 0.8% (P=0.003), inpatient complications 11.0% -> 7.0% (P<0.001); 7,688 patients (3,733 + 3,955); 8 hospitals in 8 cities (Seattle, Toronto, London, Auckland, Amman, New Delhi, Manila, Ifakara); Oct 2007 - Sep 2008 (Harvard Gazette pilot-site register + PubMed abstract) — ground for anat104.
-- AHRQ PSNet, 'Universal Protocol for Preventing Wrong Site, Wrong Procedure, Wrong Person Surgery' (official): enacted July 2004 (effective July 1, 2004); wrong-site surgery ~1 per 113,000 operations, 1985-2004; the Joint Commission ~40/week US estimate (Becker's/KHN echo). https://psnet.ahrq.gov/issue/universal-protocol-preventing-wrong-site-wrong-procedure-wrong-person-surgery — ground for anat104.
-- NCI SEER Training Modules, Anatomical Terminology (official): sagittal = vertical front-to-back dividing right/left; coronal/frontal dividing anterior/posterior; transverse dividing superior/inferior. https://training.seer.cancer.gov/anatomy/body/terminology.html — ground for anat102.
-- Radiopaedia, Abdominal surface anatomy: subcostal plane = L3; transpyloric = inferior border of L1; transtubercular = L5; nine regions vs quadrants. https://radiopaedia.org/articles/abdominal-surface-anatomy-2 — ground for anat103.
-- StatPearls, 'Hounsfield Unit' (NBK547721, NCBI Bookshelf) + the linear HU definition (water 0, air -1000): https://www.ncbi.nlm.nih.gov/books/NBK547721/ — ground for anat102's Hounsfield arithmetic.
-- McBurney's point register (primary care + anatomy references): one third of the way along the line from the right ASIS to the umbilicus — ground for anat103.
-- EXAM_REGISTRY duty (official): usmle.org Step 1 content outline (integrated outline, organ systems x physician tasks); NBEMS FMGE two-paper pattern (Part A pre+para-clinical incl. Anatomy); AAMC MCAT scope corroboration. mcat scope-noted + fmge + usmle-step1 added researched.
+### MATHS RUN 139 (2026-11-30) — ch.9 seat 9.2 sources (the RUN 138 reference block stands; this block adds the run note)
+- Authoring executed against the SAME reference ground as RUN 138 (logged above): NCERT class-9 ch.12 Heron's Formula (real book, temporary-references/ncert9-ch12-heron.pdf — text extracted, exercise archetypes re-authored, never copied), Wikipedia Heron's formula (factored 16K² form + Brahmagupta door), the library's sibling lessons (geometry chs 1-8: the foot-split algebra of 9.1, the ch.8 30-60-90 ratios, the incircle/tangent ground; advanced-algebra ch.3 surd craft; foundation-mathematics ch.08 sector machine consistency).
+- No NEW downloads this run; the 9.2 seat consumed the RUN 138 reference ground (master plan docs/research/GEO_CH09_MASTER_PLAN.md + spec-geo902.md + pin_check_geo138.py 98/98).

@@ -424,15 +424,38 @@ export const lessonGeo901: Lesson = {
     {
       kind: 'derivation',
       title: 'The cut-and-slide proof (every parallelogram is a rectangle in disguise)',
+      statement: 'Claim: every parallelogram of base b and height h reassembles into the b × h rectangle — cut one flank triangle, slide it by a translation, and SAS fills the gap exactly.',
       steps: [
-        'Let the parallelogram be ABCD with base AB on the ground and the top side DC above it; drop the perpendicular DH from D to the line AB, with foot H.',
-        'Cut off the left flank: the triangle ADH between the slant AD, the perpendicular DH and the ground segment AH.',
-        'So compare triangle ADH with the triangle that completes the rectangle on the right: slide it by the vector that carries H to B and D to the corner above B.',
-        'Now the moved triangle has two legs of lengths AH and DH; the gap triangle at the right end of the parallelogram has legs BH and DH.',
-        'But AH = BH as segments of the ground line, because AD and BC are equal and parallel (the parallelogram property from the family-tree lesson) — so the two right triangles are congruent by SAS (right angle, one leg equal, hypotenuse AD = BC equal).',
-        'Hence the slid triangle EXACTLY fills the right gap: the parallelogram reassembles into the rectangle of base AB and height DH.',
-        'Therefore, by additivity and congruence invariance working together, A(parallelogram) = A(rectangle) = b × h — proved, for every lean, from the two postulates.',
+        {
+          label: "Name the triangle",
+          explanation: 'Let the parallelogram be ABCD with base AB on the ground and the top side DC above it; drop the perpendicular DH from D to the line AB, with foot H.',
+        },
+        {
+          label: "Cut the left flank",
+          explanation: 'Cut off the left flank: the triangle ADH between the slant AD, the perpendicular DH and the ground segment AH.',
+        },
+        {
+          label: "Slide the flank",
+          explanation: 'So compare triangle ADH with the triangle that completes the rectangle on the right: slide it by the vector that carries H to B and D to the corner above B.',
+        },
+        {
+          label: "Match the gap triangle",
+          explanation: 'Now the moved triangle has two legs of lengths AH and DH; the gap triangle at the right end of the parallelogram has legs BH and DH.',
+        },
+        {
+          label: "SAS congruence",
+          explanation: 'But AH = BH as segments of the ground line, because AD and BC are equal and parallel (the parallelogram property from the family-tree lesson) — so the two right triangles are congruent by SAS (right angle, one leg equal, hypotenuse AD = BC equal).',
+        },
+        {
+          label: "Exact fill",
+          explanation: 'Hence the slid triangle EXACTLY fills the right gap: the parallelogram reassembles into the rectangle of base AB and height DH.',
+        },
+        {
+          label: "Machine proved",
+          explanation: 'Therefore, by additivity and congruence invariance working together, A(parallelogram) = A(rectangle) = b × h — proved, for every lean, from the two postulates.',
+        },
       ],
+      result: 'A(parallelogram) = A(rectangle) = b × h, for every lean — proved from postulates A1 and A2.',
     },
     {
       kind: 'para',
@@ -455,13 +478,30 @@ export const lessonGeo901: Lesson = {
     {
       kind: 'derivation',
       title: 'The second proof: the duplicate completion',
+      statement: 'Claim: any triangle plus its half-turn twin composes a parallelogram of base b and height h — so the triangle is exactly half the box, by A1 and A2 alone.',
       steps: [
-        'Take any triangle ABC and make a second copy of it, turned 180° about the midpoint of side AB.',
-        'So the copy lands with its vertices at A, B and a new point D, and the union of the two triangles is the quadrilateral ACBD.',
-        'Now AC is parallel and equal to BD, and CB is parallel and equal to AD — the two pairs come from the half-turn you practised in the isometry chapter — so ACBD is a parallelogram of base b and height h.',
-        'Hence A(triangle) = ½ · A(parallelogram) = ½ × b × h, by A1 (the twins are congruent) and A2 (they tile the parallelogram).',
-        'Hence the machine needs neither proof to trust the other: two independent roads, one destination — the mark of a theorem with no hidden assumptions.',
+        {
+          label: "Turn the copy",
+          explanation: 'Take any triangle ABC and make a second copy of it, turned 180° about the midpoint of side AB.',
+        },
+        {
+          label: "Land the twin",
+          explanation: 'So the copy lands with its vertices at A, B and a new point D, and the union of the two triangles is the quadrilateral ACBD.',
+        },
+        {
+          label: "Parallelogram certified",
+          explanation: 'Now AC is parallel and equal to BD, and CB is parallel and equal to AD — the two pairs come from the half-turn you practised in the isometry chapter — so ACBD is a parallelogram of base b and height h.',
+        },
+        {
+          label: "Halve by postulates",
+          explanation: 'Hence A(triangle) = ½ · A(parallelogram) = ½ × b × h, by A1 (the twins are congruent) and A2 (they tile the parallelogram).',
+        },
+        {
+          label: "Two roads, one landing",
+          explanation: 'Hence the machine needs neither proof to trust the other: two independent roads, one destination — the mark of a theorem with no hidden assumptions.',
+        },
       ],
+      result: 'A(triangle) = ½ × b × h — the second independent road to the machine.',
     },
     {
       kind: 'figure',
@@ -490,17 +530,37 @@ export const lessonGeo901: Lesson = {
       kind: 'para',
       text: 'Everything so far quietly assumed the altitude lands ON the base. For an obtuse triangle — one angle wider than 90° — it does not: drop the altitude from the vertex at the sharp end and the foot lands BEYOND the base, on its extension. Students meet this case in tests and lose marks not because the machine fails but because they distrust it. So meet the case head-on with the chapter witness: a triangle with base 4 and sides 13 and 15. The angle at the base is obtuse, the altitude from the opposite vertex has length 12, and the foot sits 5 units OUTSIDE the base. The area is ½ × 4 × 12 = 24 — and the whole craft is confirming those three numbers honestly.',
     },
-    {
+        {
       kind: 'derivation',
       title: 'Finding the external altitude of the 13-15-4 triangle',
+      statement: "Claim: for the 13-15-4 triangle the altitude foot lands OUTSIDE the 4-base, 5 units beyond B, with height 12 \u2014 the two-Pythagoras subtraction handles the external foot with no special handling.",
       steps: [
-        'Let the triangle have base BC = 4 and sides AB = 13, AC = 15; drop the altitude from A to the line BC and let it land at L, outside the segment, with BL = x and the height AL = h.',
-        'Now Pythagoras in the right triangle ALB: x² + h² = 13² = 169.',
-        'So Pythagoras in the right triangle ALC, whose ground leg is LC = LB + BC = x + 4: (x + 4)² + h² = 15² = 225.',
-        'Hence subtract the first equation from the second: (x + 4)² − x² = 225 − 169, so 8x + 16 = 56, giving 8x = 40 and x = 5.',
-        'Now the first equation returns the height: h² = 169 − 25 = 144, so h = 12 — and the 5-12-13 triple surfaces inside the algebra, exactly as it did in the constructions chapter.',
-        'Therefore A = ½ · BC · AL = ½ × 4 × 12 = 24: the machine survives the obtuse case untouched, because additivity never cared where the foot landed.',
+        {
+          label: "Name the triangle",
+          explanation: 'Let the triangle have base BC = 4 and sides AB = 13, AC = 15; drop the altitude from A to the line BC and let it land at L, outside the segment, with BL = x and the height AL = h.',
+        },
+        {
+          label: "First Pythagoras (ALB)",
+          explanation: 'Now Pythagoras in the right triangle ALB: x² + h² = 13² = 169.',
+        },
+        {
+          label: "Second Pythagoras (ALC)",
+          explanation: 'So Pythagoras in the right triangle ALC, whose ground leg is LC = LB + BC = x + 4: (x + 4)² + h² = 15² = 225.',
+        },
+        {
+          label: "Subtract \u2014 foot freed",
+          explanation: 'Hence subtract the first equation from the second: (x + 4)² − x² = 225 − 169, so 8x + 16 = 56, giving 8x = 40 and x = 5.',
+        },
+        {
+          label: "Height recovered, triple surfaced",
+          explanation: 'Now the first equation returns the height: h² = 169 − 25 = 144, so h = 12 — and the 5-12-13 triple surfaces inside the algebra, exactly as it did in the constructions chapter.',
+        },
+        {
+          label: "Machine survives the obtuse case",
+          explanation: 'Therefore A = ½ · BC · AL = ½ × 4 × 12 = 24: the machine survives the obtuse case untouched, because additivity never cared where the foot landed.',
+        },
       ],
+      result: "A = \u00bd \u00d7 4 \u00d7 12 = 24 \u2014 the machine survives the obtuse case untouched.",
     },
     {
       kind: 'figure',
@@ -678,192 +738,174 @@ export const lessonGeo901: Lesson = {
     {
       kind: 'exercises',
       title: 'Practice exercises',
-      items: [
-        {
-          level: 'L1', q: 'A rectangle measures 12 cm by 7 cm. State the machine you use and compute its area.',
-          solution: {
-            steps: [
-              'The sides are perpendicular by definition of a rectangle, so the rectangle machine applies directly.',
-              'Now compute: A = b × h = 12 × 7 = 84.',
-              'So the area is 84 square centimetres — twenty-eight unit squares per band, three bands.',
-            ],
-            answer: '84 cm²',
-          },
-        },
-        {
-          level: 'L1', q: 'A square has side 6 m. Find its area, and say why the square case is a special case of the rectangle machine.',
-          solution: {
-            steps: [
-              'A square is the rectangle with base equal to height: b = h = 6.',
-              'So A = b × h = 6 × 6 = 36 square metres.',
-              'Hence the special notation b² — "six squared" is thirty-six — is just the machine with its two inputs equal.',
-            ],
-            answer: '36 m²',
-          },
-        },
-        {
-          level: 'L1', q: 'A triangle has base 14 cm and the perpendicular height to that base is 5 cm. Compute the area.',
-          solution: {
-            steps: [
-              'The inputs are exactly what the triangle machine eats: base and the perpendicular height.',
-              'Now A = ½ × b × h = ½ × 14 × 5 = ½ × 70 = 35.',
-              'So the area is 35 square centimetres.',
-            ],
-            answer: '35 cm²',
-          },
-        },
-        {
-          level: 'L2', q: 'A parallelogram has base 9 cm and height 6 cm, with the slanted side 7 cm long. Compute the area — and state which given number the machine refuses.',
-          solution: {
-            steps: [
-              'The machine prices the perpendicular gap: A = b × h = 9 × 6 = 54 square centimetres.',
-              'So the slant side 7 is the refused input: the cut-and-slide proof builds the rectangle from the gap, not the lean.',
-              'Hence any answer using 7 (like 9 × 7 = 63) is a legal-looking use of an illegal input — the height must be perpendicular.',
-            ],
-            answer: '54 cm² (the slant 7 is refused)',
-          },
-        },
-        {
-          level: 'L2', q: 'A right triangle has legs 9 cm and 12 cm about the right angle, and hypotenuse 15. Find its area two ways: by the leg machine, and by ½ × hypotenuse × (altitude to the hypotenuse) after you find that altitude.',
-          solution: {
-            steps: [
-              'Now the leg road: A = ½ × 9 × 12 = 54 square centimetres.',
-              'So the second road needs the altitude d to the hypotenuse: the area identity ½ · 15 · d = 54 forces d = 108/15 = 7.2.',
-              'Hence the check road: ½ × 15 × 7.2 = 54 — the same number, because area does not care which side wears the base label.',
-            ],
-            answer: '54 cm² (altitude to hypotenuse 7.2 cm)',
-          },
-        },
-        {
-          level: 'L2', q: 'A rectangular hall is 6 m by 5 m. Carpet costs ₹80 per square metre. Find the total cost.',
-          solution: {
-            steps: [
-              'Now the machine prices the hall: A = 6 × 5 = 30 square metres.',
-              'So the cost is 30 × 80 = 2400.',
-              'Hence the carpeting costs ₹2,400 — the unit bookkeeping (square metres × rupees per square metre) tracks itself.',
-            ],
-            answer: '₹2,400',
-          },
-        },
-        {
-          level: 'L3', q: 'A parallelogram has base 12 cm, slanted side 5 cm, and the perpendicular distance between its parallel sides is 4 cm. Compute the area, and explain why the slant side never enters it.',
-          solution: {
-            steps: [
-              'The machine eats the perpendicular distance: A = 12 × 4 = 48 square centimetres.',
-              'So why is 5 refused? The cut-and-slide moves the flank triangle by a TRANSLATION; the reassembled rectangle has sides base 12 and gap 4, and the slant is only the hypotenuse of the moved flank (indeed a 3-4-5 flank).',
-              'Hence the lean is bookkeeping that cancels: 12 × 5 would price a rectangle the dissection never builds.',
-            ],
-            answer: '48 cm²',
-            figure: {
-              caption: 'The reassembly walk: the leaning parallelogram, the amber flank cut at its foot, and the 12 × 4 rectangle the pieces compose — the machine priced the gap all along.',
-              svg: geo91FigReassemble('Three panels showing the parallelogram, the cut flank triangle, and the reassembled rectangle of area forty-eight base twelve gap four.'),
-            },
-          },
-        },
-        {
-          level: 'L3', q: 'An isosceles triangle has two sides of 5 cm and a base of 6 cm. Find its area (hint: drop the altitude to the base and use Pythagoras).',
-          solution: {
-            steps: [
-              'The altitude to the base of an isosceles triangle bisects the base: each half is 3 cm.',
-              'Now Pythagoras in either half: h² = 5² − 3² = 25 − 9 = 16, so h = 4.',
-              'So A = ½ × 6 × 4 = 12 square centimetres — and note the half-base 3, height 4, side 5 is the 3-4-5 triple again.',
-            ],
-            answer: '12 cm²',
-          },
-        },
-        {
-          level: 'L3', q: 'A triangle has base 4 cm and the two sides from the base endpoints are 13 cm and 15 cm. Compute its area, naming the position of the altitude foot.',
-          solution: {
-            steps: [
-              'Let the foot L sit at distance x from the near endpoint, possibly outside, and the height be h.',
-              'Now the two Pythagoras equations: x² + h² = 169 and (x + 4)² + h² = 225.',
-              'So subtracting gives 8x + 16 = 56, hence x = 5 — and since 5 > 4, the foot is 5 units OUTSIDE the base; h² = 169 − 25 = 144, h = 12.',
-              'Therefore A = ½ × 4 × 12 = 24 square centimetres; the external foot never bothered the machine.',
-            ],
-            answer: '24 cm² (external foot 5, height 12)',
-            figure: {
-              caption: 'The obtuse computation plate: the external foot at distance 5, the 5-12-13 rescue of the height, and the Heron cross-check agreeing at 24.',
-              svg: geo91FigObtuseSol('The obtuse 13-15-4 triangle computation with external foot five, height twelve and the Heron cross-check at twenty-four.'),
-            },
-          },
-        },
-        {
-          level: 'L4', q: 'A triangle has sides 13, 14, 15. Taking the side of length 14 as the base, find where the altitude foot lands, the height, and the area.',
-          solution: {
-            steps: [
-              'Let the foot split the base 14 into x (near the side-13 endpoint) and 14 − x.',
-              'Now the two Pythagoras equations: x² + h² = 13² = 169 and (14 − x)² + h² = 15² = 225.',
-              'So subtracting: (14 − x)² − x² = 56, hence 196 − 28x = 56, giving 28x = 140 and x = 5 — an INSIDE foot with split 5 and 9.',
-              'Hence h² = 169 − 25 = 144, h = 12: the hidden triples are 5-12-13 and 9-12-15 (81 + 144 = 225).',
-              'Therefore A = ½ × 14 × 12 = 84 square centimetres — the flagship witness the next lesson recovers from the sides alone.',
-            ],
-            answer: 'foot split 5/9, h = 12, A = 84 cm²',
-          },
-        },
-        {
-          level: 'L4', q: 'A 40 m × 25 m field has two 3 m wide paths crossing at right angles, one parallel to each side. Find the grass area.',
-          solution: {
-            steps: [
-              'Now the whole field: 40 × 25 = 1000 square metres.',
-              'So the vertical strip: 40 × 3 = 120; the horizontal strip: 25 × 3 = 75.',
-              'Hence the crossing 3 × 3 = 9 is counted twice; true path area = 120 + 75 − 9 = 186.',
-              'Therefore grass = 1000 − 186 = 814 square metres — the subtract-once rule scales to any widths.',
-            ],
-            answer: '814 m²',
-            figure: {
-              caption: 'The cross-paths machine: the two amber strips, the red double-counted crossing, and the add-then-subtract-once bookkeeping to 504 in the illustrated 30 × 20 sibling.',
-              svg: geo91FigComposite('A field with two crossing path strips and the double-count fix, annotated to the grass total.'),
-            },
-          },
-        },
-        {
-          level: 'L5', q: 'State the common-base equal-area law precisely, name the postulate(s) it rests on, and exhibit two NON-congruent triangles on base 10 between the same parallels that both have area 20.',
-          solution: {
-            steps: [
-              'The law: every triangle on the same base segment, with apex on the same parallel line, has the same area ½ × b × h.',
-              'Now the proof rests on the area machine (itself from A1 and A2) — the base and the parallel strip fix b and h, and the apex position enters no formula.',
-              'So the two exhibits: apex at (2, 4) and apex at (8, 4) over the base from (0, 0) to (10, 0) — different side lengths (about 4.47 versus 8.94 on one side), the same ½ × 10 × 4 = 20.',
-              'Hence congruence fails while area agrees: the strip, not the apex, owns the number.',
-            ],
-            answer: 'equal areas 20 each; congruence fails',
-          },
-        },
-        {
-          level: 'L5', q: 'A park is a 20 m × 12 m rectangle; a right-triangular pond with legs 6 m and 8 m is carved out at one corner. Find the lawn area.',
-          solution: {
-            steps: [
-              'Now the whole park: 20 × 12 = 240 square metres.',
-              'So the pond is a right triangle: ½ × 6 × 8 = 24 square metres.',
-              'Hence lawn = 240 − 24 = 216 square metres — the subtraction road of additivity, with the pond as the hole.',
-            ],
-            answer: '216 m²',
-          },
-        },
-        {
-          level: 'L6', q: 'The L-shaped region (outer 12 × 10, notch 7 × 5) was priced by BOTH the split road and the subtraction road, and the roads agreed at 85. Explain why agreement was guaranteed, and what would violate which postulate if the roads disagreed.',
-          solution: {
-            steps: [
-              'The split road uses A2 forward: the L is the union of the 5 × 10 column and the 7 × 5 rectangle meeting along a full edge, so its area IS 50 + 35.',
-              'Now the subtraction road uses A2 backward: the full rectangle contains the notch, so the L equals the box minus the notch — and A2 applied to box = L ∪ notch gives 120 = A(L) + 35.',
-              'So both roads are restatements of the SAME postulate applied to the same dissection family; agreement is forced, not coincidental.',
-              'Hence if two honest roads disagreed, one of the "regions" was not a region — overlapping pieces (A2 needs meeting-at-the-boundary only) or an arithmetic slip; the postulate is never the suspect.',
-            ],
-            answer: 'agreement is forced by A2; disagreement means overlapping pieces or arithmetic error',
-          },
-        },
-        {
-          level: 'L6', q: 'Research-and-craft: the ½·b·h machine needs a height. Price the 11-12-13 triangle by the foot-split road (base 13), watch the height turn surd, and state honestly what the NEXT lesson must build.',
-          solution: {
-            steps: [
-              'Let the foot split the base 13 into x and 13 − x, with the side 12 at the near endpoint: the two Pythagoras equations are x² + h² = 144 and (13 − x)² + h² = 121.',
-              'Now subtracting the second from the first: x² − (13 − x)² = 23, so 26x − 169 = 23 and x = 192/26 = 96/13 ≈ 7.385 — an inside foot splitting 96/13 and 73/13.',
-              'So h² = 144 − (96/13)² = (144·169 − 9216)/169 = 15120/169, giving h = 12√105/13 ≈ 9.4514 — a SURD height — and A = ½ · 13 · 12√105/13 = 6√105 ≈ 61.4817046.',
-              'Hence the honest cost of the old road: a fresh algebra per triangle, with surd heights to carry through every later computation — and Heron next lesson will price this same triangle from s = 18 alone: K = √(18·7·6·5) = √3780 = 6√105, the same 61.4817046 with no altitude at all.',
-              'Therefore the next lesson builds the sides-only machine — Heron\u2019s formula — derived, not announced.',
-            ],
-            answer: 'h = 12√105/13 ≈ 9.4514, A = 6√105 ≈ 61.4817046; Heron next',
-          },
-        },
+      sets: [
+        { level: 'L1', questions: [
+          {
+                    q: 'A rectangle measures 12 cm by 7 cm. State the machine you use and compute its area.',
+                    solution: [
+                'The sides are perpendicular by definition of a rectangle, so the rectangle machine applies directly.',
+                'Now compute: A = b × h = 12 × 7 = 84.',
+                'So the area is 84 square centimetres — twenty-eight unit squares per band, three bands.',
+                      ],
+          answer: '84 cm²',
+                  },
+          {
+                    q: 'A square has side 6 m. Find its area, and say why the square case is a special case of the rectangle machine.',
+                    solution: [
+                'A square is the rectangle with base equal to height: b = h = 6.',
+                'So A = b × h = 6 × 6 = 36 square metres.',
+                'Hence the special notation b² — "six squared" is thirty-six — is just the machine with its two inputs equal.',
+                      ],
+          answer: '36 m²',
+                  },
+          {
+                    q: 'A triangle has base 14 cm and the perpendicular height to that base is 5 cm. Compute the area.',
+                    solution: [
+                'The inputs are exactly what the triangle machine eats: base and the perpendicular height.',
+                'Now A = ½ × b × h = ½ × 14 × 5 = ½ × 70 = 35.',
+                'So the area is 35 square centimetres.',
+                      ],
+          answer: '35 cm²',
+                  },
+        ] },
+        { level: 'L2', questions: [
+          {
+                    q: 'A parallelogram has base 9 cm and height 6 cm, with the slanted side 7 cm long. Compute the area — and state which given number the machine refuses.',
+                    solution: [
+                'The machine prices the perpendicular gap: A = b × h = 9 × 6 = 54 square centimetres.',
+                'So the slant side 7 is the refused input: the cut-and-slide proof builds the rectangle from the gap, not the lean.',
+                'Hence any answer using 7 (like 9 × 7 = 63) is a legal-looking use of an illegal input — the height must be perpendicular.',
+                      ],
+          answer: '54 cm² (the slant 7 is refused)',
+                  },
+          {
+                    q: 'A right triangle has legs 9 cm and 12 cm about the right angle, and hypotenuse 15. Find its area two ways: by the leg machine, and by ½ × hypotenuse × (altitude to the hypotenuse) after you find that altitude.',
+                    solution: [
+                'Now the leg road: A = ½ × 9 × 12 = 54 square centimetres.',
+                'So the second road needs the altitude d to the hypotenuse: the area identity ½ · 15 · d = 54 forces d = 108/15 = 7.2.',
+                'Hence the check road: ½ × 15 × 7.2 = 54 — the same number, because area does not care which side wears the base label.',
+                      ],
+          answer: '54 cm² (altitude to hypotenuse 7.2 cm)',
+                  },
+          {
+                    q: 'A rectangular hall is 6 m by 5 m. Carpet costs ₹80 per square metre. Find the total cost.',
+                    solution: [
+                'Now the machine prices the hall: A = 6 × 5 = 30 square metres.',
+                'So the cost is 30 × 80 = 2400.',
+                'Hence the carpeting costs ₹2,400 — the unit bookkeeping (square metres × rupees per square metre) tracks itself.',
+                      ],
+          answer: '₹2,400',
+                  },
+        ] },
+        { level: 'L3', questions: [
+          {
+                    q: 'A parallelogram has base 12 cm, slanted side 5 cm, and the perpendicular distance between its parallel sides is 4 cm. Compute the area, and explain why the slant side never enters it.',
+                    solution: [
+                'The machine eats the perpendicular distance: A = 12 × 4 = 48 square centimetres.',
+                'So why is 5 refused? The cut-and-slide moves the flank triangle by a TRANSLATION; the reassembled rectangle has sides base 12 and gap 4, and the slant is only the hypotenuse of the moved flank (indeed a 3-4-5 flank).',
+                'Hence the lean is bookkeeping that cancels: 12 × 5 would price a rectangle the dissection never builds.',
+                      ],
+          answer: '48 cm²',
+          figures: [{
+                        caption: 'The reassembly walk: the leaning parallelogram, the amber flank cut at its foot, and the 12 × 4 rectangle the pieces compose — the machine priced the gap all along.',
+                        svg: geo91FigReassemble('Three panels showing the parallelogram, the cut flank triangle, and the reassembled rectangle of area forty-eight base twelve gap four.'),
+                      }],
+                  },
+          {
+                    q: 'An isosceles triangle has two sides of 5 cm and a base of 6 cm. Find its area (hint: drop the altitude to the base and use Pythagoras).',
+                    solution: [
+                'The altitude to the base of an isosceles triangle bisects the base: each half is 3 cm.',
+                'Now Pythagoras in either half: h² = 5² − 3² = 25 − 9 = 16, so h = 4.',
+                'So A = ½ × 6 × 4 = 12 square centimetres — and note the half-base 3, height 4, side 5 is the 3-4-5 triple again.',
+                      ],
+          answer: '12 cm²',
+                  },
+          {
+                    q: 'A triangle has base 4 cm and the two sides from the base endpoints are 13 cm and 15 cm. Compute its area, naming the position of the altitude foot.',
+                    solution: [
+                'Let the foot L sit at distance x from the near endpoint, possibly outside, and the height be h.',
+                'Now the two Pythagoras equations: x² + h² = 169 and (x + 4)² + h² = 225.',
+                'So subtracting gives 8x + 16 = 56, hence x = 5 — and since 5 > 4, the foot is 5 units OUTSIDE the base; h² = 169 − 25 = 144, h = 12.',
+                'Therefore A = ½ × 4 × 12 = 24 square centimetres; the external foot never bothered the machine.',
+                      ],
+          answer: '24 cm² (external foot 5, height 12)',
+          figures: [{
+                        caption: 'The obtuse computation plate: the external foot at distance 5, the 5-12-13 rescue of the height, and the Heron cross-check agreeing at 24.',
+                        svg: geo91FigObtuseSol('The obtuse 13-15-4 triangle computation with external foot five, height twelve and the Heron cross-check at twenty-four.'),
+                      }],
+                  },
+        ] },
+        { level: 'L4', questions: [
+          {
+                    q: 'A triangle has sides 13, 14, 15. Taking the side of length 14 as the base, find where the altitude foot lands, the height, and the area.',
+                    solution: [
+                'Let the foot split the base 14 into x (near the side-13 endpoint) and 14 − x.',
+                'Now the two Pythagoras equations: x² + h² = 13² = 169 and (14 − x)² + h² = 15² = 225.',
+                'So subtracting: (14 − x)² − x² = 56, hence 196 − 28x = 56, giving 28x = 140 and x = 5 — an INSIDE foot with split 5 and 9.',
+                'Hence h² = 169 − 25 = 144, h = 12: the hidden triples are 5-12-13 and 9-12-15 (81 + 144 = 225).',
+                'Therefore A = ½ × 14 × 12 = 84 square centimetres — the flagship witness the next lesson recovers from the sides alone.',
+                      ],
+          answer: 'foot split 5/9, h = 12, A = 84 cm²',
+                  },
+          {
+                    q: 'A 40 m × 25 m field has two 3 m wide paths crossing at right angles, one parallel to each side. Find the grass area.',
+                    solution: [
+                'Now the whole field: 40 × 25 = 1000 square metres.',
+                'So the vertical strip: 40 × 3 = 120; the horizontal strip: 25 × 3 = 75.',
+                'Hence the crossing 3 × 3 = 9 is counted twice; true path area = 120 + 75 − 9 = 186.',
+                'Therefore grass = 1000 − 186 = 814 square metres — the subtract-once rule scales to any widths.',
+                      ],
+          answer: '814 m²',
+          figures: [{
+                        caption: 'The cross-paths machine: the two amber strips, the red double-counted crossing, and the add-then-subtract-once bookkeeping to 504 in the illustrated 30 × 20 sibling.',
+                        svg: geo91FigComposite('A field with two crossing path strips and the double-count fix, annotated to the grass total.'),
+                      }],
+                  },
+        ] },
+        { level: 'L5', questions: [
+          {
+                    q: 'State the common-base equal-area law precisely, name the postulate(s) it rests on, and exhibit two NON-congruent triangles on base 10 between the same parallels that both have area 20.',
+                    solution: [
+                'The law: every triangle on the same base segment, with apex on the same parallel line, has the same area ½ × b × h.',
+                'Now the proof rests on the area machine (itself from A1 and A2) — the base and the parallel strip fix b and h, and the apex position enters no formula.',
+                'So the two exhibits: apex at (2, 4) and apex at (8, 4) over the base from (0, 0) to (10, 0) — different side lengths (about 4.47 versus 8.94 on one side), the same ½ × 10 × 4 = 20.',
+                'Hence congruence fails while area agrees: the strip, not the apex, owns the number.',
+                      ],
+          answer: 'equal areas 20 each; congruence fails',
+                  },
+          {
+                    q: 'A park is a 20 m × 12 m rectangle; a right-triangular pond with legs 6 m and 8 m is carved out at one corner. Find the lawn area.',
+                    solution: [
+                'Now the whole park: 20 × 12 = 240 square metres.',
+                'So the pond is a right triangle: ½ × 6 × 8 = 24 square metres.',
+                'Hence lawn = 240 − 24 = 216 square metres — the subtraction road of additivity, with the pond as the hole.',
+                      ],
+          answer: '216 m²',
+                  },
+        ] },
+        { level: 'L6', questions: [
+          {
+                    q: 'The L-shaped region (outer 12 × 10, notch 7 × 5) was priced by BOTH the split road and the subtraction road, and the roads agreed at 85. Explain why agreement was guaranteed, and what would violate which postulate if the roads disagreed.',
+                    solution: [
+                'The split road uses A2 forward: the L is the union of the 5 × 10 column and the 7 × 5 rectangle meeting along a full edge, so its area IS 50 + 35.',
+                'Now the subtraction road uses A2 backward: the full rectangle contains the notch, so the L equals the box minus the notch — and A2 applied to box = L ∪ notch gives 120 = A(L) + 35.',
+                'So both roads are restatements of the SAME postulate applied to the same dissection family; agreement is forced, not coincidental.',
+                'Hence if two honest roads disagreed, one of the "regions" was not a region — overlapping pieces (A2 needs meeting-at-the-boundary only) or an arithmetic slip; the postulate is never the suspect.',
+                      ],
+          answer: 'agreement is forced by A2; disagreement means overlapping pieces or arithmetic error',
+                  },
+          {
+                    q: 'Research-and-craft: the ½·b·h machine needs a height. Price the 11-12-13 triangle by the foot-split road (base 13), watch the height turn surd, and state honestly what the NEXT lesson must build.',
+                    solution: [
+                'Let the foot split the base 13 into x and 13 − x, with the side 12 at the near endpoint: the two Pythagoras equations are x² + h² = 144 and (13 − x)² + h² = 121.',
+                'Now subtracting the second from the first: x² − (13 − x)² = 23, so 26x − 169 = 23 and x = 192/26 = 96/13 ≈ 7.385 — an inside foot splitting 96/13 and 73/13.',
+                'So h² = 144 − (96/13)² = (144·169 − 9216)/169 = 15120/169, giving h = 12√105/13 ≈ 9.4514 — a SURD height — and A = ½ · 13 · 12√105/13 = 6√105 ≈ 61.4817046.',
+                'Hence the honest cost of the old road: a fresh algebra per triangle, with surd heights to carry through every later computation — and Heron next lesson will price this same triangle from s = 18 alone: K = √(18·7·6·5) = √3780 = 6√105, the same 61.4817046 with no altitude at all.',
+                'Therefore the next lesson builds the sides-only machine — Heron\u2019s formula — derived, not announced.',
+                      ],
+          answer: 'h = 12√105/13 ≈ 9.4514, A = 6√105 ≈ 61.4817046; Heron next',
+                  },
+        ] },
       ],
     },
 
@@ -872,7 +914,6 @@ export const lessonGeo901: Lesson = {
     /* -------------------------------------------------------------- */
     {
       kind: 'terms',
-      title: 'Vocabulary of this lesson',
       items: [
         { term: 'unit-square axiom', def: 'a 1 × 1 square has area 1 — the meaning of "square unit" and the ground floor of every area statement' },
         { term: 'area postulate A1 (congruence invariance)', def: 'congruent figures have equal areas; rigid motions never change area' },
@@ -886,18 +927,47 @@ export const lessonGeo901: Lesson = {
         { term: 'surd height', def: 'an altitude that is irrational (e.g. 12√105/13 ≈ 9.4514 for the 11-12-13 triangle) — the honest cost of the foot-split road that Heron will retire' },
       ],
     },
+        {
+      kind: 'formula',
+      name: 'rectangle machine',
+      latex: 'A = b \\times h',
+      note: 'proved by tiling; the first area theorem',
+    },
     {
       kind: 'formula',
-      title: 'Formula cards',
-      items: [
-        { name: 'rectangle machine', latex: 'A = b \\times h', note: 'proved by tiling; the first area theorem' },
-        { name: 'square', latex: 'A = b^2', note: 'the machine with its two inputs equal' },
-        { name: 'parallelogram machine', latex: 'A = b \\times h', note: 'h = the perpendicular gap; cut-and-slide earns it' },
-        { name: 'triangle machine', latex: 'A = \\tfrac{1}{2}\\, b h', note: 'two proofs: diagonal halves; duplicate completion' },
-        { name: 'right-triangle special case', latex: 'A = \\tfrac{1}{2} (\\text{leg}_1)(\\text{leg}_2)', note: 'the legs are base and height at once' },
-        { name: 'foot-split algebra', latex: 'x = \\dfrac{a^2 + c^2 - b^2}{2a},\\quad h^2 = c^2 - x^2', note: 'the two-Pythagoras subtraction; inside or outside feet' },
-        { name: 'common-base law', latex: 'A(\\triangle ABC) = A(\\triangle ABC\\prime)', note: 'same base, same parallels — shape independent' },
-      ],
+      name: 'square',
+      latex: 'A = b^2',
+      note: 'the machine with its two inputs equal',
+    },
+    {
+      kind: 'formula',
+      name: 'parallelogram machine',
+      latex: 'A = b \\times h',
+      note: 'h = the perpendicular gap; cut-and-slide earns it',
+    },
+    {
+      kind: 'formula',
+      name: 'triangle machine',
+      latex: 'A = \\tfrac{1}{2}\\, b h',
+      note: 'two proofs: diagonal halves; duplicate completion',
+    },
+    {
+      kind: 'formula',
+      name: 'right-triangle special case',
+      latex: 'A = \\tfrac{1}{2} (\\text{leg}_1)(\\text{leg}_2)',
+      note: 'the legs are base and height at once',
+    },
+    {
+      kind: 'formula',
+      name: 'foot-split algebra',
+      latex: 'x = \\dfrac{a^2 + c^2 - b^2}{2a},\\quad h^2 = c^2 - x^2',
+      note: 'the two-Pythagoras subtraction; inside or outside feet',
+    },
+    {
+      kind: 'formula',
+      name: 'common-base law',
+      latex: 'A(\\triangle ABC) = A(\\triangle ABC\\prime)',
+      note: 'same base, same parallels — shape independent',
     },
   ],
 }
