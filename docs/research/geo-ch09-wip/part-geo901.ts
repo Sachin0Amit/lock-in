@@ -606,6 +606,80 @@ export const lessonGeo901: Lesson = {
     },
 
     /* -------------------------------------------------------------- */
+    /* 6b. the park priced twice, and the median fair share          */
+    /* -------------------------------------------------------------- */
+    { kind: 'heading', text: 'The park priced twice, and the median\u2019s fair share' },
+    {
+      kind: 'para',
+      text: 'Every triangle so far was priced by ONE base and ONE height chosen for us by the givens. But the machine accepts any side as the base — and a triangle that is honest once must be honest again. Take the park triangle back down off the shelf: legs 24 and 32 about the right angle, hypotenuse 40, area $\\tfrac{1}{2} \\cdot 24 \\cdot 32 = 384$. Now price it AGAIN, treating the hypotenuse 40 as the base. The altitude to the hypotenuse drops from the right-angle corner and splits the base into two pieces; the piece nearest the leg 24 runs $x = \\tfrac{24^2 + 40^2 - 32^2}{2 \\cdot 40} = \\tfrac{1152}{80} = 14.4$, and the height comes out of Pythagoras: $h^2 = 24^2 - 14.4^2 = 576 - 207.36 = 368.64$, so $h = 19.2$ — an EXACT decimal, not a rounded convenience. The machine then certifies the second price: $\\tfrac{1}{2} \\cdot 40 \\cdot 19.2 = 384$, the same 384 through a different door. And the two halves are old friends in disguise: the near half runs 14.4-19.2-24 — a 3-4-5 scaled by 4.8 — and the far half runs 25.6-19.2-32 — a 3-4-5 scaled by 6.4 with the legs swapped. Every altitude-to-the-hypotenuse drop in a right triangle cuts the triple into two smaller triples, and the arithmetic lands exactly every time the given triple is Pythagorean.',
+    },
+    {
+      kind: 'derivation',
+      title: 'The altitude read backwards: h = 2K/b',
+      statement: 'Claim: for any triangle of area K and chosen base b, the altitude h to that base satisfies $h = \\tfrac{2K}{b}$ — the machine run in reverse, from the area back to the height.',
+      steps: [
+        {
+          label: 'Start from the machine',
+          formula: 'K = \\tfrac{1}{2} b h',
+          explanation: 'The area machine takes the base and the height and produces the area. Nothing in it is one-way: it is one equation in three quantities, and any two determine the third.',
+        },
+        {
+          label: 'Solve for the height',
+          formula: '2K = b h \\to h = \\tfrac{2K}{b}',
+          explanation: 'Multiply both sides by 2, then divide by the base. The height is the area doubled, per unit of base — which is exactly the intuition: the height counts how many base-lengths of area the triangle carries.',
+        },
+        {
+          label: 'Certify on the park',
+          formula: 'h = \\tfrac{2 \\cdot 384}{40} = 19.2',
+          explanation: 'The legs route priced the park at 384; the reversed machine hands back the hypotenuse altitude 19.2 with no construction at all — and the direct computation above (foot 14.4, Pythagoras) independently agrees. Two routes, one number: that agreement is the whole verify-first discipline in miniature.',
+        },
+      ],
+      result: 'The altitude to any base of a triangle of area K is $h = \\tfrac{2K}{b}$ — the machine runs forwards to price areas and backwards to recover heights, and every honest triangle agrees with itself both ways.',
+    },
+    {
+      kind: 'callout',
+      tone: 'theorem',
+      title: 'The median\u2019s fair share',
+      text: 'A MEDIAN joins a vertex to the midpoint of the opposite side, and it always cuts the area exactly in half: the two small triangles stand on bases of $\\tfrac{b}{2}$ (the median lands at the midpoint) with the SAME height (their apexes coincide at the original vertex), so each carries $\\tfrac{1}{2} \\cdot \\tfrac{b}{2} \\cdot h = \\tfrac{K}{2}$. The equal split needs no symmetry of the TRIANGLE — a scalene triangle\u2019s median is just as fair — because the fairness lives in the machine\u2019s base factor, not in the shape. Every median of every triangle bisects its area, three medians, three fair shares each.',
+    },
+    {
+      kind: 'para',
+      text: 'The fair-share fact certifies itself on the bridge triangle: the 13-14-15 triangle priced 84 through its altitude 12 to the base 14. Draw the median from the apex to the midpoint of that base: the two small triangles stand on bases of 7 with the same height 12, so each prices $\\tfrac{1}{2} \\cdot 7 \\cdot 12 = 42$ — and $42 + 42 = 84$, the whole. The next lesson will recover this same 84 from the three sides alone, with no altitude and no foot split at all; the median\u2019s split is one more way the SAME number shows through, which is exactly why it makes the best possible bridge: area is a property of the triangle, and every honest route lands on it.',
+    },
+    {
+      kind: 'example',
+      title: 'Illustration 5 — the roof\u2019s altitude recovered from its area',
+      steps: [
+        'Split the question: a right triangle with legs 10 and 24 about the right angle, hypotenuse 26 (check: $10^2 + 24^2 = 100 + 576 = 676 = 26^2$).',
+        'Now the area, the easy way: the legs are perpendicular, so $K = \\tfrac{1}{2} \\cdot 10 \\cdot 24 = 120$.',
+        'Now the altitude to the hypotenuse, the reversed machine: $h = \\tfrac{2K}{26} = \\tfrac{240}{26} = \\tfrac{120}{13} \\approx 9.2307692$.',
+        'Hence the foot: the near piece runs $x = \\tfrac{10^2 + 26^2 - 24^2}{2 \\cdot 26} = \\tfrac{200}{52} = \\tfrac{50}{13} \\approx 3.8461538$.',
+        'Check the split by Pythagoras: $10^2 - x^2 = 100 - \\tfrac{2500}{169} = \\tfrac{14400}{169}$, and $\\sqrt{\\tfrac{14400}{169}} = \\tfrac{120}{13}$ — the same height, certified twice.',
+        'Hence $K = 120$ square units and the hypotenuse altitude is $\\tfrac{120}{13} \\approx 9.2307692$ with the foot $\\tfrac{50}{13} \\approx 3.8461538$ from the near corner.',
+      ],
+      answer: 'area 120 square units; altitude to the 26-side 120/13 ≈ 9.2307692, foot 50/13 ≈ 3.8461538.',
+    },
+    {
+      kind: 'table',
+      caption: 'The same triangle, two machines: each witness priced by its friendly route and re-priced by the reversed machine on a second base — every row\u2019s two prices agree, because the area belongs to the triangle and not to the route. The last row previews the next lesson, where Heron\u2019s formula prices all three sides at once with no altitude anywhere.',
+      head: ['triangle', 'friendly route', 'area', 'second base, reversed machine'],
+      rows: [
+        ['3-4-5', 'legs 3, 4', '6', 'base 5: h = 12/5 = 2.4 — ½·5·2.4 = 6'],
+        ['park 24-32-40', 'legs 24, 32', '384', 'base 40: h = 19.2 — ½·40·19.2 = 384'],
+        ['bridge 13-14-15', 'base 14, foot 5/9, h 12', '84', 'base 15: foot 6.6, h = 11.2 — ½·15·11.2 = 84'],
+        ['9-10-17', 'base 17, foot 154/17, h = 72/17', '36', 'base 9: h = 8 — ½·9·8 = 36'],
+      ],
+    },
+    {
+      kind: 'para',
+      text: 'Two honest notes before the door opens. First, the 9-10-17 row hides its prettiest fact in plain sight: priced on base 9 the height is exactly 8, because 9-10-17 is one of the triples whose altitude lands on a whole number — the Heron side of the next lesson will show why such surprises cluster near the near-degenerate triangles. Second, the reversed machine never lies about FEASIBILITY: a demanded height larger than every side is not a hard question but an impossible one, and $h = \\tfrac{2K}{b}$ against the triangle\u2019s own sides exposes it immediately. The machine, run forwards or backwards, is the same single equation — and every exam question in this chapter, however it is dressed, is that equation wearing given two of its three letters and asking for the third.',
+    },
+    {
+      kind: 'para',
+      text: 'The examination register makes the third face explicit. Some questions hand you the base and the height and ask for the area — the machine forwards, one multiplication and a half. Some hand you the area and the base and ask for the height — the machine reversed, $h = \\tfrac{2K}{b}$, exactly the park\u2019s 19.2 route. And some hand you the area and the height and ask for the BASE: $b = \\tfrac{2K}{h}$, the same reversal on the other factor — a triangle of area 96 standing on an altitude of 12 must stand on a base of 16, and no diagram is needed to say so. Practise all three faces until the choice is reflexive: the mark scheme\u2019s variant list is little more than the machine\u2019s variable list, read in every order.',
+    },
+
+    /* -------------------------------------------------------------- */
     /* 7. additivity at work: composites and the honest door          */
     /* -------------------------------------------------------------- */
     { kind: 'heading', text: 'Additivity at work: composite regions and the open door' },

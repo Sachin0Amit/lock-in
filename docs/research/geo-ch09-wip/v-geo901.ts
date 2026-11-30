@@ -72,6 +72,34 @@ chk('garden grass 504', 600 - 96 === 504)
 chk('field 40x25 grass 814', 1000 - (40 * 3 + 25 * 3 - 3 * 3) === 814)
 chk('isoceles 5-5-6: h = 4, K = 12', Math.sqrt(5 * 5 - 3 * 3) === 4 && 0.5 * 6 * 4 === 12)
 chk('9-12-15 hypotenuse altitude 7.2', Math.abs(108 / 15 - 7.2) < 1e-12 && 0.5 * 15 * 7.2 === 54)
+
+// --- RUN 140 addendum engine: the park priced twice + the median's fair share ---
+{
+  // the park (24-32-40) re-priced on base 40
+  const xp = (24 * 24 + 40 * 40 - 32 * 32) / (2 * 40)
+  chk('addendum: park foot x = 1152/80 = 14.4', Math.abs(xp - 14.4) < 1e-12, xp)
+  const hp = Math.sqrt(24 * 24 - 14.4 * 14.4)
+  chk('addendum: park hypotenuse altitude 19.2 exact', Math.abs(hp - 19.2) < 1e-9 && 368.64 === 24 * 24 - 14.4 * 14.4, hp)
+  chk('addendum: ½·40·19.2 = 384 (both doors agree)', 0.5 * 40 * 19.2 === 384)
+  chk('addendum: near half 14.4-19.2-24 = 3-4-5 ×4.8', Math.abs(14.4 - 3 * 4.8) < 1e-9 && Math.abs(19.2 - 4 * 4.8) < 1e-9 && 24 === 5 * 4.8)
+  chk('addendum: far half 25.6-19.2-32 = 3-4-5 ×6.4 legs swapped', Math.abs(25.6 - 4 * 6.4) < 1e-9 && Math.abs(19.2 - 3 * 6.4) < 1e-9 && 32 === 5 * 6.4)
+  chk('addendum: reversed machine h = 2K/b on the park', (2 * 384) / 40 === 19.2)
+  // the median's fair share on the bridge triangle
+  chk('addendum: median split ½·7·12 = 42 + 42 = 84', 0.5 * 7 * 12 === 42 && 42 + 42 === 84)
+  // the roof (10-24-26): area 120, altitude + foot on base 26
+  chk('addendum: roof 10² + 24² = 676 = 26²', 100 + 576 === 676)
+  chk('addendum: roof K = 120', 0.5 * 10 * 24 === 120)
+  chk('addendum: roof altitude 120/13', Math.abs((2 * 120) / 26 - 120 / 13) < 1e-12 && Math.abs(120 / 13 - 9.2307692) < 1e-7)
+  chk('addendum: roof foot 50/13', Math.abs((100 + 676 - 576) / 52 - 50 / 13) < 1e-12 && Math.abs(50 / 13 - 3.8461538) < 1e-7)
+  chk('addendum: roof Pythagoras 100 − 2500/169 = 14400/169', Math.abs(100 - (50 / 13) * (50 / 13) - 14400 / 169) < 1e-9 && Math.abs(Math.sqrt(14400 / 169) - 120 / 13) < 1e-12)
+  // the two-machines table
+  chk('addendum: 3-4-5 on base 5: h = 2.4, K = 6', Math.abs((2 * 6) / 5 - 2.4) < 1e-12 && 0.5 * 5 * 2.4 === 6)
+  const x15 = (13 * 13 + 15 * 15 - 14 * 14) / (2 * 15)
+  const h15 = Math.sqrt(13 * 13 - 6.6 * 6.6)
+  chk('addendum: bridge on base 15: foot 6.6, h = 11.2, K = 84', Math.abs(x15 - 6.6) < 1e-12 && Math.abs(h15 - 11.2) < 1e-9 && 0.5 * 15 * 11.2 === 84)
+  chk('addendum: 9-10-17 on base 9: h = 8, K = 36', (2 * 36) / 9 === 8 && 0.5 * 9 * 8 === 36)
+  chk('addendum: 9-10-17 on base 17: foot 154/17, h = 72/17', Math.abs((289 + 100 - 81) / 34 - 154 / 17) < 1e-12 && Math.abs(Math.sqrt(100 - (154 / 17) ** 2) - 72 / 17) < 1e-12 && 0.5 * 17 * (72 / 17) === 36)
+}
 chk('pond park 240 - 24 = 216', 20 * 12 - 0.5 * 6 * 8 === 216)
 chk('sweep exhibits: sides sqrt20 vs sqrt80', Math.abs(Math.sqrt(2 * 2 + 4 * 4) - 4.4721359) < 1e-6 && Math.abs(Math.sqrt(8 * 8 + 4 * 4) - 8.9442719) < 1e-6)
 

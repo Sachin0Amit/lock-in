@@ -451,10 +451,10 @@ const geo93Trap = (aria: string): string => {
 /* ------------------------------------------------------------------ */
 const geo93SolSeg120 = (aria: string): string => {
   const parts: string[] = []
-  const u = 22
-  const cx = 160, cy = 176, r = 6 * u // 132
+  const u = 11 // 12 units at 11 px/unit — the SAME 132 px plate the body drew at radius 6
+  const cx = 160, cy = 176, r = 12 * u // 132
   const p = (m: number): [number, number] => [cx + r * Math.cos((m * Math.PI) / 180), cy - r * Math.sin((m * Math.PI) / 180)]
-  const Pup = p(60), Pdn = p(-60), M: [number, number] = [cx + 3 * u, cy]
+  const Pup = p(60), Pdn = p(-60), M: [number, number] = [cx + 6 * u, cy] // apothem 6 units = 66 px
   parts.push(geo93Sector(cx, cy, r, -60, 60, c93.panel, 0.5, c93.mid, 2.2))
   parts.push(geo93Poly([[cx, cy], [M[0], M[1]], Pup], c93.white, 0.85, c93.ink, 1.8))
   parts.push(geo93Poly([[cx, cy], [M[0], M[1]], Pdn], c93.white, 0.85, c93.ink, 1.8))
@@ -462,18 +462,18 @@ const geo93SolSeg120 = (aria: string): string => {
   parts.push(geo93Line(cx, cy, M[0], M[1], c93.teal, 2.2, '5 4'))
   parts.push(geo93Dot(cx, cy, c93.red, 4.5))
   parts.push(geo93RA(M[0], M[1], -1, 0, 0, -1, 11, c93.red))
-  parts.push(geo93Txt(cx + 22, cy + 4, '3', 11.5, c93.teal, 'start', '700'))
+  parts.push(geo93Txt(cx + 22, cy + 4, '6', 11.5, c93.teal, 'start', '700'))
   parts.push(geo93Txt(408, 84, 'the drill, priced in order:', 11.5, c93.teal, 'start', '700'))
-  parts.push(geo93Txt(408, 106, 'sector 12π ≈ 37.6991118', 12, c93.mid, 'start', '700'))
-  parts.push(geo93Txt(408, 126, 'chord 6√3 ≈ 10.3923048', 12, c93.ink, 'start', '700'))
-  parts.push(geo93Txt(408, 146, 'triangle 9√3 ≈ 15.5884573', 11.5, c93.ink, 'start'))
-  parts.push(geo93Txt(408, 168, 'segment 12π − 9√3 ≈ 22.1106546', 12, c93.green, 'start', '700'))
+  parts.push(geo93Txt(408, 106, 'sector 48π ≈ 150.7964474', 12, c93.mid, 'start', '700'))
+  parts.push(geo93Txt(408, 126, 'chord 12√3 ≈ 20.7846097', 12, c93.ink, 'start', '700'))
+  parts.push(geo93Txt(408, 146, 'triangle 36√3 ≈ 62.3538291', 11.5, c93.ink, 'start'))
+  parts.push(geo93Txt(408, 168, 'segment 48π − 36√3 ≈ 88.4426183', 12, c93.green, 'start', '700'))
   parts.push(geo93Line(396, 186, 624, 186, c93.sep, 1.6))
-  parts.push(geo93Txt(408, 208, 'the white O-triangle, halved by', 11.5, c93.teal, 'start'))
-  parts.push(geo93Txt(408, 226, 'the dashed apothem into two', 11.5, c93.teal, 'start'))
-  parts.push(geo93Txt(408, 244, '30·60·90 halves, hypotenuse 12', 11.5, c93.teal, 'start'))
-  parts.push(geo93Head('EXERCISE 7, SOLVED ON THE PLATE', 'sector 12π minus O-triangle 9√3 — priced with Chapter 8 ratios'))
-  return geo93Svg(640, 280, aria, 'The 120 degree segment drill at radius 12 by proportion: sector shaded violet, the white O-triangle halved by the dashed teal apothem into two 30-60-90 right triangles, and the priced column ending at segment 12 pi minus 9 root 3, about 22.1106546.', parts)
+  parts.push(geo93Txt(408, 208, 'the same 30-60-90 build the body', 11.5, c93.teal, 'start'))
+  parts.push(geo93Txt(408, 226, 'priced at radius 6: lengths double,', 11.5, c93.teal, 'start'))
+  parts.push(geo93Txt(408, 244, 'areas quadruple — hypotenuse 12', 11.5, c93.teal, 'start'))
+  parts.push(geo93Head('EXERCISE 7, SOLVED ON THE PLATE', 'sector 48π minus O-triangle 36√3 — Chapter 8 ratios at radius 12'))
+  return geo93Svg(640, 280, aria, 'The 120 degree segment drill at radius 12: violet sector priced 48 pi, the white O-triangle halved by the dashed teal apothem into two 30-60-90 right triangles with hypotenuse 12, and the priced column ending at segment 48 pi minus 36 root 3, about 88.4426183.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -620,7 +620,7 @@ export const lessonGeo903: Lesson = {
         'So the area: $\\tfrac{1}{6} \\cdot \\pi \\cdot 6^2 = 6\\pi \\approx 18.8495559$ square units — slice plus two radii is the whole boundary of that region.',
         'Hence the arc: $\\tfrac{1}{6} \\cdot 2\\pi \\cdot 6 = 2\\pi \\approx 6.2831853$ units of rim.',
         'Now the chord for the contrast: the two radii and the chord form an equilateral triangle (two radii meeting at $60°$), so the chord is exactly $6$.',
-        'Check the curvature premium: arc minus chord $= 2\\pi - 6 \\approx 0.2831853$ — the rim\u2019s bulge past the straight join, priced.',
+        'Check the curvature premium: arc minus chord = $2\\pi - 6 \\approx 0.2831853$ — the rim\u2019s bulge past the straight join, priced.',
         'Hence sector $6\\pi \\approx 18.8495559$, arc $2\\pi \\approx 6.2831853$, chord $6$, gap $0.2831853$.',
       ],
       answer: 'area 6π ≈ 18.8495559; arc 2π ≈ 6.2831853; chord 6; arc − chord ≈ 0.2831853.',
@@ -702,7 +702,7 @@ export const lessonGeo903: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Now the case that earns the section its keep: a WIDE slice, where the O-triangle is no longer right-angled and its perpendicular height no longer coincides with a side. Take $r = 6$ and $\\theta = 120°$ (Figure F5). The sector is easy — $\\tfrac{120}{360} \\cdot \\pi \\cdot 36 = 12\\pi \\approx 37.6991118$ — but the O-triangle is isosceles with a $120°$ apex, and Lesson 9.1\u2019s perpendicular-height discipline demands that we drop a height before pricing. Drop it from the apex O straight to the chord. By symmetry of the isosceles triangle the foot lands at the chord\u2019s midpoint M, the $120°$ splits into two $60°$ halves, and the triangle splits into two right triangles. Each right triangle has hypotenuse $6$ (a radius), one angle of $60°$ and one of $30°$ — exactly the 30-60-90 triangle whose ratios (short leg : long leg : hypotenuse $= 1 : \\sqrt{3} : 2$) Chapter 8 banked from the bisected equilateral. Read the legs off the ratios: the short leg — the apothem, the perpendicular distance from centre to chord — is $3$ (half the hypotenuse $6$), and the long leg — half the chord — is $3\\sqrt{3} \\approx 5.1961524$. Pythagoras certifies the pair: $3^2 + (3\\sqrt{3})^2 = 9 + 27 = 36 = 6^2$.',
+      text: 'Now the case that earns the section its keep: a WIDE slice, where the O-triangle is no longer right-angled and its perpendicular height no longer coincides with a side. Take $r = 6$ and $\\theta = 120°$ (Figure F5). The sector is easy — $\\tfrac{120}{360} \\cdot \\pi \\cdot 36 = 12\\pi \\approx 37.6991118$ — but the O-triangle is isosceles with a $120°$ apex, and Lesson 9.1\u2019s perpendicular-height discipline demands that we drop a height before pricing. Drop it from the apex O straight to the chord. By symmetry of the isosceles triangle the foot lands at the chord\u2019s midpoint M, the $120°$ splits into two $60°$ halves, and the triangle splits into two right triangles. Each right triangle has hypotenuse $6$ (a radius), one angle of $60°$ and one of $30°$ — exactly the 30-60-90 triangle whose ratios (short leg : long leg : hypotenuse = $1 : \\sqrt{3} : 2$) Chapter 8 banked from the bisected equilateral. Read the legs off the ratios: the short leg — the apothem, the perpendicular distance from centre to chord — is $3$ (half the hypotenuse $6$), and the long leg — half the chord — is $3\\sqrt{3} \\approx 5.1961524$. Pythagoras certifies the pair: $3^2 + (3\\sqrt{3})^2 = 9 + 27 = 36 = 6^2$.',
     },
     {
       kind: 'derivation',
@@ -731,6 +731,16 @@ export const lessonGeo903: Lesson = {
         },
       ],
       result: 'Chord $6\\sqrt{3}$, apothem $3$, O-triangle $9\\sqrt{3} \\approx 15.5884573$, segment $12\\pi - 9\\sqrt{3} \\approx 22.1106546$ — built entirely from the halved-angle right triangles, the Chapter 8 ratio bank and Pythagoras.',
+    },
+    {
+      kind: 'table',
+      caption: 'The slice census at radius 6: the three witnesses side by side, machine columns first and derived segment last. The 60° row keeps its segment cells open on purpose — its equilateral O-triangle is one banked ratio away, but this lesson prices segments only where the full derivation has run (90° perpendicular, 120° halved-angle); the open cells are the honesty, not a gap.',
+      head: ['slice at r = 6', 'sector', 'O-triangle', 'segment'],
+      rows: [
+        ['60°', '6π ≈ 18.8495559', '—', '—'],
+        ['90°', '9π ≈ 28.2743339', '18 (perpendicular legs)', '9π − 18 ≈ 10.2743339'],
+        ['120°', '12π ≈ 37.6991118', '9√3 ≈ 15.5884573 (halved-angle)', '12π − 9√3 ≈ 22.1106546'],
+      ],
     },
     {
       kind: 'figure',
@@ -796,7 +806,7 @@ export const lessonGeo903: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Read the census the way a mathematician reads a table — for its TREND, not its entries. First: every area is below $\\pi = 3.1415927$, forever, because an inscribed polygon misses the rim by construction; the walk approaches from one side only. Second: the gaps $1.8425545, \\; 0.5435164, \\; 0.1415927, \\; 0.0357641, \\; 0.0089640, \\; 0.0022425, \\; 0.0005607$ shrink without stalling, and the SHRINKING ITSELF accelerates toward a strict pattern: each gap is roughly one quarter of the previous one (ratios $0.2526$, then $0.2506$, then $0.2502$, then $0.2500$ — the doubling walk behaves like repeated division by 4). Third: the perimeters march in step toward $2\\pi = 6.2831853$ — $6$ for the hexagon (Chapter 8\u2019s walk, where the side equals the radius), $6.2116571$, $6.2652572$, $6.2820639$, $6.2829049$, never once crossing the target. Two one-sided marches, both converging on the same coefficient. That convergence is not an experiment; it is the DEFINITION of the target: $\\pi$ is the number the areas approach, $2\\pi$ the number the perimeters approach, and the formula $\\pi r^2$ is the area law the walk certifies.',
+      text: 'Read the census the way a mathematician reads a table — for its TREND, not its entries. First: every area is below $\\pi = 3.1415927$, forever, because an inscribed polygon misses the rim by construction; the walk approaches from one side only. Second: the gaps $1.8425545$, $0.5435164$, $0.1415927$, $0.0357641$, $0.0089640$, $0.0022425$, $0.0005607$ shrink without stalling, and the SHRINKING ITSELF accelerates toward a strict pattern: each gap is roughly one quarter of the previous one (ratios $0.2526$, then $0.2506$, then $0.2502$, then $0.2500$ — the doubling walk behaves like repeated division by 4). Third: the perimeters march in step toward $2\\pi = 6.2831853$ — $6$ for the hexagon (Chapter 8\u2019s walk, where the side equals the radius), $6.2116571$, $6.2652572$, $6.2820639$, $6.2829049$, never once crossing the target. Two one-sided marches, both converging on the same coefficient. That convergence is not an experiment; it is the DEFINITION of the target: $\\pi$ is the number the areas approach, $2\\pi$ the number the perimeters approach, and the formula $\\pi r^2$ is the area law the walk certifies.',
     },
     {
       kind: 'derivation',
@@ -890,7 +900,7 @@ export const lessonGeo903: Lesson = {
         'So the glass sums to $12 + 2\\pi \\approx 18.2831853$ square units — exact expression first, decimal second, every time.',
         'Hence the frame: walk the boundary — left side 3, sill 4, right side 3, then the arc $\\pi r = 2\\pi \\approx 6.2831853$.',
         'Now the discipline beat: the rectangle\u2019s TOP edge (length 4) is where rectangle meets semicircle — interior, so it belongs to NEITHER price.',
-        'Check: frame $= 3 + 4 + 3 + 2\\pi = 10 + 2\\pi \\approx 16.2831853$ — smaller than the glass number, as a length of a frame should be smaller than an area of glass (different units entirely).',
+        'Check: frame = $3 + 4 + 3 + 2\\pi = 10 + 2\\pi \\approx 16.2831853$ — smaller than the glass number, as a length of a frame should be smaller than an area of glass (different units entirely).',
         'Hence glass $12 + 2\\pi \\approx 18.2831853$ square units; frame $10 + 2\\pi \\approx 16.2831853$ units.',
       ],
       answer: 'glass 12 + 2π ≈ 18.2831853 square units; frame 10 + 2π ≈ 16.2831853 units — interior edges priced by neither.',
@@ -902,7 +912,7 @@ export const lessonGeo903: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The garden is the subtract-once figure, and its trap deserves its own sentence: the crossing square is INSIDE both strips, so adding strip areas counts it TWICE and the honest path area needs one subtraction — $30 \\cdot 2 + 20 \\cdot 2 - 2 \\cdot 2 = 60 + 40 - 4 = 96$. A student who forgets the crossing reports 100 paths and 496 grass, eight square units of fiction. The grass question is then one more subtraction: $600 - 96 = 504$. Notice what makes the whole computation auditable: every sentence names its region (strips, crossing, whole) and every number carries its role (60 and 40 are strips, 4 is the crossing, 96 is paths, 504 is grass). Composite problems reward bookkeeping prose as much as arithmetic — the examiners\u2019 mark schemes are written in exactly that language.',
+      text: 'The garden is the subtract-once figure, and its trap deserves its own sentence: the crossing square is INSIDE both strips, so adding strip areas counts it TWICE and the honest path area needs one subtraction — $30 \\cdot 2 + 20 \\cdot 2 - 2 \\cdot 2 = 60 + 40 - 4 = 96$. A student who forgets the crossing reports 100 paths and 500 grass — four square units of fiction on each side of the ledger. The grass question is then one more subtraction: $600 - 96 = 504$. Notice what makes the whole computation auditable: every sentence names its region (strips, crossing, whole) and every number carries its role (60 and 40 are strips, 4 is the crossing, 96 is paths, 504 is grass). Composite problems reward bookkeeping prose as much as arithmetic — the examiners\u2019 mark schemes are written in exactly that language.',
     },
     {
       kind: 'figure',
@@ -934,7 +944,7 @@ export const lessonGeo903: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The flag plate exercises the checklist at its most exam-typical. The flag is a $12 \\times 8$ rectangle carrying an isosceles triangle of base 12 and height 5 on its top edge: the cloth prices $96 + \\tfrac{1}{2} \\cdot 12 \\cdot 5 = 96 + 30 = 126$ — the pinned witness. The outline prices differently: bottom 12, two vertical sides 8 apiece, and the two roof slants $\\sqrt{6^2 + 5^2} = \\sqrt{61} \\approx 7.8102497$ each — the shared 12-edge (rectangle top, triangle base) is interior and vanishes from the walk. The outline is $12 + 16 + 2\\sqrt{61} \\approx 35.6204994$. Two questions, one figure, two different numbers — and the L3 drill asks for both, which is exactly how examination boards ask it.',
+      text: 'The flag plate exercises the checklist at its most exam-typical. The flag is a $12 \\times 8$ rectangle carrying an isosceles triangle of base 12 and height 5 on its top edge: the cloth prices $96 + \\tfrac{1}{2} \\cdot 12 \\cdot 5 = 96 + 30 = 126$ — the pinned witness. The outline prices differently: bottom 12, two vertical sides 8 apiece, and the two roof slants $\\sqrt{6^2 + 5^2} = \\sqrt{61} \\approx 7.8102497$ each — the shared 12-edge (rectangle top, triangle base) is interior and vanishes from the walk. The outline is $12 + 16 + 2\\sqrt{61} \\approx 43.6204994$. Two questions, one figure, two different numbers — and the L3 drill asks for both, which is exactly how examination boards ask it.',
     },
 
     /* -------------------------------------------------------------- */
@@ -1026,7 +1036,7 @@ export const lessonGeo903: Lesson = {
             '6π ≈ 18.8495559 — (60/360)·π·36: one sixth of the whole plate\u2019s 36π',
             '36π ≈ 113.0973355 — the plate\u2019s full area, no fraction applied',
             '6 — the chord length, which is a length and not an area at all',
-            '3π ≈ 9.4247779 — halving the fraction once more than the machine asks',
+            '3π ≈ 9.4247780 — halving the fraction once more than the machine asks',
           ],
           answer: 1,
           explain: 'The slice owns the fraction θ/360 = 60/360 = 1/6 of everything the circle has; the plate is π·6² = 36π, so the slice is 6π ≈ 18.8495559 square units. Option (a) prices the ARC (the same fraction of the rim 2πr = 12π gives 2π) — an honest length wearing the wrong question. Option (c) forgets the fraction entirely and prices the whole plate. Option (d) quotes the chord of 60°, which is genuinely 6 (the hexagon-side fact) but is a length, not an area. Option (e) applies the fraction twice — 1/12 of the plate — as if 60° were half of a 120° slice rather than a slice in its own right.',
@@ -1171,17 +1181,17 @@ export const lessonGeo903: Lesson = {
               'Split: segment = sector − O-triangle; the sector first, the triangle from the ratio bank.',
               'Now the sector: $\\tfrac{120}{360} = \\tfrac{1}{3}$, so $\\tfrac{1}{3} \\cdot \\pi \\cdot 144 = 48\\pi \\approx 150.7964474$ square units.',
               'So the O-triangle: isosceles with a 120° apex — drop the height from the centre to the chord; it bisects apex and chord into two 30-60-90 right triangles.',
-              'Now read the ratios: hypotenuse = radius $12$; short leg (apothem) $= 6$; long leg (half-chord) $= 6\\sqrt{3} \\approx 10.3923048$; chord $= 12\\sqrt{3} \\approx 20.7846097$.',
+              'Now read the ratios: hypotenuse = radius $12$; short leg (apothem) = $6$; long leg (half-chord) = $6\\sqrt{3} \\approx 10.3923048$; chord = $12\\sqrt{3} \\approx 20.7846097$.',
               'Check with Pythagoras: $6^2 + (6\\sqrt{3})^2 = 36 + 108 = 144 = 12^2$ ✓.',
               'Hence the triangle: $\\tfrac{1}{2} \\cdot 12\\sqrt{3} \\cdot 6 = 36\\sqrt{3} \\approx 62.3538291$.',
               'Now subtract once: $48\\pi - 36\\sqrt{3} \\approx 150.7964474 - 62.3538291 = 88.4426183$ square units.',
-              'Hence segment $48\\pi - 36\\sqrt{3} \\approx 88.4426183$ — Figure\u2019s plate carries the same build at radius 6.',
+              'Hence segment $48\\pi - 36\\sqrt{3} \\approx 88.4426183$ — Figure\u2019s plate carries the same build at radius 12.',
             ],
             answer: 'sector 48π ≈ 150.7964474; O-triangle 36√3 ≈ 62.3538291; segment 48π − 36√3 ≈ 88.4426183 square units.',
             figures: [
               {
                 caption: 'Exercise 7, solved on the plate: the 120° sector priced 48π, the white O-triangle halved by the dashed apothem (two 30-60-90 halves, hypotenuse 12) priced 36√3, and the segment priced 48π − 36√3 ≈ 88.4426183.',
-                svg: geo93SolSeg120('The 120 degree segment drill plate: violet sector, white central triangle split by the dashed apothem into two 30-60-90 halves, and the priced column ending at 88.4426183 by proportion from the radius-6 build.'),
+                svg: geo93SolSeg120('The 120 degree segment drill plate at radius 12: violet sector, white central triangle split by the dashed apothem into two 30-60-90 halves with hypotenuse 12, and the priced column ending at segment 48 pi minus 36 root 3, about 88.4426183.'),
               },
             ],
           },
@@ -1193,10 +1203,10 @@ export const lessonGeo903: Lesson = {
               'Now the OUTLINE: trace the boundary — bottom $12$, two vertical sides $8 + 8$, and the two roof slants.',
               'Now the roof slants: half-base 6 and height 5 give $\\sqrt{6^2 + 5^2} = \\sqrt{61} \\approx 7.8102497$ each; two of them $\\approx 15.6204994$.',
               'Discipline beat: the rectangle\u2019s top edge (the triangle\u2019s base, length 12) is INTERIOR — it appears in neither outline term.',
-              'So the outline is $12 + 16 + 2\\sqrt{61} \\approx 35.6204994$ units.',
-              'Hence cloth 126 square units; outline $12 + 16 + 2\\sqrt{61} \\approx 35.6204994$ units.',
+              'So the outline is $12 + 16 + 2\\sqrt{61} \\approx 43.6204994$ units.',
+              'Hence cloth 126 square units; outline $12 + 16 + 2\\sqrt{61} \\approx 43.6204994$ units.',
             ],
-            answer: 'cloth 96 + 30 = 126 square units; outline 12 + 16 + 2√61 ≈ 35.6204994 units (interior 12-edge priced by neither).',
+            answer: 'cloth 96 + 30 = 126 square units; outline 12 + 16 + 2√61 ≈ 43.6204994 units (interior 12-edge priced by neither).',
           },
           {
             q: 'A house plate is a 6 × 6 square carrying a roof triangle of base 6 and height 3. Price the plate\u2019s area and the length of its roof line (the two slanted edges).',
@@ -1231,8 +1241,8 @@ export const lessonGeo903: Lesson = {
             solution: [
               'Split the PATHS: horizontal strip $30 \\times 2 = 60$; vertical strip $20 \\times 2 = 40$.',
               'Now the trap: the $2 \\times 2$ crossing sits in BOTH strips — adding them counts it twice.',
-              'So subtract the crossing once: paths $= 60 + 40 - 2 \\cdot 2 = 60 + 40 - 4 = 96$ square units.',
-              'Hence the grass: whole $30 \\times 20 = 600$; grass $= 600 - 96 = 504$ square units.',
+              'So subtract the crossing once: paths = $60 + 40 - 2 \\cdot 2 = 60 + 40 - 4 = 96$ square units.',
+              'Hence the grass: whole $30 \\times 20 = 600$; grass = $600 - 96 = 504$ square units.',
               'Check by the other route: the paths split the grass into four blocks, each $\\tfrac{30-2}{2} \\times \\tfrac{20-2}{2} = 14 \\times 9$ — sum $4 \\cdot 126 = 504$ ✓ — the two routes agreeing is additivity\u2019s receipt.',
               'Hence paths 96; grass 504 — booked two ways, agreed once.',
             ],
@@ -1246,7 +1256,7 @@ export const lessonGeo903: Lesson = {
               'The method-mark sentence: name the whole, name the hole, subtract once.',
               'Name the whole: the square $14 \\times 14 = 196$ square units.',
               'Name the hole: the inscribed circle, radius 7 — diameter 14 touches all four sides — area $\\pi \\cdot 7^2 = 49\\pi \\approx 153.9380400$.',
-              'Now subtract once: shaded $= 196 - 49\\pi \\approx 196 - 153.9380400 = 42.0619600$ square units.',
+              'Now subtract once: shaded = $196 - 49\\pi \\approx 196 - 153.9380400 = 42.0619600$ square units.',
               'Check the shape: the circle must fill most of the square ($153.94/196 \\approx 0.785$ — indeed $\\pi/4$), so the corners are a fifth and a bit: $42.06/196 \\approx 0.215$ ✓.',
               'Hence shaded $196 - 49\\pi \\approx 42.0619600$ square units.',
             ],
@@ -1275,7 +1285,7 @@ export const lessonGeo903: Lesson = {
           {
             q: 'Limit reasoning: from the doubling census (r = 1), show that the halving gaps shrink by reading the table\u2019s trend — quote the gaps, compute two successive ratios, and explain what a limit is in one sentence.',
             solution: [
-              'Quote the gaps from the census: $1.8425545, \\; 0.5435164, \\; 0.1415927, \\; 0.0357641, \\; 0.0089640, \\; 0.0022425, \\; 0.0005607$ for $n = 3$ to $192$.',
+              'Quote the gaps from the census: $1.8425545$ then $0.5435164$, then $0.1415927$, $0.0357641$, $0.0089640$, $0.0022425$, $0.0005607$ — for $n = 3$ to $192$.',
               'Now the ratios: $0.0357641/0.1415927 = 0.2526$ and $0.0089640/0.0357641 = 0.2506$ — each halving roughly QUARTERS the gap.',
               'So the march dies geometrically: the gap passes below $0.01$ at $n = 48$ and below $0.001$ by $n = 192$, and the quartering guarantees it passes ANY tolerance someone names.',
               'The one-sentence definition: a limit is the target whose gap falls below every named tolerance at some finite step of the process — approached, never touched.',

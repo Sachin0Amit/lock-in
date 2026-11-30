@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 22:21:58 (Asia/Kolkata)",
+  "generated": "2026-11-30 22:40:47 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -14074,7 +14074,7 @@
         "description": "The book where mathematics becomes proof. Foundation Mathematics banked the shapes and their measures; this book rebuilds geometry the way Euclid did — undefined words, postulates, and theorems earned one argument at a time. Congruence and the triangle criteria, similarity and a Pythagoras that is finally proved, the parallelogram family, the circle theorems olympiad problems run on, the ruler-and-compass discipline the rationalized syllabus dropped, Heron’s formula and the solids — every formula either proved or honestly flagged. The book closes on the ideas that broke and rebuilt the subject: equivalents of the parallel postulate, Hilbert’s rigour repair, and the non-Euclidean geometries born from denying Euclid’s fifth. Cross-references Foundation Mathematics throughout; hands off to Coordinate Geometry, Trigonometry and the olympiad ladder.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 8,
+        "chaptersWritten": 9,
         "chapters": [
           {
             "number": 1,
@@ -16682,15 +16682,217 @@
             "slug": "areas-in-geometry",
             "title": "Areas: Heron’s Formula and the Plane Region",
             "summary": "Area as a proved quantity: rectangles and parallelograms from the axioms, triangles, and Heron’s formula derived (the algebra of AL and the surd craft it banked doing the work). Then the circle’s regions — sector, segment — with the area and circumference limits met honestly (the first limit in the shelf since Advanced Algebra’s infinite tail, and a doorstep Calculus will formalise). Combinations of plane figures complete the aptitude-exam scope.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Areas of Rectangles, Parallelograms and Triangles",
-              "Heron’s Formula, Derived",
-              "Sectors, Segments and Combinations of Figures"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "geo-areas-of-rectangles-parallelograms-and-triangles",
+                "number": "9.1",
+                "title": "Areas of Rectangles, Parallelograms and Triangles",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8102,
+                "readMins": 41,
+                "concepts": [
+                  "area postulate",
+                  "unit square",
+                  "additivity",
+                  "congruence invariance",
+                  "base and height",
+                  "dissection",
+                  "altitude",
+                  "common-base triangles"
+                ],
+                "objectives": [
+                  "State the two area postulates — congruent figures have equal areas, and area adds over dissections — and explain why they make area a PROVED quantity rather than a measured one",
+                  "Prove the rectangle machine A = b × h from the unit-square axiom, and run it on the witnesses 5 × 3 = 15, 12 × 8 = 96 and the square 9 × 9 = 81",
+                  "Prove the parallelogram machine A = b × h by the cut-and-slide dissection, with the congruent-flank justification, and say why the height is the PERPENDICULAR distance, never the slant side",
+                  "Prove the triangle machine A = ½ × b × h two ways — the diagonal-halves argument and the duplicate-completion argument — and re-derive both",
+                  "Handle the obtuse case honestly: compute the area when the altitude foot falls OUTSIDE the base (the 13-15-4 triangle, external foot 5, h = 12, K = 24)",
+                  "Use the equal-area theorem for triangles on a common base between the same parallels, and the additivity postulate to price composite regions (the L-shape at 85 and the cross-paths garden at 504)",
+                  "Say precisely where the ½·b·h machine STALLS — three sides given, no altitude — and why the next lesson must build a sides-only machine (Heron)"
+                ],
+                "prerequisites": [
+                  "geo-the-undefined-words-and-the-defined-ones",
+                  "geo-euclids-five-postulates-the-rules-of-the-game",
+                  "geo-pythagoras-proved-the-theorem-earned",
+                  "geo-parallelograms-and-their-family-tree"
+                ],
+                "sources": [
+                  "geo-ch09-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 24,
+                  "callout": 4,
+                  "figure": 8,
+                  "example": 3,
+                  "derivation": 4,
+                  "equation": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "terms": 1,
+                  "formula": 7
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "geo-herons-formula-derived",
+                "number": "9.2",
+                "title": "Heron’s Formula, Derived",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8561,
+                "readMins": 43,
+                "concepts": [
+                  "semiperimeter",
+                  "Heron’s formula",
+                  "altitude algebra",
+                  "surd",
+                  "rationalised area",
+                  "cyclic quadrilateral door"
+                ],
+                "objectives": [
+                  "State Heron’s formula K = √(s(s−a)(s−b)(s−c)) with s the semiperimeter, and explain why the three factors s−a, s−b, s−c are the natural offcuts of s",
+                  "Run the formula on the witness battery — 3-4-5, 5-12-13, 5-5-6, 8-15-17, 9-10-17, 4-13-15, the equilateral side 6, 11-12-13 and the ratio 3 : 5 : 7 roster — with every number recomputed by the harness",
+                  "Derive the formula in full from the altitude algebra: the two-Pythagoras system for the foot x and height h, then the difference-of-squares factorisation into the s-form",
+                  "Verify the compact factored twin 16K² = (a+b+c)(−a+b+c)(a+b−c)(a+c−b) on the witnesses, and connect it to the 2s structure of the semiperimeter",
+                  "Judge honestly WHEN Heron wins (three sides, no height, scalene surd altitudes) and when the altitude route wins (right triangles, where ½·leg·leg is faster)",
+                  "Rationalise surd areas (9√3, 6√105, 1500√3) and carry them to seven-decimal witnesses without losing the exact form",
+                  "Name Brahmagupta’s cyclic-quadrilateral generalization as an honestly-labelled door with its rectangle sanity anchor, and point the cosine law road for Trigonometry"
+                ],
+                "prerequisites": [
+                  "geo-pythagoras-proved-the-theorem-earned",
+                  "geo-parallelograms-and-their-family-tree",
+                  "geo-areas-of-rectangles-parallelograms-and-triangles"
+                ],
+                "sources": [
+                  "geo-ch09-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 24,
+                  "callout": 3,
+                  "figure": 8,
+                  "equation": 1,
+                  "derivation": 2,
+                  "table": 1,
+                  "list": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "terms": 1,
+                  "formula": 7
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 14
+              },
+              {
+                "id": "geo-sectors-segments-and-combinations-of-figures",
+                "number": "9.3",
+                "title": "Sectors, Segments and Combinations of Figures",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10351,
+                "readMins": 52,
+                "concepts": [
+                  "sector",
+                  "arc length",
+                  "segment",
+                  "apothem",
+                  "inscribed polygon",
+                  "the area limit",
+                  "composite region",
+                  "additivity"
+                ],
+                "objectives": [
+                  "Run the fraction-of-the-whole machine: price any sector as (θ/360)·πr² and its arc as (θ/360)·2πr, and explain why one fraction prices both the slice and its rim",
+                  "Compute the pinned witnesses: the 60° sector of radius 6 (6π ≈ 18.8495559), the quarter of radius 7 (49π/4 ≈ 38.4845100 against the 22/7 twin 38.5), the 72° slice of radius 10 (20π ≈ 62.8318531) and the semicircle of radius 5",
+                  "Build a segment honestly: sector minus the O-centred triangle, with the triangle computed from the halved-angle right triangles, the 30-60-90 ratios banked in Chapter 8 and Pythagoras — and name sine as Trigonometry’s door for the general angle",
+                  "Recount the inscribed-polygon doubling census from n = 3 to n = 192 and say what a limit is: the gap to π shrinks below any tolerance, and Archimedes’ 96-gon brackets the value as 3 10/71 < π < 3 1/7",
+                  "Price composite regions by additivity — split, machine, sum; subtract-the-hole; subtract the double-counted crossing once — across the L-shape, the window, the garden paths, the house plate, the flag and the trapezium-plus-semicircle",
+                  "Keep perimeter and area apart on composite figures, and carry the discipline forward to Chapter 10, where the same additivity meets new machines in the third dimension"
+                ],
+                "prerequisites": [
+                  "geo-areas-of-rectangles-parallelograms-and-triangles",
+                  "geo-herons-formula-derived",
+                  "geo-angles-in-a-circle-centre-circumference-segment"
+                ],
+                "sources": [
+                  "geo-ch09-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 24,
+                  "callout": 8,
+                  "equation": 1,
+                  "figure": 10,
+                  "example": 4,
+                  "derivation": 3,
+                  "table": 2,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "warn": 2,
+                  "definition": 1,
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 27014
           },
           {
             "number": 10,
@@ -59604,14 +59806,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 545,
-      "totalLines": 304764,
+      "srcFilesTracked": 546,
+      "totalLines": 308195,
       "byArea": {
         "src/app (routes, pages)": 2445,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 263832,
+        "src/data/library (content model + books)": 267263,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -95754,34 +95956,637 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "c93117f5b590fc17db42515852f6445492829cee",
+      "short": "c93117f",
+      "date": "2026-11-30 16:54",
+      "message": "figures lane RUN 5: FM lesson 2.2 fm-subtraction-borrowing enriched — Pass A journey-bar end-label graze fixed at source (recomputed baselines 56->50, caption 34->28; DOM 0 issues x10 final; one light VLM FAIL adjudicated false positive at native res — segment-center label anchors misread as milestones), Pass B lending-flock retro screen-print raster (style slot 5; attempt 1 rejected on illegible flock counts, attempt 2 5-point PASS; caption asserts no counts per the run-4 law), Pass C six solution SVGs (L1Q1 no-borrow baseline 758-432; L1Q2 load-bearing zero 607-296 lend arc + transition cells; L2Q2 ripple walk 5,200-1,847 state chips + notes; L4Q2 three-borrow cascade 2,000-1,999 numbered events; L5Q1 borrow ceiling seat chain + carry-4/borrow-3 panels; L6Q1 end-around carry machine both runs 11,824->1,825 and 8,174->-1,825) — every drawn value code-verified, solutions/quiz untouched; NEW GLYPH LAW banked: font-13 serif renders ASCII hyphen dot-short (read as multiplication) and U+2192 dash-subtle (read as minus) — arithmetic hyphens -> U+2212, note arrows -> ASCII ->, clause dashes -> colons, caught by strict VLM + verified by direct inspection; process traps banked: dev server serves the PACKED db (lib:pack before every re-capture), background processes die between calls (self-healing wrappers); gates tsc 0 foundation-mathematics errors (155 pre-existing lane-isolated wip errors untouched), lint 0, pack v2 verify PASS, route 200, KaTeX 185/0, expanded DOM audit 0 x10, e2e-fm-22 rewritten for run 5 ALL PASS 1280+390 (4 body figs + raster naturalWidth>0, quiz 5/5 intended 2/1/2/1/2, 8 solutions -> 10 figures, exact viewBox ladder, 0 console errors); ledgers (audit log +11 incl. adjudications, SOURCE_LOG provenance with rejection history, queue rebuilt + entry refreshed, pointer -> fm-multiplication-repeated-addition styleCursor 0, WORK_INVENTORY regenerated, PROGRESS date, DETAILED_LOG line, WORKLOG run-5 entry)",
+      "filesChanged": 12,
+      "insertions": 3451,
+      "deletions": 2607,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 17,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 2264,
+          "del": 2386
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 752,
+          "del": 12
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-2-2-lending-flock.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm-22.page.js",
+          "add": 26,
+          "del": 113
+        },
+        {
+          "path": "scripts/e2e-fm-22.sh",
+          "add": 34,
+          "del": 81
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-02.ts",
+          "add": 309,
+          "del": 4
+        }
+      ]
+    },
+    {
+      "sha": "ea6fe499ab3e9393a8d647904307e3ebe8f2c589",
+      "short": "ea6fe49",
+      "date": "2026-11-30 16:55",
+      "message": "figures lane RUN 5 push record: 9196cf8..c93117f synced (ls-remote verified), first-try push, no rebase",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e2561890876e177db3a27a00fe50802641776975",
+      "short": "e256189",
+      "date": "2026-11-30 17:09",
+      "message": "MATHS RUN 140 (owner cron job 555200, manual fire 2026-11-30 21:53 IST): GEOMETRY ch.9 'Areas: Heron's Formula and the Plane Region' CLOSED COMPLETE — chapters 1-9 of 12",
+      "filesChanged": 101,
+      "insertions": 5122,
+      "deletions": 75,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 243,
+          "del": 10
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig0-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig0-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig1-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig1-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig2-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig2-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig3-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig3-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig4-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig4-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig5-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig5-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig6-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig6-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig7-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig7-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig8-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/81-vlmfig8-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig0-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig0-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig1-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig1-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig10-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig10-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig2-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig2-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig3-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig3-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig4-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig4-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig5-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig5-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig6-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig6-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig7-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig7-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig8-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig8-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig9-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/82-vlmfig9-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig0-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig0-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig1-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig1-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig10-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig10-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig2-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig2-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig3-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig3-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig4-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig4-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig5-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig5-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig6-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig6-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig7-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig7-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig8-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig8-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig9-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/83-vlmfig9-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig0-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig0-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig1-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig1-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig2-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig2-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig3-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig3-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig4-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig4-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig5-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig5-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig6-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig6-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig7-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig7-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig8-dark.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/vlm-sweep-140/84-vlmfig8-light.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/part-geo901.ts",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/part-geo903.ts",
+          "add": 40,
+          "del": 30
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/v-geo901.ts",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/v-geo903.ts",
+          "add": 202,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_run140.py",
+          "add": 422,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book5-ch01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch03.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch05.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch06.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch08.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch09.ts",
+          "add": 633,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/book.ts",
+          "add": 13,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-09.ts",
+          "add": 3442,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 69,
+    "chaptersWritten": 70,
     "chaptersInProgress": 0,
-    "lessonsWritten": 301,
-    "wordsAuthored": 2148006,
-    "termsDefined": 2805,
-    "quizItems": 1505,
-    "exerciseQuestions": 4276,
+    "lessonsWritten": 304,
+    "wordsAuthored": 2175020,
+    "termsDefined": 2838,
+    "quizItems": 1520,
+    "exerciseQuestions": 4321,
     "blockTotals": {
-      "para": 5820,
-      "callout": 2268,
-      "heading": 2067,
-      "list": 379,
-      "terms": 362,
+      "para": 5892,
+      "callout": 2283,
+      "heading": 2089,
+      "list": 381,
+      "terms": 365,
       "image": 17,
-      "equation": 560,
-      "figure": 938,
-      "derivation": 697,
-      "table": 573,
-      "example": 1759,
-      "quiz": 301,
-      "exercises": 301,
-      "formula": 1332,
+      "equation": 563,
+      "figure": 964,
+      "derivation": 706,
+      "table": 578,
+      "example": 1769,
+      "quiz": 304,
+      "exercises": 304,
+      "formula": 1353,
       "algorithm": 64
     }
   }

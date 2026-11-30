@@ -7,21 +7,22 @@ import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
 
 /**
  * Geometry — the fifth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (run 137, 2026-11-30 — chapters 1-8 CLOSED
- * COMPLETE: ch.8 'Ruler-and-Compass Constructions' shipped all four
- * lessons by the run-137 whole-chapter swarm — 8.1 'The
- * Compass-and-Straightedge Discipline' (geo801 73/73), 8.2
- * 'Bisectors, Perpendiculars and Standard Triangles' (geo802 80/80,
- * banked whole by a deadline-dying seat), 8.3 'Tangents and Similar
- * Figures by Construction' (geo803 98/98 via the completion retry),
- * 8.4 'Inscribed, Circumscribed and the Regular Polygons' (geo804
- * 78/78) — every seat engine-green on the run-137 master pin set
- * (scripts/pin_check_geo137.py 73/73); ch.9 'Areas: Heron's Formula
- * and the Plane Region' rides the next fire).
+ * STATUS: IN-PROGRESS (run 140, 2026-11-30 — chapters 1-9 CLOSED
+ * COMPLETE: ch.9 'Areas: Heron's Formula and the Plane Region'
+ * shipped all three lessons across the run-138/139/140 arc — 9.1
+ * 'Areas of Rectangles, Parallelograms and Triangles' (geo901,
+ * banked v-geo901 58/58), 9.2 'Heron's Formula, Derived' (geo902,
+ * banked v-geo902 73/73, written whole by the orchestrator), 9.3
+ * 'Sectors, Segments and Combinations of Figures' (geo903, the
+ * run-139 stray validated + repaired by the orchestrator at RUN
+ * 140 — banked v-geo903 124/124) — every seat engine-green on the
+ * run-138 master pin set (scripts/pin_check_geo138.py 98/98);
+ * ch.10 'Surface Areas and Volumes' rides the next fire).
  */
 const chapters: Chapter[] = [
   chapter1,
@@ -32,20 +33,7 @@ const chapters: Chapter[] = [
   chapter6,
   chapter7,
   chapter8,
-  {
-    number: 9,
-    slug: 'areas-in-geometry',
-    title: 'Areas: Heron\u2019s Formula and the Plane Region',
-    summary:
-      'Area as a proved quantity: rectangles and parallelograms from the axioms, triangles, and Heron\u2019s formula derived (the algebra of AL and the surd craft it banked doing the work). Then the circle\u2019s regions — sector, segment — with the area and circumference limits met honestly (the first limit in the shelf since Advanced Algebra\u2019s infinite tail, and a doorstep Calculus will formalise). Combinations of plane figures complete the aptitude-exam scope.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Areas of Rectangles, Parallelograms and Triangles',
-      'Heron\u2019s Formula, Derived',
-      'Sectors, Segments and Combinations of Figures',
-    ],
-  },
+  chapter9,
   {
     number: 10,
     slug: 'solids-and-volumes',

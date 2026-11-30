@@ -1027,3 +1027,7 @@ server.log
 !scripts/e2e-compose.page.js
 
 !scripts/e2e-enhancements.sh
+
+# MATHS RUN 140 (2026-11-30): geometry ch.9 close — verifier + assembler (the established whitelist pattern)
+!/scripts/verify-book5-ch09.ts
+!/scripts/assemble_run140.py
