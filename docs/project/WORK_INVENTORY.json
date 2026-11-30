@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-11-30 05:36:08 (Asia/Kolkata)",
+  "generated": "2026-11-30 06:10:45 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -59837,12 +59837,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -94736,13 +95098,13 @@
       ]
     },
     {
-      "sha": "6bf976d3cb3aeb805a69000892ba7aab4681f180",
-      "short": "6bf976d",
+      "sha": "1a3c6fb2f2db5bbc807596e69683140252871966",
+      "short": "1a3c6fb",
       "date": "2026-11-30 00:03",
       "message": "MATHS RUN 139: seat 9.2 'Heron's Formula, Derived' banked whole (orchestrator-writes after the 4th consecutive authoring wall: 2+1+1 dead calls) — part-geo902.ts word proxy 8,073, quiz [4,1,0,2,3], 8+3 computed figures in c92, v-geo902 73/73; 9.1+harness retrofitted to the shipped block shapes (DerivationStep objects + statement/result, exercises sets/ExerciseQuestion, terms/formula shipped shapes) closing the RUN 138 latent type debt, v-geo901 58/58, lane-scoped strict tsc 0 on both geo files; ch.8 VLM sweep rider died silently (0 crops, standing debt); stray unverified part-geo903.ts left untracked with validate-or-discard directive; ch.9 is 2 of 3 banked, assembly + full battery deferred to RUN 140; ledgers + pointer re-pointed",
       "filesChanged": 10,
-      "insertions": 1540,
-      "deletions": 239,
+      "insertions": 1621,
+      "deletions": 245,
       "files": [
         {
           "path": "docs/project/DETAILED_LOG.md",
@@ -94771,8 +95133,8 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 7,
-          "del": 0
+          "add": 88,
+          "del": 6
         },
         {
           "path": "docs/research/geo-ch09-wip/part-geo901.ts",
@@ -94792,6 +95154,94 @@
         {
           "path": "docs/research/geo-ch09-wip/v-geo902.ts",
           "add": 152,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3d48aa571a3867ddf039c82d88cae686e75cb66f",
+      "short": "3d48aa5",
+      "date": "2026-11-30 00:07",
+      "message": "MATHS RUN 139 push record: a44a6a9..1a3c6fb synced (ls-remote verified) — the FIRST-SHIPPED-STANDS rebase onto the EXAM-GAP RUN 4 + FIGURES RUN 3 landing (SOURCE_LOG union, PROGRESS union with four dropped lane rows re-applied + mathsRun139, WORK_INVENTORY regenerated, harnesses re-green 58/58 + 73/73 on the merged tree); pointer stands at RUN 140 closes ch.9",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2bb53747165a0dc0a98bad4f7cb2af04f3a8312b",
+      "short": "2bb5374",
+      "date": "2026-11-29 23:16",
+      "message": "HSS RUN 6: world-history ch.4 'Networks of Exchange' OPENED — the verify-first bank banked whole + SOURCE_LOG ground (83/83 pin checks BEFORE prose: the 6-month monsoon reversal, the 28-year Zheng He window, 2,400 km in 70-90 days = 26.67-34.29 km/day, the 181/544 kg camel loads, Musa's 1324 hajj + the 10-12-year Cairo gold band + the 1375 Catalan Atlas 51 years on, the 24/29-year traveler spans at 11.34 km/day, Caffa 1266/1343/1345->Europe summer 1347 = the 1-year step + 1347-1351 + 1346-1353 + the 25-33% band, 751->1250 paper walk 499 years, the 4.6x/21.3x hold proxy, 1498-1492=6 & 1498-1433=65); the census reconcile DONE — the honest FOUR-lesson shape ('ABOUT THE AUTHOR' + 'Part I. The Pre-Socratics' trimmed as Drive-TOC leaks, recorded in the master plan/assembly tail/Z census/WORKLOG law); WH_CH04_MASTER_PLAN.md + 4 staged self-contained specs banked (KaTeX escape law + caption law + >=4 body/>=3 solution SVG figures per seat)",
+      "filesChanged": 7,
+      "insertions": 985,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/WH_CH04_MASTER_PLAN.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/pin_check_wh401.py",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/spec-wh401.md",
+          "add": 157,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/spec-wh402.md",
+          "add": 164,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/spec-wh403.md",
+          "add": 175,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/spec-wh404.md",
+          "add": 164,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e0356175792c899d77bc127124b1c76fd02e9340",
+      "short": "e035617",
+      "date": "2026-11-30 00:38",
+      "message": "HSS RUN 6: wh403 'Goods, Technologies, Religions in Motion' BANKED COMPLETE — the first-wave seat survived the snapshot oscillation on disk (part-wh403.ts + v-wh403.ts recovered, post-patch state: quiz keys [3,2,3,1,0], 4-option library standard, v-wh403 61/61 = 15 engine + 46 pins re-run green on the restored tree); wh401/wh402 landed green this run (55/55 and 57/57) but their commit d09ca37 and files were destroyed by the mid-run snapshot rollbacks (fsck found only 2026-11-2x pre-pull stashes — unrecoverable); wh404 died empty twice; the 35-minute law ends the run with the bank + 1 of 4 seats, no src/ files touched (the RUN 5 precedent); RUN 7 re-authors 4.1/4.2/4.4 from the banked specs",
+      "filesChanged": 3,
+      "insertions": 602,
+      "deletions": 6,
+      "files": [
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 6
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/part-wh403.ts",
+          "add": 436,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/v-wh403.ts",
+          "add": 161,
           "del": 0
         }
       ]
