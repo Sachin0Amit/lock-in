@@ -1,20 +1,20 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const c1 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
-const f1 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+const c4 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const f4 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
-const pf1Svg = (w: number, h: number, label: string, body: string | string[]): string =>
+const pf4Svg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
-const pf1Txt = (x: number, y: number, s: string, size = 13, color = c1.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f1}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf1Line = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 2.5, dash = ''): string =>
+const pf4Txt = (x: number, y: number, s: string, size = 13, color = c4.ink, anchor = 'middle', weight = '600'): string =>
+  `<text x="${x}" y="${y}" font-family="${f4}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const pf4Line = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
-const pf1Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
+const pf4Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
-const pf1Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
+const pf4Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf1Arrow = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 2.5): string =>
-  pf1Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
+const pf4Arrow = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 2.5): string =>
+  pf4Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonPf104: Lesson = {
   id: 'pf-the-physicists-tool-kit',
@@ -47,26 +47,26 @@ export const lessonPf104: Lesson = {
     { kind: 'equation', latex: '\\sin\\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}} \\qquad \\cos\\theta = \\frac{\\text{adjacent}}{\\text{hypotenuse}} \\qquad \\tan\\theta = \\frac{\\text{opposite}}{\\text{adjacent}}', note: 'The three right-triangle ratios: fixed by the angle, independent of the triangle\\u2019s size.' },
     { kind: 'para', text: 'The ratios\u2019 size-independence is the whole magic. Build the triangle out of matchsticks or out of mountain ranges: as long as the angle is $36.87^{\\circ}$, the opposite side is exactly three quarters of the adjacent side, because similar triangles scale every side by the same factor and the ratio of two scaled sides keeps the same value. The school anchors make the idea concrete: $\\sin 30^{\\circ} = 0.5$, $\\cos 60^{\\circ} = 0.5$, $\\tan 45^{\\circ} = 1$. The 3-4-5 triangle — sides three, four, five, the oldest Pythagorean triple — gives the anchor used all lesson: $\\tan\\theta = \\frac{3}{4} = 0.75$, and the angle that owns this tangent is $36.87^{\\circ}$.' },
     { kind: 'para', text: 'One worked height shows the tool at work. Stand 30 m from a tree and sight its top: the elevation angle from the ground line to the sight line is $36.87^{\\circ}$ — the 3-4-5 angle. The tree, the sight line and the ground form a right triangle whose adjacent side is the 30 m you paced and whose opposite side is the height you want. The tangent ratio hands it over: $\\tan 36.87^{\\circ} = 0.75 = \\frac{h}{30}$, so $h = 30 \\times 0.75 = 22.5\\ \\text{m}$. Three quantities entered — an angle, a distance, a ratio — and an unclimbable height came out, exactly.' },
-    { kind: 'figure', caption: 'The 3-4-5 indirect-height triangle: a 30 m pace and a 36.87-degree sight angle return a 22.5 m tree, with the 0.75 ratio doing the work.', svg: pf1Svg(620, 380, 'Indirect height measurement with the 3-4-5 right triangle', [
-      pf1Txt(310, 26, 'One Angle, One Pace, One Height', 16, c1.tealInk, 'middle', '700'),
-      pf1Line(80, 320, 480, 320, c1.ink, 3),
-      pf1Line(480, 320, 480, 95, c1.green, 5),
-      pf1Circle(478, 88, 9, c1.mid),
-      pf1Txt(500, 100, 'treetop', 11.5, c1.green, 'start'),
-      pf1Line(80, 320, 480, 95, c1.amber, 2.5),
-      pf1Txt(300, 190, 'sight line (hypotenuse 37.5 m)', 12, c1.amber, 'middle'),
-      pf1Txt(280, 342, 'ground: 30 m paced from the observer', 12, c1.ink, 'middle'),
-      pf1Txt(497, 210, 'tree 22.5 m', 12, c1.green, 'start', '700'),
-      pf1Circle(80, 320, 5, c1.teal),
-      pf1Txt(80, 338, 'observer', 11, c1.tealInk, 'middle'),
-      pf1Line(120, 320, 135, 320, c1.orange, 2),
-      pf1Txt(150, 310, '36.87 deg', 12, c1.orange, 'middle', '700'),
-      pf1Line(135, 320, 135, 298, c1.orange, 1.5),
-      pf1Box(150, 232, 250, 40, c1.panel2, c1.amber, 7),
-      pf1Txt(275, 248, 'tan 36.87 = 3/4 = 0.75', 13, c1.amber, 'middle', '700'),
-      pf1Txt(275, 265, 'h = 30 x 0.75 = 22.5 m', 12.5, c1.ink, 'middle'),
-      pf1Line(480, 230, 480, 260, c1.sep, 2),
-      pf1Txt(310, 366, 'the same ratio survives scaling — that is similar triangles', 11.5, c1.tealInk, 'middle'),
+    { kind: 'figure', caption: 'The 3-4-5 indirect-height triangle: a 30 m pace and a 36.87-degree sight angle return a 22.5 m tree, with the 0.75 ratio doing the work.', svg: pf4Svg(620, 380, 'Indirect height measurement with the 3-4-5 right triangle', [
+      pf4Txt(310, 26, 'One Angle, One Pace, One Height', 16, c4.tealInk, 'middle', '700'),
+      pf4Line(80, 320, 480, 320, c4.ink, 3),
+      pf4Line(480, 320, 480, 95, c4.green, 5),
+      pf4Circle(478, 88, 9, c4.mid),
+      pf4Txt(500, 100, 'treetop', 11.5, c4.green, 'start'),
+      pf4Line(80, 320, 480, 95, c4.amber, 2.5),
+      pf4Txt(300, 190, 'sight line (hypotenuse 37.5 m)', 12, c4.amber, 'middle'),
+      pf4Txt(280, 342, 'ground: 30 m paced from the observer', 12, c4.ink, 'middle'),
+      pf4Txt(497, 210, 'tree 22.5 m', 12, c4.green, 'start', '700'),
+      pf4Circle(80, 320, 5, c4.teal),
+      pf4Txt(80, 338, 'observer', 11, c4.tealInk, 'middle'),
+      pf4Line(120, 320, 135, 320, c4.orange, 2),
+      pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
+      pf4Line(135, 320, 135, 298, c4.orange, 1.5),
+      pf4Box(150, 232, 250, 40, c4.panel2, c4.amber, 7),
+      pf4Txt(275, 248, 'tan 36.87 = 3/4 = 0.75', 13, c4.amber, 'middle', '700'),
+      pf4Txt(275, 265, 'h = 30 x 0.75 = 22.5 m', 12.5, c4.ink, 'middle'),
+      pf4Line(480, 230, 480, 260, c4.sep, 2),
+      pf4Txt(310, 366, 'the same ratio survives scaling — that is similar triangles', 11.5, c4.tealInk, 'middle'),
     ]) },
     { kind: 'para', text: 'Choosing the right ratio is half the craft, and the choice has a rule: name the two sides you have and the side you want, then keep the ratio built from exactly those. Want a height from a ground distance? Opposite over adjacent — the tangent. Want a slope\u2019s length from an angle and the height? Hypotenuse over opposite — the reciprocal sine. Want a shadow\u2019s angle from the stick and its shadow? Opposite over adjacent again, solved for the angle. The ratios are not three separate tools but one table consulted at the right row.' },
     { kind: 'para', text: 'The hypotenuse deserves its check, because the sight line is the side most often mis-measured. In the tree problem the sight line’s length came out $37.5\\ \\text{m}$ — the 3-4-5 triangle scaled by 7.5 — and the check costs one Pythagoras line: $\\sqrt{30^{2} + 22.5^{2}} = \\sqrt{900 + 506.25} = \\sqrt{1406.25} = 37.5$. If the hypotenuse had not closed the triple, one of the three inputs would be wrong. The check habit travels with the tool: every indirect triangle closes on itself, and a triangle that refuses to close is announcing which measurement to redo.' },
@@ -100,34 +100,34 @@ export const lessonPf104: Lesson = {
     { kind: 'heading', text: 'Graphs That Tell the Truth' },
     { kind: 'para', text: 'The second tool is the honest graph. A table of readings is a record; a graph is an argument — the eye sees the pattern the table only stores. The kit\u2019s rules for truth-telling graphs are few and strict. Label each axis with the quantity and its unit, so the graph says what it plots. Choose honest scales: each division the same size, the axes not compressed or stretched to flatter a claim, the origin shown unless there is a stated reason. Plot every point; never silently drop the reading that disagrees, because the outlier is data until proven otherwise. A graph that obeys the rules can be read by a stranger a year later and still tell the truth.' },
     { kind: 'para', text: 'The runner\u2019s record below shows the tool on five pinned readings: position recorded every second. Plotted, the five points sit on one straight line — the pattern the table only implies. The graph\u2019s visual verdict is immediate: equal steps of position per equal step of time, which is the picture of uniform motion. The next section turns that picture into a number with units.' },
-    { kind: 'figure', caption: 'Left: the uniform runner\u2019s straight line through the five pinned points, with a slope triangle showing 5 m per 1 s. Right: the curving record of x = 3t\u00b2 with the interval-secant and the point-tangent marked.', svg: pf1Svg(680, 320, 'Two position-time graphs: a straight uniform line and a curving accelerated record', [
-      pf1Txt(170, 24, 'uniform: x = 5t', 13.5, c1.tealInk, 'middle', '700'),
-      pf1Txt(510, 24, 'curved: x = 3t\u00b2', 13.5, c1.orange, 'middle', '700'),
-      pf1Line(60, 250, 300, 250, c1.ink, 2),
-      pf1Line(60, 250, 60, 70, c1.ink, 2),
-      pf1Txt(180, 274, 't (s)', 11.5, c1.ink, 'middle'),
-      pf1Txt(46, 160, 'x (m)', 11.5, c1.ink, 'middle'),
-      pf1Line(60, 250, 300, 90, c1.teal, 3),
-      pf1Circle(120, 210, 4, c1.teal), pf1Circle(180, 170, 4, c1.teal), pf1Circle(240, 130, 4, c1.teal),
-      pf1Line(180, 170, 240, 170, c1.mid, 2, '5 4'),
-      pf1Line(240, 170, 240, 130, c1.mid, 2, '5 4'),
-      pf1Txt(238, 186, 'run 1 s', 10, c1.mid, 'middle'),
-      pf1Txt(262, 152, 'rise 5 m', 10, c1.mid, 'middle'),
-      pf1Txt(180, 66, 'slope = 5 m/s', 11.5, c1.teal, 'middle', '700'),
-      pf1Line(380, 250, 640, 250, c1.ink, 2),
-      pf1Line(380, 250, 380, 70, c1.ink, 2),
-      pf1Txt(510, 274, 't (s)', 11.5, c1.ink, 'middle'),
-      pf1Txt(366, 160, 'x (m)', 11.5, c1.ink, 'middle'),
-      pf1Line(380, 250, 460, 250, c1.orange, 3.5),
-      pf1Line(460, 250, 480, 226, c1.orange, 3.5),
-      pf1Line(480, 226, 500, 178, c1.orange, 3.5),
-      pf1Line(500, 178, 520, 106, c1.orange, 3.5),
-      pf1Line(380, 250, 530, 178, c1.mid, 2, '6 4'),
-      pf1Txt(445, 205, 'secant 0-2 s: avg 6 m/s', 10, c1.mid, 'middle'),
-      pf1Line(452, 176, 585, 65, c1.amber, 2.5),
-      pf1Circle(480, 122, 4.5, c1.amber),
-      pf1Txt(565, 100, 'tangent at 2 s: 12 m/s', 10, c1.amber, 'middle'),
-      pf1Txt(510, 300, 'the tangent steepens as the curve bends', 11, c1.tealInk, 'middle'),
+    { kind: 'figure', caption: 'Left: the uniform runner\u2019s straight line through the five pinned points, with a slope triangle showing 5 m per 1 s. Right: the curving record of x = 3t\u00b2 with the interval-secant and the point-tangent marked.', svg: pf4Svg(680, 320, 'Two position-time graphs: a straight uniform line and a curving accelerated record', [
+      pf4Txt(170, 24, 'uniform: x = 5t', 13.5, c4.tealInk, 'middle', '700'),
+      pf4Txt(510, 24, 'curved: x = 3t\u00b2', 13.5, c4.orange, 'middle', '700'),
+      pf4Line(60, 250, 300, 250, c4.ink, 2),
+      pf4Line(60, 250, 60, 70, c4.ink, 2),
+      pf4Txt(180, 274, 't (s)', 11.5, c4.ink, 'middle'),
+      pf4Txt(46, 160, 'x (m)', 11.5, c4.ink, 'middle'),
+      pf4Line(60, 250, 300, 90, c4.teal, 3),
+      pf4Circle(120, 210, 4, c4.teal), pf4Circle(180, 170, 4, c4.teal), pf4Circle(240, 130, 4, c4.teal),
+      pf4Line(180, 170, 240, 170, c4.mid, 2, '5 4'),
+      pf4Line(240, 170, 240, 130, c4.mid, 2, '5 4'),
+      pf4Txt(238, 186, 'run 1 s', 10, c4.mid, 'middle'),
+      pf4Txt(262, 152, 'rise 5 m', 10, c4.mid, 'middle'),
+      pf4Txt(180, 66, 'slope = 5 m/s', 11.5, c4.teal, 'middle', '700'),
+      pf4Line(380, 250, 640, 250, c4.ink, 2),
+      pf4Line(380, 250, 380, 70, c4.ink, 2),
+      pf4Txt(510, 274, 't (s)', 11.5, c4.ink, 'middle'),
+      pf4Txt(366, 160, 'x (m)', 11.5, c4.ink, 'middle'),
+      pf4Line(380, 250, 460, 250, c4.orange, 3.5),
+      pf4Line(460, 250, 480, 226, c4.orange, 3.5),
+      pf4Line(480, 226, 500, 178, c4.orange, 3.5),
+      pf4Line(500, 178, 520, 106, c4.orange, 3.5),
+      pf4Line(380, 250, 530, 178, c4.mid, 2, '6 4'),
+      pf4Txt(445, 205, 'secant 0-2 s: avg 6 m/s', 10, c4.mid, 'middle'),
+      pf4Line(452, 176, 585, 65, c4.amber, 2.5),
+      pf4Circle(480, 122, 4.5, c4.amber),
+      pf4Txt(565, 100, 'tangent at 2 s: 12 m/s', 10, c4.amber, 'middle'),
+      pf4Txt(510, 300, 'the tangent steepens as the curve bends', 11, c4.tealInk, 'middle'),
     ]) },
     { kind: 'table', caption: 'The uniform runner\u2019s record: position read each second.', head: ['t (s)', 'x (m)'], rows: [
       ['0', '0'], ['1', '5'], ['2', '10'], ['3', '15'], ['4', '20'],
@@ -211,37 +211,37 @@ export const lessonPf104: Lesson = {
         { q: 'A graph\u2019s x-axis is stretched to double its honest division size. What does the stretching do to the visual slope, and what is the defence?', solution: ['Take: doubling the horizontal divisions compresses the same run into less paper.', 'Now, a shorter run under the same rise makes every line look steeper — the visual slope roughly doubles while the data is unchanged.', 'Hence the defence: fix the division size, label quantity and unit, and read slopes from the units\u2019 own scale, never from apparent steepness.'], answer: 'The same data looks steeper; honest fixed scales and unit-labelled axes are the defence' },
       ] },
       { level: 'L5', questions: [
-        { q: 'Show the full similar-triangle scaling from the 3-4-5 anchor to the 8 m flagpole problem, with a diagram.', solution: ['Split: the anchor triangle is 3-4-5 with $\\tan\\theta = \\frac{3}{4} = 0.75$.', 'Take: the flagpole triangle has adjacent 8 m, so the scale factor is $\\frac{8}{4} = 2$.', 'Now, every side doubles: opposite $3 \\times 2 = 6\\ \\text{m}$, hypotenuse $5 \\times 2 = 10\\ \\text{m}$.', 'Hence the ratio survived the scaling untouched — $\\tan\\theta = 0.75$ still — and the height fell out as 6 m.'], answer: 'Scale factor 2: the 6-8-10 triangle, height 6 m, ratio 0.75 unchanged', figures: [{ caption: 'The similar-triangle scaling map: one anchor angle, two baselines, one unchanged ratio', svg: pf1Svg(520, 200, 'Similar triangles scaling map from the 3-4-5 anchor to the flagpole triangle', [
-          pf1Line(60, 150, 200, 150, c1.ink, 2.5),
-          pf1Line(200, 150, 200, 100, c1.green, 4),
-          pf1Line(60, 150, 200, 100, c1.amber, 2),
-          pf1Txt(130, 168, '3-4-5 anchor', 11, c1.ink, 'middle'),
-          pf1Txt(240, 122, 'tan = 3/4 = 0.75', 11.5, c1.orange, 'middle', '700'),
-          pf1Arrow(215, 122, 265, 122, c1.mid, 2),
-          pf1Txt(240, 108, 'scale x2', 10, c1.mid, 'middle'),
-          pf1Line(265, 170, 465, 170, c1.ink, 2.5),
-          pf1Line(465, 170, 465, 70, c1.green, 4.5),
-          pf1Line(265, 170, 465, 70, c1.amber, 2.5),
-          pf1Txt(365, 188, '6-8-10 flagpole triangle', 11, c1.ink, 'middle'),
-          pf1Txt(482, 120, '6 m', 11.5, c1.green, 'start', '700'),
-          pf1Txt(365, 60, 'tan still 0.75', 11.5, c1.tealInk, 'middle', '700'),
+        { q: 'Show the full similar-triangle scaling from the 3-4-5 anchor to the 8 m flagpole problem, with a diagram.', solution: ['Split: the anchor triangle is 3-4-5 with $\\tan\\theta = \\frac{3}{4} = 0.75$.', 'Take: the flagpole triangle has adjacent 8 m, so the scale factor is $\\frac{8}{4} = 2$.', 'Now, every side doubles: opposite $3 \\times 2 = 6\\ \\text{m}$, hypotenuse $5 \\times 2 = 10\\ \\text{m}$.', 'Hence the ratio survived the scaling untouched — $\\tan\\theta = 0.75$ still — and the height fell out as 6 m.'], answer: 'Scale factor 2: the 6-8-10 triangle, height 6 m, ratio 0.75 unchanged', figures: [{ caption: 'The similar-triangle scaling map: one anchor angle, two baselines, one unchanged ratio', svg: pf4Svg(520, 200, 'Similar triangles scaling map from the 3-4-5 anchor to the flagpole triangle', [
+          pf4Line(60, 150, 200, 150, c4.ink, 2.5),
+          pf4Line(200, 150, 200, 100, c4.green, 4),
+          pf4Line(60, 150, 200, 100, c4.amber, 2),
+          pf4Txt(130, 168, '3-4-5 anchor', 11, c4.ink, 'middle'),
+          pf4Txt(240, 122, 'tan = 3/4 = 0.75', 11.5, c4.orange, 'middle', '700'),
+          pf4Arrow(215, 122, 265, 122, c4.mid, 2),
+          pf4Txt(240, 108, 'scale x2', 10, c4.mid, 'middle'),
+          pf4Line(265, 170, 465, 170, c4.ink, 2.5),
+          pf4Line(465, 170, 465, 70, c4.green, 4.5),
+          pf4Line(265, 170, 465, 70, c4.amber, 2.5),
+          pf4Txt(365, 188, '6-8-10 flagpole triangle', 11, c4.ink, 'middle'),
+          pf4Txt(482, 120, '6 m', 11.5, c4.green, 'start', '700'),
+          pf4Txt(365, 60, 'tan still 0.75', 11.5, c4.tealInk, 'middle', '700'),
         ]) }] },
         { q: 'A heating curve reads 21.0 degrees Celsius at 0 min, 24.0 at 2 min, 27.0 at 4 min. Compute the slope with units and state what physical quantity it carries.', solution: ['Take: rise $= 27.0 - 21.0 = 6.0$ degrees over run $= 4 - 0 = 4\\ \\text{min}$.', 'Now, $\\frac{6.0}{4} = 1.5$.', 'Attach units: degrees Celsius per minute.', 'Hence the slope is $1.5\\ \\text{deg/min}$ \\u2014 the heating rate; the same slope-logic as the runner, one quantity swapped.'], answer: '$1.5\\ \\text{deg/min}$, the rate of temperature rise' },
       ] },
       { level: 'L6', questions: [
-        { q: 'On x = 3t\u00b2, argue from the pinned numbers why the tangent at 2 s is the better representative of the motion at that instant than the 0-to-2 secant.', solution: ['Split: the secant averages a whole interval; the tangent speaks for one instant.', 'Take: the interval\\u2019s average is $\\frac{12 - 0}{2} = 6\\ \\text{m/s}$, blending the slow start with the fast finish.', 'Now, at the 2 s mark itself the curve\\u2019s steepness is $6t = 12\\ \\text{m/s}$ \\u2014 twice the interval average.', 'Check: the average of 0-to-1 and 1-to-2 secants (3 and 9) is 6, confirming the blend.', 'Hence the tangent is the motion\u2019s truth AT the point; the secant is the interval\\u2019s bookkeeping \\u2014 12 versus 6, both honest, different questions.'], answer: 'The tangent carries the instant (12 m/s); the secant averages the interval (6 m/s)', figures: [{ caption: 'Secant versus tangent on x = 3t\u00b2: the interval average and the instant truth, 6 against 12', svg: pf1Svg(520, 210, 'Secant versus tangent mini graph on the 3t-squared curve', [
-          pf1Line(60, 160, 480, 160, c1.ink, 2),
-          pf1Line(60, 160, 60, 40, c1.ink, 2),
-          pf1Line(60, 160, 140, 160, c1.orange, 3),
-          pf1Line(140, 160, 175, 128, c1.orange, 3),
-          pf1Line(175, 128, 210, 64, c1.orange, 3),
-          pf1Txt(270, 145, 'x = 3t\u00b2', 12, c1.orange, 'middle', '700'),
-          pf1Line(60, 160, 230, 112, c1.mid, 2, '6 4'),
-          pf1Txt(205, 176, 'secant: avg 6 m/s', 10.5, c1.mid, 'middle'),
-          pf1Line(158, 128, 305, 40, c1.amber, 2.5),
-          pf1Circle(210, 64, 4.5, c1.amber),
-          pf1Txt(330, 55, 'tangent: 12 m/s at 2 s', 10.5, c1.amber, 'middle'),
-          pf1Txt(270, 195, 'both slopes honest \\u2014 different questions', 10.5, c1.tealInk, 'middle'),
+        { q: 'On x = 3t\u00b2, argue from the pinned numbers why the tangent at 2 s is the better representative of the motion at that instant than the 0-to-2 secant.', solution: ['Split: the secant averages a whole interval; the tangent speaks for one instant.', 'Take: the interval\\u2019s average is $\\frac{12 - 0}{2} = 6\\ \\text{m/s}$, blending the slow start with the fast finish.', 'Now, at the 2 s mark itself the curve\\u2019s steepness is $6t = 12\\ \\text{m/s}$ \\u2014 twice the interval average.', 'Check: the average of 0-to-1 and 1-to-2 secants (3 and 9) is 6, confirming the blend.', 'Hence the tangent is the motion\u2019s truth AT the point; the secant is the interval\\u2019s bookkeeping \\u2014 12 versus 6, both honest, different questions.'], answer: 'The tangent carries the instant (12 m/s); the secant averages the interval (6 m/s)', figures: [{ caption: 'Secant versus tangent on x = 3t\u00b2: the interval average and the instant truth, 6 against 12', svg: pf4Svg(520, 210, 'Secant versus tangent mini graph on the 3t-squared curve', [
+          pf4Line(60, 160, 480, 160, c4.ink, 2),
+          pf4Line(60, 160, 60, 40, c4.ink, 2),
+          pf4Line(60, 160, 140, 160, c4.orange, 3),
+          pf4Line(140, 160, 175, 128, c4.orange, 3),
+          pf4Line(175, 128, 210, 64, c4.orange, 3),
+          pf4Txt(270, 145, 'x = 3t\u00b2', 12, c4.orange, 'middle', '700'),
+          pf4Line(60, 160, 230, 112, c4.mid, 2, '6 4'),
+          pf4Txt(205, 176, 'secant: avg 6 m/s', 10.5, c4.mid, 'middle'),
+          pf4Line(158, 128, 305, 40, c4.amber, 2.5),
+          pf4Circle(210, 64, 4.5, c4.amber),
+          pf4Txt(330, 55, 'tangent: 12 m/s at 2 s', 10.5, c4.amber, 'middle'),
+          pf4Txt(270, 195, 'both slopes honest \\u2014 different questions', 10.5, c4.tealInk, 'middle'),
         ]) }] },
         { q: 'A classmate reads the runner\u2019s graph and reports \u201cthe speed is 5\u201d. Repair the statement in the toolkit\u2019s terms.', solution: ['Split: a bare 5 is half a quantity \\u2014 no unit, no quantity named.', 'Take: the graph\\u2019s axes are position in metres against time in seconds, so the slope\u2019s units are m/s.', 'Now, the repaired claim: the runner\\u2019s speed is $5\\ \\text{m/s}$, constant across the recorded four seconds.', 'Hence the repair attaches quantity, value and unit \\u2014 the chapter\\u2019s first habit \\u2014 and the claim becomes testable.'], answer: 'The speed is $5\\ \\text{m/s}$ \\u2014 quantity, value and unit attached' },
       ] },

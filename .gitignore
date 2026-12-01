@@ -1065,3 +1065,8 @@ server.log
 !/scripts/e2e-fchem-25.page.js
 !/scripts/e2e-fchem-26.page.js
 !/scripts/e2e-fchem-2R.page.js
+
+# physics run 3 (foundation-physics ch.1): harness generator + assembler + chapter verifier
+!/scripts/gen_pf_harnesses.py
+!/scripts/assemble_pf1.py
+!/scripts/verify-pf-ch01.ts

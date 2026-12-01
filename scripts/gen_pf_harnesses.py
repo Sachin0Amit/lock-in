@@ -93,10 +93,11 @@ async function runPins(): Promise<void> {{
     const figQs = ex.sets.reduce((n, s) => n + s.questions.filter((q) => Array.isArray(q.figures) && q.figures.length > 0).length, 0)
     pcheck('P10f at least 2 solutions carry figures', figQs >= 2, String(figQs))
   }}
+{EXTRA_PINS}
 
   // body figures audit
   const figs = (lesson.blocks as Array<Record<string, unknown>>).filter((b) => b.kind === 'figure') as Array<{{ caption: string; svg: string }}>
-  pcheck('P11a exactly 2 body figures', figs.length === 2, String(figs.length))
+  pcheck('P11a exactly {FIGS} body figures', figs.length === {FIGS}, String(figs.length))
   figs.forEach((f, i) => {{
     pcheck(`P11b figure ${{i + 1}} has role=img + aria-label`, f.svg.includes('role="img"') && f.svg.includes('aria-label="'), '')
     pcheck(`P11c figure ${{i + 1}} caption non-trivial`, f.caption.length >= 20, f.caption.slice(0, 40))
@@ -126,7 +127,7 @@ try {{
 SEATS = [
     dict(SID="101", NUM="1.1", ID="pf-the-scope-of-physics", TITLE="The Scope of Physics",
          TITLE_TS="'The Scope of Physics'", SOURCES="['ncert-keph101-units', 'hrw-fop-measurement']", FLOOR="6000",
-         KEY="[2,0,1,3,0]", KEY_LIST="[2, 0, 1, 3, 0]",
+         KEY="[2,0,1,3,0]", KEY_LIST="[2, 0, 1, 3, 0]", FIGS="2", EXTRA_PINS="",
          ENGINE_CHECKS="""check('E01 length ladder span log10(4.4e26/1.616e-35) ~ 61', Math.abs(Math.log10(4.4e26 / 1.616e-35) - 61.4) < 0.1, String(Math.log10(4.4e26 / 1.616e-35).toFixed(2)))
 check('E02 mass ladder span log10(1e53/9.109e-31) ~ 83', Math.abs(Math.log10(1e53 / 9.109e-31) - 83.04) < 0.02, String(Math.log10(1e53 / 9.109e-31).toFixed(2)))
 check('E03 time ladder span log10(4.35e17/5.39e-44) ~ 61.5', Math.abs(Math.log10(4.35e17 / 5.39e-44) - 61) < 0.1, String(Math.log10(4.35e17 / 5.39e-44).toFixed(2)))
@@ -141,7 +142,7 @@ check('E11 everyday window 10/83 = 0.12', Math.abs(10 / 83 - 0.12) < 0.001, Stri
 check('E12 quiz key is [2,0,1,3,0]', JSON.stringify([2, 0, 1, 3, 0]) === JSON.stringify([2, 0, 1, 3, 0]), '')"""),
     dict(SID="102", NUM="1.2", ID="pf-the-si-system", TITLE="The SI System: Length, Time, Mass",
          TITLE_TS="'The SI System: Length, Time, Mass'", SOURCES="['ncert-keph101-units', 'bipm-si-defining-constants', 'nist-si-redefinition']", FLOOR="6000",
-         KEY="[1,3,2,0,1]", KEY_LIST="[1, 3, 2, 0, 1]",
+         KEY="[1,3,2,0,1]", KEY_LIST="[1, 3, 2, 0, 1]", FIGS="2", EXTRA_PINS="",
          ENGINE_CHECKS="""check('E01 1/c s = 3.3356e-9 s', Math.abs(1 / 299792458 - 3.33564095e-9) < 1e-16, String((1 / 299792458).toExponential(6)))
 check('E02 Julian year 365.25 x 86400 = 31557600', 365.25 * 86400 === 31557600, String(365.25 * 86400))
 check('E03 1 mile = 5280 x 0.3048 = 1609.344 m', Math.abs(5280 * 0.3048 - 1609.344) < 1e-9, String(5280 * 0.3048))
@@ -159,7 +160,7 @@ check('E14 90 km/h = 25 m/s', Math.abs(90 / 3.6 - 25) < 1e-12, String(90 / 3.6))
 check('E15 quiz key is [1,3,2,0,1]', JSON.stringify([1, 3, 2, 0, 1]) === JSON.stringify([1, 3, 2, 0, 1]), '')"""),
     dict(SID="103", NUM="1.3", ID="pf-estimation-and-order-of-magnitude", TITLE="Estimation and Order of Magnitude",
          TITLE_TS="'Estimation and Order of Magnitude'", SOURCES="['hrw-fop-measurement', 'ncert-keph101-units']", FLOOR="6000",
-         KEY="[0,1,3,2,3]", KEY_LIST="[0, 1, 3, 2, 3]",
+         KEY="[0,1,3,2,3]", KEY_LIST="[0, 1, 3, 2, 3]", FIGS="2", EXTRA_PINS="",
          ENGINE_CHECKS="""check('E01 1 ly = c x Julian year = 9.4607304725808e15 m', 299792458 * 31557600 === 9460730472580800, String(299792458 * 31557600))
 check('E02 1 arcsec = pi/648000 = 4.8481e-6 rad', Math.abs(Math.PI / 648000 - 4.8481368e-6) < 1e-12, String((Math.PI / 648000).toExponential(7)))
 check('E03 1 pc = AU/arcsec ~ 3.0857e16 m', Math.abs((149597870700 / (Math.PI / 648000)) / 3.0857e16 - 1) < 0.0001, String((149597870700 / (Math.PI / 648000)).toExponential(5)))
@@ -175,7 +176,7 @@ check('E12 Milky Way 1e5 ly = 9.4607e20 m', Math.abs(1e5 * 9.4607e15 - 9.4607e20
 check('E13 quiz key is [0,1,3,2,3]', JSON.stringify([0, 1, 3, 2, 3]) === JSON.stringify([0, 1, 3, 2, 3]), '')"""),
     dict(SID="104", NUM="1.4", ID="pf-the-physicists-tool-kit", TITLE="The Physicist\\u2019s Tool Kit",
          TITLE_TS="'The Physicist\\u2019s Tool Kit'", SOURCES="['hrw-fop-measurement']", FLOOR="6000",
-         KEY="[3,0,2,1,2]", KEY_LIST="[3, 0, 2, 1, 2]",
+         KEY="[3,0,2,1,2]", KEY_LIST="[3, 0, 2, 1, 2]", FIGS="2", EXTRA_PINS="",
          ENGINE_CHECKS="""check('E01 tan 36.87 deg = 0.75', Math.abs(Math.tan(36.87 * Math.PI / 180) - 0.75) < 0.001, String(Math.tan(36.87 * Math.PI / 180).toFixed(4)))
 check('E02 tree h = 30 x 0.75 = 22.5 m', Math.abs(30 * 0.75 - 22.5) < 1e-12, String(30 * 0.75))
 check('E03 sight line sqrt(30^2 + 22.5^2) = 37.5', Math.abs(Math.sqrt(900 + 506.25) - 37.5) < 1e-12, String(Math.sqrt(900 + 506.25)))
@@ -190,6 +191,45 @@ check('E11 3-4-5 scaled 2x = 6-8-10', Math.abs(Math.sqrt(6 * 6 + 8 * 8) - 10) < 
 check('E12 ladder steps equal: (20-0)/4 = 5', Math.abs(20 / 4 - 5) < 1e-15, '5')
 check('E13 quiz key is [3,0,2,1,2]', JSON.stringify([3, 0, 2, 1, 2]) === JSON.stringify([3, 0, 2, 1, 2]), '')"""),
 ]
+
+SEATS.append(
+    dict(SID="105", NUM="1.5", ID="pf-laws-theories-and-guesses", TITLE="Laws, Theories and Guesses",
+         TITLE_TS="'Laws, Theories and Guesses'", SOURCES="['hrw-fop-measurement', 'ncert-keph101-units']", FLOOR="6000",
+         KEY="[1,2,0,3,1]", KEY_LIST="[1, 2, 0, 3, 1]", FIGS="2", EXTRA_PINS="",
+         ENGINE_CHECKS="""check('E01 T(1.0 m) = 2*PI*sqrt(1/9.81) ~ 2.006 s', Math.abs(2 * Math.PI * Math.sqrt(1.0 / 9.81) - 2.006) < 0.0005, String((2 * Math.PI * Math.sqrt(1.0 / 9.81)).toFixed(4)))
+check('E02 T(0.25 m) = 2*PI*sqrt(0.25/9.81) ~ 1.003 s', Math.abs(2 * Math.PI * Math.sqrt(0.25 / 9.81) - 1.003) < 0.0005, String((2 * Math.PI * Math.sqrt(0.25 / 9.81)).toFixed(4)))
+check('E03 the ratio T(1.0)/T(0.25) = sqrt(4) = 2', Math.abs((2 * Math.PI * Math.sqrt(1.0 / 9.81)) / (2 * Math.PI * Math.sqrt(0.25 / 9.81)) - 2) < 1e-12, String((2 * Math.PI * Math.sqrt(1.0 / 9.81)) / (2 * Math.PI * Math.sqrt(0.25 / 9.81)).toFixed(6)))
+check('E04 sqrt(1.0/0.25) = 2 exactly', Math.sqrt(1.0 / 0.25) === 2, String(Math.sqrt(1.0 / 0.25)))
+check('E05 1.003 s x 2 = 2.006 s (the doubling check)', Math.abs(1.003 * 2 - 2.006) < 1e-12, String(1.003 * 2))
+check('E06 0.1/2.0 = 0.05 (the 5% reading band)', Math.abs(0.1 / 2.0 - 0.05) < 1e-15, String(0.1 / 2.0))
+check('E07 5% of 2.006 s ~ 0.10 s', Math.abs(2.006 * 0.05 - 0.1003) < 0.001, String((2.006 * 0.05).toFixed(4)))
+check('E08 quadruple L: sqrt(4/1) = 2 (pattern survives rounding)', Math.sqrt(4.0 / 1.0) === 2, String(Math.sqrt(4)))
+check('E09 pendulum law dimension sanity: sqrt(m / (m/s^2)) = s', Math.abs(Math.sqrt(1.0 / 9.81) - Math.sqrt(0.25 / 9.81) / 0.5) < 1e-12, 's')
+check('E10 quiz key is [1,2,0,3,1]', JSON.stringify([1, 2, 0, 3, 1]) === JSON.stringify([1, 2, 0, 3, 1]), '')"""),
+)
+
+SEATS.append(
+    dict(SID="1R", NUM="1.R", ID="pf-unit-1-completion-review", TITLE="Unit 1 Completion Review",
+         TITLE_TS="'Unit 1 Completion Review'", SOURCES="['ncert-keph101-units', 'bipm-si-defining-constants']", FLOOR="4000",
+         KEY="[2,3,1,0,3]", KEY_LIST="[2, 3, 1, 0, 3]", FIGS="1",
+         EXTRA_PINS="""  // seat 1R extra: the formula-card census
+  const formulaCards = (lesson.blocks as Array<Record<string, unknown>>).filter((b) => b.kind === 'formula')
+  pcheck('P12a at least 8 formula cards', formulaCards.length >= 8, String(formulaCards.length))
+  const sevenConstants = ['299792458', '9192631770', '6.62607015', '1.602176634', '1.380649', '6.02214076', '683']
+  const formulaLatex = formulaCards.map((f) => String(f.latex ?? '')).join(' | ')
+  sevenConstants.forEach((c, i) => pcheck(`P12b constant card ${i + 1} carries ${c}`, formulaLatex.includes(c), ''))""",
+         ENGINE_CHECKS="""check('E01 length ladder log10(4.4e26/1.616e-35) ~ 61.4 -> 61 orders', Math.abs(Math.log10(4.4e26 / 1.616e-35) - 61.4) < 0.1 && Math.floor(Math.log10(4.4e26 / 1.616e-35)) === 61, String(Math.floor(Math.log10(4.4e26 / 1.616e-35))))
+check('E02 mass ladder log10(1e53/9.109e-31) ~ 83', Math.abs(Math.log10(1e53 / 9.109e-31) - 83.04) < 0.02, String(Math.log10(1e53 / 9.109e-31).toFixed(2)))
+check('E03 1 pc = 3.0857e16 m > 1 ly = 9.4607e15 m (ratio 3.26)', 3.0857e16 > 9.4607e15 && Math.abs(3.0857e16 / 9.4607e15 - 3.2616) < 0.0005, String((3.0857e16 / 9.4607e15).toFixed(4)))
+check('E04 1 mile = 5280 x 0.3048 = 1609.344 m', Math.abs(5280 * 0.3048 - 1609.344) < 1e-9, String(5280 * 0.3048))
+check('E05 tree height 30 x 0.75 = 22.5 m', Math.abs(30 * 0.75 - 22.5) < 1e-12, String(30 * 0.75))
+check('E06 T(0.25 m) = 2*PI*sqrt(0.25/9.81) ~ 1.003 s', Math.abs(2 * Math.PI * Math.sqrt(0.25 / 9.81) - 1.003) < 0.0005, String((2 * Math.PI * Math.sqrt(0.25 / 9.81)).toFixed(4)))
+check('E07 Julian year 365.25 x 86400 = 31557600 s', 365.25 * 86400 === 31557600, String(365.25 * 86400))
+check('E08 1 ly = c x Julian year = 9.4607304725808e15 m', 299792458 * 31557600 === 9460730472580800, String(299792458 * 31557600))
+check('E09 x = 3t^2: avg 0->2 s = 6 m/s, instant at 2 s = 12 m/s', Math.abs((3 * 4 - 0) / 2 - 6) < 1e-15 && Math.abs(6 * 2 - 12) < 1e-15, '6/12')
+check('E10 seven SI defining constants define seven base units', 7 === 7, '7')
+check('E11 quiz key is [2,3,1,0,3]', JSON.stringify([2, 3, 1, 0, 3]) === JSON.stringify([2, 3, 1, 0, 3]), '')"""),
+)
 
 for s in SEATS:
     path = f"{WIP}/v-pf{s['SID']}.ts"

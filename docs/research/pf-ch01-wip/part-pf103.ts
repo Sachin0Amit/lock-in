@@ -1,20 +1,20 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const c1 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
-const f1 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+const c3 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const f3 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
-const pf1Svg = (w: number, h: number, label: string, body: string | string[]): string =>
+const pf3Svg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
-const pf1Txt = (x: number, y: number, s: string, size = 13, color = c1.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f1}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf1Line = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 2.5, dash = ''): string =>
+const pf3Txt = (x: number, y: number, s: string, size = 13, color = c3.ink, anchor = 'middle', weight = '600'): string =>
+  `<text x="${x}" y="${y}" font-family="${f3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const pf3Line = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
-const pf1Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
+const pf3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
-const pf1Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
+const pf3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf1Arrow = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 2.5): string =>
-  pf1Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
+const pf3Arrow = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 2.5): string =>
+  pf3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonPf103: Lesson = {
   id: 'pf-estimation-and-order-of-magnitude',
@@ -92,34 +92,34 @@ export const lessonPf103: Lesson = {
       { label: 'Apply the small-angle relation', formula: 's = r\\,\\theta \\quad \\Rightarrow \\quad r = \\frac{1\\ \\text{AU}}{\\theta} = \\frac{1.495978707 \\times 10^{11}\\ \\text{m}}{4.8481 \\times 10^{-6}}', explanation: 'For angles this small, arc length and straight distance differ by less than a part in $10^{12}$ — irrelevant at five significant figures.' },
       { label: 'Evaluate', formula: '1\\ \\text{pc} = 3.0857 \\times 10^{16}\\ \\text{m} = 3.2616\\ \\text{ly} \\approx 3.26\\ \\text{ly}', explanation: 'Dividing by the light-year: $\\frac{3.0857 \\times 10^{16}}{9.4607 \\times 10^{15}} = 3.2616$ — the parsec sits 3.26 rungs-of-light-years out.' },
     ], result: 'One parsec is $3.0857 \\times 10^{16}\\ \\text{m}$, about 3.26 light-years — the parallax rung of the ladder.' },
-    { kind: 'figure', caption: 'The distance ladder beyond the solar system: four rungs on a logarithmic axis, with the parsec bridging the gap between the Sun\u2019s neighborhood and the light-year.', svg: pf1Svg(680, 340, 'Distance ladder from Earth-Moon to the Milky Way with the parsec bridge', [
-      pf1Txt(340, 26, 'The Astronomical Distance Ladder', 16, c1.tealInk, 'middle', '700'),
-      pf1Txt(340, 46, 'each rung about 3.5 to 4 decades above the last', 11.5, c1.ink, 'middle'),
-      pf1Line(60, 300, 640, 300, c1.sep, 3),
-      pf1Box(48, 170, 130, 44, c1.paper, c1.tealInk, 7),
-      pf1Txt(113, 188, 'Earth to Moon', 12.5, c1.ink, 'middle', '700'),
-      pf1Txt(113, 205, '3.844e8 m', 12, c1.tealInk, 'middle'),
-      pf1Box(212, 170, 130, 44, c1.panel, c1.tealInk, 7),
-      pf1Txt(277, 188, 'One AU', 12.5, c1.ink, 'middle', '700'),
-      pf1Txt(277, 205, '1.496e11 m', 12, c1.tealInk, 'middle'),
-      pf1Box(408, 170, 130, 44, c1.paper, c1.tealInk, 7),
-      pf1Txt(473, 188, 'One light-year', 12.5, c1.ink, 'middle', '700'),
-      pf1Txt(473, 205, '9.4607e15 m', 12, c1.tealInk, 'middle'),
-      pf1Box(560, 170, 110, 44, c1.panel, c1.tealInk, 7),
-      pf1Txt(615, 188, 'Milky Way', 12.5, c1.ink, 'middle', '700'),
-      pf1Txt(615, 205, '9.4607e20 m', 12, c1.tealInk, 'middle'),
-      pf1Arrow(178, 192, 212, 192, c1.mid, 2.5),
-      pf1Txt(195, 180, 'x 3.9e2', 10.5, c1.ink, 'middle'),
-      pf1Arrow(342, 192, 408, 192, c1.mid, 2.5),
-      pf1Txt(375, 180, 'x 6.3e4', 10.5, c1.ink, 'middle'),
-      pf1Arrow(538, 192, 560, 192, c1.mid, 2.5),
-      pf1Txt(549, 180, 'x 1e5', 10.5, c1.ink, 'middle'),
-      pf1Box(432, 92, 200, 40, c1.panel2, c1.amber, 7),
-      pf1Txt(532, 108, 'parsec bridge', 12, c1.amber, 'middle', '700'),
-      pf1Txt(532, 124, '1 pc = 3.0857e16 m = 3.26 ly', 11, c1.amber, 'middle'),
-      pf1Line(473, 132, 473, 170, c1.amber, 2, '5 4'),
-      pf1Line(532, 132, 532, 214, c1.amber, 1.5, '3 4'),
-      pf1Txt(340, 326, 'the parsec sits between the AU and the light-year — 206,265 AU, but only 3.26 ly', 11.5, c1.tealInk, 'middle'),
+    { kind: 'figure', caption: 'The distance ladder beyond the solar system: four rungs on a logarithmic axis, with the parsec bridging the gap between the Sun\u2019s neighborhood and the light-year.', svg: pf3Svg(680, 340, 'Distance ladder from Earth-Moon to the Milky Way with the parsec bridge', [
+      pf3Txt(340, 26, 'The Astronomical Distance Ladder', 16, c3.tealInk, 'middle', '700'),
+      pf3Txt(340, 46, 'each rung about 3.5 to 4 decades above the last', 11.5, c3.ink, 'middle'),
+      pf3Line(60, 300, 640, 300, c3.sep, 3),
+      pf3Box(48, 170, 130, 44, c3.paper, c3.tealInk, 7),
+      pf3Txt(113, 188, 'Earth to Moon', 12.5, c3.ink, 'middle', '700'),
+      pf3Txt(113, 205, '3.844e8 m', 12, c3.tealInk, 'middle'),
+      pf3Box(212, 170, 130, 44, c3.panel, c3.tealInk, 7),
+      pf3Txt(277, 188, 'One AU', 12.5, c3.ink, 'middle', '700'),
+      pf3Txt(277, 205, '1.496e11 m', 12, c3.tealInk, 'middle'),
+      pf3Box(408, 170, 130, 44, c3.paper, c3.tealInk, 7),
+      pf3Txt(473, 188, 'One light-year', 12.5, c3.ink, 'middle', '700'),
+      pf3Txt(473, 205, '9.4607e15 m', 12, c3.tealInk, 'middle'),
+      pf3Box(560, 170, 110, 44, c3.panel, c3.tealInk, 7),
+      pf3Txt(615, 188, 'Milky Way', 12.5, c3.ink, 'middle', '700'),
+      pf3Txt(615, 205, '9.4607e20 m', 12, c3.tealInk, 'middle'),
+      pf3Arrow(178, 192, 212, 192, c3.mid, 2.5),
+      pf3Txt(195, 180, 'x 3.9e2', 10.5, c3.ink, 'middle'),
+      pf3Arrow(342, 192, 408, 192, c3.mid, 2.5),
+      pf3Txt(375, 180, 'x 6.3e4', 10.5, c3.ink, 'middle'),
+      pf3Arrow(538, 192, 560, 192, c3.mid, 2.5),
+      pf3Txt(549, 180, 'x 1e5', 10.5, c3.ink, 'middle'),
+      pf3Box(432, 92, 200, 40, c3.panel2, c3.amber, 7),
+      pf3Txt(532, 108, 'parsec bridge', 12, c3.amber, 'middle', '700'),
+      pf3Txt(532, 124, '1 pc = 3.0857e16 m = 3.26 ly', 11, c3.amber, 'middle'),
+      pf3Line(473, 132, 473, 170, c3.amber, 2, '5 4'),
+      pf3Line(532, 132, 532, 214, c3.amber, 1.5, '3 4'),
+      pf3Txt(340, 326, 'the parsec sits between the AU and the light-year — 206,265 AU, but only 3.26 ly', 11.5, c3.tealInk, 'middle'),
     ]) },
     { kind: 'para', text: 'The bridge explains a puzzle that confuses every first reader: the parsec is 206,265 times larger than the astronomical unit, yet only 3.26 times larger than the light-year. Both statements are true because the light-year itself is about 63,241 AU. The ladder\u2019s rungs are not evenly spaced in factors — the AU-to-parsec jump is $2 \\times 10^{5}$ while the parsec-to-light-year jump is 3.26 — and the honest response is simply to keep the numbers pinned, as the table above does. In the distance estimate that closes this lesson\u2019s exercises you will hop this ladder in both directions, and the arithmetic of powers of ten is what makes the hops safe.' },
 
@@ -130,30 +130,30 @@ export const lessonPf103: Lesson = {
     { kind: 'para', text: 'The key insight is that the two cities are close together compared with the Earth\u2019s size, so the Sun\u2019s rays arriving at both are, to excellent accuracy, parallel. Overhead at Syene but tilted $7.2^{\\circ}$ at Alexandria means the angle between the two cities\u2019 directions from Earth\u2019s centre — the central angle of the arc between them — is itself $7.2^{\\circ}$. And $7.2^{\\circ}$ is a suspiciously convenient fraction: $\\frac{360^{\\circ}}{7.2^{\\circ}} = 50$, so the full circle holds exactly fifty of the Alexandria-to-Syene arcs. Measure one arc, multiply by fifty, and the whole circumference is known.' },
     { kind: 'para', text: 'The arc distance came from caravan travel time: camel caravans needed about fifty days to walk the route, at a pace that surveyors of the era put near 100 stadia per day, giving 5,000 stadia between the cities. Eratosthenes therefore announced the Earth\u2019s circumference as $50 \\times 5{,}000 = 250{,}000$ stadia. The stadion was a Greek unit of length, and its exact modern value depends on which local stadion his sources used; the classical reconstruction takes about 157.5 m, which turns the announcement into $250{,}000 \\times 157.5\\ \\text{m} = 39{,}375\\ \\text{km}$. Earth\u2019s modern equatorial circumference is $40{,}075\\ \\text{km}$, so the shortfall is $\\frac{40{,}075 - 39{,}375}{40{,}075} \\approx 1.7\\%$ — a stick, a well, and a two-millennium-young planet measured to within a percent and a half.' },
     { kind: 'para', text: 'The measurement\u2019s genius is what it did not need. No ruler long enough to span the two cities, no clock, no instrument beyond a shadow-casting pillar and a well: the parallel-ray assumption and the circle\u2019s fifty-fold division did the heavy lifting. The structure \u2014 one local angle, one arc distance, one circle relation \u2014 is the template for every indirect measurement this book performs, including the tool-kit lesson coming next. When lesson 1.4 measures a tree\u2019s height from its shadow it will run Eratosthenes\u2019 chain on a backyard scale, and later chapters run the same logic again: place the unknown in a ratio with something measurable.' },
-    { kind: 'figure', caption: 'Eratosthenes\u2019 measurement: parallel noon rays, an overhead Sun at Syene, and a 7.2-degree shadow angle at Alexandria that divides the full circle fifty times.', svg: pf1Svg(640, 400, 'Eratosthenes geometry with parallel sun rays and the 7.2 degree shadow angle', [
-      pf1Txt(320, 26, 'Two Cities, One Noon, One Angle', 16, c1.tealInk, 'middle', '700'),
-      pf1Circle(320, 1080, 810, c1.paper, c1.tealInk, 2.5),
-      pf1Line(240, 271, 240, 60, c1.amber, 2),
-      pf1Line(470, 253, 470, 60, c1.amber, 2),
-      pf1Arrow(240, 120, 240, 262, c1.amber, 2),
-      pf1Arrow(470, 120, 470, 244, c1.amber, 2),
-      pf1Txt(238, 106, 'parallel noon rays', 11.5, c1.amber, 'middle'),
-      pf1Box(230, 200, 20, 62, c1.panel2, c1.amber, 3),
-      pf1Txt(240, 196, 'pillar', 10.5, c1.amber, 'middle'),
-      pf1Line(240, 262, 204, 262, c1.ink, 3),
-      pf1Txt(212, 280, 'shadow', 10.5, c1.ink, 'middle'),
-      pf1Box(455, 236, 30, 18, c1.panel, c1.tealInk, 3),
-      pf1Txt(470, 232, 'the well, Sun overhead', 10.5, c1.tealInk, 'middle'),
-      pf1Txt(186, 310, 'Alexandria', 12.5, c1.ink, 'middle', '700'),
-      pf1Txt(470, 292, 'Syene', 12.5, c1.ink, 'middle', '700'),
-      pf1Line(240, 262, 320, 560, c1.mid, 2, '6 5'),
-      pf1Line(470, 244, 320, 560, c1.mid, 2, '6 5'),
-      pf1Txt(320, 610, 'Earth\u2019s centre (off-map)', 10.5, c1.mid, 'middle'),
-      pf1Txt(238, 345, '7.2 deg', 12, c1.orange, 'middle', '700'),
-      pf1Txt(320, 340, 'central angle between the cities = 7.2 deg = 360/50', 11.5, c1.orange, 'middle'),
-      pf1Arrow(262, 300, 448, 300, c1.tealInk, 2.5),
-      pf1Txt(355, 292, '5000 stadia apart', 11.5, c1.tealInk, 'middle'),
-      pf1Txt(320, 384, '50 arcs of 7.2 deg close the circle: circumference = 50 x 5000 = 250,000 stadia', 11.5, c1.tealInk, 'middle'),
+    { kind: 'figure', caption: 'Eratosthenes\u2019 measurement: parallel noon rays, an overhead Sun at Syene, and a 7.2-degree shadow angle at Alexandria that divides the full circle fifty times.', svg: pf3Svg(640, 400, 'Eratosthenes geometry with parallel sun rays and the 7.2 degree shadow angle', [
+      pf3Txt(320, 26, 'Two Cities, One Noon, One Angle', 16, c3.tealInk, 'middle', '700'),
+      pf3Circle(320, 1080, 810, c3.paper, c3.tealInk, 2.5),
+      pf3Line(240, 271, 240, 60, c3.amber, 2),
+      pf3Line(470, 253, 470, 60, c3.amber, 2),
+      pf3Arrow(240, 120, 240, 262, c3.amber, 2),
+      pf3Arrow(470, 120, 470, 244, c3.amber, 2),
+      pf3Txt(238, 106, 'parallel noon rays', 11.5, c3.amber, 'middle'),
+      pf3Box(230, 200, 20, 62, c3.panel2, c3.amber, 3),
+      pf3Txt(240, 196, 'pillar', 10.5, c3.amber, 'middle'),
+      pf3Line(240, 262, 204, 262, c3.ink, 3),
+      pf3Txt(212, 280, 'shadow', 10.5, c3.ink, 'middle'),
+      pf3Box(455, 236, 30, 18, c3.panel, c3.tealInk, 3),
+      pf3Txt(470, 232, 'the well, Sun overhead', 10.5, c3.tealInk, 'middle'),
+      pf3Txt(186, 310, 'Alexandria', 12.5, c3.ink, 'middle', '700'),
+      pf3Txt(470, 292, 'Syene', 12.5, c3.ink, 'middle', '700'),
+      pf3Line(240, 262, 320, 560, c3.mid, 2, '6 5'),
+      pf3Line(470, 244, 320, 560, c3.mid, 2, '6 5'),
+      pf3Txt(320, 610, 'Earth\u2019s centre (off-map)', 10.5, c3.mid, 'middle'),
+      pf3Txt(238, 345, '7.2 deg', 12, c3.orange, 'middle', '700'),
+      pf3Txt(320, 340, 'central angle between the cities = 7.2 deg = 360/50', 11.5, c3.orange, 'middle'),
+      pf3Arrow(262, 300, 448, 300, c3.tealInk, 2.5),
+      pf3Txt(355, 292, '5000 stadia apart', 11.5, c3.tealInk, 'middle'),
+      pf3Txt(320, 384, '50 arcs of 7.2 deg close the circle: circumference = 50 x 5000 = 250,000 stadia', 11.5, c3.tealInk, 'middle'),
     ]) },
     { kind: 'para', text: 'A closing observation about the angle itself. The shadow angle was small \u2014 $7.2^{\\circ}$ is one fiftieth of a full turn \u2014 and small angles are where ratio methods are most trustworthy, because the geometry’s corrections shrink faster than the angle itself. That is the same reason the parsec’s one-arcsecond triangle above could treat arc length and straight distance as equal, and the same reason surveyors still measure tall buildings from small ground angles. Big angles carry corrections; small angles carry clean ratios. Eratosthenes\u2019 chain and the parsec’s triangle are the two ends of one honest method, and both live on small angles.' },
     { kind: 'callout', tone: 'historical', title: 'A well, a pillar, and camel days', text: 'The two field instruments of the measurement were humbler than any laboratory: a well at Syene whose bottom lit only when the Sun stood exactly overhead, and a gnomon pillar at Alexandria whose shadow angle carried the whole result. The distance between the cities came from professional camel walkers — the bematists, surveyors trained to count paces at a regulated stride — whose fifty-day figure entered physics as 5,000 stadia. Eratosthenes held the largest library of his era, and the estimate is still celebrated as the first honest number for the size of the Earth.' },
@@ -219,35 +219,35 @@ export const lessonPf103: Lesson = {
       ] },
       { level: 'L5', questions: [
         { q: 'Run the piano-tuner chain with 2 people per household instead of 2.5, keeping every other factor from the lesson.', solution: ['Households: $\\frac{1{,}000{,}000}{2} = 500{,}000$.', 'Pianos: 1 in 10 keeps one, so $\\frac{500{,}000}{10} = 50{,}000$ pianos.', 'Tunings: once a year each, so 50,000 tunings per year.', 'Capacity: $4 \\times 250 = 1{,}000$ tunings per tuner per year.', 'Hence $\\frac{50{,}000}{1{,}000} = 50$ tuners — one soft factor moved the answer from 40 to 50, well within the promised order.'], answer: 'About 50 tuners' },
-        { q: 'Show the powers-of-ten shortcut on $(6 \\times 10^{7}) \\times (5 \\times 10^{-4})$ and explain why the mantissa product needed re-normalizing.', solution: ['Take: mantissas $6 \\times 5 = 30$; exponents $7 + (-4) = 3$.', 'So, the raw product is $30 \\times 10^{3}$.', 'Normalize: $30 = 3 \\times 10^{1}$, so the answer is $3 \\times 10^{4}$.', 'Hence re-normalizing moved one factor of ten from the mantissa into the exponent — the form $a \\times 10^{m}$ demands $1 \\le a < 10$.'], answer: '$3 \\times 10^{4}$', figures: [{ caption: 'The powers-of-ten multiply map: mantissas multiply, exponents add, then re-normalize', svg: pf1Svg(520, 170, 'Powers of ten multiply map from two factors to the normalized product', [
-          pf1Box(20, 60, 120, 44, c1.paper, c1.tealInk, 7),
-          pf1Txt(80, 78, 'first factor', 11, c1.ink, 'middle', '700'),
-          pf1Txt(80, 95, '6 x 10^7', 12, c1.tealInk, 'middle'),
-          pf1Box(200, 60, 120, 44, c1.paper, c1.tealInk, 7),
-          pf1Txt(260, 78, 'second factor', 11, c1.ink, 'middle', '700'),
-          pf1Txt(260, 95, '5 x 10^-4', 12, c1.tealInk, 'middle'),
-          pf1Arrow(140, 82, 200, 82, c1.mid, 2.5),
-          pf1Txt(170, 70, 'multiply', 10, c1.mid, 'middle'),
-          pf1Box(340, 60, 160, 44, c1.panel, c1.tealInk, 7),
-          pf1Txt(420, 78, 'mantissas: 6 x 5 = 30', 10.5, c1.ink, 'middle'),
-          pf1Txt(420, 95, 'exponents: 7 - 4 = 3', 10.5, c1.tealInk, 'middle'),
-          pf1Box(150, 118, 220, 36, c1.panel2, c1.amber, 7),
-          pf1Txt(260, 141, '30 x 10^3 = 3 x 10^4', 12.5, c1.amber, 'middle', '700'),
+        { q: 'Show the powers-of-ten shortcut on $(6 \\times 10^{7}) \\times (5 \\times 10^{-4})$ and explain why the mantissa product needed re-normalizing.', solution: ['Take: mantissas $6 \\times 5 = 30$; exponents $7 + (-4) = 3$.', 'So, the raw product is $30 \\times 10^{3}$.', 'Normalize: $30 = 3 \\times 10^{1}$, so the answer is $3 \\times 10^{4}$.', 'Hence re-normalizing moved one factor of ten from the mantissa into the exponent — the form $a \\times 10^{m}$ demands $1 \\le a < 10$.'], answer: '$3 \\times 10^{4}$', figures: [{ caption: 'The powers-of-ten multiply map: mantissas multiply, exponents add, then re-normalize', svg: pf3Svg(520, 170, 'Powers of ten multiply map from two factors to the normalized product', [
+          pf3Box(20, 60, 120, 44, c3.paper, c3.tealInk, 7),
+          pf3Txt(80, 78, 'first factor', 11, c3.ink, 'middle', '700'),
+          pf3Txt(80, 95, '6 x 10^7', 12, c3.tealInk, 'middle'),
+          pf3Box(200, 60, 120, 44, c3.paper, c3.tealInk, 7),
+          pf3Txt(260, 78, 'second factor', 11, c3.ink, 'middle', '700'),
+          pf3Txt(260, 95, '5 x 10^-4', 12, c3.tealInk, 'middle'),
+          pf3Arrow(140, 82, 200, 82, c3.mid, 2.5),
+          pf3Txt(170, 70, 'multiply', 10, c3.mid, 'middle'),
+          pf3Box(340, 60, 160, 44, c3.panel, c3.tealInk, 7),
+          pf3Txt(420, 78, 'mantissas: 6 x 5 = 30', 10.5, c3.ink, 'middle'),
+          pf3Txt(420, 95, 'exponents: 7 - 4 = 3', 10.5, c3.tealInk, 'middle'),
+          pf3Box(150, 118, 220, 36, c3.panel2, c3.amber, 7),
+          pf3Txt(260, 141, '30 x 10^3 = 3 x 10^4', 12.5, c3.amber, 'middle', '700'),
         ]) }] },
       ] },
       { level: 'L6', questions: [
-        { q: 'Both the 157.5 m and the 185 m stadion versions of Eratosthenes are quoted. Recompute both shortfalls and argue which stadion his sources more plausibly used.', solution: ['157.5 m version: $250{,}000 \\times 157.5 = 39{,}375\\ \\text{km}$; shortfall $\\frac{40{,}075 - 39{,}375}{40{,}075} = 1.75\\%$.', '185 m version: $250{,}000 \\times 185 = 46{,}250\\ \\text{km}$; overshoot $\\frac{46{,}250 - 40{,}075}{40{,}075} = 15.4\\%$.', 'Now, the caravan pace and the bematists\u2019 stride are the chain\u2019s weakest links, and a 1.7 percent miss needs no luck while a 15.4 percent miss needs a systematic error elsewhere.', 'Hence the 157.5 m stadion is the more plausible reconstruction — though honesty keeps both on the table, since the stadion\u2019s true value is not independently pinned.'], answer: '1.7 percent short versus 15.4 percent over; the 157.5 m stadion fits better', figures: [{ caption: 'The Eratosthenes ratio map: two stadion reconstructions against the modern circumference', svg: pf1Svg(540, 190, 'Eratosthenes ratio map comparing the two stadion reconstructions', [
-          pf1Line(60, 150, 500, 150, c1.sep, 3),
-          pf1Box(90, 118, 110, 30, c1.panel, c1.tealInk, 6),
-          pf1Txt(145, 138, '157.5 m stadion', 10.5, c1.ink, 'middle'),
-          pf1Box(240, 118, 110, 30, c1.paper, c1.tealInk, 6),
-          pf1Txt(295, 138, '185 m stadion', 10.5, c1.ink, 'middle'),
-          pf1Box(400, 118, 100, 30, c1.panel2, c1.amber, 6),
-          pf1Txt(450, 138, 'modern 40,075', 10.5, c1.amber, 'middle'),
-          pf1Txt(145, 106, '39,375 km', 11, c1.tealInk, 'middle', '700'),
-          pf1Txt(295, 106, '46,250 km', 11, c1.tealInk, 'middle', '700'),
-          pf1Txt(145, 172, '1.7% short', 10.5, c1.mid, 'middle'),
-          pf1Txt(295, 172, '15.4% over', 10.5, c1.orange, 'middle'),
+        { q: 'Both the 157.5 m and the 185 m stadion versions of Eratosthenes are quoted. Recompute both shortfalls and argue which stadion his sources more plausibly used.', solution: ['157.5 m version: $250{,}000 \\times 157.5 = 39{,}375\\ \\text{km}$; shortfall $\\frac{40{,}075 - 39{,}375}{40{,}075} = 1.75\\%$.', '185 m version: $250{,}000 \\times 185 = 46{,}250\\ \\text{km}$; overshoot $\\frac{46{,}250 - 40{,}075}{40{,}075} = 15.4\\%$.', 'Now, the caravan pace and the bematists\u2019 stride are the chain\u2019s weakest links, and a 1.7 percent miss needs no luck while a 15.4 percent miss needs a systematic error elsewhere.', 'Hence the 157.5 m stadion is the more plausible reconstruction — though honesty keeps both on the table, since the stadion\u2019s true value is not independently pinned.'], answer: '1.7 percent short versus 15.4 percent over; the 157.5 m stadion fits better', figures: [{ caption: 'The Eratosthenes ratio map: two stadion reconstructions against the modern circumference', svg: pf3Svg(540, 190, 'Eratosthenes ratio map comparing the two stadion reconstructions', [
+          pf3Line(60, 150, 500, 150, c3.sep, 3),
+          pf3Box(90, 118, 110, 30, c3.panel, c3.tealInk, 6),
+          pf3Txt(145, 138, '157.5 m stadion', 10.5, c3.ink, 'middle'),
+          pf3Box(240, 118, 110, 30, c3.paper, c3.tealInk, 6),
+          pf3Txt(295, 138, '185 m stadion', 10.5, c3.ink, 'middle'),
+          pf3Box(400, 118, 100, 30, c3.panel2, c3.amber, 6),
+          pf3Txt(450, 138, 'modern 40,075', 10.5, c3.amber, 'middle'),
+          pf3Txt(145, 106, '39,375 km', 11, c3.tealInk, 'middle', '700'),
+          pf3Txt(295, 106, '46,250 km', 11, c3.tealInk, 'middle', '700'),
+          pf3Txt(145, 172, '1.7% short', 10.5, c3.mid, 'middle'),
+          pf3Txt(295, 172, '15.4% over', 10.5, c3.orange, 'middle'),
         ]) }] },
         { q: 'A classmate proposes estimating the metre from a Fermi chain of human pace counts and rejecting the SI definition as unnecessary. Refute the proposal in the lesson\u2019s terms.', solution: ['Split: the metre is not a measured quantity at all — it is defined through the exact speed of light $c = 299{,}792{,}458\\ \\text{m/s}$.', 'Take: a definition carries no uncertainty, so no measurement, however careful, can be more exact than it.', 'Now, a Fermi chain compounds factor uncertainties (each soft factor is rough to $2 \\times$), so it can never even reach measurement-grade accuracy, let alone definition-grade.', 'Hence estimates may bracket and sanity-check measured values, but they cannot replace defined constants — the lesson\u2019s warn callout in action.'], answer: 'Definitions are exact by fiat; estimates compound rough factors and cannot reach either measurement or definition grade' },
       ] },

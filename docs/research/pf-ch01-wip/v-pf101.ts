@@ -98,6 +98,7 @@ async function runPins(): Promise<void> {
     pcheck('P10f at least 2 solutions carry figures', figQs >= 2, String(figQs))
   }
 
+
   // body figures audit
   const figs = (lesson.blocks as Array<Record<string, unknown>>).filter((b) => b.kind === 'figure') as Array<{ caption: string; svg: string }>
   pcheck('P11a exactly 2 body figures', figs.length === 2, String(figs.length))
