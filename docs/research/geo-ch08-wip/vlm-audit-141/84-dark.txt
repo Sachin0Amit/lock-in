@@ -1,0 +1,12 @@
+[84-dark] # order (image K = K-th file): [1]=84-vlmfig0-dark.png [2]=84-vlmfig1-dark.png [3]=84-vlmfig2-dark.png [4]=84-vlmfig3-dark.png [5]=84-vlmfig4-dark.png [6]=84-vlmfig5-dark.png [7]=84-vlmfig6-dark.png [8]=84-vlmfig7-dark.png [9]=84-vlmfig8-dark.png (N=9; single call)
+image 1: FAIL - "incircle, r = 1" label overlaps the circumcircle's bottom-left stroke near the base of the triangle
+image 2: PASS
+image 3: FAIL - green dashed vertical line from M₁ extends down through the caption text "the perpendicular bisectors of any two sides..."
+image 4: FAIL - an amber line segment strikes through the caption text "= 1.25 — OI = 1.1180340" in the line "Euler: OI² = R² – 2Rr..."
+image 5: PASS
+image 6: PASS
+image 7: FAIL - red dashed height line passes through the "inradius = R/2 = 2.5" label
+image 8: PASS
+image 9: PASS
+OVERALL: FAIL
+STATUS: AUDITED

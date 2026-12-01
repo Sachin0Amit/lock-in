@@ -1,0 +1,11 @@
+83-vlmfig0-dark.png :: PASS
+83-vlmfig1-dark.png :: FAIL - label "B (1.8, −2.4)" overlaps the solid circle's lower arc (bottom of figure, ~y≈550); the text crosses the circle stroke instead of sitting clear of it.
+83-vlmfig2-dark.png :: PASS
+83-vlmfig3-dark.png :: PASS
+83-vlmfig4-dark.png :: FAIL - the labels "36.8698976°" and "106.2602047°" overlap each other near the center-right (around x≈420, y≈385-400); the bottom "90°" label also crowds/touches the "B (1.8, −2.4)" label area.
+83-vlmfig5-dark.png :: FAIL - the label "OP = 5 (axis)" sits directly on the dashed teal diagonal stroke (center of figure), with the dashed line running through the text; also "AB = 4.8" sits close against the same dashed stroke with insufficient clearance.
+83-vlmfig6-dark.png :: PASS
+83-vlmfig7-dark.png :: PASS
+83-vlmfig8-dark.png :: FAIL - The label "A" at ~(232, 322) sits directly on the orange ladder stroke (overlapping ink); also "A₁" at ~(178, 423) sits very close to/touching the orange ladder line and its dot near (205, 430).
+83-vlmfig9-dark.png :: PASS
+83-vlmfig10-dark.png :: PASS

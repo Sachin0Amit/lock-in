@@ -1,0 +1,16 @@
+[81-dark] # order (image K = K-th file): [1]=81-vlmfig0-dark.png [2]=81-vlmfig1-dark.png [3]=81-vlmfig2-dark.png [4]=81-vlmfig3-dark.png [5]=81-vlmfig4-dark.png [6]=81-vlmfig5-dark.png [7]=81-vlmfig6-dark.png [8]=81-vlmfig7-dark.png [9]=81-vlmfig8-dark.png (N=9; primary incomplete, retried split 5/call)
+# part images [1]-[5] = 81-vlmfig0-dark.png ... 81-vlmfig4-dark.png
+image 1: PASS
+image 2: FAIL - text overlap: orange label "height = 3√3 = 5.1961524" overlaps green label "arc r = 6, centre B" to the right of centre M (both printed on top of each other).
+image 3: PASS
+image 4: FAIL - label "side = r" collides with the green hexagon edge stroke above the bottom vertex (text sits on the line, no clear margin).
+image 5: PASS
+
+OVERALL: FAIL
+# part images [6]-[9] = 81-vlmfig5-dark.png ... 81-vlmfig8-dark.png
+image 1: PASS
+image 2: FAIL - text overlap in left plate: the line "cube: √2 = 1.2599210" is printed directly on top of another text line ("doubled?"), rendering both illegible (bottom-left area, ~y=560)
+image 3: PASS
+image 4: PASS
+OVERALL: FAIL
+STATUS: AUDITED

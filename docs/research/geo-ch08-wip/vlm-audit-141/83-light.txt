@@ -1,0 +1,14 @@
+[83-light] # order (image K = K-th file): [1]=83-vlmfig0-light.png [2]=83-vlmfig1-light.png [3]=83-vlmfig2-light.png [4]=83-vlmfig3-light.png [5]=83-vlmfig4-light.png [6]=83-vlmfig5-light.png [7]=83-vlmfig6-light.png [8]=83-vlmfig7-light.png [9]=83-vlmfig8-light.png [10]=83-vlmfig9-light.png [11]=83-vlmfig10-light.png (N=11; single call)
+image 1: PASS
+image 2: PASS
+image 3: FAIL - the red "90°" label at B sits immediately against/overlapping the "B (1.8, −2.4)" label at bottom of kite; no visible margin between the two texts.
+image 4: PASS
+image 5: FAIL - red "90°" label overlaps the "B (1.8, −2.4)" label at bottom left; and the teal labels "36.8698976°" and "106.2602047°" collide with each other and with the teal angle arc near P.
+image 6: PASS
+image 7: PASS
+image 8: PASS
+image 9: PASS
+image 10: PASS
+image 11: PASS
+OVERALL: FAIL
+STATUS: AUDITED

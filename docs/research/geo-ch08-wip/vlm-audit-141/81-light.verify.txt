@@ -1,0 +1,9 @@
+81-vlmfig0-light.png :: PASS
+81-vlmfig1-light.png :: FAIL - Text overlap: orange "height = 3√3 = 5.1961524" label collides with teal "arc r = 6, centre B" label near x≈520-640, y≈335-345; the two strings are printed over each other and both become illegible.
+81-vlmfig2-light.png :: PASS
+81-vlmfig3-light.png :: PASS
+81-vlmfig4-light.png :: FAIL - the "30°" label at (~280,298) sits against the dashed mint arc and the dot/R marker area with no clear margin, and the "60°" label at (~368,400) touches the dashed teal 30° ray stroke.
+81-vlmfig5-light.png :: PASS
+81-vlmfig6-light.png :: FAIL - overlapping text lines "cube: ∛2 = 1.2599210" and "doub: 3x³ − 6x − 1 = 0" collide near bottom-left (~x230,y540); figure caption partially clipped at bottom ("a square of side √π ..." line cut).
+81-vlmfig7-light.png :: FAIL - caption states an amber halo crowns n = 17, but circle 17 in the figure is plain green with no halo (missing stroke/region at row 2, circle 17).
+81-vlmfig8-light.png :: FAIL - Red angle label "360/17 = 21.1764706°" overlaps/crosses the second radius stroke; caption's last line ends with "since 16 = 2⁴," — text continues below and is clipped at the bottom crop edge.

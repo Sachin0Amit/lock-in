@@ -1,0 +1,12 @@
+[84-light] # order (image K = K-th file): [1]=84-vlmfig0-light.png [2]=84-vlmfig1-light.png [3]=84-vlmfig2-light.png [4]=84-vlmfig3-light.png [5]=84-vlmfig4-light.png [6]=84-vlmfig5-light.png [7]=84-vlmfig6-light.png [8]=84-vlmfig7-light.png [9]=84-vlmfig8-light.png (N=9; single call)
+image 1: PASS
+image 2: PASS
+image 3: FAIL - the vertical dashed bisector (x = 2) runs down past the bracket and crosses through the "M₁ (2, 0)" label and continues into the caption line "the perpendicular bisectors of any two sides...", overlapping the text ink.
+image 4: FAIL - in the caption line "Euler: OI² = R² – 2Rr = 6.25 – 5 = 1.25 → OI = 1.1180340", a stray horizontal stroke overlaps/strikes through the text "= 1.25 → OI = 1.1180340".
+image 5: PASS
+image 6: PASS
+image 7: FAIL - the green label "inradius = R/2 = 2.5" and the red label "height = 7.5" both sit across the dashed green incircle stroke; the dashed arc passes through the ends of both labels (left/right of "inradius..." and through "7.5" of "height = 7.5").
+image 8: PASS
+image 9: PASS
+OVERALL: FAIL
+STATUS: AUDITED

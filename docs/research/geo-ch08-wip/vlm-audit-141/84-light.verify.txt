@@ -1,0 +1,3 @@
+84-vlmfig0-light.png :: PASS
+84-vlmfig1-light.png :: FAIL - the label "I (1, 1)" at the incenter overlaps the dashed green incircle stroke (crosses the circle's dashed arc), violating the clear-margin rule; all other labels, caption and geometry appear fine.
+84-vlmfig2-light.png :: VERIFY-ERROR - no parsable reply (see raw/84-vlmfig2-light.png log)

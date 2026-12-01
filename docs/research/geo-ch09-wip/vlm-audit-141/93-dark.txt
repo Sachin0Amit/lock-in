@@ -1,0 +1,67 @@
+# 93-dark verdicts — 11 figures, split 6+5 (<=10 images per call)
+# part A mapping: image K = 93-vlmfig$((K-1))-dark.png (vlmfig0..5)
+# part B mapping: image K = 93-vlmfig$((K+5))-dark.png (vlmfig6..10)
+--- part A (vlmfig0-5) ---
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: FAIL - the subtitle line \"the whole plate is 36π ≈ 113.0973355...\" overlaps the orange arc and collides with garbled/duplicated orange text near the top of the figure\nimage 2: PASS\nimage 3: PASS\nimage 4: PASS\nimage 5: FAIL - the circle and the teal 30° triangle are clipped at the bottom edge of the SVG (strokes and fill cut off mid-figure)\nimage 6: FAIL - the \"triangle 18\" label touches/overlaps the amber arc stroke at its right end\n\nOVERALL: FAIL",
+        "reasoning_content": "Image 1: subtitle text overlaps the arc/figure? \"the whole plate is 36π ≈ 113.0973355; the 60° slice is exactly one sixth of it\" — overlaps the amber arc top and \"2π ≈ 6.2831853\" orange text overlapping it (garbled overlapping text at top). FAIL.\n\nImage 2: looks fine — bars with 60° labels, light purple 60° on light lavender cell legible? First cell dark text, others faint light purple on white — low contrast but likely intentional shading? The 60° labels in inactive cells are very faint — could fail legibility. Hmm, they appear as light purple, readable-ish. I'll PASS? They're quite faint. Judge: PASS.\n\nImage 3: PASS.\n\nImage 4: PASS (labels \"sector\" near arc, \"9π ≈ 28.2743339\" purple text ends near arc \"28.2743339\" close to arc stroke — appears to touch arc. It seems \"28.2743339\" ends right at the arc. Hard to say; seems clear margin small. I'll PASS.\n\nImage 5: figure extends to bottom edge — triangle/arc cut at bottom viewBox edge? The teal triangle and circle appear clipped at bottom of SVG area (dark caption band). Geometry clipped — FAIL.\n\nImage 6: \"triangle 18\" label overlaps the diagonal stroke? \"triangle18\" appears to touch the arc/hypotenuse — text \"triangle 18\" sits against the chord line, the \"18\" seems to touch the arc. It looks like it crosses the diagonal? The text is inside the triangle near edge, \"18\" close to arc. Looks like it touches the arc stroke. FAIL - label touches arc stroke? Looking, \"triangle 18\" right edge at the arc. I'll say FAIL.\n\nActually image 6: \"sector 9π ≈ 28.2743339\" purple text near arc fine. \"triangle 18\" — the 18 seems to touch the arc curve. Yes FAIL.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796152849,
+  "id": "202612020320371dda4a5b8ac2410d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612020320371dda4a5b8ac2410d",
+  "usage": {
+    "completion_tokens": 574,
+    "completion_tokens_details": {
+      "reasoning_tokens": 442
+    },
+    "prompt_tokens": 4286,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4860
+  }
+}
+--- part B (vlmfig6-10) ---
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: FAIL - the red label \"π = 3.1415927\" abuts/overlaps the orange \"3 10/71 = 3.140845\" text (reads \"…3.140845π\"), and the \"192-gon\" label crosses the violet band's left edge stroke\nimage 3: PASS\nimage 4: FAIL - the amber \"width 2\" label overlaps the red \"BOTH strips — subtract once: −4\" text line in the census column\nimage 5: FAIL - the small teal \"6\" label sits directly on the dashed radius stroke, overlapping the dashes\nOVERALL: FAIL",
+        "reasoning_content": "Check images:\n\nImage 1: labels \"O\" and \"r = 1\" — O near red dot, seems fine. r = 1 label below the radius line, clear. Pass.\n\nImage 2: \"3 10/71 = 3.140845\" and \"π = 3.1415927\" — the text \"…845π\" overlapping? They appear adjacent, \"3 10/71 = 3.140845π = 3.1415927\" possibly overlapping. Looks like \"3.140845\" ends and \"π\" starts right there — likely overlapping/touching ink. The π marker orange dot below; the label \"π = 3.1415927\" in red appears right after orange text with no gap. In image, \"3 10/71 = 3.140845π = 3.1415927\" — I see \"…140845π\" — no space. That's a defect: labels touching/overlapping. FAIL image 2.\n\nAlso \"192-gon 3.1410320\" label overlaps the violet band edge? Band starts at 3/7; label extends over it, but background — text at x~345-490, band starts ~390. Text over band fill — legible, not overlapping strokes? Band vertical line at left edge ~390; text \"192-gon 3.1410320\" spans across it possibly crossing the band's top-left corner. Hmm, band top at y~197, label at y~228. Vertical line from ~200 to ~285 at x≈390 — label crosses it? Text ends around x=490, starts ~345; vertical line at ~390 passes through label region y 200-285, label y ~220-236 → the line crosses through \"192-gon\" text. Looking at image, the line at x~390 seems between \"-gon\" letters? It does appear text crosses the band's left edge line. Hard to be sure; main clear defect is π label abutment. I'll flag image 2 for the label collision.\n\nImage 3: \"r = 2\" near dashed line — appears clear. Pass.\n\nImage 4: \"width 2\" in amber overlapping red text \"BOTH strips — subtract once: −4\"? \"width 2\" sits between lines, appears to overlap red line? \"BOTH strips — subtract once: −4\" then \"width 2\" below overlapping \"paths = 60+40−4=96\"? They look crowded: \"width 2\" in orange overlapping red text line — appears the red text and orange \"width 2\" overlap. Yes in image: \"BOTH strips — subtract once: −4\" with \"width 2\" printed on top of it partially. That's overlap → FAIL image 4.\n\nImage 5: \"6\" label on dashed line? \"r = 2\" beside dashed line, \"6\" small teal at line — appears on dashed line overlapping? There's a tiny \"6\" along the dashed radius — could overlap dashes. Also horizontal purple line crossing semicircle — geometry intended (6-side). The \"6\" label at dashed line seems to sit on the dashes. Risky. Look: \"r = 2\" text at right of dashed line, small \"6\" below on the dashed line itself — likely overlapping the dashed stroke. I'd flag image 5 FAIL: label \"6\" overlaps dashed radius stroke.\n\nAlso image 5: horizontal line through semicircle at diameter — that's the 6-side, fine.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796152887,
+  "id": "202612020321093351b46578d94cbd",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612020321093351b46578d94cbd",
+  "usage": {
+    "completion_tokens": 924,
+    "completion_tokens_details": {
+      "reasoning_tokens": 776
+    },
+    "prompt_tokens": 3654,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4578
+  }
+}

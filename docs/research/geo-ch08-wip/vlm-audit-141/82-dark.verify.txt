@@ -1,0 +1,11 @@
+82-vlmfig0-dark.png :: PASS
+82-vlmfig1-dark.png :: FAIL - Label "P (3, 0)" overlaps both the horizontal ray stroke and the "OP = OQ = PW = WQ = 3" label near P, and it sits on the point P itself with no clear margin.
+82-vlmfig2-dark.png :: PASS
+82-vlmfig3-dark.png :: PASS
+82-vlmfig4-dark.png :: FAIL - label "C (0, 0)" overlaps the red marking arc strokes around point C (label sits on the red dashed/solid arc curves, ~x=430-470, y=570-600), violating the clear-margin rule; all other labels, geometry strokes, and the caption appear intact.
+82-vlmfig5-dark.png :: PASS
+82-vlmfig6-dark.png :: FAIL - the red label "h down from x = 3.75" collides/overlaps with the vertex label "C (6, 0)" near the base's right endpoint (~x 390–555, y 365–385), making both hard to read; this violates the no-text-overlap requirement.
+82-vlmfig7-dark.png :: PASS
+82-vlmfig8-dark.png :: FAIL - The green vertex label "A (3.5544, 4.2359)" overlaps the two dashed purple rays passing through point A (text crosses the dashed strokes near the top of the figure).
+82-vlmfig9-dark.png :: PASS
+82-vlmfig10-dark.png :: PASS

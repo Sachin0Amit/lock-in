@@ -1,0 +1,11 @@
+82-vlmfig0-light.png :: PASS
+82-vlmfig1-light.png :: FAIL - At bottom center (~x 380–530, y 580–610) the label "P (3, 0)" overlaps the equality label "OP = OQ = PW = WQ = 3" (text-on-text collision). Also the green annotation "W completes the rhombus..." collides with the dashed orange arc and red arc strokes near x 230–420, y 590–640.
+82-vlmfig2-light.png :: PASS
+82-vlmfig3-light.png :: PASS
+82-vlmfig4-light.png :: FAIL - The label "C (0, 0)" overlaps the red marking arcs (the red angle-arc strokes pass through/immediately touch the text "C (0," region below point C), so the label does not sit clear of ink.
+82-vlmfig5-light.png :: PASS
+82-vlmfig6-light.png :: FAIL - "C(6, 0)" label overlaps the red "h down from x = 3.75" text near (540, 375); the ")" of C(6, 0) collides with red label text.
+82-vlmfig7-light.png :: PASS
+82-vlmfig8-light.png :: FAIL - The green label "A (3.5544, 4.2359)" overlaps the purple dashed ray strokes passing through vertex A (around x≈490–560, y≈130–180); the dashed lines cross the text "4.2359" and the label dot, violating the clearance requirement.
+82-vlmfig9-light.png :: PASS
+82-vlmfig10-light.png :: FAIL - the "B" and "C" labels sit directly on/overlap the caption line "PQ = 12 (the whole perimeter)" below the base (around x≈400 and x≈580, y≈570–590); no visible margin separates them.

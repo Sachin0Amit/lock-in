@@ -1,0 +1,68 @@
+# FULL CALL ERRORED — retried once as two halves
+# half 1 files: /tmp/vlm-geo140/92-vlmfig0-dark.png /tmp/vlm-geo140/92-vlmfig1-dark.png /tmp/vlm-geo140/92-vlmfig2-dark.png /tmp/vlm-geo140/92-vlmfig3-dark.png
+# half 2 files: /tmp/vlm-geo140/92-vlmfig4-dark.png /tmp/vlm-geo140/92-vlmfig5-dark.png /tmp/vlm-geo140/92-vlmfig6-dark.png /tmp/vlm-geo140/92-vlmfig7-dark.png
+# per-half mapping: image K = half1[K-1] / half2[K-1] in the lists above
+--- half 1 ---
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: PASS\nimage 3: FAIL - the label \"right triangle ALB\" overlaps the orange altitude stroke (the \"B\" of \"ALB\" sits on the line)\nimage 4: FAIL - the \"h = 12\" label collides with the orange altitude stroke, and the \"C\" vertex label sits on/over the base line stroke\nOVERALL: FAIL",
+        "reasoning_content": "Image 3: \"right triangle ALB\" overlaps the altitude stroke — text overlaps stroke. FAIL. Image 4: \"h = 12\" label overlaps altitude stroke? \"h = 12\" appears near the altitude; the \"h\" seems to touch the stroke. Also C label overlaps base line at bottom (\"C\" sits on line end?). C appears over the line. Actually \"B\" at left also near line end. The \"h = 12\" text seems intersecting the orange stroke. FAIL for image 4 too? The h=12 label — looking at pixel, \"h = 12\" partially overlapping altitude line. Yes seems touching stroke. Also C label below line slightly overlapping tick. I'll call image 4 FAIL: \"h = 12\" label collides with altitude stroke and C label touches base line.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796152248,
+  "id": "202612020310441ec43d8e85244577",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612020310441ec43d8e85244577",
+  "usage": {
+    "completion_tokens": 264,
+    "completion_tokens_details": {
+      "reasoning_tokens": 174
+    },
+    "prompt_tokens": 2847,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3111
+  }
+}
+--- half 2 ---
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: PASS\nimage 3: PASS\nimage 4: PASS\nOVERALL: PASS",
+        "reasoning_content": "Check each image for defects.\n\nImage 1: Factorisation walk boxes, text seems clear, caption fully visible (Figure 5, two lines). Title, boxes fine. PASS.\n\nImage 2: Triangle, labels 13, 15, 14, A, B, C. Dashed altitude. Route 2 text right side: \"√7056 = 84\" — appears fine. Route 3 text — fine. Caption two lines visible. Anything overlapping? \"13\" near edge, fine. PASS.\n\nImage 3: Triangle 60-100-140, labels 100, 60, 140, A, B, C. Caption two lines, last line \"140, and Heron pricing...\" visible. PASS.\n\nImage 4: Rectangle with dashed circle, \"8\" label above rectangle top edge near circle — sits clear. \"6\" inside. Arrow between, Brahmagupta box. Caption at bottom: two lines, last line \"exactly the rectangle's own area 48 — and ... not a theorem.\" — bottom of image shows it; check clipping — text appears fully visible. PASS.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796152264,
+  "id": "202612020310588d6a31088c8845fc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612020310588d6a31088c8845fc",
+  "usage": {
+    "completion_tokens": 264,
+    "completion_tokens_details": {
+      "reasoning_tokens": 234
+    },
+    "prompt_tokens": 2847,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3111
+  }
+}

@@ -1,0 +1,14 @@
+[83-dark] # order (image K = K-th file): [1]=83-vlmfig0-dark.png [2]=83-vlmfig1-dark.png [3]=83-vlmfig2-dark.png [4]=83-vlmfig3-dark.png [5]=83-vlmfig4-dark.png [6]=83-vlmfig5-dark.png [7]=83-vlmfig6-dark.png [8]=83-vlmfig7-dark.png [9]=83-vlmfig8-dark.png [10]=83-vlmfig9-dark.png [11]=83-vlmfig10-dark.png (N=11; single call)
+image 1: PASS
+image 2: PASS
+image 3: PASS
+image 4: FAIL - label "T (3, 4)" overlaps the upper tangent-line stroke near the contact point, and the "direction (−4, 3)" label sits on/crosses the orange tangent stroke at the lower right
+image 5: FAIL - the two angle labels "36.8698976°" (red) and "106.2602047°" (teal) overlap each other near the centre-right of the figure, making both partially illegible
+image 6: PASS
+image 7: PASS
+image 8: PASS
+image 9: PASS
+image 10: PASS
+image 11: PASS
+OVERALL: FAIL
+STATUS: AUDITED

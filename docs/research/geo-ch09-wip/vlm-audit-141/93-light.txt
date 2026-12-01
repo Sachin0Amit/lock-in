@@ -1,0 +1,67 @@
+# 93-light verdicts — 11 figures, split 6+5 (<=10 images per call)
+# part A mapping: image K = 93-vlmfig$((K-1))-light.png (vlmfig0..5)
+# part B mapping: image K = 93-vlmfig$((K+5))-light.png (vlmfig6..10)
+--- part A (vlmfig0-5) ---
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: FAIL - teal subtitle text overlaps the arc/circle strokes at the top (\"113.0973355...\" collides with the teal and orange arcs).\nimage 2: PASS\nimage 3: PASS\nimage 4: PASS\nimage 5: FAIL - figure clipped at bottom edge: teal triangle and orange arc strokes run into and are cut off at the bottom of the crop.\nimage 6: FAIL - \"triangle 18\" label overlaps the purple hypotenuse/diagonal stroke.\n\nOVERALL: FAIL",
+        "reasoning_content": "Check each image for defects.\n\nImage 1: subtitle line \"the whole plate is 36π ≈ 113.0973355...\" — text overlapping: the numbers overlap the arc/region? Subtitle text overlaps the teal arc top (\"113.0973355, the... sliced...ons exactly one sixth of it\" — text appears to collide with the orange arc and circle top. Indeed visible overlap of teal text with arc stroke. FAIL.\n\nImage 2: looks fine. PASS.\n\nImage 3: \"r = 7\" vertical label left of stroke fine; bottom r = 7 fine. Right angle mark at O, red dot — square appears above dot, ok. PASS.\n\nImage 4: labels inside sector, \"sector\" text near arc? \"9π − 28.2743339 sector\" — the word \"sector\" appears close to arc but seems inside shaded region with margin. \"r = 6\" labels fine. PASS.\n\nImage 5: \"3√3\" label near vertical stroke — appears adjacent, ok. \"3\" label near M. Bottom: triangle extends below crop? The teal triangle at bottom seems cut off at the bottom edge of the SVG — the stroke ends at ~y=463 near card bottom; the arc also cut? Circle bottom cut at edge of viewBox — the arc and triangle go to bottom edge and appear clipped. The teal triangle bottom vertex and arc are cut off at the image bottom. That's a missing stroke / clipped figure. FAIL.\n\nImage 6: labels overlap? \"triangle 18\" sits near hypotenuse stroke — \"triangle\" text touches the diagonal stroke? It reads \"triangle18\" with the stroke passing between? Looks like the diagonal stroke crosses the label \"triangle 18\" — text appears to touch the purple diagonal stroke. Yes, \"triangle18\" appears overlapped by the stroke. FAIL.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796152296,
+  "id": "202612020311241f49730c87a94a32",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612020311241f49730c87a94a32",
+  "usage": {
+    "completion_tokens": 509,
+    "completion_tokens_details": {
+      "reasoning_tokens": 396
+    },
+    "prompt_tokens": 4286,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4795
+  }
+}
+--- part B (vlmfig6-10) ---
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: FAIL - the labels \"3 10/71 = 3.1408451\" and \"π = 3.1415927\" run into each other below the number line, appearing as one merged string \"3.1408451π\"\nimage 3: PASS\nimage 4: FAIL - the small \"width 2\" label is squeezed between and overlaps the \"BOTH strips — subtract once: −4\" line and the \"paths = 60 + 40 − 4 = 96\" line\nimage 5: FAIL - the \"6\" length label sits directly on the dashed radius stroke, overlapping the dashed line inside the semicircle\n\nOVERALL: FAIL",
+        "reasoning_content": "Check each image.\n\nImage 1: labels clear; \"r = 1\" fine; caption full. PASS.\n\nImage 2: \"3 10/71 = 3.1408451\" and \"π = 3.1415927\" — they appear adjacent; \"3.1408451π\" seems touching? \"3 10/71 = 3.1408451\" ends near 460, \"π = 3.1415927\" starts ~462 — the text shows \"3.1408451π = 3.1415927\" overlapping slightly? Looks like labels nearly touching. Hard to say; visually they seem merged: \"3.1408451π\" — likely overlapping. Also \"192-gon 3.1410320\" label near marker — sits above, okay. The line \"3 10/71 = 3.1408451π = 3.1415927\" — the labels appear to run into each other. I'll flag FAIL: adjacent labels touching.\n\nImage 3: \"r = 2\" label inside semicircle near dashed line — dashed line passes through? Label \"r = 2\" at ~360,215, dashed line at x~325 — clear. PASS.\n\nImage 4: \"width 2\" text overlaps \"BOTH strips — subtract once: −4\" line and \"paths = 60+40−4 = 96\"? \"width 2\" appears squeezed between lines — looks overlapping \"BOTH strips\" line. Yes, \"width 2\" in red small text sits between \"BOTH strips...\" and \"paths =\" lines — appears to overlap. FAIL.\n\nImage 5: \"r = 2\" label next to dashed line, fine. \"6\" label on dashed line vertical — small teal \"6\" on dashed line? The \"6\" appears on the dashed radius — overlapping stroke. Caption fine. The \"6\" at x~382, dashed line at x~382 — overlap. FAIL.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796152326,
+  "id": "20261202031156f38dfddb58e24d37",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202031156f38dfddb58e24d37",
+  "usage": {
+    "completion_tokens": 593,
+    "completion_tokens_details": {
+      "reasoning_tokens": 437
+    },
+    "prompt_tokens": 3654,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4247
+  }
+}

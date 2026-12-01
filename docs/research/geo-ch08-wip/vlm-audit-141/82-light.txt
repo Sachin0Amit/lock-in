@@ -1,0 +1,14 @@
+[82-light] # order (image K = K-th file): [1]=82-vlmfig0-light.png [2]=82-vlmfig1-light.png [3]=82-vlmfig2-light.png [4]=82-vlmfig3-light.png [5]=82-vlmfig4-light.png [6]=82-vlmfig5-light.png [7]=82-vlmfig6-light.png [8]=82-vlmfig7-light.png [9]=82-vlmfig8-light.png [10]=82-vlmfig9-light.png [11]=82-vlmfig10-light.png (N=11; single call)
+image 1: PASS
+image 2: FAIL - label collision at bottom: "P (3, 0)" overlaps the purple "OP = OQ = PW = WQ = 3" label on the axis, and the teal caption "W completes the rhombus..." strikes through the horizontal axis line and the P label area.
+image 3: PASS
+image 4: PASS
+image 5: FAIL - the "C (0, 0)" label overlaps the red construction arcs/marks below C at the bottom of the figure.
+image 6: PASS
+image 7: FAIL - the red label "h down from x = 3.75" collides with the "C (6, 0)" label at the right end of the base; the text "x = 3.75" and "(6, 0)" overlap.
+image 8: PASS
+image 9: PASS
+image 10: PASS
+image 11: PASS
+OVERALL: FAIL
+STATUS: AUDITED

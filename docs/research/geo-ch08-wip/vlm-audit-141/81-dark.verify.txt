@@ -1,0 +1,9 @@
+81-vlmfig0-dark.png :: PASS
+81-vlmfig1-dark.png :: FAIL - the orange label "height = 3/√3 ≈ 5.1961524" directly overlaps the teal label "arc r = 6, centre B" near (570,340), making both partially illegible.
+81-vlmfig2-dark.png :: PASS
+81-vlmfig3-dark.png :: FAIL - the "side = r" label at bottom (~x525,y534) sits directly on the lower-right hexagon edge stroke, text touching green ink; margin missing.
+81-vlmfig6-dark.png :: FAIL - left plate: text overlap "cube: ∛2 = 1.2599210" collides with "degree 3 — no tower of √s"; also that line sits on the teal divider bar near bottom edge. OVERALL: FAIL
+81-vlmfig7-dark.png :: PASS
+81-vlmfig8-dark.png :: FAIL - The red angle label "360/17 = 21.1764706°" overlaps the right radius stroke (the line from center to the upper-right vertex passes directly through the label text around x≈535–560, y≈290).
+81-vlmfig4-dark.png :: FAIL - the "60°" label (~x350-382, y393-408) sits directly on the dashed bisector ray from P; the dashed line passes straight through the text.
+81-vlmfig5-dark.png :: PASS

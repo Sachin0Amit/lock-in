@@ -1,0 +1,15 @@
+[81-light] # order (image K = K-th file): [1]=81-vlmfig0-light.png [2]=81-vlmfig1-light.png [3]=81-vlmfig2-light.png [4]=81-vlmfig3-light.png [5]=81-vlmfig4-light.png [6]=81-vlmfig5-light.png [7]=81-vlmfig6-light.png [8]=81-vlmfig7-light.png [9]=81-vlmfig8-light.png (N=9; primary incomplete, retried split 5/call)
+# part images [1]-[5] = 81-vlmfig0-light.png ... 81-vlmfig4-light.png
+image 1: PASS
+image 2: FAIL - labels overlap: "height = 3/3 = 5.1961524" collides with "arc r = 6, centre B" text near mid-figure right of the dashed altitude.
+image 3: PASS
+image 4: PASS
+image 5: PASS
+OVERALL: FAIL
+# part images [6]-[9] = 81-vlmfig5-light.png ... 81-vlmfig8-light.png
+image 1: PASS
+image 2: FAIL - overlapping text lines bottom-left of the cube plate: "cube: √2 = 1.2599210" is printed directly on top of "9x³ − 6x − 1 = 0", both illegible
+image 3: PASS
+image 4: FAIL - red angle label "360/17 = 21.1764706°" overlaps the right radius stroke, with no clear margin between text and the line ink
+OVERALL: FAIL
+STATUS: AUDITED

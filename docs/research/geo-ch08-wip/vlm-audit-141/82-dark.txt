@@ -1,0 +1,19 @@
+[82-dark] # order (image K = K-th file): [1]=82-vlmfig0-dark.png [2]=82-vlmfig1-dark.png [3]=82-vlmfig2-dark.png [4]=82-vlmfig3-dark.png [5]=82-vlmfig4-dark.png [6]=82-vlmfig5-dark.png [7]=82-vlmfig6-dark.png [8]=82-vlmfig7-dark.png [9]=82-vlmfig8-dark.png [10]=82-vlmfig9-dark.png [11]=82-vlmfig10-dark.png (N=11; primary incomplete, retried split 5/call)
+# part images [1]-[5] = 82-vlmfig0-dark.png ... 82-vlmfig4-dark.png
+image 1: PASS
+image 2: FAIL - the "P (3, 0)" label overlaps the horizontal purple line stroke and sits tight against the "OP = OQ = PW = WQ = 3" text with no clear margin
+image 3: PASS
+image 4: PASS
+image 5: FAIL - the red marking arcs around C pass through the "C (0, 0)" label, overlapping the text strokes
+OVERALL: FAIL
+# part images [6]-[10] = 82-vlmfig5-dark.png ... 82-vlmfig9-dark.png
+image 1: PASS
+image 2: FAIL - label "h down from x = 3..." overlaps the vertex label "C (6, 0)" at the right end of the base (the "C (6, 0)" text collides with "x = 3.75")
+image 3: PASS
+image 4: FAIL - apex label "A (3.5544, 4.2359)" overlaps the two dashed ray strokes extending above the apex (dashed lines pass through the label text)
+image 5: PASS
+OVERALL: FAIL
+# part images [11]-[11] = 82-vlmfig10-dark.png ... 82-vlmfig10-dark.png
+image 1: PASS
+OVERALL: PASS
+STATUS: AUDITED

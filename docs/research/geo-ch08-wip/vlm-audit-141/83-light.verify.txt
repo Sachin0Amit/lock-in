@@ -1,0 +1,11 @@
+83-vlmfig0-light.png :: PASS
+83-vlmfig1-light.png :: PASS
+83-vlmfig2-light.png :: FAIL - bottom vertex: the red "90°" angle label collides with / touches the point label "B (1.8, −2.4)", and the dashed amber circle arc passes through that same label area, leaving no clear margin; the top "90°" label also sits immediately against "A (1.8, 2.4)" with insufficient clearance.
+83-vlmfig3-light.png :: FAIL - label "radius OT = 5" overlaps the orange radius stroke OT (text ends on/near the line at ~(518, 281)); label "direction (−4, 3)" sits partially on the tangent stroke near (730–840, 307).
+83-vlmfig4-light.png :: FAIL - labels "36.8698976°" and "106.2602047°" overlap each other near center (x≈400-500, y≈380-400), sitting on the teal angle arc strokes and right-angle arc; also "B (1.8, −2.4)" label touches the circle stroke at bottom tangent point.
+83-vlmfig5-light.png :: PASS
+83-vlmfig6-light.png :: PASS
+83-vlmfig7-light.png :: PASS
+83-vlmfig8-light.png :: FAIL - the orange "4.5" label near B' touches/crosses the dashed teal hypotenuse stroke (C'→B') with no clear margin; similarly the "5" label sits tightly against the dashed line through A₁ toward B', lacking separation.
+83-vlmfig9-light.png :: PASS
+83-vlmfig10-light.png :: PASS

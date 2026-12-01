@@ -1,0 +1,53 @@
+# FULL CALL ERRORED — retried once as two halves
+# half 1 files: /tmp/vlm-geo140/93-vlmfig6-light.png /tmp/vlm-geo140/93-vlmfig7-light.png /tmp/vlm-geo140/93-vlmfig8-light.png
+# half 2 files: /tmp/vlm-geo140/93-vlmfig9-light.png /tmp/vlm-geo140/93-vlmfig10-light.png
+# per-half mapping: image K = half1[K-1] / half2[K-1] in the lists above
+--- half 1 ---
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+Failed to make vision API request: 143 |                 headers: headers,
+144 |                 body: JSON.stringify(requestBody),
+145 |             });
+146 |             if (!response.ok) {
+147 |                 const errorBody = await response.text();
+148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createChatCompletionVision (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
+      at async handleVision (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:579:52)
+      at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)
+
+❌ Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+HALF-1 CALL ERRORED — UNAUDITED
+--- half 2 ---
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: FAIL - the small teal \"6\" label at the top of the semicircle overlaps the dashed radius stroke / semicircle boundary, not sitting clear of ink\nOVERALL: FAIL",
+        "reasoning_content": "Image 1: \"width 2\" in amber overlaps? \"BOTH strips — subtract once: −4\" with \"width 2\" below — text overlapping? \"width 2\" appears on next line but close. Also line \"paths = 60 + 40 − 4 = 96\" — \"width 2\" sits between lines, tight but maybe overlapping the divider line? There's a horizontal light line at y~272. Seems ok. Check clipping: figure caption fully visible. Labels legible. Potential defect: \"width 2\" text very close to \"BOTH strips\" line — appears overlapping? The amber \"width 2\" sits between red line and next line; looks like it may overlap \"paths =...\" line? In the render, \"width 2\" is at y~230 and paths line at y~245 — tight. I'd call image 1 pass... Actually \"BOTH strips — subtract once: −4\" and \"width 2\" appear squeezed, possibly overlapping. Hmm, risky. The \"2×2\" label at center appears inside red box fine.\n\nImage 2: \"r = 2\" label near dashed radius with dot \"6\" — there's a teal \"6\" label overlapping the dashed line at top of semicircle. \"6\" at ~(382,195) overlapping dashed radius line — defect: label overlaps dashed stroke. Also \"r = 2\" fine. So image 2 FAIL.\n\nImage 1: check \"width 2\" — it overlaps the red text line \"BOTH strips — subtract once: −4\"? The rendering shows width 2 directly below, and it overlaps region near x=655-710 y~230; red line at y~217. Looks okay but squeezed between lines, could collide with \"paths\" line below. I'll say image 1 pass.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796152817,
+  "id": "202612020320080cd7a8a272b946f1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612020320080cd7a8a272b946f1",
+  "usage": {
+    "completion_tokens": 442,
+    "completion_tokens_details": {
+      "reasoning_tokens": 392
+    },
+    "prompt_tokens": 1513,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1955
+  }
+}
