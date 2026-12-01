@@ -1,5 +1,6 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * English — the first book of the Languages shelf.
@@ -19,44 +20,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'grammar-core-i',
-    title: 'The Grammar Core I',
-    summary:
-      'The engine room\u2019s first shift: the parts of speech\u2019s census (the noun and its kinds, the pronoun\u2019s cases, the adjective-adverb axis, the preposition\u2019s map, the conjunction\u2019s joins); the verb\u2019s full tense engine (the simple and continuous of the past, present and future, the perfect\u2019s logic as the two-time trick, the twelve-cell grid built and drilled); the voice\u2019s turn (the active and passive\u2019s swap craft); and the subject-verb agreement\u2019s traps (the either-or, the collective noun, the Indian English\u2019s own slips named with affection).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Parts of Speech Census',
-      'The Twelve Tenses Built',
-      'The Voice and the Agreement Traps',
-      'The First Drills\u2019 Craft',
-      'Present Perfect and Past Simple',
-      'Present Continuous and Future Forms',
-      'Articles, Quantifiers and Determiners',
-      'Conditionals and Wish',
-      'Gerunds, Infinitives and Phrasal Verbs',
-      'If I knew \u2026 I wish I knew \u2026',
-      'If I had known \u2026 I wish I had known \u2026',
-      'To \u2026 (afraid to do) and preposition + -ing (afraid of -ing)',
-      'Ing clauses (He hurt his knee playing football.)',
-      'Noun + preposition (reason for, cause of etc.)',
-      'Pronouns of address',
-      'Adverbs of manner, viewpoint, attitude and reason',
-      'Adverbs of degree',
-      'Interrogative adverbs',
-      'The pluperfect tense',
-      'The modal auxiliaries: common features of form and syntax',
-      'Conjunctions and subordination',
-      'Causal conjunctions',
-      'Conjunctions of purpose and result',
-      'Concessive conjunctions',
-      'Conjunctions of manner and degree',
-      'Main types of adverb',
-      'Describing Two Activities',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'grammar-core-ii',
