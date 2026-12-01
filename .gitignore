@@ -1045,3 +1045,6 @@ server.log
 !/scripts/e2e-fchem-14.page.js
 !/scripts/e2e-fchem-15.page.js
 !/scripts/e2e-fchem-1R.page.js
+
+# CHEMISTRY RUN 3 ledger close-out script (whitelist follow-up)
+!/scripts/run3_fchem_ledgers.py
