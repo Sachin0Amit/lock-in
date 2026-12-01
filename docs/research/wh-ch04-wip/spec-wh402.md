@@ -102,7 +102,7 @@ Blocks in this order (body >= 10 blocks):
    short haul); 'The broadcast gap' (1375 - 1324 = 51 years); 'The
    depression band' (10-12 years, 'about a decade' honest).
 9. quiz block title 'Self-check quiz' with EXACTLY 5 items, 4 options each,
-   intended keys [1, 3, 0, 2, 4] and the correct option MUST contain the
+   intended keys [2, 0, 1, 3, 2] and the correct option MUST contain the
    pinned token: (1) 'Taghaza', (2) 'camel', (3) 'Sijilmasa', (4) 'Mansa Musa',
    (5) 'Catalan Atlas'. Every explain >= 60 chars auditing each wrong option.
 10. exercises block with EXACTLY 15 questions spanning L1..L6, full
@@ -142,10 +142,10 @@ Header comment; imports (countLessonWords + Lesson type); `export {}`; Chk/
 pcheck/check helpers; ENGINE SECTION recomputing EVERY pinned number (2,400 km;
 70-90 days; 26.67/30.0/34.29 km/day 2dp; 400 lb -> 181 kg; 1,200 lb -> 544 kg;
 3x; 1324; 60,000; 80-100 gold camels; band 10-12; 1375 - 1324 = 51; 6 leaves;
-10 feet; quiz key [1,3,0,2,4]); then `async function runPins()` with P01..P10
+10 feet; quiz key [2,0,1,3,2]); then `async function runPins()` with P01..P10
 (P01 part loads + export lessonWh402 — the import line MUST be exactly
 `  try { mod = await import('./part-wh402')` so the assembler can redirect it;
-P02 quiz keys [1,3,0,2,4] + 4 options + tokens + explains >= 60; P03 15
+P02 quiz keys [2,0,1,3,2] + 4 options + tokens + explains >= 60; P03 15
 exercises L1-L6 spanned + steps >= 3 + answers + P08 numeric containment;
 P04a body figures >= 4 + P04d named figures (camel-load diagram / western-route
 caravan map / salt-gold duality crossing / hajj-to-Catalan ladder); P04b-c

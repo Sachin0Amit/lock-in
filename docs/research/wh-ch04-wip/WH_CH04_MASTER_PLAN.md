@@ -25,7 +25,7 @@ close, the two leak lines gone from book.ts) and in the WORKLOG entry.
 
 Prerequisites chain mirrors ch.3: 4.2 <- 4.1; 4.3 <- 4.1+4.2; 4.4 <- 4.3 (+the
 chain behind it). Quiz keys pairwise distinct inside the chapter:
-`[2,4,1,3,0] | [1,3,0,2,4] | [4,2,3,1,0] | [3,0,4,2,1]` — 5 items x 4 options
+`[1,3,2,0,1] | [2,0,1,3,2] | [3,2,3,1,0] | [0,1,3,2,0]` — 5 items x 4 options
 each, correct option carries the pinned token, every explain >= 60 chars.
 
 ## Pinned arithmetic (pin_check_wh401.py, 83/83 GREEN — the seats use THESE)

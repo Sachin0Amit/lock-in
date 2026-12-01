@@ -100,7 +100,7 @@ Blocks in this order (body >= 10 blocks):
    quarter-year law' (365//4 = 91); 'The window reuse' (1433-1405 = 28, 7
    voyages, 4 spacing); 'The hand-off gaps' (1498-1492 = 6; 1498-1433 = 65).
 9. quiz block title 'Self-check quiz' with EXACTLY 5 items, 4 options each,
-   intended keys [3, 0, 4, 2, 1] and the correct option MUST contain the
+   intended keys [0, 1, 3, 2, 0] and the correct option MUST contain the
    pinned token: (1) 'capacity', (2) 'choke point', (3) 'monsoon', (4) 'Zheng
    He', (5) 'da Gama'. Every explain >= 60 chars auditing each wrong option.
 10. exercises block with EXACTLY 15 questions spanning L1..L6, full
@@ -144,7 +144,7 @@ pcheck/check helpers; ENGINE SECTION recomputing EVERY pinned number (181 kg;
 [3,0,4,2,1]); then `async function runPins()` with P01..P10 (P01 part loads +
 export lessonWh404 — the import line MUST be exactly
 `  try { mod = await import('./part-wh404')` so the assembler can redirect it;
-P02 quiz keys [3,0,4,2,1] + 4 options + tokens + explains >= 60; P03 15
+P02 quiz keys [0,1,3,2,0] + 4 options + tokens + explains >= 60; P03 15
 exercises L1-L6 spanned + steps >= 3 + answers + P08 numeric containment;
 P04a body figures >= 4 + P04d named figures (capacity diagram / speed bracket
 diagram / choke-points vs oasis-nodes map / sea-empire vs land-empire
