@@ -3,14 +3,14 @@ import type { Book, Chapter } from '../../../types'
 /**
  * World History — the first book of the Humanities & Social Sciences shelf (History branch).
  *
- * STATUS: IN-PROGRESS (HSS RUN 5, 2026-11-29 — ch.3 'Land-Based
- * Empires' CLOSED COMPLETE 4 of 4: 3.1 'The Gunpowder Empires'
- * (wh301, 54/54), 3.2 'Ming-Qing China and the Tribute World' (wh302,
- * 55/55), 3.3 'The Aztec and Inca States' (wh303, 57/57, authored
- * solo this run after RUN 4's empty first response) and 3.4 'Empire's
- * Legitimation Craft' (wh304, 50/50); verify-wh-ch03 4-section +
- * CLOSED-Z census green; ch.2's two leak lines already trimmed; chs
- * 1-3 complete, chs 4-10 remain planned).
+ * STATUS: IN-PROGRESS (HSS RUN 7, 2026-12-01 — ch.4 'Networks of
+ * Exchange' CLOSED COMPLETE 4 of 4: 4.1 'The Indian Ocean World'
+ * (wh401, 64/64), 4.2 'The Trans-Saharan Caravans' (wh402,
+ * 62/62), 4.3 'Goods, Technologies, Religions in Motion' (wh403,
+ * 61/61, the RUN 6 bank seat) and 4.4 'The Land and Sea Route
+ * Comparison' (wh404, 57/57); verify-wh-ch04 4-section + CLOSED-Z
+ * census green; the two Drive-TOC leak lines trimmed at the swap;
+ * chs 1-4 complete, chs 5-10 remain planned).
 
 
  *
@@ -26,6 +26,7 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -33,23 +34,8 @@ const chapters: Chapter[] = [
 
   chapter3,
 
-  {
-    number: 4,
-    slug: 'networks-of-exchange',
-    title: 'Networks of Exchange',
-    summary:
-      'The connective tissue of the pre-1500 world: the Indian Ocean monsoon system with its Gujarati and Swahili merchants; the trans-Saharan caravan routes and Mansa Musa\u2019s gold; the Silk Roads\u2019 goods, technologies and diseases; the diasporas of traders and the spread of religion along the routes; and the growing comparison — the land routes against the sea routes that were about to win.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Indian Ocean World',
-      'The Trans-Saharan Caravans',
-      'Goods, Technologies, Religions in Motion',
-      'The Land and Sea Route Comparison',
-      'ABOUT THE AUTHOR',
-      'Part I. The Pre-Socratics'
-    ],
-  },
+  chapter4,
+
   {
     number: 5,
     slug: 'transoceanic-interconnections',

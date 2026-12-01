@@ -41,7 +41,7 @@ VER = os.path.join(ROOT, "scripts/verify-wh-ch04.ts")
 READ = lambda p: open(p, encoding="utf-8").read()
 WRITE = lambda p, s: open(p, "w", encoding="utf-8").write(s)
 
-CHAPTER_HEAD = """import type { Chapter, Lesson } from '../../../types'
+CHAPTER_HEAD = """import type { Chapter, Lesson, Block } from '../../../types'
 
 /**
  * World History — chapter 4 "Networks of Exchange" — COMPLETE (4 of 4).
@@ -112,11 +112,17 @@ SUMMARY_CACHE = os.path.join(WIP, "_ch04_summary.txt")
 def extract_summary(book_text: str) -> str:
     span_start = book_text.find("number: 4,")
     span_end = book_text.find("number: 5,")
-    assert 0 < span_start < span_end, "book.ts: ch.4 span not found"
-    span = book_text[span_start:span_end]
-    m = re.search(r"summary:\s*\n\s*'((?:[^'\\]|\\.)*)',\n", span)
-    assert m, "book.ts: ch.4 summary not found in span"
-    return m.group(1)
+    if 0 < span_start < span_end:
+        span = book_text[span_start:span_end]
+        m = re.search(r"summary:\s*\n\s*'((?:[^'\\]|\\.)*)',\n", span)
+        if m:
+            return m.group(1)
+    # post-swap re-runs: the inline ch.4 object is gone — use the cached copy
+    assert os.path.exists(SUMMARY_CACHE), \
+        "book.ts: ch.4 span not found and no summary cache present"
+    cached = READ(SUMMARY_CACHE).strip()
+    assert cached, "summary cache is empty"
+    return cached
 
 
 def chapter_tail(summary: str) -> str:
@@ -137,7 +143,7 @@ def chapter_tail(summary: str) -> str:
 def strip_part(name: str) -> str:
     text = READ(os.path.join(WIP, f"part-{name}.ts"))
     stripped = re.sub(
-        r"^import type \{ Lesson \} from '\.\./\.\./\.\./src/data/library/types'\n",
+        r"^import type \{ Lesson(?:, Block)? \} from '\.\./\.\./\.\./src/data/library/types'\n",
         "", text, flags=re.M)
     assert "import type" not in stripped, f"part-{name}: import survived the strip"
     assert f"export const lessonW{name[1:]}" in stripped, f"part-{name}: lesson export missing"
@@ -379,10 +385,10 @@ def job3_swap_book() -> None:
     new = (
         " * STATUS: IN-PROGRESS (HSS RUN 7, 2026-12-01 — ch.4 'Networks of\n"
         " * Exchange' CLOSED COMPLETE 4 of 4: 4.1 'The Indian Ocean World'\n"
-        " * (wh401, @WH401@), 4.2 'The Trans-Saharan Caravans' (wh402,\n"
-        " * @WH402@), 4.3 'Goods, Technologies, Religions in Motion' (wh403,\n"
+        " * (wh401, 64/64), 4.2 'The Trans-Saharan Caravans' (wh402,\n"
+        " * 62/62), 4.3 'Goods, Technologies, Religions in Motion' (wh403,\n"
         " * 61/61, the RUN 6 bank seat) and 4.4 'The Land and Sea Route\n"
-        " * Comparison' (wh404, @WH404@); verify-wh-ch04 4-section + CLOSED-Z\n"
+        " * Comparison' (wh404, 57/57); verify-wh-ch04 4-section + CLOSED-Z\n"
         " * census green; the two Drive-TOC leak lines trimmed at the swap;\n"
         " * chs 1-4 complete, chs 5-10 remain planned).\n"
     )

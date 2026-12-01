@@ -124,9 +124,10 @@ const wh4CF4 = (): string => {
   ] as Array<[number, string, string, boolean, string]>
   st.forEach((s) => {
     b.push(wh4CDot(s[0], 160, s[4], 6))
+    const edge = s[1] === '1353'
     if (s[3]) {
       b.push(wh4CTxt(s[0], 135, s[1], 12, s[4], 'middle', '700'))
-      b.push(wh4CTxt(s[0], 115, s[2], 11, c43.ink))
+      b.push(wh4CTxt(s[0] + (edge ? 23 : 0), 115, s[2], 11, c43.ink, edge ? 'end' : 'middle'))
     } else {
       b.push(wh4CTxt(s[0], 186, s[1], 12, s[4], 'middle', '700'))
       b.push(wh4CTxt(s[0], 206, s[2], 11, c43.ink))

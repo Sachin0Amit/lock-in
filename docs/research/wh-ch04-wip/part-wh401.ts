@@ -84,9 +84,9 @@ const wh4AF2 = (): string => {
   b.push(wh4ARect(24, 44, 320, 300, c41.panel2))
   b.push(wh4ARect(344, 44, 272, 300, c41.faint))
   b.push(wh4ALine(344, 44, 344, 344, c41.ink, 3))
-  b.push(wh4ATxt(480, 328, 'Indian Ocean', 12.5, c41.tealInk))
-  b.push(wh4ALine(420, 244, 560, 244, c41.teal, 1.6, '6 6'))
-  b.push(wh4ALine(430, 262, 550, 262, c41.teal, 1.6, '6 6'))
+  b.push(wh4ATxt(516, 336, 'Indian Ocean', 12.5, c41.tealInk))
+  b.push(wh4ALine(420, 226, 560, 226, c41.teal, 1.6, '6 6'))
+  b.push(wh4ALine(430, 240, 550, 240, c41.teal, 1.6, '6 6'))
   const ports: Array<[number, string, string, string]> = [
     [84, 'Mogadishu', 'northern end of the chain', c41.ink],
     [140, 'Malindi', 'twin harbors of the shore', c41.ink],
@@ -97,13 +97,13 @@ const wh4AF2 = (): string => {
   for (const [y, name, note, col] of ports) {
     b.push(wh4ADot(344, y, col, col === c41.teal ? 6.5 : 4))
     b.push(wh4ATxt(336, y + 4, name, name === 'Kilwa' ? 13 : 12, name === 'Kilwa' ? c41.tealInk : c41.ink, 'end', name === 'Kilwa' ? '700' : '600'))
-    b.push(wh4ATxt(354, y + 4, note, 11, col === c41.ink ? c41.amber : col, 'start'))
+    b.push(wh4ATxt(354, y + 4, note, 11, col === c41.ink ? c41.amber : col === c41.teal ? c41.ink : col, 'start'))
   }
   b.push(wh4ABox(60, 268, 224, 56, c41.panel, c41.amber))
   b.push(wh4ATxt(172, 290, 'Great Zimbabwe', 13, c41.ink))
   b.push(wh4ATxt(172, 312, 'gold, c. 1100 to 1450', 12, c41.amber))
-  b.push(wh4AArrow(284, 300, 336, 312, c41.amber, 2.4))
-  b.push(wh4ATxt(304, 288, 'gold road', 11, c41.amber))
+  b.push(wh4AArrow(284, 300, 334, 300, c41.amber, 2.4))
+  b.push(wh4ATxt(304, 284, 'gold road', 11, c41.amber))
   b.push(wh4ALine(24, 368, 616, 368, c41.sep, 1.6))
   b.push(wh4ATxt(320, 390, 'Swahili: a trading language of the shore; Islam arrived by sea', 12.5, c41.amber))
   return wh4ASvg(640, 410, 'Swahili-coast schematic: Mogadishu, Malindi, Mombasa, Kilwa and Sofala on the African shore, with Great Zimbabwe gold flowing through Sofala to Kilwa', b)
@@ -115,7 +115,7 @@ const wh4AF3 = (): string => {
   b.push(wh4AArrow(40, 200, 600, 200, c41.teal, 3))
   b.push(wh4AArrow(600, 222, 40, 222, c41.amber, 3))
   b.push(wh4ATxt(320, 156, 'SW monsoon: sail east', 11.5, c41.teal))
-  b.push(wh4ATxt(320, 300, 'NE monsoon: sail home', 11.5, c41.amber))
+  b.push(wh4ATxt(240, 300, 'NE monsoon: sail home', 11.5, c41.amber))
   b.push(wh4ABox(40, 170, 128, 84, c41.panel, c41.mid))
   b.push(wh4ATxt(104, 202, 'Gujarat', 13, c41.ink))
   b.push(wh4ATxt(104, 222, 'fine textiles', 11.5, c41.mid))

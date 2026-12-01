@@ -1,4 +1,4 @@
-import type { Lesson } from '../../../src/data/library/types'
+import type { Lesson, Block } from '../../../src/data/library/types'
 
 /* part-wh404 — seat 4.4 'The Land and Sea Route Comparison' (HSS RUN 7, task 7-d)
  * Staged saves: helpers + figures first, then body sections, quiz, exercises. */
@@ -204,7 +204,7 @@ const wh4DF7 = (): string => {
 /* ==== SECTIONS ==== */
 
 /* --- 1. opening --- */
-const openingBlocks = [
+const openingBlocks: Block[] = [
   { kind: 'heading', text: 'Land or sea: the chapter\u2019s last question' },
   { kind: 'para', text: 'Three lessons have threaded this chapter\u2019s webs. Goods and technologies moved along them; faiths travelled beside the freight; the whole apparatus of exchange ran on the two great carriers the era possessed — the caravan and the monsoon ship. Now the chapter earns its closing question, and it is the sharpest question in Unit 2: given both networks, which one wins? The question looks like a matter of taste until you price it, and pricing it is exactly what this lesson does. The answer is not a crown for one carrier and a dismissal of the other. It is a comparison with numbers on every axis — and the numbers say the two networks did different jobs, priced their goods differently, and handed the future to the sea for one specific reason: bulk.' },
   { kind: 'para', text: 'The method is three comparisons run in order. First capacity: what one hump can carry against what one hold can carry — 0.181 t of camel against a hold proxy twenty-one times that, derived from hull lengths of 120 m and 26 m. Second reliability: what each network could promise its merchants — the monsoon\u2019s roughly 365-day round voyage against the caravan leg of 70–90 days per 2,400 km, with 365//4 = 91 as the bridge between the two clocks. Third geometry: where each network is vulnerable and where it is rich — oasis nodes on land, choke points at sea. Then the lesson prices the flagships, reuses Zheng He\u2019s window against the land empires of chapter 3, and states the verdict with the hand-off dates attached.' },
@@ -213,7 +213,7 @@ const openingBlocks = [
 ]
 
 /* --- 2. capacity --- */
-const capacityBlocks = [
+const capacityBlocks: Block[] = [
   { kind: 'heading', text: 'Capacity: the hold beats the hump' },
   { kind: 'callout', tone: 'definition', title: 'The capacity gap', text: 'The capacity gap is the difference in per-voyage load between the two carriers: what one beast\u2019s back can take across a stage of the route versus what one ship\u2019s hold can stow for a full circuit. On the land side the ceiling is anatomical — a camel carries roughly 181 kg (400 lb) across the deep desert, and up to 544 kg (1,200 lb) only on short, well-watered hauls. On the sea side the ceiling is architectural — a hull of 120 m carries by the cubic metre, not by the kilogram. The gap between a back and a hold is not a margin; it is an order of magnitude, and it decides what each network can afford to move.' },
   { kind: 'para', text: 'Start where the caravan starts: the hump. Across the deep desert — the long rainless stages where no watering hole relieves the load — one camel carried about 181 kg, or 400 lb, which is 0.181 t. That is the honest steady-state figure, the load a beast can sustain for weeks. Short of the deep desert, on short hauls between pastures and wells, the same animal could be driven to a peak of 544 kg — 1,200 lb, or 0.544 t — but nobody planned a trans-desert economy around a sprint. The number that prices land freight is the smaller one: roughly a fifth of a tonne per animal, and every animal needs a driver, fodder, water at the stages, and rest. The caravan multiplies the hump, but multiplication is expensive: a tonne of cargo on land means about six camels in train, with their handlers and their feed, for every leg of the journey.' },
@@ -223,7 +223,7 @@ const capacityBlocks = [
 ]
 
 /* --- 3. reliability --- */
-const reliabilityBlocks = [
+const reliabilityBlocks: Block[] = [
   { kind: 'heading', text: 'Reliability: timetable vs season' },
   { kind: 'para', text: 'Capacity says what a network can carry; reliability says what it can promise. The sea network\u2019s clock was the monsoon. A round voyage across the Indian Ocean — out on one wind, home on the other — ran about one year, roughly 365 days from departure to home anchorage, because the winds themselves run on an annual cycle: one half-year blows one way, the other half blows back. That sounds slow until you notice what it buys. The monsoon is a timetable, not a gamble: a captain who knows the wind calendar knows the month he sails, the month he trades, and the month he returns, every year, the same way. Merchants in Calicut, Malacca and Aden could plan around arrivals the way a farmer plans around rain — not because the sea was gentle, but because its violence kept a schedule.' },
   { kind: 'para', text: 'The caravan\u2019s clock was the season, and it ran leg by leg. A single caravan leg of 2,400 km — a substantial stage, say an oasis chain to the next great market — took 70 to 90 days: two to three months of walking pace, gated by water and weather. No single leg was an ocean crossing, but no single leg was the journey either; land routes were chains of legs, each with its tolls, its loaders, its risk of interruption. The speed bracket diagram sets the two clocks side by side: the caravan bracket spanning 70–90 days, the monsoon bracket spanning about 365. Look at the ratio between them and the quarter-year law falls out: 365//4 = 91 — one caravan leg is roughly a quarter of a monsoon year. Four caravan legs, chained end to end, consume the same calendar as one sailing circuit.' },
@@ -232,7 +232,7 @@ const reliabilityBlocks = [
 ]
 
 /* --- 4. geometry --- */
-const geometryBlocks = [
+const geometryBlocks: Block[] = [
   { kind: 'heading', text: 'Geometry: nodes vs choke points' },
   { kind: 'para', text: 'Capacity and reliability are about the vehicle; geometry is about the map. The land network\u2019s fundamental unit is the oasis node. Routes on land thread from watering place to watering place, and the great nodes — Sijilmasa at the desert\u2019s northern edge, Taghaza with its salt mines, Timbuktu where the caravan meets the river — are the places where caravans form, resupply, and hand value onward. A node is valuable because flow concentrates there, but it is not dictatorial: the desert offers multiple threads, and a closed node can often be threaded around. The node taxes one caravan at a time. It is a marketplace with a toll, not a gate with a navy.' },
   { kind: 'para', text: 'The sea network\u2019s fundamental unit is the choke point. Water is wide almost everywhere and narrow at a few hinges, and every ship must pass the hinge or go home. The Indian Ocean world had three that mattered: the Malacca strait, where the trade of the Spice Islands narrows into the trade of the west; Hormuz, the bottle-neck between the Gulf and the ocean; and the Red Sea gate, the last funnel before the routes of Egypt and the Mediterranean. The choke-points vs oasis-nodes map draws the two geometries against each other — a dashed chain of three oasis nodes on the land row, three funnels with one-way arrows on the sea row. Whoever taxes a choke point taxes everything: not one caravan, not one market, but the entire flow of an ocean, because the flow has nowhere else to be.' },
@@ -241,7 +241,7 @@ const geometryBlocks = [
 ]
 
 /* --- 5. Zheng He's window --- */
-const zhengheBlocks = [
+const zhengheBlocks: Block[] = [
   { kind: 'heading', text: 'Zheng He\u2019s window against the land empires' },
   { kind: 'para', text: 'Now price the flagship: the greatest fleet the Indian Ocean would see before the Europeans, and the proof that the sea network could carry state power. Zheng He\u2019s window ran from 1405 to 1433 — 1433 − 1405 = 28 years — and in that window the treasure fleets sailed seven voyages. The spacing is part of the argument: 28//7 = 4, a 4-year average spacing, one great circuit roughly every fourth year, each one riding the monsoon timetable the previous comparison described. The window is short by the standards of the land empires — chapter 3\u2019s dynasties counted their reigns in half-centuries — but inside those 28 years the fleet did what no caravan ever did: it moved the state itself across an ocean, seven times, on schedule.' },
   { kind: 'para', text: 'Size was the weapon. The 120 m treasure ships that give the capacity comparison its sea-side number were not warships in the ordinary sense and not merchantmen either; they were floating declarations that the empire whose name they carried could be present, at scale, anywhere the winds allowed. And the fleet did not conquer. It did not garrison ports, seize territory or install governors along the way; it displayed, exchanged, taxed lightly where it chose and sailed home. The sea-empire vs land-empire comparison chart sets that conduct beside chapter 3\u2019s land empires, which held territory with garrisons, taxed land and households, and priced obedience in law and grain at every node and road. The chart\u2019s one-line contrast is the whole difference: land empires hold territory; sea empires hold water.' },
@@ -250,7 +250,7 @@ const zhengheBlocks = [
 ]
 
 /* --- 6. verdict --- */
-const verdictBlocks = [
+const verdictBlocks: Block[] = [
   { kind: 'heading', text: 'The verdict and the hand-off' },
   { kind: 'para', text: 'The verdict, priced: the sea routes win for bulk and cost. Once the hold proxy is on the table the arithmetic is one line — one treasure-ship hold moves roughly 21 hump loads\u2019 worth (4.6 squared = 21.3), so the ship\u2019s crew, tolls and provisions spread across twenty-one times the cargo, and the cost per tonne collapses. That collapse is what land freight could never imitate: the camel\u2019s 0.181 t comes with its own driver, fodder and water bill attached to every single tonne, every single leg. But the land routes persist, and the persistence is rational, not nostalgic. A caravan leg of 70–90 days transfers a small consignment directly from one node\u2019s market to the next — no port waits, no wind calendar applies — and for dense value whose margin pays the driver, that speed of transfer is worth the toll. Sea won the tonne; land kept the kilogram of silk.' },
   { kind: 'para', text: 'Then the hand-off, dated exactly. Vasco da Gama reached Calicut in 1498. Set the gaps out and the century\u2019s shape appears: 1498 − 1492 = 6, six years after Columbus\u2019s 1492 voyage west; 1498 − 1433 = 65, sixty-five years after Zheng He\u2019s last voyage home. The sea lane that the treasure fleets had proved, then abandoned, was reopened by Europeans who would garrison it — the trading-post empire the comparison chart foreshadowed, arriving one lifetime after the window closed. And the frame around all of it: this chapter\u2019s 1200–1500 span is 300 years (1500 − 1200 = 300), while the AP course\u2019s window for the unit runs 1200–1450, 250 years (1450 − 1200 = 250) — fifty years of frame that belong to chapter 5\u2019s story, not this unit\u2019s.' },
@@ -267,7 +267,7 @@ const verdictBlocks = [
 ]
 
 /* --- 7. terms --- */
-const termsBlocks = [
+const termsBlocks: Block[] = [
   { kind: 'terms', items: [
     { term: 'capacity gap', def: 'The per-voyage load difference between the carriers: 0.181 t (181 kg) on a camel across the deep desert against a ship\u2019s hold — an order of magnitude, not a margin.' },
     { term: 'hold proxy', def: 'The rough scaling estimate of a hold\u2019s advantage: length ratio 120/26 = 4.6, squared to 21.3 — one treasure-ship hold as about twenty-one camel loads.' },
@@ -281,7 +281,7 @@ const termsBlocks = [
 ]
 
 /* --- 8. formula cards --- */
-const formulaBlocks = [
+const formulaBlocks: Block[] = [
   { kind: 'formula', name: 'The capacity proxy', latex: '4.6^2 = 21.3', note: '120/26 = 4.6 (rounded to one decimal), squared — the rough hold proxy: one treasure-ship hold as about 21 hump loads' },
   { kind: 'formula', name: 'The quarter-year law', latex: '365//4 = 91', note: 'one caravan leg of 70–90 days is roughly a quarter of the monsoon year — the exchange rate between the two clocks' },
   { kind: 'formula', name: 'The window reuse', latex: '1433 - 1405 = 28, seven voyages, 28//7 = 4', note: 'Zheng He\u2019s 28-year window, seven voyages, 4-year average spacing — reused against ch.3\u2019s land empires' },
@@ -291,7 +291,7 @@ const formulaBlocks = [
 ]
 
 /* --- 9. quiz --- */
-const quizBlocks = [
+const quizBlocks: Block[] = [
   { kind: 'quiz', title: 'Self-check quiz', items: [
     { q: 'One treasure ship set against one camel train: the comparison the exam grades is best stated as \u2026', options: ['the capacity gap — one hold proxies about 21 hump loads, so bulk moved by sea and dense value only by land', 'the speed gap — the monsoon covered a round voyage in a quarter of a caravan leg', 'the tax gap — choke points collected more revenue than every oasis node combined', 'the distance gap — the sea routes always ran shorter miles than the land routes'], answer: 0, explain: 'The axis the numbers settle is capacity: 120/26 = 4.6, and 4.6 squared = 21.3 hump loads per hold, which is why bulk moved by sea while land carried dense value only. The speed gap fails — a monsoon round voyage ran about one year, not faster than a caravan leg. The tax gap mislabels a geometry fact as a capacity one. The distance gap is simply false: sea routes often ran longer distances while carrying more.' },
     { q: 'Malacca, Hormuz and the Red Sea gate mattered to sea power because each one is a \u2026', options: ['oasis node where caravans watered, formed and paid the market toll', 'choke point — a narrow water every ship must pass, so whoever taxes it taxes everything', 'free port where tolls were waived to draw shipping', 'summer anchorage usable only while the monsoon blew fair'], answer: 1, explain: 'A choke point is a geographic funnel: at Malacca, Hormuz and the Red Sea gate the ocean\u2019s flow has nowhere else to be, so taxing the strait taxes everything. The oasis node is the land network\u2019s unit — it charges one caravan at a time. Free port is invented, and the summer anchorage confuses the choke point with the monsoon timetable, which governed when ships sailed, not where they could pass.' },
@@ -302,7 +302,7 @@ const quizBlocks = [
 ]
 
 /* --- 10. exercises (LAST block) --- */
-const exerciseBlocks = [
+const exerciseBlocks: Block[] = [
   { kind: 'exercises', title: 'Exercises', sets: [
     { level: 'L1', questions: [
       { q: 'Convert the camel\u2019s two load figures into tonnes: the deep-desert sustained load of 181 kg and the short-haul peak of 544 kg. Which one prices land freight, and why?', solution: [

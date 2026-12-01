@@ -1080,3 +1080,16 @@ server.log
 !/scripts/e2e-pf-14.page.js
 !/scripts/e2e-pf-15.page.js
 !/scripts/e2e-pf-1R.page.js
+
+# HSS RUN 7 (2026-12-01): world-history ch.4 close — assembler + chapter verifier + e2e/VLM battery
+!/scripts/assemble_hss4.py
+!/scripts/verify-wh-ch04.ts
+!/scripts/gen-wh-ch4-e2e.py
+!/scripts/e2e-wh-ch4.sh
+!/scripts/e2e-wh-41.page.js
+!/scripts/e2e-wh-42.page.js
+!/scripts/e2e-wh-43.page.js
+!/scripts/e2e-wh-44.page.js
+!/scripts/gen-wh-ch4-vlm.py
+!/scripts/sweep_vlm_wh_ch4.sh
+!/scripts/audit_vlm_wh_ch4.sh

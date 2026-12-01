@@ -3191,5 +3191,14 @@
     "gates": "tsc lane-scoped 0 errors (physics non-wip); eslint 0 errors (5 pre-existing sibling warnings); lib:pack + lib:check PASS (269 books / 332 written, +6 exactly / 9,637 planned); bun install + prisma generate re-hydrated the recycled sandbox; dev routes 200 x6; e2e-pf1.sh 270 PASS / 0 FAIL (six lessons x desktop 1280 / mobile 390 / dark, quiz 5/5 live on the intended keys, solution figures expand, 0 raw $ in text and SVGs, no overflow, 0 console errors); VLM light+dark PASS on the new seats' figure regions (inquiry loop, pendulum pair, unit map); ~35,323 chapter words",
     "chapterWords": 35323,
     "next": "PHYSICS RUN 4 opens ch.2 'Dimensions and Errors' whole (the pointer carries the step-(a) trim list, the reference-scan-first recipe and the swarm law)"
+  },
+  "hssRun7": {
+    "date": "2026-12-01",
+    "lane": "hss (the 22:35 IST fire, job 551675)",
+    "what": "world-history ch.4 'Networks of Exchange' CLOSED COMPLETE 4 of 4 and shipped (28,748 chapter words)",
+    "seats": "4.1 'The Indian Ocean World' (wh401, 64/64, 7,012w, solo fast-tier relaunch after one empty response); 4.2 'The Trans-Saharan Caravans' (wh402, 62/62, 7,399w, first-try); 4.3 'Goods, Technologies, Religions in Motion' (wh403, 61/61, the RUN 6 bank seat, untouched); 4.4 'The Land and Sea Route Comparison' (wh404, 57/57, 7,009w, first-try — the seat that died empty twice in RUN 6)",
+    "keys": "[1,3,2,0,1] | [2,0,1,3,2] | [3,2,3,1,0] | [0,1,3,2,0] — re-keyed 4-option library standard, pairwise distinct",
+    "gates": "verify-wh-ch04 280/280 ALL GREEN (244 seat checks + 36 Z incl. the leak-lines-gone assertion); tsc 0 ch-04 errors (213 repo errors all pre-existing other-lane wip); lint 0 errors (5 standing warnings); lib:pack 336 written (+4 exactly) verify PASS; routes 200 x4; KaTeX 0 errors 0 raw-$; e2e 4 lessons x 3 viewports ALL PASS (quiz 5/5 on pinned keys, no overflow 390+1280, console 0); VLM sweep: 5 real defects found and FIXED at part level (4.1 map arrowhead/note/contrast, 4.2 map 4 collisions + 2 edge clips, 4.3 timeline edge clip, 4.1 port-chain 2px label graze), re-audited PASS; 4.4's six FAILs adjudicated false positives (the paper-card dark design + the formula-card header)",
+    "notes": "specs re-keyed to the 4-option standard before authoring; bank-first commit 0ad307c; assemble_hss4.py carries the shipped-file guard (the RUN 7 lesson from the assemble_hss3 idempotent re-run); bun install restored the recycled sandbox's node_modules; e2e battery ran before the final 4.1 port-chain label nudge (a pure SVG text coordinate; verifier/pack/routes re-green after)"
   }
 }
