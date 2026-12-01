@@ -1110,3 +1110,16 @@ server.log
 !/scripts/assemble_fchem3.py
 !/scripts/verify-book-fchem3.ts
 !/scripts/e2e-fchem3.sh
+
+# MATHS RUN 142 (2026-12-02): geometry ch.10 close — assembler + chapter verifier + e2e/VLM battery
+!/scripts/assemble_run141.py
+!/scripts/verify-book5-ch10.ts
+!/scripts/gen_geo142_e2e.py
+!/scripts/e2e-geo-ch10.sh
+!/scripts/e2e-geo-101.page.js
+!/scripts/e2e-geo-102.page.js
+!/scripts/e2e-geo-103.page.js
+!/scripts/e2e-geo-104.page.js
+!/scripts/e2e-geo-105.page.js
+!/scripts/sweep_vlm_geo141.sh
+!/scripts/audit_vlm_geo141.sh

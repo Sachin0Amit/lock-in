@@ -522,6 +522,83 @@ const geo103Fig8 = (aria: string): string => {
   return geo103Svg(640, 454, aria, parts)
 }
 
+/* ------------------------------------------------------------------ */
+/* SOLUTION FIGURE S3 — the frustum 6/3/4 by completion                */
+/* ------------------------------------------------------------------ */
+const geo103Sol3 = (aria: string): string => {
+  const parts: string[] = []
+  parts.push(geo103Txt(320, 22, 'SOLVED ON THE FIGURE — THE FRUSTUM R = 6, r = 3, h = 4 BY COMPLETION', 12.5, c103.ink, 'middle', '700'))
+  // true to scale at 26 px per unit: base centre (230, 410), H = 8 → apex (230, 202), h = 4 → rim (230, 306)
+  const APEX: [number, number] = [230, 202]
+  parts.push(geo103Poly([[74, 410], [386, 410], [308, 306], [152, 306]], c103.panel2, 0.5, 'none', 0))
+  parts.push(geo103Ell(230, 410, 156, 26, c103.white, 0.6, c103.mid, 2.4))
+  parts.push(geo103Ell(230, 306, 78, 13, c103.panel, 0.5, c103.ink, 2.2))
+  parts.push(geo103Line(230, 202, 74, 410, c103.amber, 2, '6 4'))
+  parts.push(geo103Line(230, 202, 386, 410, c103.amber, 2, '6 4'))
+  parts.push(geo103Line(230, 202, 152, 306, c103.orange, 1.8, '4 3'))
+  parts.push(geo103Line(230, 202, 308, 306, c103.orange, 1.8, '4 3'))
+  parts.push(geo103Line(74, 410, 152, 306, c103.ink, 2.6))
+  parts.push(geo103Line(386, 410, 308, 306, c103.ink, 2.6))
+  parts.push(geo103Line(230, 410, 230, 202, c103.teal, 1.6, '4 4'))
+  parts.push(geo103Dot(APEX[0], APEX[1], c103.red, 4.5))
+  parts.push(geo103Txt(244, 196, 'shared apex', 10, c103.red, 'start'))
+  parts.push(geo103Txt(230, 444, 'R = 6', 11, c103.mid))
+  parts.push(geo103Txt(318, 302, 'r = 3', 11, c103.ink, 'start'))
+  parts.push(geo103DimV(60, 306, 410, 'h = 4', c103.ink, 'start', 6))
+  parts.push(geo103DimV(408, 202, 410, 'H = 8', c103.amber, 'start', 6))
+  parts.push(geo103Txt(200, 260, 'H − h = 4', 10, c103.orange, 'end'))
+  parts.push(geo103Txt(486, 96, 'completion:', 11.5, c103.teal, 'middle', '700'))
+  parts.push(geo103Txt(486, 118, 'H = h·R/(R − r) = 4·6/3 = 8', 11.5, c103.ink, 'middle'))
+  parts.push(geo103Txt(486, 152, 'big cone ⅓π·36·8', 11.5, c103.ink, 'middle'))
+  parts.push(geo103Txt(486, 172, '= 96π ≈ 301.5928947', 11.5, c103.ink, 'middle'))
+  parts.push(geo103Txt(486, 206, 'small cone ⅓π·9·4', 11.5, c103.ink, 'middle'))
+  parts.push(geo103Txt(486, 226, '= 12π ≈ 37.6991118', 11.5, c103.ink, 'middle'))
+  parts.push(geo103Txt(486, 260, '96π − 12π = 84π', 12, c103.orange, 'middle', '700'))
+  parts.push(geo103Txt(486, 282, '≈ 263.8937829 ✓', 12, c103.green, 'middle', '700'))
+  parts.push(geo103Txt(486, 312, 'l = √(4² + 3²) = 5', 11.5, c103.ink, 'middle'))
+  parts.push(geo103Txt(486, 332, 'CSA = π·9·5 = 45π ≈ 141.3716694', 11, c103.ink, 'middle'))
+  parts.push(geo103Txt(486, 352, 'TSA = 45π + 36π + 9π = 90π', 11, c103.ink, 'middle'))
+  parts.push(geo103Txt(320, 470, 'the dashed completion cone carries the rim on its sides: the similarity ratio 3/6 = 4/8 = 1/2 is the picture, and the algebra agrees', 11, c103.teal))
+  return geo103Svg(640, 486, aria, parts)
+}
+
+/* ------------------------------------------------------------------ */
+/* SOLUTION FIGURE S4 — water at depth 6 in the inverted cone          */
+/* ------------------------------------------------------------------ */
+const geo103Sol4 = (aria: string): string => {
+  const parts: string[] = []
+  parts.push(geo103Txt(320, 22, 'SOLVED ON THE FIGURE — WATER AT DEPTH 6, CONE r = 6, h = 12', 12.5, c103.ink, 'middle', '700'))
+  // true to scale at 22 px per unit: apex (240, 420), rim y = 420 − 12·22 = 156 half-width 132, water y = 288 half-width 66
+  const APEX: [number, number] = [240, 420]
+  parts.push(geo103Poly([APEX, [108, 156], [372, 156]], c103.panel, 0.3, 'none', 0))
+  parts.push(`<path d="M 240 420 L 174 288 A 66 12 0 0 1 306 288 Z" fill="${c103.teal}" fill-opacity="0.45"/>`)
+  parts.push(geo103Ell(240, 288, 66, 12, c103.teal, 0.55, c103.teal, 2))
+  parts.push(geo103Ell(240, 156, 132, 24, c103.white, 0.55, c103.mid, 2.4))
+  parts.push(geo103Line(240, 420, 108, 156, c103.ink, 2.6))
+  parts.push(geo103Line(240, 420, 372, 156, c103.ink, 2.6))
+  parts.push(geo103Line(240, 288, 306, 288, c103.amber, 2.2))
+  parts.push(geo103Line(240, 156, 372, 156, c103.amber, 2.2))
+  parts.push(geo103Line(240, 156, 240, 420, c103.teal, 1.6, '4 4'))
+  parts.push(geo103Dot(APEX[0], APEX[1], c103.red, 4.5))
+  parts.push(geo103Txt(240, 438, 'apex', 10.5, c103.red))
+  parts.push(geo103Txt(320, 150, 'r = 6', 11.5, c103.amber, 'start'))
+  parts.push(geo103Txt(310, 284, 'r_w = 3', 11.5, c103.amber, 'start', '700'))
+  parts.push(geo103DimV(390, 156, 420, 'h = 12', c103.mid, 'start', 8))
+  parts.push(geo103DimV(330, 288, 420, 'depth 6', c103.teal, 'start', 8))
+  parts.push(geo103Txt(500, 108, 'similar triangles:', 11.5, c103.teal, 'middle', '700'))
+  parts.push(geo103Txt(500, 130, 'r_w / 6 = 6 / 12', 11.5, c103.ink, 'middle'))
+  parts.push(geo103Txt(500, 152, 'r_w = 3', 12, c103.orange, 'middle', '700'))
+  parts.push(geo103Txt(500, 190, 'V = ⅓π·3²·6 = 18π', 11.5, c103.ink, 'middle'))
+  parts.push(geo103Txt(500, 210, '≈ 56.5486678', 12, c103.orange, 'middle', '700'))
+  parts.push(geo103Txt(500, 246, '(6/12)³ = 1/8 of 144π', 11.5, c103.teal, 'middle'))
+  parts.push(geo103Txt(500, 266, '= 18π ✓', 12, c103.green, 'middle', '700'))
+  parts.push(geo103Txt(500, 304, 'empty frustum:', 11.5, c103.ink, 'middle'))
+  parts.push(geo103Txt(500, 324, '144π − 18π = 126π', 11.5, c103.ink, 'middle'))
+  parts.push(geo103Txt(500, 344, '≈ 395.8406744 ✓', 12, c103.green, 'middle', '700'))
+  parts.push(geo103Txt(320, 462, 'depth 6 of height 12: the water cone is the whole cone at scale 1/2 — radius 3, volume 18π ≈ 56.5486678', 11.5, c103.teal))
+  return geo103Svg(640, 478, aria, parts)
+}
+
 /* -- FIGURE APPEND (figure builders land above this line) -- */
 
 /* ------------------------------------------------------------------ */
@@ -956,6 +1033,396 @@ export const lessonGeo103: Lesson = {
       text: 'How the exam dresses this one: it gives you the cone and a depth (or a radius of the water surface — the same triangle run backwards), and it asks for the water volume, the empty volume, or the depth at which the cone is half full. Half full by volume is the sneaky variant: it wants (1/2)^(1/3) of the height, an irrational fraction no integer depth will give — which is exactly why honest exams ask for the depth 4 of our witness instead. When you see a partial fill, draw the mini cone inside the big one, mark the shared angle, and run similar triangles once: everything else is the machines of Sections 4 and 5.',
     },
 
-    /* -- APPEND TAIL (sections land above this line) -- */
+    /* -------------------------------------------------------------- */
+    /* 8. the ratio laws of the cone                                  */
+    /* -------------------------------------------------------------- */
+    { kind: 'heading', text: 'The ratio laws of the cone: how volume answers to radius and height' },
+    {
+      kind: 'para',
+      text: 'Every volume formula in this lesson is V = ⅓ π r² h or a cousin of it, and the constants ⅓ and π have a wonderful property: they do not care about ratios. Strip them out and what remains is the pure skeleton r² h — radius SQUARED, height LINEAR — and the three ratio laws of the family read straight off the skeleton, the same derive-don\u2019t-assert move that priced the prisms in Lesson 10.2. First law: at equal radii, V ∝ h. Double the height of a cone and you double the volume; the radius never enters the comparison. Second law: at equal heights, V ∝ r². Double the radius and the volume QUADRUPLES, because the radius is squared before anything else touches it — the one-third law inherits the cylinder\u2019s square and then divides by 3, so a cone is four times itself when its rim is twice as wide. Third law, the converse the first two force jointly: at equal volumes, r² h is constant, so r ∝ 1/√h — halve the radius and the height must QUADRUPLE to hold the same air, because √2 squared gives back the factor 2 that the halving lost.',
+    },
+    {
+      kind: 'para',
+      text: 'Laws asserted are worth little; laws witnessed are worth everything, and the pinned witness pair is a small miracle of bookkeeping. Cone A: r = 6, h = 2 — V = ⅓ π · 36 · 2 = 24π ≈ 75.3982237. Cone B: r = 3, h = 8 — V = ⅓ π · 9 · 8 = 24π ≈ 75.3982237. Identical volumes to the last digit, with the radius HALVED (6 to 3) and the height QUADRUPLED (2 to 8) — the third law standing on the table in person. And the pair double-checks the other two laws in passing: grow cone A along its axis to h = 4 and the volume runs ⅓ π · 36 · 4 = 48π ≈ 150.7964474, exactly double — the linear law; widen cone B at its height to r = 6 and the volume runs ⅓ π · 36 · 8, exactly four times its 24π — the squared law. Three checks, one witness table, zero new assumptions: the harness recomputes every one of these products before this lesson ships.',
+    },
+    {
+      kind: 'table',
+      caption: 'The ratio-law witness card: one pair of cones (24π each) and two verification cones, every cell a direct product of the machines. The equal-volume column is the third law made visible — radius halved, height quadrupled, nothing gained.',
+      head: ['cone (r, h)', 'the product ⅓ π r² h', 'the value', 'what it witnesses'],
+      rows: [
+        ['A (6, 2)', '⅓ π · 36 · 2', '24π ≈ 75.3982237', 'the base of the witness pair'],
+        ['B (3, 8)', '⅓ π · 9 · 8', '24π ≈ 75.3982237', 'equal V with r halved, h ×4 — r ∝ 1/√h'],
+        ['A\u2032 (6, 4)', '⅓ π · 36 · 4', '48π ≈ 150.7964474', 'equal r: h ×2 doubled V — V ∝ h'],
+        ['B\u2032 (6, 8)', '⅓ π · 36 · 8', '96π ≈ 301.5928947', 'equal h: r ×2 quadrupled V — V ∝ r²'],
+      ],
+    },
+    {
+      kind: 'para',
+      text: 'How the exam dresses the laws. It never says state the third law; it asks HOW MANY TIMES must the height grow to double the volume at fixed radius — and the linear law answers ×2 — or by what FACTOR must the radius grow for the same doubling at fixed height — and the squared law answers ×√2, an irrational the exam leaves as √2 because no honest decimal finishes it. It asks whether a cone of radius 3 and height 8 holds more, less, or the same as a cone of radius 6 and height 2 — and the witness pair answers the SAME, before any arithmetic, if you have the skeleton r² h in your hand. It runs the pyramid versions identically, because B = a² wears the same exponents: at a fixed square base the volume is linear in h, at a fixed height it is quadratic in a, and equal volumes force a ∝ 1/√h — so the dissection pyramids of Section 2 obey every law this section earned for the cone, with the base edge standing in for the radius.',
+    },
+    {
+      kind: 'para',
+      text: 'Two honest footnotes. First, the laws are family traits: the cylinder\u2019s π r² h has the same skeleton r² h, so EVERY ratio law of this section holds for cylinders too — the ⅓ and π drop out of any ratio because they divide out. What the constants do NOT drop out of is comparisons ACROSS the family: the cylinder on the same base and height always holds exactly three times the cone (96π against 32π at r = 4, h = 6, say), the one-third law as a ratio, not a tendency. Second, the laws are silent about slants and areas: doubling the height doubles the volume but does NOT double the surface — the CSA of a cone depends on the slant l = √(h² + r²), which grows by less than the height grows. Volume answers to the skeleton r² h; area answers to Pythagoras; an exam that swaps the two is the trap this chapter has been training you to catch since the s-versus-e callout.',
+    },
+
+    /* -------------------------------------------------------------- */
+    /* 9. self-check quiz (key [0,1,4,2,3] — PINNED, exact 01423)      */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'quiz',
+      title: 'Self-check quiz',
+      items: [
+        {
+          q: 'A cube of edge 9 is dissected into three congruent square-base pyramids, exactly as the edge-6 cube was in Figure F2. What volume does each pyramid carry?',
+          options: [
+            '243 — each carries exactly one third of 9³',
+            '729 — each pyramid carries the whole cube\u2019s volume',
+            '216 — the volume of the edge-6 cube\u2019s pyramids',
+            '81 — the edge squared and then divided by nothing',
+            '486 — each carries two thirds of the cube',
+          ],
+          answer: 0,
+          explain: 'The dissection splits the cube into THREE congruent pyramids of equal volume, so each carries 9³/3 = 729/3 = 243 — and 3 × 243 = 729 closes the census. Option (b) forgets the division: 729 is the WHOLE cube, not one of its three pyramids. Option (c) is the edge-6 witness (216 into 72, 72, 72) dragged to the wrong cube — the one-third LAW carries over, the NUMBERS do not. Option (d) squares the edge (9² = 81) and stops: a pyramid\u2019s volume is built on the base AREA (9² = 81) times the height (9) times one third — 81 · 9/3 = 243, so 81 is only the base plate. Option (e) applies a two-thirds law that no machine in this lesson supports; 729 · 2/3 = 486 would leave the three pyramids summing to 1458, more than the cube they tile — an impossible census, which is itself the refutation.',
+        },
+        {
+          q: 'The square pyramid has base edge 10 and height 12. What is its FACE slant s (apex to the midpoint of a base side), and what is the right triangle that earns it?',
+          options: [
+            '12 — the face slant is the height itself',
+            '13 — √(12² + 5²), the hidden 5-12-13 triangle to a side midpoint',
+            '13.9283883 — √(12² + (5√2)²), the slant to a base corner',
+            '15.6204994 — √(12² + 10²), Pythagoras with the full edge as a leg',
+            '17 — the legs 12 and 5 added linearly',
+          ],
+          answer: 1,
+          explain: 'The face slant runs from the apex to the midpoint M of a base side, and the height drops to the base centre O: the triangle VOM has legs h = 12 and a/2 = 5 and hypotenuse s, so s² = 144 + 25 = 169 and s = 13 — the 5-12-13 triple hiding inside the pyramid. Option (a) confuses the vertical height with the slanted face measure; the height ends at the base CENTRE, the slant at a side MIDPOINT, and only a degenerate pyramid would make them equal. Option (c) is the true EDGE slant e = √(12² + (5√2)²) = √194 ≈ 13.9283883 — a genuine length of this pyramid, but it ends at a CORNER, not a side midpoint, and using it for LSA gives ½ · 40 · 13.9283883 ≈ 278.5677655 instead of the true 260, an overshoot of 18.5677655. Option (d) feeds the FULL edge 10 into the leg: the right angle sits at the base centre, so the horizontal leg is the half-edge 5, not the whole edge. Option (e) adds the legs linearly (12 + 5 = 17); Pythagoras adds their SQUARES, and √169 = 13, not 17.',
+        },
+        {
+          q: 'A conical tent stands on a base of radius 6 m with height 8 m, and canvas covers the curved side only. How many square metres of canvas does the tent need?',
+          options: [
+            '96π ≈ 301.5928947 — the total surface area of the tent',
+            '36π ≈ 113.0973355 — the area of the floor',
+            '48π ≈ 150.7964474 — π r h, the height used for the side',
+            '120π ≈ 376.9911184 — the cylinder\u2019s lateral formula 2π r h',
+            '60π ≈ 188.4955592 — π r l with the slant l = √(8² + 6²) = 10',
+          ],
+          answer: 4,
+          explain: 'Canvas covers the curved side, so this is a CSA question and the machine is CSA = π r l — with the slant EARNED first: the elevation triangle is 6-8-10, so l = √(36 + 64) = 10 and CSA = π · 6 · 10 = 60π ≈ 188.4955592 m². Option (a) prices TSA = π r (r + l) = π · 6 · 16 = 96π ≈ 301.5928947 — a true number of this tent, but it buys the floor too, and the floor is the ground. Option (b) prices only the floor π r² = 36π ≈ 113.0973355 — the exact piece the story does NOT want. Option (c) runs π r h = π · 6 · 8 = 48π: the height is the VERTICAL leg, and canvas lies along the SLANT — substituting h for l is the classic unslantered mistake, and here it undersells the canvas by 12π ≈ 37.6991118. Option (d) borrows the cylinder\u2019s lateral formula 2π r h; a cone is not a cylinder, and its unroll is a SECTOR of angle 216°, not a full rectangle. The witness bonus: this tent\u2019s V = 96π EQUALS its TSA — a coincidence of the 6-8-10 family, verified and named, never generalised.',
+        },
+        {
+          q: 'A reservoir has the shape of a frustum: bottom radius R = 4, top radius r = 2, depth h = 6. What volume of water does it hold?',
+          options: [
+            '64π ≈ 201.0619298 — the completed big cone\u2019s volume',
+            '8π ≈ 25.1327412 — the removed small cone\u2019s volume',
+            '56π ≈ 175.9291886 — π · 6/3 · (16 + 4 + 8)',
+            '96π — the circumscribing cylinder π R² h',
+            '54π ≈ 169.6460033 — π · 3² · 6, the mean-radius cylinder',
+          ],
+          answer: 2,
+          explain: 'The frustum is a frustum: run the direct machine V = π h/3 · (R² + r² + R r) = π · 6/3 · (16 + 4 + 8) = 2π · 28 = 56π ≈ 175.9291886 — and the completion certifies it: similar triangles force the completed height H = h R/(R − r) = 6 · 4/2 = 12, the big cone holds ⅓ π · 16 · 12 = 64π ≈ 201.0619298, the removed small cone (r = 2, h = 6) holds ⅓ π · 4 · 6 = 8π ≈ 25.1327412, and 64π − 8π = 56π ✓. Option (a) prices the whole completed cone and never subtracts the top. Option (b) subtracts the WRONG SIDE — it reports the small cone itself. Option (d) is the circumscribing cylinder π R² h = 96π: the frustum fills one third of what that cylinder holds only for a cone; here the honest share is 56π/96π = 7/12, between one third and one. Option (e) squares the MEAN of the radii, π · 3² · 6 = 54π — close (within 2π ≈ 6.2831853 of the truth) and therefore dangerous: the machine demands R² + r² + R r = 28, not the mean-radius 9; the average-of-squares 10 exceeds the square-of-the-average 9.',
+        },
+        {
+          q: 'An inverted cone (r = 6, h = 12) stands on its apex and water is poured in to a depth of 4. What volume of water is in the cone?',
+          options: [
+            '48π ≈ 150.7964474 — one third of the whole cone\u2019s volume',
+            '16π ≈ 50.2654825 — one ninth of the whole cone\u2019s volume',
+            '8π/3 ≈ 8.3775804 — ⅓ π · 2 · 4',
+            '16π/3 ≈ 16.7551608 — ⅓ π · 2² · 4',
+            '144π ≈ 452.3893421 — the whole cone\u2019s volume',
+          ],
+          answer: 3,
+          explain: 'The water cone is the whole cone at linear scale 4/12 = 1/3: similar triangles price the water radius at 6 · 4/12 = 2, and V = ⅓ π · 2² · 4 = 16π/3 ≈ 16.7551608 — one twenty-seventh of the whole cone, because volume scales as the CUBE of the linear scale: (1/3)³ · 144π = 144π/27 = 16π/3 ✓. Option (a) scales the volume LINEARLY with depth (144π/3 = 48π); depth is one dimension, volume three — the linear law is exactly the trap the cube law exists to kill. Option (b) applies the AREA exponent (1/3)²: 144π/9 = 16π — which is also the price of the CYLINDER π · 2² · 4 standing on the water\u2019s disc; the cone holds one third of that cylinder, 16π/3. Option (c) forgets to square the radius: ⅓ π · 2 · 4 = 8π/3 treats the radius linearly inside the product; the machine is ⅓ π r² h, and the squaring is not optional. Option (e) reports the WHOLE cone 144π ≈ 452.3893421 — the water surface at depth 4 is not the rim; the empty frustum above the water holds the other 416π/3 ≈ 435.6341813.',
+        },
+      ],
+    },
+
+    /* -------------------------------------------------------------- */
+    /* 10. exercises                                                   */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'exercises',
+      title: 'Exercises — Points, Slants and Completions',
+      sets: [
+        { level: 'L1', questions: [
+          {
+            q: 'A square pyramid has base edge $a = 6$ and height $h = 10$. Compute its volume, and state what fraction of the circumscribing box (base $6 \\times 6$, height 10) it fills.',
+            solution: [
+              'The one-third law: $V = \\tfrac{1}{3} B h$ with base area $B = a^2 = 36$.',
+              'So $V = \\tfrac{1}{3} \\cdot 36 \\cdot 10 = 120$ — no rounding, an exact integer.',
+              'The circumscribing box holds $36 \\cdot 10 = 360$.',
+              'Fraction: $120/360 = 1/3$ — the one-third law seen from the box\u2019s side, the same witness the dissection proved on the cube.',
+              'Hence volume 120, exactly one third of its box.',
+            ],
+            answer: 'V = ⅓ · 36 · 10 = 120; exactly 1/3 of the box\u2019s 360.',
+          },
+          {
+            q: 'A right circular cone has $r = 3$, $h = 4$. Earn the slant, then price the volume, the curved surface area and the total surface area.',
+            solution: [
+              'Pythagoras in the elevation triangle: $l = \\sqrt{h^2 + r^2} = \\sqrt{16 + 9} = \\sqrt{25} = 5$ — the 3-4-5 triple, proved not borrowed.',
+              'Volume: $V = \\tfrac{1}{3} \\pi r^2 h = \\tfrac{1}{3} \\pi \\cdot 9 \\cdot 4 = 12\\pi \\approx 37.6991118$.',
+              'Curved surface: $\\text{CSA} = \\pi r l = \\pi \\cdot 3 \\cdot 5 = 15\\pi \\approx 47.1238898$.',
+              'Base disc: $\\pi r^2 = 9\\pi \\approx 28.2743339$.',
+              'Total: $\\text{TSA} = 15\\pi + 9\\pi = 24\\pi \\approx 75.3982237$.',
+              'Hence $l = 5$, $V = 12\\pi \\approx 37.6991118$, $\\text{CSA} = 15\\pi \\approx 47.1238898$, $\\text{TSA} = 24\\pi \\approx 75.3982237$ — and note $V \\ne \\text{TSA}$ here, unlike the 6-8-10 witness.',
+            ],
+            answer: 'l = 5; V = 12π ≈ 37.6991118; CSA = 15π ≈ 47.1238898; TSA = 24π ≈ 75.3982237.',
+          },
+          {
+            q: 'A square pyramid has base edge $a = 12$ and height $h = 8$. Find the face slant, the lateral surface area and the total surface area.',
+            solution: [
+              'Face-slant machine: $s = \\sqrt{h^2 + (a/2)^2} = \\sqrt{64 + 36} = \\sqrt{100} = 10$ — the 6-8-10 triple with the legs swapped roles.',
+              'Lateral area: $\\text{LSA} = 4 \\cdot \\tfrac{1}{2} a s = 4 \\cdot \\tfrac{1}{2} \\cdot 12 \\cdot 10 = 240$.',
+              'Base: $a^2 = 144$.',
+              'Total: $\\text{TSA} = 240 + 144 = 384$.',
+              'Sanity check on the route: the leg $(a/2) = 6$ is the half-edge, not the edge 12 — running Pythagoras with 12 would give $\\sqrt{208} \\approx 14.4222051$, a slant that belongs to no triangle in this pyramid.',
+              'Hence $s = 10$, $\\text{LSA} = 240$, $\\text{TSA} = 384$.',
+            ],
+            answer: 's = 10 (6-8-10); LSA = 240; TSA = 384.',
+          },
+        ] },
+        { level: 'L2', questions: [
+          {
+            q: 'A cube of edge 9 is dissected into three congruent square-base pyramids sharing one main diagonal as spine (the edge-6 construction of Section 2, scaled). Give each pyramid\u2019s volume and close the census.',
+            solution: [
+              'Cube volume: $9^3 = 729$.',
+              'The dissection theorem, special case: three congruent pyramids tile the cube, each with a cube face as base and the far corner as apex.',
+              'Each pyramid: $V = 729/3 = 243$.',
+              'Cross-check by the one-third law directly: base $= 9^2 = 81$, height $= 9$, so $V = \\tfrac{1}{3} \\cdot 81 \\cdot 9 = \\tfrac{1}{3} \\cdot 729 = 243$ ✓ — the two routes agree, as they must.',
+              'Census closes: $243 + 243 + 243 = 729$ — nothing lost, nothing invented.',
+              'Hence 243 per pyramid, verified both ways.',
+            ],
+            answer: 'each pyramid V = 729/3 = 243; census 243 + 243 + 243 = 729.',
+          },
+          {
+            q: 'A right circular cone has $r = 5$, $h = 12$. Earn the slant, then price CSA, TSA and V.',
+            solution: [
+              'Pythagoras: $l = \\sqrt{h^2 + r^2} = \\sqrt{144 + 25} = \\sqrt{169} = 13$ — the 5-12-13 triple.',
+              'CSA: $\\pi r l = \\pi \\cdot 5 \\cdot 13 = 65\\pi \\approx 204.2035225$.',
+              'Base disc: $\\pi r^2 = 25\\pi \\approx 78.5398163$.',
+              'TSA: $65\\pi + 25\\pi = 90\\pi \\approx 282.7433388$.',
+              'V: $\\tfrac{1}{3} \\pi r^2 h = \\tfrac{1}{3} \\pi \\cdot 25 \\cdot 12 = 100\\pi \\approx 314.1592654$.',
+              'Hence $l = 13$, $\\text{CSA} = 65\\pi \\approx 204.2035225$, $\\text{TSA} = 90\\pi \\approx 282.7433388$, $V = 100\\pi \\approx 314.1592654$ — here V exceeds TSA, the other side of the witness lesson: the 6-8-10 equality is a coincidence, not a law.',
+            ],
+            answer: 'l = 13; CSA = 65π ≈ 204.2035225; TSA = 90π ≈ 282.7433388; V = 100π ≈ 314.1592654.',
+          },
+          {
+            q: 'The cone $r = 6$, $l = 10$ is unrolled into a sector. Compute the sector\u2019s arc, its angle and its area, and verify the area equals the cone\u2019s CSA.',
+            solution: [
+              'Glue law: the sector\u2019s arc must wrap the base circle exactly — arc $= 2\\pi r = 12\\pi \\approx 37.6991118$.',
+              'Sector angle: $\\theta = (r/l) \\cdot 360^\\circ = (6/10) \\cdot 360^\\circ = 216^\\circ$ — the rim fraction of the full turn.',
+              'Sector area by the fraction law: $\\pi l^2 \\cdot (216/360) = \\pi \\cdot 100 \\cdot 0.6 = 60\\pi \\approx 188.4955592$.',
+              'Certificate: the cone\u2019s CSA by the direct machine is $\\pi r l = \\pi \\cdot 6 \\cdot 10 = 60\\pi$ — identical, because the unroll IS the curved side.',
+              'Hence arc $12\\pi \\approx 37.6991118$, angle $216^\\circ$, area $60\\pi \\approx 188.4955592 = \\text{CSA}$ ✓ — the unroll certificate closes both ways.',
+            ],
+            answer: 'arc 12π ≈ 37.6991118; angle 216°; sector area 60π ≈ 188.4955592 = CSA.',
+            figures: [
+              {
+                caption: 'Solved on the figure: the unroll of the $r = 6$, $l = 10$ cone as the $216^\\circ$ sector of radius 10 — arc $12\\pi \\approx 37.6991118$ wrapping the base circle of circumference $12\\pi$, and the certificate column closing the area at $60\\pi \\approx 188.4955592$, equal to the CSA by both routes.',
+                svg: geo103Sol2('The solved unroll: a filled sector of radius 10 and angle 216 degrees with its arc labelled 12 pi about 37.6991118, the apex at the sector centre, and a certificate column equating the sector area 60 pi to the curved surface area, checked both ways.'),
+              },
+            ],
+          },
+        ] },
+        { level: 'L3', questions: [
+          {
+            q: 'A cube of edge 12 is dissected into three congruent square-base pyramids. Compute each pyramid\u2019s volume by BOTH routes (dissection and one-third law), verify the general pattern across edges 6, 9, 12, and state precisely what the dissection proves and what it leaves to calculus.',
+            solution: [
+              'Cube volume: $12^3 = 1728$; the dissection gives each pyramid $1728/3 = 576$.',
+              'One-third law on one pyramid: base $= 12^2 = 144$, height $= 12$, so $V = \\tfrac{1}{3} \\cdot 144 \\cdot 12 = 576$ ✓ — the routes agree.',
+              'Pattern across the family: edge 6 gives $216 \\to 72$ each, edge 9 gives $729 \\to 243$ each, edge 12 gives $1728 \\to 576$ each — in symbols $3 \\cdot (b^3/3) = b^3$ at every edge tested.',
+              'What is PROVED: the special case — a cube tilable by three congruent right square pyramids, so the one-third law holds there exactly, with no limits taken.',
+              'What is owed to calculus: the GENERAL pyramid (any base, apex anywhere over it) — the experiment suggests one third universally, and Integral Calculus owns that proof; this lesson flags it honestly and never fakes it.',
+              'Hence 576 per pyramid at edge 12, the pattern $3 \\cdot (b^3/3) = b^3$ verified at 6, 9, 12, and the general case flagged, not faked.',
+            ],
+            answer: 'each V = 576 by both routes; 216→72, 729→243, 1728→576 across edges 6, 9, 12; special case proved, general case flagged to calculus.',
+            figures: [
+              {
+                caption: 'Solved on the figure: the edge-12 cube in oblique projection dissected by its main diagonal spine into three congruent square-base pyramids, each priced $\\tfrac{1}{3} \\cdot 144 \\cdot 12 = 576$; the census $1728 = 576 + 576 + 576$ closes on the drawing itself.',
+                svg: geo103Sol1('A cube of edge 12 in oblique projection dissected into three square-base pyramids sharing the main diagonal as a red spine, each region labelled V = 576, with dashed amber edges running to the common apex and the caption 1728 equals 576 plus 576 plus 576.'),
+              },
+            ],
+          },
+          {
+            q: 'The census pyramid ($a = 10$, $h = 12$) needs its four faces sheeted. Compute the face slant, the LSA and the TSA; then compute the edge slant $e$ and the WRONG LSA an exam hopes you produce with it.',
+            solution: [
+              'Face slant: $s = \\sqrt{h^2 + (a/2)^2} = \\sqrt{144 + 25} = \\sqrt{169} = 13$ — the hidden 5-12-13.',
+              'LSA: $4 \\cdot \\tfrac{1}{2} \\cdot 10 \\cdot 13 = 260$.',
+              'TSA: $260 + 100 = 360$.',
+              'Edge slant (apex to a corner): the horizontal leg is the HALF-DIAGONAL $a\\sqrt{2}/2 = 5\\sqrt{2} \\approx 7.0710678$, so $e = \\sqrt{144 + 50} = \\sqrt{194} \\approx 13.9283883$.',
+              'The trap LSA: $\\tfrac{1}{2} \\cdot 40 \\cdot 13.9283883 = 278.5677655$ — overshooting the true 260 by 18.5677655.',
+              'The distinction, stated: the slant to a side MIDPOINT prices the triangular faces; the slant to a CORNER prices only the lateral edges — sheeting follows the faces.',
+              'Hence $s = 13$, $\\text{LSA} = 260$, $\\text{TSA} = 360$, and the trap value 278.5677655 named for what it is.',
+            ],
+            answer: 's = 13; LSA = 260; TSA = 360; e = √194 ≈ 13.9283883; trap LSA 278.5677655 (overshoot 18.5677655).',
+          },
+          {
+            q: 'A frustum has bottom radius $R = 6$, top radius $r = 3$, height $h = 4$. Earn the slant, then price CSA and V by the direct formula.',
+            solution: [
+              'Slant machine: $l = \\sqrt{h^2 + (R - r)^2} = \\sqrt{16 + 9} = \\sqrt{25} = 5$ — another 3-4-5, this time from the wall\u2019s own right triangle (legs 4 and 3).',
+              'CSA: $\\pi (R + r) l = \\pi \\cdot 9 \\cdot 5 = 45\\pi \\approx 141.3716694$.',
+              'Direct volume machine: $V = \\pi h/3 \\cdot (R^2 + r^2 + R r) = \\pi \\cdot 4/3 \\cdot (36 + 9 + 18) = \\pi \\cdot 4/3 \\cdot 63 = 84\\pi \\approx 263.8937829$.',
+              'The bracket, read honestly: $R^2 + r^2 + Rr = 63$ is NOT the mean-radius square ($4.5^2 = 20.25$) nor the sum of squares (45) — the cross term $Rr = 18$ is the frustum\u2019s own signature.',
+              'Hence $l = 5$, $\\text{CSA} = 45\\pi \\approx 141.3716694$, $V = 84\\pi \\approx 263.8937829$ — the direct route; the completion route certifies it in the next exercise.',
+            ],
+            answer: 'l = 5; CSA = 45π ≈ 141.3716694; V = 84π ≈ 263.8937829.',
+          },
+        ] },
+        { level: 'L4', questions: [
+          {
+            q: 'Certify the frustum $R = 6$, $r = 3$, $h = 4$ of the previous exercise BY COMPLETION: find the completed height $H$, price the big and small cones, subtract, and confirm the direct formula\u2019s $84\\pi$. Then finish the vessel: TSA (closed).',
+            solution: [
+              'Similar triangles in the completion: $H = h R/(R - r) = 4 \\cdot 6/3 = 8$, with the removed small cone of height $H - h = 4$ above the rim.',
+              'Big cone: $V = \\tfrac{1}{3} \\pi R^2 H = \\tfrac{1}{3} \\pi \\cdot 36 \\cdot 8 = 96\\pi \\approx 301.5928947$.',
+              'Small cone: $V = \\tfrac{1}{3} \\pi r^2 (H - h) = \\tfrac{1}{3} \\pi \\cdot 9 \\cdot 4 = 12\\pi \\approx 37.6991118$.',
+              'Subtract: $96\\pi - 12\\pi = 84\\pi \\approx 263.8937829$ — equal to the direct machine\u2019s $\\pi \\cdot 4/3 \\cdot 63 = 84\\pi$ ✓, the difference-of-cubes algebra $(64 - 8)/2 = 16 + 8 + 4 = 28$ standing behind the agreement.',
+              'Slants agree too: big $\\sqrt{64 + 36} = 10$, small $\\sqrt{16 + 9} = 5$, and $10 - 5 = 5 = l$ ✓ (the similarity ratio $3/6 = 4/8 = 1/2$ halves the big slant exactly).',
+              'TSA (closed): $\\text{CSA} + \\pi R^2 + \\pi r^2 = 45\\pi + 36\\pi + 9\\pi = 90\\pi \\approx 282.7433388$.',
+              'Hence $H = 8$, completion gives $96\\pi - 12\\pi = 84\\pi$ = direct ✓, and closed TSA $= 90\\pi \\approx 282.7433388$.',
+            ],
+            answer: 'H = 8; big 96π − small 12π = 84π ≈ 263.8937829 = direct ✓; TSA = 90π ≈ 282.7433388.',
+            figures: [
+              {
+                caption: 'Solved on the figure: the frustum ($R = 6$, $r = 3$, $h = 4$) completed by the dashed cone — apex 8 units above the base, of which the top 4 are the removed small cone — with the certificate column running $H = 8$, $96\\pi - 12\\pi = 84\\pi \\approx 263.8937829$, and the slant check $10 - 5 = 5$.',
+                svg: geo103Sol3('The solved completion: a frustum with bottom radius 6, top radius 3 and height 4 completed by a dashed cone whose apex sits 8 units above the base, the small dashed cone above the rim, dimension braces for H = 8 and h = 4, and a certificate column showing the big cone 96 pi minus the small cone 12 pi equals 84 pi about 263.8937829, checked against the direct formula.'),
+              },
+            ],
+          },
+          {
+            q: 'Cone A has $r = 6$, $h = 2$; cone B has $r = 3$, $h = 8$. Show they hold the same volume, name the law the pair witnesses, and then answer the two exam questions: at fixed radius, how many times must the height grow to double the volume; at fixed height, by what factor must the radius grow to double the volume?',
+            solution: [
+              'Cone A: $V = \\tfrac{1}{3} \\pi \\cdot 36 \\cdot 2 = 24\\pi \\approx 75.3982237$.',
+              'Cone B: $V = \\tfrac{1}{3} \\pi \\cdot 9 \\cdot 8 = 24\\pi \\approx 75.3982237$ — identical.',
+              'The law witnessed: equal volumes force $r^2 h$ constant, so $r \\propto 1/\\sqrt{h}$ — the radius HALVED (6 to 3) demands the height QUADRUPLED (2 to 8), since $\\sqrt{4} = 2$.',
+              'Doubling at fixed radius: the skeleton is $r^2 h$ with $r$ frozen, so $V \\propto h$ linearly — the height must grow $\\times 2$. Witness: cone A grown to $h = 4$ gives $\\tfrac{1}{3} \\pi \\cdot 36 \\cdot 4 = 48\\pi = 2 \\cdot 24\\pi$ ✓.',
+              'Doubling at fixed height: $V \\propto r^2$, so the radius must grow by $\\sqrt{2}$ — an irrational the exam leaves as $\\sqrt{2}$, because $r^2$ then grows by $(\\sqrt{2})^2 = 2$ exactly. Witness: cone B widened to $r = 6$ gives $\\tfrac{1}{3} \\pi \\cdot 36 \\cdot 8 = 96\\pi = 4 \\cdot 24\\pi$ — four times, so halving BACK to $r = 3$ divides by 4, and the $\\sqrt{2}$ step is the square root of that factor.',
+              'Hence equal volumes ($24\\pi$ each, $r \\propto 1/\\sqrt{h}$), $\\times 2$ height for a doubling at fixed radius, $\\sqrt{2}$ radius for a doubling at fixed height.',
+            ],
+            answer: 'both 24π ≈ 75.3982237 (r ∝ 1/√h); fixed r: height × 2; fixed h: radius × √2.',
+          },
+        ] },
+        { level: 'L5', questions: [
+          {
+            q: 'An inverted cone ($r = 6$, $h = 12$) stands on its apex with water poured in to depth 6. Find the water radius, the water volume, the fraction of the cone the water occupies, and the volume of the empty frustum above it — each number verified by a second machine where one exists.',
+            solution: [
+              'Similar triangles: the water surface at depth 6 is a circle parallel to the rim, so $r_w / 6 = 6/12$ and $r_w = 3$.',
+              'Water volume: $V = \\tfrac{1}{3} \\pi r_w^2 \\cdot 6 = \\tfrac{1}{3} \\pi \\cdot 9 \\cdot 6 = 18\\pi \\approx 56.5486678$.',
+              'Fraction of the cone: the water cone is the whole cone at linear scale $6/12 = 1/2$, so the volume fraction is $(1/2)^3 = 1/8$ — cross-check: $18\\pi / 144\\pi = 1/8$ ✓, where the whole cone is $\\tfrac{1}{3} \\pi \\cdot 36 \\cdot 12 = 144\\pi \\approx 452.3893421$.',
+              'Empty part: $144\\pi - 18\\pi = 126\\pi \\approx 395.8406744$.',
+              'Second machine on the empty part: it is a frustum ($R = 6$, $r = 3$, $h = 6$), so $V = \\pi \\cdot 6/3 \\cdot (36 + 9 + 18) = 2\\pi \\cdot 63 = 126\\pi$ ✓ — the two machines agree to the digit.',
+              'Hence water radius 3, water $18\\pi \\approx 56.5486678$, fraction $1/8$, empty frustum $126\\pi \\approx 395.8406744$ — every claim double-checked.',
+            ],
+            answer: 'r_w = 3; V_water = 18π ≈ 56.5486678; fraction (1/2)³ = 1/8; empty frustum 126π ≈ 395.8406744.',
+            figures: [
+              {
+                caption: 'Solved on the figure: the inverted cone ($r = 6$, $h = 12$) with water to depth 6 — the similar triangles $r_w/6 = 6/12$ force $r_w = 3$, the water cone holds $\\tfrac{1}{3}\\pi \\cdot 9 \\cdot 6 = 18\\pi \\approx 56.5486678$, one eighth of $144\\pi$, and the empty frustum holds $126\\pi \\approx 395.8406744$, verified by the direct frustum machine.',
+                svg: geo103Sol4('The solved water fill: an inverted cone standing on its apex with base radius 6 and height 12, teal water filled to depth 6 with water surface radius 3 marked, similar triangles labelled, and a certificate column showing the water volume 18 pi about 56.5486678, the one-eighth fraction, and the empty frustum 126 pi about 395.8406744.'),
+              },
+            ],
+          },
+          {
+            q: 'The conical tent of Illustration 1 ($r = 6$ m, $h = 8$ m) is quoted by a vendor: canvas for the curved side, floor left to the ground, air at 18 m³ per person. Price all three claims honestly, including the largest whole number of persons the tent honestly holds.',
+            solution: [
+              'Slant first: $l = \\sqrt{6^2 + 8^2} = 10$ — the 6-8-10 elevation triangle, proved by Pythagoras.',
+              'Canvas (curved side only): $\\text{CSA} = \\pi r l = \\pi \\cdot 6 \\cdot 10 = 60\\pi \\approx 188.4955592$ m².',
+              'Floor: $\\pi r^2 = 36\\pi \\approx 113.0973355$ m² of earth — NOT canvas; the vendor who bills it is billing the ground.',
+              'Air: $V = \\tfrac{1}{3} \\pi r^2 h = \\tfrac{1}{3} \\pi \\cdot 36 \\cdot 8 = 96\\pi \\approx 301.5928947$ m³.',
+              'Persons: $96\\pi / 18 \\approx 16.7551608$ — the honest floor is 16 whole persons.',
+              'The floor\u2019s proof by contradiction: 16 persons demand $16 \\cdot 18 = 288 \\le 301.5928947$ ✓, but 17 demand $17 \\cdot 18 = 306 > 301.5928947$ — the seventeenth person suffocates by 4.4071053 m³; rounding UP sells a tent that does not exist.',
+              'Hence canvas $60\\pi \\approx 188.4955592$ m², unbought floor $36\\pi$, capacity 16 persons — every claim carrying its unit and its honesty.',
+            ],
+            answer: 'canvas 60π ≈ 188.4955592 m²; floor 36π (not canvas); air 96π ≈ 301.5928947 m³; 16 whole persons (16·18 = 288 fits, 17·18 = 306 does not).',
+          },
+        ] },
+        { level: 'L6', questions: [
+          {
+            q: 'The drinking glass of Illustration 2: rim radius $R = 2$ cm, base radius $r = 1$ cm, height $h = 14$ cm. Price its capacity by the direct frustum machine AND by completion, present the two-route agreement as a witness table, and state the capacity in millilitres with the unit chain made explicit.',
+            solution: [
+              'Direct machine: $V = \\pi h/3 \\cdot (R^2 + r^2 + R r) = \\pi \\cdot 14/3 \\cdot (4 + 1 + 2) = \\pi \\cdot 14/3 \\cdot 7 = 98\\pi/3 \\approx 102.6253600$ cm³.',
+              'Completion height: $H = h R/(R - r) = 14 \\cdot 2/1 = 28$ cm.',
+              'Big cone: $\\tfrac{1}{3} \\pi \\cdot 4 \\cdot 28 = 112\\pi/3 \\approx 117.2861257$ cm³.',
+              'Small cone removed (radius 1, height 14): $\\tfrac{1}{3} \\pi \\cdot 1 \\cdot 14 = 14\\pi/3 \\approx 14.6607657$ cm³.',
+              'Subtract: $112\\pi/3 - 14\\pi/3 = 98\\pi/3 \\approx 102.6253600$ ✓ — the two routes land on the same digit.',
+              'Witness table of the glass: direct $98\\pi/3$; completion $112\\pi/3 - 14\\pi/3 = 98\\pi/3$; agreement exact because the algebra forces it, not because the arithmetic was lucky.',
+              'Unit chain: 1 cm³ of water reads as 1 ml, so the capacity is $98\\pi/3 \\approx 102.6253600$ ml — just over the classic 100 ml shot.',
+              'Hence $V = 98\\pi/3 \\approx 102.6253600$ ml, certified two ways.',
+            ],
+            answer: 'direct 98π/3 ≈ 102.6253600 cm³; completion 112π/3 − 14π/3 = 98π/3 ✓; capacity ≈ 102.6253600 ml.',
+          },
+          {
+            q: 'The reservoir witness ($R = 4$, $r = 2$, $h = 6$) must be reported to the water authority: wall length, wetted curved surface, capacity, sheet metal for a CLOSED lid and for an OPEN top. Price all five, with the slant earned and the closed-versus-open swing stated as an exact multiple of $\\pi$.',
+            solution: [
+              'Wall\u2019s right triangle: legs $h = 6$ and $R - r = 2$, so $l = \\sqrt{36 + 4} = \\sqrt{40} = 2\\sqrt{10} \\approx 6.3245553$ m.',
+              'Wetted curved surface: $\\text{CSA} = \\pi (R + r) l = \\pi \\cdot 6 \\cdot 2\\sqrt{10} = 12\\sqrt{10}\\,\\pi \\approx 119.2150592$ m².',
+              'Capacity: $V = \\pi h/3 \\cdot (R^2 + r^2 + R r) = \\pi \\cdot 6/3 \\cdot (16 + 4 + 8) = 2\\pi \\cdot 28 = 56\\pi \\approx 175.9291886$ m³ — the completion route ($H = 12$, $64\\pi - 8\\pi$) certifies the same digit.',
+              'CLOSED lid: $\\text{TSA} = \\text{CSA} + \\pi R^2 + \\pi r^2 = 12\\sqrt{10}\\,\\pi + 16\\pi + 4\\pi = \\pi (20 + 12\\sqrt{10}) \\approx 182.0469123$ m².',
+              'OPEN top: $\\text{TSA} = \\text{CSA} + \\pi R^2 = \\pi (16 + 12\\sqrt{10}) \\approx 169.4805416$ m².',
+              'The swing: closed minus open $= \\pi r^2 = 4\\pi \\approx 12.5663706$ m² — the top disc alone; reading comprehension (is the reservoir lidded?) is worth exactly $4\\pi$ of sheet metal.',
+              'Hence $l = 2\\sqrt{10} \\approx 6.3245553$ m, CSA $12\\sqrt{10}\\,\\pi \\approx 119.2150592$ m², capacity $56\\pi \\approx 175.9291886$ m³, closed $\\approx 182.0469123$ m², open $\\approx 169.4805416$ m², swing $4\\pi \\approx 12.5663706$ m².',
+            ],
+            answer: 'l = 2√10 ≈ 6.3245553 m; CSA 12√10 π ≈ 119.2150592 m²; V = 56π ≈ 175.9291886 m³; closed π(20+12√10) ≈ 182.0469123 m²; open π(16+12√10) ≈ 169.4805416 m²; swing 4π ≈ 12.5663706 m².',
+          },
+        ] },
+      ],
+    },
+
+    /* -------------------------------------------------------------- */
+    /* 11. formula cards + terms + closing                             */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'formula',
+      name: 'The one-third law (pyramid and cone)',
+      latex: 'V = \\tfrac{1}{3} \\, B \\, h',
+      note: 'witnesses: edge-6 cube dissection $216 \\to 72 + 72 + 72$; edge 9: $729 \\to 243$ each; edge 12: $1728 \\to 576$ each; the general case flagged honestly to Integral Calculus — the special case is proved, never faked',
+    },
+    {
+      kind: 'formula',
+      name: 'The square-pyramid census machine',
+      latex: 'V = \\tfrac{1}{3} a^2 h, \\quad s = \\sqrt{h^2 + (a/2)^2}, \\quad \\text{LSA} = \\tfrac{1}{2} P s',
+      note: 'census witness $a = 10$, $h = 12$: V = 400, $s = 13$ (5-12-13), LSA = 260, TSA = 360; the edge slant $e = \\sqrt{194} \\approx 13.9283883$ prices edges, never faces (trap LSA 278.5677655)',
+    },
+    {
+      kind: 'formula',
+      name: 'The right circular cone',
+      latex: 'l^2 = h^2 + r^2, \\quad V = \\tfrac{1}{3} \\pi r^2 h, \\quad \\text{CSA} = \\pi r l, \\quad \\text{TSA} = \\pi r (r + l)',
+      note: '6-8-10 witness: $l = 10$, V = $96\\pi \\approx 301.5928947$, CSA = $60\\pi \\approx 188.4955592$, TSA = $96\\pi$ — the V = TSA equality is a coincidence of the family, verified and named',
+    },
+    {
+      kind: 'formula',
+      name: 'The unroll certificate (cone CSA)',
+      latex: '\\text{arc} = 2\\pi r, \\quad \\theta = \\tfrac{r}{l} \\cdot 360^{\\circ}, \\quad \\text{sector area} = \\pi l^2 \\cdot \\tfrac{\\theta}{360^{\\circ}} = \\pi r l',
+      note: 'witness: $r = 6$, $l = 10$ — arc $12\\pi \\approx 37.6991118$, angle $216^{\\circ}$, sector area $60\\pi \\approx 188.4955592$ = CSA, closing both ways',
+    },
+    {
+      kind: 'formula',
+      name: 'The frustum (direct machine and completion)',
+      latex: 'V = \\tfrac{\\pi h}{3} (R^2 + r^2 + R r), \\quad l = \\sqrt{h^2 + (R - r)^2}, \\quad \\text{CSA} = \\pi (R + r) \\, l',
+      note: 'witness $R = 4$, $r = 2$, $h = 6$: $l = 2\\sqrt{10} \\approx 6.3245553$, CSA $12\\sqrt{10}\\,\\pi \\approx 119.2150592$, V = $56\\pi \\approx 175.9291886$; completion: $H = hR/(R - r) = 12$, $64\\pi - 8\\pi$ agrees; TSA closed $\\pi (20 + 12\\sqrt{10}) \\approx 182.0469123$, open $\\pi (16 + 12\\sqrt{10}) \\approx 169.4805416$',
+    },
+    {
+      kind: 'formula',
+      name: 'The cone ratio laws (and the slice machine)',
+      latex: 'r \\text{ fixed}: V \\propto h; \\quad h \\text{ fixed}: V \\propto r^2; \\quad V \\text{ fixed}: r \\propto 1/\\sqrt{h}; \\quad \\text{fill at depth } d: \\; r_w = \\tfrac{d}{h} r, \\; V_w = \\left(\\tfrac{d}{h}\\right)^3 V',
+      note: 'witnesses: $r = 6, h = 2$ and $r = 3, h = 8$ both $24\\pi \\approx 75.3982237$; water at depth 4 of the $r = 6$, $h = 12$ cone: $16\\pi/3 \\approx 16.7551608$, exactly $1/27$ of $144\\pi$',
+    },
+    {
+      kind: 'terms',
+      items: [
+        { term: 'pyramid', def: 'The prism\u2019s pointed sibling: a base polygon with triangular faces rising to one apex. Its volume is $\\tfrac{1}{3} B h$ — the one-third law — proved exactly for the cube\u2019s three-pyramid dissection (edge 6: 72 each; edge 9: 243 each; edge 12: 576 each) and flagged to calculus in general.' },
+        { term: 'apex', def: 'The point where every face of a pointed solid meets: the pyramid\u2019s vertex over the base centre, the cone\u2019s tip on the axis. The completion machine reconstructs a frustum\u2019s apex (at height $H = hR/(R - r)$ above the base) and the dissection\u2019s three pyramids share one at a cube corner.' },
+        { term: 'slant height', def: 'A length measured ALONG a sloped face, never vertically. Two distinct slants wear one word: the face slant $s$ (apex to side midpoint, $s = \\sqrt{h^2 + (a/2)^2}$) prices lateral area; the edge slant $e$ (apex to corner, $e = \\sqrt{h^2 + (a\\sqrt{2}/2)^2} = \\sqrt{194} \\approx 13.9283883$ in the census) prices edges only. The cone\u2019s slant $l = \\sqrt{h^2 + r^2}$ unrolls into the sector\u2019s radius.' },
+        { term: 'unrolled sector', def: 'The cone\u2019s curved side flattened: a sector of radius $l$ whose arc wraps the base ($2\\pi r$), whose angle is $\\theta = (r/l) \\cdot 360^{\\circ}$ (216° in the census), and whose area $\\pi l^2 (\\theta/360^{\\circ})$ equals $\\pi r l$ — the certificate that derives CSA instead of asserting it.' },
+        { term: 'frustum', def: 'What remains when a plane parallel to the base slices off a cone\u2019s or pyramid\u2019s top: two parallel faces, similar shapes, a trapezoid profile. Volume $\\tfrac{\\pi h}{3}(R^2 + r^2 + Rr)$; the cross term $Rr$ is its signature — the mean-radius shortcut $54\\pi$ misses the reservoir\u2019s true $56\\pi$.' },
+        { term: 'similar-triangle completion', def: 'The frustum\u2019s second route: extend the walls to rebuild the removed cone. The similarity ratio $r/R$ splits everything in half for the 4/2/6 reservoir ($H = 12$, slants $4\\sqrt{10}$ and $2\\sqrt{10}$, volumes $64\\pi$ and $8\\pi$), and the subtraction certifies the direct formula by the difference of cubes $(64 - 8)/2 = 16 + 8 + 4$.' },
+        { term: 'three-pyramids dissection', def: 'The special-case proof of the one-third law: a cube splits along its main diagonal spine into three congruent square-base pyramids, so each carries exactly $b^3/3$ ($216 \\to 72$, $729 \\to 243$, $1728 \\to 576$). What it proves is the special case; the general pyramid\u2019s one-third law belongs to Integral Calculus, and this lesson flags the debt honestly.' },
+        { term: 'one-third law', def: 'Pyramid and cone hold exactly one third of the circumscribing prism and cylinder on the same base and height: $\\tfrac{1}{3} B h$ and $\\tfrac{1}{3} \\pi r^2 h$. Dissection proves it for the cube\u2019s pyramids; the cylinder comparison (tent air $96\\pi$ against $288\\pi$) makes it a ratio; Cavalieri and the slice machine carry it to the whole family.' },
+        { term: 'glue law', def: 'The edge-matching clause of every unroll: when a curved side is flattened, its boundary arc must re-wrap the rim exactly — the cone\u2019s sector arc equals the base circumference ($12\\pi = 12\\pi$). It is what turns the sector\u2019s arbitrary angle into the pinned $\\theta = (r/l) \\cdot 360^{\\circ}$ and makes the certificate close both ways.' },
+        { term: 'witness', def: 'A worked example whose every digit is recomputed by two independent machines, so agreement certifies the method rather than the arithmetic: the tent\u2019s V = TSA ($96\\pi$ both), the reservoir\u2019s $56\\pi$ by completion and direct formula, the water\u2019s $126\\pi$ frustum priced by subtraction and direct machine, the ratio pair\u2019s $24\\pi$ twice.' },
+        { term: 'aptitude register', def: 'The exam-translation table of Section 6: a story names a solid (tent = cone, bucket = frustum, heap = cone), a machine (canvas = CSA, capacity = V, sheet metal = TSA with the open-top check), and a unit chain (cubic metres to litres at 1000 : 1, cubic centimetres to millilitres at 1 : 1) — name all three before any arithmetic.' },
+        { term: 'slice machine', def: 'Lesson 10.1\u2019s linear radius law returning for partial fills: a horizontal cut of an inverted cone at depth $d$ has radius $r_w = (d/h) \\, r$, and the water cone holds $((d/h))^3$ of the volume — depth 4 of the $r = 6$, $h = 12$ cone: radius 2, $16\\pi/3 \\approx 16.7551608$, one twenty-seventh of the cone; depth 6: radius 3, $18\\pi$, one eighth.' },
+      ],
+    },
+    {
+      kind: 'para',
+      text: 'The pointed family\u2019s ledger, balanced one last time. Proved here, from planar geometry only: the cone\u2019s elevation Pythagoras $l^2 = h^2 + r^2$, the unroll certificate CSA = πrl (arc = circumference, angle 216°, sector area 60π closing both ways), the ratio laws from the skeleton r² h with the 24π pair standing on the table, and the three-pyramids dissection 216 = 72 + 72 + 72 — the one-third law in the special case, with the general case flagged to calculus and never faked. Derived, not asserted: the frustum\u2019s direct formula, earned from the completion algebra by the difference of cubes, and certified at 56π by two routes on the reservoir. Priced and worn: the tent\u2019s canvas 60π ≈ 188.4955592 m² with its honest 16-person floor, the glass\u2019s 98π/3 ≈ 102.6253600 ml, the water\u2019s 16π/3 ≈ 16.7551608 at one twenty-seventh of its cone. What carries forward is the family\u2019s remaining member: the sphere, the round family\u2019s crown — no apex, no edges, every slice a circle, every cross-section a disc or a point, the only solid whose shadow is a great circle from every direction. Lesson 10.4 gives it the census it deserves: the slice law ρ² = R² − d², the volume ⁴⁄₃πR³ that the cone\u2019s one-third arithmetic only hints at, and the hemisphere balances that finish the solid round of the chapter\u2019s portrait.',
+    },
   ],
 }

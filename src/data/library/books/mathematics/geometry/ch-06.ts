@@ -533,7 +533,7 @@ const geo61VertexLaw = (aria: string): string => {
   parts.push(geo61Txt(px(3) - 8, py(5) - 12, 'D (3, 5)', 12.5, c61.ink, 'end'))
   parts.push(geo61Txt(460.6, 121.5, 'A + C = (1, 1) + (9, 5)', 11.5, c61.amber, 'start'))
   parts.push(geo61Txt(450, 148, '= (10, 6) = B + D', 11.5, c61.orange, 'start'))
-  parts.push(geo61Txt(488.8, 163.5, 'half the sum: O (5, 3)', 11.5, c61.ink, 'start'))
+  parts.push(geo61Txt(450, 163.5, 'half the sum: O (5, 3)', 11.5, c61.ink, 'start'))
   parts.push(geo61Txt(450, 184, 'both diagonals agree', 11.5, c61.teal, 'start'))
   parts.push(geo61Txt(280, 372, 'one sentence reads the bisection: A + C = B + D', 12.5, c61.teal))
   return geo61Svg(640, 400, aria, parts)

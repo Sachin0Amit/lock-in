@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-02 04:00:07 (Asia/Kolkata)",
+  "generated": "2026-12-02 04:08:03 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -589,8 +589,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6970,
-                "readMins": 35,
+                "words": 6449,
+                "readMins": 32,
                 "concepts": [
                   "Divisible means remainder zero",
                   "Factors and multiples",
@@ -617,7 +617,6 @@
                 ],
                 "blockCounts": {
                   "para": 16,
-                  "image": 1,
                   "heading": 7,
                   "callout": 5,
                   "terms": 1,
@@ -912,7 +911,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 28546
+            "words": 28025
           },
           {
             "number": 4,
@@ -14078,7 +14077,7 @@
         "description": "The book where mathematics becomes proof. Foundation Mathematics banked the shapes and their measures; this book rebuilds geometry the way Euclid did — undefined words, postulates, and theorems earned one argument at a time. Congruence and the triangle criteria, similarity and a Pythagoras that is finally proved, the parallelogram family, the circle theorems olympiad problems run on, the ruler-and-compass discipline the rationalized syllabus dropped, Heron’s formula and the solids — every formula either proved or honestly flagged. The book closes on the ideas that broke and rebuilt the subject: equivalents of the parallel postulate, Hilbert’s rigour repair, and the non-Euclidean geometries born from denying Euclid’s fifth. Cross-references Foundation Mathematics throughout; hands off to Coordinate Geometry, Trigonometry and the olympiad ladder.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 9,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -16903,17 +16902,351 @@
             "slug": "solids-and-volumes",
             "title": "Surface Areas and Volumes",
             "summary": "The third dimension: prisms and cylinders, pyramids and cones, spheres and hemispheres — each formula either proved by dissection (Cavalieri’s principle stated honestly) or flagged as a fact whose proof belongs to calculus. Frustums and combinations of solids complete the aptitude and board scope; the cone/sphere limit arguments open the door Integral Calculus will walk through.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Cross-Sections and Solids of Revolution",
-              "Prisms and Cylinders",
-              "Pyramids, Cones and Frustums",
-              "Spheres, Hemispheres and Combinations of Solids",
-              "Relation in Half Angle of Cone and Solid Angle at Vertex"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "geo-cross-sections-and-solids-of-revolution",
+                "number": "10.1",
+                "title": "Cross-Sections and Solids of Revolution",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10498,
+                "readMins": 52,
+                "concepts": [
+                  "cross-section",
+                  "plane of section",
+                  "great circle",
+                  "small circle",
+                  "slice machine",
+                  "Cavalieri’s principle",
+                  "solid of revolution",
+                  "generating curve"
+                ],
+                "objectives": [
+                  "Name the plane of section and the cross-section it cuts out, and explain why the census of cross-sections acts as the solid’s fingerprint",
+                  "Run the cylinder census: a horizontal slice is the base again ($\\pi r^2$), an axial vertical slice is the rectangle $2r \\times h$ (witness $r=5$, $h=12$: area 120), and an off-axis slice is shrunk by the chord $2\\sqrt{r^2 - d^2}$",
+                  "Derive the cone slice machine $r(y) = r(h-y)/h$ from similar triangles and price the witness table ($r=6$, $h=12$; $y = 0, 3, 6, 9, 12$) together with the area ratio law $16:9:4:1$",
+                  "Derive $\\rho = \\sqrt{R^2 - d^2}$ for sphere slices from the centre–foot–point right triangle, distinguish great circles from small circles, and verify the 3-4-5 slice at $R = 5$",
+                  "State Cavalieri’s principle exactly, run the oblique-versus-right prism experiment (base $6 \\times 4$, height 8: both volumes 192), and say honestly that Integral Calculus owns the proof",
+                  "Name the generating curve behind the cylinder, cone and sphere, price every pinned revolution volume ($144\\pi$, $96\\pi$, $128\\pi$, $500\\pi/3$), and name the conic sections without claiming their equations"
+                ],
+                "prerequisites": [
+                  "geo-sectors-segments-and-combinations-of-figures",
+                  "geo-areas-of-rectangles-parallelograms-and-triangles",
+                  "geo-tangents-and-similar-figures-by-construction",
+                  "geo-pythagoras-proved-the-theorem-earned"
+                ],
+                "sources": [
+                  "geo-ch10-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 22,
+                  "callout": 9,
+                  "list": 1,
+                  "figure": 9,
+                  "formula": 8,
+                  "derivation": 2,
+                  "equation": 1,
+                  "table": 3,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "insight": 2,
+                  "historical": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "geo-prisms-and-cylinders",
+                "number": "10.2",
+                "title": "Prisms and Cylinders",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10224,
+                "readMins": 51,
+                "concepts": [
+                  "prism",
+                  "uniform cross-section",
+                  "right vs oblique",
+                  "lateral surface",
+                  "cylinder",
+                  "unrolled label",
+                  "capacity",
+                  "body diagonal"
+                ],
+                "objectives": [
+                  "Recognise the uniform cross-section family: a flat base pushed along a line, and state why base × height prices every member of it",
+                  "Distinguish right from oblique prisms, and explain why the perpendicular height (never the slant) enters the volume, with Cavalieri signing the oblique entries",
+                  "Derive the lateral and total surface laws for a right prism — LSA = perimeter × height, TSA = LSA + 2 bases — and run the 3-4-5 prism census (60 / 120 / 132)",
+                  "Derive the cylinder laws from the unrolled label — CSA = 2πrh, TSA = 2πr(h+r) — and price the witness cylinder r = 7, h = 10 exactly",
+                  "Prove the cuboid body diagonal by two Pythagoras applications (the 12-9-8 room: floor 15, body 17) and read the cube census a³, 6a², √3·a",
+                  "Convert capacity and volume along the litre ladder and subtract wall thickness honestly (outer 50×40×30, walls 1 → inner 48×38×28)",
+                  "Derive the cylinder ratio laws from the formulas — equal radii, equal heights, equal volumes, equal CSA — and price pipes by the annulus × length"
+                ],
+                "prerequisites": [
+                  "geo-cross-sections-and-solids-of-revolution",
+                  "geo-areas-of-rectangles-parallelograms-and-triangles",
+                  "geo-pythagoras-proved-the-theorem-earned"
+                ],
+                "sources": [
+                  "geo-ch10-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 32,
+                  "callout": 8,
+                  "figure": 8,
+                  "list": 1,
+                  "equation": 2,
+                  "derivation": 3,
+                  "table": 4,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 7,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3,
+                  "warn": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "geo-pyramids-cones-and-frustums",
+                "number": "10.3",
+                "title": "Pyramids, Cones and Frustums",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12386,
+                "readMins": 62,
+                "concepts": [
+                  "pyramid",
+                  "cone",
+                  "slant height",
+                  "unrolled sector",
+                  "frustum",
+                  "similar-triangle completion",
+                  "three-pyramids dissection"
+                ],
+                "objectives": [
+                  "Dissect a cube into three congruent square-base pyramids and verify each carries exactly one third of the volume — edge 6: 216 into 72, 72, 72 — and state honestly what the general one-third law still owes to calculus",
+                  "Run the pyramid census at base 10, height 12: V = ⅓·100·12 = 400, the face slant 13 through the hidden 5-12-13 triangle, LSA = 260 and TSA = 360, with the face-slant versus edge-slant distinction owned (e = √194 ≈ 13.9283883, never used for LSA)",
+                  "Prove l² = h² + r² for the right cone from the elevation triangle, and derive CSA = πrl by the unroll: sector radius l = 10, sector angle (r/l)·360° = 216°, sector area 60π ≈ 188.4955592 = CSA — the certificate checked both ways",
+                  "Price the frustum twice — by completion (similar triangles force H = 12, then 64π − 8π = 56π) and by the direct formula πh/3·(R² + r² + Rr) — and DERIVE the direct formula from the completion algebra via the difference of cubes",
+                  "Work the aptitude register: the tent (canvas 60π ≈ 188.4955592 m², air 96π ≈ 301.5928947 m³, the honest 16-person floor), the reservoir witness (4/2/6), the drinking glass (98π/3 ≈ 102.6253600 ml), and the water-level slice machine returning from Lesson 10.1",
+                  "State and verify the cone ratio laws — V ∝ h at equal radii, V ∝ r² at equal heights, r ∝ 1/√h at equal volume — with the 24π witness (r = 6, h = 2 versus r = 3, h = 8), and sit every exam costume of the family in its machine"
+                ],
+                "prerequisites": [
+                  "geo-cross-sections-and-solids-of-revolution",
+                  "geo-prisms-and-cylinders",
+                  "geo-pythagoras-proved-the-theorem-earned",
+                  "geo-sectors-segments-and-combinations-of-figures"
+                ],
+                "sources": [
+                  "geo-ch10-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 21,
+                  "figure": 8,
+                  "derivation": 6,
+                  "table": 4,
+                  "callout": 5,
+                  "equation": 1,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "warn": 3,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "geo-spheres-hemispheres-and-combinations-of-solids",
+                "number": "10.4",
+                "title": "Spheres, Hemispheres and Combinations of Solids",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10746,
+                "readMins": 54,
+                "concepts": [
+                  "sphere",
+                  "hemisphere",
+                  "circumscribing cylinder",
+                  "Archimedes certificate",
+                  "combination of solids",
+                  "volume conservation",
+                  "displacement"
+                ],
+                "objectives": [
+                  "State and use the sphere’s two formulas — skin $4\\pi r^{2}$ and flesh $\\tfrac{4}{3}\\pi r^{3}$ — and run the r = 14 census with true-π values (SA = 784π ≈ 2463.0086404, V = 10976π/3 ≈ 11494.0403219), naming the 22/7 quick-check and its known error honestly",
+                  "Halve the sphere into the hemisphere’s three measures — V = ⅔πr³, CSA = 2πr², TSA = 3πr² — and prove the TSA face census 2πr² + πr² by counting faces",
+                  "Verify the Archimedes certificate: a sphere and its circumscribing cylinder sit in the exact ratio 2 : 3 in BOTH volume and total surface area (witness R = 3: 36π ≈ 113.0973355 vs 54π ≈ 169.6460033 both ways), and state the tomb theorem as verified history",
+                  "Apply the ratio laws — surface areas scale as the square of the radius ratio, volumes as the cube — and run the inverse ladder: SA 1 : 2 → radii 1 : √2 → volumes 1 : 2√2 ≈ 1 : 2.8284271",
+                  "Price combinations of solids by the census discipline — volumes add, hidden faces die — on the capsule (126π ≈ 395.8406744; 96π ≈ 301.5928947), the toy (33π ≈ 103.6725576; π(18 + 3√34) ≈ 111.5040947), the tent (57π ≈ 179.0707813; canvas 45π ≈ 141.3716694), and the joined cubes (160, not 192)",
+                  "Use volume conservation for melting and recasting (sphere r = 4.2 → cylinder r = 6 gives h = 2.744 EXACT) and displacement for water rise (sphere r = 3 fully submerged in a 20 × 20 tank → rise 0.09π ≈ 0.2827433 cm)"
+                ],
+                "prerequisites": [
+                  "geo-prisms-and-cylinders",
+                  "geo-pyramids-cones-and-frustums",
+                  "geo-cross-sections-and-solids-of-revolution"
+                ],
+                "sources": [
+                  "geo-ch10-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 26,
+                  "figure": 10,
+                  "callout": 8,
+                  "equation": 1,
+                  "table": 4,
+                  "derivation": 4,
+                  "example": 3,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 3,
+                  "theorem": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "geo-half-angle-and-solid-angle-at-the-vertex",
+                "number": "10.5",
+                "title": "Relation in Half Angle of Cone and Solid Angle at Vertex",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10153,
+                "readMins": 51,
+                "concepts": [
+                  "half angle",
+                  "apex right triangle",
+                  "solid angle",
+                  "steradian",
+                  "spherical cap",
+                  "the 2π(1−cos α) machine",
+                  "SI derived unit"
+                ],
+                "objectives": [
+                  "Re-derive the apex right triangle r² + h² = l² from the through-axis cross-section and read off the three ratios of the half angle: sin(θ/2) = r/l, cos(θ/2) = h/l, tan(θ/2) = r/h — witnessed on the 6-8-10 and 5-12-13 cones",
+                  "Define solid angle and the steradian ω = A/r² as the sphere-side sibling of the radian’s arc = rθ, and census the full sphere (4π sr ≈ 12.5663706) and the hemisphere (2π sr ≈ 6.2831853)",
+                  "State the 2π(1−cos α) machine and VERIFY it by Simpson integration to within 1e-6 at α = 90°, 60° and 30° — with the honest flag that the exact antiderivative belongs to Integral Calculus",
+                  "Run the machine backwards (Ω = π forces α = 60°) and price the witness cones: the 6-8-10 cone at 0.4π ≈ 1.2566371 sr and the 5-12-13 flashlight at 2π/13 ≈ 0.4833219 sr",
+                  "Derive the inverse-square consequence A = Ω r² — the same cone at distance 2r covers 4A — and connect it to why light and signal strength fall as 1/r²",
+                  "Convert fluently among half angle, apex angle (field of view) and solid angle in exam-style beam and view-cone questions: the lighthouse sweep, the phone-camera FOV of ≈ 45.2°"
+                ],
+                "prerequisites": [
+                  "geo-pyramids-cones-and-frustums",
+                  "geo-spheres-hemispheres-and-combinations-of-solids",
+                  "geo-cross-sections-and-solids-of-revolution"
+                ],
+                "sources": [
+                  "geo-ch10-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 22,
+                  "callout": 6,
+                  "list": 1,
+                  "figure": 7,
+                  "derivation": 3,
+                  "equation": 2,
+                  "table": 3,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 2,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 54007
           },
           {
             "number": 11,
@@ -62400,13 +62733,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 554,
-      "totalLines": 326429,
+      "totalLines": 326154,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 285489,
+        "src/data/library (content model + books)": 285214,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -102233,34 +102566,50 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "5ffddf9ae0b3b6806766e04a75504d4d6e099ce5",
+      "short": "5ffddf9",
+      "date": "2026-12-01 19:29",
+      "message": "MATHS RUN 141 push record: 5bc5c53..f9e4d22 synced (ls-remote verified) — pointer at RUN 142 staged close-out (rides next lane fire's push-all)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 77,
+    "chaptersWritten": 78,
     "chaptersInProgress": 1,
-    "lessonsWritten": 348,
-    "wordsAuthored": 2457339,
-    "termsDefined": 3184,
-    "quizItems": 1740,
-    "exerciseQuestions": 4664,
+    "lessonsWritten": 353,
+    "wordsAuthored": 2510825,
+    "termsDefined": 3236,
+    "quizItems": 1765,
+    "exerciseQuestions": 4739,
     "blockTotals": {
-      "para": 7129,
-      "callout": 2501,
-      "heading": 2413,
-      "list": 391,
-      "terms": 420,
-      "image": 37,
-      "equation": 608,
-      "figure": 1102,
-      "derivation": 752,
-      "table": 653,
-      "example": 1855,
-      "quiz": 348,
-      "exercises": 348,
-      "formula": 1446,
+      "para": 7252,
+      "callout": 2537,
+      "heading": 2452,
+      "list": 394,
+      "terms": 425,
+      "image": 36,
+      "equation": 615,
+      "figure": 1144,
+      "derivation": 770,
+      "table": 671,
+      "example": 1866,
+      "quiz": 353,
+      "exercises": 353,
+      "formula": 1480,
       "algorithm": 66
     }
   }

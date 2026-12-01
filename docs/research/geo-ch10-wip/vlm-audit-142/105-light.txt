@@ -1,0 +1,31 @@
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: FAIL - \"apex\" label overlaps the orange beam edge stroke (and the half-angle text touches the arc)\nimage 3: PASS\nimage 4: PASS\nimage 5: PASS\nimage 6: PASS\nimage 7: PASS\nimage 8: PASS\nimage 9: PASS\nimage 10: PASS\nimage 11: PASS\nimage 12: PASS\nimage 13: PASS\nimage 14: PASS\nimage 15: PASS\nimage 16: PASS\nimage 17: PASS\nimage 18: PASS\nimage 19: PASS\nimage 20: PASS\nimage 21: PASS\nimage 22: PASS\nimage 23: FAIL - the \"elevation ±10'\" label is clipped at the right edge\nimage 24: PASS\nimage 25: PASS\nimage 26: PASS\n\nOVERALL: FAIL",
+        "reasoning_content": "Inspect images. Image 2 (flashlight cone): \"apex\" label overlaps the orange edge ray line — text overlapping stroke. Also \"half-angle = 22.6198649°\" overlaps arc? It appears text crossing the arc slightly. The \"apex\" red text sits right on the orange line — FAIL. Image 7: label \"elevation ±10'\" clipped at right edge (\"±10'\" cut). Also arcs at 3km/6km look fine. So image 7 FAIL. Others pass.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796164548,
+  "id": "20261202063537165fbd06177f4e53",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202063537165fbd06177f4e53",
+  "usage": {
+    "completion_tokens": 309,
+    "completion_tokens_details": {
+      "reasoning_tokens": 111
+    },
+    "prompt_tokens": 7465,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 7774
+  }
+}

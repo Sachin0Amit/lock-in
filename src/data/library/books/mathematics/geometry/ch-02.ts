@@ -1038,7 +1038,7 @@ export const lessonGeo201: Lesson = {
                     parts.push(geo21Line(cx, cy, mx, my, c21.orange, 3.5))
                     parts.push(geo21Line(cx, cy, hx, hy, c21.red, 4.5))
                     parts.push(geo21Dot(cx, cy, c21.ink, 5))
-                    parts.push(geo21Txt(64.0, 251.5, 'minute hand', 11, c21.orange, 'end', '700'))
+                    parts.push(geo21Txt(84.0, 275.0, 'minute hand', 11, c21.orange, 'end', '700'))
                     parts.push(geo21Txt(256, 214, 'hour hand', 11, c21.red, 'start', '700'))
                     parts.push(geo21Arc(cx, cy, 45, 150, 20, c21.amber, 2.5))
                     const [lx, ly] = pt(64, 85)

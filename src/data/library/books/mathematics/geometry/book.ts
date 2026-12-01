@@ -8,21 +8,27 @@ import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
 import { chapter9 } from './ch-09'
+import { chapter10 } from './ch-10'
 
 /**
  * Geometry — the fifth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (run 140, 2026-11-30 — chapters 1-9 CLOSED
- * COMPLETE: ch.9 'Areas: Heron's Formula and the Plane Region'
- * shipped all three lessons across the run-138/139/140 arc — 9.1
- * 'Areas of Rectangles, Parallelograms and Triangles' (geo901,
- * banked v-geo901 58/58), 9.2 'Heron's Formula, Derived' (geo902,
- * banked v-geo902 73/73, written whole by the orchestrator), 9.3
- * 'Sectors, Segments and Combinations of Figures' (geo903, the
- * run-139 stray validated + repaired by the orchestrator at RUN
- * 140 — banked v-geo903 124/124) — every seat engine-green on the
- * run-138 master pin set (scripts/pin_check_geo138.py 98/98);
- * ch.10 'Surface Areas and Volumes' rides the next fire).
+ * STATUS: IN-PROGRESS (run 142, 2026-12-02 — chapters 1-10 CLOSED
+ * COMPLETE: ch.10 'Surface Areas and Volumes' shipped all five
+ * lessons across the run-141/142 arc — 10.1 'Cross-Sections and
+ * Solids of Revolution' (geo101, banked v-geo101 99/99), 10.2
+ * 'Prisms and Cylinders' (geo102, authored whole at RUN 142 by the
+ * staged B-body + B-tail agents, v-geo102 94/94, 10,224 words),
+ * 10.3 'Pyramids, Cones and Frustums' (geo103, the staged partial
+ * completed by the C-tail agent, v-geo103 122/122, 12,386 words),
+ * 10.4 'Spheres, Hemispheres and Combinations of Solids' (geo104,
+ * banked v-geo104 104/104), 10.5 'Relation in Half Angle of Cone
+ * and Solid Angle at Vertex' (geo105, the RUN 141 body completed
+ * by the E-tail agent, v-geo105 108/108, 10,153 words) — every
+ * seat engine-green on the run-141 master pin set
+ * (scripts/pin_check_geo140.py 83/83);
+ * ch.11 'Proof, the Postulates and the Non-Euclidean Door' rides
+ * the next fire).
  */
 const chapters: Chapter[] = [
   chapter1,
@@ -34,22 +40,7 @@ const chapters: Chapter[] = [
   chapter7,
   chapter8,
   chapter9,
-  {
-    number: 10,
-    slug: 'solids-and-volumes',
-    title: 'Surface Areas and Volumes',
-    summary:
-      'The third dimension: prisms and cylinders, pyramids and cones, spheres and hemispheres — each formula either proved by dissection (Cavalieri\u2019s principle stated honestly) or flagged as a fact whose proof belongs to calculus. Frustums and combinations of solids complete the aptitude and board scope; the cone/sphere limit arguments open the door Integral Calculus will walk through.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Cross-Sections and Solids of Revolution',
-      'Prisms and Cylinders',
-      'Pyramids, Cones and Frustums',
-      'Spheres, Hemispheres and Combinations of Solids',
-      'Relation in Half Angle of Cone and Solid Angle at Vertex',
-    ],
-  },
+  chapter10,
   {
     number: 11,
     slug: 'proof-and-the-postulates',

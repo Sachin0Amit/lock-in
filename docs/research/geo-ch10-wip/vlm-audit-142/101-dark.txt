@@ -1,0 +1,31 @@
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: PASS\nimage 3: PASS\nimage 4: PASS\nimage 5: PASS\nimage 6: PASS\nimage 7: PASS\nimage 8: PASS\nimage 9: PASS\nimage 10: PASS\nimage 11: PASS\nimage 12: PASS\nimage 13: PASS\nimage 14: PASS\nimage 15: PASS\nimage 16: PASS\nimage 17: PASS\nimage 18: PASS\nimage 19: PASS\nimage 20: PASS\nimage 21: PASS\nimage 22: PASS\nimage 23: PASS\nimage 24: PASS\nimage 25: PASS\nOVERALL: PASS",
+        "reasoning_content": "Check images: many \"Show solution\" collapsed headers — they pass. Figures look fine. Image 1 (Figure 1): C panel cylinder dashed amber — amber rectangle inside dashed cylinder, looks ok. Figure 4: dashed axis line passes near F, right angle mark ok. Figure 6: parabola plane crosses... fine. All PASS.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796164464,
+  "id": "20261202063416adb89b7bdb7042cf",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202063416adb89b7bdb7042cf",
+  "usage": {
+    "completion_tokens": 228,
+    "completion_tokens_details": {
+      "reasoning_tokens": 72
+    },
+    "prompt_tokens": 6843,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 7071
+  }
+}
