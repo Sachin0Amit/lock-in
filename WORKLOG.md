@@ -423,3 +423,7 @@ Every drawn value code-verified from the solutions' own numbers BEFORE drawing (
 **Ledgers:** PROGRESS +langRun2; SOURCE_LOG run-2 block; DETAILED_LOG row; WORK_INVENTORY regenerated; pointer re-pointed to RUN 3 (opens ch.2 'The Grammar Core I' — verify the live plannedLessons shape for the leak class before speccing). Honest note: the e2e probe fix + the three VLM figure fixes changed SVG text coordinates only; the verifier re-ran green after each and the pack was refreshed.
 
 **Deferred riders (never silent):** none owed — the RUN 1 rider debt cleared in full this run.
+
+## 2026-12-02 — LANG RUN 2 push record (no token)
+
+**Push verified:** pushed clean on the first attempt — **095bac8..2a99198 HEAD -> main**; anonymous ls-remote confirms refs/heads/main == 2a99198648d061f53fbf0ae175e54ebadffa9c97 == local HEAD — **SYNCED**. No sibling lane landed in flight (no rebase needed). The PAT lived only inside the single-use HTTPS URL of the one push command — never written to any file, config, log or message, never echoed; origin stays token-free. The run ends with the tree clean, english ch.1 closed COMPLETE 4/4, the RUN 1 rider debt cleared in full, and the pointer at RUN 3 (ch.2 'The Grammar Core I' whole — its plannedLessons leak-class reconcile rides the step-(b) verify-first).
