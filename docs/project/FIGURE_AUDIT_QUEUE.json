@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-01 (figures lane run 6: fm-multiplication-repeated-addition re-audited, 8 SVGs + 1 raster, all PASS)",
+  "updated": "2026-12-01",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 309,
-    "figureTotal": 979,
+    "lessonsWithFigures": 313,
+    "figureTotal": 990,
     "done": 79,
-    "pending": 230
+    "pending": 234
   },
   "items": [
     {
@@ -59,7 +59,7 @@
       "lessonId": "fm-multiplication-repeated-addition",
       "bookId": "foundation-mathematics",
       "chapter": 2,
-      "figures": 8,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-01",
       "note": "figures lane run 6 (job 554993): 2 body SVGs + 6 new solution SVGs + 1 raster (orchard array); DOM 0 issues x8 expanded; strict VLM light+dark PASS on all (3 audit FAILs adjudicated false positive at native res, logged in FIGURE_AUDIT_LOG.md); caption \"(tinted)\" nit fixed at source"
@@ -68,10 +68,10 @@
       "lessonId": "fm-division-remainders-zero",
       "bookId": "foundation-mathematics",
       "chapter": 2,
-      "figures": 2,
+      "figures": 8,
       "status": "done",
-      "lastAudited": "2026-11-11",
-      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+      "lastAudited": "2026-12-01",
+      "note": "figures lane run 7 (job 554993): 2 body figs re-audited (DOM 0 issues collapsed + expanded; VLM light+dark PASS; caption \"(tinted)\" wording fixed at source on BOTH figs — \"orange-marked 0/1\" landings and \"orange digits in the working rows\" products; pre-existing raw-TeX leak in the divide-by-zero derivation step labels fixed at source: \"$7 \\div 0$\" -> \"7 ÷ 0\", \"$0 \\div 0$\" -> \"0 ÷ 0\") + stray-sheep ink-wash raster added (style slot 1; 5-point VLM PASS on attempt 2, attempt 1 rejected: pens missing + cluttered) + 6 solution SVGs (L1Q2 grouping pens 47÷5; L2Q1 tableau 4589÷6 with CORRECT right-shifting seat alignment fixed after VLM FAIL caught left-aligned working rows; L2Q2 tableau 1248÷24 + fingerprint chips; L4Q2 place-value peeler board; L5Q1 illegal-vs-legal landings for 29÷6; L6Q1 undefined-vs-indeterminate two-column flow) — every drawn value code-verified; L1Q1 skipped deliberately (body figure 1 already IS its content) and L4Q1 skipped deliberately (its digit-bound argument is textual, nothing honest to draw); final expanded DOM 0 issues x8; E2E e2e-fm-24 ALL PASS 1280+390, dark 8/8 VLM PASS"
     },
     {
       "lessonId": "fm-order-of-operations",
@@ -2127,6 +2127,34 @@
       "bookId": "digital-logic-design",
       "chapter": 1,
       "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-error-detection-and-correction",
+      "bookId": "digital-logic-design",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-binary-codes-and-storage-registers",
+      "bookId": "digital-logic-design",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-digital-electronics-analog-digital-circuits",
+      "bookId": "digital-logic-design",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-unit-1-completion-review",
+      "bookId": "digital-logic-design",
+      "chapter": 1,
+      "figures": 2,
       "status": "pending"
     },
     {

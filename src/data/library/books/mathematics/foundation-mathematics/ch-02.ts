@@ -2519,7 +2519,14 @@ export const chapter02: Chapter = {
       blocks: [
         {
           kind: 'para',
-          text: 'Lesson 2.3 closed with a promise: one operation remains, and it refuses to undo by zero. Time to collect. The herder\'s flock — twenty-four sheep, four pens, six each — now faces its first reverse question: the pens are built and the sheep stand equal; division asks how the flock came to be arranged this way. Undoing $4 \\times 6 = 24$ has two directions, and each is a genuine question: $24 \\div 4 = 6$ (twenty-four sheep among four pens — six per pen) and $24 \\div 6 = 4$ (pens of six — four pens fill). Then the flock grows by one stray, and arithmetic meets its first honest failure: $25 \\div 6 = 4$ with one sheep left over — four full pens and a **remainder** that no pen of six can absorb. That remainder, and the door that stays shut beside it, are this lesson\'s two subjects: how division computes, and why it refuses to compute by zero.',
+          text: 'Lesson 2.3 closed with a promise: one operation remains, and it refuses to undo by zero. Time to collect. The herder\'s flock — twenty-four sheep, four pens, six each — now faces its first reverse question: the pens are built and the sheep stand equal; division asks how the flock came to be arranged this way. Undoing $4 \\times 6 = 24$ has two directions, and each is a genuine question: $24 \\div 4 = 6$ (twenty-four sheep among four pens — six per pen) and $24 \\div 6 = 4$ (pens of six — four pens fill). Then the flock grows by one stray, and arithmetic meets its first honest failure: $25 \\div 6 = 4$ with one sheep left over — four full pens and a **remainder** that no pen of six can absorb. That remainder, and the door that stays shut beside it, are this lesson\'s two subjects: how division computes, and why it refuses to compute by zero. The ink-wash scene below catches the stray at the pen gate — the moment the count stops matching the pens.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-2-4-stray-sheep.webp',
+          alt: 'A hand-drawn ink sketch with warm watercolor wash of a hillside pasture with four small dry-stone sheep pens, each holding a huddled flock, and one single stray sheep standing alone outside the nearest pen gate while a shepherd with a wooden staff watches it.',
+          caption:
+            'The remainder, caught at the pen gate. Four pens stand built and filled, each holding its huddled flock — the equal arrangement division is asked to explain. One stray stands outside the gate: no pen of six can absorb it, and that unabsorbed leftover is exactly what the remainder term in $a = q \\times b + r$ records — here $25 = 4 \\times 6 + 1$. The shepherd watching the stray is the division itself: counting how many full pens the flock filled, and honestly reporting what the pens could not take in. (The illustration shows the filled-pens-plus-one-stray structure; the exact animal counts belong to the arithmetic beside it.)',
         },
         {
           kind: 'para',
@@ -2562,7 +2569,7 @@ export const chapter02: Chapter = {
         {
           kind: 'figure',
           caption:
-            'Division as equal jumps run backwards. Top: 24 ÷ 6 — four jumps of 6 land exactly on 0 (tinted): the grouping reading asks how many sixes fit in 24, and the answer is the jump count 4. Bottom: 25 ÷ 6 — the same four jumps leave 1 (tinted): one sheep no pen of six can absorb. That leftover is the remainder, and the check $4 \\times 6 + 1 = 25$ rebuilds the flock. Contrast Lesson 2.1\'s forward hops and 2.3\'s equal forward jumps — division is the same film in reverse.',
+            'Division as equal jumps run backwards. Top: 24 ÷ 6 — four jumps of 6 land exactly on the orange-marked 0: the grouping reading asks how many sixes fit in 24, and the answer is the jump count 4. Bottom: 25 ÷ 6 — the same four jumps leave the orange-marked 1: one sheep no pen of six can absorb. That leftover is the remainder, and the check $4 \\times 6 + 1 = 25$ rebuilds the flock. Contrast Lesson 2.1\'s forward hops and 2.3\'s equal forward jumps — division is the same film in reverse.',
           svg: `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line showing 24 divided by 6 as four backward jumps of six landing on zero, and 25 divided by 6 as four backward jumps landing on one, the remainder">
   <g font-size="13" fill="currentColor">
     <text x="30" y="15" opacity="0.75" text-anchor="start">24 ÷ 6: four jumps of 6 backward</text>
@@ -2626,13 +2633,13 @@ export const chapter02: Chapter = {
                 'Division is multiplication undone (Lesson 2.3): to divide is to name the number that, multiplied by the divisor, rebuilds the dividend. Every candidate answer must survive this test.',
             },
             {
-              label: 'Case one: $7 \\div 0$ — no candidate survives',
+              label: 'Case one: 7 ÷ 0 — no candidate survives',
               formula: 'q \\times 0 = 0 \\;\\ne\\; 7 \\quad \\text{for every } q',
               explanation:
                 'The zero property is absolute: every whole number times zero gives zero. No candidate — 0, 7, a million — passes the rebuild test. The answer set is empty: **undefined**.',
             },
             {
-              label: 'Case two: $0 \\div 0$ — every candidate survives',
+              label: 'Case two: 0 ÷ 0 — every candidate survives',
               formula: '3 \\times 0 = 0, \\quad 17 \\times 0 = 0, \\quad q \\times 0 = 0 \\text{ always}',
               explanation:
                 'Now every whole number passes the test, so no single answer is picked out: **indeterminate**. Undefined because nothing works; indeterminate because everything does. Different failures, same verdict: no answer.',
@@ -2674,7 +2681,7 @@ export const chapter02: Chapter = {
         {
           kind: 'figure',
           caption:
-            'The long-division tableau as a seat map. Tinted rows are the multiply products (72, 144, 252); dashed circles mark the brought-down digits — the 9, then the 2 — threading the dividend into the working rows. Quotient digits sit above the seat where each chunk ends: 2 above the second 8 (chunk 88), 4 above the 9 (chunk 169), 7 above the 2 (chunk 252), reading 247. The seat scaling is invisible but real: the 72 written under the leading 88 is 72 hundreds ($2 \\times 3{,}600 = 7{,}200$), the same $\\times 10$ seat-scaling that shifted Lesson 2.3\'s partial products. Final difference 0 — an exact division, certified by $247 \\times 36 + 0 = 8{,}892$.',
+            'The long-division tableau as a seat map. The orange digits in the working rows are the multiply products (72, 144, 252); dashed circles mark the brought-down digits — the 9, then the 2 — threading the dividend into the working rows. Quotient digits sit above the seat where each chunk ends: 2 above the second 8 (chunk 88), 4 above the 9 (chunk 169), 7 above the 2 (chunk 252), reading 247. The seat scaling is invisible but real: the 72 written under the leading 88 is 72 hundreds ($2 \\times 3{,}600 = 7{,}200$), the same $\\times 10$ seat-scaling that shifted Lesson 2.3\'s partial products. Final difference 0 — an exact division, certified by $247 \\times 36 + 0 = 8{,}892$.',
           svg: `<svg viewBox="0 0 760 486" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Long division tableau of 8892 divided by 36 giving quotient 247 remainder 0, with multiply, subtract and bring-down rows labelled">
   <g font-size="13" fill="currentColor">
     <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c">
@@ -2916,6 +2923,34 @@ export const chapter02: Chapter = {
                     'Check: $9 \\times 5 + 2 = 45 + 2 = 47$.',
                     'The remainder 2 sits below the divisor 5, as the bound demands ($r \\le 4$ here) — and below 4 it is, so the loop truly was finished.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The grouping picture of 47 ÷ 5: nine pens of five pen forty-five of the sheep, and the two strays outside the fence are the remainder — the rebuild chip reads 9 × 5 + 2 = 47.',
+                      svg: (() => {
+                        const pens = Array.from({ length: 9 }, (_, i) => i)
+                        const px = (i: number) => 40 + (i % 3) * 128
+                        const py = (i: number) => 44 + Math.floor(i / 3) * 78
+                        const dots = (i: number) => Array.from({ length: 5 }, (_, k) => `<circle cx="${px(i) + 16 + k * 19.5}" cy="${py(i) + 28}" r="6" fill="#16a34a" opacity="0.85"/>`).join('')
+                        return `<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="47 divided by 5 drawn as nine pens of five sheep each with two stray sheep left outside, so the quotient is 9 and the remainder is 2">
+  <g fill="currentColor">
+    <text x="40" y="24" font-size="13" opacity="0.85">47 ÷ 5: nine pens of five — and two the pens cannot take</text>
+    ${pens.map((i) => `<rect x="${px(i)}" y="${py(i)}" width="110" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>${dots(i)}`).join('\n    ')}
+    <text x="223" y="280" font-size="13" text-anchor="middle" opacity="0.85">9 pens × 5 sheep = 45 penned</text>
+  </g>
+  <rect x="468" y="42" width="62" height="44" rx="10" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="486" cy="64" r="6" fill="#f59e0b"/>
+  <circle cx="512" cy="64" r="6" fill="#f59e0b"/>
+  <text x="545" y="68" font-size="13" fill="currentColor">2 strays — no pen of 5 fits</text>
+  <rect x="470" y="110" width="330" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="635" y="138" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">9 × 5 = 45 penned</text>
+  <rect x="470" y="170" width="330" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
+  <text x="635" y="198" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">+ 2 stray = 47 — the rebuild</text>
+  <text x="635" y="246" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">quotient 9 · remainder 2</text>
+</svg>`
+                      })(),
+                    },
+                  ],
                 },
               ],
             },
@@ -2935,6 +2970,57 @@ export const chapter02: Chapter = {
                     'Match — certified twice.',
                     '(The dividend is Lesson 2.2\'s minuend, revisited by a new operation.)',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The full tableau of 4,589 ÷ 6, loop by loop: leading chunks 45 → 38 → 29, orange products 42, 36, 24, final remainder 5 — certified by the rebuild 764 × 6 + 5 = 4,589 and the fingerprint 8 × 6 + 5 = 53 → 8.',
+                      svg: `<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Long division tableau of 4589 divided by 6 giving quotient 764 remainder 5, with multiply, subtract and bring-down rows labelled">
+  <g font-size="13" fill="currentColor">
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c">
+      <text x="430" y="54">7</text><text x="520" y="54">6</text><text x="610" y="54">4</text>
+    </g>
+    <text x="60" y="54" font-size="12" opacity="0.75" text-anchor="start">quotient 764</text>
+    <text x="240" y="110" font-size="16" font-weight="700" text-anchor="middle">÷ 6</text>
+    <g font-size="22" font-weight="700" text-anchor="middle">
+      <text x="340" y="110">4</text><text x="430" y="110">5</text><text x="520" y="110">8</text><text x="610" y="110">9</text>
+    </g>
+    <line x1="280" y1="128" x2="660" y2="128" stroke="currentColor" stroke-width="2"/>
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c" opacity="0.85">
+      <text x="340" y="170">4</text><text x="430" y="170">2</text>
+    </g>
+    <text x="60" y="170" font-size="12" opacity="0.75" text-anchor="start">7 × 6 = 42</text>
+    <line x1="280" y1="184" x2="660" y2="184" stroke="currentColor" stroke-width="2"/>
+    <g font-size="22" font-weight="700" text-anchor="middle">
+      <text x="430" y="218">3</text><text x="520" y="218" fill="#ea580c">8</text>
+    </g>
+    <circle cx="520" cy="211" r="14" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="3 3" opacity="0.8"/>
+    <text x="60" y="218" font-size="12" opacity="0.75" text-anchor="start">45 − 42 = 3; bring down the 8</text>
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c" opacity="0.85">
+      <text x="430" y="262">3</text><text x="520" y="262">6</text>
+    </g>
+    <text x="60" y="262" font-size="12" opacity="0.75" text-anchor="start">6 × 6 = 36</text>
+    <line x1="280" y1="276" x2="660" y2="276" stroke="currentColor" stroke-width="2"/>
+    <g font-size="22" font-weight="700" text-anchor="middle">
+      <text x="520" y="310">2</text><text x="610" y="310" fill="#ea580c">9</text>
+    </g>
+    <circle cx="610" cy="303" r="14" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="3 3" opacity="0.8"/>
+    <text x="60" y="310" font-size="12" opacity="0.75" text-anchor="start">38 − 36 = 2; bring down the 9</text>
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c" opacity="0.85">
+      <text x="520" y="354">2</text><text x="610" y="354">4</text>
+    </g>
+    <text x="60" y="354" font-size="12" opacity="0.75" text-anchor="start">4 × 6 = 24</text>
+    <line x1="280" y1="368" x2="660" y2="368" stroke="currentColor" stroke-width="2"/>
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#b45309">
+      <text x="610" y="398">5</text>
+    </g>
+    <text x="60" y="398" font-size="12" opacity="0.75" text-anchor="start">29 − 24 = 5: remainder</text>
+    <text x="60" y="432" font-size="11.5" opacity="0.7" text-anchor="start">each loop: multiply, subtract, bring down</text>
+    <text x="700" y="432" font-size="11.5" fill="#ea580c" text-anchor="end">check: 764 × 6 + 5 = 4,589</text>
+    <text x="60" y="456" font-size="11.5" opacity="0.7" text-anchor="start">fingerprint: S(4,589) = 26 → 8 · rebuild 8 × 6 + 5 = 53 → 8 · match</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Divide 1,248 by 24 and verify by the fingerprint alone. Why is the remainder term absent?',
@@ -2947,6 +3033,49 @@ export const chapter02: Chapter = {
                     'rebuild $S(52) \\times S(24) + 0 = 7 \\times 6 = 42 \\to 6$.',
                     'Match.',
                     'The $r$ term vanishes because $r = 0$: an exact division fingerprints exactly like a multiplication — Lesson 2.3\'s check run in reverse.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The tableau of 1,248 ÷ 24: one loop on chunk 124 (product 120), one on chunk 48 (product 48), remainder 0 — and the fingerprint chips show why the r-term drops out: S(1,248) = 15 → 6 and 7 × 6 + 0 = 42 → 6, a match.',
+                      svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Long division tableau of 1248 divided by 24 giving quotient 52 remainder 0, with the mod-9 fingerprint chips below showing both sides reduce to 6">
+  <g font-size="13" fill="currentColor">
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c">
+      <text x="520" y="54">5</text><text x="610" y="54">2</text>
+    </g>
+    <text x="60" y="54" font-size="12" opacity="0.75" text-anchor="start">quotient 52</text>
+    <text x="225" y="110" font-size="14" font-weight="700" text-anchor="middle">÷ 24</text>
+    <g font-size="22" font-weight="700" text-anchor="middle">
+      <text x="340" y="110">1</text><text x="430" y="110">2</text><text x="520" y="110">4</text><text x="610" y="110">8</text>
+    </g>
+    <line x1="280" y1="128" x2="660" y2="128" stroke="currentColor" stroke-width="2"/>
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c" opacity="0.85">
+      <text x="340" y="170">1</text><text x="430" y="170">2</text><text x="520" y="170">0</text>
+    </g>
+    <text x="60" y="170" font-size="12" opacity="0.75" text-anchor="start">5 × 24 = 120</text>
+    <line x1="280" y1="184" x2="660" y2="184" stroke="currentColor" stroke-width="2"/>
+    <g font-size="22" font-weight="700" text-anchor="middle">
+      <text x="520" y="218">4</text><text x="610" y="218" fill="#ea580c">8</text>
+    </g>
+    <circle cx="610" cy="211" r="14" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="3 3" opacity="0.8"/>
+    <text x="60" y="218" font-size="12" opacity="0.75" text-anchor="start">124 − 120 = 4; bring down the 8</text>
+    <g font-size="22" font-weight="700" text-anchor="middle" fill="#ea580c" opacity="0.85">
+      <text x="520" y="262">4</text><text x="610" y="262">8</text>
+    </g>
+    <text x="60" y="262" font-size="12" opacity="0.75" text-anchor="start">2 × 24 = 48</text>
+    <line x1="280" y1="276" x2="660" y2="276" stroke="currentColor" stroke-width="2"/>
+    <g font-size="22" font-weight="700" text-anchor="middle">
+      <text x="610" y="306">0</text>
+    </g>
+    <text x="60" y="306" font-size="12" opacity="0.75" text-anchor="start">48 − 48 = 0: remainder</text>
+    <text x="60" y="342" font-size="12" opacity="0.75" text-anchor="start">the fingerprint, read backwards</text>
+    <rect x="60" y="352" width="290" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="205" y="375" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">S(1,248) = 15 → 6</text>
+    <rect x="370" y="352" width="330" height="36" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
+    <text x="535" y="375" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">S(52) × S(24) + 0 = 42 → 6 — match</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
               ],
@@ -2970,6 +3099,42 @@ export const chapter02: Chapter = {
                     'The remainder on dividing by $10^{n}$ is exactly the last $n$ digits: place value hands it over for free, because quotient × $10^{n}$ rebuilds everything except the trailing digits.',
                     'The remainder bound shows why the leftover must be smaller than 10 (or 100): anything larger would afford another full ten (or hundred).',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The place-value secret on the board for 4,589: dividing by 10 peels off the ones seat (remainder 9); dividing by 100 peels off tens and ones (remainder 89) — the quotient keeps everything left of the bracket.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Place value board of 4589 showing that dividing by 10 leaves the ones digit 9 as remainder and dividing by 100 leaves the last two digits 89 as remainder">
+  <g font-size="13" fill="currentColor">
+    <text x="60" y="24" font-size="13" opacity="0.85">4,589 on the place-value board — the divisor peels trailing seats</text>
+    <g fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5">
+      <rect x="200" y="40" width="90" height="70" rx="6"/>
+      <rect x="300" y="40" width="90" height="70" rx="6"/>
+      <rect x="400" y="40" width="90" height="70" rx="6"/>
+      <rect x="500" y="40" width="90" height="70" rx="6"/>
+    </g>
+    <g font-size="26" font-weight="700" text-anchor="middle">
+      <text x="245" y="84">4</text><text x="345" y="84">5</text><text x="445" y="84">8</text><text x="545" y="84">9</text>
+    </g>
+    <g font-size="12" fill="#0f766e" text-anchor="middle">
+      <text x="245" y="134">thousands</text>
+      <text x="345" y="134">hundreds</text>
+      <text x="445" y="134">tens</text>
+      <text x="545" y="134">ones</text>
+    </g>
+    <path d="M 502 146 v 6 h 86 v -6" fill="none" stroke="#ea580c" stroke-width="2"/>
+    <text x="600" y="152" font-size="11" fill="#ea580c" text-anchor="start">ones = r</text>
+    <path d="M 402 158 v 6 h 186 v -6" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <text x="600" y="164" font-size="11" fill="#0f766e" text-anchor="start">tens + ones = r</text>
+    <line x1="60" y1="176" x2="700" y2="176" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <rect x="60" y="192" width="640" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="380" y="218" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">÷ 10 → quotient 458, remainder 9 — the last 1 digit</text>
+    <rect x="60" y="250" width="640" height="42" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
+    <text x="380" y="276" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">÷ 100 → quotient 45, remainder 89 — the last 2 digits</text>
+    <text x="380" y="316" font-size="12" opacity="0.75" text-anchor="middle">quotient × 10<tspan dy="-5" font-size="9">n</tspan><tspan dy="5"> rebuilds everything except the trailing n digits</tspan></text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2988,6 +3153,35 @@ export const chapter02: Chapter = {
                     'the left side is a multiple of $b$, the right side satisfies $|r\' - r| < b$, so both must be 0: $r\' = r$ and $q = q\'$.',
                     'For $29 \\div 6$: $q = 3$ forces $r = 29 - 18 = 11 \\ge 6$ — illegal, exactly one more six hiding inside it',
                     '$q = 4$ gives $r = 5$ — legal, and uniqueness says no other pair works.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'Two candidate landings for 29 ÷ 6 on one line: stopping at 18 leaves r = 11, which still hides a whole six — illegal; stopping at 24 leaves r = 5 < 6 — legal, and uniqueness says no other pair works.',
+                      svg: (() => {
+                        const X = (n: number) => 60 + n * (640 / 30)
+                        const ticks = [0, 6, 12, 18, 24, 30]
+                        return `<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two number lines for 29 divided by 6: the landing at 18 leaves remainder 11 which is illegal because a whole six still fits, and the landing at 24 leaves remainder 5 which is legal">
+  <g font-size="13" fill="currentColor">
+    <text x="60" y="50" font-size="13" font-weight="700" fill="#dc2626">q = 3: 3 × 6 + 11 = 29 — illegal: the leftover hides one whole 6</text>
+    <line x1="60" y1="96" x2="700" y2="96" stroke="currentColor" stroke-width="1.5" opacity="0.55"/>
+    ${ticks.map((n) => `<line x1="${X(n)}" y1="90" x2="${X(n)}" y2="102" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="${X(n)}" y="122" font-size="12" font-weight="700" text-anchor="middle" opacity="0.9">${n}</text>`).join('\n    ')}
+    <rect x="444" y="82" width="234.67" height="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="505" y="101" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">r = 11</text>
+    <circle cx="444" cy="96" r="5" fill="currentColor"/>
+    <circle cx="678.67" cy="96" r="6" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <text x="60" y="162" font-size="13" font-weight="700" fill="#166534">q = 4: 4 × 6 + 5 = 29 — legal, and by uniqueness the only pair</text>
+    <line x1="60" y1="208" x2="700" y2="208" stroke="currentColor" stroke-width="1.5" opacity="0.55"/>
+    ${ticks.map((n) => `<line x1="${X(n)}" y1="202" x2="${X(n)}" y2="214" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><text x="${X(n)}" y="234" font-size="12" font-weight="700" text-anchor="middle" opacity="0.9">${n}</text>`).join('\n    ')}
+    <rect x="572" y="194" width="106.67" height="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="612" y="213" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">r = 5</text>
+    <circle cx="572" cy="208" r="5" fill="#16a34a"/>
+    <circle cx="678.67" cy="208" r="6" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <text x="380" y="266" font-size="12" text-anchor="middle" opacity="0.75">same dividend, two candidate landings — only the finished one signs the treaty</text>
+  </g>
+</svg>`
+                      })(),
+                    },
                   ],
                 },
               ],
@@ -3009,6 +3203,53 @@ export const chapter02: Chapter = {
                     'All the bookkeeping power of $a = q \\times b + r$ lived in the $b$ — division by zero removes it.',
                     'The whole numbers stay closed under + and × (NCERT\'s note)',
                     '− and ÷ each punch holes, and ÷\'s hole sits precisely in the divisor seat.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The two failures side by side: for 7 ÷ 0 every candidate q fails the rebuild test (q × 0 = 0, never 7) — undefined; for 0 ÷ 0 every q passes it — indeterminate. Same shut door, different reasons.',
+                      svg: (() => {
+                        const chip = (x: number, y: number, w: number, fill: string, stroke: string) => `<rect x="${x}" y="${y}" width="${w}" height="36" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`
+                        const cand = (x: number, label: string, conv: number) => `<path d="M ${x + 50} 90 Q ${x + 50} 102 ${conv} 110" fill="none" stroke="#ea580c" stroke-width="1.5"/>`
+                        return `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side by side flow: for 7 divided by 0 every candidate q times 0 gives 0 never 7 so the answer set is empty and the result is undefined; for 0 divided by 0 every q passes so there is no unique answer and the result is indeterminate">
+  <g font-size="13" fill="currentColor">
+    <text x="200" y="40" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">7 ÷ 0 — nothing works</text>
+    <text x="560" y="40" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">0 ÷ 0 — everything works</text>
+    <g>
+      <g>
+        ${chip(40, 54, 100, '#ffedd5', '#ea580c')}${chip(152, 54, 100, '#ffedd5', '#ea580c')}${chip(264, 54, 100, '#ffedd5', '#ea580c')}
+        <text x="90" y="76" text-anchor="middle" font-weight="700">q = 3</text>
+        <text x="202" y="76" text-anchor="middle" font-weight="700">q = 17</text>
+        <text x="314" y="76" text-anchor="middle" font-weight="700">q = 1,000</text>
+      </g>
+      <g>
+        ${chip(400, 54, 100, '#fef3c7', '#f59e0b')}${chip(512, 54, 100, '#fef3c7', '#f59e0b')}${chip(624, 54, 100, '#fef3c7', '#f59e0b')}
+        <text x="450" y="76" text-anchor="middle" font-weight="700">q = 3</text>
+        <text x="562" y="76" text-anchor="middle" font-weight="700">q = 17</text>
+        <text x="674" y="76" text-anchor="middle" font-weight="700">q = 1,000</text>
+      </g>
+    </g>
+    ${cand(40, '', 190)}${cand(152, '', 190)}${cand(264, '', 190)}
+    ${cand(400, '', 550)}${cand(512, '', 550)}${cand(624, '', 550)}
+    <rect x="60" y="114" width="260" height="36" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="190" y="136" text-anchor="middle" font-weight="700" fill="#dc2626">q × 0 = 0 ≠ 7 — always</text>
+    <rect x="400" y="114" width="260" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="530" y="136" text-anchor="middle" font-weight="700" fill="#b45309">q × 0 = 0 = a — always</text>
+    <line x1="190" y1="150" x2="190" y2="164" stroke="#ea580c" stroke-width="1.5"/>
+    <line x1="530" y1="150" x2="530" y2="164" stroke="#ea580c" stroke-width="1.5"/>
+    <rect x="45" y="168" width="290" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
+    <text x="190" y="193" text-anchor="middle" font-weight="700">answer set empty</text>
+    <rect x="405" y="168" width="290" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="550" y="193" text-anchor="middle" font-weight="700">no unique answer</text>
+    <rect x="30" y="226" width="320" height="40" rx="8" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="190" y="251" font-size="14" text-anchor="middle" font-weight="700" fill="#dc2626">UNDEFINED</text>
+    <rect x="410" y="226" width="320" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="570" y="251" font-size="14" text-anchor="middle" font-weight="700" fill="#b45309">INDETERMINATE</text>
+    <text x="380" y="296" font-size="12" text-anchor="middle" opacity="0.75">different failures, same verdict: division by zero has no answer — the divisor seat stays empty</text>
+  </g>
+</svg>`
+                      })(),
+                    },
                   ],
                 },
               ],

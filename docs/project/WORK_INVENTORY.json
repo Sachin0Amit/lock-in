@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-01 04:12:12 (Asia/Kolkata)",
+  "generated": "2026-12-01 10:06:12 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -443,8 +443,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4689,
-                "readMins": 23,
+                "words": 5077,
+                "readMins": 25,
                 "concepts": [
                   "Sharing and grouping — the two readings",
                   "Dividend, divisor, quotient, remainder",
@@ -469,6 +469,7 @@
                 ],
                 "blockCounts": {
                   "para": 15,
+                  "image": 1,
                   "terms": 1,
                   "heading": 9,
                   "figure": 2,
@@ -569,7 +570,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 23834
+            "words": 24222
           },
           {
             "number": 3,
@@ -60335,13 +60336,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 548,
-      "totalLines": 313137,
+      "totalLines": 313378,
       "byArea": {
         "src/app (routes, pages)": 2445,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 272205,
+        "src/data/library (content model + books)": 272446,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -97613,13 +97614,13 @@
       ]
     },
     {
-      "sha": "1470ede13e6be682e7a91b03f9ac64e9ce737ffe",
-      "short": "1470ede",
+      "sha": "29fe06ad8cd4a53bd43d05150457755d31440b9a",
+      "short": "29fe06a",
       "date": "2026-11-30 22:41",
       "message": "figures lane RUN 6: FM lesson 2.3 fm-multiplication-repeated-addition enriched — Pass A body-figure caption nit fixed at source (the two-audit '(tinted)' quibble -> 'orange-marked landing dot'; DOM 0 x8, VLM light+dark PASS x2), Pass B hillside-ORCHARD-ARRAY flat-vector raster (style slot 0; 5-point PASS on attempt 1 after 4 rejects across two count-based scenes — pens/window-grid pivoted to the lesson's own rectangle/area paragraph; caption asserts structure-only counts), Pass C six solution SVGs (L1Q1 carry board 34x7; L1Q2 fingerprint chain 58x6 + MATCH; L2Q2 seat map 63x45 + both-are-9 strip; L4Q1 true-scale correction bar 198x7; L4Q2 halve-and-double ladder 24x25; L6Q1 Russian-peasant table + binary strip 11110111) — every drawn value code-verified, solutions/quiz untouched; fix cycles recomputed at source (L1Q2 arrow-inside-chip + 4 DOM grazes baselines 46->38/226->218; L4Q2 orphaned lane header removed); 3 VLM FAILs adjudicated FALSE POSITIVE at native-res zoom (clipped-9 / MATCH-overhang / 11101101 misread); gates tsc 0 FM (161 pre-existing), lint 0, pack v3 verify PASS, route 200, KaTeX 158/0, expanded DOM 0 x8, e2e-fm-23 (new run-6 pair) ALL PASS 1280+390 (quiz 5/5 intended 2/1/0/1/1, 8 figs after expand, raster naturalWidth>0, 0 console errors), dark screenshots OK; ledgers appended (audit +9, SOURCE_LOG provenance with rejection history, queue rebuilt + entry 2->8 figures, pointer -> fm-division-remainders-zero styleCursor 1, WORK_INVENTORY regenerated, DETAILED_LOG, WORKLOG run-6 entry)",
       "filesChanged": 11,
-      "insertions": 611,
-      "deletions": 309,
+      "insertions": 805,
+      "deletions": 26,
       "files": [
         {
           "path": "WORKLOG.md",
@@ -97653,8 +97654,8 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 48,
-          "del": 291
+          "add": 242,
+          "del": 8
         },
         {
           "path": "public/figures/foundation-mathematics/fm-2-3-orchard-array.webp",
@@ -97677,6 +97678,22 @@
           "del": 2
         }
       ]
+    },
+    {
+      "sha": "56b5b2355018f8252953e1e389f86bb80bd7eaae",
+      "short": "56b5b23",
+      "date": "2026-11-30 22:42",
+      "message": "figures lane RUN 6 push record: 834804e..29fe06a synced (ls-remote verified) — rebase over CS RUN 17 (append-law union, WORK_INVENTORY regenerated on the merged tree), retry first-try",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -97686,7 +97703,7 @@
     "chaptersWritten": 71,
     "chaptersInProgress": 1,
     "lessonsWritten": 313,
-    "wordsAuthored": 2229283,
+    "wordsAuthored": 2229671,
     "termsDefined": 2883,
     "quizItems": 1565,
     "exerciseQuestions": 4375,
@@ -97696,7 +97713,7 @@
       "heading": 2164,
       "list": 385,
       "terms": 376,
-      "image": 18,
+      "image": 19,
       "equation": 572,
       "figure": 990,
       "derivation": 715,
