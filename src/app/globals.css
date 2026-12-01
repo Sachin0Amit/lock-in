@@ -14,8 +14,16 @@
      full-bleed 1312px column ran ~165 characters per line; 1152px is
      still +20% over the pre-widening 962px measure but restores a
      readable line length. Shells stay at 105rem — only the book text
-     column narrows. */
-  --container-page: 105rem;
+     column narrows.
+     Follow-up (owner chat 2026-12-01 — "reduce the page width so it
+     looks good, easy to read, less strain on eyes"): page token
+     105rem -> 90rem (1680 -> 1440px). 1440px sits between the
+     pre-widening 1280 shell and the width-turn 1680 — on 1920px
+     screens the side gutters grow 120 -> 240px, so the eye travels
+     less across every shell (header, home grid, hubs, builder).
+     Reading token untouched at 72rem: the book column keeps the
+     measure tuned on 2026-11-30. */
+  --container-page: 90rem;
   --container-reading: 72rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
