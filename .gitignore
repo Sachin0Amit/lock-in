@@ -1035,3 +1035,13 @@ server.log
 # CHEMISTRY RUN 3 (2026-12-01): foundation-chemistry ch.1 close — assembler + verifier (the established whitelist pattern)
 !/scripts/assemble_fchem1.py
 !/scripts/verify-book-fchem1.ts
+
+# CHEMISTRY RUN 3 (2026-12-01): foundation-chemistry ch.1 e2e battery — generator + driver + six per-lesson probes
+!/scripts/gen-fchem1-e2e.py
+!/scripts/e2e-fchem1.sh
+!/scripts/e2e-fchem-11.page.js
+!/scripts/e2e-fchem-12.page.js
+!/scripts/e2e-fchem-13.page.js
+!/scripts/e2e-fchem-14.page.js
+!/scripts/e2e-fchem-15.page.js
+!/scripts/e2e-fchem-1R.page.js
