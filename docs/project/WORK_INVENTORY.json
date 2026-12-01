@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-02 00:40:52 (Asia/Kolkata)",
+  "generated": "2026-12-02 00:51:19 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -49696,7 +49696,7 @@
         "description": "The school-ladder opening of chemistry: matter and its purification, the measurement craft with the mole as the subject’s arithmetic engine, atomic structure from Dalton to Bohr, the periodic table read at first-pass depth, bonding in its three classical dresses, acids and bases with water’s chemistry, and the laboratory register the boards demand. Cross-references physical-chemistry, organic-chemistry and inorganic-chemistry (the branch deepenings); hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -50271,7 +50271,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6796,
+                "words": 6799,
                 "readMins": 34,
                 "concepts": [
                   "stoichiometry",
@@ -50333,7 +50333,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6782,
+                "words": 6792,
                 "readMins": 34,
                 "concepts": [
                   "concentration",
@@ -50509,37 +50509,382 @@
                 "termsDefined": 6
               }
             ],
-            "words": 46109
+            "words": 46122
           },
           {
             "number": 3,
             "slug": "atomic-structure-first-pass",
             "title": "Atomic Structure at First Pass",
             "summary": "From Dalton’s indivisible atom to Thomson’s plum pudding and Rutherford’s nuclear rescue; Bohr’s quantised orbits with the hydrogen spectrum explained at school depth; shells, subshells and the electron’s address; and isotopes with their honest arithmetic.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Model Ladder",
-              "Bohr and the Spectrum",
-              "The Electron’s Address",
-              "Isotopes Counted",
-              "The Bohr Model Worked and Its Limits",
-              "Screening or Shielding Effect of Inner Shell Electrons on the Valence Shell Electron",
-              "Atomic Mass",
-              "Discovery of Electron—Cathode Rays",
-              "Stability of Completely Filled and Half-filled Sub-shells",
-              "Atomic Structure and Periodicity",
-              "Properties of Cathode Rays",
-              "Factors Affecting the Magnitude of Screening Effect",
-              "Photoelectric Effect",
-              "Discovery of Neutron",
-              "Explanation of Heisenberg's Uncertainty Principle",
-              "The Nucleus",
-              "The Nature of the Nucleu",
-              "What Does the Negative Electron Energy (En) Mean?"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fchem-model-ladder",
+                "number": "3.1",
+                "title": "The Model Ladder",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6910,
+                "readMins": 35,
+                "concepts": [
+                  "Dalton's indivisible atom",
+                  "Cathode rays and the electron",
+                  "Thomson's plum-pudding model",
+                  "Rutherford's alpha-scattering rescue",
+                  "The nuclear atom",
+                  "Protons and neutrons"
+                ],
+                "objectives": [
+                  "State the model ladder as a chain of evidence-driven rescues — Dalton to Thomson to Rutherford to Bohr — naming what each rung explained and what evidence forced the next climb",
+                  "Read the discharge-tube evidence for the electron: deflection by electric and magnetic fields, the universal e/m value, and the charge measurement that fixes the electron’s mass",
+                  "Place the nucleus inside the atom using the radius arithmetic, and explain why the atom is almost entirely empty space",
+                  "Name the sub-atomic census — electron, proton, neutron — with charges and masses, and close the neutron ledger N = A − Z for gold"
+                ],
+                "prerequisites": [
+                  "fchem-particulate-nature",
+                  "fchem-unit-discipline"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u2",
+                  "openstax-chem2e-ch6"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 25,
+                  "image": 1,
+                  "callout": 5,
+                  "figure": 3,
+                  "example": 2,
+                  "derivation": 2,
+                  "terms": 2,
+                  "table": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fchem-bohr-spectrum",
+                "number": "3.2",
+                "title": "Bohr and the Spectrum",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6990,
+                "readMins": 35,
+                "concepts": [
+                  "Light as quanta",
+                  "The hydrogen emission spectrum",
+                  "The Rydberg formula",
+                  "Bohr's postulates",
+                  "Energy levels and radii",
+                  "Ionization energy of hydrogen"
+                ],
+                "objectives": [
+                  "Read a line spectrum as the element's signature: name the four visible Balmer lines of hydrogen at their pinned wavelengths and describe the discharge-tube bench that draws them",
+                  "Run the Rydberg formula and the Bohr energy arithmetic at school depth — the Hα check to 656.5 nm (vacuum) against the observed 656.3 nm, and the ladder to −13.6, −3.4, −1.511 and −0.85 eV",
+                  "State Bohr's three postulates and explain why quantised orbits rescue the collapsing Rutherford atom",
+                  "Use the hc shortcut $E(\\text{eV}) = 1240/\\lambda(\\text{nm})$ to turn photon energies into wavelengths and climb the ladder to the 13.6 eV ionization energy of hydrogen"
+                ],
+                "prerequisites": [
+                  "fchem-model-ladder"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u2",
+                  "openstax-chem2e-ch6"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 35,
+                  "callout": 6,
+                  "formula": 4,
+                  "example": 2,
+                  "image": 1,
+                  "figure": 4,
+                  "terms": 1,
+                  "equation": 1,
+                  "derivation": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "historical": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "fchem-electron-address",
+                "number": "3.3",
+                "title": "The Electron’s Address",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6416,
+                "readMins": 32,
+                "concepts": [
+                  "Shells and subshells",
+                  "Quantum numbers n, l, ml, ms",
+                  "Orbital shapes s, p, d",
+                  "The Pauli exclusion principle",
+                  "The Aufbau order and the n+l rule",
+                  "Hund's rule",
+                  "Electronic configurations"
+                ],
+                "objectives": [
+                  "Name an electron's full postal address with the four quantum numbers n, l, ml and ms, and say what each number fixes",
+                  "Count shell and subshell capacities — 2n2 for shells, 2(2l+1) for subshells — with the honest arithmetic that earns every figure",
+                  "Sketch the shapes of s, p and d orbitals and connect each shape to the l and ml values that draw it",
+                  "Write electronic configurations up to Z = 29 with the Pauli, Aufbau and Hund rules, telling the chromium and copper exceptions honestly"
+                ],
+                "prerequisites": [
+                  "fchem-bohr-spectrum"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u2",
+                  "openstax-chem2e-ch6"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 37,
+                  "callout": 5,
+                  "formula": 3,
+                  "derivation": 1,
+                  "table": 4,
+                  "terms": 1,
+                  "image": 1,
+                  "figure": 3,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 4
+              },
+              {
+                "id": "fchem-isotopes-counted",
+                "number": "3.4",
+                "title": "Isotopes Counted",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6860,
+                "readMins": 34,
+                "concepts": [
+                  "Atomic number and mass number",
+                  "Isotopes",
+                  "Isobars and isotones",
+                  "Weighted-average atomic masses",
+                  "The carbon-12 mole tie",
+                  "Why the price list shows decimals"
+                ],
+                "objectives": [
+                  "Run the Z, A, N census on real nuclei, closing every count through $N = A - Z$.",
+                  "Explain why atomic masses carry decimals as honest weighted averages of isotope families.",
+                  "Walk the chlorine, carbon and oxygen ladders at both school and precise registers without mixing them.",
+                  "Tie the isotope picture back to the chapter 2 mole ledger through the exact carbon-12 definition."
+                ],
+                "prerequisites": [
+                  "fchem-model-ladder",
+                  "fchem-mole-ledger"
+                ],
+                "sources": [
+                  "ncert-class9-atoms-molecules",
+                  "ncert-class11-chem-u2"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 44,
+                  "callout": 10,
+                  "equation": 2,
+                  "figure": 4,
+                  "terms": 2,
+                  "table": 1,
+                  "image": 1,
+                  "derivation": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 1,
+                  "warn": 3,
+                  "historical": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "fchem-bohr-limits",
+                "number": "3.5",
+                "title": "The Bohr Model Worked and Its Limits",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6890,
+                "readMins": 34,
+                "concepts": [
+                  "The Bohr model's successes",
+                  "The photoelectric effect",
+                  "de Broglie's matter waves",
+                  "The Heisenberg uncertainty principle",
+                  "Why orbits become orbitals",
+                  "Zeeman and Stark splitting"
+                ],
+                "objectives": [
+                  "Credit the Bohr model's real successes — the hydrogen spectrum, the radii ladder and the 13.6 eV ionization pin — before auditing where the orbit picture stops",
+                  "Run the photoelectric ledger on the pinned numbers: photon energy $1240/\\lambda$, work function $W_0 = 2.00$ eV, $KE = 1.10$ eV, threshold $\\lambda_0 = 620$ nm",
+                  "Compute de Broglie wavelengths for the electron ($0.727$ nm at $10^{6}$ m/s) and the cricket ball ($1.10 \\times 10^{-34}$ m) and explain why only one is observable",
+                  "Run the Heisenberg walk from $\\Delta x = 10^{-10}$ m to $\\Delta v = 5.79 \\times 10^{5}$ m/s and show the classical orbit collapsing at the 0.27 ratio",
+                  "Tell the honest story of the limits — Zeeman, Stark, helium — and why orbits become $\\psi^2$ orbitals carrying lesson 3.3's address system"
+                ],
+                "prerequisites": [
+                  "fchem-bohr-spectrum"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u2",
+                  "openstax-chem2e-ch6"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 34,
+                  "callout": 8,
+                  "terms": 1,
+                  "formula": 3,
+                  "derivation": 2,
+                  "example": 2,
+                  "table": 2,
+                  "figure": 3,
+                  "image": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "insight": 3,
+                  "exam": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "fchem-unit-3-review",
+                "number": "3.R",
+                "title": "Unit 3 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4958,
+                "readMins": 25,
+                "concepts": [
+                  "The model ladder recapitulated",
+                  "The Bohr arithmetic census",
+                  "The address system",
+                  "The isotope ledger",
+                  "The limits inventory",
+                  "The exam register"
+                ],
+                "objectives": [
+                  "Re-walk the chapter’s pinned arithmetic in one sitting: ladder dates and masses, Bohr levels, shell capacities, isotope ladders and limits walks.",
+                  "Connect the five lessons as one story of evidence rescuing models, rung by rung.",
+                  "Rehearse the exam register honestly: state your depth in one clause, and know where each school value ends.",
+                  "Name what chapter 4 inherits from the address system as the periodic table’s grammar."
+                ],
+                "prerequisites": [
+                  "fchem-model-ladder",
+                  "fchem-bohr-spectrum",
+                  "fchem-electron-address",
+                  "fchem-isotopes-counted",
+                  "fchem-bohr-limits"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u2",
+                  "openstax-chem2e-ch6"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "image": 1,
+                  "heading": 8,
+                  "figure": 2,
+                  "table": 5,
+                  "callout": 5,
+                  "formula": 6,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 39024
           },
           {
             "number": 4,
@@ -61896,14 +62241,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 552,
-      "totalLines": 323134,
+      "srcFilesTracked": 553,
+      "totalLines": 325188,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 282194,
+        "src/data/library (content model + books)": 284248,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -62131,374 +62476,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -100834,34 +100817,507 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "2a99198648d061f53fbf0ae175e54ebadffa9c97",
+      "short": "2a99198",
+      "date": "2026-12-01 19:11",
+      "message": "LANG RUN 2 chapter close: english ch.1 'The Ladder and the Basics' CLOSED COMPLETE 4/4 and shipped — ch-01.ts rebuilt (1.1 RUN-1 chunks + eng102 7,051w · eng103 7,145w · eng104 7,544w whole; keys 13023/20130/31202/02311; ~27,900 words); verify-english-ch01 97/97 incl. the CLOSED Z + 10-leak-lines-absent; status complete; tsc 0 lane, lint 0, pack 339 written (+3), routes 200 x4, e2e 132/132 x3 viewports, VLM sweep 3 edge-clips fixed at source + 6/6 PASS re-audit; the renderer-prepends-numbering catch: 'Figure N —' caption prefixes stripped from shipped 1.1 + eng103 at source; RUN 1 rider debt cleared (route probe, e2e, VLM); ledgers + pointer -> RUN 3 (ch.2 whole)",
+      "filesChanged": 25,
+      "insertions": 4903,
+      "deletions": 142,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/LANG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 366,
+          "del": 33
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-a.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-c.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-d.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/english-ch01-wip/chunks-eng101-e.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/english-ch01-wip/part-eng102.ts",
+          "add": 656,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/part-eng103.ts",
+          "add": 610,
+          "del": 0
+        },
+        {
+          "path": "docs/research/english-ch01-wip/part-eng104.ts",
+          "add": 542,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_eng1_close.py",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_eng_ch1.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-11.page.js",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-12.page.js",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-13.page.js",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-14.page.js",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-ch1.sh",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-eng-ch1-e2e.py",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_eng_ch1.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-english-ch01.ts",
+          "add": 92,
+          "del": 71
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-01.ts",
+          "add": 1835,
+          "del": 28
+        }
+      ]
+    },
+    {
+      "sha": "a4f42670be5bab5181ccae6be012e32d7bc03b15",
+      "short": "a4f4267",
+      "date": "2026-12-01 19:11",
+      "message": "LANG RUN 2 push record: 095bac8..2a99198 synced (ls-remote verified) — pointer at RUN 3 (ch.2 whole)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "272b2746fed923ba6e4b1d47d47df0c2581fe834",
+      "short": "272b274",
+      "date": "2026-12-01 18:09",
+      "message": "CHEMISTRY RUN 5 step-(a): ch.3 'Atomic Structure at First Pass' plannedLessons trimmed to the honest five-title spine (13 Drive-TOC leak lines dropped at the chapter open — screening/cathode-ray/photoelectric/neutron/Heisenberg/nucleus run-ons fold into the spine lessons or the later books); debt-first rider tool fixed: e2e-fchem2.sh double-brace generator artifact repaired (run_pass/run_lesson braces + the score parser) — the battery deferred at RUN 4 runs this fire",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 17,
+      "files": [
+        {
+          "path": "scripts/e2e-fchem2.sh",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/book.ts",
+          "add": 0,
+          "del": 13
+        }
+      ]
+    },
+    {
+      "sha": "06b8362e90fa667677d77a2981c6308184250824",
+      "short": "06b8362",
+      "date": "2026-12-01 18:46",
+      "message": "CHEMISTRY RUN 5 seat bank: 301 'The Model Ladder' (6,910w, ENGINE 8/8 + PINS 25/25) and 305 'The Bohr Model Worked and Its Limits' (6,890w, ENGINE 9/9 + PINS 25/25) banked green harness-side; ch.3 wip seeded (SPEC_CORE + six briefs + v-fchem301..v-fchem3R harnesses); 302/303/304/3R died empty (the wall) — fast-tier smaller-spec relaunch next per the staged-seats law",
+      "filesChanged": 15,
+      "insertions": 1672,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch03-wip/SPEC_CORE.md",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem301.ts",
+          "add": 312,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem305.ts",
+          "add": 344,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/spec-fchem301.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/spec-fchem302.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/spec-fchem303.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/spec-fchem304.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/spec-fchem305.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/spec-fchem3R.md",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/v-fchem301.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/v-fchem302.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/v-fchem303.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/v-fchem304.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/v-fchem305.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/v-fchem3R.ts",
+          "add": 118,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "213001125ce22a2b6b8567d358d61604f499db25",
+      "short": "2130011",
+      "date": "2026-12-01 19:09",
+      "message": "CHEMISTRY RUN 5 fast-tier relaunch bank: 302 'Bohr and the Spectrum' (6,990w, 9/9+25/25), 303 'The Electron's Address' (6,416w, 9/9+25/25), 304 'Isotopes Counted' (6,860w, 8/8+25/25), 3R 'Unit 3 Completion Review' (4,935w, 7/7+25/25) — all green first-try on the smaller-spec relaunch; six-of-six seats now on disk",
+      "filesChanged": 4,
+      "insertions": 1356,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem302.ts",
+          "add": 313,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem303.ts",
+          "add": 414,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem304.ts",
+          "add": 350,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem3R.ts",
+          "add": 279,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "571eadb0b2627c837015c130f7e5a34dc68940ba",
+      "short": "571eadb",
+      "date": "2026-12-01 19:13",
+      "message": "CHEMISTRY RUN 5 chapter close: foundation-chemistry ch.3 'Atomic Structure at First Pass' CLOSED COMPLETE 6/6 — assemble_fchem3.py built ch-03.ts (330,830 bytes, byte-pass-through, per-seat helper prefixes preserved) + verify-book-fchem3.ts 110/110 ALL GREEN; book.ts swapped (chapter3 import, plannedLessons folded: five spine titles + the THIRTEEN leak lines already trimmed at open; STATUS runs 1-5); ~39,000 chapter words (301: 6,910 / 302: 6,990 / 303: 6,416 / 304: 6,860 / 305: 6,890 / 3R: 4,935); six rasters on disk under the no-watermark gate; the ch.3 tool whitelist entries added per the per-chapter law",
+      "filesChanged": 9,
+      "insertions": 3234,
+      "deletions": 25,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem3R.ts",
+          "add": 25,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/pin_check_fchem3.py",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fchem3.py",
+          "add": 533,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fchem3_harnesses.py",
+          "add": 229,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fchem3.ts",
+          "add": 286,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/book.ts",
+          "add": 9,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-02.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-03.ts",
+          "add": 2078,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "cb63e9faf5dfd7ac72af1a98382c4b8b1d6296e9",
+      "short": "cb63e9f",
+      "date": "2026-12-01 19:18",
+      "message": "CHEMISTRY RUN 5 ledger close-out: WORKLOG + PROGRESS +chemistryRun5 + SOURCE_LOG run-5 provenance (three reference keys + the ch.2 rider adjudication block + the ch.3 raster block) + DETAILED_LOG + WORK_INVENTORY regenerated; pointer -> RUN 6 (debt-first riders: ch.3 e2e battery + joint VLM crop sweep, then ch.4 'The Periodic Table at First Pass' whole with ITS step-(a) trim list); the two regenerated ch.2 rasters + their honest alt/caption/prose alignment ship with the close-out",
+      "filesChanged": 13,
+      "insertions": 480,
+      "deletions": 419,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 425,
+          "del": 414
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-2-4-magnesium.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-2-5-glassware.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-3-1-models.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-3-2-prism.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-3-3-clouds.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-3-4-isotopes.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-3-5-motion.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-3R-bench.webp",
+          "add": 0,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6f262fb4fee1bf1188037a3019ec2d025071c8c7",
+      "short": "6f262fb",
+      "date": "2026-12-01 19:19",
+      "message": "CHEMISTRY RUN 5 rider completion: the e2e-fchem2 battery calibration banked — KaTeX floors from the observed census (7/15/12), r.svgAll probe key in all seven probes, the lazy-raster scroll-into-view fix in the shell (Next Image lazy-loading below the fold reported naturalWidth 0 — confirmed live and fixed); the battery then ran 306 PASS / 0 FAIL across seven lessons x desktop + mobile + dark",
+      "filesChanged": 8,
+      "insertions": 13,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "scripts/e2e-fchem-21.page.js",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-22.page.js",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-23.page.js",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-24.page.js",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-25.page.js",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-26.page.js",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-2R.page.js",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem2.sh",
+          "add": 6,
+          "del": 3
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 76,
+    "chaptersWritten": 77,
     "chaptersInProgress": 0,
-    "lessonsWritten": 339,
-    "wordsAuthored": 2399182,
-    "termsDefined": 3117,
-    "quizItems": 1695,
-    "exerciseQuestions": 4610,
+    "lessonsWritten": 345,
+    "wordsAuthored": 2438219,
+    "termsDefined": 3160,
+    "quizItems": 1725,
+    "exerciseQuestions": 4646,
     "blockTotals": {
-      "para": 6824,
-      "callout": 2452,
-      "heading": 2351,
-      "list": 390,
-      "terms": 409,
-      "image": 27,
-      "equation": 605,
-      "figure": 1071,
-      "derivation": 740,
-      "table": 638,
-      "example": 1849,
-      "quiz": 339,
-      "exercises": 339,
-      "formula": 1429,
+      "para": 7024,
+      "callout": 2491,
+      "heading": 2397,
+      "list": 391,
+      "terms": 417,
+      "image": 33,
+      "equation": 608,
+      "figure": 1090,
+      "derivation": 752,
+      "table": 652,
+      "example": 1855,
+      "quiz": 345,
+      "exercises": 345,
+      "formula": 1446,
       "algorithm": 66
     }
   }
