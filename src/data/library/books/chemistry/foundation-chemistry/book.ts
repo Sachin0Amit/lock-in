@@ -4,11 +4,20 @@ import { chapter1 } from './ch-01'
 /**
  * Foundation Chemistry — the first book of the Chemistry shelf.
  *
- * STATUS: IN-PROGRESS (chemistry lane runs 1-3, 2026-11-29 — 2026-12-01) — ch.1 'Matter and
- * Its Purity' COMPLETE (6 written lessons); chapters 2-10 planned (their plannedLessons
- * blocks intact — 9 of them; their own Drive-TOC leaks ride their own
- * step-(a) trims at their chapter opens). Lesson ids use the `fchem-` prefix (verified
- * unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (chemistry lane runs 1-4, 2026-11-29 — 2026-12-01) — ch.1 'Matter and
+ * Its Purity' COMPLETE (6 written lessons); RUN 4 opened ch.2 'The Measurement Craft and the
+ * Mole' — its plannedLessons trimmed AT THE CHAPTER OPEN to the honest six-title spine (The
+ * Unit Discipline / The Combination Laws / The Mole Ledger / First Stoichiometry / Molarity,
+ * Molality, Mole Fraction and Normality / The Reaction Census: Types and Balancing) with the
+ * THIRTEEN Drive-TOC leak lines trimmed ('Derived Units', 'Important Features of Enthalpy',
+ * 'Chemical Connections A Note-able Achievement', 'Chemical Connections The Importance of
+ * Being cis', 'Using organometallic reagents to make C–C bonds', 'Chemical Energetics' +
+ * 'Chemical Energetics (a Level)', 'Some Basic Concepts in Chemistry', 'Determination of
+ * Atomic Weights and Molecular Formulas', the two IB 'Reactivity' lines, 'The Amount of
+ * Chemical Change: Reaction Stoichiometry' and the run-on syllabus line — MOT/organometallic/
+ * energetics belong to the later books); chapters 3-10 planned (their plannedLessons blocks
+ * intact — 8 of them; their own Drive-TOC leaks ride their own step-(a) trims at their chapter
+ * opens). Lesson ids use the `fchem-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Foundation Chemistry owns the school first-pass (the NCERT 9-11 register; the General Chemistry backlog line is FOLDED here — the survey register is the school ladder’s own name). Physical-chemistry owns the physical deepening; organic- and inorganic-chemistry own the branch arcs; every deep book’s register is previewed here honestly.
  *
@@ -34,19 +43,6 @@ const chapters: Chapter[] = [
       'First Stoichiometry',
       'Molarity, Molality, Mole Fraction and Normality',
       'The Reaction Census: Types and Balancing',
-      'The Amount of Chemical Change: Reaction Stoichiometry',
-      'Balancing equations, empirical formulae, mole concept and Avogadro constant, stoichiometric calculations, density, calculations with different concentration units',
-      'Derived Units',
-      'Important Features of Enthalpy',
-      'Chemical Connections A Note-able Achievement',
-      'Chemical Connections The Importance of Being cis',
-      'Using organometallic reagents to make C\u2013C bonds',
-      'Some Basic Concepts in Chemistry',
-      'Determination of Atomic Weights and Molecular Formulas',
-      'Reactivity 2.1 How Much? The Amount Of Chemical Change',
-      'Reactivity 2.3 How Far? The Extent Of Chemical Change',
-      'Chemical Energetics',
-      'Chemical Energetics (a Level)',
     ],
   },
   {
