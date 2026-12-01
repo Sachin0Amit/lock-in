@@ -395,3 +395,7 @@ Every drawn value code-verified from the solutions' own numbers BEFORE drawing (
 **Ledgers:** PROGRESS +hssRun7; SOURCE_LOG run-7 block (the ground = the RUN 6 bank's hss-wh-web-ground-ch04: three real books + the AP Unit 2 register + 14 live-web records; no new external sources this run); DETAILED_LOG row; WORK_INVENTORY regenerated; pointer re-pointed to RUN 8 (opens ch.5 'Transoceanic Interconnections' whole). Honest note: the e2e battery ran before the final 4.1 port-chain label nudge (a pure SVG text coordinate; verifier/pack/routes re-green after; the e2e re-run rides RUN 8's opening if the budget holds).
 
 **Deferred riders (never silent):** none owed — the chapter's full battery shipped in-run.
+
+## 2026-12-01 — RUN 7 push record (no token)
+
+**Push verified:** pushed clean on the first attempt — **b0e4c90..ed65a40 HEAD -> main**; anonymous ls-remote confirms refs/heads/main == ed65a40c7c9e11bc827f918e2b180ed60abeb958 == local HEAD — **SYNCED**. No sibling lane landed in flight (no rebase needed). The PAT lived only inside the single-use HTTPS URL of the one push command — never written to any file, config, log or message, never echoed; origin stays token-free. The tree carries only untracked dev.log artifacts (ignored). RUN 8 (the next honored fire): opens world-history ch.5 'Transoceanic Interconnections' WHOLE per the pointer; optional budget rider = one e2e-wh-ch4.sh re-run on the shipped ch.4 (it predates the final 4.1 port-chain label nudge).
