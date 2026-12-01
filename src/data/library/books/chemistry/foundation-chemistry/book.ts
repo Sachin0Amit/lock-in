@@ -1,16 +1,19 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Foundation Chemistry — the first book of the Chemistry shelf.
  *
- * STATUS: IN-PROGRESS (chemistry lane runs 1-4, 2026-11-29 — 2026-12-01) — ch.1 'Matter and
+ * STATUS: IN-PROGRESS (chemistry lane runs 1-5, 2026-11-29 — 2026-12-02) — ch.1 'Matter and
  * Its Purity' COMPLETE (6 written lessons); ch.2 'The Measurement Craft and the Mole'
- * COMPLETE (7 written lessons — the RUN 4 seven-seat swarm close; its plannedLessons were
- * trimmed AT THE CHAPTER OPEN to the honest six-title spine with the THIRTEEN Drive-TOC leak
- * lines trimmed, and the six real titles folded as the written lessons 2.1-2.6 + 2.R);
- * chapters 3-10 planned (their plannedLessons blocks intact — 8 of them; their own
+ * COMPLETE (7 written lessons — the RUN 4 seven-seat swarm close); ch.3 'Atomic Structure
+ * at First Pass' COMPLETE (6 written lessons — the RUN 5 six-seat swarm close; its
+ * plannedLessons were trimmed AT THE CHAPTER OPEN to the honest five-title spine with the
+ * THIRTEEN Drive-TOC leak lines trimmed, and the five real titles folded as the written
+ * lessons 3.1-3.5 + 3.R);
+ * chapters 4-10 planned (their plannedLessons blocks intact — 7 of them; their own
  * Drive-TOC leaks ride their own step-(a) trims at their chapter opens). Lesson ids use the
  * `fchem-` prefix (verified unused across all existing lesson ids).
  *
@@ -24,22 +27,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'atomic-structure-first-pass',
-    title: 'Atomic Structure at First Pass',
-    summary:
-      'From Dalton\u2019s indivisible atom to Thomson\u2019s plum pudding and Rutherford\u2019s nuclear rescue; Bohr\u2019s quantised orbits with the hydrogen spectrum explained at school depth; shells, subshells and the electron\u2019s address; and isotopes with their honest arithmetic.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Model Ladder',
-      'Bohr and the Spectrum',
-      'The Electron\u2019s Address',
-      'Isotopes Counted',
-      'The Bohr Model Worked and Its Limits',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'periodic-table-first-pass',

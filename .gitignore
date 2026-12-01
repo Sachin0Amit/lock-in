@@ -1104,3 +1104,9 @@ server.log
 !/scripts/e2e-eng-14.page.js
 !/scripts/sweep_vlm_eng_ch1.sh
 !/scripts/audit_vlm_eng_ch1.sh
+
+# exception: the RUN 5 ch.3 chapter tools (the per-chapter tool whitelist law)
+!/scripts/gen_fchem3_harnesses.py
+!/scripts/assemble_fchem3.py
+!/scripts/verify-book-fchem3.ts
+!/scripts/e2e-fchem3.sh
