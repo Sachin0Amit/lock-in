@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-01 10:06:12 (Asia/Kolkata)",
+  "generated": "2026-12-01 16:32:26 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -48891,33 +48891,380 @@
         "discipline": "chemistry",
         "level": "Absolute beginner → Class 12 first pass",
         "description": "The school-ladder opening of chemistry: matter and its purification, the measurement craft with the mole as the subject’s arithmetic engine, atomic structure from Dalton to Bohr, the periodic table read at first-pass depth, bonding in its three classical dresses, acids and bases with water’s chemistry, and the laboratory register the boards demand. Cross-references physical-chemistry, organic-chemistry and inorganic-chemistry (the branch deepenings); hands off to each honestly.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "matter-and-purity",
             "title": "Matter and Its Purity",
             "summary": "Matter classified — solid, liquid, gas with the particle picture; mixtures against pure substances with the separation census — filtration, crystallisation, distillation, chromatography — each priced as a first craft; and the properties that chemistry reads.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Classification",
-              "The Separation Census",
-              "Pure against Mixed",
-              "Properties Read",
-              "The Particulate Nature of Matter",
-              "Interdisciplinary topics",
-              "Comparison Between AO’s and MO’s",
-              "Comparison Between σ and π MO’s",
-              "A1.2 Logarithms A4",
-              "TO THE STUDENT",
-              "Isolation Of Metals",
-              "Principles Of Stereochemistry"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fchem-the-classification",
+                "number": "1.1",
+                "title": "The Classification",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6029,
+                "readMins": 30,
+                "concepts": [
+                  "matter",
+                  "states of matter",
+                  "solid",
+                  "liquid",
+                  "gas",
+                  "classification of matter",
+                  "state changes",
+                  "particle picture"
+                ],
+                "objectives": [
+                  "Define matter operationally and take a census of the matter of Earth — air, oceans, crust and living tissue",
+                  "Draw the classification tree from matter down to elements, compounds, homogeneous and heterogeneous mixtures",
+                  "Read the three-state property census and quote the pinned densities and change points with correct units",
+                  "Name the six state changes on the triangle and explain how pressure moves boiling points"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "ncert-class9-matter-pure",
+                  "ncert-class11-chem-u1"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 36,
+                  "callout": 3,
+                  "example": 1,
+                  "figure": 4,
+                  "terms": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "fchem-particulate-nature",
+                "number": "1.2",
+                "title": "The Particulate Nature of Matter",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7105,
+                "readMins": 36,
+                "concepts": [
+                  "particulate nature",
+                  "diffusion",
+                  "Brownian motion",
+                  "intermolecular space",
+                  "intermolecular attraction",
+                  "kinetic particle model",
+                  "latent heat",
+                  "evaporation"
+                ],
+                "objectives": [
+                  "Argue from evidence that matter is particulate rather than continuous — the diffusion ring, Brownian motion’s jiggle and the ×1244 expansion of a gas",
+                  "Locate the ammonium chloride ring in the two-end tube from the 1.463 : 1 distance ratio, and explain why the lighter gas travels farther",
+                  "Read the three states and their changes through the kinetic particle model as a tug-of-war between intermolecular attraction and thermal motion",
+                  "Distinguish evaporation from boiling, and budget the energy of state changes with the pinned latent heats 334 and 2257 kJ/kg"
+                ],
+                "prerequisites": [
+                  "fchem-the-classification"
+                ],
+                "sources": [
+                  "ncert-class9-matter-pure",
+                  "ncert-class11-chem-u1"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 28,
+                  "callout": 8,
+                  "figure": 4,
+                  "derivation": 2,
+                  "example": 2,
+                  "table": 2,
+                  "formula": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "fchem-pure-against-mixed",
+                "number": "1.3",
+                "title": "Pure against Mixed",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6567,
+                "readMins": 33,
+                "concepts": [
+                  "pure substance",
+                  "element",
+                  "compound",
+                  "mixture",
+                  "homogeneous mixture",
+                  "heterogeneous mixture",
+                  "colloid",
+                  "Tyndall effect"
+                ],
+                "objectives": [
+                  "Run the deciding test: one fixed composition with one set of properties marks a pure substance, while retained ingredient properties and physical separability mark a mixture",
+                  "Quote the element census (118 known, about 92 occurring naturally) and defend the diatomic honesty of O2, N2 and H2 alongside the diamond-and-graphite allotrope taster",
+                  "State the law of definite proportions with water 11.19% H and 88.81% O by mass (1 : 7.94 ≈ 1 : 8) and narrate the FeS property flip as proof a compound is a new substance",
+                  "Sort mixtures homogeneous against heterogeneous, pinning brass 70 : 30 and stainless steel 74 : 18 : 8 beside air and seawater, against the visibly two-phase samples",
+                  "Place solutions, colloids and suspensions on the 1–1000 nm size census, wield the Tyndall beam as witness, and compute mass percents and air-oxygen volumes from the pinned numbers"
+                ],
+                "prerequisites": [
+                  "fchem-the-classification",
+                  "fchem-particulate-nature"
+                ],
+                "sources": [
+                  "ncert-class9-matter-pure",
+                  "ck12-colloids"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 30,
+                  "callout": 5,
+                  "terms": 2,
+                  "figure": 4,
+                  "table": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "fchem-separation-census",
+                "number": "1.4",
+                "title": "The Separation Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6014,
+                "readMins": 30,
+                "concepts": [
+                  "separation techniques",
+                  "filtration",
+                  "evaporation",
+                  "crystallisation",
+                  "distillation",
+                  "fractional distillation",
+                  "sublimation",
+                  "chromatography"
+                ],
+                "objectives": [
+                  "Organise the separation census by the property each method exploits rather than by the apparatus it uses",
+                  "Run the honest size law that decides what a filter retains and what it passes",
+                  "Compute crystallisation yields and chromatography Rf values from the pinned registers",
+                  "Choose the right method for a named mixture and justify the choice from the exploited property"
+                ],
+                "prerequisites": [
+                  "fchem-pure-against-mixed"
+                ],
+                "sources": [
+                  "ncert-class9-matter-pure",
+                  "wiki-solubility-table"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 31,
+                  "figure": 4,
+                  "callout": 4,
+                  "example": 1,
+                  "table": 3,
+                  "formula": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "fchem-properties-read",
+                "number": "1.5",
+                "title": "Properties Read",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6420,
+                "readMins": 32,
+                "concepts": [
+                  "physical property",
+                  "chemical property",
+                  "physical change",
+                  "chemical change",
+                  "melting point",
+                  "boiling point",
+                  "density",
+                  "intensive property"
+                ],
+                "objectives": [
+                  "Sort any observation into the two property columns — what is read without breaking identity versus what appears only when identity changes",
+                  "Classify changes with the reversible and new-substance tests and close the magnesium-to-oxide conservation ledger",
+                  "Use melting sharpness and pressure-set boiling points as purity and identity assays",
+                  "Read the pinned density ladder, state the float law, and separate intensive fingerprints from extensive quantities",
+                  "Match each measurement to its honest instrument and quote it in precise language"
+                ],
+                "prerequisites": [
+                  "fchem-pure-against-mixed",
+                  "fchem-separation-census"
+                ],
+                "sources": [
+                  "ncert-class9-matter-pure",
+                  "ncert-class11-chem-u1"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 27,
+                  "callout": 7,
+                  "terms": 2,
+                  "figure": 4,
+                  "list": 1,
+                  "formula": 1,
+                  "example": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fchem-unit-1-review",
+                "number": "1.R",
+                "title": "Unit 1 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4994,
+                "readMins": 25,
+                "concepts": [
+                  "matter map",
+                  "state census",
+                  "particle evidence",
+                  "pure vs mixed",
+                  "separation choice",
+                  "purity assay",
+                  "chapter synthesis"
+                ],
+                "objectives": [
+                  "Run the whole chapter as one pipeline: classify, explain with particles, sort by size, separate by property, and certify by measurement",
+                  "Recall the ten must-recall facts with their pinned numbers — the density ladder, the state-change vocabulary, the size census, the air census, the water ratio, the solubility spreads, the yield rule, the Rf witnesses, the MgO ledger and the 122.4°C assay",
+                  "Choose the right separation method for a named mixture by naming the property that differs first, and predict the expected outcome",
+                  "Chain evidence end to end — from Brownian motion through the colloid window to the limits of filtration, and from seawater to a purity certificate",
+                  "State precisely what chapter 2 adds: the measurement craft, the combination laws and the mole ledger"
+                ],
+                "prerequisites": [
+                  "fchem-the-classification",
+                  "fchem-particulate-nature",
+                  "fchem-pure-against-mixed",
+                  "fchem-separation-census",
+                  "fchem-properties-read"
+                ],
+                "sources": [
+                  "ncert-class9-matter-pure",
+                  "ncert-class11-chem-u1"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 14,
+                  "figure": 2,
+                  "callout": 2,
+                  "table": 1,
+                  "terms": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 37129
           },
           {
             "number": 2,
@@ -60335,14 +60682,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 548,
-      "totalLines": 313378,
+      "srcFilesTracked": 549,
+      "totalLines": 315279,
       "byArea": {
-        "src/app (routes, pages)": 2445,
+        "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 272446,
+        "src/data/library (content model + books)": 274339,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -97694,34 +98041,230 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "78daf5a70a77b7e4f2bd6d4f8c5f596e42884513",
+      "short": "78daf5a",
+      "date": "2026-12-01 04:39",
+      "message": "figures lane RUN 7: FM lesson 2.4 fm-division-remainders-zero enriched — Pass A both body figs re-audited (DOM 0 collapsed+expanded, VLM light+dark PASS; the shared '(tinted)' caption quibble fixed at source on both: 'orange-marked 0/1' landings, 'orange digits in the working rows' products) + pre-existing raw-TeX leak fixed (divide-by-zero derivation labels carried $7 \\div 0$ / $0 \\div 0$ rendering raw — now '7 ÷ 0' / '0 ÷ 0'); Pass B stray-at-the-pen-gate ink-wash raster (style slot 1; 5-point PASS attempt 2 after attempt 1 drew barns + clutter; structure-only caption tied to 25 = 4 x 6 + 1); Pass C six solution SVGs (L1Q2 nine-pens 47÷5; L2Q1 tableau 4589÷6 with RIGHT-shifting seat window — VLM FAIL caught left-aligned working rows, recomputed at source, re-audited PASS column-by-column; L2Q2 tableau 1248÷24 + fingerprint chips; L4Q2 place-value peeler r=9/r=89 brackets + 10^n tspan; L5Q1 illegal-18/r=11 vs legal-24/r=5 landings; L6Q1 UNDEFINED vs INDETERMINATE flow) — every drawn value code-verified, L1Q1+L4Q1 skipped deliberately; process catch: the lesson route serves the PACKED db, audits need lib:pack after source edits; gates tsc 0 FM (179 pre-existing lane-isolated wip), lint 0, pack verify PASS, route 200, KaTeX 150/0, expanded DOM 0 x8, e2e-fm-24 ALL PASS 1280+390 (quiz 5/5 intended 1/2/1/2/1, raster naturalWidth>0, 0 console errors), dark VLM 8/8; ledgers appended (audit +10, SOURCE_LOG with rejection history, queue 2->8, pointer -> fm-order-of-operations styleCursor 2, WORK_INVENTORY regenerated, DETAILED_LOG, WORKLOG run-7)",
+      "filesChanged": 9,
+      "insertions": 362,
+      "deletions": 35,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 15,
+          "del": 8
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 36,
+          "del": 8
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 31,
+          "del": 14
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-2-4-stray-sheep.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-02.ts",
+          "add": 246,
+          "del": 5
+        }
+      ]
+    },
+    {
+      "sha": "90ba22535c7d83421cd71d90e40a2a48f5d684a9",
+      "short": "90ba225",
+      "date": "2026-12-01 04:39",
+      "message": "figures lane RUN 7 push record: 56b5b23..78daf5a synced (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c194b3b78b082e255e34ecb72bb2ec56f238f36b",
+      "short": "c194b3b",
+      "date": "2026-12-01 15:10",
+      "message": "PAGE-WIDTH PULL-BACK (owner chat directive 2026-12-01): shells 1680 -> 1440px — --container-page 105rem -> 90rem; reading stays 72rem",
+      "filesChanged": 1,
+      "insertions": 10,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "src/app/globals.css",
+          "add": 10,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "b9bd3c6b5f5221dfb4486e7c67e7e1caff229130",
+      "short": "b9bd3c6",
+      "date": "2026-12-01 10:39",
+      "message": "CHEMISTRY RUN 3 bank commit: seat 1.2 'The Particulate Nature of Matter' re-authored GREEN on the first try (7,105 words over the 6,000 floor; quiz key [3,0,2,1,3] exact; 4 body figures + 2 solution figures; v-fchem102 11/11 ENGINE + 21/21 PINS orchestrator-verified) — the twice-recycle-lost seat is BANKED before any other work per the pointer law",
+      "filesChanged": 1,
+      "insertions": 324,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem102.ts",
+          "add": 324,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2f92db2d61aa111b00d006c10b06d90cb307c07e",
+      "short": "2f92db2",
+      "date": "2026-12-01 10:46",
+      "message": "CHEMISTRY RUN 3 chapter close: foundation-chemistry ch.1 'Matter and Its Purity' CLOSED COMPLETE 6/6 — assembled from the six green seats (1.1 Classification 6,042w / 1.2 Particulate Nature 7,105w / 1.3 Pure against Mixed / 1.4 Separation Census / 1.5 Properties Read / 1.R Unit 1 Completion Review; 22 body figures + 12 solution figures); book.ts swapped (chapter1 import, STATUS in-progress, ch.1 plannedLessons dropped — five real titles folded, SEVEN Drive-TOC leak lines trimmed); verify-book-fchem1.ts shipped (ENGINES 6 + PASS-THROUGH 6 + Z census 83 = 95/95 ALL GREEN); assemble_fchem1.py + whitelist entries repo'd",
+      "filesChanged": 5,
+      "insertions": 2693,
+      "deletions": 27,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fchem1.py",
+          "add": 505,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fchem1.ts",
+          "add": 265,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/book.ts",
+          "add": 8,
+          "del": 27
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-01.ts",
+          "add": 1911,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6e743f7bdaaa8282f19ada952b4446ffdbe50c34",
+      "short": "6e743f7",
+      "date": "2026-12-01 11:01",
+      "message": "CHEMISTRY RUN 3 e2e battery: six per-lesson probes + driver (the e2e-stat2 pattern) — ALL PASS x3 viewports (desktop 1280 + mobile 390 + dark) on all six ch.1 lessons: quiz 5/5 on the pinned keys everywhere, KaTeX nodes over honest floors with 0 errors + 0 raw dollars, figures body 4/4/4/4/4/2 + solutions expanded, tables, vocabulary, chips, no overflow at 390 AND 1280, 0 console errors; KaTeX floors calibrated to the DOM census (23/9/5/8/3 rendered nodes, all sampled and verified real: Graham 59.4/40.6, x1244, 52.4/195.2 air census, Rf, 3.34e22)",
+      "filesChanged": 9,
+      "insertions": 571,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-11.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-12.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-13.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-14.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-15.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-1R.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem1.sh",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-fchem1-e2e.py",
+          "add": 187,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 71,
+    "chaptersWritten": 72,
     "chaptersInProgress": 1,
-    "lessonsWritten": 313,
-    "wordsAuthored": 2229671,
-    "termsDefined": 2883,
-    "quizItems": 1565,
-    "exerciseQuestions": 4375,
+    "lessonsWritten": 319,
+    "wordsAuthored": 2266800,
+    "termsDefined": 2937,
+    "quizItems": 1595,
+    "exerciseQuestions": 4411,
     "blockTotals": {
-      "para": 6102,
-      "callout": 2331,
-      "heading": 2164,
-      "list": 385,
-      "terms": 376,
+      "para": 6268,
+      "callout": 2360,
+      "heading": 2213,
+      "list": 386,
+      "terms": 384,
       "image": 19,
       "equation": 572,
-      "figure": 990,
-      "derivation": 715,
-      "table": 609,
-      "example": 1810,
-      "quiz": 313,
-      "exercises": 313,
-      "formula": 1366,
+      "figure": 1012,
+      "derivation": 717,
+      "table": 619,
+      "example": 1816,
+      "quiz": 319,
+      "exercises": 319,
+      "formula": 1371,
       "algorithm": 65
     }
   }
