@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-02 04:08:03 (Asia/Kolkata)",
+  "generated": "2026-12-02 04:09:43 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -589,8 +589,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6449,
-                "readMins": 32,
+                "words": 6970,
+                "readMins": 35,
                 "concepts": [
                   "Divisible means remainder zero",
                   "Factors and multiples",
@@ -617,6 +617,7 @@
                 ],
                 "blockCounts": {
                   "para": 16,
+                  "image": 1,
                   "heading": 7,
                   "callout": 5,
                   "terms": 1,
@@ -911,7 +912,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 28025
+            "words": 28546
           },
           {
             "number": 4,
@@ -62732,14 +62733,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 554,
-      "totalLines": 326154,
+      "srcFilesTracked": 555,
+      "totalLines": 333106,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 285214,
+        "src/data/library (content model + books)": 292166,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -102568,8 +102569,80 @@
       ]
     },
     {
-      "sha": "5ffddf9ae0b3b6806766e04a75504d4d6e099ce5",
-      "short": "5ffddf9",
+      "sha": "811367c860d7e184f9cebfd58aefe83f0f36d048",
+      "short": "811367c",
+      "date": "2026-12-01 22:31",
+      "message": "figures lane RUN 9: FM lesson 3.1 fm-divisibility-and-its-tests enriched — Pass A body screening-desk re-audited (DOM 0 collapsed+expanded x2, VLM light PASS with one-word fix unit->units digit in the 7-gadget box at source, dark PASS); Pass B isometric miniature diorama raster of the confectioner workshop (style slot 3; 5/5 VLM first attempt + jar-count honesty sub-audit 17+1, caption claims no exact nine) embedded after the opening para with caption tying 2,340 sweets / 9 jars / digit sum 9 / 260 per jar; Pass C six solution SVGs (L1Q2 factor-pair arches 48 closing at sqrt 48; L2Q1 seven-screen verdict board 2,730; L2Q2 coprime-split panels 2,376 -> 396x6 + 198x12 with red 2x6 warning; L4Q1 missing-digit board 84*2 -> 18 -> *=4 with 9x938 verify; L5Q1 twin remainder screens 43,291 r1/r6 with both reconstructions; L6Q1 13-chain map with fixed points 26/39 and the 100->10->1 wander) — every drawn value code-verified first (scripts/verify-fm-31-figures.py), L1Q1/L4Q2 skipped deliberately; gates tsc 0 FM (241 pre-existing lane-isolated wip), lint 0, pack verify PASS, route 200, KaTeX 373/0, DOM 0 all 7 figures both states, VLM light+dark 7/7 PASS, e2e-fm-31 ALL PASS 1280+390 (quiz 5/5 intended 2/3/1/2/3, raster naturalWidth>0, viewBox ladder exact, 0 console errors, no overflow, dark verified); ops: sandbox OOM-killed dev server mid-fire, gates re-run via scripts/run-fig-gates.sh self-contained blocks; ledgers appended (audit +8, SOURCE_LOG run-9 block, queue 3.1 -> 7 figures, WORK_INVENTORY regenerated, pointer -> fm-prime-numbers-factorisation styleCursor 4, DETAILED_LOG, WORKLOG run-9)",
+      "filesChanged": 9,
+      "insertions": 524,
+      "deletions": 390,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 15,
+          "del": 8
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 161,
+          "del": 7
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 55,
+          "del": 374
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-3-1-confectioner-jars.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
+          "add": 267,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "22224023520789d19fab6849f4a2568c6f0272d6",
+      "short": "2222402",
+      "date": "2026-12-01 22:31",
+      "message": "figures lane RUN 9 push record: ebdb2ef..811367c synced (ls-remote verified) — pointer at fm-prime-numbers-factorisation (3.2), styleCursor 4",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "195c68c0b1b963c9838e851b392a0453af8faff2",
+      "short": "195c68c",
       "date": "2026-12-01 19:29",
       "message": "MATHS RUN 141 push record: 5bc5c53..f9e4d22 synced (ls-remote verified) — pointer at RUN 142 staged close-out (rides next lane fire's push-all)",
       "filesChanged": 1,
@@ -102582,6 +102655,237 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "10a7ce669ef1570d8b634da010941c841084b87e",
+      "short": "10a7ce6",
+      "date": "2026-12-01 22:38",
+      "message": "MATHS RUN 142: GEOMETRY ch.10 'Surface Areas and Volumes' CLOSED COMPLETE 5/5 — the run-141 staged bank completed whole (geo102 authored by the B-body+B-tail agents 94/0 10,224w; geo103 tail by C-tail 122/0 12,386w; geo105 tail+gates by E-tail 108/0 10,153w; 101/104 banked 99/104), assemble_run141.py -> ch-10.ts 6,685 lines 54,007 words, verify-book5-ch10.ts 568/0 with the CLOSED census (keys 31402|42031|01423|23410|30142 distinct + disjoint from ALL 40 shipped), book.ts swapped; regression rider: ch02/ch06 verifiers' pre-existing P09h label-clip defects fixed at source (minute-hand + half-the-sum labels) — all seven older verifiers green; battery: tsc 0 lane (TS5097-free static-import redirect), lint 0, lib:pack 353 (+5) + check PASS, routes 200, e2e 15 theme-runs ALL GREEN (quiz 5/5 on all five pinned keys, no overflow 1280/390, 0 console errors), VLM sweep 316 crops + audit banked (104 clean; ~15 label defects queued at vlm-audit-142); riders ch.8/ch.9 died twice more (gateway wall) — queues banked for RUN 143; ledgers + pointer -> RUN 143",
+      "filesChanged": 44,
+      "insertions": 13374,
+      "deletions": 79,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 387,
+          "del": 38
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/part-geo102.ts",
+          "add": 1352,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/part-geo103.ts",
+          "add": 468,
+          "del": 1
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/part-geo105.ts",
+          "add": 1204,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/v-geo102.ts",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/v-geo105.ts",
+          "add": 261,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142/101-dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142/101-light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142/102-dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142/102-light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142/103-dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142/103-light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142/104-dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142/104-light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142/105-dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142/105-light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_run141.py",
+          "add": 453,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_geo141.sh",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-geo-101.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-geo-102.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-geo-103.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-geo-104.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-geo-105.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-geo-ch10.sh",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_geo142_e2e.py",
+          "add": 230,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_geo141.sh",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book5-ch01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch03.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch05.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch06.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch08.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch09.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch10.ts",
+          "add": 1266,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/book.ts",
+          "add": 18,
+          "del": 27
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-06.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
+          "add": 6685,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -102591,7 +102895,7 @@
     "chaptersWritten": 78,
     "chaptersInProgress": 1,
     "lessonsWritten": 353,
-    "wordsAuthored": 2510825,
+    "wordsAuthored": 2511346,
     "termsDefined": 3236,
     "quizItems": 1765,
     "exerciseQuestions": 4739,
@@ -102601,7 +102905,7 @@
       "heading": 2452,
       "list": 394,
       "terms": 425,
-      "image": 36,
+      "image": 37,
       "equation": 615,
       "figure": 1144,
       "derivation": 770,
