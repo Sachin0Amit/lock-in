@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const fcD = { ink: '#7c2d12', mid: '#c2410c', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const fcD = { ink: '#166534', mid: '#c2410c', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
 const fE2 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const fchem2DSvg = (w: number, h: number, label: string, body: string | string[]): string =>
