@@ -289,7 +289,7 @@ function sectionZ(): SectionResult {
     const count = sets.reduce((a, s) => a + s.questions.length, 0)
     const levels = sets.map((s) => s.level)
     z(`Z06.${i + 1} >= 12 exercises spanning L1..L6 (${numbers[i]})`,
-      count >= 12 && ['L1', 'L2', 'L3', 'L4', 'L5', 'L6'].every((lv) => levels.includes(lv)),
+      count >= 12 && ['L1', 'L2', 'L3', 'L4', 'L5', 'L6'].every((lv) => (levels as string[]).includes(lv)),
       `${count} ${JSON.stringify(levels)}`)
     const allSteps = sets.every((s) => s.questions.every((q) => Array.isArray(q.solution) && q.solution.length >= 3))
     z(`Z06s.${i + 1} every solution is a >=3-step worked chain (${numbers[i]})`, allSteps)

@@ -77,21 +77,21 @@ async function runPins(): Promise<void> {
   const pushS = (s: unknown): void => { if (typeof s === 'string') allStrings.push(s) }
   for (const b of lesson.blocks as Array<Record<string, unknown>>) {
     pushS(b.text); pushS(b.title); pushS(b.caption); pushS(b.statement); pushS(b.result)
-    if (Array.isArray(b.items)) for (const it of b.items as Record<string, unknown>) {
+    if (Array.isArray(b.items)) for (const it of b.items as Array<Record<string, unknown>>) {
       pushS(it.term); pushS(it.def); pushS(it.q); pushS(it.explain); pushS(it.name)
       if (Array.isArray(it.options)) for (const o of it.options) pushS(o)
       if (Array.isArray(it.steps)) for (const s of it.steps) pushS(s)
-      if (it.figures) for (const f of it.figures as Record<string, unknown>) pushS(f.caption)
-      if (it.questions) for (const q of it.questions as Record<string, unknown>) {
+      if (it.figures) for (const f of it.figures as Array<Record<string, unknown>>) pushS(f.caption)
+      if (it.questions) for (const q of it.questions as Array<Record<string, unknown>>) {
         pushS(q.q); pushS(q.answer)
         const sol = Array.isArray(q.solution) ? (q.solution as string[]).join(' ') : String(q.solution ?? '')
         pushS(sol)
-        if (q.figures) for (const f of q.figures as Record<string, unknown>) pushS(f.caption)
+        if (q.figures) for (const f of q.figures as Array<Record<string, unknown>>) pushS(f.caption)
       }
     }
     if (Array.isArray(b.head)) for (const h of b.head as string[]) pushS(h)
     if (Array.isArray(b.rows)) for (const r of b.rows as string[][]) for (const c of r) pushS(c)
-    if (Array.isArray(b.steps)) for (const s of b.steps as Record<string, unknown>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
+    if (Array.isArray(b.steps)) for (const s of b.steps as Array<Record<string, unknown>>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
   }
   // raw-$ law: SVG strings never carry $; prose $ must pair into math spans
   const svgs = (lesson.blocks as Array<Record<string, unknown>>).filter((b) => b.kind === 'figure') as Array<{ svg: string }>
@@ -195,21 +195,21 @@ async function runPins(): Promise<void> {
   const pushS = (s: unknown): void => { if (typeof s === 'string') allStrings.push(s) }
   for (const b of lesson.blocks as Array<Record<string, unknown>>) {
     pushS(b.text); pushS(b.title); pushS(b.caption); pushS(b.statement); pushS(b.result)
-    if (Array.isArray(b.items)) for (const it of b.items as Record<string, unknown>) {
+    if (Array.isArray(b.items)) for (const it of b.items as Array<Record<string, unknown>>) {
       pushS(it.term); pushS(it.def); pushS(it.q); pushS(it.explain); pushS(it.name)
       if (Array.isArray(it.options)) for (const o of it.options) pushS(o)
       if (Array.isArray(it.steps)) for (const s of it.steps) pushS(s)
-      if (it.figures) for (const f of it.figures as Record<string, unknown>) pushS(f.caption)
-      if (it.questions) for (const q of it.questions as Record<string, unknown>) {
+      if (it.figures) for (const f of it.figures as Array<Record<string, unknown>>) pushS(f.caption)
+      if (it.questions) for (const q of it.questions as Array<Record<string, unknown>>) {
         pushS(q.q); pushS(q.answer)
         const sol = Array.isArray(q.solution) ? (q.solution as string[]).join(' ') : String(q.solution ?? '')
         pushS(sol)
-        if (q.figures) for (const f of q.figures as Record<string, unknown>) pushS(f.caption)
+        if (q.figures) for (const f of q.figures as Array<Record<string, unknown>>) pushS(f.caption)
       }
     }
     if (Array.isArray(b.head)) for (const h of b.head as string[]) pushS(h)
     if (Array.isArray(b.rows)) for (const r of b.rows as string[][]) for (const c of r) pushS(c)
-    if (Array.isArray(b.steps)) for (const s of b.steps as Record<string, unknown>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
+    if (Array.isArray(b.steps)) for (const s of b.steps as Array<Record<string, unknown>>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
   }
   // raw-$ law: SVG strings never carry $; prose $ must pair into math spans
   const svgs = (lesson.blocks as Array<Record<string, unknown>>).filter((b) => b.kind === 'figure') as Array<{ svg: string }>
@@ -311,21 +311,21 @@ async function runPins(): Promise<void> {
   const pushS = (s: unknown): void => { if (typeof s === 'string') allStrings.push(s) }
   for (const b of lesson.blocks as Array<Record<string, unknown>>) {
     pushS(b.text); pushS(b.title); pushS(b.caption); pushS(b.statement); pushS(b.result)
-    if (Array.isArray(b.items)) for (const it of b.items as Record<string, unknown>) {
+    if (Array.isArray(b.items)) for (const it of b.items as Array<Record<string, unknown>>) {
       pushS(it.term); pushS(it.def); pushS(it.q); pushS(it.explain); pushS(it.name)
       if (Array.isArray(it.options)) for (const o of it.options) pushS(o)
       if (Array.isArray(it.steps)) for (const s of it.steps) pushS(s)
-      if (it.figures) for (const f of it.figures as Record<string, unknown>) pushS(f.caption)
-      if (it.questions) for (const q of it.questions as Record<string, unknown>) {
+      if (it.figures) for (const f of it.figures as Array<Record<string, unknown>>) pushS(f.caption)
+      if (it.questions) for (const q of it.questions as Array<Record<string, unknown>>) {
         pushS(q.q); pushS(q.answer)
         const sol = Array.isArray(q.solution) ? (q.solution as string[]).join(' ') : String(q.solution ?? '')
         pushS(sol)
-        if (q.figures) for (const f of q.figures as Record<string, unknown>) pushS(f.caption)
+        if (q.figures) for (const f of q.figures as Array<Record<string, unknown>>) pushS(f.caption)
       }
     }
     if (Array.isArray(b.head)) for (const h of b.head as string[]) pushS(h)
     if (Array.isArray(b.rows)) for (const r of b.rows as string[][]) for (const c of r) pushS(c)
-    if (Array.isArray(b.steps)) for (const s of b.steps as Record<string, unknown>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
+    if (Array.isArray(b.steps)) for (const s of b.steps as Array<Record<string, unknown>>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
   }
   // raw-$ law: SVG strings never carry $; prose $ must pair into math spans
   const svgs = (lesson.blocks as Array<Record<string, unknown>>).filter((b) => b.kind === 'figure') as Array<{ svg: string }>
@@ -427,21 +427,21 @@ async function runPins(): Promise<void> {
   const pushS = (s: unknown): void => { if (typeof s === 'string') allStrings.push(s) }
   for (const b of lesson.blocks as Array<Record<string, unknown>>) {
     pushS(b.text); pushS(b.title); pushS(b.caption); pushS(b.statement); pushS(b.result)
-    if (Array.isArray(b.items)) for (const it of b.items as Record<string, unknown>) {
+    if (Array.isArray(b.items)) for (const it of b.items as Array<Record<string, unknown>>) {
       pushS(it.term); pushS(it.def); pushS(it.q); pushS(it.explain); pushS(it.name)
       if (Array.isArray(it.options)) for (const o of it.options) pushS(o)
       if (Array.isArray(it.steps)) for (const s of it.steps) pushS(s)
-      if (it.figures) for (const f of it.figures as Record<string, unknown>) pushS(f.caption)
-      if (it.questions) for (const q of it.questions as Record<string, unknown>) {
+      if (it.figures) for (const f of it.figures as Array<Record<string, unknown>>) pushS(f.caption)
+      if (it.questions) for (const q of it.questions as Array<Record<string, unknown>>) {
         pushS(q.q); pushS(q.answer)
         const sol = Array.isArray(q.solution) ? (q.solution as string[]).join(' ') : String(q.solution ?? '')
         pushS(sol)
-        if (q.figures) for (const f of q.figures as Record<string, unknown>) pushS(f.caption)
+        if (q.figures) for (const f of q.figures as Array<Record<string, unknown>>) pushS(f.caption)
       }
     }
     if (Array.isArray(b.head)) for (const h of b.head as string[]) pushS(h)
     if (Array.isArray(b.rows)) for (const r of b.rows as string[][]) for (const c of r) pushS(c)
-    if (Array.isArray(b.steps)) for (const s of b.steps as Record<string, unknown>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
+    if (Array.isArray(b.steps)) for (const s of b.steps as Array<Record<string, unknown>>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
   }
   // raw-$ law: SVG strings never carry $; prose $ must pair into math spans
   const svgs = (lesson.blocks as Array<Record<string, unknown>>).filter((b) => b.kind === 'figure') as Array<{ svg: string }>
@@ -511,7 +511,7 @@ const pcheck = (name: string, ok: boolean, detail = '') => pins.push({ name, ok,
 /* ---------- ENGINE (recompute the pinned numbers) ---------- */
 check('E01 T(1.0 m) = 2*PI*sqrt(1/9.81) ~ 2.006 s', Math.abs(2 * Math.PI * Math.sqrt(1.0 / 9.81) - 2.006) < 0.0005, String((2 * Math.PI * Math.sqrt(1.0 / 9.81)).toFixed(4)))
 check('E02 T(0.25 m) = 2*PI*sqrt(0.25/9.81) ~ 1.003 s', Math.abs(2 * Math.PI * Math.sqrt(0.25 / 9.81) - 1.003) < 0.0005, String((2 * Math.PI * Math.sqrt(0.25 / 9.81)).toFixed(4)))
-check('E03 the ratio T(1.0)/T(0.25) = sqrt(4) = 2', Math.abs((2 * Math.PI * Math.sqrt(1.0 / 9.81)) / (2 * Math.PI * Math.sqrt(0.25 / 9.81)) - 2) < 1e-12, String((2 * Math.PI * Math.sqrt(1.0 / 9.81)) / (2 * Math.PI * Math.sqrt(0.25 / 9.81)).toFixed(6)))
+check('E03 the ratio T(1.0)/T(0.25) = sqrt(4) = 2', Math.abs((2 * Math.PI * Math.sqrt(1.0 / 9.81)) / (2 * Math.PI * Math.sqrt(0.25 / 9.81)) - 2) < 1e-12, String(((2 * Math.PI * Math.sqrt(1.0 / 9.81)) / (2 * Math.PI * Math.sqrt(0.25 / 9.81))).toFixed(6)))
 check('E04 sqrt(1.0/0.25) = 2 exactly', Math.sqrt(1.0 / 0.25) === 2, String(Math.sqrt(1.0 / 0.25)))
 check('E05 1.003 s x 2 = 2.006 s (the doubling check)', Math.abs(1.003 * 2 - 2.006) < 1e-12, String(1.003 * 2))
 check('E06 0.1/2.0 = 0.05 (the 5% reading band)', Math.abs(0.1 / 2.0 - 0.05) < 1e-15, String(0.1 / 2.0))
@@ -540,21 +540,21 @@ async function runPins(): Promise<void> {
   const pushS = (s: unknown): void => { if (typeof s === 'string') allStrings.push(s) }
   for (const b of lesson.blocks as Array<Record<string, unknown>>) {
     pushS(b.text); pushS(b.title); pushS(b.caption); pushS(b.statement); pushS(b.result)
-    if (Array.isArray(b.items)) for (const it of b.items as Record<string, unknown>) {
+    if (Array.isArray(b.items)) for (const it of b.items as Array<Record<string, unknown>>) {
       pushS(it.term); pushS(it.def); pushS(it.q); pushS(it.explain); pushS(it.name)
       if (Array.isArray(it.options)) for (const o of it.options) pushS(o)
       if (Array.isArray(it.steps)) for (const s of it.steps) pushS(s)
-      if (it.figures) for (const f of it.figures as Record<string, unknown>) pushS(f.caption)
-      if (it.questions) for (const q of it.questions as Record<string, unknown>) {
+      if (it.figures) for (const f of it.figures as Array<Record<string, unknown>>) pushS(f.caption)
+      if (it.questions) for (const q of it.questions as Array<Record<string, unknown>>) {
         pushS(q.q); pushS(q.answer)
         const sol = Array.isArray(q.solution) ? (q.solution as string[]).join(' ') : String(q.solution ?? '')
         pushS(sol)
-        if (q.figures) for (const f of q.figures as Record<string, unknown>) pushS(f.caption)
+        if (q.figures) for (const f of q.figures as Array<Record<string, unknown>>) pushS(f.caption)
       }
     }
     if (Array.isArray(b.head)) for (const h of b.head as string[]) pushS(h)
     if (Array.isArray(b.rows)) for (const r of b.rows as string[][]) for (const c of r) pushS(c)
-    if (Array.isArray(b.steps)) for (const s of b.steps as Record<string, unknown>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
+    if (Array.isArray(b.steps)) for (const s of b.steps as Array<Record<string, unknown>>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
   }
   // raw-$ law: SVG strings never carry $; prose $ must pair into math spans
   const svgs = (lesson.blocks as Array<Record<string, unknown>>).filter((b) => b.kind === 'figure') as Array<{ svg: string }>
@@ -654,21 +654,21 @@ async function runPins(): Promise<void> {
   const pushS = (s: unknown): void => { if (typeof s === 'string') allStrings.push(s) }
   for (const b of lesson.blocks as Array<Record<string, unknown>>) {
     pushS(b.text); pushS(b.title); pushS(b.caption); pushS(b.statement); pushS(b.result)
-    if (Array.isArray(b.items)) for (const it of b.items as Record<string, unknown>) {
+    if (Array.isArray(b.items)) for (const it of b.items as Array<Record<string, unknown>>) {
       pushS(it.term); pushS(it.def); pushS(it.q); pushS(it.explain); pushS(it.name)
       if (Array.isArray(it.options)) for (const o of it.options) pushS(o)
       if (Array.isArray(it.steps)) for (const s of it.steps) pushS(s)
-      if (it.figures) for (const f of it.figures as Record<string, unknown>) pushS(f.caption)
-      if (it.questions) for (const q of it.questions as Record<string, unknown>) {
+      if (it.figures) for (const f of it.figures as Array<Record<string, unknown>>) pushS(f.caption)
+      if (it.questions) for (const q of it.questions as Array<Record<string, unknown>>) {
         pushS(q.q); pushS(q.answer)
         const sol = Array.isArray(q.solution) ? (q.solution as string[]).join(' ') : String(q.solution ?? '')
         pushS(sol)
-        if (q.figures) for (const f of q.figures as Record<string, unknown>) pushS(f.caption)
+        if (q.figures) for (const f of q.figures as Array<Record<string, unknown>>) pushS(f.caption)
       }
     }
     if (Array.isArray(b.head)) for (const h of b.head as string[]) pushS(h)
     if (Array.isArray(b.rows)) for (const r of b.rows as string[][]) for (const c of r) pushS(c)
-    if (Array.isArray(b.steps)) for (const s of b.steps as Record<string, unknown>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
+    if (Array.isArray(b.steps)) for (const s of b.steps as Array<Record<string, unknown>>) { pushS(s.label); pushS(s.explanation); pushS(s.formula) }
   }
   // raw-$ law: SVG strings never carry $; prose $ must pair into math spans
   const svgs = (lesson.blocks as Array<Record<string, unknown>>).filter((b) => b.kind === 'figure') as Array<{ svg: string }>
@@ -817,7 +817,7 @@ function sectionZ(): SectionResult {
     const count = sets.reduce((a, s) => a + s.questions.length, 0)
     const levels = sets.map((s) => s.level)
     z(`Z06.${i + 1} >= 12 exercises spanning L1..L6 (${numbers[i]})`,
-      count >= 12 && ['L1', 'L2', 'L3', 'L4', 'L5', 'L6'].every((lv) => levels.includes(lv)),
+      count >= 12 && ['L1', 'L2', 'L3', 'L4', 'L5', 'L6'].every((lv) => (levels as string[]).includes(lv)),
       `${count} ${JSON.stringify(levels)}`)
     const allSteps = sets.every((s) => s.questions.every((q) => Array.isArray(q.solution) && q.solution.length >= 3))
     z(`Z06s.${i + 1} every solution is a >=3-step worked chain (${numbers[i]})`, allSteps)
