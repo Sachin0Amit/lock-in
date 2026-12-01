@@ -57,6 +57,13 @@ export const chapter03: Chapter = {
           text: 'A confectioner has baked $2{,}340$ sweets and wants to fill $9$ gift jars with equal counts. Does the plan work? Lesson 2.4 answers with a long division: $2{,}340 \\div 9 = 260$ remainder $0$ — yes, $260$ sweets per jar, nothing left over. But notice what the long division cost: four column-walks, several subtractions, a full minute of careful bookkeeping. Now imagine the exam hall, where a paper asks whether $4{,}896$ is divisible by $12$ — and then twenty more questions in the same spirit. Long division would burn the clock. Yet the confectioner\'s question has a five-second answer: the digit sum of $2{,}340$ is $2 + 3 + 4 + 0 = 9$, and Lesson 2.1 taught us that a digit sum of $9$ means the number is a multiple of $9$. The plan works — known without dividing a single sweet.',
         },
         {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-3-1-confectioner-jars.webp',
+          alt: 'An isometric miniature diorama of a confectioner\'s workshop: an elderly confectioner in a green apron at a wooden bench packing round sweets into glass gift jars, shelves of empty jars waiting above, a wooden bowl heaped with colourful round sweets at the lower left, warm amber and orange palette on a cream round base.',
+          caption:
+            'The confectioner\'s question, drawn as an isometric diorama. The bench is mid-packing, the shelves hold a shopful of empty gift jars, and the bowl at the left is heaped with more sweets than any count can eyeball — the exact moment where long division would begin and, five seconds later, where the digit-sum screen ends it: $2{,}340$ sweets, $9$ jars, digit sum $9$, $260$ per jar. The picture carries no numbers — the arithmetic belongs to the tests this lesson builds.',
+        },
+        {
           kind: 'para',
           text: 'That shortcut is not one trick but a **family of screening tests**: cheap questions you can ask a numeral, read straight off its digits, whose answers decide divisibility without any division. This lesson builds the whole family — for $2, 3, 4, 5, 6, 7, 8, 9, 10, 11$ and $12$ — and, in keeping with this book\'s habit, builds every test with its **reason**. A memorised rule is a lucky charm; a derived rule is a tool you can repair, extend and trust. Three promises from earlier chapters come due here: Lesson 2.4\'s digit-sum screens grow into the mod-9 and mod-3 rules, its $\\div 10^n$ corollary grows into the "tail" tests, and the division algorithm itself supplies the very definition of divisible.',
         },
@@ -368,7 +375,7 @@ export const chapter03: Chapter = {
       <text x="620" y="379" fill="#ea580c" font-weight="700">6 · 12 · 15 · 18 · 24 · 88</text>
       <line x1="380" y1="394" x2="380" y2="412" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
       <rect x="200" y="414" width="300" height="40" rx="10" fill="none" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="350" y="439" font-weight="700" fill="#ea580c">double the unit digit and subtract</text>
+      <text x="350" y="439" font-weight="700" fill="#ea580c">double the units digit and subtract</text>
       <text x="620" y="439" fill="#ea580c" font-weight="700">7</text>
     </g>
     <line x1="380" y1="454" x2="380" y2="470" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
@@ -536,6 +543,38 @@ export const chapter03: Chapter = {
                     'The next candidate, 5, fails (48 does not end in 0 or 5), and $7 \\times 7 = 49$ overshoots — so the pairs close up at the square root.',
                   ],
                   answer: 'Factors: $1, 2, 3, 4, 6, 8, 12, 16, 24, 48$ — ten of them, five pairs.',
+                  figures: [
+                    {
+                      caption:
+                        'The factor-pair walk of 48: each arch joins a smaller factor (left) to its partner (right) — 1 × 48, 2 × 24, 3 × 16, 4 × 12, 6 × 8. The arches shorten as the small factors grow, and the walk stops after 6: the next candidate 7 gives 7 × 7 = 49, past √48 ≈ 6.93, so no new pair can open. Five pairs, ten factors.',
+                      svg: `<svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five nested arches pairing the factors of 48: 1 with 48, 2 with 24, 3 with 16, 4 with 12 and 6 with 8, closing at the square root">
+  <g font-size="13" fill="currentColor">
+    <text x="90" y="30" text-anchor="middle" font-size="12" opacity="0.7">smaller factor</text>
+    <text x="670" y="30" text-anchor="middle" font-size="12" opacity="0.7">larger factor</text>
+    <path d="M 90 70 Q 380 38 670 70" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.85"/>
+    <path d="M 90 120 Q 380 88 670 120" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.7"/>
+    <path d="M 90 170 Q 380 138 670 170" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.55"/>
+    <path d="M 90 220 Q 380 188 670 220" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.45"/>
+    <path d="M 90 270 Q 380 238 670 270" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.35"/>
+    <g text-anchor="middle">
+      <circle cx="90" cy="88" r="18" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="90" y="93" font-size="14" font-weight="700">1</text>
+      <circle cx="670" cy="88" r="18" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/><text x="670" y="93" font-size="14" font-weight="700">48</text>
+      <circle cx="90" cy="138" r="18" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="90" y="143" font-size="14" font-weight="700">2</text>
+      <circle cx="670" cy="138" r="18" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/><text x="670" y="143" font-size="14" font-weight="700">24</text>
+      <circle cx="90" cy="188" r="18" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="90" y="193" font-size="14" font-weight="700">3</text>
+      <circle cx="670" cy="188" r="18" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/><text x="670" y="193" font-size="14" font-weight="700">16</text>
+      <circle cx="90" cy="238" r="18" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="90" y="243" font-size="14" font-weight="700">4</text>
+      <circle cx="670" cy="238" r="18" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/><text x="670" y="243" font-size="14" font-weight="700">12</text>
+      <circle cx="90" cy="288" r="18" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="90" y="293" font-size="14" font-weight="700">6</text>
+      <circle cx="670" cy="288" r="18" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/><text x="670" y="293" font-size="14" font-weight="700">8</text>
+    </g>
+    <rect x="170" y="316" width="420" height="44" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="380" y="334" text-anchor="middle" font-size="12.5">next candidate 7: 7 × 7 = 49 overshoots — the pairs close up</text>
+    <text x="380" y="352" text-anchor="middle" font-size="12.5">√48 ≈ 6.93: no new pair can open — ten factors, five pairs</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -552,6 +591,51 @@ export const chapter03: Chapter = {
                     'Verdicts: yes for 2, 3, 5, 6, 10; no for 4 and 9.',
                     '(Cross-checks: $2{,}730 = 3 \\times 910 = 10 \\times 273$; on ÷9 the remainder is 3, matching the digit sum 12 leaving 3.)',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The seven screens of 2,730 as a verdict board: the tail screens (2, 5, 10) pass on the last digit 0, the digit sum 12 passes 3 but not 9, the tail 30 fails 4 by leaving remainder 2, and the compound 6 passes as even + digit sum divisible by 3. Verdict: yes for 2, 3, 5, 6, 10; no for 4 and 9 — zero long divisions.',
+                      svg: `<svg viewBox="0 0 780 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verdict board of seven screens for 2,730: pass cards for 2, 3, 5, 10 in the top row and 6 below; fail cards for 4 and 9; summary strip yes 2 3 5 6 10, no 4 9">
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <g>
+      <rect x="30" y="30" width="164" height="88" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="112" y="60" font-size="20" font-weight="700">2</text>
+      <text x="112" y="82" font-size="12">last digit 0</text>
+      <text x="112" y="104" font-size="12.5" font-weight="700" fill="#166534">PASS — 2 | 2,730</text>
+      <rect x="216" y="30" width="164" height="88" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="298" y="60" font-size="20" font-weight="700">3</text>
+      <text x="298" y="82" font-size="12">digit sum 12 = 3 × 4</text>
+      <text x="298" y="104" font-size="12.5" font-weight="700" fill="#166534">PASS — 3 | 2,730</text>
+      <rect x="402" y="30" width="164" height="88" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="484" y="60" font-size="20" font-weight="700">5</text>
+      <text x="484" y="82" font-size="12">last digit 0</text>
+      <text x="484" y="104" font-size="12.5" font-weight="700" fill="#166534">PASS — 5 | 2,730</text>
+      <rect x="588" y="30" width="164" height="88" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="670" y="60" font-size="20" font-weight="700">10</text>
+      <text x="670" y="82" font-size="12">last digit 0</text>
+      <text x="670" y="104" font-size="12.5" font-weight="700" fill="#166534">PASS — 10 | 2,730</text>
+    </g>
+    <g>
+      <rect x="122" y="140" width="164" height="88" rx="10" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="204" y="170" font-size="20" font-weight="700">4</text>
+      <text x="204" y="192" font-size="12">tail 30 leaves 2</text>
+      <text x="204" y="214" font-size="12.5" font-weight="700" fill="#dc2626">NO — 30 = 4 × 7 + 2</text>
+      <rect x="308" y="140" width="164" height="88" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="390" y="170" font-size="20" font-weight="700">6</text>
+      <text x="390" y="192" font-size="12">even, S = 12</text>
+      <text x="390" y="214" font-size="12.5" font-weight="700" fill="#166534">PASS — 2,730 = 455 × 6</text>
+      <rect x="494" y="140" width="164" height="88" rx="10" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="576" y="170" font-size="20" font-weight="700">9</text>
+      <text x="576" y="192" font-size="12">S = 12, no 9-multiple</text>
+      <text x="576" y="214" font-size="12.5" font-weight="700" fill="#dc2626">NO — remainder 3</text>
+    </g>
+    <rect x="122" y="252" width="536" height="44" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="390" y="270" font-size="13" font-weight="700">verdict: divisible by 2, 3, 5, 6 and 10</text>
+    <text x="390" y="288" font-size="12.5">fails only 4 (remainder 2) and 9 (remainder 3)</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Does 2,376 pass the tests for 6 and for 12? Show each screen.',
@@ -561,6 +645,42 @@ export const chapter03: Chapter = {
                     'For 12 = 3 × 4 (coprime): the 3-screen passes (digit sum 18), and the 4-screen reads the last two digits 76 = 4 × 19 — both pass, so $12 \\mid 2{,}376$',
                     'indeed $2{,}376 \\div 12 = 198$.',
                     'Note the discipline: 12 was tested as 3 × 4, never as 2 × 6 — the coprime split is what makes the two-pass verdict binding.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The two honest splits for 2,376, side by side. Left: 6 = 2 × 3 — even, and digit sum 18 = 3 × 6, so 2,376 = 396 × 6. Right: 12 = 3 × 4, the coprime split — digit sum 18 passes 3 and the tail 76 = 4 × 19 passes 4, so 2,376 = 198 × 12. The warning strip is why the split matters: 2 × 6 shares a factor of 2, and 18 slips through that dishonest screen.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels testing 2,376: left panel 6 as 2 times 3 with both screens passing, quotient 396; right panel 12 as 3 times 4 coprime with both screens passing, quotient 198; bottom warning never to use the split 2 times 6">
+  <g font-size="13" fill="currentColor">
+    <rect x="24" y="20" width="350" height="240" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="386" y="20" width="350" height="240" rx="12" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <g text-anchor="middle" font-size="15" font-weight="700">
+      <text x="199" y="48">test 6 = 2 × 3</text>
+      <text x="561" y="48">test 12 = 3 × 4 · coprime</text>
+    </g>
+    <g>
+      <rect x="44" y="68" width="310" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
+      <text x="58" y="91">even? last digit 6 — yes</text>
+      <text x="340" y="91" text-anchor="end" font-weight="700" fill="#166534">PASS</text>
+      <rect x="44" y="112" width="310" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
+      <text x="58" y="135">digit sum 18 = 3 × 6 — yes</text>
+      <text x="340" y="135" text-anchor="end" font-weight="700" fill="#166534">PASS</text>
+      <rect x="406" y="68" width="310" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
+      <text x="420" y="91">digit sum 18 → 3 passes</text>
+      <text x="702" y="91" text-anchor="end" font-weight="700" fill="#166534">PASS</text>
+      <rect x="406" y="112" width="310" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
+      <text x="420" y="135">tail 76 = 4 × 19 — 4 passes</text>
+      <text x="702" y="135" text-anchor="end" font-weight="700" fill="#166534">PASS</text>
+    </g>
+    <rect x="44" y="162" width="310" height="40" rx="8" fill="#166534"/>
+    <text x="199" y="187" text-anchor="middle" font-weight="700" fill="#ffffff">6 | 2,376 — 2,376 = 396 × 6</text>
+    <rect x="406" y="162" width="310" height="40" rx="8" fill="#166534"/>
+    <text x="561" y="187" text-anchor="middle" font-weight="700" fill="#ffffff">12 | 2,376 — 2,376 = 198 × 12</text>
+    <rect x="24" y="276" width="712" height="38" rx="8" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="380" y="299" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">never test 12 as 2 × 6 — the shared factor 2 over-admits: 18 passes 2 and 6, fails 12</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
               ],
@@ -575,6 +695,50 @@ export const chapter03: Chapter = {
                     'The only reachable multiple is 18, so $* = 4$.',
                     'Verify: $8{,}442 = 9 \\times 938$ — exact.',
                     '(Watch the trap: "divisible by 9" does not also demand evenness — 8,442 happens to be even, but that was not required by the 9-test.)',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The missing-digit screen for 84*2. The four seats read 8, 4, *, 2; the known digits total 14, so the full digit sum is 14 + *, and 18 is the only multiple of 9 within reach (14 + * can climb at most to 23) — hence * = 4. The verification strip reassembles the number: 8,442 = 9 × 938, exact.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Missing-digit board for 84 star 2: seats showing 8 4 star 2, digit sum 14 plus star must be a multiple of 9, flow to the answer star equals 4, and the verification 8442 equals 9 times 938">
+  <defs>
+    <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.7"/>
+    </marker>
+  </defs>
+  <g font-size="13" fill="currentColor">
+    <g text-anchor="middle">
+      <rect x="176" y="30" width="84" height="64" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+      <text x="218" y="70" font-size="22" font-weight="700">8</text>
+      <rect x="284" y="30" width="84" height="64" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+      <text x="326" y="70" font-size="22" font-weight="700">4</text>
+      <rect x="392" y="30" width="84" height="64" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+      <text x="434" y="70" font-size="22" font-weight="700" fill="#ea580c">*</text>
+      <rect x="500" y="30" width="84" height="64" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+      <text x="542" y="70" font-size="22" font-weight="700">2</text>
+      <g font-size="11" opacity="0.7">
+        <text x="218" y="112">thousands</text>
+        <text x="326" y="112">hundreds</text>
+        <text x="434" y="112">tens</text>
+        <text x="542" y="112">ones</text>
+      </g>
+    </g>
+    <text x="380" y="150" text-anchor="middle" font-size="14">8 + 4 + * + 2 = 14 + * — the full digit sum must be a multiple of 9</text>
+    <g>
+      <rect x="115" y="180" width="110" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="170" y="207" text-anchor="middle" font-weight="700">14 + *</text>
+      <line x1="229" y1="202" x2="246" y2="202" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr4)"/>
+      <rect x="250" y="180" width="270" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+      <text x="385" y="207" text-anchor="middle">the only reachable multiple of 9 is 18</text>
+      <line x1="524" y1="202" x2="541" y2="202" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr4)"/>
+      <rect x="545" y="180" width="100" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="595" y="207" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">* = 4</text>
+    </g>
+    <rect x="170" y="248" width="420" height="40" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="380" y="272" text-anchor="middle" font-weight="700" fill="#166534">verify: 8,442 = 9 × 938 — exact</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
                 {
@@ -600,6 +764,50 @@ export const chapter03: Chapter = {
                     'Verify: $43{,}291 = 11 \\times 3{,}935 + 6$.',
                     'Both verifications confirm the screens to the last unit — the tests are not approximations but restatements of the division algorithm along different seats.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The same numeral through two different screens. Left, by 9: the digit sum 4 + 3 + 2 + 9 + 1 = 19 = 9 × 2 + 1, so the remainder is 1. Right, by 11: the alternating sum 4 − 3 + 2 − 9 + 1 = −5, and adding 11 lifts −5 to remainder 6. Both reconstructions land exactly: 43,291 = 9 × 4,810 + 1 = 11 × 3,935 + 6.',
+                      svg: `<svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two remainder screens for 43291: left panel digit sum 19 giving remainder 1 by 9; right panel alternating sum minus 5 lifted to 6 by 11; reconstruction line below confirming both">
+  <g font-size="13" fill="currentColor">
+    <rect x="24" y="20" width="348" height="230" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="388" y="20" width="348" height="230" rx="12" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <g text-anchor="middle" font-size="15" font-weight="700">
+      <text x="198" y="48">by 9 — the digit sum</text>
+      <text x="562" y="48">by 11 — the alternating sum</text>
+    </g>
+    <g text-anchor="middle" font-size="12" opacity="0.85">
+      <text x="78" y="80">+</text><text x="138" y="80">+</text><text x="198" y="80">+</text><text x="258" y="80">+</text><text x="318" y="80">+</text>
+      <text x="442" y="80">+</text><text x="502" y="80">−</text><text x="562" y="80">+</text><text x="622" y="80">−</text><text x="682" y="80">+</text>
+    </g>
+    <g text-anchor="middle">
+      <circle cx="78" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="78" y="110" font-size="14" font-weight="700">4</text>
+      <circle cx="138" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="138" y="110" font-size="14" font-weight="700">3</text>
+      <circle cx="198" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="198" y="110" font-size="14" font-weight="700">2</text>
+      <circle cx="258" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="258" y="110" font-size="14" font-weight="700">9</text>
+      <circle cx="318" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="318" y="110" font-size="14" font-weight="700">1</text>
+      <circle cx="442" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="442" y="110" font-size="14" font-weight="700">4</text>
+      <circle cx="502" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="502" y="110" font-size="14" font-weight="700">3</text>
+      <circle cx="562" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="562" y="110" font-size="14" font-weight="700">2</text>
+      <circle cx="622" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="622" y="110" font-size="14" font-weight="700">9</text>
+      <circle cx="682" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="682" y="110" font-size="14" font-weight="700">1</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="198" y="150" font-size="14">4 + 3 + 2 + 9 + 1 = 19</text>
+      <text x="562" y="150" font-size="14">4 − 3 + 2 − 9 + 1 = −5</text>
+      <text x="198" y="178" font-size="13">19 = 9 × 2 + 1</text>
+      <text x="562" y="178" font-size="13">−5 + 11 = 6</text>
+      <rect x="138" y="198" width="120" height="32" rx="8" fill="#166534"/>
+      <text x="198" y="219" font-size="13" font-weight="700" fill="#ffffff">remainder 1</text>
+      <rect x="502" y="198" width="120" height="32" rx="8" fill="#166534"/>
+      <text x="562" y="219" font-size="13" font-weight="700" fill="#ffffff">remainder 6</text>
+    </g>
+    <text x="380" y="290" text-anchor="middle" font-size="14" font-weight="700">reconstruction: 43,291 = 9 × 4,810 + 1  ·  43,291 = 11 × 3,935 + 6</text>
+    <text x="380" y="322" text-anchor="middle" font-size="12" opacity="0.75">both checks land exactly — the screens restate the division algorithm along different seats</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -622,6 +830,64 @@ export const chapter03: Chapter = {
                     '(d) Pascal\'s criterion: for d coprime to 10, compute each seat\'s remainder $10^i \\bmod d$, form the weighted digit sum, and divisibility by d is equivalent to that sum being divisible by d.',
                     'Since 10 and d share no factor, the seats\' remainders form a repeating pattern, and the whole number compresses into a fixed small combination of its digits — so a finite, memorisable test always exists',
                     'the five families of this lesson are the cases where the pattern is specially simple (all 1s: 3 and 9; alternating ±1: 11; tame enough to need one gadget step: 7, 13, 17, 19).',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'Part (b) as a chain map: each arrow applies "replace n = 10a + b by a + 4b". Both multiples of 13 sink to a fixed point — 2,795 → 299 → 65 → 26 with 26 mapping to itself (2 + 24 = 26), and 78 → 39 with 39 fixed (3 + 36 = 39) — while 100, not a multiple of 13, wanders down to 1 and never lands on one.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chain map for the 13 test: 2795 to 299 to 65 to 26 with 26 a fixed point; 78 to 39 with 39 fixed; 100 to 10 to 1 never landing on a multiple of 13">
+  <defs>
+    <marker id="arr13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.7"/>
+    </marker>
+  </defs>
+  <g font-size="13" fill="currentColor">
+    <text x="380" y="20" text-anchor="middle" font-size="13">the chain rule: replace n = 10a + b by a + 4b — repeat until obvious</text>
+    <g>
+      <rect x="40" y="46" width="90" height="44" rx="8" fill="#fef3c7" stroke="#166534" stroke-width="1.5"/>
+      <text x="85" y="73" text-anchor="middle" font-weight="700">2,795</text>
+      <line x1="134" y1="68" x2="166" y2="68" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr13)"/>
+      <text x="150" y="60" text-anchor="middle" font-size="12">+20</text>
+      <rect x="170" y="46" width="90" height="44" rx="8" fill="#fef3c7" stroke="#166534" stroke-width="1.5"/>
+      <text x="215" y="73" text-anchor="middle" font-weight="700">299</text>
+      <line x1="264" y1="68" x2="296" y2="68" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr13)"/>
+      <text x="280" y="60" text-anchor="middle" font-size="12">+36</text>
+      <rect x="300" y="46" width="90" height="44" rx="8" fill="#fef3c7" stroke="#166534" stroke-width="1.5"/>
+      <text x="345" y="73" text-anchor="middle" font-weight="700">65</text>
+      <line x1="394" y1="68" x2="426" y2="68" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr13)"/>
+      <text x="410" y="60" text-anchor="middle" font-size="12">+20</text>
+      <rect x="430" y="46" width="90" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+      <text x="475" y="73" text-anchor="middle" font-weight="700" fill="#ea580c">26</text>
+      <path d="M 450 46 C 455 22 495 22 500 46" fill="none" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr13)"/>
+      <text x="540" y="73" font-size="12">maps to itself — fixed</text>
+    </g>
+    <g>
+      <rect x="40" y="132" width="90" height="44" rx="8" fill="#fef3c7" stroke="#166534" stroke-width="1.5"/>
+      <text x="85" y="159" text-anchor="middle" font-weight="700">78</text>
+      <line x1="134" y1="154" x2="166" y2="154" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr13)"/>
+      <text x="150" y="146" text-anchor="middle" font-size="12">+32</text>
+      <rect x="170" y="132" width="90" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+      <text x="215" y="159" text-anchor="middle" font-weight="700" fill="#ea580c">39</text>
+      <path d="M 190 132 C 195 108 235 108 240 132" fill="none" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr13)"/>
+      <text x="280" y="159" font-size="12">maps to itself — fixed</text>
+    </g>
+    <g>
+      <rect x="40" y="218" width="90" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+      <text x="85" y="245" text-anchor="middle" font-weight="700">100</text>
+      <line x1="134" y1="240" x2="166" y2="240" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr13)"/>
+      <text x="150" y="232" text-anchor="middle" font-size="12">+0</text>
+      <rect x="170" y="218" width="90" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+      <text x="215" y="245" text-anchor="middle" font-weight="700">10</text>
+      <line x1="264" y1="240" x2="296" y2="240" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr13)"/>
+      <text x="280" y="232" text-anchor="middle" font-size="12">+0</text>
+      <rect x="300" y="218" width="90" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+      <text x="345" y="245" text-anchor="middle" font-weight="700">1</text>
+      <text x="420" y="245" font-size="12">never lands on a multiple of 13</text>
+    </g>
+    <text x="380" y="288" text-anchor="middle">every multiple of 13 sinks to 13, 26 or 39 and stays; non-multiples wander to small non-multiples</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
               ],

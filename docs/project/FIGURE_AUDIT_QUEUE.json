@@ -4,10 +4,10 @@
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 326,
-    "figureTotal": 1032,
+    "lessonsWithFigures": 348,
+    "figureTotal": 1102,
     "done": 79,
-    "pending": 247
+    "pending": 269
   },
   "items": [
     {
@@ -77,7 +77,7 @@
       "lessonId": "fm-order-of-operations",
       "bookId": "foundation-mathematics",
       "chapter": 2,
-      "figures": 5,
+      "figures": 1,
       "status": "done",
       "lastAudited": "2026-12-02",
       "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified); figures lane run 8 (job 557902): body trees + 4 NEW solution SVGs + raster audited — DOM 0 expanded x5, VLM light+dark PASS (1 TEXT/RECT fix on the L4Q2 bar figure, 1 raster rejection), quiz/exercises untouched"
@@ -86,10 +86,10 @@
       "lessonId": "fm-divisibility-and-its-tests",
       "bookId": "foundation-mathematics",
       "chapter": 3,
-      "figures": 1,
+      "figures": 7,
       "status": "done",
-      "lastAudited": "2026-11-11",
-      "note": "fire 1: fig PASS after fix (caption+aria six->seven screens to match the 7 drawn boxes; ch-03.ts)"
+      "lastAudited": "2026-12-02",
+      "note": "figures lane run 9 (job 557902): body screening-desk re-audited (DOM 0 x2 states, VLM light+dark PASS; one-word fix unit->units digit at source) + Pass B isometric diorama raster (5/5 first attempt) + 6 solution SVGs added (L1Q2 arches, L2Q1 verdict board, L2Q2 coprime panels, L4Q1 missing digit, L5Q1 twin remainder screens, L6Q1 13-chain) — all DOM 0 + VLM light PASS + dark PASS, values code-verified."
     },
     {
       "lessonId": "fm-prime-numbers-factorisation",
@@ -2284,10 +2284,122 @@
       "status": "pending"
     },
     {
+      "lessonId": "wh-indian-ocean-world",
+      "bookId": "world-history",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-trans-saharan-caravans",
+      "bookId": "world-history",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-goods-technologies-religions-in-motion",
+      "bookId": "world-history",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-land-and-sea-route-comparison",
+      "bookId": "world-history",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
       "lessonId": "eng-cefr-six-rungs",
       "bookId": "english",
       "chapter": 1,
       "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-where-the-reader-starts",
+      "bookId": "english",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-sentence-first-anatomy",
+      "bookId": "english",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-learning-method-register",
+      "bookId": "english",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-parts-of-speech-census",
+      "bookId": "english",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-twelve-tenses-built",
+      "bookId": "english",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-voice-and-agreement-traps",
+      "bookId": "english",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-scope-of-physics",
+      "bookId": "foundation-physics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-si-system",
+      "bookId": "foundation-physics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-estimation-and-order-of-magnitude",
+      "bookId": "foundation-physics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-physicists-tool-kit",
+      "bookId": "foundation-physics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-laws-theories-and-guesses",
+      "bookId": "foundation-physics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-unit-1-completion-review",
+      "bookId": "foundation-physics",
+      "chapter": 1,
+      "figures": 1,
       "status": "pending"
     },
     {
@@ -2378,6 +2490,48 @@
       "lessonId": "fchem-unit-2-review",
       "bookId": "foundation-chemistry",
       "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-model-ladder",
+      "bookId": "foundation-chemistry",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-bohr-spectrum",
+      "bookId": "foundation-chemistry",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-electron-address",
+      "bookId": "foundation-chemistry",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-isotopes-counted",
+      "bookId": "foundation-chemistry",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-bohr-limits",
+      "bookId": "foundation-chemistry",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-unit-3-review",
+      "bookId": "foundation-chemistry",
+      "chapter": 3,
       "figures": 2,
       "status": "pending"
     },
