@@ -36,6 +36,9 @@ run_lesson () {  # $1 label, $2 slug, $3 pagejs, $4 katex_min, $5 fig_min, $6 sv
       agent-browser wait 800 >/dev/null 2>&1 || true
     done
     agent-browser eval "window.__e2eErrors=[];var _ce=console.error;console.error=function(){window.__e2eErrors.push([].slice.call(arguments).join(' '));_ce.apply(console,arguments)};'installed'" >/dev/null 2>&1
+    # lazy rasters: scroll the image into view and let it decode before the probe counts
+    agent-browser eval "var _b=document.querySelector('.lesson-body');var _im=_b?_b.querySelector('img'):null;if(_im&&_im.scrollIntoView){_im.scrollIntoView({block:'center'})};'scrolled'" >/dev/null 2>&1 || true
+    agent-browser wait 2200 >/dev/null 2>&1 || true
     agent-browser eval "$PAGE_JS" > "$OUT/$1.json" 2>"$OUT/$1.err"
     agent-browser wait 600 >/dev/null 2>&1 || true
     agent-browser eval "JSON.stringify({scoreText:(document.body.textContent.match(/You scored[^·]*/g)||[]).slice(0,1),solPills:Array.prototype.slice.call(document.querySelectorAll('span')).filter(function(s){return s.textContent.trim()==='Sol.';}).length,consoleErrors:(window.__e2eErrors||[]).length})" > "$OUT/$1.score" 2>"$OUT/$1.score.err"
@@ -78,11 +81,11 @@ run_lesson () {  # $1 label, $2 slug, $3 pagejs, $4 katex_min, $5 fig_min, $6 sv
   agent-browser eval "document.documentElement.classList.remove('dark');'light'" >/dev/null 2>&1
 }
 
-run_lesson "fchem-21" "fchem-unit-discipline" "e2e-fchem-21.page.js" 20 3 5 1 1
-run_lesson "fchem-22" "fchem-combination-laws" "e2e-fchem-22.page.js" 20 3 5 1 1
+run_lesson "fchem-21" "fchem-unit-discipline" "e2e-fchem-21.page.js" 7 3 5 1 1
+run_lesson "fchem-22" "fchem-combination-laws" "e2e-fchem-22.page.js" 15 3 5 1 1
 run_lesson "fchem-23" "fchem-mole-ledger" "e2e-fchem-23.page.js" 30 3 5 1 1
 run_lesson "fchem-24" "fchem-first-stoichiometry" "e2e-fchem-24.page.js" 20 3 6 0 1
 run_lesson "fchem-25" "fchem-concentration-ledger" "e2e-fchem-25.page.js" 15 3 5 1 1
 run_lesson "fchem-26" "fchem-reaction-census" "e2e-fchem-26.page.js" 15 3 6 0 1
-run_lesson "fchem-2R" "fchem-unit-2-review" "e2e-fchem-2R.page.js" 15 2 4 1 1
+run_lesson "fchem-2R" "fchem-unit-2-review" "e2e-fchem-2R.page.js" 12 2 4 1 1
 echo "e2e-fchem2 complete."

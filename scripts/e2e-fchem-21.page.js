@@ -43,6 +43,7 @@ r.tables = body ? body.querySelectorAll('table').length : 0;
 r.images = body ? Array.prototype.slice.call(body.querySelectorAll('img')).filter(function (i) { return i.naturalWidth > 0; }).length : 0;
 r.termHits = (body ? body.textContent : '').split(/(?=unit|SI|significant|precision|accuracy|kilogram|kelvin|measurement|least count)/i).length - 1;
 r.chips = document.querySelectorAll('a[href*="/lesson/"]').length;
+r.svgAll = r.svgCount; // body + expanded solution figures (the v9.0 count)
 r.docScrollW = document.documentElement.scrollWidth;
 r.innerWidth = window.innerWidth;
 JSON.stringify(r);
