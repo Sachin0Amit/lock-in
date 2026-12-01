@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-01 23:38:45 (Asia/Kolkata)",
+  "generated": "2026-12-02 00:40:52 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -40007,20 +40007,16 @@
         "description": "English as a first foreign or second language, taught as a complete course from the alphabet’s phonics to the exam registers. The CEFR ladder priced up front as the book’s own spine (A1 the beginner’s can-dos, B1 the independent user, C1 the proficient); the grammar core in two waves — the sentence’s anatomy and the tenses’ full engine, then the modals, conditionals, reported speech and the article-preposition craft; the vocabulary building’s method (the word formation’s roots and affixes, the phrasal verbs, the collocations, the register’s formal-informal axis — the Word Power method honoured); the four skills each with its craft — reading’s comprehension levels, writing’s paragraph-to-essay arc, listening’s accents census, speaking’s pronunciation-stress-fluency register; the usage traps’ honest census (the commonly confused pairs, the error-spotting grammar, the punctuation, the Indian English features priced without shame); the academic and professional registers; and the exam door — the IELTS four-skill band 0-9 ladder with per-skill strategy, the TOEFL iBT’s sections, the C1-C2 can-dos. Cross-references the Humanities shelf’s law-and-legal-studies (the CLAT English register) and hands off to the whole library — English as the library’s own reading key.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "the-ladder-and-the-basics",
             "title": "The Ladder and the Basics",
-            "summary": "The course’s own map: the CEFR’s six levels as the book’s staircase (what a reader can actually DO at A1, A2, B1, B2, C1 — the can-do sentences read and priced); the placement question (where the reader starts — the honest self-test); the sentence’s first anatomy (the subject-verb-object core, the capital letter and the full stop’s covenant); and the learning method’s register (the comprehensible input’s craft, the spaced repetition’s honesty, the four-skill habit from day one).",
-            "status": "in-progress",
-            "lessonsWritten": 1,
-            "plannedLessons": [
-              "Where the Reader Starts",
-              "The Sentence’s First Anatomy",
-              "The Learning Method’s Register"
-            ],
+            "summary": "The engine room’s first shift: the parts of speech’s census (the noun and its kinds, the pronoun’s cases, the adjective-adverb axis, the preposition’s map, the conjunction’s joins); the verb’s full tense engine (the simple and continuous of the past, present and future, the perfect’s logic as the two-time trick, the twelve-cell grid built and drilled); the voice’s turn (the active and passive’s swap craft); and the subject-verb agreement’s traps (the either-or, the collective noun, the Indian English’s own slips named with affection).",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
             "lessons": [
               {
                 "id": "eng-cefr-six-rungs",
@@ -40029,7 +40025,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6024,
+                "words": 6012,
                 "readMins": 30,
                 "concepts": [
                   "CEFR",
@@ -40088,9 +40084,194 @@
                 },
                 "exerciseQuestions": 8,
                 "termsDefined": 5
+              },
+              {
+                "id": "eng-where-the-reader-starts",
+                "number": "1.2",
+                "title": "Where the Reader Starts",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7051,
+                "readMins": 35,
+                "concepts": [
+                  "placement",
+                  "can-do self-test",
+                  "false ceiling",
+                  "false floor",
+                  "overall band",
+                  "borderline scores",
+                  "guided learning hours",
+                  "starting rung"
+                ],
+                "objectives": [
+                  "Run an honest can-do self-test against the CEFR descriptors and name the rung it places you on",
+                  "Recognise the two placement traps — the false ceiling and the false floor — and refuse both",
+                  "Read an exam score as placement evidence, with its caveats: the overall band, the two-year validity, the borderline honesty of 6.5",
+                  "Choose a starting rung for this book from the can-dos, not from a transcript",
+                  "Explain why the guided-learning-hours table is a clock, not a promise"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cefr-coe-table1",
+                  "ielts-scoring",
+                  "ielts-cefr",
+                  "cambridge-glh",
+                  "murphy-egu-5e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 27,
+                  "figure": 4,
+                  "example": 1,
+                  "callout": 4,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 1,
+                  "L2": 1,
+                  "L3": 1,
+                  "L4": 1,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "eng-sentence-first-anatomy",
+                "number": "1.3",
+                "title": "The Sentence’s First Anatomy",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7199,
+                "readMins": 36,
+                "concepts": [
+                  "sentence",
+                  "subject",
+                  "verb",
+                  "object",
+                  "SVO word order",
+                  "clause patterns",
+                  "word-order typology",
+                  "full stop covenant"
+                ],
+                "objectives": [
+                  "Name the SVO core and say what each slot — subject, verb, object — contributes",
+                  "State the capital-and-full-stop covenant and its three legal end marks",
+                  "Explain why word order carries meaning in English, using the swap test",
+                  "Place English in the world’s word-order census with the contrastive notes: Hindi, Japanese and Korean SOV; Mandarin, French, Spanish, Portuguese and Italian SVO; Modern Standard Arabic VSO; German V2; Russian flexible SVO",
+                  "Expand the core into the five basic clause patterns and the two frequent extensions, and preview the parts-of-speech cast for chapter 2"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "wals-81a"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 31,
+                  "callout": 4,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 1,
+                  "L2": 1,
+                  "L3": 1,
+                  "L4": 1,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              },
+              {
+                "id": "eng-learning-method-register",
+                "number": "1.4",
+                "title": "The Learning Method’s Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7544,
+                "readMins": 38,
+                "concepts": [
+                  "comprehensible input",
+                  "acquisition versus learning",
+                  "i+1",
+                  "forgetting curve",
+                  "spaced repetition",
+                  "four skills",
+                  "graded readers",
+                  "the three poles"
+                ],
+                "objectives": [
+                  "State Krashen’s acquisition-learning distinction and the input hypothesis (i+1) with attribution",
+                  "Read the Ebbinghaus savings table and the 2015 replication honestly — observed points, no fitted model",
+                  "Build a spaced-repetition schedule (SM-2) and compute its intervals 1, 6, 15, 38, 95 at ease factor 2.5",
+                  "Plan daily hours against the roughly 200-hour rung (30 min = 182.5 h; 45 min = 273.75 h; 60 min = 365 h a year)",
+                  "Choose tools (graded readers, SRS, shadowing, dictionaries) for each of the four skills",
+                  "Name the three book-poles this course uses — the grammar pole, the vocabulary pole, the usage pole"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "krashen-principles-practice",
+                  "ebbinghaus-murre-dros-2015",
+                  "sm2-wozniak",
+                  "cambridge-glh",
+                  "murphy-egu-5e",
+                  "norman-lewis-wpme"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 30,
+                  "callout": 6,
+                  "figure": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 1,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 1,
+                  "L2": 1,
+                  "L3": 1,
+                  "L4": 1,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
               }
             ],
-            "words": 6024
+            "words": 27806
           },
           {
             "number": 2,
@@ -61715,14 +61896,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 551,
-      "totalLines": 319446,
+      "srcFilesTracked": 552,
+      "totalLines": 323134,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 278506,
+        "src/data/library (content model + books)": 282194,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -100501,34 +100682,186 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "ed65a40c7c9e11bc827f918e2b180ed60abeb958",
+      "short": "ed65a40",
+      "date": "2026-12-01 18:09",
+      "message": "HSS RUN 7 chapter close: world-history ch.4 'Networks of Exchange' CLOSED COMPLETE 4/4 and shipped — ch-04.ts assembled (wh401 64/64 7,012w solo-relaunch · wh402 62/62 7,399w · wh403 61/61 RUN-6 bank · wh404 57/57 7,009w; keys 13201/20132/32310/01320; 28,748 words); verify-wh-ch04 280/280 incl. the leak-lines-gone Z (ABOUT THE AUTHOR + Pre-Socratics GONE); book.ts chapter4 swap + STATUS; tsc 0 lane, lint 0, pack 336 written (+4), routes 200 x4, e2e 12/12 x3 viewports, VLM sweep 5 real defects fixed at part level + re-audited PASS (4.4 findings = paper-card false positives); ledgers + pointer -> RUN 8 (ch.5 whole); assemble_hss4 shipped-file guard",
+      "filesChanged": 25,
+      "insertions": 4152,
+      "deletions": 103,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/HSS_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 753,
+          "del": 34
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/_ch04_summary.txt",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/part-wh401.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/part-wh402.ts",
+          "add": 11,
+          "del": 10
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/part-wh403.ts",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "docs/research/wh-ch04-wip/part-wh404.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "scripts/assemble_hss4.py",
+          "add": 16,
+          "del": 10
+        },
+        {
+          "path": "scripts/audit_vlm_wh_ch4.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-41.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-42.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-43.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-44.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-ch4.sh",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-wh-ch4-e2e.py",
+          "add": 199,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-wh-ch4-vlm.py",
+          "add": 97,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_wh_ch4.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-wh-ch04.ts",
+          "add": 744,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/book.ts",
+          "add": 11,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-04.ts",
+          "add": 1880,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "095bac84a26422b316d3db34721ac81b5676e200",
+      "short": "095bac8",
+      "date": "2026-12-01 18:09",
+      "message": "HSS RUN 7 push record: b0e4c90..ed65a40 synced (ls-remote verified) — pointer at ch.5 'Transoceanic Interconnections' whole",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 75,
-    "chaptersInProgress": 1,
-    "lessonsWritten": 336,
-    "wordsAuthored": 2377400,
-    "termsDefined": 3082,
-    "quizItems": 1680,
-    "exerciseQuestions": 4592,
+    "chaptersWritten": 76,
+    "chaptersInProgress": 0,
+    "lessonsWritten": 339,
+    "wordsAuthored": 2399182,
+    "termsDefined": 3117,
+    "quizItems": 1695,
+    "exerciseQuestions": 4610,
     "blockTotals": {
-      "para": 6736,
-      "callout": 2438,
-      "heading": 2332,
-      "list": 389,
-      "terms": 406,
+      "para": 6824,
+      "callout": 2452,
+      "heading": 2351,
+      "list": 390,
+      "terms": 409,
       "image": 27,
       "equation": 605,
-      "figure": 1059,
+      "figure": 1071,
       "derivation": 740,
-      "table": 636,
-      "example": 1847,
-      "quiz": 336,
-      "exercises": 336,
-      "formula": 1411,
+      "table": 638,
+      "example": 1849,
+      "quiz": 339,
+      "exercises": 339,
+      "formula": 1429,
       "algorithm": 66
     }
   }

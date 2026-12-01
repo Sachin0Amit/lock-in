@@ -1093,3 +1093,14 @@ server.log
 !/scripts/gen-wh-ch4-vlm.py
 !/scripts/sweep_vlm_wh_ch4.sh
 !/scripts/audit_vlm_wh_ch4.sh
+
+# LANG RUN 2 (2026-12-02): english ch.1 close — close assembler + verifier + e2e/VLM battery
+!/scripts/assemble_eng1_close.py
+!/scripts/gen-eng-ch1-e2e.py
+!/scripts/e2e-eng-ch1.sh
+!/scripts/e2e-eng-11.page.js
+!/scripts/e2e-eng-12.page.js
+!/scripts/e2e-eng-13.page.js
+!/scripts/e2e-eng-14.page.js
+!/scripts/sweep_vlm_eng_ch1.sh
+!/scripts/audit_vlm_eng_ch1.sh
