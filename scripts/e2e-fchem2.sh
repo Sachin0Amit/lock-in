@@ -6,7 +6,7 @@
 # (the e2e-fchem1.sh pattern).
 set -u
 
-run_lesson () {{  # $1 label, $2 slug, $3 pagejs, $4 katex_min, $5 fig_min, $6 svgall_min, $7 tables_min, $8 images_min
+run_lesson () {  # $1 label, $2 slug, $3 pagejs, $4 katex_min, $5 fig_min, $6 svgall_min, $7 tables_min, $8 images_min
   local LABEL="$1" SLUG="$2" PAGE_JS_PATH="scripts/$3"
   local KATEX_MIN="$4" FIG_MIN="$5" SVGALL_MIN="$6" TABLES_MIN="$7" IMAGES_MIN="$8"
   local BASE="http://localhost:3000/book/foundation-chemistry/lesson/$SLUG"
@@ -23,7 +23,7 @@ run_lesson () {{  # $1 label, $2 slug, $3 pagejs, $4 katex_min, $5 fig_min, $6 s
     done
   fi
 
-  run_pass () {{  # $1 = pass label
+  run_pass () {  # $1 = pass label
     agent-browser open "$BASE" >/dev/null 2>&1 || true
     agent-browser wait --load networkidle >/dev/null 2>&1 || true
     agent-browser wait 2500 >/dev/null 2>&1 || true
@@ -43,7 +43,7 @@ run_lesson () {{  # $1 label, $2 slug, $3 pagejs, $4 katex_min, $5 fig_min, $6 s
       const fs=require('fs');
       const parse=(p)=>{let raw=fs.readFileSync(p,'utf8').trim();let d=JSON.parse(raw);if(typeof d==='string')d=JSON.parse(d);return d};
       let d;try{d=parse('$OUT/$1.json')}catch(e){console.log('  FAIL page script raw: '+fs.readFileSync('$OUT/$1.json','utf8').slice(0,200));process.exit(0)}
-      let sc={{}};try{{sc=parse('$OUT/$1.score')}}catch(e){{}}
+      let sc={};try{sc=parse('$OUT/$1.score')}catch(e){}
       const pass=(c,m)=>console.log((c?'  PASS ':'  FAIL ')+m);
       pass(d.hasBody,'lesson body');
       pass(d.quizClicked===5,'quiz: 5 answers clicked on intended keys (got '+d.quizClicked+')');
@@ -63,7 +63,7 @@ run_lesson () {{  # $1 label, $2 slug, $3 pagejs, $4 katex_min, $5 fig_min, $6 s
       pass(sc.solPills>=3,'Sol. pills >= 3 after expansion (got '+(sc.solPills||0)+')');
       pass(!sc.consoleErrors,'console errors 0 (got '+(sc.consoleErrors||0)+')');
     "
-  }}
+  }
 
   echo "== $LABEL (desktop 1280) =="
   agent-browser set viewport 1280 900 >/dev/null 2>&1
