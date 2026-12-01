@@ -3294,7 +3294,14 @@ export const chapter02: Chapter = {
       blocks: [
         {
           kind: 'para',
-          text: 'Every ledger, every bill, every examination paper keeps its arithmetic in single lines — and a line of arithmetic is a small treaty waiting to be signed. Picture two clerks in the same shop, the same day, reading the same line: $8 + 2 \\times 5$. The first works strictly left to right: $8 + 2 = 12$, then $12 \\times 5 = 50$, and records fifty. The second sees the line differently — *eight, plus two fives* — and records $8 + 10 = 18$. Two careful professionals, one line, two answers, a gap of 32 between them. The trouble is not carelessness: both clerks computed flawlessly. The line itself was ambiguous, and arithmetic — like every precise language — needs a signed agreement about who moves first.',
+          text: 'Every ledger, every bill, every examination paper keeps its arithmetic in single lines — and a line of arithmetic is a small treaty waiting to be signed. Picture two clerks in the same shop, the same day, reading the same line: $8 + 2 \\times 5$. The first works strictly left to right: $8 + 2 = 12$, then $12 \\times 5 = 50$, and records fifty. The second sees the line differently — *eight, plus two fives* — and records $8 + 10 = 18$. Two careful professionals, one line, two answers, a gap of 32 between them. The trouble is not carelessness: both clerks computed flawlessly. The line itself was ambiguous, and arithmetic — like every precise language — needs a signed agreement about who moves first. The watercolor scene below catches the two of them mid-dispute, over the one ledger line, before the treaty that follows settles who moves first.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-2-5-two-clerks.webp',
+          alt: 'A soft storybook watercolor of two clerks in a cozy old counting-house, both leaning over one large open ledger lying between them on a wooden counter — the left clerk points a quill at the blank ruled page while the right clerk scratches his head in puzzlement; a brass oil lamp glows beside them and shelves of bound ledgers line the wall.',
+          caption:
+            'The dispute that opens this lesson, drawn as a storybook watercolor. Two careful clerks, one ledger line between them: the quill marks the very place where each reads in a different order — one hears *"(eight plus two), taken five times"*, the other hears *"eight, plus two fives"* — and their two flawless computations land 32 apart. The ledger page stays blank on purpose: the quarrel is about the reading, and the treaty signed below is what decides it.',
         },
         {
           kind: 'para',
@@ -3637,6 +3644,48 @@ export const chapter02: Chapter = {
                     'The treaty certifies 27.',
                     'The trap is reading BODMAS as a queue of six letters instead of four ranks: D and M are rank-mates, and inside the rank the reading direction decides — the very clause Lennes debated in 1917.',
                   ],
+                  figures: [
+                    {
+                      caption: 'Two roads through 36 ÷ 4 × 3. The treaty sweeps the shared ÷/× rank left to right: 36 ÷ 4 = 9, then 9 × 3 = 27. The trap obeys the alphabet — multiply before divide — and lands on 36 ÷ 12 = 3. Same digits, two different sentences: the values 27 and 3 are the 1917 Lennes debate in one picture.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-road flow for 36 divided by 4 times 3: the treaty road divides then multiplies to reach 27; the alphabet trap multiplies first and lands on 3">
+  <g font-size="14" fill="currentColor">
+    <text x="30" y="26" font-weight="700" fill="#166534">TREATY — ÷ and × share one rank: sweep left to right</text>
+    <g text-anchor="middle">
+      <rect x="30" y="44" width="64" height="40" rx="7" fill="none" stroke="currentColor" opacity="0.7"/>
+      <text x="62" y="69" font-size="15">36</text>
+      <text x="171" y="56" font-size="13">÷ 4</text>
+      <rect x="250" y="44" width="56" height="40" rx="7" fill="none" stroke="currentColor" opacity="0.7"/>
+      <text x="278" y="69" font-size="15">9</text>
+      <text x="383" y="56" font-size="13">× 3</text>
+      <rect x="462" y="44" width="76" height="40" rx="7" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+      <text x="500" y="69" font-size="15" font-weight="700" fill="#166534">27</text>
+      <text x="500" y="106" font-size="13" font-weight="700" fill="#166534">the treaty certifies 27</text>
+    </g>
+    <line x1="104" y1="64" x2="236" y2="64" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="238,64 230,60 230,68" fill="currentColor"/>
+    <line x1="316" y1="64" x2="448" y2="64" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="450,64 442,60 442,68" fill="currentColor"/>
+    <text x="30" y="150" font-weight="700" fill="#dc2626">TRAP — the alphabet reading: multiply before divide</text>
+    <g text-anchor="middle">
+      <rect x="30" y="168" width="64" height="40" rx="7" fill="none" stroke="currentColor" opacity="0.7"/>
+      <text x="62" y="193" font-size="15">36</text>
+      <text x="171" y="232" font-size="12" opacity="0.8">4 × 3 = 12 first</text>
+      <rect x="250" y="168" width="76" height="40" rx="7" fill="none" stroke="currentColor" opacity="0.7"/>
+      <text x="288" y="193" font-size="14">36 ÷ 12</text>
+      <text x="393" y="232" font-size="12" opacity="0.8">then ÷</text>
+      <rect x="462" y="168" width="56" height="40" rx="7" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="490" y="193" font-size="15" font-weight="700" fill="#dc2626">3</text>
+      <text x="490" y="232" font-size="12" fill="#dc2626">the alphabet's 3</text>
+    </g>
+    <line x1="104" y1="188" x2="236" y2="188" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="238,188 230,184 230,192" fill="currentColor"/>
+    <line x1="336" y1="188" x2="448" y2="188" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="450,188 442,184 442,192" fill="currentColor"/>
+    <text x="380" y="278" text-anchor="middle" font-size="13" font-style="italic" opacity="0.8">Same digits, two different sentences — the sweep direction is the treaty's agreed clause.</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Evaluate $25 - 8 + 7$ two ways. Which is correct, and which misreading produced the other?',
@@ -3665,6 +3714,50 @@ export const chapter02: Chapter = {
                     'The value is 91.',
                     'Rank audit: one ladder (three rungs, inside out), one "of" before the division, no ÷/× tie to sweep — a line built to exercise the ladder, and the estimation gate agrees with the magnitude (ninety-odd, plus one).',
                   ],
+                  figures: [
+                    {
+                      caption: 'The exam line 90 + [{(16 − 7) × 2} ÷ 6 of 3] as a ladder of nested boxes, worked inside out: the parentheses give 16 − 7 = 9, the braces multiply to 9 × 2 = 18, the word "of" claims first (6 of 3 = 18) before any division, the square brackets finish 18 ÷ 18 = 1, and the bare line adds 90 + 1 = 91. Four bracket kinds, five rungs, one value.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nested bracket boxes for the exam line worked inside out: parentheses 16 minus 7 is 9, braces 9 times 2 is 18, of gives 6 of 3 is 18, square brackets 18 divided by 18 is 1, bare line 90 plus 1 is 91">
+  <g font-size="13" fill="currentColor">
+    <text x="30" y="26" font-weight="700">90 + [{(16 − 7) × 2} ÷ 6 of 3] — the bracket ladder, inside out</text>
+    <rect x="24" y="48" width="430" height="230" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="34" y="66" font-weight="700" opacity="0.75">[ ]</text>
+    <rect x="48" y="84" width="330" height="170" rx="6" fill="none" stroke="currentColor" opacity="0.8"/>
+    <text x="58" y="102" font-weight="700" opacity="0.75">{ }</text>
+    <rect x="72" y="124" width="170" height="92" rx="6" fill="none" stroke="currentColor" opacity="0.9"/>
+    <text x="82" y="142" font-weight="700" opacity="0.75">( )</text>
+    <text x="157" y="180" text-anchor="middle" font-size="14" font-weight="700">16 − 7 = 9</text>
+    <text x="310" y="172" text-anchor="middle" font-size="14" font-weight="700">× 2 → 18</text>
+    <text x="310" y="194" text-anchor="middle" font-size="11" opacity="0.7">the braces hold 18</text>
+    <g text-anchor="middle">
+      <text x="416" y="152" font-size="16" font-weight="700">÷</text>
+      <text x="416" y="174" font-size="11">6 of 3</text>
+      <text x="416" y="192" font-size="11">= 18</text>
+      <text x="416" y="214" font-size="10.5">18 ÷ 18</text>
+      <text x="416" y="232" font-size="10.5">= 1</text>
+    </g>
+    <g font-size="13.5">
+      <rect x="484" y="54" width="26" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="497" y="70" text-anchor="middle" font-size="12" font-weight="700">1</text>
+      <text x="522" y="70">parentheses ( ):  16 − 7 = 9</text>
+      <rect x="484" y="94" width="26" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="497" y="110" text-anchor="middle" font-size="12" font-weight="700">2</text>
+      <text x="522" y="110">braces { }:  9 × 2 = 18</text>
+      <rect x="484" y="134" width="26" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="497" y="150" text-anchor="middle" font-size="12" font-weight="700">3</text>
+      <text x="522" y="150">of claims first:  6 of 3 = 18</text>
+      <rect x="484" y="174" width="26" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="497" y="190" text-anchor="middle" font-size="12" font-weight="700">4</text>
+      <text x="522" y="190">square brackets:  18 ÷ 18 = 1</text>
+      <rect x="484" y="214" width="26" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="497" y="230" text-anchor="middle" font-size="12" font-weight="700">5</text>
+      <text x="522" y="230">bare line:  90 + 1 = 91</text>
+      <text x="522" y="274" font-size="16" font-weight="700" fill="#166534">value 91</text>
+    </g>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: '(Exam-style) The line $8 + 4 \\div 4 + 4 \\times 2$ has value 17 as written. Insert exactly one pair of brackets to make the value as large as possible, and prove your placement wins among all bracketings that keep every division exact.',
@@ -3677,6 +3770,43 @@ export const chapter02: Chapter = {
                     '$(8 + 4) \\div (4 + 4) \\times 2 = 12 \\div 8 \\times 2 = 3$',
                     'and any bracketing that strands $4 \\div (4 + \\cdots)$ leaves the division inexact — outside this book\'s whole numbers.',
                     'Why the whole chain wins is the distributive law (Lesson 2.3): multiplying the chain multiplies every term, $13 \\times 2 = 8 \\times 2 + 1 \\times 2 + 4 \\times 2$ — the bracket harvests the largest possible sub-chain under the ×2.',
+                  ],
+                  figures: [
+                    {
+                      caption: 'Every honest whole-number home for one bracket pair on 8 + 4 ÷ 4 + 4 × 2 (value 17 as written), the resulting values drawn to scale: (8 + 4) ÷ 4 + 4 × 2 = 11, 8 + (4 ÷ 4 + 4) × 2 = 18, the winner (8 + 4 ÷ 4 + 4) × 2 = 26 — the distributive law harvesting the largest sub-chain under the ×2 — and (8 + 4) ÷ (4 + 4) × 2 = 3. Placements that strand 4 ÷ (4 + ⋯) leave the division inexact and never enter the race.',
+                      svg: `<svg viewBox="0 0 760 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar comparison of the four bracket placements on 8 plus 4 divided by 4 plus 4 times 2: as written 17, candidates 11, 18, 26 and 3, with 26 the winner at the tallest bar">
+  <g font-size="14" fill="currentColor">
+    <text x="30" y="26" font-weight="700">8 + 4 ÷ 4 + 4 × 2 — one bracket pair, four honest placements</text>
+    <rect x="46" y="153" width="88" height="131" fill="none" stroke="currentColor" stroke-dasharray="4 3" opacity="0.5"/>
+    <rect x="196" y="199" width="88" height="85" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="346" y="146" width="88" height="138" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="496" y="84" width="88" height="200" fill="#fef3c7" stroke="#16a34a" stroke-width="2.5"/>
+    <rect x="646" y="261" width="88" height="23" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <line x1="30" y1="284" x2="740" y2="284" stroke="currentColor" stroke-width="1.5"/>
+    <g text-anchor="middle" font-weight="700">
+      <text x="90" y="147">17</text>
+      <text x="240" y="193">11</text>
+      <text x="390" y="140">18</text>
+      <text x="540" y="76" font-size="18" fill="#166534">26</text>
+      <text x="690" y="255">3</text>
+    </g>
+    <rect x="506" y="36" width="68" height="20" rx="10" fill="#16a34a"/>
+    <text x="540" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fef3c7">WINNER</text>
+    <g text-anchor="middle" font-size="11">
+      <text x="90" y="300">as written</text>
+      <text x="90" y="314">8 + 4 ÷ 4 + 4 × 2</text>
+      <text x="240" y="300">(8 + 4) ÷ 4</text>
+      <text x="240" y="314">+ 4 × 2</text>
+      <text x="390" y="300">8 + (4 ÷ 4 + 4)</text>
+      <text x="390" y="314">× 2</text>
+      <text x="540" y="300" font-weight="700">(8 + 4 ÷ 4 + 4)</text>
+      <text x="540" y="314" font-weight="700">× 2</text>
+      <text x="690" y="300">(8 + 4) ÷ (4 + 4)</text>
+      <text x="690" y="314">× 2</text>
+    </g>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
               ],
@@ -3696,6 +3826,38 @@ export const chapter02: Chapter = {
                     'The cure is the writer\'s tool: brackets.',
                     'Examinations never set the ambiguous form',
                     'they write $6 \\div 2 \\times (1 + 2)$ or $6 \\div \\left(2 \\times (1 + 2)\\right)$ explicitly.',
+                  ],
+                  figures: [
+                    {
+                      caption: 'The internet-favourite line, drawn as two honest readings. The silent juxtaposition 2(1 + 2) says nothing about grouping. Left: the treaty reads the explicit form 6 ÷ 2 × (1 + 2), sweeping left to right to 9. Right: the rival groups 2 × (1 + 2) first and lands on 6 ÷ 6 = 1. Both are grammatical — which is exactly why examinations always write the brackets.',
+                      svg: `<svg viewBox="0 0 760 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two readings of 6 divided by 2(1 plus 2): the explicit treaty reading evaluates to 9, the grouped rival reading evaluates to 1; both grammatical, so careful writers bracket it">
+  <g font-size="13" fill="currentColor">
+    <rect x="290" y="28" width="180" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="380" y="56" text-anchor="middle" font-size="19" font-weight="700">6 ÷ 2(1 + 2)</text>
+    <line x1="330" y1="72" x2="190" y2="148" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+    <line x1="430" y1="72" x2="570" y2="148" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+    <rect x="40" y="150" width="300" height="190" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+    <g text-anchor="middle">
+      <text x="190" y="178" font-size="13.5" font-weight="700" fill="#166534">the treaty's explicit reading</text>
+      <text x="190" y="208" font-size="14.5">6 ÷ 2 × (1 + 2)</text>
+      <text x="190" y="236" opacity="0.9">brackets first:  1 + 2 = 3</text>
+      <text x="190" y="264" opacity="0.9">then the ÷/× sweep, left to right:</text>
+      <text x="190" y="292" font-size="14">6 ÷ 2 = 3,   then   3 × 3</text>
+      <text x="190" y="322" font-size="17" font-weight="700" fill="#166534">value 9</text>
+    </g>
+    <rect x="420" y="150" width="300" height="190" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <g text-anchor="middle">
+      <text x="570" y="178" font-size="13.5" font-weight="700" fill="#ea580c">the rival grouped reading</text>
+      <text x="570" y="208" font-size="14.5">6 ÷ (2 × (1 + 2))</text>
+      <text x="570" y="236" opacity="0.9">brackets first:  1 + 2 = 3</text>
+      <text x="570" y="264" opacity="0.9">then the grouped product:</text>
+      <text x="570" y="292" font-size="14">2 × 3 = 6,   then   6 ÷ 6</text>
+      <text x="570" y="322" font-size="17" font-weight="700" fill="#ea580c">value 1</text>
+    </g>
+    <text x="380" y="356" text-anchor="middle" font-size="12.5" font-style="italic" opacity="0.85">Both readings are grammatical — the silent 2(1 + 2) is the whole argument; careful writers bracket it.</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
               ],

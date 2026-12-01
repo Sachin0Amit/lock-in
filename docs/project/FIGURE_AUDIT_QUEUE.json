@@ -4,10 +4,10 @@
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 313,
-    "figureTotal": 990,
+    "lessonsWithFigures": 326,
+    "figureTotal": 1032,
     "done": 79,
-    "pending": 234
+    "pending": 247
   },
   "items": [
     {
@@ -68,7 +68,7 @@
       "lessonId": "fm-division-remainders-zero",
       "bookId": "foundation-mathematics",
       "chapter": 2,
-      "figures": 8,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-01",
       "note": "figures lane run 7 (job 554993): 2 body figs re-audited (DOM 0 issues collapsed + expanded; VLM light+dark PASS; caption \"(tinted)\" wording fixed at source on BOTH figs — \"orange-marked 0/1\" landings and \"orange digits in the working rows\" products; pre-existing raw-TeX leak in the divide-by-zero derivation step labels fixed at source: \"$7 \\div 0$\" -> \"7 ÷ 0\", \"$0 \\div 0$\" -> \"0 ÷ 0\") + stray-sheep ink-wash raster added (style slot 1; 5-point VLM PASS on attempt 2, attempt 1 rejected: pens missing + cluttered) + 6 solution SVGs (L1Q2 grouping pens 47÷5; L2Q1 tableau 4589÷6 with CORRECT right-shifting seat alignment fixed after VLM FAIL caught left-aligned working rows; L2Q2 tableau 1248÷24 + fingerprint chips; L4Q2 place-value peeler board; L5Q1 illegal-vs-legal landings for 29÷6; L6Q1 undefined-vs-indeterminate two-column flow) — every drawn value code-verified; L1Q1 skipped deliberately (body figure 1 already IS its content) and L4Q1 skipped deliberately (its digit-bound argument is textual, nothing honest to draw); final expanded DOM 0 issues x8; E2E e2e-fm-24 ALL PASS 1280+390, dark 8/8 VLM PASS"
@@ -77,10 +77,10 @@
       "lessonId": "fm-order-of-operations",
       "bookId": "foundation-mathematics",
       "chapter": 2,
-      "figures": 1,
+      "figures": 5,
       "status": "done",
-      "lastAudited": "2026-11-11",
-      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified)"
+      "lastAudited": "2026-12-02",
+      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified); figures lane run 8 (job 557902): body trees + 4 NEW solution SVGs + raster audited — DOM 0 expanded x5, VLM light+dark PASS (1 TEXT/RECT fix on the L4Q2 bar figure, 1 raster rejection), quiz/exercises untouched"
     },
     {
       "lessonId": "fm-divisibility-and-its-tests",
@@ -2288,6 +2288,97 @@
       "bookId": "english",
       "chapter": 1,
       "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-the-classification",
+      "bookId": "foundation-chemistry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-particulate-nature",
+      "bookId": "foundation-chemistry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-pure-against-mixed",
+      "bookId": "foundation-chemistry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-separation-census",
+      "bookId": "foundation-chemistry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-properties-read",
+      "bookId": "foundation-chemistry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-unit-1-review",
+      "bookId": "foundation-chemistry",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-unit-discipline",
+      "bookId": "foundation-chemistry",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-combination-laws",
+      "bookId": "foundation-chemistry",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-mole-ledger",
+      "bookId": "foundation-chemistry",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-first-stoichiometry",
+      "bookId": "foundation-chemistry",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-concentration-ledger",
+      "bookId": "foundation-chemistry",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-reaction-census",
+      "bookId": "foundation-chemistry",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-unit-2-review",
+      "bookId": "foundation-chemistry",
+      "chapter": 2,
+      "figures": 2,
       "status": "pending"
     },
     {
