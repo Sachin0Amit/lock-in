@@ -1,0 +1,13 @@
+93 CONSOLIDATED VERDICT (assembled by the RUN 143 orchestrator from 93-light-a + 93-light-b + 93-light + 93-dark; light-a contains no per-image verdicts (call died mid-output); the disputed-crop rerun (93-disputed-rerun.txt) returned truncated output and is superseded by this consolidation).
+
+LIGHT (from 93-light-b, the surviving light call; light-a's images could not be re-merged — RE-AUDIT PENDING):
+- image 2: FAIL - the small teal "6" label at the top of the semicircle overlaps the dashed radius stroke / semicircle boundary.
+
+DARK (from 93-dark):
+- image 1: FAIL - the subtitle line "the whole plate is 36π ≈ 113.0973355..." overlaps the orange arc and collides with garbled/duplicated orange text near the top of the figure.
+- image 2: FAIL - the red label "π = 3.1415927" abuts/overlaps the orange "3 10/71 = 3.140845" text (reads "...3.140845π"), and the "192-gon" label crosses the violet band's left edge stroke.
+- image 4: FAIL - the amber "width 2" label overlaps the red "BOTH strips — subtract once: −4" text line in the census column.
+- image 5: FAIL - the circle and the teal 30° triangle are clipped at the bottom edge of the SVG (strokes and fill cut off mid-figure) AND the small teal "6" label sits directly on the dashed radius stroke.
+- image 6: FAIL - the "triangle 18" label touches/overlaps the amber arc stroke at its right end.
+
+RUN 143 DISPOSITION: all sites QUEUED for the Friday-night rider wave (fix in ch-09.ts at SVG-part level only; re-run verify-book5-ch09 after any fix; re-shoot + re-audit the fixed figures). No fixes applied at RUN 143 — the ch.11 whole-chapter swarm owned this fire's budget (the 35-minute law).

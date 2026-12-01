@@ -1,15 +1,31 @@
 🚀 Initializing Z-AI SDK...
 🚀 Sending vision chat request...
-Failed to make vision API request: 143 |                 headers: headers,
-144 |                 body: JSON.stringify(requestBody),
-145 |             });
-146 |             if (!response.ok) {
-147 |                 const errorBody = await response.text();
-148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
-                                ^
-error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-      at createChatCompletionVision (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
-      at async handleVision (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:579:52)
-      at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)
-
-❌ Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: PASS\nimage 3: PASS\nimage 4: PASS\nimage 5: PASS\nimage 6: PASS\nimage 7: PASS\nimage 8: PASS\nOVERALL: PASS",
+        "reasoning_content": "Check each image.\n\n1: fine. PASS.\n2: fine.\n3: right angle mark at H — plausible. base label, dashed line. PASS.\n4: green ticks, ok. Label \"½ × b × h\" ok. PASS.\n5: label M overlaps? M label near dot, ok. Caption says \"one half shaded amber\" — two halves? Amber on left triangle, blue top-right — fine. PASS.\n6: h=12, foot 5 outside, geometry: L is left of B, altitude foot outside. Looks fine. PASS.\n7: ok.\n8: dashed split, L shape: left rectangle 5×10 (width 5 height 10?) outer 12×10, notch 7×5... left column width 5 height 10, right 7×5. Left rect appears narrower but taller; right wider shorter — plausible. PASS.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796166364,
+  "id": "20261202070558271e1afa7f0d44bc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202070558271e1afa7f0d44bc",
+  "usage": {
+    "completion_tokens": 239,
+    "completion_tokens_details": {
+      "reasoning_tokens": 185
+    },
+    "prompt_tokens": 5530,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5769
+  }
+}

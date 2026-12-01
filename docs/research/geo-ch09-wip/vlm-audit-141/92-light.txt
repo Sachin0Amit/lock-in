@@ -1,15 +1,31 @@
 🚀 Initializing Z-AI SDK...
 🚀 Sending vision chat request...
-Failed to make vision API request: 143 |                 headers: headers,
-144 |                 body: JSON.stringify(requestBody),
-145 |             });
-146 |             if (!response.ok) {
-147 |                 const errorBody = await response.text();
-148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
-                                ^
-error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-      at createChatCompletionVision (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
-      at async handleVision (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:579:52)
-      at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)
-
-❌ Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: PASS\nimage 3: FAIL - label \"right triangle ALB\" overlaps the amber altitude stroke (the vertical line crosses through the text)\nimage 4: FAIL - vertex labels B and C are struck through by the base line stroke (letters sit on the line instead of below it)\nimage 5: PASS\nimage 6: PASS\nimage 7: PASS\nimage 8: FAIL - text \"a cyclic quadrilateral (all vertices on one circle):\" runs to the edge of the orange box, touching/clipping at the border\nOVERALL: FAIL",
+        "reasoning_content": "Check defects: Image 3: \"right triangle ALB\" text overlaps \"c = 13\"? They're stacked, \"c = 13\" and \"right triangle ALB\" overlapping the amber triangle edge? Text \"right triangle ALB\" appears crossing the triangle's edge—slightly overlapping the stroke. Image 4: \"B\" and \"C\" labels overlap the base line strokes; also \"h = 12\" overlaps altitude stroke, \"x = 5\" and \"14 – x = 9\" under base; the B and C letters appear struck through by the line. Also L overlaps. Image 8: arrow with \"→\" tiny, and \"a cyclic quadrilateral (all vertices on one circle):\" text may be clipped at box edge — it says text goes to edge of orange box, possibly clipped. Actually text appears to touch the box border, possibly clipped at right edge.\n\nImage 1: subtitle text overlaps \"A\" label? Subtitle \"three sides and no altitude...\" passes near A — the word \"sides\" is struck by triangle apex? \"three sides and\" — the A vertex touches text? Looks like text passes through the apex region slightly. In image 1, \"three sides and\" appears cut by triangle apex line. Hard to tell; A label above apex, subtitle below. The subtitle line seems to pass behind apex \"A\"? Looking: \"three sides and no altitude\" — seems fine.\n\nImage 3: \"right triangle ALB\" overlaps the amber vertical stroke (L line) — text \"ALB\" crosses the orange vertical line. That's text overlapping stroke → FAIL.\n\nImage 4: B and C labels sit on the base line (letters intersect the stroke). FAIL.\n\nImage 8: text \"a cyclic quadrilateral (all vertices on one circle):\" spans full box width, touching/overlapping border → FAIL. Also arrow odd but minor.\n\nImage 1: check \"STALLS — h is the unknown\" fine. Pass? The subtitle \"three sides and no altitude — ...\" — the apex line crosses text? The pink dashed line goes down; apex A at top, subtitle below at y~74. Triangle edges from apex (298,80) downward; subtitle at y 74 passes through apex region... edge lines from A downward would cross the subtitle near x~300. The word \"and\" around x~290. Possibly overlap. I'll call image 1 pass since can't confirm... Actually rendering shows \"sides and\" possibly crossed by edges. Risky; I'll say PASS for 1, 2, 5, 6, 7.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796166403,
+  "id": "20261202070629f9cd63c732e54463",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202070629f9cd63c732e54463",
+  "usage": {
+    "completion_tokens": 678,
+    "completion_tokens_details": {
+      "reasoning_tokens": 549
+    },
+    "prompt_tokens": 5523,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 6201
+  }
+}

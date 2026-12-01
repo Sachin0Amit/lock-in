@@ -1189,9 +1189,9 @@ const geo92FigAL = (alt: string): string => {
   parts.push(geo92Poly([A, B, C], c92.panel, 0.45, c92.mid, 2.8))
   parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 3))
   parts.push(geo92RA(L[0], L[1], -1, 0, 0, -1, 12, c92.red))
-  parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
+  parts.push(geo92Txt(B[0] - 12, B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 18, C[1] + 26, 'C', 12.5, c92.ink))
   parts.push(geo92Txt(A[0], A[1] - 12, 'A', 12.5, c92.ink))
-  parts.push(geo92Txt(L[0] - 6, L[1] + 20, 'L', 12.5, c92.amber))
+  parts.push(geo92Txt(L[0] - 10, L[1] + 28, 'L', 12.5, c92.amber))
   parts.push(geo92Line(B[0], B[1] + 14, L[0], L[1] + 14, c92.orange, 2))
   parts.push(geo92Line(B[0], B[1] + 9, B[0], B[1] + 19, c92.orange, 2))
   parts.push(geo92Line(L[0], L[1] + 9, L[0], L[1] + 19, c92.orange, 2))
@@ -1199,13 +1199,13 @@ const geo92FigAL = (alt: string): string => {
   parts.push(geo92Line(L[0], L[1] + 14, C[0], C[1] + 14, c92.teal, 2))
   parts.push(geo92Line(C[0], C[1] + 9, C[0], C[1] + 19, c92.teal, 2))
   parts.push(geo92Txt(262, 266, '14 − x = 9', 12.5, c92.teal, 'middle', '700'))
-  parts.push(geo92Txt(178, 140, 'h = 12', 12.5, c92.amber, 'end', '700'))
-  parts.push(geo92Txt(360, 100, 'the foot-split algebra:', 12, c92.ink, 'middle', '700'))
-  parts.push(geo92Txt(360, 122, 'two Pythagoras equations,', 12, c92.ink, 'middle'))
-  parts.push(geo92Txt(360, 140, 'one subtraction,', 12, c92.ink, 'middle'))
-  parts.push(geo92Txt(360, 158, 'and the 5-12-13 triple', 12, c92.teal, 'middle'))
-  parts.push(geo92Txt(360, 176, 'surfaces inside the split', 12, c92.teal, 'middle'))
-  parts.push(geo92Txt(360, 204, 'K = ½ · 14 · 12 = 84', 13, c92.green, 'middle', '700'))
+  parts.push(geo92Txt(172, 170, 'h = 12', 12.5, c92.amber, 'end', '700'))
+  parts.push(geo92Txt(381, 100, 'the foot-split algebra:', 12, c92.ink, 'middle', '700'))
+  parts.push(geo92Txt(381, 122, 'two Pythagoras equations,', 12, c92.ink, 'middle'))
+  parts.push(geo92Txt(381, 140, 'one subtraction,', 12, c92.ink, 'middle'))
+  parts.push(geo92Txt(381, 158, 'and the 5-12-13 triple', 12, c92.teal, 'middle'))
+  parts.push(geo92Txt(381, 176, 'surfaces inside the split', 12, c92.teal, 'middle'))
+  parts.push(geo92Txt(381, 204, 'K = ½ · 14 · 12 = 84', 13, c92.green, 'middle', '700'))
   parts.push(geo92Head('THE AL CONSTRUCTION', 'altitude from A, foot L on BC — every length here is computed, none assumed'))
   return `<svg viewBox="0 0 640 300" role="img" xmlns="http://www.w3.org/2000/svg"><title>${alt}</title><desc>The thirteen fourteen fifteen triangle with the altitude from A drawn to the foot L, splitting the base fourteen into five and nine, height twelve marked amber, and the area verdict eighty-four.</desc>${parts.join('')}</svg>`
 }
@@ -1222,9 +1222,9 @@ const geo92FigSys = (alt: string): string => {
   parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
   parts.push(geo92Txt(A[0], A[1] - 12, 'A', 12.5, c92.ink), geo92Txt(L[0] - 6, L[1] + 20, 'L', 12.5, c92.amber))
   parts.push(geo92Txt(140, 140, 'c = 13', 12, c92.ink, 'end'))
-  parts.push(geo92Txt(268, 140, 'b = 15', 12, c92.ink, 'start'))
-  parts.push(geo92Txt(150, 148, 'right triangle ALB', 10.5, c92.amber, 'middle'))
-  parts.push(geo92Txt(272, 148, 'right triangle ALC', 10.5, c92.mid, 'middle'))
+  parts.push(geo92Txt(273, 140, 'b = 15', 12, c92.ink, 'start'))
+  parts.push(geo92Txt(104, 200, 'right triangle ALB', 10.5, c92.amber, 'end'))
+  parts.push(geo92Txt(308, 186, 'right triangle ALC', 10.5, c92.mid, 'start'))
   parts.push(geo92Txt(500, 84, 'THE SYSTEM', 12, c92.ink, 'middle', '700'))
   parts.push(geo92Txt(500, 110, 'x² + h² = 169', 12.5, c92.amber, 'middle', '700'))
   parts.push(geo92Txt(500, 132, '(14 − x)² + h² = 225', 12.5, c92.mid, 'middle', '700'))
@@ -1357,11 +1357,12 @@ const geo92FigBrah = (alt: string): string => {
   parts.push(geo92Line(240, 140, 268, 140, c92.mid, 2))
   parts.push(geo92Txt(254, 130, '→', 14, c92.mid, 'middle', '700'))
   parts.push(`<rect x="292" y="84" width="240" height="132" rx="10" fill="${c92.panel2}" fill-opacity="0.6" stroke="${c92.amber}" stroke-width="2.2"/>`)
-  parts.push(geo92Txt(412, 112, 'BRAHMAGUPTA\u2019S DOOR', 12.5, c92.ink, 'middle', '700'))
-  parts.push(geo92Txt(412, 134, 'a cyclic quadrilateral (all vertices on one circle):', 11, c92.ink, 'middle'))
-  parts.push(geo92Txt(412, 154, 'K = √((s−a)(s−b)(s−c)(s−d))', 12.5, c92.amber, 'middle', '700'))
-  parts.push(geo92Txt(412, 178, 'sanity anchor: the rectangle above', 10.5, c92.teal, 'middle'))
-  parts.push(geo92Txt(412, 194, 'sides 5 · 6 · 7 · 8 → s = 13 → 8·7·6·5 = 1680', 11, c92.ink, 'middle'))
+  parts.push(geo92Txt(412, 108, 'BRAHMAGUPTA\u2019S DOOR', 12.5, c92.ink, 'middle', '700'))
+  parts.push(geo92Txt(412, 126, 'a cyclic quadrilateral', 11, c92.ink, 'middle'))
+  parts.push(geo92Txt(412, 142, '(all vertices on one circle):', 11, c92.ink, 'middle'))
+  parts.push(geo92Txt(412, 160, 'K = √((s−a)(s−b)(s−c)(s−d))', 12.5, c92.amber, 'middle', '700'))
+  parts.push(geo92Txt(412, 180, 'sanity anchor: the rectangle above', 10.5, c92.teal, 'middle'))
+  parts.push(geo92Txt(412, 196, '5·6·7·8 → s = 13 → 8·7·6·5 = 1680', 10.5, c92.ink, 'middle'))
   parts.push(geo92Txt(412, 212, 'K = √1680 = 2√420 ≈ 40.9878031', 11.5, c92.orange, 'middle', '700'))
   parts.push(geo92Head('THE DOOR, HONESTLY LABELLED', 'Heron\u2019s four-factor pattern survives one side more — stated, sanity-checked, not proved here'))
   return `<svg viewBox="0 0 640 300" role="img" xmlns="http://www.w3.org/2000/svg"><title>${alt}</title><desc>A six by eight rectangle inside its circumcircle priced at forty-eight by Brahmagupta as the sanity anchor, an arrow, and a panel stating the cyclic quadrilateral formula with the five six seven eight witness priced at root sixteen eighty.</desc>${parts.join('')}</svg>`
@@ -2222,9 +2223,9 @@ const geo93SectorPlate = (aria: string): string => {
   parts.push(geo93Txt(cx - 22, cy - 92, 'r = 6', 12.5, c93.ink))
   // arc + chord labels
   const pm = p(60)
-  parts.push(geo93Txt(pm[0] + 30, pm[1] - 16, 'arc = 2π ≈ 6.2831853', 11.5, c93.amber, 'start', '700'))
+  parts.push(geo93Txt(394, 58, 'arc = 2π ≈ 6.2831853', 11.5, c93.amber, 'end', '700'))
   const cm: [number, number] = [(P0[0] + P1[0]) / 2, (P0[1] + P1[1]) / 2]
-  parts.push(geo93Txt(cm[0] - 12, cm[1] + 26, 'chord = 6', 11.5, c93.teal, 'end', '700'))
+  parts.push(geo93Txt(cm[0] - 8, cm[1] + 22, 'chord = 6', 11.5, c93.teal, 'end', '700'))
   // right-hand annotation column
   parts.push(geo93Txt(408, 84, 'the sector is the pie slice:', 11.5, c93.teal, 'start', '700'))
   parts.push(geo93Txt(408, 106, 'two radii + the arc between', 11.5, c93.ink, 'start'))
@@ -2238,7 +2239,9 @@ const geo93SectorPlate = (aria: string): string => {
   parts.push(geo93Txt(408, 272, 'sector = (θ/360)·πr²', 12.5, c93.ink, 'start', '700'))
   parts.push(geo93Txt(408, 292, 'arc = (θ/360)·2πr', 12.5, c93.ink, 'start', '700'))
   parts.push(geo93Txt(408, 312, 'one fraction, two dimensions', 11.5, c93.teal, 'start'))
-  parts.push(geo93Head('THE SECTOR PLATE AT r = 6, θ = 60°', 'the whole plate is 36π ≈ 113.0973355; the 60° slice owns exactly one sixth of it'))
+  parts.push(geo93Txt(320, 24, 'THE SECTOR PLATE AT r = 6, θ = 60°', 13, c93.ink, 'middle', '700'))
+  parts.push(geo93Txt(408, 40, 'the whole plate is 36π ≈ 113.0973355;', 11.5, c93.teal, 'start', '400'))
+  parts.push(geo93Txt(408, 58, 'the 60° slice owns exactly one sixth of it', 11.5, c93.teal, 'start', '400'))
   return geo93Svg(640, 340, aria, 'A circle of radius 6 with the 60 degree sector shaded: two ink radii from the centre O, the amber arc labelled 2 pi, about 6.2831853, the dashed teal chord labelled 6, and the red 60 degree angle at the centre; the right column prices the slice as 6 pi, about 18.8495559, and the arc-chord gap as about 0.2831853.', parts)
 }
 
@@ -2366,7 +2369,7 @@ const geo93OTri120 = (aria: string): string => {
   parts.push(geo93Txt(398, 260, 'sector 12π ≈ 37.6991118', 12, c93.mid, 'start', '700'))
   parts.push(geo93Txt(398, 280, 'segment 12π − 9√3 ≈ 22.1106546', 12, c93.green, 'start', '700'))
   parts.push(geo93Head('THE 120° O-TRIANGLE, BUILT FROM ITS TWO 30° HALVES', 'bisect the slice: two 30·60·90 halves give half-chord and apothem — nothing new'))
-  return geo93Svg(640, 316, aria, 'A 120 degree sector of radius 6 split by the apothem into two right triangles shaded amber and teal: the chord 6 root 3 stands vertical, the apothem 3 runs from the centre to its midpoint M, the half-chord is 3 root 3, and the column prices the O-triangle as 9 root 3 and the segment as 12 pi minus 9 root 3, about 22.1106546.', parts)
+  return geo93Svg(640, 364, aria, 'A 120 degree sector of radius 6 split by the apothem into two right triangles shaded amber and teal: the chord 6 root 3 stands vertical, the apothem 3 runs from the centre to its midpoint M, the half-chord is 3 root 3, and the column prices the O-triangle as 9 root 3 and the segment as 12 pi minus 9 root 3, about 22.1106546.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -2384,8 +2387,9 @@ const geo93SolSeg90 = (aria: string): string => {
   parts.push(geo93Dot(cx, cy, c93.red, 4.5))
   parts.push(geo93RA(cx, cy, 1, 0, 0, -1, 14, c93.red))
   parts.push(geo93Txt(cx - 30, cy - 78, 'r = 6', 12, c93.ink, 'middle', '700'))
-  parts.push(geo93Txt(cx + 84, cy - 88, 'sector 9π ≈ 28.2743339', 11.5, c93.mid, 'start', '700'))
-  parts.push(geo93Txt(cx + 70, cy - 26, 'triangle 18', 11.5, c93.ink, 'start', '700'))
+  parts.push(geo93Txt(cx + 22, cy - 88, 'sector', 11.5, c93.mid, 'start', '700'))
+  parts.push(geo93Txt(cx + 22, cy - 72, '9π ≈ 28.2743339', 11.5, c93.mid, 'start', '700'))
+  parts.push(geo93Txt(cx + 112, cy - 16, 'triangle 18', 11.5, c93.ink, 'end', '700'))
   parts.push(geo93Txt(cx + 108, cy - 122, 'segment 9π − 18 ≈ 10.2743339', 11.5, c93.amber, 'start'))
   parts.push(geo93Head('ILLUSTRATION 3, ON THE PLATE', 'sector minus triangle: 9π ≈ 28.2743339 take away 18 leaves the amber segment'))
   return geo93Svg(640, 268, aria, 'The 90 degree segment computation at radius 6: the quarter sector priced 9 pi, the white central triangle priced 18, and the amber segment between chord and arc priced 9 pi minus 18, about 10.2743339.', parts)
@@ -2438,8 +2442,8 @@ const geo93Bounds = (aria: string): string => {
   const marks: Array<[number, string, string, string]> = [
     [3.1393502, '96-gon 3.1393502', '', c93.teal],
     [3 + 10 / 71, '', '3 10/71 = 3.1408451', c93.ink],
-    [3.1410320, '192-gon 3.1410320', '', c93.orange],
-    [3.1415927, '', 'π = 3.1415927', c93.red],
+    [3.1410320, '', '', c93.orange],
+    [3.1415927, '', '', c93.red],
     [3 + 1 / 7, '3 1/7 = 3.1428571', '', c93.ink],
   ]
   for (const [v, above, below, color] of marks) {
@@ -2449,6 +2453,10 @@ const geo93Bounds = (aria: string): string => {
     if (above) parts.push(geo93Txt(mx, 152, above, 11.5, color, 'middle', '700'))
     if (below) parts.push(geo93Txt(mx, 206, below, 11.5, color, 'middle', '700'))
   }
+  // 192-gon rides high so it clears the window-band left edge stroke
+  parts.push(geo93Txt(X(3.1410320), 108, '192-gon 3.1410320', 11.5, c93.orange, 'middle', '700'))
+  // π label slides right of its tick so it never merges with the 3 10/71 label
+  parts.push(geo93Txt(X(3.1415927) + 9, 206, 'π = 3.1415927', 11.5, c93.red, 'start', '700'))
   parts.push(geo93Txt(x0 + 2, axisY + 34, '3.139', 11, c93.teal, 'start'))
   parts.push(geo93Txt(x1 - 2, axisY + 34, '3.144', 11, c93.teal, 'end'))
   parts.push(geo93Line(x0, 234, x1, 234, c93.sep, 1.6))
@@ -2508,7 +2516,7 @@ const geo93Garden = (aria: string): string => {
   parts.push(geo93Txt(x0 + W / 2, y0 + H + 42, '30', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Line(x0 - 20, y0, x0 - 20, y0 + H, c93.ink, 2))
   parts.push(geo93Txt(x0 - 30, y0 + H / 2 + 4, '20', 12, c93.ink, 'middle', '700'))
-  parts.push(geo93Txt(x0 + W + 24, pz - u + 2, 'width 2', 11.5, c93.amber, 'start', '700'))
+  parts.push(geo93Txt(px + 96, pz + 28, 'width 2', 11.5, c93.amber, 'middle', '700'))
   parts.push(geo93Txt(408, 84, 'the paths, counted honestly:', 11.5, c93.teal, 'start', '700'))
   parts.push(geo93Txt(408, 106, '30·2 + 20·2 = 60 + 40 = 100', 12, c93.ink, 'start'))
   parts.push(geo93Txt(408, 126, 'but the 2 × 2 crossing sits in', 11.5, c93.ink, 'start'))
@@ -2540,7 +2548,7 @@ const geo93Trap = (aria: string): string => {
   parts.push(geo93Line(x0, y0 + 22, x0 + 10 * u, y0 + 22, c93.ink, 2))
   parts.push(geo93Txt(x0 + 5 * u, y0 + 44, '10', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Line(D[0], D[1] - 12, C[0], C[1] - 12, c93.ink, 2))
-  parts.push(geo93Txt(x0 + 5 * u, D[1] - 20, '6', 12, c93.ink, 'middle', '700'))
+  parts.push(geo93Txt(x0 + 4 * u, D[1] - 20, '6', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Line(x0 - 22, y0, x0 - 22, y0 - 4 * u, c93.amber, 2))
   parts.push(geo93Txt(x0 - 32, y0 - 2 * u + 4, '4', 12, c93.amber, 'middle', '700'))
   parts.push(geo93Txt(408, 84, 'split → machine → sum:', 11.5, c93.teal, 'start', '700'))

@@ -1,0 +1,31 @@
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: FAIL - teal caption text overlaps the red diagonal and cube edges at the bottom; \"edge 6\" also collides with geometry\nimage 3: PASS\nimage 4: PASS\nimage 5: PASS\nimage 6: PASS\nimage 7: PASS\nimage 8: PASS\nimage 9: PASS\nimage 10: PASS\nimage 11: PASS\nimage 12: PASS\nimage 13: PASS\nimage 14: PASS\nimage 15: PASS\nimage 16: PASS\nimage 17: PASS\nimage 18: PASS\nimage 19: PASS\nimage 20: PASS\nimage 21: PASS\nimage 22: PASS\nimage 23: PASS\nimage 24: PASS\nimage 25: PASS\nimage 26: FAIL - label \"R = 2 (the ri…)\" is clipped behind the certificate panel, and bottom teal line is cut at right edge (\"certified by anoth\")\nimage 27: PASS\nimage 28: PASS\nOVERALL: FAIL",
+        "reasoning_content": "Image 2 (three-pyramids): caption text \"each pyramid...\" overlaps red diagonal at bottom — the teal text overlaps the red line and cube edge. Also \"edge 6\" overlapping? Looks like teal text sits on top of geometry near bottom — overlap. Also image \"THE DRINKING GLASS\": text clipped at right edge \"priced by one formula and certified by anoth\" — clipped. Also \"R = 2 (the ri...\" clipped behind panel. So failures: image 2 and drinking glass image. Others pass.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796166314,
+  "id": "20261202070507b64ff2e45e424de3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202070507b64ff2e45e424de3",
+  "usage": {
+    "completion_tokens": 345,
+    "completion_tokens_details": {
+      "reasoning_tokens": 112
+    },
+    "prompt_tokens": 9677,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 10022
+  }
+}

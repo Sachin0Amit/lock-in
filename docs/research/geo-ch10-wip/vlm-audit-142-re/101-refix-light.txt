@@ -1,0 +1,31 @@
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: PASS\nimage 3: PASS\nimage 4: PASS\nimage 5: PASS\nimage 6: PASS\nimage 7: PASS\nimage 8: PASS\nimage 9: PASS\nimage 10: PASS\nimage 11: PASS\nimage 12: PASS\nimage 13: PASS\nimage 14: PASS\nimage 15: PASS\nimage 16: PASS\nimage 17: PASS\nimage 18: PASS\nimage 19: PASS\nimage 20: PASS\nimage 21: PASS\nimage 22: PASS\nOVERALL: PASS",
+        "reasoning_content": "Check each image. Conic sections figure: parabola cut line — looks fine. Figure 1 panel C: the red rectangle labels overlap? Looks fine. Image 1 pass. Image 14 (cone slice machine): right-angle marks and dashed axis okay; \"h - y = 6\" dashed arrow ok. Figure 4 sphere: fine. Figure 6 conic: the parabola line \"parallel to a generator\" — lines meet at right edge of ellipse; looks fine. All pass.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796166250,
+  "id": "20261202070403dd655691ab8846a7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202070403dd655691ab8846a7",
+  "usage": {
+    "completion_tokens": 243,
+    "completion_tokens_details": {
+      "reasoning_tokens": 106
+    },
+    "prompt_tokens": 6844,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 7087
+  }
+}

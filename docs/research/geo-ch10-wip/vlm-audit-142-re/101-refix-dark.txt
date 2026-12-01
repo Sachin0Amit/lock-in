@@ -1,0 +1,31 @@
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: PASS\nimage 3: PASS\nimage 4: PASS\nimage 5: PASS\nimage 6: PASS\nimage 7: PASS\nimage 8: PASS\nimage 9: PASS\nimage 10: PASS\nimage 11: PASS\nimage 12: PASS\nimage 13: PASS\nimage 14: PASS\nimage 15: PASS\nimage 16: PASS\nimage 17: PASS\nimage 18: PASS\nimage 19: PASS\nimage 20: PASS\nimage 21: PASS\nimage 22: PASS\nimage 23: PASS\nimage 24: PASS\nimage 25: PASS\nimage 26: PASS\nimage 27: PASS\n\nOVERALL: PASS",
+        "reasoning_content": "Check images: mostly fine. Image 1: cylinder figure — cut through axis shows rectangle with dashed axis; off-axis panel shows amber rectangle with dashed axis. Seems fine. Image 3 (Cavalieri): fine. Image 4: rectangle with dashed silhouettes — fine. Image 5: fine. Image 13 (cone slice machine): check right-angle marks and labels; the h−y=6 label arrow — fine. Image 22 (sphere slice law): the label ρ=4 appears near center overlapping? \"ρ = 4\" at top of teal chord with orange; the chord FP: F at center? Actually foot F is on axis, d=3 below? Here F appears at top where slice is, C at center; right angle at F. ρ=4 label sits above chord slightly overlapping dashed ellipse? Looks okay. d=3 vertical leg, R=5 hypotenuse. Fine. Image 23: fine. Image 24 (conic sections): labels fine, but ellipse cut line and circle cut overlapping — expected. Parabola cut reaches base. Hyperbola vertical red line — fine. All seem PASS. \"Show solution\" images: partial crops but legible, not clipped. Pass.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796166260,
+  "id": "20261202070410e9a227220f6c4326",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202070410e9a227220f6c4326",
+  "usage": {
+    "completion_tokens": 425,
+    "completion_tokens_details": {
+      "reasoning_tokens": 257
+    },
+    "prompt_tokens": 6844,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 7269
+  }
+}

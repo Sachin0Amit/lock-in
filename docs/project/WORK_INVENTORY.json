@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-02 04:09:43 (Asia/Kolkata)",
+  "generated": "2026-12-02 05:29:29 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -62734,13 +62734,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 555,
-      "totalLines": 333106,
+      "totalLines": 333115,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 292166,
+        "src/data/library (content model + books)": 292175,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -102883,6 +102883,38 @@
         {
           "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
           "add": 6685,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "eb5d8373d93f650d844f815cf7e3e12f1290598e",
+      "short": "eb5d837",
+      "date": "2026-12-01 22:39",
+      "message": "MATHS RUN 142 merged-tree sync: WORK_INVENTORY regenerated on the post-rebase merged tree (figures lane RUN 9 folded in by the append law); lib:pack re-run on the merged registry (353 written) + verify PASS; verify-book5-ch10 re-run 568/0 ALL GREEN on the merged tree",
+      "filesChanged": 1,
+      "insertions": 315,
+      "deletions": 11,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 315,
+          "del": 11
+        }
+      ]
+    },
+    {
+      "sha": "1f3b684c4619400b4ea7cada6f536ddcdce64a95",
+      "short": "1f3b684",
+      "date": "2026-12-01 22:40",
+      "message": "MATHS RUN 142 push record: 2222402..eb5d837 synced (ls-remote verified) — pointer at RUN 143 (three debt-first rider queues + ch.11 whole-chapter swarm)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
           "del": 0
         }
       ]
