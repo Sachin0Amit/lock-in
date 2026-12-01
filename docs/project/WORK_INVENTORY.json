@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-02 02:00:25 (Asia/Kolkata)",
+  "generated": "2026-12-02 02:01:17 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -102534,6 +102534,22 @@
           "path": "src/data/library/books/languages/english/ch-02.ts",
           "add": 1010,
           "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7daddbc97eb654b2c27ae0d651d9f388317f2e76",
+      "short": "7daddbc",
+      "date": "2026-12-01 20:30",
+      "message": "LANG RUN 3 merged-tree sync: WORK_INVENTORY regenerated on the post-rebase merged tree (chem RUN 5 + maths RUN 141 folded in by the append law)",
+      "filesChanged": 1,
+      "insertions": 1382,
+      "deletions": 55,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1382,
+          "del": 55
         }
       ]
     }
