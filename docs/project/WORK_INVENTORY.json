@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-01 16:32:26 (Asia/Kolkata)",
+  "generated": "2026-12-01 19:49:44 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -48893,7 +48893,7 @@
         "description": "The school-ladder opening of chemistry: matter and its purification, the measurement craft with the mole as the subject’s arithmetic engine, atomic structure from Dalton to Bohr, the periodic table read at first-pass depth, bonding in its three classical dresses, acids and bases with water’s chemistry, and the laboratory register the boards demand. Cross-references physical-chemistry, organic-chemistry and inorganic-chemistry (the branch deepenings); hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -49270,32 +49270,443 @@
             "number": 2,
             "slug": "measurement-and-mole",
             "title": "The Measurement Craft and the Mole",
-            "summary": "Chemistry’s arithmetic engine: significant figures and unit discipline; laws of chemical combination — conservation, definite proportions, multiple proportions told; the mole as the counting ledger with Avogadro’s number; and stoichiometry’s first ledger — reacting masses and limiting reagents.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Unit Discipline",
-              "The Combination Laws",
-              "The Mole Ledger",
-              "First Stoichiometry",
-              "Molarity, Molality, Mole Fraction and Normality",
-              "The Reaction Census: Types and Balancing",
-              "The Amount of Chemical Change: Reaction Stoichiometry",
-              "Balancing equations, empirical formulae, mole concept and Avogadro constant, stoichiometric calculations, density, calculations with different concentration units",
-              "Derived Units",
-              "Important Features of Enthalpy",
-              "Chemical Connections A Note-able Achievement",
-              "Chemical Connections The Importance of Being cis",
-              "Using organometallic reagents to make C–C bonds",
-              "Some Basic Concepts in Chemistry",
-              "Determination of Atomic Weights and Molecular Formulas",
-              "Reactivity 2.1 How Much? The Amount Of Chemical Change",
-              "Reactivity 2.3 How Far? The Extent Of Chemical Change",
-              "Chemical Energetics",
-              "Chemical Energetics (a Level)"
+            "summary": "Chemistry’s arithmetic engine: the unit discipline — SI units, least counts, precision against accuracy, the significant-figure rules; the combination laws — conservation, definite proportions, multiple proportions told as one story; the mole as the counting ledger with Avogadro’s number; first stoichiometry with the limiting reagent and the yield; the concentration family — molarity, molality, mole fraction, normality, dilution; and the reaction census with the balancing craft.",
+            "status": "complete",
+            "lessonsWritten": 7,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fchem-unit-discipline",
+                "number": "2.1",
+                "title": "The Unit Discipline",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6929,
+                "readMins": 35,
+                "concepts": [
+                  "measurement",
+                  "SI units",
+                  "mass and weight",
+                  "volume and density",
+                  "temperature",
+                  "significant figures",
+                  "precision and accuracy",
+                  "scientific notation"
+                ],
+                "objectives": [
+                  "Name the seven SI base units and trace the chemical derived trio — litre, g/cm3, g/mol — back to the base units they lean on",
+                  "Tell mass from weight by instrument and by meaning, and compute densities honestly with units carried through every line",
+                  "Bridge Celsius and kelvin with K = °C + 273.15, keeping the decimal places the bridge demands",
+                  "Read a least count off an instrument, separate precision from accuracy, and judge a set of repeated readings",
+                  "Count significant figures by the four counting rules and round sums and products by the two operation rules"
+                ],
+                "prerequisites": [
+                  "fchem-properties-read"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u1",
+                  "nist-si-units"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 35,
+                  "callout": 5,
+                  "figure": 3,
+                  "terms": 1,
+                  "formula": 2,
+                  "example": 2,
+                  "equation": 2,
+                  "derivation": 1,
+                  "table": 2,
+                  "image": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "fchem-combination-laws",
+                "number": "2.2",
+                "title": "The Combination Laws",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6910,
+                "readMins": 35,
+                "concepts": [
+                  "law of conservation of mass",
+                  "law of definite proportions",
+                  "law of multiple proportions",
+                  "Gay-Lussac's law of combining volumes",
+                  "Avogadro's hypothesis",
+                  "Dalton's atomic theory"
+                ],
+                "objectives": [
+                  "State the law of conservation of mass and close a decomposition ledger in grams on both sides",
+                  "Compute an element’s percentage by mass and verify definite proportions across samples of different size and origin",
+                  "Reduce a multiple-proportions ladder to small whole numbers and map each law onto Dalton’s atomic theory",
+                  "Read Gay-Lussac’s combining-volume ratios and apply Avogadro’s hypothesis to force diatomic molecules and honest atomic masses"
+                ],
+                "prerequisites": [
+                  "fchem-particulate-nature",
+                  "fchem-pure-against-mixed"
+                ],
+                "sources": [
+                  "ncert-class9-atoms-molecules",
+                  "ncert-class11-chem-u1"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 30,
+                  "figure": 3,
+                  "terms": 1,
+                  "image": 1,
+                  "equation": 2,
+                  "derivation": 3,
+                  "example": 1,
+                  "callout": 5,
+                  "formula": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "insight": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 5
+              },
+              {
+                "id": "fchem-mole-ledger",
+                "number": "2.3",
+                "title": "The Mole Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6920,
+                "readMins": 35,
+                "concepts": [
+                  "mole",
+                  "Avogadro constant",
+                  "molar mass",
+                  "relative atomic mass",
+                  "molar volume",
+                  "percentage composition",
+                  "empirical formula",
+                  "molecular formula"
+                ],
+                "objectives": [
+                  "Define the mole from carbon-12 and use the Avogadro constant $6.022 \\times 10^{23}$ per mole as the counting exchange rate",
+                  "Run every conversion on the mole ladder — mass, moles, particles and gas volume at STP — naming the particle at each step",
+                  "Build percentage-composition ledgers and promote an empirical formula to a molecular formula through the multiplier n",
+                  "State both STP registers honestly (22.4 L at 1 atm, 22.7 L at 1 bar) and quote the pinned molar masses and Avogadro-scale estimate"
+                ],
+                "prerequisites": [
+                  "fchem-combination-laws"
+                ],
+                "sources": [
+                  "ncert-class9-atoms-molecules",
+                  "ncert-class11-chem-u1"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 33,
+                  "callout": 6,
+                  "terms": 1,
+                  "equation": 1,
+                  "derivation": 3,
+                  "example": 6,
+                  "table": 1,
+                  "figure": 3,
+                  "formula": 3,
+                  "image": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 4
+              },
+              {
+                "id": "fchem-first-stoichiometry",
+                "number": "2.4",
+                "title": "First Stoichiometry",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6796,
+                "readMins": 34,
+                "concepts": [
+                  "stoichiometry",
+                  "balanced equation",
+                  "mole ratio",
+                  "limiting reagent",
+                  "excess reagent",
+                  "reaction yield",
+                  "conservation check"
+                ],
+                "objectives": [
+                  "Read a balanced equation as a mole-to-mole conversion ledger whose coefficients ARE the ratio",
+                  "Run the four-move stoichiometry walk from grams through moles to grams and close every ledger with a conservation check",
+                  "Identify the limiting and excess reagent from starting amounts and compute product ceilings and leftovers in grams",
+                  "Compute percent yield from actual against theoretical and quote honest rounding tails where ledgers nearly close"
+                ],
+                "prerequisites": [
+                  "fchem-mole-ledger"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u1",
+                  "libretexts-stoichiometry"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 29,
+                  "callout": 4,
+                  "terms": 1,
+                  "figure": 3,
+                  "derivation": 3,
+                  "equation": 3,
+                  "example": 4,
+                  "image": 1,
+                  "formula": 1,
+                  "algorithm": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "fchem-concentration-ledger",
+                "number": "2.5",
+                "title": "Molarity, Molality, Mole Fraction and Normality",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6782,
+                "readMins": 34,
+                "concepts": [
+                  "concentration",
+                  "mass percent",
+                  "molarity",
+                  "molality",
+                  "mole fraction",
+                  "normality",
+                  "dilution"
+                ],
+                "objectives": [
+                  "Read and convert among the five concentration registers — mass percent, mole fraction, molarity, molality and normality — by naming each denominator first",
+                  "Compute molarities, molalities and mole fractions from masses, molar masses and flask sizes, checking every division",
+                  "Explain the temperature honesty of the family: why molarity drifts when a solution warms and why molality cannot",
+                  "Apply $M_1 V_1 = M_2 V_2$ to dilution problems and attach the honest n-factor caveat to every normality"
+                ],
+                "prerequisites": [
+                  "fchem-mole-ledger"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u1",
+                  "libretexts-solutions"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 40,
+                  "figure": 3,
+                  "callout": 6,
+                  "terms": 1,
+                  "equation": 6,
+                  "example": 7,
+                  "image": 1,
+                  "derivation": 2,
+                  "formula": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "fchem-reaction-census",
+                "number": "2.6",
+                "title": "The Reaction Census: Types and Balancing",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7122,
+                "readMins": 36,
+                "concepts": [
+                  "reaction types",
+                  "combination reaction",
+                  "decomposition reaction",
+                  "displacement reaction",
+                  "double displacement",
+                  "precipitation",
+                  "neutralisation",
+                  "balancing equations"
+                ],
+                "objectives": [
+                  "File any reaction into the census — combination, decomposition, displacement, double displacement (with precipitation and neutralisation as its everyday children) and combustion — and justify the filing in one line",
+                  "Balance equations by the inspection walk using the element-order and polyatom-last discipline, verifying every tally",
+                  "Balance stubborn equations algebraically with letters, clearing fractions to the smallest whole-number set",
+                  "Extract net ionic equations by cancelling spectators, and audit every balance against the conservation-of-mass ledger"
+                ],
+                "prerequisites": [
+                  "fchem-first-stoichiometry"
+                ],
+                "sources": [
+                  "ncert-class9-atoms-molecules",
+                  "ncert-class11-chem-u1"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 35,
+                  "callout": 4,
+                  "equation": 16,
+                  "example": 2,
+                  "image": 1,
+                  "figure": 3,
+                  "table": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fchem-unit-2-review",
+                "number": "2.R",
+                "title": "Unit 2 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4650,
+                "readMins": 23,
+                "concepts": [
+                  "measurement review",
+                  "combination laws review",
+                  "mole review",
+                  "stoichiometry review",
+                  "concentration review",
+                  "reaction types review"
+                ],
+                "objectives": [
+                  "Run the chapter as one machine — measure with discipline, combine by law, count by mole, react by ratio, dissolve by concentration and balance by census — and name each station’s pinned number on demand",
+                  "Recall the pinned repertoire: 31.1 and 5.9 from the reporting rules, the 92.6/7.4 sealed split, 36.0 g = 2.0 mol and 52 g He = 13 mol, the 56.8 g ammonia ceiling, the 0.200 M brine, and the 2 : 7 : 4 : 6 ethane census",
+                  "Walk the end-to-end glucose ladder from a recipe of percents to a flask: 40.0/6.7/53.3 to CH2O to C6H12O6 at 180.16, burning 9.0 g to 13.2 g of CO2, and 90.1 g held in the 2.0 M 250 mL flask",
+                  "Quote both registers without embarrassment — the school floors (1 : 8, 22.4 L, 40 + 12 + 48) beside the precise ledger (1 : 7.94, 22.7 L at 1 bar, 40.04 + 12.00 + 47.96)",
+                  "State what chapter 3 inherits: atomic masses are ledger entries too, and the mole machine keeps running under the new hood"
+                ],
+                "prerequisites": [
+                  "fchem-unit-discipline",
+                  "fchem-combination-laws",
+                  "fchem-mole-ledger",
+                  "fchem-first-stoichiometry",
+                  "fchem-concentration-ledger",
+                  "fchem-reaction-census"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u1",
+                  "ncert-class9-atoms-molecules"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "callout": 1,
+                  "terms": 1,
+                  "derivation": 1,
+                  "figure": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "image": 1
+                },
+                "calloutTones": {
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 46109
           },
           {
             "number": 3,
@@ -60682,14 +61093,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 549,
-      "totalLines": 315279,
+      "srcFilesTracked": 550,
+      "totalLines": 317769,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 274339,
+        "src/data/library (content model + books)": 276829,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -98237,35 +98648,379 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "d5c59edd88fdfe312d2a7e33dee1b915af5196e4",
+      "short": "d5c59ed",
+      "date": "2026-12-01 11:02",
+      "message": "CHEMISTRY RUN 3 ledgers: PROGRESS +chemistryRun3 (ch.1 CLOSED 6/6, 37,129 chapter words, 95/95 verifier, full battery, VLM pixel-audit fallback with the CLI-401 honest deferral), pointer -> RUN 4 opens ch.2 'The Measurement Craft and the Mole' (six-seat swarm, ITS leak trims at ITS step (a), mole-ledger ground whole), SOURCE_LOG run-3 provenance, DETAILED_LOG + WORKLOG run entries, WORK_INVENTORY regenerated",
+      "filesChanged": 7,
+      "insertions": 3957,
+      "deletions": 3200,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3164,
+          "del": 3155
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 585,
+          "del": 42
+        },
+        {
+          "path": "scripts/run3_fchem_ledgers.py",
+          "add": 173,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3bb2a3d794dc86baf599139f747eaed5bdfa8c26",
+      "short": "3bb2a3d",
+      "date": "2026-12-01 11:02",
+      "message": "CHEMISTRY RUN 3: whitelist the ledger close-out script",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "61447b3aac522050792741a678a9797b736dc19c",
+      "short": "61447b3",
+      "date": "2026-12-01 11:03",
+      "message": "CHEMISTRY RUN 3 push record: c194b3b..3bb2a3d synced (ls-remote verified) — the twice-recycle-lost seat 1.2 banked first-thing, ch.1 'Matter and Its Purity' CLOSED COMPLETE 6/6 and shipped (95/95 verifier, full battery, seven leak lines trimmed), pointer at RUN 4 opens ch.2",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "011dcee9ff613558a6a0b7792f86e80d97f5aab2",
+      "short": "011dcee",
+      "date": "2026-12-01 11:36",
+      "message": "PROTOCOL v9.7 (owner chat directive 2026-12-01): amendment 14 — the image-positive trigger: AI-generated or internet-downloaded images used EAGERLY wherever they look better or explain the concept very nicely, not only where an SVG cannot express the content; NO-WATERMARK GATE absolute on every raster (amendment 13 unchanged); SVG stays the default for graphs/diagrams/constructions; both :35 lane cron payloads (physics + chemistry) re-carried with the full three-instrument figure law — v9.2-era figure sentences replaced, protocol reference bumped v9.7",
+      "filesChanged": 1,
+      "insertions": 10,
+      "deletions": 6,
+      "files": [
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 10,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "224e32b2f72a231fdbccddf1415ae840e272a1d5",
+      "short": "224e32b",
+      "date": "2026-12-01 11:41",
+      "message": "PROTOCOL v9.7 payload re-carry record: chemistry job 554933 -> 557871, physics 554931 -> 557872 (same names + schedules, lane-gap law intact, next fires 17:35/20:35 IST verified via gateway next_run_time); surgical re-carry verified programmatically (prefix+suffix byte-identical, only version char + figure region changed); WORKLOG maintenance entry appended",
+      "filesChanged": 2,
+      "insertions": 11,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "1f6d923cf8b93087de7bca2579d520686c362b0c",
+      "short": "1f6d923",
+      "date": "2026-12-01 12:10",
+      "message": "CHEMISTRY RUN 4 step (a): ch.2 'The Measurement Craft and the Mole' plannedLessons trimmed at the chapter open — the honest six-title spine kept (Unit Discipline / Combination Laws / Mole Ledger / First Stoichiometry / Molarity-Molality-Mole Fraction-Normality / Reaction Census), the THIRTEEN Drive-TOC leak lines trimmed (Derived Units, enthalpy/organometallic/MOT Chemical Connections, energetics, IB Reactivity, run-on syllabus line) — MOT/organometallic/energetics belong to the later books; STATUS header refreshed",
+      "filesChanged": 1,
+      "insertions": 14,
+      "deletions": 18,
+      "files": [
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/book.ts",
+          "add": 14,
+          "del": 18
+        }
+      ]
+    },
+    {
+      "sha": "499a64ff3714b3324c3b3ff6c109d2708aca4d51",
+      "short": "499a64f",
+      "date": "2026-12-01 12:15",
+      "message": "CHEMISTRY RUN 4 verify-first: pin_check_fchem2.py 65/65 ALL GREEN before any prose — every number of ch.2's seven seats pinned (unit discipline sig-fig drills, HgO/CuO decomposition ledgers, the N-oxide 1:2:3:4 ladder, the mole ledger incl. the 1181-layer marble estimate, NH3 56.8 g limiting walk, concentration terms, the C2H6 algebraic balance walk, the glucose end-to-end ladder)",
+      "filesChanged": 1,
+      "insertions": 111,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch02-wip/pin_check_fchem2.py",
+          "add": 111,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5be8818e47cc1ca11bc786310c1eb5c5edbd3ea8",
+      "short": "5be8818",
+      "date": "2026-12-01 14:11",
+      "message": "CHEMISTRY RUN 4 bank: all seven ch.2 seats GREEN and banked — 201 Unit Discipline 6,929w 10/10+25/25; 202 Combination Laws 6,910w 10/10+25/25; 203 Mole Ledger 6,920w 11/11+25/25; 204 First Stoichiometry 6,796w 10/10+25/25; 205 Concentration Ledger 6,782w 9/9+25/25; 206 Reaction Census 7,126w 9/9+25/25; 2.R Unit 2 Review 4,650w 7/7+25/25 (~45.1k chapter words); the seven AI rasters (no-watermark gate passed by inspection, one regeneration for the pseudo-text balance scene) + SPEC_CORE + briefs + pin_check 65/65 + harness generator",
+      "filesChanged": 30,
+      "insertions": 3881,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch02-wip/SPEC_CORE.md",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem201.ts",
+          "add": 346,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem202.ts",
+          "add": 365,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem203.ts",
+          "add": 355,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem204.ts",
+          "add": 355,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem205.ts",
+          "add": 387,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem206.ts",
+          "add": 364,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem2R.ts",
+          "add": 299,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/spec-fchem201.md",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/spec-fchem202.md",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/spec-fchem203.md",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/spec-fchem204.md",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/spec-fchem205.md",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/spec-fchem206.md",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/spec-fchem2R.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/v-fchem201.ts",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/v-fchem202.ts",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/v-fchem203.ts",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/v-fchem204.ts",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/v-fchem205.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/v-fchem206.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/v-fchem2R.ts",
+          "add": 118,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-2-1-balance.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-2-2-lavoisier.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-2-3-moles.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-2-4-magnesium.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-2-5-glassware.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-2-6-copper.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-2R-lab.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fchem2_harnesses.py",
+          "add": 249,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "94752f8ecc7026db6be86565a154206941c10b76",
+      "short": "94752f8",
+      "date": "2026-12-01 14:16",
+      "message": "CHEMISTRY RUN 4 chapter close: foundation-chemistry ch.2 'The Measurement Craft and the Mole' CLOSED COMPLETE 7/7 and shipped — assemble_fchem2.py built ch-02.ts (395,604 bytes, byte-pass-through, seven seats, no duplicate consts, 7 quizzes + 7 exercises + 7 rasters asserted); verify-book-fchem2.ts 127/127 ALL GREEN (ENGINES 7 re-run + PASS-THROUGH 7 deep-JSON + Z census: leak-line absence, identities, word floors 6000x6+4000, seven pairwise-distinct quiz keys, L1/L3/L5 census, figure census with raster gate, prerequisite graph incl. ch.1 ids, sources keys, book.ts integration, global id uniqueness, palette + KaTeX laws); book.ts swapped (chapter2 import, STATUS refreshed, ch.2 plannedLessons folded — six spine titles + 8 planned chapters remain); seat-204 ink hex patched to the chapter standard (#7c2d12 retired-list fix); tsc 0 chemistry errors, eslint 0 errors, lib:pack + lib:check PASS (269 books / 326 written, +7)",
+      "filesChanged": 5,
+      "insertions": 3345,
+      "deletions": 31,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem204.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/assemble_fchem2.py",
+          "add": 534,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fchem2.ts",
+          "add": 287,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/book.ts",
+          "add": 9,
+          "del": 30
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-02.ts",
+          "add": 2514,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 72,
+    "chaptersWritten": 73,
     "chaptersInProgress": 1,
-    "lessonsWritten": 319,
-    "wordsAuthored": 2266800,
-    "termsDefined": 2937,
-    "quizItems": 1595,
-    "exerciseQuestions": 4411,
+    "lessonsWritten": 326,
+    "wordsAuthored": 2312909,
+    "termsDefined": 2984,
+    "quizItems": 1630,
+    "exerciseQuestions": 4453,
     "blockTotals": {
-      "para": 6268,
-      "callout": 2360,
-      "heading": 2213,
+      "para": 6488,
+      "callout": 2391,
+      "heading": 2267,
       "list": 386,
-      "terms": 384,
-      "image": 19,
-      "equation": 572,
-      "figure": 1012,
-      "derivation": 717,
-      "table": 619,
-      "example": 1816,
-      "quiz": 319,
-      "exercises": 319,
-      "formula": 1371,
-      "algorithm": 65
+      "terms": 391,
+      "image": 26,
+      "equation": 602,
+      "figure": 1032,
+      "derivation": 731,
+      "table": 628,
+      "example": 1838,
+      "quiz": 326,
+      "exercises": 326,
+      "formula": 1379,
+      "algorithm": 66
     }
   }
 }

@@ -1048,3 +1048,20 @@ server.log
 
 # CHEMISTRY RUN 3 ledger close-out script (whitelist follow-up)
 !/scripts/run3_fchem_ledgers.py
+
+# CHEMISTRY RUN 4 (2026-12-01): foundation-chemistry ch.2 close — harness generator + assembler + verifier + ledger script
+!/scripts/gen_fchem2_harnesses.py
+!/scripts/assemble_fchem2.py
+!/scripts/verify-book-fchem2.ts
+!/scripts/run4_fchem_ledgers.py
+
+# CHEMISTRY RUN 4 (2026-12-01): foundation-chemistry ch.2 e2e battery — generator + driver + seven per-lesson probes (the battery rides RUN 5 as a debt-first rider)
+!/scripts/gen-fchem2-e2e.py
+!/scripts/e2e-fchem2.sh
+!/scripts/e2e-fchem-21.page.js
+!/scripts/e2e-fchem-22.page.js
+!/scripts/e2e-fchem-23.page.js
+!/scripts/e2e-fchem-24.page.js
+!/scripts/e2e-fchem-25.page.js
+!/scripts/e2e-fchem-26.page.js
+!/scripts/e2e-fchem-2R.page.js

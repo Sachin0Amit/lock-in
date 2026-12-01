@@ -3841,3 +3841,26 @@ STUDY-NEVER-REPRODUCE absolute: descriptors, score tables and register texts are
 ## CHEMISTRY RUN 3 (2026-12-01) — foundation-chemistry ch.1 close provenance
 
 Seat 1.2 'The Particulate Nature of Matter' re-authored from the banked brief (docs/research/fchem-ch01-wip/spec-fchem102.md + SPEC_CORE.md) against the SAME logged sources (ncert-class9-matter-pure + ncert-class11-chem-u1, both verified 2026-11-29 — see the RUN 1 block above): the pinned register (diffusion ring 59.4/40.6 cm from sqrt(36.46/17.03) = 1.463; x1244 liquid-to-STP-gas expansion; v_rms(N2, 25 C) ~ 515 m/s; 3.34e22 molecules per mL; latent heats 334/2257 kJ/kg with the 6.8x honesty; Brown 1827 / Einstein 1905) recomputed green in the v-fchem102 engine before any prose. The five RUN-2 banked seats ship byte-pass-through; their sources stand as logged. No new internet downloads this run; the VLM crop audit was attempted with the z-ai CLI (unauthenticated in this sandbox, 401) and fell back to the pixel-level audit.
+
+## CHEMISTRY RUN 4 (2026-12-01) — foundation-chemistry ch.2 close provenance
+
+### ncert-class11-chem-u1 — NCERT class 11 Chemistry Part I, Unit 1 (kech101, ncert.nic.in)
+- Real book, the chapter's spine source (logged RUN 1, re-verified this run via the exam ledgers under the ledger economy): the measurement-and-uncertainty sections (significant figures, precision/accuracy, SI units), the laws-of-combination section, the mole concept + stoichiometry + concentration-terms sections inform ALL seven seats. OUR OWN arithmetic and phrasing throughout; every number engine-pinned.
+
+### ncert-class9-atoms-molecules — NCERT class 9 Science ch.3 'Atoms and Molecules' (ncert.nic.in)
+- Real book, web-verified this run (the 3.1-3.3 register: Laws of Chemical Combination / What Is an Atom? / What Is a Molecule? / Writing Chemical Formulae / Molecular Mass and Mole Concept) — the school register informing seats 2.2, 2.3 and 2.6 (the combination-laws story, the mole as counting unit, the balancing craft). OUR OWN examples and phrasing.
+
+### nist-si-units — the SI register (NIST SP 330 / BIPM SI Brochure line, web-corroborated)
+- Internet reference for seat 2.1's base-unit census (the seven SI base units; the kilogram's 2019 Planck-constant redefinition named in one sentence). OUR OWN map and prose.
+
+### libretexts-stoichiometry — LibreTexts General Chemistry, the stoichiometry chapter line (chem.libretexts.org)
+- Internet reference for seat 2.4's problem archetypes (mass-mass walks, limiting-reagent logic, percent yield). OUR OWN walks on pinned numbers.
+
+### libretexts-solutions — LibreTexts General Chemistry, the solutions/concentration section line (chem.libretexts.org)
+- Internet reference for seat 2.5's concentration-term register (molarity/molality/mole fraction/normality definitions and dilution logic). OUR OWN examples.
+
+### run-4 AI rasters — seven generated images (z-ai image CLI, the lane's sanctioned generator)
+- Assets (1344x768 png -> webp q88 at public/figures/foundation-chemistry/): fchem-2-1-balance.webp (51 KB), fchem-2-2-lavoisier.webp (75 KB), fchem-2-3-moles.webp (155 KB), fchem-2-4-magnesium.webp (43 KB), fchem-2-5-glassware.webp (38 KB), fchem-2-6-copper.webp (71 KB), fchem-2R-lab.webp (39 KB).
+- Style: flat vector textbook illustration, warm amber-orange-teal palette on cream (the site design language; no blue/indigo). Every prompt ends 'no text, no letters, no numbers, no words, no labels' (the 3.3 text-free law).
+- NO-WATERMARK GATE: all seven inspected at native resolution (contact sheet + one native zoom) — no watermarks, no site logos, no overlaid credits, no semi-transparent marks. REJECTION LOG: the first 2-1-balance attempt carried garbled pseudo-text inside an open book (readable squiggles) — REJECTED per the 3.3 text-free law and REGENERATED once (attempt 2: closed blank book) and passed 7/7. Every caption asserts structure only; all precise labels live in the SVG/HTML/KaTeX beside each raster.
+- Generation date: 2026-12-01. Generated art is OUR asset, never scraped.
