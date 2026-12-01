@@ -1031,3 +1031,7 @@ server.log
 # MATHS RUN 140 (2026-11-30): geometry ch.9 close — verifier + assembler (the established whitelist pattern)
 !/scripts/verify-book5-ch09.ts
 !/scripts/assemble_run140.py
+
+# CHEMISTRY RUN 3 (2026-12-01): foundation-chemistry ch.1 close — assembler + verifier (the established whitelist pattern)
+!/scripts/assemble_fchem1.py
+!/scripts/verify-book-fchem1.ts

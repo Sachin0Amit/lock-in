@@ -1,11 +1,14 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Foundation Chemistry — the first book of the Chemistry shelf.
  *
- * STATUS: PLANNED (Chemistry full-shelf planning pass, 2026-11-16) — 10 chapters /
- * 890 planned lessons, zero written. Lesson ids will use the `fchem-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (chemistry lane runs 1-3, 2026-11-29 — 2026-12-01) — ch.1 'Matter and
+ * Its Purity' COMPLETE (6 written lessons); chapters 2-10 planned (their plannedLessons
+ * blocks intact — 9 of them; their own Drive-TOC leaks ride their own
+ * step-(a) trims at their chapter opens). Lesson ids use the `fchem-` prefix (verified
+ * unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Foundation Chemistry owns the school first-pass (the NCERT 9-11 register; the General Chemistry backlog line is FOLDED here — the survey register is the school ladder’s own name). Physical-chemistry owns the physical deepening; organic- and inorganic-chemistry own the branch arcs; every deep book’s register is previewed here honestly.
  *
@@ -15,29 +18,7 @@ import type { Book, Chapter } from '../../../types'
  * - The boards' practical register (purification craft, flame tests) priced as the closing chapters.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'matter-and-purity',
-    title: 'Matter and Its Purity',
-    summary:
-      'Matter classified — solid, liquid, gas with the particle picture; mixtures against pure substances with the separation census — filtration, crystallisation, distillation, chromatography — each priced as a first craft; and the properties that chemistry reads.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Classification',
-      'The Separation Census',
-      'Pure against Mixed',
-      'Properties Read',
-      'The Particulate Nature of Matter',
-      'Interdisciplinary topics',
-      'Comparison Between AO\u2019s and MO\u2019s',
-      'Comparison Between \u03c3 and \u03c0 MO\u2019s',
-      'A1.2 Logarithms A4',
-      'TO THE STUDENT',
-      'Isolation Of Metals',
-      'Principles Of Stereochemistry',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'measurement-and-mole',
@@ -232,7 +213,7 @@ export const foundationChemistry: Book = {
   discipline: 'chemistry',
   level: 'Absolute beginner → Class 12 first pass',
   description: 'The school-ladder opening of chemistry: matter and its purification, the measurement craft with the mole as the subject\u2019s arithmetic engine, atomic structure from Dalton to Bohr, the periodic table read at first-pass depth, bonding in its three classical dresses, acids and bases with water\u2019s chemistry, and the laboratory register the boards demand. Cross-references physical-chemistry, organic-chemistry and inorganic-chemistry (the branch deepenings); hands off to each honestly.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#facc15', '#713f12'],
   chapters,
 }
