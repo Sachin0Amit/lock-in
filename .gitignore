@@ -1070,3 +1070,13 @@ server.log
 !/scripts/gen_pf_harnesses.py
 !/scripts/assemble_pf1.py
 !/scripts/verify-pf-ch01.ts
+
+# physics run 3 e2e: generator + probes + driver
+!/scripts/gen-pf1-e2e.py
+!/scripts/e2e-pf1.sh
+!/scripts/e2e-pf-11.page.js
+!/scripts/e2e-pf-12.page.js
+!/scripts/e2e-pf-13.page.js
+!/scripts/e2e-pf-14.page.js
+!/scripts/e2e-pf-15.page.js
+!/scripts/e2e-pf-1R.page.js

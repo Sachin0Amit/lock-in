@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-01 19:49:44 (Asia/Kolkata)",
+  "generated": "2026-12-01 21:45:50 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -42066,41 +42066,403 @@
         "discipline": "physics",
         "level": "Absolute beginner → Class 10 (first pass)",
         "description": "The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "what-physics-measures",
             "title": "What Physics Measures",
             "summary": "The subject defined by what it measures: length, time, mass and the SI system built on them; the order-of-magnitude craft of estimation; and how a physical law differs from a guess. The reader leaves able to describe any quantity by unit, symbol and size.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Scope of Physics",
-              "The SI System",
-              "Estimation and Order of Magnitude",
-              "Laws, Theories and Guesses",
-              "Theoretical skills",
-              "Hydrodynamics",
-              "SI Prefixes",
-              "Elementary Trigonometry",
-              "Differentiation",
-              "How to Analyze and Draw the Graphs",
-              "Concepts",
-              "Troposphere",
-              "Stratosphere",
-              "Mesosphere",
-              "Ionosphere",
-              "Magnetization",
-              "Using and Converting Units\b",
-              "Physics and Its Role in Technology",
-              "The Physics Tool Kit",
-              "Inquiry 2: Collecting and processing data"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pf-the-scope-of-physics",
+                "number": "1.1",
+                "title": "The Scope of Physics",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6030,
+                "readMins": 30,
+                "concepts": [
+                  "scope of physics",
+                  "measurement",
+                  "length ladder",
+                  "mass ladder",
+                  "time ladder",
+                  "physics and technology",
+                  "interdisciplinary reach"
+                ],
+                "objectives": [
+                  "Describe any physical quantity by its unit, its symbol and its size",
+                  "Place objects on the length, mass and time ladders and count the orders of magnitude between them",
+                  "Explain why measurement, not machinery, defines the subject of physics",
+                  "Give concrete examples of physics-driven technology and of physics at work in neighbouring sciences"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "ncert-keph101-units",
+                  "hrw-fop-measurement"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 33,
+                  "callout": 5,
+                  "figure": 2,
+                  "terms": 2,
+                  "table": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 13
+              },
+              {
+                "id": "pf-the-si-system",
+                "number": "1.2",
+                "title": "The SI System: Length, Time, Mass",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6032,
+                "readMins": 30,
+                "concepts": [
+                  "SI system",
+                  "base quantities",
+                  "defining constants",
+                  "metre definition",
+                  "second definition",
+                  "kilogram redefinition",
+                  "SI prefixes",
+                  "unit conversion"
+                ],
+                "objectives": [
+                  "Name the seven SI base quantities and their units",
+                  "State the seven defining constants of the 2019 revision with their exact values",
+                  "Explain how fixing constants replaced the metre, second and kilogram artifacts",
+                  "Walk the SI prefix ladder from quecto to quetta and convert units by the factor-label method"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "ncert-keph101-units",
+                  "bipm-si-defining-constants",
+                  "nist-si-redefinition"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 32,
+                  "callout": 9,
+                  "terms": 2,
+                  "table": 2,
+                  "figure": 2,
+                  "equation": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "definition": 3,
+                  "insight": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 4,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 16,
+                "termsDefined": 12
+              },
+              {
+                "id": "pf-estimation-and-order-of-magnitude",
+                "number": "1.3",
+                "title": "Estimation and Order of Magnitude",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6065,
+                "readMins": 30,
+                "concepts": [
+                  "estimation",
+                  "order of magnitude",
+                  "powers of ten",
+                  "Fermi problem",
+                  "light-year",
+                  "parsec",
+                  "Eratosthenes",
+                  "astronomical distances"
+                ],
+                "objectives": [
+                  "Round any quantity to the nearest power of ten and state its order of magnitude",
+                  "Multiply and divide powers of ten with the exponent rules and use them on astronomical distances",
+                  "Derive the light-year, the astronomical unit and the parsec from exact definitions",
+                  "Reproduce the Eratosthenes shadow measurement as a chain of ratios",
+                  "Solve a Fermi problem by splitting it into factors whose product lands within an order of magnitude"
+                ],
+                "prerequisites": [
+                  "pf-the-si-system"
+                ],
+                "sources": [
+                  "hrw-fop-measurement",
+                  "ncert-keph101-units"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 33,
+                  "callout": 5,
+                  "terms": 2,
+                  "derivation": 4,
+                  "table": 1,
+                  "figure": 2,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "historical": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 11
+              },
+              {
+                "id": "pf-the-physicists-tool-kit",
+                "number": "1.4",
+                "title": "The Physicist’s Tool Kit",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6068,
+                "readMins": 30,
+                "concepts": [
+                  "trigonometry",
+                  "indirect measurement",
+                  "similar triangles",
+                  "graphs",
+                  "slope as rate",
+                  "area under curve",
+                  "rates of change",
+                  "data tables"
+                ],
+                "objectives": [
+                  "Use the three right-triangle ratios to turn an angle and one distance into another distance",
+                  "Recognize similar triangles as the engine behind shadow, parallax and scale drawings",
+                  "Read a position-time graph as a pattern and compute its slope as a rate with units",
+                  "Distinguish average rate over an interval from the instantaneous rate at a point",
+                  "Run the data cycle from collection through table and graph to an honest claim"
+                ],
+                "prerequisites": [
+                  "pf-the-si-system"
+                ],
+                "sources": [
+                  "hrw-fop-measurement"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 37,
+                  "callout": 6,
+                  "terms": 2,
+                  "equation": 1,
+                  "figure": 2,
+                  "example": 1,
+                  "table": 2,
+                  "derivation": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "pf-laws-theories-and-guesses",
+                "number": "1.5",
+                "title": "Laws, Theories and Guesses",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6490,
+                "readMins": 32,
+                "concepts": [
+                  "physical law",
+                  "hypothesis",
+                  "falsifiability",
+                  "theory",
+                  "measurement uncertainty",
+                  "pendulum inquiry",
+                  "pattern to law",
+                  "reproducibility"
+                ],
+                "objectives": [
+                  "Separate a hypothesis from a theory and from a physical law, and state what each may claim",
+                  "Run the falsifiability loop of hypothesis, prediction, measurement and verdict, and gate every claim with reproducibility",
+                  "Carry the pendulum inquiry from two stopwatch pairs to the square-root pattern, with the field set to 9.81 metres per second squared",
+                  "Quote every reading with its honest range and compute a fractional uncertainty as a percent",
+                  "Explain why laws get better rather than dead, and practice the ethics of the loop"
+                ],
+                "prerequisites": [
+                  "pf-estimation-and-order-of-magnitude",
+                  "pf-the-physicists-tool-kit"
+                ],
+                "sources": [
+                  "hrw-fop-measurement",
+                  "ncert-keph101-units"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 14,
+                  "callout": 6,
+                  "terms": 2,
+                  "list": 1,
+                  "figure": 2,
+                  "equation": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "pf-unit-1-completion-review",
+                "number": "1.R",
+                "title": "Unit 1 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4638,
+                "readMins": 23,
+                "concepts": [
+                  "unit review",
+                  "SI constants",
+                  "order of magnitude",
+                  "unit conversion",
+                  "trigonometric measurement",
+                  "inquiry loop",
+                  "formula cards"
+                ],
+                "objectives": [
+                  "Recount what each lesson of chapter 1 contributed to the single spine of measurement",
+                  "Recite the seven SI defining constants with exact values and name the base unit each anchors",
+                  "Re-derive the astronomical conversions and count decades across the three ladders",
+                  "Redo the chapter’s signature computations: the tangent height, the average-versus-instantaneous rates, and the pendulum law",
+                  "Preview honestly what chapter 2 will add: dimensions, significant figures and error craft"
+                ],
+                "prerequisites": [
+                  "pf-the-scope-of-physics",
+                  "pf-the-si-system",
+                  "pf-estimation-and-order-of-magnitude",
+                  "pf-the-physicists-tool-kit",
+                  "pf-laws-theories-and-guesses"
+                ],
+                "sources": [
+                  "ncert-keph101-units",
+                  "bipm-si-defining-constants"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 10,
+                  "callout": 2,
+                  "formula": 11,
+                  "terms": 1,
+                  "figure": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 35323
           },
           {
             "number": 2,
@@ -61093,14 +61455,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 550,
-      "totalLines": 317769,
+      "srcFilesTracked": 551,
+      "totalLines": 319298,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 276829,
+        "src/data/library (content model + books)": 278358,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -98992,34 +99354,242 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "7068cf483913e76ad965f0232ab8042b5d24ae2e",
+      "short": "7068cf4",
+      "date": "2026-12-01 14:20",
+      "message": "CHEMISTRY RUN 4 ledger close-out: PROGRESS +chemistryRun4; pointer -> RUN 5 (debt-first riders: the ch.2 e2e battery + VLM adjudication, then ch.3 'Atomic Structure at First Pass' whole with ITS step-(a) trim list banked); SOURCE_LOG run-4 provenance (six source keys + the seven-raster block with the rejection log); DETAILED_LOG + WORKLOG run-4 entries; WORK_INVENTORY regenerated; the ch.2 script whitelist (harness generator, assembler, verifier, ledger script, e2e generator + driver + seven probes)",
+      "filesChanged": 17,
+      "insertions": 1629,
+      "deletions": 52,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 805,
+          "del": 50
+        },
+        {
+          "path": "scripts/e2e-fchem-21.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-22.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-23.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-24.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-25.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-26.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-2R.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem2.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-fchem2-e2e.py",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "scripts/run4_fchem_ledgers.py",
+          "add": 138,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "12f29f26531586e329bedd98dcb1d5a90c4ed60f",
+      "short": "12f29f2",
+      "date": "2026-12-01 14:20",
+      "message": "CHEMISTRY RUN 4 push record: 224e32b..7068cf4 synced (ls-remote verified) — ch.2 'The Measurement Craft and the Mole' CLOSED COMPLETE 7/7 shipped and live (326 written lessons); pointer at RUN 5 (debt-first riders then ch.3 whole)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4183e2cf0eb2c55a8295fbaccaac867efb20619a",
+      "short": "4183e2c",
+      "date": "2026-12-01 15:57",
+      "message": "PHYSICS RUN 3 chapter close: foundation-physics ch.1 'What Physics Measures' CLOSED COMPLETE 6/6 and shipped — assemble_pf1.py built ch-01.ts (byte-pass-through, six seats, no duplicate consts — pf103/pf104 helpers renamed c3/pf3*/c4/pf4* at part level, pf102's 18 single-backslash KaTeX escapes doubled at part level); verify-pf-ch01 536/536 ALL GREEN (six seat sections re-reading the SHIPPED chapter + PT deep-JSON 6/6 + CLOSED-Z 100: ids/numbers/titles exact, word floors 6000x5+4000 (35,323 chapter words), six quiz keys pinned [2,0,1,3,0]/[1,3,2,0,1]/[0,1,3,2,3]/[3,0,2,1,2]/[1,2,0,3,1]/[2,3,1,0,3] pairwise distinct, 12 exercises x L1-L6 per seat, >=2 solution figures each, prereq chain, sources keys, leak-line absence, palette/KaTeX laws, book integration); book.ts swapped (chapter1 import, STATUS refreshed unquoted, book -> in-progress, plannedLessons folded — four spine titles + 16 leak lines gone); .gitignore whitelists the run-3 scripts",
+      "filesChanged": 17,
+      "insertions": 4075,
+      "deletions": 215,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf102.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf103.ts",
+          "add": 88,
+          "del": 88
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf104.ts",
+          "add": 85,
+          "del": 85
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf105.ts",
+          "add": 266,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf1R.ts",
+          "add": 274,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/v-pf101.ts",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/v-pf102.ts",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/v-pf103.ts",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/v-pf104.ts",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/v-pf105.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/v-pf1R.ts",
+          "add": 132,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pf1.py",
+          "add": 526,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_pf_harnesses.py",
+          "add": 45,
+          "del": 5
+        },
+        {
+          "path": "scripts/verify-pf-ch01.ts",
+          "add": 959,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/book.ts",
+          "add": 13,
+          "del": 35
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-01.ts",
+          "add": 1550,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 73,
+    "chaptersWritten": 74,
     "chaptersInProgress": 1,
-    "lessonsWritten": 326,
-    "wordsAuthored": 2312909,
-    "termsDefined": 2984,
-    "quizItems": 1630,
-    "exerciseQuestions": 4453,
+    "lessonsWritten": 332,
+    "wordsAuthored": 2348232,
+    "termsDefined": 3040,
+    "quizItems": 1660,
+    "exerciseQuestions": 4532,
     "blockTotals": {
-      "para": 6488,
-      "callout": 2391,
-      "heading": 2267,
-      "list": 386,
-      "terms": 391,
+      "para": 6647,
+      "callout": 2424,
+      "heading": 2309,
+      "list": 389,
+      "terms": 402,
       "image": 26,
-      "equation": 602,
-      "figure": 1032,
-      "derivation": 731,
-      "table": 628,
-      "example": 1838,
-      "quiz": 326,
-      "exercises": 326,
-      "formula": 1379,
+      "equation": 605,
+      "figure": 1043,
+      "derivation": 740,
+      "table": 636,
+      "example": 1843,
+      "quiz": 332,
+      "exercises": 332,
+      "formula": 1390,
       "algorithm": 66
     }
   }

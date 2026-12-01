@@ -358,13 +358,13 @@
       {
         "id": "foundation-physics",
         "title": "Foundation Physics",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
-        "lessonsWritten": 0,
+        "chaptersWritten": 1,
+        "lessonsWritten": 6,
         "lessonsPlanned": 40,
         "termsAvailableForFlashcards": 0,
-        "notes": "PLANNED (full-shelf pass 2026-11-16) — 10 ch / 40 planned lessons, `pf-` prefix reserved; research: NCERT 9-10 register + JEE/NEET Unit 1, web. Authoring opens in backlog order after Advanced Algebra completes."
+        "notes": "IN-PROGRESS (PHYSICS RUN 3, 2026-12-01) — ch.1 'What Physics Measures' CLOSED COMPLETE 6/6 (~35,323 words, verify-pf-ch01 536/536, e2e 270/270); ch.2 'Dimensions and Errors' next (6 planned lessons)"
       },
       {
         "id": "mechanics",
@@ -2133,7 +2133,7 @@
     "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
     "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
   },
-  "lastCompleted": "exam-gap lane run 1 (2026-11-29): STATISTICS ch.1 'Data and Its Shapes' CLOSED COMPLETE 3 of 3 + the world-exam research pass (3 exams added to the registry, 2 upgraded, AP Precalculus added)",
+  "lastCompleted": "physics lane run 3 (2026-12-01): foundation-physics ch.1 'What Physics Measures' CLOSED COMPLETE 6 of 6 and shipped (~35,323 chapter words; verify-pf-ch01 536/536; e2e 270/270; VLM light+dark PASS)",
   "run55Extras": {
     "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
     "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -3184,5 +3184,12 @@
     "figures": "the v9.7 three-instrument law applied at AUTHORING time: 3 body SVGs per content seat (SI-unit map, precision-vs-accuracy targets, sig-fig ladder; four-laws timeline, multiple-proportions bars, combining volumes; mole-ladder map, composition bars, empirical flow; stoichiometry flow, limiting-reagent bars, conservation bars; five-term map, dilution bars, temperature panel; census tree, propane walk, ionic panel) + 2 for the review (mega-map, honest-floors panel); 7 AI rasters (z-ai image CLI, 1344x768, webp q88 under public/figures/foundation-chemistry/) ALL cleared the NO-WATERMARK GATE by native-resolution inspection — the balance scene REGENERATED once after a pseudo-text rejection; solution SVG figures on the L3/L5 questions",
     "deferrals": "the full e2e battery (7 lessons x 3 viewports) + the VLM adjudication RIDE RUN 5 as debt-first riders (the RUN 3 honest-deferral precedent; the run-end push and ledger law bind FIRST)",
     "next": "RUN 5 opens ch.3 'Atomic Structure at First Pass' whole (six-seat+review swarm per the whole-chapter cadence; trim ITS plannedLessons Drive-TOC leaks at ITS step (a); the Dalton-to-Bohr register)"
+  },
+  "physicsRun3": {
+    "run": "PHYSICS RUN 3 (2026-12-01, the 20:35 IST fire, job 557872 — the physics lane's third honored fire, payload re-carried to protocol v9.7)",
+    "shipped": "foundation-physics ch.1 'What Physics Measures' CLOSED COMPLETE 6/6 and SHIPPED — the chapter the runs 1-2 bank built: seats 1.5 + 1.R authored this run (part-pf105.ts 1.5 'Laws, Theories and Guesses', 6,490 words, quiz key [1,2,0,3,1], one derivation, 2 body + 2 solution figures, agent-written first-try on the smaller-spec retry after one empty response; part-pf1R.ts 1.R 'Unit 1 Completion Review', 4,638 words, key [2,3,1,0,3], 11 formula cards + the unit map figure, 2 solution figures, agent-written first try); the bank's four seats re-verified (v-pf101 12/12+62/62, v-pf102 15/15+64/64, v-pf103 13/13+56/56, v-pf104 13/13+56/56); assemble_pf1.py built ch-01.ts byte-pass-through (six seats, no duplicate consts — pf103/pf104 helpers renamed c3/pf3*/c4/pf4* at part level; pf102's 18 single-backslash KaTeX escapes doubled at part level); verify-pf-ch01.ts 536/536 ALL GREEN (six seat sections re-reading the SHIPPED chapter + PT deep-JSON 6/6 + CLOSED-Z 100); book.ts swapped (chapter1 import, STATUS refreshed unquoted, book -> in-progress, plannedLessons folded: the four real spine titles as written lessons + the SIXTEEN Drive-TOC leak lines trimmed)",
+    "gates": "tsc lane-scoped 0 errors (physics non-wip); eslint 0 errors (5 pre-existing sibling warnings); lib:pack + lib:check PASS (269 books / 332 written, +6 exactly / 9,637 planned); bun install + prisma generate re-hydrated the recycled sandbox; dev routes 200 x6; e2e-pf1.sh 270 PASS / 0 FAIL (six lessons x desktop 1280 / mobile 390 / dark, quiz 5/5 live on the intended keys, solution figures expand, 0 raw $ in text and SVGs, no overflow, 0 console errors); VLM light+dark PASS on the new seats' figure regions (inquiry loop, pendulum pair, unit map); ~35,323 chapter words",
+    "chapterWords": 35323,
+    "next": "PHYSICS RUN 4 opens ch.2 'Dimensions and Errors' whole (the pointer carries the step-(a) trim list, the reference-scan-first recipe and the swarm law)"
   }
 }
