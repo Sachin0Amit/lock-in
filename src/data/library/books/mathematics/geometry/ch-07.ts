@@ -45,19 +45,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* hue-shifted to the circle-theorem chapter)                          */
 /* ------------------------------------------------------------------ */
 const c71 = {
-  ink: '#0c4a6e', // primary text — deep sky ink
-  mid: '#0369a1', // mid sky — circles, axes
+  ink: '#166534', // primary text — deep sky ink
+  mid: '#0d9488', // mid sky — circles, axes
   teal: '#0e7490', // captions, arcs, secondary structure
   amber: '#d97706', // hypotenuses, motion arrows, connectors
   orange: '#ea580c', // ticks, highlights, key values
   red: '#dc2626', // centres / midpoints / right angles
   green: '#16a34a', // verdicts, bisectors, structure strokes
-  panel: '#e0f2fe', // sky tinted fill
+  panel: '#fef3c7', // sky tinted fill
   panel2: '#fef3c7', // amber tinted fill
-  sep: '#bae6fd', // light separators (bar fills)
-  faint: '#7dd3fc', // faint dots, grids
+  sep: '#fcd34d', // light separators (bar fills)
+  faint: '#5eead4', // faint dots, grids
   white: '#ffffff',
-  paper: '#f0f9ff',
+  paper: '#ffedd5',
 }
 const f71 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1383,19 +1383,19 @@ export const lessonGeo701: Lesson = {
 /* the angles-in-a-circle seat of the circle-theorem chapter)          */
 /* ------------------------------------------------------------------ */
 const c72 = {
-  ink: '#4c1d95', // primary text — deep violet ink
-  mid: '#5b21b6', // mid violet — circles, axes
-  teal: '#6d28d9', // captions, arcs, secondary structure
+  ink: '#14532d', // primary text — deep violet ink
+  mid: '#d97706', // mid violet — circles, axes
+  teal: '#0f766e', // captions, arcs, secondary structure
   amber: '#d97706', // hypotenuses, motion arrows, connectors
   orange: '#ea580c', // ticks, highlights, key values
   red: '#dc2626', // centres / midpoints / right angles
   green: '#16a34a', // verdicts, bisectors, structure strokes
-  panel: '#ede9fe', // violet tinted fill
+  panel: '#ffedd5', // violet tinted fill
   panel2: '#fef3c7', // amber tinted fill
-  sep: '#ddd6fe', // light separators (bar fills)
-  faint: '#c4b5fd', // faint dots, grids
+  sep: '#fcd34d', // light separators (bar fills)
+  faint: '#fcd34d', // faint dots, grids
   white: '#ffffff',
-  paper: '#f5f3ff',
+  paper: '#ffedd5',
 }
 const f72 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -5739,19 +5739,19 @@ export const lessonGeo704: Lesson = {
 /* hue-shifted to the power-of-a-point seat of the circle chapter)     */
 /* ------------------------------------------------------------------ */
 const c75 = {
-  ink: '#4a044e', // primary text — deep fuchsia ink
-  mid: '#a21caf', // mid fuchsia — circles, axes
-  teal: '#86198f', // captions, light strokes, secondary structure
+  ink: '#14532d', // primary text — deep fuchsia ink
+  mid: '#d97706', // mid fuchsia — circles, axes
+  teal: '#0f766e', // captions, light strokes, secondary structure
   amber: '#d97706', // tangents, motion arrows, connectors
   orange: '#ea580c', // secants, ticks, highlights, key values
   red: '#dc2626', // centres / marked points / right angles
   green: '#16a34a', // structure strokes — bisectors, verdicts, the radical axis
-  panel: '#fae8ff', // fuchsia tinted fill
+  panel: '#fef3c7', // fuchsia tinted fill
   panel2: '#fef3c7', // amber tinted fill
-  sep: '#f5d0fe', // light separators (bar fills)
-  faint: '#f0abfc', // faint dots, grids
+  sep: '#fcd34d', // light separators (bar fills)
+  faint: '#5eead4', // faint dots, grids
   white: '#ffffff',
-  paper: '#fdf4ff',
+  paper: '#fffdf5',
 }
 const f75 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -9623,19 +9623,19 @@ export const lessonGeo707: Lesson = {
 /* the triangle-centre chapter of the circle book)                     */
 /* ------------------------------------------------------------------ */
 const c78 = {
-  ink: '#0f172a', // primary text — deep slate ink
-  mid: '#334155', // mid slate — triangle edges, structure
-  teal: '#475569', // captions, Euler line, secondary structure
+  ink: '#14532d', // primary text — deep slate ink
+  mid: '#0f766e', // mid slate — triangle edges, structure
+  teal: '#0f766e', // captions, Euler line, secondary structure
   amber: '#d97706', // medians, centroid, incircle
   orange: '#ea580c', // accent — radii, highlights, excircles
   red: '#dc2626', // orthocentre, altitudes, marked points
   green: '#16a34a', // circumcentre, bisectors, the nine-point circle
-  panel: '#e2e8f0', // slate tinted fill
+  panel: '#f5f5f4', // slate tinted fill
   panel2: '#fef3c7', // amber tinted fill (inset)
-  sep: '#cbd5e1', // light separators (panel frames)
-  faint: '#94a3b8', // faint grids, ghost circles
+  sep: '#ccfbf1', // light separators (panel frames)
+  faint: '#5eead4', // faint grids, ghost circles
   white: '#ffffff',
-  paper: '#f8fafc',
+  paper: '#fffdf5',
 }
 const f78 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

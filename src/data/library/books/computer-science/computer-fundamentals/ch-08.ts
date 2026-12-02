@@ -80,7 +80,7 @@ const f81 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf81T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* small numbered badge — the flag/gate counter used across the figures */
@@ -120,7 +120,7 @@ const cf81LadderSvg = (): string => {
     s.push(cf81Badge(32, rowTop + 15, i + 1))
     s.push(cf81T(205, rowTop + 13, 10, c81.ink, 'end', r.name, true))
     s.push(cf81T(205, rowTop + 27, 9, c81.tealInk, 'end', r.sub))
-    s.push(`<rect x="${barX}" y="${rowTop}" width="${bw.toFixed(1)}" height="30" rx="4" fill="${c81.panelB}" stroke="${r.col}" stroke-width="2.5"/>`)
+    s.push(`<rect x="${barX}" y="${rowTop}" width="${bw.toFixed(1)}" height="30" rx="4" fill="${c81.panelB}" stroke="${r.col}" stroke-width="2"/>`)
     s.push(cf81T(barX + bw + 10, rowTop + 20, 10, c81.ink, 'start', r.time, true))
   }
   s.push(cf81T(360, 185, 9, c81.accent, 'start', 'faster rig: 10^9 to 10^12 per second'))
@@ -143,10 +143,10 @@ const cf81AnatomySvg = (): string => {
   s.push(cf81T(W / 2, 24, 12, c81.teal, 'middle', 'THE PHISHING ANATOMY BOARD - ONE MESSAGE, FIVE FLAGS', true))
   s.push(cf81T(W / 2, 42, 9.5, c81.tealInk, 'middle', 'a composed witness - our own drawing, no real brand names'))
   /* the message panel */
-  s.push(`<rect x="20" y="62" width="400" height="330" rx="10" fill="${c81.white}" stroke="${c81.struct}" stroke-width="2.5"/>`)
+  s.push(`<rect x="20" y="62" width="400" height="330" rx="10" fill="${c81.white}" stroke="${c81.struct}" stroke-width="2"/>`)
   s.push(`<rect x="20" y="62" width="400" height="26" rx="10" fill="${c81.tealInk}"/>`)
   s.push(cf81T(220, 79, 9.5, c81.white, 'middle', 'NEW MESSAGE - composed witness', true))
-  s.push(cf81T(32, 106, 9.5, c81.ink, 'start', 'From: Your Bank <billing@yourbank-secure.net>', true))
+  s.push(cf81T(32, 106, 9.5, c81.ink, 'start', 'From: Your Bank &lt;billing@yourbank-secure.net&gt;', true))
   s.push(cf81T(32, 126, 9.5, c81.ink, 'start', 'Subject: ACT NOW - account closes in 24 hours'))
   s.push(`<line x1="32" y1="136" x2="408" y2="136" stroke="${c81.teal}" stroke-width="1"/>`)
   s.push(cf81T(32, 154, 9.5, c81.ink, 'start', 'Dear Customer,'))
@@ -214,7 +214,7 @@ const cf81FactorsSvg = (): string => {
     { cx: 570, cy: 290, title: 'INHERENCE', gloss: 'something you are', ex: 'fingerprint, face, voice', fill: c81.white, stroke: c81.teal },
   ]
   for (const card of cards) {
-    s.push(`<rect x="${card.cx - 110}" y="${card.cy - 32}" width="220" height="64" rx="8" fill="${card.fill}" stroke="${card.stroke}" stroke-width="2.5"/>`)
+    s.push(`<rect x="${card.cx - 110}" y="${card.cy - 32}" width="220" height="64" rx="8" fill="${card.fill}" stroke="${card.stroke}" stroke-width="2"/>`)
     s.push(cf81T(card.cx, card.cy - 10, 10.5, c81.ink, 'middle', card.title, true))
     s.push(cf81T(card.cx, card.cy + 6, 9.5, c81.tealInk, 'middle', card.gloss))
     s.push(cf81T(card.cx, card.cy + 22, 9, c81.tealInk, 'middle', card.ex))
@@ -244,7 +244,7 @@ const cf81RingsSvg = (): string => {
   s.push(cf81T(W / 2, 42, 9.5, c81.tealInk, 'middle', 'no single wall: each ring blunts what slips past the last'))
   const ringCols = [c81.teal, c81.conn, c81.accent, c81.struct]
   for (let i = 0; i < radii.length; i++) {
-    s.push(`<circle cx="${cx}" cy="${cy}" r="${radii[i]}" fill="${i === 0 ? c81.paper : 'none'}" stroke="${ringCols[i]}" stroke-width="3"/>`)
+    s.push(`<circle cx="${cx}" cy="${cy}" r="${radii[i]}" fill="${i === 0 ? c81.paper : 'none'}" stroke="${ringCols[i]}" stroke-width="2.5"/>`)
   }
   s.push(cf81T(cx, cy - 4, 10, c81.ink, 'middle', 'YOUR', true))
   s.push(cf81T(cx, cy + 10, 10, c81.ink, 'middle', 'DATA', true))
@@ -258,7 +258,7 @@ const cf81RingsSvg = (): string => {
   for (let i = 0; i < legend.length; i++) {
     const y0 = 66 + i * 66
     s.push(`<rect x="396" y="${y0}" width="348" height="52" rx="8" fill="${c81.white}" stroke="${legend[i].col}" stroke-width="2"/>`)
-    s.push(`<rect x="408" y="${y0 + 16}" width="24" height="20" rx="4" fill="${c81.panelB}" stroke="${legend[i].col}" stroke-width="2.5"/>`)
+    s.push(`<rect x="408" y="${y0 + 16}" width="24" height="20" rx="4" fill="${c81.panelB}" stroke="${legend[i].col}" stroke-width="2"/>`)
     s.push(cf81T(444, y0 + 22, 10, c81.ink, 'start', legend[i].name, true))
     s.push(cf81T(444, y0 + 40, 9, c81.tealInk, 'start', legend[i].cue))
   }
@@ -383,7 +383,7 @@ const cf81TriageSvg = (): string => {
     }
   }
   /* the verdict panel */
-  s.push(`<rect x="600" y="62" width="140" height="240" rx="8" fill="${c81.panelA}" stroke="${c81.accent}" stroke-width="2.5"/>`)
+  s.push(`<rect x="600" y="62" width="140" height="240" rx="8" fill="${c81.panelA}" stroke="${c81.accent}" stroke-width="2"/>`)
   s.push(cf81T(670, 90, 10, c81.warn, 'middle', 'ANY NO', true))
   s.push(cf81T(670, 106, 10, c81.warn, 'middle', 'means STOP', true))
   s.push(cf81T(670, 136, 9, c81.ink, 'middle', 'do not click'))
@@ -1052,9 +1052,9 @@ function cf82N(v: number): string {
   return v.toFixed(2).replace(/0+$/, '').replace(/\.$/, '')
 }
 
-/* plain <text> - always carries x, y and font-size so audits can parse it */
+/* plain <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"> - always carries x, y and font-size so audits can parse it */
 function cf82T(x: number, y: number, txt: string, size = 10, fill = c82.ink, anchor = 'start', bold = false): string {
-  return `<text x="${cf82N(x)}" y="${cf82N(y)}" font-family="${f82}" font-size="${cf82N(size)}" fill="${fill}"${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}${bold ? ' font-weight="bold"' : ''}>${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cf82N(x)}" y="${cf82N(y)}" font-family="${f82}" font-size="${cf82N(size)}" fill="${fill}"${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}${bold ? ' font-weight="bold"' : ''}>${txt}</text>`
 }
 
 /* horizontal gap bracket with end ticks */
@@ -1961,7 +1961,7 @@ const f83 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf83T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* small numbered badge — the stop counter used across the figures */
@@ -2270,7 +2270,7 @@ const cf83LadderSvg = (): string => {
     const bw = 80 + ((logs[i] - minLog) / (maxLog - minLog)) * barSpan
     s.push(cf83T(150, top + 14, 10, c83.ink, 'end', r.name, true))
     s.push(cf83T(150, top + 28, 9, c83.tealInk, 'end', r.pow))
-    s.push(`<rect x="${barX}" y="${top}" width="${bw.toFixed(1)}" height="32" rx="4" fill="${c83.panelB}" stroke="${i === 3 ? c83.accent : c83.teal}" stroke-width="2.5"/>`)
+    s.push(`<rect x="${barX}" y="${top}" width="${bw.toFixed(1)}" height="32" rx="4" fill="${c83.panelB}" stroke="${i === 3 ? c83.accent : c83.teal}" stroke-width="2"/>`)
     s.push(cf83T(barX + bw + 12, top + 14, 10, c83.ink, 'start', r.val, true))
     s.push(cf83T(barX + bw + 12, top + 28, 9, c83.conn, 'start', r.gap))
   })
@@ -2970,7 +2970,7 @@ function cf8REsc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 function cf8RT(x: number, y: number, s: string, size: number, fill: string, anchor: string, weight = '400'): string {
-  return `<text x="${x}" y="${y}" font-family="${f8R}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${cf8REsc(s)}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f8R}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${cf8REsc(s)}</text>`
 }
 function cf8RBox(x: number, y: number, w: number, h: number, fill: string, stroke: string, rx = 8): string {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`

@@ -55,7 +55,7 @@ const c101 = {
 const f101 = 'ui-sans-serif, system-ui, sans-serif'
 
 function in101Txt(x: number, y: number, s: string, size: number, color: string, anchor = 'middle', weight = '400'): string {
-  return `<text x="${x}" y="${y}" font-family="${f101}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f101}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 }
 function in101ArrowDef(): string {
   return `<defs><marker id="aa101Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="${c101.conn}"/></marker></defs>`
@@ -165,7 +165,7 @@ function in101AmgmSvg(): string {
     out.push(`<line x1="${ox - 5}" y1="${Y(ty).toFixed(1)}" x2="${ox}" y2="${Y(ty).toFixed(1)}" stroke="${c101.conn}" stroke-width="1.3"/>`)
     out.push(in101Txt(ox - 12, Y(ty) + 4, `${ty}`, 11.5, c101.mid, 'end'))
   }
-  out.push(`<polyline points="${pts.trim()}" fill="none" stroke="${c101.accent}" stroke-width="2.4"/>`)
+  out.push(`<polyline points="${pts.trim()}" fill="none" stroke="${c101.accent}" stroke-width="2"/>`)
   out.push(`<line x1="${X(0)}" y1="${Y(9).toFixed(1)}" x2="${X(6).toFixed(1)}" y2="${Y(9).toFixed(1)}" stroke="${c101.teal}" stroke-width="1.8" stroke-dasharray="7 5"/>`)
   out.push(`<circle cx="${X(3).toFixed(1)}" cy="${Y(9).toFixed(1)}" r="5.5" fill="${c101.accent}" stroke="${c101.white}" stroke-width="1.4"/>`)
   out.push(in101Txt(X(5.05), Y(5.05) - 12, 'y = x(6 − x)', 13.5, c101.accent, 'start', '600'))
@@ -738,7 +738,7 @@ const c102 = {
 const f102 = 'ui-sans-serif, system-ui, sans-serif'
 
 function fn102Txt(x: number, y: number, s: string, size: number, color: string, anchor = 'middle', weight = '400'): string {
-  return `<text x="${x}" y="${y}" font-family="${f102}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f102}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 }
 function fn102ArrowDef(): string {
   return `<defs><marker id="fn102Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="${c102.conn}"/></marker></defs>`
@@ -815,8 +815,8 @@ function fn102SqueezeSvg(): string {
   const c = 2 * Math.sqrt(2) // 2.8284271...
   const xOf = (v: number) => 90 + (v - 2.81) * (460 - 90) / (2.85 - 2.81)
   const bands = [
-    { lo: 2.82, hi: 2.84, y: 70, lab: 'brackets 1.41 < √2 < 1.42' },
-    { lo: 2.8284, hi: 2.8286, y: 140, lab: 'brackets 1.4142 < √2 < 1.4143' },
+    { lo: 2.82, hi: 2.84, y: 70, lab: 'brackets 1.41 &lt; √2 &lt; 1.42' },
+    { lo: 2.8284, hi: 2.8286, y: 140, lab: 'brackets 1.4142 &lt; √2 &lt; 1.4143' },
   ]
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Nested squeeze bands on f of the square root of 2: the wide band 2.82 to 2.84 and the narrow band 2.8284 to 2.8286 both close on the single survivor 2.8284271.">`,
@@ -910,7 +910,7 @@ function fn102ExSqueezeSvg(): string {
   const xOf = (v: number) => 110 + (v - 2.826) * (460 - 110) / (2.832 - 2.826)
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The exercise bracket: 1.414 below square root 2 below 1.415 traps f of root 2 between 2.828 and 2.830, closing on 2.8284271.">`,
-    fn102Txt(W / 2, 26, 'the bracket 1.414 < √2 < 1.415', 13.5, c102.tealInk, 'middle', '600'),
+    fn102Txt(W / 2, 26, 'the bracket 1.414 &lt; √2 &lt; 1.415', 13.5, c102.tealInk, 'middle', '600'),
     `<rect x="${xOf(2.828).toFixed(1)}" y="58" width="${(xOf(2.830) - xOf(2.828)).toFixed(1)}" height="36" rx="6" fill="${c102.panelA}" stroke="${c102.accent}" stroke-width="1.4"/>`,
     fn102Txt(xOf(2.828) - 8, 81, '2.828', 12, c102.ink, 'end', '600'),
     fn102Txt(xOf(2.830) + 8, 81, '2.830', 12, c102.ink, 'start', '600'),
@@ -1365,19 +1365,19 @@ function syn103Wiring(): string {
   const hand = ['tools', 'closure', 'bounds', 'pricing', 'precision', 'proof', 'expansion', 'deepening', 'the map']
   let s = '<svg role="img" aria-label="The wiring of the book: ten chapter stations on one rail, each handing a tool to the next, with each station witness printed beneath" viewBox="0 0 920 208" xmlns="http://www.w3.org/2000/svg">'
   s += '<defs><marker id="awWire" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="' + SYN.conn + '"/></marker></defs>'
-  s += '<text x="460" y="18" text-anchor="middle" font-size="12.5" font-weight="bold" fill="' + SYN.accent + '">THE WIRING — one rail, ten stations, every handoff a tool the next chapter assumes</text>'
-  s += '<line x1="' + (x0 - 20) + '" y1="' + railY + '" x2="' + (x1 + 14) + '" y2="' + railY + '" stroke="' + SYN.conn + '" stroke-width="2.4" marker-end="url(#awWire)"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="18" text-anchor="middle" font-size="12.5" font-weight="bold" fill="' + SYN.accent + '">THE WIRING — one rail, ten stations, every handoff a tool the next chapter assumes</text>'
+  s += '<line x1="' + (x0 - 20) + '" y1="' + railY + '" x2="' + (x1 + 14) + '" y2="' + railY + '" stroke="' + SYN.conn + '" stroke-width="2" marker-end="url(#awWire)"/>'
   for (let i = 0; i < n; i++) {
     const x = x0 + i * step
     if (i < n - 1) {
       const hx = x0 + (i + 0.5) * step
-      s += '<text x="' + hx.toFixed(1) + '" y="' + (railY - 26) + '" text-anchor="middle" font-size="10.5" font-weight="bold" fill="' + SYN.conn + '">' + hand[i] + '</text>'
+      s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + hx.toFixed(1) + '" y="' + (railY - 26) + '" text-anchor="middle" font-size="10.5" font-weight="bold" fill="' + SYN.conn + '">' + hand[i] + '</text>'
     }
     s += '<circle cx="' + x.toFixed(1) + '" cy="' + railY + '" r="15" fill="' + SYN.structure + '" stroke="' + SYN.primary + '" stroke-width="1.6"/>'
-    s += '<text x="' + x.toFixed(1) + '" y="' + (railY + 4.5) + '" text-anchor="middle" font-size="11.5" font-weight="bold" fill="' + SYN.white + '">' + st[i][0] + '</text>'
-    s += '<text x="' + x.toFixed(1) + '" y="' + (railY + 36) + '" text-anchor="middle" font-size="11" font-weight="bold" fill="' + SYN.primary + '">' + st[i][1] + '</text>'
-    s += '<text x="' + x.toFixed(1) + '" y="' + (railY + 50) + '" text-anchor="middle" font-size="9.5" fill="' + SYN.mid + '">' + st[i][2] + '</text>'
-    s += '<text x="' + x.toFixed(1) + '" y="' + (railY + 64) + '" text-anchor="middle" font-size="9" fill="' + SYN.tealInk + '">' + st[i][3] + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + x.toFixed(1) + '" y="' + (railY + 4.5) + '" text-anchor="middle" font-size="11.5" font-weight="bold" fill="' + SYN.white + '">' + st[i][0] + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + x.toFixed(1) + '" y="' + (railY + 36) + '" text-anchor="middle" font-size="11" font-weight="bold" fill="' + SYN.primary + '">' + st[i][1] + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + x.toFixed(1) + '" y="' + (railY + 50) + '" text-anchor="middle" font-size="9.5" fill="' + SYN.mid + '">' + st[i][2] + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + x.toFixed(1) + '" y="' + (railY + 64) + '" text-anchor="middle" font-size="9" fill="' + SYN.tealInk + '">' + st[i][3] + '</text>'
   }
   s += '</svg>'
   return s
@@ -1397,17 +1397,17 @@ function syn103Ledger(): string {
   ]
   let s = '<svg role="img" aria-label="The honesty ledger as a two-column diagram: six deferred promises on the left, each joined by an arrow to the door that owns it on the right" viewBox="0 0 920 336" xmlns="http://www.w3.org/2000/svg">'
   s += '<defs><marker id="awLedger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="' + SYN.conn + '"/></marker></defs>'
-  s += '<text x="460" y="18" text-anchor="middle" font-size="12.5" font-weight="bold" fill="' + SYN.accent + '">THE HONESTY LEDGER — every deferred proof has an address</text>'
-  s += '<text x="40" y="46" font-size="12" font-weight="bold" fill="' + SYN.primary + '">THE PROMISE — used, never proved</text>'
-  s += '<text x="560" y="46" font-size="12" font-weight="bold" fill="' + SYN.tealInk + '">THE DOOR THAT OWNS IT</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="18" text-anchor="middle" font-size="12.5" font-weight="bold" fill="' + SYN.accent + '">THE HONESTY LEDGER — every deferred proof has an address</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="46" font-size="12" font-weight="bold" fill="' + SYN.primary + '">THE PROMISE — used, never proved</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="46" font-size="12" font-weight="bold" fill="' + SYN.tealInk + '">THE DOOR THAT OWNS IT</text>'
   for (let i = 0; i < rows.length; i++) {
     const y = 66 + i * 44
     s += '<line x1="500" y1="' + (y + 19) + '" x2="552" y2="' + (y + 19) + '" stroke="' + SYN.conn + '" stroke-width="1.8" marker-end="url(#awLedger)"/>'
     s += '<rect x="40" y="' + y + '" width="460" height="38" rx="6" fill="' + SYN.panelA + '" stroke="' + SYN.sep + '" stroke-width="1.4"/>'
-    s += '<text x="52" y="' + (y + 17) + '" font-size="10.8" fill="' + SYN.primary + '">' + rows[i][0] + '</text>'
-    s += '<text x="52" y="' + (y + 31) + '" font-size="9.2" fill="' + SYN.mid + '">used in this book · proved nowhere in it</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="' + (y + 17) + '" font-size="10.8" fill="' + SYN.primary + '">' + rows[i][0] + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="' + (y + 31) + '" font-size="9.2" fill="' + SYN.mid + '">used in this book · proved nowhere in it</text>'
     s += '<rect x="560" y="' + y + '" width="320" height="38" rx="6" fill="' + SYN.panelB + '" stroke="' + SYN.sep + '" stroke-width="1.4"/>'
-    s += '<text x="572" y="' + (y + 24) + '" font-size="13.5" font-weight="bold" fill="' + SYN.tealInk + '">' + rows[i][1] + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="572" y="' + (y + 24) + '" font-size="13.5" font-weight="bold" fill="' + SYN.tealInk + '">' + rows[i][1] + '</text>'
   }
   s += '</svg>'
   return s
@@ -1421,21 +1421,21 @@ function syn103Chain(): string {
   const cy0 = 158
   const r = 52
   let s = '<svg role="img" aria-label="The max-chain: one central question x(6-x) connected to three register boxes, AM-GM, discriminant and completed square, each certifying the same maximum 9 at x = 3" viewBox="0 0 920 302" xmlns="http://www.w3.org/2000/svg">'
-  s += '<text x="460" y="22" text-anchor="middle" font-size="12.5" font-weight="bold" fill="' + SYN.accent + '">ONE QUESTION · THREE REGISTERS · max x(6−x) = 9 at x = 3</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="22" text-anchor="middle" font-size="12.5" font-weight="bold" fill="' + SYN.accent + '">ONE QUESTION · THREE REGISTERS · max x(6−x) = 9 at x = 3</text>'
   // connectors first (behind)
   s += '<line x1="' + (cx0 - 44) + '" y1="' + (cy0 - 30) + '" x2="352" y2="96" stroke="' + SYN.conn + '" stroke-width="1.8"/>'
   s += '<line x1="' + (cx0 - 44) + '" y1="' + (cy0 + 30) + '" x2="352" y2="240" stroke="' + SYN.conn + '" stroke-width="1.8"/>'
   s += '<line x1="' + (cx0 + r) + '" y1="' + cy0 + '" x2="568" y2="' + cy0 + '" stroke="' + SYN.conn + '" stroke-width="1.8"/>'
   // central node
   s += '<circle cx="' + cx0 + '" cy="' + cy0 + '" r="' + r + '" fill="' + SYN.structure + '" stroke="' + SYN.primary + '" stroke-width="2"/>'
-  s += '<text x="' + cx0 + '" y="' + (cy0 - 2) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="' + SYN.white + '">x(6−x)</text>'
-  s += '<text x="' + cx0 + '" y="' + (cy0 + 16) + '" text-anchor="middle" font-size="10" fill="' + SYN.white + '">maximise it</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + cx0 + '" y="' + (cy0 - 2) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="' + SYN.white + '">x(6−x)</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + cx0 + '" y="' + (cy0 + 16) + '" text-anchor="middle" font-size="10" fill="' + SYN.white + '">maximise it</text>'
   // register boxes
   const box = (x: number, y: number, head: string, l2: string, l3: string) => {
     let b = '<rect x="' + x + '" y="' + y + '" width="304" height="76" rx="8" fill="' + SYN.panelA + '" stroke="' + SYN.sep + '" stroke-width="1.5"/>'
-    b += '<text x="' + (x + 14) + '" y="' + (y + 20) + '" font-size="10.5" font-weight="bold" fill="' + SYN.mid + '">' + head + '</text>'
-    b += '<text x="' + (x + 14) + '" y="' + (y + 42) + '" font-size="12" font-weight="bold" fill="' + SYN.primary + '">' + l2 + '</text>'
-    b += '<text x="' + (x + 14) + '" y="' + (y + 62) + '" font-size="10" fill="' + SYN.tealInk + '">' + l3 + '</text>'
+    b += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 14) + '" y="' + (y + 20) + '" font-size="10.5" font-weight="bold" fill="' + SYN.mid + '">' + head + '</text>'
+    b += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 14) + '" y="' + (y + 42) + '" font-size="12" font-weight="bold" fill="' + SYN.primary + '">' + l2 + '</text>'
+    b += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 14) + '" y="' + (y + 62) + '" font-size="10" fill="' + SYN.tealInk + '">' + l3 + '</text>'
     return b
   }
   s += box(48, 58, 'REGISTER 1 · AM–GM (ch. 4)', 'x(6−x) ≤ ((x + (6−x))/2)² = 3² = 9', 'equality when the two parts agree: x = 3')
@@ -1457,20 +1457,20 @@ function syn103Pen(): string {
   s += '<rect x="8" y="8" width="444" height="284" fill="' + SYN.white + '"/>'
   s += '<line x1="' + X(-1) + '" y1="' + Y(0) + '" x2="' + X(11) + '" y2="' + Y(0) + '" stroke="' + SYN.mid + '" stroke-width="1.4"/>'
   s += '<line x1="' + X(0) + '" y1="' + Y(-8) + '" x2="' + X(0) + '" y2="' + Y(55) + '" stroke="' + SYN.mid + '" stroke-width="1.4"/>'
-  s += '<text x="' + (X(11) - 4) + '" y="' + (Y(0) + 16) + '" font-size="11" fill="' + SYN.primary + '">x</text>'
-  s += '<text x="' + (X(0) - 14) + '" y="' + (Y(55) + 12) + '" font-size="11" fill="' + SYN.primary + '">A</text>'
-  s += '<path d="' + syn103Poly(pts) + '" fill="none" stroke="' + SYN.structure + '" stroke-width="2.2"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(11) - 4) + '" y="' + (Y(0) + 16) + '" font-size="11" fill="' + SYN.primary + '">x</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(0) - 14) + '" y="' + (Y(55) + 12) + '" font-size="11" fill="' + SYN.primary + '">A</text>'
+  s += '<path d="' + syn103Poly(pts) + '" fill="none" stroke="' + SYN.structure + '" stroke-width="2"/>'
   s += '<line x1="' + X(5) + '" y1="' + Y(50) + '" x2="' + X(5) + '" y2="' + Y(0) + '" stroke="' + SYN.conn + '" stroke-width="1.3" stroke-dasharray="5 4"/>'
   s += '<circle cx="' + X(5) + '" cy="' + Y(50) + '" r="4" fill="' + SYN.accent + '"/>'
-  s += '<text x="' + (X(5) + 8) + '" y="' + (Y(50) - 6) + '" font-size="11" font-weight="bold" fill="' + SYN.accent + '">max 50 at x = 5</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(5) + 8) + '" y="' + (Y(50) - 6) + '" font-size="11" font-weight="bold" fill="' + SYN.accent + '">max 50 at x = 5</text>'
   s += '<circle cx="' + X(4) + '" cy="' + Y(48) + '" r="3.2" fill="' + SYN.teal + '"/>'
   s += '<circle cx="' + X(6) + '" cy="' + Y(48) + '" r="3.2" fill="' + SYN.teal + '"/>'
-  s += '<text x="' + (X(6) + 8) + '" y="' + (Y(48) + 14) + '" font-size="10" fill="' + SYN.tealInk + '">A(4) = A(6) = 48</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(6) + 8) + '" y="' + (Y(48) + 14) + '" font-size="10" fill="' + SYN.tealInk + '">A(4) = A(6) = 48</text>'
   s += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="3.2" fill="' + SYN.warn + '"/>'
   s += '<circle cx="' + X(10) + '" cy="' + Y(0) + '" r="3.2" fill="' + SYN.warn + '"/>'
-  s += '<text x="' + (X(10) - 10) + '" y="' + (Y(0) + 16) + '" font-size="10" fill="' + SYN.warn + '">x = 10 (degenerate)</text>'
-  s += '<text x="' + (X(0) + 6) + '" y="' + (Y(0) + 16) + '" font-size="10" fill="' + SYN.warn + '">x = 0</text>'
-  s += '<text x="' + (X(5) + 6) + '" y="' + (Y(0) - 8) + '" font-size="10" fill="' + SYN.conn + '">axis x = 5</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(10) - 10) + '" y="' + (Y(0) + 16) + '" font-size="10" fill="' + SYN.warn + '">x = 10 (degenerate)</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(0) + 6) + '" y="' + (Y(0) + 16) + '" font-size="10" fill="' + SYN.warn + '">x = 0</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(5) + 6) + '" y="' + (Y(0) - 8) + '" font-size="10" fill="' + SYN.conn + '">axis x = 5</text>'
   s += '</svg>'
   return s
 }
@@ -1494,16 +1494,16 @@ function syn103Complex(): string {
   s += '<line x1="' + (ox - 9.4 * u) + '" y1="' + oy + '" x2="' + (ox + 10.4 * u) + '" y2="' + oy + '" stroke="' + SYN.mid + '" stroke-width="1.4"/>'
   s += '<line x1="' + ox + '" y1="' + (oy + 6.4 * u) + '" x2="' + ox + '" y2="' + (oy - 6.4 * u) + '" stroke="' + SYN.mid + '" stroke-width="1.4"/>'
   s += '<circle cx="' + ox + '" cy="' + oy + '" r="' + 2 * u + '" fill="none" stroke="' + SYN.faint + '" stroke-width="1.4" stroke-dasharray="4 4"/>'
-  s += '<line x1="' + ox + '" y1="' + oy + '" x2="' + zx + '" y2="' + zy + '" stroke="' + SYN.accent + '" stroke-width="2.2" marker-end="url(#awCx)"/>'
+  s += '<line x1="' + ox + '" y1="' + oy + '" x2="' + zx + '" y2="' + zy + '" stroke="' + SYN.accent + '" stroke-width="2" marker-end="url(#awCx)"/>'
   s += '<path d="M ' + (ox + arcR) + ' ' + oy + ' A ' + arcR + ' ' + arcR + ' 0 0 0 ' + ax.toFixed(1) + ' ' + ay.toFixed(1) + '" fill="none" stroke="' + SYN.teal + '" stroke-width="1.8"/>'
-  s += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" font-size="11.5" font-weight="bold" fill="' + SYN.tealInk + '">π/3</text>'
-  s += '<text x="' + (ox + 14) + '" y="' + (oy + 22) + '" font-size="11" font-weight="bold" fill="' + SYN.accent + '">|z| = 2</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" font-size="11.5" font-weight="bold" fill="' + SYN.tealInk + '">π/3</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (ox + 14) + '" y="' + (oy + 22) + '" font-size="11" font-weight="bold" fill="' + SYN.accent + '">|z| = 2</text>'
   s += '<circle cx="' + zx + '" cy="' + zy + '" r="4.2" fill="' + SYN.structure + '"/>'
-  s += '<text x="' + (zx + 8) + '" y="' + (zy - 8) + '" font-size="11.5" font-weight="bold" fill="' + SYN.primary + '">z = 1 + i√3</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (zx + 8) + '" y="' + (zy - 8) + '" font-size="11.5" font-weight="bold" fill="' + SYN.primary + '">z = 1 + i√3</text>'
   s += '<circle cx="' + (ox - 8 * u) + '" cy="' + oy + '" r="4.2" fill="' + SYN.teal + '"/>'
-  s += '<text x="' + (ox - 8 * u - 8) + '" y="' + (oy + 22) + '" font-size="11.5" font-weight="bold" fill="' + SYN.tealInk + '">z³ = −8</text>'
-  s += '<text x="' + (ox - 14) + '" y="' + (oy + 16) + '" font-size="10.5" fill="' + SYN.mid + '">O</text>'
-  s += '<text x="' + (ox + 2 * u - 6) + '" y="' + (zy - 10) + '" font-size="9.5" fill="' + SYN.faint + '">circle |z| = 2</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (ox - 8 * u - 8) + '" y="' + (oy + 22) + '" font-size="11.5" font-weight="bold" fill="' + SYN.tealInk + '">z³ = −8</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (ox - 14) + '" y="' + (oy + 16) + '" font-size="10.5" fill="' + SYN.mid + '">O</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (ox + 2 * u - 6) + '" y="' + (zy - 10) + '" font-size="9.5" fill="' + SYN.faint + '">circle |z| = 2</text>'
   s += '</svg>'
   return s
 }
@@ -1521,19 +1521,19 @@ function syn103Fence(): string {
   s += '<rect x="' + X(8).toFixed(1) + '" y="' + Y(96).toFixed(1) + '" width="' + (X(12) - X(8)).toFixed(1) + '" height="' + (Y(0) - Y(96)).toFixed(1) + '" fill="' + SYN.panelA + '" opacity="0.6"/>'
   s += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(20) + '" y2="' + Y(0) + '" stroke="' + SYN.mid + '" stroke-width="1.4"/>'
   s += '<line x1="' + X(0) + '" y1="' + Y(105) + '" x2="' + X(0) + '" y2="' + Y(0) + '" stroke="' + SYN.mid + '" stroke-width="1.4"/>'
-  s += '<path d="' + syn103Poly(pts) + '" fill="none" stroke="' + SYN.structure + '" stroke-width="2.2"/>'
+  s += '<path d="' + syn103Poly(pts) + '" fill="none" stroke="' + SYN.structure + '" stroke-width="2"/>'
   s += '<circle cx="' + X(10) + '" cy="' + Y(100) + '" r="4" fill="' + SYN.accent + '"/>'
-  s += '<text x="' + (X(10) + 8) + '" y="' + (Y(100) - 4) + '" font-size="11" font-weight="bold" fill="' + SYN.accent + '">square: max 100 at x = 10</text>'
-  s += '<text x="' + X(10) + '" y="' + (Y(96) - 6) + '" text-anchor="middle" font-size="10.5" font-weight="bold" fill="' + SYN.tealInk + '">area ≥ 96</text>'
-  s += '<text x="' + (X(12) + 6) + '" y="' + (Y(96) + 18) + '" font-size="10" fill="' + SYN.primary + '">3 rectangles:</text>'
-  s += '<text x="' + (X(12) + 6) + '" y="' + (Y(96) + 32) + '" font-size="10" font-weight="bold" fill="' + SYN.primary + '">96 · 99 · 100</text>'
-  s += '<text x="' + (X(12) + 6) + '" y="' + (Y(96) + 46) + '" font-size="10" fill="' + SYN.tealInk + '">their sum 295</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(10) + 8) + '" y="' + (Y(100) - 4) + '" font-size="11" font-weight="bold" fill="' + SYN.accent + '">square: max 100 at x = 10</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + X(10) + '" y="' + (Y(96) - 6) + '" text-anchor="middle" font-size="10.5" font-weight="bold" fill="' + SYN.tealInk + '">area ≥ 96</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(12) + 6) + '" y="' + (Y(96) + 18) + '" font-size="10" fill="' + SYN.primary + '">3 rectangles:</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(12) + 6) + '" y="' + (Y(96) + 32) + '" font-size="10" font-weight="bold" fill="' + SYN.primary + '">96 · 99 · 100</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(12) + 6) + '" y="' + (Y(96) + 46) + '" font-size="10" fill="' + SYN.tealInk + '">their sum 295</text>'
   for (const t of [0, 5, 10, 15, 20]) {
     s += '<line x1="' + X(t) + '" y1="' + Y(0) + '" x2="' + X(t) + '" y2="' + (Y(0) + 5) + '" stroke="' + SYN.mid + '" stroke-width="1.2"/>'
-    s += '<text x="' + X(t) + '" y="' + (Y(0) + 18) + '" text-anchor="middle" font-size="10" fill="' + SYN.mid + '">' + t + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + X(t) + '" y="' + (Y(0) + 18) + '" text-anchor="middle" font-size="10" fill="' + SYN.mid + '">' + t + '</text>'
   }
-  s += '<text x="' + (X(20) + 2) + '" y="' + (Y(0) - 8) + '" font-size="11" fill="' + SYN.primary + '">x</text>'
-  s += '<text x="' + (X(0) - 16) + '" y="' + (Y(105) + 12) + '" font-size="11" fill="' + SYN.primary + '">A</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(20) + 2) + '" y="' + (Y(0) - 8) + '" font-size="11" fill="' + SYN.primary + '">x</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(0) - 16) + '" y="' + (Y(105) + 12) + '" font-size="11" fill="' + SYN.primary + '">A</text>'
   s += '</svg>'
   return s
 }
@@ -1553,18 +1553,18 @@ function syn103Digits(): string {
   ]
   let s = '<svg role="img" aria-label="Three digit-count stations: C of 16 and 8 equals 12870 with 5 digits, 2 to the 16 equals 65536 with 5 digits, and 1 plus i to the 16 equals 256 with 3 digits" viewBox="0 0 460 226" xmlns="http://www.w3.org/2000/svg">'
   s += '<defs><marker id="awDig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="' + SYN.conn + '"/></marker></defs>'
-  s += '<text x="230" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="' + SYN.accent + '">THE DIGIT-COUNT LAW — digits(N) = floor(log10 N) + 1</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="' + SYN.accent + '">THE DIGIT-COUNT LAW — digits(N) = floor(log10 N) + 1</text>'
   for (let i = 0; i < 3; i++) {
     s += '<rect x="' + xs[i] + '" y="' + y0 + '" width="' + bw + '" height="' + bh + '" rx="8" fill="' + (i === 1 ? SYN.panelB : SYN.panelA) + '" stroke="' + SYN.sep + '" stroke-width="1.5"/>'
-    s += '<text x="' + (xs[i] + bw / 2) + '" y="' + (y0 + 26) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="' + SYN.primary + '">' + data[i][0] + '</text>'
-    s += '<text x="' + (xs[i] + bw / 2) + '" y="' + (y0 + 52) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="' + SYN.accent + '">' + data[i][1] + '</text>'
-    s += '<text x="' + (xs[i] + bw / 2) + '" y="' + (y0 + 76) + '" text-anchor="middle" font-size="11.5" fill="' + SYN.tealInk + '">' + data[i][2] + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (xs[i] + bw / 2) + '" y="' + (y0 + 26) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="' + SYN.primary + '">' + data[i][0] + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (xs[i] + bw / 2) + '" y="' + (y0 + 52) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="' + SYN.accent + '">' + data[i][1] + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (xs[i] + bw / 2) + '" y="' + (y0 + 76) + '" text-anchor="middle" font-size="11.5" fill="' + SYN.tealInk + '">' + data[i][2] + '</text>'
     if (i < 2) {
       s += '<line x1="' + (xs[i] + bw + 4) + '" y1="' + (y0 + bh / 2) + '" x2="' + (xs[i + 1] - 4) + '" y2="' + (y0 + bh / 2) + '" stroke="' + SYN.conn + '" stroke-width="1.8" marker-end="url(#awDig)"/>'
     }
   }
-  s += '<text x="230" y="192" text-anchor="middle" font-size="10.5" fill="' + SYN.mid + '">log10 C(16,8) = 4.1096 · log10 2^16 = 4.8165 · 256 &lt; 1000</text>'
-  s += '<text x="230" y="210" text-anchor="middle" font-size="10.5" fill="' + SYN.tealInk + '">one chain, three registers, every digit count confirmed exactly</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="192" text-anchor="middle" font-size="10.5" fill="' + SYN.mid + '">log10 C(16,8) = 4.1096 · log10 2^16 = 4.8165 · 256 &lt; 1000</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="210" text-anchor="middle" font-size="10.5" fill="' + SYN.tealInk + '">one chain, three registers, every digit count confirmed exactly</text>'
   s += '</svg>'
   return s
 }
@@ -1923,36 +1923,36 @@ const dr104SecantLadder = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
   <line x1="54" y1="192" x2="60" y2="192" stroke="#166534" stroke-width="1.2"/>
   <line x1="54" y1="120" x2="60" y2="120" stroke="#166534" stroke-width="1.2"/>
   <line x1="54" y1="48" x2="60" y2="48" stroke="#166534" stroke-width="1.2"/>
-  <text x="178" y="497" font-size="12" fill="#166534">1</text>
-  <text x="306" y="497" font-size="12" fill="#166534">2</text>
-  <text x="433" y="497" font-size="12" fill="#166534">3</text>
-  <text x="561" y="497" font-size="12" fill="#166534">4</text>
-  <text x="40" y="412" font-size="12" fill="#166534">2</text>
-  <text x="40" y="340" font-size="12" fill="#166534">4</text>
-  <text x="40" y="268" font-size="12" fill="#166534">6</text>
-  <text x="40" y="196" font-size="12" fill="#166534">8</text>
-  <text x="35" y="124" font-size="12" fill="#166534">10</text>
-  <text x="35" y="52" font-size="12" fill="#166534">12</text>
-  <text x="46" y="496" font-size="12" fill="#166534">0</text>
-  <path d="M 123.75 471 L 187.5 444 L 251.25 399 L 315 336 L 378.75 255 L 442.5 156 L 506.25 39" fill="none" stroke="#16a34a" stroke-width="2.4"/>
-  <text x="430" y="55" font-size="13" fill="#16a34a">y = x²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="178" y="497" font-size="12" fill="#166534">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="306" y="497" font-size="12" fill="#166534">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="433" y="497" font-size="12" fill="#166534">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="561" y="497" font-size="12" fill="#166534">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="412" font-size="12" fill="#166534">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="340" font-size="12" fill="#166534">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="268" font-size="12" fill="#166534">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="196" font-size="12" fill="#166534">8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="35" y="124" font-size="12" fill="#166534">10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="35" y="52" font-size="12" fill="#166534">12</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="496" font-size="12" fill="#166534">0</text>
+  <path d="M 123.75 471 L 187.5 444 L 251.25 399 L 315 336 L 378.75 255 L 442.5 156 L 506.25 39" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="55" font-size="13" fill="#16a34a">y = x²</text>
   <line x1="251.25" y1="399" x2="410.63" y2="219" stroke="#d97706" stroke-width="1.8"/>
-  <text x="405.9" y="238.8" font-size="11.5" fill="#d97706">h = 1 · slope 4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405.9" y="238.8" font-size="11.5" fill="#d97706">h = 1 · slope 4</text>
   <line x1="251.25" y1="399" x2="346.88" y2="304.5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="347" y="322" font-size="11.5" fill="#ea580c">h = 0.5 · slope 3.5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="322" font-size="11.5" fill="#ea580c">h = 0.5 · slope 3.5</text>
   <line x1="251.25" y1="399" x2="308.63" y2="346.35" stroke="#dc2626" stroke-width="1.6"/>
-  <text x="311" y="368" font-size="11.5" fill="#dc2626">h = 0.25 · slope 3.25</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="311" y="368" font-size="11.5" fill="#dc2626">h = 0.25 · slope 3.25</text>
   <line x1="155.63" y1="480" x2="391.5" y2="280.2" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="7 4"/>
-  <text x="163" y="330" font-size="11.5" fill="#0d9488">tangent · slope 3 = 2·1.5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="163" y="330" font-size="11.5" fill="#0d9488">tangent · slope 3 = 2·1.5</text>
   <circle cx="251.25" cy="399" r="4.5" fill="#0f766e"/>
-  <text x="237.3" y="425.6" font-size="12" fill="#0f766e">P(1.5, 2.25)</text>
-  <text x="472" y="300" font-size="12" fill="#65a30d">slopes:</text>
-  <text x="472" y="318" font-size="12" fill="#65a30d">4 → 3.5 → 3.25 → 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="237.3" y="425.6" font-size="12" fill="#0f766e">P(1.5, 2.25)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="300" font-size="12" fill="#65a30d">slopes:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="318" font-size="12" fill="#65a30d">4 → 3.5 → 3.25 → 3</text>
 </svg>`
 
 const dr104LadderBars = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Bar ladder of (2 to the h minus 1) over h for h = 0.1, 0.01, 0.001, 0.0001 closing in on ln 2 = 0.6931472">
   <rect x="0" y="0" width="600" height="360" fill="#ffffff"/>
-  <text x="300" y="26" font-size="14" text-anchor="middle" fill="#166534">(2^h − 1)/h closes on ln 2 = 0.6931472</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="26" font-size="14" text-anchor="middle" fill="#166534">(2^h − 1)/h closes on ln 2 = 0.6931472</text>
   <line x1="50" y1="300" x2="560" y2="300" stroke="#166534" stroke-width="1.4"/>
   <line x1="60" y1="308" x2="60" y2="40" stroke="#166534" stroke-width="1.4"/>
   <rect x="90" y="73.6" width="70" height="226.4" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.6"/>
@@ -1960,21 +1960,21 @@ const dr104LadderBars = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60
   <rect x="330" y="219.7" width="70" height="80.3" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.6"/>
   <rect x="450" y="221" width="70" height="79" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.6"/>
   <line x1="60" y1="221.1" x2="560" y2="221.1" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="66" y="212" font-size="11" fill="#dc2626">ln 2 = 0.6931472</text>
-  <text x="125" y="66" font-size="11.5" text-anchor="middle" fill="#166534">0.7177346</text>
-  <text x="245" y="199" font-size="11.5" text-anchor="middle" fill="#166534">0.6955550</text>
-  <text x="365" y="212" font-size="11.5" text-anchor="middle" fill="#166534">0.6933875</text>
-  <text x="485" y="213.5" font-size="11.5" text-anchor="middle" fill="#166534">0.6931712</text>
-  <text x="125" y="318" font-size="12" text-anchor="middle" fill="#166534">h = 0.1</text>
-  <text x="245" y="318" font-size="12" text-anchor="middle" fill="#166534">h = 0.01</text>
-  <text x="365" y="318" font-size="12" text-anchor="middle" fill="#166534">h = 0.001</text>
-  <text x="485" y="318" font-size="12" text-anchor="middle" fill="#166534">h = 0.0001</text>
-  <text x="300" y="344" font-size="12" text-anchor="middle" fill="#65a30d">each step of h shrinks the gap by a factor near 10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="66" y="212" font-size="11" fill="#dc2626">ln 2 = 0.6931472</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="66" font-size="11.5" text-anchor="middle" fill="#166534">0.7177346</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="245" y="199" font-size="11.5" text-anchor="middle" fill="#166534">0.6955550</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="212" font-size="11.5" text-anchor="middle" fill="#166534">0.6933875</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="485" y="213.5" font-size="11.5" text-anchor="middle" fill="#166534">0.6931712</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="318" font-size="12" text-anchor="middle" fill="#166534">h = 0.1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="245" y="318" font-size="12" text-anchor="middle" fill="#166534">h = 0.01</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="318" font-size="12" text-anchor="middle" fill="#166534">h = 0.001</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="485" y="318" font-size="12" text-anchor="middle" fill="#166534">h = 0.0001</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="344" font-size="12" text-anchor="middle" fill="#65a30d">each step of h shrinks the gap by a factor near 10</text>
 </svg>`
 
 const dr104JumpChart = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-label="Step chart: GIF jumps 1 at each integer while signum jumps 2 at 0">
   <rect x="0" y="0" width="600" height="300" fill="#ffffff"/>
-  <text x="175" y="34" font-size="13.5" text-anchor="middle" fill="#166534">GIF: jump 1 at each integer</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="175" y="34" font-size="13.5" text-anchor="middle" fill="#166534">GIF: jump 1 at each integer</text>
   <line x1="60" y1="221.4" x2="146.25" y2="221.4" stroke="#16a34a" stroke-width="2"/>
   <line x1="146.25" y1="173.8" x2="203.75" y2="173.8" stroke="#16a34a" stroke-width="2"/>
   <line x1="203.75" y1="126.2" x2="261.25" y2="126.2" stroke="#16a34a" stroke-width="2"/>
@@ -1988,32 +1988,32 @@ const dr104JumpChart = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600
   <circle cx="203.75" cy="126.2" r="3.5" fill="#0f766e"/>
   <circle cx="261.25" cy="126.2" r="3.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
   <circle cx="261.25" cy="78.6" r="3.5" fill="#0f766e"/>
-  <text x="152" y="206" font-size="10.5" fill="#dc2626">jump 1</text>
-  <text x="207.9" y="152.1" font-size="10.5" fill="#dc2626">jump 1</text>
-  <text x="267.6" y="105.0" font-size="10.5" fill="#dc2626">jump 1</text>
-  <text x="146" y="268" font-size="11.5" text-anchor="middle" fill="#166534">1</text>
-  <text x="204" y="268" font-size="11.5" text-anchor="middle" fill="#166534">2</text>
-  <text x="261" y="268" font-size="11.5" text-anchor="middle" fill="#166534">3</text>
-  <text x="80" y="214" font-size="11" fill="#65a30d">GIF = 0</text>
-  <text x="220" y="167" font-size="11" fill="#65a30d">GIF = 1</text>
-  <text x="270" y="120" font-size="11" fill="#65a30d">GIF = 2</text>
-  <text x="445" y="34" font-size="13.5" text-anchor="middle" fill="#166534">signum: jump 2 at 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="206" font-size="10.5" fill="#dc2626">jump 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="207.9" y="152.1" font-size="10.5" fill="#dc2626">jump 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="267.6" y="105.0" font-size="10.5" fill="#dc2626">jump 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="146" y="268" font-size="11.5" text-anchor="middle" fill="#166534">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="268" font-size="11.5" text-anchor="middle" fill="#166534">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="261" y="268" font-size="11.5" text-anchor="middle" fill="#166534">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="214" font-size="11" fill="#65a30d">GIF = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="167" font-size="11" fill="#65a30d">GIF = 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="120" font-size="11" fill="#65a30d">GIF = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="445" y="34" font-size="13.5" text-anchor="middle" fill="#166534">signum: jump 2 at 0</text>
   <line x1="330" y1="150" x2="560" y2="150" stroke="#fcd34d" stroke-width="1.4" stroke-dasharray="5 4"/>
   <line x1="330" y1="221.4" x2="443" y2="221.4" stroke="#16a34a" stroke-width="2"/>
   <line x1="447" y1="78.6" x2="560" y2="78.6" stroke="#16a34a" stroke-width="2"/>
   <line x1="445" y1="221.4" x2="445" y2="78.6" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
   <circle cx="445" cy="221.4" r="3.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
   <circle cx="445" cy="78.6" r="3.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
-  <text x="451" y="145" font-size="10.5" fill="#dc2626">jump 2</text>
-  <text x="350" y="214" font-size="11" fill="#65a30d">signum = −1</text>
-  <text x="480" y="71" font-size="11" fill="#65a30d">signum = +1</text>
-  <text x="445" y="164" font-size="11" text-anchor="middle" fill="#166534">signum(0) = 0</text>
-  <text x="445" y="268" font-size="11.5" text-anchor="middle" fill="#166534">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="451" y="145" font-size="10.5" fill="#dc2626">jump 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="214" font-size="11" fill="#65a30d">signum = −1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="71" font-size="11" fill="#65a30d">signum = +1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="445" y="164" font-size="11" text-anchor="middle" fill="#166534">signum(0) = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="445" y="268" font-size="11.5" text-anchor="middle" fill="#166534">0</text>
 </svg>`
 
 const dr104TailBars = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-label="Bar chart of partial sums S_n for n = 10, 20, 30, 40, 43, 50 climbing into the band 9 plus or minus 0.1, first inside at n = 43">
   <rect x="0" y="0" width="600" height="340" fill="#ffffff"/>
-  <text x="300" y="26" font-size="14" text-anchor="middle" fill="#166534">Sₙ = 9(1 − 0.9ⁿ) enters the band 9 ± 0.1 first at n = 43</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="26" font-size="14" text-anchor="middle" fill="#166534">Sₙ = 9(1 − 0.9ⁿ) enters the band 9 ± 0.1 first at n = 43</text>
   <line x1="50" y1="300" x2="560" y2="300" stroke="#166534" stroke-width="1.4"/>
   <line x1="60" y1="308" x2="60" y2="45" stroke="#166534" stroke-width="1.4"/>
   <rect x="82" y="248.7" width="46" height="51.3" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.5"/>
@@ -2025,46 +2025,46 @@ const dr104TailBars = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 
   <line x1="60" y1="67.85" x2="560" y2="67.85" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5 4"/>
   <line x1="60" y1="55.95" x2="560" y2="55.95" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5 4"/>
   <line x1="60" y1="61.9" x2="560" y2="61.9" stroke="#0f766e" stroke-width="1.6"/>
-  <text x="15.9" y="53.6" font-size="9.5" fill="#d97706">9.1</text>
-  <text x="8" y="64" font-size="9.5" fill="#0f766e">9</text>
-  <text x="15.8" y="74.5" font-size="9.5" fill="#d97706">8.9</text>
-  <text x="105" y="241" font-size="10.5" text-anchor="middle" fill="#166534">5.8618940</text>
-  <text x="195" y="119" font-size="10.5" text-anchor="middle" fill="#166534">7.9058101</text>
-  <text x="285" y="77" font-size="10.5" text-anchor="middle" fill="#166534">8.6184796</text>
-  <text x="375" y="62" font-size="10.5" text-anchor="middle" fill="#166534">8.8669721</text>
-  <text x="442" y="60" font-size="10.5" text-anchor="middle" fill="#ea580c">8.9030226</text>
-  <text x="509" y="57" font-size="10.5" text-anchor="middle" fill="#166534">8.9536160</text>
-  <text x="105" y="316" font-size="11.5" text-anchor="middle" fill="#166534">n = 10</text>
-  <text x="195" y="316" font-size="11.5" text-anchor="middle" fill="#166534">n = 20</text>
-  <text x="285" y="316" font-size="11.5" text-anchor="middle" fill="#166534">n = 30</text>
-  <text x="375" y="316" font-size="11.5" text-anchor="middle" fill="#166534">n = 40</text>
-  <text x="442" y="316" font-size="11.5" text-anchor="middle" fill="#ea580c">n = 43</text>
-  <text x="509" y="316" font-size="11.5" text-anchor="middle" fill="#166534">n = 50</text>
-  <text x="300" y="332" font-size="11.5" text-anchor="middle" fill="#65a30d">the tail 9·0.9ⁿ shrinks by the factor 0.9 at every step</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="15.9" y="53.6" font-size="9.5" fill="#d97706">9.1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="8" y="64" font-size="9.5" fill="#0f766e">9</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="15.8" y="74.5" font-size="9.5" fill="#d97706">8.9</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="241" font-size="10.5" text-anchor="middle" fill="#166534">5.8618940</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="119" font-size="10.5" text-anchor="middle" fill="#166534">7.9058101</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="77" font-size="10.5" text-anchor="middle" fill="#166534">8.6184796</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="62" font-size="10.5" text-anchor="middle" fill="#166534">8.8669721</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="60" font-size="10.5" text-anchor="middle" fill="#ea580c">8.9030226</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="509" y="57" font-size="10.5" text-anchor="middle" fill="#166534">8.9536160</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="316" font-size="11.5" text-anchor="middle" fill="#166534">n = 10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="316" font-size="11.5" text-anchor="middle" fill="#166534">n = 20</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="316" font-size="11.5" text-anchor="middle" fill="#166534">n = 30</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="316" font-size="11.5" text-anchor="middle" fill="#166534">n = 40</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="316" font-size="11.5" text-anchor="middle" fill="#ea580c">n = 43</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="509" y="316" font-size="11.5" text-anchor="middle" fill="#166534">n = 50</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="332" font-size="11.5" text-anchor="middle" fill="#65a30d">the tail 9·0.9ⁿ shrinks by the factor 0.9 at every step</text>
 </svg>`
 
 /* Solution-figure helpers (compact, used inside worked solutions). */
 
 const dr104SqrtLadderSol = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-label="Bar ladder of (square root of 4 plus h minus 2) over h closing in on 0.25">
   <rect x="0" y="0" width="460" height="300" fill="#ffffff"/>
-  <text x="230" y="26" font-size="13.5" text-anchor="middle" fill="#166534">the √x ladder closes on 1/4 = 0.25</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="26" font-size="13.5" text-anchor="middle" fill="#166534">the √x ladder closes on 1/4 = 0.25</text>
   <line x1="50" y1="260" x2="430" y2="260" stroke="#166534" stroke-width="1.4"/>
   <rect x="80" y="221.9" width="64" height="38.1" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.4"/>
   <rect x="200" y="106.3" width="64" height="153.7" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.4"/>
   <rect x="320" y="94.6" width="64" height="165.4" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.4"/>
   <line x1="60" y1="93.3" x2="430" y2="93.3" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4"/>
-  <text x="350.8" y="71.7" font-size="11" fill="#dc2626">1/4 = 0.25</text>
-  <text x="112" y="214" font-size="11" text-anchor="middle" fill="#166534">0.2484567</text>
-  <text x="232" y="98" font-size="11" text-anchor="middle" fill="#166534">0.2498439</text>
-  <text x="352" y="87" font-size="11" text-anchor="middle" fill="#166534">0.2499844</text>
-  <text x="112" y="278" font-size="11.5" text-anchor="middle" fill="#166534">h = 0.1</text>
-  <text x="232" y="278" font-size="11.5" text-anchor="middle" fill="#166534">h = 0.01</text>
-  <text x="352" y="278" font-size="11.5" text-anchor="middle" fill="#166534">h = 0.001</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350.8" y="71.7" font-size="11" fill="#dc2626">1/4 = 0.25</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="214" font-size="11" text-anchor="middle" fill="#166534">0.2484567</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="232" y="98" font-size="11" text-anchor="middle" fill="#166534">0.2498439</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="87" font-size="11" text-anchor="middle" fill="#166534">0.2499844</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="278" font-size="11.5" text-anchor="middle" fill="#166534">h = 0.1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="232" y="278" font-size="11.5" text-anchor="middle" fill="#166534">h = 0.01</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="278" font-size="11.5" text-anchor="middle" fill="#166534">h = 0.001</text>
 </svg>`
 
 const dr104JumpSol = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" role="img" aria-label="GIF step chart showing jumps of 1 at x = 1 and at x = 2">
   <rect x="0" y="0" width="460" height="280" fill="#ffffff"/>
-  <text x="230" y="26" font-size="13.5" text-anchor="middle" fill="#166534">GIF jumps 1 at 1 and at 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="26" font-size="13.5" text-anchor="middle" fill="#166534">GIF jumps 1 at 1 and at 2</text>
   <line x1="50" y1="240" x2="430" y2="240" stroke="#fcd34d" stroke-width="1.3" stroke-dasharray="5 4"/>
   <line x1="60" y1="205.5" x2="150" y2="205.5" stroke="#16a34a" stroke-width="2"/>
   <line x1="150" y1="136.5" x2="330" y2="136.5" stroke="#16a34a" stroke-width="2"/>
@@ -2075,30 +2075,30 @@ const dr104JumpSol = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 2
   <circle cx="150" cy="136.5" r="3.5" fill="#0f766e"/>
   <circle cx="330" cy="136.5" r="3.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
   <circle cx="330" cy="67.5" r="3.5" fill="#0f766e"/>
-  <text x="156" y="182" font-size="11" fill="#dc2626">jump 1</text>
-  <text x="336" y="112" font-size="11" fill="#dc2626">jump 1</text>
-  <text x="150" y="258" font-size="11.5" text-anchor="middle" fill="#166534">1</text>
-  <text x="330" y="258" font-size="11.5" text-anchor="middle" fill="#166534">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156" y="182" font-size="11" fill="#dc2626">jump 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="336" y="112" font-size="11" fill="#dc2626">jump 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="258" font-size="11.5" text-anchor="middle" fill="#166534">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="258" font-size="11.5" text-anchor="middle" fill="#166534">2</text>
 </svg>`
 
 const dr104ExpLadderSol = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" role="img" aria-label="Bar ladder of secant slopes of 2 to the x at x = 3 descending toward 8 ln 2 = 5.5451774">
   <rect x="0" y="0" width="480" height="290" fill="#ffffff"/>
-  <text x="240" y="26" font-size="13.5" text-anchor="middle" fill="#166534">the 2^x ladder at x = 3 descends on 8·ln 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="26" font-size="13.5" text-anchor="middle" fill="#166534">the 2^x ladder at x = 3 descends on 8·ln 2</text>
   <line x1="50" y1="240" x2="460" y2="240" stroke="#166534" stroke-width="1.4"/>
   <rect x="70" y="57.3" width="60" height="182.7" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.4"/>
   <rect x="180" y="217.9" width="60" height="22.1" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.4"/>
   <rect x="290" y="233.6" width="60" height="6.4" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.4"/>
   <rect x="400" y="235.1" width="60" height="4.9" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
   <line x1="55" y1="235.3" x2="455" y2="235.3" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4"/>
-  <text x="55" y="230" font-size="10.5" fill="#dc2626">8 ln 2 = 5.5451774</text>
-  <text x="100" y="50" font-size="10.5" text-anchor="middle" fill="#166534">5.7418770</text>
-  <text x="210" y="210" font-size="10.5" text-anchor="middle" fill="#166534">5.5644400</text>
-  <text x="320" y="226" font-size="10.5" text-anchor="middle" fill="#166534">5.5470997</text>
-  <text x="430" y="252" font-size="10.5" text-anchor="middle" fill="#ea580c">5.5453696</text>
-  <text x="100" y="258" font-size="11" text-anchor="middle" fill="#166534">h = 0.1</text>
-  <text x="210" y="258" font-size="11" text-anchor="middle" fill="#166534">h = 0.01</text>
-  <text x="320" y="258" font-size="11" text-anchor="middle" fill="#166534">h = 0.001</text>
-  <text x="430" y="268" font-size="11" text-anchor="middle" fill="#ea580c">h = 0.0001</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="55" y="230" font-size="10.5" fill="#dc2626">8 ln 2 = 5.5451774</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="50" font-size="10.5" text-anchor="middle" fill="#166534">5.7418770</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="210" font-size="10.5" text-anchor="middle" fill="#166534">5.5644400</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="226" font-size="10.5" text-anchor="middle" fill="#166534">5.5470997</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="252" font-size="10.5" text-anchor="middle" fill="#ea580c">5.5453696</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="258" font-size="11" text-anchor="middle" fill="#166534">h = 0.1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="258" font-size="11" text-anchor="middle" fill="#166534">h = 0.01</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="258" font-size="11" text-anchor="middle" fill="#166534">h = 0.001</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="268" font-size="11" text-anchor="middle" fill="#ea580c">h = 0.0001</text>
 </svg>`
 
 /* Body-figure helpers for the 10.4 content patch (run 130): the      */
@@ -2107,90 +2107,90 @@ const dr104ExpLadderSol = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
 
 const dr104ExpGraph = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Graph of y = 2 to the x on the window from x = minus 1.2 to 3.1: the exponential curve rises through the marked points (0, 1), (1, 2) and (2, 4) and leaves the dashed comparison line y = 2x behind after the second crossing">
   <rect x="0" y="0" width="600" height="400" fill="#ffffff"/>
-  <text x="315" y="22" font-size="14" text-anchor="middle" fill="#166534">the exponential 2^x against the line y = 2x — both own (1, 2) and (2, 4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="315" y="22" font-size="14" text-anchor="middle" fill="#166534">the exponential 2^x against the line y = 2x — both own (1, 2) and (2, 4)</text>
   <line x1="60.0" y1="335.2" x2="570.0" y2="335.2" stroke="#166534" stroke-width="1.4"/>
   <line x1="196.0" y1="356.0" x2="196.0" y2="34.0" stroke="#166534" stroke-width="1.4"/>
   <line x1="82.7" y1="335.2" x2="82.7" y2="341.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="82.7" y="355.2" font-size="11.5" text-anchor="middle" fill="#166534">−1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="82.7" y="355.2" font-size="11.5" text-anchor="middle" fill="#166534">−1</text>
   <line x1="309.3" y1="335.2" x2="309.3" y2="341.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="309.3" y="355.2" font-size="11.5" text-anchor="middle" fill="#166534">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="309.3" y="355.2" font-size="11.5" text-anchor="middle" fill="#166534">1</text>
   <line x1="422.7" y1="335.2" x2="422.7" y2="341.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="422.7" y="355.2" font-size="11.5" text-anchor="middle" fill="#166534">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422.7" y="355.2" font-size="11.5" text-anchor="middle" fill="#166534">2</text>
   <line x1="536.0" y1="335.2" x2="536.0" y2="341.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="536.0" y="355.2" font-size="11.5" text-anchor="middle" fill="#166534">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536.0" y="355.2" font-size="11.5" text-anchor="middle" fill="#166534">3</text>
   <line x1="190.0" y1="266.0" x2="196.0" y2="266.0" stroke="#166534" stroke-width="1.2"/>
-  <text x="186.0" y="270.0" font-size="11.5" text-anchor="end" fill="#166534">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186.0" y="270.0" font-size="11.5" text-anchor="end" fill="#166534">2</text>
   <line x1="190.0" y1="196.7" x2="196.0" y2="196.7" stroke="#166534" stroke-width="1.2"/>
-  <text x="186.0" y="200.7" font-size="11.5" text-anchor="end" fill="#166534">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186.0" y="200.7" font-size="11.5" text-anchor="end" fill="#166534">4</text>
   <line x1="190.0" y1="127.5" x2="196.0" y2="127.5" stroke="#166534" stroke-width="1.2"/>
-  <text x="186.0" y="131.5" font-size="11.5" text-anchor="end" fill="#166534">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186.0" y="131.5" font-size="11.5" text-anchor="end" fill="#166534">6</text>
   <line x1="190.0" y1="58.2" x2="196.0" y2="58.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="186.0" y="62.2" font-size="11.5" text-anchor="end" fill="#166534">8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186.0" y="62.2" font-size="11.5" text-anchor="end" fill="#166534">8</text>
   <line x1="162.0" y1="356.0" x2="570.0" y2="106.7" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
-  <polyline points="60.0,320.2 71.1,319.1 82.3,318.0 93.4,316.7 104.5,315.4 115.6,314.0 126.8,312.6 137.9,311.0 149.0,309.2 160.2,307.4 171.3,305.5 182.4,303.4 193.6,301.1 204.7,298.7 215.8,296.1 226.9,293.4 238.1,290.4 249.2,287.3 260.3,283.9 271.5,280.3 282.6,276.4 293.7,272.3 304.9,267.8 316.0,263.1 327.1,258.0 338.2,252.6 349.4,246.8 360.5,240.5 371.6,233.9 382.8,226.7 393.9,219.1 405.0,210.9 416.2,202.1 427.3,192.8 438.4,182.7 449.5,172.0 460.7,160.5 471.8,148.2 482.9,135.0 494.1,120.9 505.2,105.8 516.3,89.6 527.5,72.3 538.6,53.8 549.7,34.0" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+  <polyline points="60.0,320.2 71.1,319.1 82.3,318.0 93.4,316.7 104.5,315.4 115.6,314.0 126.8,312.6 137.9,311.0 149.0,309.2 160.2,307.4 171.3,305.5 182.4,303.4 193.6,301.1 204.7,298.7 215.8,296.1 226.9,293.4 238.1,290.4 249.2,287.3 260.3,283.9 271.5,280.3 282.6,276.4 293.7,272.3 304.9,267.8 316.0,263.1 327.1,258.0 338.2,252.6 349.4,246.8 360.5,240.5 371.6,233.9 382.8,226.7 393.9,219.1 405.0,210.9 416.2,202.1 427.3,192.8 438.4,182.7 449.5,172.0 460.7,160.5 471.8,148.2 482.9,135.0 494.1,120.9 505.2,105.8 516.3,89.6 527.5,72.3 538.6,53.8 549.7,34.0" fill="none" stroke="#16a34a" stroke-width="2"/>
   <line x1="309.3" y1="335.2" x2="309.3" y2="266.0" stroke="#65a30d" stroke-width="1.2" stroke-dasharray="4 3"/>
   <line x1="196.0" y1="266.0" x2="309.3" y2="266.0" stroke="#65a30d" stroke-width="1.2" stroke-dasharray="4 3"/>
   <line x1="422.7" y1="335.2" x2="422.7" y2="196.7" stroke="#65a30d" stroke-width="1.2" stroke-dasharray="4 3"/>
   <line x1="196.0" y1="196.7" x2="422.7" y2="196.7" stroke="#65a30d" stroke-width="1.2" stroke-dasharray="4 3"/>
   <circle cx="196.0" cy="300.6" r="3.5" fill="#0f766e"/>
-  <text x="206.0" y="314.6" font-size="11" fill="#166534">(0, 1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="206.0" y="314.6" font-size="11" fill="#166534">(0, 1)</text>
   <circle cx="309.3" cy="266.0" r="3.5" fill="#0f766e"/>
-  <text x="319.3" y="258.0" font-size="11" fill="#166534">(1, 2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="319.3" y="258.0" font-size="11" fill="#166534">(1, 2)</text>
   <circle cx="422.7" cy="196.7" r="3.5" fill="#0f766e"/>
-  <text x="432.7" y="188.7" font-size="11" fill="#166534">(2, 4)</text>
-  <text x="485.0" y="96.3" font-size="12.5" fill="#166534">y = 2^x</text>
-  <text x="446" y="225" font-size="12.5" fill="#dc2626">y = 2x (dashed)</text>
-  <text x="315" y="385" font-size="11.5" text-anchor="middle" fill="#65a30d">each step of +1 in x doubles the curve but only adds 2 to the line</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432.7" y="188.7" font-size="11" fill="#166534">(2, 4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="485.0" y="96.3" font-size="12.5" fill="#166534">y = 2^x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="225" font-size="12.5" fill="#dc2626">y = 2x (dashed)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="315" y="385" font-size="11.5" text-anchor="middle" fill="#65a30d">each step of +1 in x doubles the curve but only adds 2 to the line</text>
   </svg>`
 
 const dr104LogMirror = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" role="img" aria-label="The mirror pair: y = 2 to the x and y = log base 2 of x reflected across the dashed line y = x, with the marked points (1, 0), (0, 1), (2, 1) and (1, 2)">
   <rect x="0" y="0" width="600" height="460" fill="#ffffff"/>
-  <text x="300" y="20" font-size="14" text-anchor="middle" fill="#166534">the exponential and the logarithm: one picture, folded along y = x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="20" font-size="14" text-anchor="middle" fill="#166534">the exponential and the logarithm: one picture, folded along y = x</text>
   <line x1="110.0" y1="286.2" x2="474.0" y2="286.2" stroke="#166534" stroke-width="1.4"/>
   <line x1="223.8" y1="400.0" x2="223.8" y2="36.0" stroke="#166534" stroke-width="1.4"/>
   <line x1="132.8" y1="286.2" x2="132.8" y2="292.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="132.8" y="306.2" font-size="11" text-anchor="middle" fill="#166534">−2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="132.8" y="306.2" font-size="11" text-anchor="middle" fill="#166534">−2</text>
   <line x1="178.2" y1="286.2" x2="178.2" y2="292.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="178.2" y="306.2" font-size="11" text-anchor="middle" fill="#166534">−1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="178.2" y="306.2" font-size="11" text-anchor="middle" fill="#166534">−1</text>
   <line x1="269.2" y1="286.2" x2="269.2" y2="292.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="269.2" y="306.2" font-size="11" text-anchor="middle" fill="#166534">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="269.2" y="306.2" font-size="11" text-anchor="middle" fill="#166534">1</text>
   <line x1="314.8" y1="286.2" x2="314.8" y2="292.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="314.8" y="306.2" font-size="11" text-anchor="middle" fill="#166534">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="314.8" y="306.2" font-size="11" text-anchor="middle" fill="#166534">2</text>
   <line x1="360.2" y1="286.2" x2="360.2" y2="292.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="360.2" y="306.2" font-size="11" text-anchor="middle" fill="#166534">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360.2" y="306.2" font-size="11" text-anchor="middle" fill="#166534">3</text>
   <line x1="405.8" y1="286.2" x2="405.8" y2="292.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="405.8" y="306.2" font-size="11" text-anchor="middle" fill="#166534">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405.8" y="306.2" font-size="11" text-anchor="middle" fill="#166534">4</text>
   <line x1="451.2" y1="286.2" x2="451.2" y2="292.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="451.2" y="306.2" font-size="11" text-anchor="middle" fill="#166534">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="451.2" y="306.2" font-size="11" text-anchor="middle" fill="#166534">5</text>
   <line x1="217.8" y1="377.2" x2="223.8" y2="377.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="213.8" y="381.2" font-size="11" text-anchor="end" fill="#166534">−2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="213.8" y="381.2" font-size="11" text-anchor="end" fill="#166534">−2</text>
   <line x1="217.8" y1="331.8" x2="223.8" y2="331.8" stroke="#166534" stroke-width="1.2"/>
-  <text x="213.8" y="335.8" font-size="11" text-anchor="end" fill="#166534">−1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="213.8" y="335.8" font-size="11" text-anchor="end" fill="#166534">−1</text>
   <line x1="217.8" y1="240.8" x2="223.8" y2="240.8" stroke="#166534" stroke-width="1.2"/>
-  <text x="213.8" y="244.8" font-size="11" text-anchor="end" fill="#166534">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="213.8" y="244.8" font-size="11" text-anchor="end" fill="#166534">1</text>
   <line x1="217.8" y1="195.2" x2="223.8" y2="195.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="213.8" y="199.2" font-size="11" text-anchor="end" fill="#166534">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="213.8" y="199.2" font-size="11" text-anchor="end" fill="#166534">2</text>
   <line x1="217.8" y1="149.8" x2="223.8" y2="149.8" stroke="#166534" stroke-width="1.2"/>
-  <text x="213.8" y="153.8" font-size="11" text-anchor="end" fill="#166534">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="213.8" y="153.8" font-size="11" text-anchor="end" fill="#166534">3</text>
   <line x1="217.8" y1="104.2" x2="223.8" y2="104.2" stroke="#166534" stroke-width="1.2"/>
-  <text x="213.8" y="108.2" font-size="11" text-anchor="end" fill="#166534">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="213.8" y="108.2" font-size="11" text-anchor="end" fill="#166534">4</text>
   <line x1="217.8" y1="58.8" x2="223.8" y2="58.8" stroke="#166534" stroke-width="1.2"/>
-  <text x="213.8" y="62.8" font-size="11" text-anchor="end" fill="#166534">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="213.8" y="62.8" font-size="11" text-anchor="end" fill="#166534">5</text>
   <line x1="110.0" y1="400.0" x2="474.0" y2="36.0" stroke="#d97706" stroke-width="1.6" stroke-dasharray="7 5"/>
-  <polyline points="110.0,278.2 115.6,277.5 121.3,276.7 126.9,275.8 132.6,274.9 138.2,273.9 143.8,272.8 149.5,271.6 155.1,270.3 160.8,268.8 166.4,267.3 172.1,265.5 177.7,263.7 183.3,261.7 189.0,259.5 194.6,257.1 200.3,254.4 205.9,251.6 211.5,248.5 217.2,245.1 222.8,241.4 228.5,237.4 234.1,233.0 239.8,228.2 245.4,223.0 251.0,217.3 256.7,211.1 262.3,204.4 268.0,197.0 273.6,189.0 279.2,180.3 284.9,170.8 290.5,160.4 296.2,149.1 301.8,136.8 307.4,123.4 313.1,108.8 318.7,92.9 324.4,75.5 330.0,56.6 335.7,36.0" fill="none" stroke="#16a34a" stroke-width="2.4"/>
-  <polyline points="231.8,400.0 237.8,363.2 243.9,339.7 250.0,322.5 256.0,308.8 262.1,297.5 268.1,287.9 274.2,279.5 280.2,272.1 286.3,265.4 292.3,259.3 298.4,253.8 304.5,248.6 310.5,243.9 316.6,239.5 322.6,235.3 328.7,231.4 334.7,227.7 340.8,224.2 346.8,220.9 352.9,217.8 359.0,214.8 365.0,211.9 371.1,209.1 377.1,206.5 383.2,203.9 389.2,201.5 395.3,199.1 401.3,196.9 407.4,194.7 413.4,192.5 419.5,190.5 425.6,188.5 431.6,186.5 437.7,184.6 443.7,182.8 449.8,181.0 455.8,179.3 461.9,177.6 467.9,176.0 474.0,174.3" fill="none" stroke="#0d9488" stroke-width="2.4"/>
+  <polyline points="110.0,278.2 115.6,277.5 121.3,276.7 126.9,275.8 132.6,274.9 138.2,273.9 143.8,272.8 149.5,271.6 155.1,270.3 160.8,268.8 166.4,267.3 172.1,265.5 177.7,263.7 183.3,261.7 189.0,259.5 194.6,257.1 200.3,254.4 205.9,251.6 211.5,248.5 217.2,245.1 222.8,241.4 228.5,237.4 234.1,233.0 239.8,228.2 245.4,223.0 251.0,217.3 256.7,211.1 262.3,204.4 268.0,197.0 273.6,189.0 279.2,180.3 284.9,170.8 290.5,160.4 296.2,149.1 301.8,136.8 307.4,123.4 313.1,108.8 318.7,92.9 324.4,75.5 330.0,56.6 335.7,36.0" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <polyline points="231.8,400.0 237.8,363.2 243.9,339.7 250.0,322.5 256.0,308.8 262.1,297.5 268.1,287.9 274.2,279.5 280.2,272.1 286.3,265.4 292.3,259.3 298.4,253.8 304.5,248.6 310.5,243.9 316.6,239.5 322.6,235.3 328.7,231.4 334.7,227.7 340.8,224.2 346.8,220.9 352.9,217.8 359.0,214.8 365.0,211.9 371.1,209.1 377.1,206.5 383.2,203.9 389.2,201.5 395.3,199.1 401.3,196.9 407.4,194.7 413.4,192.5 419.5,190.5 425.6,188.5 431.6,186.5 437.7,184.6 443.7,182.8 449.8,181.0 455.8,179.3 461.9,177.6 467.9,176.0 474.0,174.3" fill="none" stroke="#0d9488" stroke-width="2"/>
   <circle cx="269.2" cy="286.2" r="3.5" fill="#0f766e"/>
-  <text x="278.2" y="302.2" font-size="11" fill="#166534">(1, 0)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="278.2" y="302.2" font-size="11" fill="#166534">(1, 0)</text>
   <circle cx="223.8" cy="240.8" r="3.5" fill="#0f766e"/>
-  <text x="233.8" y="234.8" font-size="11" fill="#166534">(0, 1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="233.8" y="234.8" font-size="11" fill="#166534">(0, 1)</text>
   <circle cx="314.8" cy="240.8" r="3.5" fill="#0f766e"/>
-  <text x="323.8" y="256.8" font-size="11" fill="#166534">(2, 1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="323.8" y="256.8" font-size="11" fill="#166534">(2, 1)</text>
   <circle cx="269.2" cy="195.2" r="3.5" fill="#0f766e"/>
-  <text x="279.2" y="189.2" font-size="11" fill="#166534">(1, 2)</text>
-  <text x="116.8" y="261.2" font-size="12.5" fill="#166534">y = 2^x</text>
-  <text x="468" y="152" font-size="12.5" text-anchor="end" fill="#0f766e">y = log₂ x</text>
-  <text x="367.1" y="115.6" font-size="12" fill="#d97706">y = x (the mirror)</text>
-  <text x="300" y="448" font-size="11.5" text-anchor="middle" fill="#65a30d">fold along y = x: (0, 1) mirrors to (1, 0), (1, 2) to (2, 1) — the upside down made visible</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="279.2" y="189.2" font-size="11" fill="#166534">(1, 2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="116.8" y="261.2" font-size="12.5" fill="#166534">y = 2^x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="468" y="152" font-size="12.5" text-anchor="end" fill="#0f766e">y = log₂ x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="367.1" y="115.6" font-size="12" fill="#d97706">y = x (the mirror)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="448" font-size="11.5" text-anchor="middle" fill="#65a30d">fold along y = x: (0, 1) mirrors to (1, 0), (1, 2) to (2, 1) — the upside down made visible</text>
   </svg>`
 
 /* ------------------------------------------------------------------ */
@@ -2516,7 +2516,7 @@ const c10R = {
 const f10R = 'ui-sans-serif, system-ui, sans-serif'
 
 function rv10RTxt(x: number, y: number, s: string, size: number, color: string, anchor = 'middle', weight = '400'): string {
-  return `<text x="${x}" y="${y}" font-family="${f10R}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f10R}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 }
 function rv10RArrowDef(): string {
   return `<defs><marker id="rv10RArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="${c10R.conn}"/></marker></defs>`

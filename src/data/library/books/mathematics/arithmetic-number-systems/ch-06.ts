@@ -155,17 +155,17 @@ export const chapter06: Chapter = {
   <line x1="284" y1="70" x2="284" y2="86" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
   <line x1="340" y1="70" x2="340" y2="86" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
   <line x1="396" y1="70" x2="396" y2="86" stroke="currentColor" stroke-width="1.3" opacity="0.9"/>
-  <text x="60" y="100" font-size="13" text-anchor="middle" fill="currentColor">1</text>
-  <text x="116" y="100" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">2</text>
-  <text x="172" y="100" font-size="13" text-anchor="middle" fill="currentColor">3</text>
-  <text x="228" y="100" font-size="13" text-anchor="middle" fill="currentColor">4</text>
-  <text x="284" y="100" font-size="13" text-anchor="middle" fill="currentColor">5</text>
-  <text x="340" y="100" font-size="13" text-anchor="middle" fill="currentColor">6</text>
-  <text x="396" y="100" font-size="13" text-anchor="middle" fill="currentColor">7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="100" font-size="13" text-anchor="middle" fill="currentColor">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="116" y="100" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="172" y="100" font-size="13" text-anchor="middle" fill="currentColor">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228" y="100" font-size="13" text-anchor="middle" fill="currentColor">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="284" y="100" font-size="13" text-anchor="middle" fill="currentColor">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="100" font-size="13" text-anchor="middle" fill="currentColor">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="100" font-size="13" text-anchor="middle" fill="currentColor">7</text>
   <line x1="396" y1="52" x2="130" y2="52" stroke="currentColor" stroke-width="2" opacity="0.9"/>
   <polygon points="122,52 134,47 134,57" fill="currentColor" opacity="0.9"/>
-  <text x="256.0" y="42" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">five backward steps</text>
-  <text x="256.0" y="122" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">7 &#8722; 5 = 2 &#8212; alive: the landing is a natural</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256.0" y="42" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">five backward steps</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256.0" y="122" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">7 &#8722; 5 = 2 &#8212; alive: the landing is a natural</text>
   <line x1="60" y1="178" x2="396" y2="178" stroke="currentColor" stroke-width="1.2" opacity="0.85"/>
   <line x1="60" y1="170" x2="60" y2="186" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
   <line x1="116" y1="170" x2="116" y2="186" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
@@ -174,23 +174,23 @@ export const chapter06: Chapter = {
   <line x1="284" y1="170" x2="284" y2="186" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
   <line x1="340" y1="170" x2="340" y2="186" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
   <line x1="396" y1="170" x2="396" y2="186" stroke="currentColor" stroke-width="1.3" opacity="0.9"/>
-  <text x="60" y="200" font-size="13" text-anchor="middle" fill="currentColor">1</text>
-  <text x="116" y="200" font-size="13" text-anchor="middle" fill="currentColor">2</text>
-  <text x="172" y="200" font-size="13" text-anchor="middle" fill="currentColor">3</text>
-  <text x="228" y="200" font-size="13" text-anchor="middle" fill="currentColor">4</text>
-  <text x="284" y="200" font-size="13" text-anchor="middle" fill="currentColor">5</text>
-  <text x="340" y="200" font-size="13" text-anchor="middle" fill="currentColor">6</text>
-  <text x="396" y="200" font-size="13" text-anchor="middle" fill="currentColor">7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="200" font-size="13" text-anchor="middle" fill="currentColor">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="116" y="200" font-size="13" text-anchor="middle" fill="currentColor">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="172" y="200" font-size="13" text-anchor="middle" fill="currentColor">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228" y="200" font-size="13" text-anchor="middle" fill="currentColor">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="284" y="200" font-size="13" text-anchor="middle" fill="currentColor">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="200" font-size="13" text-anchor="middle" fill="currentColor">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="200" font-size="13" text-anchor="middle" fill="currentColor">7</text>
   <line x1="396" y1="152" x2="82" y2="152" stroke="currentColor" stroke-width="2" opacity="0.9"/>
   <polygon points="68,152 80,147 80,157" fill="currentColor" opacity="0.9"/>
-  <text x="228.0" y="144" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">six backward steps</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.0" y="144" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">six backward steps</text>
   <rect x="26" y="150" width="12" height="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.9"/>
   <rect x="26" y="160" width="12" height="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.9"/>
   <rect x="26" y="170" width="12" height="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.9"/>
-  <text x="32.0" y="138" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">the wall</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="32.0" y="138" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">the wall</text>
   <line x1="58" y1="178" x2="48" y2="178" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.9"/>
   <polygon points="38,178 48,174 48,182" fill="currentColor" opacity="0.9"/>
-  <text x="228.0" y="222" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">7 &#8722; 9 &#8212; dead: three steps still demanded, and 1 has no predecessor</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.0" y="222" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">7 &#8722; 9 &#8212; dead: three steps still demanded, and 1 has no predecessor</text>
 </svg>`,
           }],
         },
@@ -231,19 +231,19 @@ export const chapter06: Chapter = {
     <line x1="260" y1="122" x2="260" y2="132"/><line x1="292" y1="122" x2="292" y2="132"/><line x1="324" y1="122" x2="324" y2="132"/><line x1="356" y1="122" x2="356" y2="132"/><line x1="388" y1="122" x2="388" y2="132"/><line x1="420" y1="122" x2="420" y2="132"/><line x1="452" y1="122" x2="452" y2="132"/>
   </g>
   <g font-size="13" text-anchor="middle" fill="currentColor" opacity="0.75">
-    <text x="68" y="152">−5</text><text x="100" y="152">−4</text><text x="132" y="152">−3</text><text x="164" y="152">−2</text><text x="196" y="152">−1</text><text x="228" y="152">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="68" y="152">−5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="152">−4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="132" y="152">−3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="164" y="152">−2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="152">−1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228" y="152">0</text>
   </g>
   <g font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">
-    <text x="260" y="152">1</text><text x="292" y="152">2</text><text x="324" y="152">3</text><text x="356" y="152">4</text><text x="388" y="152">5</text><text x="420" y="152">6</text><text x="452" y="152">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="152">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="152">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="324" y="152">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="152">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388" y="152">5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="152">6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="152">7</text>
   </g>
   <g fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.9">
     <rect x="238" y="106" width="12" height="10"/>
     <rect x="238" y="116" width="12" height="10"/>
     <rect x="238" y="126" width="12" height="10"/>
   </g>
-  <text x="244" y="94" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">the wall</text>
-  <text x="356" y="60" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.85">ℕ: the successor chain 1, 2, 3, … — closed under + and ×</text>
-  <text x="132" y="182" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.85">the extension: 0 and the mirrors — built in Lesson 6.2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="244" y="94" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">the wall</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="60" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.85">ℕ: the successor chain 1, 2, 3, … — closed under + and ×</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="132" y="182" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.85">the extension: 0 and the mirrors — built in Lesson 6.2</text>
 </svg>`,
         },
         { kind: 'heading', text: 'Equations ℕ cannot solve' },
@@ -373,7 +373,7 @@ export const chapter06: Chapter = {
           figures: [{
             caption: 'The audited proposal drawn: the mirrors −1, −2, −3 arrive dashed on the far side of the wall (x + 9 = 4 answers x = −5) while ℕ keeps its names and laws — but between −1 and 1 the empty dashed box marks the hole where 0 was refused, and the add-nothing family x + b = b stays dead: the repair is half-built.',
             svg: `<svg viewBox="-10 0 500 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line for the audited proposal: the mirror numbers minus one to minus three are drawn dashed on the left, the naturals one to seven solid on the right, and between them an empty dashed box where zero was refused, leaving the equation x plus 5 equals 5 still dead">
-  <line x1="204" y1="120" x2="420" y2="120" stroke="currentColor" stroke-width="2.2" opacity="1"/>
+  <line x1="204" y1="120" x2="420" y2="120" stroke="currentColor" stroke-width="2" opacity="1"/>
   <line x1="60" y1="120" x2="155" y2="120" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.75"/>
   <line x1="60" y1="115" x2="60" y2="125" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
   <line x1="96" y1="115" x2="96" y2="125" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
@@ -385,23 +385,23 @@ export const chapter06: Chapter = {
   <line x1="348" y1="112" x2="348" y2="128" stroke="currentColor" stroke-width="1.5" opacity="0.9"/>
   <line x1="384" y1="112" x2="384" y2="128" stroke="currentColor" stroke-width="1.5" opacity="0.9"/>
   <line x1="420" y1="112" x2="420" y2="128" stroke="currentColor" stroke-width="1.5" opacity="0.9"/>
-  <text x="60" y="142" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.7">&#8722;3</text>
-  <text x="96" y="142" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.7">&#8722;2</text>
-  <text x="132" y="142" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.7">&#8722;1</text>
-  <text x="204" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">1</text>
-  <text x="240" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">2</text>
-  <text x="276" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">3</text>
-  <text x="312" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">4</text>
-  <text x="348" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">5</text>
-  <text x="384" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">6</text>
-  <text x="420" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="142" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.7">&#8722;3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="142" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.7">&#8722;2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="132" y="142" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.7">&#8722;1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="312" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="384" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="142" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">7</text>
   <rect x="161" y="113.0" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.9"/>
-  <text x="168" y="160" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">0 &#8212; refused</text>
-  <text x="96.0" y="52" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">the far wall repaired:</text>
-  <text x="96.0" y="68" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">x + 9 = 4 answers x = &#8722;5</text>
-  <text x="312.0" y="60" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">&#8469; unchanged: 2 + 3 = 5 before and after</text>
-  <text x="168.0" y="184" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">the hole in the middle: x + 5 = 5 still dead</text>
-  <text x="168.0" y="202" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">the add-nothing family stays dead</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="168" y="160" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">0 &#8212; refused</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96.0" y="52" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">the far wall repaired:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96.0" y="68" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">x + 9 = 4 answers x = &#8722;5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="312.0" y="60" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">&#8469; unchanged: 2 + 3 = 5 before and after</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="168.0" y="184" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">the hole in the middle: x + 5 = 5 still dead</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="168.0" y="202" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">the add-nothing family stays dead</text>
 </svg>`,
           }],
         },
@@ -558,33 +558,33 @@ export const chapter06: Chapter = {
                   figures: [{
                     caption: 'The lift shaft against the signed numbers, ground floor as the chosen zero: B2 is −2, B3 is −3 — and below zero more depth means a smaller number (−3 < −2), so B3 is the lower floor.',
                     svg: `<svg viewBox="0 0 470 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A two-column table of lift floors against signed numbers with the ground floor as the chosen zero: floor 1 is plus 1, G is 0, B1 is minus 1, B2 is minus 2, B3 is minus 3; a downward arrow from B2 to B3 is labelled deeper equals smaller">
-  <text x="125.0" y="58" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">floor</text>
-  <text x="215.0" y="58" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">signed</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125.0" y="58" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">floor</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215.0" y="58" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">signed</text>
   <rect x="70" y="70" width="110" height="34" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
   <rect x="180" y="70" width="70" height="34" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
-  <text x="125.0" y="91" font-size="12.5" text-anchor="middle" fill="currentColor">1</text>
-  <text x="215.0" y="91" font-size="13" text-anchor="middle" fill="currentColor">+1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125.0" y="91" font-size="12.5" text-anchor="middle" fill="currentColor">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215.0" y="91" font-size="13" text-anchor="middle" fill="currentColor">+1</text>
   <rect x="70" y="104" width="110" height="34" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
   <rect x="180" y="104" width="70" height="34" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
-  <text x="125.0" y="125" font-size="12.5" text-anchor="middle" fill="currentColor">G (chosen zero)</text>
-  <text x="215.0" y="125" font-size="13" text-anchor="middle" fill="currentColor">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125.0" y="125" font-size="12.5" text-anchor="middle" fill="currentColor">G (chosen zero)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215.0" y="125" font-size="13" text-anchor="middle" fill="currentColor">0</text>
   <rect x="70" y="138" width="110" height="34" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
   <rect x="180" y="138" width="70" height="34" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
-  <text x="125.0" y="159" font-size="12.5" text-anchor="middle" fill="currentColor">B1</text>
-  <text x="215.0" y="159" font-size="13" text-anchor="middle" fill="currentColor">&#8722;1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125.0" y="159" font-size="12.5" text-anchor="middle" fill="currentColor">B1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215.0" y="159" font-size="13" text-anchor="middle" fill="currentColor">&#8722;1</text>
   <rect x="70" y="172" width="110" height="34" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.9"/>
   <rect x="180" y="172" width="70" height="34" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.9"/>
-  <text x="125.0" y="193" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="bold">B2</text>
-  <text x="215.0" y="193" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">&#8722;2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125.0" y="193" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="bold">B2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215.0" y="193" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">&#8722;2</text>
   <rect x="70" y="206" width="110" height="34" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.9"/>
   <rect x="180" y="206" width="70" height="34" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.9"/>
-  <text x="125.0" y="227" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="bold">B3</text>
-  <text x="215.0" y="227" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">&#8722;3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125.0" y="227" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="bold">B3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215.0" y="227" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">&#8722;3</text>
   <line x1="280" y1="195.0" x2="280" y2="217.0" stroke="currentColor" stroke-width="2" opacity="0.9"/>
   <polygon points="280,223.0 275,213.0 285,213.0" fill="currentColor" opacity="0.9"/>
-  <text x="292" y="210.0" font-size="11.5" text-anchor="start" fill="currentColor" opacity="0.9">deeper = smaller</text>
-  <text x="235.0" y="262" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">the ground floor is the chosen zero: B2 = &#8722;2 and B3 = &#8722;3</text>
-  <text x="235.0" y="278" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">more depth below zero = a smaller number: &#8722;3 &lt; &#8722;2, so B3 is lower</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="210.0" font-size="11.5" text-anchor="start" fill="currentColor" opacity="0.9">deeper = smaller</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235.0" y="262" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">the ground floor is the chosen zero: B2 = &#8722;2 and B3 = &#8722;3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235.0" y="278" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">more depth below zero = a smaller number: &#8722;3 &lt; &#8722;2, so B3 is lower</text>
 </svg>`,
                   }],
                 },
@@ -605,19 +605,19 @@ export const chapter06: Chapter = {
                   figures: [{
                     caption: 'The census grid of x + b = a on the 6 × 6 square: the shaded upper-right triangle (a ≤ b, the diagonal wall cases emphasized) holds the 21 dead pairs, the 15 unshaded cells below the diagonal are live — more than half the map is water.',
                     svg: `<svg viewBox="30 0 460 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A six by six census grid of the equation x plus b equals a for values one to six: the shaded upper-right triangle of twenty-one cells where a is at most b is dead with no natural witness, the diagonal of wall cases where a equals b is emphasized, and the fifteen unshaded cells below the diagonal where b is less than a are live">
-  <text x="192" y="44" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">x + b = a on the 6 &#215; 6 square</text>
-  <text x="107.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">1</text>
-  <text x="141.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">2</text>
-  <text x="175.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">3</text>
-  <text x="209.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">4</text>
-  <text x="243.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">5</text>
-  <text x="277.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">6</text>
-  <text x="78" y="91.0" font-size="12" text-anchor="end" fill="currentColor">1</text>
-  <text x="78" y="125.0" font-size="12" text-anchor="end" fill="currentColor">2</text>
-  <text x="78" y="159.0" font-size="12" text-anchor="end" fill="currentColor">3</text>
-  <text x="78" y="193.0" font-size="12" text-anchor="end" fill="currentColor">4</text>
-  <text x="78" y="227.0" font-size="12" text-anchor="end" fill="currentColor">5</text>
-  <text x="78" y="261.0" font-size="12" text-anchor="end" fill="currentColor">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192" y="44" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">x + b = a on the 6 &#215; 6 square</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="141.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="175.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="209.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="243.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="277.0" y="62" font-size="12" text-anchor="middle" fill="currentColor">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="91.0" font-size="12" text-anchor="end" fill="currentColor">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="125.0" font-size="12" text-anchor="end" fill="currentColor">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="159.0" font-size="12" text-anchor="end" fill="currentColor">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="193.0" font-size="12" text-anchor="end" fill="currentColor">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="227.0" font-size="12" text-anchor="end" fill="currentColor">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="261.0" font-size="12" text-anchor="end" fill="currentColor">6</text>
   <rect x="90" y="70" width="34" height="34" fill="#fef3c7" stroke="currentColor" stroke-width="1.8" opacity="0.95"/>
   <rect x="124" y="70" width="34" height="34" fill="#fef3c7" stroke="currentColor" stroke-width="1.0" opacity="0.95"/>
   <rect x="158" y="70" width="34" height="34" fill="#fef3c7" stroke="currentColor" stroke-width="1.0" opacity="0.95"/>
@@ -655,10 +655,10 @@ export const chapter06: Chapter = {
   <rect x="226" y="240" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
   <rect x="260" y="240" width="34" height="34" fill="#fef3c7" stroke="currentColor" stroke-width="1.8" opacity="0.95"/>
   <rect x="90" y="296" width="14" height="14" fill="#fef3c7" stroke="currentColor" stroke-width="1"/>
-  <text x="112" y="307" font-size="12" text-anchor="start" fill="currentColor">dead: a &#8804; b &#8212; 21 of 36</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="307" font-size="12" text-anchor="start" fill="currentColor">dead: a &#8804; b &#8212; 21 of 36</text>
   <rect x="270" y="296" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1"/>
-  <text x="292" y="307" font-size="12" text-anchor="start" fill="currentColor">live: b &lt; a &#8212; 15 of 36</text>
-  <text x="260" y="331" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">21 of 36 dead &#8212; more than half the map is water</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="307" font-size="12" text-anchor="start" fill="currentColor">live: b &lt; a &#8212; 15 of 36</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="331" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">21 of 36 dead &#8212; more than half the map is water</text>
 </svg>`,
                   }],
                 },
@@ -882,28 +882,28 @@ export const chapter06: Chapter = {
           figures: [{
             caption: 'The cross-sum test on (5, 2) and (8, 5): the amber route adds the first have to the second owe (a + d = 5 + 5 = 10), the teal route the first owe to the second have (b + c = 2 + 8 = 10) — equal cross-sums, so the pairs are equivalent without any subtraction.',
             svg: `<svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The cross-sum test for equivalence: two pair cards (a, b) = (5, 2) and (c, d) = (8, 5), one amber arrow pairing the first have with the second owe giving a plus d = 5 plus 5 = 10, one teal arrow pairing the first owe with the second have giving b plus c = 2 plus 8 = 10; the sums match, so the pairs are equivalent and both name 3">
-  <text x="280.0" y="26" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.85">The cross-sum test — equivalent without subtracting</text>
-  <text x="100.0" y="66" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">(a, b) = (5, 2)</text>
-  <text x="460.0" y="66" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">(c, d) = (8, 5)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280.0" y="26" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.85">The cross-sum test — equivalent without subtracting</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100.0" y="66" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">(a, b) = (5, 2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460.0" y="66" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">(c, d) = (8, 5)</text>
   <rect x="30" y="72" width="140" height="52" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
   <rect x="30" y="124" width="140" height="52" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="100.0" y="90.0" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.65">have</text>
-  <text x="100.0" y="106.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">a = 5</text>
-  <text x="100.0" y="142.0" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.65">owe</text>
-  <text x="100.0" y="158.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">b = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100.0" y="90.0" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.65">have</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100.0" y="106.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">a = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100.0" y="142.0" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.65">owe</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100.0" y="158.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">b = 2</text>
   <rect x="390" y="72" width="140" height="52" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
   <rect x="390" y="124" width="140" height="52" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="460.0" y="90.0" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.65">have</text>
-  <text x="460.0" y="106.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">c = 8</text>
-  <text x="460.0" y="142.0" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.65">owe</text>
-  <text x="460.0" y="158.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">d = 5</text>
-  <line x1="172" y1="98.0" x2="380" y2="150.0" stroke="#f59e0b" stroke-width="2.2" opacity="0.95"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460.0" y="90.0" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.65">have</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460.0" y="106.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">c = 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460.0" y="142.0" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.65">owe</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460.0" y="158.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">d = 5</text>
+  <line x1="172" y1="98.0" x2="380" y2="150.0" stroke="#f59e0b" stroke-width="2" opacity="0.95"/>
   <polygon points="388,150.0 377,145.0 377,155.0" fill="#f59e0b" opacity="0.95"/>
-  <line x1="172" y1="150.0" x2="380" y2="98.0" stroke="#0f766e" stroke-width="2.2" opacity="0.95"/>
+  <line x1="172" y1="150.0" x2="380" y2="98.0" stroke="#0f766e" stroke-width="2" opacity="0.95"/>
   <polygon points="388,98.0 377,93.0 377,103.0" fill="#0f766e" opacity="0.95"/>
-  <text x="280.0" y="56" font-size="12.5" text-anchor="middle" fill="#b45309" font-weight="bold">a + d = 5 + 5 = 10</text>
-  <text x="280.0" y="202" font-size="12.5" text-anchor="middle" fill="#0f766e" font-weight="bold">b + c = 2 + 8 = 10</text>
-  <text x="280.0" y="228" font-size="12.5" text-anchor="middle" fill="currentColor">cross-sums agree &#8594; (5, 2) ~ (8, 5): both name 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280.0" y="56" font-size="12.5" text-anchor="middle" fill="#b45309" font-weight="bold">a + d = 5 + 5 = 10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280.0" y="202" font-size="12.5" text-anchor="middle" fill="#0f766e" font-weight="bold">b + c = 2 + 8 = 10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280.0" y="228" font-size="12.5" text-anchor="middle" fill="currentColor">cross-sums agree &#8594; (5, 2) ~ (8, 5): both name 3</text>
 </svg>`,
           }],
         },
@@ -1002,16 +1002,16 @@ export const chapter06: Chapter = {
     <circle cx="50" cy="280" r="4"/><circle cx="92" cy="250" r="4"/><circle cx="134" cy="220" r="4"/><circle cx="176" cy="190" r="4"/><circle cx="218" cy="160" r="4"/><circle cx="260" cy="130" r="4"/><circle cx="302" cy="100" r="4"/><circle cx="344" cy="70" r="4"/>
   </g>
   <g font-size="12" fill="currentColor" opacity="0.9">
-    <text x="398" y="64">[(k, k)] = 0</text>
-    <text x="398" y="80" opacity="0.7">the diagonal</text>
-    <text x="398" y="126">[(n+1, 1)] = n</text>
-    <text x="398" y="142" opacity="0.7">the have-box</text>
-    <text x="38" y="276" text-anchor="end">[(1, n+1)] = −n</text>
-    <text x="38" y="292" text-anchor="end" opacity="0.7">(the owe-box)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="64">[(k, k)] = 0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="80" opacity="0.7">the diagonal</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="126">[(n+1, 1)] = n</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="142" opacity="0.7">the have-box</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="38" y="276" text-anchor="end">[(1, n+1)] = −n</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="38" y="292" text-anchor="end" opacity="0.7">(the owe-box)</text>
   </g>
-  <text x="50" y="40" font-size="12" fill="currentColor" opacity="0.8">b (what you owe) ↑</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="50" y="40" font-size="12" fill="currentColor" opacity="0.8">b (what you owe) ↑</text>
   <line x1="50" y1="322" x2="386" y2="322" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-  <text x="218" y="344" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">a (what you have) →</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="218" y="344" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">a (what you have) →</text>
 </svg>`,
         },
         {
@@ -1149,30 +1149,30 @@ export const chapter06: Chapter = {
           figures: [{
             caption: 'The box rule on [(2, 1)] · [(1, 3)]: the like-with-like products (a·c = 2, b·d = 3) route into the have box (total 5), the mixed products (a·d = 6, b·c = 1) into the owe box (total 7) — the product pair (5, 7) names −2.',
             svg: `<svg viewBox="0 0 596 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The box rule for multiplying classes: input pairs (2, 1) and (1, 3); the four products route as chips — the like-with-like products a times c = 2 and b times d = 3 fill the amber have box totalling 5, the mixed products a times d = 6 and b times c = 1 fill the orange owe box totalling 7 — giving the product pair (5, 7), which names minus 2">
-  <text x="298.0" y="22" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.85">The box rule routes the four products of (2, 1) &#183; (1, 3)</text>
-  <text x="100.0" y="38" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">(2, 1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298.0" y="22" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.85">The box rule routes the four products of (2, 1) &#183; (1, 3)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100.0" y="38" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">(2, 1)</text>
   <rect x="40" y="44" width="60" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
   <rect x="100" y="44" width="60" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="70.0" y="71.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">2</text>
-  <text x="130.0" y="71.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
-  <text x="292.0" y="38" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">(1, 3)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70.0" y="71.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130.0" y="71.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292.0" y="38" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">(1, 3)</text>
   <rect x="232" y="44" width="60" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
   <rect x="292" y="44" width="60" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="262.0" y="71.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
-  <text x="322.0" y="71.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">3</text>
-  <text x="196" y="72.0" font-size="16" font-weight="bold" text-anchor="middle" fill="currentColor" opacity="0.9">&#215;</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262.0" y="71.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="322.0" y="71.0" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="72.0" font-size="16" font-weight="bold" text-anchor="middle" fill="currentColor" opacity="0.9">&#215;</text>
   <rect x="40" y="110" width="118" height="56" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/>
-  <text x="99.0" y="134" font-size="12" text-anchor="middle" fill="currentColor">a&#183;c = 2&#183;1 = 2</text>
-  <text x="99.0" y="154" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">(have&#183;have)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="99.0" y="134" font-size="12" text-anchor="middle" fill="currentColor">a&#183;c = 2&#183;1 = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="99.0" y="154" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">(have&#183;have)</text>
   <rect x="178" y="110" width="118" height="56" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/>
-  <text x="237.0" y="134" font-size="12" text-anchor="middle" fill="currentColor">b&#183;d = 1&#183;3 = 3</text>
-  <text x="237.0" y="154" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">(owe&#183;owe)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="237.0" y="134" font-size="12" text-anchor="middle" fill="currentColor">b&#183;d = 1&#183;3 = 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="237.0" y="154" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">(owe&#183;owe)</text>
   <rect x="316" y="110" width="118" height="56" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.3"/>
-  <text x="375.0" y="134" font-size="12" text-anchor="middle" fill="currentColor">a&#183;d = 2&#183;3 = 6</text>
-  <text x="375.0" y="154" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">(have&#183;owe)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375.0" y="134" font-size="12" text-anchor="middle" fill="currentColor">a&#183;d = 2&#183;3 = 6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375.0" y="154" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">(have&#183;owe)</text>
   <rect x="454" y="110" width="118" height="56" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.3"/>
-  <text x="513.0" y="134" font-size="12" text-anchor="middle" fill="currentColor">b&#183;c = 1&#183;1 = 1</text>
-  <text x="513.0" y="154" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">(owe&#183;have)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="513.0" y="134" font-size="12" text-anchor="middle" fill="currentColor">b&#183;c = 1&#183;1 = 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="513.0" y="154" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.7">(owe&#183;have)</text>
   <line x1="99.0" y1="168" x2="99.0" y2="205" stroke="#f59e0b" stroke-width="2" opacity="0.9"/>
   <polygon points="99.0,214 94.0,204 104.0,204" fill="#f59e0b" opacity="0.9"/>
   <line x1="237.0" y1="168" x2="237.0" y2="205" stroke="#f59e0b" stroke-width="2" opacity="0.9"/>
@@ -1182,12 +1182,12 @@ export const chapter06: Chapter = {
   <line x1="513.0" y1="168" x2="513.0" y2="205" stroke="#ea580c" stroke-width="2" opacity="0.9"/>
   <polygon points="513.0,214 508.0,204 518.0,204" fill="#ea580c" opacity="0.9"/>
   <rect x="40" y="216" width="240" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="160.0" y="233" font-size="10.5" text-anchor="middle" fill="#b45309" font-weight="bold">the have box (like-with-like)</text>
-  <text x="160.0" y="250" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">ac + bd = 2 + 3 = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160.0" y="233" font-size="10.5" text-anchor="middle" fill="#b45309" font-weight="bold">the have box (like-with-like)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160.0" y="250" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">ac + bd = 2 + 3 = 5</text>
   <rect x="316" y="216" width="240" height="42" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="436.0" y="233" font-size="10.5" text-anchor="middle" fill="#0f766e" font-weight="bold">the owe box (mixed)</text>
-  <text x="436.0" y="250" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">ad + bc = 6 + 1 = 7</text>
-  <text x="298.0" y="300" font-size="12.5" text-anchor="middle" fill="currentColor">the product pair (5, 7) &#8212; five in hand, seven owed &#8212; names &#8722;2 = 1 &#183; (&#8722;2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436.0" y="233" font-size="10.5" text-anchor="middle" fill="#0f766e" font-weight="bold">the owe box (mixed)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436.0" y="250" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">ad + bc = 6 + 1 = 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298.0" y="300" font-size="12.5" text-anchor="middle" fill="currentColor">the product pair (5, 7) &#8212; five in hand, seven owed &#8212; names &#8722;2 = 1 &#183; (&#8722;2)</text>
 </svg>`,
           }],
         },
@@ -1423,25 +1423,25 @@ export const chapter06: Chapter = {
                   figures: [{
                     caption: 'The class of (5, 2) on the ≤ 9 grid: six pairs with a − b = 3 lie on one ruled diagonal, each step +1 have and +1 owe; the next member (10, 7) needs a = 10, beyond the bound — so the class has exactly six members.',
                     svg: `<svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The equivalence class of the pair (5, 2) on the bounded grid: six solid dots (4,1), (5,2), (6,3), (7,4), (8,5), (9,6) lying on one ruled diagonal with value a minus b = 3, each step moving one more have and one more owe; a seventh dashed dot (10, 7) lies on the same line but needs a = 10, beyond the grid bound, so the class has exactly six members inside the grid">
-  <text x="60" y="24" font-size="12.5" fill="currentColor" opacity="0.85">The class of (5, 2) on the &#8804; 9 grid: every pair with a &#8722; b = 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="24" font-size="12.5" fill="currentColor" opacity="0.85">The class of (5, 2) on the &#8804; 9 grid: every pair with a &#8722; b = 3</text>
   <line x1="46" y1="163.6" x2="596" y2="22.7" stroke="currentColor" stroke-width="1.4" opacity="0.5"/>
   <circle cx="60" cy="160" r="5" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
-  <text x="60" y="182" font-size="12" text-anchor="middle" fill="currentColor">(4, 1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="182" font-size="12" text-anchor="middle" fill="currentColor">(4, 1)</text>
   <circle cx="142" cy="139" r="5" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
-  <text x="142" y="161" font-size="12" text-anchor="middle" fill="currentColor">(5, 2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="161" font-size="12" text-anchor="middle" fill="currentColor">(5, 2)</text>
   <circle cx="224" cy="118" r="5" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
-  <text x="224" y="140" font-size="12" text-anchor="middle" fill="currentColor">(6, 3)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="224" y="140" font-size="12" text-anchor="middle" fill="currentColor">(6, 3)</text>
   <circle cx="306" cy="97" r="5" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
-  <text x="306" y="119" font-size="12" text-anchor="middle" fill="currentColor">(7, 4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="306" y="119" font-size="12" text-anchor="middle" fill="currentColor">(7, 4)</text>
   <circle cx="388" cy="76" r="5" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
-  <text x="388" y="98" font-size="12" text-anchor="middle" fill="currentColor">(8, 5)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388" y="98" font-size="12" text-anchor="middle" fill="currentColor">(8, 5)</text>
   <circle cx="470" cy="55" r="5" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
-  <text x="470" y="77" font-size="12" text-anchor="middle" fill="currentColor">(9, 6)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="77" font-size="12" text-anchor="middle" fill="currentColor">(9, 6)</text>
   <circle cx="552" cy="34" r="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.75"/>
-  <text x="552" y="58" font-size="12" text-anchor="middle" fill="currentColor">(10, 7)</text>
-  <text x="552" y="74" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.75">beyond the &#8804; 9 grid</text>
-  <text x="429.0" y="42" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">each step: +1 have, +1 owe</text>
-  <text x="380" y="200" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">all six name the same integer: 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="552" y="58" font-size="12" text-anchor="middle" fill="currentColor">(10, 7)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="552" y="74" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.75">beyond the &#8804; 9 grid</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="429.0" y="42" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">each step: +1 have, +1 owe</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="200" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">all six name the same integer: 3</text>
 </svg>`,
                   }],
                 },
@@ -1459,32 +1459,32 @@ export const chapter06: Chapter = {
                     svg: `<svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pooling two owe-box classes on the number line: a green dot sits at 0; an amber arc walks left by 2 to minus 2 labelled the class of (1,3); a second arc continues left by 3 more to minus 5; a teal dot marks minus 5 labelled the class of (1,6) equals minus 5 — the two debts pool to minus 5">
   <line x1="32" y1="96" x2="486" y2="96" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
   <line x1="40" y1="90" x2="40" y2="102" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
-  <text x="40" y="118" font-size="12" text-anchor="middle" fill="currentColor">-6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="118" font-size="12" text-anchor="middle" fill="currentColor">-6</text>
   <line x1="100" y1="90" x2="100" y2="102" stroke="currentColor" stroke-width="1.3" opacity="0.9"/>
-  <text x="100" y="118" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">-5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="118" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">-5</text>
   <line x1="160" y1="90" x2="160" y2="102" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
-  <text x="160" y="118" font-size="12" text-anchor="middle" fill="currentColor">-4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="118" font-size="12" text-anchor="middle" fill="currentColor">-4</text>
   <line x1="220" y1="90" x2="220" y2="102" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
-  <text x="220" y="118" font-size="12" text-anchor="middle" fill="currentColor">-3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="118" font-size="12" text-anchor="middle" fill="currentColor">-3</text>
   <line x1="280" y1="90" x2="280" y2="102" stroke="currentColor" stroke-width="1.3" opacity="0.9"/>
-  <text x="280" y="118" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">-2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="118" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">-2</text>
   <line x1="340" y1="90" x2="340" y2="102" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
-  <text x="340" y="118" font-size="12" text-anchor="middle" fill="currentColor">-1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="118" font-size="12" text-anchor="middle" fill="currentColor">-1</text>
   <line x1="400" y1="90" x2="400" y2="102" stroke="currentColor" stroke-width="1.3" opacity="0.9"/>
-  <text x="400" y="118" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="118" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">0</text>
   <line x1="460" y1="90" x2="460" y2="102" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
-  <text x="460" y="118" font-size="12" text-anchor="middle" fill="currentColor">1</text>
-  <path d="M 400 84 Q 340.0 50 282 84" fill="none" stroke="#f59e0b" stroke-width="2.2" opacity="0.95"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="118" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+  <path d="M 400 84 Q 340.0 50 282 84" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.95"/>
   <polygon points="282,84 292,79 292,89" fill="#f59e0b" opacity="0.95"/>
-  <path d="M 276 84 Q 190.0 62 102 84" fill="none" stroke="#0f766e" stroke-width="2.2" opacity="0.95"/>
+  <path d="M 276 84 Q 190.0 62 102 84" fill="none" stroke="#0f766e" stroke-width="2" opacity="0.95"/>
   <polygon points="102,84 112,79 112,89" fill="#0f766e" opacity="0.95"/>
-  <text x="340.0" y="40" font-size="12" text-anchor="middle" fill="#b45309" font-weight="bold">[(1, 3)] = &#8722;2</text>
-  <text x="190.0" y="54" font-size="12" text-anchor="middle" fill="#0f766e" font-weight="bold">[(1, 4)] = &#8722;3 more</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340.0" y="40" font-size="12" text-anchor="middle" fill="#b45309" font-weight="bold">[(1, 3)] = &#8722;2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190.0" y="54" font-size="12" text-anchor="middle" fill="#0f766e" font-weight="bold">[(1, 4)] = &#8722;3 more</text>
   <circle cx="400" cy="96" r="5" fill="#16a34a" opacity="0.95"/>
   <circle cx="280" cy="96" r="5" fill="#f59e0b" opacity="0.95"/>
   <circle cx="100" cy="96" r="6" fill="#0f766e" opacity="0.95"/>
-  <text x="100" y="138" font-size="12" text-anchor="middle" fill="#0f766e" font-weight="bold">[(1, 6)] = &#8722;5</text>
-  <text x="280.0" y="160" font-size="12" text-anchor="middle" fill="currentColor">(1, 3) + (1, 4) = (2, 7) ~ (1, 6): two owe-boxes pool their debts</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="138" font-size="12" text-anchor="middle" fill="#0f766e" font-weight="bold">[(1, 6)] = &#8722;5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280.0" y="160" font-size="12" text-anchor="middle" fill="currentColor">(1, 3) + (1, 4) = (2, 7) ~ (1, 6): two owe-boxes pool their debts</text>
 </svg>`,
                   }],
                 },
@@ -1739,23 +1739,23 @@ export const chapter06: Chapter = {
             svg: `<svg viewBox="-40 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from minus seven to six with two subtraction walks: three minus eight takes eight steps left from 3 past zero landing at minus five, and five minus five takes five steps left from 5 landing exactly on zero the diagonal; both were dead in the naturals, ordinary in the integers.">
   <line x1="60" y1="118" x2="632" y2="118" stroke="currentColor" stroke-width="1.2" opacity="0.85"/>
   <g stroke="currentColor" stroke-width="1.3"><line x1="60" y1="109" x2="60" y2="127" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="104" y1="111" x2="104" y2="125" stroke="currentColor" stroke-width="1.3" opacity="0.55"/><line x1="148" y1="109" x2="148" y2="127" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="192" y1="111" x2="192" y2="125" stroke="currentColor" stroke-width="1.3" opacity="0.55"/><line x1="236" y1="111" x2="236" y2="125" stroke="currentColor" stroke-width="1.3" opacity="0.55"/><line x1="280" y1="111" x2="280" y2="125" stroke="currentColor" stroke-width="1.3" opacity="0.55"/><line x1="324" y1="111" x2="324" y2="125" stroke="currentColor" stroke-width="1.3" opacity="0.55"/><line x1="368" y1="109" x2="368" y2="127" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="412" y1="111" x2="412" y2="125" stroke="currentColor" stroke-width="1.3" opacity="0.55"/><line x1="456" y1="111" x2="456" y2="125" stroke="currentColor" stroke-width="1.3" opacity="0.55"/><line x1="500" y1="109" x2="500" y2="127" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="544" y1="111" x2="544" y2="125" stroke="currentColor" stroke-width="1.3" opacity="0.55"/><line x1="588" y1="109" x2="588" y2="127" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="632" y1="111" x2="632" y2="125" stroke="currentColor" stroke-width="1.3" opacity="0.55"/></g>
-  <g><text x="60" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.95">−7</text><text x="104" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">−6</text><text x="148" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.95">−5</text><text x="192" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">−4</text><text x="236" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">−3</text><text x="280" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">−2</text><text x="324" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">−1</text><text x="368" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.95">0</text><text x="412" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">1</text><text x="456" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">2</text><text x="500" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.95">3</text><text x="544" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">4</text><text x="588" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.95">5</text><text x="632" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">6</text></g>
+  <g><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.95">−7</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="104" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">−6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="148" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.95">−5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">−4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="236" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">−3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">−2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="324" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">−1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="368" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.95">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="412" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="456" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.95">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="544" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="588" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.95">5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="146" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.7">6</text></g>
   <line x1="588" y1="54" x2="377" y2="54" stroke="#0f766e" stroke-width="2"/>
   <polygon points="368,54 379,50 379,58" fill="#0f766e"/>
   <g><circle cx="368" cy="54" r="3" fill="#0f766e"/><circle cx="412" cy="54" r="3" fill="#0f766e"/><circle cx="456" cy="54" r="3" fill="#0f766e"/><circle cx="500" cy="54" r="3" fill="#0f766e"/><circle cx="544" cy="54" r="3" fill="#0f766e"/><circle cx="588" cy="54" r="3" fill="#0f766e"/></g>
-  <text x="478" y="44" font-size="12" text-anchor="middle" fill="#0f766e">5 − 5: five steps back to zero</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="478" y="44" font-size="12" text-anchor="middle" fill="#0f766e">5 − 5: five steps back to zero</text>
   <line x1="500" y1="84" x2="157" y2="84" stroke="#f59e0b" stroke-width="2"/>
   <polygon points="148,84 159,80 159,88" fill="#f59e0b"/>
   <g><circle cx="148" cy="84" r="3" fill="#f59e0b"/><circle cx="192" cy="84" r="3" fill="#f59e0b"/><circle cx="236" cy="84" r="3" fill="#f59e0b"/><circle cx="280" cy="84" r="3" fill="#f59e0b"/><circle cx="324" cy="84" r="3" fill="#f59e0b"/><circle cx="368" cy="84" r="3" fill="#f59e0b"/><circle cx="412" cy="84" r="3" fill="#f59e0b"/><circle cx="456" cy="84" r="3" fill="#f59e0b"/><circle cx="500" cy="84" r="3" fill="#f59e0b"/></g>
-  <text x="324" y="74" font-size="12" text-anchor="middle" fill="#b45309">3 − 8: eight steps left</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="324" y="74" font-size="12" text-anchor="middle" fill="#b45309">3 − 8: eight steps left</text>
   <circle cx="500" cy="118" r="4.5" fill="currentColor"/>
   <circle cx="588" cy="118" r="4.5" fill="currentColor"/>
   <circle cx="148" cy="118" r="5.5" fill="#f59e0b"/>
   <circle cx="368" cy="118" r="5.5" fill="#16a34a"/>
-  <text x="148" y="170" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">lands at −5: the pair (5, 10)</text>
-  <text x="478" y="170" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">lands on the diagonal: the pair (7, 7)</text>
-  <text x="296" y="198" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">3 − 8 = [(4,1)] + [(1,9)] = [(5,10)] ~ [(1,6)] — names −5 (dead in ℕ)</text>
-  <text x="296" y="216" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">5 − 5 = [(6,1)] + [(1,6)] = [(7,7)] — zero, born as promised</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="148" y="170" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">lands at −5: the pair (5, 10)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="478" y="170" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">lands on the diagonal: the pair (7, 7)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="296" y="198" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">3 − 8 = [(4,1)] + [(1,9)] = [(5,10)] ~ [(1,6)] — names −5 (dead in ℕ)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="296" y="216" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">5 − 5 = [(6,1)] + [(1,6)] = [(7,7)] — zero, born as promised</text>
 </svg>`,
           }],
         },
@@ -1780,20 +1780,20 @@ export const chapter06: Chapter = {
           figures: [{
             caption: 'Why a have times an owe lands in the owe box: the like-with-like products (3·1 + 1·4 = 7) fill the have bar, the mixed products (3·4 + 1·1 = 13) the owe bar — and the owe bar wins by exactly ab = 2·3 = 6, so the pair (7, 13) ~ (1, 7) names −6 = −(2·3). The rule, computed, not decreed.',
             svg: `<svg viewBox="-20 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar comparison of the two boxes in the product 2 times minus 3: the have bar of height 7 (like-with-like products 3·1 + 1·4) stands against the owe bar of height 13 (mixed products 3·4 + 1·1); the owe bar exceeds the have bar by exactly 6 = ab, so the product pair (7,13) names minus 6, the mirror of 2·3.">
-  <text x="185" y="100" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">like-with-like: 3·1 + 1·4</text>
-  <text x="345" y="40" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">mixed: 3·4 + 1·1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="100" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">like-with-like: 3·1 + 1·4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="40" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">mixed: 3·4 + 1·1</text>
   <rect x="140" y="112" width="90" height="70" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
   <rect x="300" y="52" width="90" height="130" fill="#fef3c7" stroke="#0f766e" stroke-width="2"/>
-  <text x="185" y="154" font-size="13" text-anchor="middle" fill="#b45309" font-weight="bold">have box 7</text>
-  <text x="345" y="124" font-size="13" text-anchor="middle" fill="#0f766e" font-weight="bold">owe box 13</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="154" font-size="13" text-anchor="middle" fill="#b45309" font-weight="bold">have box 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="124" font-size="13" text-anchor="middle" fill="#0f766e" font-weight="bold">owe box 13</text>
   <line x1="140" y1="112" x2="452" y2="112" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
   <line x1="424" y1="52" x2="424" y2="112" stroke="#0f766e" stroke-width="1.8"/>
   <polygon points="424,51 420,60 428,60" fill="#0f766e"/>
   <polygon points="424,113 420,104 428,104" fill="#0f766e"/>
-  <text x="436" y="80" font-size="12" text-anchor="start" fill="#0f766e" font-weight="bold">ab = 2·3 = 6</text>
-  <text x="436" y="96" font-size="11" text-anchor="start" fill="currentColor" opacity="0.85">the lead</text>
-  <text x="270" y="210" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">the mixed products out-owe the like-with-like pile by exactly ab = 6</text>
-  <text x="270" y="228" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">(7, 13) ~ (1, 7) — names −6 = −(2·3): the rule, computed</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="80" font-size="12" text-anchor="start" fill="#0f766e" font-weight="bold">ab = 2·3 = 6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="96" font-size="11" text-anchor="start" fill="currentColor" opacity="0.85">the lead</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="210" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">the mixed products out-owe the like-with-like pile by exactly ab = 6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="228" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">(7, 13) ~ (1, 7) — names −6 = −(2·3): the rule, computed</text>
 </svg>`,
           }],
         },
@@ -1887,11 +1887,11 @@ export const chapter06: Chapter = {
     <line x1="40" y1="124" x2="40" y2="132" opacity="0.6"/><line x1="76" y1="124" x2="76" y2="132" opacity="0.6"/><line x1="112" y1="124" x2="112" y2="132" opacity="0.6"/><line x1="148" y1="124" x2="148" y2="132" opacity="0.6"/><line x1="184" y1="124" x2="184" y2="132" opacity="0.6"/><line x1="220" y1="124" x2="220" y2="132" opacity="0.6"/><line x1="256" y1="122" x2="256" y2="134"/><line x1="292" y1="122" x2="292" y2="132" opacity="0.6"/><line x1="328" y1="122" x2="328" y2="132" opacity="0.6"/><line x1="364" y1="122" x2="364" y2="132" opacity="0.6"/><line x1="400" y1="122" x2="400" y2="132" opacity="0.6"/><line x1="436" y1="122" x2="436" y2="132" opacity="0.6"/><line x1="472" y1="122" x2="472" y2="132" opacity="0.6"/>
   </g>
   <g font-size="13" text-anchor="middle" fill="currentColor" opacity="0.75">
-    <text x="40" y="152">−6</text><text x="76" y="152">−5</text><text x="112" y="152">−4</text><text x="148" y="152">−3</text><text x="184" y="152">−2</text><text x="220" y="152">−1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="152">−6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="152">−5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="152">−4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="148" y="152">−3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="152">−2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="152">−1</text>
   </g>
-  <text x="256" y="152" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="152" font-size="13" text-anchor="middle" fill="currentColor" font-weight="bold">0</text>
   <g font-size="13" text-anchor="middle" fill="currentColor" opacity="0.75">
-    <text x="292" y="152">1</text><text x="328" y="152">2</text><text x="364" y="152">3</text><text x="400" y="152">4</text><text x="436" y="152">5</text><text x="472" y="152">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="152">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="328" y="152">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="364" y="152">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="152">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="152">5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="152">6</text>
   </g>
   <g fill="currentColor">
     <circle cx="328" cy="130" r="4.5"/>
@@ -1908,11 +1908,11 @@ export const chapter06: Chapter = {
     <polygon points="80,109 73,103 84,100"/>
   </g>
   <g font-size="12" text-anchor="middle" fill="currentColor" opacity="0.9">
-    <text x="382" y="192">on the have side: 2 &lt; 5</text>
-    <text x="140" y="192">on the owe side: −5 &lt; −2 (flipped)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="382" y="192">on the have side: 2 &lt; 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="192">on the owe side: −5 &lt; −2 (flipped)</text>
   </g>
-  <text x="256" y="208" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">arcs show the mirror: 2 → −2 (short), 5 → −5 (tall)</text>
-  <text x="256" y="224" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">the mirror exchanges have and owe — and reverses order</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="208" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">arcs show the mirror: 2 → −2 (short), 5 → −5 (tall)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="224" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">the mirror exchanges have and owe — and reverses order</text>
 </svg>`,
         },
         { kind: 'heading', text: 'Cancellation — the repair cashed' },
@@ -2071,27 +2071,27 @@ export const chapter06: Chapter = {
                     svg: `<svg viewBox="-20 0 730 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from minus eight to ten with the chain values minus seven, minus two, zero, four and nine marked: the two owe-side values as amber dots with canonical forms [(1,8)] and [(1,3)], zero as the green diagonal dot [(1,1)], and four and nine as teal have-side dots [(5,1)] and [(10,1)]; the chain reads strictly increasing left to right.">
   <line x1="46" y1="112" x2="658" y2="112" stroke="currentColor" stroke-width="1.2" opacity="0.85"/>
   <g stroke="currentColor" stroke-width="1.3"><line x1="46" y1="106" x2="46" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="80" y1="103" x2="80" y2="121" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="114" y1="106" x2="114" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="148" y1="103" x2="148" y2="121" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="182" y1="106" x2="182" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="216" y1="106" x2="216" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="250" y1="103" x2="250" y2="121" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="284" y1="106" x2="284" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="318" y1="103" x2="318" y2="121" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="352" y1="106" x2="352" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="386" y1="106" x2="386" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="420" y1="106" x2="420" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="454" y1="103" x2="454" y2="121" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="488" y1="103" x2="488" y2="121" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="522" y1="106" x2="522" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="556" y1="106" x2="556" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="590" y1="106" x2="590" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><line x1="624" y1="103" x2="624" y2="121" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><line x1="658" y1="103" x2="658" y2="121" stroke="currentColor" stroke-width="1.3" opacity="0.9"/></g>
-  <g><text x="46" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−8</text><text x="80" y="134" font-size="13" text-anchor="middle" fill="#f59e0b" font-weight="bold" opacity="1">−7</text><text x="114" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−6</text><text x="148" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−5</text><text x="182" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−4</text><text x="216" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−3</text><text x="250" y="134" font-size="13" text-anchor="middle" fill="#f59e0b" font-weight="bold" opacity="1">−2</text><text x="284" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−1</text><text x="318" y="134" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold" opacity="1">0</text><text x="352" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">1</text><text x="386" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">2</text><text x="420" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">3</text><text x="454" y="134" font-size="13" text-anchor="middle" fill="#0f766e" font-weight="bold" opacity="1">4</text><text x="488" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">5</text><text x="522" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">6</text><text x="556" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">7</text><text x="590" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">8</text><text x="624" y="134" font-size="13" text-anchor="middle" fill="#0f766e" font-weight="bold" opacity="1">9</text><text x="658" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">10</text></g>
-  <text x="352" y="80" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="bold" opacity="0.95">−7 &lt; −2 &lt; 0 &lt; 4 &lt; 9 — strictly increasing</text>
+  <g><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−8</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="134" font-size="13" text-anchor="middle" fill="#f59e0b" font-weight="bold" opacity="1">−7</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="114" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="148" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="216" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="134" font-size="13" text-anchor="middle" fill="#f59e0b" font-weight="bold" opacity="1">−2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="284" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">−1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="134" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold" opacity="1">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="454" y="134" font-size="13" text-anchor="middle" fill="#0f766e" font-weight="bold" opacity="1">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="488" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="522" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="556" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">7</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">8</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="134" font-size="13" text-anchor="middle" fill="#0f766e" font-weight="bold" opacity="1">9</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="658" y="134" font-size="11" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">10</text></g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="80" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="bold" opacity="0.95">−7 &lt; −2 &lt; 0 &lt; 4 &lt; 9 — strictly increasing</text>
   <circle cx="80" cy="112" r="5" fill="#f59e0b"/>
   <circle cx="250" cy="112" r="5" fill="#f59e0b"/>
   <circle cx="318" cy="112" r="6" fill="#16a34a"/>
   <circle cx="454" cy="112" r="5" fill="#0f766e"/>
   <circle cx="624" cy="112" r="5" fill="#0f766e"/>
-  <text x="80" y="158" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">[(1,8)]</text>
-  <text x="250" y="158" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">[(1,3)]</text>
-  <text x="318" y="158" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">[(1,1)]</text>
-  <text x="454" y="158" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">[(5,1)]</text>
-  <text x="624" y="158" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">[(10,1)]</text>
-  <text x="80" y="174" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">{tag}</text>
-  <text x="250" y="174" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">{tag}</text>
-  <text x="318" y="174" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">{tag}</text>
-  <text x="454" y="174" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">{tag}</text>
-  <text x="624" y="174" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">{tag}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="158" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">[(1,8)]</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="158" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">[(1,3)]</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="158" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">[(1,1)]</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="454" y="158" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">[(5,1)]</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="158" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">[(10,1)]</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="174" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">{tag}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="174" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">{tag}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="174" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">{tag}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="454" y="174" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">{tag}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="174" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">{tag}</text>
   <line x1="46" y1="192" x2="284" y2="192" stroke="#f59e0b" stroke-width="1.5" opacity="0.8"/>
-  <text x="165" y="204" font-size="11" text-anchor="middle" fill="#b45309">owe side — left of zero</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="165" y="204" font-size="11" text-anchor="middle" fill="#b45309">owe side — left of zero</text>
   <line x1="352" y1="192" x2="658" y2="192" stroke="#0f766e" stroke-width="1.5" opacity="0.8"/>
-  <text x="505" y="204" font-size="11" text-anchor="middle" fill="#0f766e">have side — right of zero</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="204" font-size="11" text-anchor="middle" fill="#0f766e">have side — right of zero</text>
 </svg>`,
                   }],
                 },
@@ -2144,29 +2144,29 @@ export const chapter06: Chapter = {
                   figures: [{
                     caption: 'Zero eats, nonzero survives — in pair space: the product [(1,1)] · [(7,2)] has have = owe = 9, so its dot (9, 9) lands ON the diagonal have = owe and names 0; the product [(5,1)] · [(1,6)] has (11, 31), well OFF the diagonal on the owe side, naming −20. The zero-product lemma in one glance: c · x = 0 needs c = 0 or x = 0 — no other route lands on the diagonal.',
                     svg: `<svg viewBox="-50 0 660 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two pair-space squares with axes have and owe and the dashed diagonal have = owe: the product [(1,1)] times [(7,2)] gives the pair (9,9) plotted ON the diagonal — zero eats the product; the product [(5,1)] times [(1,6)] gives the pair (11,31) plotted well OFF the diagonal above it — minus twenty, nonzero. No product lands on the diagonal unless a factor is zero.">
-  <text x="155" y="38" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="bold">[(1,1)] · [(7,2)]</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="38" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="bold">[(1,1)] · [(7,2)]</text>
   <rect x="70" y="50" width="170" height="170" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
   <g><line x1="75" y1="50" x2="75" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="80" y1="50" x2="80" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="85" y1="50" x2="85" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="90" y1="50" x2="90" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="95" y1="50" x2="95" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="100" y1="50" x2="100" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="105" y1="50" x2="105" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="110" y1="50" x2="110" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="115" y1="50" x2="115" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="120" y1="50" x2="120" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="125" y1="50" x2="125" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="130" y1="50" x2="130" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="135" y1="50" x2="135" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="140" y1="50" x2="140" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="145" y1="50" x2="145" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="150" y1="50" x2="150" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="155" y1="50" x2="155" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="160" y1="50" x2="160" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="165" y1="50" x2="165" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="170" y1="50" x2="170" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="175" y1="50" x2="175" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="180" y1="50" x2="180" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="185" y1="50" x2="185" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="190" y1="50" x2="190" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="195" y1="50" x2="195" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="200" y1="50" x2="200" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="205" y1="50" x2="205" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="210" y1="50" x2="210" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="215" y1="50" x2="215" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="220" y1="50" x2="220" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="225" y1="50" x2="225" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="230" y1="50" x2="230" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="235" y1="50" x2="235" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="215" x2="240" y2="215" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="210" x2="240" y2="210" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="205" x2="240" y2="205" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="200" x2="240" y2="200" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="195" x2="240" y2="195" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="190" x2="240" y2="190" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="185" x2="240" y2="185" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="180" x2="240" y2="180" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="175" x2="240" y2="175" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="170" x2="240" y2="170" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="165" x2="240" y2="165" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="160" x2="240" y2="160" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="155" x2="240" y2="155" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="150" x2="240" y2="150" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="145" x2="240" y2="145" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="140" x2="240" y2="140" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="135" x2="240" y2="135" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="130" x2="240" y2="130" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="125" x2="240" y2="125" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="120" x2="240" y2="120" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="115" x2="240" y2="115" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="110" x2="240" y2="110" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="105" x2="240" y2="105" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="100" x2="240" y2="100" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="95" x2="240" y2="95" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="90" x2="240" y2="90" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="85" x2="240" y2="85" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="80" x2="240" y2="80" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="75" x2="240" y2="75" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="70" x2="240" y2="70" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="65" x2="240" y2="65" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="60" x2="240" y2="60" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="70" y1="55" x2="240" y2="55" stroke="currentColor" stroke-width="0.5" opacity="0.14"/></g>
   <line x1="70" y1="220" x2="240" y2="50" stroke="currentColor" stroke-width="1.5" opacity="0.9"/>
-  <text x="149" y="128" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8" transform="rotate(-45 149 128)">have = owe</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="128" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8" transform="rotate(-45 149 128)">have = owe</text>
   <circle cx="115" cy="175" r="6" fill="#16a34a"/>
-  <text x="125" y="197" font-size="11.5" text-anchor="start" fill="#16a34a" font-weight="bold">(9, 9)</text>
-  <text x="155" y="238" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.75">have</text>
-  <text x="62" y="58" font-size="11" text-anchor="end" fill="currentColor" opacity="0.75">owe</text>
-  <text x="155" y="252" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">have 9,  owe 9</text>
-  <text x="155" y="270" font-size="11.5" text-anchor="middle" fill="#16a34a" font-weight="bold">on the diagonal: 0</text>
-  <text x="415" y="38" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="bold">[(5,1)] · [(1,6)]</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="197" font-size="11.5" text-anchor="start" fill="#16a34a" font-weight="bold">(9, 9)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="238" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.75">have</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="62" y="58" font-size="11" text-anchor="end" fill="currentColor" opacity="0.75">owe</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="252" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">have 9,  owe 9</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="270" font-size="11.5" text-anchor="middle" fill="#16a34a" font-weight="bold">on the diagonal: 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="38" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="bold">[(5,1)] · [(1,6)]</text>
   <rect x="330" y="50" width="170" height="170" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
   <g><line x1="335" y1="50" x2="335" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="340" y1="50" x2="340" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="345" y1="50" x2="345" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="350" y1="50" x2="350" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="355" y1="50" x2="355" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="360" y1="50" x2="360" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="365" y1="50" x2="365" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="370" y1="50" x2="370" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="375" y1="50" x2="375" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="380" y1="50" x2="380" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="385" y1="50" x2="385" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="390" y1="50" x2="390" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="395" y1="50" x2="395" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="400" y1="50" x2="400" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="405" y1="50" x2="405" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="410" y1="50" x2="410" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="415" y1="50" x2="415" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="420" y1="50" x2="420" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="425" y1="50" x2="425" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="430" y1="50" x2="430" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="435" y1="50" x2="435" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="440" y1="50" x2="440" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="445" y1="50" x2="445" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="450" y1="50" x2="450" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="455" y1="50" x2="455" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="460" y1="50" x2="460" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="465" y1="50" x2="465" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="470" y1="50" x2="470" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="475" y1="50" x2="475" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="480" y1="50" x2="480" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="485" y1="50" x2="485" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="490" y1="50" x2="490" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="495" y1="50" x2="495" y2="220" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="215" x2="500" y2="215" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="210" x2="500" y2="210" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="205" x2="500" y2="205" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="200" x2="500" y2="200" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="195" x2="500" y2="195" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="190" x2="500" y2="190" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="185" x2="500" y2="185" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="180" x2="500" y2="180" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="175" x2="500" y2="175" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="170" x2="500" y2="170" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="165" x2="500" y2="165" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="160" x2="500" y2="160" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="155" x2="500" y2="155" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="150" x2="500" y2="150" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="145" x2="500" y2="145" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="140" x2="500" y2="140" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="135" x2="500" y2="135" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="130" x2="500" y2="130" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="125" x2="500" y2="125" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="120" x2="500" y2="120" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="115" x2="500" y2="115" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="110" x2="500" y2="110" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="105" x2="500" y2="105" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="100" x2="500" y2="100" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="95" x2="500" y2="95" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="90" x2="500" y2="90" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="85" x2="500" y2="85" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="80" x2="500" y2="80" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="75" x2="500" y2="75" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="70" x2="500" y2="70" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="65" x2="500" y2="65" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="60" x2="500" y2="60" stroke="currentColor" stroke-width="0.5" opacity="0.14"/><line x1="330" y1="55" x2="500" y2="55" stroke="currentColor" stroke-width="0.5" opacity="0.14"/></g>
   <line x1="330" y1="220" x2="500" y2="50" stroke="currentColor" stroke-width="1.5" opacity="0.9"/>
-  <text x="409" y="128" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8" transform="rotate(-45 409 128)">have = owe</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="409" y="128" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8" transform="rotate(-45 409 128)">have = owe</text>
   <circle cx="385" cy="65" r="6" fill="#0f766e"/>
-  <text x="395" y="87" font-size="11.5" text-anchor="start" fill="#0f766e" font-weight="bold">(11, 31)</text>
-  <text x="415" y="238" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.75">have</text>
-  <text x="322" y="58" font-size="11" text-anchor="end" fill="currentColor" opacity="0.75">owe</text>
-  <text x="415" y="252" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">have 11,  owe 31</text>
-  <text x="415" y="270" font-size="11.5" text-anchor="middle" fill="#0f766e" font-weight="bold">off the diagonal: −20</text>
-  <text x="285" y="288" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">c · x = 0 needs c = 0 or x = 0 — no other route lands on the diagonal</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395" y="87" font-size="11.5" text-anchor="start" fill="#0f766e" font-weight="bold">(11, 31)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="238" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.75">have</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="322" y="58" font-size="11" text-anchor="end" fill="currentColor" opacity="0.75">owe</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="252" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.9">have 11,  owe 31</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="270" font-size="11.5" text-anchor="middle" fill="#0f766e" font-weight="bold">off the diagonal: −20</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="288" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">c · x = 0 needs c = 0 or x = 0 — no other route lands on the diagonal</text>
 </svg>`,
                   }],
                 },

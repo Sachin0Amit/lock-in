@@ -1067,7 +1067,7 @@ async function runPins(): Promise<void> {
   const texts = svgs.flatMap((s) => [...s.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]))
   pcheck('P09c SVG text is PLAIN: no $ and no backslash TeX', texts.length > 0 && texts.every((t) => !t.includes('$') && !/\\/.test(t)), `texts=${texts.length}`)
   pcheck('P09d SVG text minus law: no hyphen-minus directly before a digit (U+2212 only)', texts.every((t) => !/-\s?\d/.test(t)), texts.filter((t) => /-\s?\d/.test(t)).join(' | '))
-  const allowed = new Set(['#115e59', '#0f766e', '#d97706', '#ea580c', '#dc2626', '#16a34a', '#d1fae5', '#e0f2fe', '#a7f3d0', '#6ee7b7', '#ffffff', '#f0fdfa'])
+  const allowed = new Set(['#115e59', '#0f766e', '#d97706', '#ea580c', '#dc2626', '#16a34a', '#d1fae5', '#fef3c7', '#a7f3d0', '#6ee7b7', '#ffffff', '#f0fdfa'])
   const hexes = svgs.flatMap((s) => (s.match(/#[0-9a-fA-F]{6}\b/g) ?? []))
   const badHex = [...new Set(hexes.filter((h) => !allowed.has(h.toLowerCase())))]
   pcheck('P09e every SVG hex is from the c52 emerald palette (+ white)', badHex.length === 0, badHex.join(','))

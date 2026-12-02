@@ -43,19 +43,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* hue-shifted to the areas chapter)                                   */
 /* ------------------------------------------------------------------ */
 const c91 = {
-  ink: '#1e3a8a', // primary text — deep blue ink
-  mid: '#2563eb', // mid blue — axes, shapes, structure
+  ink: '#166534', // primary text — deep blue ink
+  mid: '#0d9488', // mid blue — axes, shapes, structure
   teal: '#0e7490', // captions, secondary structure, parallels
   amber: '#d97706', // heights, moved pieces, connectors
   orange: '#ea580c', // ticks, highlights, key values
   red: '#dc2626', // right angles, the stalled case
   green: '#16a34a', // verdicts, equal-area certificates
-  panel: '#dbeafe', // blue tinted fill
+  panel: '#fef3c7', // blue tinted fill
   panel2: '#fef3c7', // amber tinted fill
-  sep: '#bfdbfe', // light separators (bar fills)
-  faint: '#93c5fd', // faint grids, arcs
+  sep: '#fcd34d', // light separators (bar fills)
+  faint: '#fcd34d', // faint grids, arcs
   white: '#ffffff',
-  paper: '#eff6ff',
+  paper: '#ffedd5',
 }
 const f91 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -112,7 +112,7 @@ const geo91FigUnit = (alt: string): string => {
   const parts: string[] = []
   const u = 40
   const x0 = 170, y0 = 70
-  parts.push(`<rect x="${x0}" y="${y0}" width="${5 * u}" height="${3 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="2.6"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${5 * u}" height="${3 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="2.5"/>`)
   for (let i = 1; i < 5; i++)
     parts.push(geo91Line(x0 + i * u, y0, x0 + i * u, y0 + 3 * u, c91.faint, 1.4))
   for (let j = 1; j < 3; j++)
@@ -136,7 +136,7 @@ const geo91FigRect = (alt: string): string => {
   const parts: string[] = []
   const u = 24
   const x0 = 120, y0 = 70
-  parts.push(`<rect x="${x0}" y="${y0}" width="${12 * u}" height="${8 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="2.6"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${12 * u}" height="${8 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="2.5"/>`)
   parts.push(geo91Line(x0, y0 + 8 * u + 30, x0 + 12 * u, y0 + 8 * u + 30, c91.amber, 2))
   parts.push(geo91Line(x0, y0 + 8 * u + 24, x0, y0 + 8 * u + 36, c91.amber, 2))
   parts.push(geo91Line(x0 + 12 * u, y0 + 8 * u + 24, x0 + 12 * u, y0 + 8 * u + 36, c91.amber, 2))
@@ -283,7 +283,7 @@ const geo91FigL = (alt: string): string => {
   const parts: string[] = []
   const u = 24
   const x0 = 80, y0 = 60
-  parts.push(`<polygon points="${x0},${y0} ${x0 + 5 * u},${y0} ${x0 + 5 * u},${y0 + 5 * u} ${x0 + 12 * u},${y0 + 5 * u} ${x0 + 12 * u},${y0 + 10 * u} ${x0},${y0 + 10 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="2.6"/>`)
+  parts.push(`<polygon points="${x0},${y0} ${x0 + 5 * u},${y0} ${x0 + 5 * u},${y0 + 5 * u} ${x0 + 12 * u},${y0 + 5 * u} ${x0 + 12 * u},${y0 + 10 * u} ${x0},${y0 + 10 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="2.5"/>`)
   parts.push(geo91Line(x0 + 5 * u, y0, x0 + 5 * u, y0 + 10 * u, c91.amber, 2.2, '6 5'))
   parts.push(geo91Line(x0 + 5 * u, y0 + 5 * u, x0 + 12 * u, y0 + 5 * u, c91.amber, 2.2, '6 5'))
   parts.push(geo91Poly([[x0 + 5 * u + 4, y0 + 5 * u + 4], [x0 + 12 * u - 4, y0 + 5 * u + 4], [x0 + 12 * u - 4, y0 + 10 * u - 4], [x0 + 5 * u + 4, y0 + 10 * u - 4]], c91.panel2, 0.7, 'none', 0))
@@ -319,7 +319,7 @@ const geo91FigReassemble = (alt: string): string => {
   parts.push(geo91Txt(320, 236, 'cut the left flank', 11.5, c91.ink))
   parts.push(geo91Txt(320, 254, '(the amber triangle)', 11, c91.teal))
   // panel 3: rectangle
-  parts.push(`<rect x="460" y="130" width="160" height="80" fill="${c91.panel}" fill-opacity="0.6" stroke="${c91.green}" stroke-width="2.6"/>`)
+  parts.push(`<rect x="460" y="130" width="160" height="80" fill="${c91.panel}" fill-opacity="0.6" stroke="${c91.green}" stroke-width="2.5"/>`)
   parts.push(band(450))
   parts.push(geo91Txt(540, 236, 'the rectangle 10 × 4', 11.5, c91.green, 'middle', '700'))
   parts.push(geo91Txt(540, 254, 'A = 40 — done', 11.5, c91.orange, 'middle', '700'))
@@ -355,7 +355,7 @@ const geo91FigObtuseSol = (alt: string): string => {
 const geo91FigComposite = (alt: string): string => {
   const parts: string[] = []
   const x0 = 90, y0 = 60, u = 16
-  parts.push(`<rect x="${x0}" y="${y0}" width="${30 * u}" height="${20 * u}" fill="${c91.panel}" fill-opacity="0.45" stroke="${c91.mid}" stroke-width="2.6"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${30 * u}" height="${20 * u}" fill="${c91.panel}" fill-opacity="0.45" stroke="${c91.mid}" stroke-width="2.5"/>`)
   parts.push(`<rect x="${x0 + 13 * u}" y="${y0}" width="${2 * u}" height="${20 * u}" fill="${c91.panel2}" stroke="${c91.amber}" stroke-width="1.6"/>`)
   parts.push(`<rect x="${x0}" y="${y0 + 9 * u}" width="${30 * u}" height="${2 * u}" fill="${c91.panel2}" stroke="${c91.amber}" stroke-width="1.6"/>`)
   parts.push(`<rect x="${x0 + 13 * u}" y="${y0 + 9 * u}" width="${2 * u}" height="${2 * u}" fill="${c91.sep}" stroke="${c91.red}" stroke-width="1.6"/>`)
@@ -1294,7 +1294,7 @@ const geo92FigOff = (alt: string): string => {
   const T2 = [146.9, 141.4]
   const T3 = [257.2, 127.6]
   parts.push(geo92Poly([A, B, C], c92.panel, 0.4, c92.mid, 2.6))
-  parts.push(`<circle cx="${I[0]}" cy="${I[1]}" r="${r}" fill="${c92.white}" fill-opacity="0.85" stroke="${c92.teal}" stroke-width="2.4"/>`)
+  parts.push(`<circle cx="${I[0]}" cy="${I[1]}" r="${r}" fill="${c92.white}" fill-opacity="0.85" stroke="${c92.teal}" stroke-width="2"/>`)
   parts.push(geo92Dot(I[0], I[1], c92.teal, 3.5))
   parts.push(geo92Line(I[0], I[1], T1[0], T1[1], c92.faint, 1.6, '4 4'))
   parts.push(geo92Dot(T1[0], T1[1], c92.teal, 3))
@@ -1348,7 +1348,7 @@ const geo92FigRatio = (alt: string): string => {
 const geo92FigBrah = (alt: string): string => {
   const parts: string[] = []
   parts.push(`<circle cx="128" cy="140" r="80" fill="none" stroke="${c92.faint}" stroke-width="2" stroke-dasharray="5 5"/>`)
-  parts.push(`<rect x="80" y="76" width="96" height="128" fill="${c92.panel}" fill-opacity="0.7" stroke="${c92.mid}" stroke-width="2.6"/>`)
+  parts.push(`<rect x="80" y="76" width="96" height="128" fill="${c92.panel}" fill-opacity="0.7" stroke="${c92.mid}" stroke-width="2.5"/>`)
   parts.push(geo92Txt(128, 144, '6', 12.5, c92.ink, 'middle', '700'))
   parts.push(geo92Txt(160, 68, '8', 12.5, c92.ink, 'middle', '700'))
   parts.push(geo92Txt(128, 236, 'cyclic rectangle 6 × 8', 11, c92.teal, 'middle'))
@@ -1356,7 +1356,7 @@ const geo92FigBrah = (alt: string): string => {
   parts.push(geo92Txt(128, 272, 'K = √2304 = 48 = its own area', 11.5, c92.green, 'middle', '700'))
   parts.push(geo92Line(240, 140, 268, 140, c92.mid, 2))
   parts.push(geo92Txt(254, 130, '→', 14, c92.mid, 'middle', '700'))
-  parts.push(`<rect x="292" y="84" width="240" height="132" rx="10" fill="${c92.panel2}" fill-opacity="0.6" stroke="${c92.amber}" stroke-width="2.2"/>`)
+  parts.push(`<rect x="292" y="84" width="240" height="132" rx="10" fill="${c92.panel2}" fill-opacity="0.6" stroke="${c92.amber}" stroke-width="2"/>`)
   parts.push(geo92Txt(412, 108, 'BRAHMAGUPTA\u2019S DOOR', 12.5, c92.ink, 'middle', '700'))
   parts.push(geo92Txt(412, 126, 'a cyclic quadrilateral', 11, c92.ink, 'middle'))
   parts.push(geo92Txt(412, 142, '(all vertices on one circle):', 11, c92.ink, 'middle'))
@@ -2116,19 +2116,19 @@ export const lessonGeo902: Lesson = {
 /* hue-shifted to the circle-and-composites chapter)                   */
 /* ------------------------------------------------------------------ */
 const c93 = {
-  ink: '#4c1d95', // primary text — deep violet ink
-  mid: '#7c3aed', // mid violet — circles, arcs, axes
+  ink: '#14532d', // primary text — deep violet ink
+  mid: '#16a34a', // mid violet — circles, arcs, axes
   teal: '#0f766e', // captions, chords, secondary structure
   amber: '#d97706', // arcs, moved pieces, connectors
   orange: '#ea580c', // ticks, highlights, key values
   red: '#dc2626', // centres, right angles, the honest ✗
   green: '#16a34a', // verdicts, additivity certificates
-  panel: '#ede9fe', // violet tinted fill
+  panel: '#ffedd5', // violet tinted fill
   panel2: '#fef3c7', // amber tinted fill
-  sep: '#ddd6fe', // light separators (bar fills)
-  faint: '#c4b5fd', // faint arcs, grids
+  sep: '#fcd34d', // light separators (bar fills)
+  faint: '#fcd34d', // faint arcs, grids
   white: '#ffffff',
-  paper: '#f5f3ff',
+  paper: '#ffedd5',
 }
 const f93 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -2473,9 +2473,9 @@ const geo93Window = (aria: string): string => {
   const parts: string[] = []
   const u = 34
   const x0 = 140, y0 = 176, w = 4 * u, h = 3 * u // 136 × 102
-  parts.push(`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${c93.panel}" fill-opacity="0.6" stroke="${c93.mid}" stroke-width="2.6"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${c93.panel}" fill-opacity="0.6" stroke="${c93.mid}" stroke-width="2.5"/>`)
   const cx = x0 + w / 2, r = 2 * u // 68
-  parts.push(`<path d="M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x0 + w} ${y0} Z" fill="${c93.panel2}" fill-opacity="0.7" stroke="${c93.amber}" stroke-width="2.8"/>`)
+  parts.push(`<path d="M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x0 + w} ${y0} Z" fill="${c93.panel2}" fill-opacity="0.7" stroke="${c93.amber}" stroke-width="2.5"/>`)
   parts.push(geo93Line(cx, y0, cx, y0 - r, c93.teal, 2, '6 4'))
   parts.push(geo93Dot(cx, y0, c93.red, 4))
   parts.push(geo93Txt(cx + 26, y0 - r / 2, 'r = 2', 12, c93.teal, 'start', '700'))
@@ -2505,12 +2505,12 @@ const geo93Garden = (aria: string): string => {
   const parts: string[] = []
   const u = 12
   const x0 = 60, y0 = 44, W = 30 * u, H = 20 * u // 360 × 240
-  parts.push(`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="${c93.panel}" fill-opacity="0.5" stroke="${c93.mid}" stroke-width="2.6"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="${c93.panel}" fill-opacity="0.5" stroke="${c93.mid}" stroke-width="2.5"/>`)
   const px = x0 + W / 2, pz = y0 + H / 2
   // horizontal path 30 × 2, vertical path 20 × 2
   parts.push(`<rect x="${x0}" y="${(pz - u).toFixed(1)}" width="${W}" height="${2 * u}" fill="${c93.panel2}" fill-opacity="0.85" stroke="${c93.amber}" stroke-width="2"/>`)
   parts.push(`<rect x="${(px - u).toFixed(1)}" y="${y0}" width="${2 * u}" height="${H}" fill="${c93.panel2}" fill-opacity="0.85" stroke="${c93.amber}" stroke-width="2"/>`)
-  parts.push(`<rect x="${(px - u).toFixed(1)}" y="${(pz - u).toFixed(1)}" width="${2 * u}" height="${2 * u}" fill="${c93.white}" fill-opacity="0.9" stroke="${c93.red}" stroke-width="2.6"/>`)
+  parts.push(`<rect x="${(px - u).toFixed(1)}" y="${(pz - u).toFixed(1)}" width="${2 * u}" height="${2 * u}" fill="${c93.white}" fill-opacity="0.9" stroke="${c93.red}" stroke-width="2.5"/>`)
   parts.push(geo93Txt(px, pz + 4, '2×2', 11.5, c93.red, 'middle', '700'))
   parts.push(geo93Line(x0, y0 + H + 8, x0 + W, y0 + H + 8, c93.ink, 2))
   parts.push(geo93Txt(x0 + W / 2, y0 + H + 22, '30', 12, c93.ink, 'middle', '700'))
@@ -2541,7 +2541,7 @@ const geo93Trap = (aria: string): string => {
   const C: [number, number] = [x0 + 8 * u, y0 - 4 * u], D: [number, number] = [x0 + 2 * u, y0 - 4 * u]
   parts.push(geo93Poly([A, B, C, D], c93.panel, 0.6, c93.mid, 2.6))
   const scx = x0 + 5 * u, scr = 2 * u, sy = y0 - 4 * u
-  parts.push(`<path d="M ${(scx - scr).toFixed(1)} ${sy} A ${scr} ${scr} 0 0 1 ${(scx + scr).toFixed(1)} ${sy} Z" fill="${c93.panel2}" fill-opacity="0.75" stroke="${c93.amber}" stroke-width="2.8"/>`)
+  parts.push(`<path d="M ${(scx - scr).toFixed(1)} ${sy} A ${scr} ${scr} 0 0 1 ${(scx + scr).toFixed(1)} ${sy} Z" fill="${c93.panel2}" fill-opacity="0.75" stroke="${c93.amber}" stroke-width="2.5"/>`)
   parts.push(geo93Line(scx, sy, scx, sy - scr, c93.teal, 2, '6 4'))
   parts.push(geo93Txt(scx + 12, sy - scr / 2, 'r = 2', 12, c93.teal, 'start', '700'))
   parts.push(geo93Dot(scx, sy, c93.red, 4))
@@ -2601,9 +2601,9 @@ const geo93SolShaded = (aria: string): string => {
   const parts: string[] = []
   const u = 22
   const x0 = 130, y0 = 60, S = 14 * u // 308
-  parts.push(`<rect x="${x0}" y="${y0}" width="${S}" height="${S}" fill="${c93.panel}" fill-opacity="0.6" stroke="${c93.mid}" stroke-width="2.6"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${S}" height="${S}" fill="${c93.panel}" fill-opacity="0.6" stroke="${c93.mid}" stroke-width="2.5"/>`)
   const cx = x0 + S / 2, cy = y0 + S / 2, R = 7 * u
-  parts.push(`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${c93.white}" fill-opacity="0.92" stroke="${c93.amber}" stroke-width="2.8"/>`)
+  parts.push(`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${c93.white}" fill-opacity="0.92" stroke="${c93.amber}" stroke-width="2.5"/>`)
   parts.push(geo93Line(cx, cy, cx + R, cy, c93.teal, 2, '6 4'))
   parts.push(geo93Dot(cx, cy, c93.red, 4.5))
   parts.push(geo93Txt(cx + R / 2, cy - 8, 'r = 7', 11.5, c93.teal, 'middle', '700'))

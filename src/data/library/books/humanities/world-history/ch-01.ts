@@ -61,7 +61,7 @@ const f11 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const wh1ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh1ATxt = (x: number, y: number, s: string, size = 13, color = c11.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const wh1ALine = (x1: number, y1: number, x2: number, y2: number, color = c11.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh1ABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -867,7 +867,7 @@ const f12 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const wh1BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh1BTxt = (x: number, y: number, s: string, size = 13, color = c12.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f12}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f12}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const wh1BLine = (x1: number, y1: number, x2: number, y2: number, color = c12.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh1BBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -958,7 +958,7 @@ const wh1BF3 = (): string => {
     const frac = Math.pow(1 / 2, yr / 5730)
     pts.push(`${fx(yr).toFixed(1)},${fy(frac).toFixed(1)}`)
   }
-  b.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c12.teal}" stroke-width="3"/>`)
+  b.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c12.teal}" stroke-width="2.5"/>`)
   const marks: Array<[number, string]> = [[0, '1'], [5730, '1/2'], [11460, '1/4'], [17190, '1/8']]
   for (const [yr, lab] of marks) {
     const frac = Math.pow(1 / 2, yr / 5730)
@@ -1304,7 +1304,7 @@ const f13 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const wh1CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh1CTxt = (x: number, y: number, s: string, size = 13, color = c13.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f13}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f13}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const wh1CLine = (x1: number, y1: number, x2: number, y2: number, color = c13.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh1CBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -1335,7 +1335,7 @@ const wh1CF1 = (): string => {
   b.push(wh1CTxt(280, y - 18, 'BCE', 12.5, c13.tealInk))
   b.push(wh1CTxt(320, y - 18, 'CE', 12.5, c13.tealInk))
   b.push(wh1CLine(300, y - 34, 300, y + 34, c13.amber, 2.2, '5 4'))
-  b.push(`<circle cx="300" cy="98" r="44" fill="${c13.panel}" stroke="${c13.amber}" stroke-width="2.4"/>`)
+  b.push(`<circle cx="300" cy="98" r="44" fill="${c13.panel}" stroke="${c13.amber}" stroke-width="2"/>`)
   b.push(wh1CTxt(300, 90, 'no year 0', 13, c13.amber))
   b.push(wh1CTxt(300, 108, '1 BCE ->', 11.5, c13.amber))
   b.push(wh1CTxt(300, 124, '1 CE', 11.5, c13.amber))

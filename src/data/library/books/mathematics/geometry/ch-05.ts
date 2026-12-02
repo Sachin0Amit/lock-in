@@ -1294,7 +1294,7 @@ const c52 = {
   red: '#dc2626', // refusal / wrong-order / non-isometry
   green: '#16a34a', // mirrors, axes, structure strokes
   panel: '#d1fae5', // emerald tinted fill
-  panel2: '#e0f2fe', // sky tinted fill
+  panel2: '#fef3c7', // sky tinted fill
   sep: '#a7f3d0', // light separators
   faint: '#6ee7b7', // faint dots, grids
   white: '#ffffff',

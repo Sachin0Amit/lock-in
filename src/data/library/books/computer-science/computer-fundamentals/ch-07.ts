@@ -75,7 +75,7 @@ const f71 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf71T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* small numbered badge — the step counter used on the walk figures */
@@ -165,7 +165,7 @@ const cf71DeskSvg = (): string => {
   s.push(cf71T(W / 2, 24, 12, c71.teal, 'middle', 'THE DESKTOP METAPHOR MAP - WHAT THE PICTURE PROMISES', true))
   s.push(cf71T(W / 2, 42, 9.5, c71.tealInk, 'middle', 'the screen offers a desk; the machine keeps a tree - a convenience, not the truth'))
   /* the monitor */
-  s.push(`<rect x="36" y="64" width="310" height="186" rx="10" fill="${c71.white}" stroke="${c71.struct}" stroke-width="2.5"/>`)
+  s.push(`<rect x="36" y="64" width="310" height="186" rx="10" fill="${c71.white}" stroke="${c71.struct}" stroke-width="2"/>`)
   s.push(`<rect x="52" y="80" width="278" height="138" fill="${c71.paper}" stroke="${c71.teal}" stroke-width="1.5"/>`)
   s.push(`<rect x="170" y="250" width="44" height="10" fill="${c71.panelA}" stroke="${c71.conn}" stroke-width="1.5"/>`)
   s.push(`<rect x="150" y="260" width="84" height="8" rx="3" fill="${c71.panelA}" stroke="${c71.conn}" stroke-width="1.5"/>`)
@@ -241,16 +241,16 @@ const cf71WalkSvg = (): string => {
     s.push(cf71T(cx, cy + 12, 9, c71.tealInk, 'middle', path))
   }
   /* the walk arrows with their labels */
-  s.push(`<line x1="150" y1="215" x2="150" y2="184" stroke="${c71.accent}" stroke-width="2.5"/>`)
+  s.push(`<line x1="150" y1="215" x2="150" y2="184" stroke="${c71.accent}" stroke-width="2"/>`)
   s.push(`<polygon points="144,186 156,186 150,178" fill="${c71.accent}"/>`)
   s.push(cf71T(162, 202, 9.5, c71.accent, 'start', '.. pops school'))
-  s.push(`<line x1="150" y1="145" x2="150" y2="114" stroke="${c71.accent}" stroke-width="2.5"/>`)
+  s.push(`<line x1="150" y1="145" x2="150" y2="114" stroke="${c71.accent}" stroke-width="2"/>`)
   s.push(`<polygon points="144,116 156,116 150,108" fill="${c71.accent}"/>`)
   s.push(cf71T(162, 132, 9.5, c71.accent, 'start', '.. pops Documents'))
-  s.push(`<line x1="235" y1="92" x2="377" y2="92" stroke="${c71.accent}" stroke-width="2.5"/>`)
+  s.push(`<line x1="235" y1="92" x2="377" y2="92" stroke="${c71.accent}" stroke-width="2"/>`)
   s.push(`<polygon points="378,86 378,98 386,92" fill="${c71.accent}"/>`)
   s.push(cf71T(307, 82, 9.5, c71.accent, 'middle', 'push Music'))
-  s.push(`<line x1="470" y1="109" x2="470" y2="206" stroke="${c71.accent}" stroke-width="2.5"/>`)
+  s.push(`<line x1="470" y1="109" x2="470" y2="206" stroke="${c71.accent}" stroke-width="2"/>`)
   s.push(`<polygon points="464,208 476,208 470,216" fill="${c71.accent}"/>`)
   s.push(cf71T(482, 162, 9.5, c71.accent, 'start', 'song.mp3 - the leaf'))
   /* the five step badges */
@@ -320,7 +320,7 @@ const cf71FreshWalkSvg = (): string => {
     s.push(cf71T(cx, by + 56, 9, c71.tealInk, 'middle', notes[i]))
     if (i < 4) {
       const x1 = xs[i] + bw
-      s.push(`<line x1="${x1 + 2}" y1="${by + 20}" x2="${x1 + 14}" y2="${by + 20}" stroke="${c71.accent}" stroke-width="2.2"/>`)
+      s.push(`<line x1="${x1 + 2}" y1="${by + 20}" x2="${x1 + 14}" y2="${by + 20}" stroke="${c71.accent}" stroke-width="2"/>`)
       s.push(`<polygon points="${x1 + 13},${by + 14.5} ${x1 + 13},${by + 25.5} ${x1 + 20},${by + 20}" fill="${c71.accent}"/>`)
     }
   }
@@ -975,7 +975,7 @@ const f72 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf72T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* small numbered badge — the census counter used on every figure */
@@ -1277,7 +1277,7 @@ const cf72OfficeSvg = (): string => {
   s.push(cf72T(144, 132, 9, c72.tealInk, 'middle', 'a ZIP package of XML parts'))
   /* the rename arrow */
   s.push(cf72T(330, 82, 9.5, c72.conn, 'middle', 'rename a COPY', true))
-  s.push(`<line x1="290" y1="96" x2="386" y2="96" stroke="${c72.conn}" stroke-width="2.4"/>`)
+  s.push(`<line x1="290" y1="96" x2="386" y2="96" stroke="${c72.conn}" stroke-width="2"/>`)
   s.push(`<polygon points="384,90 384,102 396,96" fill="${c72.conn}"/>`)
   s.push(cf72T(338, 116, 9.5, c72.tealInk, 'middle', 'report.zip'))
   /* the archive window */
@@ -1357,7 +1357,7 @@ const cf72DoubleSvg = (): string => {
   s.push(cf72T(580, 133, 9.5, c72.warn, 'start', 'the .exe is invisible'))
   /* the verdict */
   s.push(cf72T(W / 2, 172, 9.5, c72.ink, 'middle', 'the OS launches by the FINAL extension - this file is an executable, not a document', true))
-  s.push(cf72T(W / 2, 190, 9, c72.mid, 'middle', 'documented as MITRE ATT&CK technique T1036.007 - show your extensions, always'))
+  s.push(cf72T(W / 2, 190, 9, c72.mid, 'middle', 'documented as MITRE ATT&amp;CK technique T1036.007 - show your extensions, always'))
   s.push('</svg>')
   return s.join('')
 }
@@ -1884,7 +1884,7 @@ const f73 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf73T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* small numbered badge — the census counter used on every figure */
@@ -1948,7 +1948,7 @@ const cf73TriangleSvg = (): string => {
   s.push(cf73T(W / 2, 24, 12, c73.teal, 'middle', 'THE 3-2-1 TRIANGLE - THREE COPIES, TWO MEDIA, ONE OFFSITE', true))
   s.push(cf73T(W / 2, 42, 9.5, c73.tealInk, 'middle', 'the original plus two backups; the offsite copy lives outside the house, beyond the reach of ransomware and fire'))
   /* the house */
-  s.push(`<path d="M 60,118 L 200,62 L 340,118 L 340,296 L 60,296 Z" fill="${c73.paper}" stroke="${c73.struct}" stroke-width="2.5"/>`)
+  s.push(`<path d="M 60,118 L 200,62 L 340,118 L 340,296 L 60,296 Z" fill="${c73.paper}" stroke="${c73.struct}" stroke-width="2"/>`)
   s.push(cf73T(200, 134, 9.5, c73.tealInk, 'middle', 'every drive in this room shares one fate'))
   /* node 1: the original */
   s.push(`<rect x="90" y="148" width="125" height="58" rx="7" fill="${c73.white}" stroke="${c73.teal}" stroke-width="2"/>`)
@@ -2777,7 +2777,7 @@ function cf7REsc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 function cf7RT(x: number, y: number, s: string, size: number, fill: string, anchor: string, weight = '400'): string {
-  return `<text x="${x}" y="${y}" font-family="${cf7RF}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${cf7REsc(s)}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${cf7RF}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${cf7REsc(s)}</text>`
 }
 function cf7RBox(x: number, y: number, w: number, h: number, fill: string, stroke: string, rx = 8): string {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`

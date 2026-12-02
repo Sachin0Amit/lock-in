@@ -35,20 +35,20 @@ import type { Chapter, Lesson } from '../../../types'
 /* c31's structure hue-shifted to the similarity/map family)           */
 /* ------------------------------------------------------------------ */
 const c41 = {
-  ink: '#1e40af', // primary text — rich blueprint ink
-  mid: '#0284c7', // mid text — bright sky
+  ink: '#166534', // primary text — rich blueprint ink
+  mid: '#0d9488', // mid text — bright sky
   teal: '#0891b2', // captions, light strokes, secondary structure (cyan)
   tealInk: '#0e7490', // cyan ink text
   amber: '#d97706', // connectors, ticks, operand text
   orange: '#ea580c', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / negative verdict
-  green: '#7c3aed', // structure strokes — boxes, axes, polygons (violet)
-  panel: '#e0f2fe', // sky tinted fill
-  panel2: '#ede9fe', // violet tinted fill
-  sep: '#93c5fd', // light separators (bar fills)
-  faint: '#a5b4fc', // faint dots, grids, unpicked borders
+  green: '#16a34a', // structure strokes — boxes, axes, polygons (violet)
+  panel: '#fef3c7', // sky tinted fill
+  panel2: '#ffedd5', // violet tinted fill
+  sep: '#fcd34d', // light separators (bar fills)
+  faint: '#5eead4', // faint dots, grids, unpicked borders
   white: '#ffffff',
-  paper: '#f5f8ff',
+  paper: '#fffdf5',
 }
 const f41 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

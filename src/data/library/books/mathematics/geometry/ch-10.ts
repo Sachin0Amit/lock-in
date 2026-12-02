@@ -40,19 +40,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* hue-shifted to the slicing-and-revolution chapter)                  */
 /* ------------------------------------------------------------------ */
 const c101 = {
-  ink: '#4c1d95', // primary text — deep violet ink
-  mid: '#7c3aed', // mid violet — axes, shapes, structure
+  ink: '#14532d', // primary text — deep violet ink
+  mid: '#16a34a', // mid violet — axes, shapes, structure
   teal: '#0f766e', // slices, water levels, secondary structure
   amber: '#b45309', // sums, swept paths, key values
   orange: '#c2410c', // ticks, highlights, off-axis cuts
   red: '#b91c1c', // centres, right angles, warnings
   green: '#15803d', // verdicts, equal-volume stamps
-  panel: '#ede9fe', // violet tinted fill
+  panel: '#ffedd5', // violet tinted fill
   panel2: '#fef9c3', // amber tinted fill
-  sep: '#ddd6fe', // light separators (bar fills)
-  faint: '#a78bfa', // faint arcs, dashed sweeps
+  sep: '#fcd34d', // light separators (bar fills)
+  faint: '#5eead4', // faint arcs, dashed sweeps
   white: '#ffffff',
-  paper: '#f5f3ff',
+  paper: '#ffedd5',
 }
 const f101 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -545,7 +545,7 @@ const geo101FigB9 = (): string => {
   // panel B: semicircle r = 5 about its diameter
   parts.push(geo101Line(520, 60, 520, 180, c101.faint, 1.6, '3 4'))
   parts.push(geo101Circ(520, 120, 5 * u, c101.faint, 1.6, '4 4'))
-  parts.push(`<path d="M 520 70 A ${5 * u} ${5 * u} 0 0 1 520 170 Z" fill="${c101.panel2}" fill-opacity="0.75" stroke="${c101.amber}" stroke-width="2.6"/>`)
+  parts.push(`<path d="M 520 70 A ${5 * u} ${5 * u} 0 0 1 520 170 Z" fill="${c101.panel2}" fill-opacity="0.75" stroke="${c101.amber}" stroke-width="2.5"/>`)
   parts.push(geo101Txt(575, 126, 'r = 5', 10, c101.ink, 'start'))
   parts.push(geo101Txt(520, 58, 'axis = diameter', 10, c101.faint))
   parts.push(geo101Txt(520, 208, 'semicircle r = 5 about its diameter → sphere', 11.5, c101.ink, 'middle', '700'))
@@ -1405,7 +1405,7 @@ export const lessonGeo101: Lesson = {
 /* hue-shifted to the prisms-and-cylinders chapter)                    */
 /* ------------------------------------------------------------------ */
 const c102 = {
-  ink: '#4c1d95', // primary text — deep violet ink
+  ink: '#14532d', // primary text — deep violet ink
   mid: '#0f766e', // mid teal — axes, shapes, structure
   teal: '#0e7490', // captions, secondary structure, slice shading
   amber: '#b45309', // sums, push arrows, key values
@@ -1717,7 +1717,7 @@ const geo102FigB6 = (): string => {
   parts.push(geo102Rect(40, 64, 300, 240, c102.panel2, 0.9, c102.ink, 2.4))
   parts.push(geo102Rect(46, 70, 288, 228, c102.white, 1, c102.mid, 2.2))
   parts.push(geo102Txt(190, 56, '50 cm', 11.5, c102.ink, 'middle', '700'))
-  parts.push(`<text x="20" y="184" font-family="${f102}" font-size="11.5" fill="${c102.ink}" text-anchor="middle" font-weight="700" transform="rotate(-90 20 184)">40 cm</text>`)
+  parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="184" font-family="${f102}" font-size="11.5" fill="${c102.ink}" text-anchor="middle" font-weight="700" transform="rotate(-90 20 184)">40 cm</text>`)
   parts.push(geo102Txt(190, 180, 'inner cavity: 48 × 38', 12, c102.ink, 'middle', '700'))
   parts.push(geo102Txt(190, 198, 'the water only ever touches this', 10, c102.teal))
   parts.push(geo102Line(337, 80, 392, 60, c102.amber, 1.4))
@@ -2759,7 +2759,7 @@ export const lessonGeo102: Lesson = {
 /* hue-shifted to the pointed-solid chapter; seat C of RUN 141)        */
 /* ------------------------------------------------------------------ */
 const c103 = {
-  ink: '#4c1d95', // primary text — deep violet ink
+  ink: '#14532d', // primary text — deep violet ink
   mid: '#b45309', // mid amber — axes, shapes, structure
   teal: '#0f766e', // captions, water, secondary structure
   amber: '#d97706', // heights, connectors, key values
@@ -2767,7 +2767,7 @@ const c103 = {
   red: '#b91c1c', // centres, right angles, the flagged
   green: '#15803d', // verdicts, agreements
   panel: '#fef3c7', // amber tinted fill
-  panel2: '#ede9fe', // violet tinted fill
+  panel2: '#ffedd5', // violet tinted fill
   sep: '#fde68a', // light separators
   faint: '#fbbf24', // faint arcs, grids
   white: '#ffffff',
@@ -4191,7 +4191,7 @@ export const lessonGeo103: Lesson = {
 /* hue-shifted to the sphere-and-combinations chapter)                 */
 /* ------------------------------------------------------------------ */
 const c104 = {
-  ink: '#4c1d95', // primary text — deep violet ink
+  ink: '#14532d', // primary text — deep violet ink
   mid: '#be123c', // mid rose — axes, shapes, structure
   teal: '#0f766e', // captions, secondary structure, water lines
   amber: '#b45309', // sums, motion arrows, connectors
@@ -4281,7 +4281,7 @@ const geo104B1 = (title: string, desc: string): string => {
   // left panel: the semicircle of radius 5 about its diameter (u = 26, r_px = 130)
   const cxL = 185, cyL = 240, rL = 130
   parts.push(`<path d="M ${(cxL - rL).toFixed(1)} ${cyL} A ${rL} ${rL} 0 0 1 ${(cxL + rL).toFixed(1)} ${cyL} Z" fill="${c104.panel}" fill-opacity="0.4" stroke="none"/>`)
-  parts.push(`<path d="M ${(cxL - rL).toFixed(1)} ${cyL} A ${rL} ${rL} 0 0 1 ${(cxL + rL).toFixed(1)} ${cyL}" fill="none" stroke="${c104.mid}" stroke-width="2.8" stroke-linecap="round"/>`)
+  parts.push(`<path d="M ${(cxL - rL).toFixed(1)} ${cyL} A ${rL} ${rL} 0 0 1 ${(cxL + rL).toFixed(1)} ${cyL}" fill="none" stroke="${c104.mid}" stroke-width="2.5" stroke-linecap="round"/>`)
   parts.push(geo104Line(cxL - rL - 18, cyL, cxL + rL + 18, cyL, c104.teal, 2.2, '7 5'))
   // rotation hint: dashed ellipse with two arrowheads (computed tangents)
   parts.push(geo104Ell(cxL, cyL, rL + 20, 24, 'none', 0, c104.faint, 1.8, '5 6'))
@@ -4352,7 +4352,7 @@ const geo104Hemi = (title: string, desc: string): string => {
   parts.push(geo104Txt(320, 24, 'THE HEMISPHERE FACE CENSUS — DOME PLUS DISC', 13, c104.ink, 'middle', '700'))
   const cx = 320, cy = 242, r = 96, ry = 22 // r = 6 at u = 16
   parts.push(`<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy} A ${r} ${ry} 0 0 1 ${cx - r} ${cy} Z" fill="${c104.panel}" fill-opacity="0.45" stroke="none"/>`)
-  parts.push(`<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="${c104.mid}" stroke-width="2.8" stroke-linecap="round"/>`)
+  parts.push(`<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="${c104.mid}" stroke-width="2.5" stroke-linecap="round"/>`)
   parts.push(geo104Ell(cx, cy, r, ry, c104.sep, 0.9, c104.mid, 2.4))
   parts.push(geo104Line(cx, cy, cx + r, cy, c104.ink, 2))
   parts.push(geo104Dot(cx, cy, c104.red, 4))
@@ -4374,7 +4374,7 @@ const geo104Arch = (title: string, desc: string): string => {
   parts.push(`<path d="M ${cx - rx} ${top} L ${cx + rx} ${top} L ${cx + rx} ${bot} A ${rx} ${ry} 0 0 1 ${cx - rx} ${bot} Z" fill="${c104.panel}" fill-opacity="0.35" stroke="none"/>`)
   parts.push(geo104Line(cx - rx, top, cx - rx, bot, c104.mid, 2.6), geo104Line(cx + rx, top, cx + rx, bot, c104.mid, 2.6))
   parts.push(geo104Ell(cx, top, rx, ry, c104.white, 0.55, c104.mid, 2.4))
-  parts.push(`<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bot}" fill="none" stroke="${c104.mid}" stroke-width="2.6"/>`)
+  parts.push(`<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bot}" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
   parts.push(geo104Circ(cx, 228, 78, c104.ink, 2.8))
   parts.push(geo104Ell(cx, 228, 78, 17, 'none', 0, c104.teal, 1.8, '6 5'))
   const ra = ((-35) * Math.PI) / 180
@@ -4402,7 +4402,7 @@ const geo104Capsule = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(geo104Txt(320, 24, 'THE CAPSULE — CYLINDER r = 3, h = 10 WITH TWO HEMISPHERICAL CAPS', 12.5, c104.ink, 'middle', '700'))
   const xL = 290, xR = 356, yT = 160, yB = 270, r = 33
-  parts.push(`<path d="M ${xL} ${yT} L ${xR} ${yT} A ${r} ${r} 0 0 1 ${xR} ${yB} L ${xL} ${yB} A ${r} ${r} 0 0 1 ${xL} ${yT} Z" fill="${c104.panel}" fill-opacity="0.4" stroke="${c104.mid}" stroke-width="2.6" stroke-linejoin="round"/>`)
+  parts.push(`<path d="M ${xL} ${yT} L ${xR} ${yT} A ${r} ${r} 0 0 1 ${xR} ${yB} L ${xL} ${yB} A ${r} ${r} 0 0 1 ${xL} ${yT} Z" fill="${c104.panel}" fill-opacity="0.4" stroke="${c104.mid}" stroke-width="2.5" stroke-linejoin="round"/>`)
   // the two flat faces die (dashed red seams + crosses)
   parts.push(geo104Line(xL, yT, xL, yB, c104.red, 2.2, '5 4'), geo104Line(xR, yT, xR, yB, c104.red, 2.2, '5 4'))
   parts.push(geo104Cross(xL, 215, 8), geo104Cross(xR, 215, 8))
@@ -4427,7 +4427,7 @@ const geo104Toy = (title: string, desc: string): string => {
   const ax = 320, yT = 100, yJ = 210, r = 66, ry = 14
   parts.push(geo104Poly([[ax, yT], [ax - r, yJ], [ax + r, yJ]], c104.panel, 0.5, c104.mid, 2.6))
   parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ} A ${r} ${ry} 0 0 1 ${ax - r} ${yJ} Z" fill="${c104.panel2}" fill-opacity="0.55" stroke="none"/>`)
-  parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ}" fill="none" stroke="${c104.mid}" stroke-width="2.8"/>`)
+  parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ}" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
   parts.push(geo104Ell(ax, yJ, r, ry, 'none', 0, c104.red, 2, '6 4'))
   parts.push(geo104Cross(280, yJ, 8), geo104Cross(360, yJ, 8))
   parts.push(geo104Line(ax, yT, ax, yJ, c104.teal, 1.8, '5 4'))
@@ -4452,7 +4452,7 @@ const geo104Tent = (title: string, desc: string): string => {
   const ax = 320, yC = 110, yJ = 178, yB = 263, r = 51, ry = 13
   parts.push(`<path d="M ${ax - r} ${yJ} L ${ax + r} ${yJ} L ${ax + r} ${yB} A ${r} ${ry} 0 0 1 ${ax - r} ${yB} Z" fill="${c104.panel2}" fill-opacity="0.4" stroke="none"/>`)
   parts.push(geo104Line(ax - r, yJ, ax - r, yB, c104.mid, 2.6), geo104Line(ax + r, yJ, ax + r, yB, c104.mid, 2.6))
-  parts.push(`<path d="M ${ax - r} ${yB} A ${r} ${ry} 0 0 0 ${ax + r} ${yB}" fill="none" stroke="${c104.mid}" stroke-width="2.6"/>`)
+  parts.push(`<path d="M ${ax - r} ${yB} A ${r} ${ry} 0 0 0 ${ax + r} ${yB}" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
   parts.push(geo104Poly([[ax, yC], [ax - r, yJ], [ax + r, yJ]], c104.panel, 0.5, c104.mid, 2.6))
   parts.push(geo104Ell(ax, yJ, r, ry, 'none', 0, c104.red, 2, '5 4'))
   parts.push(geo104Cross(300, yJ, 7))
@@ -4518,7 +4518,7 @@ const geo104Melt = (title: string, desc: string): string => {
   parts.push(`<path d="M 350 ${top} L 530 ${top} L 530 ${bot} A ${rx} ${ry} 0 0 1 350 ${bot} Z" fill="${c104.panel2}" fill-opacity="0.45" stroke="none"/>`)
   parts.push(geo104Line(350, top, 350, bot, c104.mid, 2.6), geo104Line(530, top, 530, bot, c104.mid, 2.6))
   parts.push(geo104Ell(440, top, rx, ry, c104.white, 0.5, c104.mid, 2.4))
-  parts.push(`<path d="M 350 ${bot} A ${rx} ${ry} 0 0 0 530 ${bot}" fill="none" stroke="${c104.mid}" stroke-width="2.6"/>`)
+  parts.push(`<path d="M 350 ${bot} A ${rx} ${ry} 0 0 0 530 ${bot}" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
   parts.push(geo104Txt(440, 282, 'cylinder r = 6, h = 2.744', 12.5, c104.ink))
   parts.push(geo104Txt(440, 304, '36π × 2.744 = 98.784π ✓ (π cancels)', 12, c104.green))
   parts.push(geo104Txt(320, 332, 'h = 98.784π ÷ 36π = 98.784 ÷ 36 = 2.744 EXACT — decimal arithmetic, no rounding anywhere', 12, c104.teal))
@@ -4580,7 +4580,7 @@ const geo104SolArch = (title: string, desc: string): string => {
   parts.push(`<path d="M ${cx - rx} ${top} L ${cx + rx} ${top} L ${cx + rx} ${bot} A ${rx} ${ry} 0 0 1 ${cx - rx} ${bot} Z" fill="${c104.panel}" fill-opacity="0.35" stroke="none"/>`)
   parts.push(geo104Line(cx - rx, top, cx - rx, bot, c104.mid, 2.4), geo104Line(cx + rx, top, cx + rx, bot, c104.mid, 2.4))
   parts.push(geo104Ell(cx, top, rx, ry, c104.white, 0.55, c104.mid, 2.2))
-  parts.push(`<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bot}" fill="none" stroke="${c104.mid}" stroke-width="2.4"/>`)
+  parts.push(`<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bot}" fill="none" stroke="${c104.mid}" stroke-width="2"/>`)
   parts.push(geo104Circ(cx, 195, 65, c104.ink, 2.6))
   parts.push(geo104Ell(cx, 195, 65, 14, 'none', 0, c104.teal, 1.6, '6 5'))
   parts.push(geo104Line(cx, 195, cx + 65 * Math.cos((-40 * Math.PI) / 180), 195 + 65 * Math.sin((-40 * Math.PI) / 180), c104.ink, 2))
@@ -4604,7 +4604,7 @@ const geo104SolRise = (title: string, desc: string): string => {
   parts.push(`<rect x="${xL}" y="${yA.toFixed(1)}" width="200" height="${(yB - yA).toFixed(1)}" fill="${c104.sep}" fill-opacity="0.6"/>`)
   parts.push(`<rect x="${xL}" y="${yA.toFixed(1)}" width="200" height="${(yBe - yA).toFixed(1)}" fill="${c104.panel2}" fill-opacity="0.95"/>`)
   parts.push(`<path d="M 240 190 A 60 60 0 0 0 360 190 A 60 12 0 0 1 240 190 Z" fill="${c104.panel}" fill-opacity="0.7" stroke="none"/>`)
-  parts.push(`<path d="M 240 190 A 60 60 0 0 0 360 190" fill="none" stroke="${c104.mid}" stroke-width="2.6"/>`)
+  parts.push(`<path d="M 240 190 A 60 60 0 0 0 360 190" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
   parts.push(geo104Ell(300, 190, 60, 12, 'none', 0, c104.red, 1.8, '5 4'))
   parts.push(geo104Cross(300, 190, 7))
   parts.push(geo104Line(xL, yBe, xR, yBe, c104.teal, 2, '6 4'))
@@ -4627,7 +4627,7 @@ const geo104SolToy = (title: string, desc: string): string => {
   const ax = 320, yT = 95, yJ = 205, r = 66, ry = 14
   parts.push(geo104Poly([[ax, yT], [ax - r, yJ], [ax + r, yJ]], c104.panel, 0.5, c104.mid, 2.6))
   parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ} A ${r} ${ry} 0 0 1 ${ax - r} ${yJ} Z" fill="${c104.panel2}" fill-opacity="0.55" stroke="none"/>`)
-  parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ}" fill="none" stroke="${c104.mid}" stroke-width="2.8"/>`)
+  parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ}" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
   parts.push(geo104Ell(ax, yJ, r, ry, 'none', 0, c104.red, 2, '6 4'))
   parts.push(geo104Cross(280, yJ, 8), geo104Cross(360, yJ, 8))
   parts.push(geo104Line(ax, yT, ax, yJ, c104.teal, 1.8, '5 4'))
@@ -5477,19 +5477,19 @@ export const lessonGeo104: Lesson = {
 /* hue-shifted to the solid-angle close of the solids chapter)         */
 /* ------------------------------------------------------------------ */
 const c105 = {
-  ink: '#4c1d95', // primary text — deep violet ink
-  mid: '#1d4ed8', // mid blue — axes, angles, structure
+  ink: '#14532d', // primary text — deep violet ink
+  mid: '#0d9488', // mid blue — axes, angles, structure
   teal: '#0f766e', // captions, secondary structure, sibling units
   amber: '#b45309', // sums, motion arrows, connectors
   orange: '#c2410c', // ticks, highlights, key values
   red: '#b91c1c', // centres, right angles, the trap ✗
   green: '#15803d', // verdicts, EXACT flags, the honest yes
-  panel: '#dbeafe', // blue tinted fill
-  panel2: '#ede9fe', // violet tinted fill
-  sep: '#bfdbfe', // light separators (bar fills, arcs)
-  faint: '#93c5fd', // faint arcs, grids
+  panel: '#fef3c7', // blue tinted fill
+  panel2: '#ffedd5', // violet tinted fill
+  sep: '#fcd34d', // light separators (bar fills, arcs)
+  faint: '#fcd34d', // faint arcs, grids
   white: '#ffffff',
-  paper: '#eff6ff',
+  paper: '#ffedd5',
 } // mid blue — axes, angles, structure
 const f105 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -5580,7 +5580,7 @@ const geo105B1 = (title: string, desc: string): string => {
   parts.push(geo105Txt(320, 24, 'THE APEX RIGHT TRIANGLE OF THE CONE (r = 6, h = 8, l = 10)', 13, c105.ink, 'middle', '700'))
   // the cone: back rim dashed, front rim solid, sides to the apex
   parts.push(geo105Ell(bx, by, 180, 34, c105.panel, 0.35, c105.faint, 1.6, '5 5'))
-  parts.push(`<path d="M ${lx} ${by} A 180 34 0 0 0 ${rx} ${by}" fill="none" stroke="${c105.mid}" stroke-width="2.8"/>`)
+  parts.push(`<path d="M ${lx} ${by} A 180 34 0 0 0 ${rx} ${by}" fill="none" stroke="${c105.mid}" stroke-width="2.5"/>`)
   parts.push(geo105Line(ax, ay, lx, by, c105.ink, 2.6))
   parts.push(geo105Line(ax, ay, rx, by, c105.ink, 2.6))
   // the through-axis cross-section: shaded triangle apex–diameter
@@ -5617,7 +5617,7 @@ const geo105B2 = (title: string, desc: string): string => {
   const ax = 100, ay = 200, ex = 388, ey = 200, top = 80, bot = 320
   parts.push(geo105Txt(320, 24, 'THE 5-12-13 FLASHLIGHT CONE — TRUE TO SCALE AT 22.6198649°', 13, c105.ink, 'middle', '700'))
   // the torch body
-  parts.push(`<rect x="54" y="176" width="46" height="48" rx="7" fill="${c105.panel}" stroke="${c105.ink}" stroke-width="2.4"/>`)
+  parts.push(`<rect x="54" y="176" width="46" height="48" rx="7" fill="${c105.panel}" stroke="${c105.ink}" stroke-width="2"/>`)
   parts.push(geo105Line(100, 184, 100, 216, c105.ink, 3))
   parts.push(geo105Txt(76, 244, 'torch', 11, c105.ink))
   // the beam wedge (panel fill) and its two edge rays
@@ -5678,7 +5678,7 @@ const geo105B3 = (title: string, desc: string): string => {
   // the cap patch: pole → sphere rim (right) → boundary ellipse front (back to left) → sphere rim (up to pole)
   parts.push(`<path d="M ${cxR} ${poleY} A ${rR} ${rR} 0 0 1 ${xRr.toFixed(1)} ${bndY} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xLr.toFixed(1)} ${bndY} A ${rR} ${rR} 0 0 1 ${cxR} ${poleY} Z" fill="${c105.panel2}" fill-opacity="0.6" stroke="none"/>`)
   parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY} A ${bndRx.toFixed(1)} ${ryE} 0 0 0 ${xRr.toFixed(1)} ${bndY}" fill="none" stroke="${c105.faint}" stroke-width="1.4" stroke-dasharray="4 4"/>`)
-  parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xRr.toFixed(1)} ${bndY}" fill="none" stroke="${c105.mid}" stroke-width="2.2"/>`)
+  parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xRr.toFixed(1)} ${bndY}" fill="none" stroke="${c105.mid}" stroke-width="2"/>`)
   // axis to the pole, radius to the rim, the half-angle α at the centre
   parts.push(geo105Line(cxR, cyR, cxR, poleY, c105.teal, 2, '6 5'))
   parts.push(geo105Line(cxR, cyR, xRr, bndY, c105.ink, 2.2))
@@ -5713,7 +5713,7 @@ const geo105B4 = (title: string, desc: string): string => {
   // the cap patch
   parts.push(`<path d="M ${cx} ${poleY} A ${r} ${r} 0 0 1 ${xRr.toFixed(1)} ${bndY} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xLr.toFixed(1)} ${bndY} A ${r} ${r} 0 0 1 ${cx} ${poleY} Z" fill="${c105.panel2}" fill-opacity="0.65" stroke="none"/>`)
   parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY} A ${bndRx.toFixed(1)} ${ryE} 0 0 0 ${xRr.toFixed(1)} ${bndY}" fill="none" stroke="${c105.faint}" stroke-width="1.4" stroke-dasharray="4 4"/>`)
-  parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xRr.toFixed(1)} ${bndY}" fill="none" stroke="${c105.mid}" stroke-width="2.4"/>`)
+  parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xRr.toFixed(1)} ${bndY}" fill="none" stroke="${c105.mid}" stroke-width="2"/>`)
   // axis, radius, half-angle at the centre (true scale: 60° between them)
   parts.push(geo105Line(cx, cy, cx, poleY, c105.teal, 2, '6 5'))
   parts.push(geo105Line(cx, cy, xRr, bndY, c105.ink, 2.4))
@@ -5758,7 +5758,7 @@ const geo105B5 = (title: string, desc: string): string => {
     const om = 2 * Math.PI * (1 - Math.cos((a * Math.PI) / 180))
     pts.push(`${px(a).toFixed(1)},${py(om).toFixed(1)}`)
   }
-  parts.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c105.mid}" stroke-width="3"/>`)
+  parts.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c105.mid}" stroke-width="2.5"/>`)
   // witnesses at 30, 60, 90
   const wit: Array<[number, number, string]> = [
     [30, 2 * Math.PI * (1 - Math.cos(Math.PI / 6)), '0.8417872'],
@@ -5846,7 +5846,7 @@ const geo105B7 = (title: string, desc: string): string => {
   parts.push(geo105Txt(336, ly - 96, 'the instant fan: azimuth Φ = 20°, elevation ±10°', 11.5, c105.amber, 'start', '700'))
   // the lighthouse: lantern room on a tower, below the beam origin
   parts.push(geo105Poly([[lx - 12, ly + 10], [lx + 12, ly + 10], [lx + 22, ly + 160], [lx - 22, ly + 160]], c105.panel, 0.9, c105.ink, 2.4))
-  parts.push(`<rect x="${lx - 15}" y="${ly - 16}" width="30" height="26" rx="4" fill="${c105.amber}" fill-opacity="0.85" stroke="${c105.ink}" stroke-width="2.2"/>`)
+  parts.push(`<rect x="${lx - 15}" y="${ly - 16}" width="30" height="26" rx="4" fill="${c105.amber}" fill-opacity="0.85" stroke="${c105.ink}" stroke-width="2"/>`)
   parts.push(geo105Dot(lx, ly - 3, c105.red, 4.5))
   parts.push(geo105Txt(lx - 30, ly + 4, 'lamp', 10.5, c105.red, 'end'))
   parts.push(geo105Txt(lx, ly + 180, 'the tower turns; the fan sweeps the sea', 10.5, c105.ink))
@@ -5869,7 +5869,7 @@ const geo105S1 = (): string => {
   const slantDeg = (Math.atan2(by - ay, rx - ax) * 180) / Math.PI // screen angle of the slant
   parts.push(geo105Txt(320, 24, 'EXERCISE: THE APEX RIGHT TRIANGLE OF THE 9-12-15 CONE', 13, c105.ink, 'middle', '700'))
   parts.push(geo105Ell(bx, by, 144, 28, c105.panel, 0.35, c105.faint, 1.6, '5 5'))
-  parts.push(`<path d="M ${lx} ${by} A 144 28 0 0 0 ${rx} ${by}" fill="none" stroke="${c105.mid}" stroke-width="2.6"/>`)
+  parts.push(`<path d="M ${lx} ${by} A 144 28 0 0 0 ${rx} ${by}" fill="none" stroke="${c105.mid}" stroke-width="2.5"/>`)
   parts.push(geo105Poly([[ax, ay], [lx, by], [rx, by]], c105.panel, 0.5, c105.mid, 2.6))
   parts.push(geo105Line(ax, ay, bx, by, c105.teal, 2.2, '6 5'))
   parts.push(geo105Line(bx, by, rx, by, c105.mid, 2.6))
@@ -5902,7 +5902,7 @@ const geo105S2 = (): string => {
   parts.push(geo105Ell(cx, cy, R, ryE, 'none', 0, c105.faint, 1.4, '4 5'))
   parts.push(`<path d="M ${cx} ${cy - R} A ${R} ${R} 0 0 1 ${xRr.toFixed(1)} ${bndY.toFixed(1)} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xLr.toFixed(1)} ${bndY.toFixed(1)} A ${R} ${R} 0 0 1 ${cx} ${cy - R} Z" fill="${c105.panel2}" fill-opacity="0.65" stroke="none"/>`)
   parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY.toFixed(1)} A ${bndRx.toFixed(1)} ${ryE} 0 0 0 ${xRr.toFixed(1)} ${bndY.toFixed(1)}" fill="none" stroke="${c105.faint}" stroke-width="1.4" stroke-dasharray="4 4"/>`)
-  parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY.toFixed(1)} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xRr.toFixed(1)} ${bndY.toFixed(1)}" fill="none" stroke="${c105.mid}" stroke-width="2.4"/>`)
+  parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY.toFixed(1)} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xRr.toFixed(1)} ${bndY.toFixed(1)}" fill="none" stroke="${c105.mid}" stroke-width="2"/>`)
   parts.push(geo105Line(cx, cy, cx, cy - R, c105.teal, 2, '6 5'))
   parts.push(geo105Line(cx, cy, xRr, bndY, c105.ink, 2.4))
   parts.push(geo105Arc(cx, cy, 52, -Math.PI / 2, -Math.PI / 4, c105.orange, 2.6))

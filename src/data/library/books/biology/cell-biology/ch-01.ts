@@ -78,7 +78,7 @@ const f11 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 /* ------------------------------------------------------------------ */
 /* cell1A SVG helpers (plain text only — no $, no ASCII hyphen in      */
-/* <text> content: ranges use en dash, minus would be U+2212)          */
+/* <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"> content: ranges use en dash, minus would be U+2212)          */
 /* ------------------------------------------------------------------ */
 const r1A = (v: number): number => Math.round(v * 10) / 10
 
@@ -86,7 +86,7 @@ const cell1ATxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c11.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1A(x)}" y="${r1A(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1A(x)}" y="${r1A(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const cell1ALine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -495,7 +495,7 @@ const c12 = {
 const f12 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 /* ------------------------------------------------------------------ */
-/* cell1B SVG helpers (plain text only inside <text> — no $, no TeX;   */
+/* cell1B SVG helpers (plain text only inside <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"> — no $, no TeX;   */
 /* ranges use en dash, minus would be U+2212, strokes >= 1.2)          */
 /* ------------------------------------------------------------------ */
 const r1B = (v: number): number => Math.round(v * 10) / 10
@@ -504,7 +504,7 @@ const cell1BTxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c12.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1B(x)}" y="${r1B(y)}" font-family="${f12}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1B(x)}" y="${r1B(y)}" font-family="${f12}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const cell1BLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -597,8 +597,8 @@ const cell1BFig1 = (): string => {
 
 /* ellipse used only by F1 (condenser + objective lenses) */
 function cell1BEll(): string {
-  const a = `<ellipse cx="490" cy="392" rx="64" ry="12" fill="${'#ffffff'}" stroke="${'#0d9488'}" stroke-width="2.4"/>`
-  const b = `<ellipse cx="490" cy="340" rx="60" ry="13" fill="${'#ffffff'}" stroke="${'#ea580c'}" stroke-width="2.4"/>`
+  const a = `<ellipse cx="490" cy="392" rx="64" ry="12" fill="${'#ffffff'}" stroke="${'#0d9488'}" stroke-width="2"/>`
+  const b = `<ellipse cx="490" cy="340" rx="60" ry="13" fill="${'#ffffff'}" stroke="${'#ea580c'}" stroke-width="2"/>`
   return a + b
 }
 
@@ -813,7 +813,7 @@ const cell1CTxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c1c.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1c(x)}" y="${r1c(y)}" font-family="${f1c}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1c(x)}" y="${r1c(y)}" font-family="${f1c}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const cell1CLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -859,8 +859,8 @@ const cell1CSvg = (w: number, h: number, label: string, body: string | string[])
 /* an electromagnetic lens drawn as two facing wedges with a gap */
 const cell1CLens = (cx: number, cy: number, half = 40, color = c1c.amber): string => {
   const parts: string[] = []
-  parts.push(`<polygon points="${r1c(cx - half)},${r1c(cy - 25)} ${r1c(cx - 8)},${r1c(cy)} ${r1c(cx - half)},${r1c(cy + 25)}" fill="${c1c.panel2}" stroke="${color}" stroke-width="2.2"/>`)
-  parts.push(`<polygon points="${r1c(cx + half)},${r1c(cy - 25)} ${r1c(cx + 8)},${r1c(cy)} ${r1c(cx + half)},${r1c(cy + 25)}" fill="${c1c.panel2}" stroke="${color}" stroke-width="2.2"/>`)
+  parts.push(`<polygon points="${r1c(cx - half)},${r1c(cy - 25)} ${r1c(cx - 8)},${r1c(cy)} ${r1c(cx - half)},${r1c(cy + 25)}" fill="${c1c.panel2}" stroke="${color}" stroke-width="2"/>`)
+  parts.push(`<polygon points="${r1c(cx + half)},${r1c(cy - 25)} ${r1c(cx + 8)},${r1c(cy)} ${r1c(cx + half)},${r1c(cy + 25)}" fill="${c1c.panel2}" stroke="${color}" stroke-width="2"/>`)
   return parts.join('')
 }
 
@@ -1220,7 +1220,7 @@ const cell1DTxt = (
   x: number, y: number, s: string,
   size = 13, color = c1d.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1d(x)}" y="${r1d(y)}" font-family="${f1d}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1d(x)}" y="${r1d(y)}" font-family="${f1d}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const cell1DLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1337,7 +1337,7 @@ const cell1DFig1 = (o: { aria: string }): string => {
 }
 /* the Dounce glass pestle tip — a smooth round knob */
 function cell1DRcellTip(): string {
-  return `<circle cx="442" cy="262" r="17" fill="${c1d.faint}" stroke="${c1d.tealInk}" stroke-width="2.2"/>`
+  return `<circle cx="442" cy="262" r="17" fill="${c1d.faint}" stroke="${c1d.tealInk}" stroke-width="2"/>`
 }
 
 /* ------------------------------------------------------------------ */
@@ -1421,7 +1421,7 @@ const cell1DFig3 = (o: { aria: string }): string => {
   p.push(cell1DLine(cx, cy, cx + 170, cy, c1d.tealInk, 2, '6 5'))
   p.push(cell1DTxt(cx + 92, cy - 14, 'r = 8 cm', 13, c1d.tealInk, 'middle', '700'))
   /* rotation arc */
-  p.push(`<path d="M ${cx - 66} ${cy - 26} A 72 72 0 0 1 ${cx + 64} ${cy - 28}" fill="none" stroke="${c1d.orange}" stroke-width="2.6"/>`)
+  p.push(`<path d="M ${cx - 66} ${cy - 26} A 72 72 0 0 1 ${cx + 64} ${cy - 28}" fill="none" stroke="${c1d.orange}" stroke-width="2.5"/>`)
   p.push(cell1DHead(cx + 64, cy - 28, 12, c1d.orange, 10))
   p.push(cell1DTxt(cx, cy - 96, '15,000 RPM', 13.5, c1d.orange, 'middle', '700'))
   p.push(cell1DTxt(cx, cy + 8, 'rotor', 12, c1d.tealInk, 'middle', '700'))

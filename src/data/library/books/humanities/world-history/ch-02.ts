@@ -38,7 +38,7 @@ const f21 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const wh2ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh2ATxt = (x: number, y: number, s: string, size = 13, color = c21.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const wh2ALine = (x1: number, y1: number, x2: number, y2: number, color = c21.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh2ABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -72,7 +72,7 @@ const wh2AF1 = (): string => {
   ]
   for (const row of rows) {
     b.push(wh2ATxt(20, row.y + 4, row.river, 12.5, c21.ink, 'start'))
-    b.push(`<polyline points="150,${row.y} 220,${row.y - 6} 300,${row.y + 4} 380,${row.y - 4} 460,${row.y + 3} 560,${row.y - 2}" fill="none" stroke="${c21.teal}" stroke-width="3"/>`)
+    b.push(`<polyline points="150,${row.y} 220,${row.y - 6} 300,${row.y + 4} 380,${row.y - 4} 460,${row.y + 3} 560,${row.y - 2}" fill="none" stroke="${c21.teal}" stroke-width="2.5"/>`)
     for (const [x, top, sub, col] of row.cities) {
       b.push(wh2ADot(x, row.y, col, 5.5))
       b.push(wh2ATxt(x, row.y - 12, top, 12, col === c21.ink ? c21.ink : col))
@@ -463,7 +463,7 @@ const f22 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const wh2BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh2BTxt = (x: number, y: number, s: string, size = 13, color = c22.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f22}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f22}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const wh2BLine = (x1: number, y1: number, x2: number, y2: number, color = c22.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh2BBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -618,7 +618,7 @@ const wh2BF5 = (): string => {
   b.push(wh2BTxt(310, 40, 'The long slope: from Trajan\u2019s peak to the western fall', 12.5, c22.ink))
   b.push(wh2BDot(100, 80, c22.tealInk, 5))
   b.push(wh2BTxt(100, 64, 'peak, 117 CE', 11.5, c22.tealInk))
-  b.push(`<polyline points="100,80 200,90 300,105 400,130 460,150 540,170" fill="none" stroke="${c22.red}" stroke-width="3"/>`)
+  b.push(`<polyline points="100,80 200,90 300,105 400,130 460,150 540,170" fill="none" stroke="${c22.red}" stroke-width="2.5"/>`)
   b.push(wh2BDot(540, 170, c22.red, 5))
   b.push(wh2BTxt(503.7, 168.2, 'fall, 476 CE', 11.5, c22.red))
   b.push(wh2BTxt(470, 96, 'the east carries on as Byzantium', 11.5, c22.mid))
@@ -909,7 +909,7 @@ const f23 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const wh2CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh2CTxt = (x: number, y: number, s: string, size = 13, color = c23.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f23}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f23}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const wh2CLine = (x1: number, y1: number, x2: number, y2: number, color = c23.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh2CBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>

@@ -33,7 +33,7 @@ const fA = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem1Svg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fATxt = (x: number, y: number, s: string, size = 13, color = fc1.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${fA}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fA}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fALine = (x1: number, y1: number, x2: number, y2: number, color = fc1.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -50,7 +50,7 @@ const fB = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem2Svg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fBTxt = (x: number, y: number, s: string, size = 13, color = fc2.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${fB}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fB}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fBLine = (x1: number, y1: number, x2: number, y2: number, color = fc2.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fBBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -67,7 +67,7 @@ const fC = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem3Svg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fCTxt = (x: number, y: number, s: string, size = 13, color = fc3.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${fC}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fC}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fCLine = (x1: number, y1: number, x2: number, y2: number, color = fc3.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fCBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -84,7 +84,7 @@ const fD = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem4Svg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fDTxt = (x: number, y: number, s: string, size = 13, color = fc4.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${fD}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fD}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fDLine = (x1: number, y1: number, x2: number, y2: number, color = fc4.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fDBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -103,7 +103,7 @@ const fE = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem5Svg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fETxt = (x: number, y: number, s: string, size = 13, color = fc5.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${fE}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fE}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fELine = (x1: number, y1: number, x2: number, y2: number, color = fc5.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fEBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -120,7 +120,7 @@ const fR = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchemRSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fRTxt = (x: number, y: number, s: string, size = 13, color = fcR.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${fR}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fR}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fRLine = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fRBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>

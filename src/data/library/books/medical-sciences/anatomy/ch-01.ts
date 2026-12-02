@@ -77,7 +77,7 @@ function anat1ATxt(
   const fill = o?.fill ?? anat1APAL.ink
   const anchor = o?.anchor ?? 'start'
   const weight = o?.bold ? ' font-weight="700"' : ''
-  return `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${weight}>${s}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${weight}>${s}</text>`
 }
 
 function anat1ALine(x1: number, y1: number, x2: number, y2: number, stroke: string, w?: number, dash?: string): string {
@@ -151,7 +151,7 @@ function anat1AFig1({ aria }: { aria: string }): string {
   p.push(anat1ALine(186, 434, 374, 434, anat1APAL.grid, 1.4, '6 5'))
   p.push(anat1ATxt(280.1, 455.0, 'floor', { size: 11, fill: anat1APAL.mid, anchor: 'middle' }))
   // stick figure
-  p.push(`<circle cx="280" cy="96" r="24" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="2.2"/>`)
+  p.push(`<circle cx="280" cy="96" r="24" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="2"/>`)
   p.push(anat1ADot(272, 92, 2.6, anat1APAL.inkOnPaper))
   p.push(anat1ADot(288, 92, 2.6, anat1APAL.inkOnPaper))
   p.push(anat1ALine(280, 120, 280, 136, anat1APAL.structure, 2.2))
@@ -191,8 +191,8 @@ function anat1AFig2({ aria }: { aria: string }): string {
   p.push(anat1ALine(320, 44, 320, 470, anat1APAL.conn, 1.2, '5 5'))
   p.push(anat1ATxt(328, 54, 'midline', { size: 11, fill: anat1APAL.tealInk }))
   // body: head + torso outline
-  p.push(`<circle cx="320" cy="92" r="26" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="2.2"/>`)
-  p.push(`<path d="M 320,122 C 300,126 292,142 290,164 L 290,308 C 290,322 300,330 312,332 L 328,332 C 340,330 350,322 350,308 L 350,164 C 348,142 340,126 320,122" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="2.2"/>`)
+  p.push(`<circle cx="320" cy="92" r="26" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="2"/>`)
+  p.push(`<path d="M 320,122 C 300,126 292,142 290,164 L 290,308 C 290,322 300,330 312,332 L 328,332 C 340,330 350,322 350,308 L 350,164 C 348,142 340,126 320,122" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="2"/>`)
   // limbs as thick strokes
   p.push(anat1ALine(293, 148, 268, 274, anat1APAL.structure, 7))
   p.push(anat1ALine(347, 148, 372, 274, anat1APAL.structure, 7))
@@ -469,7 +469,7 @@ const c1B = {
 const f1B = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 /* ------------------------------------------------------------------ */
-/* anat1B SVG helpers (plain text only inside <text> — no $, no TeX;   */
+/* anat1B SVG helpers (plain text only inside <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"> — no $, no TeX;   */
 /* negatives use the Unicode minus U+2212; strokes >= 1.2)             */
 /* ------------------------------------------------------------------ */
 const r1B = (v: number): number => Math.round(v * 10) / 10
@@ -481,7 +481,7 @@ const anat1BTxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c1B.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1B(x)}" y="${r1B(y)}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1B(x)}" y="${r1B(y)}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const anat1BLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -578,7 +578,7 @@ const anat1BFig4 = ({ aria }: { aria: string }): string => {
   parts.push(anat1BLine(90, 80, 90, 210, c1B.amber, 2.6))
   // three arrows to three panels
   const arrow = (x1: number, y1: number, x2: number, y2: number, color: string): string =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>` +
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2" stroke-linecap="round"/>` +
     `<circle cx="${x2}" cy="${y2}" r="3.2" fill="${color}"/>`
   parts.push(arrow(150, 100, 210, 90, c1B.orange))
   parts.push(arrow(150, 155, 210, 165, c1B.teal))
@@ -710,7 +710,7 @@ const anat1CTxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c1C.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1C(x)}" y="${r1C(y)}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1C(x)}" y="${r1C(y)}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const anat1CLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -905,7 +905,7 @@ function anat1DSvg(w: number, h: number, aria: string, body: string): string {
 }
 
 function anat1DTxt(x: number, y: number, s: string, size = 13, fill = c1D.ink, weight = 400, anchor = 'start'): string {
-  return `<text x="${x}" y="${y}" font-family="${f1D}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${s}</text>`;
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f1D}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${s}</text>`;
 }
 
 function anat1DLine(x1: number, y1: number, x2: number, y2: number, stroke = c1D.ink, w = 1.6, dash = ''): string {
@@ -968,7 +968,7 @@ function anat1DFig2({ aria }: Fig1DProps): string {
   b.push(anat1DTxt(170, 292, 'Deaths', 14, c1D.ink, 700, 'middle'));
   b.push(anat1DTxt(510, 292, 'Complications', 14, c1D.ink, 700, 'middle'));
   b.push(anat1DTxt(170, 310, 'P = 0.003', 12.5, c1D.red, 700, 'middle'));
-  b.push(anat1DTxt(510, 310, 'P < 0.001', 12.5, c1D.red, 700, 'middle'));
+  b.push(anat1DTxt(510, 310, 'P &lt; 0.001', 12.5, c1D.red, 700, 'middle'));
   b.push(anat1DBox(32, 96, 16, 16, c1D.amber, c1D.pine, 3));
   b.push(anat1DTxt(56, 109, 'before checklist', 12.5, c1D.ink, 400));
   b.push(anat1DBox(32, 120, 16, 16, c1D.green, c1D.pine, 3));

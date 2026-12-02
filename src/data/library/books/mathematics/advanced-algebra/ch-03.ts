@@ -142,25 +142,25 @@ function extensionLadderSvg(): string {
     const fill = r.hl ? '#ffedd5' : '#fef3c7'
     boxes +=
       `<rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="2"/>` +
-      `<text x="${x + BW / 2}" y="${y + 26}" font-size="19" font-weight="700" text-anchor="middle" fill="#166534">${r.glyph}</text>` +
-      `<text x="${x + BW / 2}" y="${y + 41}" font-size="10" text-anchor="middle" fill="#0d9488">${r.name}</text>` +
-      `<text x="${x + BW / 2}" y="${y + 57}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#65a30d">${r.birth}</text>` +
-      `<text x="${x + BW / 2}" y="${y + 69}" font-size="10" text-anchor="middle" fill="#166534">${r.needs}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + BW / 2}" y="${y + 22}" font-size="19" font-weight="700" text-anchor="middle" fill="#166534">${r.glyph}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + BW / 2}" y="${y + 38}" font-size="10" text-anchor="middle" fill="#0d9488">${r.name}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + BW / 2}" y="${y + 52}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#65a30d">${r.birth}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + BW / 2}" y="${y + 70}" font-size="10" text-anchor="middle" fill="#166534">${r.needs}</text>`
     if (i < rungs.length - 1) {
       const x1 = x + BW + 3
       const y1 = y + BH / 2 - 6
       const x2 = x + BW + GAPX - 7
       const y2 = y + BH / 2 - RISE + 8
       arrows +=
-        `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#d97706" stroke-width="2.2" fill="none"/>` +
+        `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#d97706" stroke-width="2" fill="none"/>` +
         `<polygon points="0,0 -10,3 -7,-7" transform="translate(${x2},${y2}) rotate(-67)" fill="#d97706"/>`
     }
   })
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The extension ladder of number systems: five rising boxes for the naturals, integers, rationals, reals and complex numbers. Each box names the closure failure that forced the next system: x plus 5 equals 3 forced the integers (needs minus 2), 3x equals 7 forced the rationals (needs 7 thirds), x squared equals 2 forced the reals (needs root 2), and x squared plus 1 equals 0 forces the complex numbers (needs i). The complex box at the top is highlighted. Amber arrows climb left to right; a caption states that every rung keeps the field laws the rungs below already proved.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the extension ladder — every rung repairs a closure failure</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the extension ladder — every rung repairs a closure failure</text>
   ${boxes}
   ${arrows}
-  <text x="360" y="332" font-size="11" text-anchor="middle" fill="#0f766e">every rung keeps the field laws the rungs below already proved — the survival discipline ANS 7.2 banked</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="332" font-size="11" text-anchor="middle" fill="#0f766e">every rung keeps the field laws the rungs below already proved — the survival discipline ANS 7.2 banked</text>
 </svg>`
 }
 
@@ -192,10 +192,10 @@ function argandOrbitSvg(): string {
   let tags = ''
   pts.forEach((p, i) => {
     const q = pts[(i + 1) % 4]
-    sides += `<line x1="${px(p[0])}" y1="${py(p[1])}" x2="${px(q[0])}" y2="${py(q[1])}" stroke="#65a30d" stroke-width="2.2"/>`
+    sides += `<line x1="${px(p[0])}" y1="${py(p[1])}" x2="${px(q[0])}" y2="${py(q[1])}" stroke="#65a30d" stroke-width="2"/>`
     dots += `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="4.6" fill="${cols[i]}"/>`
     tags +=
-      `<text x="${labelPos[i][0]}" y="${labelPos[i][1]}" font-size="11.5" font-weight="700" text-anchor="${labelPos[i][2]}" fill="${cols[i]}">${labels[i]}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${labelPos[i][0]}" y="${labelPos[i][1]}" font-size="11.5" font-weight="700" text-anchor="${labelPos[i][2]}" fill="${cols[i]}">${labels[i]}</text>` +
       `<path d="M${OX} ${OY} L${px(p[0])} ${py(p[1])}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.5" fill="none"/>`
   })
   const axX1 = px(-3.3)
@@ -209,43 +209,43 @@ function argandOrbitSvg(): string {
   const arcEndX = OX + 46 * Math.cos((116.57 * Math.PI) / 180)
   const arcEndY = OY - 46 * Math.sin((116.57 * Math.PI) / 180)
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Argand plane showing the quarter-turn orbit of z equals 2 plus i. The four points z at (2, 1), iz at (minus 1, 2), i squared z at (minus 2, minus 1) and i cubed z at (1, minus 2) are joined by the four sides of a square centred at the origin, each side labelled by one multiplication by i. Dashed radii of length root 5 run from the origin to every vertex. A teal arc with an arrowhead near the origin shows the anticlockwise right-angle turn. A side panel states the pair map: multiplying by i sends (x, y) to (minus y, x), the distance to the origin is kept, the arrows are perpendicular, and the orbit is a square with squared side 2 times 2 squared plus 1 squared equals 10.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the quarter-turn orbit of z = 2 + i — one multiplication by i per side</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the quarter-turn orbit of z = 2 + i — one multiplication by i per side</text>
   <g stroke="currentColor" stroke-width="0.8" opacity="0.6">
     <path d="M${axX1} ${OY}H${axX2} M${OX} ${axY1}V${axY2}"/>
   </g>
-  <text x="${axX2 - 4}" y="${OY - 8}" font-size="11" text-anchor="end" fill="currentColor" opacity="0.85">Re</text>
-  <text x="${OX + 8}" y="${axY1 + 12}" font-size="11" fill="currentColor" opacity="0.85">Im</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${axX2 - 4}" y="${OY - 8}" font-size="11" text-anchor="end" fill="currentColor" opacity="0.85">Re</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 8}" y="${axY1 + 12}" font-size="11" fill="currentColor" opacity="0.85">Im</text>
   <g font-size="10" text-anchor="middle" fill="currentColor" opacity="0.85">
-    <text x="${px(-2)}" y="${OY + 14}">−2</text>
-    <text x="${px(-1) - 4}" y="${OY + 11}">−1</text>
-    <text x="${px(1)}" y="${OY + 14}">1</text>
-    <text x="${px(2)}" y="${OY + 14}">2</text>
-    <text x="${OX - 8}" y="${py(2) + 4}" text-anchor="end">2</text>
-    <text x="${OX - 8}" y="${py(1) + 4}" text-anchor="end">1</text>
-    <text x="${OX - 8}" y="${py(-1) + 4}" text-anchor="end">−1</text>
-    <text x="${OX - 8}" y="${py(-2) + 4}" text-anchor="end">−2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-2)}" y="${OY + 14}">−2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-1) - 4}" y="${OY + 11}">−1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1)}" y="${OY + 14}">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="${OY + 14}">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(2) + 4}" text-anchor="end">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(1) + 4}" text-anchor="end">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(-1) + 4}" text-anchor="end">−1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(-2) + 4}" text-anchor="end">−2</text>
   </g>
   ${tags}
   ${sides}
   <path d="M${arcStartX.toFixed(1)} ${arcStartY.toFixed(1)} A 46 46 0 0 0 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}" stroke="#0d9488" stroke-width="2" fill="none"/>
   <polygon points="0,0 -10,3 -6,-7" transform="translate(${arcEndX.toFixed(1)},${arcEndY.toFixed(1)}) rotate(153)" fill="#0d9488"/>
-  <text x="${(OX + 56 * Math.cos((71.6 * Math.PI) / 180)).toFixed(1)}" y="${(OY - 56 * Math.sin((71.6 * Math.PI) / 180)).toFixed(1)}" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f766e">× i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(OX + 56 * Math.cos((71.6 * Math.PI) / 180)).toFixed(1)}" y="${(OY - 56 * Math.sin((71.6 * Math.PI) / 180)).toFixed(1)}" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f766e">× i</text>
   ${dots}
   <rect x="470" y="60" width="236" height="150" rx="9" fill="#fef3c7" stroke="#0d9488" stroke-width="2"/>
-  <text x="484" y="84" font-size="12.5" font-weight="700" fill="#166534">the pair map</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="84" font-size="12.5" font-weight="700" fill="#166534">the pair map</text>
   <g font-size="11" fill="#166534">
-    <text x="484" y="108">× i sends (x, y) to (−y, x)</text>
-    <text x="484" y="130">distance to O kept: x² + y²</text>
-    <text x="484" y="152">arrows perpendicular: x(−y) + yx = 0</text>
-    <text x="484" y="176">so the orbit is a square:</text>
-    <text x="484" y="196" font-weight="700" fill="#65a30d">side² = 2(2² + 1²) = 10</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="108">× i sends (x, y) to (−y, x)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="130">distance to O kept: x² + y²</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="152">arrows perpendicular: x(−y) + yx = 0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="176">so the orbit is a square:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="196" font-weight="700" fill="#65a30d">side² = 2(2² + 1²) = 10</text>
   </g>
   <g font-size="10.5" fill="#0f766e">
-    <text x="470" y="236">the dashed radii all carry |z| = √5 —</text>
-    <text x="470" y="252">each vertex is the last one turned a right</text>
-    <text x="470" y="268">angle about O, at the same distance.</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="236">the dashed radii all carry |z| = √5 —</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="252">each vertex is the last one turned a right</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="268">angle about O, at the same distance.</text>
   </g>
-  <text x="360" y="330" font-size="11" text-anchor="middle" fill="#0f766e">multiplying by i turns every position arrow a right angle anticlockwise — distance kept, direction turned; four turns close the square</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="11" text-anchor="middle" fill="#0f766e">multiplying by i turns every position arrow a right angle anticlockwise — distance kept, direction turned; four turns close the square</text>
 </svg>`
 }
 
@@ -281,8 +281,8 @@ function conjugateMirrorSvg(): string {
     const cy = py(-s.z[1])
     mirrors += `<line x1="${zx}" y1="${zy}" x2="${cx}" y2="${cy}" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.75" fill="none"/>`
     dots += `<circle cx="${zx}" cy="${zy}" r="4.5" fill="${s.col}"/><circle cx="${cx}" cy="${cy}" r="4.5" fill="${s.col}"/>`
-    labels += `<text x="${zx + s.labOff[0]}" y="${zy + s.labOff[1]}" font-size="11.5" font-weight="700" text-anchor="${s.labAnchor}" fill="${s.col}">${s.label}</text>`
-    labels += `<text x="${cx + s.conjOff[0]}" y="${cy + s.conjOff[1]}" font-size="11.5" font-weight="700" text-anchor="${s.conjAnchor}" fill="${s.col}">${s.conjLabel}</text>`
+    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${zx + s.labOff[0]}" y="${zy + s.labOff[1]}" font-size="11.5" font-weight="700" text-anchor="${s.labAnchor}" fill="${s.col}">${s.label}</text>`
+    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + s.conjOff[0]}" y="${cy + s.conjOff[1]}" font-size="11.5" font-weight="700" text-anchor="${s.conjAnchor}" fill="${s.col}">${s.conjLabel}</text>`
     labels += `<circle cx="${cx}" cy="${OY}" r="2.2" fill="#0d9488"/>`
   })
   // the purely imaginary pair ±4i mirrors ALONG the axis itself
@@ -290,13 +290,13 @@ function conjugateMirrorSvg(): string {
   const iBot = py(-4)
   dots += `<circle cx="${OX}" cy="${iTop}" r="4.5" fill="#ea580c"/><circle cx="${OX}" cy="${iBot}" r="4.5" fill="#ea580c"/>`
   mirrors += `<line x1="${OX}" y1="${iTop}" x2="${OX}" y2="${iBot - 18}" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.75" fill="none"/>`
-  labels += `<text x="${OX + 9}" y="${iTop + 4}" font-size="11" font-weight="700" fill="#ea580c">4i</text>`
-  labels += `<text x="${OX + 9}" y="${iBot + 4}" font-size="11" font-weight="700" fill="#ea580c">−4i</text>`
+  labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 9}" y="${iTop + 4}" font-size="11" font-weight="700" fill="#ea580c">4i</text>`
+  labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 9}" y="${iBot + 4}" font-size="11" font-weight="700" fill="#ea580c">−4i</text>`
   // a real seat: its own conjugate
   const tx = px(6)
   dots += `<circle cx="${tx}" cy="${OY}" r="4.5" fill="#0d9488"/>`
-  labels += `<text x="${tx}" y="${OY + 17}" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">6</text>`
-  labels += `<text x="${tx}" y="${OY - 24}" font-size="9.5" text-anchor="middle" fill="#0f766e">self-conjugate</text>`
+  labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx}" y="${OY + 17}" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">6</text>`
+  labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx}" y="${OY - 24}" font-size="9.5" text-anchor="middle" fill="#0f766e">self-conjugate</text>`
   // right panel: the four-twins circle
   const CX = 580
   const CY = 185
@@ -316,26 +316,26 @@ function conjugateMirrorSvg(): string {
     const y = CY + t.dy
     twins += `<circle cx="${x}" cy="${y}" r="4.5" fill="${t.col}"/>`
     twins += `<line x1="${CX}" y1="${CY}" x2="${x}" y2="${y}" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.5" fill="none"/>`
-    twins += `<text x="${x + t.off[0]}" y="${y + t.off[1]}" font-size="12" font-weight="700" text-anchor="${t.anchor}" fill="${t.col}">${t.name}</text>`
+    twins += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + t.off[0]}" y="${y + t.off[1]}" font-size="12" font-weight="700" text-anchor="${t.anchor}" fill="${t.col}">${t.name}</text>`
   })
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels on the conjugate. Left: the Argand plane with the real axis drawn as a teal mirror line. The point 4 plus 3i and its conjugate 4 minus 3i sit symmetrically across the axis, joined by a dashed vertical reflection line; the same for minus 2 plus 5i and its mirror minus 2 minus 5i. The purely imaginary pair 4i and minus 4i mirrors along the imaginary axis itself, and the real number 6 is its own conjugate, sitting on the axis. Right: a circle of radius r centred at the origin carrying the four twins z, conjugate z, minus z and minus conjugate z as symmetric points — all four share the same radius, so all four moduli are equal. Every point with a given modulus lies on this circle.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the conjugate — reflection in the real axis</text>
   <g stroke="currentColor" stroke-width="0.8" opacity="0.55">
     <path d="M${px(-4.5)} ${OY}H${px(7.5)} M${OX} ${py(5.6)}V${py(-4.3)}"/>
   </g>
-  <path d="M${px(-4.5)} ${OY}H${px(7.5)}" stroke="#0d9488" stroke-width="2.2" fill="none"/>
-  <text x="${px(7.5) - 6}" y="${OY - 10}" font-size="10.5" text-anchor="end" fill="#0f766e" font-weight="700">Re — the mirror</text>
-  <text x="${OX + 10}" y="${py(4.9)}" font-size="10.5" fill="currentColor" opacity="0.8">Im</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the conjugate — reflection in the real axis</text>
+  <path d="M${px(-4.5)} ${OY}H${px(7.5)}" stroke="#0d9488" stroke-width="2" fill="none"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(7.5) - 6}" y="${OY - 10}" font-size="10.5" text-anchor="end" fill="#0f766e" font-weight="700">Re — the mirror</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 10}" y="${py(4.9)}" font-size="10.5" fill="currentColor" opacity="0.8">Im</text>
   ${mirrors}
   ${dots}
   ${labels}
-  <text x="580" y="76" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">the four twins of 4+3i — one shared radius</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="76" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">the four twins of 4+3i — one shared radius</text>
   <circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#0d9488" stroke-width="2"/>
   <circle cx="${CX}" cy="${CY}" r="3.5" fill="#166534"/>
-  <text x="${CX - 10}" y="${CY + 4}" font-size="11" font-weight="700" fill="#166534" text-anchor="end">O</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX - 10}" y="${CY + 4}" font-size="11" font-weight="700" fill="#166534" text-anchor="end">O</text>
   ${twins}
-  <text x="580" y="300" font-size="10.5" text-anchor="middle" fill="#0d9488">all four moduli equal — the circle of modulus r</text>
-  <text x="360" y="332" font-size="10.5" text-anchor="middle" fill="#0f766e">conjugation flips the imaginary sign only; real numbers (like 6) are their own conjugates</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="300" font-size="10.5" text-anchor="middle" fill="#0d9488">all four moduli equal — the circle of modulus r</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="332" font-size="10.5" text-anchor="middle" fill="#0f766e">conjugation flips the imaginary sign only; real numbers (like 6) are their own conjugates</text>
 </svg>`
 }
 
@@ -356,17 +356,17 @@ function modulusDistanceSvg(): string {
     `<g stroke="currentColor" stroke-width="0.8" opacity="0.5"><path d="M${px(-3.2)} ${OY}H${px(4.2)} M${OX} ${py(4.6)}V${py(-0.5)}"/></g>` +
     `<path d="M${OX} ${OY}L${px(z2[0])} ${py(z2[1])}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.45" fill="none"/>` +
     `<path d="M${px(z2[0])} ${py(z2[1])}L${px(s[0])} ${py(s[1])}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.45" fill="none"/>` +
-    `<path d="M${OX} ${OY}L${px(z1[0])} ${py(z1[1])}" stroke="#16a34a" stroke-width="2.6" fill="none"/>` +
-    `<path d="M${px(z1[0])} ${py(z1[1])}L${px(s[0])} ${py(s[1])}" stroke="#d97706" stroke-width="2.6" fill="none"/>` +
-    `<path d="M${OX} ${OY}L${px(s[0])} ${py(s[1])}" stroke="#ea580c" stroke-width="3.4" fill="none"/>` +
+    `<path d="M${OX} ${OY}L${px(z1[0])} ${py(z1[1])}" stroke="#16a34a" stroke-width="2.5" fill="none"/>` +
+    `<path d="M${px(z1[0])} ${py(z1[1])}L${px(s[0])} ${py(s[1])}" stroke="#d97706" stroke-width="2.5" fill="none"/>` +
+    `<path d="M${OX} ${OY}L${px(s[0])} ${py(s[1])}" stroke="#ea580c" stroke-width="2.5" fill="none"/>` +
     `<circle cx="${OX}" cy="${OY}" r="3.4" fill="#166534"/>` +
     `<circle cx="${px(z1[0])}" cy="${py(z1[1])}" r="4.6" fill="#16a34a"/>` +
     `<circle cx="${px(z2[0])}" cy="${py(z2[1])}" r="4.6" fill="#65a30d"/>` +
     `<circle cx="${px(s[0])}" cy="${py(s[1])}" r="4.6" fill="#ea580c"/>` +
-    `<text x="${px(z1[0]) + 10}" y="${py(z1[1]) + 4}" font-size="11.5" font-weight="700" fill="#16a34a">2+i</text>` +
-    `<text x="${px(z2[0]) - 10}" y="${py(z2[1]) - 4}" font-size="11.5" font-weight="700" text-anchor="end" fill="#65a30d">−1+2i</text>` +
-    `<text x="${px(s[0]) + 10}" y="${py(s[1]) - 2}" font-size="11.5" font-weight="700" fill="#ea580c">sum = 1+3i</text>` +
-    `<text x="${OX - 8}" y="${OY + 16}" font-size="10.5" fill="#166534" text-anchor="end">O</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(z1[0]) + 10}" y="${py(z1[1]) + 4}" font-size="11.5" font-weight="700" fill="#16a34a">2+i</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(z2[0]) - 10}" y="${py(z2[1]) - 4}" font-size="11.5" font-weight="700" text-anchor="end" fill="#65a30d">−1+2i</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(s[0]) + 10}" y="${py(s[1]) - 2}" font-size="11.5" font-weight="700" fill="#ea580c">sum = 1+3i</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${OY + 16}" font-size="10.5" fill="#166534" text-anchor="end">O</text>`
   // right panel: the circle locus, origin at (500, 272), unit 18
   const CX2 = 500
   const CY2 = 272
@@ -388,24 +388,24 @@ function modulusDistanceSvg(): string {
   })
   const right =
     `<g stroke="currentColor" stroke-width="0.8" opacity="0.5"><path d="M${qx(-1.4)} ${CY2}H${qx(9.6)} M${CX2} ${qy(9.8)}V${qy(-1.2)}"/></g>` +
-    `<circle cx="${qx(cc[0])}" cy="${qy(cc[1])}" r="${5 * V}" fill="none" stroke="#0d9488" stroke-width="2.2"/>` +
+    `<circle cx="${qx(cc[0])}" cy="${qy(cc[1])}" r="${5 * V}" fill="none" stroke="#0d9488" stroke-width="2"/>` +
     `<path d="M${qx(cc[0])} ${qy(cc[1])}L${qx(0)} ${qy(0)}" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>` +
-    `<text x="545" y="248" font-size="10.5" font-weight="700" fill="#0f766e">r = 5</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="248" font-size="10.5" font-weight="700" fill="#0f766e">r = 5</text>` +
     `<circle cx="${qx(cc[0])}" cy="${qy(cc[1])}" r="4.6" fill="#16a34a"/>` +
-    `<text x="${qx(cc[0]) + 9}" y="${qy(cc[1]) - 6}" font-size="11.5" font-weight="700" fill="#16a34a">centre 3+4i</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qx(cc[0]) + 9}" y="${qy(cc[1]) - 6}" font-size="11.5" font-weight="700" fill="#16a34a">centre 3+4i</text>` +
     `${seatDots}` +
     `<circle cx="${qx(0)}" cy="${qy(0)}" r="4.6" fill="#ea580c"/>` +
-    `<text x="${qx(0) - 10}" y="${qy(0) + 16}" font-size="11" font-weight="700" text-anchor="end" fill="#ea580c">O</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qx(0) - 10}" y="${qy(0) + 16}" font-size="11" font-weight="700" text-anchor="end" fill="#ea580c">O</text>`
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels on the modulus as a distance. Left: the triangle inequality as a detour tax. From the origin, the green segment to the point 2 plus i has length root 5; the amber segment from there to the sum 1 plus 3i has length root 5 again; the direct orange route from the origin to 1 plus 3i has length root 10. Two legs of root 5 each cost about 4.47 against the direct 3.16 — the direct route is never longer. Right: the circle locus of the equation modulus of z minus 3 minus 4i equals 5 — centre at 3 plus 4i, radius 5, passing through the origin, with six of its twelve lattice points marked in amber.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the modulus as distance — the detour tax and the circle locus</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the modulus as distance — the detour tax and the circle locus</text>
   ${left}
-  <text x="195" y="292" font-size="10.5" text-anchor="middle" fill="#65a30d" font-weight="700">the detour: √5 + √5 ≈ 4.47</text>
-  <text x="195" y="308" font-size="10.5" text-anchor="middle" fill="#ea580c" font-weight="700">direct: |sum| = √10 ≈ 3.16 — never longer</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="292" font-size="10.5" text-anchor="middle" fill="#65a30d" font-weight="700">the detour: √5 + √5 ≈ 4.47</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="308" font-size="10.5" text-anchor="middle" fill="#ea580c" font-weight="700">direct: |sum| = √10 ≈ 3.16 — never longer</text>
   ${right}
-  <text x="575" y="88" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">the circle locus |z − z₀| = r</text>
-  <text x="575" y="304" font-size="10.5" text-anchor="middle" fill="#0d9488">centre z₀ = 3+4i, radius 5 — and the origin lies ON it</text>
-  <text x="575" y="320" font-size="10.5" text-anchor="middle" fill="#0d9488">12 lattice seats in all (six marked) — the 3-4-5 offsets from (3, 4)</text>
-  <text x="360" y="336" font-size="10.5" text-anchor="middle" fill="#0f766e">a modulus equation is a geometry statement: |z − z₀| = r reads “distance from z₀ equals r”</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="88" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">the circle locus |z − z₀| = r</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="304" font-size="10.5" text-anchor="middle" fill="#0d9488">centre z₀ = 3+4i, radius 5 — and the origin lies ON it</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="320" font-size="10.5" text-anchor="middle" fill="#0d9488">12 lattice seats in all (six marked) — the 3-4-5 offsets from (3, 4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="10.5" text-anchor="middle" fill="#0f766e">a modulus equation is a geometry statement: |z − z₀| = r reads “distance from z₀ equals r”</text>
 </svg>`
 }
 
@@ -423,10 +423,10 @@ function modulusMultiplicationSvg(): string {
       const y = oY - u * p.z[1]
       out += `<line x1="${oX}" y1="${oY}" x2="${x}" y2="${y}" stroke="${p.col}" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.8" fill="none"/>`
       out += `<circle cx="${x}" cy="${y}" r="5" fill="${p.col}"/>`
-      out += `<text x="${x + p.labOff[0]}" y="${y + p.labOff[1]}" font-size="12" font-weight="700" text-anchor="${p.labAnchor}" fill="${p.col}">${p.label}</text>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + p.labOff[0]}" y="${y + p.labOff[1]}" font-size="12" font-weight="700" text-anchor="${p.labAnchor}" fill="${p.col}">${p.label}</text>`
     })
     out += `<circle cx="${oX}" cy="${oY}" r="3.4" fill="#166534"/>`
-    out += `<text x="${oX - 8}" y="${oY + 15}" font-size="10.5" fill="#166534" text-anchor="end">O</text>`
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${oX - 8}" y="${oY + 15}" font-size="10.5" fill="#166534" text-anchor="end">O</text>`
     return out
   }
   const left = drawPlane(210, 165, 9, [
@@ -437,19 +437,19 @@ function modulusMultiplicationSvg(): string {
     { z: [63, -16], label: '63−16i · r = 65', col: '#ea580c', labAnchor: 'end', labOff: [-14, 24] },
   ])
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The modulus-multiplication witness in two panels at different zooms. Left, the factors plane: the point 3 plus 4i with its dashed radius of length 5 from the origin, and the point 5 minus 12i with its dashed radius of length 13. Right, the product plane: the point 63 minus 16i with its dashed radius of length 65. The captions state that five times thirteen equals sixty-five — multiplication scales lengths, the modulus law as radius geometry — and that the 3-4-5 and 5-12-13 right triangles multiply into the 63-16-65 triple.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">multiplication scales lengths — |(3+4i)(5−12i)| = 5 · 13</text>
-  <text x="210" y="52" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">the factors (zoom ×9)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">multiplication scales lengths — |(3+4i)(5−12i)| = 5 · 13</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="52" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">the factors (zoom ×9)</text>
   <g stroke="currentColor" stroke-width="0.8" opacity="0.5">
     <path d="M60 165H360 M210 62V290"/>
   </g>
   ${left}
-  <text x="540" y="52" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">the product (zoom ×2.4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="52" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">the product (zoom ×2.4)</text>
   <g stroke="currentColor" stroke-width="0.8" opacity="0.5">
     <path d="M400 100H700 M540 62V180"/>
   </g>
   ${right}
-  <text x="360" y="312" font-size="10.5" text-anchor="middle" fill="#0d9488">the radii 5, 13 and 65 — and 5 · 13 = 65: the modulus law as radius geometry</text>
-  <text x="360" y="330" font-size="10.5" text-anchor="middle" fill="#0f766e">the 3-4-5 and 5-12-13 triples multiply into the 63-16-65 triple (25 · 169 = 4225 = 65²)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="312" font-size="10.5" text-anchor="middle" fill="#0d9488">the radii 5, 13 and 65 — and 5 · 13 = 65: the modulus law as radius geometry</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="10.5" text-anchor="middle" fill="#0f766e">the 3-4-5 and 5-12-13 triples multiply into the 63-16-65 triple (25 · 169 = 4225 = 65²)</text>
 </svg>`
 }
 
@@ -1081,39 +1081,39 @@ function doorsMirrorSvg(): string {
   const pxR = (re: number): number => OX + U * re
   const pyR = (im: number): number => OY - U * im
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels about the quadratic family x squared minus four x plus thirteen. Left panel: the real parabola with vertex at the point (2, 9), its axis of symmetry the dashed line x equals 2, the curve floating entirely above the real x-axis with the annotation no real door, discriminant negative. Right panel: the Argand plane where the two doors 2 plus 3 i and 2 minus 3 i hang as a mirror pair across the real axis, at real part 2 exactly below the vertex axis; the dashed radius from the origin to 2 plus 3 i has length root 13, and horizontal guides mark the equal distances 3 above and below the real axis.">
-  <text x="170" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the real family y = x² − 4x + 13</text>
-  <text x="575" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the doors on the Argand plane</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the real family y = x² − 4x + 13</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the doors on the Argand plane</text>
   <line x1="355" y1="40" x2="355" y2="310" stroke="#fcd34d" stroke-width="1.4"/>
   <!-- left panel: the floating parabola -->
   <line x1="20" y1="300" x2="340" y2="300" stroke="#0d9488" stroke-width="2"/>
-  ${[-1, 0, 1, 2, 3, 4, 5].map((t) => `<line x1="${px(t)}" y1="300" x2="${px(t)}" y2="306" stroke="#0d9488" stroke-width="1.4"/><text x="${px(t)}" y="318" font-size="10" text-anchor="middle" fill="#0f766e">${t}</text>`).join('')}
+  ${[-1, 0, 1, 2, 3, 4, 5].map((t) => `<line x1="${px(t)}" y1="300" x2="${px(t)}" y2="306" stroke="#0d9488" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="318" font-size="10" text-anchor="middle" fill="#0f766e">${t}</text>`).join('')}
   <line x1="167" y1="300" x2="167" y2="44" stroke="#d97706" stroke-width="1.6" stroke-dasharray="7 5"/>
-  <text x="167" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#d97706">x = 2 · the axis of symmetry</text>
-  <path d="M47,45 Q167,245 287,45" fill="none" stroke="#16a34a" stroke-width="2.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="167" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#d97706">x = 2 · the axis of symmetry</text>
+  <path d="M47,45 Q167,245 287,45" fill="none" stroke="#16a34a" stroke-width="2.5"/>
   <circle cx="167" cy="145" r="6" fill="#ea580c"/>
-  <text x="178" y="163" font-size="11.5" font-weight="700" fill="#166534">vertex (2, 9)</text>
-  <text x="167" y="336" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">no real door — D = −36 &lt; 0 (the curve floats 9 above)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="178" y="163" font-size="11.5" font-weight="700" fill="#166534">vertex (2, 9)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="167" y="336" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">no real door — D = −36 &lt; 0 (the curve floats 9 above)</text>
   <!-- right panel: the conjugate doors -->
-  <line x1="445" y1="${OY}" x2="705" y2="${OY}" stroke="#0d9488" stroke-width="2.2"/>
-  <text x="575" y="${OY + 22}" font-size="10.5" text-anchor="middle" fill="#0f766e">the mirror — the real axis</text>
+  <line x1="445" y1="${OY}" x2="705" y2="${OY}" stroke="#0d9488" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="${OY + 22}" font-size="10.5" text-anchor="middle" fill="#0f766e">the mirror — the real axis</text>
   <line x1="${OX}" y1="290" x2="${OX}" y2="46" stroke="#5eead4" stroke-width="1.4"/>
   <line x1="${pxR(2)}" y1="50" x2="${pxR(2)}" y2="286" stroke="#d97706" stroke-width="1.6" stroke-dasharray="7 5"/>
-  <text x="${pxR(2)}" y="44" font-size="11" font-weight="700" text-anchor="middle" fill="#d97706">Re z = 2 = −b/2a</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${pxR(2)}" y="44" font-size="11" font-weight="700" text-anchor="middle" fill="#d97706">Re z = 2 = −b/2a</text>
   <line x1="${OX}" y1="${pyR(3)}" x2="${pxR(2)}" y2="${pyR(3)}" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="4 4"/>
   <line x1="${OX}" y1="${pyR(-3)}" x2="${pxR(2)}" y2="${pyR(-3)}" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <text x="${OX - 6}" y="${pyR(3) + 4}" font-size="10" text-anchor="end" fill="#0f766e">3</text>
-  <text x="${OX - 6}" y="${pyR(-3) + 4}" font-size="10" text-anchor="end" fill="#0f766e">−3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 6}" y="${pyR(3) + 4}" font-size="10" text-anchor="end" fill="#0f766e">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 6}" y="${pyR(-3) + 4}" font-size="10" text-anchor="end" fill="#0f766e">−3</text>
   
   <line x1="${OX}" y1="${OY}" x2="${pxR(2)}" y2="${pyR(3)}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4"/>
-  <text x="528" y="96" font-size="10.5" font-weight="700" text-anchor="end" fill="#d97706">|z| = √13</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="528" y="96" font-size="10.5" font-weight="700" text-anchor="end" fill="#d97706">|z| = √13</text>
   <circle cx="${pxR(2)}" cy="${pyR(3)}" r="6.5" fill="#ea580c"/>
-  <text x="${pxR(2) + 19}" y="${pyR(3) - 4}" font-size="12.5" font-weight="700" fill="#166534">2 + 3i (door)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${pxR(2) + 19}" y="${pyR(3) - 4}" font-size="12.5" font-weight="700" fill="#166534">2 + 3i (door)</text>
   <circle cx="${pxR(2)}" cy="${pyR(-3)}" r="6.5" fill="#ea580c"/>
-  <text x="${pxR(2) + 19}" y="${pyR(-3) + 10}" font-size="12.5" font-weight="700" fill="#166534">2 − 3i (door)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${pxR(2) + 19}" y="${pyR(-3) + 10}" font-size="12.5" font-weight="700" fill="#166534">2 − 3i (door)</text>
   <circle cx="${OX}" cy="${OY}" r="4" fill="#16a34a"/>
-  <text x="${OX - 7}" y="${OY - 10}" font-size="10.5" text-anchor="end" fill="#166534">O</text>
-  <text x="575" y="322" font-size="10.5" text-anchor="middle" fill="#0f766e">the doors hang as the mirror pair z, z̄</text>
-  <text x="575" y="336" font-size="10.5" text-anchor="middle" fill="#0f766e">at the real part of the vertex — the family still owns its two doors</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 7}" y="${OY - 10}" font-size="10.5" text-anchor="end" fill="#166534">O</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="322" font-size="10.5" text-anchor="middle" fill="#0f766e">the doors hang as the mirror pair z, z̄</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="336" font-size="10.5" text-anchor="middle" fill="#0f766e">at the real part of the vertex — the family still owns its two doors</text>
 </svg>`
 }
 
@@ -1123,13 +1123,13 @@ function trichotomyStripSvg(): string {
   // Argand inset) — AL 9.3's trichotomy repaired
   const panel = (x0: number, kLabel: string, dLabel: string, dColor: string, verdict: string, curve: string, dots: string, note: string, noteY: number): string => {
     let out = ''
-    out += `<text x="${x0 + 112}" y="52" font-size="12" font-weight="700" text-anchor="middle" fill="${dColor}">${kLabel} · ${dLabel}</text>`
-    out += `<text x="${x0 + 112}" y="72" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${verdict}</text>`
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + 112}" y="52" font-size="12" font-weight="700" text-anchor="middle" fill="${dColor}">${kLabel} · ${dLabel}</text>`
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + 112}" y="72" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${verdict}</text>`
     out += `<line x1="${x0 + 12}" y1="220" x2="${x0 + 212}" y2="220" stroke="#0d9488" stroke-width="2"/>`
     out += `<line x1="${x0 + 112}" y1="226" x2="${x0 + 112}" y2="96" stroke="#5eead4" stroke-width="1.2"/>`
     out += curve
     out += dots
-    out += `<text x="${x0 + 112}" y="${noteY}" font-size="10.5" text-anchor="middle" fill="#0f766e">${note}</text>`
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + 112}" y="${noteY}" font-size="10.5" text-anchor="middle" fill="#0f766e">${note}</text>`
     return out
   }
   // panel geometry: local x ∈ [−1.5, 3.5] over 200 px (unit 40), the
@@ -1139,17 +1139,17 @@ function trichotomyStripSvg(): string {
   const p1Dots =
     `<circle cx="${lp(8, 1 - Math.sqrt(3))}" cy="220" r="5.5" fill="#ea580c"/>` +
     `<circle cx="${lp(8, 1 + Math.sqrt(3))}" cy="220" r="5.5" fill="#ea580c"/>` +
-    `<text x="${lp(8, 1 - Math.sqrt(3))}" y="244" font-size="10" text-anchor="middle" fill="#166534">1−√3</text>` +
-    `<text x="${lp(8, 1 + Math.sqrt(3))}" y="244" font-size="10" text-anchor="middle" fill="#166534">1+√3</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lp(8, 1 - Math.sqrt(3))}" y="244" font-size="10" text-anchor="middle" fill="#166534">1−√3</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lp(8, 1 + Math.sqrt(3))}" y="244" font-size="10" text-anchor="middle" fill="#166534">1+√3</text>` +
     `<circle cx="${lp(8, 1)}" cy="253" r="4.5" fill="#16a34a"/>`
   const p2Curve = `M${lp(248, -1.5)},151 Q${lp(248, 1)},289 ${lp(248, 3.5)},151`
   const p2Dots =
     `<circle cx="${lp(248, 1)}" cy="220" r="5.5" fill="#ea580c"/>` +
-    `<text x="${lp(248, 1)}" y="238" font-size="10" text-anchor="middle" fill="#166534">1 (twice)</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lp(248, 1)}" y="238" font-size="10" text-anchor="middle" fill="#166534">1 (twice)</text>`
   const p3Curve = `M${lp(488, -1.5)},140 Q${lp(488, 1)},278 ${lp(488, 3.5)},140`
   const p3Dots =
     `<circle cx="${lp(488, 1)}" cy="209" r="4.5" fill="#16a34a"/>` +
-    `<text x="652" y="158" font-size="9.5" text-anchor="middle" fill="#166534">vertex (1, 1)</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="158" font-size="9.5" text-anchor="middle" fill="#166534">vertex (1, 1)</text>`
   // the Argand inset inside panel 3: origin (600, 262), unit 11
   const IX = 600
   const IY = 262
@@ -1160,13 +1160,13 @@ function trichotomyStripSvg(): string {
     `<line x1="${IX}" y1="${IY - 18}" x2="${IX}" y2="${IY + 18}" stroke="#5eead4" stroke-width="1"/>` +
     `<circle cx="${IX + IU}" cy="${IY - IU}" r="4" fill="#ea580c"/>` +
     `<circle cx="${IX + IU}" cy="${IY + IU}" r="4" fill="#ea580c"/>` +
-    `<text x="${IX + IU + 7}" y="${IY - IU - 2}" font-size="9" font-weight="700" fill="#166534">1+i</text>` +
-    `<text x="${IX + IU + 7}" y="${IY + IU + 8}" font-size="9" font-weight="700" fill="#166534">1−i</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${IX + IU + 7}" y="${IY - IU - 2}" font-size="9" font-weight="700" fill="#166534">1+i</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${IX + IU + 7}" y="${IY + IU + 8}" font-size="9" font-weight="700" fill="#166534">1−i</text>`
   return `<svg viewBox="0 0 720 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The trichotomy of the discriminant, repaired: three panels of the family x squared minus two x plus k. Panel one at k equals minus two: discriminant twelve positive, the parabola crosses the real axis twice at the doors 1 minus root 3 and 1 plus root 3. Panel two at k equals one: discriminant zero, the parabola kisses the axis at its vertex — one double door at 1. Panel three at k equals two: discriminant minus four, the parabola floats above the axis and the two doors turn complex, shown in an Argand inset as the mirror pair 1 plus i and 1 minus i. The third verdict of the classical trichotomy finally answers.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the trichotomy repaired — every verdict of AL 9.3\u2019s discipline answers over ℂ</text>
-  ${panel(8, 'k = −2', 'D = 12 &gt; 0', '#16a34a', 'two real doors', `<path d="${p1Curve}" fill="none" stroke="#16a34a" stroke-width="2.4"/>`, p1Dots, 'x² − 2x − 2 = 0 → the doors 1 ± √3', 288)}
-  ${panel(248, 'k = 1', 'D = 0', '#d97706', 'one double door', `<path d="${p2Curve}" fill="none" stroke="#16a34a" stroke-width="2.4"/>`, p2Dots, 'x² − 2x + 1 = (x−1)² → the door 1, seated twice', 288)}
-  ${panel(488, 'k = 2', 'D = −4 &lt; 0', '#dc2626', 'a conjugate pair', `<path d="${p3Curve}" fill="none" stroke="#16a34a" stroke-width="2.4"/>`, p3Dots, 'x² − 2x + 2 = 0 → the doors 1 ± i', 305)}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the trichotomy repaired — every verdict of AL 9.3\u2019s discipline answers over ℂ</text>
+  ${panel(8, 'k = −2', 'D = 12 &gt; 0', '#16a34a', 'two real doors', `<path d="${p1Curve}" fill="none" stroke="#16a34a" stroke-width="2"/>`, p1Dots, 'x² − 2x − 2 = 0 → the doors 1 ± √3', 288)}
+  ${panel(248, 'k = 1', 'D = 0', '#d97706', 'one double door', `<path d="${p2Curve}" fill="none" stroke="#16a34a" stroke-width="2"/>`, p2Dots, 'x² − 2x + 1 = (x−1)² → the door 1, seated twice', 288)}
+  ${panel(488, 'k = 2', 'D = −4 &lt; 0', '#dc2626', 'a conjugate pair', `<path d="${p3Curve}" fill="none" stroke="#16a34a" stroke-width="2"/>`, p3Dots, 'x² − 2x + 2 = 0 → the doors 1 ± i', 305)}
   ${inset}
 </svg>`
 }
@@ -1446,46 +1446,46 @@ function polarRotationSvg(): string {
   const qx = (re: number): number => RX + V * re
   const qy = (im: number): number => RY - V * im
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels about polar form. Left panel: the Argand plane showing the point one plus root three i at distance two from the origin, with the angle pi over three marked by an arc at the origin, the horizontal leg labelled one, the vertical leg labelled root three, and the radius labelled r equals two. Right panel: multiplication as rotation and scaling — the vector for root three plus i at angle pi over six with radius two, the vector for one plus root three i at angle pi over three with radius two, and their product four i at angle pi over two with radius four: the angles add and the lengths multiply.">
-  <text x="170" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the second address: r and θ</text>
-  <text x="560" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">multiplication: rotate and scale</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the second address: r and θ</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">multiplication: rotate and scale</text>
   <line x1="355" y1="40" x2="355" y2="310" stroke="#fcd34d" stroke-width="1.4"/>
   <!-- left panel: the (r, θ) read -->
   <line x1="40" y1="${OY}" x2="300" y2="${OY}" stroke="#0d9488" stroke-width="2"/>
   <line x1="${OX}" y1="305" x2="${OX}" y2="60" stroke="#5eead4" stroke-width="1.6"/>
   <line x1="${OX}" y1="${OY}" x2="${px(1)}" y2="${py(0)}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 4"/>
   <line x1="${px(1)}" y1="${OY}" x2="${px(1)}" y2="${py(Math.sqrt(3))}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 4"/>
-  <line x1="${OX}" y1="${OY}" x2="${px(1)}" y2="${py(Math.sqrt(3))}" stroke="#ea580c" stroke-width="2.4"/>
+  <line x1="${OX}" y1="${OY}" x2="${px(1)}" y2="${py(Math.sqrt(3))}" stroke="#ea580c" stroke-width="2"/>
   <circle cx="${px(1)}" cy="${py(Math.sqrt(3))}" r="6.5" fill="#ea580c"/>
-  <text x="${px(1) + 12}" y="${py(Math.sqrt(3)) - 10}" font-size="12.5" font-weight="700" fill="#166534">z = 1 + √3 i</text>
-  <text x="${(OX + px(1)) / 2}" y="${OY + 16}" font-size="11" text-anchor="middle" fill="#b45309">1</text>
-  <text x="${px(1) + 10}" y="${(OY + py(Math.sqrt(3))) / 2}" font-size="11" fill="#b45309">√3</text>
-  <text x="${(OX + px(1)) / 2 - 14}" y="${(OY + py(Math.sqrt(3))) / 2 - 8}" font-size="11.5" font-weight="700" fill="#c2410c">r = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1) + 12}" y="${py(Math.sqrt(3)) - 10}" font-size="12.5" font-weight="700" fill="#166534">z = 1 + √3 i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(OX + px(1)) / 2}" y="${OY + 16}" font-size="11" text-anchor="middle" fill="#b45309">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1) + 10}" y="${(OY + py(Math.sqrt(3))) / 2}" font-size="11" fill="#b45309">√3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(OX + px(1)) / 2 - 14}" y="${(OY + py(Math.sqrt(3))) / 2 - 8}" font-size="11.5" font-weight="700" fill="#c2410c">r = 2</text>
   <path d="M ${OX + 30},${OY} A 30 30 0 0 0 ${OX + 30 * Math.cos(Math.PI / 3)},${OY - 30 * Math.sin(Math.PI / 3)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="${OX + 44}" y="${OY - 12}" font-size="11.5" font-weight="700" fill="#166534">θ = π/3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 44}" y="${OY - 12}" font-size="11.5" font-weight="700" fill="#166534">θ = π/3</text>
   <circle cx="${OX}" cy="${OY}" r="4" fill="#16a34a"/>
-  <text x="${OX - 8}" y="${OY - 8}" font-size="10.5" fill="#166534">O</text>
-  <text x="170" y="330" font-size="10.5" text-anchor="middle" fill="#0f766e">x = r cos θ, y = r sin θ — the same point, its second address</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${OY - 8}" font-size="10.5" fill="#166534">O</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="330" font-size="10.5" text-anchor="middle" fill="#0f766e">x = r cos θ, y = r sin θ — the same point, its second address</text>
   <!-- right panel: the three vectors -->
   <line x1="${RX - 185}" y1="${RY}" x2="${RX + 120}" y2="${RY}" stroke="#0d9488" stroke-width="2"/>
   <line x1="${RX}" y1="${RY + 70}" x2="${RX}" y2="50" stroke="#5eead4" stroke-width="1.6"/>
-  <line x1="${RX}" y1="${RY}" x2="${qx(Math.sqrt(3))}" y2="${qy(1)}" stroke="#16a34a" stroke-width="2.2"/>
+  <line x1="${RX}" y1="${RY}" x2="${qx(Math.sqrt(3))}" y2="${qy(1)}" stroke="#16a34a" stroke-width="2"/>
   <circle cx="${qx(Math.sqrt(3))}" cy="${qy(1)}" r="5.5" fill="#16a34a"/>
-  <text x="${qx(Math.sqrt(3)) + 8}" y="${qy(1) - 8}" font-size="11.5" font-weight="700" fill="#166534">√3 + i</text>
-  <line x1="${RX}" y1="${RY}" x2="${qx(1)}" y2="${qy(Math.sqrt(3))}" stroke="#d97706" stroke-width="2.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qx(Math.sqrt(3)) + 8}" y="${qy(1) - 8}" font-size="11.5" font-weight="700" fill="#166534">√3 + i</text>
+  <line x1="${RX}" y1="${RY}" x2="${qx(1)}" y2="${qy(Math.sqrt(3))}" stroke="#d97706" stroke-width="2"/>
   <circle cx="${qx(1)}" cy="${qy(Math.sqrt(3))}" r="5.5" fill="#d97706"/>
-  <text x="${qx(1) + 8}" y="${qy(Math.sqrt(3)) - 10}" font-size="11.5" font-weight="700" fill="#b45309">1 + √3 i</text>
-  <line x1="${RX}" y1="${RY}" x2="${qx(0)}" y2="${qy(4)}" stroke="#ea580c" stroke-width="2.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qx(1) + 8}" y="${qy(Math.sqrt(3)) - 10}" font-size="11.5" font-weight="700" fill="#b45309">1 + √3 i</text>
+  <line x1="${RX}" y1="${RY}" x2="${qx(0)}" y2="${qy(4)}" stroke="#ea580c" stroke-width="2.5"/>
   <circle cx="${qx(0)}" cy="${qy(4)}" r="6" fill="#ea580c"/>
-  <text x="${qx(0) + 14}" y="${qy(4) + 6}" font-size="12" font-weight="700" fill="#c2410c">4i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qx(0) + 14}" y="${qy(4) + 6}" font-size="12" font-weight="700" fill="#c2410c">4i</text>
   <path d="M ${RX + 34},${RY} A 34 34 0 0 0 ${RX + 34 * Math.cos(Math.PI / 6)},${RY - 34 * Math.sin(Math.PI / 6)}" fill="none" stroke="#16a34a" stroke-width="1.6"/>
   <path d="M ${RX + 60},${RY} A 60 60 0 0 0 ${RX + 60 * Math.cos(Math.PI / 3)},${RY - 60 * Math.sin(Math.PI / 3)}" fill="none" stroke="#d97706" stroke-width="1.6"/>
   <path d="M ${RX + 78},${RY} A 78 78 0 0 0 ${RX},${RY - 78}" fill="none" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="${RX + 24}" y="${RY + 22}" font-size="10.5" font-weight="700" fill="#166534">π/6</text>
-  <text x="${RX + 50}" y="${RY + 22}" font-size="10.5" font-weight="700" fill="#b45309">π/3</text>
-  <text x="${RX + 72}" y="${RY + 22}" font-size="10.5" font-weight="700" fill="#c2410c">π/2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RX + 24}" y="${RY + 22}" font-size="10.5" font-weight="700" fill="#166534">π/6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RX + 50}" y="${RY + 22}" font-size="10.5" font-weight="700" fill="#b45309">π/3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RX + 72}" y="${RY + 22}" font-size="10.5" font-weight="700" fill="#c2410c">π/2</text>
   <circle cx="${RX}" cy="${RY}" r="4" fill="#16a34a"/>
-  <text x="${RX - 18}" y="${RY + 16}" font-size="10.5" fill="#166534">O</text>
-  <text x="560" y="330" font-size="10.5" text-anchor="middle" fill="#0f766e">2·2 = 4 and π/6 + π/3 = π/2 — lengths multiply, angles add</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RX - 18}" y="${RY + 16}" font-size="10.5" fill="#166534">O</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="330" font-size="10.5" text-anchor="middle" fill="#0f766e">2·2 = 4 and π/6 + π/3 = π/2 — lengths multiply, angles add</text>
 </svg>`
 }
 
@@ -1499,41 +1499,41 @@ function rayMeetSvg(): string {
   const rx = (x: number): number => 400 + (x + 3) * 46
   const ry = (y: number): number => 300 - y * 42
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels about rays on the Argand plane. Left panel: the ray arg of z minus three i equals pi starts at the open circle at three i and runs left along the horizontal line y equals three; the ray arg of z plus two minus i equals pi over two starts at the open circle at minus one plus i and runs straight up along the line x equals minus two; the two rays meet at the solid dot at minus two plus three i, with the angle marks pi and pi over two shown at the origins. Right panel: the ray arg of z minus two i equals three pi over four starts at the open circle at two i and runs up-left at one hundred thirty five degrees; the ray arg of z plus one minus i equals pi over four starts at the open circle at minus one plus i and runs up-right at forty five degrees. The second ray passes exactly through the first ray's origin two i — which the first ray excludes — so the two rays have no meeting point.">
-  <text x="180" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">two rays that meet</text>
-  <text x="560" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">two rays that never meet</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">two rays that meet</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">two rays that never meet</text>
   <line x1="355" y1="40" x2="355" y2="310" stroke="#fcd34d" stroke-width="1.4"/>
   <!-- left panel: the meet -->
   <line x1="${px(-3)}" y1="${py(0)}" x2="${px(3)}" y2="${py(0)}" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="${px(0)}" y1="${py(-0.05)}" x2="${px(0)}" y2="${py(4.4)}" stroke="#5eead4" stroke-width="1.4"/>
-  <line x1="${px(0)}" y1="${py(3)}" x2="${px(-2.6)}" y2="${py(3)}" stroke="#16a34a" stroke-width="2.6"/>
-  <circle cx="${px(0)}" cy="${py(3)}" r="5.5" fill="none" stroke="#16a34a" stroke-width="2.4"/>
-  <line x1="${px(-2)}" y1="${py(0.6)}" x2="${px(-2)}" y2="${py(4.4)}" stroke="#d97706" stroke-width="2.6"/>
-  <circle cx="${px(-2)}" cy="${py(1)}" r="5.5" fill="none" stroke="#d97706" stroke-width="2.4"/>
+  <line x1="${px(0)}" y1="${py(3)}" x2="${px(-2.6)}" y2="${py(3)}" stroke="#16a34a" stroke-width="2.5"/>
+  <circle cx="${px(0)}" cy="${py(3)}" r="5.5" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <line x1="${px(-2)}" y1="${py(0.6)}" x2="${px(-2)}" y2="${py(4.4)}" stroke="#d97706" stroke-width="2.5"/>
+  <circle cx="${px(-2)}" cy="${py(1)}" r="5.5" fill="none" stroke="#d97706" stroke-width="2"/>
   <circle cx="${px(-2)}" cy="${py(3)}" r="6.5" fill="#ea580c"/>
-  <text x="${px(-2) + 12}" y="${py(3) - 16}" font-size="12.5" font-weight="700" fill="#c2410c">−2 + 3i · the meet</text>
-  <text x="${px(1.1)}" y="${py(3) - 8}" font-size="10.5" font-weight="700" fill="#166534">arg(z − 3i) = π</text>
-  <text x="${px(-2) + 10}" y="${py(4.05)}" font-size="10.5" font-weight="700" fill="#b45309">arg(z + 2 − i) = π/2</text>
-  <text x="${px(-3) + 2}" y="${py(3) - 10}" font-size="10" fill="#0f766e">3i</text>
-  <text x="${px(-2) - 36}" y="${py(1) + 4}" font-size="10" fill="#0f766e">−2+i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-2) + 12}" y="${py(3) - 16}" font-size="12.5" font-weight="700" fill="#c2410c">−2 + 3i · the meet</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1.1)}" y="${py(3) - 8}" font-size="10.5" font-weight="700" fill="#166534">arg(z − 3i) = π</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-2) + 10}" y="${py(4.05)}" font-size="10.5" font-weight="700" fill="#b45309">arg(z + 2 − i) = π/2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-3) + 2}" y="${py(3) - 10}" font-size="10" fill="#0f766e">3i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-2) - 36}" y="${py(1) + 4}" font-size="10" fill="#0f766e">−2+i</text>
   <circle cx="${px(0)}" cy="${py(0)}" r="3.5" fill="#16a34a"/>
-  <text x="${px(0) - 22}" y="${py(0) - 6}" font-size="10" fill="#166534">O</text>
-  <text x="190" y="322" font-size="10.5" text-anchor="middle" fill="#0f766e">z = −2+3i satisfies both ray equations</text>
-  <text x="190" y="336" font-size="10.5" text-anchor="middle" fill="#0f766e">z−3i = −2 (arg π) and z+2−i = 2i (arg π/2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 22}" y="${py(0) - 6}" font-size="10" fill="#166534">O</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="322" font-size="10.5" text-anchor="middle" fill="#0f766e">z = −2+3i satisfies both ray equations</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="336" font-size="10.5" text-anchor="middle" fill="#0f766e">z−3i = −2 (arg π) and z+2−i = 2i (arg π/2)</text>
   <!-- right panel: the no-meet -->
   <line x1="${rx(-3)}" y1="${ry(0)}" x2="${rx(3)}" y2="${ry(0)}" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="${rx(0)}" y1="${ry(-0.05)}" x2="${rx(0)}" y2="${ry(4.4)}" stroke="#5eead4" stroke-width="1.4"/>
-  <line x1="${rx(0)}" y1="${ry(2)}" x2="${rx(-2.2)}" y2="${ry(4.2)}" stroke="#16a34a" stroke-width="2.6"/>
-  <circle cx="${rx(0)}" cy="${ry(2)}" r="5.5" fill="none" stroke="#16a34a" stroke-width="2.4"/>
-  <line x1="${rx(-1)}" y1="${ry(1)}" x2="${rx(2.4)}" y2="${ry(4.4)}" stroke="#d97706" stroke-width="2.6"/>
-  <circle cx="${rx(-1)}" cy="${ry(1)}" r="5.5" fill="none" stroke="#d97706" stroke-width="2.4"/>
+  <line x1="${rx(0)}" y1="${ry(2)}" x2="${rx(-2.2)}" y2="${ry(4.2)}" stroke="#16a34a" stroke-width="2.5"/>
+  <circle cx="${rx(0)}" cy="${ry(2)}" r="5.5" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <line x1="${rx(-1)}" y1="${ry(1)}" x2="${rx(2.4)}" y2="${ry(4.4)}" stroke="#d97706" stroke-width="2.5"/>
+  <circle cx="${rx(-1)}" cy="${ry(1)}" r="5.5" fill="none" stroke="#d97706" stroke-width="2"/>
   <circle cx="${rx(0)}" cy="${ry(2)}" r="8.5" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 3"/>
-  <text x="${rx(1.35)}" y="${ry(3.62)}" font-size="10.5" font-weight="700" fill="#b45309">arg(z + 1 − i) = π/4</text>
-  <text x="${rx(-2.15)}" y="${ry(3.9)}" font-size="10.5" font-weight="700" fill="#166534">arg(z − 2i) = 3π/4</text>
-  <text x="${rx(-1) - 34}" y="${ry(1) + 14}" font-size="10" fill="#0f766e">−1+i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rx(1.35)}" y="${ry(3.62)}" font-size="10.5" font-weight="700" fill="#b45309">arg(z + 1 − i) = π/4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rx(-2.15)}" y="${ry(3.9)}" font-size="10.5" font-weight="700" fill="#166534">arg(z − 2i) = 3π/4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rx(-1) - 34}" y="${ry(1) + 14}" font-size="10" fill="#0f766e">−1+i</text>
   <circle cx="${rx(0)}" cy="${ry(0)}" r="3.5" fill="#16a34a"/>
-  <text x="${rx(0) - 22}" y="${ry(0) - 6}" font-size="10" fill="#166534">O</text>
-  <text x="560" y="322" font-size="10.5" text-anchor="middle" fill="#dc2626">ray 2 passes through ray 1's origin — the origin is excluded</text>
-  <text x="560" y="336" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">no meeting point</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rx(0) - 22}" y="${ry(0) - 6}" font-size="10" fill="#166534">O</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="322" font-size="10.5" text-anchor="middle" fill="#dc2626">ray 2 passes through ray 1's origin — the origin is excluded</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="336" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">no meeting point</text>
 </svg>`
 }
 
@@ -1857,15 +1857,15 @@ function pentagonSeatsSvg(): string {
   }
   const pts = [0, 1, 2, 3, 4].map(seat)
   const label = (k: number, dx: number, dy: number, text: string, color: string): string =>
-    `<text x="${pts[k][0] + dx}" y="${pts[k][1] + dy}" font-size="11.5" font-weight="700" fill="${color}">${text}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${pts[k][0] + dx}" y="${pts[k][1] + dy}" font-size="11.5" font-weight="700" fill="${color}">${text}</text>`
   return `<svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The unit circle centred at the origin with the five fifth roots of unity marked as the vertices of a regular pentagon: the seat one on the positive real axis at one; the seat cis of two pi over five above it labelled with its exact coordinates; the seat cis of four pi over five in the upper left; the seat cis of six pi over five in the lower left; the seat cis of eight pi over five in the lower right. Equal spokes of seventy-two degrees are marked from the centre, and the five sides of the pentagon are drawn green.">
-  <text x="260" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the fifth roots of unity — the unit circle's equal spokes</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the fifth roots of unity — the unit circle's equal spokes</text>
   <line x1="40" y1="${cy}" x2="480" y2="${cy}" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="${cx}" y1="30" x2="${cx}" y2="380" stroke="#5eead4" stroke-width="1.4"/>
   <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#0d9488" stroke-width="2"/>
-  <polygon points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+  <polygon points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="#16a34a" stroke-width="2"/>
   ${[0, 1, 2, 3, 4]
-    .map((k) => `<line x1="${cx}" y1="${cy}" x2="${pts[k][0]}" y2="${pts[k][1]}" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3"/>`)
+    .map((k) => `<line x1="${cx}" y1="${cy}" x2="${pts[k][0]}" y2="${pts[k][1]}" stroke="#5eead4" stroke-width="1.1" stroke-dasharray="4 3"/>`)
     .join('')}
   <circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="6" fill="#ea580c"/>
   <circle cx="${pts[1][0]}" cy="${pts[1][1]}" r="6" fill="#ea580c"/>
@@ -1878,9 +1878,9 @@ function pentagonSeatsSvg(): string {
   ${label(2, -118, -8, 'cis 4π/5', '#c2410c')}
   ${label(3, -128, 14, 'cis 6π/5', '#c2410c')}
   ${label(4, 12, 22, 'cis 8π/5', '#c2410c')}
-  <text x="8" y="56" font-size="10" fill="#0f766e">exact: cis 2π/5 = (√5−1)/4 + i√(10+2√5)/4</text>
-  <text x="8" y="72" font-size="10" fill="#0f766e">exact: cis 4π/5 = −(√5+1)/4 + i√(10−2√5)/4</text>
-  <text x="260" y="404" font-size="10.5" text-anchor="middle" fill="#0f766e">five seats · five equal spokes of 2π/5 · sum 0 · product +1 · one pentagon</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="8" y="56" font-size="10" fill="#0f766e">exact: cis 2π/5 = (√5−1)/4 + i√(10+2√5)/4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="8" y="72" font-size="10" fill="#0f766e">exact: cis 4π/5 = −(√5+1)/4 + i√(10−2√5)/4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="404" font-size="10.5" text-anchor="middle" fill="#0f766e">five seats · five equal spokes of 2π/5 · sum 0 · product +1 · one pentagon</text>
 </svg>`
 }
 
@@ -1897,28 +1897,28 @@ function cubeRootSpokesSvg(): string {
   const seatB: [number, number] = [0, 2]
   const seatC: [number, number] = [-Math.sqrt(3), -1]
   return `<svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The circle of radius two centred at the origin with the three cube roots of minus eight i marked: the seat root three minus i at bearing minus thirty degrees in the lower right; the seat two i at the top on the positive imaginary axis; the seat minus root three minus i at bearing minus one hundred fifty degrees in the lower left. The three spokes from the origin are drawn dashed grey and meet at equal angles of one hundred twenty degrees; each seat is cubed to minus eight i by the engine.">
-  <text x="260" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the three doors of z³ = −8i — equal spokes on the radius-2 circle</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the three doors of z³ = −8i — equal spokes on the radius-2 circle</text>
   <line x1="40" y1="${cy}" x2="470" y2="${cy}" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="${cx}" y1="30" x2="${cx}" y2="390" stroke="#5eead4" stroke-width="1.4"/>
   <circle cx="${cx}" cy="${cy}" r="${2 * s}" fill="none" stroke="#0d9488" stroke-width="2"/>
-  <line x1="${cx}" y1="${cy}" x2="${px(seatA[0])}" y2="${py(seatA[1])}" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3"/>
-  <line x1="${cx}" y1="${cy}" x2="${px(seatB[0])}" y2="${py(seatB[1])}" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3"/>
-  <line x1="${cx}" y1="${cy}" x2="${px(seatC[0])}" y2="${py(seatC[1])}" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="${cx}" y1="${cy}" x2="${px(seatA[0])}" y2="${py(seatA[1])}" stroke="#5eead4" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="${cx}" y1="${cy}" x2="${px(seatB[0])}" y2="${py(seatB[1])}" stroke="#5eead4" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="${cx}" y1="${cy}" x2="${px(seatC[0])}" y2="${py(seatC[1])}" stroke="#5eead4" stroke-width="1.1" stroke-dasharray="4 3"/>
   <path d="M ${cx + 70} ${cy} A 70 70 0 0 0 ${cx + 60.6} ${cy + 35}" fill="none" stroke="#d97706" stroke-width="1.6"/>
-  <text x="${cx + 84}" y="${cy + 24}" font-size="10.5" font-weight="700" fill="#b45309">2π/3</text>
-  <text x="${cx - 34}" y="${cy - 82}" font-size="10.5" font-weight="700" fill="#b45309">2π/3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 84}" y="${cy + 24}" font-size="10.5" font-weight="700" fill="#b45309">2π/3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx - 34}" y="${cy - 82}" font-size="10.5" font-weight="700" fill="#b45309">2π/3</text>
   <circle cx="${px(seatA[0])}" cy="${py(seatA[1])}" r="6.5" fill="#ea580c"/>
   <circle cx="${px(seatB[0])}" cy="${py(seatB[1])}" r="6.5" fill="#ea580c"/>
   <circle cx="${px(seatC[0])}" cy="${py(seatC[1])}" r="6.5" fill="#ea580c"/>
-  <text x="${px(seatA[0]) + 12}" y="${py(seatA[1]) - 6}" font-size="12" font-weight="700" fill="#c2410c">√3 − i</text>
-  <text x="${px(seatB[0]) + 12}" y="${py(seatB[1]) - 14}" font-size="12" font-weight="700" fill="#c2410c">2i</text>
-  <text x="${px(seatC[0]) - 86}" y="${py(seatC[1]) - 6}" font-size="12" font-weight="700" fill="#c2410c">−√3 − i</text>
-  <text x="${px(seatA[0]) + 16}" y="${py(seatA[1]) + 22}" font-size="10" fill="#0f766e">2·cis(−π/6)</text>
-  <text x="${px(seatB[0]) + 16}" y="${py(seatB[1]) + 20}" font-size="10" fill="#0f766e">2·cis(π/2)</text>
-  <text x="${px(seatC[0]) - 96}" y="${py(seatC[1]) + 24}" font-size="10" fill="#0f766e">2·cis(−5π/6)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(seatA[0]) + 12}" y="${py(seatA[1]) - 6}" font-size="12" font-weight="700" fill="#c2410c">√3 − i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(seatB[0]) + 12}" y="${py(seatB[1]) - 14}" font-size="12" font-weight="700" fill="#c2410c">2i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(seatC[0]) - 86}" y="${py(seatC[1]) - 6}" font-size="12" font-weight="700" fill="#c2410c">−√3 − i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(seatA[0]) + 16}" y="${py(seatA[1]) + 22}" font-size="10" fill="#0f766e">2·cis(−π/6)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(seatB[0]) + 16}" y="${py(seatB[1]) + 20}" font-size="10" fill="#0f766e">2·cis(π/2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(seatC[0]) - 96}" y="${py(seatC[1]) + 24}" font-size="10" fill="#0f766e">2·cis(−5π/6)</text>
   <circle cx="${cx}" cy="${cy}" r="3.5" fill="#16a34a"/>
-  <text x="${cx - 18}" y="${cy + 18}" font-size="10" fill="#166534">O</text>
-  <text x="260" y="404" font-size="10.5" text-anchor="middle" fill="#0f766e">each seat cubed = −8i · radius 2 = (8)^{1/3} · one door per 2π/3 turn</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx - 18}" y="${cy + 18}" font-size="10" fill="#166534">O</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="404" font-size="10.5" text-anchor="middle" fill="#0f766e">each seat cubed = −8i · radius 2 = (8)^{1/3} · one door per 2π/3 turn</text>
 </svg>`
 }
 
@@ -1935,25 +1935,25 @@ function equilateralConditionSvg(): string {
   const B: [number, number] = [4, 0]
   const C: [number, number] = [2, 2 * Math.sqrt(3)]
   return `<svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Argand plane with the equilateral triangle whose vertices are the complex numbers zero, four, and two plus two root three i. The base runs from the origin to four on the real axis; the apex sits at two plus two root three times i above the midpoint of the base; all three sides are labelled four. The seat zero is marked with the letter O, the apex angle of sixty degrees is marked, and the caption notes that the condition z one squared plus z two squared plus z three squared equals z one z two plus z two z three plus z three z one holds exactly for these three seats.">
-  <text x="230" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">an equilateral triangle as a complex condition</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">an equilateral triangle as a complex condition</text>
   <line x1="30" y1="${py(0)}" x2="440" y2="${py(0)}" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="${px(0)}" y1="40" x2="${px(0)}" y2="${py(0)}" stroke="#5eead4" stroke-width="1.4"/>
-  <polygon points="${px(A[0])},${py(A[1])} ${px(B[0])},${py(B[1])} ${px(C[0])},${py(C[1])}" fill="none" stroke="#16a34a" stroke-width="2.6"/>
-  <line x1="${px(2)}" y1="${py(0)}" x2="${px(2)}" y2="${py(2 * Math.sqrt(3))}" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <polygon points="${px(A[0])},${py(A[1])} ${px(B[0])},${py(B[1])} ${px(C[0])},${py(C[1])}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="${px(2)}" y1="${py(0)}" x2="${px(2)}" y2="${py(2 * Math.sqrt(3))}" stroke="#5eead4" stroke-width="1.1" stroke-dasharray="4 3"/>
   <circle cx="${px(A[0])}" cy="${py(A[1])}" r="5" fill="#ea580c"/>
   <circle cx="${px(B[0])}" cy="${py(B[1])}" r="5" fill="#ea580c"/>
   <circle cx="${px(C[0])}" cy="${py(C[1])}" r="5" fill="#ea580c"/>
-  <text x="${px(A[0]) - 32}" y="${py(A[1]) + 20}" font-size="12" font-weight="700" fill="#c2410c">O (0)</text>
-  <text x="${px(B[0]) + 10}" y="${py(B[1]) + 16}" font-size="12" font-weight="700" fill="#c2410c">4</text>
-  <text x="${px(C[0]) - 14}" y="${py(C[1]) - 12}" font-size="12" font-weight="700" fill="#c2410c">2 + 2√3 i</text>
-  <text x="${px(2) + 8}" y="${py(Math.sqrt(3)) - 0}" font-size="11" fill="#0f766e">2√3</text>
-  <text x="${px(2) + 6}" y="${py(0) - 8}" font-size="11" fill="#0f766e">2</text>
-  <text x="${px(1) - 6}" y="${py(0) - 12}" font-size="11" fill="#0f766e">4</text>
-  <text x="${px(2.9)}" y="${py(1.6)}" font-size="11" fill="#0f766e">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(A[0]) - 32}" y="${py(A[1]) + 20}" font-size="12" font-weight="700" fill="#c2410c">O (0)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(B[0]) + 10}" y="${py(B[1]) + 16}" font-size="12" font-weight="700" fill="#c2410c">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(C[0]) - 14}" y="${py(C[1]) - 12}" font-size="12" font-weight="700" fill="#c2410c">2 + 2√3 i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 8}" y="${py(Math.sqrt(3)) - 0}" font-size="11" fill="#0f766e">2√3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 6}" y="${py(0) - 8}" font-size="11" fill="#0f766e">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1) - 6}" y="${py(0) - 12}" font-size="11" fill="#0f766e">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2.9)}" y="${py(1.6)}" font-size="11" fill="#0f766e">4</text>
   <path d="M ${px(1.05)} ${py(0.05)} A 14 14 0 0 0 ${px(1.05)} ${py(0.32)}" fill="none" stroke="#d97706" stroke-width="1.6"/>
-  <text x="${px(1.02) + 4}" y="${py(0.62)}" font-size="10.5" font-weight="700" fill="#b45309">60°</text>
-  <text x="230" y="380" font-size="10.5" text-anchor="middle" fill="#0f766e">sides |z₁−z₂| = |z₂−z₃| = |z₃−z₁| = 4 · the apex at 60°</text>
-  <text x="230" y="394" font-size="10.5" text-anchor="middle" fill="#0f766e">condition: 0² + 4² + (2+2√3 i)² = 8 + 8√3 i = 0·4 + 4·(2+2√3 i) + 0 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1.02) + 4}" y="${py(0.62)}" font-size="10.5" font-weight="700" fill="#b45309">60°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="380" font-size="10.5" text-anchor="middle" fill="#0f766e">sides |z₁−z₂| = |z₂−z₃| = |z₃−z₁| = 4 · the apex at 60°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="394" font-size="10.5" text-anchor="middle" fill="#0f766e">condition: 0² + 4² + (2+2√3 i)² = 8 + 8√3 i = 0·4 + 4·(2+2√3 i) + 0 ✓</text>
 </svg>`
 }
 
@@ -2284,7 +2284,7 @@ function storeyWiringSvg(): string {
   const storeys: Array<{ no: string; name: string; engine: string; witness: string }> = [
     { no: '3.1', name: 'the field is forced', engine: 'x\u00b2 + 1 = 0 has no real door \u2192 i\u00b2 = \u22121, pair arithmetic, the field laws survive', witness: 'the iota cycle; Bombelli\u2019s cubic check' },
     { no: '3.2', name: 'the bookkeeping', engine: 'conjugate + modulus: z z\u0304 = |z|\u00b2, division by conjugating, the triangle inequalities', witness: 'the 8-15-17 census; the origin circle' },
-    { no: '3.3', name: 'the doors', engine: 'D < 0 answered: two doors in a conjugate pair, the u, v system', witness: 'the floating parabola x\u00b2 \u2212 4x + 13' },
+    { no: '3.3', name: 'the doors', engine: 'D &lt; 0 answered: two doors in a conjugate pair, the u, v system', witness: 'the floating parabola x\u00b2 \u2212 4x + 13' },
     { no: '3.4', name: 'the second address', engine: 'Argand plane, polar form, arguments add, Euler, the section formula, rays', witness: 'the parallelogram closure; the quadrant discipline' },
     { no: '3.5', name: 'the powers', engine: 'De Moivre, the n equal spokes, the omega engine, the loci as equations', witness: 'the pentagon bench; the diametric circles' },
   ]
@@ -2295,26 +2295,26 @@ function storeyWiringSvg(): string {
     const y = 278 - i * 48
     bars +=
       `<rect x="88" y="${y}" width="${BW}" height="${BH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>` +
-      `<text x="106" y="${y + 25}" font-size="15" font-weight="700" fill="#ea580c">${s.no}</text>` +
-      `<text x="150" y="${y + 16}" font-size="11.5" font-weight="700" fill="#166534">${s.name}</text>` +
-      `<text x="150" y="${y + 31}" font-size="9.5" fill="#0f766e">${s.engine.length > 90 ? s.engine.slice(0, 90) : s.engine}</text>` +
-      `<text x="${88 + BW - 24}" y="${y + 16}" font-size="9" text-anchor="end" fill="#65a30d">${s.witness}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="106" y="${y + 25}" font-size="15" font-weight="700" fill="#ea580c">${s.no}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="${y + 16}" font-size="11.5" font-weight="700" fill="#166534">${s.name}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="${y + 31}" font-size="9.5" fill="#0f766e">${s.engine.length > 90 ? s.engine.slice(0, 90) : s.engine}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${88 + BW - 24}" y="${y + 16}" font-size="9" text-anchor="end" fill="#65a30d">${s.witness}</text>`
     if (i < storeys.length - 1) {
       bars += `<polygon points="0,0 -6,9 6,9" transform="translate(122,${y - 7})" fill="#d97706"/>`
     }
   })
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five-storey wiring diagram of chapter three. Five stacked bars run from lesson 3.1 at the bottom to lesson 3.5 at the top: 3.1 the field is forced, 3.2 the bookkeeping, 3.3 the doors, 3.4 the second address, 3.5 the powers. Each bar names its engine and its anchor witness. A teal spine on the left reads moduli multiply, arguments add. An orange arrow enters bottom-left from chapter 2 carrying the filed-away negative-discriminant family; an orange arrow leaves top-right toward chapter 4, the classical inequality engine.">
-  <text x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the complex-number tower \u2014 five storeys, one field, one plane</text>
-  <text x="30" y="170" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle" transform="rotate(-90 30 170)">moduli multiply, arguments add</text>
-  <path d="M4 320 L4 34" stroke="#0d9488" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the complex-number tower \u2014 five storeys, one field, one plane</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="170" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle" transform="rotate(-90 30 170)">moduli multiply, arguments add</text>
+  <path d="M4 320 L4 34" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
   ${bars}
-  <path d="M6 290 Q 50 296 80 297" stroke="#ea580c" stroke-width="2.2" fill="none"/>
+  <path d="M6 290 Q 50 296 80 297" stroke="#ea580c" stroke-width="2" fill="none"/>
   <polygon points="0,0 -10,3 -7,-7" transform="translate(83,297) rotate(6)" fill="#ea580c"/>
-  <text x="6" y="334" font-size="9.5" fill="#ea580c">ch. 2 files the D &lt; 0 family here</text>
-  <path d="M644 103 Q 660 80 682 66" stroke="#ea580c" stroke-width="2.2" fill="none"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="6" y="334" font-size="9.5" fill="#ea580c">ch. 2 files the D &lt; 0 family here</text>
+  <path d="M644 103 Q 660 80 682 66" stroke="#ea580c" stroke-width="2" fill="none"/>
   <polygon points="0,0 -10,3 -7,-7" transform="translate(684,64) rotate(15)" fill="#ea580c"/>
-  <text x="700" y="32" font-size="9.5" text-anchor="end" fill="#ea580c">exit: ch. 4 \u2014 the triangle inequality</text>
-  <text x="700" y="44" font-size="9.5" text-anchor="end" fill="#ea580c">is its first resident</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="38" font-size="9.5" text-anchor="end" fill="#ea580c">exit: ch. 4 \u2014 the triangle inequality</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="50" font-size="9.5" text-anchor="end" fill="#ea580c">is its first resident</text>
 </svg>`
 }
 
@@ -2327,37 +2327,37 @@ function readingsPlateSvg(): string {
   const mx = zx, my = OY + 1 * U
   const qx = OX + 2 * U, qy = OY - 2 * Math.sqrt(3) * U
   return `<svg viewBox="0 0 720 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The readings plate: the complex plane on the left carries the seat z equals root three plus i in orange, its mirror twin root three minus i as a dashed green reflection, the modulus bracket from the origin labelled |z| equals 2, the bearing arc pi over 6 in amber, and the squared seat two plus two root three i in teal. The right panel lists the five pinned readings: z z bar equals 4; the reciprocal is root three minus i over 4; the second address is 2 cis pi over 6; z cubed equals 8 i; z to the sixth equals minus 64.">
-  <text x="175" y="20" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one machine, five readings — z = \u221a3 + i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="175" y="20" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one machine, five readings — z = \u221a3 + i</text>
   <line x1="${OX - 130}" y1="${OY}" x2="${OX + 130}" y2="${OY}" stroke="#16a34a" stroke-width="1.4"/>
   <line x1="${OX}" y1="${OY + 120}" x2="${OX}" y2="${OY - 132}" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="${OX + 128}" y="${OY + 14}" font-size="10" fill="#166534">Re</text>
-  <text x="${OX - 14}" y="${OY - 128}" font-size="10" fill="#166534">Im</text>
-  <text x="${OX - 8}" y="${OY + 14}" font-size="10" fill="#166534">O</text>
-  <line x1="${OX}" y1="${OY}" x2="${zx}" y2="${zy}" stroke="#ea580c" stroke-width="2.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 128}" y="${OY + 14}" font-size="10" fill="#166534">Re</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 14}" y="${OY - 128}" font-size="10" fill="#166534">Im</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${OY + 14}" font-size="10" fill="#166534">O</text>
+  <line x1="${OX}" y1="${OY}" x2="${zx}" y2="${zy}" stroke="#ea580c" stroke-width="2.5"/>
   <circle cx="${zx}" cy="${zy}" r="6" fill="#ea580c"/>
-  <text x="${zx + 10}" y="${zy - 8}" font-size="11.5" font-weight="700" fill="#166534">z = \u221a3 + i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${zx + 10}" y="${zy - 8}" font-size="11.5" font-weight="700" fill="#166534">z = \u221a3 + i</text>
   <circle cx="${mx}" cy="${my}" r="5" fill="#16a34a"/>
-  <text x="${mx + 9}" y="${my + 15}" font-size="10.5" fill="#166534">z\u0304 = \u221a3 \u2212 i</text>
-  <rect x="178" y="159" width="58" height="14" fill="#fffdf5"/>
-  <text x="184" y="170" font-size="10.5" font-weight="700" fill="#ea580c">|z| = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${mx + 9}" y="${my + 15}" font-size="10.5" fill="#166534">z\u0304 = \u221a3 \u2212 i</text>
   <path d="M${OX + 42} ${OY} A 42 42 0 0 0 ${OX + 42 * Math.cos(Math.PI / 6)} ${OY - 42 * Math.sin(Math.PI / 6)}" stroke="#d97706" stroke-width="2" fill="none"/>
+  <rect x="178" y="159" width="58" height="14" fill="#fffdf5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="170" font-size="10.5" font-weight="700" fill="#ea580c">|z| = 2</text>
   <line x1="212" y1="181" x2="216" y2="186" stroke="#d97706" stroke-width="1.2"/>
-  <text x="216" y="190" font-size="10.5" fill="#d97706">\u03c0/6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="216" y="190" font-size="10.5" fill="#d97706">\u03c0/6</text>
   <circle cx="${qx}" cy="${qy}" r="5" fill="#0d9488"/>
-  <text x="${qx + 9}" y="${qy + 4}" font-size="10.5" fill="#0f766e">z\u00b2 = 2 + 2\u221a3i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qx + 9}" y="${qy + 4}" font-size="10.5" fill="#0f766e">z\u00b2 = 2 + 2\u221a3i</text>
   <g>
-    <text x="372" y="52" font-size="12" font-weight="700" fill="currentColor">the five readings, pinned</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="372" y="52" font-size="12" font-weight="700" fill="currentColor">the five readings, pinned</text>
     <rect x="360" y="62" width="348" height="250" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-    <text x="374" y="88" font-size="11.5" fill="#166534">1. pair address: z = \u221a3 + i, z\u0304 = \u221a3 \u2212 i</text>
-    <text x="374" y="112" font-size="11.5" fill="#166534">2. bookkeeping: z z\u0304 = 4, |z| = 2, 1/z = (\u221a3 \u2212 i)/4</text>
-    <text x="374" y="136" font-size="11.5" fill="#166534">3. second address: z = 2 cis(\u03c0/6) = 2e^i\u03c0/6</text>
-    <text x="374" y="160" font-size="11.5" fill="#166534">4. powers: z\u00b2 = 2 + 2\u221a3i, z\u00b3 = 8i, z\u2076 = \u221264</text>
-    <text x="374" y="184" font-size="11.5" fill="#166534">5. the door read: z is a door of z\u2076 + 64 = 0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="88" font-size="11.5" fill="#166534">1. pair address: z = \u221a3 + i, z\u0304 = \u221a3 \u2212 i</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="112" font-size="11.5" fill="#166534">2. bookkeeping: z z\u0304 = 4, |z| = 2, 1/z = (\u221a3 \u2212 i)/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="136" font-size="11.5" fill="#166534">3. second address: z = 2 cis(\u03c0/6) = 2e^i\u03c0/6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="160" font-size="11.5" fill="#166534">4. powers: z\u00b2 = 2 + 2\u221a3i, z\u00b3 = 8i, z\u2076 = \u221264</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="184" font-size="11.5" fill="#166534">5. the door read: z is a door of z\u2076 + 64 = 0</text>
     <line x1="374" y1="196" x2="694" y2="196" stroke="#fcd34d" stroke-width="1.2"/>
-    <text x="374" y="218" font-size="10.5" fill="#0f766e">the doubling chain: moduli 2, 4, 8, 64</text>
-    <text x="374" y="240" font-size="10.5" fill="#0f766e">multiply at every rung; z\u2076 = \u221264</text>
-    <text x="374" y="262" font-size="10.5" fill="#0f766e">bearings add: 6 \u00d7 \u03c0/6 = \u03c0</text>
-    <text x="374" y="292" font-size="9.5" fill="#65a30d">every number above engine-pinned pre-prose</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="218" font-size="10.5" fill="#0f766e">the doubling chain: moduli 2, 4, 8, 64</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="240" font-size="10.5" fill="#0f766e">multiply at every rung; z\u2076 = \u221264</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="262" font-size="10.5" fill="#0f766e">bearings add: 6 \u00d7 \u03c0/6 = \u03c0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="292" font-size="9.5" fill="#65a30d">every number above engine-pinned pre-prose</text>
   </g>
 </svg>`
 }

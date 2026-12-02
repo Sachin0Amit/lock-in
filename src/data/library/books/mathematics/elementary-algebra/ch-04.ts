@@ -48,21 +48,21 @@ function reversibleFilmSvg(): string {
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   // header band
   parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">multiplication, undone</text>')
-  parts.push('<text x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">the film runs both ways — the grid builds the sum; the GCF hunt recovers the factors</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">multiplication, undone</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">the film runs both ways — the grid builds the sum; the GCF hunt recovers the factors</text>')
   // LEFT panel: forward — the distributive grid
   parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="195" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">forward — 3.2’s grid builds the product</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">forward — 3.2’s grid builds the product</text>')
   parts.push('<rect x="60" y="150" width="130" height="54" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="125" y="182" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">3x · 2x = 6x²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="182" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">3x · 2x = 6x²</text>')
   parts.push('<rect x="200" y="150" width="130" height="54" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="265" y="182" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">3x · 5 = 15x</text>')
-  parts.push('<text x="195" y="234" font-size="11" fill="#0d9488" text-anchor="middle">distribute — every term meets every term</text>')
-  parts.push('<text x="195" y="264" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">3x(2x + 5) = 6x² + 15x</text>')
-  parts.push('<text x="195" y="288" font-size="10.5" fill="#0d9488" text-anchor="middle">product → sum (expansion)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="265" y="182" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">3x · 5 = 15x</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="234" font-size="11" fill="#0d9488" text-anchor="middle">distribute — every term meets every term</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="264" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">3x(2x + 5) = 6x² + 15x</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="288" font-size="10.5" fill="#0d9488" text-anchor="middle">product → sum (expansion)</text>')
   // RIGHT panel: backward — the GCF hunt
   parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="545" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">backward — this lesson undoes it</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">backward — this lesson undoes it</text>')
   const notes: [string, string][] = [
     ['hunt the GCF of 6x² and 15x', 'HCF(6, 15) = 3 · the shared letter x → 3x'],
     ['extract it from both terms', '6x² + 15x = 3x(2x + 5)'],
@@ -71,16 +71,16 @@ function reversibleFilmSvg(): string {
   notes.forEach(([title, sub], i) => {
     const y = 114 + i * 60
     parts.push(`<rect x="415" y="${y}" width="250" height="56" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>`)
-    parts.push(`<text x="540" y="${y + 22}" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${title}</text>`)
-    parts.push(`<text x="540" y="${y + 40}" font-size="10.5" fill="#0d9488" text-anchor="middle">${sub}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 22}" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${title}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 40}" font-size="10.5" fill="#0d9488" text-anchor="middle">${sub}</text>`)
   })
   // collection band
   parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="300" width="200" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="160" y="316" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">3x(2x + 5)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="316" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">3x(2x + 5)</text>')
   parts.push('<rect x="300" y="300" width="200" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="400" y="316" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">= 6x² + 15x</text>')
-  parts.push('<text x="618" y="316" font-size="11" fill="#0d9488" text-anchor="middle">one identity, two readings</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="316" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">= 6x² + 15x</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="618" y="316" font-size="11" fill="#0d9488" text-anchor="middle">one identity, two readings</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -102,29 +102,29 @@ function groupingMachineSvg(): string {
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   // header band
   parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the grouping machine</text>')
-  parts.push('<text x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">four terms, two pairs, one matched bracket — the common-factor move applied twice</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the grouping machine</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">four terms, two pairs, one matched bracket — the common-factor move applied twice</text>')
   // LEFT panel: the four terms and the two pairings
   parts.push('<rect x="30" y="84" width="350" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="205" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">x³ + 3x² + 2x + 6 — pair the terms</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">x³ + 3x² + 2x + 6 — pair the terms</text>')
   const terms = ['x³', '3x²', '2x', '6']
   terms.forEach((t, i) => {
     const x = 45 + i * 80
     parts.push(`<rect x="${x}" y="120" width="70" height="44" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>`)
-    parts.push(`<text x="${x + 35}" y="147" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 35}" y="147" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
   })
   // pairing arcs (dashed paths, no rects) — routed BELOW the term row so
   // they never enter the title's or the boxes' text
   parts.push('<path d="M 80 172 Q 120 192 160 172" fill="none" stroke="#65a30d" stroke-width="1.5" stroke-dasharray="4 3"/>')
   parts.push('<path d="M 240 172 Q 280 192 320 172" fill="none" stroke="#65a30d" stroke-width="1.5" stroke-dasharray="4 3"/>')
   parts.push('<rect x="45" y="220" width="150" height="30" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="120" y="240" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">pair 1 extracts x²: (x + 3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="240" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">pair 1 extracts x²: (x + 3)</text>')
   parts.push('<rect x="205" y="220" width="150" height="30" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="280" y="240" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">pair 2 extracts 2: (x + 3)</text>')
-  parts.push('<text x="205" y="280" font-size="11" fill="#65a30d" text-anchor="middle" font-weight="700">the brackets MATCH — the match is the common factor</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="240" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">pair 2 extracts 2: (x + 3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="280" font-size="11" fill="#65a30d" text-anchor="middle" font-weight="700">the brackets MATCH — the match is the common factor</text>')
   // RIGHT panel: the three moves
   parts.push('<rect x="410" y="84" width="280" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="550" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the three moves</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the three moves</text>')
   const moves: [string, string][] = [
     ['split the four terms', 'into two pairs — order is free (addition is commutative)'],
     ['extract each pair’s GCF', 'the inner brackets must come out IDENTICAL'],
@@ -133,15 +133,15 @@ function groupingMachineSvg(): string {
   moves.forEach(([title, sub], i) => {
     const y = 114 + i * 60
     parts.push(`<rect x="425" y="${y}" width="250" height="56" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>`)
-    parts.push(`<text x="550" y="${y + 22}" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${title}</text>`)
-    parts.push(`<text x="550" y="${y + 40}" font-size="10" fill="#0d9488" text-anchor="middle">${sub}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="${y + 22}" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${title}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="${y + 40}" font-size="10" fill="#0d9488" text-anchor="middle">${sub}</text>`)
   })
   // result band
   parts.push('<rect x="30" y="300" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="308" width="260" height="28" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="190" y="327" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">x³ + 3x² + 2x + 6 = (x + 3)(x² + 2)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="327" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">x³ + 3x² + 2x + 6 = (x + 3)(x² + 2)</text>')
   parts.push('<rect x="400" y="308" width="260" height="28" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="530" y="327" font-size="11.5" fill="#166534" text-anchor="middle">check: expand — the four terms return</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="327" font-size="11.5" fill="#166534" text-anchor="middle">check: expand — the four terms return</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -163,40 +163,40 @@ function huntDialsSvg(): string {
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   // header band
   parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the two dials and the gauge</text>')
-  parts.push('<text x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">the product dial proposes, the sum dial chooses — the gauge decides whether any pair exists</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the two dials and the gauge</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">the product dial proposes, the sum dial chooses — the gauge decides whether any pair exists</text>')
   // LEFT panel: the dials
   parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="195" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">hunting the pair for x² + px + q</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">hunting the pair for x² + px + q</text>')
   parts.push('<rect x="60" y="130" width="120" height="50" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="120" y="160" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">PRODUCT q</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="160" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">PRODUCT q</text>')
   parts.push('<rect x="200" y="130" width="120" height="50" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="260" y="160" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">SUM p</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="160" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">SUM p</text>')
   parts.push('<path d="M 120 184 Q 130 210 155 222" fill="none" stroke="#65a30d" stroke-width="1.5" stroke-dasharray="4 3"/>')
   parts.push('<path d="M 260 184 Q 250 210 225 222" fill="none" stroke="#65a30d" stroke-width="1.5" stroke-dasharray="4 3"/>')
   parts.push('<rect x="105" y="225" width="170" height="50" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="190" y="246" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">the pair (a, b)</text>')
-  parts.push('<text x="190" y="264" font-size="10.5" fill="#0d9488" text-anchor="middle">ab = q · a + b = p</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="246" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">the pair (a, b)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="264" font-size="10.5" fill="#0d9488" text-anchor="middle">ab = q · a + b = p</text>')
   // RIGHT panel: the three verdicts of the gauge
   parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="545" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the gauge decides</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the gauge decides</text>')
   const verdicts: [string, string][] = [
-    ['gauge < 0 — the hunt refuses', 'no real pair at all (x² + x + 1: −3)'],
+    ['gauge &lt; 0 — the hunt refuses', 'no real pair at all (x² + x + 1: −3)'],
     ['gauge = 0 — the double case', 'a = b: the trinomial square (x + a)²'],
     ['gauge a perfect square > 0', 'the integer pair exists: (x + a)(x + b)'],
   ]
   verdicts.forEach(([title, sub], i) => {
     const y = 114 + i * 60
     parts.push(`<rect x="415" y="${y}" width="250" height="56" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>`)
-    parts.push(`<text x="540" y="${y + 22}" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${title}</text>`)
-    parts.push(`<text x="540" y="${y + 40}" font-size="10" fill="#0d9488" text-anchor="middle">${sub}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 22}" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${title}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 40}" font-size="10" fill="#0d9488" text-anchor="middle">${sub}</text>`)
   })
   // collection band
   parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="300" width="260" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="190" y="316" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">p² − 4q = (a − b)²  — the gauge</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="316" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">p² − 4q = (a − b)²  — the gauge</text>')
   parts.push('<rect x="400" y="300" width="260" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="530" y="316" font-size="11" fill="#166534" text-anchor="middle">x² + 7x + 12: 49 − 48 = 1 → (4, 3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="316" font-size="11" fill="#166534" text-anchor="middle">x² + 7x + 12: 49 − 48 = 1 → (4, 3)</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -216,8 +216,8 @@ function acPipelineSvg(): string {
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   // header band
   parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the AC pipeline — 6x² + 19x + 15</text>')
-  parts.push('<text x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">multiply · hunt · split and group · collect — with the folding identity absorbing the 1/a</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the AC pipeline — 6x² + 19x + 15</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">multiply · hunt · split and group · collect — with the folding identity absorbing the 1/a</text>')
   // the four stations
   const stations: [string, string, string][] = [
     ['multiply', 'a · c = 6 · 15 = 90', 'the AC dial'],
@@ -229,21 +229,21 @@ function acPipelineSvg(): string {
     const x = 40 + i * 170
     const cx = x + 75
     parts.push(`<rect x="${x}" y="110" width="150" height="70" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>`)
-    parts.push(`<text x="${cx}" y="132" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">${title}</text>`)
-    parts.push(`<text x="${cx}" y="152" font-size="10.5" fill="#166534" text-anchor="middle">${l1}</text>`)
-    parts.push(`<text x="${cx}" y="168" font-size="10" fill="#0d9488" text-anchor="middle">${l2}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="132" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">${title}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="152" font-size="10.5" fill="#166534" text-anchor="middle">${l1}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="168" font-size="10" fill="#0d9488" text-anchor="middle">${l2}</text>`)
     if (i < 3) parts.push(`<path d="M ${x + 150} 145 L ${x + 170} 145" stroke="#65a30d" stroke-width="1.5"/>`)
   })
   // the split row
   parts.push('<rect x="60" y="230" width="260" height="44" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="190" y="257" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">6x² + 9x + 10x + 15 = 3x(2x + 3) + 5(2x + 3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="257" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">6x² + 9x + 10x + 15 = 3x(2x + 3) + 5(2x + 3)</text>')
   parts.push('<rect x="400" y="230" width="260" height="44" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="530" y="251" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">the folding: (6x + 9)(6x + 10) = 6(6x² + 19x + 15)</text>')
-  parts.push('<text x="530" y="267" font-size="9.5" fill="#0d9488" text-anchor="middle">3 and 2 absorb the 1/6 — grouping did it lawfully</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="251" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">the folding: (6x + 9)(6x + 10) = 6(6x² + 19x + 15)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="267" font-size="9.5" fill="#0d9488" text-anchor="middle">3 and 2 absorb the 1/6 — grouping did it lawfully</text>')
   // result band
   parts.push('<rect x="30" y="296" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
   parts.push('<rect x="210" y="304" width="300" height="28" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="360" y="322" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">6x² + 19x + 15 = (2x + 3)(3x + 5) — check by expansion</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="322" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">6x² + 19x + 15 = (2x + 3)(3x + 5) — check by expansion</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -265,20 +265,20 @@ function recognitionShelfSvg(): string {
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   // header band
   parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the recognition shelf — 3.3 read backwards</text>')
-  parts.push('<text x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">every identity is a factorization; the collected form carries the question that names its product</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the recognition shelf — 3.3 read backwards</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">every identity is a factorization; the collected form carries the question that names its product</text>')
   // LEFT panel: the shelf
   parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="195" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the shelf, backwards</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the shelf, backwards</text>')
   const shelf: string[] = ['a² − b² = (a + b)(a − b)', 'a² ± 2ab + b² = (a ± b)²', 'a³ ± b³ = (a ± b)(a² ∓ ab + b²)']
   shelf.forEach((s, i) => {
     const y = 110 + i * 56
     parts.push(`<rect x="50" y="${y}" width="290" height="44" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>`)
-    parts.push(`<text x="195" y="${y + 27}" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">${s}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="${y + 27}" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">${s}</text>`)
   })
   // RIGHT panel: the three questions
   parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="545" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the three questions</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the three questions</text>')
   const qs: [string, string][] = [
     ['both squares + minus?', 'the difference of squares read backwards'],
     ['middle = 2 × the roots’ product?', 'the zero gauge recognizes the perfect square'],
@@ -287,15 +287,15 @@ function recognitionShelfSvg(): string {
   qs.forEach(([t, s], i) => {
     const y = 114 + i * 60
     parts.push(`<rect x="415" y="${y}" width="250" height="56" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>`)
-    parts.push(`<text x="540" y="${y + 22}" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
-    parts.push(`<text x="540" y="${y + 40}" font-size="10" fill="#0d9488" text-anchor="middle">${s}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 22}" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 40}" font-size="10" fill="#0d9488" text-anchor="middle">${s}</text>`)
   })
   // collection band
   parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="300" width="260" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="190" y="316" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">recognition = the identity in reverse</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="316" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">recognition = the identity in reverse</text>')
   parts.push('<rect x="400" y="300" width="260" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="530" y="316" font-size="11.5" fill="#166534" text-anchor="middle">x² − 49 → (x + 7)(x − 7) in one line</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="316" font-size="11.5" fill="#166534" text-anchor="middle">x² − 49 → (x + 7)(x − 7) in one line</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -316,8 +316,8 @@ function decisionTreeSvg(): string {
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   // header band
   parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the recognition order — the decision tree</text>')
-  parts.push('<text x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">the order that never wastes work — GCF, term count, the tests, then honesty</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the recognition order — the decision tree</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">the order that never wastes work — GCF, term count, the tests, then honesty</text>')
   // the six steps
   const steps: [string, string, string][] = [
     ['1. extract the GCF', '4.1’s first move', 'shrinks every number ahead'],
@@ -331,8 +331,8 @@ function decisionTreeSvg(): string {
   steps.forEach(([t, l1, l2], i) => {
     const [x, y] = pos[i]
     parts.push(`<rect x="${x}" y="${y}" width="200" height="44" rx="6" fill="none" stroke="#16a34a" stroke-width="1.5"/>`)
-    parts.push(`<text x="${x + 100}" y="${y + 17}" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
-    parts.push(`<text x="${x + 100}" y="${y + 33}" font-size="9.5" fill="#0d9488" text-anchor="middle">${l1} · ${l2}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 100}" y="${y + 17}" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 100}" y="${y + 33}" font-size="9.5" fill="#0d9488" text-anchor="middle">${l1} · ${l2}</text>`)
   })
   // arrows: col 1 down, col 1 to col 2, col 2 to verdicts
   parts.push('<path d="M 145 144 L 145 170" stroke="#65a30d" stroke-width="1.5"/>')
@@ -341,15 +341,15 @@ function decisionTreeSvg(): string {
   parts.push('<path d="M 485 262 L 520 262" stroke="#65a30d" stroke-width="1.5"/>')
   // the two verdicts
   parts.push('<rect x="520" y="100" width="200" height="44" rx="6" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="625" y="117" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">the chains open again</text>')
-  parts.push('<text x="625" y="133" font-size="9.5" fill="#0d9488" text-anchor="middle">x⁴ − 16 opens twice</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="117" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">the chains open again</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="133" font-size="9.5" fill="#0d9488" text-anchor="middle">x⁴ − 16 opens twice</text>')
   parts.push('<rect x="520" y="240" width="200" height="44" rx="6" fill="none" stroke="#dc2626" stroke-width="1.5"/>')
-  parts.push('<text x="625" y="257" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="700">nothing works: refuse</text>')
-  parts.push('<text x="625" y="273" font-size="9.5" fill="#0d9488" text-anchor="middle">name it — the refusal is an answer</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="257" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="700">nothing works: refuse</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="273" font-size="9.5" fill="#0d9488" text-anchor="middle">name it — the refusal is an answer</text>')
   // result band
   parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
   parts.push('<rect x="210" y="308" width="300" height="28" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="360" y="327" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">GCF → term count → tests → look again → honest refusal</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="327" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">GCF → term count → tests → look again → honest refusal</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -369,18 +369,18 @@ function rootFactorBridgeSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the root-to-factor bridge</text>')
-  parts.push('<text x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">the remainder theorem with the remainder pinned to zero — 3.4’s rule becomes 4.4’s engine</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the root-to-factor bridge</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">the remainder theorem with the remainder pinned to zero — 3.4’s rule becomes 4.4’s engine</text>')
   parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="195" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the division identity, at r = 0</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the division identity, at r = 0</text>')
   parts.push('<rect x="60" y="110" width="260" height="56" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="190" y="132" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">f(x) = (x − a)·q(x) + r</text>')
-  parts.push('<text x="190" y="150" font-size="10.5" fill="#0d9488" text-anchor="middle">r = f(a) — evaluate, never divide</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="132" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">f(x) = (x − a)·q(x) + r</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="150" font-size="10.5" fill="#0d9488" text-anchor="middle">r = f(a) — evaluate, never divide</text>')
   parts.push('<rect x="60" y="196" width="260" height="56" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="190" y="218" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">r = 0 ⇒ f(x) = (x − a)·q(x)</text>')
-  parts.push('<text x="190" y="236" font-size="10.5" fill="#0d9488" text-anchor="middle">the clean division — the factor appears</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="218" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">r = 0 ⇒ f(x) = (x − a)·q(x)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="236" font-size="10.5" fill="#0d9488" text-anchor="middle">the clean division — the factor appears</text>')
   parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="545" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the theorem, both ways</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the theorem, both ways</text>')
   const notes: [string, string][] = [
     ['f(a) = 0 — the zero', 'an input whose output lands exactly on zero'],
     ['the zero IS the factor', '(x − a) divides — no division needed to know it'],
@@ -389,14 +389,14 @@ function rootFactorBridgeSvg(): string {
   notes.forEach(([t, s], i) => {
     const y = 114 + i * 60
     parts.push(`<rect x="415" y="${y}" width="250" height="56" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>`)
-    parts.push(`<text x="540" y="${y + 22}" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
-    parts.push(`<text x="540" y="${y + 40}" font-size="10" fill="#0d9488" text-anchor="middle">${s}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 22}" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 40}" font-size="10" fill="#0d9488" text-anchor="middle">${s}</text>`)
   })
   parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="300" width="260" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="190" y="316" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">f(a) = 0 ⟺ (x − a) divides f(x)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="316" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">f(a) = 0 ⟺ (x − a) divides f(x)</text>')
   parts.push('<rect x="400" y="300" width="260" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="530" y="316" font-size="11" fill="#166534" text-anchor="middle">x³−6x²+11x−6: f(1) = 0 → (x−1) divides</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="316" font-size="11" fill="#166534" text-anchor="middle">x³−6x²+11x−6: f(1) = 0 → (x−1) divides</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -415,8 +415,8 @@ function cubicMachineSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the cubic hunting machine</text>')
-  parts.push('<text x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">candidates → evaluate → divide → finish — with the verdict when the list comes up empty</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the cubic hunting machine</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">candidates → evaluate → divide → finish — with the verdict when the list comes up empty</text>')
   const stations: [string, string, string][] = [
     ['list candidates', '± divisors of d', '(p | d, q | a non-monic)'],
     ['evaluate each', 'f(a) = r — the remainder', 'zero? a factor!'],
@@ -427,20 +427,20 @@ function cubicMachineSvg(): string {
     const x = 40 + i * 170
     const cx = x + 75
     parts.push(`<rect x="${x}" y="110" width="150" height="70" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>`)
-    parts.push(`<text x="${cx}" y="132" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
-    parts.push(`<text x="${cx}" y="151" font-size="10" fill="#166534" text-anchor="middle">${l1}</text>`)
-    parts.push(`<text x="${cx}" y="167" font-size="9.5" fill="#0d9488" text-anchor="middle">${l2}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="132" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="151" font-size="10" fill="#166534" text-anchor="middle">${l1}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="167" font-size="9.5" fill="#0d9488" text-anchor="middle">${l2}</text>`)
     if (i < 3) parts.push(`<path d="M ${x + 150} 145 L ${x + 170} 145" stroke="#65a30d" stroke-width="1.5"/>`)
   })
   parts.push('<rect x="60" y="230" width="260" height="44" rx="6" fill="none" stroke="#dc2626" stroke-width="1.5"/>')
-  parts.push('<text x="190" y="248" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="700">no candidate works?</text>')
-  parts.push('<text x="190" y="264" font-size="9.5" fill="#0d9488" text-anchor="middle">the verdict: no integer root ⇒ irreducible over the integers</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="248" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="700">no candidate works?</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="264" font-size="9.5" fill="#0d9488" text-anchor="middle">the verdict: no integer root ⇒ irreducible over the integers</text>')
   parts.push('<rect x="400" y="230" width="260" height="44" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="530" y="248" font-size="11" fill="#166534" text-anchor="middle" font-weight="700">the two roads agree</text>')
-  parts.push('<text x="530" y="264" font-size="9.5" fill="#0d9488" text-anchor="middle">shelf, hunt and theorem land on the same irreducibles</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="248" font-size="11" fill="#166534" text-anchor="middle" font-weight="700">the two roads agree</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="264" font-size="9.5" fill="#0d9488" text-anchor="middle">shelf, hunt and theorem land on the same irreducibles</text>')
   parts.push('<rect x="30" y="296" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
   parts.push('<rect x="210" y="304" width="300" height="28" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text x="360" y="322" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">x³ − 6x² + 11x − 6 = (x − 1)(x − 2)(x − 3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="322" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">x³ − 6x² + 11x − 6 = (x − 1)(x − 2)(x − 3)</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -1898,7 +1898,7 @@ export const chapter04: Chapter = {
         { kind: 'callout', tone: 'insight', title: 'Highest, not greatest', text: 'Both $2(x+1)$ and $3(x+1)$ divide $6(x+1)$, and $6(x+1)$ divides each of $2(x+1)$ and $3(x+1)$ — it is the "largest" common multiple in the arithmetic sense. Yet the HCF of $2(x+1)$ and $3(x+1)$ is $x+1$: the coefficient census is $\\mathrm{HCF}(2, 3) = 1$, because $6(x+1)$ divides neither expression. In arithmetic the greatest common measure of 2 and 3 is 1 wearing a factor both share; in algebra the same reading holds — the HCF is the common factor of **highest dimensions**, with the coefficient taken at its HCF.' },
         { kind: 'heading', text: 'Monomials: the Power Census' },
         { kind: 'para', text: 'For monomials the HCF can be written down by inspection, exactly as FM 3 did for numbers. The rule has two columns. The **coefficient column** carries the HCF of the numerical coefficients — the Euclidean measure of FM chapter 3, unchanged. The **letter column** carries every letter the expressions **share**, taken at the **lowest power** it attains in any of them — the GCF-of-terms anatomy of 4.1, now read as a two-expression census. A letter absent from any expression is shared by none, so it contributes nothing to the HCF. The LCM flips both columns: the **LCM of the coefficients**, and **every letter that appears anywhere**, at its **highest power**.' },
-        { kind: 'figure', caption: 'The power census of two monomials — the minimum row builds the HCF, the maximum row builds the LCM', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="The power census of 12 x squared y cubed z and 18 x y squared w: the minimum row over the coefficient and letter powers builds the HCF 6 x y squared, the maximum row builds the LCM 36 x squared y cubed z w"><rect x="0" y="0" width="720" height="400" fill="#fffdf5"/><text x="360" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">The power census of 12x²y³z and 18xy²w</text><rect x="200" y="46" width="160" height="34" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text x="280" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">12x²y³z</text><rect x="360" y="46" width="160" height="34" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text x="440" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">18xy²w</text><text x="150" y="106" text-anchor="end" font-size="14" fill="#0d9488">coefficient</text><text x="280" y="106" text-anchor="middle" font-size="15" fill="#65a30d">12</text><text x="440" y="106" text-anchor="middle" font-size="15" fill="#65a30d">18</text><text x="150" y="140" text-anchor="end" font-size="14" fill="#0d9488">x</text><text x="280" y="140" text-anchor="middle" font-size="15" fill="#65a30d">2</text><text x="440" y="140" text-anchor="middle" font-size="15" fill="#65a30d">1</text><text x="150" y="174" text-anchor="end" font-size="14" fill="#0d9488">y</text><text x="280" y="174" text-anchor="middle" font-size="15" fill="#65a30d">3</text><text x="440" y="174" text-anchor="middle" font-size="15" fill="#65a30d">2</text><text x="150" y="208" text-anchor="end" font-size="14" fill="#0d9488">z</text><text x="280" y="208" text-anchor="middle" font-size="15" fill="#65a30d">1</text><text x="440" y="208" text-anchor="middle" font-size="15" fill="#65a30d">0</text><text x="150" y="242" text-anchor="end" font-size="14" fill="#0d9488">w</text><text x="280" y="242" text-anchor="middle" font-size="15" fill="#65a30d">0</text><text x="440" y="242" text-anchor="middle" font-size="15" fill="#65a30d">1</text><line x1="70" y1="88" x2="560" y2="88" stroke="#fcd34d" stroke-width="1"/><line x1="70" y1="122" x2="560" y2="122" stroke="#fcd34d" stroke-width="1"/><line x1="70" y1="156" x2="560" y2="156" stroke="#fcd34d" stroke-width="1"/><line x1="70" y1="190" x2="560" y2="190" stroke="#fcd34d" stroke-width="1"/><line x1="70" y1="224" x2="560" y2="224" stroke="#fcd34d" stroke-width="1"/><line x1="70" y1="258" x2="560" y2="258" stroke="#fcd34d" stroke-width="1"/><rect x="60" y="278" width="600" height="44" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.5"/><text x="360" y="306" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">minimum row: HCF(12,18) = 6, x at min(2,1) = 1, y at min(3,2) = 2 → 6xy²</text><rect x="60" y="334" width="600" height="44" rx="10" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/><text x="360" y="362" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">maximum row: LCM(12,18) = 36, x², y³, z, w → 36x²y³zw</text></svg>' },
+        { kind: 'figure', caption: 'The power census of two monomials — the minimum row builds the HCF, the maximum row builds the LCM', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="The power census of 12 x squared y cubed z and 18 x y squared w: the minimum row over the coefficient and letter powers builds the HCF 6 x y squared, the maximum row builds the LCM 36 x squared y cubed z w"><rect x="0" y="0" width="720" height="400" fill="#fffdf5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">The power census of 12x²y³z and 18xy²w</text><rect x="200" y="46" width="160" height="34" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">12x²y³z</text><rect x="360" y="46" width="160" height="34" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">18xy²w</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="106" text-anchor="end" font-size="14" fill="#0d9488">coefficient</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="106" text-anchor="middle" font-size="15" fill="#65a30d">12</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="106" text-anchor="middle" font-size="15" fill="#65a30d">18</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="140" text-anchor="end" font-size="14" fill="#0d9488">x</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="140" text-anchor="middle" font-size="15" fill="#65a30d">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="140" text-anchor="middle" font-size="15" fill="#65a30d">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="174" text-anchor="end" font-size="14" fill="#0d9488">y</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="174" text-anchor="middle" font-size="15" fill="#65a30d">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="174" text-anchor="middle" font-size="15" fill="#65a30d">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="208" text-anchor="end" font-size="14" fill="#0d9488">z</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="208" text-anchor="middle" font-size="15" fill="#65a30d">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="208" text-anchor="middle" font-size="15" fill="#65a30d">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="242" text-anchor="end" font-size="14" fill="#0d9488">w</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="242" text-anchor="middle" font-size="15" fill="#65a30d">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="242" text-anchor="middle" font-size="15" fill="#65a30d">1</text><line x1="70" y1="88" x2="560" y2="88" stroke="#fcd34d" stroke-width="1"/><line x1="70" y1="122" x2="560" y2="122" stroke="#fcd34d" stroke-width="1"/><line x1="70" y1="156" x2="560" y2="156" stroke="#fcd34d" stroke-width="1"/><line x1="70" y1="190" x2="560" y2="190" stroke="#fcd34d" stroke-width="1"/><line x1="70" y1="224" x2="560" y2="224" stroke="#fcd34d" stroke-width="1"/><line x1="70" y1="258" x2="560" y2="258" stroke="#fcd34d" stroke-width="1"/><rect x="60" y="278" width="600" height="44" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="306" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">minimum row: HCF(12,18) = 6, x at min(2,1) = 1, y at min(3,2) = 2 → 6xy²</text><rect x="60" y="334" width="600" height="44" rx="10" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="362" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">maximum row: LCM(12,18) = 36, x², y³, z, w → 36x²y³zw</text></svg>' },
         { kind: 'para', text: 'Reading the census off the figure: the shared letters are $x$ and $y$, so the HCF is $6xy^{2}$ — one power of $x$ and two of $y$, with $z$ and $w$ excluded because each is missing from one expression. The LCM keeps everything: $36x^{2}y^{3}zw$. The two answers are not independent — their product must rebuild both monomials at once, which is the theorem of the next section. Notice how the census makes the two questions symmetric: the same table answers both, once by reading down its minimum row and once by reading down its maximum row. That symmetry is not an accident — it is the engine of the master identity, and it is why a well-run census never needs to be done twice.' },
         { kind: 'list', marker: 'roman', items: [
           'For example, the HCF of $a^{4}b$ and $a^{2}b^{3}$ is $a^{2}b$: $a$ at $\\min(4, 2) = 2$, $b$ at $\\min(1, 3) = 1$.',
@@ -1934,7 +1934,7 @@ export const chapter04: Chapter = {
         ] },
         { kind: 'heading', text: 'Compound Expressions: the Factor-Shelf Census' },
         { kind: 'para', text: 'For compound expressions the census runs on **complete factorisations**. Factor each expression into its irreducible factors (the whole toolkit of 4.1-4.4: common factors: common factors, grouping, the middle-term hunt, the identities, the factor theorem). Then the HCF is the product of the factors the shelves **hold in common**, each at the **highest power common to all** the shelves; the LCM is the product of the factors that appear on **any** shelf, each at its **highest power anywhere**. Compound factors obey the same min/max law that single letters did — the only new discipline is counting the powers of a whole bracket like $(x+1)^{2}$ correctly.' },
-        { kind: 'figure', caption: 'The factor shelves of two expressions — the shared crate is the HCF, the union shelf is the LCM', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="The factor shelves of x squared minus 9 and x squared plus 5 x plus 6: the shared crate x plus 3 is the HCF and the union shelf (x-3)(x+3)(x+2) is the LCM"><rect x="0" y="0" width="720" height="400" fill="#fffdf5"/><text x="360" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">The factor shelves of x² − 9 and x² + 5x + 6</text><text x="180" y="80" text-anchor="middle" font-size="15" fill="#166534">x² − 9 = (x−3)(x+3)</text><rect x="40" y="92" width="280" height="50" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/><rect x="55" y="102" width="110" height="30" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/><text x="110" y="122" text-anchor="middle" font-size="14" fill="#166534">x − 3</text><rect x="185" y="102" width="110" height="30" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/><text x="240" y="122" text-anchor="middle" font-size="14" fill="#166534">x + 3</text><text x="540" y="80" text-anchor="middle" font-size="15" fill="#166534">x² + 5x + 6 = (x+2)(x+3)</text><rect x="400" y="92" width="280" height="50" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/><rect x="415" y="102" width="110" height="30" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/><text x="470" y="122" text-anchor="middle" font-size="14" fill="#166534">x + 2</text><rect x="545" y="102" width="110" height="30" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/><text x="600" y="122" text-anchor="middle" font-size="14" fill="#166534">x + 3</text><rect x="60" y="190" width="600" height="46" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.5"/><text x="360" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">HCF — the crate on BOTH shelves: (x + 3)</text><rect x="60" y="252" width="600" height="62" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/><text x="360" y="276" text-anchor="middle" font-size="14" fill="#0f766e">LCM — the union shelf, each crate at its highest power:</text><text x="360" y="300" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">(x-3)(x+3)(x+2)</text><text x="360" y="348" text-anchor="middle" font-size="14" fill="#0d9488">master identity check: (x² − 9)(x² + 5x + 6) = (x + 3) × (x−3)(x+3)(x+2)</text></svg>' },
+        { kind: 'figure', caption: 'The factor shelves of two expressions — the shared crate is the HCF, the union shelf is the LCM', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="The factor shelves of x squared minus 9 and x squared plus 5 x plus 6: the shared crate x plus 3 is the HCF and the union shelf (x-3)(x+3)(x+2) is the LCM"><rect x="0" y="0" width="720" height="400" fill="#fffdf5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">The factor shelves of x² − 9 and x² + 5x + 6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="80" text-anchor="middle" font-size="15" fill="#166534">x² − 9 = (x−3)(x+3)</text><rect x="40" y="92" width="280" height="50" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/><rect x="55" y="102" width="110" height="30" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="122" text-anchor="middle" font-size="14" fill="#166534">x − 3</text><rect x="185" y="102" width="110" height="30" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="122" text-anchor="middle" font-size="14" fill="#166534">x + 3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="80" text-anchor="middle" font-size="15" fill="#166534">x² + 5x + 6 = (x+2)(x+3)</text><rect x="400" y="92" width="280" height="50" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/><rect x="415" y="102" width="110" height="30" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="122" text-anchor="middle" font-size="14" fill="#166534">x + 2</text><rect x="545" y="102" width="110" height="30" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="122" text-anchor="middle" font-size="14" fill="#166534">x + 3</text><rect x="60" y="190" width="600" height="46" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">HCF — the crate on BOTH shelves: (x + 3)</text><rect x="60" y="252" width="600" height="62" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="276" text-anchor="middle" font-size="14" fill="#0f766e">LCM — the union shelf, each crate at its highest power:</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="300" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">(x-3)(x+3)(x+2)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="348" text-anchor="middle" font-size="14" fill="#0d9488">master identity check: (x² − 9)(x² + 5x + 6) = (x + 3) × (x−3)(x+3)(x+2)</text></svg>' },
         { kind: 'para', text: 'Reading the shelves: $(x-3)$ lives only on the first, $(x+2)$ only on the second, and $(x+3)$ stands on both. The HCF is the shared crate $(x+3)$ alone; the LCM is the union shelf $(x-3)(x+3)(x+2)$ — and the master identity line under the trays confirms the two readings multiply back to the original product. One caution before the examples: when a compound factor repeats, count it like the census counted letters — at its **highest common power** for the HCF and its **highest power anywhere** for the LCM, never by mere presence.' },
         { kind: 'example', title: 'Find the HCF and the LCM of $x^{3} - 9x$ and $x^{2} - x - 6$', steps: [
           'Factor the first completely: $x^{3} - 9x = x(x^{2} - 9) = x(x-3)(x+3)$.',
@@ -1954,7 +1954,7 @@ export const chapter04: Chapter = {
         ], result: 'HCF(A, B) = HCF(B, A mod B): every remainder on the road carries the HCF.' },
         { kind: 'para', text: 'The new caution is the **disloyal factor**. A remainder may carry a numerical factor that neither original expression contains — a scalar that appeared only because of the division. Such a factor cannot be part of the HCF (the HCF must divide $A$ and $B$ themselves), so it is **rejected** before continuing, exactly as the equal-degree walk below rejects the $-2$ and the $-\\tfrac{5}{2}$. The algebra that remains is loyal — it genuinely divides both originals. The same rejection applies to awkward numerical factors that would otherwise make the next division messy: divide them out, keep the algebra.' },
         { kind: 'para', text: 'The loyalty language deserves one more reading before the figure, because it is the part of the Euclidean measure that arithmetic never needed. When two expressions have the same degree, divide anyway: the quotient may be a bare constant such as one half, and the remainder does all the work. When a remainder arrives wearing a numerical coat — minus two, minus five halves, nine — ask whether that coat divides the ORIGINAL expressions. If it does not, it is disloyal: it entered the remainder only through the division, so it can say nothing about a common factor, and it is rejected before the chain continues. What survives the rejection is the loyal algebra, and the loyal algebra is what descends to the next division. The figure below walks the whole machine on a pair that needs both beats — a rejection and a clean finish.' },
-        { kind: 'figure', caption: 'The Euclidean measure for polynomials — the disloyal −2 is rejected and the loyal x − 1 finishes the job', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="The Euclidean measure for polynomials: dividing x cubed minus 3 x plus 2 by x squared minus 1 leaves remainder minus 2 x plus 2, whose disloyal factor minus 2 is rejected; the loyal x minus 1 divides x squared minus 1 exactly, so the HCF is x minus 1"><rect x="0" y="0" width="720" height="400" fill="#fffdf5"/><text x="360" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">The Euclidean measure: HCF(x³ − 3x + 2, x² − 1)</text><rect x="30" y="56" width="320" height="96" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/><text x="46" y="80" font-size="14" fill="#166534">divide A by B:</text><text x="46" y="104" font-size="15" font-weight="700" fill="#166534">A = x³ − 3x + 2</text><text x="46" y="128" font-size="15" font-weight="700" fill="#166534">B = x² − 1</text><text x="382" y="106" font-size="22" fill="#d97706">→</text><rect x="420" y="56" width="270" height="96" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/><text x="436" y="80" font-size="14" fill="#166534">quotient x, remainder:</text><text x="436" y="104" font-size="15" font-weight="700" fill="#d97706">−2x + 2 = −2 · (x − 1)</text><text x="436" y="128" font-size="13" fill="#dc2626">−2 is disloyal — reject it, keep x − 1</text><rect x="30" y="176" width="320" height="96" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/><text x="46" y="200" font-size="14" fill="#166534">now divide B by the loyal part:</text><text x="46" y="224" font-size="15" font-weight="700" fill="#166534">x² − 1 = (x − 1)(x + 1)</text><text x="46" y="248" font-size="15" font-weight="700" fill="#166534">remainder 0 — stop</text><text x="382" y="226" font-size="22" fill="#d97706">→</text><rect x="420" y="184" width="270" height="80" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.5"/><text x="555" y="216" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">HCF = x − 1</text><text x="555" y="242" text-anchor="middle" font-size="13" fill="#65a30d">the last non-zero remainder, made loyal</text><rect x="30" y="300" width="660" height="66" rx="10" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/><text x="360" y="328" text-anchor="middle" font-size="14" fill="#166534">the law: every remainder carries the HCF — so the hunt descends</text><text x="360" y="352" text-anchor="middle" font-size="14" fill="#166534">(A, B) → (B, R) → … until 0, rejecting disloyal scalars on the way</text></svg>' },
+        { kind: 'figure', caption: 'The Euclidean measure for polynomials — the disloyal −2 is rejected and the loyal x − 1 finishes the job', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="The Euclidean measure for polynomials: dividing x cubed minus 3 x plus 2 by x squared minus 1 leaves remainder minus 2 x plus 2, whose disloyal factor minus 2 is rejected; the loyal x minus 1 divides x squared minus 1 exactly, so the HCF is x minus 1"><rect x="0" y="0" width="720" height="400" fill="#fffdf5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">The Euclidean measure: HCF(x³ − 3x + 2, x² − 1)</text><rect x="30" y="56" width="320" height="96" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="80" font-size="14" fill="#166534">divide A by B:</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="104" font-size="15" font-weight="700" fill="#166534">A = x³ − 3x + 2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="128" font-size="15" font-weight="700" fill="#166534">B = x² − 1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="382" y="106" font-size="22" fill="#d97706">→</text><rect x="420" y="56" width="270" height="96" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="80" font-size="14" fill="#166534">quotient x, remainder:</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="104" font-size="15" font-weight="700" fill="#d97706">−2x + 2 = −2 · (x − 1)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="128" font-size="13" fill="#dc2626">−2 is disloyal — reject it, keep x − 1</text><rect x="30" y="176" width="320" height="96" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="200" font-size="14" fill="#166534">now divide B by the loyal part:</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="224" font-size="15" font-weight="700" fill="#166534">x² − 1 = (x − 1)(x + 1)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="248" font-size="15" font-weight="700" fill="#166534">remainder 0 — stop</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="382" y="226" font-size="22" fill="#d97706">→</text><rect x="420" y="184" width="270" height="80" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="216" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">HCF = x − 1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="242" text-anchor="middle" font-size="13" fill="#65a30d">the last non-zero remainder, made loyal</text><rect x="30" y="300" width="660" height="66" rx="10" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="328" text-anchor="middle" font-size="14" fill="#166534">the law: every remainder carries the HCF — so the hunt descends</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" text-anchor="middle" font-size="14" fill="#166534">(A, B) → (B, R) → … until 0, rejecting disloyal scalars on the way</text></svg>' },
         { kind: 'example', title: 'Find the HCF of $x^{3} - 3x + 2$ and $x^{2} - 1$ by the Euclidean measure', steps: [
           'Divide: $x^{3} - 3x + 2 = x \\cdot (x^{2} - 1) + (-2x + 2)$ — quotient $x$, remainder $-2x + 2$.',
           'Now, the remainder carries the HCF: $-2x + 2 = -2(x - 1)$. The factor $-2$ is disloyal — neither original contains it — so reject it and keep $x - 1$.',
@@ -2052,12 +2052,12 @@ export const chapter04: Chapter = {
             { q: 'Find the HCF and the LCM of $x^{2} - 3x + 2$, $x^{2} - 5x + 6$ and $x^{2} - 4x + 3$.', solution: ['Factor all three: $(x-1)(x-2)$, $(x-2)(x-3)$, $(x-1)(x-3)$.', 'HCF: $(x-1)$ misses the second shelf, $(x-2)$ misses the third, $(x-3)$ misses the first — no factor stands on all three shelves, so the HCF is $1$.', 'LCM: the union shelf is $(x-1)(x-2)(x-3)$.', 'Hence the trap closes: pair-wise HCFs are non-trivial ($x-2$, $x-3$, $x-1$) yet the three-way HCF is $1$ — and the master identity was never available for a trio.'], answer: 'HCF $1$; LCM $(x-1)(x-2)(x-3)$', figures: [
               { caption: 'The three shelves of THIS solution, drawn: each crate stands on exactly two of the three shelves — every column has a gap — so no factor survives the three-way census (HCF $1$), while the union shelf collects all three crates. The pair-wise HCFs are the columns themselves: $x-2$ (A and B), $x-3$ (B and C), $x-1$ (A and C).',
                 svg: `<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three factor shelves A, B and C with crates x minus 1, x minus 2 and x minus 3 each standing on exactly two shelves, no crate on all three, so the three-way HCF is 1 and the union shelf is the product of all three">
-  <text x="360" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the three-shelf trap — pair-wise common, three-way alone</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the three-shelf trap — pair-wise common, three-way alone</text>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="260" y="54">(x−1)</text><text x="400" y="54">(x−2)</text><text x="540" y="54">(x−3)</text>
-    <text x="105" y="107">A: x²−3x+2</text>
-    <text x="105" y="187">B: x²−5x+6</text>
-    <text x="105" y="267">C: x²−4x+3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="54">(x−1)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="54">(x−2)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="54">(x−3)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="107">A: x²−3x+2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="187">B: x²−5x+6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="267">C: x²−4x+3</text>
   </g>
   <line x1="215" y1="134" x2="585" y2="134" stroke="currentColor" stroke-width="1" opacity="0.5"/>
   <line x1="215" y1="214" x2="585" y2="214" stroke="currentColor" stroke-width="1" opacity="0.5"/>
@@ -2068,9 +2068,9 @@ export const chapter04: Chapter = {
     <rect x="215" y="242" width="90" height="36"/><rect x="495" y="242" width="90" height="36"/>
   </g>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
-    <text x="260" y="105">(x−1)</text><text x="400" y="105">(x−2)</text>
-    <text x="400" y="185">(x−2)</text><text x="540" y="185">(x−3)</text>
-    <text x="260" y="265">(x−1)</text><text x="540" y="265">(x−3)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="105">(x−1)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="105">(x−2)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="185">(x−2)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="185">(x−3)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="265">(x−1)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="265">(x−3)</text>
   </g>
   <g fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.35">
     <rect x="495" y="82" width="90" height="36"/>
@@ -2078,11 +2078,11 @@ export const chapter04: Chapter = {
     <rect x="355" y="242" width="90" height="36"/>
   </g>
   <g font-size="11" fill="currentColor" text-anchor="middle" opacity="0.85">
-    <text x="260" y="320">on A &amp; C — missing B</text>
-    <text x="400" y="320">on A &amp; B — missing C</text>
-    <text x="540" y="320">on B &amp; C — missing A</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="320">on A &amp; C — missing B</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="320">on A &amp; B — missing C</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="320">on B &amp; C — missing A</text>
   </g>
-  <text x="360" y="375" font-size="12.5" fill="currentColor" text-anchor="middle">no crate stands on all three shelves — the three-way HCF is 1; the union shelf: (x−1)(x−2)(x−3)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="375" font-size="12.5" fill="currentColor" text-anchor="middle">no crate stands on all three shelves — the three-way HCF is 1; the union shelf: (x−1)(x−2)(x−3)</text>
 </svg>` },
             ] },
           ] },

@@ -47,7 +47,7 @@ import type { Block, Chapter, Lesson } from '../../../types'
 const c11 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
 const f11 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const T = (x: number, y: number, s: string, size = 13, color = c11.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const svgStaircase = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="The six CEFR rungs from A1 to C2 grouped into three broad bands">${[
@@ -612,7 +612,7 @@ const f11b = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 /* SVG helpers \u2014 same shapes as seat 1.1's header, eng1B-prefixed      */
 /* ------------------------------------------------------------------ */
 const eng1BTxt = (x: number, y: number, s: string, size = 13, color = c11b.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f11b}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11b}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const eng1BBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -1229,7 +1229,7 @@ const c11c = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766
 const f11c = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const eng1CTxt = (x: number, y: number, s: string, size = 13, color = c11c.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f11c}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11c}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const eng1CRect = (x: number, y: number, w: number, h: number, fill: string): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`
 const eng1CBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -1853,7 +1853,7 @@ const r1 = (n: number): number => Math.round(n * 10) / 10
 const eng1DSvg = (w: number, h: number, label: string, parts: string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${parts.join('')}</svg>`
 const eng1DTxt = (x: number, y: number, s: string, size = 13, color = c11d.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f11d}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11d}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const eng1DBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, rr = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rr}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const eng1DRect = (x: number, y: number, w: number, h: number, fill: string, stroke: string): string =>

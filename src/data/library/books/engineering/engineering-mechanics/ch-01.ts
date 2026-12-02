@@ -62,7 +62,7 @@ const mech1ATxt = (
   x: number, y: number, s: string,
   size = 13, color = c11.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const mech1ALine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -102,7 +102,7 @@ const mech1AArc = (
 const mech1ABox = (
   x: number, y: number, w: number, h: number, fill: string, stroke: string, rx = 8,
 ): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>`
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 
 const mech1ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1275,7 +1275,7 @@ const mech1BTxt = (
   x: number, y: number, s: string,
   size = 13, color = c11.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const mech1BLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2388,7 +2388,7 @@ const mech1CTxt = (
   x: number, y: number, s: string,
   size = 13, color = c11.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const mech1CLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2559,7 +2559,7 @@ const mech1CPulley = (o: { aria: string; loadLab?: string; pullLab?: string }): 
   parts.push(mech1CArrow(R[0], R[1], R[0], 300, c11.orange, 2.8))
   parts.push(mech1CArc(C[0], C[1], r, Math.PI, 0, c11.orange, 2.8))
   // load box + pull label
-  parts.push(`<rect x="${L[0] - 34}" y="300" width="68" height="52" rx="8" fill="${c11.panel2}" stroke="${c11.green}" stroke-width="2.2"/>`)
+  parts.push(`<rect x="${L[0] - 34}" y="300" width="68" height="52" rx="8" fill="${c11.panel2}" stroke="${c11.green}" stroke-width="2"/>`)
   parts.push(mech1CTxt(L[0], 322, '80 kg', 12.5, c11.ink))
   parts.push(mech1CTxt(L[0], 371, 'W = 784.532 N', 11.5, c11.tealInk))
   parts.push(mech1CTxt(R[0] + 12, 326, o.pullLab ?? 'pull P', 12.5, c11.orange, 'start'))
@@ -2588,7 +2588,7 @@ const mech1CCage = (o: {
   const v1: [number, number] = [310, -70]
   const v2: [number, number] = [150, 96]
   const C1 = O1, C2: [number, number] = [O1[0] + v1[0], O1[1] + v1[1]], C3: [number, number] = [O1[0] + v1[0] + v2[0], O1[1] + v1[1] + v2[1]], C4: [number, number] = [O1[0] + v2[0], O1[1] + v2[1]]
-  parts.push(`<polygon points="${C1[0]},${C1[1]} ${C2[0]},${C2[1]} ${C3[0]},${C3[1]} ${C4[0]},${C4[1]}" fill="${c11.panel}" fill-opacity="0.32" stroke="${c11.green}" stroke-width="2.2"/>`)
+  parts.push(`<polygon points="${C1[0]},${C1[1]} ${C2[0]},${C2[1]} ${C3[0]},${C3[1]} ${C4[0]},${C4[1]}" fill="${c11.panel}" fill-opacity="0.32" stroke="${c11.green}" stroke-width="2"/>`)
   // faint ceiling grid
   for (let i = 1; i < 4; i++) {
     const t = i / 4

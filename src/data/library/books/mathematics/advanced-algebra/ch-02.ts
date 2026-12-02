@@ -150,30 +150,30 @@ function vertexTrioSvg(): string {
       const y = f(x)
       if (y <= cap) pts.push(`${px(x).toFixed(1)},${py(y).toFixed(1)}`)
     }
-    return `<polyline points="${pts.join(' ')}" fill="none" stroke-width="2.4"/>`
+    return `<polyline points="${pts.join(' ')}" fill="none" stroke-width="2"/>`
   }
   const f1 = (x: number): number => (x - 2) * (x - 2) + 3
   const f2 = (x: number): number => (x - 2) * (x - 2)
   const f3 = (x: number): number => (x - 1) * (x - 3)
   const legendRow = (y: number, color: string, label: string, sub: string): string =>
-    `<circle cx="470" cy="${y - 4}" r="5" fill="${color}"/><text x="484" y="${y}" font-size="12.5" font-weight="700" fill="currentColor">${label}</text><text x="484" y="${y + 15}" font-size="11" fill="currentColor" opacity="0.85">${sub}</text>`
+    `<circle cx="470" cy="${y - 4}" r="5" fill="${color}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="${y}" font-size="12.5" font-weight="700" fill="currentColor">${label}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="${y + 15}" font-size="11" fill="currentColor" opacity="0.85">${sub}</text>`
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three upward parabolas sharing the axis x = 2: x squared minus 4x plus 7 with D negative, minimum 3, entirely above the x-axis; (x minus 2) squared with D zero, touching at 2; x squared minus 4x plus 3 with D positive, dipping to minus 1 between roots 1 and 3. The range brackets annotate each minimum. The legend names the three positions of one opening.">
-  <text x="250" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one opening, three positions — the family y = (x−2)² + k</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one opening, three positions — the family y = (x−2)² + k</text>
   <g stroke="currentColor" stroke-width="0.8" opacity="0.6">
     <path d="M${px(-0.9)} ${OY}H${px(4.9)} M${OX} ${py(7.9)}V${py(-1.4)}"/>
   </g>
-  <text x="${px(4.9) - 2}" y="${OY + 17}" font-size="11" text-anchor="end" opacity="0.85">x</text>
-  <text x="${OX + 8}" y="44" font-size="11" opacity="0.85">y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(4.9) - 2}" y="${OY + 17}" font-size="11" text-anchor="end" opacity="0.85">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 8}" y="44" font-size="11" opacity="0.85">y</text>
   <g font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.85">
-    <text x="${OX - 10}" y="${OY + 17}" text-anchor="end">0</text>
-    <text x="${px(2)}" y="${OY + 17}">2</text>
-    <text x="${px(3)}" y="${OY + 17}">3</text>
-    <text x="${px(4)}" y="${OY + 17}">4</text>
-    <text x="${OX + 12}" y="${py(1) + 4}" text-anchor="start">1</text>
-    <text x="${OX + 12}" y="${py(5) + 4}" text-anchor="start">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 10}" y="${OY + 17}" text-anchor="end">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="${OY + 17}">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(3)}" y="${OY + 17}">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(4)}" y="${OY + 17}">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 12}" y="${py(1) + 4}" text-anchor="start">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 12}" y="${py(5) + 4}" text-anchor="start">5</text>
   </g>
   <path d="M${px(2)} ${OY}V${py(7.9)}" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.55" fill="none"/>
-  <text x="372" y="336" font-size="10.5" text-anchor="start" fill="currentColor" opacity="0.85">axis x = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="372" y="336" font-size="10.5" text-anchor="start" fill="currentColor" opacity="0.85">axis x = 2</text>
   <g stroke="#0d9488" fill="none">${path(f1, 0, 4, 7.5)}</g>
   <g stroke="#d97706" fill="none" stroke-dasharray="6 3">${path(f2, 0, 4.45, 7.5)}</g>
   <g stroke="#65a30d" fill="none">${path(f3, -0.15, 4.15, 7.5)}</g>
@@ -185,22 +185,22 @@ function vertexTrioSvg(): string {
     <circle cx="${px(3)}" cy="${OY}" r="3.4" fill="#65a30d"/>
   </g>
   <g font-size="11" fill="currentColor" font-weight="700">
-    <text x="282" y="${py(3) - 6}" text-anchor="end">min 3</text>
-    <text x="282" y="${py(0) - 7}" text-anchor="end">min 0</text>
-    <text x="${px(2)}" y="334" text-anchor="middle">min −1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="282" y="${py(3) - 6}" text-anchor="end">min 3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="282" y="${py(0) - 7}" text-anchor="end">min 0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="334" text-anchor="middle">min −1</text>
   </g>
   <g font-size="12.5" font-weight="700" fill="currentColor">
-    <text x="470" y="60">the three positions of one opening</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="60">the three positions of one opening</text>
   </g>
-  ${legendRow(88, '#0d9488', 'a > 0, D < 0 — all above', 'f₁: range [3, ∞), positive everywhere')}
+  ${legendRow(88, '#0d9488', 'a > 0, D &lt; 0 — all above', 'f₁: range [3, ∞), positive everywhere')}
   ${legendRow(126, '#d97706', 'a > 0, D = 0 — touches', 'f₂: range [0, ∞), one zero at x = 2')}
   ${legendRow(164, '#65a30d', 'a > 0, D > 0 — dips below', 'f₃: negative between roots 1 and 3')}
   <g font-size="11.5" fill="currentColor" opacity="0.92">
-    <text x="470" y="205">the range bracket rides the minimum:</text>
-    <text x="470" y="224" font-weight="700">a > 0 ⇒ [−D/4a, ∞)</text>
-    <text x="470" y="243" font-weight="700">a < 0 ⇒ (−∞, −D/4a]</text>
-    <text x="470" y="266">every range question is a vertex</text>
-    <text x="470" y="282">question in disguise.</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="205">the range bracket rides the minimum:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="224" font-weight="700">a > 0 ⇒ [−D/4a, ∞)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="243" font-weight="700">a &lt; 0 ⇒ (−∞, −D/4a]</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="266">every range question is a vertex</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="282">question in disguise.</text>
   </g>
 </svg>`
 }
@@ -215,25 +215,25 @@ function fenceAreaSvg(): string {
   for (let x = 0; x <= 12.001; x += 0.25) pts.push(`${px(x).toFixed(1)},${py(x * (12 - x)).toFixed(1)}`)
   const rect = (x: number, y: number, x0: number, y0: number, w: number, h: number, color: string, label: string, area: string): string =>
     `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="${color}" stroke-width="2"/>` +
-    `<text x="${x0 + w / 2}" y="${y0 - 6}" font-size="11" text-anchor="middle" fill="${color}" font-weight="700">${label}</text>` +
-    `<text x="${x0 + w / 2}" y="${y0 + h / 2 + 4}" font-size="11.5" text-anchor="middle" fill="currentColor" font-weight="700">${area}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + w / 2}" y="${y0 - 6}" font-size="11" text-anchor="middle" fill="${color}" font-weight="700">${label}</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + w / 2}" y="${y0 + h / 2 + 4}" font-size="11.5" text-anchor="middle" fill="currentColor" font-weight="700">${area}</text>`
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: the area parabola A of x equals x times 12 minus x for a 24 metre fence, opening downward with vertex (6, 36); the pinned seats A(4) = 32 and A(9) = 27 sit below the peak, and the dashed drop from 36 to the axis marks the lost height at any off-vertex width. Right: the three sample rectangles drawn to scale — 4 by 8 with area 32, the highlighted 6 by 6 square with area 36, and 9 by 3 with area 27 — the vertex is the best rectangle.">
-  <text x="${OX + 76}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">A(x) = x(12 − x)</text>
-  <text x="575" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">three rectangles, one fence</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 76}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">A(x) = x(12 − x)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">three rectangles, one fence</text>
   <g stroke="currentColor" stroke-width="0.8" opacity="0.6">
     <path d="M${px(-0.4)} ${OY}H${px(12.4)} M${OX} ${py(38.5)}V${OY}"/>
   </g>
-  <text x="225" y="46" font-size="11" text-anchor="end" opacity="0.85">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="225" y="46" font-size="11" text-anchor="end" opacity="0.85">A</text>
   <g font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.85">
-    <text x="${OX}" y="${OY + 14}">0</text>
-    <text x="${px(4)}" y="${OY + 14}">4</text>
-    <text x="${px(6)}" y="${OY + 14}">6</text>
-    <text x="${px(9)}" y="${OY + 14}">9</text>
-    <text x="${px(12)}" y="${OY + 14}">12</text>
-    <text x="${OX - 8}" y="${py(32) + 4}" text-anchor="end">32</text>
-    <text x="${OX - 8}" y="${py(36) + 4}" text-anchor="end">36</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX}" y="${OY + 14}">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(4)}" y="${OY + 14}">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(6)}" y="${OY + 14}">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(9)}" y="${OY + 14}">9</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(12)}" y="${OY + 14}">12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(32) + 4}" text-anchor="end">32</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(36) + 4}" text-anchor="end">36</text>
   </g>
-  <polyline points="${pts.join(' ')}" fill="none" stroke="#65a30d" stroke-width="2.6"/>
+  <polyline points="${pts.join(' ')}" fill="none" stroke="#65a30d" stroke-width="2.5"/>
   <path d="M${px(6)} ${OY}V${py(36)}" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.55" fill="none"/>
   <g fill="#65a30d">
     <circle cx="${px(6)}" cy="${py(36)}" r="4.6"/>
@@ -243,7 +243,7 @@ function fenceAreaSvg(): string {
     <circle cx="${px(10)}" cy="${py(20)}" r="3.2"/>
   </g>
   <g font-size="11" fill="currentColor" font-weight="700">
-    <text x="${px(6)}" y="${py(36) - 9}" text-anchor="middle">vertex (6, 36)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(6)}" y="${py(36) - 9}" text-anchor="middle">vertex (6, 36)</text>
   </g>
   <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6" fill="none">
     <path d="M330 74 L265 81"/>
@@ -252,26 +252,26 @@ function fenceAreaSvg(): string {
     <path d="M330 152 L252 158"/>
   </g>
   <g font-size="11" fill="currentColor" font-weight="700">
-    <text x="334" y="78">A(4) = 32</text>
-    <text x="334" y="118">A(9) = 27</text>
-    <text x="334" y="156">A(2) = A(10) = 20</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="334" y="78">A(4) = 32</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="334" y="118">A(9) = 27</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="334" y="156">A(2) = A(10) = 20</text>
   </g>
   <g font-size="11" fill="currentColor" opacity="0.92">
-    <text x="334" y="172">the symmetry: x and 12 − x trade</text>
-    <text x="334" y="186">places — the vertex picks the winner</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="172">the symmetry: x and 12 − x trade</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="186">places — the vertex picks the winner</text>
   </g>
   <g>
     ${rect(4, 8, 470, 56, 52, 104, '#0d9488', '4 × 8', 'A = 32 m²')}
     ${rect(4, 8, 545, 72, 78, 78, '#65a30d', '6 × 6 — the vertex', 'A = 36 m²')}
     ${rect(4, 8, 646, 92, 54, 27, '#d97706', '', 'A = 27 m²')}
-    <text x="646" y="86" font-size="11" text-anchor="middle" fill="#d97706" font-weight="700">9 × 3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="646" y="86" font-size="11" text-anchor="middle" fill="#d97706" font-weight="700">9 × 3</text>
   </g>
   <g font-size="11.5" fill="currentColor" opacity="0.92">
-    <text x="470" y="205">every 24-metre fence owns the same</text>
-    <text x="470" y="222">perimeter — but the AREA is a quadratic</text>
-    <text x="470" y="239">in the width, and its vertex picks the</text>
-    <text x="470" y="256" font-weight="700">winner: the square 6 × 6.</text>
-    <text x="470" y="280">max A = −D/4a = −(−576)/4(−1) = 36</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="205">every 24-metre fence owns the same</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="222">perimeter — but the AREA is a quadratic</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="239">in the width, and its vertex picks the</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="256" font-weight="700">winner: the square 6 × 6.</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="280">max A = −D/4a = −(−576)/4(−1) = 36</text>
   </g>
 </svg>`
 }
@@ -295,34 +295,34 @@ function pencilFixedPointSvg(): string {
       const y = x * x - (m + 1) * x + 3 * m - 5
       if (y >= -6.5 && y <= 9.5) pts.push(`${px(x).toFixed(1)},${py(y).toFixed(1)}`)
     }
-    curves.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="2.4"/>`)
+    curves.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="2"/>`)
   }
   const dot = (x: number, color: string): string =>
-    `<circle cx="${px(x).toFixed(1)}" cy="${py(0).toFixed(1)}" r="4.5" fill="#fffdf5" stroke="${color}" stroke-width="2.4"/>`
+    `<circle cx="${px(x).toFixed(1)}" cy="${py(0).toFixed(1)}" r="4.5" fill="#fffdf5" stroke="${color}" stroke-width="2"/>`
   return `<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four members of the family x squared minus m plus 1 times x plus 3m minus 5, all passing through the fixed point (3, 1), with dashed walls at x equals 1 and x equals 3. The member m equals 0 crosses the axis at the doors minus 1.79 and 2.79; m equals 3 touches at the double door 2; m equals 7 touches at the double door 4; m equals 5 floats above with its vertex exactly at the fixed point.">
   <rect x="0" y="0" width="720" height="360" fill="#fffdf5"/>
-  <text x="360" y="22" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">the pencil of x² − (m+1)x + 3m − 5 — every member through (3, 1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">the pencil of x² − (m+1)x + 3m − 5 — every member through (3, 1)</text>
   <g stroke="#16a34a" stroke-width="2"><path d="M60 ${py(0)}H660 M${px(0)} 35V325"/></g>
-  <text x="${px(0) + 6}" y="46" font-size="12" fill="#0f766e">y</text>
-  <text x="648" y="${py(0) + 16}" font-size="12" fill="#0f766e">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 6}" y="46" font-size="12" fill="#0f766e">y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="648" y="${py(0) + 16}" font-size="12" fill="#0f766e">x</text>
   ${curves.join('\n  ')}
   <g stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4">
     <path d="M${px(1)} 60V305"/><path d="M${px(3)} 60V305"/>
   </g>
-  <text x="${px(1)}" y="52" font-size="13" font-weight="700" fill="#d97706" text-anchor="middle">wall k₁ = 1</text>
-  <text x="${px(3)}" y="52" font-size="13" font-weight="700" fill="#d97706" text-anchor="middle">wall k₂ = 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1)}" y="52" font-size="13" font-weight="700" fill="#d97706" text-anchor="middle">wall k₁ = 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(3)}" y="52" font-size="13" font-weight="700" fill="#d97706" text-anchor="middle">wall k₂ = 3</text>
   ${dot(-1.7905, '#0d9488')}${dot(2.7905, '#0d9488')}${dot(2, '#d97706')}${dot(4, '#ea580c')}
-  <circle cx="${px(3)}" cy="${py(1)}" r="6.5" fill="none" stroke="#dc2626" stroke-width="3"/>
-  <text x="${px(3) + 12}" y="${py(1) - 8}" font-size="13" font-weight="700" fill="#dc2626">the fixed point (3, 1)</text>
+  <circle cx="${px(3)}" cy="${py(1)}" r="6.5" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(3) + 12}" y="${py(1) - 8}" font-size="13" font-weight="700" fill="#dc2626">the fixed point (3, 1)</text>
   <g font-size="12" fill="#1c1917">
-    <text x="528" y="240" fill="#0d9488" font-weight="700">m = 0: x² − x − 5 (doors −1.79, 2.79)</text>
-    <text x="528" y="258" fill="#d97706" font-weight="700">m = 3: (x − 2)² (double door 2)</text>
-    <text x="528" y="276" fill="#65a30d" font-weight="700">m = 5: (x − 3)² + 1 (no real doors)</text>
-    <text x="528" y="294" fill="#ea580c" font-weight="700">m = 7: (x − 4)² (double door 4)</text>
-    <text x="528" y="318" font-size="11.5" fill="#0f766e">f(3) = 1 for EVERY m — the m = 5</text>
-    <text x="528" y="333" font-size="11.5" fill="#0f766e">member parks its vertex right here</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="240" fill="#0d9488" font-weight="700">m = 0: x² − x − 5 (doors −1.79, 2.79)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="256" fill="#d97706" font-weight="700">m = 3: (x − 2)² (double door 2)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="272" fill="#65a30d" font-weight="700">m = 5: (x − 3)² + 1 (no real doors)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="288" fill="#ea580c" font-weight="700">m = 7: (x − 4)² (double door 4)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="303" font-size="11.5" fill="#0f766e">f(3) = 1 for EVERY m — the m = 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="318" font-size="11.5" fill="#0f766e">member parks its vertex right here</text>
   </g>
-  <text x="360" y="346" font-size="12.5" text-anchor="middle" fill="#0f766e">the wall 3 never falls between the doors — the graph is above the axis there for every m</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="346" font-size="12.5" text-anchor="middle" fill="#0f766e">the wall 3 never falls between the doors — the graph is above the axis there for every m</text>
 </svg>`
 }
 
@@ -335,15 +335,15 @@ function interleavingDoorsSvg(): string {
   const LINE = 200
   const door = (x: number, label: string): string =>
     `<circle cx="${px(x)}" cy="${LINE}" r="6" fill="#65a30d"/>` +
-    `<text x="${px(x)}" y="${LINE + 26}" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">${label}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(x)}" y="${LINE + 26}" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">${label}</text>`
   const bracket = (x1: number, x2: number, y: number, color: string, label: string): string =>
-    `<path d="M${px(x1)} ${y} H${px(x2)}" stroke="${color}" stroke-width="2.4" fill="none"/>` +
-    `<path d="M${px(x1)} ${y - 6} v12 M${px(x2)} ${y - 6} v12" stroke="${color}" stroke-width="2.4" fill="none"/>` +
-    `<text x="${(px(x1) + px(x2)) / 2}" y="${y - 12}" font-size="12" font-weight="700" fill="${color}" text-anchor="middle">${label}</text>`
+    `<path d="M${px(x1)} ${y} H${px(x2)}" stroke="${color}" stroke-width="2" fill="none"/>` +
+    `<path d="M${px(x1)} ${y - 6} v12 M${px(x2)} ${y - 6} v12" stroke="${color}" stroke-width="2" fill="none"/>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(px(x1) + px(x2)) / 2}" y="${y - 12}" font-size="12" font-weight="700" fill="${color}" text-anchor="middle">${label}</text>`
   return `<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line carrying the four doors a equals minus 1, b equals 2, c equals 5, d equals 7. Above the line, amber brackets over the intervals from minus 1 to 2 and from 5 to 7, labeled lambda mu greater than zero puts one door in each. Below the line, a teal bracket over 2 to 5 labeled lambda mu less than zero puts one door there, with escape arrows pointing left beyond minus 1 and right beyond 7. Orange dots mark the concrete instance mu equals 2 lambda equals 3 at approximately 1.08 and 5.92. A lime dot marks the linear case seat 19 over 5 equals 3.8 between 2 and 5.">
   <rect x="0" y="0" width="720" height="380" fill="#fffdf5"/>
-  <text x="360" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">the interleaving census on the doors −1 &lt; 2 &lt; 5 &lt; 7</text>
-  <g stroke="#16a34a" stroke-width="2.2"><path d="M60 ${LINE}H660"/></g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">the interleaving census on the doors −1 &lt; 2 &lt; 5 &lt; 7</text>
+  <g stroke="#16a34a" stroke-width="2"><path d="M60 ${LINE}H660"/></g>
   <g stroke="#5eead4" stroke-width="1">
     ${[-4, -3, -2, 0, 1, 3, 4, 6, 8, 9, 10].map((x) => `<path d="M${px(x)} ${LINE - 5}v10"/>`).join('')}
   </g>
@@ -351,24 +351,24 @@ function interleavingDoorsSvg(): string {
   ${bracket(-1, 2, 130, '#d97706', 'λμ &gt; 0: one door in (a, b)')}
   ${bracket(5, 7, 130, '#d97706', 'one door in (c, d)')}
   ${bracket(2, 5, 275, '#0d9488', 'λμ &lt; 0: one door in (b, c)')}
-  <g stroke="#0d9488" stroke-width="2.4" fill="none">
+  <g stroke="#0d9488" stroke-width="2" fill="none">
     <path d="M${px(-1)} 300 H${px(-4)}"/><path d="M${px(-4)} 300 l10 -6 v12 z" fill="#0d9488"/>
     <path d="M${px(7)} 300 H${px(10)}"/><path d="M${px(10)} 300 l-10 -6 v12 z" fill="#0d9488"/>
   </g>
-  <text x="${px(-2.9)}" y="322" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="middle">μ+λ &gt; 0: the escaper</text>
-  <text x="${px(-2.9)}" y="336" font-size="11.5" fill="#0f766e" text-anchor="middle">leaves LEFT (&lt; a)</text>
-  <text x="${px(8.9)}" y="322" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="middle">μ+λ &lt; 0: the escaper</text>
-  <text x="${px(8.9)}" y="336" font-size="11.5" fill="#0f766e" text-anchor="middle">leaves RIGHT (&gt; d)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-2.9)}" y="322" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="middle">μ+λ &gt; 0: the escaper</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-2.9)}" y="336" font-size="11.5" fill="#0f766e" text-anchor="middle">leaves LEFT (&lt; a)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8.9)}" y="322" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="middle">μ+λ &lt; 0: the escaper</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8.9)}" y="336" font-size="11.5" fill="#0f766e" text-anchor="middle">leaves RIGHT (&gt; d)</text>
   <circle cx="${px(1.0813)}" cy="${LINE}" r="5.5" fill="#ea580c"/>
   <circle cx="${px(5.9187)}" cy="${LINE}" r="5.5" fill="#ea580c"/>
-  <text x="${px(1.0813)}" y="${LINE - 14}" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="middle">≈ 1.08</text>
-  <text x="${px(5.9187)}" y="${LINE - 14}" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="middle">≈ 5.92</text>
-  <text x="360" y="96" font-size="12" fill="#0f766e" text-anchor="middle">the concrete instance μ = 2, λ = 3: F = 5x² − 35x + 32, doors (35 ± 3√65)/10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1.0813)}" y="${LINE - 14}" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="middle">≈ 1.08</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(5.9187)}" y="${LINE - 14}" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="middle">≈ 5.92</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="96" font-size="12" fill="#0f766e" text-anchor="middle">the concrete instance μ = 2, λ = 3: F = 5x² − 35x + 32, doors (35 ± 3√65)/10</text>
   <g stroke="#65a30d" stroke-width="1.6" stroke-dasharray="4 3"><path d="M${px(3.8)} 196 V168"/></g>
   <circle cx="${px(3.8)}" cy="176" r="5.5" fill="#65a30d"/>
-  <text x="${px(3.8)}" y="160" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">x* = 19/5 = 3.8</text>
-  <text x="${px(3.8)}" y="145" font-size="11" fill="#0f766e" text-anchor="middle">the μ+λ = 0 seat</text>
-  <text x="360" y="368" font-size="12" fill="#0f766e" text-anchor="middle">degenerate seats: λ = 0 puts the doors exactly on a and c; μ = 0 exactly on b and d</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(3.8)}" y="160" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">x* = 19/5 = 3.8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(3.8)}" y="145" font-size="11" fill="#0f766e" text-anchor="middle">the μ+λ = 0 seat</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="368" font-size="12" fill="#0f766e" text-anchor="middle">degenerate seats: λ = 0 puts the doors exactly on a and c; μ = 0 exactly on b and d</text>
 </svg>`
 }
 
@@ -692,7 +692,7 @@ const lesson22: Lesson = {
       'Witnesses: $f(0) = 10 > 0$, $f(3.5) = -2.25 < 0$, $f(7) = 10 > 0$, exactly as the ladder promised.',
       'Hence, the solution set is $x < 2$ or $x > 5$.',
     ] },
-    { kind: 'figure', caption: 'The sign diagram of x² − 7x + 10 = (x − 2)(x − 5): the parabola meets the axis at the fenced zeros 2 and 5, dips negative between them, and the solution bands of the inequality p(x) > 0 shade the two outer rays.', svg: '<svg viewBox="0 0 720 340" role="img" aria-label="Sign diagram of x squared minus 7 x plus 10 with roots 2 and 5, sign band plus minus plus, solution rays shaded" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="720" height="340" fill="#fffdf5"/><text x="360" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">the sign diagram of x² − 7x + 10 = (x − 2)(x − 5)</text><line x1="60" y1="198" x2="666" y2="198" stroke="#16a34a" stroke-width="2"/><path d="M 60 198 L 60 30" stroke="#16a34a" stroke-width="2"/><text x="70" y="40" font-size="13" fill="#0f766e">y</text><text x="652" y="216" font-size="13" fill="#0f766e">x</text><polyline points="20.6,53.6 40.3,74.0 60.0,93.0 79.7,110.7 99.4,127.1 119.1,142.2 138.8,156.0 158.4,168.5 178.1,179.6 197.8,189.5 217.5,198.0 237.2,205.2 256.9,211.1 276.6,215.7 296.2,219.0 315.9,221.0 335.6,221.6 355.3,221.0 375.0,219.0 394.7,215.7 414.4,211.1 434.1,205.2 453.8,198.0 473.4,189.5 493.1,179.6 512.8,168.5 532.5,156.0 552.2,142.2 571.9,127.1 591.6,110.7 611.2,93.0 630.9,74.0 650.6,53.6" fill="none" stroke="#0d9488" stroke-width="2.5"/><text x="92" y="42" font-size="13" fill="#0f766e">y = x² − 7x + 10</text><line x1="217.5" y1="198" x2="217.5" y2="255" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="453.75" y1="198" x2="453.75" y2="255" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="217.5" cy="198" r="5" fill="#fffdf5" stroke="#ea580c" stroke-width="2.5"/><circle cx="453.75" cy="198" r="5" fill="#fffdf5" stroke="#ea580c" stroke-width="2.5"/><circle cx="335.6" cy="221.6" r="4" fill="#0d9488"/><text x="335.6" y="238" text-anchor="middle" font-size="12" fill="#0f766e">vertex (3.5, −2.25)</text><text x="211.5" y="248" text-anchor="end" font-size="14" font-weight="bold" fill="#d97706">2</text><text x="459.75" y="248" text-anchor="start" font-size="14" font-weight="bold" fill="#d97706">5</text><rect x="60" y="255" width="157.5" height="30" fill="#ffedd5"/><rect x="217.5" y="255" width="236.25" height="30" fill="#fffdf5" stroke="#fcd34d" stroke-width="1"/><rect x="453.75" y="255" width="236.25" height="30" fill="#ffedd5"/><text x="138.75" y="276" text-anchor="middle" font-size="20" font-weight="bold" fill="#166534">+</text><text x="335.6" y="276" text-anchor="middle" font-size="20" font-weight="bold" fill="#dc2626">−</text><text x="571.9" y="276" text-anchor="middle" font-size="20" font-weight="bold" fill="#166534">+</text><circle cx="217.5" cy="255" r="4.5" fill="#fffdf5" stroke="#d97706" stroke-width="2"/><circle cx="453.75" cy="255" r="4.5" fill="#fffdf5" stroke="#d97706" stroke-width="2"/><text x="360" y="308" text-anchor="middle" font-size="14" fill="#166534" font-weight="bold">reads: x &lt; 2 or x &gt; 5 — the shaded rays; the open doors 2 and 5 stay out</text></svg>' },
+    { kind: 'figure', caption: 'The sign diagram of x² − 7x + 10 = (x − 2)(x − 5): the parabola meets the axis at the fenced zeros 2 and 5, dips negative between them, and the solution bands of the inequality p(x) > 0 shade the two outer rays.', svg: '<svg viewBox="0 0 720 340" role="img" aria-label="Sign diagram of x squared minus 7 x plus 10 with roots 2 and 5, sign band plus minus plus, solution rays shaded" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="720" height="340" fill="#fffdf5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">the sign diagram of x² − 7x + 10 = (x − 2)(x − 5)</text><line x1="60" y1="198" x2="666" y2="198" stroke="#16a34a" stroke-width="2"/><path d="M 60 198 L 60 30" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="40" font-size="13" fill="#0f766e">y</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="216" font-size="13" fill="#0f766e">x</text><polyline points="20.6,53.6 40.3,74.0 60.0,93.0 79.7,110.7 99.4,127.1 119.1,142.2 138.8,156.0 158.4,168.5 178.1,179.6 197.8,189.5 217.5,198.0 237.2,205.2 256.9,211.1 276.6,215.7 296.2,219.0 315.9,221.0 335.6,221.6 355.3,221.0 375.0,219.0 394.7,215.7 414.4,211.1 434.1,205.2 453.8,198.0 473.4,189.5 493.1,179.6 512.8,168.5 532.5,156.0 552.2,142.2 571.9,127.1 591.6,110.7 611.2,93.0 630.9,74.0 650.6,53.6" fill="none" stroke="#0d9488" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="42" font-size="13" fill="#0f766e">y = x² − 7x + 10</text><line x1="217.5" y1="198" x2="217.5" y2="255" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="453.75" y1="198" x2="453.75" y2="255" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="217.5" cy="198" r="5" fill="#fffdf5" stroke="#ea580c" stroke-width="2"/><circle cx="453.75" cy="198" r="5" fill="#fffdf5" stroke="#ea580c" stroke-width="2"/><circle cx="335.6" cy="221.6" r="4" fill="#0d9488"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335.6" y="238" text-anchor="middle" font-size="12" fill="#0f766e">vertex (3.5, −2.25)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="211.5" y="248" text-anchor="end" font-size="14" font-weight="bold" fill="#d97706">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="459.75" y="248" text-anchor="start" font-size="14" font-weight="bold" fill="#d97706">5</text><rect x="60" y="255" width="157.5" height="30" fill="#ffedd5"/><rect x="217.5" y="255" width="236.25" height="30" fill="#fffdf5" stroke="#fcd34d" stroke-width="1"/><rect x="453.75" y="255" width="236.25" height="30" fill="#ffedd5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="138.75" y="276" text-anchor="middle" font-size="20" font-weight="bold" fill="#166534">+</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335.6" y="276" text-anchor="middle" font-size="20" font-weight="bold" fill="#dc2626">−</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="571.9" y="276" text-anchor="middle" font-size="20" font-weight="bold" fill="#166534">+</text><circle cx="217.5" cy="255" r="4.5" fill="#fffdf5" stroke="#d97706" stroke-width="2"/><circle cx="453.75" cy="255" r="4.5" fill="#fffdf5" stroke="#d97706" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="308" text-anchor="middle" font-size="14" fill="#166534" font-weight="bold">reads: x &lt; 2 or x &gt; 5 — the shaded rays; the open doors 2 and 5 stay out</text></svg>' },
     { kind: 'example', title: 'Solve −x² + 2x + 3 ≥ 0', steps: [
       'The leading coefficient is $-1 < 0$; multiply through by $-1$ and flip the inequality: $x^2 - 2x - 3 \\leq 0$.',
       'Factor: $(x + 1)(x - 3) \\leq 0$, doors at $-1$ and $3$.',
@@ -746,7 +746,7 @@ const lesson22: Lesson = {
       'Hence $3 < m \\leq 4$: at $m = 4$ the double root $2$ still exceeds $1$; at $m = 3$ a root lands exactly on the wall; at $m = 4.5$ there are no roots at all.',
       'Witness inside the range: $m = 3.5$ gives roots $2 \\pm \\frac{\\sqrt{2}}{2} \\approx 1.293$ and $2.707$ — both clear of $1$.',
     ] },
-    { kind: 'figure', caption: 'The four-condition checklist audited on f(x) = x² − 5x + 6 over the interval (1, 4): all four gates pass (green), while the counter-case x² − 5x + 4 fails exactly the two wall checks — its roots 1 and 4 sit ON the walls of the open interval.', svg: '<svg viewBox="0 0 720 340" role="img" aria-label="Left: parabola x squared minus 5 x plus 6 with both roots inside the walls 1 and 4. Right: the four passing checks and the failing counter-case." xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="720" height="340" fill="#fffdf5"/><text x="225" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">f(x) = x² − 5x + 6, both roots inside (1, 4)</text><rect x="121" y="35" width="195" height="205" fill="#ffedd5" opacity="0.45"/><line x1="30" y1="224.6" x2="420" y2="224.6" stroke="#16a34a" stroke-width="2"/><path d="M 30 224.6 L 30 35" stroke="#16a34a" stroke-width="2"/><polyline points="30.0,99.1 43.0,116.3 56.0,132.3 69.0,147.1 82.0,160.6 95.0,172.9 108.0,184.0 121.0,193.8 134.0,202.5 147.0,209.8 160.0,216.0 173.0,220.9 186.0,224.6 199.0,227.1 212.0,228.3 225.0,228.3 238.0,227.1 251.0,224.6 264.0,220.9 277.0,216.0 290.0,209.8 303.0,202.5 316.0,193.8 329.0,184.0 342.0,172.9 355.0,160.6 368.0,147.1 381.0,132.3 394.0,116.3 407.0,99.1 420.0,80.6" fill="none" stroke="#0d9488" stroke-width="2.5"/><line x1="121" y1="35" x2="121" y2="240" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="316" y1="35" x2="316" y2="240" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/><text x="115" y="252" text-anchor="end" font-size="13" font-weight="bold" fill="#d97706">1</text><text x="322" y="252" text-anchor="start" font-size="13" font-weight="bold" fill="#d97706">4</text><circle cx="186" cy="224.6" r="5" fill="#16a34a"/><circle cx="251" cy="224.6" r="5" fill="#16a34a"/><text x="186" y="212" text-anchor="middle" font-size="12" fill="#166534">root 2</text><text x="251" y="212" text-anchor="middle" font-size="12" fill="#166534">root 3</text><circle cx="218.5" cy="228.3" r="3.5" fill="#0d9488"/><text x="218.5" y="256" text-anchor="middle" font-size="11" fill="#0f766e">axis 2.5</text><text x="580" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">the four checks for (1, 4)</text><circle cx="470" cy="52" r="9" fill="#16a34a"/><text x="470" y="57" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">1</text><text x="488" y="57" font-size="13" fill="#1c1917">D = 25 − 24 = 1 &gt; 0 — real roots</text><circle cx="470" cy="92" r="9" fill="#16a34a"/><text x="470" y="97" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">2</text><text x="488" y="97" font-size="13" fill="#1c1917">a·f(1) = 2 &gt; 0 — wall 1 outside</text><text x="488" y="112" font-size="11" fill="#0f766e">a = 1, f(1) = 1 − 5 + 6 = 2</text><circle cx="470" cy="132" r="9" fill="#16a34a"/><text x="470" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">3</text><text x="488" y="137" font-size="13" fill="#1c1917">a·f(4) = 2 &gt; 0 — wall 4 outside</text><text x="488" y="152" font-size="11" fill="#0f766e">f(4) = 16 − 20 + 6 = 2</text><circle cx="470" cy="172" r="9" fill="#16a34a"/><text x="470" y="177" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">4</text><text x="488" y="177" font-size="13" fill="#1c1917">axis 2.5 ∈ (1, 4) — pair straddles</text><text x="470" y="215" font-size="13" font-weight="bold" fill="#dc2626">counter-case x² − 5x + 4 = (x−1)(x−4):</text><text x="470" y="235" font-size="12.5" fill="#dc2626">roots 1 and 4 sit ON the walls — a·f(1) = 0</text><text x="470" y="253" font-size="12.5" fill="#dc2626">and a·f(4) = 0 fail; D and the axis pass.</text><text x="580" y="285" text-anchor="middle" font-size="12.5" fill="#0f766e">the wall checks are the ones that catch it</text></svg>' },
+    { kind: 'figure', caption: 'The four-condition checklist audited on f(x) = x² − 5x + 6 over the interval (1, 4): all four gates pass (green), while the counter-case x² − 5x + 4 fails exactly the two wall checks — its roots 1 and 4 sit ON the walls of the open interval.', svg: '<svg viewBox="0 0 720 340" role="img" aria-label="Left: parabola x squared minus 5 x plus 6 with both roots inside the walls 1 and 4. Right: the four passing checks and the failing counter-case." xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="720" height="340" fill="#fffdf5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="225" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">f(x) = x² − 5x + 6, both roots inside (1, 4)</text><rect x="121" y="35" width="195" height="205" fill="#ffedd5" opacity="0.45"/><line x1="30" y1="224.6" x2="420" y2="224.6" stroke="#16a34a" stroke-width="2"/><path d="M 30 224.6 L 30 35" stroke="#16a34a" stroke-width="2"/><polyline points="30.0,99.1 43.0,116.3 56.0,132.3 69.0,147.1 82.0,160.6 95.0,172.9 108.0,184.0 121.0,193.8 134.0,202.5 147.0,209.8 160.0,216.0 173.0,220.9 186.0,224.6 199.0,227.1 212.0,228.3 225.0,228.3 238.0,227.1 251.0,224.6 264.0,220.9 277.0,216.0 290.0,209.8 303.0,202.5 316.0,193.8 329.0,184.0 342.0,172.9 355.0,160.6 368.0,147.1 381.0,132.3 394.0,116.3 407.0,99.1 420.0,80.6" fill="none" stroke="#0d9488" stroke-width="2"/><line x1="121" y1="35" x2="121" y2="240" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="316" y1="35" x2="316" y2="240" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="252" text-anchor="end" font-size="13" font-weight="bold" fill="#d97706">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="322" y="252" text-anchor="start" font-size="13" font-weight="bold" fill="#d97706">4</text><circle cx="186" cy="224.6" r="5" fill="#16a34a"/><circle cx="251" cy="224.6" r="5" fill="#16a34a"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="212" text-anchor="middle" font-size="12" fill="#166534">root 2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="251" y="212" text-anchor="middle" font-size="12" fill="#166534">root 3</text><circle cx="218.5" cy="228.3" r="3.5" fill="#0d9488"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="218.5" y="256" text-anchor="middle" font-size="11" fill="#0f766e">axis 2.5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">the four checks for (1, 4)</text><circle cx="470" cy="52" r="9" fill="#16a34a"/><text x="470" y="57" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="488" y="57" font-size="13" fill="#1c1917">D = 25 − 24 = 1 &gt; 0 — real roots</text><circle cx="470" cy="92" r="9" fill="#16a34a"/><text x="470" y="97" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="488" y="97" font-size="13" fill="#1c1917">a·f(1) = 2 &gt; 0 — wall 1 outside</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="488" y="112" font-size="11" fill="#0f766e">a = 1, f(1) = 1 − 5 + 6 = 2</text><circle cx="470" cy="132" r="9" fill="#16a34a"/><text x="470" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="488" y="137" font-size="13" fill="#1c1917">a·f(4) = 2 &gt; 0 — wall 4 outside</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="488" y="152" font-size="11" fill="#0f766e">f(4) = 16 − 20 + 6 = 2</text><circle cx="470" cy="172" r="9" fill="#16a34a"/><text x="470" y="177" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="488" y="177" font-size="13" fill="#1c1917">axis 2.5 ∈ (1, 4) — pair straddles</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="215" font-size="13" font-weight="bold" fill="#dc2626">counter-case x² − 5x + 4 = (x−1)(x−4):</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="235" font-size="12.5" fill="#dc2626">roots 1 and 4 sit ON the walls — a·f(1) = 0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="253" font-size="12.5" fill="#dc2626">and a·f(4) = 0 fail; D and the axis pass.</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="285" text-anchor="middle" font-size="12.5" fill="#0f766e">the wall checks are the ones that catch it</text></svg>' },
     { kind: 'para', text: 'The mirror question — the whole INTERVAL inside the root pair — is cheaper than the system, and the honesty of when it is cheaper matters. For $a > 0$, the interval $(k_1, k_2)$ sits inside the root pair exactly when both wall values are at most zero; no axis check and no discriminant check are needed, because two negative wall reads already force the pair to straddle the interval. The subtlety lives at the endpoints: an open interval forgives a root parked exactly on its wall, a closed one does not.' },
     { kind: 'example', title: 'Find every b for which x² + bx + 4 < 0 throughout the open interval (1, 2)', steps: [
       'This is the mirror question: the INTERVAL must live inside the ROOT PAIR, so both walls must read negative.',
@@ -1150,9 +1150,9 @@ const lesson23: Lesson = {
     { kind: 'callout', tone: 'warn', title: 'One shared ≠ both shared — the exam trap', text: 'The $m$-hunt above is the trap in miniature: TWO values of $m$ produce a shared door, ONE produces a shared pair. An examination option set that offers $m = \\pm 6$ (the square-root reflex on $m^2 = 36$ from misapplied cross-multiplication) is pricing exactly this confusion — at $m = -6$ the equations $x^2 - 6x + 6$ (roots $3 \\pm \\sqrt{3}$) and $x^2 + 6x - 6$ (roots $-3 \\pm \\sqrt{15}$) share nothing. The certificate for "both common" is PROPORTIONALITY, never a squared equation alone; the determinant condition certifies "at least one common", and proportionality is the extra gate that upgrades the verdict.' },
     { kind: 'callout', tone: 'exam', title: 'Where this is examined', text: 'Common roots appear across JEE Main/Advanced, CUET and state CETs in four costumes: the determinant-condition hunt (find the parameter), the proportionality verdict (both roots common — often via the non-real or irrational conjugate notes), the cyclic trio (one shared seat across three equations, the $f(1) = 0$ free root), and the three-equation add-and-subtract census. Single-correct options love the one-shared-both-shared distinction this lesson priced; the EXAM_REGISTRY maps the coverage.' },
 
-    { kind: 'figure', caption: 'The mirror read of x² − 6x + 5 = 0 — roots 1 and 5 mirror about 3; the sum bracket, the product rectangle and the symmetric-read tags are all coefficient reads.', svg: `<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The roots 1 and 5 of x squared minus 6 x plus 5 mirror about 3; the sum bracket, the product rectangle and three symmetric-read tags"><rect x="0" y="0" width="720" height="360" fill="#fffdf5"/><text x="30" y="34" font-size="17" font-weight="bold" fill="#166534">the mirror read of x² − 6x + 5 = 0</text><line x1="60" y1="200" x2="660" y2="200" stroke="#16a34a" stroke-width="1.6"/><path d="M 660 200 l -10 -4 l 0 8 z" fill="#16a34a"/><line x1="135" y1="196" x2="135" y2="204" stroke="#65a30d" stroke-width="1.4"/><line x1="285" y1="196" x2="285" y2="204" stroke="#65a30d" stroke-width="1.4"/><line x1="435" y1="196" x2="435" y2="204" stroke="#65a30d" stroke-width="1.4"/><line x1="585" y1="196" x2="585" y2="204" stroke="#65a30d" stroke-width="1.4"/><text x="135" y="222" font-size="13" fill="#65a30d" text-anchor="middle">0</text><text x="285" y="222" font-size="13" fill="#65a30d" text-anchor="middle">2</text><text x="435" y="222" font-size="13" fill="#65a30d" text-anchor="middle">4</text><text x="585" y="222" font-size="13" fill="#65a30d" text-anchor="middle">6</text><circle cx="210" cy="200" r="6" fill="#16a34a"/><circle cx="510" cy="200" r="6" fill="#16a34a"/><text x="210" y="248" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">α = 1</text><text x="510" y="248" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">β = 5</text><line x1="360" y1="90" x2="360" y2="200" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 4"/><text x="360" y="78" font-size="13" fill="#d97706" text-anchor="middle">mirror x = 3 = −b/2a</text><line x1="210" y1="120" x2="510" y2="120" stroke="#ea580c" stroke-width="1.6"/><path d="M 210 120 l 10 -4 l 0 8 z" fill="#ea580c"/><path d="M 510 120 l -10 -4 l 0 8 z" fill="#ea580c"/><text x="360" y="56" font-size="14" font-weight="bold" fill="#ea580c" text-anchor="middle">S = α + β = 6</text><rect x="530" y="120" width="24" height="24" fill="#5eead4" stroke="#0d9488" stroke-width="1.2"/><rect x="554" y="120" width="24" height="24" fill="#5eead4" stroke="#0d9488" stroke-width="1.2"/><rect x="578" y="120" width="24" height="24" fill="#5eead4" stroke="#0d9488" stroke-width="1.2"/><rect x="602" y="120" width="24" height="24" fill="#5eead4" stroke="#0d9488" stroke-width="1.2"/><rect x="626" y="120" width="24" height="24" fill="#5eead4" stroke="#0d9488" stroke-width="1.2"/><text x="596" y="163" font-size="13" fill="#0f766e" text-anchor="middle">P = αβ = 5</text><text x="596" y="106" font-size="12" fill="#0d9488" text-anchor="middle">the 1 × 5 rectangle</text><text x="470" y="278" font-size="13" fill="#65a30d">α² + β² = S² − 2P = 36 − 10 = 26</text><text x="470" y="300" font-size="13" fill="#65a30d">|α − β| = √(S² − 4P) = √16 = 4</text><text x="470" y="322" font-size="13" fill="#65a30d">1/α + 1/β = S/P = 6/5</text><text x="30" y="278" font-size="13" fill="#65a30d">α / β + β / α =</text><text x="30" y="300" font-size="13" fill="#65a30d">(S² − 2P)/P</text><text x="30" y="322" font-size="13" fill="#65a30d">= 26/5</text><text x="360" y="348" font-size="12" fill="#0d9488" text-anchor="middle">the pair (1, 5) mirrors about 3 — every symmetric read is a coefficient read</text></svg>` },
+    { kind: 'figure', caption: 'The mirror read of x² − 6x + 5 = 0 — roots 1 and 5 mirror about 3; the sum bracket, the product rectangle and the symmetric-read tags are all coefficient reads.', svg: `<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The roots 1 and 5 of x squared minus 6 x plus 5 mirror about 3; the sum bracket, the product rectangle and three symmetric-read tags"><rect x="0" y="0" width="720" height="360" fill="#fffdf5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="34" font-size="17" font-weight="bold" fill="#166534">the mirror read of x² − 6x + 5 = 0</text><line x1="60" y1="200" x2="660" y2="200" stroke="#16a34a" stroke-width="1.6"/><path d="M 660 200 l -10 -4 l 0 8 z" fill="#16a34a"/><line x1="135" y1="196" x2="135" y2="204" stroke="#65a30d" stroke-width="1.4"/><line x1="285" y1="196" x2="285" y2="204" stroke="#65a30d" stroke-width="1.4"/><line x1="435" y1="196" x2="435" y2="204" stroke="#65a30d" stroke-width="1.4"/><line x1="585" y1="196" x2="585" y2="204" stroke="#65a30d" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="222" font-size="13" fill="#65a30d" text-anchor="middle">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="222" font-size="13" fill="#65a30d" text-anchor="middle">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="435" y="222" font-size="13" fill="#65a30d" text-anchor="middle">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="222" font-size="13" fill="#65a30d" text-anchor="middle">6</text><circle cx="210" cy="200" r="6" fill="#16a34a"/><circle cx="510" cy="200" r="6" fill="#16a34a"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="248" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">α = 1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="248" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">β = 5</text><line x1="360" y1="90" x2="360" y2="200" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="78" font-size="13" fill="#d97706" text-anchor="middle">mirror x = 3 = −b/2a</text><line x1="210" y1="120" x2="510" y2="120" stroke="#ea580c" stroke-width="1.6"/><path d="M 210 120 l 10 -4 l 0 8 z" fill="#ea580c"/><path d="M 510 120 l -10 -4 l 0 8 z" fill="#ea580c"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="56" font-size="14" font-weight="bold" fill="#ea580c" text-anchor="middle">S = α + β = 6</text><rect x="530" y="120" width="24" height="24" fill="#5eead4" stroke="#0d9488" stroke-width="1.2"/><rect x="554" y="120" width="24" height="24" fill="#5eead4" stroke="#0d9488" stroke-width="1.2"/><rect x="578" y="120" width="24" height="24" fill="#5eead4" stroke="#0d9488" stroke-width="1.2"/><rect x="602" y="120" width="24" height="24" fill="#5eead4" stroke="#0d9488" stroke-width="1.2"/><rect x="626" y="120" width="24" height="24" fill="#5eead4" stroke="#0d9488" stroke-width="1.2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="596" y="163" font-size="13" fill="#0f766e" text-anchor="middle">P = αβ = 5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="596" y="106" font-size="12" fill="#0d9488" text-anchor="middle">the 1 × 5 rectangle</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="278" font-size="13" fill="#65a30d">α² + β² = S² − 2P = 36 − 10 = 26</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="300" font-size="13" fill="#65a30d">|α − β| = √(S² − 4P) = √16 = 4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="322" font-size="13" fill="#65a30d">1/α + 1/β = S/P = 6/5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="278" font-size="13" fill="#65a30d">α / β + β / α =</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="300" font-size="13" fill="#65a30d">(S² − 2P)/P</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="322" font-size="13" fill="#65a30d">= 26/5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="348" font-size="12" fill="#0d9488" text-anchor="middle">the pair (1, 5) mirrors about 3 — every symmetric read is a coefficient read</text></svg>` },
 
-    { kind: 'figure', caption: 'Two parabolas, one shared door — f₁ = x² − 4x + 3 (doors 1, 3) and f₂ = x² − 2x − 3 (doors −1, 3) meet the axis together at x = 3; the cross condition 6² = 36 = 18 × 2 certifies the share.', svg: `<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The parabolas f1 equals x squared minus 4 x plus 3 with doors 1 and 3, and f2 equals x squared minus 2 x minus 3 with doors minus 1 and 3, sharing the door at 3; the cross condition 6 squared equals 18 times 2"><rect x="0" y="0" width="720" height="380" fill="#fffdf5"/><text x="30" y="30" font-size="17" font-weight="bold" fill="#166534">two parabolas, one shared door: f₁(3) = f₂(3) = 0</text><line x1="60" y1="220" x2="680" y2="220" stroke="#d97706" stroke-width="1.4"/><path d="M 680 220 l -10 -4 l 0 8 z" fill="#d97706"/><line x1="285" y1="40" x2="285" y2="350" stroke="#d97706" stroke-width="1.4"/><path d="M 285 40 l -4 10 l 8 0 z" fill="#d97706"/><line x1="210" y1="216" x2="210" y2="224" stroke="#d97706" stroke-width="1.2"/><line x1="360" y1="216" x2="360" y2="224" stroke="#d97706" stroke-width="1.2"/><line x1="435" y1="216" x2="435" y2="224" stroke="#d97706" stroke-width="1.2"/><line x1="510" y1="216" x2="510" y2="224" stroke="#d97706" stroke-width="1.2"/><line x1="585" y1="216" x2="585" y2="224" stroke="#d97706" stroke-width="1.2"/><text x="210" y="240" font-size="12" fill="#d97706" text-anchor="middle">−1</text><text x="360" y="240" font-size="12" fill="#d97706" text-anchor="middle">1</text><text x="435" y="240" font-size="12" fill="#d97706" text-anchor="middle">2</text><text x="510" y="240" font-size="12" fill="#d97706" text-anchor="middle">3</text><text x="585" y="240" font-size="12" fill="#d97706" text-anchor="middle">4</text><text x="292" y="58" font-size="12" fill="#d97706">y</text><polyline points="247,115 285,160 322,195 360,220 397,235 435,240 472,235 510,220 547,195 585,160 622,115" fill="none" stroke="#16a34a" stroke-width="2.4"/><polyline points="135,120 172,175 210,220 247,255 285,280 322,295 360,300 397,295 435,280 472,255 510,220 547,175 585,120" fill="none" stroke="#0d9488" stroke-width="2.4"/><circle cx="510" cy="220" r="8" fill="none" stroke="#ea580c" stroke-width="2.4"/><circle cx="510" cy="220" r="3" fill="#ea580c"/><circle cx="360" cy="220" r="4.5" fill="#16a34a"/><circle cx="210" cy="220" r="4.5" fill="#0d9488"/><text x="520" y="198" font-size="14" font-weight="bold" fill="#ea580c">shared door x = 3</text><text x="360" y="272" font-size="12" fill="#166534" text-anchor="middle">door 1</text><text x="200" y="272" font-size="12" fill="#0f766e" text-anchor="middle">door −1</text><text x="435" y="262" font-size="12" fill="#166534" text-anchor="middle">f₁ vertex (2, −1)</text><text x="360" y="322" font-size="12" fill="#0f766e" text-anchor="middle">f₂ vertex (1, −4)</text><line x1="470" y1="60" x2="500" y2="60" stroke="#16a34a" stroke-width="2.4"/><text x="508" y="65" font-size="13" fill="#166534">f₁ = x² − 4x + 3 (doors 1, 3)</text><line x1="470" y1="84" x2="500" y2="84" stroke="#0d9488" stroke-width="2.4"/><text x="508" y="89" font-size="13" fill="#0f766e">f₂ = x² − 2x − 3 (doors −1, 3)</text><text x="360" y="371" font-size="13" fill="#0d9488" text-anchor="middle">the crosses: outer 6, inner 18 and 2 — 6² = 36 = 18 × 2, the one-common condition holds</text></svg>` },
+    { kind: 'figure', caption: 'Two parabolas, one shared door — f₁ = x² − 4x + 3 (doors 1, 3) and f₂ = x² − 2x − 3 (doors −1, 3) meet the axis together at x = 3; the cross condition 6² = 36 = 18 × 2 certifies the share.', svg: `<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The parabolas f1 equals x squared minus 4 x plus 3 with doors 1 and 3, and f2 equals x squared minus 2 x minus 3 with doors minus 1 and 3, sharing the door at 3; the cross condition 6 squared equals 18 times 2"><rect x="0" y="0" width="720" height="380" fill="#fffdf5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="30" font-size="17" font-weight="bold" fill="#166534">two parabolas, one shared door: f₁(3) = f₂(3) = 0</text><line x1="60" y1="220" x2="680" y2="220" stroke="#d97706" stroke-width="1.4"/><path d="M 680 220 l -10 -4 l 0 8 z" fill="#d97706"/><line x1="285" y1="40" x2="285" y2="350" stroke="#d97706" stroke-width="1.4"/><path d="M 285 40 l -4 10 l 8 0 z" fill="#d97706"/><line x1="210" y1="216" x2="210" y2="224" stroke="#d97706" stroke-width="1.2"/><line x1="360" y1="216" x2="360" y2="224" stroke="#d97706" stroke-width="1.2"/><line x1="435" y1="216" x2="435" y2="224" stroke="#d97706" stroke-width="1.2"/><line x1="510" y1="216" x2="510" y2="224" stroke="#d97706" stroke-width="1.2"/><line x1="585" y1="216" x2="585" y2="224" stroke="#d97706" stroke-width="1.2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="240" font-size="12" fill="#d97706" text-anchor="middle">−1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="240" font-size="12" fill="#d97706" text-anchor="middle">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="435" y="240" font-size="12" fill="#d97706" text-anchor="middle">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="245" font-size="12" fill="#d97706" text-anchor="middle">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="240" font-size="12" fill="#d97706" text-anchor="middle">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="58" font-size="12" fill="#d97706">y</text><polyline points="247,115 285,160 322,195 360,220 397,235 435,240 472,235 510,220 547,195 585,160 622,115" fill="none" stroke="#16a34a" stroke-width="2"/><polyline points="135,120 172,175 210,220 247,255 285,280 322,295 360,300 397,295 435,280 472,255 510,220 547,175 585,120" fill="none" stroke="#0d9488" stroke-width="2"/><circle cx="510" cy="220" r="8" fill="none" stroke="#ea580c" stroke-width="2"/><circle cx="510" cy="220" r="3" fill="#ea580c"/><circle cx="360" cy="220" r="4.5" fill="#16a34a"/><circle cx="210" cy="220" r="4.5" fill="#0d9488"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="198" font-size="14" font-weight="bold" fill="#ea580c">shared door x = 3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="272" font-size="12" fill="#166534" text-anchor="middle">door 1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="272" font-size="12" fill="#0f766e" text-anchor="middle">door −1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="435" y="262" font-size="12" fill="#166534" text-anchor="middle">f₁ vertex (2, −1)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="322" font-size="12" fill="#0f766e" text-anchor="middle">f₂ vertex (1, −4)</text><line x1="470" y1="60" x2="500" y2="60" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="508" y="65" font-size="13" fill="#166534">f₁ = x² − 4x + 3 (doors 1, 3)</text><line x1="470" y1="84" x2="500" y2="84" stroke="#0d9488" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="508" y="89" font-size="13" fill="#0f766e">f₂ = x² − 2x − 3 (doors −1, 3)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="371" font-size="13" fill="#0d9488" text-anchor="middle">the crosses: outer 6, inner 18 and 2 — 6² = 36 = 18 × 2, the one-common condition holds</text></svg>` },
 
     { kind: 'terms', items: [
       { term: "Viète's relations", def: "The reads $\\alpha + \\beta = -b/a$ and $\\alpha\\beta = c/a$ tying the root pair of $ax^2 + bx + c = 0$ to its coefficients — derived from the factorisation $a(x - \\alpha)(x - \\beta)$ and valid for every root type." },
@@ -1690,16 +1690,16 @@ function chapterArcSvg(): string {
   // two promises below, the D-companion rail, and the exit bar
   const box = (x: number, head: string, sub: string, l1: string, l2: string, l3: string): string =>
     `<rect x="${x}" y="48" width="158" height="96" rx="10" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.6"/>` +
-    `<text x="${x + 79}" y="70" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">${head}</text>` +
-    `<text x="${x + 79}" y="88" font-size="10.5" font-style="italic" text-anchor="middle" fill="#65a30d">${sub}</text>` +
-    `<text x="${x + 79}" y="106" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.9">${l1}</text>` +
-    `<text x="${x + 79}" y="122" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.9">${l2}</text>` +
-    `<text x="${x + 79}" y="138" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.9">${l3}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 79}" y="70" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">${head}</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 79}" y="88" font-size="10.5" font-style="italic" text-anchor="middle" fill="#65a30d">${sub}</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 79}" y="106" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.9">${l1}</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 79}" y="122" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.9">${l2}</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 79}" y="138" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.9">${l3}</text>`
   const arrow = (x0: number): string =>
     `<line x1="${x0}" y1="96" x2="${x0 + 9}" y2="96" stroke="#d97706" stroke-width="2"/>` +
     `<polygon points="${x0 + 14},96 ${x0 + 7},92.5 ${x0 + 7},99.5" fill="#d97706"/>`
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The chapter wiring diagram. Four lesson boxes ride the amber arc road: 2.1 the vertex prices the expression, 2.2 the sign diagram fences it, 2.3 Viète's reads mine the roots, 2.4 the k-system locates them. Two promise nodes below: 2.1's x plus 1 over x at least 2 waits for chapter 4's AM-GM; 2.2's interleaving gem is cashed at depth by 2.4's census. A teal rail records the discriminant as the constant companion across all four lessons, and the orange exit bar hands the negative-discriminant doors to chapter 3's complex rung.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the chapter as one machine — the quadratic interrogated four ways</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the chapter as one machine — the quadratic interrogated four ways</text>
   ${box(12, '2.1 · the vertex', 'the EXPRESSION priced', 'completion · vertex/range', 'six sign cases · always-sign', 'D-method ranges')}
   ${arrow(172)}
   ${box(186, '2.2 · the sign diagram', 'the expression FENCED', 'between-roots law · flips', 'domain of an equation', 'the four-condition bridge')}
@@ -1710,17 +1710,17 @@ function chapterArcSvg(): string {
   <path d="M91 144 L162 164" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
   <path d="M265 144 L542 164" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
   <rect x="12" y="164" width="300" height="56" rx="8" fill="#d97706" fill-opacity="0.07" stroke="#d97706" stroke-width="1.3"/>
-  <text x="162" y="182" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">the promise forward</text>
-  <text x="162" y="198" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.92">2.1\u2019s x + 1/x \u2265 2 \u2014 chapter 4\u2019s AM\u2013GM</text>
-  <text x="162" y="213" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.92">will re-derive it from a second engine</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="182" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">the promise forward</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="198" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.92">2.1\u2019s x + 1/x \u2265 2 \u2014 chapter 4\u2019s AM\u2013GM</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="213" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.92">will re-derive it from a second engine</text>
   <rect x="392" y="164" width="300" height="56" rx="8" fill="#d97706" fill-opacity="0.07" stroke="#d97706" stroke-width="1.3"/>
-  <text x="542" y="182" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">the promise cashed late</text>
-  <text x="542" y="198" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.92">2.2 proved the interleaving gem \u2014</text>
-  <text x="542" y="213" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.92">2.4 ran the census at depth</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="542" y="182" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">the promise cashed late</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="542" y="198" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.92">2.2 proved the interleaving gem \u2014</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="542" y="213" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.92">2.4 ran the census at depth</text>
   <rect x="12" y="228" width="680" height="34" rx="8" fill="#0d9488" fill-opacity="0.07" stroke="#0d9488" stroke-width="1.4"/>
-  <text x="352" y="249" font-size="11" text-anchor="middle" fill="#0f766e">D = b\u00b2 \u2212 4ac \u2014 the constant companion: sign verdicts \u00b7 fence counts \u00b7 repeated seats \u00b7 the D-skip honesty</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="249" font-size="11" text-anchor="middle" fill="#0f766e">D = b\u00b2 \u2212 4ac \u2014 the constant companion: sign verdicts \u00b7 fence counts \u00b7 repeated seats \u00b7 the D-skip honesty</text>
   <rect x="12" y="282" width="680" height="34" rx="8" fill="#ea580c" fill-opacity="0.07" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="352" y="303" font-size="11" text-anchor="middle" fill="#ea580c">the exit: the D &lt; 0 doors get theirs \u2014 chapter 3 climbs the complex rung \u00b7 the hall prices one machine with four questions</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="303" font-size="11" text-anchor="middle" fill="#ea580c">the exit: the D &lt; 0 doors get theirs \u2014 chapter 3 climbs the complex rung \u00b7 the hall prices one machine with four questions</text>
 </svg>`
 }
 
@@ -1736,7 +1736,7 @@ function fourReadingsSvg(): string {
     if (y <= 3.85) pts.push(`${px(x).toFixed(1)},${py(y).toFixed(1)}`)
   }
   const legendRow = (y: number, color: string, label: string, sub: string): string =>
-    `<circle cx="478" cy="${y - 4}" r="5" fill="${color}"/><text x="488" y="${y}" font-size="11.5" font-weight="700" fill="currentColor">${label}</text><text x="488" y="${y + 15}" font-size="10.5" fill="currentColor" opacity="0.85">${sub}</text>`
+    `<circle cx="478" cy="${y - 4}" r="5" fill="${color}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="488" y="${y}" font-size="11.5" font-weight="700" fill="currentColor">${label}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="488" y="${y + 15}" font-size="10.5" fill="currentColor" opacity="0.85">${sub}</text>`
   // the negative region between the curve and the axis, drawn as the
   // TRUE region path (the curve itself bounds it) so the axis tick labels
   // 1, 2, 3 sit outside the shading
@@ -1744,29 +1744,29 @@ function fourReadingsSvg(): string {
   for (let x = 1; x <= 3 + 1e-9; x += 0.08) bandPts.push(`${px(x).toFixed(1)},${py((x - 1) * (x - 3)).toFixed(1)}`)
   const bandPath = `M${px(1).toFixed(1)},${OY} L${bandPts.join(' L')} Z`
   return `<svg viewBox="0 0 720 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One machine carrying all four readings: the parabola y equals x squared minus 4x plus 3 with vertex at (2, minus 1) and range bracket minus 1 to infinity; the zeros 1 and 3 fenced with the negative band shaded between them; the Viète tags S equals 4 and P equals 3 in the legend; the walls 0 and 4 with a times f positive at both, and both doors inside the interval 0 to 4 marked by the bottom bracket. The legend lists the four readings with their verdicts on this machine.">
-  <text x="250" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one machine, four readings \u2014 y = x\u00b2 \u2212 4x + 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one machine, four readings \u2014 y = x\u00b2 \u2212 4x + 3</text>
   <g stroke="currentColor" stroke-width="0.8" opacity="0.6">
     <path d="M${px(-0.5)} ${OY}H${px(4.5)}"/>
     <path d="M${OX} ${py(3.8)}V${py(-1.2)}"/>
   </g>
-  <g font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.85">
-    <text x="${px(0) - 10}" y="${OY + 19}" text-anchor="end">0</text>
-    <text x="${px(1)}" y="${OY + 19}">1</text>
-    <text x="${px(2)}" y="${OY + 19}">2</text>
-    <text x="${px(3)}" y="${OY + 19}">3</text>
-    <text x="${px(4)}" y="${OY + 19}">4</text>
-    <text x="${OX - 10}" y="${py(-1) + 4}" text-anchor="end">\u22121</text>
-  </g>
   <path d="${bandPath}" fill="#dc2626" fill-opacity="0.09" stroke="none"/>
-  <text x="${px(2)}" y="276" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">f &lt; 0</text>
+  <g font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.85">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 10}" y="${OY + 19}" text-anchor="end">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1)}" y="${OY + 19}">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="${OY + 19}">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(3)}" y="${OY + 19}">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(4)}" y="${OY + 19}">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 10}" y="${py(-1) + 4}" text-anchor="end">\u22121</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="276" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">f &lt; 0</text>
   <g font-size="12" font-weight="700" fill="#16a34a">
-    <text x="${px(0.55)}" y="226">+</text>
-    <text x="${px(3.6)}" y="226">+</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0.55)}" y="226">+</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(3.6)}" y="226">+</text>
   </g>
   <path d="M${px(4)} ${py(3.5)}V244 M${px(4)} 262V294" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/>
-  <text x="256" y="60" font-size="10.5" text-anchor="start" fill="#0f766e">a\u00b7f(0) = 3 &gt; 0</text>
-  <text x="418" y="60" font-size="10.5" text-anchor="end" fill="#0f766e">a\u00b7f(4) = 3 &gt; 0</text>
-  <g stroke="#16a34a" fill="none" stroke-width="2.4">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="60" font-size="10.5" text-anchor="start" fill="#0f766e">a\u00b7f(0) = 3 &gt; 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="418" y="60" font-size="10.5" text-anchor="end" fill="#0f766e">a\u00b7f(4) = 3 &gt; 0</text>
+  <g stroke="#16a34a" fill="none" stroke-width="2">
     <polyline points="${pts.join(' ')}"/>
   </g>
   <g fill="#ea580c">
@@ -1774,21 +1774,21 @@ function fourReadingsSvg(): string {
     <circle cx="${px(3)}" cy="${OY}" r="4"/>
   </g>
   <circle cx="${px(2)}" cy="${py(-1)}" r="4.5" fill="#d97706"/>
-  <text x="${px(2)}" y="308" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">vertex (2, \u22121) \u00b7 range [\u22121, \u221e)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="308" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">vertex (2, \u22121) \u00b7 range [\u22121, \u221e)</text>
   <path d="M${px(0)} 320H${px(4)} M${px(0)} 317V323 M${px(4)} 317V323" stroke="#0d9488" stroke-width="1.4" fill="none"/>
-  <text x="${px(2)}" y="336" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">both doors inside (0, 4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="336" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">both doors inside (0, 4)</text>
   <g font-size="12.5" font-weight="700" fill="currentColor">
-    <text x="472" y="48">the four readings</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="48">the four readings</text>
   </g>
   ${legendRow(72, '#16a34a', '2.1 \u00b7 the vertex read', 'range [\u22121, \u221e), vertex (2, \u22121)')}
   ${legendRow(108, '#dc2626', '2.2 \u00b7 the sign read', 'f &lt; 0 exactly on (1, 3)')}
   ${legendRow(144, '#d97706', '2.3 \u00b7 the Vi\u00e8te read', 'S = 4, P = 3, |\u03b1 \u2212 \u03b2| = 2')}
   ${legendRow(180, '#0d9488', '2.4 \u00b7 the location read', 'a\u00b7f(0) &gt; 0, a\u00b7f(4) &gt; 0, seat 2 \u2208 (0, 4)')}
   <g font-size="11.5" fill="currentColor" opacity="0.92">
-    <text x="472" y="216">the same machine answers</text>
-    <text x="472" y="232">all four \u2014 every chapter</text>
-    <text x="472" y="248">question is one of these</text>
-    <text x="472" y="264">readings wearing a costume.</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="216">the same machine answers</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="232">all four \u2014 every chapter</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="248">question is one of these</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="264">readings wearing a costume.</text>
   </g>
 </svg>`
 }

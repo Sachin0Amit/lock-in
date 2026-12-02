@@ -99,7 +99,7 @@ function squeezeLadderSvg(): string {
   const TARGET = 2.665144142690 // 2^{sqrt 2}
 
   const rail = (y: number) =>
-    `<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" stroke="#16a34a" stroke-width="2.2"/>`
+    `<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" stroke="#16a34a" stroke-width="2"/>`
   const tick = (x: number, y: number) =>
     `<line x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 6}" stroke="#16a34a" stroke-width="2"/>`
   const bracket = (xL: number, xR: number, y: number) =>
@@ -115,14 +115,14 @@ function squeezeLadderSvg(): string {
   const targetR1 = v1Px(TARGET)
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The squeeze ladder for two to the square root of two. Two magnified rungs are drawn. Rung one shows an index rail from 1.41 to 1.42 with an amber magnifier window around the sub-window 1.4142 to 1.4143, and a value rail beneath it from 2.657372 to 2.675855 carrying an amber window at the tight band and an orange target dot at 2.665144; a bracket underneath reads band width 0.018483. Rung two magnifies the window one hundred times: an index rail from 1.4142 to 1.4143 with the square root of two marked by a dot at 1.4142136 between the end ticks, and a value rail from 2.665119 to 2.665304 with the target dot at 2.6651441427 and a bracket reading band width 0.000185. Dashed teal trumpet lines join the tiny rung-one window to the full rung-two rail, and dashed amber connectors map each index tick to its value tick. The caption reads: each rung magnifies one hundred times, the brackets nest, and the pinned target is 2.6651441427.">
-  <text x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the squeeze ladder: two brackets pin 2^√2 — each rung magnifies ×100</text>
-  <text x="${W / 2}" y="${R1LBL_Y}" font-size="11" font-weight="600" text-anchor="middle" fill="#0d9488">rung 1 · the wide bracket on the window [1.41, 1.42]</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the squeeze ladder: two brackets pin 2^√2 — each rung magnifies ×100</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${R1LBL_Y}" font-size="11" font-weight="600" text-anchor="middle" fill="#0d9488">rung 1 · the wide bracket on the window [1.41, 1.42]</text>
   ${rail(R1IDX_Y)}
   ${tick(i1Px(I1_LO), R1IDX_Y)}
   ${tick(i1Px(I1_HI), R1IDX_Y)}
   <rect x="${(zoomIdxL - 3).toFixed(1)}" y="${R1IDX_Y - 8}" width="${(zoomIdxR - zoomIdxL + 6).toFixed(1)}" height="16" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
-  <text x="${i1Px(I1_LO)}" y="${R1TICK_Y}" font-size="11" text-anchor="middle" fill="#166534">1.41</text>
-  <text x="${i1Px(I1_HI)}" y="${R1TICK_Y}" font-size="11" text-anchor="middle" fill="#166534">1.42</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${i1Px(I1_LO)}" y="${R1TICK_Y}" font-size="11" text-anchor="middle" fill="#166534">1.41</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${i1Px(I1_HI)}" y="${R1TICK_Y}" font-size="11" text-anchor="middle" fill="#166534">1.42</text>
   <line x1="${i1Px(I1_LO)}" y1="108" x2="${i1Px(I1_LO)}" y2="148" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>
   <line x1="${i1Px(I1_HI)}" y1="108" x2="${i1Px(I1_HI)}" y2="148" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>
   ${rail(R1VAL_Y)}
@@ -130,32 +130,32 @@ function squeezeLadderSvg(): string {
   ${tick(v1Px(V1_HI), R1VAL_Y)}
   <rect x="${(zoomValL - 3).toFixed(1)}" y="${R1VAL_Y - 8}" width="${(zoomValR - zoomValL + 6).toFixed(1)}" height="16" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
   <circle cx="${targetR1.toFixed(1)}" cy="${R1VAL_Y}" r="4.5" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>
-  <text x="${targetR1.toFixed(1)}" y="${R1VAL_Y - 13}" font-size="9.5" text-anchor="middle" fill="#ea580c">2.665144…</text>
-  <text x="${v1Px(V1_LO)}" y="${R1VTICK_Y}" font-size="11" text-anchor="middle" fill="#65a30d">2.657372</text>
-  <text x="${v1Px(V1_HI)}" y="${R1VTICK_Y}" font-size="11" text-anchor="middle" fill="#65a30d">2.675855</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${targetR1.toFixed(1)}" y="${R1VAL_Y - 13}" font-size="9.5" text-anchor="middle" fill="#ea580c">2.665144…</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${v1Px(V1_LO)}" y="${R1VTICK_Y}" font-size="11" text-anchor="middle" fill="#65a30d">2.657372</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${v1Px(V1_HI)}" y="${R1VTICK_Y}" font-size="11" text-anchor="middle" fill="#65a30d">2.675855</text>
   ${bracket(X0, X1, R1BRK_Y)}
-  <text x="${W / 2}" y="${R1BRKLBL_Y}" font-size="10" text-anchor="middle" fill="#d97706">band width 0.018483</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${R1BRKLBL_Y}" font-size="10" text-anchor="middle" fill="#d97706">band width 0.018483</text>
   <line x1="${zoomIdxL.toFixed(1)}" y1="${R1IDX_Y + 8}" x2="${X0}" y2="${R2IDX_Y - 8}" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5 4"/>
   <line x1="${zoomIdxR.toFixed(1)}" y1="${R1IDX_Y + 8}" x2="${X1}" y2="${R2IDX_Y - 8}" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="330" y="124" font-size="10" text-anchor="middle" fill="#0f766e">magnify ×100</text>
-  <text x="${W / 2}" y="${R2LBL_Y}" font-size="11" font-weight="600" text-anchor="middle" fill="#0d9488">rung 2 · the magnified window [1.4142, 1.4143]</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="124" font-size="10" text-anchor="middle" fill="#0f766e">magnify ×100</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${R2LBL_Y}" font-size="11" font-weight="600" text-anchor="middle" fill="#0d9488">rung 2 · the magnified window [1.4142, 1.4143]</text>
   ${rail(R2IDX_Y)}
   ${tick(i2Px(I2_LO), R2IDX_Y)}
   ${tick(i2Px(I2_HI), R2IDX_Y)}
   <circle cx="${i2Px(SQ2).toFixed(1)}" cy="${R2IDX_Y}" r="4.5" fill="#fef3c7" stroke="#166534" stroke-width="2"/>
-  <text x="${i2Px(SQ2).toFixed(1)}" y="${R2IDX_Y - 18}" font-size="10" text-anchor="middle" fill="#166534">√2 ≈ 1.4142136</text>
-  <text x="${i2Px(I2_LO)}" y="${R2TICK_Y}" font-size="11" text-anchor="middle" fill="#166534">1.4142</text>
-  <text x="${i2Px(I2_HI)}" y="${R2TICK_Y}" font-size="11" text-anchor="middle" fill="#166534">1.4143</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${i2Px(SQ2).toFixed(1)}" y="${R2IDX_Y - 18}" font-size="10" text-anchor="middle" fill="#166534">√2 ≈ 1.4142136</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${i2Px(I2_LO)}" y="${R2TICK_Y}" font-size="11" text-anchor="middle" fill="#166534">1.4142</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${i2Px(I2_HI)}" y="${R2TICK_Y}" font-size="11" text-anchor="middle" fill="#166534">1.4143</text>
   <line x1="${i2Px(SQ2).toFixed(1)}" y1="${R2IDX_Y + 6}" x2="${v2Px(TARGET).toFixed(1)}" y2="${R2VAL_Y - 6}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>
   ${rail(R2VAL_Y)}
   ${tick(v2Px(V2_LO), R2VAL_Y)}
   ${tick(v2Px(V2_HI), R2VAL_Y)}
   <circle cx="${v2Px(TARGET).toFixed(1)}" cy="${R2VAL_Y}" r="4.5" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>
-  <text x="${v2Px(TARGET).toFixed(1)}" y="${R2VTICK_Y}" font-size="9.5" text-anchor="middle" fill="#ea580c">2.6651441427…</text>
-  <text x="${v2Px(V2_LO)}" y="${R2VTICK_Y}" font-size="11" text-anchor="middle" fill="#65a30d">2.665119</text>
-  <text x="${v2Px(V2_HI)}" y="${R2VTICK_Y}" font-size="11" text-anchor="middle" fill="#65a30d">2.665304</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${v2Px(TARGET).toFixed(1)}" y="${R2VTICK_Y}" font-size="9.5" text-anchor="middle" fill="#ea580c">2.6651441427…</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${v2Px(V2_LO)}" y="${R2VTICK_Y}" font-size="11" text-anchor="middle" fill="#65a30d">2.665119</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${v2Px(V2_HI)}" y="${R2VTICK_Y}" font-size="11" text-anchor="middle" fill="#65a30d">2.665304</text>
   ${bracket(X0, X1, R2BRK_Y)}
-  <text x="${W / 2}" y="${R2BRKLBL_Y}" font-size="10" text-anchor="middle" fill="#d97706">band width 0.000185</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${R2BRKLBL_Y}" font-size="10" text-anchor="middle" fill="#d97706">band width 0.000185</text>
 </svg>`
   return s
 }
@@ -219,7 +219,7 @@ function familyPortraitSvg(): string {
   // curves; the caption names it as the mirror of the labelled 0.2^{0.5}.
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The exponential family portrait: the five curves y equals 8 to the x, y equals 5 to the x and y equals 3 to the x rising, and y equals 0.4 to the x and y equals 0.2 to the x falling, all through the shared point (0, 1). The x-axis runs from −1 to 1.2 and the y-axis from −0.5 to 3. Sample dots at x = 0.5 carry the values 2.828, 2.236, 1.732, 0.632 and 0.447; the dots at x = −0.5 carry 2.236, 1.581, 0.577 and 0.354, plus the unlabelled mirror dot 0.447. A legend box names each curve. The caption teaches: a steeper base gives a steeper curve in both directions, and every legal base passes through the one shared point (0, 1).">
-  <text x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the exponential family portrait: five bases, one shared point (0, 1)</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the exponential family portrait: five bases, one shared point (0, 1)</text>`
   // faint grid
   for (const gx of [-0.5, 0.5, 1]) {
     s += `<line x1="${xPx(gx).toFixed(1)}" y1="${PT}" x2="${xPx(gx).toFixed(1)}" y2="${PB}" stroke="#5eead4" stroke-width="1.2"/>`
@@ -228,41 +228,41 @@ function familyPortraitSvg(): string {
     s += `<line x1="${PL}" y1="${yPx(gy).toFixed(1)}" x2="${PR}" y2="${yPx(gy).toFixed(1)}" stroke="#5eead4" stroke-width="1.2"/>`
   }
   // axes
-  s += `<line x1="${PL}" y1="${yPx(0).toFixed(1)}" x2="${PR}" y2="${yPx(0).toFixed(1)}" stroke="#16a34a" stroke-width="2.2"/>`
-  s += `<line x1="${xPx(0).toFixed(1)}" y1="${PT}" x2="${xPx(0).toFixed(1)}" y2="${PB}" stroke="#16a34a" stroke-width="2.2"/>`
+  s += `<line x1="${PL}" y1="${yPx(0).toFixed(1)}" x2="${PR}" y2="${yPx(0).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
+  s += `<line x1="${xPx(0).toFixed(1)}" y1="${PT}" x2="${xPx(0).toFixed(1)}" y2="${PB}" stroke="#16a34a" stroke-width="2"/>`
   // axis tick labels
   for (const tx of [-1, -0.5, 0.5, 1, 1.2]) {
-    s += `<text x="${xPx(tx).toFixed(1)}" y="${yPx(0) + 15}" font-size="10" text-anchor="middle" fill="#166534">${tx}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xPx(tx).toFixed(1)}" y="${yPx(0) + 15}" font-size="10" text-anchor="middle" fill="#166534">${tx}</text>`
   }
   for (const ty of [0.5, 1, 1.5, 2, 2.5]) {
-    s += `<text x="${PL - 8}" y="${(yPx(ty) + 3.5).toFixed(1)}" font-size="10" text-anchor="end" fill="#166534">${ty}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PL - 8}" y="${(yPx(ty) + 3.5).toFixed(1)}" font-size="10" text-anchor="end" fill="#166534">${ty}</text>`
   }
-  s += `<text x="${xPx(0) + 6}" y="${PT + 8}" font-size="11" fill="#166534">y</text>`
-  s += `<text x="${PR + 8}" y="${yPx(0) + 4}" font-size="11" text-anchor="middle" fill="#166534">x</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xPx(0) + 6}" y="${PT + 8}" font-size="11" fill="#166534">y</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PR + 8}" y="${yPx(0) + 4}" font-size="11" text-anchor="middle" fill="#166534">x</text>`
   // curves
   for (const [b, color] of CURVES) {
-    s += `<path d="${pathFor(b)}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/>`
+    s += `<path d="${pathFor(b)}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>`
   }
   // sample dots + labels
   for (const smp of SAMPLES) {
     const px = xPx(smp.x)
     const py = yPx(Math.pow(smp.b, smp.x))
     s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="#ffffff" stroke="${CURVES.find((c) => c[0] === smp.b)![1]}" stroke-width="1.6"/>`
-    s += `<text x="${(px + smp.dx).toFixed(1)}" y="${(py + smp.dy).toFixed(1)}" font-size="9.5" text-anchor="${smp.anchor}" fill="${CURVES.find((c) => c[0] === smp.b)![1]}">${smp.label}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(px + smp.dx).toFixed(1)}" y="${(py + smp.dy).toFixed(1)}" font-size="9.5" text-anchor="${smp.anchor}" fill="${CURVES.find((c) => c[0] === smp.b)![1]}">${smp.label}</text>`
   }
   // the unlabelled mirror dot 5^{-0.5} = 0.447
   s += `<circle cx="${xPx(-0.5).toFixed(1)}" cy="${yPx(Math.pow(5, -0.5)).toFixed(1)}" r="3.2" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>`
   // the shared point (0, 1) — label rides in the verified clear pocket left of the
   // y-axis, with a leader to the point (the five curves crowd the point itself)
-  s += `<circle cx="${xPx(0).toFixed(1)}" cy="${yPx(1).toFixed(1)}" r="5" fill="#fef3c7" stroke="#166534" stroke-width="2.4"/>`
+  s += `<circle cx="${xPx(0).toFixed(1)}" cy="${yPx(1).toFixed(1)}" r="5" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`
   s += `<line x1="146" y1="252" x2="330" y2="265" stroke="#d97706" stroke-width="1.2"/>`
-  s += `<text x="110" y="250" font-size="10" fill="#166534">(0, 1)</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="250" font-size="10" fill="#166534">(0, 1)</text>`
   // legend (verified clear pocket)
   s += `<rect x="240" y="42" width="128" height="56" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>`
   let ly = 52
   for (const [b, color, name] of CURVES) {
-    s += `<line x1="246" y1="${ly}" x2="258" y2="${ly}" stroke="${color}" stroke-width="2.4"/>`
-    s += `<text x="262" y="${ly + 3.5}" font-size="10" fill="#166534">${name}</text>`
+    s += `<line x1="246" y1="${ly}" x2="258" y2="${ly}" stroke="${color}" stroke-width="2"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262" y="${ly + 3.5}" font-size="10" fill="#166534">${name}</text>`
     ly += 10
   }
   s += `</svg>`
@@ -294,8 +294,8 @@ function raceSvg(): string {
   const C2 = 9.9395351414
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The race between y equals 2 to the x and y equals x cubed, drawn in two true-to-scale windows. Window one, x from 0 to 2.6 and y from 0 to 16: the green exponential 2 to the x starts above the amber cubic at x = 0 and x = 1, the cubic overtakes at the crossing dot x ≈ 1.3735, and the cubic is above through the integers 2 to 9. Window two, x from 8 to 11 and y from 0 to 2100: the cubic leads at x = 9 where 512 is below 729, the exponential retakes the lead at the second crossing dot x ≈ 9.9395, and at x = 10 the value 1024 beats 1000. The caption reads: the slow starter wins the long run.">
-  <text x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the race: y = 2^x against y = x³ — the slow starter wins the long run</text>
-  <text x="${W / 2}" y="46" font-size="11" font-weight="600" text-anchor="middle" fill="#0d9488">window 1 · the start — x from 0 to 2.6, y from 0 to 16</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the race: y = 2^x against y = x³ — the slow starter wins the long run</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="46" font-size="11" font-weight="600" text-anchor="middle" fill="#0d9488">window 1 · the start — x from 0 to 2.6, y from 0 to 16</text>`
   // window 1 grid + axes
   for (const gx of [0.5, 1, 1.5, 2, 2.5]) {
     s += `<line x1="${axPx(gx).toFixed(1)}" y1="${A_PT}" x2="${axPx(gx).toFixed(1)}" y2="${A_PB}" stroke="#5eead4" stroke-width="1.2"/>`
@@ -303,13 +303,13 @@ function raceSvg(): string {
   for (const gy of [4, 8, 12]) {
     s += `<line x1="${A_PL}" y1="${ayPx(gy).toFixed(1)}" x2="${A_PR}" y2="${ayPx(gy).toFixed(1)}" stroke="#5eead4" stroke-width="1.2"/>`
   }
-  s += `<line x1="${A_PL}" y1="${A_PB}" x2="${A_PR}" y2="${A_PB}" stroke="#16a34a" stroke-width="2.2"/>`
-  s += `<line x1="${A_PL}" y1="${A_PT}" x2="${A_PL}" y2="${A_PB}" stroke="#16a34a" stroke-width="2.2"/>`
+  s += `<line x1="${A_PL}" y1="${A_PB}" x2="${A_PR}" y2="${A_PB}" stroke="#16a34a" stroke-width="2"/>`
+  s += `<line x1="${A_PL}" y1="${A_PT}" x2="${A_PL}" y2="${A_PB}" stroke="#16a34a" stroke-width="2"/>`
   for (const tx of [0.5, 1, 1.5, 2, 2.5]) {
-    s += `<text x="${axPx(tx).toFixed(1)}" y="${A_PB + 16}" font-size="10" text-anchor="middle" fill="#166534">${tx}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${axPx(tx).toFixed(1)}" y="${A_PB + 16}" font-size="10" text-anchor="middle" fill="#166534">${tx}</text>`
   }
   for (const ty of [4, 8, 12]) {
-    s += `<text x="${A_PL - 8}" y="${(ayPx(ty) + 3.5).toFixed(1)}" font-size="10" text-anchor="end" fill="#166534">${ty}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${A_PL - 8}" y="${(ayPx(ty) + 3.5).toFixed(1)}" font-size="10" text-anchor="end" fill="#166534">${ty}</text>`
   }
   // window 1 curves
   {
@@ -322,35 +322,35 @@ function raceSvg(): string {
       const y3 = x * x * x
       if (y3 <= 16) d2 += `${d2 === '' ? 'M' : 'L'}${axPx(x).toFixed(1)},${ayPx(y3).toFixed(1)} `
     }
-    s += `<path d="${d1.trim()}" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>`
-    s += `<path d="${d2.trim()}" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>`
+    s += `<path d="${d1.trim()}" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>`
+    s += `<path d="${d2.trim()}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>`
   }
-  s += `<text x="600" y="302" font-size="10.5" fill="#16a34a">y = 2^x</text>`
-  s += `<text x="392" y="262" font-size="10.5" fill="#d97706">y = x³</text>
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="302" font-size="10.5" fill="#16a34a">y = 2^x</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="392" y="262" font-size="10.5" fill="#d97706">y = x³</text>
   <line x1="412" y1="268" x2="436" y2="298" stroke="#d97706" stroke-width="1.2"/>`
   // crossing 1 + witness dots
   s += `<circle cx="${axPx(C1).toFixed(1)}" cy="${ayPx(Math.pow(2, C1)).toFixed(1)}" r="4.5" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`
   s += `<line x1="${(axPx(C1) + 6).toFixed(1)}" y1="${(ayPx(Math.pow(2, C1)) - 6).toFixed(1)}" x2="${(axPx(C1) + 34).toFixed(1)}" y2="${(ayPx(Math.pow(2, C1)) + 12).toFixed(1)}" stroke="#d97706" stroke-width="1.2"/>`
-  s += `<text x="${axPx(C1) + 66}" y="${ayPx(Math.pow(2, C1)) + 17}" font-size="10" text-anchor="middle" fill="#166534">x ≈ 1.3735</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${axPx(C1) + 66}" y="${ayPx(Math.pow(2, C1)) + 17}" font-size="10" text-anchor="middle" fill="#166534">x ≈ 1.3735</text>`
   s += `<circle cx="${axPx(1).toFixed(1)}" cy="${ayPx(2).toFixed(1)}" r="3" fill="#16a34a"/>`
   s += `<circle cx="${axPx(1).toFixed(1)}" cy="${ayPx(1).toFixed(1)}" r="3" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>`
   s += `<circle cx="${axPx(2).toFixed(1)}" cy="${ayPx(4).toFixed(1)}" r="3" fill="#16a34a"/>`
   s += `<circle cx="${axPx(2).toFixed(1)}" cy="${ayPx(8).toFixed(1)}" r="3" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>`
   // window 2
-  s += `<text x="${W / 2}" y="428" font-size="11" font-weight="600" text-anchor="middle" fill="#0d9488">window 2 · the long run — x from 8 to 11, y from 0 to 2100</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="428" font-size="11" font-weight="600" text-anchor="middle" fill="#0d9488">window 2 · the long run — x from 8 to 11, y from 0 to 2100</text>`
   for (const gx of [9, 10]) {
     s += `<line x1="${bxPx(gx).toFixed(1)}" y1="${B_PT}" x2="${bxPx(gx).toFixed(1)}" y2="${B_PB}" stroke="#5eead4" stroke-width="1.2"/>`
   }
   for (const gy of [500, 1000, 1500, 2000]) {
     s += `<line x1="${B_PL}" y1="${byPx(gy).toFixed(1)}" x2="${B_PR}" y2="${byPx(gy).toFixed(1)}" stroke="#5eead4" stroke-width="1.2"/>`
   }
-  s += `<line x1="${B_PL}" y1="${B_PB}" x2="${B_PR}" y2="${B_PB}" stroke="#16a34a" stroke-width="2.2"/>`
-  s += `<line x1="${B_PL}" y1="${B_PT}" x2="${B_PL}" y2="${B_PB}" stroke="#16a34a" stroke-width="2.2"/>`
+  s += `<line x1="${B_PL}" y1="${B_PB}" x2="${B_PR}" y2="${B_PB}" stroke="#16a34a" stroke-width="2"/>`
+  s += `<line x1="${B_PL}" y1="${B_PT}" x2="${B_PL}" y2="${B_PB}" stroke="#16a34a" stroke-width="2"/>`
   for (const tx of [8, 9, 10, 11]) {
-    s += `<text x="${bxPx(tx).toFixed(1)}" y="${B_PB + 16}" font-size="10" text-anchor="middle" fill="#166534">${tx}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bxPx(tx).toFixed(1)}" y="${B_PB + 16}" font-size="10" text-anchor="middle" fill="#166534">${tx}</text>`
   }
   for (const ty of [500, 1000, 1500, 2000]) {
-    s += `<text x="${B_PL - 8}" y="${(byPx(ty) + 3.5).toFixed(1)}" font-size="10" text-anchor="end" fill="#166534">${ty}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${B_PL - 8}" y="${(byPx(ty) + 3.5).toFixed(1)}" font-size="10" text-anchor="end" fill="#166534">${ty}</text>`
   }
   {
     let d1 = ''
@@ -361,15 +361,15 @@ function raceSvg(): string {
       d1 += `${i === 0 ? 'M' : 'L'}${bxPx(x).toFixed(1)},${byPx(Math.pow(2, x)).toFixed(1)} `
       d2 += `${i === 0 ? 'M' : 'L'}${bxPx(x).toFixed(1)},${byPx(x * x * x).toFixed(1)} `
     }
-    s += `<path d="${d1.trim()}" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>`
-    s += `<path d="${d2.trim()}" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>`
+    s += `<path d="${d1.trim()}" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>`
+    s += `<path d="${d2.trim()}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>`
   }
-  s += `<text x="560" y="470" font-size="10.5" text-anchor="end" fill="#16a34a">y = 2^x</text>`
-  s += `<text x="655" y="545" font-size="10.5" text-anchor="end" fill="#d97706">y = x³</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="470" font-size="10.5" text-anchor="end" fill="#16a34a">y = 2^x</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="545" font-size="10.5" text-anchor="end" fill="#d97706">y = x³</text>`
   // crossing 2 + witness dots
   s += `<circle cx="${bxPx(C2).toFixed(1)}" cy="${byPx(Math.pow(2, C2)).toFixed(1)}" r="4.5" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`
   s += `<line x1="${(bxPx(C2) + 8).toFixed(1)}" y1="${(byPx(Math.pow(2, C2)) + 5).toFixed(1)}" x2="${(bxPx(C2) + 14).toFixed(1)}" y2="${(byPx(Math.pow(2, C2)) + 13).toFixed(1)}" stroke="#d97706" stroke-width="1.2"/>`
-  s += `<text x="${bxPx(C2) + 24}" y="${byPx(Math.pow(2, C2)) + 22}" font-size="10" fill="#166534">x ≈ 9.9395</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bxPx(C2) + 24}" y="${byPx(Math.pow(2, C2)) + 22}" font-size="10" fill="#166534">x ≈ 9.9395</text>`
   s += `<circle cx="${bxPx(9).toFixed(1)}" cy="${byPx(512).toFixed(1)}" r="3" fill="#16a34a"/>`
   s += `<circle cx="${bxPx(9).toFixed(1)}" cy="${byPx(729).toFixed(1)}" r="3" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>`
   s += `<circle cx="${bxPx(10).toFixed(1)}" cy="${byPx(1024).toFixed(1)}" r="3" fill="#16a34a"/>`
@@ -399,19 +399,19 @@ function countingExampleSvg(): string {
   const CROSS_Y = 0.2942758
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The single crossing of the equation 3x minus 5 equals 2 to the minus x. A green rising straight line y equals 3x minus 5 crosses a gently falling amber curve y equals 2 to the minus x exactly once, at the dot marked x ≈ 1.7648 with y ≈ 0.2943. Two amber dashed vertical bracket lines at x = 1.7 and x = 1.8 bracket the crossing, and the caption notes f(1.7) is negative while f(1.8) is positive, so bisection pins the root between them.">
-  <text x="${W / 2}" y="14" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one crossing: the rising line 3x − 5 meets the falling curve 2^(−x)</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="14" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one crossing: the rising line 3x − 5 meets the falling curve 2^(−x)</text>`
   // x-axis (y = 0)
-  s += `<line x1="${PL}" y1="${yPx(0).toFixed(1)}" x2="${PR}" y2="${yPx(0).toFixed(1)}" stroke="#16a34a" stroke-width="2.2"/>`
+  s += `<line x1="${PL}" y1="${yPx(0).toFixed(1)}" x2="${PR}" y2="${yPx(0).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
   for (const tx of [1.5, 1.6, 1.7, 1.8, 1.9, 2.0]) {
     s += `<line x1="${xPx(tx).toFixed(1)}" y1="${yPx(0) - 5}" x2="${xPx(tx).toFixed(1)}" y2="${yPx(0) + 5}" stroke="#16a34a" stroke-width="1.6"/>`
-    s += `<text x="${xPx(tx).toFixed(1)}" y="${yPx(0) + 21}" font-size="9.5" text-anchor="middle" fill="#166534">${tx.toFixed(1)}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xPx(tx).toFixed(1)}" y="${yPx(0) + 21}" font-size="9.5" text-anchor="middle" fill="#166534">${tx.toFixed(1)}</text>`
   }
   // the bracket 1.7 / 1.8
   for (const bx of [1.7, 1.8]) {
     s += `<line x1="${xPx(bx).toFixed(1)}" y1="${yPx(0) - 4}" x2="${xPx(bx).toFixed(1)}" y2="70" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4"/>`
   }
-  s += `<text x="${xPx(1.7).toFixed(1)}" y="${yPx(0) + 37}" font-size="9.5" text-anchor="middle" fill="#d97706">f(1.7) &lt; 0</text>`
-  s += `<text x="${xPx(1.8).toFixed(1)}" y="${yPx(0) + 37}" font-size="9.5" text-anchor="middle" fill="#d97706">f(1.8) &gt; 0</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xPx(1.7).toFixed(1)}" y="${yPx(0) + 37}" font-size="9.5" text-anchor="middle" fill="#d97706">f(1.7) &lt; 0</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xPx(1.8).toFixed(1)}" y="${yPx(0) + 37}" font-size="9.5" text-anchor="middle" fill="#d97706">f(1.8) &gt; 0</text>`
   // the curve 2^{−x}
   {
     let d = ''
@@ -420,16 +420,16 @@ function countingExampleSvg(): string {
       const x = XMIN + ((XMAX - XMIN) * i) / N
       d += `${i === 0 ? 'M' : 'L'}${xPx(x).toFixed(1)},${yPx(Math.pow(2, -x)).toFixed(1)} `
     }
-    s += `<path d="${d.trim()}" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>`
+    s += `<path d="${d.trim()}" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>`
   }
   // the line 3x − 5 (in-window from y = −0.5 at x = 1.5)
-  s += `<line x1="${xPx(1.5).toFixed(1)}" y1="${yPx(-0.5).toFixed(1)}" x2="${xPx(2.0).toFixed(1)}" y2="${yPx(1.0).toFixed(1)}" stroke="#16a34a" stroke-width="2.4"/>`
-  s += `<text x="60" y="190" font-size="10" fill="#16a34a">y = 3x − 5</text>`
-  s += `<text x="560" y="103" font-size="10" fill="#d97706">y = 2^(−x)</text>`
+  s += `<line x1="${xPx(1.5).toFixed(1)}" y1="${yPx(-0.5).toFixed(1)}" x2="${xPx(2.0).toFixed(1)}" y2="${yPx(1.0).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="190" font-size="10" fill="#16a34a">y = 3x − 5</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="103" font-size="10" fill="#d97706">y = 2^(−x)</text>`
   // the crossing dot + label
   s += `<circle cx="${xPx(CROSS_X).toFixed(1)}" cy="${yPx(CROSS_Y).toFixed(1)}" r="4" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`
   s += `<line x1="${(xPx(CROSS_X) - 4).toFixed(1)}" y1="${(yPx(CROSS_Y) - 8).toFixed(1)}" x2="${(xPx(CROSS_X) - 9).toFixed(1)}" y2="${(yPx(CROSS_Y) - 22).toFixed(1)}" stroke="#d97706" stroke-width="1.2"/>`
-  s += `<text x="${(xPx(CROSS_X) - 10).toFixed(1)}" y="${(yPx(CROSS_Y) - 26).toFixed(1)}" font-size="9.5" text-anchor="middle" fill="#166534">x ≈ 1.7648</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(xPx(CROSS_X) - 10).toFixed(1)}" y="${(yPx(CROSS_Y) - 26).toFixed(1)}" font-size="9.5" text-anchor="middle" fill="#166534">x ≈ 1.7648</text>`
   s += `</svg>`
   return s
 }
@@ -453,29 +453,29 @@ function nestedBandsSvg(): string {
   const TARGET = 2.665144142690
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The nested bands pinning two to the square root of two. A parent value rail runs from 2.657372 to 2.675855 with an amber window around the tight band and an orange target dot at 2.665144. Dashed teal trumpet lines magnify that window into a second rail from 2.665119 to 2.665304, on which the target dot sits at 2.6651441427. A bracket underneath the second rail reads band width 0.000185. The caption reads: the bands nest, and the inner band already pins the target to six decimal places.">
-  <text x="${W / 2}" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">two nested bands pin 2^√2</text>
-  <text x="${W / 2}" y="50" font-size="10" text-anchor="middle" fill="#0d9488">the parent band [2.657372, 2.675855] — width 0.018483</text>
-  <line x1="${L}" y1="68" x2="${R}" y2="68" stroke="#16a34a" stroke-width="2.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">two nested bands pin 2^√2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="50" font-size="10" text-anchor="middle" fill="#0d9488">the parent band [2.657372, 2.675855] — width 0.018483</text>
+  <line x1="${L}" y1="68" x2="${R}" y2="68" stroke="#16a34a" stroke-width="2"/>
   <line x1="${L}" y1="62" x2="${L}" y2="74" stroke="#16a34a" stroke-width="2"/>
   <line x1="${R}" y1="62" x2="${R}" y2="74" stroke="#16a34a" stroke-width="2"/>
   <rect x="${(v1Px(V2_LO) - 3).toFixed(1)}" y="60" width="${(v1Px(V2_HI) - v1Px(V2_LO) + 6).toFixed(1)}" height="16" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
   <circle cx="${v1Px(TARGET).toFixed(1)}" cy="68" r="3.5" fill="#fef3c7" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="${L}" y="84" font-size="10" text-anchor="middle" fill="#65a30d">2.657372</text>
-  <text x="${R}" y="84" font-size="10" text-anchor="middle" fill="#65a30d">2.675855</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${L}" y="84" font-size="10" text-anchor="middle" fill="#65a30d">2.657372</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${R}" y="84" font-size="10" text-anchor="middle" fill="#65a30d">2.675855</text>
   <line x1="${v1Px(V2_LO).toFixed(1)}" y1="76" x2="${L}" y2="158" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5 4"/>
   <line x1="${v1Px(V2_HI).toFixed(1)}" y1="76" x2="${R}" y2="158" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="${W / 2}" y="118" font-size="10" text-anchor="middle" fill="#0f766e">magnify ×100</text>
-  <line x1="${L}" y1="170" x2="${R}" y2="170" stroke="#16a34a" stroke-width="2.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="118" font-size="10" text-anchor="middle" fill="#0f766e">magnify ×100</text>
+  <line x1="${L}" y1="170" x2="${R}" y2="170" stroke="#16a34a" stroke-width="2"/>
   <line x1="${L}" y1="164" x2="${L}" y2="176" stroke="#16a34a" stroke-width="2"/>
   <line x1="${R}" y1="164" x2="${R}" y2="176" stroke="#16a34a" stroke-width="2"/>
   <circle cx="${v2Px(TARGET).toFixed(1)}" cy="170" r="4" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>
-  <text x="${v2Px(TARGET).toFixed(1)}" y="156" font-size="9.5" text-anchor="middle" fill="#ea580c">2.6651441427…</text>
-  <text x="${L}" y="222" font-size="10" text-anchor="middle" fill="#65a30d">2.665119</text>
-  <text x="${R}" y="222" font-size="10" text-anchor="middle" fill="#65a30d">2.665304</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${v2Px(TARGET).toFixed(1)}" y="156" font-size="9.5" text-anchor="middle" fill="#ea580c">2.6651441427…</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${L}" y="222" font-size="10" text-anchor="middle" fill="#65a30d">2.665119</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${R}" y="222" font-size="10" text-anchor="middle" fill="#65a30d">2.665304</text>
   <line x1="${L}" y1="188" x2="${R}" y2="188" stroke="#d97706" stroke-width="1.6"/>
   <line x1="${L}" y1="188" x2="${L}" y2="180" stroke="#d97706" stroke-width="1.6"/>
   <line x1="${R}" y1="188" x2="${R}" y2="180" stroke="#d97706" stroke-width="1.6"/>
-  <text x="${W / 2}" y="204" font-size="10" text-anchor="middle" fill="#d97706">the tight band [2.665119, 2.665304] — width 0.000185</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="204" font-size="10" text-anchor="middle" fill="#d97706">the tight band [2.665119, 2.665304] — width 0.000185</text>
 </svg>`
   return s
 }
@@ -498,38 +498,38 @@ function staircaseSvg(): string {
   const N_EXACT = 6.1162554 // ln 2 / ln 1.12, engine-bisected
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The staircase of 1.12 to the n against the doubling line y equals 2. The orange dashed doubling line runs horizontally at y = 2. The green staircase of yearly growth factors 1.12 to the n climbs from 1 at n = 0, passing the labelled values 1.9738 at n = 6 and 2.2107 at n = 7, so it crosses the doubling line between years 6 and 7. An amber dashed vertical guide marks the exact doubling time n ≈ 6.1163 between those risers. The caption reads: doubling needs 6.1163 years, and the rule of 72 estimates 6.">
-  <text x="${W / 2}" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the 1.12^n staircase against the doubling line y = 2</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the 1.12^n staircase against the doubling line y = 2</text>`
   // y gridlines at 1, 1.5, 2.5 (2 is the doubling line)
   for (const gy of [1, 1.5, 2.5]) {
     s += `<line x1="${PL}" y1="${yPx(gy).toFixed(1)}" x2="${PR}" y2="${yPx(gy).toFixed(1)}" stroke="#5eead4" stroke-width="1.2"/>`
   }
   for (const gy of [1, 1.5, 2, 2.5]) {
-    s += `<text x="${PL - 8}" y="${(yPx(gy) + 3.5).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#166534">${gy}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PL - 8}" y="${(yPx(gy) + 3.5).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#166534">${gy}</text>`
   }
   // n-axis
-  s += `<line x1="${PL}" y1="200" x2="${PR}" y2="200" stroke="#16a34a" stroke-width="2.2"/>`
+  s += `<line x1="${PL}" y1="200" x2="${PR}" y2="200" stroke="#16a34a" stroke-width="2"/>`
   for (let n = 0; n <= NMAX; n++) {
-    s += `<text x="${nPx(n).toFixed(1)}" y="216" font-size="10" text-anchor="middle" fill="#166534">${n}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nPx(n).toFixed(1)}" y="216" font-size="10" text-anchor="middle" fill="#166534">${n}</text>`
   }
   // the doubling line
-  s += `<line x1="${PL}" y1="${DOUBLING_PY.toFixed(1)}" x2="${PR}" y2="${DOUBLING_PY.toFixed(1)}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7 5"/>`
-  s += `<text x="648" y="80" font-size="9.5" text-anchor="end" fill="#ea580c">y = 2 — doubling</text>`
+  s += `<line x1="${PL}" y1="${DOUBLING_PY.toFixed(1)}" x2="${PR}" y2="${DOUBLING_PY.toFixed(1)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="648" y="80" font-size="9.5" text-anchor="end" fill="#ea580c">y = 2 — doubling</text>`
   // the staircase: risers and treads from n = 0 to 8
   for (let n = 0; n <= 8; n++) {
     const v = Math.pow(1.12, n)
     if (n < 8) {
       const vn = Math.pow(1.12, n + 1)
-      s += `<line x1="${nPx(n).toFixed(1)}" y1="${yPx(v).toFixed(1)}" x2="${nPx(n + 1).toFixed(1)}" y2="${yPx(v).toFixed(1)}" stroke="#16a34a" stroke-width="2.4"/>`
-      s += `<line x1="${nPx(n + 1).toFixed(1)}" y1="${yPx(v).toFixed(1)}" x2="${nPx(n + 1).toFixed(1)}" y2="${yPx(vn).toFixed(1)}" stroke="#16a34a" stroke-width="2.4"/>`
+      s += `<line x1="${nPx(n).toFixed(1)}" y1="${yPx(v).toFixed(1)}" x2="${nPx(n + 1).toFixed(1)}" y2="${yPx(v).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
+      s += `<line x1="${nPx(n + 1).toFixed(1)}" y1="${yPx(v).toFixed(1)}" x2="${nPx(n + 1).toFixed(1)}" y2="${yPx(vn).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
     }
     s += `<circle cx="${nPx(n).toFixed(1)}" cy="${yPx(v).toFixed(1)}" r="3" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
   }
   // value labels at n = 6 and n = 7
-  s += `<text x="${(nPx(6) - 9).toFixed(1)}" y="${(yPx(Math.pow(1.12, 6)) + 10.5).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#166534">1.9738</text>`
-  s += `<text x="${nPx(7).toFixed(1)}" y="${(yPx(Math.pow(1.12, 7)) - 11).toFixed(1)}" font-size="9.5" text-anchor="middle" fill="#166534">2.2107</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(nPx(6) - 9).toFixed(1)}" y="${(yPx(Math.pow(1.12, 6)) + 10.5).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#166534">1.9738</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nPx(7).toFixed(1)}" y="${(yPx(Math.pow(1.12, 7)) - 11).toFixed(1)}" font-size="9.5" text-anchor="middle" fill="#166534">2.2107</text>`
   // the exact doubling-time guide
   s += `<line x1="${nPx(N_EXACT).toFixed(1)}" y1="${DOUBLING_PY.toFixed(1)}" x2="${nPx(N_EXACT).toFixed(1)}" y2="200" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4"/>`
-  s += `<text x="${nPx(N_EXACT).toFixed(1)}" y="78" font-size="9.5" text-anchor="middle" fill="#d97706">n ≈ 6.1163</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nPx(N_EXACT).toFixed(1)}" y="78" font-size="9.5" text-anchor="middle" fill="#d97706">n ≈ 6.1163</text>`
   s += `</svg>`
   return s
 }
@@ -555,17 +555,17 @@ function crossingL4Svg(): string {
   const CROSS_Y = 0.3167912
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The single crossing of the rewritten equation 2x minus 3 equals 2 to the minus x. A green rising straight line y equals 2x minus 3 crosses a gently falling amber curve y equals 2 to the minus x exactly once, at the dot marked x ≈ 1.6584. Two amber dashed vertical bracket lines at x = 1.6 and x = 1.7 bracket the crossing; the caption notes h(1.6) is negative while h(1.7) is positive, so bisection pins the unique root between them.">
-  <text x="${W / 2}" y="14" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one crossing: the rising line 2x − 3 meets the falling curve 2^(−x)</text>`
-  s += `<line x1="${PL}" y1="${yPx(0).toFixed(1)}" x2="${PR}" y2="${yPx(0).toFixed(1)}" stroke="#16a34a" stroke-width="2.2"/>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="14" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one crossing: the rising line 2x − 3 meets the falling curve 2^(−x)</text>`
+  s += `<line x1="${PL}" y1="${yPx(0).toFixed(1)}" x2="${PR}" y2="${yPx(0).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
   for (const tx of [1.4, 1.5, 1.6, 1.7, 1.8]) {
     s += `<line x1="${xPx(tx).toFixed(1)}" y1="${yPx(0) - 5}" x2="${xPx(tx).toFixed(1)}" y2="${yPx(0) + 5}" stroke="#16a34a" stroke-width="1.6"/>`
-    s += `<text x="${xPx(tx).toFixed(1)}" y="${yPx(0) + 21}" font-size="9.5" text-anchor="middle" fill="#166534">${tx.toFixed(1)}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xPx(tx).toFixed(1)}" y="${yPx(0) + 21}" font-size="9.5" text-anchor="middle" fill="#166534">${tx.toFixed(1)}</text>`
   }
   for (const bx of [1.6, 1.7]) {
     s += `<line x1="${xPx(bx).toFixed(1)}" y1="${yPx(0) - 4}" x2="${xPx(bx).toFixed(1)}" y2="60" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4"/>`
   }
-  s += `<text x="${xPx(1.6).toFixed(1)}" y="${yPx(0) + 37}" font-size="9.5" text-anchor="middle" fill="#d97706">h(1.6) &lt; 0</text>`
-  s += `<text x="${xPx(1.7).toFixed(1)}" y="${yPx(0) + 37}" font-size="9.5" text-anchor="middle" fill="#d97706">h(1.7) &gt; 0</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xPx(1.6).toFixed(1)}" y="${yPx(0) + 37}" font-size="9.5" text-anchor="middle" fill="#d97706">h(1.6) &lt; 0</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xPx(1.7).toFixed(1)}" y="${yPx(0) + 37}" font-size="9.5" text-anchor="middle" fill="#d97706">h(1.7) &gt; 0</text>`
   {
     let d = ''
     const N = 120
@@ -573,14 +573,14 @@ function crossingL4Svg(): string {
       const x = XMIN + ((XMAX - XMIN) * i) / N
       d += `${i === 0 ? 'M' : 'L'}${xPx(x).toFixed(1)},${yPx(Math.pow(2, -x)).toFixed(1)} `
     }
-    s += `<path d="${d.trim()}" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>`
+    s += `<path d="${d.trim()}" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>`
   }
-  s += `<line x1="${xPx(1.3).toFixed(1)}" y1="${yPx(-0.4).toFixed(1)}" x2="${xPx(1.9).toFixed(1)}" y2="${yPx(0.8).toFixed(1)}" stroke="#16a34a" stroke-width="2.4"/>`
-  s += `<text x="160" y="196" font-size="10" fill="#16a34a">y = 2x − 3</text>`
-  s += `<text x="590" y="118" font-size="10" fill="#d97706">y = 2^(−x)</text>`
+  s += `<line x1="${xPx(1.3).toFixed(1)}" y1="${yPx(-0.4).toFixed(1)}" x2="${xPx(1.9).toFixed(1)}" y2="${yPx(0.8).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="196" font-size="10" fill="#16a34a">y = 2x − 3</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="118" font-size="10" fill="#d97706">y = 2^(−x)</text>`
   s += `<circle cx="${xPx(CROSS_X).toFixed(1)}" cy="${yPx(CROSS_Y).toFixed(1)}" r="4" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`
   s += `<line x1="${(xPx(CROSS_X) + 4).toFixed(1)}" y1="${(yPx(CROSS_Y) - 4).toFixed(1)}" x2="${(xPx(CROSS_X) + 12).toFixed(1)}" y2="${(yPx(CROSS_Y) - 20).toFixed(1)}" stroke="#d97706" stroke-width="1.2"/>`
-  s += `<text x="${(xPx(CROSS_X) + 15).toFixed(1)}" y="${(yPx(CROSS_Y) - 24).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#166534">x ≈ 1.6584</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(xPx(CROSS_X) + 15).toFixed(1)}" y="${(yPx(CROSS_Y) - 24).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#166534">x ≈ 1.6584</text>`
   s += `</svg>`
   return s
 }
@@ -998,35 +998,35 @@ function mirrorFigure92Svg(): string {
 
   const tickX = (k: number) =>
     `<line x1="${px(k)}" y1="${py(0) - 5}" x2="${px(k)}" y2="${py(0) + 5}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${px(k)}" y="${py(0) + 18}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(k)}" y="${py(0) + 18}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
   const tickY = (k: number) =>
     `<line x1="${px(0) - 5}" y1="${py(k)}" x2="${px(0) + 5}" y2="${py(k)}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${px(0) - 12}" y="${py(k) + 4}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k < 0 ? '−' + Math.abs(k) : k}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 12}" y="${py(k) + 4}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k < 0 ? '−' + Math.abs(k) : k}</text>`
 
   const expDot = (x: number, y: number) =>
     `<circle cx="${px(x)}" cy="${py(y)}" r="6" fill="#d97706" stroke="#166534" stroke-width="1.4"/>`
   const logDot = (x: number, y: number) =>
     `<circle cx="${px(x)}" cy="${py(y)}" r="6" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>`
   const lbl = (x: number, y: number, t: string, anchor: string, color: string) =>
-    `<text x="${x}" y="${y}" font-size="10" font-weight="700" fill="${color}" text-anchor="${anchor}">${t}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-size="10" font-weight="700" fill="${color}" text-anchor="${anchor}">${t}</text>`
 
   return `<svg viewBox="0 0 720 668" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The mirror at base two. The exponential curve y equals 2 to the x, drawn amber, rises through the points (0, 1), (1, 2), (2, 4) and (3, 8), and hugs the x-axis toward the left, passing through (minus 1, 0.5) and (minus 2, 0.25). The logarithm curve y equals log base 2 of x, drawn green, climbs through (1, 0), (2, 1), (4, 2) and (8, 3), and plunges toward the vertical asymptote x equals 0, passing through (0.5, minus 1) and (0.25, minus 2). The diagonal line y equals x, drawn teal, is the mirror: dashed orange reflection arrows join (0, 1) to (1, 0) and (2, 4) to (4, 2), each bisected by the mirror line. The exponential's horizontal asymptote y equals 0 and the logarithm's vertical asymptote x equals 0 are both marked with dashed orange segments and labels: one is the reflection of the other. The footer states that the reflection swaps every coordinate pair, and swaps the two asymptotes along with them.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the mirror: y = log₂ x is y = 2ˣ reflected in the line y = x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the mirror: y = log₂ x is y = 2ˣ reflected in the line y = x</text>
   ${grid}
   <line x1="${px(XM)}" y1="${py(0)}" x2="${px(8)}" y2="${py(0)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(8)} ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
-  <text x="${px(8) + 16}" y="${py(0) - 6}" font-size="11" font-weight="700" fill="#166534">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8) + 16}" y="${py(0) - 6}" font-size="11" font-weight="700" fill="#166534">x</text>
   <line x1="${px(0)}" y1="${py(XM)}" x2="${px(0)}" y2="${py(8)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(0)} ${py(8)} l -5 12 h 10 z" fill="#16a34a"/>
-  <text x="${px(0) + 14}" y="${py(8) + 22}" font-size="11" font-weight="700" fill="#166534">y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 14}" y="${py(8) + 22}" font-size="11" font-weight="700" fill="#166534">y</text>
   ${[-1, 0, 1, 2, 4, 8].map(tickX).join('')}
   ${[-2, -1, 1, 2, 4, 8].map(tickY).join('')}
-  <path d="${pathOf(expPts)}" fill="none" stroke="#d97706" stroke-width="3"/>
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="3"/>
-  <line x1="${px(XM)}" y1="${py(XM)}" x2="${px(8)}" y2="${py(8)}" stroke="#0d9488" stroke-width="3.4"/>
-  <text x="636" y="98" font-size="11" font-weight="700" fill="#0f766e">y = x</text>
-  <text x="108" y="414" font-size="11.5" font-weight="700" fill="#d97706">y = 2ˣ</text>
-  <text x="452" y="326" font-size="11.5" font-weight="700" fill="#166534">y = log₂ x</text>
+  <path d="${pathOf(expPts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="${px(XM)}" y1="${py(XM)}" x2="${px(8)}" y2="${py(8)}" stroke="#0d9488" stroke-width="2.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636" y="98" font-size="11" font-weight="700" fill="#0f766e">y = x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="108" y="414" font-size="11.5" font-weight="700" fill="#d97706">y = 2ˣ</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="326" font-size="11.5" font-weight="700" fill="#166534">y = log₂ x</text>
   ${reflArrow(px(0), py(1), px(1), py(0))}
   ${reflArrow(px(2), py(4), px(4), py(2))}
   ${expDot(0, 1)}${expDot(1, 2)}${expDot(2, 4)}${expDot(3, 8)}${expDot(-1, 0.5)}${expDot(-2, 0.25)}
@@ -1041,11 +1041,11 @@ function mirrorFigure92Svg(): string {
   ${lbl(px(8) - 8, py(3) - 10, '(8, 3)', 'end', '#166534')}
   ${lbl(px(0.25) + 12, py(-2) + 5, '(¼, −2)', 'start', '#166534')}
   <line x1="470" y1="${py(0)}" x2="620" y2="${py(0)}" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="7 5"/>
-  <text x="545" y="${py(0) + 44}" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="middle">y = 0 — the exp's horizontal asymptote</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="${py(0) + 44}" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="middle">y = 0 — the exp's horizontal asymptote</text>
   <line x1="${px(0)}" y1="${py(0) + 12}" x2="${px(0)}" y2="620" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="7 5"/>
-  <text x="${px(0) + 32}" y="604" font-size="10.5" font-weight="700" fill="#ea580c">x = 0 — the log's vertical asymptote</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 32}" y="604" font-size="10.5" font-weight="700" fill="#ea580c">x = 0 — the log's vertical asymptote</text>
   <line x1="80" y1="636" x2="640" y2="636" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="654" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the reflection swaps every coordinate pair — and the asymptotes with them: y = 0 ↔ x = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="654" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the reflection swaps every coordinate pair — and the asymptotes with them: y = 0 ↔ x = 0</text>
 </svg>`
 }
 
@@ -1086,10 +1086,10 @@ function baseFamily92Svg(): string {
 
   const tickX = (k: number) =>
     `<line x1="${px(k)}" y1="${py(0) - 5}" x2="${px(k)}" y2="${py(0) + 5}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${px(k)}" y="${py(0) + 16}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(k)}" y="${py(0) + 16}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
   const tickY = (k: number) =>
     `<line x1="${PX0 - 5}" y1="${py(k)}" x2="${PX0 + 5}" y2="${py(k)}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${PX0 - 8}" y="${py(k) + 4}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k < 0 ? '−' + Math.abs(k) : k}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX0 - 8}" y="${py(k) + 4}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k < 0 ? '−' + Math.abs(k) : k}</text>`
 
   // the value dots and labels on the x = 8 marker (engine-pinned values);
   // labels sit just below-right of each dot in the empty gaps, except −3,
@@ -1106,35 +1106,35 @@ function baseFamily92Svg(): string {
       const y = logB(v.b, 8)
       const color = v.b === 2 ? '#16a34a' : v.b === 4 ? '#65a30d' : v.b === 10 ? '#0d9488' : v.b === 0.25 ? '#ea580c' : '#d97706'
       return `<circle cx="${px(8)}" cy="${py(y)}" r="5.5" fill="${color}" stroke="#166534" stroke-width="1.4"/>` +
-        `<text x="${px(8) + 16}" y="${py(y) + v.dy}" font-size="10" font-weight="800" fill="#166534">${v.t}</text>`
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8) + 16}" y="${py(y) + v.dy}" font-size="10" font-weight="800" fill="#166534">${v.t}</text>`
     })
     .join('')
 
   return `<svg viewBox="0 0 720 444" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The base family of logarithm curves. Five curves share the vertical asymptote x equals 0 and all pass through the common point (1, 0): the steep green curve y equals log base 2 of x, the lime curve y equals log base 4 of x, the teal curve y equals log base 10 of x, the amber falling curve y equals log base one half of x, and the dashed orange falling curve y equals log base one quarter of x. A dashed amber marker line at x equals 8 crosses the five curves, and five labelled dots read off the engine-pinned values there: log base 2 of 8 equals 3, log base 4 of 8 equals 1.5, log base 10 of 8 equals 0.9031, log base one quarter of 8 equals minus 1.5, and log base one half of 8 equals minus 3. A legend box lists the five bases with colour swatches. The footer notes that the bigger base climbs less at the same argument, and that a base below one flips the sign.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the base family: five logarithm curves, one shared point (1, 0)</text>
-  <line x1="${PX0}" y1="40" x2="${PX0}" y2="390" stroke="#16a34a" stroke-width="2.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the base family: five logarithm curves, one shared point (1, 0)</text>
+  <line x1="${PX0}" y1="40" x2="${PX0}" y2="390" stroke="#16a34a" stroke-width="2.5"/>
   <line x1="${PX0}" y1="${py(0)}" x2="${PX1}" y2="${py(0)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${PX1} ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
   ${[1, 2, 4, 8].map(tickX).join('')}
   ${[3, 1, -1, -3].map(tickY).join('')}
   ${curves}
   <circle cx="${px(1)}" cy="${py(0)}" r="6" fill="#166534"/>
-  <text x="432" y="316" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">all five pass through (1, 0)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="316" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">all five pass through (1, 0)</text>
   <line x1="${px(8)}" y1="40" x2="${px(8)}" y2="390" stroke="#d97706" stroke-width="1.8" stroke-dasharray="8 5"/>
-  <text x="${px(8)}" y="34" font-size="10.5" font-weight="800" fill="#d97706" text-anchor="middle">x = 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8)}" y="34" font-size="10.5" font-weight="800" fill="#d97706" text-anchor="middle">x = 8</text>
   ${valMarks}
   <rect x="102" y="44" width="132" height="88" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
   ${family
     .map((c, i) => {
       const ry = 56 + i * 17
       return `<line x1="110" y1="${ry - 3}" x2="142" y2="${ry - 3}" stroke="${c.color}" stroke-width="${c.w}"${c.dash ? ` stroke-dasharray="${c.dash}"` : ''}/>` +
-        `<text x="150" y="${ry}" font-size="10.5" font-weight="700" fill="#166534">${c.label}</text>`
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="${ry}" font-size="10.5" font-weight="700" fill="#166534">${c.label}</text>`
     })
     .join('')}
-  <text x="118" y="378" font-size="10.5" font-weight="700" fill="#0f766e">x = 0 — the vertical asymptote of every member</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="118" y="378" font-size="10.5" font-weight="700" fill="#0f766e">x = 0 — the vertical asymptote of every member</text>
   <line x1="80" y1="398" x2="640" y2="398" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="412" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">at x = 8 the family reads 3, 1.5, 0.9031, −3, −1.5</text>
-  <text x="360" y="428" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the bigger base climbs less at the same argument; a base below 1 flips the sign</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="412" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">at x = 8 the family reads 3, 1.5, 0.9031, −3, −1.5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="428" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the bigger base climbs less at the same argument; a base below 1 flips the sign</text>
 </svg>`
 }
 
@@ -1158,30 +1158,30 @@ function eLadder92Svg(): string {
     const v = val(m)
     const cx = centers[i]
     bars += `<rect x="${cx - barW / 2}" y="${f(py(v))}" width="${barW}" height="${f(BASE_Y - py(v))}" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="1.6"/>`
-    bars += `<text x="${cx}" y="${f(py(v) + 17)}" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">${v.toFixed(6)}</text>`
-    bars += `<text x="${cx}" y="316" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">m = ${m === 1e6 ? '10⁶' : m}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${f(py(v) + 17)}" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">${v.toFixed(6)}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="316" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">m = ${m === 1e6 ? '10⁶' : m}</text>`
   })
 
   const tick = (v: number, ly: number) =>
     `<line x1="${AXIS_X - 6}" y1="${py(v)}" x2="${AXIS_X}" y2="${py(v)}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${AXIS_X - 10}" y="${ly}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${v === 2.7 ? '2.7' : v === 2.8 ? '2.8' : v}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${AXIS_X - 10}" y="${ly}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${v === 2.7 ? '2.7' : v === 2.8 ? '2.8' : v}</text>`
 
   return `<svg viewBox="0 0 720 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The e-ladder. A vertical value axis runs from 0 to 3, and five amber bars show one plus one over m, all raised to the m, at m equals 1, 10, 100, 1000 and one million, with heights 2.000000, 2.593742, 2.704814, 2.716924 and 2.718280 — each bar labelled with its six-decimal value. A shaded band between the gridlines 2.7 and 2.8 contains the three tallest bar tops, and a dashed orange e-line at e equals 2.718281828 runs just above the last bar, which already meets it to the pixel. The footer notes the climb of the ladder and that the last bar is visually indistinguishable from the limit.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the e-ladder: (1 + 1/m)^m climbs toward e = 2.718281828…</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the e-ladder: (1 + 1/m)^m climbs toward e = 2.718281828…</text>
   <rect x="${AXIS_X}" y="${f(py(2.8))}" width="590" height="${f(py(2.7) - py(2.8))}" fill="#fef3c7"/>
   <line x1="${AXIS_X}" y1="${f(py(2.7))}" x2="690" y2="${f(py(2.7))}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>
   <line x1="${AXIS_X}" y1="${f(py(2.8))}" x2="690" y2="${f(py(2.8))}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>
-  <text x="300" y="62" font-size="10.5" font-weight="700" fill="#d97706" text-anchor="middle">the band 2.7 &lt; e &lt; 2.8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="62" font-size="10.5" font-weight="700" fill="#d97706" text-anchor="middle">the band 2.7 &lt; e &lt; 2.8</text>
   ${bars}
   <line x1="${AXIS_X}" y1="${BASE_Y}" x2="${AXIS_X}" y2="60" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${AXIS_X} 60 l -5 12 h 10 z" fill="#16a34a"/>
   ${[0, 1, 2].map((v) => tick(v, py(v) + 4)).join('')}
   ${tick(3, py(3) - 2)}${tick(2.8, py(2.8) - 2)}${tick(2.7, py(2.7) + 4)}
   <line x1="${AXIS_X}" y1="${f(py(E))}" x2="690" y2="${f(py(E))}" stroke="#ea580c" stroke-width="2" stroke-dasharray="9 6"/>
-  <text x="700" y="76" font-size="10.5" font-weight="800" fill="#166534" text-anchor="end">e = 2.718281828…</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="76" font-size="10.5" font-weight="800" fill="#166534" text-anchor="end">e = 2.718281828…</text>
   <line x1="${AXIS_X}" y1="${BASE_Y}" x2="690" y2="${BASE_Y}" stroke="#16a34a" stroke-width="2"/>
   <line x1="90" y1="328" x2="690" y2="328" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="342" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the climb 2 → 2.593742 → 2.704814 → 2.716924 → 2.718280 — the last bar meets the e-line to the pixel</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="342" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the climb 2 → 2.593742 → 2.704814 → 2.716924 → 2.718280 — the last bar meets the e-line to the pixel</text>
 </svg>`
 }
 
@@ -1208,28 +1208,28 @@ function rootCount92Svg(): string {
 
   const tickX = (k: number) =>
     `<line x1="${px(k)}" y1="${py(0) - 5}" x2="${px(k)}" y2="${py(0) + 5}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${px(k)}" y="${py(0) + 17}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(k)}" y="${py(0) + 17}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
   const tickY = (k: number) =>
     `<line x1="${px(0) - 5}" y1="${py(k)}" x2="${px(0) + 5}" y2="${py(k)}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${px(0) - 8}" y="${py(k) + 4}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 8}" y="${py(k) + 4}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k}</text>`
 
   return `<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Counting solutions of log base 2 of x plus 3 equals 8 minus x. The green logarithm curve y equals log base 2 of x plus 3 rises gently from the left, and the amber line y equals 8 minus x falls steeply from the top left; they cross exactly once, at the point (5, 3), marked with an orange dot labelled (5, 3), the solution. Axis ticks at x equals 0, 2, 4, 8 and y equals 1, 2, 3, 4. The footer states that both sides equal 3 at x equals 5, and that the strictly increasing auxiliary function h meets zero once, so x equals 5 is the unique solution.">
-  <text x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">counting solutions: log₂(x + 3) = 8 − x has exactly one root</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">counting solutions: log₂(x + 3) = 8 − x has exactly one root</text>
   <line x1="${px(-1)}" y1="${py(0)}" x2="${px(9)}" y2="${py(0)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(9)} ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
   <line x1="${px(0)}" y1="${py(-1)}" x2="${px(0)}" y2="${py(5)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(0)} ${py(5)} l -5 12 h 10 z" fill="#16a34a"/>
   ${[0, 2, 4, 8].map(tickX).join('')}
   ${[1, 2, 3, 4].map(tickY).join('')}
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.8"/>
-  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.8"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
   <circle cx="${px(5)}" cy="${py(3)}" r="6.5" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>
-  <text x="${px(5) + 8}" y="${py(3) - 23}" font-size="11" font-weight="800" fill="#ea580c">(5, 3) — the solution</text>
-  <text x="${px(4) - 116}" y="${py(4) - 9}" font-size="10.5" font-weight="700" fill="#d97706">y = 8 − x</text>
-  <text x="240" y="138" font-size="10.5" font-weight="700" fill="#166534">y = log₂(x + 3)</text>
-  <text x="150" y="166" font-size="10" font-weight="700" fill="#0f766e">h(x) = log₂(x + 3) + x − 8 rises strictly — at most one root</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(5) + 8}" y="${py(3) - 23}" font-size="11" font-weight="800" fill="#ea580c">(5, 3) — the solution</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(4) - 116}" y="${py(4) - 9}" font-size="10.5" font-weight="700" fill="#d97706">y = 8 − x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="138" font-size="10.5" font-weight="700" fill="#166534">y = log₂(x + 3)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="166" font-size="10" font-weight="700" fill="#0f766e">h(x) = log₂(x + 3) + x − 8 rises strictly — at most one root</text>
   <line x1="80" y1="212" x2="640" y2="212" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="228" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">at x = 5 both sides equal 3 — and the rising h meets zero once, so x = 5 is THE solution</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="228" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">at x = 5 both sides equal 3 — and the rising h meets zero once, so x = 5 is THE solution</text>
 </svg>`
 }
 
@@ -1251,10 +1251,10 @@ function solfigBandL3b92Svg(): string {
 
   const tickX = (k: number) =>
     `<line x1="${px(k)}" y1="${py(0) - 5}" x2="${px(k)}" y2="${py(0) + 5}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${px(k)}" y="${py(0) + 16}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(k)}" y="${py(0) + 16}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
 
   return `<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The honest squeeze on log base 10 of 4. The green curve y equals log base 10 of x crosses the shaded horizontal band between y equals one half and y equals two thirds; the band's dashed edges are labelled. The curve enters the band at the dot x equals 3.1623 — the square root of ten — and leaves it at the dot x equals 4.6416, which is ten to the power two thirds. A dashed orange vertical marker at x equals 4 meets the curve at the labelled dot log base 10 of 4 equals 0.60206, inside the band. Axis ticks at x equals 1, 2, 4, 10 and y equals one half, two thirds and 1. The footer states that x equals 4 sits between the two wall-crossings, so the logarithm lies inside the band.">
-  <text x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the honest squeeze: 1/2 &lt; log₁₀ 4 &lt; 2/3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the honest squeeze: 1/2 &lt; log₁₀ 4 &lt; 2/3</text>
   <rect x="${PX0}" y="${f(py(2 / 3))}" width="560" height="${f(py(0.5) - py(2 / 3))}" fill="#fef3c7"/>
   <line x1="${PX0}" y1="${f(py(0.5))}" x2="630" y2="${f(py(0.5))}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>
   <line x1="${PX0}" y1="${f(py(2 / 3))}" x2="630" y2="${f(py(2 / 3))}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>
@@ -1264,23 +1264,23 @@ function solfigBandL3b92Svg(): string {
   <path d="M 630 ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
   ${[1, 2, 4, 10].map(tickX).join('')}
   <line x1="${PX0 - 5}" y1="${f(py(0.5))}" x2="${PX0}" y2="${f(py(0.5))}" stroke="#0f766e" stroke-width="1.6"/>
-  <text x="${PX0 - 8}" y="${f(py(0.5) + 4)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">y = 1/2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX0 - 8}" y="${f(py(0.5) + 4)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">y = 1/2</text>
   <line x1="${PX0 - 5}" y1="${f(py(2 / 3))}" x2="${PX0}" y2="${f(py(2 / 3))}" stroke="#0f766e" stroke-width="1.6"/>
-  <text x="${PX0 - 8}" y="${f(py(2 / 3) + 4)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">y = 2/3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX0 - 8}" y="${f(py(2 / 3) + 4)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">y = 2/3</text>
   <line x1="${PX0 - 5}" y1="${f(py(1))}" x2="${PX0}" y2="${f(py(1))}" stroke="#0f766e" stroke-width="1.6"/>
-  <text x="${PX0 - 8}" y="${f(py(1) + 4)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">1</text>
-  <path d="${pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${f(p[0])} ${f(p[1])}`).join(' ')}" fill="none" stroke="#16a34a" stroke-width="2.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX0 - 8}" y="${f(py(1) + 4)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">1</text>
+  <path d="${pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${f(p[0])} ${f(p[1])}`).join(' ')}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
   <circle cx="${px(Math.sqrt(10))}" cy="${f(py(0.5))}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.4"/>
-  <text x="${px(Math.sqrt(10))}" y="${f(py(0.5) - 10)}" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">3.1623</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(Math.sqrt(10))}" y="${f(py(0.5) - 10)}" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">3.1623</text>
   <circle cx="${px(Math.pow(10, 2 / 3))}" cy="${f(py(2 / 3))}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.4"/>
-  <text x="${px(Math.pow(10, 2 / 3)) - 3}" y="${f(py(2 / 3) - 12)}" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">4.6416</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(Math.pow(10, 2 / 3)) - 3}" y="${f(py(2 / 3) - 12)}" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">4.6416</text>
   <line x1="${px(4)}" y1="34" x2="${px(4)}" y2="${py(-0.2)}" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="7 5"/>
   <circle cx="${px(4)}" cy="${f(py(lg(4)))}" r="6" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>
   <line x1="${px(4) + 2}" y1="${f(py(lg(4)) + 4)}" x2="268" y2="158" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text x="270" y="162" font-size="10" font-weight="800" fill="#166534">log₁₀ 4 = 0.60206 — inside the band</text>
-  <text x="545" y="68" font-size="10.5" font-weight="700" fill="#166534">y = log₁₀ x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="162" font-size="10" font-weight="800" fill="#166534">log₁₀ 4 = 0.60206 — inside the band</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="68" font-size="10.5" font-weight="700" fill="#166534">y = log₁₀ x</text>
   <line x1="80" y1="216" x2="640" y2="216" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="230" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the curve enters the band at x = 3.1623 and leaves at x = 4.6416; x = 4 sits between — so log₁₀ 4 lies inside</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="230" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the curve enters the band at x = 3.1623 and leaves at x = 4.6416; x = 4 sits between — so log₁₀ 4 lies inside</text>
 </svg>`
 }
 
@@ -1305,28 +1305,28 @@ function solfigCrossL4a92Svg(): string {
 
   const tickX = (k: number) =>
     `<line x1="${px(k)}" y1="${py(0) - 5}" x2="${px(k)}" y2="${py(0) + 5}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${px(k)}" y="${py(0) + 17}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(k)}" y="${py(0) + 17}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
   const tickY = (k: number) =>
     `<line x1="${px(0) - 5}" y1="${py(k)}" x2="${px(0) + 5}" y2="${py(k)}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${px(0) - 8}" y="${py(k) + 4}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 8}" y="${py(k) + 4}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k}</text>`
 
   return `<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The unique crossing of log base 2 of x plus 7 equals 4 minus x. The green curve y equals log base 2 of x plus 7 rises from the left, and the amber line y equals 4 minus x falls from the top left; they cross exactly once at the point (1, 3), marked with an orange dot labelled (1, 3). Axis ticks at x equals 0, 2, 4, 8 and y equals 1, 2, 3, 4. The footer states that both sides equal 3 at x equals 1, and that the strictly increasing auxiliary function has no second zero, so there is no other crossing.">
-  <text x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the unique crossing of log₂(x + 7) = 4 − x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the unique crossing of log₂(x + 7) = 4 − x</text>
   <line x1="${px(-3)}" y1="${py(0)}" x2="${px(8)}" y2="${py(0)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(8)} ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
   <line x1="${px(0)}" y1="${py(-0.5)}" x2="${px(0)}" y2="${py(4.5)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(0)} ${py(4.5)} l -5 12 h 10 z" fill="#16a34a"/>
   ${[0, 2, 4, 8].map(tickX).join('')}
   ${[1, 2, 3, 4].map(tickY).join('')}
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.8"/>
-  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.8"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
   <circle cx="${px(1)}" cy="${py(3)}" r="6.5" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>
-  <text x="${px(1) + 10}" y="${py(3) - 23}" font-size="11" font-weight="800" fill="#ea580c">(1, 3)</text>
-  <text x="${px(0) + 18}" y="${py(4) - 6}" font-size="10.5" font-weight="700" fill="#d97706">y = 4 − x</text>
-  <text x="470" y="100" font-size="10.5" font-weight="700" fill="#166534">y = log₂(x + 7)</text>
-  <text x="418" y="38" font-size="10" font-weight="700" fill="#0f766e">the rising log meets the falling line once</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1) + 10}" y="${py(3) - 23}" font-size="11" font-weight="800" fill="#ea580c">(1, 3)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 18}" y="${py(4) - 6}" font-size="10.5" font-weight="700" fill="#d97706">y = 4 − x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="100" font-size="10.5" font-weight="700" fill="#166534">y = log₂(x + 7)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="418" y="38" font-size="10" font-weight="700" fill="#0f766e">the rising log meets the falling line once</text>
   <line x1="80" y1="212" x2="640" y2="212" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="228" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">both sides equal 3 at x = 1; h(x) = log₂(x + 7) + x − 4 is strictly increasing, so no other crossing exists</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="228" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">both sides equal 3 at x = 1; h(x) = log₂(x + 7) + x − 4 is strictly increasing, so no other crossing exists</text>
 </svg>`
 }
 
@@ -1362,24 +1362,24 @@ function solfigCubicL4b92Svg(): string {
 
   const tickY = (k: number) =>
     `<line x1="${PX0 - 5}" y1="${py(k)}" x2="${PX0 + 5}" y2="${py(k)}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${PX0 - 8}" y="${py(k) + 4}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX0 - 8}" y="${py(k) + 4}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k}</text>`
 
   return `<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Counting the solutions of x cubed equals log base one half of x. The amber cubic y equals x cubed rises from near the origin, and the green falling logarithm curve y equals log base one half of x descends from the top left; they cross exactly once, near x equals 0.75, at the orange dot labelled with the bisection-pinned coordinates (0.7481, 0.4187), joined by a dashed leader line. The y-axis is drawn at x equals 0 with ticks at 1, 0.5 and minus 0.5. The footer states that for x above 1 the logarithm is negative while the cubic is positive, so no crossing happens there, and that on the interval from 0 to 1 one curve rises while the other falls: exactly one crossing.">
-  <text x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">x³ = log½ x: exactly one crossing</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">x³ = log½ x: exactly one crossing</text>
   <line x1="${PX0}" y1="${py(-0.8)}" x2="${PX0}" y2="34" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${PX0} 34 l -5 12 h 10 z" fill="#16a34a"/>
   <line x1="${PX0}" y1="${py(0)}" x2="650" y2="${py(0)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M 650 ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
   ${[1, 0.5, -0.5].map(tickY).join('')}
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.8"/>
-  <path d="${pathOf(cubPts)}" fill="none" stroke="#d97706" stroke-width="2.8"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="${pathOf(cubPts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
   <circle cx="${px(r)}" cy="${py(r ** 3)}" r="6.5" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>
   <line x1="466" y1="70" x2="${px(r) + 7}" y2="${py(r ** 3) - 5}" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text x="470" y="66" font-size="10.5" font-weight="800" fill="#ea580c">(${r.toFixed(4)}, ${(r ** 3).toFixed(4)})</text>
-  <text x="444" y="44" font-size="10.5" font-weight="700" fill="#d97706">y = x³</text>
-  <text x="232" y="98" font-size="10.5" font-weight="700" fill="#166534" text-anchor="end">y = log½ x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="66" font-size="10.5" font-weight="800" fill="#ea580c">(${r.toFixed(4)}, ${(r ** 3).toFixed(4)})</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="44" font-size="10.5" font-weight="700" fill="#d97706">y = x³</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="232" y="98" font-size="10.5" font-weight="700" fill="#166534" text-anchor="end">y = log½ x</text>
   <line x1="80" y1="216" x2="640" y2="216" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="230" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">x &gt; 1: the log negative, x³ positive — no crossing; on (0, 1) one falls as the other rises: exactly one</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="230" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">x &gt; 1: the log negative, x³ positive — no crossing; on (0, 1) one falls as the other rises: exactly one</text>
 </svg>`
 }
 
@@ -1804,12 +1804,12 @@ function telescopingChain93Svg(): string {
     const k = 3 + i
     const cx = centers[i]
     boxes += `<rect x="${cx - BOX_W / 2}" y="${BOX_TOP}" width="${BOX_W}" height="${BOX_H}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>`
-    boxes += `<text x="${cx}" y="${BOX_TOP + 34}" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">log${digit(k)} ${k + 1}</text>`
+    boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_TOP + 34}" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">log${digit(k)} ${k + 1}</text>`
   }
   let crossSigns = ''
   for (let i = 0; i < N - 1; i += 1) {
     const mx = MARGIN + i * (BOX_W + GAP) + BOX_W + GAP / 2
-    crossSigns += `<text x="${mx}" y="${BOX_TOP + BOX_H / 2 + 6}" font-size="16" font-weight="800" fill="#d97706" text-anchor="middle">×</text>`
+    crossSigns += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${mx}" y="${BOX_TOP + BOX_H / 2 + 6}" font-size="16" font-weight="800" fill="#d97706" text-anchor="middle">×</text>`
   }
   // survivor highlight plates, painted before the fraction texts they back
   const hiDen = `<rect x="${centers[0] - 32}" y="166" width="64" height="24" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>`
@@ -1820,9 +1820,9 @@ function telescopingChain93Svg(): string {
     const k = 3 + i
     const numHot = i === N - 1
     const denHot = i === 0
-    fractions += `<text x="${cx}" y="${NUM_Y}" font-size="10.5" font-weight="${numHot ? '800' : '700'}" fill="${numHot ? '#ea580c' : '#166534'}" text-anchor="middle">log ${k + 1}</text>`
+    fractions += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${NUM_Y}" font-size="10.5" font-weight="${numHot ? '800' : '700'}" fill="${numHot ? '#ea580c' : '#166534'}" text-anchor="middle">log ${k + 1}</text>`
     fractions += `<line x1="${cx - 28}" y1="${BAR_Y}" x2="${cx + 28}" y2="${BAR_Y}" stroke="#166534" stroke-width="1.4"/>`
-    fractions += `<text x="${cx}" y="${DEN_Y}" font-size="10.5" font-weight="${denHot ? '800' : '700'}" fill="${denHot ? '#ea580c' : '#166534'}" text-anchor="middle">log ${k}</text>`
+    fractions += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${DEN_Y}" font-size="10.5" font-weight="${denHot ? '800' : '700'}" fill="${denHot ? '#ea580c' : '#166534'}" text-anchor="middle">log ${k}</text>`
   }
   // the five cancel arcs: numerator of box i joins the denominator of box i+1
   let arcs = ''
@@ -1843,7 +1843,7 @@ function telescopingChain93Svg(): string {
   }
 
   return `<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The telescoping chain. Six boxes in a row read log base 3 of 4, times log base 4 of 5, times log base 5 of 6, times log base 6 of 7, times log base 7 of 8, times log base 8 of 9. Under each box the factor is expanded as a fraction at one common base: log 4 over log 3, log 5 over log 4, log 6 over log 5, log 7 over log 6, log 8 over log 7, log 9 over log 8. Five dashed amber arcs join each numerator to the denominator of the next factor, and every interior label log 4 through log 8 carries a strike mark: each cancels once upstairs and once downstairs. The two survivors are highlighted in orange — log 9 above and log 3 below — so the chain equals log 9 over log 3, which is log base 3 of 9, which is 2.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the telescoping chain: (log₃ 4)(log₄ 5)(log₅ 6)(log₆ 7)(log₇ 8)(log₈ 9) = log₃ 9 = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the telescoping chain: (log₃ 4)(log₄ 5)(log₅ 6)(log₆ 7)(log₇ 8)(log₈ 9) = log₃ 9 = 2</text>
   ${boxes}
   ${crossSigns}
   ${hiNum}
@@ -1852,10 +1852,10 @@ function telescopingChain93Svg(): string {
   ${strikes}
   ${arcs}
   <rect x="150" y="210" width="420" height="30" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="360" y="230" font-size="12" text-anchor="middle" fill="#166534">the survivors: <tspan fill="#ea580c" font-weight="800">log 9 / log 3</tspan> = <tspan fill="#ea580c" font-weight="800">log₃ 9 = 2</tspan></text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="230" font-size="12" text-anchor="middle" fill="#166534">the survivors: <tspan fill="#ea580c" font-weight="800">log 9 / log 3</tspan> = <tspan fill="#ea580c" font-weight="800">log₃ 9 = 2</tspan></text>
   <line x1="80" y1="256" x2="640" y2="256" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="272" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">each factor is written as log(next) / log(base) at one common base — every interior log cancels once up, once down</text>
-  <text x="360" y="288" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the six-factor chain telescopes to log₃ 9 = 2 — the engine pins the product equal to 2 exactly</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="272" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">each factor is written as log(next) / log(base) at one common base — every interior log cancels once up, once down</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="288" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the six-factor chain telescopes to log₃ 9 = 2 — the engine pins the product equal to 2 exactly</text>
 </svg>`
 }
 
@@ -1903,35 +1903,35 @@ function reciprocalFlip93Svg(): string {
 
   const tickTop = (v: number) =>
     `<line x1="${f(pxTop(v))}" y1="${TOP - 5}" x2="${f(pxTop(v))}" y2="${TOP + 5}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${f(pxTop(v))}" y="${TOP - 8}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${v.toFixed(1)}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxTop(v))}" y="${TOP - 8}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${v.toFixed(1)}</text>`
   const tickBot = (v: number) =>
     `<line x1="${f(pxBot(v))}" y1="${BOT - 5}" x2="${f(pxBot(v))}" y2="${BOT + 5}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${f(pxBot(v))}" y="${BOT + 20}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${v.toFixed(1)}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxBot(v))}" y="${BOT + 20}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${v.toFixed(1)}</text>`
 
   return `<svg viewBox="0 0 720 314" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The reciprocal flip. A top number line carries the values: x equals log base 3 of 5, a green dot at 1.4650, and y equals log base 17 of 25, an amber dot at 1.1361, with x to the right of y, so x is greater than y. A bottom number line carries the reciprocals: 1 over x equals log base 5 of 3 at 0.6826, now on the left, and 1 over y equals log base 25 of 17 at 0.8802, now on the right. Two dashed orange arrows cross in the middle: each value maps to its own reciprocal, and the crossing draws the order reversal. The footer states that the reciprocal map reverses the order of positive numbers, so the larger value has the smaller reciprocal: engine values 1.4649735 and 1.1361219 with reciprocals 0.6826062 and 0.8801872.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the reciprocal flip: comparing values (above) vs comparing reciprocals (below)</text>
-  <text x="20" y="62" font-size="9.5" font-weight="700" fill="#0f766e">the values:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the reciprocal flip: comparing values (above) vs comparing reciprocals (below)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="62" font-size="9.5" font-weight="700" fill="#0f766e">the values:</text>
   <line x1="${X0}" y1="${TOP}" x2="${X1}" y2="${TOP}" stroke="#16a34a" stroke-width="2"/>
   ${[1, 1.2, 1.4, 1.6].map(tickTop).join('')}
-  <text x="${f(yTop)}" y="56" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">y = log₁₇ 25 = 1.1361</text>
-  <text x="${f(xTop)}" y="56" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">x = log₃ 5 = 1.4650</text>
-  <text x="688" y="58" font-size="11" font-weight="800" fill="#166534" text-anchor="end">x &gt; y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(yTop)}" y="56" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">y = log₁₇ 25 = 1.1361</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(xTop)}" y="56" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">x = log₃ 5 = 1.4650</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="688" y="58" font-size="11" font-weight="800" fill="#166534" text-anchor="end">x &gt; y</text>
   <circle cx="${f(yTop)}" cy="${TOP}" r="6" fill="#d97706" stroke="#166534" stroke-width="1.4"/>
   <circle cx="${f(xTop)}" cy="${TOP}" r="6" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>
   ${arrow(xTop, TOP + 12, rxBot, BOT - 10, 350, 148)}
   ${arrow(yTop, TOP + 12, ryBot, BOT - 10, 350, 148)}
-  <text x="360" y="122" font-size="9.5" font-weight="800" fill="#ea580c" text-anchor="middle">the flip</text>
-  <text x="20" y="190" font-size="9.5" font-weight="700" fill="#0f766e">the reciprocals:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="122" font-size="9.5" font-weight="800" fill="#ea580c" text-anchor="middle">the flip</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="190" font-size="9.5" font-weight="700" fill="#0f766e">the reciprocals:</text>
   <line x1="${X0}" y1="${BOT}" x2="${X1}" y2="${BOT}" stroke="#16a34a" stroke-width="2"/>
   ${[0.6, 0.7, 0.8, 0.9, 1].map(tickBot).join('')}
   <circle cx="${f(rxBot)}" cy="${BOT}" r="6" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>
   <circle cx="${f(ryBot)}" cy="${BOT}" r="6" fill="#d97706" stroke="#166534" stroke-width="1.4"/>
-  <text x="${f(rxBot)}" y="250" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">1/x = log₅ 3 = 0.6826</text>
-  <text x="${f(ryBot)}" y="250" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">1/y = log₂₅ 17 = 0.8802</text>
-  <text x="688" y="252" font-size="11" font-weight="800" fill="#166534" text-anchor="end">1/x &lt; 1/y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(rxBot)}" y="250" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">1/x = log₅ 3 = 0.6826</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(ryBot)}" y="250" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">1/y = log₂₅ 17 = 0.8802</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="688" y="252" font-size="11" font-weight="800" fill="#166534" text-anchor="end">1/x &lt; 1/y</text>
   <line x1="80" y1="268" x2="640" y2="268" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="286" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the reciprocal map t → 1/t reverses the order of positives: 1/y = 0.8801872 &gt; 1/x = 0.6826062, so x &gt; y</text>
-  <text x="360" y="302" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">engine values: x = 1.4649735 &gt; y = 1.1361219 — the flip drawn above is the whole argument</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="286" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the reciprocal map t → 1/t reverses the order of positives: 1/y = 0.8801872 &gt; 1/x = 0.6826062, so x &gt; y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="302" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">engine values: x = 1.4649735 &gt; y = 1.1361219 — the flip drawn above is the whole argument</text>
 </svg>`
 }
 
@@ -1961,23 +1961,23 @@ function baseDial93Svg(): string {
     const v = logB(c.base, ARG)
     if (v >= 0) {
       bars += `<rect x="${c.cx - BAR_W / 2}" y="${f(py(v))}" width="${BAR_W}" height="${f(v * PV)}" rx="3" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>`
-      bars += `<text x="${c.cx}" y="${f(py(v) - 8)}" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">${fmtV(v)}</text>`
-      bars += `<text x="${c.cx}" y="${f(py(v) + 18)}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${c.dial}</text>`
+      bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c.cx}" y="${f(py(v) - 8)}" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">${fmtV(v)}</text>`
+      bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c.cx}" y="${f(py(v) + 18)}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${c.dial}</text>`
     } else {
       bars += `<rect x="${c.cx - BAR_W / 2}" y="${BASE_Y}" width="${BAR_W}" height="${f(-v * PV)}" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="1.6"/>`
-      bars += `<text x="${c.cx}" y="${f(BASE_Y - v * PV + 16)}" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">${fmtV(v)}</text>`
-      bars += `<text x="${c.cx}" y="${f(BASE_Y + 64)}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${c.dial}</text>`
+      bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c.cx}" y="${f(BASE_Y - v * PV + 16)}" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">${fmtV(v)}</text>`
+      bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c.cx}" y="${f(BASE_Y + 64)}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${c.dial}</text>`
     }
-    bars += `<text x="${c.cx}" y="258" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">${c.label}</text>`
-    bars += `<text x="${c.cx}" y="272" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">${c.power}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c.cx}" y="258" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">${c.label}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c.cx}" y="272" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">${c.power}</text>`
   }
   const tick = (v: number, txt: string) =>
     `<line x1="${AXIS_X - 6}" y1="${f(py(v))}" x2="${AXIS_X}" y2="${f(py(v))}" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="${AXIS_X - 10}" y="${f(py(v) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${txt}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${AXIS_X - 10}" y="${f(py(v) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${txt}</text>`
 
   return `<svg viewBox="0 0 720 402" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The base dial. A vertical value axis runs from minus 3 to 6 with a horizontal zero line. Four bars show the logarithm of the fixed argument 64 at four bases: at base 2 the bar stands at 6; at base 4, which is 2 squared, at 3; at base 16, which is 2 to the fourth, at 1.5; and at base 0.25, which is 2 to the minus two, the bar hangs below the zero line at minus 3. Each bar carries its dial label b equals 1, 2, 4 or minus 2, and the axis is ticked at 6, 3, 1.5, 0 and minus 3. The footer states that the argument never moves while the base exponent dial divides the logarithm: the logarithm of 64 at base 2 to the b equals 6 over b, the base law in one picture.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the base dial: log_(2^b) 64 = 6/b — the argument stays put, the dial turns</text>
-  <text x="688" y="44" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="end">log_(2^b) 64 = 6/b</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the base dial: log_(2^b) 64 = 6/b — the argument stays put, the dial turns</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="688" y="44" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="end">log_(2^b) 64 = 6/b</text>
   <line x1="${AXIS_X}" y1="344" x2="${AXIS_X}" y2="60" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${AXIS_X} 60 l -5 12 h 10 z" fill="#16a34a"/>
   <line x1="${AXIS_X}" y1="${BASE_Y}" x2="684" y2="${BASE_Y}" stroke="#16a34a" stroke-width="2"/>
@@ -1985,8 +1985,8 @@ function baseDial93Svg(): string {
   ${tick(6, '6')}${tick(3, '3')}${tick(1.5, '1.5')}${tick(0, '0')}${tick(-3, '−3')}
   ${bars}
   <line x1="80" y1="356" x2="640" y2="356" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="372" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the argument 64 never moves — turning the base's exponent dial b = 1, 2, 4, −2 reads 6, 3, 1.5, −3</text>
-  <text x="360" y="388" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the base law log_(a^b) m = (1/b) log_a m: squaring the base halves the log; a below-one base flips its sign</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="372" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the argument 64 never moves — turning the base's exponent dial b = 1, 2, 4, −2 reads 6, 3, 1.5, −3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="388" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the base law log_(a^b) m = (1/b) log_a m: squaring the base halves the log; a below-one base flips its sign</text>
 </svg>`
 }
 
@@ -2003,7 +2003,7 @@ function identityMachine93Svg(): string {
   const MID = TOP + H / 2
   const chip = (x: number, w: number, text: string, size: number, fill: string, stroke: string, weight: string) =>
     `<rect x="${x}" y="${TOP}" width="${w}" height="${H}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>` +
-    `<text x="${x + w / 2}" y="${MID + 5}" font-size="${size}" font-weight="${weight}" fill="#166534" text-anchor="middle">${text}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${MID + 5}" font-size="${size}" font-weight="${weight}" fill="#166534" text-anchor="middle">${text}</text>`
   const arrow = (x1: number, x2: number) => {
     const ux = 1
     const bx = x2 - 12
@@ -2014,23 +2014,23 @@ function identityMachine93Svg(): string {
   }
 
   return `<svg viewBox="0 0 720 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The identity machine for log base 5 of 3 times log base 3 of 25. Three amber chips and a result chip form a pipeline: the first chip reads log base 5 of 3; an arrow labelled reciprocal law rewrites it as 1 over log base 3 of 5; an arrow labelled power law, 25 equals 5 squared, rewrites the second factor as 2 log base 3 of 5; the third chip multiplies the two rewritten factors; and the result chip reads 2. The caption line states that the reciprocal pair annihilates, so the product is 2 times 1.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the identity machine: log₅ 3 × log₃ 25 = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the identity machine: log₅ 3 × log₃ 25 = 2</text>
   ${chip(A.x, A.w, 'log₅ 3', 12.5, '#fef3c7', '#16a34a', '700')}
   ${arrow(A.x + A.w, B.x)}
-  <text x="${(A.x + A.w + B.x) / 2}" y="86" font-size="9.5" font-weight="800" fill="#ea580c" text-anchor="middle">reciprocal law</text>
-  <text x="${(A.x + A.w + B.x) / 2}" y="110" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">log₅ 3 = 1/log₃ 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(A.x + A.w + B.x) / 2}" y="86" font-size="9.5" font-weight="800" fill="#ea580c" text-anchor="middle">reciprocal law</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(A.x + A.w + B.x) / 2}" y="110" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">log₅ 3 = 1/log₃ 5</text>
   ${chip(B.x, B.w, '1/log₃ 5', 12.5, '#fef3c7', '#16a34a', '700')}
   ${arrow(B.x + B.w, C.x)}
-  <text x="${(B.x + B.w + C.x) / 2}" y="86" font-size="9.5" font-weight="800" fill="#ea580c" text-anchor="middle">power law: 25 = 5²</text>
-  <text x="${(B.x + B.w + C.x) / 2}" y="110" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">log₃ 25 = 2 log₃ 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(B.x + B.w + C.x) / 2}" y="86" font-size="9.5" font-weight="800" fill="#ea580c" text-anchor="middle">power law: 25 = 5²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(B.x + B.w + C.x) / 2}" y="110" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">log₃ 25 = 2 log₃ 5</text>
   ${chip(C.x, C.w, '(1/log₃ 5) · (2 log₃ 5)', 10.5, '#fef3c7', '#16a34a', '700')}
   ${arrow(C.x + C.w, D.x)}
-  <text x="${(C.x + C.w + D.x) / 2}" y="64" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">collapse</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(C.x + C.w + D.x) / 2}" y="64" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">collapse</text>
   <rect x="${D.x}" y="${TOP}" width="${D.w}" height="${H}" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="${D.x + D.w / 2}" y="${MID + 6}" font-size="16" font-weight="800" fill="#ea580c" text-anchor="middle">2</text>
-  <text x="360" y="148" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">the reciprocal pair annihilates: (1/log₃ 5) × (log₃ 5) = 1 — the product is 2 × 1 = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${D.x + D.w / 2}" y="${MID + 6}" font-size="16" font-weight="800" fill="#ea580c" text-anchor="middle">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="148" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">the reciprocal pair annihilates: (1/log₃ 5) × (log₃ 5) = 1 — the product is 2 × 1 = 2</text>
   <line x1="80" y1="168" x2="640" y2="168" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="186" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">log₅ 3 · log₃ 5 = 1 — the base-dual pair; the power law supplies the factor 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="186" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">log₅ 3 · log₃ 5 = 1 — the base-dual pair; the power law supplies the factor 2</text>
 </svg>`
 }
 
@@ -2045,7 +2045,7 @@ function cycleLaw93Svg(): string {
   const f = (n: number) => n.toFixed(1)
   const node = (p: { x: number; y: number }, label: string) =>
     `<circle cx="${p.x}" cy="${p.y}" r="${R}" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>` +
-    `<text x="${p.x}" y="${p.y + 6}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">${label}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${p.x}" y="${p.y + 6}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">${label}</text>`
   const arrow = (x1: number, y1: number, x2: number, y2: number, cx: number, cy: number) => {
     const dx = x2 - x1
     const dy = y2 - y1
@@ -2057,25 +2057,25 @@ function cycleLaw93Svg(): string {
     const ox = -uy * 4.5
     const oy = ux * 4.5
     return (
-      `<path d="M ${f(x1)} ${f(y1)} Q ${f(cx)} ${f(cy)} ${f(x2 - ux * 12)} ${f(y2 - uy * 12)}" fill="none" stroke="#d97706" stroke-width="2.2"/>` +
+      `<path d="M ${f(x1)} ${f(y1)} Q ${f(cx)} ${f(cy)} ${f(x2 - ux * 12)} ${f(y2 - uy * 12)}" fill="none" stroke="#d97706" stroke-width="2"/>` +
       `<polygon points="${f(x2)},${f(y2)} ${f(bx + ox)},${f(by + oy)} ${f(bx - ox)},${f(by - oy)}" fill="#d97706"/>`
     )
   }
 
   return `<svg viewBox="0 0 720 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The three-arrow cycle. Three round nodes labelled 2, 3 and 5 form a triangle, with amber arrows along the edges: from 2 to 3, labelled log base 2 of 3 equals log 3 over log 2; from 3 to 5, labelled log base 3 of 5 equals log 5 over log 3; and from 5 back to 2, labelled log base 5 of 2 equals log 2 over log 5. In the centre the product of the three ratios is written out and equals 1: every log appears once upstairs and once downstairs, so the cycle always closes at 1.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the three-arrow cycle: log_a b · log_b c · log_c a = 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the three-arrow cycle: log_a b · log_b c · log_c a = 1</text>
   ${arrow(NA.x + 30, NA.y - 14, NB.x - 30, NB.y - 14, 360, 52)}
-  <text x="360" y="46" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">log₂ 3 = log 3 / log 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">log₂ 3 = log 3 / log 2</text>
   ${arrow(NB.x - 18, NB.y + 22, NC.x + 34, NC.y - 18, 484, 154)}
-  <text x="500" y="140" font-size="10" font-weight="700" fill="#166534" text-anchor="start">log₃ 5 = log 5 / log 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="140" font-size="10" font-weight="700" fill="#166534" text-anchor="start">log₃ 5 = log 5 / log 3</text>
   ${arrow(NC.x - 34, NC.y - 18, NA.x + 18, NA.y + 22, 236, 154)}
-  <text x="220" y="140" font-size="10" font-weight="700" fill="#166534" text-anchor="end">log₅ 2 = log 2 / log 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="140" font-size="10" font-weight="700" fill="#166534" text-anchor="end">log₅ 2 = log 2 / log 5</text>
   ${node(NA, '2')}${node(NB, '3')}${node(NC, '5')}
-  <text x="360" y="112" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">the product:</text>
-  <text x="360" y="126" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">(log 3 / log 2)(log 5 / log 3)(log 2 / log 5)</text>
-  <text x="360" y="140" font-size="12" font-weight="800" fill="#ea580c" text-anchor="middle">= 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="112" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">the product:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="126" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">(log 3 / log 2)(log 5 / log 3)(log 2 / log 5)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="140" font-size="12" font-weight="800" fill="#ea580c" text-anchor="middle">= 1</text>
   <line x1="80" y1="208" x2="640" y2="208" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="224" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">every log appears once upstairs and once downstairs — the three-arrow cycle always closes at 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="224" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">every log appears once upstairs and once downstairs — the three-arrow cycle always closes at 1</text>
 </svg>`
 }
 
@@ -2094,22 +2094,22 @@ function orderingFlip93Svg(): string {
 
   let body = ''
   COLS.forEach((cx, i) => {
-    body += `<text x="${cx}" y="42" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${bases[i]}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="42" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${bases[i]}</text>`
     body += `<rect x="${cx - W / 2}" y="${TOP_CHIP.y}" width="${W}" height="${TOP_CHIP.h}" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-    body += `<text x="${cx}" y="73" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">${values[i]}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="73" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">${values[i]}</text>`
     body += `<line x1="${cx}" y1="92" x2="${cx}" y2="104" stroke="#ea580c" stroke-width="1.8"/>`
     body += `<polygon points="${cx},114 ${cx - 5},104 ${cx + 5},104" fill="#ea580c"/>`
-    body += `<text x="${cx + 16}" y="106" font-size="9" font-weight="800" fill="#ea580c" text-anchor="middle">1/x</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 16}" y="106" font-size="9" font-weight="800" fill="#ea580c" text-anchor="middle">1/x</text>`
     body += `<rect x="${cx - W / 2}" y="${BOT_CHIP.y}" width="${W}" height="${BOT_CHIP.h}" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>`
-    body += `<text x="${cx}" y="141" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">${recips[i]}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="141" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">${recips[i]}</text>`
   })
 
   return `<svg viewBox="0 0 720 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ordering flip. Four columns, one per base 2, 3, 5 and 7, each holding the value log base b of 10 in an upper chip and its reciprocal log base 10 of b in a lower chip, joined by an orange arrow labelled 1 over x. The upper chips read 3.3219, 2.0959, 1.4307 and 1.1833 — falling as the base grows; the lower chips read 0.3010, 0.4771, 0.6990 and 0.8451 — rising. The footer states that falling values have rising reciprocals, so the order of the originals is reversed: log base 2 of 10 is the largest and log base 7 of 10 the smallest.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the ordering flip: values fall as the base grows — reciprocals rise</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the ordering flip: values fall as the base grows — reciprocals rise</text>
   ${body}
-  <text x="360" y="176" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">the reciprocals increase: 0.3010 &lt; 0.4771 &lt; 0.6990 &lt; 0.8451</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="176" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">the reciprocals increase: 0.3010 &lt; 0.4771 &lt; 0.6990 &lt; 0.8451</text>
   <line x1="80" y1="190" x2="640" y2="190" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="360" y="205" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">falling values, rising reciprocals — the order reverses: log₂ 10 &gt; log₃ 10 &gt; log₅ 10 &gt; log₇ 10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="205" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">falling values, rising reciprocals — the order reverses: log₂ 10 &gt; log₃ 10 &gt; log₅ 10 &gt; log₇ 10</text>
 </svg>`
 }
 
@@ -2539,28 +2539,28 @@ function extraneousCourt94Svg(): string {
   let ticks = ''
   for (let k = XM; k <= XMAX; k++) {
     ticks += `<line x1="${f(px(k))}" y1="${NL - 5}" x2="${f(px(k))}" y2="${NL + 5}" stroke="#0f766e" stroke-width="1.5"/>`
-    ticks += `<text x="${f(px(k))}" y="${NL + 20}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
+    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(k))}" y="${NL + 20}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
   }
   return `<svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The extraneous-root court on a number line from minus five to three. The domain band from minus one to two of the equation log base ten of two minus x equals two log base ten of x plus one is shaded amber between two teal domain walls labelled x equals minus one and x equals two. Two candidates from the quadratic x squared plus three x minus one equals zero are dropped on the line: the root minus three point three zero is drawn as an orange cross and labelled refused because x plus one is negative, sitting outside the band to the left; the root zero point three zero is drawn as a green dot inside the band and labelled kept because both terms are defined. The footer states that both candidates satisfy the squared equation two minus x equals x plus one squared, while only the one inside the band satisfies the original.">
-  <text x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the extraneous-root court: the domain band admits one root and refuses the other</text>
-  <text x="360" y="46" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">candidates of x² + 3x − 1 = 0 dropped on the number line of log₁₀(2 − x) = 2 log₁₀(x + 1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the extraneous-root court: the domain band admits one root and refuses the other</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">candidates of x² + 3x − 1 = 0 dropped on the number line of log₁₀(2 − x) = 2 log₁₀(x + 1)</text>
   <rect x="${f(px(-1))}" y="88" width="${f(px(2) - px(-1))}" height="46" rx="8" fill="#fef3c7"/>
-  <text x="${f((px(-1) + px(2)) / 2)}" y="74" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the domain band (−1, 2)</text>
-  <text x="${f(px(-1))}" y="74" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">x = −1</text>
-  <text x="${f(px(2))}" y="74" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">x = 2</text>
-  <line x1="${f(px(-1))}" y1="84" x2="${f(px(-1))}" y2="152" stroke="#0d9488" stroke-width="3.5"/>
-  <line x1="${f(px(2))}" y1="84" x2="${f(px(2))}" y2="152" stroke="#0d9488" stroke-width="3.5"/>
-  <line x1="${f(px(XM))}" y1="${NL}" x2="${f(px(XMAX))}" y2="${NL}" stroke="#16a34a" stroke-width="2.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(-1) + px(2)) / 2)}" y="74" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the domain band (−1, 2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(-1))}" y="74" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">x = −1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(2))}" y="74" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">x = 2</text>
+  <line x1="${f(px(-1))}" y1="84" x2="${f(px(-1))}" y2="152" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(px(2))}" y1="84" x2="${f(px(2))}" y2="152" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(px(XM))}" y1="${NL}" x2="${f(px(XMAX))}" y2="${NL}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(XMAX), NL, 1, 0, 11, '#16a34a')}
   ${ticks}
-  <line x1="${f(px(R1) - 8)}" y1="${NL - 8}" x2="${f(px(R1) + 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="3"/>
-  <line x1="${f(px(R1) + 8)}" y1="${NL - 8}" x2="${f(px(R1) - 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="3"/>
-  <text x="${f(px(R1))}" y="${NL - 14}" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">x₁ = (−3 − √13)/2 ≈ −3.30</text>
-  <text x="${f(px(R1))}" y="${NL + 38}" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">refused — x + 1 &lt; 0</text>
+  <line x1="${f(px(R1) - 8)}" y1="${NL - 8}" x2="${f(px(R1) + 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="${f(px(R1) + 8)}" y1="${NL - 8}" x2="${f(px(R1) - 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="2.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R1))}" y="${NL - 14}" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">x₁ = (−3 − √13)/2 ≈ −3.30</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R1))}" y="${NL + 38}" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">refused — x + 1 &lt; 0</text>
   <circle cx="${f(px(R2))}" cy="${NL}" r="6.5" fill="#16a34a" stroke="#166534" stroke-width="1.6"/>
-  <text x="${f(px(R2))}" y="${NL - 14}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">x₂ = (−3 + √13)/2 ≈ 0.30</text>
-  <text x="${f(px(R2))}" y="${NL + 38}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">kept — both terms defined</text>
-  <text x="360" y="186" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">both candidates satisfy the squared equation 2 − x = (x + 1)²; only the one inside the band satisfies the original</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R2))}" y="${NL - 14}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">x₂ = (−3 + √13)/2 ≈ 0.30</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R2))}" y="${NL + 38}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">kept — both terms defined</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="186" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">both candidates satisfy the squared equation 2 − x = (x + 1)²; only the one inside the band satisfies the original</text>
 </svg>`
 }
 
@@ -2584,12 +2584,12 @@ function crossing94Svg(): string {
   let ticksX = ''
   for (const k of [-1, 0, 1, 2, 3, 4, 5]) {
     ticksX += `<line x1="${f(px(k))}" y1="${py(0) - 5}" x2="${f(px(k))}" y2="${py(0) + 5}" stroke="#0f766e" stroke-width="1.6"/>`
-    ticksX += `<text x="${f(px(k))}" y="${py(0) + 20}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
+    ticksX += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(k))}" y="${py(0) + 20}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
   }
   let ticksY = ''
   for (const k of [1, 2, 3, 4]) {
     ticksY += `<line x1="${px(0) - 5}" y1="${f(py(k))}" x2="${px(0) + 5}" y2="${f(py(k))}" stroke="#0f766e" stroke-width="1.6"/>`
-    ticksY += `<text x="${px(0) - 12}" y="${f(py(k) + 4)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k}</text>`
+    ticksY += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 12}" y="${f(py(k) + 4)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${k}</text>`
   }
   const gap = (x: number, y1: number, y2: number) => {
     const lo = Math.min(y1, y2)
@@ -2597,35 +2597,35 @@ function crossing94Svg(): string {
     return `<line x1="${f(px(x))}" y1="${f(py(lo) + 6)}" x2="${f(px(x))}" y2="${f(py(hi) - 6)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>`
   }
   return `<svg viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The crossing of the logarithmic curve y equals log base two of x plus two, drawn green and rising, with the falling line y equals four minus x, drawn amber, on equal scales. They cross exactly once at the point two comma two, marked with an orange dot and the label two comma two, the one root. Dashed orange spans at x equals one and x equals three connect the curve and the line, measuring the gap h: at x equals one the curve sits below the line with h of one approximately minus one point four two, and at x equals three the curve sits above with h of three approximately plus one point three two. The vertical asymptote x equals minus two is dashed at the left, and the axes are ticked at the integers.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the crossing: y = log₂(x + 2) against y = 4 − x — one root at (2, 2)</text>
-  <text x="360" y="44" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">both sides read 2 at x = 2; the strictly increasing sum h(x) = log₂(x + 2) + x − 4 caps the count at one</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the crossing: y = log₂(x + 2) against y = 4 − x — one root at (2, 2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="44" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">both sides read 2 at x = 2; the strictly increasing sum h(x) = log₂(x + 2) + x − 4 caps the count at one</text>
   <line x1="${f(px(-2))}" y1="${f(py(4.5))}" x2="${f(px(-2))}" y2="${f(py(-1))}" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6 4"/>
-  <text x="${f(px(-2))}" y="92" font-size="9.5" font-weight="700" fill="#ea580c" text-anchor="middle">x = −2 (asymptote)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(-2))}" y="92" font-size="9.5" font-weight="700" fill="#ea580c" text-anchor="middle">x = −2 (asymptote)</text>
   <line x1="${f(px(-2.4))}" y1="${f(py(0))}" x2="${f(px(5.5))}" y2="${f(py(0))}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(5.5), py(0), 1, 0, 11, '#16a34a')}
-  <text x="${f(px(5.5) + 8)}" y="${f(py(0) - 6)}" font-size="11" font-weight="700" fill="#166534">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(5.5) + 8)}" y="${f(py(0) - 6)}" font-size="11" font-weight="700" fill="#166534">x</text>
   <line x1="${f(px(0))}" y1="${f(py(4.5))}" x2="${f(px(0))}" y2="${f(py(-1))}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(0), py(4.5), 0, -1, 11, '#16a34a')}
-  <text x="${f(px(0) + 10)}" y="${f(py(4.5) + 14)}" font-size="11" font-weight="700" fill="#166534">y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) + 10)}" y="${f(py(4.5) + 14)}" font-size="11" font-weight="700" fill="#166534">y</text>
   ${ticksX}
   ${ticksY}
-  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="3"/>
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="3"/>
+  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
   ${gap(1, 3, Math.log2(3))}
   ${gap(3, 1, Math.log2(5))}
   <circle cx="${f(px(1))}" cy="${f(py(3))}" r="4.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
   <circle cx="${f(px(1))}" cy="${f(py(Math.log2(3)))}" r="4.5" fill="#16a34a" stroke="#166534" stroke-width="1.3"/>
   <circle cx="${f(px(3))}" cy="${f(py(Math.log2(5)))}" r="4.5" fill="#16a34a" stroke="#166534" stroke-width="1.3"/>
   <circle cx="${f(px(3))}" cy="${f(py(1))}" r="4.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
-  <text x="${f(px(1))}" y="${f(py(Math.log2(3)) + 22)}" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">x = 1</text>
-  <text x="${f(px(3) - 8)}" y="${f(py(1) + 20)}" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="end">x = 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(1))}" y="${f(py(Math.log2(3)) + 22)}" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">x = 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(3) - 8)}" y="${f(py(1) + 20)}" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="end">x = 3</text>
   <circle cx="${f(px(2))}" cy="${f(py(2))}" r="7" fill="#ea580c" stroke="#166534" stroke-width="1.6"/>
-  <text x="${f(px(2) + 12)}" y="${f(py(2) + 2)}" font-size="11" font-weight="700" fill="#166534">(2, 2) — the one root</text>
-  <text x="540" y="90" font-size="9.5" font-weight="700" fill="#65a30d">gap at x = 1: h(1) ≈ −1.42 &lt; 0</text>
-  <text x="540" y="106" font-size="9.5" font-weight="700" fill="#65a30d">gap at x = 3: h(3) ≈ +1.32 &gt; 0</text>
-  <text x="${f(px(4.6) + 8)}" y="${f(py(Math.log2(6.6)) - 2)}" font-size="11" font-weight="700" fill="#166534">y = log₂(x + 2)</text>
-  <text x="${f(px(4.45) + 8)}" y="${f(py(-0.45) - 4)}" font-size="11" font-weight="700" fill="#d97706">y = 4 − x</text>
-  <text x="360" y="560" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">the rising log meets the falling line exactly once; the dashed orange spans measure the gap h at x = 1 (negative) and x = 3 (positive)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(2) + 12)}" y="${f(py(2) + 2)}" font-size="11" font-weight="700" fill="#166534">(2, 2) — the one root</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="90" font-size="9.5" font-weight="700" fill="#65a30d">gap at x = 1: h(1) ≈ −1.42 &lt; 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="106" font-size="9.5" font-weight="700" fill="#65a30d">gap at x = 3: h(3) ≈ +1.32 &gt; 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(4.6) + 8)}" y="${f(py(Math.log2(6.6)) - 2)}" font-size="11" font-weight="700" fill="#166534">y = log₂(x + 2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(4.45) + 8)}" y="${f(py(-0.45) - 4)}" font-size="11" font-weight="700" fill="#d97706">y = 4 − x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="560" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">the rising log meets the falling line exactly once; the dashed orange spans measure the gap h at x = 1 (negative) and x = 3 (positive)</text>
 </svg>`
 }
 
@@ -2652,32 +2652,32 @@ function wingsParabola94Svg(): string {
   let ticksX = ''
   for (const k of [-1, 0, 1, 2, 3]) {
     ticksX += `<line x1="${f(px(k))}" y1="${py(0) - 5}" x2="${f(px(k))}" y2="${py(0) + 5}" stroke="#0f766e" stroke-width="1.6"/>`
-    ticksX += `<text x="${f(px(k))}" y="${py(0) + 29}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
+    ticksX += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(k))}" y="${py(0) + 29}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
   }
   return `<svg viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The wings of the inequality log base two of two x squared minus five x minus three greater than one, drawn as the parabola y equals two x squared minus five x minus three against the horizontal line y equals two. The half-plane above the line y equals two is tinted amber. The parabola enters top left, descends through the orange dot at x approximately minus zero point seven six six on the line y equals two, crosses the x-axis at the teal dot at x equals minus zero point five, dips to its vertex at x equals one point two five, rises through the teal dot at x equals three, then through the orange dot at x approximately three point two six six on the line y equals two, and exits top right. The parabola lives in the tinted band only on the two wings beyond the orange dots, which are the answer; between an orange dot and a teal dot the argument is positive but below two.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the wings of log₂(2x² − 5x − 3) &gt; 1: the parabola against the line y = 2</text>
-  <text x="360" y="44" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">the argument clears 2 exactly on the two wings beyond the orange dots; the teal dots are the argument's zeros</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the wings of log₂(2x² − 5x − 3) &gt; 1: the parabola against the line y = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="44" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">the argument clears 2 exactly on the two wings beyond the orange dots; the teal dots are the argument's zeros</text>
   <rect x="${f(px(XM))}" y="${f(py(7))}" width="${f(px(XMAX) - px(XM))}" height="${f(py(2) - py(7))}" fill="#fef3c7"/>
-  <line x1="${f(px(XM))}" y1="${f(py(2))}" x2="${f(px(XMAX))}" y2="${f(py(2))}" stroke="#d97706" stroke-width="2.4"/>
-  <text x="${f(px(XM) + 6)}" y="${f(py(2) - 8)}" font-size="10.5" font-weight="700" fill="#d97706">y = 2</text>
+  <line x1="${f(px(XM))}" y1="${f(py(2))}" x2="${f(px(XMAX))}" y2="${f(py(2))}" stroke="#d97706" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(XM) + 6)}" y="${f(py(2) - 8)}" font-size="10.5" font-weight="700" fill="#d97706">y = 2</text>
   <line x1="${f(px(XM))}" y1="${f(py(0))}" x2="${f(px(XMAX))}" y2="${f(py(0))}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(XMAX), py(0), 1, 0, 11, '#16a34a')}
-  <text x="${f(px(XMAX) + 8)}" y="${f(py(0) - 6)}" font-size="11" font-weight="700" fill="#166534">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(XMAX) + 8)}" y="${f(py(0) - 6)}" font-size="11" font-weight="700" fill="#166534">x</text>
   <line x1="${f(px(0))}" y1="${f(py(7))}" x2="${f(px(0))}" y2="${f(py(-7))}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(0), py(7), 0, -1, 11, '#16a34a')}
-  <text x="${f(px(0) + 10)}" y="${f(py(7) + 16)}" font-size="11" font-weight="700" fill="#166534">y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) + 10)}" y="${f(py(7) + 16)}" font-size="11" font-weight="700" fill="#166534">y</text>
   ${ticksX}
-  <text x="${f(px(0) - 8)}" y="${f(py(2) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">2</text>
-  <text x="${f(px(0) - 8)}" y="${f(py(0) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">0</text>
-  <text x="${f(px(0) - 8)}" y="${f(py(-6) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">−6</text>
-  <path d="${pathOf(pts)}" fill="none" stroke="#16a34a" stroke-width="3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) - 8)}" y="${f(py(2) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) - 8)}" y="${f(py(0) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) - 8)}" y="${f(py(-6) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">−6</text>
+  <path d="${pathOf(pts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
   <circle cx="${f(px(W1))}" cy="${f(py(2))}" r="6" fill="#ea580c" stroke="#166534" stroke-width="1.5"/>
   <circle cx="${f(px(W2))}" cy="${f(py(2))}" r="6" fill="#ea580c" stroke="#166534" stroke-width="1.5"/>
-  <text x="${f(px(W1) + 10)}" y="${f(py(2) - 15)}" font-size="10" font-weight="700" fill="#ea580c">−0.766</text>
-  <text x="${f(px(W2) - 10)}" y="${f(py(2) - 15)}" font-size="10" font-weight="700" fill="#ea580c" text-anchor="end">3.266</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(W1) + 10)}" y="${f(py(2) - 15)}" font-size="10" font-weight="700" fill="#ea580c">−0.766</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(W2) - 10)}" y="${f(py(2) - 15)}" font-size="10" font-weight="700" fill="#ea580c" text-anchor="end">3.266</text>
   <circle cx="${f(px(-0.5))}" cy="${f(py(0))}" r="5.5" fill="#0d9488" stroke="#166534" stroke-width="1.5"/>
   <circle cx="${f(px(3))}" cy="${f(py(0))}" r="5.5" fill="#0d9488" stroke="#166534" stroke-width="1.5"/>
-  <text x="360" y="535" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">orange dots: argument 2 at x = (5 ± √65)/4 ≈ −0.766, 3.266 (the strict walls); teal dots: argument zero at x = −0.5 and 3 (the rider)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="535" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">orange dots: argument 2 at x = (5 ± √65)/4 ≈ −0.766, 3.266 (the strict walls); teal dots: argument zero at x = −0.5 and 3 (the rider)</text>
 </svg>`
 }
 
@@ -2694,31 +2694,31 @@ function directionDuel94Svg(): string {
   const YA = 100 // top panel line
   const YB = 190 // bottom panel line
   return `<svg viewBox="0 0 720 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The family decides the direction: two number-line panels. Top panel, base a equals two greater than one, the rising family: the inequality log base two of x greater than three is equivalent to x greater than two cubed, which is eight, and an orange arrow points right of the teal threshold wall at eight through the shaded band. Bottom panel, base a equals one half less than one, the falling family: the inequality log base one half of x greater than two is equivalent to zero less x less than one quarter, and an orange arrow points left inside the shaded band between the teal domain wall at zero and the teal threshold wall at zero point two five. The footer states that the exponent looks the same in both panels and only the base's family decides the direction.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the family decides the direction: the same inequality at a rising and a falling base</text>
-  <text x="24" y="62" font-size="10.5" font-weight="700" fill="#0f766e">base a = 2 &gt; 1 — the rising family: log₂ x &gt; 3 ⟺ x &gt; 2³ = 8 — the direction KEEPS</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the family decides the direction: the same inequality at a rising and a falling base</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="62" font-size="10.5" font-weight="700" fill="#0f766e">base a = 2 &gt; 1 — the rising family: log₂ x &gt; 3 ⟺ x &gt; 2³ = 8 — the direction KEEPS</text>
   <rect x="${f(pxA(8))}" y="84" width="${f(pxA(16) - pxA(8))}" height="32" fill="#fef3c7"/>
   <line x1="${f(pxA(0))}" y1="${YA}" x2="${f(pxA(16))}" y2="${YA}" stroke="#16a34a" stroke-width="2"/>
   ${head94(pxA(16), YA, 1, 0, 10, '#16a34a')}
-  <line x1="${f(pxA(8))}" y1="84" x2="${f(pxA(8))}" y2="116" stroke="#0d9488" stroke-width="3.2"/>
-  <line x1="${f(pxA(8) + 8)}" y1="${YA}" x2="${f(pxA(15.2))}" y2="${YA}" stroke="#ea580c" stroke-width="3"/>
+  <line x1="${f(pxA(8))}" y1="84" x2="${f(pxA(8))}" y2="116" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(pxA(8) + 8)}" y1="${YA}" x2="${f(pxA(15.2))}" y2="${YA}" stroke="#ea580c" stroke-width="2.5"/>
   ${head94(pxA(15.2), YA, 1, 0, 10, '#ea580c')}
-  <text x="${f(pxA(11.6))}" y="92" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">x &gt; 8</text>
-  <text x="${f(pxA(0))}" y="${YA + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">0</text>
-  <text x="${f(pxA(8))}" y="${YA + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">8</text>
-  <text x="${f(pxA(16))}" y="${YA + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">16</text>
-  <text x="24" y="152" font-size="10.5" font-weight="700" fill="#0f766e">base a = ½ &lt; 1 — the falling family: log½ x &gt; 2 ⟺ 0 &lt; x &lt; (½)² = 0.25 — the direction REVERSES</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxA(11.6))}" y="92" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">x &gt; 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxA(0))}" y="${YA + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxA(8))}" y="${YA + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxA(16))}" y="${YA + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">16</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="152" font-size="10.5" font-weight="700" fill="#0f766e">base a = ½ &lt; 1 — the falling family: log½ x &gt; 2 ⟺ 0 &lt; x &lt; (½)² = 0.25 — the direction REVERSES</text>
   <rect x="${f(pxB(0))}" y="174" width="${f(pxB(0.25) - pxB(0))}" height="32" fill="#fef3c7"/>
   <line x1="${f(pxB(0))}" y1="${YB}" x2="${f(pxB(0.5))}" y2="${YB}" stroke="#16a34a" stroke-width="2"/>
   ${head94(pxB(0.5), YB, 1, 0, 10, '#16a34a')}
-  <line x1="${f(pxB(0))}" y1="174" x2="${f(pxB(0))}" y2="206" stroke="#0d9488" stroke-width="3.2"/>
-  <line x1="${f(pxB(0.25))}" y1="174" x2="${f(pxB(0.25))}" y2="206" stroke="#0d9488" stroke-width="3.2"/>
-  <line x1="${f(pxB(0.25) - 8)}" y1="${YB}" x2="${f(pxB(0.08))}" y2="${YB}" stroke="#ea580c" stroke-width="3"/>
+  <line x1="${f(pxB(0))}" y1="174" x2="${f(pxB(0))}" y2="206" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(pxB(0.25))}" y1="174" x2="${f(pxB(0.25))}" y2="206" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(pxB(0.25) - 8)}" y1="${YB}" x2="${f(pxB(0.08))}" y2="${YB}" stroke="#ea580c" stroke-width="2.5"/>
   ${head94(pxB(0.08), YB, -1, 0, 10, '#ea580c')}
-  <text x="${f(pxB(0.125))}" y="182" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">0 &lt; x &lt; 0.25</text>
-  <text x="${f(pxB(0))}" y="${YB + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">0</text>
-  <text x="${f(pxB(0.25))}" y="${YB + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">0.25</text>
-  <text x="${f(pxB(0.5))}" y="${YB + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">0.5</text>
-  <text x="360" y="238" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">the exponent looks the same in both panels; only the base's family decides — the number-one exam trap</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxB(0.125))}" y="182" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">0 &lt; x &lt; 0.25</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxB(0))}" y="${YB + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxB(0.25))}" y="${YB + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">0.25</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxB(0.5))}" y="${YB + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">0.5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="238" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">the exponent looks the same in both panels; only the base's family decides — the number-one exam trap</text>
 </svg>`
 }
 
@@ -2738,27 +2738,27 @@ function solCourtL3a94Svg(): string {
   let ticks = ''
   for (let k = XM; k <= XMAX; k++) {
     ticks += `<line x1="${f(px(k))}" y1="${NL - 5}" x2="${f(px(k))}" y2="${NL + 5}" stroke="#0f766e" stroke-width="1.4"/>`
-    ticks += `<text x="${f(px(k))}" y="${NL + 20}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
+    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(k))}" y="${NL + 20}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
   }
   return `<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The domain court for log base ten of three minus x equals two log base ten of x plus two. The number line runs from minus six to four; the domain band from minus two to three is shaded amber between teal walls labelled x equals minus two and x equals three. Two candidates from the quadratic x squared plus five x plus one equals zero are dropped: the root minus four point seven nine is an orange cross outside the band to the left, labelled refused because x plus two is negative; the root minus zero point two one is a green dot inside the band, labelled kept because both terms are defined.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the court for log₁₀(3 − x) = 2 log₁₀(x + 2): the band (−2, 3) keeps one root</text>
-  <text x="360" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">both candidates solve 3 − x = (x + 2)²; only the one in the band solves the original</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the court for log₁₀(3 − x) = 2 log₁₀(x + 2): the band (−2, 3) keeps one root</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">both candidates solve 3 − x = (x + 2)²; only the one in the band solves the original</text>
   <rect x="${f(px(-2))}" y="96" width="${f(px(3) - px(-2))}" height="40" fill="#fef3c7"/>
-  <text x="${f((px(-2) + px(3)) / 2)}" y="74" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">the domain band (−2, 3)</text>
-  <text x="${f(px(-2))}" y="74" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">x = −2</text>
-  <text x="${f(px(3))}" y="74" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">x = 3</text>
-  <line x1="${f(px(-2))}" y1="84" x2="${f(px(-2))}" y2="148" stroke="#0d9488" stroke-width="3.2"/>
-  <line x1="${f(px(3))}" y1="84" x2="${f(px(3))}" y2="148" stroke="#0d9488" stroke-width="3.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(-2) + px(3)) / 2)}" y="74" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">the domain band (−2, 3)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(-2))}" y="74" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">x = −2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(3))}" y="74" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">x = 3</text>
+  <line x1="${f(px(-2))}" y1="84" x2="${f(px(-2))}" y2="148" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(px(3))}" y1="84" x2="${f(px(3))}" y2="148" stroke="#0d9488" stroke-width="2.5"/>
   <line x1="${f(px(XM))}" y1="${NL}" x2="${f(px(XMAX))}" y2="${NL}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(XMAX), NL, 1, 0, 10, '#16a34a')}
   ${ticks}
-  <line x1="${f(px(R1) - 8)}" y1="${NL - 8}" x2="${f(px(R1) + 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="3"/>
-  <line x1="${f(px(R1) + 8)}" y1="${NL - 8}" x2="${f(px(R1) - 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="3"/>
-  <text x="${f(px(R1))}" y="${NL - 16}" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">x = (−5 − √21)/2 ≈ −4.79</text>
-  <text x="${f(px(R1))}" y="${NL + 38}" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">refused — x + 2 &lt; 0</text>
+  <line x1="${f(px(R1) - 8)}" y1="${NL - 8}" x2="${f(px(R1) + 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="${f(px(R1) + 8)}" y1="${NL - 8}" x2="${f(px(R1) - 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="2.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R1))}" y="${NL - 16}" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">x = (−5 − √21)/2 ≈ −4.79</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R1))}" y="${NL + 38}" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">refused — x + 2 &lt; 0</text>
   <circle cx="${f(px(R2))}" cy="${NL}" r="6" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
-  <text x="${f(px(R2))}" y="${NL - 16}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">x = (−5 + √21)/2 ≈ −0.21</text>
-  <text x="${f(px(R2))}" y="${NL + 38}" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">kept — both terms defined</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R2))}" y="${NL - 16}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">x = (−5 + √21)/2 ≈ −0.21</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R2))}" y="${NL + 38}" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">kept — both terms defined</text>
 </svg>`
 }
 
@@ -2776,24 +2776,24 @@ function solBandL4c94Svg(): string {
   let ticks = ''
   for (const k of [0, 5, 10, 15]) {
     ticks += `<line x1="${f(px(k))}" y1="${NL - 5}" x2="${f(px(k))}" y2="${NL + 5}" stroke="#0f766e" stroke-width="1.4"/>`
-    ticks += `<text x="${f(px(k))}" y="${NL + 20}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
+    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(k))}" y="${NL + 20}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
   }
   return `<svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The answer band for log base zero point two five of x minus one greater than minus two. The number line runs from minus two to nineteen; the answer band from one to seventeen is shaded amber, walled by a teal domain wall at x equals one and an orange strict wall at x equals seventeen, with the label the answer band from one to seventeen above it. The witness point x equals five is marked inside the band with the note log base one quarter of four equals minus one which is greater than minus two; a point at x equals eighteen is an orange cross outside the band, labelled outside. The footer notes that x equals seventeen itself gives equality and is excluded by the strict sign.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the court for log₀.₂₅(x − 1) &gt; −2: the answer band (1, 17)</text>
-  <text x="360" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">base 0.25 &lt; 1 flips the read to x − 1 &lt; (1/4)^(−2) = 16; the domain keeps x &gt; 1; 17 itself gives equality and is excluded</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the court for log₀.₂₅(x − 1) &gt; −2: the answer band (1, 17)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">base 0.25 &lt; 1 flips the read to x − 1 &lt; (1/4)^(−2) = 16; the domain keeps x &gt; 1; 17 itself gives equality and is excluded</text>
   <rect x="${f(px(1))}" y="96" width="${f(px(17) - px(1))}" height="40" fill="#fef3c7"/>
-  <text x="${f((px(1) + px(17)) / 2)}" y="88" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">the answer band (1, 17)</text>
-  <line x1="${f(px(1))}" y1="84" x2="${f(px(1))}" y2="148" stroke="#0d9488" stroke-width="3.2"/>
-  <line x1="${f(px(17))}" y1="84" x2="${f(px(17))}" y2="148" stroke="#ea580c" stroke-width="3.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(1) + px(17)) / 2)}" y="88" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">the answer band (1, 17)</text>
+  <line x1="${f(px(1))}" y1="84" x2="${f(px(1))}" y2="148" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(px(17))}" y1="84" x2="${f(px(17))}" y2="148" stroke="#ea580c" stroke-width="2.5"/>
   <line x1="${f(px(XM))}" y1="${NL}" x2="${f(px(XMAX))}" y2="${NL}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(XMAX), NL, 1, 0, 10, '#16a34a')}
   ${ticks}
-  <text x="${f(px(5))}" y="106" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">x = 5: log₀.₂₅ 4 = −1 &gt; −2 ✓</text>
-  <line x1="${f(px(18) - 7)}" y1="${NL - 7}" x2="${f(px(18) + 7)}" y2="${NL + 7}" stroke="#dc2626" stroke-width="3"/>
-  <line x1="${f(px(18) + 7)}" y1="${NL - 7}" x2="${f(px(18) - 7)}" y2="${NL + 7}" stroke="#dc2626" stroke-width="3"/>
-  <text x="${f(px(18) - 12)}" y="${NL + 38}" font-size="9" font-weight="700" fill="#dc2626" text-anchor="end">x = 18 — outside</text>
-  <text x="${f(px(1))}" y="176" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">1 (domain wall)</text>
-  <text x="${f(px(17))}" y="176" font-size="9" font-weight="700" fill="#d97706" text-anchor="middle">17 (strict wall)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(5))}" y="106" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">x = 5: log₀.₂₅ 4 = −1 &gt; −2 ✓</text>
+  <line x1="${f(px(18) - 7)}" y1="${NL - 7}" x2="${f(px(18) + 7)}" y2="${NL + 7}" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="${f(px(18) + 7)}" y1="${NL - 7}" x2="${f(px(18) - 7)}" y2="${NL + 7}" stroke="#dc2626" stroke-width="2.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(18) - 12)}" y="${NL + 38}" font-size="9" font-weight="700" fill="#dc2626" text-anchor="end">x = 18 — outside</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(1))}" y="176" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">1 (domain wall)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(17))}" y="176" font-size="9" font-weight="700" fill="#d97706" text-anchor="middle">17 (strict wall)</text>
 </svg>`
 }
 
@@ -2816,26 +2816,26 @@ function solCrossL5a94Svg(): string {
   let ticksX = ''
   for (const k of [0, 1, 2, 3, 4, 5]) {
     ticksX += `<line x1="${f(px(k))}" y1="${py(0) - 4}" x2="${f(px(k))}" y2="${py(0) + 4}" stroke="#0f766e" stroke-width="1.4"/>`
-    ticksX += `<text x="${f(px(k))}" y="${py(0) + 16}" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
+    ticksX += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(k))}" y="${py(0) + 16}" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
   }
   let ticksY = ''
   for (const k of [1, 2, 3, 4, 5]) {
-    ticksY += `<text x="${px(0) - 7}" y="${f(py(k) + 3)}" font-size="9" font-weight="700" fill="#0f766e" text-anchor="end">${k}</text>`
+    ticksY += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 7}" y="${f(py(k) + 3)}" font-size="9" font-weight="700" fill="#0f766e" text-anchor="end">${k}</text>`
   }
   return `<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The single crossing for log base three of x plus five equals five minus x. The green curve y equals log base three of x plus five rises gently from about one point four six five to about two point one one across the window, and the amber line y equals five minus x falls from five to zero. They cross exactly once, at the orange dot near x equals three point zero nine six three, where both sides read about one point nine zero. The caption notes that the strictly increasing sum h of x equals log base three of x plus five plus x minus five caps the count at one, and that no integer works.">
-  <text x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one crossing: log₃(x + 5) = 5 − x — pinned by bisection at x ≈ 3.0963</text>
-  <text x="360" y="36" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the strictly increasing sum h(x) = log₃(x + 5) + x − 5 caps the count at one; no integer works (log₃ 9 = 2 ≠ 1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one crossing: log₃(x + 5) = 5 − x — pinned by bisection at x ≈ 3.0963</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the strictly increasing sum h(x) = log₃(x + 5) + x − 5 caps the count at one; no integer works (log₃ 9 = 2 ≠ 1)</text>
   <line x1="${f(px(0))}" y1="${f(py(5))}" x2="${f(px(0))}" y2="${f(py(0))}" stroke="#16a34a" stroke-width="2"/>
   <line x1="${f(px(0))}" y1="${f(py(0))}" x2="${f(px(5.6))}" y2="${f(py(0))}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(5.6), py(0), 1, 0, 10, '#16a34a')}
   ${ticksX}
   ${ticksY}
-  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="3"/>
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="3"/>
+  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
   <circle cx="${f(px(ROOT))}" cy="${f(py(5 - ROOT))}" r="6" fill="#ea580c" stroke="#166534" stroke-width="1.5"/>
-  <text x="${f(px(ROOT) + 10)}" y="${f(py(5 - ROOT) - 4)}" font-size="9.5" font-weight="700" fill="#166534">x ≈ 3.0963</text>
-  <text x="612" y="134" font-size="9.5" font-weight="700" fill="#166534">y = log₃(x + 5)</text>
-  <text x="${f(px(0.4) + 6)}" y="${f(py(4.6) - 2)}" font-size="9.5" font-weight="700" fill="#d97706">y = 5 − x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(ROOT) + 10)}" y="${f(py(5 - ROOT) - 4)}" font-size="9.5" font-weight="700" fill="#166534">x ≈ 3.0963</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612" y="134" font-size="9.5" font-weight="700" fill="#166534">y = log₃(x + 5)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0.4) + 6)}" y="${f(py(4.6) - 2)}" font-size="9.5" font-weight="700" fill="#d97706">y = 5 − x</text>
 </svg>`
 }
 
@@ -2856,29 +2856,29 @@ function solWingsL5b94Svg(): string {
   let ticks = ''
   for (const k of [-2, 0, 2, 4]) {
     ticks += `<line x1="${f(px(k))}" y1="${NL - 5}" x2="${f(px(k))}" y2="${NL + 5}" stroke="#0f766e" stroke-width="1.4"/>`
-    ticks += `<text x="${f(px(k))}" y="${NL + 22}" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
+    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(k))}" y="${NL + 22}" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
   }
   return `<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The wings court for log base two of x squared minus two x minus three greater than one. The number line runs from minus three to five. Two orange strict walls stand at one minus root six, about minus one point four four nine, and one plus root six, about three point four four nine; two taller teal rider walls stand at minus one and three, INSIDE the orange pair. Orange arrows run leftward from the left orange wall and rightward from the right orange wall, labelled x less than one minus root six and x greater than one plus root six — the answer wings. The footer states that between an orange and a teal wall the argument is positive but below two, defined yet not enough.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the wings of log₂(x² − 2x − 3) &gt; 1: strict walls outside the rider walls</text>
-  <text x="360" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the argument must clear 2 (orange walls at 1 ± √6) and stay positive (teal walls at −1, 3); the orange wings are the answer</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the wings of log₂(x² − 2x − 3) &gt; 1: strict walls outside the rider walls</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the argument must clear 2 (orange walls at 1 ± √6) and stay positive (teal walls at −1, 3); the orange wings are the answer</text>
   <line x1="${f(px(XM))}" y1="${NL}" x2="${f(px(XMAX))}" y2="${NL}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(XMAX), NL, 1, 0, 10, '#16a34a')}
   ${ticks}
-  <line x1="${f(px(-1))}" y1="88" x2="${f(px(-1))}" y2="172" stroke="#0d9488" stroke-width="3.2"/>
-  <line x1="${f(px(3))}" y1="88" x2="${f(px(3))}" y2="172" stroke="#0d9488" stroke-width="3.2"/>
-  <line x1="${f(px(SW1))}" y1="100" x2="${f(px(SW1))}" y2="160" stroke="#ea580c" stroke-width="3.2"/>
-  <line x1="${f(px(SW2))}" y1="100" x2="${f(px(SW2))}" y2="160" stroke="#ea580c" stroke-width="3.2"/>
-  <line x1="${f(px(SW1) - 6)}" y1="${NL}" x2="${f(px(XM) + 14)}" y2="${NL}" stroke="#ea580c" stroke-width="3"/>
+  <line x1="${f(px(-1))}" y1="88" x2="${f(px(-1))}" y2="172" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(px(3))}" y1="88" x2="${f(px(3))}" y2="172" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(px(SW1))}" y1="100" x2="${f(px(SW1))}" y2="160" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="${f(px(SW2))}" y1="100" x2="${f(px(SW2))}" y2="160" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="${f(px(SW1) - 6)}" y1="${NL}" x2="${f(px(XM) + 14)}" y2="${NL}" stroke="#ea580c" stroke-width="2.5"/>
   ${head94(px(XM) + 14, NL, -1, 0, 10, '#ea580c')}
-  <line x1="${f(px(SW2) + 6)}" y1="${NL}" x2="${f(px(XMAX) - 15)}" y2="${NL}" stroke="#ea580c" stroke-width="3"/>
+  <line x1="${f(px(SW2) + 6)}" y1="${NL}" x2="${f(px(XMAX) - 15)}" y2="${NL}" stroke="#ea580c" stroke-width="2.5"/>
   ${head94(px(XMAX) - 15, NL, 1, 0, 10, '#ea580c')}
-  <text x="${f((px(XM) + px(SW1)) / 2)}" y="108" font-size="10" font-weight="700" fill="#ea580c" text-anchor="middle">x &lt; 1 − √6</text>
-  <text x="${f((px(SW2) + px(XMAX)) / 2)}" y="108" font-size="10" font-weight="700" fill="#ea580c" text-anchor="middle">x &gt; 1 + √6</text>
-  <text x="${f(px(SW1))}" y="178" font-size="9" font-weight="700" fill="#d97706" text-anchor="middle">≈ −1.449</text>
-  <text x="${f(px(SW2))}" y="178" font-size="9" font-weight="700" fill="#d97706" text-anchor="middle">≈ 3.449</text>
-  <text x="${f(px(-1))}" y="196" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">rider wall −1</text>
-  <text x="${f(px(3))}" y="196" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">rider wall 3</text>
-  <text x="360" y="216" font-size="9" font-weight="700" text-anchor="middle" fill="#0f766e">between an orange and a teal wall the argument is positive but below 2 — defined, yet not enough</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(XM) + px(SW1)) / 2)}" y="108" font-size="10" font-weight="700" fill="#ea580c" text-anchor="middle">x &lt; 1 − √6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(SW2) + px(XMAX)) / 2)}" y="108" font-size="10" font-weight="700" fill="#ea580c" text-anchor="middle">x &gt; 1 + √6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(SW1))}" y="178" font-size="9" font-weight="700" fill="#d97706" text-anchor="middle">≈ −1.449</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(SW2))}" y="178" font-size="9" font-weight="700" fill="#d97706" text-anchor="middle">≈ 3.449</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(-1))}" y="196" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">rider wall −1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(3))}" y="196" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">rider wall 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="216" font-size="9" font-weight="700" text-anchor="middle" fill="#0f766e">between an orange and a teal wall the argument is positive but below 2 — defined, yet not enough</text>
 </svg>`
 }
 
@@ -3295,7 +3295,7 @@ function arrow95(x1: number, y1: number, x2: number, y2: number, color: string):
   const a1y = y2 - uy * 11 + py * 5.5
   const a2x = x2 - ux * 11 - px * 5.5
   const a2y = y2 - uy * 11 - py * 5.5
-  return `<line x1="${x1}" y1="${y1}" x2="${(x2 - ux * 10).toFixed(1)}" y2="${(y2 - uy * 10).toFixed(1)}" stroke="${color}" stroke-width="2.2"/><path d="M ${x2} ${y2} L ${a1x.toFixed(1)} ${a1y.toFixed(1)} L ${a2x.toFixed(1)} ${a2y.toFixed(1)} Z" fill="${color}"/>`
+  return `<line x1="${x1}" y1="${y1}" x2="${(x2 - ux * 10).toFixed(1)}" y2="${(y2 - uy * 10).toFixed(1)}" stroke="${color}" stroke-width="2"/><path d="M ${x2} ${y2} L ${a1x.toFixed(1)} ${a1y.toFixed(1)} L ${a2x.toFixed(1)} ${a2y.toFixed(1)} Z" fill="${color}"/>`
 }
 
 // Body figure 1 — the partials staircase: the bars of S4, S6, S9, S11 on an
@@ -3319,20 +3319,20 @@ function partialsStaircase95Svg(): string {
   const BW = 56
   let panelA = ''
   for (const gv of [2.75, 2.7, 2.65, 2.6]) {
-    panelA += `<line x1="60" y1="${yA(gv).toFixed(1)}" x2="560" y2="${yA(gv).toFixed(1)}" stroke="#5eead4" stroke-width="1.2"/><text x="54" y="${(yA(gv) + 4).toFixed(1)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${gv.toFixed(2)}</text>`
+    panelA += `<line x1="60" y1="${yA(gv).toFixed(1)}" x2="560" y2="${yA(gv).toFixed(1)}" stroke="#5eead4" stroke-width="1.2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="54" y="${(yA(gv) + 4).toFixed(1)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${gv.toFixed(2)}</text>`
   }
   bars.forEach((b, i) => {
     const cx = centers[i]
     const top = yA(b.S)
     panelA += `<rect x="${cx - BW / 2}" y="${top.toFixed(1)}" width="${BW}" height="${(A_BASE - top).toFixed(1)}" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
-    panelA += `<text x="${cx}" y="${(top + 14).toFixed(1)}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${b.S.toFixed(7)}</text>`
-    panelA += `<text x="${cx}" y="${A_BASE + 18}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">${b.n} terms</text>`
+    panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${(top + 14).toFixed(1)}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${b.S.toFixed(7)}</text>`
+    panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${A_BASE + 18}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">${b.n} terms</text>`
   })
-  panelA += `<line x1="60" y1="${yE.toFixed(1)}" x2="560" y2="${yE.toFixed(1)}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7 5"/><text x="566" y="${(yE - 6).toFixed(1)}" font-size="10.5" font-weight="800" fill="#ea580c">e = 2.7182818</text>`
-  panelA += `<text x="118" y="${(yA(2.6666667) - 10).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">gap 0.0516152</text>`
-  panelA += `<text x="208" y="${(yE - 16).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">gap 0.0016152</text>`
-  panelA += `<text x="298" y="${(yE - 28).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">gap 3.06×10⁻⁶</text>`
-  panelA += `<text x="388" y="${(yE - 42).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">gap 2.73×10⁻⁸</text>`
+  panelA += `<line x1="60" y1="${yE.toFixed(1)}" x2="560" y2="${yE.toFixed(1)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="566" y="${(yE - 6).toFixed(1)}" font-size="10.5" font-weight="800" fill="#ea580c">e = 2.7182818</text>`
+  panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="118" y="${(yA(2.6666667) - 10).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">gap 0.0516152</text>`
+  panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="208" y="${(yE - 16).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">gap 0.0016152</text>`
+  panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298" y="${(yE - 28).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">gap 3.06×10⁻⁶</text>`
+  panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388" y="${(yE - 42).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">gap 2.73×10⁻⁸</text>`
   // the gap ladder: one bar per gap, width proportional to −log10(gap)
   const rows = [316, 344, 372, 400]
   const ORIGIN = 210
@@ -3341,21 +3341,21 @@ function partialsStaircase95Svg(): string {
   bars.forEach((b, i) => {
     const w = -Math.log10(b.gapNum) * DECADE
     panelB += `<rect x="${ORIGIN}" y="${rows[i] - 19}" width="${w.toFixed(1)}" height="19" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>`
-    panelB += `<text x="202" y="${rows[i] - 5}" font-size="10.5" font-weight="700" fill="#166534" text-anchor="end">e − S${b.n}</text>`
-    panelB += `<text x="${(ORIGIN + w + 8).toFixed(1)}" y="${rows[i] - 5}" font-size="9.5" font-weight="700" fill="#65a30d">${b.gap}</text>`
+    panelB += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="202" y="${rows[i] - 5}" font-size="10.5" font-weight="700" fill="#166534" text-anchor="end">e − S${b.n}</text>`
+    panelB += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(ORIGIN + w + 8).toFixed(1)}" y="${rows[i] - 5}" font-size="9.5" font-weight="700" fill="#65a30d">${b.gap}</text>`
   })
   for (let k = 1; k <= 7; k += 1) {
     const x = ORIGIN + k * DECADE
-    panelB += `<line x1="${x}" y1="412" x2="${x}" y2="418" stroke="#0f766e" stroke-width="1.3"/><text x="${x}" y="430" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">10⁻${k}</text>`
+    panelB += `<line x1="${x}" y1="412" x2="${x}" y2="418" stroke="#0f766e" stroke-width="1.3"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="430" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">10⁻${k}</text>`
   }
   return `<svg viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The partials staircase of the exponential series at x equals one, drawn in two panels. Panel one is a bar chart on an honest linear value axis running from 2.60 to 2.75 with gridlines at 2.60, 2.65, 2.70 and 2.75. Four amber bars carry the engine-pinned partial sums: the four-term partial 2.6666667, the six-term partial 2.7166667, the nine-term partial 2.7182788 and the eleven-term partial 2.7182818, each labelled inside with its value and beneath with its term count. A dashed orange line at e equals 2.7182818 runs across the panel; gap labels above the bars read gap 0.0516152, gap 0.0016152, gap 3.06 times ten to the minus six and gap 2.73 times ten to the minus eight — the last two gaps are invisible at this scale. Panel two is the gap ladder: one orange bar per gap with bar length proportional to minus the base-ten logarithm of the gap, labelled e minus S4 equals 0.0516152, e minus S6 equals 0.0016152, e minus S9 equals 3.06 times ten to the minus six, e minus S11 equals 2.73 times ten to the minus eight, with decade gridlines at ten to the minus one through ten to the minus seven. The caption notes that each gridline is one decade, so the eleven-term gap is a hundred-millionth of the four-term gap: the staircase is finished to the eye long before it is finished in fact.">
-  <text x="310" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the partials staircase: e approached one term at a time</text>
-  <text x="310" y="66" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the value axis starts at 2.60 — the climb is visible; the last two gaps are not</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the partials staircase: e approached one term at a time</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="66" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the value axis starts at 2.60 — the climb is visible; the last two gaps are not</text>
   ${panelA}
   <line x1="60" y1="286" x2="696" y2="286" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="310" y="300" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">the gap ladder — bar length ∝ −log₁₀(gap): each gridline is one decade</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="300" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">the gap ladder — bar length ∝ −log₁₀(gap): each gridline is one decade</text>
   ${panelB}
-  <text x="310" y="458" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">S₁₁’s gap is a hundred-millionth of S₄’s — the staircase looks finished long before it is</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="458" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">S₁₁’s gap is a hundred-millionth of S₄’s — the staircase looks finished long before it is</text>
 </svg>`
 }
 
@@ -3377,22 +3377,22 @@ function twoSpeeds95Svg(): string {
   ]
   let panelA = ''
   for (const gv of [1.1, 1.0, 0.9, 0.8, 0.7, 0.6, 0.5]) {
-    panelA += `<line x1="80" y1="${A_Y(gv).toFixed(1)}" x2="560" y2="${A_Y(gv).toFixed(1)}" stroke="#5eead4" stroke-width="1.1"/><text x="74" y="${(A_Y(gv) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${gv.toFixed(1)}</text>`
+    panelA += `<line x1="80" y1="${A_Y(gv).toFixed(1)}" x2="560" y2="${A_Y(gv).toFixed(1)}" stroke="#5eead4" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="74" y="${(A_Y(gv) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${gv.toFixed(1)}</text>`
   }
   panelA += `<polyline points="${slowDots.map((d) => `${d.x} ${A_Y(d.v).toFixed(1)}`).join(' ')}" fill="none" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3"/>`
   for (const d of slowDots) {
     panelA += `<circle cx="${d.x}" cy="${A_Y(d.v).toFixed(1)}" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.3"/>`
   }
-  panelA += `<text x="110" y="${(A_Y(1) - 12).toFixed(1)}" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₁ = 1</text>`
-  panelA += `<text x="170" y="${(A_Y(0.5) + 17).toFixed(1)}" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₂ = 0.5</text>`
-  panelA += `<text x="230" y="${(A_Y(0.8333333) - 12).toFixed(1)}" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₃ = 0.83</text>`
-  panelA += `<text x="290" y="${(A_Y(0.5833333) + 17).toFixed(1)}" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₄ = 0.58</text>`
+  panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="${(A_Y(1) - 12).toFixed(1)}" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₁ = 1</text>`
+  panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="${(A_Y(0.5) + 17).toFixed(1)}" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₂ = 0.5</text>`
+  panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="${(A_Y(0.8333333) - 12).toFixed(1)}" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₃ = 0.83</text>`
+  panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="290" y="${(A_Y(0.5833333) + 17).toFixed(1)}" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₄ = 0.58</text>`
   for (const d of [slowDots[4], slowDots[5], slowDots[6]]) {
     panelA += `<line x1="${d.x}" y1="${(A_Y(d.v) + 6).toFixed(1)}" x2="${d.x}" y2="262" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3 3"/>`
   }
-  panelA += `<text x="440" y="276" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₁₀ = 0.6456349 · S₁₀₀ = 0.6881722 · S₁₀₀₀ = 0.6926474</text>`
+  panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="276" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₁₀ = 0.6456349 · S₁₀₀ = 0.6881722 · S₁₀₀₀ = 0.6926474</text>`
   const yLn2A = A_Y(LN2)
-  panelA += `<line x1="80" y1="${yLn2A.toFixed(1)}" x2="560" y2="${yLn2A.toFixed(1)}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7 5"/><text x="566" y="${(yLn2A - 7).toFixed(1)}" font-size="10.5" font-weight="800" fill="#ea580c">ln 2 = 0.6931472</text>`
+  panelA += `<line x1="80" y1="${yLn2A.toFixed(1)}" x2="560" y2="${yLn2A.toFixed(1)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="566" y="${(yLn2A - 7).toFixed(1)}" font-size="10.5" font-weight="800" fill="#ea580c">ln 2 = 0.6931472</text>`
   // panel B: the fast lane, values 0.66..0.70 on y 456..336
   const B_Y = (v: number): number => 456 - ((v - 0.66) / 0.04) * 120
   const fastDots = [
@@ -3404,29 +3404,29 @@ function twoSpeeds95Svg(): string {
   ]
   let panelB = ''
   for (const gv of [0.7, 0.69, 0.68, 0.67, 0.66]) {
-    panelB += `<line x1="80" y1="${B_Y(gv).toFixed(1)}" x2="560" y2="${B_Y(gv).toFixed(1)}" stroke="#5eead4" stroke-width="1.1"/><text x="74" y="${(B_Y(gv) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${gv.toFixed(2)}</text>`
+    panelB += `<line x1="80" y1="${B_Y(gv).toFixed(1)}" x2="560" y2="${B_Y(gv).toFixed(1)}" stroke="#5eead4" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="74" y="${(B_Y(gv) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${gv.toFixed(2)}</text>`
   }
   const yLn2B = B_Y(LN2)
-  panelB += `<line x1="80" y1="${yLn2B.toFixed(1)}" x2="560" y2="${yLn2B.toFixed(1)}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7 5"/>`
+  panelB += `<line x1="80" y1="${yLn2B.toFixed(1)}" x2="560" y2="${yLn2B.toFixed(1)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>`
   panelB += `<polyline points="${fastDots.map((d) => `${d.x} ${B_Y(d.v).toFixed(1)}`).join(' ')}" fill="none" stroke="#d97706" stroke-width="1.3"/>`
   for (const d of fastDots) {
     panelB += `<circle cx="${d.x}" cy="${B_Y(d.v).toFixed(1)}" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.3"/>`
   }
-  panelB += `<text x="140" y="471" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₁ = 0.6666667</text>`
-  panelB += `<text x="220" y="471" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₂ = 0.6913580</text>`
-  panelB += `<text x="300" y="471" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₃ = 0.6930041</text>`
-  panelB += `<text x="380" y="471" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₄ = 0.6931348</text>`
-  panelB += `<text x="460" y="471" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₅ = 0.6931460</text>`
-  panelB += `<text x="300" y="${(yLn2B + 22).toFixed(1)}" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">S₃, S₄, S₅ share this pixel — the run is finished to the eye</text>`
-  panelB += `<text x="566" y="${(yLn2B - 8).toFixed(1)}" font-size="10.5" font-weight="800" fill="#ea580c">ln 2 = 0.6931472</text>`
+  panelB += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="471" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₁ = 0.6666667</text>`
+  panelB += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="471" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₂ = 0.6913580</text>`
+  panelB += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="471" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₃ = 0.6930041</text>`
+  panelB += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="471" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₄ = 0.6931348</text>`
+  panelB += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="471" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">S₅ = 0.6931460</text>`
+  panelB += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="${(yLn2B + 22).toFixed(1)}" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">S₃, S₄, S₅ share this pixel — the run is finished to the eye</text>`
+  panelB += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="566" y="${(yLn2B - 8).toFixed(1)}" font-size="10.5" font-weight="800" fill="#ea580c">ln 2 = 0.6931472</text>`
   return `<svg viewBox="0 0 720 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two speeds for computing ln 2 equals 0.6931472, in two panels. Top panel, the slow lane: the alternating harmonic series at x equals one, on a value axis from 0.5 to 1.1 with gridlines every 0.1. Green dots mark the engine-pinned partials S1 equals 1, S2 equals 0.5, S3 equals 0.83, S4 equals 0.58, joined by a dashed line, then S10 equals 0.6456349, S100 equals 0.6881722 and S1000 equals 0.6926474 labelled on a row beneath with leader lines. A dashed orange ln 2 line runs across at 0.6931472: after a thousand terms the dot still sits below the line, with error 0.0004998. Bottom panel, the fast lane: the quotient series at x equals one third, on a value axis from 0.66 to 0.70. Five green dots mark S1 equals 0.6666667, S2 equals 0.6913580, S3 equals 0.6930041, S4 equals 0.6931348 and S5 equals 0.6931460, with a note that S3, S4 and S5 share one pixel against the dashed ln 2 line. The footer states that five fast terms carry an error of 1.13 times ten to the minus six while a thousand slow terms carry 0.0004998.">
-  <text x="320" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the two speeds: computing ln 2 = 0.6931472 by partial sums</text>
-  <text x="320" y="54" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">the slow lane — the alternating harmonic at x = 1: oscillation, then a crawl</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the two speeds: computing ln 2 = 0.6931472 by partial sums</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="54" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">the slow lane — the alternating harmonic at x = 1: oscillation, then a crawl</text>
   ${panelA}
-  <text x="320" y="294" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">after 1 000 terms: error 0.0004998 — the sixth place takes on the order of a million terms</text>
-  <text x="320" y="318" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">the fast lane — the quotient series at x = 1/3: five terms land</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="294" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">after 1 000 terms: error 0.0004998 — the sixth place takes on the order of a million terms</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="318" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">the fast lane — the quotient series at x = 1/3: five terms land</text>
   ${panelB}
-  <text x="320" y="498" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">five fast terms (error 1.13×10⁻⁶) beat a thousand slow terms (error 0.0004998) — the engine’s census</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="498" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">five fast terms (error 1.13×10⁻⁶) beat a thousand slow terms (error 0.0004998) — the engine’s census</text>
 </svg>`
 }
 
@@ -3438,7 +3438,7 @@ function constructionBridge95Svg(): string {
   const boxText = (x: number, w: number, ys: number[], texts: string[], colors: string[], sizes: number[]): string => {
     let s = ''
     texts.forEach((t, i) => {
-      s += `<text x="${x + w / 2}" y="${ys[i]}" font-size="${sizes[i]}" font-weight="700" fill="${colors[i]}" text-anchor="middle">${t}</text>`
+      s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${ys[i]}" font-size="${sizes[i]}" font-weight="700" fill="${colors[i]}" text-anchor="middle">${t}</text>`
     })
     return s
   }
@@ -3456,7 +3456,7 @@ function constructionBridge95Svg(): string {
   s += box(460, r1y, 236, r1h)
   s += boxText(460, 236, [76, 94, 112], ['the prime equation', '2 log 3 − 3 log 2 = 0.0511525', 'log 9 = 2 log 3, log 8 = 3 log 2'], ['#166534', '#65a30d', '#65a30d'], [11, 10, 9.5])
   // the elbow from box 3 down and left into box 4
-  s += `<path d="M 578 ${r1y + r1h} v 26 H 130 v ${r2y - (r1y + r1h) - 26}" fill="none" stroke="#ea580c" stroke-width="2.2"/>`
+  s += `<path d="M 578 ${r1y + r1h} v 26 H 130 v ${r2y - (r1y + r1h) - 26}" fill="none" stroke="#ea580c" stroke-width="2"/>`
   s += `<path d="M 130 ${r2y - 12} l -5.5 11 h 11 z" fill="#ea580c"/>`
   s += box(24, r2y, 212, r2h)
   s += boxText(24, 212, [186, 204, 222], ['2 log 3 = 3(0.3010300) + 0.0511525', '= 0.9030900 + 0.0511525', '= 0.9542425'], ['#166534', '#65a30d', '#166534'], [10, 10, 12])
@@ -3467,11 +3467,11 @@ function constructionBridge95Svg(): string {
   s += box(460, r2y, 236, r2h)
   s += boxText(460, 236, [186, 204, 222], ['the direct engine value', 'log₁₀ 3 = 0.4771212547', '✓ the round-trip certificate'], ['#166534', '#65a30d', '#d97706'], [11, 10.5, 10.5])
   return `<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The construction bridge for log ten of three. A flow diagram in two rows of amber boxes joined by orange arrows. Top row, left to right: the all-plus series at n equals nine, mu times the quantity one ninth plus one over two times eighty-one plus one over three times seven hundred twenty-nine and so on, whose sum 0.1177830 times mu is 0.0511525; then log nine minus log eight equals 0.0511525, noting nine is three squared and eight is two cubed; then the prime equation two log three minus three log two equals 0.0511525. An elbow arrow drops from the prime equation to the bottom row. Bottom row, left to right: two log three equals three times 0.3010300 plus 0.0511525, which is 0.9030900 plus 0.0511525 equals 0.9542425; then log three equals 0.9542425 divided by two, which is 0.4771213, the landing; then the direct engine value log ten of three equals 0.4771212547 with a check mark for the round-trip certificate. The footer states that two roads to log three — the series route and the direct computation — meet at 0.4771213 to seven places.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the construction bridge: log 3 built from log 2 by the n = 9 series</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the construction bridge: log 3 built from log 2 by the n = 9 series</text>
   ${s}
-  <text x="360" y="264" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">two roads to log 3 — the series route and the direct computation — meet at 0.4771213 to seven places</text>
-  <text x="360" y="288" font-size="10" font-weight="700" fill="#65a30d" text-anchor="middle">every arrow is engine-verified: the sum equals ln(9/8) to ten places, and the landing matches the direct value</text>
-  <text x="360" y="312" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">the trick: n = 9 chosen so that 9 and 8 factor over the primes 3 and 2 — the seeds the table already owns</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="264" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">two roads to log 3 — the series route and the direct computation — meet at 0.4771213 to seven places</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="288" font-size="10" font-weight="700" fill="#65a30d" text-anchor="middle">every arrow is engine-verified: the sum equals ln(9/8) to ten places, and the landing matches the direct value</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="312" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">the trick: n = 9 chosen so that 9 and 8 factor over the primes 3 and 2 — the seeds the table already owns</text>
 </svg>`
 }
 
@@ -3479,19 +3479,19 @@ function constructionBridge95Svg(): string {
 function muBridgeL3cSvg(): string {
   const b = (x: number, w: number): string => `<rect x="${x}" y="48" width="${w}" height="56" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
   return `<svg viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The modulus bridge for question L3 c: three boxes joined by arrows reading ln 7 equals 1.9459101, times mu equals 0.4342944819, giving log ten of 7 equals 0.8450980. The footer certifies 0.4342944819 times 1.9459101 equals 0.8450980 — the change of base as one multiplication.">
-  <text x="360" y="22" font-size="11.5" font-weight="700" text-anchor="middle" fill="currentColor">the μ bridge: from the natural log to the common log</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="11.5" font-weight="700" text-anchor="middle" fill="currentColor">the μ bridge: from the natural log to the common log</text>
   ${b(24, 184)}
-  <text x="116" y="74" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">ln 7</text>
-  <text x="116" y="94" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">= 1.9459101</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="116" y="74" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">ln 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="116" y="94" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">= 1.9459101</text>
   ${arrow95(214, 76, 246, 76, '#ea580c')}
   ${b(254, 198)}
-  <text x="353" y="74" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">× μ</text>
-  <text x="353" y="94" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">μ = 0.4342944819</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="74" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">× μ</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="94" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">μ = 0.4342944819</text>
   ${arrow95(458, 76, 490, 76, '#ea580c')}
   ${b(498, 198)}
-  <text x="597" y="74" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">log₁₀ 7</text>
-  <text x="597" y="94" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">= 0.8450980</text>
-  <text x="360" y="132" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">engine certificate: 0.4342944819 × 1.9459101 = 0.8450980 — the change of base as one multiplication</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="597" y="74" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">log₁₀ 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="597" y="94" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">= 0.8450980</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="132" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">engine certificate: 0.4342944819 × 1.9459101 = 0.8450980 — the change of base as one multiplication</text>
 </svg>`
 }
 
@@ -3499,21 +3499,21 @@ function muBridgeL3cSvg(): string {
 function route11L4aSvg(): string {
   const b = (x: number, y: number, w: number, h: number): string => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
   return `<svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The n equals eleven construction route for log ten of eleven. Top row: the formula log eleven minus log ten equals mu times the all-plus series one eleventh plus one over two times one twenty-one plus one over three times one three three one and so on, then the series sum 0.0953102 times mu equals 0.0413927. Bottom row: log eleven equals one plus 0.0413927 which is 1.0413927, and the direct engine value 1.0413927 with a check mark — the round-trip certificate.">
-  <text x="360" y="22" font-size="11.5" font-weight="700" text-anchor="middle" fill="currentColor">the n = 11 construction route: log 11 from log 10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="11.5" font-weight="700" text-anchor="middle" fill="currentColor">the n = 11 construction route: log 11 from log 10</text>
   ${b(24, 44, 316, 60)}
-  <text x="182" y="68" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">log 11 − log 10 = μ(1/11 + 1/(2·11²) + 1/(3·11³) + …)</text>
-  <text x="182" y="90" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">log 11 − log 10 = log(11/10) = log(1 + 1/10)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="68" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">log 11 − log 10 = μ(1/11 + 1/(2·11²) + 1/(3·11³) + …)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="90" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">log 11 − log 10 = log(11/10) = log(1 + 1/10)</text>
   ${arrow95(348, 74, 376, 74, '#ea580c')}
   ${b(384, 44, 312, 60)}
-  <text x="540" y="68" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">the all-plus sum = 0.0953102</text>
-  <text x="540" y="90" font-size="10" font-weight="700" fill="#65a30d" text-anchor="middle">× μ = 0.0413927</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="68" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">the all-plus sum = 0.0953102</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="90" font-size="10" font-weight="700" fill="#65a30d" text-anchor="middle">× μ = 0.0413927</text>
   ${b(24, 124, 316, 52)}
-  <text x="182" y="146" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">log 11 = 1 + 0.0413927</text>
-  <text x="182" y="166" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">= 1.0413927</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="146" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">log 11 = 1 + 0.0413927</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="166" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">= 1.0413927</text>
   ${arrow95(348, 150, 376, 150, '#ea580c')}
   ${b(384, 124, 312, 52)}
-  <text x="540" y="146" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">direct engine value 1.0413927 ✓</text>
-  <text x="540" y="166" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">the round-trip certificate lands</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="146" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">direct engine value 1.0413927 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="166" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">the round-trip certificate lands</text>
 </svg>`
 }
 
@@ -3526,19 +3526,19 @@ function logRulerL4bSvg(): string {
   let ticks = ''
   for (let k = 0; k <= 4; k += 1) {
     const x = X0 + k * 150
-    ticks += `<line x1="${x}" y1="${RUL_Y - 7}" x2="${x}" y2="${RUL_Y + 7}" stroke="#0f766e" stroke-width="1.6"/><text x="${x}" y="${RUL_Y + 22}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k * 10}</text>`
+    ticks += `<line x1="${x}" y1="${RUL_Y - 7}" x2="${x}" y2="${RUL_Y + 7}" stroke="#0f766e" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${RUL_Y + 22}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k * 10}</text>`
   }
   return `<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The log ruler for the digit count of two to the hundredth power. A teal ruler line runs from 0 to 40 on the scale of n times log ten of two, with decade ticks at 0, 10, 20, 30 and 40. An orange marker sits at 30.1030, labelled one hundred times 0.3010300 equals 30.1030. A boxed law reads digits equals the floor of 30.1030 plus one, which is 31, noting the floor is 30 so the count is 31. The footer checks the engine value: two to the hundredth power is 1267650600228229401496703205376 — count the digits, thirty-one, with a check mark.">
-  <text x="360" y="22" font-size="11.5" font-weight="700" text-anchor="middle" fill="currentColor">the log ruler: how many digits in 2¹⁰⁰?</text>
-  <line x1="${X0}" y1="${RUL_Y}" x2="${X1}" y2="${RUL_Y}" stroke="#0d9488" stroke-width="2.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="11.5" font-weight="700" text-anchor="middle" fill="currentColor">the log ruler: how many digits in 2¹⁰⁰?</text>
+  <line x1="${X0}" y1="${RUL_Y}" x2="${X1}" y2="${RUL_Y}" stroke="#0d9488" stroke-width="2.5"/>
   ${ticks}
-  <circle cx="${MARK.toFixed(1)}" cy="${RUL_Y}" r="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2.4"/>
-  <text x="${MARK.toFixed(1)}" y="${RUL_Y - 14}" font-size="10" font-weight="800" fill="#ea580c" text-anchor="middle">100 × 0.3010300 = 30.1030</text>
-  <text x="360" y="${RUL_Y + 46}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the decade ruler: n × log₁₀ 2 = 100 × 0.3010300 = 30.1030</text>
+  <circle cx="${MARK.toFixed(1)}" cy="${RUL_Y}" r="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MARK.toFixed(1)}" y="${RUL_Y - 14}" font-size="10" font-weight="800" fill="#ea580c" text-anchor="middle">100 × 0.3010300 = 30.1030</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="${RUL_Y + 46}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the decade ruler: n × log₁₀ 2 = 100 × 0.3010300 = 30.1030</text>
   <rect x="150" y="156" width="420" height="40" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="360" y="174" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">digits = floor(30.1030) + 1 = 31</text>
-  <text x="360" y="190" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">the floor is 30 — the digit count is 31</text>
-  <text x="360" y="212" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">engine check: 2¹⁰⁰ = 1267650600228229401496703205376 — count the digits: 31 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="174" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">digits = floor(30.1030) + 1 = 31</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="190" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">the floor is 30 — the digit count is 31</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="212" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">engine check: 2¹⁰⁰ = 1267650600228229401496703205376 — count the digits: 31 ✓</text>
 </svg>`
 }
 
@@ -3553,25 +3553,25 @@ function twoLaddersL5cSvg(): string {
   const yLn2R = R_Y(LN2)
   let left = ''
   for (const gv of [0.7, 0.69, 0.68]) {
-    left += `<line x1="90" y1="${L_Y(gv).toFixed(1)}" x2="340" y2="${L_Y(gv).toFixed(1)}" stroke="#5eead4" stroke-width="1.1"/><text x="84" y="${(L_Y(gv) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${gv.toFixed(2)}</text>`
+    left += `<line x1="90" y1="${L_Y(gv).toFixed(1)}" x2="340" y2="${L_Y(gv).toFixed(1)}" stroke="#5eead4" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="${(L_Y(gv) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${gv.toFixed(2)}</text>`
   }
-  left += `<line x1="90" y1="${yLn2L.toFixed(1)}" x2="340" y2="${yLn2L.toFixed(1)}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7 5"/>`
+  left += `<line x1="90" y1="${yLn2L.toFixed(1)}" x2="340" y2="${yLn2L.toFixed(1)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>`
   const slow = [
     { x: 140, v: 0.6881722, lab: '0.6881722', lx: 152, ly: 153 },
     { x: 220, v: 0.6926474, lab: '0.6926474', lx: 232, ly: 130 },
     { x: 300, v: 0.6930222, lab: '0.6930222', lx: 300, ly: 148 },
   ]
   for (const d of slow) {
-    left += `<circle cx="${d.x}" cy="${L_Y(d.v).toFixed(1)}" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.3"/><text x="${d.x}" y="206" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${d.x === 140 ? '100' : d.x === 220 ? '1 000' : '4 000'} terms</text>`
+    left += `<circle cx="${d.x}" cy="${L_Y(d.v).toFixed(1)}" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.3"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${d.x}" y="206" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${d.x === 140 ? '100' : d.x === 220 ? '1 000' : '4 000'} terms</text>`
     left += `<line x1="${d.x}" y1="${(L_Y(d.v) + 6).toFixed(1)}" x2="${d.x}" y2="196" stroke="#d97706" stroke-width="1" stroke-dasharray="2 2"/>`
-    left += `<text x="${d.lx}" y="${d.ly}" font-size="9.5" font-weight="700" fill="#166534">${d.lab}</text>`
+    left += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${d.lx}" y="${d.ly}" font-size="9.5" font-weight="700" fill="#166534">${d.lab}</text>`
   }
-  left += `<text x="338" y="${(yLn2L - 8).toFixed(1)}" font-size="9.5" font-weight="800" fill="#ea580c" text-anchor="end">ln 2 = 0.6931472</text>`
+  left += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="338" y="${(yLn2L - 8).toFixed(1)}" font-size="9.5" font-weight="800" fill="#ea580c" text-anchor="end">ln 2 = 0.6931472</text>`
   let right = ''
   for (const gv of [0.7, 0.69, 0.68, 0.67, 0.66]) {
-    right += `<line x1="400" y1="${R_Y(gv).toFixed(1)}" x2="670" y2="${R_Y(gv).toFixed(1)}" stroke="#5eead4" stroke-width="1.1"/><text x="394" y="${(R_Y(gv) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${gv.toFixed(2)}</text>`
+    right += `<line x1="400" y1="${R_Y(gv).toFixed(1)}" x2="670" y2="${R_Y(gv).toFixed(1)}" stroke="#5eead4" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="394" y="${(R_Y(gv) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${gv.toFixed(2)}</text>`
   }
-  right += `<line x1="400" y1="${yLn2R.toFixed(1)}" x2="670" y2="${yLn2R.toFixed(1)}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7 5"/>`
+  right += `<line x1="400" y1="${yLn2R.toFixed(1)}" x2="670" y2="${yLn2R.toFixed(1)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>`
   const fast = [
     { x: 420, v: 0.6666667 },
     { x: 470, v: 0.6913580 },
@@ -3582,19 +3582,19 @@ function twoLaddersL5cSvg(): string {
   right += `<polyline points="${fast.map((d) => `${d.x} ${R_Y(d.v).toFixed(1)}`).join(' ')}" fill="none" stroke="#d97706" stroke-width="1.3"/>`
   for (const d of fast) {
     right += `<circle cx="${d.x}" cy="${R_Y(d.v).toFixed(1)}" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.3"/>`
-    right += `<text x="${d.x}" y="206" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${d.x === 420 ? '1' : d.x === 470 ? '2' : d.x === 520 ? '3' : d.x === 570 ? '4' : '5'} term${d.x === 420 ? '' : 's'}</text>`
+    right += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${d.x}" y="206" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${d.x === 420 ? '1' : d.x === 470 ? '2' : d.x === 520 ? '3' : d.x === 570 ? '4' : '5'} term${d.x === 420 ? '' : 's'}</text>`
   }
-  right += `<text x="420" y="${(R_Y(0.6666667) + 18).toFixed(1)}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">0.6666667</text>`
-  right += `<text x="470" y="${(R_Y(0.6913580) - 12).toFixed(1)}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">0.6913580</text>`
-  right += `<text x="545" y="${(yLn2R + 20).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">S₃, S₄, S₅: 0.6930041 · 0.6931348 · 0.6931460</text>`
-  right += `<text x="545" y="${(yLn2R + 36).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">three dots share one pixel — the run is finished</text>`
+  right += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="${(R_Y(0.6666667) + 18).toFixed(1)}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">0.6666667</text>`
+  right += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="${(R_Y(0.6913580) - 12).toFixed(1)}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">0.6913580</text>`
+  right += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="${(yLn2R + 20).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">S₃, S₄, S₅: 0.6930041 · 0.6931348 · 0.6931460</text>`
+  right += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="${(yLn2R + 36).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">three dots share one pixel — the run is finished</text>`
   return `<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two ladders at ln 2, side by side. Left panel, the slow lane on a value axis from 0.68 to 0.70: green dots at 0.6881722 after one hundred terms, 0.6926474 after one thousand terms and 0.6930222 after four thousand terms, all still below the dashed orange ln 2 line at 0.6931472. Right panel, the fast lane on a value axis from 0.66 to 0.70: five green dots climbing 0.6666667, 0.6913580, then 0.6930041, 0.6931348 and 0.6931460 sharing one pixel just below the dashed ln 2 line. The footer reads: five fast terms carry an error of 1.13 times ten to the minus six while four thousand slow terms carry 0.0001250 — the fast lane wins by about one hundred ten times.">
-  <text x="360" y="22" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the two ladders at ln 2: accuracy versus terms</text>
-  <text x="215" y="74" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">the slow lane (x = 1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the two ladders at ln 2: accuracy versus terms</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="74" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">the slow lane (x = 1)</text>
   ${left}
-  <text x="535" y="74" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">the fast lane (x = 1/3)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="74" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">the fast lane (x = 1/3)</text>
   ${right}
-  <text x="360" y="228" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">five fast terms: error 1.13×10⁻⁶ · four thousand slow terms: error 0.0001250 — the fast lane wins by ≈110×</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="228" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">five fast terms: error 1.13×10⁻⁶ · four thousand slow terms: error 0.0001250 — the fast lane wins by ≈110×</text>
 </svg>`
 }
 
@@ -3992,7 +3992,7 @@ function twoPartMachineSvg(): string {
     const by = y2 - 11 * uy
     const nx = -uy
     const ny = ux
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d97706" stroke-width="2.2"/>` +
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d97706" stroke-width="2"/>` +
       `<path d="M ${x2} ${y2} L ${(bx + 4 * nx).toFixed(1)} ${(by + 4 * ny).toFixed(1)} L ${(bx - 4 * nx).toFixed(1)} ${(by - 4 * ny).toFixed(1)} z" fill="#d97706"/>`
   }
   const pipeM = pipe(NB.x + NB.w, NB.y + 22, MB.x - 4, MB.y + MB.h / 2)
@@ -4000,30 +4000,30 @@ function twoPartMachineSvg(): string {
   const pipeMR = pipe(MB.x + MB.w, MB.y + MB.h / 2, RB.x - 4, RB.y + 18)
   const pipeCR = pipe(CB.x + CB.w, CB.y + CB.h / 2, RB.x - 4, RB.y + RB.h - 18)
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two-part machine for the logarithm of 4728. A number box on the left carries 4728. An upper amber pipe carries the significant digits 4, 7, 2, 8 into the mantissa lookup box, which shows the value .6747 with the printed-table route row 47, column 2 giving 6739 plus the mean difference 7 equalling 6746. A lower amber pipe carries the decimal position into the characteristic lookup box, which shows the value 3 with the read four digits left of the point, so 4 minus 1 equals 3. Both outputs recombine in the right-hand box reading log 4728 equals 3.6747. The footer states the honest audit: the engine's direct value is 3.6746775, which rounds to 3.6747, while the printed-table route lands 3.6746 — one unit in the last place, the honest precision of a four-figure table.">
-  <text x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the two-part machine: digits feed the mantissa, the point feeds the characteristic</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the two-part machine: digits feed the mantissa, the point feeds the characteristic</text>
   ${pipeM}
   ${pipeC}
   ${pipeMR}
   ${pipeCR}
-  <text x="${NB.x + NB.w / 2}" y="106" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the number</text>
-  <rect x="${NB.x}" y="${NB.y}" width="${NB.w}" height="${NB.h}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>
-  <text x="${NB.x + NB.w / 2}" y="${NB.y + 46}" font-size="24" font-weight="800" fill="#166534" text-anchor="middle">4728</text>
-  <text x="${MB.x + MB.w / 2}" y="46" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the digits 4·7·2·8 feed the mantissa lookup</text>
-  <rect x="${MB.x}" y="${MB.y}" width="${MB.w}" height="${MB.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2.2"/>
-  <text x="${MB.x + MB.w / 2}" y="${MB.y + 22}" font-size="10" font-weight="800" fill="#0d9488" text-anchor="middle">THE MANTISSA (from the table)</text>
-  <text x="${MB.x + MB.w / 2}" y="${MB.y + 48}" font-size="21" font-weight="800" fill="#65a30d" text-anchor="middle">.6747</text>
-  <text x="${MB.x + MB.w / 2}" y="${MB.y + 70}" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">row 47 · column 2 → 6739 + 7 → 6746</text>
-  <text x="${CB.x + CB.w / 2}" y="${CB.y - 10}" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the decimal position feeds the characteristic</text>
-  <rect x="${CB.x}" y="${CB.y}" width="${CB.w}" height="${CB.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2.2"/>
-  <text x="${CB.x + CB.w / 2}" y="${CB.y + 24}" font-size="10" font-weight="800" fill="#0d9488" text-anchor="middle">THE CHARACTERISTIC (by inspection)</text>
-  <text x="${CB.x + CB.w / 2}" y="${CB.y + 56}" font-size="21" font-weight="800" fill="#65a30d" text-anchor="middle">3</text>
-  <text x="${CB.x + CB.w / 2}" y="${CB.y + 76}" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">4 digits left of the point → 4 − 1 = 3</text>
-  <rect x="${RB.x}" y="${RB.y}" width="${RB.w}" height="${RB.h}" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="2.4"/>
-  <text x="${RB.x + RB.w / 2}" y="${RB.y + 24}" font-size="10.5" font-weight="800" fill="#0d9488" text-anchor="middle">recombined</text>
-  <text x="${RB.x + RB.w / 2}" y="${RB.y + 48}" font-size="18" font-weight="800" fill="#166534" text-anchor="middle">log 4728 = 3.6747</text>
-  <text x="${RB.x + RB.w / 2}" y="${RB.y + 64}" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">= 3 + 0.6747 (the engine: 3.6746775)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${NB.x + NB.w / 2}" y="106" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the number</text>
+  <rect x="${NB.x}" y="${NB.y}" width="${NB.w}" height="${NB.h}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${NB.x + NB.w / 2}" y="${NB.y + 46}" font-size="24" font-weight="800" fill="#166534" text-anchor="middle">4728</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MB.x + MB.w / 2}" y="46" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the digits 4·7·2·8 feed the mantissa lookup</text>
+  <rect x="${MB.x}" y="${MB.y}" width="${MB.w}" height="${MB.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MB.x + MB.w / 2}" y="${MB.y + 22}" font-size="10" font-weight="800" fill="#0d9488" text-anchor="middle">THE MANTISSA (from the table)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MB.x + MB.w / 2}" y="${MB.y + 48}" font-size="21" font-weight="800" fill="#65a30d" text-anchor="middle">.6747</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MB.x + MB.w / 2}" y="${MB.y + 70}" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">row 47 · column 2 → 6739 + 7 → 6746</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CB.x + CB.w / 2}" y="${CB.y - 10}" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the decimal position feeds the characteristic</text>
+  <rect x="${CB.x}" y="${CB.y}" width="${CB.w}" height="${CB.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CB.x + CB.w / 2}" y="${CB.y + 24}" font-size="10" font-weight="800" fill="#0d9488" text-anchor="middle">THE CHARACTERISTIC (by inspection)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CB.x + CB.w / 2}" y="${CB.y + 56}" font-size="21" font-weight="800" fill="#65a30d" text-anchor="middle">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CB.x + CB.w / 2}" y="${CB.y + 76}" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">4 digits left of the point → 4 − 1 = 3</text>
+  <rect x="${RB.x}" y="${RB.y}" width="${RB.w}" height="${RB.h}" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RB.x + RB.w / 2}" y="${RB.y + 24}" font-size="10.5" font-weight="800" fill="#0d9488" text-anchor="middle">recombined</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RB.x + RB.w / 2}" y="${RB.y + 48}" font-size="18" font-weight="800" fill="#166534" text-anchor="middle">log 4728 = 3.6747</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RB.x + RB.w / 2}" y="${RB.y + 64}" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">= 3 + 0.6747 (the engine: 3.6746775)</text>
   <line x1="24" y1="${H - 26}" x2="696" y2="${H - 26}" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="${W / 2}" y="${H - 8}" font-size="10" font-weight="600" fill="#0f766e" text-anchor="middle">the honest audit: the route 6739 + 7 lands .6746; the engine's value 3.6746775 rounds to .6747 — one unit</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 8}" font-size="10" font-weight="600" fill="#0f766e" text-anchor="middle">the honest audit: the route 6739 + 7 lands .6746; the engine's value 3.6746775 rounds to .6747 — one unit</text>
 </svg>`
 }
 
@@ -4046,52 +4046,52 @@ function antilogMirrorSvg(): string {
   const outR = { x: 492, y: 84 }
   const arrow = (x1: number, y1: number, x2: number, y2: number) => {
     const ang = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#16a34a" stroke-width="2.2"/>` +
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#16a34a" stroke-width="2"/>` +
       `<path d="M ${x2} ${y2} l -7 -9 l 14 0 z" fill="#16a34a" transform="rotate(${ang - 90} ${x2} ${y2})"/>`
   }
   const handoffR = (x1: number, x2: number, y: number) =>
-    `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#ea580c" stroke-width="2.2"/>` +
+    `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#ea580c" stroke-width="2"/>` +
     `<path d="M ${x2} ${y} l -9 -6 v 12 z" fill="#ea580c"/>`
   const handoffL = (x1: number, x2: number, y: number) =>
-    `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#ea580c" stroke-width="2.2"/>` +
+    `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#ea580c" stroke-width="2"/>` +
     `<path d="M ${x2} ${y} l 9 -6 v 12 z" fill="#ea580c"/>`
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The antilog table's mirror. Two machines face each other. On the left the log table flows downward: the number 4728 enters at the top, the machine reads row 47 column 2 giving 6739 with mean difference plus 7, and the log 3.6747 leaves at the bottom. On the right the antilog table flows upward: the log 2.6747 enters at the bottom, the machine reads row .67 column 4 giving 4721 with the digit-7 completing the digits 4-7-2-8, and the number 472.8 leaves at the top. Between the machines stands the identity mirror on the line ten to the power of log n equals n, labelled one machine, both directions. An orange handoff arrow at the bottom carries the mantissa .6747 from the log output to the antilog input with the characteristic reset from 3 to 2; an orange return arrow at the top multiplies 472.8 by 10 to close the round trip back to 4728. The footer witnesses the same mirror on the .3296 family: log 2136 equals 3.3296 and antilog 3.3296 equals 2136; log 2.136 equals 0.3296 and antilog 0.3296 equals 2.136, with the engine values 10 to the 3.3296 equalling 2135.9939 and 10 to the 0.3296 equalling 2.1359939.">
-  <text x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the antilog table's mirror: the same machine, run both ways</text>
-  <text x="${(inL.x + chipW / 2)}" y="${inL.y - 6}" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">the number</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the antilog table's mirror: the same machine, run both ways</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(inL.x + chipW / 2)}" y="${inL.y - 6}" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">the number</text>
   <rect x="${inL.x}" y="${inL.y}" width="${chipW}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="${inL.x + chipW / 2}" y="${inL.y + 24}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">4728</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${inL.x + chipW / 2}" y="${inL.y + 24}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">4728</text>
   ${arrow(inL.x + chipW / 2, inL.y + chipH, inL.x + chipW / 2, LB.y - 4)}
-  <rect x="${LB.x}" y="${LB.y}" width="${LB.w}" height="${LB.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2.4"/>
-  <text x="${LB.x + LB.w / 2}" y="${LB.y + 26}" font-size="11" font-weight="800" fill="#0d9488" text-anchor="middle">THE LOG TABLE</text>
-  <text x="${LB.x + LB.w / 2}" y="${LB.y + 50}" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">digits 4·7·2·8</text>
-  <text x="${LB.x + LB.w / 2}" y="${LB.y + 70}" font-size="10" font-weight="600" fill="#65a30d" text-anchor="middle">row 47 · column 2 → 6739</text>
-  <text x="${LB.x + LB.w / 2}" y="${LB.y + 90}" font-size="10" font-weight="600" fill="#65a30d" text-anchor="middle">mean difference +7 → mantissa .6747</text>
+  <rect x="${LB.x}" y="${LB.y}" width="${LB.w}" height="${LB.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${LB.x + LB.w / 2}" y="${LB.y + 26}" font-size="11" font-weight="800" fill="#0d9488" text-anchor="middle">THE LOG TABLE</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${LB.x + LB.w / 2}" y="${LB.y + 50}" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">digits 4·7·2·8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${LB.x + LB.w / 2}" y="${LB.y + 70}" font-size="10" font-weight="600" fill="#65a30d" text-anchor="middle">row 47 · column 2 → 6739</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${LB.x + LB.w / 2}" y="${LB.y + 90}" font-size="10" font-weight="600" fill="#65a30d" text-anchor="middle">mean difference +7 → mantissa .6747</text>
   ${arrow(inL.x + chipW / 2, LB.y + LB.h, inL.x + chipW / 2, outL.y - 4)}
   <rect x="${outL.x}" y="${outL.y}" width="${chipW}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="${outL.x + chipW / 2}" y="${outL.y + 24}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">3.6747</text>
-  <line x1="${MX}" y1="140" x2="${MX}" y2="270" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="6 5"/>
-  <text x="${MX}" y="190" font-size="10" font-weight="800" fill="#0f766e" text-anchor="middle">the identity</text>
-  <text x="${MX}" y="214" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">10^(log n) = n</text>
-  <text x="${MX}" y="248" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">both ways</text>
-  <rect x="${AB.x}" y="${AB.y}" width="${AB.w}" height="${AB.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2.4"/>
-  <text x="${AB.x + AB.w / 2}" y="${AB.y + 26}" font-size="11" font-weight="800" fill="#0d9488" text-anchor="middle">THE ANTILOG TABLE</text>
-  <text x="${AB.x + AB.w / 2}" y="${AB.y + 50}" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">mantissa .6747</text>
-  <text x="${AB.x + AB.w / 2}" y="${AB.y + 70}" font-size="10" font-weight="600" fill="#65a30d" text-anchor="middle">row .67 · column 4 → 4721</text>
-  <text x="${AB.x + AB.w / 2}" y="${AB.y + 90}" font-size="10" font-weight="600" fill="#65a30d" text-anchor="middle">digit 7 completes 4·7·2·8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${outL.x + chipW / 2}" y="${outL.y + 24}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">3.6747</text>
+  <line x1="${MX}" y1="140" x2="${MX}" y2="270" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MX}" y="190" font-size="10" font-weight="800" fill="#0f766e" text-anchor="middle">the identity</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MX}" y="214" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">10^(log n) = n</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MX}" y="248" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">both ways</text>
+  <rect x="${AB.x}" y="${AB.y}" width="${AB.w}" height="${AB.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${AB.x + AB.w / 2}" y="${AB.y + 26}" font-size="11" font-weight="800" fill="#0d9488" text-anchor="middle">THE ANTILOG TABLE</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${AB.x + AB.w / 2}" y="${AB.y + 50}" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">mantissa .6747</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${AB.x + AB.w / 2}" y="${AB.y + 70}" font-size="10" font-weight="600" fill="#65a30d" text-anchor="middle">row .67 · column 4 → 4721</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${AB.x + AB.w / 2}" y="${AB.y + 90}" font-size="10" font-weight="600" fill="#65a30d" text-anchor="middle">digit 7 completes 4·7·2·8</text>
   ${arrow(inR.x + chipW / 2, inR.y, inR.x + chipW / 2, AB.y + AB.h + 4)}
   <rect x="${inR.x}" y="${inR.y}" width="${chipW}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="${inR.x + chipW / 2}" y="${inR.y + 24}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">2.6747</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${inR.x + chipW / 2}" y="${inR.y + 24}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">2.6747</text>
   ${arrow(outR.x + chipW / 2, AB.y - 4, outR.x + chipW / 2, outR.y + chipH)}
   <rect x="${outR.x}" y="${outR.y}" width="${chipW}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="${outR.x + chipW / 2}" y="${outR.y + 24}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">472.8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${outR.x + chipW / 2}" y="${outR.y + 24}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">472.8</text>
   ${handoffR(outL.x + chipW, inR.x - 4, 304)}
-  <text x="${W / 2}" y="278" font-size="9.5" font-weight="700" fill="#ea580c" text-anchor="middle">the mantissa .6747 feeds the antilog table — characteristic 3 → 2 → 472.8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="278" font-size="9.5" font-weight="700" fill="#ea580c" text-anchor="middle">the mantissa .6747 feeds the antilog table — characteristic 3 → 2 → 472.8</text>
   ${handoffL(outR.x, inL.x + chipW + 4, 102)}
-  <text x="${W / 2}" y="64" font-size="9.5" font-weight="700" fill="#ea580c" text-anchor="middle">472.8 × 10 = 4728 — the round trip closes: log 4728 ≈ 3.6747</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="64" font-size="9.5" font-weight="700" fill="#ea580c" text-anchor="middle">472.8 × 10 = 4728 — the round trip closes: log 4728 ≈ 3.6747</text>
   <line x1="24" y1="344" x2="696" y2="344" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="${W / 2}" y="368" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the .3296 family rides the same mirror: log 2136 = 3.3296, antilog 3.3296 = 2136</text>
-  <text x="${W / 2}" y="390" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">log 2.136 = 0.3296, antilog 0.3296 = 2.136 — the digits 2·1·3·6 never change</text>
-  <text x="${W / 2}" y="${H - 8}" font-size="9.5" font-weight="600" fill="#0d9488" text-anchor="middle">engine: 10^3.3296 = 2135.9939 → 2136; 10^0.3296 = 2.1359939 → 2.136 (both four-figure landings)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="368" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the .3296 family rides the same mirror: log 2136 = 3.3296, antilog 3.3296 = 2136</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="390" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">log 2.136 = 0.3296, antilog 0.3296 = 2.136 — the digits 2·1·3·6 never change</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 8}" font-size="9.5" font-weight="600" fill="#0d9488" text-anchor="middle">engine: 10^3.3296 = 2135.9939 → 2136; 10^0.3296 = 2.1359939 → 2.136 (both four-figure landings)</text>
 </svg>`
 }
 
@@ -4125,34 +4125,34 @@ function compoundLadderSvg(): string {
   const gridSpec: [number, string][] = [[20000, '20,000'], [30000, '30,000'], [40000, '40,000'], [50000, '50,000'], [60000, '60,000']]
   for (const [A, lbl] of gridSpec) {
     grid += `<line x1="${PX0}" y1="${py(A).toFixed(1)}" x2="${PX1}" y2="${py(A).toFixed(1)}" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="3 4"/>` +
-      `<text x="${PX0 - 8}" y="${(py(A) + 3.5).toFixed(1)}" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="end">${lbl}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX0 - 8}" y="${(py(A) + 3.5).toFixed(1)}" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="end">${lbl}</text>`
   }
   let ticks = ''
   for (let t = 0; t <= 12; t += 2) {
     ticks += `<line x1="${px(t).toFixed(1)}" y1="${PY0 - 6}" x2="${px(t).toFixed(1)}" y2="${PY0 + 6}" stroke="#0f766e" stroke-width="1.8"/>` +
-      `<text x="${px(t).toFixed(1)}" y="${PY0 + 22}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${t}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t).toFixed(1)}" y="${PY0 + 22}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${t}</text>`
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The compound ladder: twenty-five thousand rupees grows at eight percent per year for twelve years. The exact curve A equals 25000 times 1.08 to the power t is drawn true-to-scale, sampled point by point, climbing from twenty-five thousand at year zero to the exact landing sixty-two thousand nine hundred fifty-four point two five at year twelve, marked by an orange dot. A dashed amber level line at sixty-two thousand nine hundred fifty marks the four-figure table landing. The route annotation reads log A equals log 25000 plus 12 log 1.08 equals 4.3979 plus 0.4011 equals 4.7990, and antilog 4.7990 equals 6.295 times ten to the fourth equals sixty-two thousand nine hundred fifty. The footer states the honest gap: about four rupees in sixty-two thousand nine hundred fifty-four — six thousandths of one percent — thinner than the stroke of the curve itself.">
-  <text x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the compound ladder: ₹25,000 at 8% per year — the table route against the exact curve</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the compound ladder: ₹25,000 at 8% per year — the table route against the exact curve</text>
   ${grid}
-  <line x1="${PX0}" y1="${PY0}" x2="${PX1}" y2="${PY0}" stroke="#16a34a" stroke-width="2.2"/>
+  <line x1="${PX0}" y1="${PY0}" x2="${PX1}" y2="${PY0}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${PX1} ${PY0} l -10 -5 v 10 z" fill="#16a34a"/>
-  <text x="${(PX0 + PX1) / 2}" y="${PY0 + 42}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">years at 8% (t)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(PX0 + PX1) / 2}" y="${PY0 + 42}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">years at 8% (t)</text>
   ${ticks}
-  <text x="${PX0 - 44}" y="46" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">amount (₹)</text>
-  <text x="94" y="82" font-size="10" font-weight="700" fill="#0f766e">the table route:</text>
-  <text x="94" y="100" font-size="10" font-weight="700" fill="#0f766e">log A = log 25000 + 12 log 1.08</text>
-  <text x="94" y="118" font-size="10" font-weight="700" fill="#0f766e">= 4.3979 + 0.4011 = 4.7990</text>
-  <text x="94" y="136" font-size="10" font-weight="800" fill="#65a30d">antilog 4.7990 = 6.295 × 10⁴ = ₹62,950</text>
-  <path d="${path}" fill="none" stroke="#16a34a" stroke-width="2.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX0 - 44}" y="46" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">amount (₹)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="82" font-size="10" font-weight="700" fill="#0f766e">the table route:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="100" font-size="10" font-weight="700" fill="#0f766e">log A = log 25000 + 12 log 1.08</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="118" font-size="10" font-weight="700" fill="#0f766e">= 4.3979 + 0.4011 = 4.7990</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="136" font-size="10" font-weight="800" fill="#65a30d">antilog 4.7990 = 6.295 × 10⁴ = ₹62,950</text>
+  <path d="${path}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
   <circle cx="${px(0).toFixed(1)}" cy="${startY.toFixed(1)}" r="5.5" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>
-  <text x="${px(0) + 12}" y="${startY - 8}" font-size="10.5" font-weight="800" fill="#166534">₹25,000</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 12}" y="${startY - 8}" font-size="10.5" font-weight="800" fill="#166534">₹25,000</text>
   <line x1="${px(7.4).toFixed(1)}" y1="${landingY.toFixed(1)}" x2="${PX1}" y2="${landingY.toFixed(1)}" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <text x="${px(7.4) - 6}" y="${landingY - 8}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="end">the four-figure landing ₹62,950</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(7.4) - 6}" y="${landingY - 8}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="end">the four-figure landing ₹62,950</text>
   <circle cx="${px(12).toFixed(1)}" cy="${endY.toFixed(1)}" r="6.5" fill="#ea580c" stroke="#166534" stroke-width="1.5"/>
-  <text x="${PX1 - 4}" y="${endY + 24}" font-size="10.5" font-weight="800" fill="#ea580c" text-anchor="end">the exact landing ₹62,954.25</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX1 - 4}" y="${endY + 24}" font-size="10.5" font-weight="800" fill="#ea580c" text-anchor="end">the exact landing ₹62,954.25</text>
   <line x1="24" y1="${H - 30}" x2="696" y2="${H - 30}" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="${W / 2}" y="${H - 10}" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">the honest gap: ₹4.25 in ₹62,954 — 0.006% — thinner than the curve's own stroke; the figure is the audit</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 10}" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">the honest gap: ₹4.25 in ₹62,954 — 0.006% — thinner than the curve's own stroke; the figure is the audit</text>
 </svg>`
 }
 
@@ -4177,34 +4177,34 @@ function row47RouteSvg(): string {
     const x = X0 + c * cellW
     const hot = c === 2
     rowCells += `<rect x="${x}" y="${rowY}" width="${cellW}" height="${cellH}" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 2.2 : 1.4}"/>` +
-      `<text x="${x + cellW / 2}" y="${rowY + 21}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${rowVals[c]}</text>` +
-      `<text x="${x + cellW / 2}" y="${rowY - 6}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${c}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cellW / 2}" y="${rowY + 21}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${rowVals[c]}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cellW / 2}" y="${rowY - 6}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${c}</text>`
   }
   let mdCells = ''
   for (let d = 1; d <= 9; d++) {
     const x = X0 + (d - 1) * mdW
     const hot = d === 8
     mdCells += `<rect x="${x}" y="${mdY}" width="${mdW}" height="${cellH}" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 2.2 : 1.4}"/>` +
-      `<text x="${x + mdW / 2}" y="${mdY + 21}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${mdVals[d - 1]}</text>` +
-      `<text x="${x + mdW / 2}" y="${mdY - 6}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${d}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + mdW / 2}" y="${mdY + 21}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${mdVals[d - 1]}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + mdW / 2}" y="${mdY - 6}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${d}</text>`
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The row-47 route for the logarithm of 4728 on the four-figure table strip. The top strip is row 47 across columns zero to nine with values 6721, 6730, 6739, 6749, 6758, 6767, 6776, 6785, 6794 and 6803, with the column-2 cell 6739 highlighted. The lower strip is the row-47 mean-difference columns for digits one to nine with values 1, 2, 3, 4, 5, 6, 6, 7 and 8, with the digit-8 cell value 7 highlighted. Amber arrows carry both reads into the route box reading 6739 plus 7 equals 6746, characteristic 3, so log 4728 is approximately 3.6746. The engine box reads 3.6746775 rounds to 3.6747 with the honest gap of one unit in the last place.">
-  <text x="${W / 2}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the row-47 route: 6739 + 7 = 6746 — one unit below the engine's 6747</text>
-  <text x="${X0}" y="44" font-size="10" font-weight="700" fill="#0d9488">row 47 · columns 0–9 (the mantissas of 470–479)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the row-47 route: 6739 + 7 = 6746 — one unit below the engine's 6747</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0}" y="44" font-size="10" font-weight="700" fill="#0d9488">row 47 · columns 0–9 (the mantissas of 470–479)</text>
   ${rowCells}
-  <text x="${X0}" y="124" font-size="10" font-weight="700" fill="#0d9488">row 47 · mean differences (digits 1–9)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0}" y="124" font-size="10" font-weight="700" fill="#0d9488">row 47 · mean differences (digits 1–9)</text>
   ${mdCells}
   <line x1="246" y1="78" x2="${landing.x - 6}" y2="78" stroke="#d97706" stroke-width="1.8"/><path d="M ${landing.x - 4} 78 l -8 -5 v 10 z" fill="#d97706"/>
   <line x1="428" y1="158" x2="${landing.x - 6}" y2="158" stroke="#d97706" stroke-width="1.8"/><path d="M ${landing.x - 4} 158 l -8 -5 v 10 z" fill="#d97706"/>
   <rect x="${landing.x}" y="${landing.y}" width="${landing.w}" height="${landing.h}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="${landing.x + landing.w / 2}" y="${landing.y + 18}" font-size="10" font-weight="800" fill="#0d9488" text-anchor="middle">THE ROUTE</text>
-  <text x="${landing.x + landing.w / 2}" y="${landing.y + 38}" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">6739 + 7 = 6746</text>
-  <text x="${landing.x + landing.w / 2}" y="${landing.y + 54}" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">characteristic 3 → log 4728 ≈ 3.6746</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${landing.x + landing.w / 2}" y="${landing.y + 18}" font-size="10" font-weight="800" fill="#0d9488" text-anchor="middle">THE ROUTE</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${landing.x + landing.w / 2}" y="${landing.y + 38}" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">6739 + 7 = 6746</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${landing.x + landing.w / 2}" y="${landing.y + 54}" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">characteristic 3 → log 4728 ≈ 3.6746</text>
   <rect x="${engine.x}" y="${engine.y}" width="${engine.w}" height="${engine.h}" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-  <text x="${engine.x + engine.w / 2}" y="${engine.y + 18}" font-size="10" font-weight="800" fill="#ea580c" text-anchor="middle">THE ENGINE</text>
-  <text x="${engine.x + engine.w / 2}" y="${engine.y + 38}" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">3.6746775 → 3.6747</text>
-  <text x="${engine.x + engine.w / 2}" y="${engine.y + 54}" font-size="9.5" font-weight="600" fill="#d97706" text-anchor="middle">the honest gap: 1 unit in the last place</text>
-  <text x="${W / 2}" y="${H - 8}" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">rounded row entry + rounded mean difference → the last-place gap: the honest precision of four figures</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${engine.x + engine.w / 2}" y="${engine.y + 18}" font-size="10" font-weight="800" fill="#ea580c" text-anchor="middle">THE ENGINE</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${engine.x + engine.w / 2}" y="${engine.y + 38}" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">3.6746775 → 3.6747</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${engine.x + engine.w / 2}" y="${engine.y + 54}" font-size="9.5" font-weight="600" fill="#d97706" text-anchor="middle">the honest gap: 1 unit in the last place</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 8}" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">rounded row entry + rounded mean difference → the last-place gap: the honest precision of four figures</text>
 </svg>`
 }
 
@@ -4231,18 +4231,18 @@ function charFanSvg(): string {
     fan += `<line x1="${box.x + box.w + 6}" y1="${box.y + box.h / 2}" x2="${chipX - 8}" y2="${cy}" stroke="#d97706" stroke-width="1.8"/>` +
       `<path d="M ${chipX - 6} ${cy} l -8 -5 v 10 z" fill="#d97706"/>` +
       `<rect x="${chipX}" y="${y}" width="${chipW}" height="${chipH}" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>` +
-      `<text x="${chipX + chipW / 2}" y="${y + 22}" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">${label}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chipX + chipW / 2}" y="${y + 22}" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">${label}</text>`
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five-characteristic family on one mantissa. A box on the left carries the mantissa .3296. Five amber arrows fan out to five chips on the right, one per characteristic: 2136 with characteristic 3, 213.6 with characteristic 2, 2.136 with characteristic 0, 0.2136 with characteristic bar 1, and 0.002136 with characteristic bar 3. The left annotation reads the digits 2, 1, 3, 6 never change — only the point moves. The engine note reads 10 to the 0.3296 equals 2.1359939, giving the four-figure digits 2136.">
-  <text x="${W / 2}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one mantissa, five characteristics — the .3296 family</text>
-  <text x="${box.x + box.w / 2}" y="86" font-size="10" font-weight="800" fill="#0d9488" text-anchor="middle">the mantissa</text>
-  <rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2.2"/>
-  <text x="${box.x + box.w / 2}" y="${box.y + 31}" font-size="18" font-weight="800" fill="#166534" text-anchor="middle">.3296</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one mantissa, five characteristics — the .3296 family</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${box.x + box.w / 2}" y="86" font-size="10" font-weight="800" fill="#0d9488" text-anchor="middle">the mantissa</text>
+  <rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${box.x + box.w / 2}" y="${box.y + 31}" font-size="18" font-weight="800" fill="#166534" text-anchor="middle">.3296</text>
   ${fan}
-  <text x="56" y="172" font-size="10" font-weight="700" fill="#65a30d">the digits 2·1·3·6</text>
-  <text x="56" y="190" font-size="10" font-weight="700" fill="#65a30d">never change —</text>
-  <text x="56" y="208" font-size="10" font-weight="700" fill="#65a30d">only the point moves</text>
-  <text x="56" y="230" font-size="9.5" font-weight="600" fill="#0f766e">engine: 10^0.3296 = 2.1359939</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="172" font-size="10" font-weight="700" fill="#65a30d">the digits 2·1·3·6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="190" font-size="10" font-weight="700" fill="#65a30d">never change —</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="208" font-size="10" font-weight="700" fill="#65a30d">only the point moves</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="230" font-size="9.5" font-weight="600" fill="#0f766e">engine: 10^0.3296 = 2.1359939</text>
 </svg>`
 }
 
@@ -4262,24 +4262,24 @@ function doublingLadderSvg(): string {
   const xLog2 = vx(0.3010)
   const x15 = vx(0.3178)
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The log ladder for five percent growth. A horizontal rail of logarithm values runs from 0.29 to 0.33. An amber window brackets the stretch from 14 log 1.05 equals 0.2967 to 15 log 1.05 equals 0.3178, and inside it sits the green target dot at log 2 equals 0.3010, the doubling threshold. Below the 0.2967 mark: 1.05 to the fourteenth equals 1.9799, less than 2. Below the 0.3178 mark: 1.05 to the fifteenth equals 2.0789, greater than 2. The conclusion line reads the threshold sits inside the window, so the fifteenth period is the first to pass double. The engine note reads 1.05 to the fourteenth equals 1.9799316 and 1.05 to the fifteenth equals 2.0789282.">
-  <text x="${W / 2}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the log ladder at 5% per period: 14 log 1.05 &lt; log 2 &lt; 15 log 1.05</text>
-  <text x="620" y="60" font-size="9.5" font-weight="600" fill="#0d9488" text-anchor="end">engine: 1.05^14 = 1.9799316, 1.05^15 = 2.0789282</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the log ladder at 5% per period: 14 log 1.05 &lt; log 2 &lt; 15 log 1.05</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="60" font-size="9.5" font-weight="600" fill="#0d9488" text-anchor="end">engine: 1.05^14 = 1.9799316, 1.05^15 = 2.0789282</text>
   <rect x="${x14.toFixed(1)}" y="92" width="${(x15 - x14).toFixed(1)}" height="56" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" rx="4"/>
-  <text x="${((x14 + x15) / 2).toFixed(1)}" y="164" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">the bracket window (0.2967 → 0.3178)</text>
-  <line x1="${RX0}" y1="${railY}" x2="${RX1}" y2="${railY}" stroke="#16a34a" stroke-width="2.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${((x14 + x15) / 2).toFixed(1)}" y="164" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">the bracket window (0.2967 → 0.3178)</text>
+  <line x1="${RX0}" y1="${railY}" x2="${RX1}" y2="${railY}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${RX1} ${railY} l -10 -5 v 10 z" fill="#16a34a"/>
   <line x1="${x14.toFixed(1)}" y1="${railY - 7}" x2="${x14.toFixed(1)}" y2="${railY + 7}" stroke="#d97706" stroke-width="2"/>
   <circle cx="${x14.toFixed(1)}" cy="${railY}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
-  <text x="${x14.toFixed(1)}" y="186" font-size="10" font-weight="800" fill="#d97706" text-anchor="middle">14 log 1.05 = 0.2967</text>
-  <text x="${x14.toFixed(1)}" y="204" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">1.05^14 = 1.9799 &lt; 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x14.toFixed(1)}" y="186" font-size="10" font-weight="800" fill="#d97706" text-anchor="middle">14 log 1.05 = 0.2967</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x14.toFixed(1)}" y="204" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">1.05^14 = 1.9799 &lt; 2</text>
   <line x1="${x15.toFixed(1)}" y1="${railY - 7}" x2="${x15.toFixed(1)}" y2="${railY + 7}" stroke="#d97706" stroke-width="2"/>
   <circle cx="${x15.toFixed(1)}" cy="${railY}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
-  <text x="${x15.toFixed(1)}" y="186" font-size="10" font-weight="800" fill="#d97706" text-anchor="middle">15 log 1.05 = 0.3178</text>
-  <text x="${x15.toFixed(1)}" y="204" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">1.05^15 = 2.0789 &gt; 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x15.toFixed(1)}" y="186" font-size="10" font-weight="800" fill="#d97706" text-anchor="middle">15 log 1.05 = 0.3178</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x15.toFixed(1)}" y="204" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">1.05^15 = 2.0789 &gt; 2</text>
   <line x1="${xLog2.toFixed(1)}" y1="${railY - 8}" x2="${xLog2.toFixed(1)}" y2="${railY - 26}" stroke="#166534" stroke-width="1.6" stroke-dasharray="4 3"/>
   <circle cx="${xLog2.toFixed(1)}" cy="${railY}" r="6.5" fill="#16a34a" stroke="#166534" stroke-width="2"/>
-  <text x="${xLog2.toFixed(1)}" y="86" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">log 2 = 0.3010 — the doubling threshold</text>
-  <text x="${W / 2}" y="228" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the threshold sits inside the window → the 15th period is the first to pass double</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xLog2.toFixed(1)}" y="86" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">log 2 = 0.3010 — the doubling threshold</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="228" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the threshold sits inside the window → the 15th period is the first to pass double</text>
 </svg>`
 }
 
@@ -4735,9 +4735,9 @@ function chapterChain9RSvg(): string {
   const st = stations
     .map(
       (s, i) =>
-        `<rect x="${BOX_X}" y="${stY[i]}" width="${BOX_W}" height="${ST_H}" rx="7" fill="${i === 3 ? '#ffedd5' : '#fef3c7'}" stroke="#16a34a" stroke-width="2.2"/>` +
-        `<text x="${BOX_CX}" y="${stY[i] + 23}" font-size="13" font-weight="800" text-anchor="middle" fill="#166534">${s.main}</text>` +
-        `<text x="${BOX_CX}" y="${stY[i] + 41}" font-size="9.5" text-anchor="middle" fill="#0f766e">${s.sub}</text>`
+        `<rect x="${BOX_X}" y="${stY[i]}" width="${BOX_W}" height="${ST_H}" rx="7" fill="${i === 3 ? '#ffedd5' : '#fef3c7'}" stroke="#16a34a" stroke-width="2"/>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${BOX_CX}" y="${stY[i] + 23}" font-size="13" font-weight="800" text-anchor="middle" fill="#166534">${s.main}</text>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${BOX_CX}" y="${stY[i] + 41}" font-size="9.5" text-anchor="middle" fill="#0f766e">${s.sub}</text>`
     )
     .join('')
   const ar = arrows
@@ -4745,18 +4745,18 @@ function chapterChain9RSvg(): string {
       (a) =>
         `<line x1="${BOX_CX}" y1="${a.y0}" x2="${BOX_CX}" y2="${a.y1 - 10}" stroke="#d97706" stroke-width="1.8"/>` +
         `<path d="M${BOX_CX},${a.y1} l-5,-9 h10 z" fill="#ea580c"/>` +
-        `<text x="${BOX_X + BOX_W + 22}" y="${(a.y0 + a.y1) / 2 - 5}" font-size="10" font-weight="700" text-anchor="start" fill="#d97706">${a.l1}</text>` +
-        `<text x="${BOX_X + BOX_W + 22}" y="${(a.y0 + a.y1) / 2 + 11}" font-size="10" text-anchor="start" fill="#65a30d">${a.l2}</text>`
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${BOX_X + BOX_W + 22}" y="${(a.y0 + a.y1) / 2 - 5}" font-size="10" font-weight="700" text-anchor="start" fill="#d97706">${a.l1}</text>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${BOX_X + BOX_W + 22}" y="${(a.y0 + a.y1) / 2 + 11}" font-size="10" text-anchor="start" fill="#65a30d">${a.l2}</text>`
     )
     .join('')
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The chapter in one chain: counting the digits of 3 to the 40th power. Four stations run down the page joined by labelled arrows. Station one: the number 3 to the 40th, with the question how many digits. The first arrow is labelled 9.2, the power law of logarithms: log of 3 to the 40th equals 40 times log 3, and carries the equation to station two: 40 times log 3, the power becomes a product. The second arrow is labelled 9.5, the mu bridge supplies log 3: log 3 equals mu times ln 3 equals 0.4342945 times 1.0986123 equals 0.4771213, and carries the multiplication to station three: 19.0849, forty times 0.4771213. The third arrow is labelled 9.6, the digit-count law: digits equal floor of 19.0849 plus 1, which is 19 plus 1, and lands on station four: 20 digits, the chain's verdict. The verdict bar underneath reads: the audit, 3 to the 40th equals 12157665459056928801, engine-counted, 20 digits exactly; the logs of 9.2, the bridge of 9.5 and the law of 9.6, and the engine confirming all three.">
-  <text x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the chapter in one chain: counting the digits of 3⁴⁰</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the chapter in one chain: counting the digits of 3⁴⁰</text>
   ${st}
   ${ar}
-  <rect x="${VER_X}" y="${VER_Y}" width="${VER_W}" height="${VER_H}" rx="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2.2"/>
-  <text x="${W / 2}" y="${VER_Y + 20}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the audit: 3⁴⁰ = 12157665459056928801 — engine-counted, 20 digits exactly</text>
-  <text x="${W / 2}" y="${VER_Y + 38}" font-size="9.5" text-anchor="middle" fill="#0f766e">the logs (9.2), the bridge (9.5), the law (9.6) — and the engine confirming all three</text>
+  <rect x="${VER_X}" y="${VER_Y}" width="${VER_W}" height="${VER_H}" rx="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${VER_Y + 20}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the audit: 3⁴⁰ = 12157665459056928801 — engine-counted, 20 digits exactly</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${VER_Y + 38}" font-size="9.5" text-anchor="middle" fill="#0f766e">the logs (9.2), the bridge (9.5), the law (9.6) — and the engine confirming all three</text>
 </svg>`
 }
 
@@ -4791,23 +4791,23 @@ function familyPortrait9RSvg(): string {
   const st = stations
     .map(
       (s, i) =>
-        `<circle cx="${stX[i]}" cy="${LINE_Y}" r="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>` +
-        `<text x="${stX[i]}" y="${s.below ? NAME_Y_BELOW : NAME_Y_ABOVE}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">${s.name}</text>` +
-        `<text x="${stX[i]}" y="${s.below ? SUB_Y_BELOW : SUB_Y_ABOVE}" font-size="9" text-anchor="middle" fill="#0f766e">${s.sub}</text>`
+        `<circle cx="${stX[i]}" cy="${LINE_Y}" r="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${stX[i]}" y="${s.below ? NAME_Y_BELOW : NAME_Y_ABOVE}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">${s.name}</text>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${stX[i]}" y="${s.below ? SUB_Y_BELOW : SUB_Y_ABOVE}" font-size="9" text-anchor="middle" fill="#0f766e">${s.sub}</text>`
     )
     .join('')
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The family portrait, reviewed: one subway line carrying six stations with two terminal constants. The line runs left to right through six station circles in teaching order: 9.1 the family, role one-one machine, witness 2 to the square root of 2 equals 2.6651; 9.2 the inverse, role undo, witness log base 2 root 2 of 128 equals 14 thirds; 9.3 the laws, role laws, witness the telescoping chain equals 2; 9.4 the equations, role craft, witness the court root minus 3 plus root 13 all over 2; 9.5 the series, role compute, witness e equals 2.7182818; 9.6 the tables, role apply, witness log 4728 equals 3.6747. The line's twin terminals are the two constants the chapter computed: ln 2 equals 0.6931472 at the left terminal, e equals 2.7182818 at the right terminal. The arrowhead beyond the right terminal points on: chapter 10 is the next stop.">
-  <text x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the family portrait, reviewed: one line, six stations, two constants</text>
-  <line x1="${LINE_X0}" y1="${LINE_Y}" x2="${LINE_X1}" y2="${LINE_Y}" stroke="#16a34a" stroke-width="3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the family portrait, reviewed: one line, six stations, two constants</text>
+  <line x1="${LINE_X0}" y1="${LINE_Y}" x2="${LINE_X1}" y2="${LINE_Y}" stroke="#16a34a" stroke-width="2.5"/>
   <path d="M${LINE_X1 + 10},${LINE_Y} l-9,-4.5 v9 z" fill="#ea580c"/>
   ${st}
-  <circle cx="${TERM_LX}" cy="${LINE_Y}" r="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2.2"/>
-  <circle cx="${TERM_RX}" cy="${LINE_Y}" r="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2.2"/>
-  <text x="${TERM_LX}" y="${NAME_Y_BELOW}" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">ln 2 = 0.6931472</text>
-  <text x="${TERM_LX}" y="${SUB_Y_BELOW}" font-size="9" text-anchor="middle" fill="#0f766e">9.5’s fast series</text>
-  <text x="${TERM_RX}" y="${NAME_Y_BELOW}" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">e = 2.7182818</text>
-  <text x="${TERM_RX}" y="${SUB_Y_BELOW}" font-size="9" text-anchor="middle" fill="#0f766e">9.5’s partials</text>
+  <circle cx="${TERM_LX}" cy="${LINE_Y}" r="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2"/>
+  <circle cx="${TERM_RX}" cy="${LINE_Y}" r="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${TERM_LX}" y="${NAME_Y_BELOW}" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">ln 2 = 0.6931472</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${TERM_LX}" y="${SUB_Y_BELOW}" font-size="9" text-anchor="middle" fill="#0f766e">9.5’s fast series</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${TERM_RX}" y="${NAME_Y_BELOW}" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">e = 2.7182818</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${TERM_RX}" y="${SUB_Y_BELOW}" font-size="9" text-anchor="middle" fill="#0f766e">9.5’s partials</text>
 </svg>`
 }
 
@@ -4834,28 +4834,28 @@ function telescoping9RSvg(): string {
   const bx = boxes
     .map(
       (b) =>
-        `<rect x="${b.x}" y="${BOX_Y}" width="${b.w}" height="${BOX_H}" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>` +
-        `<text x="${b.x + b.w / 2}" y="${BOX_Y + 24}" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">log<tspan font-size="10" dy="4" fill="#65a30d">${b.base}</tspan><tspan dy="-4" font-size="15"> </tspan><tspan fill="#ea580c">${b.arg}</tspan></text>` +
-        `<text x="${b.x + b.w / 2}" y="${BOX_Y + 43}" font-size="9.5" text-anchor="middle" fill="#0f766e">${b.frac}</text>`
+        `<rect x="${b.x}" y="${BOX_Y}" width="${b.w}" height="${BOX_H}" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${b.x + b.w / 2}" y="${BOX_Y + 24}" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">log<tspan font-size="10" dy="4" fill="#65a30d">${b.base}</tspan><tspan dy="-4" font-size="15"> </tspan><tspan fill="#ea580c">${b.arg}</tspan></text>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${b.x + b.w / 2}" y="${BOX_Y + 43}" font-size="9.5" text-anchor="middle" fill="#0f766e">${b.frac}</text>`
     )
     .join('')
   const signs =
-    `<text x="${(200 + 245) / 2}" y="${BOX_Y + 30}" font-size="16" font-weight="700" text-anchor="middle" fill="#d97706">×</text>` +
-    `<text x="${(395 + 440) / 2}" y="${BOX_Y + 30}" font-size="16" font-weight="700" text-anchor="middle" fill="#d97706">×</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(200 + 245) / 2}" y="${BOX_Y + 30}" font-size="16" font-weight="700" text-anchor="middle" fill="#d97706">×</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(395 + 440) / 2}" y="${BOX_Y + 30}" font-size="16" font-weight="700" text-anchor="middle" fill="#d97706">×</text>`
   const arcs =
     `<path d="M200,${ARC_Y0} Q222.5,${ARC_MID} 245,${ARC_Y0}" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>` +
-    `<text x="222.5" y="${ARC_LBL_Y}" font-size="9" text-anchor="middle" fill="#d97706">the shared 5 cancels</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="222.5" y="${ARC_LBL_Y}" font-size="9" text-anchor="middle" fill="#d97706">the shared 5 cancels</text>` +
     `<path d="M395,${ARC_Y0} Q417.5,${ARC_MID} 440,${ARC_Y0}" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>` +
-    `<text x="417.5" y="${ARC_LBL_Y}" font-size="9" text-anchor="middle" fill="#d97706">the shared 6 cancels</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="417.5" y="${ARC_LBL_Y}" font-size="9" text-anchor="middle" fill="#d97706">the shared 6 cancels</text>`
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The telescoping cancellation for the product of log base 4 of 5, log base 5 of 6 and log base 6 of 7. Three boxes carry the three factors, each box showing the factor as a logarithm with its base in green and its argument in orange, and beneath it the change-of-base fraction: ln 5 over ln 4, ln 6 over ln 5, ln 7 over ln 6. Dashed amber arcs under the gaps read: the shared 5 cancels, the shared 6 cancels. The result strip reads: equals log base 4 of 7, the outer base 4 and the last argument 7 survive; the engine multiplies the three factors and lands on log base 4 of 7 equals 1.403677.">
-  <text x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the telescoping cancellation: three boxes, one survivor</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the telescoping cancellation: three boxes, one survivor</text>
   ${bx}
   ${signs}
   ${arcs}
-  <rect x="60" y="${RES_Y}" width="600" height="${RES_H}" rx="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2.2"/>
-  <text x="${W / 2}" y="${RES_Y + 19}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">= log₄ 7 — the outer base 4 and the last argument 7 survive</text>
-  <text x="${W / 2}" y="${RES_Y + 37}" font-size="10" text-anchor="middle" fill="#65a30d">the engine: (log₄ 5)(log₅ 6)(log₆ 7) = log₄ 7 = 1.403677</text>
+  <rect x="60" y="${RES_Y}" width="600" height="${RES_H}" rx="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${RES_Y + 19}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">= log₄ 7 — the outer base 4 and the last argument 7 survive</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${RES_Y + 37}" font-size="10" text-anchor="middle" fill="#65a30d">the engine: (log₄ 5)(log₅ 6)(log₆ 7) = log₄ 7 = 1.403677</text>
 </svg>`
 }
 
@@ -4882,12 +4882,12 @@ function antilogSteps9RSvg(): string {
     .map(
       (r, i) =>
         `<rect x="${ROW_X}" y="${rowY[i]}" width="${ROW_W}" height="${ROW_H}" rx="6" fill="${i === 4 ? '#ffedd5' : '#fef3c7'}" stroke="${i === 4 ? '#0d9488' : '#16a34a'}" stroke-width="2"/>` +
-        `<text x="${ROW_X + 14}" y="${rowY[i] + 20}" font-size="10.5" text-anchor="start" fill="#166534"><tspan font-weight="700" fill="#d97706">${r.tag} · </tspan>${r.text}</text>`
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ROW_X + 14}" y="${rowY[i] + 20}" font-size="10.5" text-anchor="start" fill="#166534"><tspan font-weight="700" fill="#d97706">${r.tag} · </tspan>${r.text}</text>`
     )
     .join('')
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five-step method for the antilogarithm of bar 1.3296, the negative characteristic handled by the bar notation. Step one: read the bar form, minus 1 plus 0.3296, the characteristic is minus 1 (bar one), the mantissa 0.3296 stays positive. Step two: the mantissa in the antilog table, row 32 column 9 reads 2133, so antilog 0.329 equals 2.1330. Step three: the mean difference of the fourth digit 6 adds 3, giving 2133 plus 3 equals 2136, the significant digits are 2136. Step four: the characteristic places the point, bar one means times ten to the minus one, so 2.136 times ten to the minus one equals 0.2136. Step five, the check strip: the round trip closes, log 0.2136 is bar 1 with mantissa 0.3296, engine-verified.">
-  <text x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the five-step method on a negative characteristic: antilog of bar 1.3296</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the five-step method on a negative characteristic: antilog of bar 1.3296</text>
   ${rr}
 </svg>`
 }
@@ -4927,34 +4927,34 @@ function uniquenessCross9RSvg(): string {
     .map(
       (t) =>
         `<line x1="${px(t).toFixed(1)}" y1="${AY - 5}" x2="${px(t).toFixed(1)}" y2="${AY}" stroke="#16a34a" stroke-width="1.4"/>` +
-        `<text x="${px(t).toFixed(1)}" y="${AY + 14}" font-size="9.5" text-anchor="middle" fill="#166534">${t}</text>`
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t).toFixed(1)}" y="${AY + 14}" font-size="9.5" text-anchor="middle" fill="#166534">${t}</text>`
     )
     .join('')
   const ticksY = [1, 2, 3, 4, 5]
     .map(
       (t) =>
         `<line x1="${AX}" y1="${py(t).toFixed(1)}" x2="${AX + 5}" y2="${py(t).toFixed(1)}" stroke="#16a34a" stroke-width="1.4"/>` +
-        `<text x="${AX - 8}" y="${(py(t) + 3).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#166534">${t}</text>`
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${AX - 8}" y="${(py(t) + 3).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#166534">${t}</text>`
     )
     .join('')
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The unique crossing of the rising curve y equals log base 3 of x plus 5 with the falling line y equals 5 minus x, drawn true-to-scale on the window x from 0 to 5.5 and y from 0 to 5.5. The teal curve rises from about 1.47 at x equals 0 to about 2.19 at x equals 5.5; the orange line falls from 5 at x equals 0 to 0 at x equals 5. They cross once, at the orange dot near x equals 3.0963, y about 1.9, labelled the one crossing x about 3.0963. A dashed amber guide drops from the dot to the x-axis, where the engine's bracket from 3.0 to 3.2 is marked under the axis with the label: one crossing inside it.">
-  <text x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">one crossing: the rising log against the falling line</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">one crossing: the rising log against the falling line</text>
   <line x1="${AX}" y1="${AY}" x2="${PX1}" y2="${AY}" stroke="#16a34a" stroke-width="1.8"/>
   <line x1="${AX}" y1="${PY0}" x2="${AX}" y2="${AY}" stroke="#16a34a" stroke-width="1.8"/>
   ${ticksX}
   ${ticksY}
-  <path d="${path}" fill="none" stroke="#0d9488" stroke-width="2.6"/>
-  <line x1="${px(0).toFixed(1)}" y1="${py(5).toFixed(1)}" x2="${px(5).toFixed(1)}" y2="${py(0).toFixed(1)}" stroke="#ea580c" stroke-width="2.6"/>
-  <text x="95" y="118" font-size="10" font-weight="700" text-anchor="start" fill="#0d9488">y = log₃(x + 5)</text>
-  <text x="170" y="54" font-size="10" font-weight="700" text-anchor="start" fill="#ea580c">y = 5 − x</text>
+  <path d="${path}" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${px(0).toFixed(1)}" y1="${py(5).toFixed(1)}" x2="${px(5).toFixed(1)}" y2="${py(0).toFixed(1)}" stroke="#ea580c" stroke-width="2.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="118" font-size="10" font-weight="700" text-anchor="start" fill="#0d9488">y = log₃(x + 5)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="54" font-size="10" font-weight="700" text-anchor="start" fill="#ea580c">y = 5 − x</text>
   <line x1="${px(RX).toFixed(1)}" y1="${py(RY) + 7}" x2="${px(RX).toFixed(1)}" y2="${AY}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3"/>
   <circle cx="${px(RX).toFixed(1)}" cy="${py(RY).toFixed(1)}" r="5.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.6"/>
-  <text x="${px(RX) + 6}" y="${py(RY) - 20}" font-size="10.5" font-weight="700" text-anchor="start" fill="#166534">the one crossing: x ≈ 3.0963</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(RX) + 6}" y="${py(RY) - 20}" font-size="10.5" font-weight="700" text-anchor="start" fill="#166534">the one crossing: x ≈ 3.0963</text>
   <line x1="${px(BR_A).toFixed(1)}" y1="${AY + 36}" x2="${px(BR_B).toFixed(1)}" y2="${AY + 36}" stroke="#d97706" stroke-width="1.8"/>
   <line x1="${px(BR_A).toFixed(1)}" y1="${AY + 36}" x2="${px(BR_A).toFixed(1)}" y2="${AY + 28}" stroke="#d97706" stroke-width="1.8"/>
   <line x1="${px(BR_B).toFixed(1)}" y1="${AY + 36}" x2="${px(BR_B).toFixed(1)}" y2="${AY + 28}" stroke="#d97706" stroke-width="1.8"/>
-  <text x="${px(RX).toFixed(1)}" y="${AY + 50}" font-size="9.5" text-anchor="middle" fill="#d97706">the engine’s bracket [3.0, 3.2] — one crossing inside</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(RX).toFixed(1)}" y="${AY + 50}" font-size="9.5" text-anchor="middle" fill="#d97706">the engine’s bracket [3.0, 3.2] — one crossing inside</text>
 </svg>`
 }
 

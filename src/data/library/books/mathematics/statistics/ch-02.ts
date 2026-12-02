@@ -63,7 +63,7 @@ const stat2ATxt = (
   x: number, y: number, s: string,
   size = 13, color = c21.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r21(x)}" y="${r21(y)}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r21(x)}" y="${r21(y)}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const stat2ALine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -75,7 +75,7 @@ const stat2ADot = (x: number, y: number, color = c21.ink, r = 4): string =>
   `<circle cx="${r21(x)}" cy="${r21(y)}" r="${r}" fill="${color}"/>`
 
 const stat2ARing = (x: number, y: number, color = c21.green, r = 10): string =>
-  `<circle cx="${r21(x)}" cy="${r21(y)}" r="${r}" fill="${c21.panel}" stroke="${color}" stroke-width="2.4"/>`
+  `<circle cx="${r21(x)}" cy="${r21(y)}" r="${r}" fill="${c21.panel}" stroke="${color}" stroke-width="2"/>`
 
 const stat2ABar = (
   x: number, y: number, w: number, h: number,
@@ -331,7 +331,7 @@ const stat2BTxt = (
   x: number, y: number, s: string,
   size = 13, color = c21.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${stat2BR(x)}" y="${stat2BR(y)}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${stat2BR(x)}" y="${stat2BR(y)}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const stat2BLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -343,7 +343,7 @@ const stat2BDot = (x: number, y: number, color = c21.tealInk, r = 5): string =>
   `<circle cx="${stat2BR(x)}" cy="${stat2BR(y)}" r="${r}" fill="${color}"/>`
 
 const stat2BRing = (x: number, y: number, color = c21.orange, r = 11): string =>
-  `<circle cx="${stat2BR(x)}" cy="${stat2BR(y)}" r="${r}" fill="none" stroke="${color}" stroke-width="3"/>`
+  `<circle cx="${stat2BR(x)}" cy="${stat2BR(y)}" r="${r}" fill="none" stroke="${color}" stroke-width="2.5"/>`
 
 const stat2BBar = (
   x: number, y: number, w: number, h: number,
@@ -497,7 +497,7 @@ const stat2BFigLadder = (): string => {
   p.push(stat2BTxt(358, 326, 'h = 10', 11.5, c21.amber, 'middle', '700'))
   // receipts
   p.push(stat2BTxt(390, 348, 'the median class 30–40: L = 30, cf = 12, f = 10, h = 10', 12.5, c21.tealInk, 'middle', '700'))
-  p.push(stat2BTxt(390, 368, 'cf 12 < 20 ≤ 22: the first bar over the line — median = 30 + ((20 − 12) ÷ 10) × 10 = 38', 12, c21.teal, 'middle', '600'))
+  p.push(stat2BTxt(390, 368, 'cf 12 &lt; 20 ≤ 22: the first bar over the line — median = 30 + ((20 − 12) ÷ 10) × 10 = 38', 12, c21.teal, 'middle', '600'))
   return stat2BSvg(W, H, 'Cumulative-frequency ladder of D6: five rising bars labelled 5, 12, 22, 33 and 40, a dashed line at n half equals 20 that first crosses the highlighted 30 to 40 bar, annotated with L 30, cf 12, f 10 and h 10, landing the median at 38', p)
 }
 
@@ -670,7 +670,7 @@ const stat2CTxt = (
   x: number, y: number, s: string,
   size = 12, color = c21.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r2(x)}" y="${r2(y)}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r2(x)}" y="${r2(y)}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const stat2CLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -682,7 +682,7 @@ const stat2CDot = (x: number, y: number, color = c21.ink, r = 5): string =>
   `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r}" fill="${color}"/>`
 
 const stat2CRing = (x: number, y: number, color = c21.amber, r = 6): string =>
-  `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r}" fill="${c21.paper}" stroke="${color}" stroke-width="2.2"/>`
+  `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r}" fill="${c21.paper}" stroke="${color}" stroke-width="2"/>`
 
 const stat2CBar = (
   x: number, y: number, w: number, h: number,

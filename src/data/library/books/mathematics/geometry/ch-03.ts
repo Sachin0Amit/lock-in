@@ -2397,7 +2397,7 @@ const geo33Right = (M: [number, number], P: [number, number], Q: [number, number
   const p1: [number, number] = [M[0] + u[0] * s, M[1] + u[1] * s]
   const p2: [number, number] = [M[0] + (u[0] + v[0]) * s, M[1] + (u[1] + v[1]) * s]
   const p3: [number, number] = [M[0] + v[0] * s, M[1] + v[1] * s]
-  return `<path d="M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} L ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} L ${p3[0].toFixed(1)} ${p3[1].toFixed(1)}" fill="none" stroke="${c33.tealInk}" stroke-width="2.2"/>`
+  return `<path d="M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} L ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} L ${p3[0].toFixed(1)} ${p3[1].toFixed(1)}" fill="none" stroke="${c33.tealInk}" stroke-width="2"/>`
 }
 
 /* ------------------------------------------------------------------ */
@@ -4832,7 +4832,7 @@ const geo35Ceva = (): string => {
   const W = 640, H = 470
   const { X, Y, P } = geo35Frame(-1.6, 13.6, -1.6, 10.4, 8, 8, W - 16, H - 66)
   const parts: string[] = []
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.6" stroke-linejoin="round"/>`)
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.5" stroke-linejoin="round"/>`)
   parts.push(geo35Line(X(gA[0]), Y(gA[1]), X(gD[0]), Y(gD[1]), c35.green, 2.3))
   parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gE[0]), Y(gE[1]), c35.tealInk, 2.3))
   parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(gF[0]), Y(gF[1]), c35.amber, 2.3))
@@ -4861,7 +4861,7 @@ const geo35Menelaus = (): string => {
   const W = 880, H = 560
   const { X, Y, P } = geo35Frame(-4, 30, -10.8, 10.8, 10, 8, W - 20, H - 82)
   const parts: string[] = []
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.6" stroke-linejoin="round"/>`)
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.5" stroke-linejoin="round"/>`)
   parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gDm[0]), Y(gDm[1]), c35.faint, 2.2, '7 5')) // BC extended beyond B
   parts.push(geo35Line(X(-2.8), Y(-(-2.8) / 2 + 3), X(27), Y(-27 / 2 + 3), c35.orange, 2.6)) // the transversal
   parts.push(geo35Dot(X(gDm[0]), Y(gDm[1]), c35.red, 5))
@@ -4896,7 +4896,7 @@ const geo35Telescope = (): string => {
   parts.push(tri(gO, gE, gA, c35.tealInk))
   parts.push(tri(gO, gA, gF, c35.amber))
   parts.push(tri(gO, gF, gB, c35.orange))
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="none" stroke="${c35.ink}" stroke-width="2.6" stroke-linejoin="round"/>`)
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="none" stroke="${c35.ink}" stroke-width="2.5" stroke-linejoin="round"/>`)
   parts.push(geo35Line(X(gA[0]), Y(gA[1]), X(gD[0]), Y(gD[1]), c35.ink, 1.6))
   parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gE[0]), Y(gE[1]), c35.ink, 1.6))
   parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(gF[0]), Y(gF[1]), c35.ink, 1.6))
@@ -4929,7 +4929,7 @@ const geo35Duality = (): string => {
   parts.push(geo35Txt(670, 30, 'MENELAUS \u2014 THE PRODUCT IS \u22121', 13, c35.ink, 'middle', '700'))
   {
     const { X, Y, P } = geo35Frame(-1, 13, -0.9, 9.9, 18, 52, 424, 330)
-    parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.4" stroke-linejoin="round"/>`)
+    parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2" stroke-linejoin="round"/>`)
     parts.push(geo35Line(X(gA[0]), Y(gA[1]), X(gD[0]), Y(gD[1]), c35.green, 2))
     parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gE[0]), Y(gE[1]), c35.tealInk, 2))
     parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(gF[0]), Y(gF[1]), c35.amber, 2))
@@ -4945,7 +4945,7 @@ const geo35Duality = (): string => {
   }
   {
     const { X, Y, P } = geo35Frame(-2.5, 27.5, -10, 10, 458, 52, 424, 330)
-    parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.4" stroke-linejoin="round"/>`)
+    parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2" stroke-linejoin="round"/>`)
     parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gDm[0]), Y(gDm[1]), c35.faint, 1.8, '6 4'))
     parts.push(geo35Line(X(-2), Y(4), X(26), Y(-10), c35.orange, 2.4))
     parts.push(geo35Dot(X(gDm[0]), Y(gDm[1]), c35.red, 4.5))
@@ -4968,7 +4968,7 @@ const geo35Land = (): string => {
   const W = 640, H = 470
   const { X, Y, P } = geo35Frame(-1.6, 13.6, -1.6, 10.4, 8, 8, W - 16, H - 66)
   const parts: string[] = []
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.6" stroke-linejoin="round"/>`)
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.5" stroke-linejoin="round"/>`)
   parts.push(geo35Line(X(gA[0]), Y(gA[1]), X(gD[0]), Y(gD[1]), c35.green, 2.3))
   parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gE[0]), Y(gE[1]), c35.tealInk, 2.3))
   parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(gF[0]), Y(gF[1]), c35.amber, 2.3))
@@ -4993,7 +4993,7 @@ const geo35Slope = (): string => {
   const W = 880, H = 560
   const { X, Y, P } = geo35Frame(-4, 30, -10.8, 10.8, 10, 8, W - 20, H - 82)
   const parts: string[] = []
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.6" stroke-linejoin="round"/>`)
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.5" stroke-linejoin="round"/>`)
   parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gDm[0]), Y(gDm[1]), c35.faint, 2.2, '7 5'))
   parts.push(geo35Line(X(-2.8), Y(4.4), X(27), Y(-10.5), c35.orange, 2.6))
   parts.push(geo35Dot(X(gDm[0]), Y(gDm[1]), c35.red, 5))
@@ -5055,7 +5055,7 @@ const geo35Complement = (): string => {
   const D2: [number, number] = [-12, 18]
   const E2: [number, number] = [0, 6]
   const parts: string[] = []
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.2" stroke="${c35.ink}" stroke-width="2.4" stroke-linejoin="round"/>`)
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.2" stroke="${c35.ink}" stroke-width="2" stroke-linejoin="round"/>`)
   parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gDm[0]), Y(gDm[1]), c35.faint, 1.8, '6 4')) // BC beyond B
   parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(D2[0]), Y(D2[1]), c35.faint, 1.8, '6 4')) // BC beyond C
   parts.push(geo35Line(X(-2), Y(4), X(26), Y(-10), c35.orange, 2.4)) // y = -x/2 + 3
@@ -6113,7 +6113,7 @@ const geo36F4 = (): string => {
   // the parabola d² = 144 + (m − 9)²
   const pts: string[] = []
   for (let m = -0.5; m <= 14.5001; m += 0.5) pts.push(`${mx(m).toFixed(1)},${my(144 + (m - 9) ** 2).toFixed(1)}`)
-  parts.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c36.orange}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`)
+  parts.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c36.orange}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`)
   // twin-value line at d² = 169
   parts.push(geo36Line(mx(4), my(169), mx(14), my(169), c36.amber, 2, '7 5'))
   parts.push(geo36Txt(430, 250, 'd = 13 at m = 4 and at m = 14 (the side b)', 11.5, c36.amber))

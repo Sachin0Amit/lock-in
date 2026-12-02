@@ -222,58 +222,58 @@ export const chapter05: Chapter = {
             'The place-value mirror. Left of the point, each step multiplies by 10 (1, 10, 100 — Lesson 1.1\'s treaty); right of the point, each step divides by 10 (1/10, 1/100, 1/1000 — the 10-family of ch. 4). The sample number 305.274 dissects as 300 + 0 + 5 + 0.2 + 0.07 + 0.004, one digit per place, the point marking the ones.',
           svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The extended place-value chart as a mirror about the ones place, with 305.274 dissected digit by digit">
   <g font-size="13" fill="currentColor">
-    <text x="196" y="16" text-anchor="middle" font-size="12">each step left: × 10</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="16" text-anchor="middle" font-size="12">each step left: × 10</text>
     <line x1="340" y1="24" x2="52" y2="24" stroke="currentColor" stroke-width="1"/>
     <polygon points="48,24 58,20 58,28" fill="currentColor"/>
-    <text x="552" y="16" text-anchor="middle" font-size="12">each step right: ÷ 10</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="552" y="16" text-anchor="middle" font-size="12">each step right: ÷ 10</text>
     <line x1="408" y1="24" x2="696" y2="24" stroke="currentColor" stroke-width="1"/>
     <polygon points="700,24 690,20 690,28" fill="currentColor"/>
     <g text-anchor="middle" font-weight="700">
-      <text x="92" y="54">Hundreds</text>
-      <text x="196" y="54">Tens</text>
-      <text x="300" y="54">Ones</text>
-      <text x="448" y="54">Tenths</text>
-      <text x="552" y="54">Hundredths</text>
-      <text x="656" y="54">Thousandths</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="54">Hundreds</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="54">Tens</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="54">Ones</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="448" y="54">Tenths</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="552" y="54">Hundredths</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="656" y="54">Thousandths</text>
     </g>
     <line x1="40" y1="66" x2="708" y2="66" stroke="currentColor" stroke-width="1.5"/>
     <g text-anchor="middle" font-size="14">
-      <text x="92" y="106">100</text>
-      <text x="196" y="106">10</text>
-      <text x="300" y="106">1</text>
-      <text x="448" y="106">0.1</text>
-      <text x="552" y="106">0.01</text>
-      <text x="656" y="106">0.001</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="106">100</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="106">10</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="106">1</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="448" y="106">0.1</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="552" y="106">0.01</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="656" y="106">0.001</text>
     </g>
-    <text x="374" y="86" text-anchor="middle" font-size="11" font-style="italic">the point</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="86" text-anchor="middle" font-size="11" font-style="italic">the point</text>
     <line x1="374" y1="66" x2="374" y2="118" stroke="#ea580c" stroke-width="1" stroke-dasharray="3 3"/>
     <g text-anchor="middle" font-size="30" font-weight="700">
-      <text x="92" y="160">3</text>
-      <text x="196" y="160">0</text>
-      <text x="300" y="160">5</text>
-      <text x="374" y="160" fill="#ea580c">.</text>
-      <text x="448" y="160">2</text>
-      <text x="552" y="160">7</text>
-      <text x="656" y="160">4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="160">3</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="160">0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="160">5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="160" fill="#ea580c">.</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="448" y="160">2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="552" y="160">7</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="656" y="160">4</text>
     </g>
     <rect x="360" y="126" width="28" height="44" fill="none" stroke="#ea580c" stroke-width="1.5"/>
     <g text-anchor="middle" font-size="12" opacity="0.85">
-      <text x="92" y="196">3 × 100</text>
-      <text x="92" y="216">= 300</text>
-      <text x="196" y="196">0 × 10</text>
-      <text x="196" y="216">= 0</text>
-      <text x="300" y="196">5 × 1</text>
-      <text x="300" y="216">= 5</text>
-      <text x="448" y="196">2 × 0.1</text>
-      <text x="448" y="216">= 0.2</text>
-      <text x="552" y="196">7 × 0.01</text>
-      <text x="552" y="216">= 0.07</text>
-      <text x="656" y="196">4 × 0.001</text>
-      <text x="656" y="216">= 0.004</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="196">3 × 100</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="216">= 300</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="196">0 × 10</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="216">= 0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="196">5 × 1</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="216">= 5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="448" y="196">2 × 0.1</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="448" y="216">= 0.2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="552" y="196">7 × 0.01</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="552" y="216">= 0.07</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="656" y="196">4 × 0.001</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="656" y="216">= 0.004</text>
     </g>
-    <text x="374" y="262" text-anchor="middle" font-weight="700">305.274 = 300 + 0 + 5 + 0.2 + 0.07 + 0.004</text>
-    <text x="374" y="300" text-anchor="middle" font-size="12" opacity="0.85">the ones place is the hinge: the point just marks it</text>
-    <text x="374" y="336" text-anchor="middle" font-size="12" opacity="0.85">one number, six places, every digit counted in its own column</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="262" text-anchor="middle" font-weight="700">305.274 = 300 + 0 + 5 + 0.2 + 0.07 + 0.004</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="300" text-anchor="middle" font-size="12" opacity="0.85">the ones place is the hinge: the point just marks it</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="336" text-anchor="middle" font-size="12" opacity="0.85">one number, six places, every digit counted in its own column</text>
   </g>
 </svg>`,
         },
@@ -399,7 +399,7 @@ export const chapter05: Chapter = {
             'Locating 2.74 by zooming. Panel one: the tenths ruler between 2 and 3 — 2.7 stands at the seventh tick (27 tenths in all). Panel two: that single tenth, re-cut into ten hundredths — 2.74 stands at the fourth tick (274 hundredths in all). Each decimal place is one more zoom into the last.',
           svg: `<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A two-panel zoom: the tenths ruler from 2 to 3 with 2.7 marked, and the interval 2.7 to 2.8 re-cut into ten hundredths with 2.74 marked">
   <g font-size="13" fill="currentColor">
-    <text x="380" y="34" text-anchor="middle" font-size="12">the tenths ruler between 2 and 3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="34" text-anchor="middle" font-size="12">the tenths ruler between 2 and 3</text>
     <line x1="70" y1="90" x2="690" y2="90" stroke="currentColor" stroke-width="1.5"/>
     <g stroke="currentColor" stroke-width="1" opacity="0.7">
       <line x1="132" y1="82" x2="132" y2="98"/>
@@ -413,24 +413,24 @@ export const chapter05: Chapter = {
       <line x1="628" y1="82" x2="628" y2="98"/>
     </g>
     <g font-size="11" text-anchor="middle" opacity="0.85">
-      <text x="70" y="124">2.0</text>
-      <text x="132" y="124">2.1</text>
-      <text x="194" y="124">2.2</text>
-      <text x="256" y="124">2.3</text>
-      <text x="318" y="124">2.4</text>
-      <text x="380" y="124">2.5</text>
-      <text x="442" y="124">2.6</text>
-      <text x="504" y="124" fill="#ea580c" font-weight="700">2.7</text>
-      <text x="566" y="124">2.8</text>
-      <text x="628" y="124">2.9</text>
-      <text x="690" y="124">3.0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="124">2.0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="132" y="124">2.1</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="194" y="124">2.2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="124">2.3</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="124">2.4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="124">2.5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="124">2.6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="504" y="124" fill="#ea580c" font-weight="700">2.7</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="566" y="124">2.8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="628" y="124">2.9</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="124">3.0</text>
     </g>
     <circle cx="504" cy="90" r="5" fill="#ea580c"/>
-    <text x="504" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">2.7 = 27 tenths</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="504" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">2.7 = 27 tenths</text>
     <rect x="504" y="72" width="62" height="30" fill="none" stroke="#ea580c" stroke-width="1" stroke-dasharray="4 4"/>
     <line x1="504" y1="102" x2="70" y2="292" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
     <line x1="566" y1="102" x2="690" y2="292" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
-    <text x="380" y="205" text-anchor="middle" font-size="12" font-style="italic">every tenth re-cut into ten hundredths</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="205" text-anchor="middle" font-size="12" font-style="italic">every tenth re-cut into ten hundredths</text>
     <line x1="70" y1="300" x2="690" y2="300" stroke="currentColor" stroke-width="1.5"/>
     <g stroke="currentColor" stroke-width="1" opacity="0.7">
       <line x1="132" y1="292" x2="132" y2="308"/>
@@ -444,22 +444,22 @@ export const chapter05: Chapter = {
       <line x1="628" y1="292" x2="628" y2="308"/>
     </g>
     <g font-size="11" text-anchor="middle" opacity="0.85">
-      <text x="70" y="330">2.70</text>
-      <text x="132" y="330">2.71</text>
-      <text x="194" y="330">2.72</text>
-      <text x="256" y="330">2.73</text>
-      <text x="318" y="330" fill="#ea580c" font-weight="700">2.74</text>
-      <text x="380" y="330">2.75</text>
-      <text x="442" y="330">2.76</text>
-      <text x="504" y="330">2.77</text>
-      <text x="566" y="330">2.78</text>
-      <text x="628" y="330">2.79</text>
-      <text x="690" y="330">2.80</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="330">2.70</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="132" y="330">2.71</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="194" y="330">2.72</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="330">2.73</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="330" fill="#ea580c" font-weight="700">2.74</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="330">2.75</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="330">2.76</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="504" y="330">2.77</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="566" y="330">2.78</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="628" y="330">2.79</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="330">2.80</text>
     </g>
     <circle cx="318" cy="300" r="5" fill="#ea580c"/>
-    <text x="318" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">2.74</text>
-    <text x="318" y="280" text-anchor="middle" font-size="11" fill="#ea580c">(274 hundredths)</text>
-    <text x="380" y="400" text-anchor="middle" font-size="12" opacity="0.85">walking the point: 2 wholes, then 7 tenths, then 4 hundredths — the address 2.74</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">2.74</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="280" text-anchor="middle" font-size="11" fill="#ea580c">(274 hundredths)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="400" text-anchor="middle" font-size="12" opacity="0.85">walking the point: 2 wholes, then 7 tenths, then 4 hundredths — the address 2.74</text>
   </g>
 </svg>`,
         },
@@ -939,27 +939,27 @@ export const chapter05: Chapter = {
       <polygon points="316.06,100.26 308.54,109.22 304.54,102.29"/>
     </g>
     <g fill="#ea580c" font-weight="700" font-size="15" text-anchor="middle">
-      <text x="464" y="85">1</text>
-      <text x="548" y="230">4</text>
-      <text x="464" y="376">2</text>
-      <text x="296" y="376">8</text>
-      <text x="212" y="230">5</text>
-      <text x="296" y="85">7</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="464" y="85">1</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="548" y="230">4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="464" y="376">2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="296" y="376">8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="212" y="230">5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="296" y="85">7</text>
     </g>
     <g fill="currentColor" font-weight="700" font-size="14" text-anchor="middle">
-      <text x="380" y="42" fill="#ea580c">1 (start)</text>
-      <text x="539.3" y="138">3</text>
-      <text x="539.3" y="322">2</text>
-      <text x="380" y="414">6</text>
-      <text x="220.7" y="322">4</text>
-      <text x="220.7" y="138">5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="42" fill="#ea580c">1 (start)</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="539.3" y="138">3</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="539.3" y="322">2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="414">6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220.7" y="322">4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220.7" y="138">5</text>
     </g>
     <g text-anchor="middle" font-size="12" opacity="0.85">
-      <text x="380" y="184">each step: × 10, then ÷ 7 —</text>
-      <text x="380" y="206">the digit leaves on the arrow,</text>
-      <text x="380" y="228">the remainder stays in the cell;</text>
-      <text x="380" y="250">after six steps remainder 1 returns</text>
-      <text x="380" y="272" font-style="italic">and the block 142857 repeats forever</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="184">each step: × 10, then ÷ 7 —</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="206">the digit leaves on the arrow,</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="228">the remainder stays in the cell;</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="250">after six steps remainder 1 returns</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" font-style="italic">and the block 142857 repeats forever</text>
     </g>
   </g>
 </svg>`,
@@ -1055,7 +1055,7 @@ export const chapter05: Chapter = {
           svg: `<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A three-lane map: the atoms of the denominator decide between terminating, mixed recurring and pure recurring decimal dresses, with a worked instance in each lane">
   <g font-size="13" fill="currentColor">
     <rect x="230" y="22" width="300" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="1.2"/>
-    <text x="380" y="45" text-anchor="middle" font-size="13" font-weight="700">the atoms of b (in lowest terms)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="45" text-anchor="middle" font-size="13" font-weight="700">the atoms of b (in lowest terms)</text>
     <g stroke="currentColor" stroke-width="1" fill="none" opacity="0.8">
       <line x1="380" y1="60" x2="380" y2="84"/>
       <line x1="150" y1="84" x2="610" y2="84"/>
@@ -1080,15 +1080,15 @@ export const chapter05: Chapter = {
       <rect x="505" y="120" width="210" height="76" rx="6"/>
     </g>
     <g text-anchor="middle">
-      <text x="150" y="142" font-size="13" font-weight="700">TERMINATING</text>
-      <text x="150" y="162" font-size="12" opacity="0.9">only 2s and 5s: the remainders</text>
-      <text x="150" y="180" font-size="12" opacity="0.9">reach 0 — max(m, n) places</text>
-      <text x="380" y="142" font-size="13" font-weight="700">MIXED RECURRING</text>
-      <text x="380" y="162" font-size="12" opacity="0.9">2s, 5s and strangers: a head of</text>
-      <text x="380" y="180" font-size="12" opacity="0.9">max(m, n), then the cycle</text>
-      <text x="610" y="142" font-size="13" font-weight="700">PURE RECURRING</text>
-      <text x="610" y="162" font-size="12" opacity="0.9">no 2s, no 5s: the cycle starts</text>
-      <text x="610" y="180" font-size="12" opacity="0.9">at the point — at most b − 1 digits</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="142" font-size="13" font-weight="700">TERMINATING</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="162" font-size="12" opacity="0.9">only 2s and 5s: the remainders</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="180" font-size="12" opacity="0.9">reach 0 — max(m, n) places</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="142" font-size="13" font-weight="700">MIXED RECURRING</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="162" font-size="12" opacity="0.9">2s, 5s and strangers: a head of</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="180" font-size="12" opacity="0.9">max(m, n), then the cycle</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="142" font-size="13" font-weight="700">PURE RECURRING</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="162" font-size="12" opacity="0.9">no 2s, no 5s: the cycle starts</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="180" font-size="12" opacity="0.9">at the point — at most b − 1 digits</text>
     </g>
     <g fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3">
       <rect x="45" y="240" width="210" height="72" rx="6"/>
@@ -1096,19 +1096,19 @@ export const chapter05: Chapter = {
       <rect x="505" y="240" width="210" height="72" rx="6"/>
     </g>
     <g text-anchor="middle" font-size="12">
-      <text x="150" y="262" font-weight="700">7/8 = 0.875</text>
-      <text x="150" y="280" opacity="0.9">8 = 2 × 2 × 2:</text>
-      <text x="150" y="298" opacity="0.9">three places, paid in full</text>
-      <text x="380" y="262" font-weight="700">5/12 = 0.41666…</text>
-      <text x="380" y="280" opacity="0.9">12 = 2 × 2 × 3: head 2 places,</text>
-      <text x="380" y="298" opacity="0.9">then 6 forever (cycle 1)</text>
-      <text x="610" y="262" font-weight="700">1/3 = 0.333… (cycle 1)</text>
-      <text x="610" y="280" opacity="0.9">1/7 = 0.142857… (cycle 6),</text>
-      <text x="610" y="298" opacity="0.9">1/11 = 0.0909… (cycle 2)</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="262" font-weight="700">7/8 = 0.875</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="280" opacity="0.9">8 = 2 × 2 × 2:</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="298" opacity="0.9">three places, paid in full</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="262" font-weight="700">5/12 = 0.41666…</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="280" opacity="0.9">12 = 2 × 2 × 3: head 2 places,</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="298" opacity="0.9">then 6 forever (cycle 1)</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="262" font-weight="700">1/3 = 0.333… (cycle 1)</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="280" opacity="0.9">1/7 = 0.142857… (cycle 6),</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="298" opacity="0.9">1/11 = 0.0909… (cycle 2)</text>
     </g>
     <g text-anchor="middle" font-size="12" font-style="italic" opacity="0.85">
-      <text x="380" y="430">every fraction wears exactly one of the two dresses — no third decimal exists:</text>
-      <text x="380" y="450">the walk dies at remainder 0 (terminating) or returns to a remainder it has met (recurring).</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="430">every fraction wears exactly one of the two dresses — no third decimal exists:</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="450">the walk dies at remainder 0 (terminating) or returns to a remainder it has met (recurring).</text>
     </g>
   </g>
 </svg>`,
@@ -1623,21 +1623,21 @@ export const chapter05: Chapter = {
     <rect x="640" y="150" width="92" height="86"/>
   </g>
   <g font-size="11" fill="currentColor" text-anchor="middle" letter-spacing="0.5">
-    <text x="74" y="172">THOUSAND</text>
-    <text x="176" y="172">HUNDRED</text>
-    <text x="278" y="172">TEN</text>
-    <text x="380" y="172">ONE</text>
-    <text x="482" y="172">TENTH</text>
-    <text x="584" y="172">HUNDREDTH</text>
-    <text x="686" y="172">THOUSANDTH</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="74" y="172">THOUSAND</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="176" y="172">HUNDRED</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="278" y="172">TEN</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="172">ONE</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="172">TENTH</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="584" y="172">HUNDREDTH</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="686" y="172">THOUSANDTH</text>
   </g>
   <g font-size="30" fill="currentColor" text-anchor="middle">
-    <text x="380" y="214">4</text>
-    <text x="482" y="214">7</text>
-    <text x="584" y="214">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="214">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="214">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="584" y="214">5</text>
   </g>
   <circle cx="431" cy="204" r="4" fill="currentColor"/>
-  <text x="431" y="254" font-size="12" fill="currentColor" text-anchor="middle">the point</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="431" y="254" font-size="12" fill="currentColor" text-anchor="middle">the point</text>
   <g stroke="#ea580c" stroke-width="1.6" fill="none">
     <line x1="602" y1="68" x2="294" y2="68"/>
     <line x1="500" y1="108" x2="414" y2="108"/>
@@ -1649,14 +1649,14 @@ export const chapter05: Chapter = {
   <polygon points="482,278 470,273 470,283" fill="#ea580c"/>
   <polygon points="568,318 556,313 556,323" fill="#ea580c"/>
   <g font-size="13" fill="#ea580c" text-anchor="middle">
-    <text x="448" y="52">× 100: climb two rooms</text>
-    <text x="448" y="92">× 10: climb one room</text>
-    <text x="431" y="296">÷ 10: slide one room finer</text>
-    <text x="474" y="336">÷ 100: slide two rooms finer</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="448" y="52">× 100: climb two rooms</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="448" y="92">× 10: climb one room</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="431" y="296">÷ 10: slide one room finer</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="474" y="336">÷ 100: slide two rooms finer</text>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="170" y="399">4.75 × 10 = 47.5, again × 10 = 475</text>
-    <text x="560" y="399">4.75 ÷ 10 = 0.475</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="399">4.75 × 10 = 47.5, again × 10 = 475</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="399">4.75 ÷ 10 = 0.475</text>
   </g>
 </svg>`,
         },
@@ -1696,30 +1696,30 @@ export const chapter05: Chapter = {
           caption:
             'The long-division tableau of 128.76 ÷ 12. The quotient\'s point (amber) drops in exactly when the bring-down crosses the dividend\'s point; the two amber arrows mark the digits 7 and 6 joining the working. The inverse test closes the loop: 12 × 10.73 = 128.76.',
           svg: `<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Long division tableau: 128.76 divided by 12 gives 10.73, with the quotient point dropping in when the bring-down crosses the dividend point">
-  <text x="420" y="16" font-size="14" fill="#ea580c" text-anchor="middle">the point hops into the quotient</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="16" font-size="14" fill="#ea580c" text-anchor="middle">the point hops into the quotient</text>
   <g font-size="26" fill="currentColor" text-anchor="middle">
-    <text x="348" y="48">1</text>
-    <text x="396" y="48">0</text>
-    <text x="444" y="48">7</text>
-    <text x="492" y="48">3</text>
-    <text x="224" y="108">1</text>
-    <text x="252" y="108">2</text>
-    <text x="300" y="108">1</text>
-    <text x="348" y="108">2</text>
-    <text x="396" y="108">8</text>
-    <text x="444" y="108">7</text>
-    <text x="492" y="108">6</text>
-    <text x="300" y="156">1</text>
-    <text x="348" y="156">2</text>
-    <text x="396" y="202">8</text>
-    <text x="444" y="202">7</text>
-    <text x="396" y="248">8</text>
-    <text x="444" y="248">4</text>
-    <text x="444" y="294">3</text>
-    <text x="492" y="294">6</text>
-    <text x="444" y="340">3</text>
-    <text x="492" y="340">6</text>
-    <text x="492" y="386">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="48">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="48">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="48">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="48">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="224" y="108">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="108">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="108">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="108">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="108">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="108">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="108">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="156">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="156">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="202">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="202">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="248">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="248">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="294">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="294">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="340">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="340">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="386">0</text>
   </g>
   <circle cx="420" cy="40" r="4" fill="#ea580c"/>
   <circle cx="420" cy="100" r="3.5" fill="currentColor"/>
@@ -1738,10 +1738,10 @@ export const chapter05: Chapter = {
   <polygon points="438,164 450,164 444,174" fill="#ea580c"/>
   <polygon points="486,256 498,256 492,266" fill="#ea580c"/>
   <g font-size="12.5" fill="currentColor">
-    <text x="472" y="160">bring down 7</text>
-    <text x="516" y="210">bring down 6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="160">bring down 7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="210">bring down 6</text>
   </g>
-  <text x="280" y="412" font-size="14" fill="currentColor" text-anchor="middle">check: 12 × 10.73 = 128.76</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="412" font-size="14" fill="currentColor" text-anchor="middle">check: 12 × 10.73 = 128.76</text>
 </svg>`,
         },
         {
@@ -2152,8 +2152,8 @@ export const chapter05: Chapter = {
     <line x1="280" y1="88" x2="280" y2="96"/>
   </g>
   <g font-size="12" fill="#ea580c" text-anchor="middle">
-    <text x="145" y="80">25%</text>
-    <text x="250" y="80">10%</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="80">25%</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="80">10%</text>
   </g>
   <rect x="70" y="110" width="210" height="150" fill="#ea580c" fill-opacity="0.28"/>
   <g stroke="currentColor" stroke-width="1" fill="none">
@@ -2181,15 +2181,15 @@ export const chapter05: Chapter = {
     <line x1="370" y1="110" x2="370" y2="410"/>
   </g>
   <g font-size="13" fill="currentColor">
-    <text x="400" y="150">35 of the 100 cells are shaded</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="150">35 of the 100 cells are shaded</text>
     <rect x="400" y="170" width="22" height="22" fill="#ea580c" fill-opacity="0.28" stroke="currentColor" stroke-width="1"/>
-    <text x="432" y="186">35 cells = 35% = 7/20 of the square</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="186">35 cells = 35% = 7/20 of the square</text>
     <rect x="400" y="230" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"/>
-    <text x="432" y="246">each cell = 1% of the whole</text>
-    <text x="400" y="300">the benchmarks build the block:</text>
-    <text x="400" y="326">25% + 10% = 35%</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="246">each cell = 1% of the whole</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="300">the benchmarks build the block:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="326">25% + 10% = 35%</text>
   </g>
-  <text x="380" y="445" font-size="14" fill="currentColor" text-anchor="middle">35% = 35/100 = 7/20 = 0.35 — three dresses of one number</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="445" font-size="14" fill="currentColor" text-anchor="middle">35% = 35/100 = 7/20 = 0.35 — three dresses of one number</text>
 </svg>`,
         },
         {
@@ -2279,21 +2279,21 @@ export const chapter05: Chapter = {
           svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The conversion map joining the fraction, decimal and percent stations, with arrows labelled by the step machine, the place reading, and the times or divide by one hundred two-hop law">
   <path d="M 120 150 C 200 60, 560 60, 640 150" fill="none" stroke="#ea580c" stroke-width="1.6"/>
   <polygon points="640,150 635.8,136.4 627,144.4" fill="#ea580c"/>
-  <text x="380" y="50" font-size="13" fill="#ea580c" text-anchor="middle">the direct hop: × 100, then write %</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="50" font-size="13" fill="#ea580c" text-anchor="middle">the direct hop: × 100, then write %</text>
   <g stroke="currentColor" stroke-width="1.2" fill="none">
     <rect x="30" y="150" width="180" height="64"/>
     <rect x="300" y="150" width="160" height="64"/>
     <rect x="550" y="150" width="180" height="64"/>
   </g>
   <g font-size="15" fill="currentColor" text-anchor="middle" letter-spacing="1">
-    <text x="120" y="177">FRACTION</text>
-    <text x="380" y="177">DECIMAL</text>
-    <text x="640" y="177">PERCENT</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="177">FRACTION</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="177">DECIMAL</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="177">PERCENT</text>
   </g>
   <g font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">
-    <text x="120" y="200">3/4, 7/20</text>
-    <text x="380" y="200">0.75, 0.35</text>
-    <text x="640" y="200">75%, 35%</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="200">3/4, 7/20</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="200">0.75, 0.35</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="200">75%, 35%</text>
   </g>
   <g stroke="#ea580c" stroke-width="1.6">
     <line x1="214" y1="166" x2="296" y2="166"/>
@@ -2306,12 +2306,12 @@ export const chapter05: Chapter = {
   <polygon points="546,166 535,161 535,171" fill="#ea580c"/>
   <polygon points="464,198 475,193 475,203" fill="#ea580c"/>
   <g font-size="12" fill="#ea580c" text-anchor="middle">
-    <text x="255" y="132">the step machine (5.2)</text>
-    <text x="255" y="252">the place reading (5.1)</text>
-    <text x="505" y="132">× 100: two rooms right</text>
-    <text x="505" y="252">÷ 100: two rooms left</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="255" y="132">the step machine (5.2)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="255" y="252">the place reading (5.1)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="132">× 100: two rooms right</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="252">÷ 100: two rooms left</text>
   </g>
-  <text x="380" y="330" font-size="14" fill="currentColor" text-anchor="middle">3/4 = 0.75 = 75% · 7/20 = 0.35 = 35% · 0.065 = 6.5% · 1/3 = 0.(3) = 33 1/3%</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="330" font-size="14" fill="currentColor" text-anchor="middle">3/4 = 0.75 = 75% · 7/20 = 0.35 = 35% · 0.065 = 6.5% · 1/3 = 0.(3) = 33 1/3%</text>
 </svg>`,
         },
         {
@@ -2801,30 +2801,30 @@ export const chapter05: Chapter = {
   <rect x="40" y="170" width="160" height="60" fill="none" stroke="currentColor" stroke-width="1.4"/>
   <rect x="560" y="170" width="160" height="60" fill="none" stroke="currentColor" stroke-width="1.4"/>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="120" y="192">original</text>
-    <text x="120" y="218" font-size="15">12,500</text>
-    <text x="640" y="192">after +20%</text>
-    <text x="640" y="218" font-size="15">15,000</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="192">original</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="218" font-size="15">12,500</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="192">after +20%</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="218" font-size="15">15,000</text>
   </g>
   <g stroke="currentColor" stroke-width="1.4" fill="none">
     <line x1="210" y1="200" x2="548" y2="200"/>
   </g>
   <polygon points="548,194 548,206 558,200" fill="currentColor"/>
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="380" y="185">+20%: x 6/5</text>
-    <text x="380" y="223" font-size="12">12,500 × 6/5 = 15,000</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="185">+20%: x 6/5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="223" font-size="12">12,500 × 6/5 = 15,000</text>
   </g>
   <g stroke="currentColor" stroke-width="1.4" fill="none">
     <path d="M 640 230 L 640 300 L 120 300 L 120 238"/>
   </g>
   <polygon points="114,240 126,240 120,230" fill="currentColor"/>
-  <text x="380" y="288" font-size="13" fill="currentColor" text-anchor="middle">the return ticket: x 5/6 (divide by the factor) — home at 12,500</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="288" font-size="13" fill="currentColor" text-anchor="middle">the return ticket: x 5/6 (divide by the factor) — home at 12,500</text>
   <g stroke="#ea580c" stroke-width="1.4" fill="none" stroke-dasharray="6 5">
     <path d="M 600 230 L 600 390 L 160 390 L 160 238"/>
   </g>
   <polygon points="154,240 166,240 160,230" fill="#ea580c"/>
-  <text x="380" y="378" font-size="13" fill="#ea580c" text-anchor="middle">the wrong ticket: − 20% of the new price — 12,000, five hundred short</text>
-  <text x="380" y="445" font-size="13" fill="currentColor" text-anchor="middle">percents do not undo themselves — the factor is the ticket</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="378" font-size="13" fill="#ea580c" text-anchor="middle">the wrong ticket: − 20% of the new price — 12,000, five hundred short</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="445" font-size="13" fill="currentColor" text-anchor="middle">percents do not undo themselves — the factor is the ticket</text>
 </svg>`,
         },
         {
@@ -2939,12 +2939,12 @@ export const chapter05: Chapter = {
   <rect x="320" y="95" width="120" height="55" fill="none" stroke="currentColor" stroke-width="1.4"/>
   <rect x="570" y="95" width="150" height="55" fill="none" stroke="currentColor" stroke-width="1.4"/>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="115" y="116">CP — money in</text>
-    <text x="115" y="140" font-size="15">600</text>
-    <text x="380" y="116">SP — one price</text>
-    <text x="380" y="140" font-size="15">690</text>
-    <text x="645" y="116">MP — the tag</text>
-    <text x="645" y="140" font-size="15">750</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="116">CP — money in</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="140" font-size="15">600</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="116">SP — one price</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="140" font-size="15">690</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="645" y="116">MP — the tag</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="645" y="140" font-size="15">750</text>
   </g>
   <g stroke="currentColor" stroke-width="1.4" fill="none">
     <line x1="200" y1="122" x2="300" y2="122"/>
@@ -2953,14 +2953,14 @@ export const chapter05: Chapter = {
   <polygon points="300,116 300,128 310,122" fill="currentColor"/>
   <polygon points="460,116 460,128 450,122" fill="currentColor"/>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
-    <text x="255" y="108">+15% on cost</text>
-    <text x="505" y="108">8% off the tag</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="255" y="108">+15% on cost</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="108">8% off the tag</text>
   </g>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
-    <text x="195" y="210">600 × 115/100 = 690 — profit 90, 15% of the cost</text>
-    <text x="565" y="210">750 × 92/100 = 690 — discount 60, 8% of the tag</text>
-    <text x="380" y="240">two percents, two bases, one selling price</text>
-    <text x="380" y="285" font-size="13">every percent answers "of what?" — name the base first</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="210">600 × 115/100 = 690 — profit 90, 15% of the cost</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="210">750 × 92/100 = 690 — discount 60, 8% of the tag</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="240">two percents, two bases, one selling price</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="285" font-size="13">every percent answers "of what?" — name the base first</text>
   </g>
 </svg>`,
         },

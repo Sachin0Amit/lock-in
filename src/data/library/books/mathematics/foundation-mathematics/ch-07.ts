@@ -270,14 +270,14 @@ export const chapter07: Chapter = {
     <line x1="630" y1="92" x2="630" y2="108"/><line x1="680" y1="92" x2="680" y2="108"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="80" y="130">−6</text><text x="130" y="130">−5</text><text x="180" y="130">−4</text>
-    <text x="230" y="130">−3</text><text x="280" y="130">−2</text><text x="330" y="130">−1</text>
-    <text x="380" y="130">0</text>
-    <text x="430" y="130">1</text><text x="480" y="130">2</text><text x="530" y="130">3</text>
-    <text x="580" y="130">4</text><text x="630" y="130">5</text><text x="680" y="130">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="130">−6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="130">−5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="130">−4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="130">−3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="130">−2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="130">−1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="130">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="130">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="130">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="130">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="130">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="130">5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="130">6</text>
   </g>
   <line x1="380" y1="58" x2="380" y2="150" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5" opacity="0.55"/>
-  <text x="380" y="50" font-size="12" fill="currentColor" text-anchor="middle">the mirror: 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="50" font-size="12" fill="currentColor" text-anchor="middle">the mirror: 0</text>
   <circle cx="230" cy="100" r="5" fill="currentColor"/>
   <circle cx="530" cy="100" r="5" fill="currentColor"/>
   <g stroke="currentColor" stroke-width="1.5" fill="none">
@@ -288,8 +288,8 @@ export const chapter07: Chapter = {
     <line x1="530" y1="154" x2="530" y2="166"/>
   </g>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="305" y="182">3 steps</text>
-    <text x="455" y="182">3 steps</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="182">3 steps</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="455" y="182">3 steps</text>
   </g>
 </svg>`,
         },
@@ -441,15 +441,15 @@ export const chapter07: Chapter = {
             'Two directions from one zero. Sea level is the chosen zero: Mount Everest climbs $8848.86$ m above it (the dashed line inside the triangle is the mountain\u2019s altitude, apex to datum — the height the eye measures), while the Dead Sea\u2019s surface sits $439.78$ m below it in 2025 — about $-440$ m, falling roughly a metre each year. The drawing is schematic: the two vertical measures deliberately do not share a scale, since at the mountain\u2019s scale the lake\u2019s depth would be a hairline.',
           svg: `<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A schematic land section: the sea at left, Mount Everest rising 8848.86 metres above the dashed sea-level line, and the Dead Sea surface sitting 439.78 metres below it">
   <rect x="40" y="100" width="110" height="8" fill="currentColor" opacity="0.18"/>
-  <text x="95" y="124" font-size="12" fill="currentColor" text-anchor="middle">the sea</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="124" font-size="12" fill="currentColor" text-anchor="middle">the sea</text>
   <line x1="40" y1="100" x2="720" y2="100" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="44" y="92" font-size="12" fill="currentColor">sea level = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="44" y="92" font-size="12" fill="currentColor">sea level = 0</text>
   <path d="M 150 100 L 250 62 L 310 74 L 400 26 L 470 68 L 540 96 L 600 130" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
   <line x1="600" y1="130" x2="700" y2="130" stroke="currentColor" stroke-width="2"/>
   <path d="M 700 130 L 720 124 L 720 100" fill="none" stroke="currentColor" stroke-width="2"/>
   <rect x="600" y="130" width="100" height="20" fill="currentColor" opacity="0.18"/>
-  <text x="650" y="144" font-size="11" fill="currentColor" text-anchor="middle">the Dead Sea</text>
-  <text x="400" y="13" font-size="11" fill="currentColor" text-anchor="middle">Everest — +8848.86 m</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="144" font-size="11" fill="currentColor" text-anchor="middle">the Dead Sea</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="13" font-size="11" fill="currentColor" text-anchor="middle">Everest — +8848.86 m</text>
   <line x1="400" y1="34" x2="400" y2="100" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.85"/>
   <polygon points="400,26 396.5,34 403.5,34" fill="currentColor"/>
   <circle cx="400" cy="100" r="2" fill="currentColor"/>
@@ -457,10 +457,10 @@ export const chapter07: Chapter = {
   <polygon points="650,100 645.5,109 654.5,109" fill="currentColor"/>
   <polygon points="650,130 645.5,121 654.5,121" fill="currentColor"/>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="650" y="168">−439.78 m (2025)</text>
-    <text x="650" y="184">about −440 m</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="168">−439.78 m (2025)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="184">about −440 m</text>
   </g>
-  <text x="44" y="208" font-size="11" fill="currentColor" opacity="0.8">schematic — the two vertical measures are not drawn to one scale</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="44" y="208" font-size="11" fill="currentColor" opacity="0.8">schematic — the two vertical measures are not drawn to one scale</text>
 </svg>`,
         },
         {
@@ -812,18 +812,18 @@ export const chapter07: Chapter = {
     <line x1="430" y1="76" x2="430" y2="92"/><line x1="480" y1="76" x2="480" y2="92"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="80" y="112">−6</text><text x="130" y="112">−5</text><text x="180" y="112">−4</text>
-    <text x="230" y="112">−3</text><text x="280" y="112">−2</text><text x="330" y="112">−1</text>
-    <text x="380" y="112">0</text><text x="430" y="112">1</text><text x="480" y="112">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="112">−6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="112">−5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="112">−4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="112">−3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="112">−2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="112">−1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="112">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="112">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="112">2</text>
   </g>
   <circle cx="380" cy="84" r="5" fill="currentColor"/>
   <circle cx="180" cy="84" r="5" fill="currentColor"/>
   <path d="M 372 74 C 320 42, 250 44, 196 78" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="184,84 196,78 196,90" fill="currentColor"/>
-  <text x="285" y="30" font-size="12" fill="currentColor" text-anchor="middle">leg 1 — walk left 4: add −4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="30" font-size="12" fill="currentColor" text-anchor="middle">leg 1 — walk left 4: add −4</text>
   <g font-size="11" fill="currentColor" text-anchor="middle">
-    <text x="380" y="130">starts at 0</text>
-    <text x="180" y="130">lands on −4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="130">starts at 0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="130">lands on −4</text>
   </g>
   <line x1="40" y1="232" x2="700" y2="232" stroke="currentColor" stroke-width="2"/>
   <polygon points="40,232 54,225 54,239" fill="currentColor"/>
@@ -838,20 +838,20 @@ export const chapter07: Chapter = {
     <line x1="630" y1="224" x2="630" y2="240"/><line x1="680" y1="224" x2="680" y2="240"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="80" y="260">−4</text><text x="130" y="260">−3</text><text x="180" y="260">−2</text>
-    <text x="230" y="260">−1</text><text x="280" y="260">0</text><text x="330" y="260">1</text>
-    <text x="380" y="260">2</text><text x="430" y="260">3</text><text x="480" y="260">4</text>
-    <text x="530" y="260">5</text><text x="580" y="260">6</text><text x="630" y="260">7</text>
-    <text x="680" y="260">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="260">−4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="260">−3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="260">−2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="260">−1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="260">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="260">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="260">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="260">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="260">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="260">5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="260">6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="260">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="260">8</text>
   </g>
   <circle cx="80" cy="232" r="5" fill="currentColor"/>
   <circle cx="630" cy="232" r="5" fill="currentColor"/>
   <path d="M 88 222 C 200 162, 480 156, 612 226" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="626,232 612,226 612,238" fill="currentColor"/>
-  <text x="350" y="148" font-size="12" fill="currentColor" text-anchor="middle">leg 2 — then right 11: add 11</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="148" font-size="12" fill="currentColor" text-anchor="middle">leg 2 — then right 11: add 11</text>
   <g font-size="11" fill="currentColor" text-anchor="middle">
-    <text x="80" y="284">starts at −4</text>
-    <text x="630" y="284">lands on 7 — the sum</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="284">starts at −4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="284">lands on 7 — the sum</text>
   </g>
 </svg>`,
         },
@@ -1025,11 +1025,11 @@ export const chapter07: Chapter = {
     <line x1="530" y1="62" x2="530" y2="78"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="230" y="96">−3</text><text x="280" y="96">−2</text><text x="330" y="96">−1</text>
-    <text x="380" y="96">0</text><text x="430" y="96">1</text><text x="480" y="96">2</text>
-    <text x="530" y="96">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="96">−3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="96">−2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="96">−1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="96">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="96">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="96">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="96">3</text>
   </g>
-  <text x="380" y="20" font-size="12" fill="currentColor" text-anchor="middle">the opposite flip: −(−2) = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12" fill="currentColor" text-anchor="middle">the opposite flip: −(−2) = 2</text>
   <path d="M 296 60 C 330 32, 430 32, 464 60" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="280,70 296,63 296,77" fill="currentColor"/>
   <polygon points="480,70 464,63 464,77" fill="currentColor"/>
@@ -1044,10 +1044,10 @@ export const chapter07: Chapter = {
     <line x1="480" y1="106" x2="480" y2="118"/>
   </g>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="330" y="132">2 steps</text>
-    <text x="430" y="132">2 steps</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="132">2 steps</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="132">2 steps</text>
   </g>
-  <text x="380" y="154" font-size="13" fill="currentColor" text-anchor="middle" font-style="italic">so 7 − (−2) becomes 7 + 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="154" font-size="13" fill="currentColor" text-anchor="middle" font-style="italic">so 7 − (−2) becomes 7 + 2</text>
   <line x1="225" y1="230" x2="535" y2="230" stroke="currentColor" stroke-width="2"/>
   <polygon points="225,230 239,223 239,237" fill="currentColor"/>
   <polygon points="535,230 521,223 521,237" fill="currentColor"/>
@@ -1057,20 +1057,20 @@ export const chapter07: Chapter = {
     <line x1="455" y1="222" x2="455" y2="238"/><line x1="505" y1="222" x2="505" y2="238"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="255" y="254">5</text><text x="305" y="254">6</text><text x="355" y="254">7</text>
-    <text x="405" y="254">8</text><text x="455" y="254">9</text><text x="505" y="254">10</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="255" y="254">5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="254">6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="355" y="254">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405" y="254">8</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="455" y="254">9</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="254">10</text>
   </g>
   <circle cx="355" cy="230" r="4" fill="currentColor"/>
   <circle cx="455" cy="230" r="4" fill="currentColor"/>
   <path d="M 363 222 C 375 194, 425 194, 439 224" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="455,230 439,224 439,236" fill="currentColor"/>
-  <text x="400" y="188" font-size="12" fill="currentColor" text-anchor="middle">the walk — 7 + 2 lands on 9: two steps right</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="188" font-size="12" fill="currentColor" text-anchor="middle">the walk — 7 + 2 lands on 9: two steps right</text>
   <g stroke="currentColor" stroke-width="1.5" fill="none">
     <line x1="355" y1="268" x2="455" y2="268"/>
     <line x1="355" y1="262" x2="355" y2="274"/>
     <line x1="455" y1="262" x2="455" y2="274"/>
   </g>
-  <text x="405" y="290" font-size="12" fill="currentColor" text-anchor="middle">2 steps right</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405" y="290" font-size="12" fill="currentColor" text-anchor="middle">2 steps right</text>
 </svg>`,
         },
         {
@@ -1478,8 +1478,8 @@ export const chapter07: Chapter = {
     <line x1="350" y1="138" x2="350" y2="162"/><line x1="180" y1="138" x2="180" y2="162"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="690" y="176">0</text><text x="520" y="176">−5</text>
-    <text x="350" y="176">−10</text><text x="180" y="176">−15</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="176">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="176">−5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="176">−10</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="176">−15</text>
   </g>
   <circle cx="690" cy="150" r="5" fill="currentColor"/>
   <circle cx="520" cy="150" r="5" fill="currentColor"/>
@@ -1492,14 +1492,14 @@ export const chapter07: Chapter = {
   <path d="M 342 141 C 302 106, 232 108, 194 138" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="180,150 194,142 194,158" fill="currentColor"/>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="608" y="92">leg 1 — 5 left</text>
-    <text x="438" y="92">leg 2 — 5 left</text>
-    <text x="268" y="92">leg 3 — 5 left</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="608" y="92">leg 1 — 5 left</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="92">leg 2 — 5 left</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="92">leg 3 — 5 left</text>
   </g>
   <line x1="180" y1="190" x2="690" y2="190" stroke="currentColor" stroke-width="1.5"/>
   <line x1="180" y1="184" x2="180" y2="196" stroke="currentColor" stroke-width="1.5"/>
   <line x1="690" y1="184" x2="690" y2="196" stroke="currentColor" stroke-width="1.5"/>
-  <text x="435" y="216" font-size="12.5" fill="currentColor" text-anchor="middle">three legs of 5 left — the product −15</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="435" y="216" font-size="12.5" fill="currentColor" text-anchor="middle">three legs of 5 left — the product −15</text>
 </svg>`,
         },
         {
@@ -1548,18 +1548,18 @@ export const chapter07: Chapter = {
   </g>
   <circle cx="380" cy="150" r="4.5" fill="currentColor"/>
   <line x1="40" y1="150" x2="740" y2="150" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
-  <text x="740" y="142" font-size="12" fill="currentColor" text-anchor="end">zero line</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="740" y="142" font-size="12" fill="currentColor" text-anchor="end">zero line</text>
   <line x1="632" y1="255" x2="128" y2="45" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
-  <text x="470" y="22" font-size="12.5" fill="currentColor" text-anchor="middle">as the multiplier falls, the product climbs</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="22" font-size="12.5" fill="currentColor" text-anchor="middle">as the multiplier falls, the product climbs</text>
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="632" y="268">−15</text><text x="548" y="236">−10</text><text x="464" y="201">−5</text>
-    <text x="380" y="136">0</text>
-    <text x="296" y="107">5</text><text x="212" y="72">10</text><text x="128" y="36">15</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="268">−15</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="548" y="236">−10</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="464" y="201">−5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="136">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="296" y="107">5</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="212" y="72">10</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="128" y="36">15</text>
   </g>
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="632" y="288">3</text><text x="548" y="288">2</text><text x="464" y="288">1</text>
-    <text x="380" y="288">0</text>
-    <text x="296" y="288">−1</text><text x="212" y="288">−2</text><text x="128" y="288">−3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="288">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="548" y="288">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="464" y="288">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="288">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="296" y="288">−1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="212" y="288">−2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="128" y="288">−3</text>
   </g>
 </svg>`,
         },
@@ -2134,7 +2134,7 @@ export const chapter07: Chapter = {
     <line x1="580" y1="68" x2="580" y2="92"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="60" y="106">−8</text><text x="380" y="106">0</text><text x="580" y="106">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="106">−8</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="106">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="106">5</text>
   </g>
   <circle cx="60" cy="80" r="5" fill="currentColor"/>
   <circle cx="380" cy="80" r="5" fill="currentColor"/>
@@ -2148,9 +2148,9 @@ export const chapter07: Chapter = {
     <line x1="580" y1="128" x2="580" y2="140"/>
   </g>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
-    <text x="220" y="144">|−8| = 8</text><text x="480" y="158">|5| = 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="144">|−8| = 8</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="158">|5| = 5</text>
   </g>
-  <text x="380" y="24" font-size="12.5" fill="currentColor" text-anchor="middle">the bars ask: how many steps from zero? — never which way</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="12.5" fill="currentColor" text-anchor="middle">the bars ask: how many steps from zero? — never which way</text>
 </svg>`,
         },
         {
@@ -2258,9 +2258,9 @@ export const chapter07: Chapter = {
           caption:
             'The distance between two numbers, both layouts. Panel 1 — opposite sides: the gap $|5 - (-3)| = |8| = 8$ splits at zero into $|-3| = 3$ plus $|5| = 5$; the sizes *add*. Panel 2 — same side: the gap $|7 - 2| = 5$ is what survives of the size $7$ after the size $2$ borrows its share; the sizes *subtract*. Either way one formula: the gap is $|a - b|$.',
           svg: `<svg viewBox="0 0 760 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two number-line panels: opposite-side anchors whose gap equals the sum of the distances to zero, and same-side anchors whose gap equals the difference of the sizes">
-  <text x="380" y="16" font-size="12.5" fill="currentColor" text-anchor="middle">opposite sides — the sizes add</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="16" font-size="12.5" fill="currentColor" text-anchor="middle">opposite sides — the sizes add</text>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
-    <text x="320" y="36">|−3| = 3</text><text x="480" y="36">|5| = 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="36">|−3| = 3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="36">|5| = 5</text>
   </g>
   <g stroke="currentColor" stroke-width="1.5">
     <line x1="260" y1="48" x2="380" y2="48"/>
@@ -2287,17 +2287,17 @@ export const chapter07: Chapter = {
     <line x1="580" y1="58" x2="580" y2="82"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="260" y="96">−3</text><text x="380" y="96">0</text><text x="580" y="96">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="96">−3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="96">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="96">5</text>
   </g>
   <circle cx="260" cy="70" r="5" fill="currentColor"/>
   <circle cx="580" cy="70" r="5" fill="currentColor"/>
   <line x1="260" y1="108" x2="580" y2="108" stroke="currentColor" stroke-width="1.5"/>
   <polygon points="260,108 274,102 274,114" fill="currentColor"/>
   <polygon points="580,108 566,102 566,114" fill="currentColor"/>
-  <text x="420" y="128" font-size="12.5" fill="currentColor" text-anchor="middle">the gap — |5 − (−3)| = |8| = 8</text>
-  <text x="380" y="164" font-size="12.5" fill="currentColor" text-anchor="middle">same side — the sizes subtract</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="128" font-size="12.5" fill="currentColor" text-anchor="middle">the gap — |5 − (−3)| = |8| = 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="164" font-size="12.5" fill="currentColor" text-anchor="middle">same side — the sizes subtract</text>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
-    <text x="420" y="180">|2| = 2</text><text x="520" y="208">|7| = 7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="180">|2| = 2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="208">|7| = 7</text>
   </g>
   <g stroke="currentColor" stroke-width="1.5">
     <line x1="380" y1="192" x2="460" y2="192"/>
@@ -2325,14 +2325,14 @@ export const chapter07: Chapter = {
     <line x1="660" y1="218" x2="660" y2="242"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="380" y="264">0</text><text x="460" y="264">2</text><text x="660" y="264">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="264">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="264">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="264">7</text>
   </g>
   <circle cx="460" cy="238" r="5" fill="currentColor"/>
   <circle cx="660" cy="230" r="5" fill="currentColor"/>
   <line x1="460" y1="282" x2="660" y2="282" stroke="currentColor" stroke-width="1.5"/>
   <polygon points="460,282 474,276 474,288" fill="currentColor"/>
   <polygon points="660,282 646,276 646,288" fill="currentColor"/>
-  <text x="560" y="302" font-size="12.5" fill="currentColor" text-anchor="middle">the gap — |7 − 2| = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="302" font-size="12.5" fill="currentColor" text-anchor="middle">the gap — |7 − 2| = 5</text>
 </svg>`,
         },
         {

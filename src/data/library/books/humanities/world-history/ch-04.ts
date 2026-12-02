@@ -49,7 +49,7 @@ const f41 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const wh4ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh4ATxt = (x: number, y: number, s: string, size = 13, color = c41.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f41}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f41}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const wh4ALine = (x1: number, y1: number, x2: number, y2: number, color = c41.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh4ABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -507,7 +507,7 @@ const f42 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const wh4BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh4BTxt = (x: number, y: number, s: string, size = 13, color = c42.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f42}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f42}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const wh4BLine = (x1: number, y1: number, x2: number, y2: number, color = c42.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh4BBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -555,14 +555,14 @@ const wh4BF1 = (): string => {
 
 const wh4BF2 = (): string => {
   const b: string[] = []
-  b.push(`<polyline points="60,52 120,40 180,54 240,38 300,52 360,40 420,54 480,38 540,52 590,42" fill="none" stroke="${c42.tealInk}" stroke-width="2.4" stroke-linecap="round"/>`)
+  b.push(`<polyline points="60,52 120,40 180,54 240,38 300,52 360,40 420,54 480,38 540,52 590,42" fill="none" stroke="${c42.tealInk}" stroke-width="2" stroke-linecap="round"/>`)
   b.push(wh4BTxt(110, 30, 'the Atlas mountains', 11.5, c42.tealInk, 'start'))
   b.push(wh4BRect(20, 60, 600, 190, c42.panel, c42.sep, 2))
   b.push(wh4BTxt(160, 220, 'the deep Sahara', 12, c42.amber))
   b.push(wh4BTxt(160, 238, 'no wells, no wind, no exit', 12, c42.amber))
   b.push(wh4BRect(20, 250, 600, 66, c42.faint, c42.tealInk, 2))
   b.push(wh4BTxt(250, 286, 'the Sahel — the green southern shore', 12, c42.tealInk))
-  b.push(`<polyline points="60,300 200,292 320,300 440,294 560,302" fill="none" stroke="${c42.teal}" stroke-width="3" stroke-linecap="round"/>`)
+  b.push(`<polyline points="60,300 200,292 320,300 440,294 560,302" fill="none" stroke="${c42.teal}" stroke-width="2.5" stroke-linecap="round"/>`)
   b.push(wh4BTxt(560, 322, 'the Niger', 11, c42.teal, 'end'))
   b.push(wh4BDot(280, 94, c42.ink, 5))
   b.push(wh4BTxt(280, 84, 'Sijilmasa — the northern gate', 12, c42.ink))
@@ -604,7 +604,7 @@ const wh4BF3 = (): string => {
   b.push(wh4BTxt(212, 112, 'salt south', 11.5, c42.tealInk, 'end'))
   b.push(wh4BArrow(420, 134, 458, 86, c42.amber, 2.4))
   b.push(wh4BTxt(428, 112, 'gold north', 11.5, c42.amber, 'start'))
-  b.push(`<circle cx="320" cy="196" r="66" fill="${c42.panel}" stroke="${c42.ink}" stroke-width="2.5"/>`)
+  b.push(`<circle cx="320" cy="196" r="66" fill="${c42.panel}" stroke="${c42.ink}" stroke-width="2"/>`)
   b.push(wh4BTxt(320, 190, 'the exchange', 12.5, c42.ink))
   b.push(wh4BTxt(320, 208, 'fairs of the Sahel', 11.5, c42.tealInk))
   b.push(wh4BBox(40, 176, 152, 40, c42.panel, c42.ink))
@@ -965,7 +965,7 @@ const f43 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const wh4CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh4CTxt = (x: number, y: number, s: string, size = 13, color = c43.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f43}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f43}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const wh4CLine = (x1: number, y1: number, x2: number, y2: number, color = c43.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh4CBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -1407,7 +1407,7 @@ const f44 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const wh4DSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh4DTxt = (x: number, y: number, s: string, size = 13, color = c44.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f44}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f44}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const wh4DLine = (x1: number, y1: number, x2: number, y2: number, color = c44.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh4DBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>

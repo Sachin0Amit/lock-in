@@ -368,8 +368,8 @@ export const chapter06: Chapter = {
             'One ratio, many sizes. Each row shows a team of 3 and a team of 5 — then the same story with every count multiplied by 2 and by 3. The dots double and triple, but the shape never wavers: 3 : 5 = 6 : 10 = 9 : 15. Scaling every term by the same k rebuilds the same ratio at a new size; that is what "equivalent" means.',
           svg: `<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three rows of dots showing the ratio three to five scaled by one, two and three: teams of three and five, six and ten, nine and fifteen dots all carry the same ratio">
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="156" y="30">the first term ×k</text>
-    <text x="508" y="30">the second term ×k</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156" y="30">the first term ×k</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="508" y="30">the second term ×k</text>
   </g>
   <line x1="296" y1="45" x2="296" y2="250" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5" opacity="0.55"/>
   <g fill="currentColor">
@@ -381,16 +381,16 @@ export const chapter06: Chapter = {
     <circle cx="340" cy="230" r="7"/><circle cx="364" cy="230" r="7"/><circle cx="388" cy="230" r="7"/><circle cx="412" cy="230" r="7"/><circle cx="436" cy="230" r="7"/><circle cx="460" cy="230" r="7"/><circle cx="484" cy="230" r="7"/><circle cx="508" cy="230" r="7"/><circle cx="532" cy="230" r="7"/><circle cx="556" cy="230" r="7"/><circle cx="580" cy="230" r="7"/><circle cx="604" cy="230" r="7"/><circle cx="628" cy="230" r="7"/><circle cx="652" cy="230" r="7"/><circle cx="676" cy="230" r="7"/>
   </g>
   <g font-size="13" fill="currentColor">
-    <text x="696" y="74">3 : 5</text>
-    <text x="696" y="154">6 : 10</text>
-    <text x="696" y="234">9 : 15</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="696" y="74">3 : 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="696" y="154">6 : 10</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="696" y="234">9 : 15</text>
   </g>
   <g font-size="12" fill="currentColor">
-    <text x="36" y="74">×1</text>
-    <text x="36" y="154">×2</text>
-    <text x="36" y="234">×3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="74">×1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="154">×2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="234">×3</text>
   </g>
-  <text x="380" y="320" font-size="13" fill="currentColor" text-anchor="middle">three scales, one ratio — 3 : 5 = 6 : 10 = 9 : 15 (cross-test: 3 × 15 = 45 = 5 × 9)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="320" font-size="13" fill="currentColor" text-anchor="middle">three scales, one ratio — 3 : 5 = 6 : 10 = 9 : 15 (cross-test: 3 × 15 = 45 = 5 × 9)</text>
 </svg>`,
         },
         {
@@ -447,8 +447,8 @@ export const chapter06: Chapter = {
             'The sharing map. Rs 1,200 cut into 3 + 5 = 8 equal parts of Rs 150 each: three parts (Rs 450) travel to Arjun, five parts (Rs 750) to Bala. The bar\'s shading shows the ratio 3 : 5 as lengths; the caption numbers show it as rupees. The two checks sit in the picture — the parts fill the bar exactly, and the shaded lengths are in ratio 3 : 5.',
           svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar of twelve hundred rupees cut into eight equal parts of one hundred fifty; three parts worth four hundred fifty go to Arjun and five parts worth seven hundred fifty go to Bala">
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="180" y="84">A — 3 parts = Rs 450</text>
-    <text x="500" y="84">B — 5 parts = Rs 750</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="84">A — 3 parts = Rs 450</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="84">B — 5 parts = Rs 750</text>
   </g>
   <path d="M 60 98 L 60 92 L 300 92 L 300 98" stroke="currentColor" stroke-width="1.2" fill="none"/>
   <path d="M 300 98 L 300 92 L 700 92 L 700 98" stroke="currentColor" stroke-width="1.2" fill="none"/>
@@ -465,12 +465,12 @@ export const chapter06: Chapter = {
   </g>
   <rect x="60" y="110" width="640" height="60" fill="none" stroke="currentColor" stroke-width="1.4"/>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="180" y="145">3 parts</text>
-    <text x="500" y="145">5 parts</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="145">3 parts</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="145">5 parts</text>
   </g>
-  <text x="380" y="208" font-size="13" fill="currentColor" text-anchor="middle">one part = Rs 1,200 ÷ 8 = Rs 150 — every cell of the bar is worth the same</text>
-  <text x="380" y="240" font-size="13" fill="currentColor" text-anchor="middle">the checks: Rs 450 + Rs 750 = Rs 1,200 (the whole returns) and 450 : 750 = 3 : 5 (the ratio holds)</text>
-  <text x="380" y="275" font-size="13" fill="currentColor" text-anchor="middle">share = parts × one part — the ratio fixes the recipe, the whole decides the batch</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="208" font-size="13" fill="currentColor" text-anchor="middle">one part = Rs 1,200 ÷ 8 = Rs 150 — every cell of the bar is worth the same</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="240" font-size="13" fill="currentColor" text-anchor="middle">the checks: Rs 450 + Rs 750 = Rs 1,200 (the whole returns) and 450 : 750 = 3 : 5 (the ratio holds)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="275" font-size="13" fill="currentColor" text-anchor="middle">share = parts × one part — the ratio fixes the recipe, the whole decides the batch</text>
 </svg>`,
         },
         {
@@ -946,7 +946,7 @@ export const chapter06: Chapter = {
           caption:
             'One rate, two rulers. The kilogram ruler and the rupee ruler are locked together by the rate: every extra kilogram lands the price exactly Rs 32 higher, so each position on the top ruler sits directly above its price on the bottom one. Read any size off the pair — 4 kg costs Rs 128 — and the constant step between neighbours is the unit rate Rs 32 per kg.',
           svg: `<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two aligned rulers showing the unit rate of thirty-two rupees per kilogram: zero to five kilograms on the top ruler locked step by step to zero to one hundred and sixty rupees on the bottom ruler, each extra kilogram costing the same thirty-two rupees">
-  <text x="380" y="30" font-size="13" fill="currentColor" text-anchor="middle">one rate, two rulers — 3 kg costs Rs 96, so the step is Rs 32</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-size="13" fill="currentColor" text-anchor="middle">one rate, two rulers — 3 kg costs Rs 96, so the step is Rs 32</text>
   <g stroke="currentColor" stroke-width="1.5" opacity="0.75">
     <line x1="60" y1="84" x2="700" y2="84"/>
     <line x1="60" y1="276" x2="700" y2="276"/>
@@ -959,20 +959,20 @@ export const chapter06: Chapter = {
     <line x1="60" y1="92" x2="60" y2="268"/><line x1="188" y1="92" x2="188" y2="268"/><line x1="316" y1="92" x2="316" y2="268"/><line x1="444" y1="92" x2="444" y2="268"/><line x1="572" y1="92" x2="572" y2="268"/><line x1="700" y1="92" x2="700" y2="268"/>
   </g>
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="60" y="68">0</text><text x="188" y="68">1</text><text x="316" y="68">2</text><text x="444" y="68">3</text><text x="572" y="68">4</text><text x="700" y="68">5</text>
-    <text x="60" y="298">0</text><text x="188" y="298">32</text><text x="316" y="298">64</text><text x="444" y="298">96</text><text x="572" y="298">128</text><text x="700" y="298">160</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="68">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="188" y="68">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="316" y="68">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="68">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="572" y="68">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="68">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="298">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="188" y="298">32</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="316" y="298">64</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="298">96</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="572" y="298">128</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="298">160</text>
   </g>
-  <text x="380" y="52" font-size="12" fill="currentColor" text-anchor="middle">rice bought (kg)</text>
-  <text x="380" y="318" font-size="12" fill="currentColor" text-anchor="middle">price paid (Rs)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="52" font-size="12" fill="currentColor" text-anchor="middle">rice bought (kg)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="318" font-size="12" fill="currentColor" text-anchor="middle">price paid (Rs)</text>
   <g stroke="currentColor" stroke-width="1">
     <line x1="322" y1="124" x2="438" y2="124"/><line x1="322" y1="119" x2="322" y2="129"/><line x1="438" y1="119" x2="438" y2="129"/>
     <line x1="322" y1="232" x2="438" y2="232"/><line x1="322" y1="227" x2="322" y2="237"/><line x1="438" y1="227" x2="438" y2="237"/>
   </g>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="380" y="112">one more kg</text>
-    <text x="380" y="254">+ Rs 32 more</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="112">one more kg</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="254">+ Rs 32 more</text>
   </g>
-  <text x="380" y="348" font-size="13" fill="currentColor" text-anchor="middle">every extra kg costs the same Rs 32 — the constant step is the unit rate</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="348" font-size="13" fill="currentColor" text-anchor="middle">every extra kg costs the same Rs 32 — the constant step is the unit rate</text>
 </svg>`,
         },
         {
@@ -1030,7 +1030,7 @@ export const chapter06: Chapter = {
           caption:
             'The journey map. Four equal hours fill the 240 km bar with four equal cells of 60 km — the picture of uniform speed. Run the picture backwards and it computes: 240 km ÷ 4 h = 60 km/h. This is the one-part engine of Lesson 6.1 on wheels: the bar is the whole, the hour is the part.',
           svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar of two hundred and forty kilometres divided into four equal hourly cells of sixty kilometres each, with hour marks above and kilometre marks below, showing a uniform speed of sixty kilometres per hour">
-  <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">one journey, four equal hours — 240 km in all</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">one journey, four equal hours — 240 km in all</text>
   <rect x="60" y="110" width="160" height="60" fill="currentColor" opacity="0.08"/>
   <rect x="380" y="110" width="160" height="60" fill="currentColor" opacity="0.08"/>
   <g stroke="currentColor" stroke-width="1.5" opacity="0.75">
@@ -1041,17 +1041,17 @@ export const chapter06: Chapter = {
     <line x1="60" y1="104" x2="60" y2="176"/><line x1="220" y1="104" x2="220" y2="176"/><line x1="380" y1="104" x2="380" y2="176"/><line x1="540" y1="104" x2="540" y2="176"/><line x1="700" y1="104" x2="700" y2="176"/>
   </g>
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="60" y="96">0 h</text><text x="220" y="96">1 h</text><text x="380" y="96">2 h</text><text x="540" y="96">3 h</text><text x="700" y="96">4 h</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="96">0 h</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="96">1 h</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="96">2 h</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="96">3 h</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="96">4 h</text>
   </g>
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="140" y="145">60 km</text><text x="300" y="145">60 km</text><text x="460" y="145">60 km</text><text x="620" y="145">60 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="145">60 km</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="145">60 km</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="145">60 km</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="145">60 km</text>
   </g>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="60" y="194">0 km</text><text x="220" y="194">60 km</text><text x="380" y="194">120 km</text><text x="540" y="194">180 km</text><text x="700" y="194">240 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="194">0 km</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="194">60 km</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="194">120 km</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="194">180 km</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="194">240 km</text>
   </g>
-  <text x="380" y="232" font-size="13" fill="currentColor" text-anchor="middle">equal hours, equal cells of 60 km — the speed is uniform at 60 km/h</text>
-  <text x="380" y="262" font-size="13" fill="currentColor" text-anchor="middle">run it backwards: 240 km ÷ 4 h = 60 km/h — the one-part engine on wheels</text>
-  <text x="380" y="290" font-size="13" fill="currentColor" text-anchor="middle">distance = speed × time: 60 × 4 = 240 — the read-back closes the loop</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="232" font-size="13" fill="currentColor" text-anchor="middle">equal hours, equal cells of 60 km — the speed is uniform at 60 km/h</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="262" font-size="13" fill="currentColor" text-anchor="middle">run it backwards: 240 km ÷ 4 h = 60 km/h — the one-part engine on wheels</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="290" font-size="13" fill="currentColor" text-anchor="middle">distance = speed × time: 60 × 4 = 240 — the read-back closes the loop</text>
 </svg>`,
         },
         {
@@ -1508,20 +1508,20 @@ export const chapter06: Chapter = {
             'One statement, four seats. In the proportion $a : b :: c : d$ the four quantities sit in a fixed order: $a$ first, $b$ second, $c$ third, $d$ fourth. The outer pair $(a, d)$ — the extremes — and the inner pair $(b, c)$ — the means — are the two couples the cross law is about to multiply. The statement itself is a sentence: true for $3 : 5 :: 6 : 10$, false for $5 : 3 :: 6 : 10$.',
           svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The proportion a is to b as c is to d shown as four boxes in a fixed order, with the extremes a and d bracketed above by a dashed arc, the means b and c bracketed below by a dashed arc, and the cross law a times d equals b times c printed underneath">
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="358" y="44">the extremes — the outer pair (a, d)</text>
-    <text x="118" y="157" font-size="21" font-style="italic">a</text>
-    <text x="198" y="156" font-size="18">:</text>
-    <text x="278" y="157" font-size="21" font-style="italic">b</text>
-    <text x="358" y="156" font-size="18">::</text>
-    <text x="438" y="157" font-size="21" font-style="italic">c</text>
-    <text x="518" y="156" font-size="18">:</text>
-    <text x="598" y="157" font-size="21" font-style="italic">d</text>
-    <text x="118" y="216" font-size="12">first</text>
-    <text x="278" y="216" font-size="12">second</text>
-    <text x="438" y="216" font-size="12">third</text>
-    <text x="598" y="216" font-size="12">fourth</text>
-    <text x="358" y="254">the means — the inner pair (b, c)</text>
-    <text x="358" y="300" font-size="14" font-weight="bold">the cross law:  a × d  =  b × c  (the products agree)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="358" y="44">the extremes — the outer pair (a, d)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="118" y="157" font-size="21" font-style="italic">a</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="198" y="156" font-size="18">:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="278" y="157" font-size="21" font-style="italic">b</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="358" y="156" font-size="18">::</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="157" font-size="21" font-style="italic">c</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="518" y="156" font-size="18">:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="598" y="157" font-size="21" font-style="italic">d</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="118" y="216" font-size="12">first</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="278" y="216" font-size="12">second</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="216" font-size="12">third</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="598" y="216" font-size="12">fourth</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="358" y="254">the means — the inner pair (b, c)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="358" y="300" font-size="14" font-weight="bold">the cross law:  a × d  =  b × c  (the products agree)</text>
   </g>
   <g stroke="currentColor" fill="none" stroke-width="1">
     <rect x="60" y="120" width="116" height="60" />
@@ -1730,28 +1730,28 @@ export const chapter06: Chapter = {
             'The line of agreement. The shop\'s rice runs at Rs 32 per kg, so every kilogram tick locks to its price tick: 3 kg to Rs 96, 5 kg to Rs 160, 8 kg to Rs 256. Any two pairs on the line are in proportion — the brackets read $3 : 5 :: 96 : 160$ and $5 : 8 :: 160 : 256$, each verified by the cross law ($96 \\times 5 = 480 = 3 \\times 160$; $160 \\times 8 = 1280 = 5 \\times 256$). A pair off the line fails the same test: 4 kg for Rs 120 gives $120 : 4 = 30 \\neq 32$, which is why the line demands 128 there.',
           svg: `<svg viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The shop's rate line at thirty-two rupees per kilogram drawn as two locked rulers: kilograms zero to eight above, rupees zero to two hundred fifty-six below, with brackets showing three to five is as ninety-six to one hundred sixty and five to eight is as one hundred sixty to two hundred fifty-six">
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="380" y="30" font-weight="bold">one rate line — every pair on it in proportion (Rs 32 per kg)</text>
-    <text x="60" y="64">0</text>
-    <text x="140" y="64">1</text>
-    <text x="220" y="64">2</text>
-    <text x="300" y="64">3</text>
-    <text x="380" y="64">4</text>
-    <text x="460" y="64">5</text>
-    <text x="540" y="64">6</text>
-    <text x="620" y="64">7</text>
-    <text x="700" y="64">8</text>
-    <text x="380" y="46" font-size="11">kg</text>
-    <text x="60" y="300">0</text>
-    <text x="140" y="300">32</text>
-    <text x="220" y="300">64</text>
-    <text x="300" y="300">96</text>
-    <text x="380" y="300">128</text>
-    <text x="460" y="300">160</text>
-    <text x="540" y="300">192</text>
-    <text x="620" y="300">224</text>
-    <text x="700" y="300">256</text>
-    <text x="380" y="362">3 : 5 :: 96 : 160</text>
-    <text x="580" y="362">5 : 8 :: 160 : 256</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-weight="bold">one rate line — every pair on it in proportion (Rs 32 per kg)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="64">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="64">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="64">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="64">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="64">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="64">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="64">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="64">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="64">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="46" font-size="11">kg</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="300">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="300">32</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="300">64</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="300">96</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="300">128</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="300">160</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="300">192</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="300">224</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="300">256</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="362">3 : 5 :: 96 : 160</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="362">5 : 8 :: 160 : 256</text>
   </g>
   <g stroke="currentColor" fill="none" stroke-width="1">
     <line x1="60" y1="84" x2="700" y2="84" />
@@ -2208,41 +2208,41 @@ export const chapter06: Chapter = {
             'One journey, two bindings. Left: the van runs at a steady $60$ km/h, so distance $= 60 \\times$ time — the points sit on one line through the origin, the direct lock with $k = 60$: at $1$ h, $60$ km; at $3$ h, $180$ km. Right: the fixed $240$ km journey binds speed and time by their product — $3$ h at $80$ km/h, $4$ at $60$, $6$ at $40$: three pairs on one curve, each rebuilding $240$ (the curve $xy = 240$, a hyperbola, bends away from both axes because neither quantity may reach zero). Same road, opposite locks: the left pair\'s ratio is fixed, the right pair\'s product is.',
           svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels: left, a straight line through the origin for a van at sixty kilometres per hour with dots at one hour sixty kilometres and three hours one hundred eighty kilometres; right, a downward-bending curve for a fixed two hundred forty kilometre journey with dots at three hours eighty kilometres per hour, four hours sixty and six hours forty">
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="200" y="40" font-weight="bold">the steady van: d = 60t (direct)</text>
-    <text x="565" y="40" font-weight="bold">fixed 240 km: speed × time = 240 (inverse)</text>
-    <text x="60" y="68" font-size="11">km</text>
-    <text x="200" y="356" font-size="11">time (hours)</text>
-    <text x="565" y="356" font-size="11">time (hours)</text>
-    <text x="428" y="66" font-size="11" text-anchor="start">km/h</text>
-    <text x="60" y="338">0</text>
-    <text x="130" y="338">1</text>
-    <text x="200" y="338">2</text>
-    <text x="270" y="338">3</text>
-    <text x="340" y="338">4</text>
-    <text x="420" y="338">0</text>
-    <text x="460" y="338">1</text>
-    <text x="500" y="338">2</text>
-    <text x="540" y="338">3</text>
-    <text x="580" y="338">4</text>
-    <text x="620" y="338">5</text>
-    <text x="660" y="338">6</text>
-    <text x="700" y="338">7</text>
-    <text x="54" y="324" text-anchor="end">0</text>
-    <text x="54" y="264" text-anchor="end">60</text>
-    <text x="54" y="204" text-anchor="end">120</text>
-    <text x="54" y="144" text-anchor="end">180</text>
-    <text x="54" y="84" text-anchor="end">240</text>
-    <text x="414" y="324" text-anchor="end">0</text>
-    <text x="414" y="234" text-anchor="end">30</text>
-    <text x="414" y="144" text-anchor="end">60</text>
-    <text x="414" y="54" text-anchor="end">90</text>
-    <text x="130" y="246" font-size="12">1 h → 60 km</text>
-    <text x="270" y="126" font-size="12">3 h → 180 km</text>
-    <text x="480" y="108" font-size="12">3 × 80</text>
-    <text x="600" y="128" font-size="12">4 × 60</text>
-    <text x="676" y="188" font-size="12">6 × 40</text>
-    <text x="200" y="370" font-size="12">the ratio d/t is one number: 60</text>
-    <text x="560" y="370" font-size="12">3 × 80 = 4 × 60 = 6 × 40 = 240</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="40" font-weight="bold">the steady van: d = 60t (direct)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="40" font-weight="bold">fixed 240 km: speed × time = 240 (inverse)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="68" font-size="11">km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="356" font-size="11">time (hours)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="356" font-size="11">time (hours)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="66" font-size="11" text-anchor="start">km/h</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="338">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="338">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="338">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="338">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="338">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="338">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="338">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="338">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="338">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="338">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="338">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="338">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="338">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="54" y="324" text-anchor="end">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="54" y="264" text-anchor="end">60</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="54" y="204" text-anchor="end">120</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="54" y="144" text-anchor="end">180</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="54" y="84" text-anchor="end">240</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="414" y="324" text-anchor="end">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="414" y="234" text-anchor="end">30</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="414" y="144" text-anchor="end">60</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="414" y="54" text-anchor="end">90</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="246" font-size="12">1 h → 60 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="126" font-size="12">3 h → 180 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="108" font-size="12">3 × 80</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="128" font-size="12">4 × 60</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676" y="188" font-size="12">6 × 40</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="370" font-size="12">the ratio d/t is one number: 60</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="370" font-size="12">3 × 80 = 4 × 60 = 6 × 40 = 240</text>
   </g>
   <g stroke="currentColor" fill="none" stroke-width="1">
     <line x1="60" y1="320" x2="360" y2="320" />
@@ -2374,24 +2374,24 @@ export const chapter06: Chapter = {
             'The flip, seat by seat. Row 1 is the layout the numbers invite — $3 : 4 :: 4 : d$ — and the cross law obliges with an absurdity: $d = \\tfrac{16}{3}$, four workers taking longer than three. Row 2 swaps the right-hand pair — $3 : 4 :: d : 4$ — and the same law returns $d = 3$: more workers, fewer days, the product $12$ unmoved. The cross law did not change; only the seating did — invertendo from Lesson 6.3, cashed.',
           svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rows of four boxes: the first row reads three, four, four, d and produces the absurd answer sixteen over three; the second row swaps the last two boxes to read three, four, d, four and produces the sane answer three days, with two crossing arrows between the rows showing the two right-hand seats trading places, labelled the flip">
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="358" y="40">the seats the numbers invite — 3 : 4 :: 4 : d gives d = 16/3 (absurd)</text>
-    <text x="118" y="93" font-weight="bold">3</text>
-    <text x="278" y="93" font-weight="bold">4</text>
-    <text x="438" y="93" font-weight="bold">4</text>
-    <text x="598" y="93" font-weight="bold">d</text>
-    <text x="198" y="93">:</text>
-    <text x="358" y="93">::</text>
-    <text x="518" y="93">:</text>
-    <text x="240" y="156" font-size="12">the flip: the two right seats trade places</text>
-    <text x="118" y="223" font-weight="bold">3</text>
-    <text x="278" y="223" font-weight="bold">4</text>
-    <text x="438" y="223" font-weight="bold">d</text>
-    <text x="598" y="223" font-weight="bold">4</text>
-    <text x="198" y="223">:</text>
-    <text x="358" y="223">::</text>
-    <text x="518" y="223">:</text>
-    <text x="358" y="264">the flip — 3 : 4 :: d : 4 gives d = 3 (sane): one side trades seats</text>
-    <text x="358" y="288" font-size="12">the cross law never moved: 3 × 4 = 12 = 4 × 3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="358" y="40">the seats the numbers invite — 3 : 4 :: 4 : d gives d = 16/3 (absurd)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="118" y="93" font-weight="bold">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="278" y="93" font-weight="bold">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="93" font-weight="bold">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="598" y="93" font-weight="bold">d</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="198" y="93">:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="358" y="93">::</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="518" y="93">:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="156" font-size="12">the flip: the two right seats trade places</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="118" y="223" font-weight="bold">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="278" y="223" font-weight="bold">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="223" font-weight="bold">d</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="598" y="223" font-weight="bold">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="198" y="223">:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="358" y="223">::</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="518" y="223">:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="358" y="264">the flip — 3 : 4 :: d : 4 gives d = 3 (sane): one side trades seats</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="358" y="288" font-size="12">the cross law never moved: 3 × 4 = 12 = 4 × 3</text>
   </g>
   <g stroke="currentColor" fill="none" stroke-width="1">
     <rect x="60" y="60" width="116" height="56" />
@@ -2778,16 +2778,16 @@ export const chapter06: Chapter = {
             'The atlas page and its bar scale. The sheet carries the route from town A to the hub ($4$ cm of paper $\\leftrightarrow$ $72$ km of road) and, along its foot, the scale drawn rather than said: four alternating segments, each $1$ cm of paper standing for $18$ km of ground — $0$, $18$, $36$, $54$, $72$. The bar is the scale\'s third dress made physical: to measure any leg, carry it down to the bar with a compass edge and read the kilometres where it lands. The verbal pair ($1$ cm : $18$ km), the fraction ($1 : 18{,}00{,}000$) and this drawn ruler are one and the same ratio, three times over.',
           svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An atlas page with a road from town A to the hub drawn exactly four bar-segments long, captioned four centimetres on the map equals seventy two kilometres on the ground, and below it a bar scale of four alternating segments labelled zero, eighteen, thirty six, fifty four and seventy two kilometres, each segment marked one centimetre equals eighteen kilometres">
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="310" y="30" font-weight="bold">the atlas page: scale 1 cm : 18 km</text>
-    <text x="90" y="172">town A</text>
-    <text x="422" y="74" text-anchor="start">the hub</text>
-    <text x="310" y="210" font-size="12">the hub leg: 4 cm ↔ 72 km</text>
-    <text x="80" y="272" font-size="12">0</text>
-    <text x="180" y="272" font-size="12">18</text>
-    <text x="280" y="272" font-size="12">36</text>
-    <text x="380" y="272" font-size="12">54</text>
-    <text x="480" y="272" font-size="12">72 km</text>
-    <text x="500" y="247" font-size="12" text-anchor="start">each segment: 1 cm ↔ 18 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="30" font-weight="bold">the atlas page: scale 1 cm : 18 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="172">town A</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422" y="74" text-anchor="start">the hub</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="210" font-size="12">the hub leg: 4 cm ↔ 72 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="272" font-size="12">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="272" font-size="12">18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="272" font-size="12">36</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" font-size="12">54</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="272" font-size="12">72 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="247" font-size="12" text-anchor="start">each segment: 1 cm ↔ 18 km</text>
   </g>
   <g stroke="currentColor" fill="none" stroke-width="1">
     <rect x="60" y="48" width="500" height="140" />
@@ -2894,15 +2894,15 @@ export const chapter06: Chapter = {
             'One law, two directions. Left: the van and its model, both bars drawn at one common scale of $0.8$ px per real-or-model cm — so the picture\'s own ratio $288 : 12 = 24 : 1$ **is** the scale $1 : 24$: every length divides by $24$ going down and multiplies by $24$ coming back. Right: the stamp and its catalogue print at $12.5$ px per cm — the drawn ratio $250 : 50 = 5$ **is** the enlargement $\\times 5$. Both panels are honest rulers, not impressions: measure the bars and the stated scales fall out. The factor $m$ of Lesson 6.4, wearing its two dresses.',
           svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels of paired bars sharing a left baseline with dashed end guides: left, a long bar for the real van three point six metres and a short bar for its model fifteen centimetres at scale one to twenty four; right, a short bar for a four centimetre stamp and a long bar for its twenty centimetre print at five times size; each panel states its factor m">
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="204" y="36" font-weight="bold">the model van: 1 : 24 (reduction)</text>
-    <text x="585" y="36" font-weight="bold">the print: × 5 (enlargement)</text>
-    <text x="204" y="70" font-size="12">the van: real length 3.6 m (360 cm)</text>
-    <text x="585" y="70" font-size="12">the stamp: 4 cm</text>
-    <text x="86" y="156" font-size="12" text-anchor="start">the model: 15 cm</text>
-    <text x="585" y="132" font-size="12">the print: 20 cm</text>
-    <text x="204" y="196" font-size="12">m = 1/24: every length ÷ 24 (15 × 24 = 360)</text>
-    <text x="585" y="196" font-size="12">m = 5: every length × 5 (4 × 5 = 20)</text>
-    <text x="380" y="262" font-size="12">the factor law of Lesson 6.4, drawn: every length × m — the shape never changes, only the size</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="36" font-weight="bold">the model van: 1 : 24 (reduction)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="36" font-weight="bold">the print: × 5 (enlargement)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="70" font-size="12">the van: real length 3.6 m (360 cm)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="70" font-size="12">the stamp: 4 cm</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="86" y="156" font-size="12" text-anchor="start">the model: 15 cm</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="132" font-size="12">the print: 20 cm</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="196" font-size="12">m = 1/24: every length ÷ 24 (15 × 24 = 360)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="196" font-size="12">m = 5: every length × 5 (4 × 5 = 20)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="262" font-size="12">the factor law of Lesson 6.4, drawn: every length × m — the shape never changes, only the size</text>
   </g>
   <g stroke="currentColor" fill="none" stroke-width="1.5">
     <rect x="60" y="80" width="288" height="24" />

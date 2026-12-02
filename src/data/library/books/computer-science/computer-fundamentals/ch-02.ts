@@ -65,19 +65,19 @@ function in21HandshakeSvg(): string {
   const labelX = railX + railW + (rightX - railX - railW) / 2
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The human handshake map of input devices. On the left, six labelled boxes for human acts: a press, a move, a flick, a scanned page, a photon, a pressure wave. A vertical rail in the middle is labelled the input unit, the cycle’s first beat. Six orange arrows cross the rail into one large green box on the right labelled numbers the machine can chew; the arrows are labelled scan code, counts, coordinate, pixel grid, pixel values and samples, and the right box lists the same six number streams. Every physical act becomes a number stream at the boundary.">`)
-  s.push(`<text x="${leftX + leftW / 2}" y="${headY}" text-anchor="middle" font-size="11" letter-spacing="2" font-weight="bold" fill="#0d9488">HUMAN ACTS</text>`)
-  s.push(`<text x="${rightX + rightW / 2}" y="${headY}" text-anchor="middle" font-size="11" letter-spacing="2" font-weight="bold" fill="#0d9488">MACHINE NUMBERS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${leftX + leftW / 2}" y="${headY}" text-anchor="middle" font-size="11" letter-spacing="2" font-weight="bold" fill="#0d9488">HUMAN ACTS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rightX + rightW / 2}" y="${headY}" text-anchor="middle" font-size="11" letter-spacing="2" font-weight="bold" fill="#0d9488">MACHINE NUMBERS</text>`)
   // the machine box (drawn first — the arrows land on its left border)
-  s.push(`<rect x="${rightX}" y="${topY - 14}" width="${rightW}" height="${span + 28}" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>`)
-  s.push(`<text x="${rightX + rightW / 2}" y="${topY + 6}" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">numbers the machine</text>`)
-  s.push(`<text x="${rightX + rightW / 2}" y="${topY + 26}" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">can chew</text>`)
-  s.push(`<text x="${rightX + rightW / 2}" y="${topY + 44}" text-anchor="middle" font-size="9.5" fill="#0d9488">one number stream per act</text>`)
+  s.push(`<rect x="${rightX}" y="${topY - 14}" width="${rightW}" height="${span + 28}" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rightX + rightW / 2}" y="${topY + 6}" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">numbers the machine</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rightX + rightW / 2}" y="${topY + 26}" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">can chew</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rightX + rightW / 2}" y="${topY + 44}" text-anchor="middle" font-size="9.5" fill="#0d9488">one number stream per act</text>`)
   const listTop = topY + 62
   const listStep = (span - 66) / acts.length
   acts.forEach((a, k) => {
     const ry = listTop + k * listStep
     s.push(`<rect x="${rightX + 26}" y="${ry - 8}" width="9" height="9" fill="#16a34a"/>`)
-    s.push(`<text x="${rightX + 44}" y="${ry}" font-size="10.5" fill="#0f766e">${a.num}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rightX + 44}" y="${ry}" font-size="10.5" fill="#0f766e">${a.num}</text>`)
   })
   // the six act boxes + crossing arrows (each arrowhead tip lands ON the machine box border)
   acts.forEach((a, k) => {
@@ -85,16 +85,16 @@ function in21HandshakeSvg(): string {
     const y = by + boxH / 2
     s.push(`<line x1="${arrowX1}" y1="${y}" x2="${rightX - 12}" y2="${y}" stroke="#d97706" stroke-width="2"/>`)
     s.push(`<polygon points="${rightX},${y} ${rightX - 12},${y - 5.5} ${rightX - 12},${y + 5.5}" fill="#d97706"/>`)
-    s.push(`<text x="${labelX}" y="${y - 7}" text-anchor="middle" font-size="10.5" fill="#0f766e">${a.num}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${labelX}" y="${y - 7}" text-anchor="middle" font-size="10.5" fill="#0f766e">${a.num}</text>`)
     s.push(`<rect x="${leftX}" y="${by}" width="${leftW}" height="${boxH}" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
-    s.push(`<text x="${leftX + leftW / 2}" y="${by + boxH / 2 + 4.5}" text-anchor="middle" font-size="13" fill="#166534">${a.act}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${leftX + leftW / 2}" y="${by + boxH / 2 + 4.5}" text-anchor="middle" font-size="13" fill="#166534">${a.act}</text>`)
   })
   // the boundary rail, drawn LAST so its opaque band rides OVER the arrows (they pass behind the
   // rail, emerging on both sides) and the rotated label keeps clear air (the VLM-audit fix: the
   // label used to sit in the arrows' path — four arrow lines crossed the glyphs)
   s.push(`<rect x="${railX}" y="${topY - 14}" width="${railW}" height="${span + 28}" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`)
   const railMidY = topY - 14 + (span + 28) / 2
-  s.push(`<text x="${railX + railW / 2}" y="${railMidY}" transform="rotate(-90 ${railX + railW / 2} ${railMidY})" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">the input unit — the cycle’s first beat</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${railX + railW / 2}" y="${railMidY}" transform="rotate(-90 ${railX + railW / 2} ${railMidY})" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">the input unit — the cycle’s first beat</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -124,7 +124,7 @@ function in21KeyboardMapSvg(): string {
   const H = 360
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The QWERTY keyboard map. Three rows of key rectangles: the top row has ten letters Q W E R T Y U I O P; the middle row has nine letters A S D F G H J K L plus the semicolon key; the bottom row has seven letters Z X C V B N M. The eight home keys A S D F J K L and semicolon are highlighted in orange; G and H between them are not. A caption strip reads: row one ten, row two nine plus the semicolon key, row three seven, totalling ten plus nine plus seven equals twenty-six letters; the home row holds eight home keys. Two arrows from below show where the left hand and the right hand rest.">`)
-  s.push(`<text x="${W / 2}" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">the QWERTY map — three letter rows, one home row</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">the QWERTY map — three letter rows, one home row</text>`)
   rows.forEach((r, ri) => {
     const rowX = baseX + r.stagger
     const rowY = rowY0 + ri * rowStep
@@ -132,13 +132,13 @@ function in21KeyboardMapSvg(): string {
       const kx = rowX + k * (kw + kgap)
       const isHome = r.home.includes(k)
       s.push(`<rect x="${kx}" y="${rowY}" width="${kw}" height="${kh}" rx="7" fill="${isHome ? '#ffedd5' : '#ffffff'}" stroke="${isHome ? '#ea580c' : '#16a34a'}" stroke-width="${isHome ? 2.5 : 2}"/>`)
-      s.push(`<text x="${kx + kw / 2}" y="${rowY + kh / 2 + 5.5}" text-anchor="middle" font-size="16" font-weight="${isHome ? 'bold' : 'normal'}" fill="#166534">${r.keys[k]}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${kx + kw / 2}" y="${rowY + kh / 2 + 5.5}" text-anchor="middle" font-size="16" font-weight="${isHome ? 'bold' : 'normal'}" fill="#166534">${r.keys[k]}</text>`)
     }
   })
   // the census caption strip
   s.push(`<rect x="${stripX}" y="${stripY}" width="${stripW}" height="54" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="2"/>`)
-  s.push(`<text x="${stripX + stripW / 2}" y="${stripY + 22}" text-anchor="middle" font-size="9.5" fill="#166534">row 1: 10 letters · row 2: 9 · row 3: 7 — 10 + 9 + 7 = 26</text>`)
-  s.push(`<text x="${stripX + stripW / 2}" y="${stripY + 42}" text-anchor="middle" font-size="9.5" fill="#0f766e">the home row: A S D F … J K L ; — 8 home keys (G, H between)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${stripX + stripW / 2}" y="${stripY + 22}" text-anchor="middle" font-size="9.5" fill="#166534">row 1: 10 letters · row 2: 9 · row 3: 7 — 10 + 9 + 7 = 26</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${stripX + stripW / 2}" y="${stripY + 42}" text-anchor="middle" font-size="9.5" fill="#0f766e">the home row: A S D F … J K L ; — 8 home keys (G, H between)</text>`)
   // the resting-hand arrows (computed from the home keys of the middle row)
   const midRowX = baseX + rows[1].stagger
   const midRowY = rowY0 + rowStep
@@ -150,8 +150,8 @@ function in21KeyboardMapSvg(): string {
   s.push(`<polygon points="${keyAX},${arrowTop} ${keyAX - 5.5},${arrowTop + 12} ${keyAX + 5.5},${arrowTop + 12}" fill="#d97706"/>`)
   s.push(`<line x1="${keySemiX}" y1="${arrowBot}" x2="${keySemiX}" y2="${arrowTop + 12}" stroke="#d97706" stroke-width="2"/>`)
   s.push(`<polygon points="${keySemiX},${arrowTop} ${keySemiX - 5.5},${arrowTop + 12} ${keySemiX + 5.5},${arrowTop + 12}" fill="#d97706"/>`)
-  s.push(`<text x="${keyAX}" y="${arrowBot + 18}" text-anchor="middle" font-size="10" fill="#0f766e">the left hand rests on A S D F</text>`)
-  s.push(`<text x="${W - M}" y="${arrowBot + 18}" text-anchor="end" font-size="10" fill="#0f766e">the right hand rests on J K L ;</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${keyAX}" y="${arrowBot + 18}" text-anchor="middle" font-size="10" fill="#0f766e">the left hand rests on A S D F</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W - M}" y="${arrowBot + 18}" text-anchor="end" font-size="10" fill="#0f766e">the right hand rests on J K L ;</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -186,10 +186,10 @@ function in21ScannerRasterSvg(): string {
   const fills = ['#ffffff', '#fef3c7', '#ffedd5', '#fef3c7']
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The flatbed scanner raster. A page lies on the glass in letter proportion; a scanning head, the lamp plus CCD line sensor, sits mid-page mid-sweep; the strip above it has already filled with a pixel grid of small measured squares while the area below is still to be measured. A dashed orange arrow shows the head travelling top to bottom, one sweep line per pass. On the right, the optical path drawn as four connected boxes: lamp, mirror, lens, CCD line sensor. A zoom inset shows eight by six measured squares, each square one measured number, one pixel.">`)
-  s.push(`<text x="${M}" y="40" font-size="12" font-weight="bold" fill="#0d9488">a flatbed scanner reads the page one line at a time</text>`)
-  s.push(`<text x="${pageX}" y="84" font-size="10" fill="#0d9488">the page on the glass</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="33" font-size="12" font-weight="bold" fill="#0d9488">a flatbed scanner reads the page one line at a time</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${pageX}" y="84" font-size="10" fill="#0d9488">the page on the glass</text>`)
   // the page
-  s.push(`<rect x="${pageX}" y="${pageY}" width="${pageW}" height="${pageH}" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>`)
+  s.push(`<rect x="${pageX}" y="${pageY}" width="${pageW}" height="${pageH}" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
   // the measured strip above the head: a filling pixel grid
   for (let r = 0; r < gridRows; r++) {
     for (let col = 0; col < gridCols; col++) {
@@ -197,25 +197,25 @@ function in21ScannerRasterSvg(): string {
       s.push(`<rect x="${gridX + col * cell}" y="${gridY + r * cell}" width="${cell}" height="${cell}" fill="${fills[b]}" stroke="#5eead4" stroke-width="1.2"/>`)
     }
   }
-  s.push(`<text x="${pageX + 6}" y="${pageY + pageH - 10}" font-size="9.5" fill="#0f766e">still to be measured</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${pageX + 6}" y="${pageY + pageH - 10}" font-size="9.5" fill="#0f766e">still to be measured</text>`)
   // the sweeping head (lamp + CCD line sensor)
   s.push(`<rect x="${pageX - 6}" y="${sweepY}" width="${pageW + 12}" height="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
-  s.push(`<text x="${pageX + 6}" y="${sweepY + 26}" font-size="9.5" fill="#0f766e">lamp + CCD line sensor — the sweeping head</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${pageX + 6}" y="${sweepY + 26}" font-size="9.5" fill="#0f766e">lamp + CCD line sensor — the sweeping head</text>`)
   // the dashed travel path, top to bottom
   const travelX = pageX + pageW + 14
   s.push(`<line x1="${travelX}" y1="${pageY}" x2="${travelX}" y2="${pageY + pageH - 10}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="7 6"/>`)
   s.push(`<polygon points="${travelX},${pageY + pageH + 5} ${travelX - 5},${pageY + pageH - 6} ${travelX + 5},${pageY + pageH - 6}" fill="#d97706"/>`)
   const travelMid = pageY + pageH / 2
-  s.push(`<text x="${travelX + 16}" y="${travelMid}" transform="rotate(-90 ${travelX + 16} ${travelMid})" text-anchor="middle" font-size="10" fill="#0f766e">one sweep line per pass</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${travelX + 16}" y="${travelMid}" transform="rotate(-90 ${travelX + 16} ${travelMid})" text-anchor="middle" font-size="10" fill="#0f766e">one sweep line per pass</text>`)
   // the optical path chain
-  s.push(`<text x="${chainXs[0]}" y="52" font-size="10.5" font-weight="bold" fill="#0d9488">the optical head, box by box</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chainXs[0]}" y="52" font-size="10.5" font-weight="bold" fill="#0d9488">the optical head, box by box</text>`)
   chainXs.forEach((cx, i) => {
     s.push(`<rect x="${cx}" y="${chainY}" width="${boxW}" height="${boxH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
     if (i < 3) {
-      s.push(`<text x="${cx + boxW / 2}" y="${chainY + boxH / 2 + 4}" text-anchor="middle" font-size="11" fill="#166534">${chainLabels[i]}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + boxW / 2}" y="${chainY + boxH / 2 + 4}" text-anchor="middle" font-size="11" fill="#166534">${chainLabels[i]}</text>`)
     } else {
-      s.push(`<text x="${cx + boxW / 2}" y="${chainY + 19}" text-anchor="middle" font-size="10" fill="#166534">CCD line</text>`)
-      s.push(`<text x="${cx + boxW / 2}" y="${chainY + 34}" text-anchor="middle" font-size="10" fill="#166534">sensor</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + boxW / 2}" y="${chainY + 19}" text-anchor="middle" font-size="10" fill="#166534">CCD line</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + boxW / 2}" y="${chainY + 34}" text-anchor="middle" font-size="10" fill="#166534">sensor</text>`)
     }
     if (i < chainXs.length - 1) {
       const ax1 = cx + boxW + 4
@@ -226,7 +226,7 @@ function in21ScannerRasterSvg(): string {
     }
   })
   // the zoom inset: 8 x 6 measured squares
-  s.push(`<text x="${zoomX}" y="168" font-size="10.5" font-weight="bold" fill="#0d9488">zoom — 8 x 6 measured squares from the strip</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${zoomX}" y="168" font-size="10.5" font-weight="bold" fill="#0d9488">zoom — 8 x 6 measured squares from the strip</text>`)
   for (let r = 0; r < zoomRows; r++) {
     for (let col = 0; col < zoomCols; col++) {
       const b = (r * 3 + col * 5) % 4
@@ -234,8 +234,8 @@ function in21ScannerRasterSvg(): string {
     }
   }
   s.push(`<rect x="${zoomX}" y="${zoomY}" width="${zoomCols * zoomCell}" height="${zoomRows * zoomCell}" fill="none" stroke="#16a34a" stroke-width="2"/>`)
-  s.push(`<text x="${zoomX}" y="${zoomY + zoomRows * zoomCell + 16}" font-size="9.5" fill="#0f766e">each square is one measured number — one pixel</text>`)
-  s.push(`<text x="${zoomX}" y="${zoomY + zoomRows * zoomCell + 34}" font-size="9.5" fill="#0f766e">the rows stack, line on line, into the full page grid</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${zoomX}" y="${zoomY + zoomRows * zoomCell + 16}" font-size="9.5" fill="#0f766e">each square is one measured number — one pixel</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${zoomX}" y="${zoomY + zoomRows * zoomCell + 34}" font-size="9.5" fill="#0f766e">the rows stack, line on line, into the full page grid</text>`)
   // the leader from the page’s measured strip to the zoom
   s.push(`<line x1="${gridX + 4 * cell}" y1="${gridY + 15}" x2="${zoomX - 8}" y2="${zoomY + 8}" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="4 4"/>`)
   s.push('</svg>')
@@ -260,7 +260,7 @@ function in21DpiLadderSvg(): string {
   const H = 246
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The DPI x4 ladder for one US Letter page. Three page icons at increasing pixel density: 150 dpi, drawn sparsest, noted as holding a quarter of the 300-dpi census by the x4 law; 300 dpi, with 2550 x 3300 equal to 8,415,000 pixels; 600 dpi, with 5100 x 6600 equal to 33,660,000 pixels, four times the 300-dpi rung. The arrows between rungs are labelled linear times two and pixels times four.">`)
-  s.push(`<text x="${M}" y="34" font-size="11.5" font-weight="bold" fill="#0d9488">the DPI x4 ladder — one US Letter page, three settings</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="34" font-size="11.5" font-weight="bold" fill="#0d9488">the DPI x4 ladder — one US Letter page, three settings</text>`)
   steps.forEach((st, k) => {
     const px = M + k * (pw + gap)
     s.push(`<rect x="${px}" y="${pageY}" width="${pw}" height="${ph}" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
@@ -272,16 +272,16 @@ function in21DpiLadderSvg(): string {
     for (let j = 1; j < hLines; j++) {
       s.push(`<line x1="${px}" y1="${pageY + j * st.cell}" x2="${px + pw}" y2="${pageY + j * st.cell}" stroke="#5eead4" stroke-width="1.2"/>`)
     }
-    s.push(`<text x="${px + pw / 2}" y="${pageY + ph + 20}" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">${st.dpi}</text>`)
-    s.push(`<text x="${px + pw / 2}" y="${pageY + ph + 36}" text-anchor="middle" font-size="9.5" fill="#0f766e">${st.note[0]}</text>`)
-    s.push(`<text x="${px + pw / 2}" y="${pageY + ph + 49}" text-anchor="middle" font-size="9.5" fill="#0f766e">${st.note[1]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + pw / 2}" y="${pageY + ph + 20}" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">${st.dpi}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + pw / 2}" y="${pageY + ph + 36}" text-anchor="middle" font-size="9.5" fill="#0f766e">${st.note[0]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + pw / 2}" y="${pageY + ph + 49}" text-anchor="middle" font-size="9.5" fill="#0f766e">${st.note[1]}</text>`)
     if (k < steps.length - 1) {
       const ax1 = px + pw + 8
       const ax2 = px + pw + gap - 8
       const ay = pageY + ph / 2
       s.push(`<line x1="${ax1}" y1="${ay}" x2="${ax2 - 10}" y2="${ay}" stroke="#d97706" stroke-width="2"/>`)
       s.push(`<polygon points="${ax2},${ay} ${ax2 - 10},${ay - 5} ${ax2 - 10},${ay + 5}" fill="#d97706"/>`)
-      s.push(`<text x="${(ax1 + ax2) / 2}" y="${ay - 8}" text-anchor="middle" font-size="9.5" fill="#d97706">linear x2 · pixels x4</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(ax1 + ax2) / 2}" y="${ay - 8}" text-anchor="middle" font-size="9.5" fill="#d97706">linear x2 · pixels x4</text>`)
     }
   })
   s.push('</svg>')
@@ -307,23 +307,25 @@ function in21TypingRateSvg(): string {
   const H = 184
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The typing-rate strip. Three green boxes in a chain: 60 words per minute; multiply by 5 characters per word to get 300 characters per minute; divide by the 60 seconds in a minute to get 5 characters per second. A note reads: one word equals 5 characters, the typing-test convention, a ballpark rather than a law.">`)
-  s.push(`<text x="${x0}" y="40" font-size="11.5" font-weight="bold" fill="#0d9488">the typing-rate strip: 60 WPM becomes 5 characters each second</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="40" font-size="11.5" font-weight="bold" fill="#0d9488">the typing-rate strip: 60 WPM becomes 5 characters each second</text>`)
+  const arrowParts: string[] = []
   boxes.forEach((b, k) => {
     const bx = x0 + k * (boxW + gap)
-    s.push(`<rect x="${bx}" y="${y0}" width="${boxW}" height="${boxH}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2.5"/>`)
-    s.push(`<text x="${bx + boxW / 2}" y="${y0 + 30}" text-anchor="middle" font-size="20" font-weight="bold" fill="#166534">${b.big}</text>`)
-    s.push(`<text x="${bx + boxW / 2}" y="${y0 + 50}" text-anchor="middle" font-size="10.5" fill="#0f766e">${b.small}</text>`)
+    s.push(`<rect x="${bx}" y="${y0}" width="${boxW}" height="${boxH}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + boxW / 2}" y="${y0 + 30}" text-anchor="middle" font-size="20" font-weight="bold" fill="#166534">${b.big}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + boxW / 2}" y="${y0 + 50}" text-anchor="middle" font-size="10.5" fill="#0f766e">${b.small}</text>`)
     if (k < boxes.length - 1) {
       const ax1 = bx + boxW + 6
       const ax2 = bx + boxW + gap - 12
       const ay = y0 + boxH / 2
-      s.push(`<line x1="${ax1}" y1="${ay}" x2="${ax2 - 10}" y2="${ay}" stroke="#d97706" stroke-width="2"/>`)
-      s.push(`<polygon points="${ax2},${ay} ${ax2 - 10},${ay - 5} ${ax2 - 10},${ay + 5}" fill="#d97706"/>`)
+      arrowParts.push(`<line x1="${ax1}" y1="${ay}" x2="${ax2 - 10}" y2="${ay}" stroke="#d97706" stroke-width="2"/>`)
+      arrowParts.push(`<polygon points="${ax2},${ay} ${ax2 - 10},${ay - 5} ${ax2 - 10},${ay + 5}" fill="#d97706"/>`)
       const lx = ax1 + (ax2 - ax1) / 2 + 8
-      s.push(`<text x="${lx}" y="${ay - 9}" text-anchor="middle" font-size="9.5" fill="#d97706">${arrowLabels[k]}</text>`)
+      arrowParts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx}" y="${ay - 9}" text-anchor="middle" font-size="9.5" fill="#d97706">${arrowLabels[k]}</text>`)
     }
   })
-  s.push(`<text x="${x0}" y="170" font-size="9.5" fill="#0f766e">one word = 5 characters — the typing-test convention (a ballpark, not a law)</text>`)
+  s.push(...arrowParts)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="170" font-size="9.5" fill="#0f766e">one word = 5 characters — the typing-test convention (a ballpark, not a law)</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -344,14 +346,14 @@ function in21HomeRowSvg(): string {
   const H = 132
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The home row strip: ten key rectangles in one row, A S D F G H J K L and the semicolon. The eight home keys A S D F J K L and semicolon are highlighted in orange; G and H between them are plain. The caption reads: the home row, eight home keys, with G and H waiting between them.">`)
-  s.push(`<text x="${x0}" y="26" font-size="11" font-weight="bold" fill="#0d9488">where the hands rest — the home row</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="26" font-size="11" font-weight="bold" fill="#0d9488">where the hands rest — the home row</text>`)
   for (let k = 0; k < keys.length; k++) {
     const kx = x0 + k * (kw + kgap)
     const isHome = home.includes(k)
     s.push(`<rect x="${kx}" y="${y0}" width="${kw}" height="${kh}" rx="8" fill="${isHome ? '#ffedd5' : '#ffffff'}" stroke="${isHome ? '#ea580c' : '#16a34a'}" stroke-width="${isHome ? 2.5 : 2}"/>`)
-    s.push(`<text x="${kx + kw / 2}" y="${y0 + kh / 2 + 5.5}" text-anchor="middle" font-size="17" font-weight="${isHome ? 'bold' : 'normal'}" fill="#166534">${keys[k]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${kx + kw / 2}" y="${y0 + kh / 2 + 5.5}" text-anchor="middle" font-size="17" font-weight="${isHome ? 'bold' : 'normal'}" fill="#166534">${keys[k]}</text>`)
   }
-  s.push(`<text x="${x0}" y="116" font-size="10" fill="#0f766e">the home row: A S D F … J K L ; — 8 home keys, G and H waiting between them</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="116" font-size="10" fill="#0f766e">the home row: A S D F … J K L ; — 8 home keys, G and H waiting between them</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -370,18 +372,18 @@ function in21MouseCountsSvg(): string {
   const H = 168
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The counting mouse. A ruler of two inches: an 800 counts-per-inch sensor reports 800 counts over each inch, so the two-inch slide reports 800 times 2 equals 1600 counts in all. The mouse never reports inches — only counts.">`)
-  s.push(`<text x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">the counting mouse: an 800-CPI sensor reports counts, not inches</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">the counting mouse: an 800-CPI sensor reports counts, not inches</text>`)
   s.push(`<line x1="${x0}" y1="${rulerY}" x2="${x1}" y2="${rulerY}" stroke="#166534" stroke-width="2"/>`)
   for (let i = 0; i <= inches; i++) {
     const tx = x0 + i * pxPerInch
     s.push(`<line x1="${tx}" y1="${rulerY - 7}" x2="${tx}" y2="${rulerY + 7}" stroke="#166534" stroke-width="2"/>`)
-    s.push(`<text x="${tx}" y="${rulerY + 22}" text-anchor="middle" font-size="10" fill="#166534">${i} in</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx}" y="${rulerY + 22}" text-anchor="middle" font-size="10" fill="#166534">${i} in</text>`)
     if (i < inches) {
-      s.push(`<text x="${tx + pxPerInch / 2}" y="${rulerY - 18}" text-anchor="middle" font-size="11" font-weight="bold" fill="#d97706">800 counts</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + pxPerInch / 2}" y="${rulerY - 18}" text-anchor="middle" font-size="11" font-weight="bold" fill="#d97706">800 counts</text>`)
     }
   }
   s.push(`<path d="M ${x0} ${rulerY + 40} v 6 H ${x1} v -6" fill="none" stroke="#ea580c" stroke-width="2"/>`)
-  s.push(`<text x="${(x0 + x1) / 2}" y="${rulerY + 64}" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">2 inches of slide = 800 x 2 = 1600 counts in all</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x0 + x1) / 2}" y="${rulerY + 64}" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">2 inches of slide = 800 x 2 = 1600 counts in all</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -403,14 +405,14 @@ function in21ResolutionLadderSvg(): string {
   const H = 412
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The pixel-census ladder drawn to scale: nested rectangles anchored at one corner. 1080p, at 1920 x 1080 equals 2,073,600 pixels, contains 720p at 1280 x 720 equals 921,600 pixels, which contains VGA at 640 x 480 equals 307,200 pixels. Each rectangle is drawn to its true pixel-census proportion.">`)
-  s.push(`<text x="${x0}" y="36" font-size="11.5" font-weight="bold" fill="#0d9488">the pixel-census ladder, drawn to scale</text>`)
-  s.push(`<rect x="${x0}" y="${y0}" width="${outerW}" height="${outerH}" fill="none" stroke="#16a34a" stroke-width="2.5"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="36" font-size="11.5" font-weight="bold" fill="#0d9488">the pixel-census ladder, drawn to scale</text>`)
+  s.push(`<rect x="${x0}" y="${y0}" width="${outerW}" height="${outerH}" fill="none" stroke="#16a34a" stroke-width="2"/>`)
   s.push(`<rect x="${x0}" y="${y0}" width="${midW}" height="${midH}" fill="none" stroke="#0d9488" stroke-width="2"/>`)
   s.push(`<rect x="${x0}" y="${y0}" width="${vgaW}" height="${vgaH}" fill="none" stroke="#ea580c" stroke-width="2"/>`)
-  s.push(`<text x="${x0 + 8}" y="${y0 + vgaH - 10}" font-size="9.5" font-weight="bold" fill="#ea580c">VGA — 640 x 480 = 307,200 px</text>`)
-  s.push(`<text x="${x0 + 8}" y="${y0 + midH - 12}" font-size="10.5" fill="#0f766e">720p — 1280 x 720 = 921,600 px</text>`)
-  s.push(`<text x="${x0 + 8}" y="${y0 + outerH - 12}" font-size="10.5" font-weight="bold" fill="#166534">1080p — 1920 x 1080 = 2,073,600 px</text>`)
-  s.push(`<text x="${x0}" y="${y0 + outerH + 24}" font-size="9.5" fill="#0f766e">VGA nests inside 720p nests inside 1080p — 307,200 within 921,600 within 2,073,600 pixels</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + 8}" y="${y0 + vgaH - 10}" font-size="9.5" font-weight="bold" fill="#ea580c">VGA — 640 x 480 = 307,200 px</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + 8}" y="${y0 + midH - 12}" font-size="10.5" fill="#0f766e">720p — 1280 x 720 = 921,600 px</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + 8}" y="${y0 + outerH - 12}" font-size="10.5" font-weight="bold" fill="#166534">1080p — 1920 x 1080 = 2,073,600 px</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="${y0 + outerH + 24}" font-size="9.5" fill="#0f766e">VGA nests inside 720p nests inside 1080p — 307,200 within 921,600 within 2,073,600 pixels</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -431,9 +433,9 @@ function in21SamplingRulerSvg(): string {
   const H = 200
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One second of CD-quality stereo audio, drawn schematically. Two lanes of tick marks, left channel and right channel, each standing for 44,100 ticks per second; a bracket across the whole second reads two times 44,100 equals 88,200 samples in all. A red note says: not to scale — each lane truly holds 44,100 ticks every second.">`)
-  s.push(`<text x="${M}" y="30" font-size="11.5" font-weight="bold" fill="#0d9488">one second of CD-quality stereo — schematically</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="30" font-size="11.5" font-weight="bold" fill="#0d9488">one second of CD-quality stereo — schematically</text>`)
   lanes.forEach((lane) => {
-    s.push(`<text x="${M}" y="${lane.tickY - 12}" font-size="10" fill="#166534">${lane.label}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${lane.tickY - 12}" font-size="10" fill="#166534">${lane.label}</text>`)
     s.push(`<line x1="${M}" y1="${lane.tickY}" x2="${x1}" y2="${lane.tickY}" stroke="#0f766e" stroke-width="1.6"/>`)
     for (let i = 0; i < ticksPerLane; i++) {
       const tx = M + i * spacing
@@ -441,8 +443,8 @@ function in21SamplingRulerSvg(): string {
     }
   })
   s.push(`<path d="M ${M} 136 v 6 H ${x1} v -6" fill="none" stroke="#ea580c" stroke-width="2"/>`)
-  s.push(`<text x="${(M + x1) / 2}" y="166" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#166534">one second — 2 x 44,100 = 88,200 samples in all</text>`)
-  s.push(`<text x="${(M + x1) / 2}" y="188" text-anchor="middle" font-size="10" fill="#dc2626">not to scale — each lane truly holds 44,100 ticks every second</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(M + x1) / 2}" y="166" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#166534">one second — 2 x 44,100 = 88,200 samples in all</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(M + x1) / 2}" y="188" text-anchor="middle" font-size="10" fill="#dc2626">not to scale — each lane truly holds 44,100 ticks every second</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1049,15 +1051,15 @@ function out22HandshakeSvg(): string {
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The output side of the human handshake: a box of numbers the machine finished with sits on the left; the boundary rail of the output unit, the cycle’s third beat, stands in the middle; three arrows cross it to the right — light from the pixel grid landing on the eye, ink from the printed page landing on the paper in your hand, and pressure from the sound wave landing on the ear.">`)
   // machine-side box
   p.push(`<rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="${SW_BOX}"/>`)
-  p.push(`<text x="${boxX + boxW / 2}" y="${boxY - 12}" text-anchor="middle" font-size="${FS_C}" fill="#0f766e">the machine’s side</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${boxX + boxW / 2}" y="${boxY - 12}" text-anchor="middle" font-size="${FS_C}" fill="#0f766e">the machine’s side</text>`)
   const boxLines = ['numbers the', 'machine finished', 'with']
   boxLines.forEach((t, i) => {
-    p.push(`<text x="${boxX + boxW / 2}" y="${boxY + 34 + i * 18}" text-anchor="middle" font-size="${FS_T}" font-weight="600" fill="#166534">${t}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${boxX + boxW / 2}" y="${boxY + 34 + i * 18}" text-anchor="middle" font-size="${FS_T}" font-weight="600" fill="#166534">${t}</text>`)
   })
   // boundary rail
   p.push(`<rect x="${railX - 5}" y="${railTop}" width="10" height="${railBottom - railTop}" rx="5" fill="#fcd34d" stroke="#d97706" stroke-width="${SW_BOX}"/>`)
-  p.push(`<text x="${railX}" y="20" text-anchor="middle" font-size="${FS_T}" font-weight="600" fill="#0f766e">the output unit</text>`)
-  p.push(`<text x="${railX}" y="34" text-anchor="middle" font-size="${FS_C}" fill="#0f766e">the cycle’s third beat</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${railX}" y="20" text-anchor="middle" font-size="${FS_T}" font-weight="600" fill="#0f766e">the output unit</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${railX}" y="34" text-anchor="middle" font-size="${FS_C}" fill="#0f766e">the cycle’s third beat</text>`)
   // three crossing lanes
   med.forEach((m, i) => {
     const y = lanes[i]
@@ -1067,21 +1069,21 @@ function out22HandshakeSvg(): string {
     p.push(`<line x1="${a1x1}" y1="${y}" x2="${a1x2 - arrowLen}" y2="${y}" stroke="#d97706" stroke-width="${SW_ARROW}"/>`)
     p.push(`<polygon points="${a1x2},${y} ${a1x2 - arrowLen},${y - 5} ${a1x2 - arrowLen},${y + 5}" fill="#d97706"/>`)
     // the medium chip (light / ink / pressure)
-    p.push(`<rect x="${chipX}" y="${y - chipH / 2}" width="${chipW}" height="${chipH}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>`)
-    p.push(`<text x="${chipX + chipW / 2}" y="${y - 2}" text-anchor="middle" font-size="${FS_HEAD}" font-weight="700" fill="#166534">${m.head}</text>`)
-    p.push(`<text x="${chipX + chipW / 2}" y="${y + 16}" text-anchor="middle" font-size="${FS_S}" fill="#65a30d">${m.sub}</text>`)
+    p.push(`<rect x="${chipX}" y="${y - chipH / 2}" width="${chipW}" height="${chipH}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chipX + chipW / 2}" y="${y - 2}" text-anchor="middle" font-size="${FS_HEAD}" font-weight="700" fill="#166534">${m.head}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chipX + chipW / 2}" y="${y + 16}" text-anchor="middle" font-size="${FS_S}" fill="#65a30d">${m.sub}</text>`)
     // arrow 2: chip → human sense box
     const a2x1 = chipX + chipW + 8
     const a2x2 = senseX - 8
     p.push(`<line x1="${a2x1}" y1="${y}" x2="${a2x2 - arrowLen}" y2="${y}" stroke="#d97706" stroke-width="${SW_ARROW}"/>`)
     p.push(`<polygon points="${a2x2},${y} ${a2x2 - arrowLen},${y - 5} ${a2x2 - arrowLen},${y + 5}" fill="#d97706"/>`)
     // the human sense box
-    p.push(`<rect x="${senseX}" y="${y - senseH / 2}" width="${senseW}" height="${senseH}" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/>`)
+    p.push(`<rect x="${senseX}" y="${y - senseH / 2}" width="${senseW}" height="${senseH}" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>`)
     if (m.sense.length === 1) {
-      p.push(`<text x="${senseX + senseW / 2}" y="${y + 4}" text-anchor="middle" font-size="${FS_T}" font-weight="600" fill="#166534">${m.sense[0]}</text>`)
+      p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${senseX + senseW / 2}" y="${y + 4}" text-anchor="middle" font-size="${FS_T}" font-weight="600" fill="#166534">${m.sense[0]}</text>`)
     } else {
-      p.push(`<text x="${senseX + senseW / 2}" y="${y - 2}" text-anchor="middle" font-size="${FS_T}" font-weight="600" fill="#166534">${m.sense[0]}</text>`)
-      p.push(`<text x="${senseX + senseW / 2}" y="${y + 14}" text-anchor="middle" font-size="${FS_T}" font-weight="600" fill="#166534">${m.sense[1]}</text>`)
+      p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${senseX + senseW / 2}" y="${y - 2}" text-anchor="middle" font-size="${FS_T}" font-weight="600" fill="#166534">${m.sense[0]}</text>`)
+      p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${senseX + senseW / 2}" y="${y + 14}" text-anchor="middle" font-size="${FS_T}" font-weight="600" fill="#166534">${m.sense[1]}</text>`)
     }
   })
   p.push(`</svg>`)
@@ -1116,39 +1118,39 @@ function out22PixelGridSvg(): string {
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The pixel census: a schematic 16-by-9 macro-grid of small squares stands for the real screen lattice of 1920 by 1080 pixels; a side strip computes the census, 1920 times 1080 equals 2,073,600 pixels, and checks 1920 times 9 equals 1080 times 16 equals 17,280 — exactly 16 to 9; one lattice cell is magnified to show a pixel made of three sub-lamps R, G and B, each showing one colour at a time.">`)
   // the macro-grid
-  p.push(`<text x="${GX}" y="${GY - 16}" font-size="11" fill="#0d9488">a 16 × 9 macro-grid — schematic, not the real scale</text>`)
-  p.push(`<rect x="${GX}" y="${GY}" width="${GW}" height="${GH}" fill="#ffffff" stroke="#16a34a" stroke-width="2.2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${GX}" y="${GY - 16}" font-size="11" fill="#0d9488">a 16 × 9 macro-grid — schematic, not the real scale</text>`)
+  p.push(`<rect x="${GX}" y="${GY}" width="${GW}" height="${GH}" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
   for (let i = 1; i < COLS; i++) {
     p.push(`<line x1="${GX + i * CELL}" y1="${GY}" x2="${GX + i * CELL}" y2="${GY + GH}" stroke="#5eead4" stroke-width="1.2"/>`)
   }
   for (let j = 1; j < ROWS; j++) {
     p.push(`<line x1="${GX}" y1="${GY + j * CELL}" x2="${GX + GW}" y2="${GY + j * CELL}" stroke="#5eead4" stroke-width="1.2"/>`)
   }
-  p.push(`<text x="${GX + GW / 2}" y="${GY + GH + 20}" text-anchor="middle" font-size="11" fill="#0d9488">16 columns across × 9 rows down</text>`)
-  p.push(`<text x="${GX + GW / 2}" y="${GY + GH + 38}" text-anchor="middle" font-size="11" fill="#65a30d">the real grid: 1920 across × 1080 down — 2,073,600 lamps</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${GX + GW / 2}" y="${GY + GH + 20}" text-anchor="middle" font-size="11" fill="#0d9488">16 columns across × 9 rows down</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${GX + GW / 2}" y="${GY + GH + 38}" text-anchor="middle" font-size="11" fill="#65a30d">the real grid: 1920 across × 1080 down — 2,073,600 lamps</text>`)
   // the census strip
-  p.push(`<text x="${censusX}" y="100" font-size="11" fill="#0d9488">the pixel census</text>`)
-  p.push(`<text x="${censusX}" y="126" font-size="15" font-weight="700" fill="#166534">1920 × 1080</text>`)
-  p.push(`<text x="${censusX}" y="150" font-size="15" font-weight="700" fill="#166534">= 2,073,600 pixels</text>`)
-  p.push(`<text x="${censusX}" y="180" font-size="11" fill="#0d9488">the exact 16:9 check</text>`)
-  p.push(`<text x="${censusX}" y="204" font-size="13" fill="#166534">1920 × 9 = 1080 × 16</text>`)
-  p.push(`<text x="${censusX}" y="228" font-size="13" fill="#65a30d">= 17,280 — exactly 16:9</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${censusX}" y="100" font-size="11" fill="#0d9488">the pixel census</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${censusX}" y="126" font-size="15" font-weight="700" fill="#166534">1920 × 1080</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${censusX}" y="150" font-size="15" font-weight="700" fill="#166534">= 2,073,600 pixels</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${censusX}" y="180" font-size="11" fill="#0d9488">the exact 16:9 check</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${censusX}" y="204" font-size="13" fill="#166534">1920 × 9 = 1080 × 16</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${censusX}" y="228" font-size="13" fill="#65a30d">= 17,280 — exactly 16:9</text>`)
   // the highlighted cell and its connector
-  p.push(`<rect x="${hiX}" y="${hiY}" width="${CELL}" height="${CELL}" fill="none" stroke="#ea580c" stroke-width="2.4"/>`)
+  p.push(`<rect x="${hiX}" y="${hiY}" width="${CELL}" height="${CELL}" fill="none" stroke="#ea580c" stroke-width="2"/>`)
   const hx = hiX + CELL / 2
   const hy = hiY + CELL / 2
   const tx = bigX + bigS / 2
   const ty = bigY - 4
   p.push(`<line x1="${hx}" y1="${hy}" x2="${tx}" y2="${ty}" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4"/>`)
   // the zoomed pixel with three sub-lamps
-  p.push(`<rect x="${bigX}" y="${bigY}" width="${bigS}" height="${bigS}" fill="#ffffff" stroke="#16a34a" stroke-width="2.4"/>`)
+  p.push(`<rect x="${bigX}" y="${bigY}" width="${bigS}" height="${bigS}" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
   for (let k = 0; k < 3; k++) {
     p.push(`<rect x="${bigX + k * sub}" y="${bigY}" width="${sub}" height="${bigS}" fill="${subFills[k]}"/>`)
     p.push(`<text x="${bigX + k * sub + sub / 2}" y="${bigY + bigS / 2 + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">${subNames[k]}</text>`)
   }
-  p.push(`<text x="${bigX + bigS + 16}" y="${bigY + 22}" font-size="12" font-weight="600" fill="#166534">one pixel, zoomed</text>`)
-  p.push(`<text x="${bigX + bigS + 16}" y="${bigY + 40}" font-size="11" fill="#65a30d">three sub-lamps — R, G, B</text>`)
-  p.push(`<text x="${bigX + bigS + 16}" y="${bigY + 56}" font-size="10" fill="#65a30d">each shows one colour at a time</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bigX + bigS + 16}" y="${bigY + 22}" font-size="12" font-weight="600" fill="#166534">one pixel, zoomed</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bigX + bigS + 16}" y="${bigY + 40}" font-size="11" fill="#65a30d">three sub-lamps — R, G, B</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bigX + bigS + 16}" y="${bigY + 56}" font-size="10" fill="#65a30d">each shows one colour at a time</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -1171,7 +1173,7 @@ function out22PrinterLaserSvg(): string {
   const ny = ang.map((a) => CY + R * Math.sin(a))
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The laser printer’s six-beat print cycle drawn as a clockwise ring of six nodes: charge the drum, write with the laser, develop with toner, transfer to paper, fuse with heat, clean the drum; the drum cylinder sits at the centre; the paper path enters at the transfer beat and the warm page exits at the fuse beat — pages come out warm.">`)
-  p.push(`<text x="${CX}" y="24" text-anchor="middle" font-size="11" fill="#0d9488">the six-beat print cycle — clockwise</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="24" text-anchor="middle" font-size="11" fill="#0d9488">the six-beat print cycle — clockwise</text>`)
   // clockwise arcs between consecutive beats (arrowheads point along the travel)
   for (let k = 0; k < beats.length; k++) {
     const a1 = ang[k] + GAP
@@ -1180,7 +1182,7 @@ function out22PrinterLaserSvg(): string {
     const sy = CY + R * Math.sin(a1)
     const ex = CX + R * Math.cos(a2)
     const ey = CY + R * Math.sin(a2)
-    p.push(`<path d="M ${sx.toFixed(1)} ${sy.toFixed(1)} A ${R} ${R} 0 0 1 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#d97706" stroke-width="2.2"/>`)
+    p.push(`<path d="M ${sx.toFixed(1)} ${sy.toFixed(1)} A ${R} ${R} 0 0 1 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#d97706" stroke-width="2"/>`)
     const tX = -Math.sin(a2)
     const tY = Math.cos(a2)
     const nX = Math.cos(a2)
@@ -1195,27 +1197,27 @@ function out22PrinterLaserSvg(): string {
   }
   // the six beat nodes
   beats.forEach((b, k) => {
-    p.push(`<circle cx="${nx[k].toFixed(1)}" cy="${ny[k].toFixed(1)}" r="${NR}" fill="#fef3c7" stroke="#16a34a" stroke-width="2.4"/>`)
-    p.push(`<text x="${nx[k].toFixed(1)}" y="${(ny[k] - 8).toFixed(1)}" text-anchor="middle" font-size="10" fill="#65a30d">${k + 1}</text>`)
-    p.push(`<text x="${nx[k].toFixed(1)}" y="${(ny[k] + 12).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">${b}</text>`)
+    p.push(`<circle cx="${nx[k].toFixed(1)}" cy="${ny[k].toFixed(1)}" r="${NR}" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nx[k].toFixed(1)}" y="${(ny[k] - 8).toFixed(1)}" text-anchor="middle" font-size="10" fill="#65a30d">${k + 1}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nx[k].toFixed(1)}" y="${(ny[k] + 12).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">${b}</text>`)
   })
   // the drum cylinder at the centre
-  p.push(`<rect x="${CX - 24}" y="${CY - 6}" width="48" height="44" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>`)
-  p.push(`<ellipse cx="${CX}" cy="${CY + 38}" rx="24" ry="10" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>`)
-  p.push(`<ellipse cx="${CX}" cy="${CY - 6}" rx="24" ry="10" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>`)
-  p.push(`<text x="${CX}" y="${CY + 66}" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">the drum</text>`)
-  p.push(`<text x="${CX}" y="${CY + 82}" text-anchor="middle" font-size="10" fill="#0f766e">turns through the six beats</text>`)
+  p.push(`<rect x="${CX - 24}" y="${CY - 6}" width="48" height="44" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>`)
+  p.push(`<ellipse cx="${CX}" cy="${CY + 38}" rx="24" ry="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>`)
+  p.push(`<ellipse cx="${CX}" cy="${CY - 6}" rx="24" ry="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 66}" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">the drum</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 82}" text-anchor="middle" font-size="10" fill="#0f766e">turns through the six beats</text>`)
   // the paper path: enters at transfer (bottom node), exits warm at fuse (lower-left node)
   const transferIdx = 3
   const fuseIdx = 4
   const entryTop = ny[transferIdx] + NR + 2
   p.push(`<rect x="${CX - 24}" y="${entryTop.toFixed(1)}" width="48" height="${(VH - 8 - entryTop).toFixed(1)}" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>`)
-  p.push(`<text x="${CX + 58}" y="${(entryTop + 24).toFixed(1)}" font-size="10" fill="#65a30d">paper enters at transfer</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX + 58}" y="${(entryTop + 24).toFixed(1)}" font-size="10" fill="#65a30d">paper enters at transfer</text>`)
   const fuseLX = nx[fuseIdx] - NR - 14 // 14px of clear air between the exit strip and the fuse node's stroke (the VLM-audit fix: 2px abutted)
   const exitY = ny[fuseIdx] - 10
   p.push(`<rect x="16" y="${exitY.toFixed(1)}" width="${(fuseLX - 16).toFixed(1)}" height="22" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>`)
-  p.push(`<text x="16" y="${(exitY - 8).toFixed(1)}" font-size="10" fill="#ea580c">pages come out warm</text>`)
-  p.push(`<text x="${(16 + (fuseLX - 16) / 2).toFixed(1)}" y="${(exitY + 14).toFixed(1)}" text-anchor="middle" font-size="10" fill="#d97706">the warm page exits at fuse</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="${(exitY - 8).toFixed(1)}" font-size="10" fill="#ea580c">pages come out warm</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(16 + (fuseLX - 16) / 2).toFixed(1)}" y="${(exitY + 14).toFixed(1)}" text-anchor="middle" font-size="10" fill="#d97706">the warm page exits at fuse</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -1239,16 +1241,16 @@ function out22CensusStripSvg(): string {
   const w5 = 168
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The census strip for the honest 16:9 cousin: 1366 times 768 equals 1,049,088 pixels, drawn as a multiplication strip of two chips, a times sign, an equals sign, and the result chip.">`)
-  p.push(`<text x="${x1}" y="26" font-size="10" fill="#0d9488">the census strip: the honest 16:9 cousin</text>`)
-  p.push(`<rect x="${x1}" y="${y0 - chipH / 2}" width="${w1}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>`)
-  p.push(`<text x="${x1 + w1 / 2}" y="${y0 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">1366</text>`)
-  p.push(`<text x="${x2}" y="${y0 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#65a30d">×</text>`)
-  p.push(`<rect x="${x3}" y="${y0 - chipH / 2}" width="${w3}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>`)
-  p.push(`<text x="${x3 + w3 / 2}" y="${y0 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">768</text>`)
-  p.push(`<text x="${x4}" y="${y0 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#65a30d">=</text>`)
-  p.push(`<rect x="${x5}" y="${y0 - chipH / 2}" width="${w5}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2.4"/>`)
-  p.push(`<text x="${x5 + w5 / 2}" y="${y0 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">1,049,088</text>`)
-  p.push(`<text x="${x1}" y="${VH - 18}" font-size="10" fill="#65a30d">roughly half the 1080p census — the label “16:9” holds only after rounding up</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x1}" y="26" font-size="10" fill="#0d9488">the census strip: the honest 16:9 cousin</text>`)
+  p.push(`<rect x="${x1}" y="${y0 - chipH / 2}" width="${w1}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x1 + w1 / 2}" y="${y0 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">1366</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x2}" y="${y0 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#65a30d">×</text>`)
+  p.push(`<rect x="${x3}" y="${y0 - chipH / 2}" width="${w3}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x3 + w3 / 2}" y="${y0 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">768</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x4}" y="${y0 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#65a30d">=</text>`)
+  p.push(`<rect x="${x5}" y="${y0 - chipH / 2}" width="${w5}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x5 + w5 / 2}" y="${y0 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">1,049,088</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x1}" y="${VH - 18}" font-size="10" fill="#65a30d">roughly half the 1080p census — the label “16:9” holds only after rounding up</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -1268,16 +1270,16 @@ function out22FrameLadderSvg(): string {
   const rows = [30, 60, 144]
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The frame-budget ladder: three horizontal bars whose lengths are the frame budgets in milliseconds — 33.3 milliseconds at 30 hertz, 16.7 milliseconds at 60 hertz, and 6.9 milliseconds at 144 hertz; the faster the refresh rate, the shorter the bar.">`)
-  p.push(`<text x="16" y="24" font-size="10" fill="#0d9488">the frame-budget ladder — bar length is the frame budget in milliseconds</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="24" font-size="10" fill="#0d9488">the frame-budget ladder — bar length is the frame budget in milliseconds</text>`)
   rows.forEach((f, i) => {
     const y = y0 + i * rowH
     const ms = 1000 / f
     const w = Math.round(ms * scale)
-    p.push(`<text x="${x0 - 14}" y="${y + 18}" text-anchor="end" font-size="13" font-weight="700" fill="#166534">${f} Hz</text>`)
-    p.push(`<rect x="${x0}" y="${y}" width="${w}" height="${barH}" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>`)
-    p.push(`<text x="${x0 + w + 14}" y="${y + 18}" font-size="11" fill="#0f766e">${ms.toFixed(1)} ms per frame</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 - 14}" y="${y + 18}" text-anchor="end" font-size="13" font-weight="700" fill="#166534">${f} Hz</text>`)
+    p.push(`<rect x="${x0}" y="${y}" width="${w}" height="${barH}" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + w + 14}" y="${y + 18}" font-size="11" fill="#0f766e">${ms.toFixed(1)} ms per frame</text>`)
   })
-  p.push(`<text x="16" y="${VH - 22}" font-size="10" fill="#65a30d">the faster the refresh rate, the shorter the budget per frame</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="${VH - 22}" font-size="10" fill="#65a30d">the faster the refresh rate, the shorter the budget per frame</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -1301,21 +1303,21 @@ function out22PpiTriangleSvg(): string {
   const midY = (ay + cy) / 2
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The PPI triangle for a 5.5-inch phone screen: a right triangle whose legs are the 1080-pixel width and the 1920-pixel height of the portrait grid; the hypotenuse carries about 2,202.9 pixels on the diagonal; dividing 2,202.9 by 5.5 inches gives about 400.5 pixels per inch — about 400 PPI.">`)
-  p.push(`<text x="16" y="22" font-size="10" fill="#0d9488">the PPI triangle — a 1080 × 1920 phone screen, 5.5-inch diagonal</text>`)
-  p.push(`<polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" fill="#fef3c7" stroke="#16a34a" stroke-width="2.4"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="22" font-size="10" fill="#0d9488">the PPI triangle — a 1080 × 1920 phone screen, 5.5-inch diagonal</text>`)
+  p.push(`<polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
   // the right-angle marker
   const rq = 16
   p.push(`<polyline points="${ax + rq},${ay} ${ax + rq},${ay - rq} ${ax},${ay - rq}" fill="none" stroke="#65a30d" stroke-width="1.4"/>`)
   // leg labels
-  p.push(`<text x="${(ax + bx) / 2}" y="${ay + 22}" text-anchor="middle" font-size="11" fill="#0f766e">width — 1080 px</text>`)
-  p.push(`<text x="26" y="${midY - 6}" font-size="10" fill="#65a30d">height</text>`)
-  p.push(`<text x="26" y="${midY + 12}" font-size="11" fill="#0f766e">1920 px</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(ax + bx) / 2}" y="${ay + 22}" text-anchor="middle" font-size="11" fill="#0f766e">width — 1080 px</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="26" y="${midY - 6}" font-size="10" fill="#65a30d">height</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="26" y="${midY + 12}" font-size="11" fill="#0f766e">1920 px</text>`)
   // hypotenuse labels
-  p.push(`<text x="330" y="152" font-size="12" font-weight="700" fill="#166534">2,202.9 px</text>`)
-  p.push(`<text x="330" y="168" font-size="10" fill="#65a30d">on the diagonal</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="152" font-size="12" font-weight="700" fill="#166534">2,202.9 px</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="168" font-size="10" fill="#65a30d">on the diagonal</text>`)
   // the division strip
-  p.push(`<text x="${VW / 2}" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">2,202.9 px ÷ 5.5 in ≈ 400.5 PPI</text>`)
-  p.push(`<text x="${VW / 2}" y="348" text-anchor="middle" font-size="11" fill="#65a30d">about 400 pixels per inch — density is a division</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${VW / 2}" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">2,202.9 px ÷ 5.5 in ≈ 400.5 PPI</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${VW / 2}" y="348" text-anchor="middle" font-size="11" fill="#65a30d">about 400 pixels per inch — density is a division</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -1335,9 +1337,9 @@ function out22DpiGridsSvg(): string {
   const nR = 12 // drawn dots per side at 600 dpi (schematic)
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ×4 census: two equal square inches drawn side by side; the first at 300 dpi carries 90,000 dots, the second at 600 dpi carries 360,000 dots — twice the dots per inch gives four times the dots per square inch; the drawn dot grids are schematic, not the real counts.">`)
-  p.push(`<text x="16" y="20" font-size="10" fill="#0d9488">the ×4 census — the same square inch, twice the dots per inch</text>`)
-  p.push(`<text x="${xL + sq / 2}" y="40" text-anchor="middle" font-size="10" fill="#65a30d">one square inch at 300 dpi</text>`)
-  p.push(`<rect x="${xL}" y="${y0}" width="${sq}" height="${sq}" fill="#ffffff" stroke="#16a34a" stroke-width="2.2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="20" font-size="10" fill="#0d9488">the ×4 census — the same square inch, twice the dots per inch</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xL + sq / 2}" y="40" text-anchor="middle" font-size="10" fill="#65a30d">one square inch at 300 dpi</text>`)
+  p.push(`<rect x="${xL}" y="${y0}" width="${sq}" height="${sq}" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
   for (let i = 0; i < nL; i++) {
     for (let j = 0; j < nL; j++) {
       const dx = xL + ((i + 0.5) * sq) / nL
@@ -1345,9 +1347,9 @@ function out22DpiGridsSvg(): string {
       p.push(`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="7" fill="#65a30d"/>`)
     }
   }
-  p.push(`<text x="${xL + sq / 2}" y="${y0 + sq + 22}" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">90,000 dots</text>`)
-  p.push(`<text x="${xR + sq / 2}" y="40" text-anchor="middle" font-size="10" fill="#65a30d">one square inch at 600 dpi</text>`)
-  p.push(`<rect x="${xR}" y="${y0}" width="${sq}" height="${sq}" fill="#ffffff" stroke="#16a34a" stroke-width="2.2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xL + sq / 2}" y="${y0 + sq + 22}" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">90,000 dots</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xR + sq / 2}" y="40" text-anchor="middle" font-size="10" fill="#65a30d">one square inch at 600 dpi</text>`)
+  p.push(`<rect x="${xR}" y="${y0}" width="${sq}" height="${sq}" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
   for (let i = 0; i < nR; i++) {
     for (let j = 0; j < nR; j++) {
       const dx = xR + ((i + 0.5) * sq) / nR
@@ -1355,8 +1357,8 @@ function out22DpiGridsSvg(): string {
       p.push(`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.4" fill="#ea580c"/>`)
     }
   }
-  p.push(`<text x="${xR + sq / 2}" y="${y0 + sq + 22}" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">360,000 dots</text>`)
-  p.push(`<text x="${VW / 2}" y="${VH - 18}" text-anchor="middle" font-size="10" fill="#0f766e">twice the dpi gives four times the dots per square inch (dot grids schematic)</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xR + sq / 2}" y="${y0 + sq + 22}" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">360,000 dots</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${VW / 2}" y="${VH - 18}" text-anchor="middle" font-size="10" fill="#0f766e">twice the dpi gives four times the dots per square inch (dot grids schematic)</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -1377,21 +1379,21 @@ function out22CdStripSvg(): string {
   const bandH = 48
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One second of CD-quality stereo drawn as a labelled ruler, not to scale: the bar is one second and carries 44,100 samples; each sample is 16 bits, giving 65,536 possible levels; there are two stereo channels; the total band reads 44,100 times 16 times 2 equals 1,411,200 bits per second, which is 1411.2 kilobits per second.">`)
-  p.push(`<text x="16" y="22" font-size="10" fill="#0d9488">one second of CD-quality stereo, drawn as a labelled ruler — not to scale</text>`)
-  p.push(`<text x="${barX - 12}" y="62" text-anchor="end" font-size="12" font-weight="700" fill="#166534">44,100</text>`)
-  p.push(`<text x="${barX - 12}" y="76" text-anchor="end" font-size="10" fill="#65a30d">samples</text>`)
-  p.push(`<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="22" font-size="10" fill="#0d9488">one second of CD-quality stereo, drawn as a labelled ruler — not to scale</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX - 12}" y="62" text-anchor="end" font-size="12" font-weight="700" fill="#166534">44,100</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX - 12}" y="76" text-anchor="end" font-size="10" fill="#65a30d">samples</text>`)
+  p.push(`<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
   for (let i = 0; i < ticks; i++) {
     const tx = barX + ((i + 0.5) * barW) / ticks
     p.push(`<line x1="${tx.toFixed(1)}" y1="${barY}" x2="${tx.toFixed(1)}" y2="${barY + barH}" stroke="#65a30d" stroke-width="1.3"/>`)
   }
-  p.push(`<text x="${barX}" y="90" font-size="10" fill="#65a30d">tick marks schematic — the bar is one second</text>`)
-  p.push(`<text x="${barX}" y="128" font-size="12" fill="#166534">1 sample = 16 bits — 65,536 possible levels</text>`)
-  p.push(`<text x="${barX}" y="162" font-size="12" fill="#166534">× 2 channels (stereo)</text>`)
-  p.push(`<rect x="${barX}" y="${bandY}" width="${barW}" height="${bandH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2.4"/>`)
-  p.push(`<text x="${barX + barW / 2}" y="${bandY + 24}" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">44,100 × 16 × 2 = 1,411,200 bits per second</text>`)
-  p.push(`<text x="${barX + barW / 2}" y="${bandY + 42}" text-anchor="middle" font-size="12" fill="#0f766e">= 1411.2 kbps</text>`)
-  p.push(`<text x="${barX}" y="264" font-size="10" fill="#65a30d">the output twin of the microphone arithmetic of lesson 2.1</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX}" y="90" font-size="10" fill="#65a30d">tick marks schematic — the bar is one second</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX}" y="128" font-size="12" fill="#166534">1 sample = 16 bits — 65,536 possible levels</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX}" y="162" font-size="12" fill="#166534">× 2 channels (stereo)</text>`)
+  p.push(`<rect x="${barX}" y="${bandY}" width="${barW}" height="${bandH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX + barW / 2}" y="${bandY + 24}" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">44,100 × 16 × 2 = 1,411,200 bits per second</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX + barW / 2}" y="${bandY + 42}" text-anchor="middle" font-size="12" fill="#0f766e">= 1411.2 kbps</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX}" y="264" font-size="10" fill="#65a30d">the output twin of the microphone arithmetic of lesson 2.1</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -2314,22 +2316,22 @@ function in23TimelineSvg(): string {
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The timeline cascade of the easy machine, 1945 to 1985. A horizontal rail carries eight milestones, each marked with its year and name: 1945 Memex, 1963 Sketchpad, 1968 the demo, 1973 Alto, 1981 Star 8010, 1983 Lisa, 1984 Macintosh, 1985 Windows 1.0. A bracket above the rail spans from 1945 to 1984, labelled thirty-nine years from Bush's vision to the Macintosh. Three brackets below the rail label shorter spans: five years from Sketchpad to the demo, eight years from the Alto to the Star, and four years from the Star to Windows 1.0. Beneath the rail a price ladder of three bars, drawn to scale, shows the asking prices in US dollars: the Star at 16,595, the Lisa at 9,995 down 39.77 per cent, and the Macintosh at 2,495 down a further 75.04 per cent; the Macintosh's price is 15.03 per cent of the Star's.">`)
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">the lineage of easy — one rail, eight witnesses, 1945 to 1985</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">the lineage of easy — one rail, eight witnesses, 1945 to 1985</text>`)
   // the 39-year bracket above the rail
   s.push(`<path d="M 62 56 v -6 H 594 v 6" fill="none" stroke="#65a30d" stroke-width="1.8"/>`)
-  s.push(`<text x="328" y="42" text-anchor="middle" font-size="10" fill="#65a30d">39 years — Bush's written vision to the Macintosh for the many</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="328" y="42" text-anchor="middle" font-size="10" fill="#65a30d">39 years — Bush's written vision to the Macintosh for the many</text>`)
   // the rail
-  s.push(`<line x1="36" y1="${railY}" x2="716" y2="${railY}" stroke="#16a34a" stroke-width="3"/>`)
+  s.push(`<line x1="36" y1="${railY}" x2="716" y2="${railY}" stroke="#16a34a" stroke-width="2.5"/>`)
   s.push(`<polygon points="726,${railY} 712,${railY - 6} 712,${railY + 6}" fill="#16a34a"/>`)
   ms.forEach((m) => {
     s.push(`<circle cx="${m.x}" cy="${railY}" r="5.5" fill="#ea580c" stroke="#166534" stroke-width="1.6"/>`)
-    s.push(`<text x="${m.x}" y="106" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">${m.year}</text>`)
-    s.push(`<text x="${m.x}" y="152" text-anchor="middle" font-size="10.5" fill="#0f766e">${m.name}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${m.x}" y="106" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">${m.year}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${m.x}" y="152" text-anchor="middle" font-size="10.5" fill="#0f766e">${m.name}</text>`)
   })
   // the short-span brackets below the names
   const brk = (x1: number, x2: number, label: string) => {
     s.push(`<path d="M ${x1} 164 v 5 H ${x2} v -5" fill="none" stroke="#d97706" stroke-width="1.6"/>`)
-    s.push(`<text x="${(x1 + x2) / 2}" y="182" text-anchor="middle" font-size="9.5" fill="#d97706">${label}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1 + x2) / 2}" y="182" text-anchor="middle" font-size="9.5" fill="#d97706">${label}</text>`)
   }
   brk(150, 238, '5 years')
   brk(326, 418, '8 years')
@@ -2341,24 +2343,24 @@ function in23TimelineSvg(): string {
     { x: 478, h: 44.5, val: '9,995', name: 'Lisa' },
     { x: 566, h: 11.2, val: '2,495', name: 'Mac' },
   ]
-  s.push(`<text x="46" y="208" font-size="11" font-weight="bold" fill="#0d9488">the price ladder</text>`)
-  s.push(`<text x="46" y="226" font-size="9.5" fill="#0f766e">US dollars for one</text>`)
-  s.push(`<text x="46" y="240" font-size="9.5" fill="#0f766e">workstation, bars to scale</text>`)
-  s.push(`<text x="46" y="262" font-size="9.5" fill="#0f766e">the Mac's 2,495 is</text>`)
-  s.push(`<text x="46" y="276" font-size="9.5" fill="#0f766e">15.03% of the Star's</text>`)
-  s.push(`<text x="46" y="290" font-size="9.5" fill="#0f766e">16,595</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="208" font-size="11" font-weight="bold" fill="#0d9488">the price ladder</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="226" font-size="9.5" fill="#0f766e">US dollars for one</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="240" font-size="9.5" fill="#0f766e">workstation, bars to scale</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="262" font-size="9.5" fill="#0f766e">the Mac's 2,495 is</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="276" font-size="9.5" fill="#0f766e">15.03% of the Star's</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="290" font-size="9.5" fill="#0f766e">16,595</text>`)
   bars.forEach((b) => {
-    s.push(`<rect x="${b.x}" y="${base - b.h}" width="56" height="${b.h}" fill="#fef3c7" stroke="#16a34a" stroke-width="2.5"/>`)
-    s.push(`<text x="${b.x + 28}" y="${base - b.h - 7}" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">${b.val}</text>`)
-    s.push(`<text x="${b.x + 28}" y="${base + 16}" text-anchor="middle" font-size="9.5" fill="#0f766e">${b.name}</text>`)
+    s.push(`<rect x="${b.x}" y="${base - b.h}" width="56" height="${b.h}" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${b.x + 28}" y="${base - b.h - 7}" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">${b.val}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${b.x + 28}" y="${base + 16}" text-anchor="middle" font-size="9.5" fill="#0f766e">${b.name}</text>`)
   })
   // the two drop arrows between bar tops
   s.push(`<line x1="450" y1="${base - 74 + 6}" x2="474" y2="${base - 44.5 - 6}" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>`)
   s.push(`<polygon points="478,${base - 44.5 - 2} 468,${base - 44.5 - 8} 466,${base - 44.5 + 3}" fill="#ea580c"/>`)
-  s.push(`<text x="452" y="${base - 74 - 14}" text-anchor="middle" font-size="9.5" fill="#ea580c">-39.77%</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="${base - 74 - 14}" text-anchor="middle" font-size="9.5" fill="#ea580c">-39.77%</text>`)
   s.push(`<line x1="538" y1="${base - 44.5 + 6}" x2="562" y2="${base - 11.2 - 6}" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>`)
   s.push(`<polygon points="566,${base - 11.2 - 2} 556,${base - 11.2 - 8} 554,${base - 11.2 + 3}" fill="#ea580c"/>`)
-  s.push(`<text x="534" y="${base - 44.5 - 12}" text-anchor="middle" font-size="9.5" fill="#ea580c">-75.04%</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546" y="${base - 44.5 - 12}" text-anchor="middle" font-size="9.5" fill="#ea580c">-75.04%</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2371,34 +2373,34 @@ function in23FittsTargetsSvg(): string {
   const H = 330
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Fitts target diagram. Two targets are shown, one above the other, each with a pointer resting at the left. The first target is wide and near: its centre is 200 millimetres from the pointer and it is 20 millimetres wide, so its index of difficulty is 4.3219281 bits. The second target is narrow and far: its centre is 400 millimetres from the pointer and it is only 10 millimetres wide, so its index of difficulty is 6.3219281 bits. The caption reads: bigger and closer is faster, and the index prices the pick-up in bits. Distances and widths are drawn to their own scales, not a common one.">`)
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">two targets, two prices in bits — D and W labelled</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">two targets, two prices in bits — D and W labelled</text>`)
   // row 1 — the wide, near target (D = 200 mm, W = 20 mm)
   const r1 = 110
   s.push(`<circle cx="100" cy="${r1}" r="7" fill="#ea580c" stroke="#166534" stroke-width="1.6"/>`)
-  s.push(`<text x="100" y="${r1 - 22}" text-anchor="middle" font-size="10" fill="#0f766e">the pointer rests here</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="${r1 - 22}" text-anchor="middle" font-size="10" fill="#0f766e">the pointer rests here</text>`)
   s.push(`<line x1="110" y1="${r1}" x2="294" y2="${r1}" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5"/>`)
   s.push(`<polygon points="300,${r1} 288,${r1 - 5.5} 288,${r1 + 5.5}" fill="#d97706"/>`)
-  s.push(`<text x="204" y="${r1 - 10}" text-anchor="middle" font-size="11" font-weight="bold" fill="#d97706">D = 200 mm</text>`)
-  s.push(`<rect x="280" y="${r1 - 22}" width="40" height="44" fill="#fef3c7" stroke="#16a34a" stroke-width="2.5"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="${r1 - 10}" text-anchor="middle" font-size="11" font-weight="bold" fill="#d97706">D = 200 mm</text>`)
+  s.push(`<rect x="280" y="${r1 - 22}" width="40" height="44" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
   s.push(`<path d="M 280 ${r1 + 28} v 6 H 320 v -6" fill="none" stroke="#16a34a" stroke-width="1.8"/>`)
-  s.push(`<text x="300" y="${r1 + 50}" text-anchor="middle" font-size="10.5" fill="#166534">W = 20 mm</text>`)
-  s.push(`<rect x="380" y="${r1 - 20}" width="200" height="40" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>`)
-  s.push(`<text x="480" y="${r1 + 5}" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">ID = 4.3219281 bits</text>`)
-  s.push(`<text x="480" y="${r1 + 36}" text-anchor="middle" font-size="10.5" fill="#0f766e">the wide, near target — cheap to hit</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="${r1 + 50}" text-anchor="middle" font-size="10.5" fill="#166534">W = 20 mm</text>`)
+  s.push(`<rect x="380" y="${r1 - 20}" width="200" height="40" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="${r1 + 5}" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">ID = 4.3219281 bits</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="${r1 + 36}" text-anchor="middle" font-size="10.5" fill="#0f766e">the wide, near target — cheap to hit</text>`)
   // row 2 — the narrow, far target (D = 400 mm, W = 10 mm)
   const r2 = 240
   s.push(`<circle cx="100" cy="${r2}" r="7" fill="#ea580c" stroke="#166534" stroke-width="1.6"/>`)
-  s.push(`<text x="100" y="${r2 - 22}" text-anchor="middle" font-size="10" fill="#0f766e">the pointer rests here</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="${r2 - 22}" text-anchor="middle" font-size="10" fill="#0f766e">the pointer rests here</text>`)
   s.push(`<line x1="110" y1="${r2}" x2="494" y2="${r2}" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5"/>`)
   s.push(`<polygon points="500,${r2} 488,${r2 - 5.5} 488,${r2 + 5.5}" fill="#d97706"/>`)
-  s.push(`<text x="304" y="${r2 - 10}" text-anchor="middle" font-size="11" font-weight="bold" fill="#d97706">D = 400 mm</text>`)
-  s.push(`<rect x="490" y="${r2 - 22}" width="20" height="44" fill="#fef3c7" stroke="#16a34a" stroke-width="2.5"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="304" y="${r2 - 10}" text-anchor="middle" font-size="11" font-weight="bold" fill="#d97706">D = 400 mm</text>`)
+  s.push(`<rect x="490" y="${r2 - 22}" width="20" height="44" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
   s.push(`<path d="M 490 ${r2 + 28} v 6 H 510 v -6" fill="none" stroke="#16a34a" stroke-width="1.8"/>`)
-  s.push(`<text x="500" y="${r2 + 50}" text-anchor="middle" font-size="10.5" fill="#166534">W = 10 mm</text>`)
-  s.push(`<rect x="560" y="${r2 - 20}" width="188" height="40" rx="10" fill="#fef3c7" stroke="#dc2626" stroke-width="2.5"/>`)
-  s.push(`<text x="654" y="${r2 + 5}" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">ID = 6.3219281 bits</text>`)
-  s.push(`<text x="654" y="${r2 + 36}" text-anchor="middle" font-size="10.5" fill="#0f766e">the narrow, far target — costly to hit</text>`)
-  s.push(`<text x="${W / 2}" y="314" text-anchor="middle" font-size="10.5" fill="#0f766e">bigger and closer is faster — the index prices the pick-up in bits (rows drawn to their own scales)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="${r2 + 50}" text-anchor="middle" font-size="10.5" fill="#166534">W = 10 mm</text>`)
+  s.push(`<rect x="560" y="${r2 - 20}" width="188" height="40" rx="10" fill="#fef3c7" stroke="#dc2626" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="654" y="${r2 + 5}" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">ID = 6.3219281 bits</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="654" y="${r2 + 36}" text-anchor="middle" font-size="10.5" fill="#0f766e">the narrow, far target — costly to hit</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="314" text-anchor="middle" font-size="10.5" fill="#0f766e">bigger and closer is faster — the index prices the pick-up in bits (rows drawn to their own scales)</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2413,47 +2415,47 @@ function in23ErgonomicDeskSvg(): string {
   const eyeY = 132
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ergonomic desk scene, drawn from the side. A seated figure's eye level is marked by a dashed line that meets the top of the screen: the top of the monitor sits near eye level. A double-headed arrow between the figure and the screen marks the viewing distance as about an arm's length. The figure sits with feet flat and back supported, hands at the keyboard. At the right a clock carries the 20-20-20 motif: every 20 minutes of screen work, look at something 20 feet — about 6 metres — away for 20 seconds. A strip at the bottom sums up the day's census: an 8-hour day buys 24 breaks totalling 8 minutes.">`)
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">the ergonomic desk — your body is part of the interface</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">the ergonomic desk — your body is part of the interface</text>`)
   // the eye-level dashed line, meeting the screen top
   s.push(`<line x1="224" y1="${eyeY}" x2="568" y2="${eyeY}" stroke="#65a30d" stroke-width="1.8" stroke-dasharray="6 5"/>`)
-  s.push(`<text x="396" y="${eyeY - 8}" text-anchor="middle" font-size="10" fill="#65a30d">eye level — the top of the screen sits near it</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="${eyeY - 8}" text-anchor="middle" font-size="10" fill="#65a30d">eye level — the top of the screen sits near it</text>`)
   // the seated figure (head, spine, lap, shin, foot, arm to the keyboard)
-  s.push(`<circle cx="200" cy="${eyeY}" r="20" fill="#fef3c7" stroke="#16a34a" stroke-width="2.5"/>`)
-  s.push(`<line x1="200" y1="152" x2="200" y2="215" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>`)
-  s.push(`<line x1="200" y1="215" x2="262" y2="215" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>`)
-  s.push(`<line x1="262" y1="215" x2="262" y2="262" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>`)
-  s.push(`<line x1="262" y1="262" x2="286" y2="262" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>`)
-  s.push(`<polyline points="200,168 246,196 330,238" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`)
-  s.push(`<text x="222" y="292" text-anchor="middle" font-size="10" fill="#0f766e">feet flat, back supported</text>`)
+  s.push(`<circle cx="200" cy="${eyeY}" r="20" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+  s.push(`<line x1="200" y1="152" x2="200" y2="215" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>`)
+  s.push(`<line x1="200" y1="215" x2="262" y2="215" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>`)
+  s.push(`<line x1="262" y1="215" x2="262" y2="262" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>`)
+  s.push(`<line x1="262" y1="262" x2="286" y2="262" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>`)
+  s.push(`<polyline points="200,168 246,196 330,238" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="222" y="292" text-anchor="middle" font-size="10" fill="#0f766e">feet flat, back supported</text>`)
   // the desk and the keyboard
   s.push(`<rect x="300" y="246" width="300" height="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
-  s.push(`<line x1="322" y1="254" x2="322" y2="300" stroke="#16a34a" stroke-width="2.5"/>`)
-  s.push(`<line x1="578" y1="254" x2="578" y2="300" stroke="#16a34a" stroke-width="2.5"/>`)
+  s.push(`<line x1="322" y1="254" x2="322" y2="300" stroke="#16a34a" stroke-width="2"/>`)
+  s.push(`<line x1="578" y1="254" x2="578" y2="300" stroke="#16a34a" stroke-width="2"/>`)
   s.push(`<rect x="312" y="238" width="70" height="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
   // the monitor: top edge AT the eye-level line
-  s.push(`<rect x="440" y="${eyeY}" width="130" height="114" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>`)
+  s.push(`<rect x="440" y="${eyeY}" width="130" height="114" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
   s.push(`<rect x="492" y="${eyeY + 114}" width="26" height="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
   s.push(`<rect x="476" y="${eyeY + 124}" width="58" height="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
-  s.push(`<text x="505" y="${eyeY + 62}" text-anchor="middle" font-size="10.5" fill="#0f766e">the screen</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="${eyeY + 62}" text-anchor="middle" font-size="10.5" fill="#0f766e">the screen</text>`)
   // the arm's-length band
   s.push(`<line x1="236" y1="206" x2="432" y2="206" stroke="#d97706" stroke-width="2"/>`)
   s.push(`<polygon points="230,206 242,201 242,211" fill="#d97706"/>`)
   s.push(`<polygon points="438,206 426,201 426,211" fill="#d97706"/>`)
-  s.push(`<text x="336" y="198" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#d97706">about an arm's length away</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="336" y="198" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#d97706">about an arm's length away</text>`)
   // the 20-20-20 clock motif
-  s.push(`<circle cx="664" cy="96" r="34" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>`)
+  s.push(`<circle cx="664" cy="96" r="34" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>`)
   s.push(`<line x1="664" y1="64" x2="664" y2="72" stroke="#0d9488" stroke-width="1.8"/>`)
   s.push(`<line x1="664" y1="120" x2="664" y2="128" stroke="#0d9488" stroke-width="1.8"/>`)
   s.push(`<line x1="632" y1="96" x2="640" y2="96" stroke="#0d9488" stroke-width="1.8"/>`)
   s.push(`<line x1="688" y1="96" x2="696" y2="96" stroke="#0d9488" stroke-width="1.8"/>`)
-  s.push(`<line x1="664" y1="96" x2="688" y2="110" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>`)
-  s.push(`<line x1="664" y1="96" x2="676" y2="88" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/>`)
-  s.push(`<text x="664" y="150" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">every 20 minutes</text>`)
-  s.push(`<text x="664" y="165" text-anchor="middle" font-size="10" fill="#0f766e">look 20 feet — about 6 m — away</text>`)
-  s.push(`<text x="664" y="180" text-anchor="middle" font-size="10" fill="#0f766e">for 20 seconds</text>`)
+  s.push(`<line x1="664" y1="96" x2="688" y2="110" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>`)
+  s.push(`<line x1="664" y1="96" x2="676" y2="88" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="664" y="150" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">every 20 minutes</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="664" y="165" text-anchor="middle" font-size="10" fill="#0f766e">look 20 feet — about 6 m — away</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="664" y="180" text-anchor="middle" font-size="10" fill="#0f766e">for 20 seconds</text>`)
   // the day-census strip
   s.push(`<rect x="60" y="312" width="640" height="26" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="2"/>`)
-  s.push(`<text x="380" y="329" text-anchor="middle" font-size="11" fill="#166534">an 8-hour day buys 24 breaks totalling 8 minutes — the 20-20-20 census</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="329" text-anchor="middle" font-size="11" fill="#166534">an 8-hour day buys 24 breaks totalling 8 minutes — the 20-20-20 census</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2466,26 +2468,26 @@ function in23SolOneBitSvg(): string {
   const H = 218
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The one-bit law drawn as two pairs of mini targets. On the left, doubling the width: a target 10 millimetres wide at 200 millimetres costs 5.3219281 bits, and the same target doubled to 20 millimetres wide at the same distance costs 4.3219281 bits — exactly one bit saved. On the right, halving the distance: a target 20 millimetres wide at 200 millimetres costs 4.3219281 bits, and the same target at 100 millimetres costs 3.3219281 bits — again exactly one bit saved. The note beneath reads: each move saves exactly one bit, since log2(40) minus log2(20) equals 1 and log2(20) minus log2(10) equals 1.">`)
-  s.push(`<text x="${W / 2}" y="20" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">the one-bit law — two moves, one bit each</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="20" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">the one-bit law — two moves, one bit each</text>`)
   const row = (dotX: number, y: number, dPx: number, wPx: number, label: string) => {
     s.push(`<circle cx="${dotX}" cy="${y}" r="5" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>`)
     s.push(`<line x1="${dotX + 7}" y1="${y}" x2="${dotX + dPx - 8}" y2="${y}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>`)
-    s.push(`<rect x="${dotX + dPx - wPx / 2}" y="${y - 14}" width="${wPx}" height="28" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>`)
-    s.push(`<text x="${dotX + dPx + 22}" y="${y + 4}" font-size="10.5" fill="#166534">${label}</text>`)
+    s.push(`<rect x="${dotX + dPx - wPx / 2}" y="${y - 14}" width="${wPx}" height="28" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${dotX + dPx + 22}" y="${y + 4}" font-size="10.5" fill="#166534">${label}</text>`)
   }
-  s.push(`<text x="200" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">double the width</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">double the width</text>`)
   row(64, 78, 50, 14, 'W = 10, D = 200: 5.3219281 bits')
-  s.push(`<line x1="200" y1="96" x2="200" y2="118" stroke="#16a34a" stroke-width="2.2"/>`)
+  s.push(`<line x1="200" y1="96" x2="200" y2="118" stroke="#16a34a" stroke-width="2"/>`)
   s.push(`<polygon points="200,124 195,114 205,114" fill="#16a34a"/>`)
-  s.push(`<text x="214" y="112" font-size="10" font-weight="bold" fill="#16a34a">one bit saved</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="214" y="112" font-size="10" font-weight="bold" fill="#16a34a">one bit saved</text>`)
   row(64, 136, 50, 28, 'W = 20, D = 200: 4.3219281 bits')
-  s.push(`<text x="560" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">halve the distance</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">halve the distance</text>`)
   row(424, 78, 50, 28, 'W = 20, D = 200: 4.3219281 bits')
-  s.push(`<line x1="560" y1="96" x2="560" y2="118" stroke="#16a34a" stroke-width="2.2"/>`)
+  s.push(`<line x1="560" y1="96" x2="560" y2="118" stroke="#16a34a" stroke-width="2"/>`)
   s.push(`<polygon points="560,124 555,114 565,114" fill="#16a34a"/>`)
-  s.push(`<text x="574" y="112" font-size="10" font-weight="bold" fill="#16a34a">one bit saved</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="574" y="112" font-size="10" font-weight="bold" fill="#16a34a">one bit saved</text>`)
   row(424, 136, 25, 28, 'W = 20, D = 100: 3.3219281 bits')
-  s.push(`<text x="${W / 2}" y="192" text-anchor="middle" font-size="10" fill="#0f766e">each move saves exactly one bit: log2(40) - log2(20) = 1, and log2(20) - log2(10) = 1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="192" text-anchor="middle" font-size="10" fill="#0f766e">each move saves exactly one bit: log2(40) - log2(20) = 1, and log2(20) - log2(10) = 1</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2499,26 +2501,26 @@ function in23SolPriceLadderSvg(): string {
   const base = 196
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The price ladder of the GUI lineage as three bars. The Xerox Star 8010 of 27 April 1981 asked 16,595 US dollars. The Apple Lisa, unveiled 19 January 1983, asked 9,995 dollars — a drop of 39.77 per cent. The Macintosh 128K of 24 January 1984 asked 2,495 dollars — a further drop of 75.04 per cent. Notes above the bars state that the Star-to-Macintosh ratio is 6.65 times, the Lisa-to-Macintosh ratio 4.01 times, and that the Macintosh asked 15.03 per cent of the Star's price.">`)
-  s.push(`<text x="${W / 2}" y="20" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">the price ladder — three rungs, two drops</text>`)
-  s.push(`<text x="${W / 2}" y="40" text-anchor="middle" font-size="10" fill="#0f766e">the Macintosh asked 15.03% of the Star's price</text>`)
-  s.push(`<text x="${W / 2}" y="56" text-anchor="middle" font-size="10" fill="#0f766e">Star/Mac = 6.65x · Lisa/Mac = 4.01x</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="20" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">the price ladder — three rungs, two drops</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="40" text-anchor="middle" font-size="10" fill="#0f766e">the Macintosh asked 15.03% of the Star's price</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="56" text-anchor="middle" font-size="10" fill="#0f766e">Star/Mac = 6.65x · Lisa/Mac = 4.01x</text>`)
   const bars: { x: number; h: number; val: string; name: string; date: string }[] = [
     { x: 120, h: 110, val: '16,595', name: 'Star 8010', date: '27 April 1981' },
     { x: 340, h: 66, val: '9,995', name: 'Lisa', date: '19 January 1983' },
     { x: 560, h: 16.5, val: '2,495', name: 'Macintosh 128K', date: '24 January 1984' },
   ]
   bars.forEach((b) => {
-    s.push(`<rect x="${b.x}" y="${base - b.h}" width="96" height="${b.h}" fill="#fef3c7" stroke="#16a34a" stroke-width="2.5"/>`)
-    s.push(`<text x="${b.x + 48}" y="${base - b.h - 8}" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">${b.val}</text>`)
-    s.push(`<text x="${b.x + 48}" y="${base + 17}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">${b.name}</text>`)
-    s.push(`<text x="${b.x + 48}" y="${base + 31}" text-anchor="middle" font-size="9" fill="#0f766e">${b.date}</text>`)
+    s.push(`<rect x="${b.x}" y="${base - b.h}" width="96" height="${b.h}" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${b.x + 48}" y="${base - b.h - 8}" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">${b.val}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${b.x + 48}" y="${base + 17}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">${b.name}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${b.x + 48}" y="${base + 31}" text-anchor="middle" font-size="9" fill="#0f766e">${b.date}</text>`)
   })
   s.push(`<line x1="222" y1="${base - 104}" x2="334" y2="${base - 66 - 6}" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>`)
   s.push(`<polygon points="338,${base - 66 - 1} 327,${base - 66 - 8} 326,${base - 66 + 4}" fill="#ea580c"/>`)
-  s.push(`<text x="280" y="${base - 106}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ea580c">-39.77%</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="${base - 106}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ea580c">-39.77%</text>`)
   s.push(`<line x1="442" y1="${base - 60}" x2="554" y2="${base - 16.5 - 6}" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>`)
   s.push(`<polygon points="558,${base - 16.5 - 1} 547,${base - 16.5 - 8} 546,${base - 16.5 + 4}" fill="#ea580c"/>`)
-  s.push(`<text x="500" y="${base - 62}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ea580c">-75.04%</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="${base - 62}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ea580c">-75.04%</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2543,22 +2545,24 @@ function in23SolClockSvg(): string {
   const arrows = ['divide by 20', 'times 20 seconds', 'divide by 60']
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The 20-20-20 census of one 8-hour day, as a chain of four boxes. An 8-hour day holds 480 minutes; divided by the rule's period of 20 minutes that is 24 breaks; each break lasting 20 seconds gives 480 seconds of far focus in all; divided by 60 that is 8 minutes. The note beneath reads: 20 feet — about 6 metres — of distance, 20 seconds of gaze, every 20 minutes.">`)
-  s.push(`<text x="${W / 2}" y="22" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">the 20-20-20 census of one 8-hour day</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">the 20-20-20 census of one 8-hour day</text>`)
+  const arrowParts: string[] = []
   boxes.forEach((b, k) => {
-    s.push(`<rect x="${xs[k]}" y="${y0}" width="${boxW}" height="${boxH}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2.5"/>`)
-    s.push(`<text x="${xs[k] + boxW / 2}" y="${y0 + 27}" text-anchor="middle" font-size="19" font-weight="bold" fill="#166534">${b.big}</text>`)
-    s.push(`<text x="${xs[k] + boxW / 2}" y="${y0 + 45}" text-anchor="middle" font-size="9" fill="#0f766e">${b.small[0]}</text>`)
-    s.push(`<text x="${xs[k] + boxW / 2}" y="${y0 + 56}" text-anchor="middle" font-size="9" fill="#0f766e">${b.small[1]}</text>`)
+    s.push(`<rect x="${xs[k]}" y="${y0}" width="${boxW}" height="${boxH}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs[k] + boxW / 2}" y="${y0 + 27}" text-anchor="middle" font-size="19" font-weight="bold" fill="#166534">${b.big}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs[k] + boxW / 2}" y="${y0 + 45}" text-anchor="middle" font-size="9" fill="#0f766e">${b.small[0]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs[k] + boxW / 2}" y="${y0 + 56}" text-anchor="middle" font-size="9" fill="#0f766e">${b.small[1]}</text>`)
     if (k < boxes.length - 1) {
       const ax1 = xs[k] + boxW + 6
       const ax2 = xs[k + 1] - 8
       const ay = y0 + boxH / 2
-      s.push(`<line x1="${ax1}" y1="${ay}" x2="${ax2 - 8}" y2="${ay}" stroke="#d97706" stroke-width="2"/>`)
-      s.push(`<polygon points="${ax2},${ay} ${ax2 - 9},${ay - 5} ${ax2 - 9},${ay + 5}" fill="#d97706"/>`)
-      s.push(`<text x="${(ax1 + ax2) / 2}" y="${ay - 9}" text-anchor="middle" font-size="9" fill="#d97706">${arrows[k]}</text>`)
+      arrowParts.push(`<line x1="${ax1}" y1="${ay}" x2="${ax2 - 8}" y2="${ay}" stroke="#d97706" stroke-width="2"/>`)
+      arrowParts.push(`<polygon points="${ax2},${ay} ${ax2 - 9},${ay - 5} ${ax2 - 9},${ay + 5}" fill="#d97706"/>`)
+      arrowParts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(ax1 + ax2) / 2}" y="${ay - 9}" text-anchor="middle" font-size="9" fill="#d97706">${arrows[k]}</text>`)
     }
   })
-  s.push(`<text x="${W / 2}" y="146" text-anchor="middle" font-size="10" fill="#0f766e">20 feet — about 6 metres — of distance, 20 seconds of gaze, every 20 minutes</text>`)
+  s.push(...arrowParts)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="146" text-anchor="middle" font-size="10" fill="#0f766e">20 feet — about 6 metres — of distance, 20 seconds of gaze, every 20 minutes</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2582,24 +2586,24 @@ function in23SolTimelineSvg(): string {
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The timeline excerpt of the GUI lineage with its span brackets. A rail carries eight milestones: 1945 Memex, 1963 Sketchpad, 1968 the demo, 1973 Alto, 1981 Star, 1983 Lisa, 1984 Mac, 1985 Windows. A bracket above spans 1945 to 1984, labelled thirty-nine years from Bush to the Macintosh. Brackets below label the shorter spans: five years from Sketchpad to the demo, eight years from the Alto to the Star, and four years from the Star to Windows 1.0.">`)
-  s.push(`<text x="${W / 2}" y="20" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">the cascade, braced by its spans</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="20" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">the cascade, braced by its spans</text>`)
   s.push(`<path d="M 60 48 v -6 H 606 v 6" fill="none" stroke="#65a30d" stroke-width="1.8"/>`)
-  s.push(`<text x="333" y="34" text-anchor="middle" font-size="9.5" fill="#65a30d">39 years — Bush's vision to the Macintosh</text>`)
-  s.push(`<line x1="36" y1="${railY}" x2="716" y2="${railY}" stroke="#16a34a" stroke-width="3"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="333" y="34" text-anchor="middle" font-size="9.5" fill="#65a30d">39 years — Bush's vision to the Macintosh</text>`)
+  s.push(`<line x1="36" y1="${railY}" x2="716" y2="${railY}" stroke="#16a34a" stroke-width="2.5"/>`)
   s.push(`<polygon points="726,${railY} 712,${railY - 6} 712,${railY + 6}" fill="#16a34a"/>`)
   ms.forEach((m) => {
     s.push(`<circle cx="${m.x}" cy="${railY}" r="4.5" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>`)
-    s.push(`<text x="${m.x}" y="${railY - 14}" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">${m.year}</text>`)
-    s.push(`<text x="${m.x}" y="${railY + 20}" text-anchor="middle" font-size="9" fill="#0f766e">${m.name}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${m.x}" y="${railY - 14}" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">${m.year}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${m.x}" y="${railY + 20}" text-anchor="middle" font-size="9" fill="#0f766e">${m.name}</text>`)
   })
   const brk = (x1: number, x2: number, label: string) => {
     s.push(`<path d="M ${x1} 108 v 5 H ${x2} v -5" fill="none" stroke="#d97706" stroke-width="1.6"/>`)
-    s.push(`<text x="${(x1 + x2) / 2}" y="126" text-anchor="middle" font-size="9.5" fill="#d97706">${label}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1 + x2) / 2}" y="126" text-anchor="middle" font-size="9.5" fill="#d97706">${label}</text>`)
   }
   brk(150, 240, '5 years')
   brk(330, 430, '8 years')
   brk(430, 696, '4 years (Star to Windows 1.0)')
-  s.push(`<text x="60" y="144" font-size="9" fill="#0f766e">the demo also sits 5 years after Sketchpad, and the Alto 5 years after the demo</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="144" font-size="9" fill="#0f766e">the demo also sits 5 years after Sketchpad, and the Alto 5 years after the demo</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2612,7 +2616,7 @@ function in23SolInstinctSvg(): string {
   const H = 248
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The design-instinct mapping sketch: four rounded boxes in two rows. Visibility asks: can I see what the machine is doing? Feedback asks: did the machine answer my move? Mapping asks: does the control resemble its effect? Affordance asks: does the object show its own use? A note beneath says the instincts come from Norman's The Design of Everyday Things of 1988, at first-meeting level.">`)
-  s.push(`<text x="${W / 2}" y="20" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">four instincts, four asks</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="20" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">four instincts, four asks</text>`)
   const boxes: { x: number; y: number; name: string; ask: string }[] = [
     { x: 30, y: 40, name: 'visibility', ask: 'can I SEE what the machine is doing?' },
     { x: 400, y: 40, name: 'feedback', ask: 'did the machine ANSWER my move?' },
@@ -2620,11 +2624,11 @@ function in23SolInstinctSvg(): string {
     { x: 400, y: 146, name: 'affordance', ask: 'does the object SHOW its own use?' },
   ]
   boxes.forEach((b) => {
-    s.push(`<rect x="${b.x}" y="${b.y}" width="330" height="82" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="2.5"/>`)
-    s.push(`<text x="${b.x + 24}" y="${b.y + 34}" font-size="13.5" font-weight="bold" fill="#166534">${b.name}</text>`)
-    s.push(`<text x="${b.x + 24}" y="${b.y + 60}" font-size="10.5" fill="#0f766e">${b.ask}</text>`)
+    s.push(`<rect x="${b.x}" y="${b.y}" width="330" height="82" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${b.x + 24}" y="${b.y + 34}" font-size="13.5" font-weight="bold" fill="#166534">${b.name}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${b.x + 24}" y="${b.y + 60}" font-size="10.5" fill="#0f766e">${b.ask}</text>`)
   })
-  s.push(`<text x="${W / 2}" y="238" text-anchor="middle" font-size="9.5" fill="#0f766e">from Norman's The Design of Everyday Things (1988), first-meeting level — six instincts in the lesson, four sketched here</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="238" text-anchor="middle" font-size="9.5" fill="#0f766e">from Norman's The Design of Everyday Things (1988), first-meeting level — six instincts in the lesson, four sketched here</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3213,16 +3217,16 @@ function interactionLoopSvg(): string {
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The chapter in one map: the interaction loop. A dashed quality band wraps the whole drawing, labelled with lesson 2.3's usability instincts — visibility, feedback, mapping, affordance, consistency. The human stands at the centre-left. Six input acts of lesson 2.1 flow from the act column across the amber input rail into the machine: a press becomes a scan code, a move becomes counts, a flick on glass becomes a coordinate, a scanned page becomes a pixel grid, a photon becomes pixel values, and a pressure wave becomes samples. The machine box at the centre runs the stored program — the processing beat. Three output families of lesson 2.2 flow out across the amber output rail: screens, where numbers become light for the eye (2,073,600 lamps on a 1080p panel); printers, where numbers become ink for the hand (six beats, pages exit warm); and sound, where numbers become pressure for the ear (44,100 times 16 times 2 bits per second). The loop closes along the bottom: what the machine shows becomes the human's next act.">`)
   // title + the quality band
-  p.push(`<text x="380" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the chapter in one map — the interaction loop and its quality band</text>`)
-  p.push(`<rect x="6" y="44" width="748" height="468" rx="18" fill="none" stroke="${TEAL}" stroke-width="2.2" stroke-dasharray="9 6"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the chapter in one map — the interaction loop and its quality band</text>`)
+  p.push(`<rect x="6" y="44" width="748" height="468" rx="18" fill="none" stroke="${TEAL}" stroke-width="2" stroke-dasharray="9 6"/>`)
   p.push(`<rect x="228" y="34" width="304" height="19" rx="9.5" fill="#fef3c7" stroke="${TEAL}" stroke-width="1.4"/>`)
-  p.push(`<text x="380" y="47" font-size="9.5" font-weight="700" text-anchor="middle" fill="${TEALINK}">the usability instincts of 2.3 — the band around the loop</text>`)
-  p.push(`<text x="380" y="64" font-size="10" font-weight="600" text-anchor="middle" fill="${TEALINK}">visibility · feedback · mapping · affordance · consistency</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="47" font-size="9.5" font-weight="700" text-anchor="middle" fill="${TEALINK}">the usability instincts of 2.3 — the band around the loop</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="64" font-size="10" font-weight="600" text-anchor="middle" fill="${TEALINK}">visibility · feedback · mapping · affordance · consistency</text>`)
   // the human, centre-left
   p.push(`<circle cx="88" cy="200" r="15" fill="#fef3c7" stroke="${INK}" stroke-width="2"/>`)
   p.push(`<rect x="62" y="219" width="52" height="62" rx="17" fill="#fef3c7" stroke="${STRUCT}" stroke-width="2"/>`)
-  p.push(`<text x="88" y="178" font-size="10" font-weight="700" text-anchor="middle" fill="${INK}">the human</text>`)
-  p.push(`<text x="88" y="166" font-size="9" text-anchor="middle" fill="${TEALINK}">acts first, judges last</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="178" font-size="10" font-weight="700" text-anchor="middle" fill="${INK}">the human</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="166" font-size="9" text-anchor="middle" fill="${TEALINK}">acts first, judges last</text>`)
   // the six act chips + the bus bracket
   const acts: [string, string][] = [
     ['a press', '→ a scan code'],
@@ -3236,34 +3240,34 @@ function interactionLoopSvg(): string {
   acts.forEach((a, k) => {
     const y = 108 + k * 56
     p.push(`<rect x="${chipX}" y="${y - chipH / 2}" width="${chipW}" height="${chipH}" rx="7" fill="#fef3c7" stroke="${STRUCT}" stroke-width="1.6"/>`)
-    p.push(`<text x="${chipX + chipW / 2}" y="${y - 4}" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">${a[0]}</text>`)
-    p.push(`<text x="${chipX + chipW / 2}" y="${y + 13}" font-size="9" font-weight="600" text-anchor="middle" fill="${MID}">${a[1]}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chipX + chipW / 2}" y="${y - 4}" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">${a[0]}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chipX + chipW / 2}" y="${y + 13}" font-size="9" font-weight="600" text-anchor="middle" fill="${MID}">${a[1]}</text>`)
     // tick from the bracket onto each chip
     p.push(`<line x1="132" y1="${y}" x2="${chipX - 2}" y2="${y}" stroke="${TICK}" stroke-width="1.4"/>`)
   })
   // the human's bus bracket up the act column
-  p.push(`<line x1="132" y1="108" x2="132" y2="388" stroke="${TICK}" stroke-width="2.2"/>`)
-  p.push(`<line x1="112" y1="248" x2="132" y2="248" stroke="${TICK}" stroke-width="2.2"/>`)
+  p.push(`<line x1="132" y1="108" x2="132" y2="388" stroke="${TICK}" stroke-width="2"/>`)
+  p.push(`<line x1="112" y1="248" x2="132" y2="248" stroke="${TICK}" stroke-width="2"/>`)
   // the input rail
-  p.push(`<text x="326" y="78" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">the input unit — I</text>`)
-  p.push(`<line x1="326" y1="92" x2="326" y2="400" stroke="${TICK}" stroke-width="3"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="326" y="78" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">the input unit — I</text>`)
+  p.push(`<line x1="326" y1="92" x2="326" y2="400" stroke="${TICK}" stroke-width="2.5"/>`)
   acts.forEach((_, k) => {
     const y = 108 + k * 56
     p.push(`<line x1="${chipX + chipW + 2}" y1="${y}" x2="318" y2="${y}" stroke="${ACC}" stroke-width="2"/>` + tri(326, y, 1, 0, ACC))
   })
   // the machine
-  p.push(`<line x1="326" y1="246" x2="356" y2="246" stroke="${ACC}" stroke-width="2.6"/>` + tri(363, 246, 1, 0, ACC))
-  p.push(`<rect x="366" y="176" width="150" height="140" rx="10" fill="#ffedd5" stroke="${STRUCT}" stroke-width="2.4"/>`)
-  p.push(`<text x="441" y="202" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">the machine</text>`)
-  p.push(`<text x="441" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">P — the processing beat</text>`)
-  p.push(`<text x="441" y="238" font-size="9" text-anchor="middle" fill="${TEALINK}">the stored program</text>`)
-  p.push(`<text x="441" y="251" font-size="9" text-anchor="middle" fill="${TEALINK}">runs the loop</text>`)
-  p.push(`<text x="441" y="272" font-size="9" font-weight="700" text-anchor="middle" fill="${MID}">numbers in — numbers out</text>`)
-  p.push(`<text x="441" y="292" font-size="9" text-anchor="middle" fill="${TEALINK}">S keeps the earned results</text>`)
+  p.push(`<line x1="326" y1="246" x2="356" y2="246" stroke="${ACC}" stroke-width="2.5"/>` + tri(363, 246, 1, 0, ACC))
+  p.push(`<rect x="366" y="176" width="150" height="140" rx="10" fill="#ffedd5" stroke="${STRUCT}" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="202" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">the machine</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">P — the processing beat</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="238" font-size="9" text-anchor="middle" fill="${TEALINK}">the stored program</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="251" font-size="9" text-anchor="middle" fill="${TEALINK}">runs the loop</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="272" font-size="9" font-weight="700" text-anchor="middle" fill="${MID}">numbers in — numbers out</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="292" font-size="9" text-anchor="middle" fill="${TEALINK}">S keeps the earned results</text>`)
   // the output rail
-  p.push(`<text x="546" y="78" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">the output unit — O</text>`)
-  p.push(`<line x1="546" y1="92" x2="546" y2="400" stroke="${TICK}" stroke-width="3"/>`)
-  p.push(`<line x1="516" y1="246" x2="538" y2="246" stroke="${ACC}" stroke-width="2.6"/>` + tri(546, 246, 1, 0, ACC))
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546" y="78" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">the output unit — O</text>`)
+  p.push(`<line x1="546" y1="92" x2="546" y2="400" stroke="${TICK}" stroke-width="2.5"/>`)
+  p.push(`<line x1="516" y1="246" x2="538" y2="246" stroke="${ACC}" stroke-width="2.5"/>` + tri(546, 246, 1, 0, ACC))
   // the three output families
   const fams: [string, string, string, string][] = [
     ['SCREENS', 'numbers become light', 'the eye receives', '2,073,600 lamps at 1080p'],
@@ -3274,18 +3278,18 @@ function interactionLoopSvg(): string {
     const y = 144 + k * 104
     p.push(`<line x1="546" y1="${y}" x2="560" y2="${y}" stroke="${ACC}" stroke-width="2"/>` + tri(566, y, 1, 0, ACC))
     p.push(`<rect x="568" y="${y - 42}" width="158" height="86" rx="7" fill="#fef3c7" stroke="${STRUCT}" stroke-width="1.6"/>`)
-    p.push(`<text x="647" y="${y - 22}" font-size="10.5" font-weight="800" text-anchor="middle" fill="${INK}">${f[0]}</text>`)
-    p.push(`<text x="647" y="${y - 6}" font-size="9" text-anchor="middle" fill="${TEALINK}">${f[1]}</text>`)
-    p.push(`<text x="647" y="${y + 8}" font-size="9" text-anchor="middle" fill="${TEALINK}">${f[2]}</text>`)
-    p.push(`<text x="647" y="${y + 26}" font-size="9" font-weight="700" text-anchor="middle" fill="${MID}">${f[3]}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="647" y="${y - 22}" font-size="10.5" font-weight="800" text-anchor="middle" fill="${INK}">${f[0]}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="647" y="${y - 6}" font-size="9" text-anchor="middle" fill="${TEALINK}">${f[1]}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="647" y="${y + 8}" font-size="9" text-anchor="middle" fill="${TEALINK}">${f[2]}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="647" y="${y + 26}" font-size="9" font-weight="700" text-anchor="middle" fill="${MID}">${f[3]}</text>`)
   })
   // the lesson tags
-  p.push(`<text x="228" y="446" font-size="9" font-weight="700" text-anchor="middle" fill="${TEALINK}">lesson 2.1 — the input half</text>`)
-  p.push(`<text x="647" y="424" font-size="9" font-weight="700" text-anchor="middle" fill="${TEALINK}">lesson 2.2 — the output half</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228" y="446" font-size="9" font-weight="700" text-anchor="middle" fill="${TEALINK}">lesson 2.1 — the input half</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="647" y="424" font-size="9" font-weight="700" text-anchor="middle" fill="${TEALINK}">lesson 2.2 — the output half</text>`)
   // the closing loop
-  p.push(`<path d="M 441 316 L 441 470 L 88 470 L 88 296" fill="none" stroke="${ACC}" stroke-width="2.2" stroke-dasharray="7 5"/>` + tri(88, 290, 0, -1, ACC))
-  p.push(`<text x="264" y="463" font-size="9" font-weight="600" text-anchor="middle" fill="${TEALINK}">the loop closes — the machine's output becomes the human's next act</text>`)
-  p.push(`<text x="380" y="500" font-size="9" text-anchor="middle" fill="${TEAL}">acts in as numbers · out as light, ink and pressure · quality wrapped around the whole loop</text>`)
+  p.push(`<path d="M 441 316 L 441 470 L 88 470 L 88 296" fill="none" stroke="${ACC}" stroke-width="2" stroke-dasharray="7 5"/>` + tri(88, 290, 0, -1, ACC))
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="264" y="463" font-size="9" font-weight="600" text-anchor="middle" fill="${TEALINK}">the loop closes — the machine's output becomes the human's next act</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="500" font-size="9" text-anchor="middle" fill="${TEAL}">acts in as numbers · out as light, ink and pressure · quality wrapped around the whole loop</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -3309,52 +3313,52 @@ function threeSeatsSvg(): string {
   }
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The chapter's three seats as one drawing. A dashed quality band sits over everything, labelled the quality seat, lesson 2.3: visibility, feedback, mapping, affordance, consistency — Nielsen's heuristics of 1994 and WCAG 2.2 of 2023. The input seat of lesson 2.1 fills the left: physical act in, numbers out — press to scan code, move to counts, flick to coordinate, page to pixel grid, photon to pixel values, wave to samples; every device a transducer; QWERTY 1867 to the Simon 1994. The output seat of lesson 2.2 fills the right: numbers out as light, ink and pressure — the screen's 2,073,600 lamps, the printer's six beats with warm pages, the speaker's 1,411,200 bits per second; a transducer in reverse; the laser chain 1969 to 1985. At the centre, in an orange circle, the thesis: the best interface is the one you stop noticing — the chapter's honest close.">`)
-  p.push(`<text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the chapter's three seats — and the thesis at the centre</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the chapter's three seats — and the thesis at the centre</text>`)
   // the quality band
-  p.push(`<rect x="30" y="44" width="660" height="58" rx="12" fill="#fef3c7" stroke="${TEAL}" stroke-width="2.2" stroke-dasharray="7 5"/>`)
-  p.push(`<text x="360" y="66" font-size="11" font-weight="800" text-anchor="middle" fill="${TEALINK}">THE QUALITY SEAT — lesson 2.3 asks: how should the handshake feel?</text>`)
-  p.push(`<text x="360" y="86" font-size="9.5" text-anchor="middle" fill="${TEALINK}">visibility · feedback · mapping · affordance · consistency — Norman 1988, Nielsen 1994, WCAG 2.2 in 2023</text>`)
+  p.push(`<rect x="30" y="44" width="660" height="58" rx="12" fill="#fef3c7" stroke="${TEAL}" stroke-width="2" stroke-dasharray="7 5"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="66" font-size="11" font-weight="800" text-anchor="middle" fill="${TEALINK}">THE QUALITY SEAT — lesson 2.3 asks: how should the handshake feel?</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="86" font-size="9.5" text-anchor="middle" fill="${TEALINK}">visibility · feedback · mapping · affordance · consistency — Norman 1988, Nielsen 1994, WCAG 2.2 in 2023</text>`)
   // connectors band → seats and thesis
   p.push(`<line x1="140" y1="102" x2="140" y2="134" stroke="${TICK}" stroke-width="1.8" stroke-dasharray="4 3"/>` + tri(140, 140, 0, 1, TICK))
   p.push(`<line x1="580" y1="102" x2="580" y2="134" stroke="${TICK}" stroke-width="1.8" stroke-dasharray="4 3"/>` + tri(580, 140, 0, 1, TICK))
   p.push(`<line x1="360" y1="102" x2="360" y2="141" stroke="${TICK}" stroke-width="1.8" stroke-dasharray="4 3"/>` + tri(360, 147, 0, 1, TICK))
   // the input seat
-  p.push(`<rect x="20" y="140" width="240" height="190" rx="12" fill="#fef3c7" stroke="${STRUCT}" stroke-width="2.4"/>`)
-  p.push(`<text x="140" y="164" font-size="11" font-weight="800" text-anchor="middle" fill="${INK}">THE INPUT SEAT</text>`)
-  p.push(`<text x="140" y="180" font-size="9" text-anchor="middle" fill="${TEALINK}">lesson 2.1 — the human handshake</text>`)
-  p.push(`<text x="140" y="202" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">physical act in — numbers out</text>`)
-  p.push(`<text x="140" y="221" font-size="9" text-anchor="middle" fill="${MID}">press → scan code · move → counts</text>`)
-  p.push(`<text x="140" y="235" font-size="9" text-anchor="middle" fill="${MID}">flick → coordinate · page → grid</text>`)
-  p.push(`<text x="140" y="249" font-size="9" text-anchor="middle" fill="${MID}">photon → values · wave → samples</text>`)
-  p.push(`<text x="140" y="271" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">every device a transducer</text>`)
-  p.push(`<text x="140" y="290" font-size="9" text-anchor="middle" fill="${TEALINK}">QWERTY 1867 → the Simon 1994</text>`)
-  p.push(`<text x="140" y="307" font-size="9" text-anchor="middle" fill="${TEALINK}">the census: what the act becomes</text>`)
+  p.push(`<rect x="20" y="140" width="240" height="190" rx="12" fill="#fef3c7" stroke="${STRUCT}" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="164" font-size="11" font-weight="800" text-anchor="middle" fill="${INK}">THE INPUT SEAT</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="180" font-size="9" text-anchor="middle" fill="${TEALINK}">lesson 2.1 — the human handshake</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="202" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">physical act in — numbers out</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="221" font-size="9" text-anchor="middle" fill="${MID}">press → scan code · move → counts</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="235" font-size="9" text-anchor="middle" fill="${MID}">flick → coordinate · page → grid</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="249" font-size="9" text-anchor="middle" fill="${MID}">photon → values · wave → samples</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="271" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">every device a transducer</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="290" font-size="9" text-anchor="middle" fill="${TEALINK}">QWERTY 1867 → the Simon 1994</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="307" font-size="9" text-anchor="middle" fill="${TEALINK}">the census: what the act becomes</text>`)
   // the output seat
-  p.push(`<rect x="460" y="140" width="240" height="190" rx="12" fill="#fef3c7" stroke="${STRUCT}" stroke-width="2.4"/>`)
-  p.push(`<text x="580" y="164" font-size="11" font-weight="800" text-anchor="middle" fill="${INK}">THE OUTPUT SEAT</text>`)
-  p.push(`<text x="580" y="180" font-size="9" text-anchor="middle" fill="${TEALINK}">lesson 2.2 — the machine's answer</text>`)
-  p.push(`<text x="580" y="202" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">numbers out — light, ink, pressure</text>`)
-  p.push(`<text x="580" y="221" font-size="9" text-anchor="middle" fill="${MID}">the screen: 2,073,600 lamps</text>`)
-  p.push(`<text x="580" y="235" font-size="9" text-anchor="middle" fill="${MID}">the printer: six beats, warm pages</text>`)
-  p.push(`<text x="580" y="249" font-size="9" text-anchor="middle" fill="${MID}">the speaker: 1,411,200 bits/s</text>`)
-  p.push(`<text x="580" y="271" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">a transducer in reverse</text>`)
-  p.push(`<text x="580" y="290" font-size="9" text-anchor="middle" fill="${TEALINK}">the laser chain 1969 → 1985</text>`)
-  p.push(`<text x="580" y="307" font-size="9" text-anchor="middle" fill="${TEALINK}">the census: what the numbers become</text>`)
+  p.push(`<rect x="460" y="140" width="240" height="190" rx="12" fill="#fef3c7" stroke="${STRUCT}" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="164" font-size="11" font-weight="800" text-anchor="middle" fill="${INK}">THE OUTPUT SEAT</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="180" font-size="9" text-anchor="middle" fill="${TEALINK}">lesson 2.2 — the machine's answer</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="202" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">numbers out — light, ink, pressure</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="221" font-size="9" text-anchor="middle" fill="${MID}">the screen: 2,073,600 lamps</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="235" font-size="9" text-anchor="middle" fill="${MID}">the printer: six beats, warm pages</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="249" font-size="9" text-anchor="middle" fill="${MID}">the speaker: 1,411,200 bits/s</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="271" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">a transducer in reverse</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="290" font-size="9" text-anchor="middle" fill="${TEALINK}">the laser chain 1969 → 1985</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="307" font-size="9" text-anchor="middle" fill="${TEALINK}">the census: what the numbers become</text>`)
   // the thesis circle
-  p.push(`<circle cx="360" cy="235" r="88" fill="#ffedd5" stroke="${ACC}" stroke-width="2.6"/>`)
-  p.push(`<text x="360" y="204" font-size="9.5" font-weight="700" text-anchor="middle" fill="${TEALINK}">the thesis</text>`)
-  p.push(`<text x="360" y="228" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">the best interface</text>`)
-  p.push(`<text x="360" y="245" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">is the one you</text>`)
-  p.push(`<text x="360" y="262" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">stop noticing</text>`)
-  p.push(`<text x="360" y="288" font-size="9" text-anchor="middle" fill="${TEALINK}">— the chapter's honest close</text>`)
+  p.push(`<circle cx="360" cy="235" r="88" fill="#ffedd5" stroke="${ACC}" stroke-width="2.5"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="204" font-size="9.5" font-weight="700" text-anchor="middle" fill="${TEALINK}">the thesis</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="228" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">the best interface</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="245" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">is the one you</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="262" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">stop noticing</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="288" font-size="9" text-anchor="middle" fill="${TEALINK}">— the chapter's honest close</text>`)
   // double arrows between the seats and the thesis
-  p.push(`<line x1="260" y1="235" x2="272" y2="235" stroke="${ACC}" stroke-width="2.2"/>` + tri(272, 235, 1, 0, ACC, 6) + tri(260, 235, -1, 0, ACC, 6))
-  p.push(`<line x1="448" y1="235" x2="460" y2="235" stroke="${ACC}" stroke-width="2.2"/>` + tri(460, 235, 1, 0, ACC, 6) + tri(448, 235, -1, 0, ACC, 6))
+  p.push(`<line x1="260" y1="235" x2="272" y2="235" stroke="${ACC}" stroke-width="2"/>` + tri(272, 235, 1, 0, ACC, 6) + tri(260, 235, -1, 0, ACC, 6))
+  p.push(`<line x1="448" y1="235" x2="460" y2="235" stroke="${ACC}" stroke-width="2"/>` + tri(460, 235, 1, 0, ACC, 6) + tri(448, 235, -1, 0, ACC, 6))
   // the essay line
-  p.push(`<text x="360" y="360" font-size="10" font-weight="700" text-anchor="middle" fill="${INK}">a device census alone makes a museum</text>`)
-  p.push(`<text x="360" y="378" font-size="10" text-anchor="middle" fill="${TEALINK}">the quality question turns the devices into a conversation</text>`)
-  p.push(`<text x="360" y="396" font-size="9" text-anchor="middle" fill="${TEAL}">— the essay the synthesis argues below</text>`)
-  p.push(`<text x="360" y="420" font-size="9" text-anchor="middle" fill="${MID}">the loop of the one map, re-seated: input left, output right, quality over both</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="360" font-size="10" font-weight="700" text-anchor="middle" fill="${INK}">a device census alone makes a museum</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="378" font-size="10" text-anchor="middle" fill="${TEALINK}">the quality question turns the devices into a conversation</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="396" font-size="9" text-anchor="middle" fill="${TEAL}">— the essay the synthesis argues below</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="420" font-size="9" text-anchor="middle" fill="${MID}">the loop of the one map, re-seated: input left, output right, quality over both</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -3374,16 +3378,16 @@ function chapterRailSvg(): string {
   const TEALINK = '#0f766e', TICK = '#d97706', ACC = '#ea580c', FAINT = '#5eead4'
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The chapter's timeline: a 156-year rail from the QWERTY patent application of October 1867 to WCAG 2.2 of 5 October 2023, with x positions computed linearly from the years. Thirteen pinned witnesses ride the rail, alternating above and below: 1867 the QWERTY patent filed in October; 1878 the Remington No. 2; 1945 the Memex in July; 1963 Sketchpad; 1968 the Mother of All Demos on 9 December; 1973 the Xerox Alto with its 606 by 808 bitmap; 1981 the Xerox Star at 16,595 dollars; 1984 the Macintosh 128K at 2,495 dollars and the HP LaserJet; 1991 the Trojan Room coffee-pot webcam online; 1994 the IBM Simon with its 4.5-inch resistive touchscreen; 1999 WCAG 1.0 on 5 May; 2007 the capacitive multi-touch era opens; 2023 WCAG 2.2 on 5 October. Two span bars sit below the rail: the GUI decade, Alto 1973 to Mac 1984 equals 11 years; and the WCAG chain, 1999 to 2023 equals 24 years with gaps of 9, 10 and 5.">`)
-  p.push(`<text x="380" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the chapter's timeline — a 156-year rail, 1867 to 2023</text>`)
-  p.push(`<text x="380" y="36" font-size="9.5" text-anchor="middle" fill="${TEAL}">x positions computed linearly from the years; every witness banked in the lesson that earned it</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the chapter's timeline — a 156-year rail, 1867 to 2023</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="36" font-size="9.5" text-anchor="middle" fill="${TEAL}">x positions computed linearly from the years; every witness banked in the lesson that earned it</text>`)
   // the rail
-  p.push(`<line x1="40" y1="${RAILY}" x2="736" y2="${RAILY}" stroke="${STRUCT}" stroke-width="3"/>`)
+  p.push(`<line x1="40" y1="${RAILY}" x2="736" y2="${RAILY}" stroke="${STRUCT}" stroke-width="2.5"/>`)
   p.push(`<path d="M 744 ${RAILY} L 733 ${RAILY - 5} L 733 ${RAILY + 5} Z" fill="${STRUCT}"/>`)
   // decade ticks at 1900, 1950, 2000
   for (const yr of [1900, 1950, 2000]) {
     const tx = x(yr)
     p.push(`<line x1="${tx.toFixed(1)}" y1="${RAILY - 6}" x2="${tx.toFixed(1)}" y2="${RAILY + 6}" stroke="${FAINT}" stroke-width="1.6"/>`)
-    p.push(`<text x="${tx.toFixed(1)}" y="${RAILY + 20}" font-size="9" text-anchor="middle" fill="${TEAL}">${yr}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx.toFixed(1)}" y="${RAILY + 20}" font-size="9" text-anchor="middle" fill="${TEAL}">${yr}</text>`)
   }
   // the milestone set: year, row (above A/B/C or below A/B), label lines
   type MS = { yr: number; row: 'A+' | 'B+' | 'C+' | 'A-' | 'B-'; lines: string[] }
@@ -3413,20 +3417,20 @@ function chapterRailSvg(): string {
     const block = [String(m.yr), ...m.lines]
     block.forEach((ln, i) => {
       const ty = m.row.endsWith('+') ? base - (block.length - 1 - i) * lh : base + i * lh
-      p.push(`<text x="${mx.toFixed(1)}" y="${ty}" font-size="${i === 0 ? 10 : 9}" font-weight="${i === 0 ? 800 : 500}" text-anchor="middle" fill="${i === 0 ? INK : TEALINK}">${ln}</text>`)
+      p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${mx.toFixed(1)}" y="${ty}" font-size="${i === 0 ? 10 : 9}" font-weight="${i === 0 ? 800 : 500}" text-anchor="middle" fill="${i === 0 ? INK : TEALINK}">${ln}</text>`)
     })
   })
   // the two span bars
   const guiX0 = x(1973), guiX1 = x(1984)
   p.push(`<rect x="${guiX0.toFixed(1)}" y="399" width="${(guiX1 - guiX0).toFixed(1)}" height="12" fill="#fcd34d" stroke="${TICK}" stroke-width="1.4"/>`)
-  p.push(`<text x="${(guiX1 + 8).toFixed(1)}" y="409" font-size="9" font-weight="600" fill="${INK}">the GUI decade: 1973 → 1984 = 11 years</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(guiX1 + 8).toFixed(1)}" y="409" font-size="9" font-weight="600" fill="${INK}">the GUI decade: 1973 → 1984 = 11 years</text>`)
   const wcX0 = x(1999), wcX1 = x(2023)
   p.push(`<rect x="${wcX0.toFixed(1)}" y="431" width="${(wcX1 - wcX0).toFixed(1)}" height="12" fill="#fef3c7" stroke="${TEAL}" stroke-width="1.4"/>`)
-  p.push(`<text x="${(wcX0 - 8).toFixed(1)}" y="436" font-size="9" font-weight="600" text-anchor="end" fill="${TEALINK}">the WCAG chain: 1999 → 2023 = 24 years</text>`)
-  p.push(`<text x="${(wcX0 - 8).toFixed(1)}" y="448" font-size="9" text-anchor="end" fill="${TEALINK}">gaps 9 · 10 · 5 years</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(wcX0 - 8).toFixed(1)}" y="436" font-size="9" font-weight="600" text-anchor="end" fill="${TEALINK}">the WCAG chain: 1999 → 2023 = 24 years</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(wcX0 - 8).toFixed(1)}" y="448" font-size="9" text-anchor="end" fill="${TEALINK}">gaps 9 · 10 · 5 years</text>`)
   // the footer
-  p.push(`<text x="380" y="480" font-size="9.5" text-anchor="middle" fill="${TEAL}">thirteen pinned witnesses on one rail — the review only re-arranges them</text>`)
-  p.push(`<text x="380" y="494" font-size="9" text-anchor="middle" fill="${MID}">the typewriter era at the left, the GUI decade at the centre, the access era at the right</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="480" font-size="9.5" text-anchor="middle" fill="${TEAL}">thirteen pinned witnesses on one rail — the review only re-arranges them</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="494" font-size="9" text-anchor="middle" fill="${MID}">the typewriter era at the left, the GUI decade at the centre, the access era at the right</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -3446,18 +3450,18 @@ function censusStripSvg(): string {
   const x5 = 330, w5 = 190
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The census strip: a multiplication strip with a chip reading 1920, a times sign, a chip reading 1080, an equals sign, and the result chip reading 2,073,600 pixels — width times height, the law every grid obeys.">`)
-  p.push(`<text x="${x1}" y="26" font-size="10" font-weight="600" fill="#0d9488">the census strip — width times height</text>`)
-  p.push(`<rect x="${x1}" y="${y0 - chipH / 2}" width="${w1}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>`)
-  p.push(`<text x="${x1 + w1 / 2}" y="${y0 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">1920</text>`)
-  p.push(`<text x="${x2}" y="${y0 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#65a30d">×</text>`)
-  p.push(`<rect x="${x3}" y="${y0 - chipH / 2}" width="${w3}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>`)
-  p.push(`<text x="${x3 + w3 / 2}" y="${y0 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">1080</text>`)
-  p.push(`<text x="${x4}" y="${y0 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#65a30d">=</text>`)
-  p.push(`<rect x="${x5}" y="${y0 - chipH / 2}" width="${w5}" height="${chipH}" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="2.4"/>`)
-  p.push(`<text x="${x5 + w5 / 2}" y="${y0 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">2,073,600</text>`)
-  p.push(`<text x="${x1 + w1 / 2}" y="112" font-size="9" text-anchor="middle" fill="#0f766e">width in pixels</text>`)
-  p.push(`<text x="${x3 + w3 / 2}" y="112" font-size="9" text-anchor="middle" fill="#0f766e">height in pixels</text>`)
-  p.push(`<text x="${x5 + w5 / 2}" y="112" font-size="9" text-anchor="middle" fill="#0f766e">the pixel census</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x1}" y="26" font-size="10" font-weight="600" fill="#0d9488">the census strip — width times height</text>`)
+  p.push(`<rect x="${x1}" y="${y0 - chipH / 2}" width="${w1}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x1 + w1 / 2}" y="${y0 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">1920</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x2}" y="${y0 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#65a30d">×</text>`)
+  p.push(`<rect x="${x3}" y="${y0 - chipH / 2}" width="${w3}" height="${chipH}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x3 + w3 / 2}" y="${y0 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">1080</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x4}" y="${y0 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#65a30d">=</text>`)
+  p.push(`<rect x="${x5}" y="${y0 - chipH / 2}" width="${w5}" height="${chipH}" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x5 + w5 / 2}" y="${y0 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">2,073,600</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x1 + w1 / 2}" y="112" font-size="9" text-anchor="middle" fill="#0f766e">width in pixels</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x3 + w3 / 2}" y="112" font-size="9" text-anchor="middle" fill="#0f766e">height in pixels</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x5 + w5 / 2}" y="112" font-size="9" text-anchor="middle" fill="#0f766e">the pixel census</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -3471,30 +3475,30 @@ function dpiSquaresSvg(): string {
   const S = 140
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ×4 areal law drawn: two schematic square inches side by side. The left square at 300 dots per inch carries a coarse grid and 90,000 dots; the right square at 600 dots per inch carries a grid twice as fine in each direction and 360,000 dots — exactly four times as many, because twice the linear density in both directions is two times two. An amber arrow between the squares is labelled double the linear density.">`)
-  p.push(`<text x="330" y="20" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">the ×4 areal law: (2d)² = 4d²</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="20" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">the ×4 areal law: (2d)² = 4d²</text>`)
   // left square: 300 dpi, 7 divisions
   const LX = 60, LY = 56
-  p.push(`<text x="${LX + S / 2}" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">one square inch at 300 dpi</text>`)
-  p.push(`<rect x="${LX}" y="${LY}" width="${S}" height="${S}" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${LX + S / 2}" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">one square inch at 300 dpi</text>`)
+  p.push(`<rect x="${LX}" y="${LY}" width="${S}" height="${S}" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
   for (let i = 1; i < 7; i++) {
     p.push(`<line x1="${LX + (i * S) / 7}" y1="${LY}" x2="${LX + (i * S) / 7}" y2="${LY + S}" stroke="#5eead4" stroke-width="1.2"/>`)
     p.push(`<line x1="${LX}" y1="${LY + (i * S) / 7}" x2="${LX + S}" y2="${LY + (i * S) / 7}" stroke="#5eead4" stroke-width="1.2"/>`)
   }
-  p.push(`<text x="${LX + S / 2}" y="${LY + S + 24}" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">300² = 90,000 dots</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${LX + S / 2}" y="${LY + S + 24}" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">300² = 90,000 dots</text>`)
   // the arrow between
-  p.push(`<line x1="228" y1="126" x2="382" y2="126" stroke="#d97706" stroke-width="2.4"/>`)
+  p.push(`<line x1="228" y1="126" x2="382" y2="126" stroke="#d97706" stroke-width="2"/>`)
   p.push(`<path d="M 392 126 L 380 120 L 380 132 Z" fill="#d97706"/>`)
-  p.push(`<text x="305" y="114" font-size="9" font-weight="600" text-anchor="middle" fill="#d97706">double the linear density</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="114" font-size="9" font-weight="600" text-anchor="middle" fill="#d97706">double the linear density</text>`)
   // right square: 600 dpi, 14 divisions
   const RX = 420, RY = 56
-  p.push(`<text x="${RX + S / 2}" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">one square inch at 600 dpi</text>`)
-  p.push(`<rect x="${RX}" y="${RY}" width="${S}" height="${S}" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RX + S / 2}" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">one square inch at 600 dpi</text>`)
+  p.push(`<rect x="${RX}" y="${RY}" width="${S}" height="${S}" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
   for (let i = 1; i < 14; i++) {
     p.push(`<line x1="${RX + (i * S) / 14}" y1="${RY}" x2="${RX + (i * S) / 14}" y2="${RY + S}" stroke="#5eead4" stroke-width="1.2"/>`)
     p.push(`<line x1="${RX}" y1="${RY + (i * S) / 14}" x2="${RX + S}" y2="${RY + (i * S) / 14}" stroke="#5eead4" stroke-width="1.2"/>`)
   }
-  p.push(`<text x="${RX + S / 2}" y="${RY + S + 24}" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">600² = 360,000 dots</text>`)
-  p.push(`<text x="330" y="244" font-size="9.5" text-anchor="middle" fill="#0f766e">twice the dots per inch in BOTH directions: 2 × 2 = 4 — the census is an area, and areas scale with the square</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RX + S / 2}" y="${RY + S + 24}" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">600² = 360,000 dots</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="244" font-size="9.5" text-anchor="middle" fill="#0f766e">twice the dots per inch in BOTH directions: 2 × 2 = 4 — the census is an area, and areas scale with the square</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -3510,22 +3514,22 @@ function fittsBarsSvg(): string {
   const b2 = 6.3219281 * SCALE
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two Fitts indexes as horizontal bars, scaled at 40 pixels per bit. The first bar, for a 20 mm target at 200 mm distance where 2D over W equals 20, has length log2 of 20 equals 4.3219281 bits. The second bar, for a 10 mm target at 400 mm where 2D over W equals 80, has length log2 of 80 equals 6.3219281 bits. A red bracket marks the difference between the bars — exactly 2 bits, the saving of the icon redesign. A note states the one-bit law: double W or halve D and the index drops exactly 1 bit.">`)
-  p.push(`<text x="340" y="20" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">two Fitts indexes — and the 2-bit gap</text>`)
-  p.push(`<text x="20" y="52" font-size="9.5" font-weight="600" fill="#0f766e">W = 20 mm, D = 200 mm</text>`)
-  p.push(`<text x="20" y="66" font-size="9" fill="#0f766e">2D/W = 400/20 = 20</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="20" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">two Fitts indexes — and the 2-bit gap</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="52" font-size="9.5" font-weight="600" fill="#0f766e">W = 20 mm, D = 200 mm</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="66" font-size="9" fill="#0f766e">2D/W = 400/20 = 20</text>`)
   p.push(`<rect x="150" y="42" width="${b1.toFixed(1)}" height="28" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`)
-  p.push(`<text x="${(150 + b1 / 2).toFixed(1)}" y="60" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">log2(20) = 4.3219281 bits</text>`)
-  p.push(`<text x="20" y="112" font-size="9.5" font-weight="600" fill="#0f766e">W = 10 mm, D = 400 mm</text>`)
-  p.push(`<text x="20" y="126" font-size="9" fill="#0f766e">2D/W = 800/10 = 80</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(150 + b1 / 2).toFixed(1)}" y="60" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">log2(20) = 4.3219281 bits</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="112" font-size="9.5" font-weight="600" fill="#0f766e">W = 10 mm, D = 400 mm</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="126" font-size="9" fill="#0f766e">2D/W = 800/10 = 80</text>`)
   p.push(`<rect x="150" y="102" width="${b2.toFixed(1)}" height="28" rx="5" fill="#ffedd5" stroke="#16a34a" stroke-width="1.8"/>`)
-  p.push(`<text x="${(150 + b2 / 2).toFixed(1)}" y="120" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">log2(80) = 6.3219281 bits</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(150 + b2 / 2).toFixed(1)}" y="120" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">log2(80) = 6.3219281 bits</text>`)
   // the 2-bit bracket
   p.push(`<line x1="${(150 + b1).toFixed(1)}" y1="150" x2="${(150 + b2).toFixed(1)}" y2="150" stroke="#dc2626" stroke-width="2"/>`)
   p.push(`<line x1="${(150 + b1).toFixed(1)}" y1="144" x2="${(150 + b1).toFixed(1)}" y2="156" stroke="#dc2626" stroke-width="2"/>`)
   p.push(`<line x1="${(150 + b2).toFixed(1)}" y1="144" x2="${(150 + b2).toFixed(1)}" y2="156" stroke="#dc2626" stroke-width="2"/>`)
-  p.push(`<text x="${(150 + (b1 + b2) / 2).toFixed(1)}" y="170" font-size="9.5" font-weight="700" text-anchor="middle" fill="#dc2626">exactly 2 bits — the icon redesign's saving</text>`)
-  p.push(`<text x="150" y="200" font-size="9.5" font-weight="600" fill="#166534">the redesign: W 6 → 12 mm and D 240 → 120 mm takes 6.3219281 bits down to 4.3219281</text>`)
-  p.push(`<text x="150" y="218" font-size="9.5" fill="#0f766e">the one-bit law: double W, or halve D, and the index drops exactly 1 bit — two tricks, two bits</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(150 + (b1 + b2) / 2).toFixed(1)}" y="170" font-size="9.5" font-weight="700" text-anchor="middle" fill="#dc2626">exactly 2 bits — the icon redesign's saving</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="200" font-size="9.5" font-weight="600" fill="#166534">the redesign: W 6 → 12 mm and D 240 → 120 mm takes 6.3219281 bits down to 4.3219281</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="218" font-size="9.5" fill="#0f766e">the one-bit law: double W, or halve D, and the index drops exactly 1 bit — two tricks, two bits</text>`)
   p.push(`</svg>`)
   return p.join('')
 }
@@ -3545,21 +3549,21 @@ function priceLadderSvg(): string {
   ]
   const p: string[] = []
   p.push(`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The price ladder as three horizontal bars with length proportional to price. The Xerox Star of 27 April 1981 at 16,595 dollars is the longest bar; the Apple Lisa of 19 January 1983 at 9,995 dollars is about sixty percent as long; the Macintosh 128K of 24 January 1984 at 2,495 dollars is a short bar, 15.03 percent of the Star's length. Annotations give Star over Mac equals 6.65 times, Lisa over Mac equals 4.01 times, and the two drops: minus 39.77 percent from Star to Lisa, minus 75.04 percent from Lisa to Mac, separated by 370 days.">`)
-  p.push(`<text x="340" y="20" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">the price ladder — three GUI machines, bar length ∝ price</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="20" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">the price ladder — three GUI machines, bar length ∝ price</text>`)
   bars.forEach((b, k) => {
     const y = 46 + k * 46
     const w = b[1] * SCALE
-    p.push(`<text x="132" y="${y + 20}" font-size="9" font-weight="600" text-anchor="end" fill="#166534">${b[0]}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="132" y="${y + 20}" font-size="9" font-weight="600" text-anchor="end" fill="#166534">${b[0]}</text>`)
     p.push(`<rect x="${X0}" y="${y}" width="${w.toFixed(1)}" height="30" rx="4" fill="${k === 2 ? '#fcd34d' : '#fef3c7'}" stroke="#16a34a" stroke-width="1.8"/>`)
-    p.push(`<text x="${(X0 + w + 8).toFixed(1)}" y="${y + 20}" font-size="9.5" font-weight="700" fill="#166534">${b[2]}</text>`)
+    p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(X0 + w + 8).toFixed(1)}" y="${y + 20}" font-size="9.5" font-weight="700" fill="#166534">${b[2]}</text>`)
   })
-  p.push(`<text x="500" y="64" font-size="9" font-weight="700" fill="#0f766e">Star/Mac = 6.65×</text>`)
-  p.push(`<text x="500" y="110" font-size="9" font-weight="700" fill="#0f766e">Lisa/Mac = 4.01×</text>`)
-  p.push(`<text x="500" y="156" font-size="9" font-weight="700" fill="#0f766e">Mac = 15.03% of Star</text>`)
-  p.push(`<text x="380" y="94" font-size="9" font-weight="700" fill="#dc2626">−39.77%</text>`)
-  p.push(`<text x="300" y="140" font-size="9" font-weight="700" fill="#dc2626">−75.04%</text>`)
-  p.push(`<text x="340" y="204" font-size="9.5" text-anchor="middle" fill="#0f766e">Lisa → Mac fell 75.04% — and only 370 days separate the two machines</text>`)
-  p.push(`<text x="340" y="220" font-size="9" text-anchor="middle" fill="#0d9488">the GUI reached a family's budget in one leap, priced by the chapter's own arithmetic</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="64" font-size="9" font-weight="700" fill="#0f766e">Star/Mac = 6.65×</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="110" font-size="9" font-weight="700" fill="#0f766e">Lisa/Mac = 4.01×</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="156" font-size="9" font-weight="700" fill="#0f766e">Mac = 15.03% of Star</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="94" font-size="9" font-weight="700" fill="#dc2626">−39.77%</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="140" font-size="9" font-weight="700" fill="#dc2626">−75.04%</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="204" font-size="9.5" text-anchor="middle" fill="#0f766e">Lisa → Mac fell 75.04% — and only 370 days separate the two machines</text>`)
+  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="220" font-size="9" text-anchor="middle" fill="#0d9488">the GUI reached a family's budget in one leap, priced by the chapter's own arithmetic</text>`)
   p.push(`</svg>`)
   return p.join('')
 }

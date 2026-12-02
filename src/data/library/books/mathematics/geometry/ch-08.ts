@@ -1304,19 +1304,19 @@ export const lessonGeo801: Lesson = {
 /* hue-shifted to the constructions chapter)                           */
 /* ------------------------------------------------------------------ */
 const c82 = {
-  ink: '#701a75', // primary text — deep plum ink
-  mid: '#a21caf', // mid plum — lines, arcs, axes
+  ink: '#14532d', // primary text — deep plum ink
+  mid: '#d97706', // mid plum — lines, arcs, axes
   teal: '#0f766e', // captions, secondary structure, bisector strokes
   amber: '#d97706', // construction arcs, motion arrows, connectors
   orange: '#ea580c', // ticks, highlights, key values
   red: '#dc2626', // centres / midpoints / right angles
   green: '#16a34a', // verdicts, bisectors, structure strokes
-  panel: '#fae8ff', // plum tinted fill
+  panel: '#fef3c7', // plum tinted fill
   panel2: '#fef3c7', // amber tinted fill
-  sep: '#f5d0fe', // light separators (bar fills)
-  faint: '#d8b4fe', // faint dots, grids
+  sep: '#fcd34d', // light separators (bar fills)
+  faint: '#5eead4', // faint dots, grids
   white: '#ffffff',
-  paper: '#fdf4ff',
+  paper: '#fffdf5',
 }
 const f82 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

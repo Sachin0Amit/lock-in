@@ -1420,19 +1420,19 @@ export const lessonGeo01: Lesson = {
 /* hue-shifted one step off c51's teal and c52's emerald)              */
 /* ------------------------------------------------------------------ */
 const c62 = {
-  ink: '#312e81', // primary text — deep indigo ink
-  mid: '#4338ca', // mid text — indigo
+  ink: '#166534', // primary text — deep indigo ink
+  mid: '#0d9488', // mid text — indigo
   teal: '#0e7490', // structure strokes — cyan-teal
   amber: '#d97706', // connectors, ticks, hop arrows
   orange: '#ea580c', // accent — key values, images, verdicts
   red: '#dc2626', // refusal / wrong-turn / collision
   green: '#16a34a', // mirrors, parallels, structure strokes
-  panel: '#e0e7ff', // indigo tinted fill
+  panel: '#fef3c7', // indigo tinted fill
   panel2: '#fef3c7', // amber tinted fill
-  sep: '#c7d2fe', // light separators
-  faint: '#a5b4fc', // faint dots, grids
+  sep: '#fcd34d', // light separators
+  faint: '#5eead4', // faint dots, grids
   white: '#ffffff',
-  paper: '#eef2ff',
+  paper: '#ffedd5',
 }
 const f62 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1602,7 +1602,7 @@ const geo62Converse = (aria: string): string => {
   p.push(geo62Txt(320, 24, 'THE CONVERSE: ONE PARALLEL THROUGH M, ONE MEETING POINT', 13, c62.ink, 'middle', '700'))
   p.push(geo62Poly([A, B, C], c62.panel, 0.4, c62.ink, 2.6))
   p.push(geo62Line(152, 110, Mp[0], Mp[1], c62.green, 2.6, '8 6'))
-  p.push(`<circle cx="${Np[0]}" cy="${Np[1]}" r="7" fill="none" stroke="${c62.green}" stroke-width="2.2"/>`)
+  p.push(`<circle cx="${Np[0]}" cy="${Np[1]}" r="7" fill="none" stroke="${c62.green}" stroke-width="2"/>`)
   p.push(geo62Dot(A[0], A[1], c62.ink, 4.5))
   p.push(geo62Dot(B[0], B[1], c62.ink, 4.5))
   p.push(geo62Dot(C[0], C[1], c62.ink, 4.5))

@@ -67,7 +67,7 @@ const f51 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf51T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* ================================================================== */
@@ -140,7 +140,7 @@ function cf51DeskSvg(): string {
   s.push(cf51T(W / 2, 28, 12, c51.teal, 'middle', 'THE MANAGER\'S DESK - THE FIVE VISIBLE JOBS OF THE OS', true))
   s.push(cf51T(W / 2, 46, 9.5, c51.tealInk, 'middle', 'the manager\'s duty list - five jobs, one desk, and every one of them touches you daily'))
   /* the desk */
-  s.push(`<rect x="290" y="160" width="180" height="100" rx="9" fill="${c51.panelB}" stroke="${c51.conn}" stroke-width="2.5"/>`)
+  s.push(`<rect x="290" y="160" width="180" height="100" rx="9" fill="${c51.panelB}" stroke="${c51.conn}" stroke-width="2"/>`)
   s.push(cf51T(380, 190, 11, c51.ink, 'middle', 'THE KERNEL', true))
   s.push(cf51T(380, 208, 10, c51.ink, 'middle', 'the manager\'s desk', true))
   s.push(cf51T(380, 226, 9.5, c51.tealInk, 'middle', 'the core that serves'))
@@ -192,7 +192,7 @@ function cf51BootSvg(): string {
     if (k < 4) {
       const ax = x + w + 2
       const bx = x + 148 - 2
-      s.push(`<line x1="${ax}" y1="${y + h / 2}" x2="${bx}" y2="${y + h / 2}" stroke="${c51.conn}" stroke-width="2.2"/>`)
+      s.push(`<line x1="${ax}" y1="${y + h / 2}" x2="${bx}" y2="${y + h / 2}" stroke="${c51.conn}" stroke-width="2"/>`)
       s.push(`<polygon points="${bx - 8},${y + h / 2 - 5} ${bx - 8},${y + h / 2 + 5} ${bx},${y + h / 2}" fill="${c51.conn}"/>`)
     }
   })
@@ -322,7 +322,7 @@ function cf51SolWheelSvg(): string {
     const sy = hubY + 56 * Math.sin(rad)
     s.push(`<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${(cx - 78 * Math.cos(rad)).toFixed(1)}" y2="${(cy - 26 * Math.sin(rad)).toFixed(1)}" stroke="${c51.mid}" stroke-width="1.8"/>`)
   })
-  s.push(`<circle cx="${hubX}" cy="${hubY}" r="52" fill="${c51.panelB}" stroke="${c51.conn}" stroke-width="2.5"/>`)
+  s.push(`<circle cx="${hubX}" cy="${hubY}" r="52" fill="${c51.panelB}" stroke="${c51.conn}" stroke-width="2"/>`)
   s.push(cf51T(hubX, hubY - 8, 10, c51.ink, 'middle', 'the machine', true))
   s.push(cf51T(hubX, hubY + 8, 10, c51.ink, 'middle', 'keeps its', true))
   s.push(cf51T(hubX, hubY + 24, 10, c51.ink, 'middle', 'own house', true))
@@ -365,7 +365,7 @@ function cf51SolBootSvg(): string {
     if (k < 4) {
       const ax = x + w + 2
       const bx = x + 132 - 2
-      s.push(`<line x1="${ax}" y1="${y + h / 2}" x2="${bx}" y2="${y + h / 2}" stroke="${c51.conn}" stroke-width="2.2"/>`)
+      s.push(`<line x1="${ax}" y1="${y + h / 2}" x2="${bx}" y2="${y + h / 2}" stroke="${c51.conn}" stroke-width="2"/>`)
       s.push(`<polygon points="${bx - 7},${y + h / 2 - 4} ${bx - 7},${y + h / 2 + 4} ${bx},${y + h / 2}" fill="${c51.conn}"/>`)
     }
   })
@@ -391,7 +391,7 @@ function cf51SolFirmwareSvg(): string {
   s.push(`<rect x="60" y="190" width="560" height="80" rx="9" fill="${c51.panelA}" stroke="${c51.accent}" stroke-width="2"/>`)
   s.push(cf51T(80, 220, 11, c51.ink, 'start', 'HARDWARE', true))
   s.push(cf51T(80, 240, 9.5, c51.tealInk, 'start', 'the box chapter 4 opened - processor, memory, buses'))
-  s.push(`<rect x="270" y="130" width="140" height="80" rx="8" fill="${c51.faint}" stroke="${c51.tealInk}" stroke-width="2.5"/>`)
+  s.push(`<rect x="270" y="130" width="140" height="80" rx="8" fill="${c51.faint}" stroke="${c51.tealInk}" stroke-width="2"/>`)
   s.push(cf51T(340, 160, 10.5, c51.tealInk, 'middle', 'FIRMWARE CHIP', true))
   s.push(cf51T(340, 178, 9.5, c51.tealInk, 'middle', 'the BIOS/UEFI chip'))
   s.push(cf51T(340, 194, 9.5, c51.tealInk, 'middle', 'of lesson 4.1'))
@@ -1010,7 +1010,7 @@ const f52 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf52T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* ================================================================== */
@@ -1163,7 +1163,7 @@ function cf52UniformsSvg(): string {
     if (p.title.startsWith('DESKTOP')) {
       s.push(`<rect x="${p.x + 56}" y="86" width="120" height="62" fill="${c52.white}" stroke="${c52.ink}" stroke-width="2"/>`)
       s.push(`<rect x="${p.x + 101}" y="148" width="30" height="10" fill="${c52.paper}" stroke="${c52.ink}" stroke-width="1.5"/>`)
-      s.push(`<line x1="${p.x + 71}" y1="162" x2="${p.x + 161}" y2="162" stroke="${c52.ink}" stroke-width="2.5"/>`)
+      s.push(`<line x1="${p.x + 71}" y1="162" x2="${p.x + 161}" y2="162" stroke="${c52.ink}" stroke-width="2"/>`)
       s.push(cf52T(p.x + 116, 122, 9.5, c52.tealInk, 'middle', 'a window of your own'))
     } else if (p.title.startsWith('WEB APP')) {
       s.push(`<rect x="${p.x + 48}" y="78" width="64" height="12" fill="${c52.paper}" stroke="${c52.ink}" stroke-width="1.5"/>`)
@@ -1965,7 +1965,7 @@ const f53 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf53T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* an arrow along +x: shaft then head (computed, never eyeballed) */
@@ -1986,7 +1986,7 @@ function cf53SolSeatSvg(): string {
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f53}" role="img" aria-label="The seat-count walk: one granted seat shown as a permission frame around the first of three running machines, with the second and third machines standing beyond the frame and the overage counted as three minus one equals two. Beneath, the two honest exits: buy the seats you run, or thin the fleet to the grant.">`)
   s.push(cf53T(W / 2, 26, 12, c53.teal, 'middle', 'ONE SEAT, THREE MACHINES - THE OVERAGE WALK', true))
   // the permission frame around machine 1
-  s.push(`<rect x="60" y="56" width="200" height="140" rx="10" fill="${c53.panelA}" stroke="${c53.struct}" stroke-width="2.4"/>`)
+  s.push(`<rect x="60" y="56" width="200" height="140" rx="10" fill="${c53.panelA}" stroke="${c53.struct}" stroke-width="2"/>`)
   s.push(cf53T(160, 78, 10.5, c53.ink, 'middle', 'the granted seat (s = 1)', true))
   // machine 1 inside
   s.push(`<rect x="100" y="100" width="120" height="64" rx="6" fill="${c53.white}" stroke="${c53.teal}" stroke-width="2"/>`)
@@ -2131,8 +2131,8 @@ function cf53LadderSvg(): string {
   s.push(cf53ArrowH(404, 516, 234, c53.warn, true))
   s.push(`<rect x="520" y="214" width="100" height="40" rx="6" fill="${c53.white}" stroke="${c53.warn}" stroke-width="2" stroke-dasharray="6 4"/>`)
   s.push(cf53T(570, 239, 11, c53.warn, 'middle', '2.0.0?', true))
-  s.push(`<line x1="530" y1="220" x2="610" y2="252" stroke="${c53.warn}" stroke-width="2.5"/>`)
-  s.push(`<line x1="610" y1="220" x2="530" y2="252" stroke="${c53.warn}" stroke-width="2.5"/>`)
+  s.push(`<line x1="530" y1="220" x2="610" y2="252" stroke="${c53.warn}" stroke-width="2"/>`)
+  s.push(`<line x1="610" y1="220" x2="530" y2="252" stroke="${c53.warn}" stroke-width="2"/>`)
   s.push(cf53T(240, 280, 9.5, c53.ink, 'middle', 'MINOR +1: the second field simply counts on'))
   s.push(cf53T(572, 280, 9.5, c53.warn, 'middle', 'NOT 2.0.0 - a feature is not a breaking change'))
   s.push(cf53T(W / 2, 322, 9.5, c53.tealInk, 'middle', 'THE PATCH LADDER: 2.4.1 TO 2.4.5 IS FOUR RELEASES', true))
@@ -2229,12 +2229,12 @@ function cf53SolParitySvg(): string {
   s.push(`<line x1="${x0}" y1="${yBase}" x2="${x1}" y2="${yBase}" stroke="${c53.ink}" stroke-width="2"/>`)
   s.push(cf53T(W / 2, 306, 9, c53.tealInk, 'middle', 'years the subscription has been held'))
   const perpY = yOf(PERP)
-  s.push(`<line x1="${x0}" y1="${perpY.toFixed(2)}" x2="${x1}" y2="${perpY.toFixed(2)}" stroke="${c53.ink}" stroke-width="2.5"/>`)
+  s.push(`<line x1="${x0}" y1="${perpY.toFixed(2)}" x2="${x1}" y2="${perpY.toFixed(2)}" stroke="${c53.ink}" stroke-width="2"/>`)
   s.push(`<rect x="${x0 + 4}" y="${perpY - 18}" width="140" height="14" rx="3" fill="${c53.paper}"/>`)
   s.push(cf53T(x0 + 8, perpY - 7, 9.5, c53.ink, 'start', 'perpetual: 3,000, once'))
   const pts: string[] = []
   for (let t = 0; t <= TMAX; t += 5) pts.push(`${(x0 + t * perYear).toFixed(2)},${yOf(t * RENT).toFixed(2)}`)
-  s.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c53.accent}" stroke-width="2.5"/>`)
+  s.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c53.accent}" stroke-width="2"/>`)
   s.push(`<rect x="256" y="228" width="150" height="14" rx="3" fill="${c53.paper}"/>`)
   s.push(cf53T(260, 239, 9.5, c53.accent, 'start', 'subscription: 120 a year'))
   const crossX = x0 + 25 * perYear
@@ -3133,7 +3133,7 @@ export const lesson5R: Lesson = {
    FIGURE HELPERS (function declarations hoist)
    ================================================================ */
 function cf5RT(x: number, y: number, s: string, size = 11, fill = c5R.ink, anchor = 'middle', weight = 'normal'): string {
-  return `<text x="${x}" y="${y}" font-family="${f5R}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f5R}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 }
 function cf5RBox(x: number, y: number, w: number, h: number, fill: string, stroke: string, rx = 7): string {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
@@ -3358,7 +3358,7 @@ function cf5RSolSemverSvg(): string {
   s.push(`<polygon points="306,192 297,187.5 297,196.5" fill="${c5R.warn}"/>`)
   s.push(cf5RBox(310, 174, 96, 36, c5R.white, c5R.warn))
   s.push(cf5RT(358, 197, '2.0.0', 12, c5R.warn, 'middle', 'bold'))
-  s.push(`<line x1="314" y1="192" x2="402" y2="192" stroke="${c5R.warn}" stroke-width="2.5"/>`)
+  s.push(`<line x1="314" y1="192" x2="402" y2="192" stroke="${c5R.warn}" stroke-width="2"/>`)
   s.push(cf5RT(358, 226, 'the decimal-carry trap', 9.5, c5R.warn, 'middle', 'bold'))
   s.push(cf5RT(440, 160, 'each field counts separately:', 10, c5R.ink, 'start', 'bold'))
   s.push(cf5RT(440, 176, 'there is no carry into MAJOR', 10, c5R.ink, 'start'))

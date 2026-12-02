@@ -63,7 +63,7 @@ const f31 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf31T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* ------------------------------------------------------------------ */
@@ -93,7 +93,7 @@ function cf31WireSvg(): string {
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f31}" role="img" aria-label="The two-zone wire versus the ten-zone wire. Top panel: a voltage axis from 0 to 5 volts split into a wide zone labelled means 0, low voltage, and a wide zone labelled means 1, high voltage, with a fuzzy noise band between them and one red decision boundary in the middle. Bottom panel: the same axis split into ten narrow zones, digits 0 through 9, with nine red decision boundaries. A caption strip notes that two zones leave one wide moat that noise must cross half the range to mistake, while ten zones leave nine narrow moats where a tenth of the range suffices.">`)
   s.push(cf31T(mid, 40, 12, c31.teal, 'middle', 'THE TWO-ZONE WIRE - ARMOURED', true))
-  s.push(cf31T(mid, 74, 9.5, c31.tealInk, 'middle', 'noise blurs the middle'))
+  s.push(cf31T(mid, 64, 9.5, c31.tealInk, 'middle', 'noise blurs the middle'))
   s.push(`<rect x="${z0x}" y="${p1Top}" width="${z0w}" height="${zoneH}" rx="8" fill="${c31.white}" stroke="${c31.struct}" stroke-width="2"/>`)
   s.push(cf31T(z0x + z0w / 2, p1Top + 24, 11, c31.ink, 'middle', 'means 0', true))
   s.push(cf31T(z0x + z0w / 2, p1Top + 42, 9.5, c31.tealInk, 'middle', 'low voltage'))
@@ -101,7 +101,7 @@ function cf31WireSvg(): string {
   s.push(`<rect x="${z1x}" y="${p1Top}" width="${z1w}" height="${zoneH}" rx="8" fill="${c31.panelA}" stroke="${c31.accent}" stroke-width="2"/>`)
   s.push(cf31T(z1x + z1w / 2, p1Top + 24, 11, c31.ink, 'middle', 'means 1', true))
   s.push(cf31T(z1x + z1w / 2, p1Top + 42, 9.5, c31.tealInk, 'middle', 'high voltage'))
-  s.push(`<line x1="${mid}" y1="70" x2="${mid}" y2="${p1Top + zoneH + 10}" stroke="${c31.warn}" stroke-width="2.5"/>`)
+  s.push(`<line x1="${mid}" y1="70" x2="${mid}" y2="${p1Top + zoneH + 10}" stroke="${c31.warn}" stroke-width="2"/>`)
   s.push(`<line x1="${ax0}" y1="${p1Top + zoneH + 10}" x2="${ax1}" y2="${p1Top + zoneH + 10}" stroke="${c31.ink}" stroke-width="2"/>`)
   s.push(cf31T(ax0, p1Top + zoneH + 26, 9, c31.tealInk, 'start', '0 V'))
   s.push(cf31T(ax1, p1Top + zoneH + 26, 9, c31.tealInk, 'end', '5 V'))
@@ -226,7 +226,7 @@ function cf31TimelineSvg(): string {
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f31}" role="img" aria-label="The heritage line from poetry meters to every chip, as five markers on a line that is not to scale. Pingala, around 200 BCE, listed verse-meter patterns as binary rows. Leibniz, 1703, published binary arithmetic in the Memoires of the Royal Academy of Sciences, pages 85 to 89. Boole, 1854, gave the algebra of true and false. Shannon, 1937, married Boole's algebra to switching circuits in his MIT master's thesis, and in 1948 his Bell System Technical Journal paper built the mathematics of information and printed the word bit, crediting John Tukey. A strip notes the modern run: June 1956 byte on IBM's Stretch, 1964 System/360, December 1998 IEC prefixes.">`)
   s.push(cf31T(W / 2, 34, 12, c31.teal, 'middle', 'THE HERITAGE LINE - POETRY METERS TO EVERY CHIP', true))
-  s.push(`<line x1="${lx0}" y1="${lineY}" x2="${lx1}" y2="${lineY}" stroke="${c31.ink}" stroke-width="2.5"/>`)
+  s.push(`<line x1="${lx0}" y1="${lineY}" x2="${lx1}" y2="${lineY}" stroke="${c31.ink}" stroke-width="2"/>`)
   marks.forEach((mk) => {
     s.push(`<circle cx="${mk.x}" cy="${lineY}" r="7" fill="${c31.struct}" stroke="${c31.ink}" stroke-width="2"/>`)
     s.push(cf31T(mk.x, 106, 11, c31.ink, 'middle', mk.date, true))
@@ -391,19 +391,19 @@ function cf31SolMarginSvg(): string {
   s.push(`<rect x="${v0 + 2.5 * perV}" y="62" width="${(2.5 * perV).toFixed(2)}" height="32" fill="${c31.panelA}" stroke="${c31.accent}" stroke-width="2"/>`)
   s.push(cf31T(v0 + 1.25 * perV, 84, 10, c31.ink, 'middle', 'means 0'))
   s.push(cf31T(v0 + 3.75 * perV, 84, 10, c31.ink, 'middle', 'means 1'))
-  s.push(`<line x1="${v0 + 2.5 * perV}" y1="54" x2="${v0 + 2.5 * perV}" y2="102" stroke="${c31.warn}" stroke-width="2.5"/>`)
+  s.push(`<line x1="${v0 + 2.5 * perV}" y1="54" x2="${v0 + 2.5 * perV}" y2="102" stroke="${c31.warn}" stroke-width="2"/>`)
   s.push(`<line x1="${v0 + 2.5 * perV}" y1="116" x2="${v0 + 3.75 * perV}" y2="116" stroke="${c31.ink}" stroke-width="1.5"/>`)
   s.push(`<polygon points="${v0 + 2.5 * perV},112 ${v0 + 2.5 * perV + 6},116 ${v0 + 2.5 * perV},120" fill="${c31.ink}"/>`)
   s.push(`<polygon points="${v0 + 3.75 * perV},112 ${v0 + 3.75 * perV - 6},116 ${v0 + 3.75 * perV},120" fill="${c31.ink}"/>`)
   s.push(cf31T(v0 + 3.125 * perV, 134, 9.5, c31.ink, 'middle', 'margin 1.25 V'))
-  s.push(cf31T(v0, 158, 10.5, c31.ink, 'start', 'THE SIXTEEN-ZONE WIRE', true))
-  s.push(cf31T(v1, 158, 9.5, c31.tealInk, 'end', 'zones 0.3125 V wide'))
   for (let k = 0; k < zones; k++) {
     s.push(`<rect x="${v0 + k * zw}" y="168" width="${zw}" height="32" fill="${k % 2 === 0 ? c31.white : c31.paper}" stroke="${c31.struct}" stroke-width="1.5"/>`)
   }
   for (let k = 1; k < zones; k++) {
     s.push(`<line x1="${v0 + k * zw}" y1="160" x2="${v0 + k * zw}" y2="214" stroke="${c31.warn}" stroke-width="1.5"/>`)
   }
+  s.push(cf31T(v0, 158, 10.5, c31.ink, 'start', 'THE SIXTEEN-ZONE WIRE', true))
+  s.push(cf31T(v1, 158, 9.5, c31.tealInk, 'end', 'zones 0.3125 V wide'))
   s.push(cf31T(v0, 236, 10, c31.ink, 'start', 'THE MARGINS, TO SCALE', true))
   s.push(cf31T(80, 264, 9.5, c31.tealInk, 'start', 'two-zone margin'))
   s.push(`<rect x="290" y="252" width="${(1.25 * 200).toFixed(2)}" height="14" fill="${c31.panelA}" stroke="${c31.accent}" stroke-width="2"/>`)
@@ -433,13 +433,13 @@ function cf31SolBracketSvg(): string {
   s.push(cf31T(W / 2, 26, 11, c31.teal, 'middle', 'THE TWENTY-QUESTIONS BRACKET', true))
   s.push(cf31T(W / 2, 44, 9.5, c31.tealInk, 'middle', 'a million sits between the nineteenth and twentieth powers of two'))
   s.push(`<rect x="200" y="96" width="360" height="28" fill="${c31.faint}"/>`)
-  s.push(`<line x1="${ax0}" y1="${ay}" x2="${ax1}" y2="${ay}" stroke="${c31.ink}" stroke-width="2.5"/>`)
+  s.push(`<line x1="${ax0}" y1="${ay}" x2="${ax1}" y2="${ay}" stroke="${c31.ink}" stroke-width="2"/>`)
   marks.forEach((m) => {
     s.push(`<circle cx="${m.x}" cy="${ay}" r="${m.hot ? 7 : 6}" fill="${m.hot ? c31.accent : c31.struct}" stroke="${m.hot ? c31.warn : c31.ink}" stroke-width="2"/>`)
     s.push(cf31T(m.x, 94, 10, c31.ink, 'middle', m.name, true))
     s.push(cf31T(m.x, 136, 9.5, c31.tealInk, 'middle', m.val))
   })
-  s.push(cf31T(W / 2, 166, 10, c31.ink, 'middle', '2^19 = 524,288 < 1,000,000 <= 2^20 = 1,048,576', true))
+  s.push(cf31T(W / 2, 166, 10, c31.ink, 'middle', '2^19 = 524,288 &lt; 1,000,000 &lt;= 2^20 = 1,048,576', true))
   s.push(cf31T(W / 2, 186, 9.5, c31.tealInk, 'middle', 'twenty answers carry 20 bits, and 20 bits name exactly 2^20 patterns'))
   s.push('</svg>')
   return s.join('')
@@ -1020,7 +1020,7 @@ function cf32AlphabetsLadderSvg(): string {
   const cellW = 33
   const cellH = 30
   const gap = 3
-  const cellsX0 = 120
+  const cellsX0 = 134
   const rowStep = 52
   const headY = 44
   const topY = 70
@@ -1029,21 +1029,21 @@ function cf32AlphabetsLadderSvg(): string {
   const H = stripY + stripH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The digit alphabet ladder: four rungs, one per base. Base 2, binary, shows two digit cells, 0 and 1. Base 8, octal, shows eight cells, 0 through 7. Base 10, decimal, shows ten cells, 0 through 9. Base 16, hexadecimal, shows sixteen cells, 0 through 9 and then the letters A B C D E F highlighted in orange, because the letters name the values 10 through 15. A caption strip reads: base b uses exactly b symbols, 0 through b minus 1; hexadecimal borrows six letters for 10 through 15.">`)
-  s.push(`<text x="${W / 2}" y="${headY}" text-anchor="middle" font-size="12" letter-spacing="2" font-weight="bold" fill="#0d9488">THE DIGIT ALPHABETS - ONE LADDER, FOUR RUNGS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${headY}" text-anchor="middle" font-size="12" letter-spacing="2" font-weight="bold" fill="#0d9488">THE DIGIT ALPHABETS - ONE LADDER, FOUR RUNGS</text>`)
   rows.forEach((r, ri) => {
     const rowTop = topY + ri * rowStep
-    s.push(`<text x="${M}" y="${rowTop + 14}" font-size="12" font-weight="bold" fill="#166534">${r.label}</text>`)
-    s.push(`<text x="${M}" y="${rowTop + 28}" font-size="9.5" fill="#0f766e">${r.sub}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${rowTop + 14}" font-size="12" font-weight="bold" fill="#166534">${r.label}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${rowTop + 28}" font-size="9.5" fill="#0f766e">${r.sub}</text>`)
     r.digits.split('').forEach((d, k) => {
       const cx = cellsX0 + k * (cellW + gap)
       const isLetter = d >= 'A'
       s.push(`<rect x="${cx}" y="${rowTop}" width="${cellW}" height="${cellH}" rx="6" fill="${isLetter ? '#ffedd5' : '#ffffff'}" stroke="${isLetter ? '#ea580c' : '#16a34a'}" stroke-width="${isLetter ? 2.5 : 2}"/>`)
-      s.push(`<text x="${cx + cellW / 2}" y="${rowTop + cellH / 2 + 5}" text-anchor="middle" font-size="14" font-weight="${isLetter ? 'bold' : 'normal'}" fill="#166534">${d}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${rowTop + cellH / 2 + 5}" text-anchor="middle" font-size="14" font-weight="${isLetter ? 'bold' : 'normal'}" fill="#166534">${d}</text>`)
     })
   })
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 19}" text-anchor="middle" font-size="10" fill="#166534">base b uses exactly b symbols, 0 through b-1 - so the largest digit is always b-1</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 36}" text-anchor="middle" font-size="10" fill="#0f766e">hexadecimal borrows six letters, A through F, to name 10 through 15</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 19}" text-anchor="middle" font-size="10" fill="#166534">base b uses exactly b symbols, 0 through b-1 - so the largest digit is always b-1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 36}" text-anchor="middle" font-size="10" fill="#0f766e">hexadecimal borrows six letters, A through F, to name 10 through 15</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1090,27 +1090,27 @@ function cf32WitnessSvg(): string {
   const H = footerY + footerH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The witness 45 in four dresses. Four aligned rows. Binary row: the digits 1 0 1 1 0 1 in cells, with the weights 32 16 8 4 2 1 under them, expanding to 1x32 + 0x16 + 1x8 + 1x4 + 0x2 + 1x1 = 32 + 8 + 4 + 1 = 45. Octal row: digits 5 5 with weights 8 and 1, expanding to 5 x 8 + 5 x 1 = 40 + 5 = 45. Decimal row: digits 4 5 with weights 10 and 1, expanding to 4 x 10 + 5 x 1 = 40 + 5 = 45. Hexadecimal row: digits 2 and D with weights 16 and 1, the D highlighted, expanding to 2 x 16 + 13 = 32 + 13 = 45. A caption strip reads: one value, four dresses - 101101 in base 2, 55 in base 8, 45 in base 10 and 2D in base 16 all name 45.">`)
-  s.push(`<text x="${W / 2}" y="${headY}" text-anchor="middle" font-size="12" letter-spacing="2" font-weight="bold" fill="#0d9488">THE WITNESS - ONE NUMBER, FOUR DRESSES: 45</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${headY}" text-anchor="middle" font-size="12" letter-spacing="2" font-weight="bold" fill="#0d9488">THE WITNESS - ONE NUMBER, FOUR DRESSES: 45</text>`)
   rows.forEach((r, ri) => {
     const rowTop = top0 + ri * rowStep
-    s.push(`<text x="${M}" y="${rowTop + 23}" font-size="17" font-weight="bold" fill="#166534">${r.numeral}</text>`)
-    s.push(`<text x="${M}" y="${rowTop + 39}" font-size="9.5" fill="#0f766e">${r.sub}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${rowTop + 23}" font-size="17" font-weight="bold" fill="#166534">${r.numeral}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${rowTop + 39}" font-size="9.5" fill="#0f766e">${r.sub}</text>`)
     r.digits.forEach((d, k) => {
       const cx = cellsX0 + k * (cellW + gap)
       const isLetter = d >= 'A'
       s.push(`<rect x="${cx}" y="${rowTop}" width="${cellW}" height="${cellH}" rx="7" fill="${isLetter ? '#ffedd5' : '#ffffff'}" stroke="${isLetter ? '#ea580c' : '#16a34a'}" stroke-width="${isLetter ? 2.5 : 2}"/>`)
-      s.push(`<text x="${cx + cellW / 2}" y="${rowTop + cellH / 2 + 5.5}" text-anchor="middle" font-size="16" font-weight="${isLetter ? 'bold' : 'normal'}" fill="#166534">${d}</text>`)
-      s.push(`<text x="${cx + cellW / 2}" y="${rowTop + cellH + 14}" text-anchor="middle" font-size="10.5" fill="#0f766e">${r.weights[k]}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${rowTop + cellH / 2 + 5.5}" text-anchor="middle" font-size="16" font-weight="${isLetter ? 'bold' : 'normal'}" fill="#166534">${d}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${rowTop + cellH + 14}" text-anchor="middle" font-size="10.5" fill="#0f766e">${r.weights[k]}</text>`)
     })
     if (r.note) {
-      s.push(`<text x="${cellsX0}" y="${rowTop + cellH + 30}" font-size="9.5" font-weight="bold" fill="#ea580c">${r.note}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cellsX0}" y="${rowTop + cellH + 30}" font-size="9.5" font-weight="bold" fill="#ea580c">${r.note}</text>`)
     }
-    s.push(`<text x="${expX}" y="${rowTop + 15}" font-size="11" fill="#166534">${r.l1}</text>`)
-    s.push(`<text x="${expX}" y="${rowTop + 33}" font-size="11" font-weight="bold" fill="#166534">${r.l2}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${expX}" y="${rowTop + 15}" font-size="11" fill="#166534">${r.l1}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${expX}" y="${rowTop + 33}" font-size="11" font-weight="bold" fill="#166534">${r.l2}</text>`)
   })
   s.push(`<rect x="${M}" y="${footerY}" width="${W - 2 * M}" height="${footerH}" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="${footerY + 19}" text-anchor="middle" font-size="10" fill="#166534">one value, four dresses: 101101 (base 2) = 55 (base 8) = 45 (base 10) = 2D (base 16)</text>`)
-  s.push(`<text x="${W / 2}" y="${footerY + 36}" text-anchor="middle" font-size="10" fill="#0f766e">each row is the same sum - digit times weight, added up - only the weights change</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footerY + 19}" text-anchor="middle" font-size="10" fill="#166534">one value, four dresses: 101101 (base 2) = 55 (base 8) = 45 (base 10) = 2D (base 16)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footerY + 36}" text-anchor="middle" font-size="10" fill="#0f766e">each row is the same sum - digit times weight, added up - only the weights change</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1135,70 +1135,70 @@ function cf32GroupingBridgeSvg(): string {
   const stripH = 46
   const H = stripY + stripH + M
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The grouping bridge. Top lane: the six bits 1 0 1 1 0 1 in cells, bracketed from the right in two groups of three, 101 and 101, each group translating to the octal digit 5, giving 55 in base 8, which equals 45 in decimal. Bottom lane: the same value as the 8-bit pattern 0 0 1 0 1 1 0 1, padded with two leading zeros, bracketed in two groups of four, 0010 and 1101, translating to the hex digits 2 and D, giving 2D in base 16, which equals 45 in decimal. A caption strip reads: one number, three dresses - 101101 base 2, 55 base 8 and 2D base 16; the bridge runs both ways and costs no arithmetic.">`)
-  s.push(`<text x="${W / 2}" y="${headY}" text-anchor="middle" font-size="12" letter-spacing="2" font-weight="bold" fill="#0d9488">THE GROUPING BRIDGE - REGROUPING IS FREE</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${headY}" text-anchor="middle" font-size="12" letter-spacing="2" font-weight="bold" fill="#0d9488">THE GROUPING BRIDGE - REGROUPING IS FREE</text>`)
   // lane A: binary -> octal (groups of three, orange braces)
-  s.push(`<text x="${x0}" y="${laneAY - 8}" font-size="9.5" fill="#0f766e">the binary dress of 45</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="${laneAY - 8}" font-size="9.5" fill="#0f766e">the binary dress of 45</text>`)
   bitsA.split('').forEach((b, k) => {
     const cx = x0 + k * stride
     s.push(`<rect x="${cx}" y="${laneAY}" width="${bit}" height="${bit}" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
-    s.push(`<text x="${cx + bit / 2}" y="${laneAY + bit / 2 + 6}" text-anchor="middle" font-size="17" fill="#166534">${b}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + bit / 2}" y="${laneAY + bit / 2 + 6}" text-anchor="middle" font-size="17" fill="#166534">${b}</text>`)
   })
   const braceAY = laneAY + bit + 9
   const aG1x1 = x0
   const aG1x2 = x0 + 2 * stride + bit
   const aG2x1 = aG1x2 + 5
   const aG2x2 = x0 + 5 * stride + bit
-  s.push(`<path d="M ${aG1x1} ${braceAY} v 7 H ${aG1x2} v -7" fill="none" stroke="#ea580c" stroke-width="2.5"/>`)
-  s.push(`<path d="M ${aG2x1} ${braceAY} v 7 H ${aG2x2} v -7" fill="none" stroke="#ea580c" stroke-width="2.5"/>`)
+  s.push(`<path d="M ${aG1x1} ${braceAY} v 7 H ${aG1x2} v -7" fill="none" stroke="#ea580c" stroke-width="2"/>`)
+  s.push(`<path d="M ${aG2x1} ${braceAY} v 7 H ${aG2x2} v -7" fill="none" stroke="#ea580c" stroke-width="2"/>`)
   const chipAY = braceAY + 21
   const aC1 = (aG1x1 + aG1x2) / 2
   const aC2 = (aG2x1 + aG2x2) / 2
   ;[aC1, aC2].forEach((c) => {
-    s.push(`<rect x="${c - 15}" y="${chipAY}" width="30" height="30" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>`)
-    s.push(`<text x="${c}" y="${chipAY + 20}" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">5</text>`)
+    s.push(`<rect x="${c - 15}" y="${chipAY}" width="30" height="30" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c}" y="${chipAY + 20}" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">5</text>`)
   })
-  s.push(`<text x="${M}" y="${laneAY + 26}" font-size="10.5" font-weight="bold" fill="#0f766e">group by THREES</text>`)
-  s.push(`<text x="${M}" y="${laneAY + 40}" font-size="9.5" fill="#0f766e">gives the octal dress</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${laneAY + 26}" font-size="10.5" font-weight="bold" fill="#0f766e">group by THREES</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${laneAY + 40}" font-size="9.5" fill="#0f766e">gives the octal dress</text>`)
   s.push(`<line x1="${aC2 + 20}" y1="${chipAY + 15}" x2="462" y2="${chipAY + 15}" stroke="#d97706" stroke-width="2"/>`)
   s.push(`<polygon points="470,${chipAY + 15} 460,${chipAY + 10} 460,${chipAY + 20}" fill="#d97706"/>`)
-  s.push(`<rect x="470" y="${chipAY - 17}" width="180" height="64" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>`)
-  s.push(`<text x="560" y="${chipAY + 5}" text-anchor="middle" font-size="22" font-weight="bold" fill="#166534">55</text>`)
-  s.push(`<text x="560" y="${chipAY + 23}" text-anchor="middle" font-size="10" fill="#0f766e">in base 8 - octal</text>`)
-  s.push(`<text x="560" y="${chipAY + 39}" text-anchor="middle" font-size="9.5" fill="#0f766e">= 45 in decimal</text>`)
+  s.push(`<rect x="470" y="${chipAY - 17}" width="180" height="64" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="${chipAY + 5}" text-anchor="middle" font-size="22" font-weight="bold" fill="#166534">55</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="${chipAY + 23}" text-anchor="middle" font-size="10" fill="#0f766e">in base 8 - octal</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="${chipAY + 39}" text-anchor="middle" font-size="9.5" fill="#0f766e">= 45 in decimal</text>`)
   // lane B: binary -> hex (groups of four, teal braces)
-  s.push(`<text x="${x0}" y="${laneBY - 8}" font-size="9.5" fill="#0f766e">the same value as an 8-bit pattern, padded</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="${laneBY - 8}" font-size="9.5" fill="#0f766e">the same value as an 8-bit pattern, padded</text>`)
   bitsB.split('').forEach((b, k) => {
     const cx = x0 + k * stride
     s.push(`<rect x="${cx}" y="${laneBY}" width="${bit}" height="${bit}" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
-    s.push(`<text x="${cx + bit / 2}" y="${laneBY + bit / 2 + 6}" text-anchor="middle" font-size="17" fill="#166534">${b}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + bit / 2}" y="${laneBY + bit / 2 + 6}" text-anchor="middle" font-size="17" fill="#166534">${b}</text>`)
   })
   const braceBY = laneBY + bit + 9
   const bG1x1 = x0
   const bG1x2 = x0 + 3 * stride + bit
   const bG2x1 = bG1x2 + 5
   const bG2x2 = x0 + 7 * stride + bit
-  s.push(`<path d="M ${bG1x1} ${braceBY} v 7 H ${bG1x2} v -7" fill="none" stroke="#0d9488" stroke-width="2.5"/>`)
-  s.push(`<path d="M ${bG2x1} ${braceBY} v 7 H ${bG2x2} v -7" fill="none" stroke="#0d9488" stroke-width="2.5"/>`)
+  s.push(`<path d="M ${bG1x1} ${braceBY} v 7 H ${bG1x2} v -7" fill="none" stroke="#0d9488" stroke-width="2"/>`)
+  s.push(`<path d="M ${bG2x1} ${braceBY} v 7 H ${bG2x2} v -7" fill="none" stroke="#0d9488" stroke-width="2"/>`)
   const chipBY = braceBY + 21
   const bC1 = (bG1x1 + bG1x2) / 2
   const bC2 = (bG2x1 + bG2x2) / 2
   const bVals = ['2', 'D']
   ;[bC1, bC2].forEach((c, i) => {
-    s.push(`<rect x="${c - 15}" y="${chipBY}" width="30" height="30" rx="7" fill="${i === 1 ? '#ffedd5' : '#ffffff'}" stroke="${i === 1 ? '#ea580c' : '#0d9488'}" stroke-width="2.5"/>`)
-    s.push(`<text x="${c}" y="${chipBY + 20}" text-anchor="middle" font-size="16" font-weight="${i === 1 ? 'bold' : 'normal'}" fill="#166534">${bVals[i]}</text>`)
+    s.push(`<rect x="${c - 15}" y="${chipBY}" width="30" height="30" rx="7" fill="${i === 1 ? '#ffedd5' : '#ffffff'}" stroke="${i === 1 ? '#ea580c' : '#0d9488'}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c}" y="${chipBY + 20}" text-anchor="middle" font-size="16" font-weight="${i === 1 ? 'bold' : 'normal'}" fill="#166534">${bVals[i]}</text>`)
   })
-  s.push(`<text x="${M}" y="${laneBY + 26}" font-size="10.5" font-weight="bold" fill="#0f766e">group by FOURS</text>`)
-  s.push(`<text x="${M}" y="${laneBY + 40}" font-size="9.5" fill="#0f766e">gives the hex dress</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${laneBY + 26}" font-size="10.5" font-weight="bold" fill="#0f766e">group by FOURS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${laneBY + 40}" font-size="9.5" fill="#0f766e">gives the hex dress</text>`)
   s.push(`<line x1="${bC2 + 20}" y1="${chipBY + 15}" x2="532" y2="${chipBY + 15}" stroke="#d97706" stroke-width="2"/>`)
   s.push(`<polygon points="540,${chipBY + 15} 530,${chipBY + 10} 530,${chipBY + 20}" fill="#d97706"/>`)
-  s.push(`<rect x="540" y="${chipBY - 17}" width="160" height="64" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>`)
-  s.push(`<text x="620" y="${chipBY + 5}" text-anchor="middle" font-size="22" font-weight="bold" fill="#166534">2D</text>`)
-  s.push(`<text x="620" y="${chipBY + 23}" text-anchor="middle" font-size="10" fill="#0f766e">in base 16 - hex</text>`)
-  s.push(`<text x="620" y="${chipBY + 39}" text-anchor="middle" font-size="9.5" fill="#0f766e">= 45 in decimal</text>`)
+  s.push(`<rect x="540" y="${chipBY - 17}" width="160" height="64" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="${chipBY + 5}" text-anchor="middle" font-size="22" font-weight="bold" fill="#166534">2D</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="${chipBY + 23}" text-anchor="middle" font-size="10" fill="#0f766e">in base 16 - hex</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="${chipBY + 39}" text-anchor="middle" font-size="9.5" fill="#0f766e">= 45 in decimal</text>`)
   // witness strip
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 19}" text-anchor="middle" font-size="10" fill="#166534">one number, three dresses: 101101 (base 2) = 55 (base 8) = 2D (base 16)</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 36}" text-anchor="middle" font-size="10" fill="#0f766e">the bridge runs both ways - regrouping costs no arithmetic at all</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 19}" text-anchor="middle" font-size="10" fill="#166534">one number, three dresses: 101101 (base 2) = 55 (base 8) = 2D (base 16)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 36}" text-anchor="middle" font-size="10" fill="#0f766e">the bridge runs both ways - regrouping costs no arithmetic at all</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1227,9 +1227,14 @@ function cf32CountingStripSvg(): string {
   const H = stripY + stripH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The counting strip from 0 to 16 in all four bases, in two bands. Band one, counting 0 to 8: four aligned rows labelled dec, bin, oct, hex, one column per value; the binary row climbs 0, 1, 10, 11, 100, 101, 110, 111, 1000; the octal row climbs 0, 1, 2, 3, 4, 5, 6, 7, 10; the hex row climbs 0 through 8. Band two, counting 9 to 16: the binary row climbs 1001, 1010, 1011, 1100, 1101, 1110, 1111, 10000; the octal row 11, 12, 13, 14, 15, 16, 17, 20; the hex row 9, A, B, C, D, E, F, 10, with the letters A through F highlighted. Milestone columns 8, 10, 15 and 16 are marked in the decimal row. A legend notes the milestones: 8 is 1000, the first 4-bit binary and first 2-digit octal; 10 is A, the first hex letter; 15 is F, the largest hex digit; 16 is 10000 in binary and 10 in hex.">`)
-  s.push(`<text x="${W / 2}" y="42" text-anchor="middle" font-size="12" letter-spacing="2" font-weight="bold" fill="#0d9488">THE COUNTING STRIP - 0 TO 16 IN FOUR BASES</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="42" text-anchor="middle" font-size="12" letter-spacing="2" font-weight="bold" fill="#0d9488">THE COUNTING STRIP - 0 TO 16 IN FOUR BASES</text>`)
   bands.forEach((band) => {
-    s.push(`<text x="${colX0}" y="${band.headY}" font-size="11" font-weight="bold" fill="#0f766e">${band.head}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${colX0}" y="${band.headY}" font-size="11" font-weight="bold" fill="#0f766e">${band.head}</text>`)
+    // row-name labels: once per band (not per value — the duplication bug)
+    rowNames.forEach((rn, ri) => {
+      const ry = band.topY + ri * rowStride
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${labelX}" y="${ry + 15}" font-size="10" fill="#0f766e">${rn}</text>`)
+    })
     for (let v = band.from; v <= band.to; v++) {
       const c = v - band.from
       const cx = colX0 + c * colW
@@ -1237,7 +1242,6 @@ function cf32CountingStripSvg(): string {
       const isMilestone = milestones.includes(v)
       rowNames.forEach((rn, ri) => {
         const ry = band.topY + ri * rowStride
-        s.push(`<text x="${labelX}" y="${ry + 15}" font-size="10" fill="#0f766e">${rn}</text>`)
         let fill = '#ffffff'
         let stroke = '#16a34a'
         let color = '#166534'
@@ -1259,14 +1263,14 @@ function cf32CountingStripSvg(): string {
         }
         if (ri === 0) bold = true
         s.push(`<rect x="${cx}" y="${ry}" width="${cellW}" height="${cellH}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>`)
-        s.push(`<text x="${cx + cellW / 2}" y="${ry + 15.5}" text-anchor="middle" font-size="11.5" font-weight="${bold ? 'bold' : 'normal'}" fill="${color}">${dresses[ri]}</text>`)
+        s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${ry + 15.5}" text-anchor="middle" font-size="11.5" font-weight="${bold ? 'bold' : 'normal'}" fill="${color}">${dresses[ri]}</text>`)
       })
     }
   })
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 19}" text-anchor="middle" font-size="10" fill="#166534">milestones: 8 = 1000 (first 4-bit binary, first 2-digit octal) and 10 = A (first hex letter)</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 36}" text-anchor="middle" font-size="10" fill="#166534">15 = F (largest hex digit) and 16 = 10000 in binary, which is 10 in hex - 0x10 = 16</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 51}" text-anchor="middle" font-size="9.5" fill="#0f766e">every cell computed - one game of carrying, played at three speeds</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 19}" text-anchor="middle" font-size="10" fill="#166534">milestones: 8 = 1000 (first 4-bit binary, first 2-digit octal) and 10 = A (first hex letter)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 36}" text-anchor="middle" font-size="10" fill="#166534">15 = F (largest hex digit) and 16 = 10000 in binary, which is 10 in hex - 0x10 = 16</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 51}" text-anchor="middle" font-size="9.5" fill="#0f766e">every cell computed - one game of carrying, played at three speeds</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1284,28 +1288,28 @@ function cf32WitnessRegroupSvg(): string {
   const bits = '101101'
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Regrouping the witness by threes. The six bits 1 0 1 1 0 1 in cells, bracketed from the right into two groups of three, 101 and 101; each group translates to the octal digit 5, giving 55 in base 8, which is 45 in decimal. Each block of three bits reads 5, with no multiplication anywhere.">`)
-  s.push(`<text x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">regroup 101101 by threes - the octal dress appears</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">regroup 101101 by threes - the octal dress appears</text>`)
   bits.split('').forEach((b, k) => {
     const cx = x0 + k * stride
     s.push(`<rect x="${cx}" y="${y0}" width="${bit}" height="${bit}" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
-    s.push(`<text x="${cx + bit / 2}" y="${y0 + bit / 2 + 5.5}" text-anchor="middle" font-size="15" fill="#166534">${b}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + bit / 2}" y="${y0 + bit / 2 + 5.5}" text-anchor="middle" font-size="15" fill="#166534">${b}</text>`)
   })
   const braceY = y0 + bit + 9
   const g1x1 = x0
   const g1x2 = x0 + 2 * stride + bit
   const g2x1 = g1x2 + 4
   const g2x2 = x0 + 5 * stride + bit
-  s.push(`<path d="M ${g1x1} ${braceY} v 7 H ${g1x2} v -7" fill="none" stroke="#ea580c" stroke-width="2.5"/>`)
-  s.push(`<path d="M ${g2x1} ${braceY} v 7 H ${g2x2} v -7" fill="none" stroke="#ea580c" stroke-width="2.5"/>`)
+  s.push(`<path d="M ${g1x1} ${braceY} v 7 H ${g1x2} v -7" fill="none" stroke="#ea580c" stroke-width="2"/>`)
+  s.push(`<path d="M ${g2x1} ${braceY} v 7 H ${g2x2} v -7" fill="none" stroke="#ea580c" stroke-width="2"/>`)
   const chipY = braceY + 19
   ;[(g1x1 + g1x2) / 2, (g2x1 + g2x2) / 2].forEach((c) => {
-    s.push(`<rect x="${c - 14}" y="${chipY}" width="28" height="28" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>`)
-    s.push(`<text x="${c}" y="${chipY + 19}" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">5</text>`)
+    s.push(`<rect x="${c - 14}" y="${chipY}" width="28" height="28" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c}" y="${chipY + 19}" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">5</text>`)
   })
-  s.push(`<text x="352" y="134" font-size="20" font-weight="bold" fill="#166534">55</text>`)
-  s.push(`<text x="352" y="152" font-size="10" fill="#0f766e">in base 8 (octal)</text>`)
-  s.push(`<text x="352" y="168" font-size="9.5" fill="#0f766e">= 45 in decimal</text>`)
-  s.push(`<text x="${M}" y="192" font-size="9.5" fill="#0f766e">each block of three bits reads 5 - no multiplication anywhere</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="134" font-size="20" font-weight="bold" fill="#166534">55</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="152" font-size="10" fill="#0f766e">in base 8 (octal)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="168" font-size="9.5" fill="#0f766e">= 45 in decimal</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="192" font-size="9.5" fill="#0f766e">each block of three bits reads 5 - no multiplication anywhere</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1325,43 +1329,43 @@ function cf32RegroupByteSvg(): string {
   const lane2Bits = '11010110'
   const lane2Y = 180
   s.push(`<svg viewBox="0 0 ${W} 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Regrouping the byte 11010110 two ways. Top lane: the nine bits 0 1 1 0 1 0 1 1 0, padded with one leading zero, bracketed in three groups of three - 011, 010 and 110 - translating to the octal digits 3, 2 and 6, giving 326 in base 8. Bottom lane: the same value as the eight bits 1 1 0 1 0 1 1 0, bracketed in two groups of four - 1101 and 0110 - translating to the hex digits D and 6, giving D6 in base 16. Both dresses name the same value, 214.">`)
-  s.push(`<text x="${M}" y="42" font-size="10" font-weight="bold" fill="#0f766e">group by THREES - pad one leading zero first (8 is not a multiple of 3)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="42" font-size="10" font-weight="bold" fill="#0f766e">group by THREES - pad one leading zero first (8 is not a multiple of 3)</text>`)
   lane1Bits.split('').forEach((b, k) => {
     const cx = x0 + k * stride
     s.push(`<rect x="${cx}" y="${lane1Y}" width="${bit}" height="${bit}" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>`)
-    s.push(`<text x="${cx + bit / 2}" y="${lane1Y + bit / 2 + 5}" text-anchor="middle" font-size="13" fill="#166534">${b}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + bit / 2}" y="${lane1Y + bit / 2 + 5}" text-anchor="middle" font-size="13" fill="#166534">${b}</text>`)
   })
   const brace1Y = lane1Y + bit + 8
   const groups1 = [0, 3, 6].map((g) => ({ x1: x0 + g * stride, x2: x0 + (g + 2) * stride + bit }))
   const vals1 = ['3', '2', '6']
-  groups1.forEach((g) => s.push(`<path d="M ${g.x1} ${brace1Y} v 6 H ${g.x2} v -6" fill="none" stroke="#ea580c" stroke-width="2.2"/>`))
+  groups1.forEach((g) => s.push(`<path d="M ${g.x1} ${brace1Y} v 6 H ${g.x2} v -6" fill="none" stroke="#ea580c" stroke-width="2"/>`))
   const chip1Y = brace1Y + 16
   groups1.forEach((g, i) => {
     const c = (g.x1 + g.x2) / 2
-    s.push(`<rect x="${c - 12}" y="${chip1Y}" width="24" height="24" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2"/>`)
-    s.push(`<text x="${c}" y="${chip1Y + 16.5}" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">${vals1[i]}</text>`)
+    s.push(`<rect x="${c - 12}" y="${chip1Y}" width="24" height="24" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c}" y="${chip1Y + 16.5}" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">${vals1[i]}</text>`)
   })
-  s.push(`<text x="400" y="${chip1Y + 12}" font-size="18" font-weight="bold" fill="#166534">326</text>`)
-  s.push(`<text x="400" y="${chip1Y + 30}" font-size="10" fill="#0f766e">in base 8 (octal)</text>`)
-  s.push(`<text x="${M}" y="168" font-size="10" font-weight="bold" fill="#0f766e">group by FOURS - no padding needed (8 = 2 x 4)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="${chip1Y + 12}" font-size="18" font-weight="bold" fill="#166534">326</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="${chip1Y + 30}" font-size="10" fill="#0f766e">in base 8 (octal)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="168" font-size="10" font-weight="bold" fill="#0f766e">group by FOURS - no padding needed (8 = 2 x 4)</text>`)
   lane2Bits.split('').forEach((b, k) => {
     const cx = x0 + k * stride
     s.push(`<rect x="${cx}" y="${lane2Y}" width="${bit}" height="${bit}" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>`)
-    s.push(`<text x="${cx + bit / 2}" y="${lane2Y + bit / 2 + 5}" text-anchor="middle" font-size="13" fill="#166534">${b}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + bit / 2}" y="${lane2Y + bit / 2 + 5}" text-anchor="middle" font-size="13" fill="#166534">${b}</text>`)
   })
   const brace2Y = lane2Y + bit + 8
   const groups2 = [0, 4].map((g) => ({ x1: x0 + g * stride, x2: x0 + (g + 3) * stride + bit }))
   const vals2 = ['D', '6']
-  groups2.forEach((g) => s.push(`<path d="M ${g.x1} ${brace2Y} v 6 H ${g.x2} v -6" fill="none" stroke="#0d9488" stroke-width="2.2"/>`))
+  groups2.forEach((g) => s.push(`<path d="M ${g.x1} ${brace2Y} v 6 H ${g.x2} v -6" fill="none" stroke="#0d9488" stroke-width="2"/>`))
   const chip2Y = brace2Y + 16
   groups2.forEach((g, i) => {
     const c = (g.x1 + g.x2) / 2
-    s.push(`<rect x="${c - 12}" y="${chip2Y}" width="24" height="24" rx="5" fill="${i === 0 ? '#ffedd5' : '#ffffff'}" stroke="${i === 0 ? '#ea580c' : '#0d9488'}" stroke-width="2.2"/>`)
-    s.push(`<text x="${c}" y="${chip2Y + 16.5}" text-anchor="middle" font-size="13" font-weight="${i === 0 ? 'bold' : 'normal'}" fill="#166534">${vals2[i]}</text>`)
+    s.push(`<rect x="${c - 12}" y="${chip2Y}" width="24" height="24" rx="5" fill="${i === 0 ? '#ffedd5' : '#ffffff'}" stroke="${i === 0 ? '#ea580c' : '#0d9488'}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c}" y="${chip2Y + 16.5}" text-anchor="middle" font-size="13" font-weight="${i === 0 ? 'bold' : 'normal'}" fill="#166534">${vals2[i]}</text>`)
   })
-  s.push(`<text x="400" y="${chip2Y + 12}" font-size="18" font-weight="bold" fill="#166534">D6</text>`)
-  s.push(`<text x="400" y="${chip2Y + 30}" font-size="10" fill="#0f766e">in base 16 (hex)</text>`)
-  s.push(`<text x="${M}" y="292" font-size="9.5" fill="#0f766e">both dresses name the same value: 214 - regrouping is free</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="${chip2Y + 12}" font-size="18" font-weight="bold" fill="#166534">D6</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="${chip2Y + 30}" font-size="10" fill="#0f766e">in base 16 (hex)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="292" font-size="9.5" fill="#0f766e">both dresses name the same value: 214 - regrouping is free</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1379,37 +1383,37 @@ function cf32ByteHexStripSvg(): string {
   const bits = '00101101'
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The byte to hex mapping strip. The eight bits 0 0 1 0 1 1 0 1 in cells, under a wide bracket labelled one byte equals 8 bits; below, two teal brackets split the bits into 0010 and 1101, which translate to the hex digits 2 and D, giving 2D in base 16. A reverse note reads: and back again, 2 expands to 0010 and D expands to 1101. A footer strip computes 16 x 16 = 256 values, the whole byte, from 00 to FF.">`)
-  s.push(`<text x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">one byte, two hex digits - the mapping strip</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">one byte, two hex digits - the mapping strip</text>`)
   bits.split('').forEach((b, k) => {
     const cx = x0 + k * stride
     s.push(`<rect x="${cx}" y="${y0}" width="${bit}" height="${bit}" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
-    s.push(`<text x="${cx + bit / 2}" y="${y0 + bit / 2 + 6}" text-anchor="middle" font-size="16" fill="#166534">${b}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + bit / 2}" y="${y0 + bit / 2 + 6}" text-anchor="middle" font-size="16" fill="#166534">${b}</text>`)
   })
   const xEnd = x0 + 7 * stride + bit
-  s.push(`<path d="M ${x0} ${y0 + bit + 6} v 7 H ${xEnd} v -7" fill="none" stroke="#166534" stroke-width="2.5"/>`)
-  s.push(`<text x="${(x0 + xEnd) / 2}" y="${y0 + bit + 26}" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">one byte = 8 bits</text>`)
+  s.push(`<path d="M ${x0} ${y0 + bit + 6} v 7 H ${xEnd} v -7" fill="none" stroke="#166534" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x0 + xEnd) / 2}" y="${y0 + bit + 26}" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">one byte = 8 bits</text>`)
   const braceY = y0 + bit + 38
   const g1x1 = x0
   const g1x2 = x0 + 3 * stride + bit
   const g2x1 = g1x2 + 4
   const g2x2 = xEnd
-  s.push(`<path d="M ${g1x1} ${braceY} v 7 H ${g1x2} v -7" fill="none" stroke="#0d9488" stroke-width="2.5"/>`)
-  s.push(`<path d="M ${g2x1} ${braceY} v 7 H ${g2x2} v -7" fill="none" stroke="#0d9488" stroke-width="2.5"/>`)
+  s.push(`<path d="M ${g1x1} ${braceY} v 7 H ${g1x2} v -7" fill="none" stroke="#0d9488" stroke-width="2"/>`)
+  s.push(`<path d="M ${g2x1} ${braceY} v 7 H ${g2x2} v -7" fill="none" stroke="#0d9488" stroke-width="2"/>`)
   const chipY = braceY + 18
   const c1 = (g1x1 + g1x2) / 2
   const c2 = (g2x1 + g2x2) / 2
-  s.push(`<rect x="${c1 - 15}" y="${chipY}" width="30" height="30" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>`)
-  s.push(`<text x="${c1}" y="${chipY + 20}" text-anchor="middle" font-size="16" fill="#166534">2</text>`)
-  s.push(`<rect x="${c2 - 15}" y="${chipY}" width="30" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>`)
-  s.push(`<text x="${c2}" y="${chipY + 20}" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">D</text>`)
+  s.push(`<rect x="${c1 - 15}" y="${chipY}" width="30" height="30" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c1}" y="${chipY + 20}" text-anchor="middle" font-size="16" fill="#166534">2</text>`)
+  s.push(`<rect x="${c2 - 15}" y="${chipY}" width="30" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c2}" y="${chipY + 20}" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">D</text>`)
   s.push(`<line x1="${c2 + 22}" y1="${chipY + 15}" x2="422" y2="${chipY + 15}" stroke="#d97706" stroke-width="2"/>`)
   s.push(`<polygon points="430,${chipY + 15} 420,${chipY + 10} 420,${chipY + 20}" fill="#d97706"/>`)
-  s.push(`<rect x="430" y="${chipY - 15}" width="112" height="60" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>`)
-  s.push(`<text x="486" y="${chipY + 10}" text-anchor="middle" font-size="20" font-weight="bold" fill="#166534">2D</text>`)
-  s.push(`<text x="486" y="${chipY + 30}" text-anchor="middle" font-size="10" fill="#0f766e">in base 16 (hex)</text>`)
-  s.push(`<text x="${M}" y="${chipY + 62}" font-size="9.5" fill="#0f766e">and back again: 2 expands to 0010 and D expands to 1101</text>`)
+  s.push(`<rect x="430" y="${chipY - 15}" width="112" height="60" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="486" y="${chipY + 10}" text-anchor="middle" font-size="20" font-weight="bold" fill="#166534">2D</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="486" y="${chipY + 30}" text-anchor="middle" font-size="10" fill="#0f766e">in base 16 (hex)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${chipY + 62}" font-size="9.5" fill="#0f766e">and back again: 2 expands to 0010 and D expands to 1101</text>`)
   s.push(`<rect x="${M}" y="${chipY + 74}" width="${W - 2 * M}" height="40" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="${chipY + 99}" text-anchor="middle" font-size="10" fill="#166534">16 x 16 = 256 values - the whole byte, from 00 to FF</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${chipY + 99}" text-anchor="middle" font-size="10" fill="#166534">16 x 16 = 256 values - the whole byte, from 00 to FF</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1430,15 +1434,15 @@ function cf32RangeBarsSvg(): string {
   const y0 = 54
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The range ladder of largest n-bit numbers. Four horizontal bars whose lengths show the bit counts: 4 bits, with all-ones numeral 1111 equal to 15; 8 bits, 11111111 equal to 255; 12 bits, all ones equal to 4,095; 16 bits, all ones equal to 65,535. Each added bit doubles the range. A note says bar length shows the bit count, not the value, because the values grow far too fast to draw to scale.">`)
-  s.push(`<text x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">the range ladder - largest n-bit numbers are all ones</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">the range ladder - largest n-bit numbers are all ones</text>`)
   ns.forEach((n, i) => {
     const by = y0 + i * stride
-    s.push(`<text x="92" y="${by + 17}" text-anchor="end" font-size="10.5" font-weight="bold" fill="#166534">${labels[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="${by + 17}" text-anchor="end" font-size="10.5" font-weight="bold" fill="#166534">${labels[i]}</text>`)
     s.push(`<rect x="${barX0}" y="${by}" width="${n * scale}" height="${barH}" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
-    s.push(`<text x="${barX0 + 10}" y="${by + 17}" font-size="10" fill="#166534">${insides[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX0 + 10}" y="${by + 17}" font-size="10" fill="#166534">${insides[i]}</text>`)
   })
-  s.push(`<text x="${M}" y="252" font-size="10" fill="#166534">each added bit doubles the range: 15, then 255, then 4,095, then 65,535</text>`)
-  s.push(`<text x="${M}" y="270" font-size="9.5" fill="#0f766e">bar length shows the bit count, not the value - the values grow far too fast to draw to scale</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="252" font-size="10" fill="#166534">each added bit doubles the range: 15, then 255, then 4,095, then 65,535</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="270" font-size="9.5" fill="#0f766e">bar length shows the bit count, not the value - the values grow far too fast to draw to scale</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1459,15 +1463,15 @@ function cf32HexCountLadderSvg(): string {
   const y0 = 54
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The hex census ladder of naming power. Three horizontal bars whose lengths show the hex-digit counts: 2 hex digits name 16 x 16 = 256 values, one byte; 4 hex digits name 16^4 = 65,536 values, sixteen bits; 6 hex digits name 16^6 = 16,777,216 values, the 24-bit colour census. A note says every pair of hex digits is exactly one byte, and bar length shows the digit count, not the value.">`)
-  s.push(`<text x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">the hex census ladder - naming power in digit pairs</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">the hex census ladder - naming power in digit pairs</text>`)
   pairs.forEach((p, i) => {
     const by = y0 + i * stride
-    s.push(`<text x="102" y="${by + 18}" text-anchor="end" font-size="10.5" font-weight="bold" fill="#166534">${labels[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="102" y="${by + 18}" text-anchor="end" font-size="10.5" font-weight="bold" fill="#166534">${labels[i]}</text>`)
     s.push(`<rect x="${barX0}" y="${by}" width="${p * pxPerDigit}" height="${barH}" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
-    s.push(`<text x="${barX0 + 10}" y="${by + 18}" font-size="10" fill="#166534">${insides[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX0 + 10}" y="${by + 18}" font-size="10" fill="#166534">${insides[i]}</text>`)
   })
-  s.push(`<text x="${M}" y="218" font-size="10" fill="#166534">every pair of hex digits is exactly one byte - 16^2 = 2^8 = 256</text>`)
-  s.push(`<text x="${M}" y="236" font-size="9.5" fill="#0f766e">bar length shows the digit count, not the value</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="218" font-size="10" fill="#166534">every pair of hex digits is exactly one byte - 16^2 = 2^8 = 256</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="236" font-size="9.5" fill="#0f766e">bar length shows the digit count, not the value</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1491,12 +1495,12 @@ function cf32ByteProofStripSvg(): string {
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The byte-law proof strip, as four connected chips. Chip one: 16 equals 2 to the fourth, so one hex digit is 4 bits. Chip two: two hex digits are 4 plus 4 equals 8 bits, one byte. Chip three: 16 squared equals 2 to the eighth, which is 256. Chip four: the byte census is 256 values, 0 through 255. A footer notes that octal fits bytes poorly, because 8 is a multiple of 4 but not of 3, so an 8-bit pattern regrouped in threes must borrow a leading zero.">`)
-  s.push(`<text x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">why one byte is exactly two hex digits</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">why one byte is exactly two hex digits</text>`)
   chips.forEach((c, i) => {
-    s.push(`<rect x="${xs[i]}" y="${y}" width="${boxW}" height="${boxH}" rx="9" fill="${i === 3 ? '#fef3c7' : '#ffffff'}" stroke="#16a34a" stroke-width="2.2"/>`)
-    s.push(`<text x="${xs[i] + boxW / 2}" y="${y + 18}" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">${c.l1}</text>`)
-    s.push(`<text x="${xs[i] + boxW / 2}" y="${y + 34}" text-anchor="middle" font-size="10" fill="#166534">${c.l2}</text>`)
-    s.push(`<text x="${xs[i] + boxW / 2}" y="${y + 48}" text-anchor="middle" font-size="10" fill="#0f766e">${c.l3}</text>`)
+    s.push(`<rect x="${xs[i]}" y="${y}" width="${boxW}" height="${boxH}" rx="9" fill="${i === 3 ? '#fef3c7' : '#ffffff'}" stroke="#16a34a" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs[i] + boxW / 2}" y="${y + 18}" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">${c.l1}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs[i] + boxW / 2}" y="${y + 34}" text-anchor="middle" font-size="10" fill="#166534">${c.l2}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs[i] + boxW / 2}" y="${y + 48}" text-anchor="middle" font-size="10" fill="#0f766e">${c.l3}</text>`)
   })
   for (let i = 0; i < 3; i++) {
     const ax = xs[i] + boxW
@@ -1504,8 +1508,8 @@ function cf32ByteProofStripSvg(): string {
     s.push(`<line x1="${ax + 4}" y1="${midY}" x2="${ax + 12}" y2="${midY}" stroke="#d97706" stroke-width="2"/>`)
     s.push(`<polygon points="${ax + 20},${midY} ${ax + 10},${midY - 5} ${ax + 10},${midY + 5}" fill="#d97706"/>`)
   }
-  s.push(`<text x="${M}" y="140" font-size="9.5" fill="#0f766e">octal fits bytes poorly: 8 is a multiple of 4 (hex) but not of 3 (octal)</text>`)
-  s.push(`<text x="${M}" y="156" font-size="9.5" fill="#0f766e">an 8-bit pattern regrouped in threes must borrow a leading zero</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="140" font-size="9.5" fill="#0f766e">octal fits bytes poorly: 8 is a multiple of 4 (hex) but not of 3 (octal)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="156" font-size="9.5" fill="#0f766e">an 8-bit pattern regrouped in threes must borrow a leading zero</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2144,20 +2148,20 @@ function cf33CodeLadderSvg(): string {
   }
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The code-space ladder: four horizontal bars, one per code, each drawn against its own bit budget. A BCD cell of 4 bits names 10 of 16 patterns, leaving 6 dead. ASCII names 128 of the 256 byte patterns. A code page names all 256 patterns but rival pages clash. Unicode names 1,114,112 of the 2,097,152 patterns a 21-bit space could hold, which is 17 of the 32 planes.">`)
-  s.push(`<text x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c33.teal}">THE CODE-SPACE LADDER - WHAT EACH CODE NAMES, AND OUT OF WHAT</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c33.teal}">THE CODE-SPACE LADDER - WHAT EACH CODE NAMES, AND OUT OF WHAT</text>`)
   rows.forEach((r, ri) => {
     const rowTop = topY + ri * rowStep
-    s.push(`<text x="${M}" y="${rowTop + 13}" font-size="12" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.name}</text>`)
-    s.push(`<text x="${M}" y="${rowTop + 27}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.sub}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${rowTop + 13}" font-size="12" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.name}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${rowTop + 27}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.sub}</text>`)
     s.push(`<rect x="${barX0}" y="${rowTop}" width="${barW}" height="${barH}" rx="5" fill="${c33.white}" stroke="${c33.ink}" stroke-width="1.6"/>`)
     s.push(`<rect x="${barX0}" y="${rowTop}" width="${barW * r.frac}" height="${barH}" rx="5" fill="${r.fill}" stroke="${c33.ink}" stroke-width="1.6"/>`)
-    s.push(`<text x="${barX0 + (barW * r.frac) / 2}" y="${rowTop + 17.5}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c33.white}">${pct(r.frac)}</text>`)
-    s.push(`<text x="${rightX}" y="${rowTop + 12}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.line1}</text>`)
-    s.push(`<text x="${rightX}" y="${rowTop + 26}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.line2}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX0 + (barW * r.frac) / 2}" y="${rowTop + 17.5}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c33.white}">${pct(r.frac)}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rightX}" y="${rowTop + 12}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.line1}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rightX}" y="${rowTop + 26}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.line2}</text>`)
   })
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${c33.panelB}" stroke="${c33.conn}" stroke-width="1.8"/>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 21}" font-size="10" text-anchor="middle" fill="${c33.ink}">each bar is drawn to its own bit budget: the filled part is what the code actually names</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 38}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">Unicode alone spans 4,352 byte-spaces - and only 159,801 of its cells were filled at version 17.0</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 21}" font-size="10" text-anchor="middle" fill="${c33.ink}">each bar is drawn to its own bit budget: the filled part is what the code actually names</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 38}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">Unicode alone spans 4,352 byte-spaces - and only 159,801 of its cells were filled at version 17.0</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2197,31 +2201,31 @@ function cf33AsciiMapSvg(): string {
   const row2: Array<[string, number]> = [['9 at 57', 57], ['Z at 90', 90], ['z at 122', 122]]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ASCII arithmetic map: a strip of the printable codes 32 to 126 with landmark ticks. The digits block 48 to 57, the uppercase block 65 to 90 and the lowercase block 97 to 122 are shaded, with the glyphs 0, 9, A, Z, a, z and tilde drawn at their computed positions. An arc from A at 65 to a at 97 is labelled plus 32 sets bit 5, and a short arrow from space at 32 to 0 at 48 is labelled plus 16. DEL at 127 closes the 128 codes.">`)
-  s.push(`<text x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c33.teal}">THE ASCII ARITHMETIC MAP - PRINTABLE CODES 32 TO 126</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c33.teal}">THE ASCII ARITHMETIC MAP - PRINTABLE CODES 32 TO 126</text>`)
   blocks.forEach((b) => {
     const bx = codeX(b.from)
     const bw = (b.to - b.from + 1) * scale
     s.push(`<rect x="${bx}" y="${stripY}" width="${bw}" height="${stripH}" fill="${b.fill}" stroke="${b.stroke}" stroke-width="2"/>`)
   })
-  s.push(`<rect x="${x0 - 4}" y="${stripY}" width="${x1 - x0 + 8}" height="${stripH}" rx="6" fill="none" stroke="${c33.ink}" stroke-width="2.2"/>`)
+  s.push(`<rect x="${x0 - 4}" y="${stripY}" width="${x1 - x0 + 8}" height="${stripH}" rx="6" fill="none" stroke="${c33.ink}" stroke-width="2"/>`)
+  /* the DEL cell just past the strip */
+  s.push(`<rect x="666" y="${stripY}" width="40" height="${stripH}" rx="6" fill="${c33.white}" stroke="${c33.warn}" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="686" y="${stripY + 22}" font-size="9.5" text-anchor="middle" font-weight="bold" fill="${c33.warn}">DEL</text>`)
   glyphs.forEach(([g, c]) => {
-    s.push(`<text x="${codeX(c) + scale / 2}" y="${stripY + 22}" font-size="12" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${g}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${codeX(c) + scale / 2}" y="${stripY + 22}" font-size="12" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${g}</text>`)
   })
   /* the +32 case-flip arc, A (65) -> a (97) */
   const axA = codeX(65) + scale / 2
   const axa = codeX(97) + scale / 2
-  s.push(`<path d="M ${axA} ${arcY - 4} Q ${(axA + axa) / 2} ${arcY - 30} ${axa - 8} ${arcY - 4}" fill="none" stroke="${c33.accent}" stroke-width="2.4"/>`)
+  s.push(`<path d="M ${axA} ${arcY - 4} Q ${(axA + axa) / 2} ${arcY - 30} ${axa - 8} ${arcY - 4}" fill="none" stroke="${c33.accent}" stroke-width="2"/>`)
   s.push(`<polygon points="${axa},${arcY - 3} ${axa - 10},${arcY - 12} ${axa - 12},${arcY - 2}" fill="${c33.accent}"/>`)
-  s.push(`<text x="${(axA + axa) / 2}" y="${arcY - 30}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c33.accent}">+32 sets bit 5</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(axA + axa) / 2}" y="${arcY - 30}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c33.accent}">+32 sets bit 5</text>`)
   /* the +16 arrow, space (32) -> 0 (48) */
   const axS = codeX(32) + scale + 2
   const ax0 = codeX(48) - 2
   s.push(`<line x1="${axS}" y1="${arcY}" x2="${ax0}" y2="${arcY}" stroke="${c33.tealInk}" stroke-width="1.8"/>`)
   s.push(`<polygon points="${ax0 + 6},${arcY} ${ax0 - 2},${arcY - 4} ${ax0 - 2},${arcY + 4}" fill="${c33.tealInk}"/>`)
-  s.push(`<text x="${(axS + ax0) / 2}" y="${arcY - 7}" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">+16</text>`)
-  /* the DEL cell just past the strip */
-  s.push(`<rect x="666" y="${stripY}" width="40" height="${stripH}" rx="6" fill="${c33.white}" stroke="${c33.warn}" stroke-width="2"/>`)
-  s.push(`<text x="686" y="${stripY + 22}" font-size="9.5" text-anchor="middle" font-weight="bold" fill="${c33.warn}">DEL</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(axS + ax0) / 2}" y="${arcY - 7}" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">+16</text>`)
   /* landmark ticks + staggered labels */
   const tick = (c: number, yEnd: number): void => {
     s.push(`<line x1="${codeX(c) + scale / 2}" y1="${stripB}" x2="${codeX(c) + scale / 2}" y2="${yEnd}" stroke="${c33.tealInk}" stroke-width="1.5"/>`)
@@ -2229,16 +2233,16 @@ function cf33AsciiMapSvg(): string {
   row1.forEach(([lab, c]) => {
     tick(c, row1Y - 10)
     const lx = c === 127 ? 684 : codeX(c) + scale / 2
-    s.push(`<text x="${lx}" y="${row1Y}" font-size="9.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${lab}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx}" y="${row1Y}" font-size="9.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${lab}</text>`)
   })
   row2.forEach(([lab, c]) => {
     tick(c, row2Y - 10)
-    s.push(`<text x="${codeX(c) + scale / 2}" y="${row2Y}" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">${lab}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${codeX(c) + scale / 2}" y="${row2Y}" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">${lab}</text>`)
   })
-  s.push(`<text x="${W / 2}" y="${legendY}" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">the blocks: digits 48 to 57 - uppercase 65 to 90 - lowercase 97 to 122 - space 32 opens the printables</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${legendY}" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">the blocks: digits 48 to 57 - uppercase 65 to 90 - lowercase 97 to 122 - space 32 opens the printables</text>`)
   s.push(`<rect x="${M}" y="${footY}" width="${W - 2 * M}" height="${footH}" rx="8" fill="${c33.panelA}" stroke="${c33.accent}" stroke-width="1.8"/>`)
-  s.push(`<text x="${W / 2}" y="${footY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">printables run 32 to 126; the case flip is one bit: a = A + 32, so 97 = 65 + 32</text>`)
-  s.push(`<text x="${W / 2}" y="${footY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">digit values: subtract 48 from the code - and DEL at 127 closes the 128</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">printables run 32 to 126; the case flip is one bit: a = A + 32, so 97 = 65 + 32</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">digit values: subtract 48 from the code - and DEL at 127 closes the 128</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2284,28 +2288,28 @@ function cf33Utf8ClassesSvg(): string {
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The four UTF-8 classes as a diagram. The 1-byte class has the single leading pattern 0xxxxxxx covering U+0000 to 007F with 128 code points, the whole of ASCII. The 2-byte class has leading 110xxxxx plus one continuation 10xxxxxx, covering U+0080 to 07FF with 1,920 legal code points of 2,048 patterns. The 3-byte class has leading 1110xxxx plus two continuations, covering U+0800 to FFFF with 63,488 legal code points once the surrogates are excluded. The 4-byte class has leading 11110xxx plus three continuations, covering U+10000 to 10FFFF with 1,048,576 legal code points.">`)
-  s.push(`<text x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c33.teal}">THE FOUR UTF-8 CLASSES - LEADING BYTES ANNOUNCE THE LENGTH</text>`)
-  s.push(`<text x="${M}" y="${colY}" font-size="9.5" text-anchor="start" font-weight="bold" fill="${c33.tealInk}">CLASS</text>`)
-  s.push(`<text x="${cellsX}" y="${colY}" font-size="9.5" text-anchor="start" font-weight="bold" fill="${c33.tealInk}">BYTE PATTERN</text>`)
-  s.push(`<text x="${rangeX}" y="${colY}" font-size="9.5" text-anchor="start" font-weight="bold" fill="${c33.tealInk}">CODE-POINT RANGE</text>`)
-  s.push(`<text x="${cenX}" y="${colY}" font-size="9.5" text-anchor="start" font-weight="bold" fill="${c33.tealInk}">LEGAL CODE POINTS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c33.teal}">THE FOUR UTF-8 CLASSES - LEADING BYTES ANNOUNCE THE LENGTH</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${colY}" font-size="9.5" text-anchor="start" font-weight="bold" fill="${c33.tealInk}">CLASS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cellsX}" y="${colY}" font-size="9.5" text-anchor="start" font-weight="bold" fill="${c33.tealInk}">BYTE PATTERN</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rangeX}" y="${colY}" font-size="9.5" text-anchor="start" font-weight="bold" fill="${c33.tealInk}">CODE-POINT RANGE</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cenX}" y="${colY}" font-size="9.5" text-anchor="start" font-weight="bold" fill="${c33.tealInk}">LEGAL CODE POINTS</text>`)
   rows.forEach((r, ri) => {
     const rowTop = topY + ri * rowH
-    s.push(`<text x="${M}" y="${rowTop + 16}" font-size="12" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.label}</text>`)
-    s.push(`<text x="${M}" y="${rowTop + 32}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.sub}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${rowTop + 16}" font-size="12" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.label}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${rowTop + 32}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.sub}</text>`)
     r.pats.forEach((p, k) => {
       const cx = cellsX + k * stride
       const isLead = k === 0
       s.push(`<rect x="${cx}" y="${rowTop}" width="${cellW}" height="${cellH}" rx="6" fill="${isLead && ri > 0 ? c33.panelA : c33.white}" stroke="${isLead && ri > 0 ? c33.accent : c33.struct}" stroke-width="2"/>`)
-      s.push(`<text x="${cx + cellW / 2}" y="${rowTop + 19.5}" font-size="10" text-anchor="middle" font-family="ui-monospace, monospace" fill="${c33.ink}">${p}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${rowTop + 19.5}" font-size="10" text-anchor="middle" font-family="ui-monospace, monospace" fill="${c33.ink}">${p}</text>`)
     })
-    s.push(`<text x="${rangeX}" y="${rowTop + 19.5}" font-size="10" text-anchor="start" fill="${c33.tealInk}">${r.range}</text>`)
-    s.push(`<text x="${cenX}" y="${rowTop + 15}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.c1}</text>`)
-    s.push(`<text x="${cenX}" y="${rowTop + 31}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.c2}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rangeX}" y="${rowTop + 19.5}" font-size="10" text-anchor="start" fill="${c33.tealInk}">${r.range}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cenX}" y="${rowTop + 15}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.c1}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cenX}" y="${rowTop + 31}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.c2}</text>`)
   })
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${c33.white}" stroke="${c33.teal}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">continuation bytes: the 64 values 10xxxxxx (hex 0x80 to 0xBF) - they never lead, they always follow</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">a leading byte counts its own 1s: 110 announces one follower, 1110 two, 11110 three</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">continuation bytes: the 64 values 10xxxxxx (hex 0x80 to 0xBF) - they never lead, they always follow</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">a leading byte counts its own 1s: 110 announces one follower, 1110 two, 11110 three</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2338,18 +2342,18 @@ function cf33PlacematSvg(): string {
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A sketch of a diner placemat from September 1992 carrying the four UTF-8 class rows: 0xxxxxxx for one byte ASCII unchanged, 110xxxxx followed by 10xxxxxx for two bytes, 1110xxxx with two continuation bytes for three bytes, and 11110xxx with three continuation bytes for four bytes. Two coffee-cup rings stain the corner. The note says Ken Thompson and Rob Pike sketched these rows in a New Jersey diner, the FSS-UTF proposal followed within days, and no placemat survives.">`)
-  s.push(`<rect x="${matX}" y="${matY}" width="${matW}" height="${matH}" rx="14" fill="${c33.paper}" stroke="${c33.ink}" stroke-width="2.5"/>`)
+  s.push(`<rect x="${matX}" y="${matY}" width="${matW}" height="${matH}" rx="14" fill="${c33.paper}" stroke="${c33.ink}" stroke-width="2"/>`)
   s.push(`<rect x="${matX + 7}" y="${matY + 7}" width="${matW - 14}" height="${matH - 14}" rx="10" fill="none" stroke="${c33.ink}" stroke-width="1.4"/>`)
-  s.push(`<circle cx="${ringCx}" cy="${ringCy}" r="${ringR}" fill="none" stroke="${c33.faint}" stroke-width="4"/>`)
-  s.push(`<circle cx="${ringCx - 14}" cy="${ringCy + 12}" r="15" fill="none" stroke="${c33.faint}" stroke-width="3"/>`)
-  s.push(`<text x="${W / 2}" y="${titleY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c33.teal}">A DINER PLACEMAT, SEPTEMBER 1992</text>`)
+  s.push(`<circle cx="${ringCx}" cy="${ringCy}" r="${ringR}" fill="none" stroke="${c33.faint}" stroke-width="2.5"/>`)
+  s.push(`<circle cx="${ringCx - 14}" cy="${ringCy + 12}" r="15" fill="none" stroke="${c33.faint}" stroke-width="2.5"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${titleY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c33.teal}">A DINER PLACEMAT, SEPTEMBER 1992</text>`)
   rows.forEach((r, ri) => {
     const y = rowY0 + ri * rowStep
-    s.push(`<text x="${patX}" y="${y}" font-size="12" text-anchor="start" font-family="ui-monospace, monospace" font-weight="bold" fill="${c33.ink}">${r.pat}</text>`)
-    s.push(`<text x="${meanX}" y="${y}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.mean}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${patX}" y="${y}" font-size="12" text-anchor="start" font-family="ui-monospace, monospace" font-weight="bold" fill="${c33.ink}">${r.pat}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${meanX}" y="${y}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.mean}</text>`)
   })
-  s.push(`<text x="${W / 2}" y="240" font-size="9.5" text-anchor="middle" fill="${c33.ink}">Ken Thompson and Rob Pike sketched these four rows on a placemat in a New Jersey diner</text>`)
-  s.push(`<text x="${W / 2}" y="256" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">the FSS-UTF proposal followed within days - as the participants tell the story; no placemat survives</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="240" font-size="9.5" text-anchor="middle" fill="${c33.ink}">Ken Thompson and Rob Pike sketched these four rows on a placemat in a New Jersey diner</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="256" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">the FSS-UTF proposal followed within days - as the participants tell the story; no placemat survives</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2377,27 +2381,27 @@ function cf33BcdCellSvg(): string {
   const H = footY + footH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two BCD cells of 78. First cell: the bits 0 1 1 1 in four boxes with the weights 8 4 2 1 under them, giving 4 plus 2 plus 1 equals 7. Second cell: the bits 1 0 0 0 with the same weights, giving 8. Digit chips labelled 7 and 8 sit under the cells. A footer notes that pure binary would need only 1001110, seven bits, for the same value.">`)
-  s.push(`<text x="${W / 2}" y="36" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">BCD 78 - ONE CELL PER DIGIT, WEIGHTS 8-4-2-1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="36" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">BCD 78 - ONE CELL PER DIGIT, WEIGHTS 8-4-2-1</text>`)
   bits.forEach((group, gi) => {
     const gx = gi === 0 ? g1X : g2X
     group.forEach((b, k) => {
       const bx = gx + k * stride
       s.push(`<rect x="${bx}" y="${bitsY}" width="${bitW}" height="${bitH}" rx="7" fill="${c33.white}" stroke="${c33.struct}" stroke-width="2"/>`)
-      s.push(`<text x="${bx + bitW / 2}" y="${bitsY + 26}" font-size="16" text-anchor="middle" fill="${c33.ink}">${b}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + bitW / 2}" y="${bitsY + 26}" font-size="16" text-anchor="middle" fill="${c33.ink}">${b}</text>`)
     })
     const gEnd = gx + 3 * stride + bitW
     s.push(`<path d="M ${gx} ${bitsY + bitH + 8} v 7 H ${gEnd} v -7" fill="none" stroke="${c33.tealInk}" stroke-width="1.8"/>`)
     weights.forEach((wt, k) => {
-      s.push(`<text x="${gx + k * stride + bitW / 2}" y="${bitsY + bitH + 30}" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">${wt}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx + k * stride + bitW / 2}" y="${bitsY + bitH + 30}" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">${wt}</text>`)
     })
     const cx = (gx + gEnd) / 2
-    s.push(`<rect x="${cx - chipW / 2}" y="146" width="${chipW}" height="${chipW}" rx="8" fill="${c33.panelA}" stroke="${c33.accent}" stroke-width="2.2"/>`)
-    s.push(`<text x="${cx}" y="169" font-size="16" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${chips[gi]}</text>`)
+    s.push(`<rect x="${cx - chipW / 2}" y="146" width="${chipW}" height="${chipW}" rx="8" fill="${c33.panelA}" stroke="${c33.accent}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="169" font-size="16" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${chips[gi]}</text>`)
   })
-  s.push(`<text x="${W / 2}" y="${annY}" font-size="10" text-anchor="middle" fill="${c33.ink}">cell 0111: 0x8 + 1x4 + 1x2 + 1x1 = 7 - cell 1000: 1x8 = 8</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${annY}" font-size="10" text-anchor="middle" fill="${c33.ink}">cell 0111: 0x8 + 1x4 + 1x2 + 1x1 = 7 - cell 1000: 1x8 = 8</text>`)
   s.push(`<rect x="${M}" y="${footY}" width="${W - 2 * M}" height="${footH}" rx="8" fill="${c33.panelB}" stroke="${c33.conn}" stroke-width="1.8"/>`)
-  s.push(`<text x="${W / 2}" y="${footY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">BCD(78) = 0111 1000, eight bits in two cells</text>`)
-  s.push(`<text x="${W / 2}" y="${footY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">pure binary would need only 1001110 - seven bits - for the same value</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">BCD(78) = 0111 1000, eight bits in two cells</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">pure binary would need only 1001110 - seven bits - for the same value</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2427,26 +2431,26 @@ function cf33AddSixSvg(): string {
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The add-six repair for the BCD sum 27 plus 18. Row one: BCD 27 as cells 0010 0111. Row two: BCD 18 as cells 0001 1000. Row three: the raw sum 0011 1111, whose low cell 1111 equals 15, above 9, so it is invalid and marked in red. Row four: adding six, 1111 plus 0110 equals 1 0101, and the 1 carries into the tens cell. Row five: the result 0100 0101, which is BCD 45, and indeed 27 plus 18 equals 45.">`)
-  s.push(`<text x="${W / 2}" y="34" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">BCD ADDITION - THE ADD-SIX REPAIR (27 + 18)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="34" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">BCD ADDITION - THE ADD-SIX REPAIR (27 + 18)</text>`)
   rows.forEach((r, ri) => {
     const y = rowY0 + ri * rowStep
-    s.push(`<text x="${M}" y="${y + 21}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.label}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${y + 21}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.label}</text>`)
     if (r.kind === 'text') {
-      s.push(`<text x="${c1}" y="${y + 21}" font-size="10.5" text-anchor="start" font-family="ui-monospace, monospace" fill="${c33.ink}">1111 + 0110 = 1 0101</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c1}" y="${y + 21}" font-size="10.5" text-anchor="start" font-family="ui-monospace, monospace" fill="${c33.ink}">1111 + 0110 = 1 0101</text>`)
     } else {
       r.cells.forEach((cell, k) => {
         const cx = k === 0 ? c1 : c2
         const stroke = r.kind === 'bad' && k === 1 ? c33.warn : r.kind === 'good' ? c33.struct : c33.tealInk
         const sw = r.kind === 'bad' && k === 1 ? 2.6 : 2
         s.push(`<rect x="${cx}" y="${y}" width="${cellW}" height="${cellH}" rx="6" fill="${r.kind === 'good' ? c33.panelA : c33.white}" stroke="${stroke}" stroke-width="${sw}"/>`)
-        s.push(`<text x="${cx + cellW / 2}" y="${y + 22}" font-size="13" text-anchor="middle" font-weight="${r.kind === 'good' ? 'bold' : 'normal'}" fill="${c33.ink}">${cell}</text>`)
+        s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${y + 22}" font-size="13" text-anchor="middle" font-weight="${r.kind === 'good' ? 'bold' : 'normal'}" fill="${c33.ink}">${cell}</text>`)
       })
     }
     if (r.note) {
-      s.push(`<text x="${noteX}" y="${y + 21}" font-size="9.5" text-anchor="start" fill="${r.kind === 'bad' ? c33.warn : c33.tealInk}">${r.note}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${noteX}" y="${y + 21}" font-size="9.5" text-anchor="start" fill="${r.kind === 'bad' ? c33.warn : c33.tealInk}">${r.note}</text>`)
     }
   })
-  s.push(`<text x="${W / 2}" y="${checkY}" font-size="10" text-anchor="middle" fill="${c33.ink}">check: 0100 0101 reads as 45 - the arithmetic agrees, 27 + 18 = 45</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${checkY}" font-size="10" text-anchor="middle" fill="${c33.ink}">check: 0100 0101 reads as 45 - the arithmetic agrees, 27 + 18 = 45</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2472,30 +2476,30 @@ function cf33EncodeEacuteSvg(): string {
   const H = footY + footH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Encoding e-acute, U+00E9, in UTF-8. The code point 233 written in 11 bits is 00011101001, shown as eleven bit cells. The bits split into a left group of five, 00011, and a right group of six, 101001. Prepending 110 to the left group gives 11000011, the byte C3. Prepending 10 to the right group gives 10101001, the byte A9. So e-acute encodes as the two bytes C3 A9.">`)
-  s.push(`<text x="${W / 2}" y="34" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">ENCODING E-ACUTE (U+00E9) - THE 2-BYTE CLASS</text>`)
-  s.push(`<text x="${M}" y="64" font-size="10.5" text-anchor="start" fill="${c33.ink}">code point 233 in 11 bits:</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="34" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">ENCODING E-ACUTE (U+00E9) - THE 2-BYTE CLASS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="64" font-size="10.5" text-anchor="start" fill="${c33.ink}">code point 233 in 11 bits:</text>`)
   bitStr.split('').forEach((b, k) => {
     const bx = x0 + k * stride
     const g2 = k >= 5
     s.push(`<rect x="${bx}" y="${bitsY}" width="${bitW}" height="${bitH}" rx="5" fill="${g2 ? c33.panelB : c33.white}" stroke="${g2 ? c33.conn : c33.struct}" stroke-width="2"/>`)
-    s.push(`<text x="${bx + bitW / 2}" y="${bitsY + 20}" font-size="13" text-anchor="middle" fill="${c33.ink}">${b}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + bitW / 2}" y="${bitsY + 20}" font-size="13" text-anchor="middle" fill="${c33.ink}">${b}</text>`)
   })
   const g1End = x0 + 4 * stride + bitW
   const g2X0 = x0 + 5 * stride
   const g2End = x0 + 10 * stride + bitW
   s.push(`<path d="M ${x0} ${bitsY + bitH + 8} v 7 H ${g1End} v -7" fill="none" stroke="${c33.struct}" stroke-width="1.8"/>`)
   s.push(`<path d="M ${g2X0} ${bitsY + bitH + 8} v 7 H ${g2End} v -7" fill="none" stroke="${c33.conn}" stroke-width="1.8"/>`)
-  s.push(`<text x="${(x0 + g1End) / 2}" y="${bitsY + bitH + 32}" font-size="9.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">00011</text>`)
-  s.push(`<text x="${(g2X0 + g2End) / 2}" y="${bitsY + bitH + 32}" font-size="9.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">101001</text>`)
-  s.push(`<text x="${x0}" y="176" font-size="10.5" text-anchor="start" font-family="ui-monospace, monospace" fill="${c33.ink}">prepend 110 -&gt; 110 00011 = 11000011</text>`)
-  s.push(`<rect x="${chipX}" y="156" width="${chipW}" height="${chipH}" rx="7" fill="${c33.panelA}" stroke="${c33.accent}" stroke-width="2.2"/>`)
-  s.push(`<text x="${chipX + chipW / 2}" y="176" font-size="14" text-anchor="middle" font-weight="bold" fill="${c33.ink}">C3</text>`)
-  s.push(`<text x="${x0}" y="208" font-size="10.5" text-anchor="start" font-family="ui-monospace, monospace" fill="${c33.ink}">prepend 10 -&gt; 10 101001 = 10101001</text>`)
-  s.push(`<rect x="${chipX}" y="192" width="${chipW}" height="${chipH}" rx="7" fill="${c33.panelB}" stroke="${c33.conn}" stroke-width="2.2"/>`)
-  s.push(`<text x="${chipX + chipW / 2}" y="212" font-size="14" text-anchor="middle" font-weight="bold" fill="${c33.ink}">A9</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x0 + g1End) / 2}" y="${bitsY + bitH + 32}" font-size="9.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">00011</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(g2X0 + g2End) / 2}" y="${bitsY + bitH + 32}" font-size="9.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">101001</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="176" font-size="10.5" text-anchor="start" font-family="ui-monospace, monospace" fill="${c33.ink}">prepend 110 -&gt; 110 00011 = 11000011</text>`)
+  s.push(`<rect x="${chipX}" y="156" width="${chipW}" height="${chipH}" rx="7" fill="${c33.panelA}" stroke="${c33.accent}" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chipX + chipW / 2}" y="176" font-size="14" text-anchor="middle" font-weight="bold" fill="${c33.ink}">C3</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="208" font-size="10.5" text-anchor="start" font-family="ui-monospace, monospace" fill="${c33.ink}">prepend 10 -&gt; 10 101001 = 10101001</text>`)
+  s.push(`<rect x="${chipX}" y="192" width="${chipW}" height="${chipH}" rx="7" fill="${c33.panelB}" stroke="${c33.conn}" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chipX + chipW / 2}" y="212" font-size="14" text-anchor="middle" font-weight="bold" fill="${c33.ink}">A9</text>`)
   s.push(`<rect x="${M}" y="${footY}" width="${W - 2 * M}" height="${footH}" rx="8" fill="${c33.white}" stroke="${c33.teal}" stroke-width="1.8"/>`)
-  s.push(`<text x="${W / 2}" y="${footY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">e-acute (U+00E9) is 233 = 00011101001 in 11 bits - bytes C3 A9</text>`)
-  s.push(`<text x="${W / 2}" y="${footY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">the 2-byte class: 110 plus five payload bits, then 10 plus six payload bits</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">e-acute (U+00E9) is 233 = 00011101001 in 11 bits - bytes C3 A9</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">the 2-byte class: 110 plus five payload bits, then 10 plus six payload bits</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2522,29 +2526,29 @@ function cf33BitFlipSvg(): string {
   const H = footY + footH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The case flip in ASCII: the seven-bit frames of Q and q. Above the bits run the weights 64, 32, 16, 8, 4, 2, 1. The frame of Q, which is 81, reads 1 0 1 0 0 0 1; the frame of q, which is 113, reads 1 1 1 0 0 0 1. The two frames differ only in the second position from the left, the bit of weight 32 - bit 5 - which is highlighted in both rows. An arrow labelled plus 32 equals set bit 5 connects the rows.">`)
-  s.push(`<text x="${W / 2}" y="34" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">THE CASE FLIP - BIT 5 TOGGLES Q INTO q</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="34" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">THE CASE FLIP - BIT 5 TOGGLES Q INTO q</text>`)
   weights.forEach((wt, k) => {
-    s.push(`<text x="${x0 + k * stride + bitW / 2}" y="58" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">${wt}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + k * stride + bitW / 2}" y="58" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">${wt}</text>`)
   })
   const frame = (bits: string[], y: number): void => {
     bits.forEach((b, k) => {
       const bx = x0 + k * stride
       const hot = k === 1
       s.push(`<rect x="${bx}" y="${y}" width="${bitW}" height="${bitH}" rx="7" fill="${hot ? c33.panelA : c33.white}" stroke="${hot ? c33.accent : c33.struct}" stroke-width="${hot ? 2.6 : 2}"/>`)
-      s.push(`<text x="${bx + bitW / 2}" y="${y + 24}" font-size="16" text-anchor="middle" font-weight="${hot ? 'bold' : 'normal'}" fill="${c33.ink}">${b}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + bitW / 2}" y="${y + 24}" font-size="16" text-anchor="middle" font-weight="${hot ? 'bold' : 'normal'}" fill="${c33.ink}">${b}</text>`)
     })
   }
   frame(frameQ, row1Y)
   frame(frameq, row2Y)
-  s.push(`<text x="${M}" y="${row1Y + 24}" font-size="12" text-anchor="start" font-weight="bold" fill="${c33.ink}">Q = 81</text>`)
-  s.push(`<text x="${M}" y="${row2Y + 24}" font-size="12" text-anchor="start" font-weight="bold" fill="${c33.ink}">q = 113</text>`)
-  s.push(`<line x1="300" y1="${row1Y + bitH + 6}" x2="300" y2="${row2Y - 12}" stroke="${c33.accent}" stroke-width="2.4"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${row1Y + 24}" font-size="12" text-anchor="start" font-weight="bold" fill="${c33.ink}">Q = 81</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${row2Y + 24}" font-size="12" text-anchor="start" font-weight="bold" fill="${c33.ink}">q = 113</text>`)
+  s.push(`<line x1="300" y1="${row1Y + bitH + 6}" x2="300" y2="${row2Y - 12}" stroke="${c33.accent}" stroke-width="2"/>`)
   s.push(`<polygon points="300,${row2Y - 4} 294,${row2Y - 14} 306,${row2Y - 14}" fill="${c33.accent}"/>`)
-  s.push(`<text x="322" y="136" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c33.accent}">+32 = set bit 5</text>`)
-  s.push(`<text x="${W / 2}" y="${annY}" font-size="10" text-anchor="middle" fill="${c33.ink}">1010001 = 64 + 16 + 1 = 81 - 1110001 = 64 + 32 + 16 + 1 = 113</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="322" y="136" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c33.accent}">+32 = set bit 5</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${annY}" font-size="10" text-anchor="middle" fill="${c33.ink}">1010001 = 64 + 16 + 1 = 81 - 1110001 = 64 + 32 + 16 + 1 = 113</text>`)
   s.push(`<rect x="${M}" y="${footY}" width="${W - 2 * M}" height="${footH}" rx="8" fill="${c33.panelA}" stroke="${c33.accent}" stroke-width="1.8"/>`)
-  s.push(`<text x="${W / 2}" y="${footY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">the frames differ in exactly one position - bit 5, worth 32</text>`)
-  s.push(`<text x="${W / 2}" y="${footY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">81 + 32 = 113, and XOR with 32 flips the case either way</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">the frames differ in exactly one position - bit 5, worth 32</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">81 + 32 = 113, and XOR with 32 flips the case either way</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2569,13 +2573,13 @@ function cf33ByteStripSvg(): string {
   const H = footY + footH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The UTF-8 bytes of the string A equals rupee. Seven byte cells carry the hex codes 41, 20, 3D, 20, E2, 82, B9. Under them: A, space, equals, space, then the rupee sign as one leading byte E2 with two continuation bytes 82 and B9. A bracket groups the first four cells as 4 ASCII bytes; another bracket groups the last three as 3 rupee bytes. The census: 4 plus 3 equals 7 bytes; in decimal the bytes are 65, 32, 61, 32, 226, 130, 185.">`)
-  s.push(`<text x="${W / 2}" y="34" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">THE UTF-8 BYTES OF THE STRING A = RUPEE</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="34" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">THE UTF-8 BYTES OF THE STRING A = RUPEE</text>`)
   hexes.forEach((h, k) => {
     const cx = x0 + k * stride
     const isAscii = k < 4
     s.push(`<rect x="${cx}" y="${cellsY}" width="${cellW}" height="${cellH}" rx="6" fill="${isAscii ? c33.white : c33.panelB}" stroke="${isAscii ? c33.struct : c33.conn}" stroke-width="2"/>`)
-    s.push(`<text x="${cx + cellW / 2}" y="${cellsY + 24}" font-size="13" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${h}</text>`)
-    s.push(`<text x="${cx + cellW / 2}" y="${cellsY + cellH + 16}" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">${names[k]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${cellsY + 24}" font-size="13" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${h}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${cellsY + cellH + 16}" font-size="9.5" text-anchor="middle" fill="${c33.tealInk}">${names[k]}</text>`)
   })
   const g1x1 = x0 - 4
   const g1x2 = x0 + 3 * stride + cellW + 4
@@ -2583,12 +2587,12 @@ function cf33ByteStripSvg(): string {
   const g2x2 = x0 + 6 * stride + cellW + 4
   s.push(`<path d="M ${g1x1} 128 v 7 H ${g1x2} v -7" fill="none" stroke="${c33.struct}" stroke-width="2"/>`)
   s.push(`<path d="M ${g2x1} 128 v 7 H ${g2x2} v -7" fill="none" stroke="${c33.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${(g1x1 + g1x2) / 2}" y="152" font-size="10" text-anchor="middle" font-weight="bold" fill="${c33.ink}">4 ASCII bytes</text>`)
-  s.push(`<text x="${(g2x1 + g2x2) / 2}" y="152" font-size="10" text-anchor="middle" font-weight="bold" fill="${c33.ink}">3 rupee bytes</text>`)
-  s.push(`<text x="${W / 2}" y="${censY}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">the census: 4 ASCII bytes + 3 rupee bytes = 7 bytes</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(g1x1 + g1x2) / 2}" y="152" font-size="10" text-anchor="middle" font-weight="bold" fill="${c33.ink}">4 ASCII bytes</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(g2x1 + g2x2) / 2}" y="152" font-size="10" text-anchor="middle" font-weight="bold" fill="${c33.ink}">3 rupee bytes</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${censY}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">the census: 4 ASCII bytes + 3 rupee bytes = 7 bytes</text>`)
   s.push(`<rect x="${M}" y="${footY}" width="${W - 2 * M}" height="${footH}" rx="8" fill="${c33.white}" stroke="${c33.teal}" stroke-width="1.8"/>`)
-  s.push(`<text x="${W / 2}" y="${footY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">in decimal the bytes are 65 32 61 32 226 130 185</text>`)
-  s.push(`<text x="${W / 2}" y="${footY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">one character - the rupee - costs three bytes: length is a property of the encoding</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 19}" font-size="10" text-anchor="middle" fill="${c33.ink}">in decimal the bytes are 65 32 61 32 226 130 185</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 36}" font-size="10" text-anchor="middle" fill="${c33.tealInk}">one character - the rupee - costs three bytes: length is a property of the encoding</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -2621,19 +2625,19 @@ function cf33EncodeSmileySvg(): string {
   const H = footY + footH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Encoding the slightly-smiling face, U+1F642, in UTF-8. The code point 128,578 written in 21 bits is 000011111011001000010, shown as twenty-one bit cells. The bits split into four groups: 000, then 011111, then 011001, then 000010. Prepending 11110 to the first group gives 11110000, the byte F0. Prepending 10 to each of the other groups gives 10011111, 10011001 and 10000010 - the bytes 9F, 99 and 82. So the smiley encodes as the four bytes F0 9F 99 82.">`)
-  s.push(`<text x="${W / 2}" y="34" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">ENCODING THE SMILEY (U+1F642) - THE 4-BYTE CLASS</text>`)
-  s.push(`<text x="${M}" y="62" font-size="10.5" text-anchor="start" fill="${c33.ink}">code point 128,578 in 21 bits:</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="34" font-size="11.5" text-anchor="middle" letter-spacing="1.5" font-weight="bold" fill="${c33.teal}">ENCODING THE SMILEY (U+1F642) - THE 4-BYTE CLASS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="62" font-size="10.5" text-anchor="start" fill="${c33.ink}">code point 128,578 in 21 bits:</text>`)
   bitStr.split('').forEach((b, k) => {
     const bx = x0 + k * stride
     const gi = groups.findIndex((g) => k >= g.from && k <= g.to)
     s.push(`<rect x="${bx}" y="${bitsY}" width="${bitW}" height="${bitH}" rx="4" fill="${gi % 2 === 0 ? c33.white : c33.panelB}" stroke="${gi === 0 ? c33.accent : c33.conn}" stroke-width="1.8"/>`)
-    s.push(`<text x="${bx + bitW / 2}" y="${bitsY + 19}" font-size="12" text-anchor="middle" fill="${c33.ink}">${b}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + bitW / 2}" y="${bitsY + 19}" font-size="12" text-anchor="middle" fill="${c33.ink}">${b}</text>`)
   })
   groups.forEach((g) => {
     const gx1 = x0 + g.from * stride
     const gx2 = x0 + g.to * stride + bitW
     s.push(`<path d="M ${gx1} ${bitsY + bitH + 7} v 6 H ${gx2} v -6" fill="none" stroke="${c33.tealInk}" stroke-width="1.6"/>`)
-    s.push(`<text x="${(gx1 + gx2) / 2}" y="${bitsY + bitH + 28}" font-size="9.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${g.pay}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(gx1 + gx2) / 2}" y="${bitsY + bitH + 28}" font-size="9.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${g.pay}</text>`)
   })
   const asm = [
     { text: '11110 + 000 -&gt; 11110000', chip: 'F0' },
@@ -2643,12 +2647,12 @@ function cf33EncodeSmileySvg(): string {
   ]
   asm.forEach((r, ri) => {
     const y = rowsY[ri]
-    s.push(`<text x="${x0}" y="${y + 18}" font-size="10" text-anchor="start" font-family="ui-monospace, monospace" fill="${c33.ink}">${r.text}</text>`)
-    s.push(`<rect x="${chipX}" y="${y}" width="${chipW}" height="${chipH}" rx="6" fill="${ri === 0 ? c33.panelA : c33.panelB}" stroke="${ri === 0 ? c33.accent : c33.conn}" stroke-width="2.2"/>`)
-    s.push(`<text x="${chipX + chipW / 2}" y="${y + 18}" font-size="13" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${r.chip}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="${y + 18}" font-size="10" text-anchor="start" font-family="ui-monospace, monospace" fill="${c33.ink}">${r.text}</text>`)
+    s.push(`<rect x="${chipX}" y="${y}" width="${chipW}" height="${chipH}" rx="6" fill="${ri === 0 ? c33.panelA : c33.panelB}" stroke="${ri === 0 ? c33.accent : c33.conn}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chipX + chipW / 2}" y="${y + 18}" font-size="13" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${r.chip}</text>`)
   })
   s.push(`<rect x="${M}" y="${footY}" width="${W - 2 * M}" height="${footH}" rx="8" fill="${c33.white}" stroke="${c33.teal}" stroke-width="1.8"/>`)
-  s.push(`<text x="${W / 2}" y="${footY + 25}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">the smiley U+1F642 = 128,578 encodes as the four bytes F0 9F 99 82</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${footY + 25}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c33.ink}">the smiley U+1F642 = 128,578 encodes as the four bytes F0 9F 99 82</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3308,20 +3312,20 @@ function cf34RateLadderSvg(): string {
   const H = stripY + stripH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The three-media rate ladder on a logarithmic scale. Text typing bills 5 bytes per second. CD stereo sound bills 176,400 bytes per second, which is 35,280 times typing. Raw 1080p30 video bills 186,624,000 bytes per second, about 1,058 times sound and 37,324,800 times typing. Bar lengths are log-scaled, so each equal step of length is a tenfold step of rate.">`)
-  s.push(`<text x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c34.teal}">THE RATE LADDER - ONE MULTIPLICATION, THREE UNIFORMS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c34.teal}">THE RATE LADDER - ONE MULTIPLICATION, THREE UNIFORMS</text>`)
   rows.forEach((r, ri) => {
     const y = topY + ri * rowStep
     const w = len(r.rate)
-    s.push(`<text x="${M}" y="${y + 12}" font-size="11" text-anchor="start" font-weight="bold" fill="${c34.ink}">${r.name}</text>`)
-    s.push(`<text x="${M}" y="${y + 26}" font-size="9.5" text-anchor="start" fill="${c34.tealInk}">${r.sub}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${y + 12}" font-size="11" text-anchor="start" font-weight="bold" fill="${c34.ink}">${r.name}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${y + 26}" font-size="9.5" text-anchor="start" fill="${c34.tealInk}">${r.sub}</text>`)
     s.push(`<rect x="${barX0}" y="${y}" width="${maxBarW}" height="${barH}" rx="5" fill="${c34.white}" stroke="${c34.mid}" stroke-width="1" stroke-dasharray="3 3"/>`)
     s.push(`<rect x="${barX0}" y="${y}" width="${w.toFixed(1)}" height="${barH}" rx="5" fill="${r.fill}" stroke="${c34.ink}" stroke-width="1.4"/>`)
-    s.push(`<text x="${valX}" y="${y + 13}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c34.ink}">${r.rateTxt}</text>`)
-    s.push(`<text x="${valX}" y="${y + 27}" font-size="9.5" text-anchor="start" fill="${c34.tealInk}">${r.note}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${valX}" y="${y + 13}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c34.ink}">${r.rateTxt}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${valX}" y="${y + 27}" font-size="9.5" text-anchor="start" fill="${c34.tealInk}">${r.note}</text>`)
   })
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${c34.panelB}" stroke="${c34.conn}" stroke-width="1.6"/>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 24}" font-size="10" text-anchor="middle" fill="${c34.ink}">the rungs of the ladder: sound is 35,280 x typing; video is 37,324,800 x typing and about 1,058 x sound</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 44}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">bar lengths are log-scaled - each equal step of length is a tenfold step of rate</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 24}" font-size="10" text-anchor="middle" fill="${c34.ink}">the rungs of the ladder: sound is 35,280 x typing; video is 37,324,800 x typing and about 1,058 x sound</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 44}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">bar lengths are log-scaled - each equal step of length is a tenfold step of rate</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3348,23 +3352,23 @@ function cf34SamplingMeterSvg(): string {
   const H = stripY + stripH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The sampling meter: a smooth wave of three cycles carrying 24 sample dots at equal intervals of time, with vertical stems from the midline to each dot. The dot heights are all the machine keeps. The strip below carries the CD census: 294 PAL active lines x 50 fields per second x 3 samples per line equals 44,100 samples per second, each riding 2 bytes on each of 2 channels, so 44,100 x 2 x 2 = 176,400 bytes per second.">`)
-  s.push(`<text x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c34.teal}">THE SAMPLING METER - THE WAVE BECOMES A LIST OF NUMBERS</text>`)
-  s.push(`<text x="${W / 2}" y="${subY}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">three cycles, 24 sample dots - eight dots per cycle - at equal intervals of time</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c34.teal}">THE SAMPLING METER - THE WAVE BECOMES A LIST OF NUMBERS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${subY}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">three cycles, 24 sample dots - eight dots per cycle - at equal intervals of time</text>`)
   s.push(`<line x1="${x0 - 10}" y1="${midY}" x2="${x1 + 10}" y2="${midY}" stroke="${c34.mid}" stroke-width="1.2" stroke-dasharray="4 3"/>`)
   let d = ''
   for (let x = x0; x <= x1; x += 3) d += (d === '' ? 'M' : ' L') + `${x.toFixed(1)} ${waveY(x).toFixed(1)}`
-  s.push(`<path d="${d}" fill="none" stroke="${c34.teal}" stroke-width="2.4"/>`)
+  s.push(`<path d="${d}" fill="none" stroke="${c34.teal}" stroke-width="2"/>`)
   for (let i = 0; i < N; i++) {
     const x = x0 + (span * i) / N
     const y = waveY(x)
     s.push(`<line x1="${x.toFixed(1)}" y1="${midY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c34.conn}" stroke-width="1.1"/>`)
     s.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${c34.accent}" stroke="${c34.ink}" stroke-width="1"/>`)
   }
-  s.push(`<text x="${(x0 + x1) / 2}" y="${midY + A + 22}" font-size="10" text-anchor="middle" fill="${c34.ink}">the machine keeps only the dot heights - one number per dot</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x0 + x1) / 2}" y="${midY + A + 22}" font-size="10" text-anchor="middle" fill="${c34.ink}">the machine keeps only the dot heights - one number per dot</text>`)
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${c34.panelA}" stroke="${c34.accent}" stroke-width="1.6"/>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 24}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c34.ink}">the CD census: 294 PAL active lines x 50 fields x 3 samples per line = 44,100 samples/s</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 44}" font-size="10" text-anchor="middle" fill="${c34.ink}">each sample rides 2 bytes on each of 2 channels: 44,100 x 2 x 2 = 176,400 B/s</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 62}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">samples sit about 22.7 microseconds apart; 2.205 dots land on each 20,000 Hz cycle</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 24}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c34.ink}">the CD census: 294 PAL active lines x 50 fields x 3 samples per line = 44,100 samples/s</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 44}" font-size="10" text-anchor="middle" fill="${c34.ink}">each sample rides 2 bytes on each of 2 channels: 44,100 x 2 x 2 = 176,400 B/s</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 62}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">samples sit about 22.7 microseconds apart; 2.205 dots land on each 20,000 Hz cycle</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3397,8 +3401,8 @@ function cf34PixelZoomSvg(): string {
   const H = stripY + stripH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The pixel grid zoomed. On the left a small image grid of 8 columns by 5 rows of cells; one cell in the middle is highlighted. On the right that single cell is blown up and split into three byte-cells labelled R, G and B, each 8 bits - one byte each, three bytes per pixel. Under the big cell a bracket reads one pixel = 3 bytes = 24 bits. The strip below: each byte-cell names 256 levels, so 256 x 256 x 256 = 2 to the 24 = 16,777,216 colours from one cell; a gray cell needs only one byte and names 256 levels.">`)
-  s.push(`<text x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c34.teal}">THE PIXEL GRID, ZOOMED: ONE CELL AND ITS THREE BYTES</text>`)
-  s.push(`<text x="${W / 2}" y="${subY}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">a 1920 x 1080 grid is this picture with 2,073,600 cells - here only 8 x 5 are drawn</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c34.teal}">THE PIXEL GRID, ZOOMED: ONE CELL AND ITS THREE BYTES</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${subY}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">a 1920 x 1080 grid is this picture with 2,073,600 cells - here only 8 x 5 are drawn</text>`)
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const isHl = r === hlRow && c === hlCol
@@ -3409,7 +3413,7 @@ function cf34PixelZoomSvg(): string {
   const hy = gy + hlRow * cell
   s.push(`<line x1="${hx + cell}" y1="${hy}" x2="${bx}" y2="${by}" stroke="${c34.accent}" stroke-width="1.4" stroke-dasharray="4 3"/>`)
   s.push(`<line x1="${hx + cell}" y1="${hy + cell}" x2="${bx}" y2="${by + bh}" stroke="${c34.accent}" stroke-width="1.4" stroke-dasharray="4 3"/>`)
-  s.push(`<text x="${gx}" y="${gy + ROWS * cell + 18}" font-size="9.5" text-anchor="start" fill="${c34.tealInk}">the image grid: 8 x 5 cells</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx}" y="${gy + ROWS * cell + 18}" font-size="9.5" text-anchor="start" fill="${c34.tealInk}">the image grid: 8 x 5 cells</text>`)
   s.push(`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="${c34.white}" stroke="${c34.ink}" stroke-width="1.6"/>`)
   const letters = ['R', 'G', 'B']
   const fills = [c34.accent, c34.struct, c34.teal]
@@ -3418,14 +3422,14 @@ function cf34PixelZoomSvg(): string {
     const y = by + 26
     const h = bh - 26 - pad
     s.push(`<rect x="${x.toFixed(1)}" y="${y}" width="${bwb.toFixed(1)}" height="${h}" rx="6" fill="${fills[i]}" stroke="${c34.ink}" stroke-width="1.2"/>`)
-    s.push(`<text x="${(x + bwb / 2).toFixed(1)}" y="${y + h / 2 - 4}" font-size="13" text-anchor="middle" font-weight="bold" fill="${c34.white}">${letters[i]}</text>`)
-    s.push(`<text x="${(x + bwb / 2).toFixed(1)}" y="${y + h / 2 + 16}" font-size="10" text-anchor="middle" fill="${c34.white}">8 bits</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x + bwb / 2).toFixed(1)}" y="${y + h / 2 - 4}" font-size="13" text-anchor="middle" font-weight="bold" fill="${c34.white}">${letters[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x + bwb / 2).toFixed(1)}" y="${y + h / 2 + 16}" font-size="10" text-anchor="middle" fill="${c34.white}">8 bits</text>`)
   }
-  s.push(`<text x="${bx + bw / 2}" y="${by + 18}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">one pixel, opened up</text>`)
-  s.push(`<text x="${bx + bw / 2}" y="${by + bh + 20}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c34.ink}">one pixel = 3 bytes = 24 bits</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + bw / 2}" y="${by + 18}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">one pixel, opened up</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + bw / 2}" y="${by + bh + 20}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c34.ink}">one pixel = 3 bytes = 24 bits</text>`)
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${c34.panelB}" stroke="${c34.conn}" stroke-width="1.6"/>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 24}" font-size="10" text-anchor="middle" fill="${c34.ink}">each byte-cell names 256 levels: 256 x 256 x 256 = 2 to the 24 = 16,777,216 colours from one cell</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 44}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">a gray cell needs only one byte - 256 levels; RGB needs three - 16,777,216</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 24}" font-size="10" text-anchor="middle" fill="${c34.ink}">each byte-cell names 256 levels: 256 x 256 x 256 = 2 to the 24 = 16,777,216 colours from one cell</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 44}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">a gray cell needs only one byte - 256 levels; RGB needs three - 16,777,216</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3455,26 +3459,26 @@ function cf34CdTimelineSvg(): string {
   const H = stripY + stripH + M
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The CD timeline. In 1979 the Sony PCM-1600 PCM adaptor recorded digital sound onto U-matic video tape, which is where the 44,100 rate was inherited from. In 1980 the Red Book standard was agreed by Sony and Philips, and Sony's 16-bit depth of 65,536 loudness levels won over Philips' 14-bit depth of 16,384. On 1 October 1982 the Sony CDP-101 shipped as the first CD player, and Billy Joel's 52nd Street was the first album released on CD. The strip below: the 74-minute disc census, 4,440 seconds at 176,400 bytes per second equals 783,216,000 bytes.">`)
-  s.push(`<text x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c34.teal}">THE CD TIMELINE - FROM VIDEO TAPE TO THE SHOP SHELF</text>`)
-  s.push(`<text x="${W / 2}" y="${subY}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">three years from adaptor to player; two from Red Book to shop</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${headY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c34.teal}">THE CD TIMELINE - FROM VIDEO TAPE TO THE SHOP SHELF</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${subY}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">three years from adaptor to player; two from Red Book to shop</text>`)
   s.push(`<line x1="${x0}" y1="${lineY}" x2="${x1 + 6}" y2="${lineY}" stroke="${c34.ink}" stroke-width="2"/>`)
   s.push(`<line x1="${x1 + 6}" y1="${lineY}" x2="${x1 - 4}" y2="${lineY - 6}" stroke="${c34.ink}" stroke-width="2"/>`)
   s.push(`<line x1="${x1 + 6}" y1="${lineY}" x2="${x1 - 4}" y2="${lineY + 6}" stroke="${c34.ink}" stroke-width="2"/>`)
+  s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${c34.panelA}" stroke="${c34.accent}" stroke-width="1.6"/>`)
   marks.forEach((mk) => {
     const x = tx(mk.t)
     s.push(`<line x1="${x.toFixed(1)}" y1="${lineY - 8}" x2="${x.toFixed(1)}" y2="${lineY + 8}" stroke="${c34.ink}" stroke-width="2"/>`)
     s.push(`<circle cx="${x.toFixed(1)}" cy="${lineY}" r="5" fill="${c34.accent}" stroke="${c34.ink}" stroke-width="1.2"/>`)
     if (mk.above) {
-      s.push(`<text x="${x.toFixed(1)}" y="${lineY - 66}" font-size="11" text-anchor="middle" font-weight="bold" fill="${c34.accent}">${mk.head}</text>`)
-      mk.lines.forEach((ln, i) => s.push(`<text x="${x.toFixed(1)}" y="${lineY - 50 + i * 14}" font-size="9.5" text-anchor="middle" fill="${c34.ink}">${ln}</text>`))
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x.toFixed(1)}" y="${lineY - 66}" font-size="11" text-anchor="middle" font-weight="bold" fill="${c34.accent}">${mk.head}</text>`)
+      mk.lines.forEach((ln, i) => s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x.toFixed(1)}" y="${lineY - 50 + i * 14}" font-size="9.5" text-anchor="middle" fill="${c34.ink}">${ln}</text>`))
     } else {
-      s.push(`<text x="${x.toFixed(1)}" y="${lineY + 26}" font-size="11" text-anchor="middle" font-weight="bold" fill="${c34.accent}">${mk.head}</text>`)
-      mk.lines.forEach((ln, i) => s.push(`<text x="${x.toFixed(1)}" y="${lineY + 42 + i * 14}" font-size="9.5" text-anchor="middle" fill="${c34.ink}">${ln}</text>`))
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x.toFixed(1)}" y="${lineY + 26}" font-size="11" text-anchor="middle" font-weight="bold" fill="${c34.accent}">${mk.head}</text>`)
+      mk.lines.forEach((ln, i) => s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x.toFixed(1)}" y="${lineY + 42 + i * 14}" font-size="9.5" text-anchor="middle" fill="${c34.ink}">${ln}</text>`))
     }
   })
-  s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${c34.panelA}" stroke="${c34.accent}" stroke-width="1.6"/>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 26}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.ink}">why 44,100? PAL video ran 294 active lines x 50 fields x 3 samples per line</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 46}" font-size="10" text-anchor="middle" fill="${c34.ink}">the 74-minute disc: 4,440 s x 176,400 B/s = 783,216,000 B of sound</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 26}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.ink}">why 44,100? PAL video ran 294 active lines x 50 fields x 3 samples per line</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 46}" font-size="10" text-anchor="middle" fill="${c34.ink}">the 74-minute disc: 4,440 s x 176,400 B/s = 783,216,000 B of sound</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3498,15 +3502,15 @@ function cf34GrayStripSvg(): string {
   const bh = 56
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The gray-frame census in four boxes joined by arrows. A 640 by 480 grid holds 307,200 cells. At one byte each - 256 gray levels - the bill is 307,200 bytes, which is exactly 300 KiB and 0.29296875 MiB. No channels to multiply for gray.">`)
-  s.push(`<text x="${W / 2}" y="30" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">THE GRAY-FRAME CENSUS: 640 x 480, EIGHT BITS DEEP</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="30" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">THE GRAY-FRAME CENSUS: 640 x 480, EIGHT BITS DEEP</text>`)
   boxes.forEach((b, i) => {
     const x = M + i * (bw + gap)
     s.push(`<rect x="${x.toFixed(1)}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="${i === 3 ? c34.panelB : c34.white}" stroke="${i === 3 ? c34.conn : c34.ink}" stroke-width="1.5"/>`)
-    s.push(`<text x="${(x + bw / 2).toFixed(1)}" y="${by + 23}" font-size="11" text-anchor="middle" font-weight="bold" fill="${c34.ink}">${b.t1}</text>`)
-    s.push(`<text x="${(x + bw / 2).toFixed(1)}" y="${by + 42}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">${b.t2}</text>`)
-    if (i < 3) s.push(`<text x="${(x + bw + gap / 2).toFixed(1)}" y="${by + 34}" font-size="12" text-anchor="middle" font-weight="bold" fill="${c34.accent}">></text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x + bw / 2).toFixed(1)}" y="${by + 23}" font-size="11" text-anchor="middle" font-weight="bold" fill="${c34.ink}">${b.t1}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x + bw / 2).toFixed(1)}" y="${by + 42}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">${b.t2}</text>`)
+    if (i < 3) s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x + bw + gap / 2).toFixed(1)}" y="${by + 34}" font-size="12" text-anchor="middle" font-weight="bold" fill="${c34.accent}">></text>`)
   })
-  s.push(`<text x="${W / 2}" y="${H - 14}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">one byte per cell, no channels to multiply - 307,200 B = 300 KiB = 0.29296875 MiB exactly</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 14}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">one byte per cell, no channels to multiply - 307,200 B = 300 KiB = 0.29296875 MiB exactly</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3525,18 +3529,18 @@ function cf34FrameMiBSvg(): string {
   const qs = sq / 2
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The 1024 by 768 RGB frame census drawn as area blocks: two full 1 MiB squares and one quarter-square of half the side, showing 2.25 MiB exactly. The notes read: 786,432 cells times 3 bytes equals 2,359,296 bytes; divided by 1,048,576 gives 2.25 MiB with no rounding.">`)
-  s.push(`<text x="${W / 2}" y="26" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">1024 x 768 x 3 = 2,359,296 B = 2.25 MiB - EXACTLY</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="26" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">1024 x 768 x 3 = 2,359,296 B = 2.25 MiB - EXACTLY</text>`)
   s.push(`<rect x="${x0}" y="${y0}" width="${sq}" height="${sq}" fill="${c34.struct}" stroke="${c34.ink}" stroke-width="1.4"/>`)
   s.push(`<rect x="${x0 + sq + gap}" y="${y0}" width="${sq}" height="${sq}" fill="${c34.teal}" stroke="${c34.ink}" stroke-width="1.4"/>`)
   s.push(`<rect x="${x0 + 2 * (sq + gap)}" y="${y0}" width="${qs}" height="${qs}" fill="${c34.conn}" stroke="${c34.ink}" stroke-width="1.4"/>`)
-  s.push(`<text x="${x0 + sq / 2}" y="${y0 + sq + 20}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.ink}">1 MiB</text>`)
-  s.push(`<text x="${x0 + sq + gap + sq / 2}" y="${y0 + sq + 20}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.ink}">1 MiB</text>`)
-  s.push(`<text x="${x0 + 2 * (sq + gap) + qs / 2}" y="${y0 + sq + 20}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.ink}">quarter MiB</text>`)
-  s.push(`<text x="470" y="${y0 + 18}" font-size="10.5" text-anchor="start" fill="${c34.ink}">786,432 cells x 3 bytes</text>`)
-  s.push(`<text x="470" y="${y0 + 40}" font-size="10.5" text-anchor="start" fill="${c34.ink}">= 2,359,296 B</text>`)
-  s.push(`<text x="470" y="${y0 + 62}" font-size="10.5" text-anchor="start" fill="${c34.ink}">/ 1,048,576</text>`)
-  s.push(`<text x="470" y="${y0 + 84}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c34.ink}">= 2.25 MiB, no rounding</text>`)
-  s.push(`<text x="${W / 2}" y="${H - 12}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">the quarter block is half a side each way - a quarter of the area, 262,144 B</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + sq / 2}" y="${y0 + sq + 20}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.ink}">1 MiB</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + sq + gap + sq / 2}" y="${y0 + sq + 20}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.ink}">1 MiB</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + 2 * (sq + gap) + qs / 2}" y="${y0 + sq + 20}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.ink}">quarter MiB</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="${y0 + 18}" font-size="10.5" text-anchor="start" fill="${c34.ink}">786,432 cells x 3 bytes</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="${y0 + 40}" font-size="10.5" text-anchor="start" fill="${c34.ink}">= 2,359,296 B</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="${y0 + 62}" font-size="10.5" text-anchor="start" fill="${c34.ink}">/ 1,048,576</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="${y0 + 84}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c34.ink}">= 2.25 MiB, no rounding</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 12}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">the quarter block is half a side each way - a quarter of the area, 262,144 B</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3562,27 +3566,27 @@ function cf34Utf8CostStripSvg(): string {
   const y16 = 148
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The costing strip for the six-character line k a space equals space ka, where ka stands for the Devanagari letter. The UTF-8 row has five one-byte cells and one three-byte cell, total 9 bytes. The UTF-16 row has six two-byte cells, total 12 bytes. Every code point of the line sits on the Basic Multilingual Plane, so UTF-16 charges 2 bytes each.">`)
-  s.push(`<text x="${W / 2}" y="28" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">ONE LINE, TWO BILLS: k a sp = sp ka (ka = the Devanagari letter)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="28" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">ONE LINE, TWO BILLS: k a sp = sp ka (ka = the Devanagari letter)</text>`)
   let cx = u8x0
   cells.forEach((c) => {
     const w = c.b * unit
-    s.push(`<text x="${(cx + w / 2).toFixed(1)}" y="${y8 - 8}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">${c.ch}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(cx + w / 2).toFixed(1)}" y="${y8 - 8}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">${c.ch}</text>`)
     s.push(`<rect x="${cx.toFixed(1)}" y="${y8}" width="${w}" height="${h}" rx="4" fill="${c.b === 3 ? c34.accent : c34.struct}" stroke="${c34.ink}" stroke-width="1.2"/>`)
-    s.push(`<text x="${(cx + w / 2).toFixed(1)}" y="${y8 + 24}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.white}">${c.b} B</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(cx + w / 2).toFixed(1)}" y="${y8 + 24}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.white}">${c.b} B</text>`)
     cx += w
   })
-  s.push(`<text x="40" y="${y8 + 24}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c34.ink}">UTF-8</text>`)
-  s.push(`<text x="${W - 40}" y="${y8 + 24}" font-size="10.5" text-anchor="end" font-weight="bold" fill="${c34.ink}">9 bytes</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="${y8 + 24}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c34.ink}">UTF-8</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W - 40}" y="${y8 + 24}" font-size="10.5" text-anchor="end" font-weight="bold" fill="${c34.ink}">9 bytes</text>`)
   cx = u16x0
   cells.forEach((c) => {
-    s.push(`<text x="${(cx + u16w / 2).toFixed(1)}" y="${y16 - 8}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">${c.ch}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(cx + u16w / 2).toFixed(1)}" y="${y16 - 8}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">${c.ch}</text>`)
     s.push(`<rect x="${cx.toFixed(1)}" y="${y16}" width="${u16w}" height="${h}" rx="4" fill="${c34.teal}" stroke="${c34.ink}" stroke-width="1.2"/>`)
-    s.push(`<text x="${(cx + u16w / 2).toFixed(1)}" y="${y16 + 24}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.white}">2 B</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(cx + u16w / 2).toFixed(1)}" y="${y16 + 24}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.white}">2 B</text>`)
     cx += u16w
   })
-  s.push(`<text x="40" y="${y16 + 24}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c34.ink}">UTF-16</text>`)
-  s.push(`<text x="${W - 40}" y="${y16 + 24}" font-size="10.5" text-anchor="end" font-weight="bold" fill="${c34.ink}">12 bytes</text>`)
-  s.push(`<text x="${W / 2}" y="${H - 12}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">the Devanagari cell rides the 3-byte class in UTF-8, but only 2 bytes in UTF-16</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="${y16 + 24}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c34.ink}">UTF-16</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W - 40}" y="${y16 + 24}" font-size="10.5" text-anchor="end" font-weight="bold" fill="${c34.ink}">12 bytes</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 12}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">the Devanagari cell rides the 3-byte class in UTF-8, but only 2 bytes in UTF-16</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3603,26 +3607,26 @@ function cf34GuardBandSvg(): string {
   const stripH = 40
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Nyquist guard-band strip on a frequency axis from 0 to 24,000 hertz. Hearing spans 0 to 20,000 hertz. The CD sampling rate of 44,100 has Nyquist limit 22,050, so the band from 20,000 to 22,050 is a guard band of 2,050 hertz. A 23,000 hertz tone sampled at 44,100 folds back to 44,100 minus 23,000, which is 21,100 hertz - inside hearing, inside the guard band.">`)
-  s.push(`<text x="${W / 2}" y="30" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">THE GUARD BAND: 22,050 - 20,000 = 2,050 Hz OF SAFETY</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="30" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">THE GUARD BAND: 22,050 - 20,000 = 2,050 Hz OF SAFETY</text>`)
   s.push(`<rect x="${fx(0).toFixed(1)}" y="${stripY}" width="${(fx(20000) - fx(0)).toFixed(1)}" height="${stripH}" fill="${c34.panelB}" stroke="${c34.ink}" stroke-width="1"/>`)
   s.push(`<rect x="${fx(20000).toFixed(1)}" y="${stripY}" width="${(fx(22050) - fx(20000)).toFixed(1)}" height="${stripH}" fill="${c34.faint}" stroke="${c34.ink}" stroke-width="1"/>`)
   s.push(`<rect x="${fx(22050).toFixed(1)}" y="${stripY}" width="${(fx(24000) - fx(22050)).toFixed(1)}" height="${stripH}" fill="${c34.white}" stroke="${c34.ink}" stroke-width="1"/>`)
-  s.push(`<text x="${(fx(10000)).toFixed(1)}" y="${stripY + 24}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.ink}">hearing: 20 Hz to 20,000 Hz</text>`)
-  s.push(`<text x="${((fx(20000) + fx(22050)) / 2).toFixed(1)}" y="${stripY - 8}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">guard band 2,050 Hz</text>`)
-  s.push(`<text x="${((fx(22050) + fx(24000)) / 2).toFixed(1)}" y="${stripY + 24}" font-size="9.5" text-anchor="middle" fill="${c34.warn}">beyond</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(fx(10000)).toFixed(1)}" y="${stripY + 24}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.ink}">hearing: 20 Hz to 20,000 Hz</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${((fx(20000) + fx(22050)) / 2).toFixed(1)}" y="${stripY - 8}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">guard band 2,050 Hz</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${((fx(22050) + fx(24000)) / 2).toFixed(1)}" y="${stripY + 24}" font-size="9.5" text-anchor="middle" fill="${c34.warn}">beyond</text>`)
   s.push(`<line x1="${fx(20000).toFixed(1)}" y1="${stripY + stripH}" x2="${fx(20000).toFixed(1)}" y2="${stripY + stripH + 10}" stroke="${c34.ink}" stroke-width="1.4"/>`)
   s.push(`<line x1="${fx(22050).toFixed(1)}" y1="${stripY + stripH}" x2="${fx(22050).toFixed(1)}" y2="${stripY + stripH + 10}" stroke="${c34.ink}" stroke-width="1.4"/>`)
-  s.push(`<text x="${fx(0).toFixed(1)}" y="${stripY + stripH + 26}" font-size="9.5" text-anchor="middle" fill="${c34.ink}">0</text>`)
-  s.push(`<text x="${fx(20000).toFixed(1)}" y="${stripY + stripH + 26}" font-size="9.5" text-anchor="middle" fill="${c34.ink}">20,000</text>`)
-  s.push(`<text x="${fx(24000).toFixed(1)}" y="${stripY + stripH + 26}" font-size="9.5" text-anchor="middle" fill="${c34.ink}">24,000 Hz</text>`)
-  s.push(`<text x="${fx(22050).toFixed(1)}" y="${stripY + stripH + 44}" font-size="9.5" text-anchor="middle" fill="${c34.accent}">22,050 - the Nyquist limit</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${fx(0).toFixed(1)}" y="${stripY + stripH + 26}" font-size="9.5" text-anchor="middle" fill="${c34.ink}">0</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${fx(20000).toFixed(1)}" y="${stripY + stripH + 26}" font-size="9.5" text-anchor="middle" fill="${c34.ink}">20,000</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${fx(24000).toFixed(1)}" y="${stripY + stripH + 26}" font-size="9.5" text-anchor="middle" fill="${c34.ink}">24,000 Hz</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${fx(22050).toFixed(1)}" y="${stripY + stripH + 44}" font-size="9.5" text-anchor="middle" fill="${c34.accent}">22,050 - the Nyquist limit</text>`)
   const xa = fx(23000)
   const xb = fx(21100)
   s.push(`<circle cx="${xa.toFixed(1)}" cy="52" r="4" fill="${c34.warn}" stroke="${c34.ink}" stroke-width="1"/>`)
   s.push(`<circle cx="${xb.toFixed(1)}" cy="52" r="4" fill="${c34.accent}" stroke="${c34.ink}" stroke-width="1"/>`)
   s.push(`<path d="M ${xa.toFixed(1)} 52 Q ${((xa + xb) / 2).toFixed(1)} 68 ${xb.toFixed(1)} 52" fill="none" stroke="${c34.warn}" stroke-width="1.6"/>`)
-  s.push(`<text x="${((xa + xb) / 2 + 6).toFixed(1)}" y="46" font-size="9.5" text-anchor="middle" fill="${c34.warn}">a 23,000 Hz tone folds to 21,100 Hz</text>`)
-  s.push(`<text x="${W / 2}" y="${H - 10}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">44,100 - 23,000 = 21,100 Hz: the alias lands inside hearing - the guard band is the moat</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${((xa + xb) / 2 + 6).toFixed(1)}" y="46" font-size="9.5" text-anchor="middle" fill="${c34.warn}">a 23,000 Hz tone folds to 21,100 Hz</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 10}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">44,100 - 23,000 = 21,100 Hz: the alias lands inside hearing - the guard band is the moat</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3646,18 +3650,18 @@ function cf34CardFillSvg(): string {
   const tickStep = (10 * PHOTO / CAP) * barW
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The 2 GiB card as a fill bar of capacity 2,147,483,648 bytes. Fifty-nine photos of 36,000,000 bytes fill 2,124,000,000 bytes - 98.9 per cent of the bar - leaving a sliver of 23,483,648 bytes. Tick marks every ten photos. The sixtieth photo cannot fit.">`)
-  s.push(`<text x="${W / 2}" y="30" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">HOW MANY 12 MP PHOTOS FIT ON A 2 GiB CARD?</text>`)
-  s.push(`<text x="${barX}" y="${barY - 10}" font-size="10" text-anchor="start" fill="${c34.tealInk}">2 GiB = 2,147,483,648 B</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="30" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">HOW MANY 12 MP PHOTOS FIT ON A 2 GiB CARD?</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX}" y="${barY - 10}" font-size="10" text-anchor="start" fill="${c34.tealInk}">2 GiB = 2,147,483,648 B</text>`)
   s.push(`<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="6" fill="${c34.white}" stroke="${c34.ink}" stroke-width="1.5"/>`)
   s.push(`<rect x="${barX}" y="${barY}" width="${fillW.toFixed(1)}" height="${barH}" rx="6" fill="${c34.struct}" stroke="${c34.ink}" stroke-width="1.5"/>`)
   for (let k = 1; k <= 5; k++) {
     const x = barX + k * tickStep
     s.push(`<line x1="${x.toFixed(1)}" y1="${barY + barH}" x2="${x.toFixed(1)}" y2="${barY + barH + 7}" stroke="${c34.ink}" stroke-width="1.2"/>`)
-    s.push(`<text x="${x.toFixed(1)}" y="${barY + barH + 20}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">${k * 10}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x.toFixed(1)}" y="${barY + barH + 20}" font-size="9.5" text-anchor="middle" fill="${c34.tealInk}">${k * 10}</text>`)
   }
-  s.push(`<text x="${(barX + fillW / 2).toFixed(1)}" y="${barY + 22}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.white}">59 photos x 36,000,000 B = 2,124,000,000 B</text>`)
-  s.push(`<text x="${W - M}" y="${barY + barH + 20}" font-size="9.5" text-anchor="end" fill="${c34.warn}">left over: 23,483,648 B</text>`)
-  s.push(`<text x="${W / 2}" y="${H - 10}" font-size="10" text-anchor="middle" fill="${c34.ink}">the 60th photo needs 36,000,000 B but only 23,483,648 remain - so 59 fit, with 98.9 per cent of the card used</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(barX + fillW / 2).toFixed(1)}" y="${barY + 22}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.white}">59 photos x 36,000,000 B = 2,124,000,000 B</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W - M}" y="${barY + barH + 20}" font-size="9.5" text-anchor="end" fill="${c34.warn}">left over: 23,483,648 B</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 10}" font-size="10" text-anchor="middle" fill="${c34.ink}">the 60th photo needs 36,000,000 B but only 23,483,648 remain - so 59 fit, with 98.9 per cent of the card used</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -3678,18 +3682,18 @@ function cf34DownloadBarsSvg(): string {
   const barH = 30
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two time bars. The video itself is one minute of raw 1080p30. The download of that minute over a 100 megabit per second link takes 895.7952 seconds, about 14.93 minutes, because the stream bills 1.492992 gigabits per second - 14.92992 lanes of the link. The download bar is about fifteen times longer than the video bar.">`)
-  s.push(`<text x="${W / 2}" y="30" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">ONE MINUTE OF RAW 1080p30 ON A 100 Mbit/s LINK</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="30" font-size="11" text-anchor="middle" letter-spacing="1" font-weight="bold" fill="${c34.teal}">ONE MINUTE OF RAW 1080p30 ON A 100 Mbit/s LINK</text>`)
   rows.forEach((r) => {
     const w = r.mins * scale
-    s.push(`<text x="16" y="${r.y + 20}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c34.ink}">${r.name}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="${r.y + 20}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c34.ink}">${r.name}</text>`)
     s.push(`<rect x="${barX}" y="${r.y}" width="${w.toFixed(1)}" height="${barH}" rx="5" fill="${r.fill}" stroke="${c34.ink}" stroke-width="1.4"/>`)
     if (r.mins === 1) {
-      s.push(`<text x="${(barX + w + 10).toFixed(1)}" y="${r.y + 20}" font-size="10" text-anchor="start" font-weight="bold" fill="${c34.ink}">${r.txt}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(barX + w + 10).toFixed(1)}" y="${r.y + 20}" font-size="10" text-anchor="start" font-weight="bold" fill="${c34.ink}">${r.txt}</text>`)
     } else {
-      s.push(`<text x="${(barX + w / 2).toFixed(1)}" y="${r.y + 20}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.white}">${r.txt}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(barX + w / 2).toFixed(1)}" y="${r.y + 20}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c34.white}">${r.txt}</text>`)
     }
   })
-  s.push(`<text x="${W / 2}" y="${H - 12}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">the stream bills 1.492992 Gbit/s - 14.92992 lanes of a 100 Mbit/s link, all day, every frame</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 12}" font-size="10" text-anchor="middle" fill="${c34.tealInk}">the stream bills 1.492992 Gbit/s - 14.92992 lanes of a 100 Mbit/s link, all day, every frame</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -4251,33 +4255,33 @@ function cf35TwoDoorsSvg(): string {
   const H = 320
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f35}" role="img" aria-label="One file enters two doors. The lossless door, in green, promises that every bit returns and the decoded copy is identical, the home of text, code, ZIP, PNG, GIF, run-length encoding and Huffman. The lossy door, in orange, warns that some bits never return and the decode is only a close copy, the home of photos and music: JPEG, MP3 and most video. The input file shown is the ten-character witness AABBCCCCCD.">`)
-  s.push(`<text x="${W / 2}" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.tealInk}">ONE FILE, TWO DOORS - THE SHARPEST LINE IN THE CHAPTER</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.tealInk}">ONE FILE, TWO DOORS - THE SHARPEST LINE IN THE CHAPTER</text>`)
   /* the file, left */
   s.push(`<rect x="24" y="126" width="150" height="68" rx="6" fill="${c35.panelA}" stroke="${c35.conn}" stroke-width="2"/>`)
-  s.push(`<text x="99" y="148" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.ink}">THE FILE</text>`)
-  s.push(`<text x="99" y="166" text-anchor="middle" font-size="11" fill="${c35.tealInk}">AABBCCCCCD</text>`)
-  s.push(`<text x="99" y="182" text-anchor="middle" font-size="9.5" fill="${c35.ink}">10 characters</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="99" y="148" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.ink}">THE FILE</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="99" y="166" text-anchor="middle" font-size="11" fill="${c35.tealInk}">AABBCCCCCD</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="99" y="182" text-anchor="middle" font-size="9.5" fill="${c35.ink}">10 characters</text>`)
   /* arrows */
   s.push(`<line x1="178" y1="150" x2="242" y2="94" stroke="${c35.mid}" stroke-width="2"/>`)
   s.push(`<polygon points="250,88 236,96 244,102" fill="${c35.mid}"/>`)
   s.push(`<line x1="178" y1="170" x2="242" y2="226" stroke="${c35.conn}" stroke-width="2"/>`)
   s.push(`<polygon points="250,232 236,224 244,218" fill="${c35.conn}"/>`)
   /* door 1: lossless */
-  s.push(`<rect x="250" y="44" width="180" height="84" rx="6" fill="${c35.white}" stroke="${c35.struct}" stroke-width="2.5"/>`)
-  s.push(`<text x="340" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.ink}">LOSSLESS</text>`)
-  s.push(`<text x="340" y="92" text-anchor="middle" font-size="10.5" fill="${c35.ink}">every bit returns</text>`)
-  s.push(`<text x="340" y="108" text-anchor="middle" font-size="9.5" fill="${c35.tealInk}">decode: identical</text>`)
-  s.push(`<text x="446" y="78" text-anchor="start" font-size="10" fill="${c35.tealInk}">the home of text and code:</text>`)
-  s.push(`<text x="446" y="96" text-anchor="start" font-size="10" fill="${c35.ink}">ZIP, PNG, GIF, RLE, Huffman</text>`)
-  s.push(`<text x="340" y="148" text-anchor="middle" font-size="9.5" fill="${c35.ink}">out: the original, bit for bit</text>`)
+  s.push(`<rect x="250" y="44" width="180" height="84" rx="6" fill="${c35.white}" stroke="${c35.struct}" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.ink}">LOSSLESS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="92" text-anchor="middle" font-size="10.5" fill="${c35.ink}">every bit returns</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="108" text-anchor="middle" font-size="9.5" fill="${c35.tealInk}">decode: identical</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="78" text-anchor="start" font-size="10" fill="${c35.tealInk}">the home of text and code:</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="96" text-anchor="start" font-size="10" fill="${c35.ink}">ZIP, PNG, GIF, RLE, Huffman</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="148" text-anchor="middle" font-size="9.5" fill="${c35.ink}">out: the original, bit for bit</text>`)
   /* door 2: lossy */
-  s.push(`<rect x="250" y="188" width="180" height="84" rx="6" fill="${c35.white}" stroke="${c35.accent}" stroke-width="2.5"/>`)
-  s.push(`<text x="340" y="216" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.accent}">LOSSY</text>`)
-  s.push(`<text x="340" y="236" text-anchor="middle" font-size="10.5" fill="${c35.ink}">some bits never return</text>`)
-  s.push(`<text x="340" y="252" text-anchor="middle" font-size="9.5" fill="${c35.tealInk}">decode: a close copy</text>`)
-  s.push(`<text x="446" y="222" text-anchor="start" font-size="10" fill="${c35.tealInk}">the home of photos and music:</text>`)
-  s.push(`<text x="446" y="240" text-anchor="start" font-size="10" fill="${c35.ink}">JPEG, MP3, most video</text>`)
-  s.push(`<text x="340" y="292" text-anchor="middle" font-size="9.5" fill="${c35.ink}">out: a close copy, some bits gone</text>`)
+  s.push(`<rect x="250" y="188" width="180" height="84" rx="6" fill="${c35.white}" stroke="${c35.accent}" stroke-width="2"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="216" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.accent}">LOSSY</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="236" text-anchor="middle" font-size="10.5" fill="${c35.ink}">some bits never return</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="252" text-anchor="middle" font-size="9.5" fill="${c35.tealInk}">decode: a close copy</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="222" text-anchor="start" font-size="10" fill="${c35.tealInk}">the home of photos and music:</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="240" text-anchor="start" font-size="10" fill="${c35.ink}">JPEG, MP3, most video</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="292" text-anchor="middle" font-size="9.5" fill="${c35.ink}">out: a close copy, some bits gone</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -4299,7 +4303,7 @@ function cf35HuffmanTreeSvg(): string {
   const d = { x: 685, y: 338, w: '1' }
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f35}" role="img" aria-label="The Huffman tree for the alphabet A with weight 5, B with weight 2, C with weight 1 and D with weight 1. The root carries weight 9. Its 0 edge leads straight to A at depth 1; its 1 edge leads to a weight-4 node, whose 0 edge leads to B at depth 2 and whose 1 edge leads to a weight-2 node, whose 0 edge leads to C at depth 3 and whose 1 edge leads to D at depth 3. So the codewords are A equals 0, B equals 10, C equals 110, D equals 111, and the total cost is 5 times 1 plus 2 times 2 plus 1 times 3 plus 1 times 3 equals 15 bits, against 18 for a fixed 2-bit code.">`)
-  s.push(`<text x="${W / 2}" y="26" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${c35.tealInk}">THE HUFFMAN TREE FOR A:5, B:2, C:1, D:1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="26" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${c35.tealInk}">THE HUFFMAN TREE FOR A:5, B:2, C:1, D:1</text>`)
   const edge = (p: { x: number; y: number }, q: { x: number; y: number }) =>
     s.push(`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="${c35.mid}" stroke-width="2"/>`)
   edge(root, a); edge(root, n4); edge(n4, b); edge(n4, n2); edge(n2, c); edge(n2, d)
@@ -4308,17 +4312,17 @@ function cf35HuffmanTreeSvg(): string {
   bit(243, 116, '0'); bit(462, 116, '1'); bit(468, 206, '0'); bit(602, 206, '1'); bit(596, 291, '0'); bit(674, 291, '1')
   const node = (n: { x: number; y: number; w: string }, leaf: boolean) => {
     s.push(`<circle cx="${n.x}" cy="${n.y}" r="${R}" fill="${leaf ? c35.panelB : c35.white}" stroke="${leaf ? c35.conn : c35.teal}" stroke-width="2"/>`)
-    s.push(`<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">${n.w}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">${n.w}</text>`)
   }
   node(root, false); node(a, true); node(n4, false); node(b, true); node(n2, false); node(c, true); node(d, true)
-  s.push(`<text x="36" y="172" text-anchor="start" font-size="9.5" fill="${c35.tealInk}">depth 1</text>`)
-  s.push(`<text x="36" y="256" text-anchor="start" font-size="9.5" fill="${c35.tealInk}">depth 2</text>`)
-  s.push(`<text x="36" y="342" text-anchor="start" font-size="9.5" fill="${c35.tealInk}">depth 3</text>`)
-  s.push(`<text x="150" y="200" text-anchor="middle" font-size="10" fill="${c35.ink}">A wears 0 - depth 1</text>`)
-  s.push(`<text x="420" y="284" text-anchor="middle" font-size="10" fill="${c35.ink}">B wears 10 - depth 2</text>`)
-  s.push(`<text x="575" y="370" text-anchor="middle" font-size="10" fill="${c35.ink}">C wears 110</text>`)
-  s.push(`<text x="680" y="370" text-anchor="middle" font-size="10" fill="${c35.ink}">D wears 111</text>`)
-  s.push(`<text x="${W / 2}" y="394" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.tealInk}">5x1 + 2x2 + 1x3 + 1x3 = 15 bits - a fixed 2-bit code would cost 18</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="172" text-anchor="start" font-size="9.5" fill="${c35.tealInk}">depth 1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="256" text-anchor="start" font-size="9.5" fill="${c35.tealInk}">depth 2</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="342" text-anchor="start" font-size="9.5" fill="${c35.tealInk}">depth 3</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="200" text-anchor="middle" font-size="10" fill="${c35.ink}">A wears 0 - depth 1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="284" text-anchor="middle" font-size="10" fill="${c35.ink}">B wears 10 - depth 2</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="370" text-anchor="middle" font-size="10" fill="${c35.ink}">C wears 110</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="370" text-anchor="middle" font-size="10" fill="${c35.ink}">D wears 111</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="394" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.tealInk}">5x1 + 2x2 + 1x3 + 1x3 = 15 bits - a fixed 2-bit code would cost 18</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -4335,27 +4339,27 @@ function cf35JpegGridSvg(): string {
   const RH = 216 /* 9 rows of 24 - a true 16:9 */
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f35}" role="img" aria-label="The 1920 by 1080 luma plane tiled by 8 by 8 blocks. The grid rectangle is drawn 16 to 9, with faint lattice lines suggesting the tiling. Annotations: 240 block columns, because 1920 divided by 8 is 240; 135 block rows, because 1080 divided by 8 is 135; 240 times 135 equals 32,400 blocks, each holding 8 by 8 equals 64 samples, multiplying back to exactly 2,073,600 samples. 4:2:0 chroma subsampling halves the colour bill from 12 samples to 6 per 2 by 2 area, so the frame totals 3,110,400 samples of the RGB 6,220,800. One 8 by 8 block is magnified at the right.">`)
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${c35.tealInk}">THE 1080p LUMA PLANE AS 8 x 8 BLOCKS</text>`)
-  s.push(`<text x="232" y="48" text-anchor="middle" font-size="10" fill="${c35.ink}">the 1920 x 1080 luma plane</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${c35.tealInk}">THE 1080p LUMA PLANE AS 8 x 8 BLOCKS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="232" y="48" text-anchor="middle" font-size="10" fill="${c35.ink}">the 1920 x 1080 luma plane</text>`)
   s.push(`<rect x="${RX}" y="${RY}" width="${RW}" height="${RH}" fill="${c35.white}" stroke="${c35.ink}" stroke-width="2"/>`)
   for (let k = 1; k <= 7; k++) s.push(`<line x1="${RX + 48 * k}" y1="${RY}" x2="${RX + 48 * k}" y2="${RY + RH}" stroke="${c35.faint}" stroke-width="1"/>`)
   for (let k = 1; k <= 8; k++) s.push(`<line x1="${RX}" y1="${RY + 24 * k}" x2="${RX + RW}" y2="${RY + 24 * k}" stroke="${c35.faint}" stroke-width="1"/>`)
   s.push(`<rect x="232" y="128" width="48" height="24" fill="none" stroke="${c35.accent}" stroke-width="2"/>`)
-  s.push(`<text x="232" y="290" text-anchor="middle" font-size="10.5" fill="${c35.ink}">240 block columns = 1920 / 8</text>`)
-  s.push(`<text x="232" y="310" text-anchor="middle" font-size="10.5" fill="${c35.ink}">135 block rows = 1080 / 8</text>`)
-  s.push(`<text x="232" y="330" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${c35.tealInk}">240 x 135 = 32,400 blocks, each 8 x 8 = 64 samples</text>`)
-  s.push(`<text x="452" y="80" text-anchor="start" font-size="11" font-weight="bold" fill="${c35.ink}">THE CENSUS</text>`)
-  s.push(`<text x="452" y="106" text-anchor="start" font-size="11" fill="${c35.ink}">240 x 135 = 32,400 blocks</text>`)
-  s.push(`<text x="452" y="132" text-anchor="start" font-size="11" fill="${c35.ink}">each block is 8 x 8 = 64 samples</text>`)
-  s.push(`<text x="452" y="158" text-anchor="start" font-size="11" fill="${c35.ink}">32,400 x 64 = 2,073,600 samples</text>`)
-  s.push(`<text x="452" y="184" text-anchor="start" font-size="11" fill="${c35.conn}">4:2:0 halves the colour bill:</text>`)
-  s.push(`<text x="452" y="210" text-anchor="start" font-size="11" fill="${c35.conn}">12 samples become 6 per 2 x 2 area</text>`)
-  s.push(`<text x="452" y="236" text-anchor="start" font-size="11" fill="${c35.ink}">frame: 3,110,400 of 6,220,800</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="232" y="290" text-anchor="middle" font-size="10.5" fill="${c35.ink}">240 block columns = 1920 / 8</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="232" y="310" text-anchor="middle" font-size="10.5" fill="${c35.ink}">135 block rows = 1080 / 8</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="232" y="330" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${c35.tealInk}">240 x 135 = 32,400 blocks, each 8 x 8 = 64 samples</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="80" text-anchor="start" font-size="11" font-weight="bold" fill="${c35.ink}">THE CENSUS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="106" text-anchor="start" font-size="11" fill="${c35.ink}">240 x 135 = 32,400 blocks</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="132" text-anchor="start" font-size="11" fill="${c35.ink}">each block is 8 x 8 = 64 samples</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="158" text-anchor="start" font-size="11" fill="${c35.ink}">32,400 x 64 = 2,073,600 samples</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="184" text-anchor="start" font-size="11" fill="${c35.conn}">4:2:0 halves the colour bill:</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="210" text-anchor="start" font-size="11" fill="${c35.conn}">12 samples become 6 per 2 x 2 area</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="236" text-anchor="start" font-size="11" fill="${c35.ink}">frame: 3,110,400 of 6,220,800</text>`)
   for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
     const fill = i === 0 && j === 0 ? c35.panelA : c35.white
     s.push(`<rect x="${470 + 11 * i}" y="${262 + 11 * j}" width="11" height="11" fill="${fill}" stroke="${c35.tealInk}" stroke-width="0.5"/>`)
   }
-  s.push(`<text x="514" y="364" text-anchor="middle" font-size="10" fill="${c35.ink}">one block magnified: 64 samples</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="364" text-anchor="middle" font-size="10" fill="${c35.ink}">one block magnified: 64 samples</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -4378,19 +4382,19 @@ function cf35RatioLadderSvg(): string {
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f35}" role="img" aria-label="Bar chart of one 210-second song stored three ways. CD audio: 37,044,000 bytes, which is 35.3279 MiB. MP3 at 320 kbit/s: 8,400,000 bytes, which is 4.41 times smaller. MP3 at 128 kbit/s: 3,360,000 bytes, which is 11.025 times smaller. Bar lengths are drawn from the true byte counts.">`)
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${c35.tealInk}">ONE 210-SECOND SONG, THREE FILES</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${c35.tealInk}">ONE 210-SECOND SONG, THREE FILES</text>`)
   bars.forEach((b, i) => {
     const y = 56 + i * 54
     const w = FULL * (b.bytes / cd)
     s.push(`<rect x="${X0}" y="${y}" width="${w.toFixed(1)}" height="34" fill="${b.fill}" rx="3"/>`)
-    s.push(`<text x="18" y="${y + 22}" text-anchor="start" font-size="11" fill="${c35.ink}">${b.label}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="18" y="${y + 22}" text-anchor="start" font-size="11" fill="${c35.ink}">${b.label}</text>`)
     if (b.inside) {
-      s.push(`<text x="${X0 + w - 8}" y="${y + 22}" text-anchor="end" font-size="10.5" fill="${c35.white}">${b.value}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + w - 8}" y="${y + 22}" text-anchor="end" font-size="10.5" fill="${c35.white}">${b.value}</text>`)
     } else {
-      s.push(`<text x="${X0 + w + 10}" y="${y + 22}" text-anchor="start" font-size="10.5" fill="${c35.ink}">${b.value}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + w + 10}" y="${y + 22}" text-anchor="start" font-size="10.5" fill="${c35.ink}">${b.value}</text>`)
     }
   })
-  s.push(`<text x="${W / 2}" y="226" text-anchor="middle" font-size="10" fill="${c35.tealInk}">bar lengths from the true byte counts</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="226" text-anchor="middle" font-size="10" fill="${c35.tealInk}">bar lengths from the true byte counts</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -4406,18 +4410,18 @@ function cf35RleStripSvg(): string {
   const cell = 40
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f35}" role="img" aria-label="Run-length encoding of MMMOOOOOOT. The before row shows ten cells: three M, six O, one T. The after row shows six cells: the pairs 3M, 6O, 1T. Ten characters become six, a ratio of 1.67.">`)
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.tealInk}">RLE ON THE WITNESS MMMOOOOOOT</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.tealInk}">RLE ON THE WITNESS MMMOOOOOOT</text>`)
   for (let i = 0; i < top.length; i++) {
     const fill = top[i] === 'M' ? c35.panelB : top[i] === 'O' ? c35.panelA : c35.white
     s.push(`<rect x="${40 + cell * i}" y="48" width="${cell}" height="40" fill="${fill}" stroke="${c35.tealInk}" stroke-width="1"/>`)
-    s.push(`<text x="${40 + cell * i + cell / 2}" y="74" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.ink}">${top[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${40 + cell * i + cell / 2}" y="74" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.ink}">${top[i]}</text>`)
   }
-  s.push(`<text x="452" y="72" text-anchor="start" font-size="10.5" fill="${c35.ink}">before: 10 characters</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="72" text-anchor="start" font-size="10.5" fill="${c35.ink}">before: 10 characters</text>`)
   for (let i = 0; i < bot.length; i++) {
     s.push(`<rect x="${40 + cell * i}" y="104" width="${cell}" height="40" fill="${c35.white}" stroke="${c35.conn}" stroke-width="1.5"/>`)
-    s.push(`<text x="${40 + cell * i + cell / 2}" y="130" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">${bot[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${40 + cell * i + cell / 2}" y="130" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">${bot[i]}</text>`)
   }
-  s.push(`<text x="292" y="128" text-anchor="start" font-size="10.5" fill="${c35.ink}">after: 6 characters - ratio 1.67</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="128" text-anchor="start" font-size="10.5" fill="${c35.ink}">after: 6 characters - ratio 1.67</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -4427,7 +4431,7 @@ function cf35HuffSmallSvg(): string {
   const H = 250
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f35}" role="img" aria-label="Huffman tree for A weight 5, B weight 3, C weight 1. The root carries 9. Its 0 edge leads to A at depth 1; its 1 edge leads to a weight-4 node, whose 0 edge leads to B at depth 2 and whose 1 edge leads to C at depth 2. Codewords: A is 0, B is 10, C is 11.">`)
-  s.push(`<text x="${W / 2}" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.tealInk}">HUFFMAN TREE FOR A:5, B:3, C:1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.tealInk}">HUFFMAN TREE FOR A:5, B:3, C:1</text>`)
   s.push(`<line x1="280" y1="58" x2="100" y2="138" stroke="${c35.mid}" stroke-width="2"/>`)
   s.push(`<line x1="280" y1="58" x2="430" y2="138" stroke="${c35.mid}" stroke-width="2"/>`)
   s.push(`<line x1="430" y1="138" x2="350" y2="212" stroke="${c35.mid}" stroke-width="2"/>`)
@@ -4437,18 +4441,18 @@ function cf35HuffSmallSvg(): string {
   s.push(`<text x="378" y="171" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.conn}" stroke="${c35.paper}" stroke-width="3" paint-order="stroke">0</text>`)
   s.push(`<text x="477" y="171" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.conn}" stroke="${c35.paper}" stroke-width="3" paint-order="stroke">1</text>`)
   s.push(`<circle cx="280" cy="58" r="18" fill="${c35.white}" stroke="${c35.teal}" stroke-width="2"/>`)
-  s.push(`<text x="280" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">9</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">9</text>`)
   s.push(`<circle cx="100" cy="138" r="17" fill="${c35.panelB}" stroke="${c35.conn}" stroke-width="2"/>`)
-  s.push(`<text x="100" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">5</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">5</text>`)
   s.push(`<circle cx="430" cy="138" r="17" fill="${c35.white}" stroke="${c35.teal}" stroke-width="2"/>`)
-  s.push(`<text x="430" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">4</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">4</text>`)
   s.push(`<circle cx="350" cy="212" r="16" fill="${c35.panelB}" stroke="${c35.conn}" stroke-width="2"/>`)
-  s.push(`<text x="350" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">3</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">3</text>`)
   s.push(`<circle cx="500" cy="212" r="16" fill="${c35.panelB}" stroke="${c35.conn}" stroke-width="2"/>`)
-  s.push(`<text x="500" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">1</text>`)
-  s.push(`<text x="100" y="166" text-anchor="middle" font-size="10" fill="${c35.ink}">A: code 0, depth 1</text>`)
-  s.push(`<text x="350" y="240" text-anchor="middle" font-size="10" fill="${c35.ink}">B: code 10, depth 2</text>`)
-  s.push(`<text x="498" y="240" text-anchor="middle" font-size="10" fill="${c35.ink}">C: code 11, depth 2</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.ink}">1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="166" text-anchor="middle" font-size="10" fill="${c35.ink}">A: code 0, depth 1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="240" text-anchor="middle" font-size="10" fill="${c35.ink}">B: code 10, depth 2</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="498" y="240" text-anchor="middle" font-size="10" fill="${c35.ink}">C: code 11, depth 2</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -4466,18 +4470,18 @@ function cf35LzwDictSvg(): string {
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f35}" role="img" aria-label="LZW trace on XYZXYZXYZ. Six codes are emitted: X, Y, Z, XY, ZX, YZ. The dictionary gains five entries in order: XY, YZ, ZX, XYZ, ZXY. Nine characters ride out as six codes.">`)
-  s.push(`<text x="${W / 2}" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.tealInk}">LZW ON XYZXYZXYZ - THE DICTIONARY GROWS</text>`)
-  s.push(`<text x="70" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.ink}">Step</text>`)
-  s.push(`<text x="190" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.ink}">Code out</text>`)
-  s.push(`<text x="400" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.ink}">Dictionary gains</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.tealInk}">LZW ON XYZXYZXYZ - THE DICTIONARY GROWS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.ink}">Step</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.ink}">Code out</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.ink}">Dictionary gains</text>`)
   rows.forEach((r, i) => {
     const y = 58 + i * 26
     s.push(`<rect x="40" y="${y}" width="480" height="24" fill="${i % 2 === 0 ? c35.white : c35.panelB}"/>`)
-    s.push(`<text x="70" y="${y + 16.5}" text-anchor="middle" font-size="10.5" fill="${c35.tealInk}">${r[0]}</text>`)
-    s.push(`<text x="190" y="${y + 16.5}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${c35.ink}">${r[1]}</text>`)
-    s.push(`<text x="400" y="${y + 16.5}" text-anchor="middle" font-size="10.5" fill="${c35.ink}">${r[2]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="${y + 16.5}" text-anchor="middle" font-size="10.5" fill="${c35.tealInk}">${r[0]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="${y + 16.5}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${c35.ink}">${r[1]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="${y + 16.5}" text-anchor="middle" font-size="10.5" fill="${c35.ink}">${r[2]}</text>`)
   })
-  s.push(`<text x="${W / 2}" y="224" text-anchor="middle" font-size="10" fill="${c35.tealInk}">9 characters in, 6 codes out</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="224" text-anchor="middle" font-size="10" fill="${c35.tealInk}">9 characters in, 6 codes out</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -4491,15 +4495,15 @@ function cf35Ratio192Svg(): string {
   const FULL = 470
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f35}" role="img" aria-label="A 180-second song at CD rate bills 31,752,000 bytes; the same song as a 192 kbit/s MP3 bills 4,320,000 bytes. The ratio is 7.35. Both bars are the same 180 seconds of music.">`)
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.tealInk}">A 180-SECOND SONG AT 192 KBIT/S</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.tealInk}">A 180-SECOND SONG AT 192 KBIT/S</text>`)
   s.push(`<rect x="${X0}" y="54" width="${FULL}" height="34" rx="3" fill="${c35.teal}"/>`)
-  s.push(`<text x="18" y="75" text-anchor="start" font-size="11" fill="${c35.ink}">CD audio</text>`)
-  s.push(`<text x="${X0 + FULL - 8}" y="75" text-anchor="end" font-size="10.5" fill="${c35.white}">31,752,000 B</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="18" y="75" text-anchor="start" font-size="11" fill="${c35.ink}">CD audio</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + FULL - 8}" y="75" text-anchor="end" font-size="10.5" fill="${c35.white}">31,752,000 B</text>`)
   const w2 = FULL * (mp3 / cd)
   s.push(`<rect x="${X0}" y="108" width="${w2.toFixed(1)}" height="34" rx="3" fill="${c35.conn}"/>`)
-  s.push(`<text x="18" y="129" text-anchor="start" font-size="11" fill="${c35.ink}">MP3 192 kbit/s</text>`)
-  s.push(`<text x="${X0 + w2 + 10}" y="129" text-anchor="start" font-size="10.5" fill="${c35.ink}">4,320,000 B - the ratio is 7.35</text>`)
-  s.push(`<text x="${W / 2}" y="160" text-anchor="middle" font-size="9.5" fill="${c35.tealInk}">both bars are the same 180 seconds of music</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="18" y="129" text-anchor="start" font-size="11" fill="${c35.ink}">MP3 192 kbit/s</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + w2 + 10}" y="129" text-anchor="start" font-size="10.5" fill="${c35.ink}">4,320,000 B - the ratio is 7.35</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="160" text-anchor="middle" font-size="9.5" fill="${c35.tealInk}">both bars are the same 180 seconds of music</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -4510,25 +4514,25 @@ function cf35AmbiguitySvg(): string {
   const bits = ['0', '0', '1']
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f35}" role="img" aria-label="The bit string 001 read two ways under the non-prefix code A equals 0, B equals 01, C equals 1. Reading one: A, A, c35. Reading two: A, B. One string, two files - the ambiguity that the prefix property forbids.">`)
-  s.push(`<text x="${W / 2}" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.tealInk}">THE STRING 001, READ TWO WAYS</text>`)
-  s.push(`<text x="${W / 2}" y="40" text-anchor="middle" font-size="10" fill="${c35.tealInk}">under the code A = 0, B = 01, C = 1</text>`)
-  s.push(`<text x="20" y="66" text-anchor="start" font-size="10.5" fill="${c35.ink}">reading 1:</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="${c35.tealInk}">THE STRING 001, READ TWO WAYS</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="40" text-anchor="middle" font-size="10" fill="${c35.tealInk}">under the code A = 0, B = 01, C = 1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="66" text-anchor="start" font-size="10.5" fill="${c35.ink}">reading 1:</text>`)
   bits.forEach((b, i) => {
     s.push(`<rect x="${190 + 44 * i}" y="44" width="44" height="40" fill="${c35.white}" stroke="${c35.tealInk}" stroke-width="1"/>`)
-    s.push(`<text x="${212 + 44 * i}" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.ink}">${b}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${212 + 44 * i}" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.ink}">${b}</text>`)
   })
-  s.push(`<text x="212" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.struct}">A</text>`)
-  s.push(`<text x="256" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.struct}">A</text>`)
-  s.push(`<text x="300" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.struct}">C</text>`)
-  s.push(`<text x="20" y="140" text-anchor="start" font-size="10.5" fill="${c35.ink}">reading 2:</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="212" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.struct}">A</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.struct}">A</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.struct}">C</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="140" text-anchor="start" font-size="10.5" fill="${c35.ink}">reading 2:</text>`)
   bits.forEach((b, i) => {
     s.push(`<rect x="${190 + 44 * i}" y="118" width="44" height="40" fill="${c35.white}" stroke="${c35.tealInk}" stroke-width="1"/>`)
-    s.push(`<text x="${212 + 44 * i}" y="144" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.ink}">${b}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${212 + 44 * i}" y="144" text-anchor="middle" font-size="13" font-weight="bold" fill="${c35.ink}">${b}</text>`)
   })
   s.push(`<path d="M 190 164 L 190 170 L 234 170 L 234 176" fill="none" stroke="${c35.accent}" stroke-width="1.5"/>`)
   s.push(`<path d="M 278 170 L 322 170 L 322 176" fill="none" stroke="${c35.accent}" stroke-width="1.5"/>`)
-  s.push(`<text x="212" y="186" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.accent}">A</text>`)
-  s.push(`<text x="300" y="186" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.accent}">B</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="212" y="186" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.accent}">A</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="186" text-anchor="middle" font-size="11" font-weight="bold" fill="${c35.accent}">B</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -5068,7 +5072,7 @@ function cf36Digit(r: number): string {
 
 /** one centred SVG text line */
 function cf36Txt(x: number, y: number, size: number, fill: string, text: string, weight = 'normal', anchor = 'middle'): string {
-  return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}">${text}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}">${text}</text>`
 }
 
 /* ------------------------------------------------------------------ */
@@ -5134,10 +5138,10 @@ function cf36LadderSvg(cfg: Cf36LadderCfg): string {
     }
   })
   // the bottom-up read arrow beside the remainder column
-  s.push(`<line x1="${arrowX}" y1="${lastCy}" x2="${arrowX}" y2="${firstCy - 12}" stroke="${c36.conn}" stroke-width="2.5"/>`)
+  s.push(`<line x1="${arrowX}" y1="${lastCy}" x2="${arrowX}" y2="${firstCy - 12}" stroke="${c36.conn}" stroke-width="2"/>`)
   s.push(`<polygon points="${arrowX},${firstCy - 22} ${arrowX - 6},${firstCy - 10} ${arrowX + 6},${firstCy - 10}" fill="${c36.conn}"/>`)
   const midY = (firstCy + lastCy) / 2
-  s.push(`<text x="${labelX}" y="${midY}" transform="rotate(-90 ${labelX} ${midY})" text-anchor="middle" font-size="10" fill="${c36.tealInk}">read bottom-up</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${labelX}" y="${midY}" transform="rotate(-90 ${labelX} ${midY})" text-anchor="middle" font-size="10" fill="${c36.tealInk}">read bottom-up</text>`)
   // the answer box
   s.push(`<rect x="${ansX}" y="${topY}" width="${ansW}" height="60" rx="12" fill="${c36.panelB}" stroke="${c36.mid}" stroke-width="2"/>`)
   s.push(cf36Txt(ansX + ansW / 2, topY + 22, 10, c36.tealInk, cfg.answerLabel))
@@ -5215,10 +5219,10 @@ function cf36FracSvg(cfg: Cf36FracCfg): string {
     }
   })
   // the read-down arrow beside the bit slots
-  s.push(`<line x1="${downX}" y1="${firstCy}" x2="${downX}" y2="${lastCy + 12}" stroke="${c36.conn}" stroke-width="2.5"/>`)
+  s.push(`<line x1="${downX}" y1="${firstCy}" x2="${downX}" y2="${lastCy + 12}" stroke="${c36.conn}" stroke-width="2"/>`)
   s.push(`<polygon points="${downX},${lastCy + 22} ${downX - 6},${lastCy + 10} ${downX + 6},${lastCy + 10}" fill="${c36.conn}"/>`)
   const midY = (firstCy + lastCy) / 2
-  s.push(`<text x="${downLabelX}" y="${midY}" transform="rotate(-90 ${downLabelX} ${midY})" text-anchor="middle" font-size="10" fill="${c36.tealInk}">read DOWN</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${downLabelX}" y="${midY}" transform="rotate(-90 ${downLabelX} ${midY})" text-anchor="middle" font-size="10" fill="${c36.tealInk}">read DOWN</text>`)
   // the answer strip
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${c36.panelB}" stroke="${c36.mid}" stroke-width="2"/>`)
   s.push(cf36Txt(W / 2, stripY + 23, 12, c36.ink, cfg.answerLine, 'bold'))
@@ -5277,7 +5281,7 @@ function cf36PowersSvg(cfg: Cf36PowersCfg): string {
     const col = Math.floor(k / trailRows)
     const row = k % trailRows
     const isFit = !t.includes('not')
-    s.push(`<text x="${colX[col]}" y="${trailY0 + row * trailStep}" font-size="11" fill="${isFit ? c36.ink : c36.tealInk}">${t}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${colX[col]}" y="${trailY0 + row * trailStep}" font-size="11" fill="${isFit ? c36.ink : c36.tealInk}">${t}</text>`)
   })
   // the answer strip
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${c36.panelB}" stroke="${c36.mid}" stroke-width="2"/>`)
@@ -5400,7 +5404,7 @@ function cf36OdometerSvg(): string {
   // the +1 badge
   s.push(`<circle cx="${x1 + w1 + 36}" cy="${row1Y + wh / 2}" r="20" fill="${c36.white}" stroke="${c36.conn}" stroke-width="2"/>`)
   s.push(cf36Txt(x1 + w1 + 36, row1Y + wh / 2 + 5, 13, c36.ink, '+1', 'bold'))
-  s.push(cf36Txt(x1 + w1 + 36, row1Y - 8, 9.5, c36.tealInk, 'add one'))
+  s.push(cf36Txt(x1 + w1 + 36, row1Y, 9.5, c36.tealInk, 'add one'))
   // the equals sign
   s.push(cf36Txt(380, 160, 22, c36.ink, '=', 'bold'))
   // row 2: nine wheels, leading 1 then zeros
@@ -5579,7 +5583,6 @@ function cf36Pair77156Svg(): string {
   const panelH = 168
   const rowH = 30
   const gap = 6
-  const topY = 80
   const panels = [
     { x: M, y: 48, title: '77 into base 8', rows: [{ n: 77, q: 9, r: 5 }, { n: 9, q: 1, r: 1 }, { n: 1, q: 0, r: 1 }], ans: '77 = 115 in base 8' },
     { x: M + panelW + 8, y: 48, title: '156 into base 8', rows: [{ n: 156, q: 19, r: 4 }, { n: 19, q: 2, r: 3 }, { n: 2, q: 0, r: 2 }], ans: '156 = 234 in base 8' },
@@ -5597,15 +5600,15 @@ function cf36Pair77156Svg(): string {
     s.push(`<rect x="${p.x}" y="${p.y}" width="${panelW}" height="${panelH}" rx="12" fill="${c36.white}" stroke="${c36.struct}" stroke-width="2"/>`)
     s.push(cf36Txt(p.x + panelW / 2, p.y + 20, 11, c36.teal, p.title, 'bold'))
     p.rows.forEach((rw, k) => {
-      const by = topY + k * (rowH + gap)
+      const by = p.y + 32 + k * (rowH + gap)
       const cy = by + rowH / 2
       s.push(`<rect x="${p.x + 12}" y="${by}" width="240" height="${rowH}" rx="6" fill="${c36.paper}" stroke="${c36.faint}" stroke-width="1.5"/>`)
       s.push(cf36Txt(p.x + 132, cy + 4, 11, c36.ink, `${rw.n} ÷ ${b} = ${rw.q}`))
       s.push(`<circle cx="${p.x + 288}" cy="${cy}" r="11" fill="${c36.panelA}" stroke="${c36.accent}" stroke-width="2"/>`)
       s.push(cf36Txt(p.x + 288, cy + 4, 11, c36.ink, cf36Digit(rw.r), 'bold'))
     })
-    const first = topY + rowH / 2
-    const last = topY + p.rows.length * rowH + (p.rows.length - 1) * gap - rowH / 2
+    const first = p.y + 32 + rowH / 2
+    const last = p.y + 32 + p.rows.length * rowH + (p.rows.length - 1) * gap - rowH / 2
     const ax = p.x + 322
     s.push(`<line x1="${ax}" y1="${last}" x2="${ax}" y2="${first - 7}" stroke="${c36.conn}" stroke-width="2"/>`)
     s.push(`<polygon points="${ax},${first - 13} ${ax - 4},${first - 5} ${ax + 4},${first - 5}" fill="${c36.conn}"/>`)
@@ -6345,26 +6348,26 @@ function cf37F1WeightGridSvg(): string {
     H,
     'The weight-sum grid for the binary numeral 11111101010. Eleven columns carry the place values 1024 down to 1 above the digits. The eight cells whose digits are 1 are highlighted in orange, and the contributions 1024, 512, 256, 128, 64, 32, 8 and 2 are written beneath them. A strip sums the chosen powers to 2026. The three cells whose digits are 0 stay plain and add nothing. A note records eleven bits with eight ones, a popcount of 8.',
   )
-  s.push(`<text x="${W / 2}" y="30" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.teal}">the weight-sum grid — the 2026 witness</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="30" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.teal}">the weight-sum grid — the 2026 witness</text>`)
   const live: number[] = []
   for (let i = 0; i < n; i++) {
     const x = x0 + i * (cw + gap)
     const w = 1 << (n - 1 - i)
     const isLive = bits[i] === '1'
     if (isLive) live.push(w)
-    s.push(`<text x="${x + cw / 2}" y="${weightY}" text-anchor="middle" font-size="10.5" fill="${C37.tealInk}">${w}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${weightY}" text-anchor="middle" font-size="10.5" fill="${C37.tealInk}">${w}</text>`)
     s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="8" fill="${isLive ? C37.panelA : C37.white}" stroke="${isLive ? C37.accent : C37.struct}" stroke-width="${isLive ? 2.5 : 2}"/>`)
-    s.push(`<text x="${x + cw / 2}" y="${cellY + ch / 2 + 7}" text-anchor="middle" font-size="20" font-weight="${isLive ? 'bold' : 'normal'}" fill="${C37.ink}">${bits[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${cellY + ch / 2 + 7}" text-anchor="middle" font-size="20" font-weight="${isLive ? 'bold' : 'normal'}" fill="${C37.ink}">${bits[i]}</text>`)
   }
   for (let i = 0; i < n; i++) {
     if (bits[i] !== '1') continue
     const x = x0 + i * (cw + gap)
-    s.push(`<text x="${x + cw / 2}" y="${contribY}" text-anchor="middle" font-size="10" font-weight="bold" fill="${C37.accent}">+${1 << (n - 1 - i)}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${contribY}" text-anchor="middle" font-size="10" font-weight="bold" fill="${C37.accent}">+${1 << (n - 1 - i)}</text>`)
   }
   s.push(`<rect x="70" y="${stripY}" width="620" height="${stripH}" rx="10" fill="${C37.panelB}" stroke="${C37.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 21}" text-anchor="middle" font-size="11.5" fill="${C37.ink}">the 1-bits choose ${live.join(' + ')}</text>`)
-  s.push(`<text x="${W / 2}" y="${stripY + 42}" text-anchor="middle" font-size="13.5" font-weight="bold" fill="${C37.ink}">their sum is 2026 — the decimal value of the witness</text>`)
-  s.push(`<text x="${W / 2}" y="${noteY}" text-anchor="middle" font-size="10" fill="${C37.tealInk}">eleven bits, eight of them 1 — popcount 8; the three 0-bits add nothing</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 21}" text-anchor="middle" font-size="11.5" fill="${C37.ink}">the 1-bits choose ${live.join(' + ')}</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${stripY + 42}" text-anchor="middle" font-size="13.5" font-weight="bold" fill="${C37.ink}">their sum is 2026 — the decimal value of the witness</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${noteY}" text-anchor="middle" font-size="10" fill="${C37.tealInk}">eleven bits, eight of them 1 — popcount 8; the three 0-bits add nothing</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6394,25 +6397,25 @@ function cf37F2DoublingSvg(): string {
     H,
     'The doubling ladder for the binary numeral 110110, swept left to right. Above six value boxes, the bits 1, 1, 0, 1, 1 and 0 are shown in reading order. The boxes hold the running values 1, 3, 6, 13, 27 and 54, joined by orange arrows labelled x2 +1, x2 +1, x2 +0, x2 +1 and x2 +0. A strip below states that the ladder ends at 54, the decimal value of 110110.',
   )
-  s.push(`<text x="${W / 2}" y="30" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.teal}">the doubling ladder — 110110 swept left to right</text>`)
-  s.push(`<text x="${W / 2}" y="52" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">the numeral 110110, one bit at a time</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="30" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.teal}">the doubling ladder — 110110 swept left to right</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="52" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">the numeral 110110, one bit at a time</text>`)
   for (let i = 0; i < n; i++) {
     const bx = x0 + i * pitch
-    s.push(`<text x="${bx + boxW / 2}" y="70" text-anchor="middle" font-size="15" font-weight="bold" fill="${C37.ink}">${bits[i]}</text>`)
-    s.push(`<rect x="${bx}" y="${boxY}" width="${boxW}" height="${boxH}" rx="9" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2.5"/>`)
-    s.push(`<text x="${bx + boxW / 2}" y="${boxY + boxH / 2 + 6}" text-anchor="middle" font-size="17" font-weight="bold" fill="${C37.ink}">${trace[i]}</text>`)
-    s.push(`<text x="${bx + boxW / 2}" y="144" text-anchor="middle" font-size="9" fill="${C37.tealInk}">after bit ${i + 1}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + boxW / 2}" y="70" text-anchor="middle" font-size="15" font-weight="bold" fill="${C37.ink}">${bits[i]}</text>`)
+    s.push(`<rect x="${bx}" y="${boxY}" width="${boxW}" height="${boxH}" rx="9" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + boxW / 2}" y="${boxY + boxH / 2 + 6}" text-anchor="middle" font-size="17" font-weight="bold" fill="${C37.ink}">${trace[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + boxW / 2}" y="144" text-anchor="middle" font-size="9" fill="${C37.tealInk}">after bit ${i + 1}</text>`)
     if (i < n - 1) {
       const ax1 = bx + boxW + 4
       const ax2 = bx + pitch - 2
       const ay = boxY + boxH / 2
       s.push(`<line x1="${ax1}" y1="${ay}" x2="${ax2 - 9}" y2="${ay}" stroke="${C37.conn}" stroke-width="2"/>`)
       s.push(`<polygon points="${ax2},${ay} ${ax2 - 9},${ay - 4.5} ${ax2 - 9},${ay + 4.5}" fill="${C37.conn}"/>`)
-      s.push(`<text x="${(ax1 + ax2) / 2}" y="${ay - 9}" text-anchor="middle" font-size="9.5" fill="${C37.conn}">x2 +${bits[i + 1]}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(ax1 + ax2) / 2}" y="${ay - 9}" text-anchor="middle" font-size="9.5" fill="${C37.conn}">x2 +${bits[i + 1]}</text>`)
     }
   }
   s.push(`<rect x="170" y="160" width="420" height="40" rx="10" fill="${C37.panelB}" stroke="${C37.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="185" text-anchor="middle" font-size="11.5" fill="${C37.ink}">the ladder ends at <tspan font-weight="bold">54</tspan> — so 110110 (base 2) = 54</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="185" text-anchor="middle" font-size="11.5" fill="${C37.ink}">the ladder ends at <tspan font-weight="bold">54</tspan> — so 110110 (base 2) = 54</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6443,25 +6446,25 @@ function cf37F3GroupedSvg(): string {
     H,
     'The grouped read of the twelve-bit string 111101010010. The bits are drawn as twelve cells blocked into groups of four from the right: 1111, 0101 and 0010. An underbrace beneath each group carries a box naming its hexadecimal digit: F equals 15, then 5, then 2. A line reads the boxes as one numeral, F52 in base 16, and a panel evaluates it: 15 x 256 + 5 x 16 + 2, which is 3840 + 80 + 2 = 3922.',
   )
-  s.push(`<text x="${W / 2}" y="32" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.teal}">the grouped read — twelve bits through hexadecimal</text>`)
-  s.push(`<text x="${W / 2}" y="50" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">twelve bits, blocked by four from the right</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="32" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.teal}">the grouped read — twelve bits through hexadecimal</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="50" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">twelve bits, blocked by four from the right</text>`)
   groups.forEach((g, gi) => {
     const gx = x0 + gi * (groupW + groupGap)
     for (let k = 0; k < 4; k++) {
       const x = gx + k * cw
       s.push(`<rect x="${x}" y="${bitY}" width="${cw}" height="${bh}" rx="6" fill="${C37.white}" stroke="${C37.struct}" stroke-width="2"/>`)
-      s.push(`<text x="${x + cw / 2}" y="${bitY + bh / 2 + 5}" text-anchor="middle" font-size="15" fill="${C37.ink}">${g.bits[k]}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${bitY + bh / 2 + 5}" text-anchor="middle" font-size="15" fill="${C37.ink}">${g.bits[k]}</text>`)
     }
     s.push(cf37Brace(gx, gx + groupW, bitY + bh + 2))
     const cx = gx + groupW / 2
-    s.push(`<rect x="${cx - boxW / 2}" y="${boxY}" width="${boxW}" height="${boxH}" rx="9" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2.5"/>`)
-    s.push(`<text x="${cx}" y="${boxY + 17}" text-anchor="middle" font-size="15" font-weight="bold" fill="${C37.ink}">${g.hex}</text>`)
-    s.push(`<text x="${cx}" y="${boxY + 33}" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">= ${g.dec}</text>`)
+    s.push(`<rect x="${cx - boxW / 2}" y="${boxY}" width="${boxW}" height="${boxH}" rx="9" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${boxY + 17}" text-anchor="middle" font-size="15" font-weight="bold" fill="${C37.ink}">${g.hex}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${boxY + 33}" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">= ${g.dec}</text>`)
   })
-  s.push(`<text x="${W / 2}" y="190" text-anchor="middle" font-size="11" fill="${C37.ink}">read the boxes as one numeral: <tspan font-weight="bold">F52 (base 16)</tspan></text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="190" text-anchor="middle" font-size="11" fill="${C37.ink}">read the boxes as one numeral: <tspan font-weight="bold">F52 (base 16)</tspan></text>`)
   s.push(`<rect x="105" y="204" width="550" height="56" rx="10" fill="${C37.panelB}" stroke="${C37.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="225" text-anchor="middle" font-size="11.5" fill="${C37.ink}">15 x 256 + 5 x 16 + 2</text>`)
-  s.push(`<text x="${W / 2}" y="246" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.ink}">3840 + 80 + 2 = 3922</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="225" text-anchor="middle" font-size="11.5" fill="${C37.ink}">15 x 256 + 5 x 16 + 2</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="246" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.ink}">3840 + 80 + 2 = 3922</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6493,39 +6496,39 @@ function cf37F4MirrorSvg(): string {
     H,
     'The mirror diagram. A central circle holds the number 45, where both roads meet. On the left, lesson 3.6, the division ladder: six rows divide 45 by 2, then 22, 11, 5, 2 and 1 by 2, each with a small chip recording the remainder 1, 0, 1, 1, 0, 1; an arrow points downward and a note says the chips collected bottom to top spell 101101. On the right, lesson 3.7, the weight sum: six rows read the bits 1, 0, 1, 1, 0, 1, keeping the weights 32, 8, 4 and 1 in chips; an arrow points upward to the strip 32 + 8 + 4 + 1, which meets the same 45. A closing line states one theorem, two directions.',
   )
-  s.push(`<circle cx="380" cy="90" r="34" fill="${C37.paper}" stroke="${C37.struct}" stroke-width="3"/>`)
-  s.push(`<text x="380" y="98" text-anchor="middle" font-size="24" font-weight="bold" fill="${C37.ink}">45</text>`)
-  s.push(`<text x="380" y="142" text-anchor="middle" font-size="9" fill="${C37.teal}">both roads meet at the same number</text>`)
-  s.push(`<text x="190" y="40" text-anchor="middle" font-size="12" font-weight="bold" fill="${C37.teal}">lesson 3.6 — the division ladder</text>`)
-  s.push(`<text x="190" y="56" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">divide 45 down, collect the remainders</text>`)
-  s.push(`<text x="570" y="40" text-anchor="middle" font-size="12" font-weight="bold" fill="${C37.teal}">lesson 3.7 — the weight sum</text>`)
-  s.push(`<text x="570" y="56" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">sum the chosen weights back up to 45</text>`)
-  s.push(cf37ArrowTo(352, 118, 298, 132))
+  s.push(`<circle cx="380" cy="90" r="34" fill="${C37.paper}" stroke="${C37.struct}" stroke-width="2.5"/>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="98" text-anchor="middle" font-size="24" font-weight="bold" fill="${C37.ink}">45</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="142" text-anchor="middle" font-size="9" fill="${C37.teal}">both roads meet at the same number</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="40" text-anchor="middle" font-size="12" font-weight="bold" fill="${C37.teal}">lesson 3.6 — the division ladder</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="56" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">divide 45 down, collect the remainders</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="40" text-anchor="middle" font-size="12" font-weight="bold" fill="${C37.teal}">lesson 3.7 — the weight sum</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="56" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">sum the chosen weights back up to 45</text>`)
+  s.push(cf37ArrowTo(352, 118, 260, 132))
   s.push(cf37ArrowTo(500, 132, 418, 114))
   divisions.forEach((d, i) => {
     const y = 140 + i * 32
-    s.push(`<text x="36" y="${y + 4}" font-size="11.5" fill="${C37.ink}">${d.n} ÷ 2 = ${d.q}</text>`)
-    s.push(`<rect x="278" y="${y - 8}" width="40" height="22" rx="6" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2"/>`)
-    s.push(`<text x="298" y="${y + 7}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${C37.accent}">r ${d.r}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="${y + 4}" font-size="11.5" fill="${C37.ink}">${d.n} ÷ 2 = ${d.q}</text>`)
+    s.push(`<rect x="240" y="${y - 8}" width="40" height="22" rx="6" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="${y + 7}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${C37.accent}">r ${d.r}</text>`)
   })
   s.push(`<line x1="344" y1="150" x2="344" y2="296" stroke="${C37.conn}" stroke-width="2"/>`)
   s.push(`<polygon points="344,306 339,296 349,296" fill="${C37.conn}"/>`)
-  s.push(`<text x="331" y="225" transform="rotate(-90 331 225)" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">divide downward</text>`)
-  s.push(`<text x="190" y="332" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">chips collected bottom to top: 101101</text>`)
-  s.push(`<text x="478" y="140" font-size="12" font-weight="bold" fill="${C37.ink}">the kept weights: 32 + 8 + 4 + 1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="331" y="225" transform="rotate(-90 331 225)" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">divide downward</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="332" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">chips collected bottom to top: 101101</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="478" y="140" font-size="12" font-weight="bold" fill="${C37.ink}">the kept weights: 32 + 8 + 4 + 1</text>`)
   rightBits.forEach((rb, i) => {
     const y = 172 + i * 32
-    s.push(`<text x="478" y="${y + 4}" font-size="11" fill="${rb.keep ? C37.ink : C37.mid}">bit ${rb.bit} — ${rb.keep ? 'keep' : 'skip'}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="478" y="${y + 4}" font-size="11" fill="${rb.keep ? C37.ink : C37.mid}">bit ${rb.bit} — ${rb.keep ? 'keep' : 'skip'}</text>`)
     if (rb.keep) {
       s.push(`<rect x="668" y="${y - 8}" width="52" height="22" rx="6" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2"/>`)
-      s.push(`<text x="694" y="${y + 7}" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.accent}">${rb.w}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="694" y="${y + 7}" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.accent}">${rb.w}</text>`)
     }
   })
   s.push(`<line x1="448" y1="330" x2="448" y2="184" stroke="${C37.conn}" stroke-width="2"/>`)
   s.push(`<polygon points="448,174 443,184 453,184" fill="${C37.conn}"/>`)
-  s.push(`<text x="436" y="255" transform="rotate(-90 436 255)" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">sum upward</text>`)
-  s.push(`<text x="570" y="360" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">the bits, read top to bottom: 101101</text>`)
-  s.push(`<text x="${W / 2}" y="382" text-anchor="middle" font-size="10.5" fill="${C37.teal}">one theorem, two directions — 3.6 divides down from 45, 3.7 sums up to 45</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="255" transform="rotate(-90 436 255)" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">sum upward</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="360" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">the bits, read top to bottom: 101101</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="382" text-anchor="middle" font-size="10.5" fill="${C37.teal}">one theorem, two directions — 3.6 divides down from 45, 3.7 sums up to 45</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6555,20 +6558,20 @@ function cf37F5PointSplitSvg(): string {
     H,
     'The binary point splits the powers, shown for 101.11 in base 2. Five cells carry the digits 1, 0, 1 to the left of the point and 1, 1 to the right, with weights 4, 2, 1 above the left cells and 0.5, 0.25 above the right cells. The two fraction cells are tinted orange. A dashed vertical line marks the binary point. Contributions 4 and 1 are kept on the left and 0.5 and 0.25 on the right; labels state 4 + 1 = 5 on the left of the point and 0.5 + 0.25 = 0.75 on the right, and a strip concludes 5 + 0.75 = 5.75.',
   )
-  s.push(`<text x="${W / 2}" y="30" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.teal}">the binary point splits the powers</text>`)
-  s.push(`<text x="${W / 2}" y="48" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">101.11 (base 2): positive powers left, negative powers right</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="30" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.teal}">the binary point splits the powers</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="48" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">101.11 (base 2): positive powers left, negative powers right</text>`)
   s.push(`<line x1="${pointX}" y1="60" x2="${pointX}" y2="156" stroke="${C37.faint}" stroke-width="1.5" stroke-dasharray="4 4"/>`)
   intDigits.forEach((d, i) => {
     const x = intX(i)
-    s.push(`<text x="${x + cw / 2}" y="74" text-anchor="middle" font-size="11" fill="${C37.tealInk}">${intWeights[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="74" text-anchor="middle" font-size="11" fill="${C37.tealInk}">${intWeights[i]}</text>`)
     s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="8" fill="${C37.white}" stroke="${C37.struct}" stroke-width="2"/>`)
-    s.push(`<text x="${x + cw / 2}" y="${cellY + ch / 2 + 8}" text-anchor="middle" font-size="22" font-weight="bold" fill="${C37.ink}">${d}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${cellY + ch / 2 + 8}" text-anchor="middle" font-size="22" font-weight="bold" fill="${C37.ink}">${d}</text>`)
   })
   fracDigits.forEach((d, j) => {
     const x = fracX(j)
-    s.push(`<text x="${x + cw / 2}" y="74" text-anchor="middle" font-size="11" fill="${C37.tealInk}">${fracWeights[j]}</text>`)
-    s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="8" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2.5"/>`)
-    s.push(`<text x="${x + cw / 2}" y="${cellY + ch / 2 + 8}" text-anchor="middle" font-size="22" font-weight="bold" fill="${C37.ink}">${d}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="74" text-anchor="middle" font-size="11" fill="${C37.tealInk}">${fracWeights[j]}</text>`)
+    s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="8" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${cellY + ch / 2 + 8}" text-anchor="middle" font-size="22" font-weight="bold" fill="${C37.ink}">${d}</text>`)
   })
   s.push(`<circle cx="${pointX}" cy="117" r="5" fill="${C37.ink}"/>`)
   const contribs: [number, string, boolean][] = [
@@ -6579,12 +6582,12 @@ function cf37F5PointSplitSvg(): string {
     [fracX(1) + cw / 2, '0.25', true],
   ]
   contribs.forEach(([cx, t, live]) => {
-    s.push(`<text x="${cx}" y="172" text-anchor="middle" font-size="10.5" font-weight="${live ? 'bold' : 'normal'}" fill="${live ? C37.accent : C37.mid}">${t}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="172" text-anchor="middle" font-size="10.5" font-weight="${live ? 'bold' : 'normal'}" fill="${live ? C37.accent : C37.mid}">${t}</text>`)
   })
-  s.push(`<text x="${intX(0) + 3 * pitch / 2}" y="196" text-anchor="middle" font-size="10.5" fill="${C37.ink}">left of the point: 4 + 1 = 5</text>`)
-  s.push(`<text x="${fracX(0) + (cw + pitch) / 2 - 3}" y="196" text-anchor="middle" font-size="10.5" fill="${C37.ink}">right of the point: 0.5 + 0.25 = 0.75</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${intX(0) + 3 * pitch / 2}" y="196" text-anchor="middle" font-size="10.5" fill="${C37.ink}">left of the point: 4 + 1 = 5</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${fracX(0) + (cw + pitch) / 2 - 3}" y="196" text-anchor="middle" font-size="10.5" fill="${C37.ink}">right of the point: 0.5 + 0.25 = 0.75</text>`)
   s.push(`<rect x="90" y="214" width="580" height="46" rx="10" fill="${C37.panelB}" stroke="${C37.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="243" text-anchor="middle" font-size="12" font-weight="bold" fill="${C37.ink}">5 + 0.75 = 5.75 — the point marks where the exponents turn negative</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="243" text-anchor="middle" font-size="12" font-weight="bold" fill="${C37.ink}">5 + 0.75 = 5.75 — the point marks where the exponents turn negative</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6608,20 +6611,20 @@ function cf37SFWeightGrid85Svg(): string {
     H,
     'The weight grid for the byte 01010101. Eight cells carry the digits 0, 1, 0, 1, 0, 1, 0, 1 under the weights 128, 64, 32, 16, 8, 4, 2 and 1. The four cells with 1-bits are highlighted, their contributions 64, 16, 4 and 1 are listed beneath, and a strip sums them: 64 + 16 + 4 + 1 = 85.',
   )
-  s.push(`<text x="${W / 2}" y="26" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">the weight grid for 01010101 (base 2)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="26" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">the weight grid for 01010101 (base 2)</text>`)
   const live: number[] = []
   for (let i = 0; i < n; i++) {
     const x = x0 + i * (cw + gap)
     const w = 1 << (n - 1 - i)
     const isLive = bits[i] === '1'
     if (isLive) live.push(w)
-    s.push(`<text x="${x + cw / 2}" y="48" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">${w}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="48" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">${w}</text>`)
     s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="7" fill="${isLive ? C37.panelA : C37.white}" stroke="${isLive ? C37.accent : C37.struct}" stroke-width="${isLive ? 2.5 : 2}"/>`)
-    s.push(`<text x="${x + cw / 2}" y="${cellY + ch / 2 + 6}" text-anchor="middle" font-size="16" font-weight="${isLive ? 'bold' : 'normal'}" fill="${C37.ink}">${bits[i]}</text>`)
-    if (isLive) s.push(`<text x="${x + cw / 2}" y="122" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${C37.accent}">+${w}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${cellY + ch / 2 + 6}" text-anchor="middle" font-size="16" font-weight="${isLive ? 'bold' : 'normal'}" fill="${C37.ink}">${bits[i]}</text>`)
+    if (isLive) s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="122" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${C37.accent}">+${w}</text>`)
   }
   s.push(`<rect x="140" y="138" width="400" height="40" rx="10" fill="${C37.panelB}" stroke="${C37.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="163" text-anchor="middle" font-size="11.5" fill="${C37.ink}">${live.join(' + ')} = <tspan font-weight="bold">85</tspan></text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="163" text-anchor="middle" font-size="11.5" fill="${C37.ink}">${live.join(' + ')} = <tspan font-weight="bold">85</tspan></text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6651,23 +6654,23 @@ function cf37SFDoubling54Svg(): string {
     H,
     'The doubling trace for 110110. Six boxes hold the running values 1, 3, 6, 13, 27 and 54, with the bits 1, 1, 0, 1, 1 and 0 shown above them in reading order. Orange arrows between the boxes are labelled x2 +1, x2 +1, x2 +0, x2 +1 and x2 +0. A strip states that the ladder ends at 54.',
   )
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">the doubling trace for 110110 (base 2)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">the doubling trace for 110110 (base 2)</text>`)
   for (let i = 0; i < n; i++) {
     const bx = x0 + i * pitch
-    s.push(`<text x="${bx + boxW / 2}" y="44" text-anchor="middle" font-size="13" font-weight="bold" fill="${C37.ink}">${bits[i]}</text>`)
-    s.push(`<rect x="${bx}" y="${boxY}" width="${boxW}" height="${boxH}" rx="8" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2.5"/>`)
-    s.push(`<text x="${bx + boxW / 2}" y="${boxY + boxH / 2 + 5}" text-anchor="middle" font-size="15" font-weight="bold" fill="${C37.ink}">${trace[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + boxW / 2}" y="44" text-anchor="middle" font-size="13" font-weight="bold" fill="${C37.ink}">${bits[i]}</text>`)
+    s.push(`<rect x="${bx}" y="${boxY}" width="${boxW}" height="${boxH}" rx="8" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + boxW / 2}" y="${boxY + boxH / 2 + 5}" text-anchor="middle" font-size="15" font-weight="bold" fill="${C37.ink}">${trace[i]}</text>`)
     if (i < n - 1) {
       const ax1 = bx + boxW + 3
       const ax2 = bx + pitch - 2
       const ay = boxY + boxH / 2
       s.push(`<line x1="${ax1}" y1="${ay}" x2="${ax2 - 8}" y2="${ay}" stroke="${C37.conn}" stroke-width="2"/>`)
       s.push(`<polygon points="${ax2},${ay} ${ax2 - 8},${ay - 4} ${ax2 - 8},${ay + 4}" fill="${C37.conn}"/>`)
-      s.push(`<text x="${(ax1 + ax2) / 2}" y="${ay - 8}" text-anchor="middle" font-size="9" fill="${C37.conn}">x2 +${bits[i + 1]}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(ax1 + ax2) / 2}" y="${ay - 8}" text-anchor="middle" font-size="9" fill="${C37.conn}">x2 +${bits[i + 1]}</text>`)
     }
   }
   s.push(`<rect x="170" y="112" width="340" height="36" rx="10" fill="${C37.panelB}" stroke="${C37.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="135" text-anchor="middle" font-size="11" fill="${C37.ink}">the ladder ends at <tspan font-weight="bold">54</tspan></text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="135" text-anchor="middle" font-size="11" fill="${C37.ink}">the ladder ends at <tspan font-weight="bold">54</tspan></text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6693,23 +6696,23 @@ function cf37SFAppendZeroSvg(): string {
     H,
     'Appending a 0 bit doubles the value. Three panels show the numerals 1101, 11010 and 110100 with their values 13, 26 and 52. Orange arrows between the panels are labelled x 2, and captions count 4 bits, 5 bits and 6 bits. A note adds that appending a 1 instead would give 2 x 13 + 1 = 27.',
   )
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">appending a 0 bit doubles the value</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">appending a 0 bit doubles the value</text>`)
   panels.forEach((p, k) => {
     const px = x0 + k * (pw + gap)
-    s.push(`<rect x="${px}" y="${y0}" width="${pw}" height="${ph}" rx="10" fill="${C37.white}" stroke="${C37.struct}" stroke-width="2.5"/>`)
-    s.push(`<text x="${px + pw / 2}" y="${y0 + 28}" text-anchor="middle" font-size="16" font-weight="bold" fill="${C37.ink}">${p.num}</text>`)
-    s.push(`<text x="${px + pw / 2}" y="${y0 + 51}" text-anchor="middle" font-size="12" fill="${C37.tealInk}">${p.val}</text>`)
-    s.push(`<text x="${px + pw / 2}" y="${y0 + ph + 15}" text-anchor="middle" font-size="9" fill="${C37.tealInk}">${p.cap}</text>`)
+    s.push(`<rect x="${px}" y="${y0}" width="${pw}" height="${ph}" rx="10" fill="${C37.white}" stroke="${C37.struct}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + pw / 2}" y="${y0 + 28}" text-anchor="middle" font-size="16" font-weight="bold" fill="${C37.ink}">${p.num}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + pw / 2}" y="${y0 + 51}" text-anchor="middle" font-size="12" fill="${C37.tealInk}">${p.val}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + pw / 2}" y="${y0 + ph + 15}" text-anchor="middle" font-size="9" fill="${C37.tealInk}">${p.cap}</text>`)
     if (k < panels.length - 1) {
       const ax1 = px + pw + 4
       const ax2 = px + pw + gap - 4
       const ay = y0 + ph / 2
       s.push(`<line x1="${ax1}" y1="${ay}" x2="${ax2 - 8}" y2="${ay}" stroke="${C37.conn}" stroke-width="2"/>`)
       s.push(`<polygon points="${ax2},${ay} ${ax2 - 8},${ay - 4} ${ax2 - 8},${ay + 4}" fill="${C37.conn}"/>`)
-      s.push(`<text x="${(ax1 + ax2) / 2}" y="${ay + 18}" text-anchor="middle" font-size="9.5" fill="${C37.conn}">x 2</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(ax1 + ax2) / 2}" y="${ay + 18}" text-anchor="middle" font-size="9.5" fill="${C37.conn}">x 2</text>`)
     }
   })
-  s.push(`<text x="${W / 2}" y="146" text-anchor="middle" font-size="10" fill="${C37.tealInk}">appending a 0 doubles; appending a 1 instead would give 2 x 13 + 1 = 27</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="146" text-anchor="middle" font-size="10" fill="${C37.tealInk}">appending a 0 doubles; appending a 1 instead would give 2 x 13 + 1 = 27</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6739,21 +6742,21 @@ function cf37SFRegroupDaSvg(): string {
     H,
     'The regrouping of 11011010 by four. Eight bit cells are blocked into two groups, 1101 and 1010, each with an underbrace and a box naming its hexadecimal digit: D equals 13 and A equals 10. A strip evaluates the hex numeral: 13 x 16 + 10 = 218.',
   )
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">11011010 (base 2), blocked by four</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">11011010 (base 2), blocked by four</text>`)
   groups.forEach((g, gi) => {
     const gx = x0 + gi * (groupW + groupGap)
     for (let k = 0; k < 4; k++) {
       const x = gx + k * cw
       s.push(`<rect x="${x}" y="${bitY}" width="${cw}" height="${bh}" rx="6" fill="${C37.white}" stroke="${C37.struct}" stroke-width="2"/>`)
-      s.push(`<text x="${x + cw / 2}" y="${bitY + bh / 2 + 5}" text-anchor="middle" font-size="14" fill="${C37.ink}">${g.bits[k]}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${bitY + bh / 2 + 5}" text-anchor="middle" font-size="14" fill="${C37.ink}">${g.bits[k]}</text>`)
     }
     s.push(cf37Brace(gx, gx + groupW, bitY + bh + 2))
     const cx = gx + groupW / 2
-    s.push(`<rect x="${cx - boxW / 2}" y="${boxY}" width="${boxW}" height="${boxH}" rx="9" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2.5"/>`)
-    s.push(`<text x="${cx}" y="${boxY + boxH / 2 + 4.5}" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.ink}">${g.hex}</text>`)
+    s.push(`<rect x="${cx - boxW / 2}" y="${boxY}" width="${boxW}" height="${boxH}" rx="9" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${boxY + boxH / 2 + 4.5}" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.ink}">${g.hex}</text>`)
   })
   s.push(`<rect x="190" y="152" width="300" height="40" rx="10" fill="${C37.panelB}" stroke="${C37.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="177" text-anchor="middle" font-size="11.5" fill="${C37.ink}">13 x 16 + 10 = <tspan font-weight="bold">218</tspan></text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="177" text-anchor="middle" font-size="11.5" fill="${C37.ink}">13 x 16 + 10 = <tspan font-weight="bold">218</tspan></text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6775,12 +6778,12 @@ function cf37SFPoint01Svg(): string {
     H,
     'The point split for 0.101 in base 2. A leading 0 cell sits left of a dashed vertical point marker; to its right, three cells carry the digits 1, 0 and 1 under the weights 0.5, 0.25 and 0.125. The live cells hold contributions 0.5 and 0.125, a strip sums 0.5 + 0.125 = 0.625, and a note records that the leading 0 before the point contributes nothing.',
   )
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">the point split for 0.101 (base 2)</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">the point split for 0.101 (base 2)</text>`)
   s.push(`<line x1="${pointX}" y1="52" x2="${pointX}" y2="110" stroke="${C37.faint}" stroke-width="1.5" stroke-dasharray="4 4"/>`)
-  s.push(`<text x="${x0 + cw / 2}" y="48" text-anchor="middle" font-size="10" fill="${C37.tealInk}">1</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + cw / 2}" y="48" text-anchor="middle" font-size="10" fill="${C37.tealInk}">1</text>`)
   s.push(`<rect x="${x0}" y="${cellY}" width="${cw}" height="${ch}" rx="8" fill="${C37.white}" stroke="${C37.faint}" stroke-width="2"/>`)
-  s.push(`<text x="${x0 + cw / 2}" y="${cellY + ch / 2 + 7}" text-anchor="middle" font-size="18" fill="${C37.ink}">0</text>`)
-  s.push(`<text x="${x0 + cw / 2}" y="122" text-anchor="middle" font-size="10" fill="${C37.mid}">-</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + cw / 2}" y="${cellY + ch / 2 + 7}" text-anchor="middle" font-size="18" fill="${C37.ink}">0</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + cw / 2}" y="122" text-anchor="middle" font-size="10" fill="${C37.mid}">-</text>`)
   const fracs = [
     { d: '1', w: '0.5', live: true },
     { d: '0', w: '0.25', live: false },
@@ -6788,15 +6791,15 @@ function cf37SFPoint01Svg(): string {
   ]
   fracs.forEach((f, j) => {
     const x = x0 + 84 + j * pitch
-    s.push(`<text x="${x + cw / 2}" y="48" text-anchor="middle" font-size="10" fill="${C37.tealInk}">${f.w}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="48" text-anchor="middle" font-size="10" fill="${C37.tealInk}">${f.w}</text>`)
     s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="8" fill="${f.live ? C37.panelA : C37.white}" stroke="${f.live ? C37.accent : C37.struct}" stroke-width="${f.live ? 2.5 : 2}"/>`)
-    s.push(`<text x="${x + cw / 2}" y="${cellY + ch / 2 + 7}" text-anchor="middle" font-size="18" font-weight="${f.live ? 'bold' : 'normal'}" fill="${C37.ink}">${f.d}</text>`)
-    s.push(`<text x="${x + cw / 2}" y="122" text-anchor="middle" font-size="10" font-weight="${f.live ? 'bold' : 'normal'}" fill="${f.live ? C37.accent : C37.mid}">${f.live ? f.w : '-'}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${cellY + ch / 2 + 7}" text-anchor="middle" font-size="18" font-weight="${f.live ? 'bold' : 'normal'}" fill="${C37.ink}">${f.d}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="122" text-anchor="middle" font-size="10" font-weight="${f.live ? 'bold' : 'normal'}" fill="${f.live ? C37.accent : C37.mid}">${f.live ? f.w : '-'}</text>`)
   })
   s.push(`<circle cx="${pointX}" cy="80" r="4.5" fill="${C37.ink}"/>`)
   s.push(`<rect x="190" y="138" width="300" height="40" rx="10" fill="${C37.panelB}" stroke="${C37.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="163" text-anchor="middle" font-size="11.5" fill="${C37.ink}">0.5 + 0.125 = <tspan font-weight="bold">0.625</tspan></text>`)
-  s.push(`<text x="${W / 2}" y="196" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">the leading 0 before the point contributes nothing</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="163" text-anchor="middle" font-size="11.5" fill="${C37.ink}">0.5 + 0.125 = <tspan font-weight="bold">0.625</tspan></text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="196" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">the leading 0 before the point contributes nothing</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6821,18 +6824,18 @@ function cf37SF2026TraceSvg(): string {
     H,
     'The 2026 witness doubled bit by bit. Eleven rows each show a bit chip, the running value in a highlighted box, and the move that produced it: start v = 1, then 2 x 1 + 1 = 3, 2 x 3 + 1 = 7, 2 x 7 + 1 = 15, 2 x 15 + 1 = 31, 2 x 31 + 1 = 63, 2 x 63 + 0 = 126, 2 x 126 + 1 = 253, 2 x 253 + 0 = 506, 2 x 506 + 1 = 1013 and 2 x 1013 + 0 = 2026. A strip states that after the eleventh bit the ladder reads 2026.',
   )
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">the 2026 witness, doubled bit by bit</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">the 2026 witness, doubled bit by bit</text>`)
   for (let i = 0; i < n; i++) {
     const y = rowY(i)
     s.push(`<rect x="50" y="${y - 13}" width="24" height="20" rx="5" fill="${C37.white}" stroke="${C37.struct}" stroke-width="2"/>`)
-    s.push(`<text x="62" y="${y + 2}" text-anchor="middle" font-size="11" fill="${C37.ink}">${bits[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="62" y="${y + 2}" text-anchor="middle" font-size="11" fill="${C37.ink}">${bits[i]}</text>`)
     s.push(`<rect x="92" y="${y - 13}" width="76" height="22" rx="6" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2"/>`)
-    s.push(`<text x="130" y="${y + 3}" text-anchor="middle" font-size="12" font-weight="bold" fill="${C37.accent}">${trace[i]}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="${y + 3}" text-anchor="middle" font-size="12" font-weight="bold" fill="${C37.accent}">${trace[i]}</text>`)
     const move = i === 0 ? 'start: v = 1' : `2 x ${trace[i - 1]} + ${Number(bits[i])} = ${trace[i]}`
-    s.push(`<text x="190" y="${y + 2}" font-size="10" fill="${C37.tealInk}">${move}</text>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="${y + 2}" font-size="10" fill="${C37.tealInk}">${move}</text>`)
   }
   s.push(`<rect x="60" y="318" width="440" height="38" rx="10" fill="${C37.panelB}" stroke="${C37.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="342" text-anchor="middle" font-size="11" fill="${C37.ink}">after the eleventh bit the ladder reads <tspan font-weight="bold">2026</tspan></text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="342" text-anchor="middle" font-size="11" fill="${C37.ink}">after the eleventh bit the ladder reads <tspan font-weight="bold">2026</tspan></text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -6862,22 +6865,22 @@ function cf37SFColour2DSvg(): string {
     H,
     'The colour code 2D unfolded. Eight bit cells carry 0010 1101, blocked by four with underbraces; boxes name the hex digits 2 and D equals 13. A strip evaluates 2 x 16 + 13 = 45, and a note adds that 45 is 101101 in base 2, the opening witness again.',
   )
-  s.push(`<text x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">the colour code #2D unfolded: 0010 1101</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="${C37.teal}">the colour code #2D unfolded: 0010 1101</text>`)
   groups.forEach((g, gi) => {
     const gx = x0 + gi * (groupW + groupGap)
     for (let k = 0; k < 4; k++) {
       const x = gx + k * cw
       s.push(`<rect x="${x}" y="${bitY}" width="${cw}" height="${bh}" rx="6" fill="${C37.white}" stroke="${C37.struct}" stroke-width="2"/>`)
-      s.push(`<text x="${x + cw / 2}" y="${bitY + bh / 2 + 5}" text-anchor="middle" font-size="14" fill="${C37.ink}">${g.bits[k]}</text>`)
+      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${bitY + bh / 2 + 5}" text-anchor="middle" font-size="14" fill="${C37.ink}">${g.bits[k]}</text>`)
     }
     s.push(cf37Brace(gx, gx + groupW, bitY + bh + 2))
     const cx = gx + groupW / 2
-    s.push(`<rect x="${cx - boxW / 2}" y="${boxY}" width="${boxW}" height="${boxH}" rx="9" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2.5"/>`)
-    s.push(`<text x="${cx}" y="${boxY + boxH / 2 + 4.5}" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.ink}">${g.hex}</text>`)
+    s.push(`<rect x="${cx - boxW / 2}" y="${boxY}" width="${boxW}" height="${boxH}" rx="9" fill="${C37.panelA}" stroke="${C37.accent}" stroke-width="2"/>`)
+    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${boxY + boxH / 2 + 4.5}" text-anchor="middle" font-size="12.5" font-weight="bold" fill="${C37.ink}">${g.hex}</text>`)
   })
   s.push(`<rect x="190" y="152" width="300" height="40" rx="10" fill="${C37.panelB}" stroke="${C37.conn}" stroke-width="2"/>`)
-  s.push(`<text x="${W / 2}" y="177" text-anchor="middle" font-size="11.5" fill="${C37.ink}">2 x 16 + 13 = <tspan font-weight="bold">45</tspan></text>`)
-  s.push(`<text x="${W / 2}" y="200" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">and 45 is 101101 (base 2) — the lesson's opening witness again</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="177" text-anchor="middle" font-size="11.5" fill="${C37.ink}">2 x 16 + 13 = <tspan font-weight="bold">45</tspan></text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="200" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">and 45 is 101101 (base 2) — the lesson's opening witness again</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -7504,7 +7507,7 @@ const f38 = 'ui-sans-serif, system-ui, sans-serif'
 /* helper: one centred (or anchored) SVG text node                     */
 /* ------------------------------------------------------------------ */
 function cf38Txt(x: number, y: number, size: number, fill: string, text: string, weight = 'normal', anchor = 'middle'): string {
-  return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}">${text}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}">${text}</text>`
 }
 
 /* ------------------------------------------------------------------ */
@@ -7767,7 +7770,7 @@ function cf38LadderSvg(): string {
   for (let k = 0; k < 2; k++) {
     const y1 = rungTops[k] + bitH + 30
     const y2 = rungTops[k + 1] - 10
-    s.push(`<line x1="${arrowX}" y1="${y1}" x2="${arrowX}" y2="${y2 - 7}" stroke="${c38.conn}" stroke-width="2.2"/>`)
+    s.push(`<line x1="${arrowX}" y1="${y1}" x2="${arrowX}" y2="${y2 - 7}" stroke="${c38.conn}" stroke-width="2"/>`)
     s.push(`<polygon points="${arrowX},${y2} ${arrowX - 5.5},${y2 - 9} ${arrowX + 5.5},${y2 - 9}" fill="${c38.conn}"/>`)
     s.push(cf38Txt(arrowX + 14, (y1 + y2) / 2 + 4, 10, c38.conn, 'x 2 - append a 0', 'bold', 'start'))
   }
@@ -7863,7 +7866,7 @@ function cf38BorrowSvg(): string {
   s.push(cf38Txt(W / 2, titleY, 13, c38.teal, 'the borrow chain: 100000 - 1 = 11111', 'bold'))
   s.push(cf38Txt(W / 2, subY, 10, c38.tealInk, '32 - 1 = 31 - the units borrows across four empty columns'))
   /* the long travelling-borrow arc */
-  s.push(`<path d="M ${bcx(5)} ${boxTop - 3} Q ${W / 2} ${arcLabelY - 16} ${bcx(0) + 6} ${boxTop - 3}" fill="none" stroke="${c38.conn}" stroke-width="2.2"/>`)
+  s.push(`<path d="M ${bcx(5)} ${boxTop - 3} Q ${W / 2} ${arcLabelY - 16} ${bcx(0) + 6} ${boxTop - 3}" fill="none" stroke="${c38.conn}" stroke-width="2"/>`)
   s.push(`<polygon points="${bcx(0) - 3},${boxTop - 2} ${bcx(0) + 9},${boxTop - 10} ${bcx(0) + 9},${boxTop + 5}" fill="${c38.conn}"/>`)
   s.push(cf38Txt(W / 2, arcLabelY, 10, c38.conn, 'the borrow travels left until it finds a 1 to take'))
   /* the minuend boxes */
@@ -8453,7 +8456,7 @@ const f3R = 'ui-sans-serif, system-ui, sans-serif'
 
 /** one centred SVG text line */
 function cf3RTxt(x: number, y: number, size: number, fill: string, text: string, weight = 'normal', anchor = 'middle'): string {
-  return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}">${text}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}">${text}</text>`
 }
 
 /** a rounded box */
@@ -8549,11 +8552,11 @@ function cf3RPipelineSvg(): string {
   const ax1 = lx + leftW + 6
   const ax2 = rx - 6
   const arcTop = `M ${ax1} ${craftY + 8} Q ${(ax1 + ax2) / 2} ${craftY - 34} ${ax2} ${craftY + 8}`
-  s.push(`<path d="${arcTop}" fill="none" stroke="${c3R.conn}" stroke-width="2.4"/>`)
+  s.push(`<path d="${arcTop}" fill="none" stroke="${c3R.conn}" stroke-width="2"/>`)
   s.push(`<polygon points="${ax2 + 2},${craftY + 8} ${ax2 - 8},${craftY + 3} ${ax2 - 6},${craftY + 13}" fill="${c3R.conn}"/>`)
   s.push(cf3RTxt((ax1 + ax2) / 2, craftY - 22, 10, c3R.conn, '3.6 the road down: the division ladder', 'bold'))
   const arcBot = `M ${ax2} ${craftY + craftH - 8} Q ${(ax1 + ax2) / 2} ${craftY + craftH + 34} ${ax1} ${craftY + craftH - 8}`
-  s.push(`<path d="${arcBot}" fill="none" stroke="${c3R.teal}" stroke-width="2.4"/>`)
+  s.push(`<path d="${arcBot}" fill="none" stroke="${c3R.teal}" stroke-width="2"/>`)
   s.push(`<polygon points="${ax1 - 2},${craftY + craftH - 8} ${ax1 + 8},${craftY + craftH - 3} ${ax1 + 6},${craftY + craftH - 13}" fill="${c3R.teal}"/>`)
   s.push(cf3RTxt((ax1 + ax2) / 2, craftY + craftH + 26, 10, c3R.tealInk, '3.7 the road up: the weight sum and the doubling ladder', 'bold'))
 
@@ -8622,7 +8625,7 @@ function cf3RPowersSvg(): string {
 /* ------------------------------------------------------------------ */
 
 function cf3RRateSvg(): string {
-  const W = 760
+  const W = 800
   const M = 20
   const boxW = 210
   const boxH = 72
@@ -8642,6 +8645,7 @@ function cf3RRateSvg(): string {
   s.push(`<g font-family="${f3R}">`)
   s.push(cf3RTxt(W / 2, 26, 13, c3R.teal, 'the rate thread - from a CD\u2019s byte rate to an MP3\u2019s saving', 'bold'))
   s.push(cf3RTxt(W / 2, 44, 10, c3R.tealInk, 'one multiplication and two divisions: the whole of lesson 3.4 and lesson 3.5\u2019s headline'))
+  const arrowParts: string[] = []
   boxes.forEach((b, i) => {
     const x = M + i * (boxW + gap)
     s.push(cf3RBox(x, boxY, boxW, boxH, i === 1 ? c3R.panelB : c3R.white, c3R.struct))
@@ -8650,11 +8654,12 @@ function cf3RRateSvg(): string {
     s.push(cf3RTxt(x + boxW / 2, boxY + 58, 11.5, c3R.accent, b.l3, 'bold'))
     if (i < 2) {
       const midY = boxY + boxH / 2
-      s.push(cf3RArrow(x + boxW + 3, midY, x + boxW + gap - 3, midY, c3R.conn, 2.4))
-      s.push(cf3RTxt(x + boxW + gap / 2, midY - 10, 10.5, c3R.conn, i === 0 ? '\u00d7 8' : '\u00f7 128,000', 'bold'))
-      s.push(cf3RTxt(x + boxW + gap / 2, midY + 18, 9, c3R.tealInk, i === 0 ? 'bits per byte' : 'the MP3 rate'))
+      arrowParts.push(cf3RArrow(x + boxW + 3, midY, x + boxW + gap - 3, midY, c3R.conn, 2.4))
+      arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY - 10, 10.5, c3R.conn, i === 0 ? '\u00d7 8' : '\u00f7 128,000', 'bold'))
+      arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY + 18, 9, c3R.tealInk, i === 0 ? 'bits per byte' : 'the MP3 rate'))
     }
   })
+  s.push(...arrowParts)
   s.push(cf3RTxt(W / 2, noteY, 9.5, c3R.tealInk, 'the rate\u2019s own story: 44,100 = 294 \u00d7 50 \u00d7 3 (lines per picture \u00d7 pictures per second \u00d7 the three NTSC colour channels) - and \u00f7 320,000 = 4.41x at MP3\u2019s top rate'))
   s.push(cf3RBox(M, stripY, W - 2 * M, stripH, c3R.paper, c3R.faint, 8))
   s.push(cf3RTxt(W / 2, stripY + 24, 10.5, c3R.ink, '74 minutes of CD stereo = 4,440 s \u00d7 176,400 B/s = 783,216,000 B = 746.9330 MiB', 'bold'))
@@ -8756,7 +8761,7 @@ function cf3RLadderSvg(): string {
   })
   s.push(cf3RArrow(readX, lastCy, readX, firstCy - 6, c3R.conn, 2.4))
   const midY = (firstCy + lastCy) / 2
-  s.push(`<text x="${labelX}" y="${midY}" transform="rotate(-90 ${labelX} ${midY})" text-anchor="middle" font-size="9.5" fill="${c3R.tealInk}">read bottom-up</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${labelX}" y="${midY}" transform="rotate(-90 ${labelX} ${midY})" text-anchor="middle" font-size="9.5" fill="${c3R.tealInk}">read bottom-up</text>`)
   s.push(cf3RBox(ansX, topY, ansW, 56, c3R.panelB, c3R.mid, 12))
   s.push(cf3RTxt(ansX + ansW / 2, topY + 22, 10, c3R.tealInk, '45 in base 2'))
   s.push(cf3RTxt(ansX + ansW / 2, topY + 45, 19, c3R.ink, '101101', 'bold'))
@@ -8812,12 +8817,12 @@ function cf3RHuffSvg(): string {
     s.push(cf3RTxt(lx, ly, 11, c3R.conn, e.lab, 'bold'))
   })
   const leaf = (nd: { x: number; y: number; w: string }, letter: string) => {
-    s.push(`<circle cx="${nd.x}" cy="${nd.y}" r="${R}" fill="${c3R.white}" stroke="${c3R.struct}" stroke-width="2.4"/>`)
+    s.push(`<circle cx="${nd.x}" cy="${nd.y}" r="${R}" fill="${c3R.white}" stroke="${c3R.struct}" stroke-width="2"/>`)
     s.push(cf3RTxt(nd.x, nd.y + 5, 12.5, c3R.ink, nd.w, 'bold'))
     s.push(cf3RTxt(nd.x, nd.y + R + 15, 12, c3R.accent, letter, 'bold'))
   }
   const inner = (nd: { x: number; y: number; w: string }) => {
-    s.push(`<circle cx="${nd.x}" cy="${nd.y}" r="${R}" fill="${c3R.panelB}" stroke="${c3R.mid}" stroke-width="2.4"/>`)
+    s.push(`<circle cx="${nd.x}" cy="${nd.y}" r="${R}" fill="${c3R.panelB}" stroke="${c3R.mid}" stroke-width="2"/>`)
     s.push(cf3RTxt(nd.x, nd.y + 5, 12.5, c3R.ink, nd.w, 'bold'))
   }
   inner(nodes.root)
@@ -8872,6 +8877,7 @@ function cf3RCensusSvg(): string {
   s.push(`<g font-family="${f3R}">`)
   s.push(cf3RTxt(W / 2, 26, 12.5, c3R.teal, 'the 90-second census - a stereo CD clip, priced honestly', 'bold'))
   s.push(cf3RTxt(W / 2, 44, 9.5, c3R.tealInk, 'the rate law, then the clock, then the honest binary units'))
+  const arrowParts: string[] = []
   boxes.forEach((b, i) => {
     const x = M + i * (boxW + gap)
     s.push(cf3RBox(x, boxY, boxW, boxH, i === 2 ? c3R.panelB : c3R.white, c3R.struct))
@@ -8880,11 +8886,12 @@ function cf3RCensusSvg(): string {
     s.push(cf3RTxt(x + boxW / 2, boxY + 61, 11.5, c3R.accent, b.l3, 'bold'))
     if (i < 2) {
       const midY = boxY + boxH / 2
-      s.push(cf3RArrow(x + boxW + 3, midY, x + boxW + gap - 3, midY, c3R.conn, 2.4))
-      s.push(cf3RTxt(x + boxW + gap / 2, midY - 10, 10.5, c3R.conn, i === 0 ? '\u00d7 90' : '\u00f7 2^20', 'bold'))
-      s.push(cf3RTxt(x + boxW + gap / 2, midY + 18, 9, c3R.tealInk, i === 0 ? 'the clip length' : 'one MiB'))
+      arrowParts.push(cf3RArrow(x + boxW + 3, midY, x + boxW + gap - 3, midY, c3R.conn, 2.4))
+      arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY - 10, 10.5, c3R.conn, i === 0 ? '\u00d7 90' : '\u00f7 2^20', 'bold'))
+      arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY + 18, 9, c3R.tealInk, i === 0 ? 'the clip length' : 'one MiB'))
     }
   })
+  s.push(...arrowParts)
   s.push(cf3RBox(M, stripY, W - 2 * M, stripH, c3R.paper, c3R.faint, 8))
   s.push(cf3RTxt(W / 2, stripY + 24, 10.5, c3R.ink, 'exactly 15.140533447265625 MiB, printed to 4 dp as 15.1405 - the decimal mega (10^6 B) is the wrong unit', 'bold'))
   s.push(cf3RTxt(W / 2, stripY + 46, 9.5, c3R.tealInk, 'one minute would be 10,584,000 B; ninety seconds is one-and-a-half of those, and the arithmetic shows it'))
@@ -8959,7 +8966,7 @@ function cf3RGroupSvg(): string {
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 24, 11, c3R.ink, 'the weight check', 'bold'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 48, 10.5, c3R.tealInk, '1024 + 512 + 256 + 128'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 66, 10.5, c3R.tealInk, '+ 64 + 32 + 8 + 2 = 2026'))
-  s.push(cf3RTxt(panelX + panelW / 2, panelY + 92, 10.5, c3R.accent, 'the width: 2^10 \u2264 2026 < 2^11', 'bold'))
+  s.push(cf3RTxt(panelX + panelW / 2, panelY + 92, 10.5, c3R.accent, 'the width: 2^10 \u2264 2026 &lt; 2^11', 'bold'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 114, 10, c3R.tealInk, 'eleven bits, exactly as the ladder produced'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 136, 10, c3R.tealInk, 'three dresses, one value - the chapter\u2019s method'))
   s.push(cf3RBox(M, stripY, W - 2 * M, stripH, c3R.panelA, c3R.accent, 8))

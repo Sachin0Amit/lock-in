@@ -201,7 +201,7 @@ export const chapter04: Chapter = {
             'The number line, sliced into quarters. Top: the familiar line of chapter 1 — 3/4 is the third quarter-step from 0, and 7/4 the seventh, landing between 1 and 2 (one whole plus three quarters more: the mixed number 1 3/4). Bottom: the gap between 1 and 2 magnified and sliced into eighths — 9/8, 5/4, 11/8, 3/2, 13/8, 7/4, 15/8 all live there, and 7/4 reappears six eighth-steps past 1, the same point wearing its improper and its mixed name. Whatever magnification you choose, no gap opens without a fraction stepping into it.',
           svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two number lines: the first sliced into quarters from 0 to 2 with 3/4 and 7/4 marked, the second magnifying the gap between 1 and 2 sliced into eighths with 7/4 marked again">
   <g font-size="13" fill="currentColor">
-    <text x="380" y="22" text-anchor="middle" opacity="0.8">the number line, sliced into quarters — 3/4 and 7/4 marked</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8">the number line, sliced into quarters — 3/4 and 7/4 marked</text>
     <line x1="70" y1="70" x2="690" y2="70" stroke="currentColor" stroke-width="1.5"/>
     <g stroke="currentColor" stroke-width="1.5">
       <line x1="70" y1="62" x2="70" y2="78"/>
@@ -217,22 +217,22 @@ export const chapter04: Chapter = {
       <line x1="490" y1="65" x2="490" y2="75"/>
     </g>
     <g text-anchor="middle" font-size="12" opacity="0.85">
-      <text x="130" y="94">1/4</text>
-      <text x="190" y="94">1/2</text>
-      <text x="250" y="94">3/4</text>
-      <text x="370" y="94">5/4</text>
-      <text x="430" y="94">3/2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="94">1/4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="94">1/2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="94">3/4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="94">5/4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="94">3/2</text>
     </g>
     <g text-anchor="middle" font-size="15" font-weight="700">
-      <text x="70" y="116">0</text>
-      <text x="310" y="116">1</text>
-      <text x="550" y="116">2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="116">0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="116">1</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="116">2</text>
     </g>
     <circle cx="250" cy="70" r="5" fill="#ea580c"/>
-    <text x="250" y="48" text-anchor="middle" fill="#ea580c" font-weight="700">3/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="48" text-anchor="middle" fill="#ea580c" font-weight="700">3/4</text>
     <circle cx="490" cy="70" r="5" fill="#ea580c"/>
-    <text x="490" y="48" text-anchor="middle" fill="#ea580c" font-weight="700">7/4 = 1 3/4</text>
-    <text x="290" y="155" text-anchor="middle" opacity="0.8">the gap between 1 and 2, magnified</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="48" text-anchor="middle" fill="#ea580c" font-weight="700">7/4 = 1 3/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="290" y="155" text-anchor="middle" opacity="0.8">the gap between 1 and 2, magnified</text>
     <line x1="490" y1="76" x2="535" y2="204" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
     <line x1="70" y1="210" x2="690" y2="210" stroke="currentColor" stroke-width="1.5"/>
     <g stroke="currentColor" stroke-width="1.5">
@@ -249,20 +249,20 @@ export const chapter04: Chapter = {
       <line x1="612.5" y1="205" x2="612.5" y2="215"/>
     </g>
     <g text-anchor="middle" font-size="12" opacity="0.85">
-      <text x="147.5" y="234">9/8</text>
-      <text x="225" y="234">5/4</text>
-      <text x="302.5" y="234">11/8</text>
-      <text x="380" y="234">3/2</text>
-      <text x="457.5" y="234">13/8</text>
-      <text x="535" y="234">7/4</text>
-      <text x="612.5" y="234">15/8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="147.5" y="234">9/8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="225" y="234">5/4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="302.5" y="234">11/8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="234">3/2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="457.5" y="234">13/8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="234">7/4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612.5" y="234">15/8</text>
     </g>
     <g text-anchor="middle" font-size="15" font-weight="700">
-      <text x="70" y="256">1</text>
-      <text x="690" y="256">2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="256">1</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="256">2</text>
     </g>
     <circle cx="535" cy="210" r="5" fill="#ea580c"/>
-    <text x="535" y="188" text-anchor="middle" fill="#ea580c" font-weight="700">7/4 again</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="188" text-anchor="middle" fill="#ea580c" font-weight="700">7/4 again</text>
   </g>
 </svg>`,
         },
@@ -379,9 +379,9 @@ export const chapter04: Chapter = {
       <line x1="586.67" y1="40" x2="586.67" y2="46"/>
     </g>
     <g text-anchor="middle">
-      <text x="225" y="30">1/2 of the bar — 3 cells</text>
-      <text x="483" y="30">1/3 of the bar — 2 cells</text>
-      <text x="638" y="30">the last 1/6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="225" y="30">1/2 of the bar — 3 cells</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483" y="30">1/3 of the bar — 2 cells</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="638" y="30">the last 1/6</text>
     </g>
     <rect x="70" y="60" width="620" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
@@ -399,14 +399,14 @@ export const chapter04: Chapter = {
       <line x1="586.67" y1="60" x2="586.67" y2="116"/>
     </g>
     <g text-anchor="middle" font-size="12.5" opacity="0.9">
-      <text x="121.67" y="95">1/6</text>
-      <text x="225" y="95">1/6</text>
-      <text x="328.33" y="95">1/6</text>
-      <text x="431.67" y="95">1/6</text>
-      <text x="535" y="95">1/6</text>
-      <text x="638.33" y="95">1/6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="121.67" y="95">1/6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="225" y="95">1/6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="328.33" y="95">1/6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="431.67" y="95">1/6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="95">1/6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="638.33" y="95">1/6</text>
     </g>
-    <text x="380" y="152" text-anchor="middle" font-weight="700">5/6 of the bar is shaded = 1/2 + 1/3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="152" text-anchor="middle" font-weight="700">5/6 of the bar is shaded = 1/2 + 1/3</text>
   </g>
 </svg>`,
         },
@@ -766,7 +766,7 @@ export const chapter04: Chapter = {
             'One amount, three rulers. The same strip is cut into 4, 8 and 16 equal cells, with 3, 6 and 12 cells shaded. The shading ends at the same mark on every bar — three quarters of the strip — so 3/4 = 6/8 = 12/16: the names change with the ruler, the amount does not. The dashed line marks where the shading stops; it meets all three bars at the same place.',
           svg: `<svg viewBox="0 0 760 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three bars of 4, 8 and 16 cells with 3, 6 and 12 shaded; the shading ends at the same point on all three">
   <g font-size="13" fill="currentColor">
-    <text x="70" y="34">cut into 4 equal pieces — 3 shaded: 3/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="34">cut into 4 equal pieces — 3 shaded: 3/4</text>
     <rect x="70" y="44" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="44" width="155" height="44"/>
@@ -778,9 +778,9 @@ export const chapter04: Chapter = {
       <line x1="380" y1="44" x2="380" y2="88"/>
       <line x1="535" y1="44" x2="535" y2="88"/>
     </g>
-    <text x="706" y="71" font-weight="700">3/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="71" font-weight="700">3/4</text>
 
-    <text x="70" y="122">cut into 8 equal pieces — 6 shaded: 6/8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="122">cut into 8 equal pieces — 6 shaded: 6/8</text>
     <rect x="70" y="132" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="132" width="77.5" height="44"/>
@@ -799,9 +799,9 @@ export const chapter04: Chapter = {
       <line x1="535" y1="132" x2="535" y2="176"/>
       <line x1="612.5" y1="132" x2="612.5" y2="176"/>
     </g>
-    <text x="706" y="159" font-weight="700">6/8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="159" font-weight="700">6/8</text>
 
-    <text x="70" y="210">cut into 16 equal pieces — 12 shaded: 12/16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="210">cut into 16 equal pieces — 12 shaded: 12/16</text>
     <rect x="70" y="220" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="220" width="38.75" height="44"/>
@@ -834,10 +834,10 @@ export const chapter04: Chapter = {
       <line x1="612.5" y1="220" x2="612.5" y2="264"/>
       <line x1="651.25" y1="220" x2="651.25" y2="264"/>
     </g>
-    <text x="706" y="247" font-weight="700">12/16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="247" font-weight="700">12/16</text>
 
     <line x1="535" y1="38" x2="535" y2="272" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
-    <text x="380" y="300" text-anchor="middle" font-weight="700">the shading stops at the same place: 3/4 = 6/8 = 12/16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="300" text-anchor="middle" font-weight="700">the shading stops at the same place: 3/4 = 6/8 = 12/16</text>
   </g>
 </svg>`,
         },
@@ -1014,7 +1014,7 @@ export const chapter04: Chapter = {
             'The proof made visible for 2/3 and 4/6. Raise 2/3 by 6 (the other denominator) to get 12/18; raise 4/6 by 3 to get 12/18. On the 18-piece ruler both names count the same 12 pieces — the dot at the twelfth mark. Cross-multiplication reads the counts: 2 × 6 = 12 and 3 × 4 = 12, equal products, equal fractions.',
           svg: `<svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A ruler of 18 equal pieces with the twelfth mark highlighted, labelled 2/3 = 12/18 and 4/6 = 12/18">
   <g font-size="13" fill="currentColor">
-    <text x="380" y="26" text-anchor="middle" opacity="0.8">the common ruler: the whole cut into 18 equal pieces</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" opacity="0.8">the common ruler: the whole cut into 18 equal pieces</text>
     <line x1="70" y1="80" x2="690" y2="80" stroke="currentColor" stroke-width="1.5"/>
     <g stroke="currentColor" stroke-width="1.5">
       <line x1="70" y1="72" x2="70" y2="88"/>
@@ -1039,20 +1039,20 @@ export const chapter04: Chapter = {
       <line x1="621.11" y1="75" x2="621.11" y2="85"/>
       <line x1="655.56" y1="75" x2="655.56" y2="85"/>
     </g>
-    <g text-anchor="middle" font-size="12" opacity="0.85">
-      <text x="276.67" y="106">1/3 = 6/18</text>
-      <text x="483.33" y="106" font-weight="700">2/3 = 12/18 = 4/6</text>
-    </g>
-    <g text-anchor="middle" font-size="15" font-weight="700">
-      <text x="70" y="130">0</text>
-      <text x="690" y="130">1</text>
-    </g>
-    <circle cx="483.33" cy="80" r="6" fill="#ea580c"/>
-    <text x="483.33" y="52" text-anchor="middle" fill="#ea580c" font-weight="700">2/3 raised by 6: 12/18</text>
-    <text x="483.33" y="166" text-anchor="middle" fill="#ea580c" font-weight="700">4/6 raised by 3: 12/18</text>
     <line x1="483.33" y1="58" x2="483.33" y2="72" stroke="#ea580c" stroke-width="1.2" opacity="0.7"/>
     <line x1="483.33" y1="152" x2="483.33" y2="88" stroke="#ea580c" stroke-width="1.2" opacity="0.7" stroke-dasharray="3 3"/>
-    <text x="380" y="194" text-anchor="middle" font-weight="700">cross-products: 2 × 6 = 12 and 3 × 4 = 12 — equal counts of 1/18-pieces</text>
+    <g text-anchor="middle" font-size="12" opacity="0.85">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276.67" y="106">1/3 = 6/18</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="106" font-weight="700">2/3 = 12/18 = 4/6</text>
+    </g>
+    <g text-anchor="middle" font-size="15" font-weight="700">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="130">0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="130">1</text>
+    </g>
+    <circle cx="483.33" cy="80" r="6" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="52" text-anchor="middle" fill="#ea580c" font-weight="700">2/3 raised by 6: 12/18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="166" text-anchor="middle" fill="#ea580c" font-weight="700">4/6 raised by 3: 12/18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="194" text-anchor="middle" font-weight="700">cross-products: 2 × 6 = 12 and 3 × 4 = 12 — equal counts of 1/18-pieces</text>
   </g>
 </svg>`,
         },
@@ -1540,7 +1540,7 @@ export const chapter04: Chapter = {
             'The common ruler decides. The same strip is measured as 7/12 and as 5/8 on their own rulers (top), then both amounts are re-measured in twenty-fourths (below): 7/12 = 14/24 and 5/8 = 15/24. Fourteen shaded cells against fifteen — the single extra twenty-fourth (highlighted) is the whole verdict, 5/8 > 7/12, visible without a single product.',
           svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bars showing 7/12 and 5/8, then both re-measured on 24-cell rulers as 14/24 and 15/24 with one extra cell highlighted">
   <g font-size="13" fill="currentColor">
-    <text x="70" y="34">cut into 12 equal pieces — 7 shaded: 7/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="34">cut into 12 equal pieces — 7 shaded: 7/12</text>
     <rect x="70" y="44" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="44" width="51.67" height="44"/>
@@ -1564,8 +1564,8 @@ export const chapter04: Chapter = {
       <line x1="586.67" y1="44" x2="586.67" y2="88"/>
       <line x1="638.33" y1="44" x2="638.33" y2="88"/>
     </g>
-    <text x="706" y="71" font-weight="700">7/12</text>
-    <text x="70" y="122">cut into 8 equal pieces — 5 shaded: 5/8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="71" font-weight="700">7/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="122">cut into 8 equal pieces — 5 shaded: 5/8</text>
     <rect x="70" y="132" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="132" width="77.5" height="44"/>
@@ -1583,8 +1583,8 @@ export const chapter04: Chapter = {
       <line x1="535" y1="132" x2="535" y2="176"/>
       <line x1="612.5" y1="132" x2="612.5" y2="176"/>
     </g>
-    <text x="706" y="159" font-weight="700">5/8</text>
-    <text x="70" y="210">raised to the 24-ruler: 7/12 = 14/24</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="159" font-weight="700">5/8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="210">raised to the 24-ruler: 7/12 = 14/24</text>
     <rect x="70" y="220" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="220" width="25.83" height="44"/>
@@ -1627,8 +1627,8 @@ export const chapter04: Chapter = {
       <line x1="638.33" y1="220" x2="638.33" y2="264"/>
       <line x1="664.17" y1="220" x2="664.17" y2="264"/>
     </g>
-    <text x="706" y="247" font-weight="700">14/24</text>
-    <text x="70" y="298">raised to the 24-ruler: 5/8 = 15/24</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="247" font-weight="700">14/24</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="298">raised to the 24-ruler: 5/8 = 15/24</text>
     <rect x="70" y="308" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="308" width="25.83" height="44"/>
@@ -1672,11 +1672,11 @@ export const chapter04: Chapter = {
       <line x1="638.33" y1="308" x2="638.33" y2="352"/>
       <line x1="664.17" y1="308" x2="664.17" y2="352"/>
     </g>
-    <text x="706" y="335" font-weight="700">15/24</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="335" font-weight="700">15/24</text>
   <line x1="431.67" y1="214" x2="431.67" y2="358" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
   <line x1="457.5" y1="214" x2="457.5" y2="358" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
   <rect x="431.67" y="308" width="25.83" height="44" fill="#ea580c" opacity="0.45"/>
-  <text x="380" y="385" text-anchor="middle" font-weight="700">the single extra twenty-fourth decides: 5/8 &gt; 7/12</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="385" text-anchor="middle" font-weight="700">the single extra twenty-fourth decides: 5/8 &gt; 7/12</text>
   </g>
 </svg>`,
         },
@@ -1705,16 +1705,16 @@ export const chapter04: Chapter = {
   <line x1="40" y1="130" x2="720" y2="130" stroke="currentColor" stroke-width="1.5"/>
   <path d="M 720 130 l -9 -4 v 8 z" fill="currentColor"/>
   <line x1="70" y1="122" x2="70" y2="138" stroke="currentColor" stroke-width="1.5"/>
-  <text x="70" y="162" text-anchor="middle" font-weight="700">1/2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="162" text-anchor="middle" font-weight="700">1/2</text>
   <line x1="239.09" y1="122" x2="239.09" y2="138" stroke="currentColor" stroke-width="1.5"/>
-  <text x="239.09" y="104" text-anchor="middle" font-weight="700">7/11</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="239.09" y="104" text-anchor="middle" font-weight="700">7/11</text>
   <line x1="276.67" y1="122" x2="276.67" y2="138" stroke="currentColor" stroke-width="1.5"/>
-  <text x="276.67" y="162" text-anchor="middle" font-weight="700">2/3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276.67" y="162" text-anchor="middle" font-weight="700">2/3</text>
   <line x1="442" y1="122" x2="442" y2="138" stroke="currentColor" stroke-width="1.5"/>
-  <text x="442" y="104" text-anchor="middle" font-weight="700">4/5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="104" text-anchor="middle" font-weight="700">4/5</text>
   <line x1="690" y1="122" x2="690" y2="138" stroke="currentColor" stroke-width="1.5"/>
-  <text x="690" y="162" text-anchor="middle" font-weight="700">1</text>
-  <text x="380" y="190" text-anchor="middle" font-weight="700">between the half and the whole: 7/11 &lt; 2/3 &lt; 4/5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="162" text-anchor="middle" font-weight="700">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="190" text-anchor="middle" font-weight="700">between the half and the whole: 7/11 &lt; 2/3 &lt; 4/5</text>
   </g>
 </svg>`,
         },
@@ -2171,7 +2171,7 @@ export const chapter04: Chapter = {
             'Addition happens on one ruler. A fourth and a sixth live on different rulers (top): their pieces cannot be pooled. Raised to the twelve-ruler, the fourth is 3/12 and the sixth is 2/12 — three twelfths shade exactly as much as the fourth did, two twelfths exactly as much as the sixth (the raising changed the name, not the amount). On the sum bar the two contributions stack: 3 + 2 = 5 twelfths, the boundary between them dashed.',
           svg: `<svg viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bars showing 1/4 and 1/6 on their own rulers, both re-measured in twelfths as 3/12 and 2/12, and the sum bar 5/12 with the two contributions stacked">
   <g font-size="13" fill="currentColor">
-    <text x="70" y="34">cut into 4 equal pieces — 1 shaded: 1/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="34">cut into 4 equal pieces — 1 shaded: 1/4</text>
     <rect x="70" y="44" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="44" width="155" height="44"/>
@@ -2181,8 +2181,8 @@ export const chapter04: Chapter = {
       <line x1="380" y1="44" x2="380" y2="88"/>
       <line x1="535" y1="44" x2="535" y2="88"/>
     </g>
-    <text x="706" y="71" font-weight="700">1/4</text>
-    <text x="70" y="122">cut into 6 equal pieces — 1 shaded: 1/6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="71" font-weight="700">1/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="122">cut into 6 equal pieces — 1 shaded: 1/6</text>
     <rect x="70" y="132" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="132" width="103.33" height="44"/>
@@ -2194,8 +2194,8 @@ export const chapter04: Chapter = {
       <line x1="483.33" y1="132" x2="483.33" y2="176"/>
       <line x1="586.67" y1="132" x2="586.67" y2="176"/>
     </g>
-    <text x="706" y="159" font-weight="700">1/6</text>
-    <text x="70" y="210">raised to the 12-ruler: 1/4 = 3/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="159" font-weight="700">1/6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="210">raised to the 12-ruler: 1/4 = 3/12</text>
     <rect x="70" y="220" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="220" width="51.67" height="44"/>
@@ -2215,8 +2215,8 @@ export const chapter04: Chapter = {
       <line x1="586.67" y1="220" x2="586.67" y2="264"/>
       <line x1="638.33" y1="220" x2="638.33" y2="264"/>
     </g>
-    <text x="706" y="247" font-weight="700">3/12</text>
-    <text x="70" y="298">raised to the 12-ruler: 1/6 = 2/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="247" font-weight="700">3/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="298">raised to the 12-ruler: 1/6 = 2/12</text>
     <rect x="70" y="308" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.15">
       <rect x="70" y="308" width="51.67" height="44"/>
@@ -2235,8 +2235,9 @@ export const chapter04: Chapter = {
       <line x1="586.67" y1="308" x2="586.67" y2="352"/>
       <line x1="638.33" y1="308" x2="638.33" y2="352"/>
     </g>
-    <text x="706" y="335" font-weight="700">2/12</text>
-    <text x="70" y="386">the sum on one ruler: 3 + 2 = 5 twelfths</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="335" font-weight="700">2/12</text>
+  <line x1="225" y1="390" x2="225" y2="446" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="386">the sum on one ruler: 3 + 2 = 5 twelfths</text>
     <rect x="70" y="396" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.3">
       <rect x="70" y="396" width="51.67" height="44"/>
@@ -2258,9 +2259,8 @@ export const chapter04: Chapter = {
       <line x1="586.67" y1="396" x2="586.67" y2="440"/>
       <line x1="638.33" y1="396" x2="638.33" y2="440"/>
     </g>
-    <text x="706" y="423" font-weight="700">5/12</text>
-  <line x1="225" y1="390" x2="225" y2="446" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
-  <text x="380" y="473" text-anchor="middle" font-weight="700">the contributions stack on one ruler: 1/4 + 1/6 = 3/12 + 2/12 = 5/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="423" font-weight="700">5/12</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="473" text-anchor="middle" font-weight="700">the contributions stack on one ruler: 1/4 + 1/6 = 3/12 + 2/12 = 5/12</text>
   </g>
 </svg>`,
         },
@@ -2347,16 +2347,16 @@ export const chapter04: Chapter = {
   <line x1="40" y1="170" x2="720" y2="170" stroke="currentColor" stroke-width="1.5"/>
   <path d="M 720 170 l -9 -4 v 8 z" fill="currentColor"/>
   <line x1="40" y1="162" x2="40" y2="178" stroke="currentColor" stroke-width="1.5"/>
-  <text x="40" y="198" text-anchor="middle" font-weight="700">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="198" text-anchor="middle" font-weight="700">0</text>
   <line x1="436.67" y1="162" x2="436.67" y2="178" stroke="currentColor" stroke-width="1.5"/>
-  <text x="436.67" y="198" text-anchor="middle" font-weight="700">7/12</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436.67" y="198" text-anchor="middle" font-weight="700">7/12</text>
   <line x1="465" y1="162" x2="465" y2="178" stroke="currentColor" stroke-width="1.5"/>
-  <text x="465" y="198" text-anchor="middle" font-weight="700">5/8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="465" y="198" text-anchor="middle" font-weight="700">5/8</text>
   <line x1="720" y1="162" x2="720" y2="178" stroke="currentColor" stroke-width="1.5"/>
-  <text x="720" y="198" text-anchor="middle" font-weight="700">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="720" y="198" text-anchor="middle" font-weight="700">1</text>
   <path d="M 436.67 170 A 14.17 26 0 0 1 465 170" fill="none" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="450.83" y="134" text-anchor="middle" font-weight="700">1/24</text>
-  <text x="380" y="232" text-anchor="middle" font-weight="700">subtraction names the gap between the points: 5/8 − 7/12 = 1/24</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450.83" y="134" text-anchor="middle" font-weight="700">1/24</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="232" text-anchor="middle" font-weight="700">subtraction names the gap between the points: 5/8 − 7/12 = 1/24</text>
   </g>
 </svg>`,
         },
@@ -2793,7 +2793,7 @@ export const chapter04: Chapter = {
             'Multiplication re-cuts in two directions at once. The rectangle is cut into 5 columns (fifths) and 3 rows (thirds). Shading 3 columns shows 3/5; shading 2 rows shows 2/3. The overlap — doubly shaded — covers 2 × 3 = 6 of the 15 equal cells: 2/3 × 3/5 = 6/15 = 2/5. The rows supplied the sieve (2 of every 3), the columns supplied the ruler (5 pieces), and the product needs no common ruler at all.',
           svg: `<svg viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rectangle cut into 5 columns and 3 rows with 3 columns and 2 rows shaded, their 6-cell overlap showing 2/3 of 3/5 = 6/15 = 2/5">
   <g font-size="13" fill="currentColor">
-    <text x="70" y="40">cut into 5 columns — 3 shaded: 3/5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="40">cut into 5 columns — 3 shaded: 3/5</text>
     <rect x="70" y="60" width="620" height="300" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g fill="#ea580c" opacity="0.18">
       <rect x="70" y="60" width="372" height="300"/>
@@ -2810,9 +2810,9 @@ export const chapter04: Chapter = {
       <line x1="70" y1="160" x2="690" y2="160"/>
       <line x1="70" y1="260" x2="690" y2="260"/>
     </g>
-    <text x="706" y="215" font-weight="700">3/5</text>
-    <text x="70" y="400">the overlap: 2 rows × 3 columns = 6 cells of 15</text>
-    <text x="380" y="440" text-anchor="middle" font-weight="700">the doubly shaded cells are the product: 2/3 × 3/5 = 6/15 = 2/5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="215" font-weight="700">3/5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="400">the overlap: 2 rows × 3 columns = 6 cells of 15</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="440" text-anchor="middle" font-weight="700">the doubly shaded cells are the product: 2/3 × 3/5 = 6/15 = 2/5</text>
   </g>
 </svg>`,
         },
@@ -2938,14 +2938,14 @@ export const chapter04: Chapter = {
     <line x1="635" y1="164" x2="635" y2="176"/>
   </g>
   <line x1="40" y1="160" x2="40" y2="180" stroke="currentColor" stroke-width="1.5"/>
-  <text x="40" y="200" text-anchor="middle" font-weight="700">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="200" text-anchor="middle" font-weight="700">0</text>
   <line x1="550" y1="158" x2="550" y2="182" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="550" y="200" text-anchor="middle" font-weight="700">3/4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="200" text-anchor="middle" font-weight="700">3/4</text>
   <line x1="720" y1="160" x2="720" y2="180" stroke="currentColor" stroke-width="1.5"/>
-  <text x="720" y="200" text-anchor="middle" font-weight="700">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="720" y="200" text-anchor="middle" font-weight="700">1</text>
   <path d="M 40 170 A 255 46 0 0 1 550 170" fill="none" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="295" y="96" text-anchor="middle" font-weight="700">6 × 1/8 = 6 eighth-steps</text>
-  <text x="380" y="232" text-anchor="middle" font-weight="700">division measures: 3/4 ÷ 1/8 = 6 — six eighths fit in three quarters</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="295" y="96" text-anchor="middle" font-weight="700">6 × 1/8 = 6 eighth-steps</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="232" text-anchor="middle" font-weight="700">division measures: 3/4 ÷ 1/8 = 6 — six eighths fit in three quarters</text>
   </g>
 </svg>`,
         },

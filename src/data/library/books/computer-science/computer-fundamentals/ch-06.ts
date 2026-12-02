@@ -64,7 +64,7 @@ const f61 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf61T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* small numbered badge — the census counter used on every figure */
@@ -172,7 +172,7 @@ const cf61TopoSvg = (): string => {
       const xs = Array.from({ length: 6 }, (_, i) => x0 + 26 + i * 24)
       xs.forEach((x) => s.push(`<line x1="${x}" y1="106" x2="${x}" y2="${cy}" stroke="${c61.ink}" stroke-width="1.6"/>`))
       xs.forEach((x) => s.push(`<rect x="${x - 6}" y="94" width="12" height="12" rx="2" fill="${c61.white}" stroke="${c61.ink}" stroke-width="1.8"/>`))
-      s.push(`<line x1="${bx0}" y1="${cy}" x2="${bx1}" y2="${cy}" stroke="${c61.conn}" stroke-width="3"/>`)
+      s.push(`<line x1="${bx0}" y1="${cy}" x2="${bx1}" y2="${cy}" stroke="${c61.conn}" stroke-width="2.5"/>`)
       s.push(`<circle cx="${bx0}" cy="${cy}" r="4" fill="${c61.accent}"/>`)
       s.push(`<circle cx="${bx1}" cy="${cy}" r="4" fill="${c61.accent}"/>`)
     } else {
@@ -382,8 +382,8 @@ const cf61FailSvg = (): string => {
   sp.forEach((p) => s.push(`<line x1="199" y1="138" x2="${p[0]}" y2="${p[1]}" stroke="${c61.conn}" stroke-width="1.4"/>`))
   sp.forEach((p) => s.push(`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c61.white}" stroke="${c61.ink}" stroke-width="1.8"/>`))
   s.push(`<circle cx="199" cy="138" r="8" fill="${c61.white}" stroke="${c61.ink}" stroke-width="1.8"/>`)
-  s.push(`<line x1="192" y1="131" x2="206" y2="145" stroke="${c61.warn}" stroke-width="2.5"/>`)
-  s.push(`<line x1="206" y1="131" x2="192" y2="145" stroke="${c61.warn}" stroke-width="2.5"/>`)
+  s.push(`<line x1="192" y1="131" x2="206" y2="145" stroke="${c61.warn}" stroke-width="2"/>`)
+  s.push(`<line x1="206" y1="131" x2="192" y2="145" stroke="${c61.warn}" stroke-width="2"/>`)
   s.push(cf61T(199, 204, 9.5, c61.tealInk, 'middle', 'the centre dies -> all 5 links go dark'))
   /* right: mesh with one dead link */
   s.push(`<rect x="386" y="48" width="350" height="168" rx="8" fill="${c61.white}" stroke="${c61.struct}" stroke-width="2"/>`)
@@ -955,7 +955,7 @@ const f62 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf62T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* ================================================================== */
@@ -1036,7 +1036,7 @@ function cf62TimelineSvg(): string {
     s.push(cf62T(mid, 95, 9.5, c62.ink, 'middle', `${b - a} years`, true))
   })
   /* the axis and the beat ticks */
-  s.push(`<line x1="${X(Y0)}" y1="${axisY}" x2="${X(Y1)}" y2="${axisY}" stroke="${c62.ink}" stroke-width="2.5"/>`)
+  s.push(`<line x1="${X(Y0)}" y1="${axisY}" x2="${X(Y1)}" y2="${axisY}" stroke="${c62.ink}" stroke-width="2"/>`)
   const beats: Array<{ yr: number, row: 'near' | 'mid' | 'far', year: string, ev: string }> = [
     { yr: 1969, row: 'near', year: '1969', ev: 'ARPANET: lo' },
     { yr: 1983, row: 'mid', year: '1983', ev: 'Jan flag day, Nov DNS' },
@@ -1946,7 +1946,7 @@ const f63 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, size, fill,
    anchor) so the engine's clip audit can parse every label */
 function cf63T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* vertical double-headed arrow (service <-> internet) */
@@ -1958,13 +1958,13 @@ function cf63DoubleV(x: number, y1: number, y2: number, color: string): string {
 
 /* horizontal one-way arrow */
 function cf63ArrowH(x1: number, x2: number, y: number, color: string): string {
-  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${color}" stroke-width="2.4"/>`
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${color}" stroke-width="2"/>`
     + `<polygon points="${x2 - 8},${y - 5} ${x2 - 8},${y + 5} ${x2},${y}" fill="${color}"/>`
 }
 
 /* horizontal double-headed arrow */
 function cf63DoubleH(x1: number, x2: number, y: number, color: string): string {
-  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${color}" stroke-width="2.4"/>`
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${color}" stroke-width="2"/>`
     + `<polygon points="${x1 + 8},${y - 5} ${x1 + 8},${y + 5} ${x1},${y}" fill="${color}"/>`
     + `<polygon points="${x2 - 8},${y - 5} ${x2 - 8},${y + 5} ${x2},${y}" fill="${color}"/>`
 }
@@ -2010,12 +2010,12 @@ function cf63StackSvg(): string {
   centers.forEach((cx) => s.push(cf63DoubleV(cx, top + bh + 2, iy - 2, c63.conn)))
   s.push(cf63T(centers[1] + 14, 140, 9.5, c63.tealInk, 'start', 'requests go down the wire,'))
   s.push(cf63T(centers[1] + 14, 155, 9.5, c63.tealInk, 'start', 'payloads come back up'))
-  s.push(`<rect x="${x0}" y="${iy}" width="${W - 2 * x0}" height="${ih}" rx="8" fill="${c63.panelB}" stroke="${c63.conn}" stroke-width="2.5"/>`)
+  s.push(`<rect x="${x0}" y="${iy}" width="${W - 2 * x0}" height="${ih}" rx="8" fill="${c63.panelB}" stroke="${c63.conn}" stroke-width="2"/>`)
   s.push(cf63T(W / 2, iy + 24, 11.5, c63.ink, 'middle', 'THE INTERNET - THE INFRASTRUCTURE', true))
   s.push(cf63T(W / 2, iy + 44, 9.5, c63.tealInk, 'middle', 'the wires, the routers and the TCP/IP protocols of lesson 6.2'))
   s.push(cf63DoubleV(200, iy + ih + 2, my - 2, c63.conn))
   s.push(cf63DoubleV(560, iy + ih + 2, my - 2, c63.conn))
-  s.push(`<rect x="${x0}" y="${my}" width="${W - 2 * x0}" height="${mh}" rx="8" fill="${c63.panelA}" stroke="${c63.accent}" stroke-width="2.5"/>`)
+  s.push(`<rect x="${x0}" y="${my}" width="${W - 2 * x0}" height="${mh}" rx="8" fill="${c63.panelA}" stroke="${c63.accent}" stroke-width="2"/>`)
   s.push(cf63T(W / 2, my + 22, 11.5, c63.ink, 'middle', 'PHYSICAL MEDIA', true))
   s.push(cf63T(W / 2, my + 40, 9.5, c63.tealInk, 'middle', 'fibre, copper and radio - the ground the whole stack stands on'))
   s.push(`<rect x="${x0}" y="318" width="${W - 2 * x0}" height="44" rx="8" fill="${c63.faint}" stroke="${c63.tealInk}" stroke-width="2"/>`)
@@ -2129,7 +2129,7 @@ function cf63DanceSvg(): string {
   s.push(cf63T(198, 208, 9.5, c63.tealInk, 'middle', 'no memory between requests - each one stands alone'))
   /* HTTPS panel: the whole dance enclosed in the TLS wrap */
   s.push(cf63T(W / 2, 248, 11, c63.teal, 'middle', 'HTTPS - PORT 443 - THE SAME DANCE, WRAPPED IN TLS', true))
-  s.push(`<rect x="36" y="262" width="${W - 72}" height="104" rx="10" fill="${c63.faint}" stroke="${c63.tealInk}" stroke-width="2.5"/>`)
+  s.push(`<rect x="36" y="262" width="${W - 72}" height="104" rx="10" fill="${c63.faint}" stroke="${c63.tealInk}" stroke-width="2"/>`)
   s.push(cf63T(W / 2, 282, 10.5, c63.tealInk, 'middle', 'THE TLS WRAP - encryption; SSL is the old name that survives', true))
   box(64, 296, 170, 56, 'YOUR BROWSER', 'the same ask')
   box(526, 296, 170, 56, 'THE WEB SERVER', 'the same answer')
@@ -2264,7 +2264,7 @@ function cf63SolHttpPanelSvg(): string {
   const H = 300
   const s: string[] = []
   const col = (x: number, head: string, hc: string, rows: string[]) => {
-    s.push(`<rect x="${x}" y="54" width="340" height="190" rx="9" fill="${c63.white}" stroke="${hc}" stroke-width="2.5"/>`)
+    s.push(`<rect x="${x}" y="54" width="340" height="190" rx="9" fill="${c63.white}" stroke="${hc}" stroke-width="2"/>`)
     s.push(cf63T(x + 170, 78, 12, hc, 'middle', head, true))
     rows.forEach((r, i) => s.push(cf63T(x + 170, 106 + i * 27, 9.5, c63.tealInk, 'middle', r)))
   }
@@ -2288,10 +2288,10 @@ function cf63SolPhishPanelSvg(): string {
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f63}" role="img" aria-label="Spot the fake domain panel. The first row shows my-bank.example.com, the honest pattern, with the letter l in example. The second row shows my-bank.examp1e.com, the fake, with the digit 1 in the letter's place - same length, different machine. The tell panel counts it: example against examp1e differ at exactly one character, the sixth - and nothing else. The checklist strip reads: read the domain, look for the padlock, never click through fear.">`)
   s.push(cf63T(W / 2, 26, 12, c63.teal, 'middle', 'SPOT THE FAKE - THE DOMAIN READ, CHARACTER BY CHARACTER', true))
-  s.push(`<rect x="36" y="48" width="${W - 72}" height="52" rx="9" fill="${c63.white}" stroke="${c63.struct}" stroke-width="2.5"/>`)
+  s.push(`<rect x="36" y="48" width="${W - 72}" height="52" rx="9" fill="${c63.white}" stroke="${c63.struct}" stroke-width="2"/>`)
   s.push(cf63T(W / 2, 70, 13, c63.ink, 'middle', 'my-bank.example.com', true))
   s.push(cf63T(W / 2, 90, 9.5, c63.tealInk, 'middle', 'the honest pattern - the letter l in example, the registrant\'s own name'))
-  s.push(`<rect x="36" y="112" width="${W - 72}" height="52" rx="9" fill="${c63.white}" stroke="${c63.warn}" stroke-width="2.5"/>`)
+  s.push(`<rect x="36" y="112" width="${W - 72}" height="52" rx="9" fill="${c63.white}" stroke="${c63.warn}" stroke-width="2"/>`)
   s.push(cf63T(W / 2, 134, 13, c63.warn, 'middle', 'my-bank.examp1e.com', true))
   s.push(cf63T(W / 2, 154, 9.5, c63.warn, 'middle', 'THE FAKE - the digit 1 in the letter\'s place: same length, a different machine entirely'))
   s.push(`<rect x="36" y="176" width="${W - 72}" height="44" rx="8" fill="${c63.panelA}" stroke="${c63.accent}" stroke-width="2"/>`)
@@ -2347,7 +2347,7 @@ function cf63SolCookieLedgerSvg(): string {
   const H = 256
   const s: string[] = []
   const panel = (x: number, head: string, hc: string, lines: string[]) => {
-    s.push(`<rect x="${x}" y="46" width="340" height="152" rx="9" fill="${c63.white}" stroke="${hc}" stroke-width="2.5"/>`)
+    s.push(`<rect x="${x}" y="46" width="340" height="152" rx="9" fill="${c63.white}" stroke="${hc}" stroke-width="2"/>`)
     s.push(cf63T(x + 170, 70, 11.5, hc, 'middle', head, true))
     lines.forEach((l, i) => s.push(cf63T(x + 170, 96 + i * 24, 9.5, c63.tealInk, 'middle', l)))
   }
@@ -2951,7 +2951,7 @@ function cf6REsc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 function cf6RT(x: number, y: number, s: string, size: number, fill: string, anchor: string, weight = '400'): string {
-  return `<text x="${x}" y="${y}" font-family="${cf6RF}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${cf6REsc(s)}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${cf6RF}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${cf6REsc(s)}</text>`
 }
 function cf6RBox(x: number, y: number, w: number, h: number, fill: string, stroke: string, rx = 8): string {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
@@ -3126,7 +3126,7 @@ function cf6RTimelineSvg(): string {
   /* the beats: labels staggered above / near-below / deep-below */
   beats.forEach((b, i) => {
     const bx = x(b.t)
-    s += `<circle cx="${bx.toFixed(1)}" cy="${Y}" r="5.5" fill="${i === 0 || i === 7 ? cf6RC.accent : cf6RC.white}" stroke="${cf6RC.teal}" stroke-width="2.5"/>`
+    s += `<circle cx="${bx.toFixed(1)}" cy="${Y}" r="5.5" fill="${i === 0 || i === 7 ? cf6RC.accent : cf6RC.white}" stroke="${cf6RC.teal}" stroke-width="2"/>`
     if (b.row === 'above') {
       s += cf6RLine(bx, Y - 8, bx, 240, cf6RC.teal, 1.2)
       s += cf6RT(bx, 222, b.l1, 12, cf6RC.ink, 'middle', '700')

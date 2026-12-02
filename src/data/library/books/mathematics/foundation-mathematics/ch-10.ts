@@ -210,9 +210,9 @@ export const chapter10: Chapter = {
           caption:
             'The whole method in one picture. Left: the 20 answers as they came — the raw list, two columns, in the order spoken. Right: the same 20 answers after the tally pass — one stroke per answer into its row, the fifth stroke of a row crossing the four before it (the five-bar gate), the row\u2019s total written as the frequency. Walk closes one gate and adds three (8); bus closes one gate and adds one (6); cycle shows four open strokes (4); car shows two (2). The chips are numbered 1–20 in pass order: following the numbers left column then right, each answer lands exactly one stroke in its row. The raw list and the table hold the same twenty answers — but only the table lets a glance answer "which is most common?".',
           svg: `<svg viewBox="0 0 780 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Twenty raw answers in two columns flowing into a four-row tally table: walk 8 (one gate plus three strokes), bus 6 (one gate plus one), cycle 4, car 2, with the frequency column 8, 6, 4, 2">
-  <text x="390" y="22" font-size="13" fill="currentColor" text-anchor="middle">the raw list becomes the tally table — one stroke per answer</text>
-  <text x="150" y="48" font-size="12" fill="currentColor" text-anchor="middle">the raw list (as spoken)</text>
-  <text x="430" y="48" font-size="12" fill="currentColor" text-anchor="middle">the tally pass</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="22" font-size="13" fill="currentColor" text-anchor="middle">the raw list becomes the tally table — one stroke per answer</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="48" font-size="12" fill="currentColor" text-anchor="middle">the raw list (as spoken)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="48" font-size="12" fill="currentColor" text-anchor="middle">the tally pass</text>
   <line x1="272" y1="58" x2="272" y2="330" stroke="currentColor" stroke-width="1" stroke-dasharray="5 3" opacity="0.85"/>
   ${(() => {
     const raw = ['walk','bus','walk','cycle','walk','bus','walk','walk','car','bus','walk','cycle','bus','walk','car','walk','cycle','bus','bus','cycle'];
@@ -220,7 +220,7 @@ export const chapter10: Chapter = {
     raw.forEach((a, i) => {
       const col = Math.floor(i / 10), row = i % 10;
       const x = 40 + col * 116, y = 62 + row * 26;
-      chips += `<rect x="${x}" y="${y}" width="104" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.85"/><text x="${x + 9}" y="${y + 14}" font-size="8" fill="currentColor" opacity="0.6">${i + 1}</text><text x="${x + 60}" y="${y + 14}" font-size="12" fill="currentColor" text-anchor="middle">${a}</text>`;
+      chips += `<rect x="${x}" y="${y}" width="104" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 9}" y="${y + 14}" font-size="8" fill="currentColor" opacity="0.6">${i + 1}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 60}" y="${y + 14}" font-size="12" fill="currentColor" text-anchor="middle">${a}</text>`;
     });
     return chips;
   })()}
@@ -228,7 +228,7 @@ export const chapter10: Chapter = {
     const rows: Array<[string, number, number]> = [['walk', 8, 84], ['bus', 6, 150], ['cycle', 4, 216], ['car', 2, 282]];
     let out = '';
     for (const [name, n, y0] of rows) {
-      out += `<text x="306" y="${y0 + 22}" font-size="13" fill="currentColor" text-anchor="end">${name}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="306" y="${y0 + 22}" font-size="13" fill="currentColor" text-anchor="end">${name}</text>`;
       const full = Math.floor(n / 5), rem = n % 5;
       let x = 330;
       for (let g = 0; g < full; g++) {
@@ -241,12 +241,12 @@ export const chapter10: Chapter = {
       for (let k = 0; k < rem; k++) {
         out += `<line x1="${x + k * 14}" y1="${y0}" x2="${x + k * 14}" y2="${y0 + 34}" stroke="currentColor" stroke-width="1.6"/>`;
       }
-      out += `<text x="500" y="${y0 + 23}" font-size="15" fill="currentColor" font-weight="bold">${n}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="${y0 + 23}" font-size="15" fill="currentColor" font-weight="bold">${n}</text>`;
     }
     return out;
   })()}
-  <text x="400" y="62" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.8">tally</text>
-  <text x="512" y="62" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.8">frequency</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="62" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.8">tally</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="512" y="62" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.8">frequency</text>
   <line x1="310" y1="74" x2="534" y2="74" stroke="currentColor" stroke-width="0.8" opacity="0.6"/>
   <line x1="488" y1="80" x2="488" y2="322" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.5"/>
 
@@ -261,7 +261,7 @@ export const chapter10: Chapter = {
           caption:
             'The gates gallery — reading tallies by fives. Three: three open strokes. Five: one closed gate. Eight: one gate plus three open strokes (5 + 3). Twelve: two gates plus two (10 + 2). The eye counts the gates, adds the leftovers, and never loses place — which is exactly why the fifth stroke crosses instead of standing: a row of fourteen unbroken strokes is unreadable, while the twelve above — two gates and two leftovers — are readable at a glance.',
           svg: `<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four tally panels: three open strokes; one closed gate; one gate plus three strokes; two gates plus two strokes, each labelled with its value and its gates-and-leftovers reading">
-  <text x="390" y="22" font-size="13" fill="currentColor" text-anchor="middle">the five-bar gate — tallies read as gates × 5 + leftovers</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="22" font-size="13" fill="currentColor" text-anchor="middle">the five-bar gate — tallies read as gates × 5 + leftovers</text>
   ${(() => {
     const panels: Array<[number, number]> = [[3, 105], [5, 290], [8, 475], [12, 660]];
     let out = '';
@@ -284,8 +284,8 @@ export const chapter10: Chapter = {
           out += `<line x1="${x + k * 12}" y1="150" x2="${x + k * 12}" y2="180" stroke="currentColor" stroke-width="1.6"/>`;
         }
       }
-      out += `<text x="${cx}" y="214" font-size="15" fill="currentColor" font-weight="bold" text-anchor="middle">${n}</text>`;
-      out += `<text x="${cx}" y="232" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.75">${full > 0 ? full + (full === 1 ? ' gate' : ' gates') : ''}${full > 0 && rem > 0 ? ' + ' : ''}${rem > 0 ? rem + ' leftover' + (rem === 1 ? '' : 's') : ''}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="214" font-size="15" fill="currentColor" font-weight="bold" text-anchor="middle">${n}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="232" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.75">${full > 0 ? full + (full === 1 ? ' gate' : ' gates') : ''}${full > 0 && rem > 0 ? ' + ' : ''}${rem > 0 ? rem + ' leftover' + (rem === 1 ? '' : 's') : ''}</text>`;
     }
     return out;
   })()}
@@ -657,20 +657,20 @@ export const chapter10: Chapter = {
                       caption:
                         'The live row before and after: 8 answers — one gate + three strokes — receives three walkers (strokes 9, 10, 11 in teal). The tenth stroke closes the SECOND gate; the eleventh stands alone: 2 × 5 + 1 = 11, regrouped without a single re-read.',
                       svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A tally row before and after: one closed gate plus three strokes for 8, then three new strokes arrive making two closed gates plus one open stroke for 11">
-  <text x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">a live tally regroups itself — the walk row, 8 answers, takes three more</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">a live tally regroups itself — the walk row, 8 answers, takes three more</text>
   <g stroke="currentColor" stroke-width="2">
     <line x1="130" y1="75" x2="130" y2="115"/><line x1="142" y1="75" x2="142" y2="115"/><line x1="154" y1="75" x2="154" y2="115"/><line x1="166" y1="75" x2="166" y2="115"/>
     <line x1="124" y1="118" x2="172" y2="72"/>
     <line x1="200" y1="75" x2="200" y2="115"/><line x1="212" y1="75" x2="212" y2="115"/><line x1="224" y1="75" x2="224" y2="115"/>
   </g>
   <g font-size="12" fill="currentColor">
-    <text x="70" y="98" text-anchor="end">before</text>
-    <text x="258" y="98">= 5 + 3 = 8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="98" text-anchor="end">before</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="258" y="98">= 5 + 3 = 8</text>
   </g>
   <g>
     <path d="M380 122 L380 148" stroke="currentColor" stroke-width="1.4"/>
     <polygon points="380,154 374,144 386,144" fill="currentColor"/>
-    <text x="398" y="132" font-size="11.5" fill="currentColor">+ three walkers arrive (strokes 9, 10, 11 — teal)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="132" font-size="11.5" fill="currentColor">+ three walkers arrive (strokes 9, 10, 11 — teal)</text>
   </g>
   <g stroke="currentColor" stroke-width="2">
     <line x1="130" y1="170" x2="130" y2="210"/><line x1="142" y1="170" x2="142" y2="210"/><line x1="154" y1="170" x2="154" y2="210"/><line x1="166" y1="170" x2="166" y2="210"/>
@@ -681,11 +681,11 @@ export const chapter10: Chapter = {
     <line x1="270" y1="170" x2="270" y2="210" stroke="#0d9488"/>
   </g>
   <g font-size="12" fill="currentColor">
-    <text x="70" y="193" text-anchor="end">after</text>
-    <text x="304" y="193">= 2 × 5 + 1 = 11</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="193" text-anchor="end">after</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="304" y="193">= 2 × 5 + 1 = 11</text>
   </g>
-  <text x="380" y="224" font-size="11.5" fill="#0d9488" text-anchor="middle">stroke 10 closes the second gate · stroke 11 stands alone</text>
-  <text x="380" y="242" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">the row regroups mid-survey — no re-reading, no erasing: the gates do the bookkeeping</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="224" font-size="11.5" fill="#0d9488" text-anchor="middle">stroke 10 closes the second gate · stroke 11 stands alone</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="242" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">the row regroups mid-survey — no re-reading, no erasing: the gates do the bookkeeping</text>
 </svg>`,
                     },
                   ],
@@ -759,29 +759,29 @@ export const chapter10: Chapter = {
           caption:
             'The travel table as a bar chart. The y-axis runs 0 to 10 students in equal steps of 2 (one gridline per step — a ruler, not a decoration); each bar is 90 px wide with a gap before the next (categories are separate); the heights are 8 × 25 = 200, 6 × 25 = 150, 4 × 25 = 100 and 2 × 25 = 50 px. Reading needs no counting: the eye sees walk\u2019s bar twice cycle\u2019s and four times car\u2019s — the ratios of 10.1\u2019s frequencies, standing up.',
           svg: `<svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart of the travel survey: walk 8, bus 6, cycle 4 and car 2 students, bars of equal width standing on a baseline, y-axis ruled 0 to 10 in steps of 2">
-  <text x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">how the class travels — the bar chart (scale: 1 gridline step = 2 students)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">how the class travels — the bar chart (scale: 1 gridline step = 2 students)</text>
   ${(() => {
     let out = '';
     for (let v = 0; v <= 10; v += 2) {
       const y = 310 - v * 25;
       out += `<line x1="90" y1="${y}" x2="690" y2="${y}" stroke="currentColor" stroke-width="${v === 0 ? 1.4 : 0.6}" opacity="${v === 0 ? 1 : 0.45}"/>`;
-      out += `<text x="82" y="${y + 4}" font-size="11" fill="currentColor" text-anchor="end">${v}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="82" y="${y + 4}" font-size="11" fill="currentColor" text-anchor="end">${v}</text>`;
     }
     return out;
   })()}
-  <text x="60" y="30" font-size="11" fill="currentColor" opacity="0.9">students</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="30" font-size="11" fill="currentColor" opacity="0.9">students</text>
   ${(() => {
     const rows: Array<[string, number]> = [['walk', 8], ['bus', 6], ['cycle', 4], ['car', 2]];
     let out = '';
     rows.forEach(([name, f], i) => {
       const cx = 165 + 150 * i, h = f * 25;
       out += `<rect x="${cx - 45}" y="${310 - h}" width="90" height="${h}" fill="none" stroke="currentColor" stroke-width="1.3"/>`;
-      out += `<text x="${cx}" y="${310 - h - 8}" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">${f}</text>`;
-      out += `<text x="${cx}" y="332" font-size="13" fill="currentColor" text-anchor="middle">${name}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${310 - h - 8}" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">${f}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="332" font-size="13" fill="currentColor" text-anchor="middle">${name}</text>`;
     });
     return out;
   })()}
-  <text x="390" y="362" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.75">the categories of 10.1\u2019s table — no order between them, hence the gaps</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="362" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.75">the categories of 10.1\u2019s table — no order between them, hence the gaps</text>
 </svg>`,
         },
         {
@@ -846,26 +846,26 @@ export const chapter10: Chapter = {
           caption:
             'The sapling watch as a line graph. Six measured points (day, height) joined by five segments; the cm-axis ruled in equal steps of 10. The steepness IS the growth rate: days 6→8 rises 7 cm in 2 days (the fastest stretch), days 4→6 only 2 cm (the quietest), and the segment changes +3 +5 +2 +7 +3 rebuild the total 20 cm climb. The dashed guide at day 5 marks the honesty line: the graph can GUESS 17 cm there (the segment\u2019s midpoint) but no measurement was taken — between points, the line is a straight-line guess, not data.',
           svg: `<svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line graph of a sapling measured every two days: heights 8, 11, 16, 18, 25 and 28 cm on days 0, 2, 4, 6, 8 and 10, joined by five segments, with a dashed guide at day 5">
-  <text x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the sapling watch — a line graph of ordered measurements (scale: 1 cm = 8 px)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the sapling watch — a line graph of ordered measurements (scale: 1 cm = 8 px)</text>
   ${(() => {
     let out = '';
     for (let v = 0; v <= 30; v += 10) {
       const y = 310 - v * 8;
       out += `<line x1="90" y1="${y}" x2="690" y2="${y}" stroke="currentColor" stroke-width="${v === 0 ? 1.4 : 0.6}" opacity="${v === 0 ? 1 : 0.45}"/>`;
-      out += `<text x="82" y="${y + 4}" font-size="11" fill="currentColor" text-anchor="end">${v}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="82" y="${y + 4}" font-size="11" fill="currentColor" text-anchor="end">${v}</text>`;
     }
     for (let d = 0; d <= 10; d += 2) {
       const x = 90 + 60 * d;
-      out += `<text x="${x}" y="332" font-size="11" fill="currentColor" text-anchor="middle">${d}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="332" font-size="11" fill="currentColor" text-anchor="middle">${d}</text>`;
     }
     return out;
   })()}
-  <text x="80" y="56" font-size="11" fill="currentColor" text-anchor="end" opacity="0.9">cm</text>
-  <text x="390" y="362" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.75">day since planting</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="56" font-size="11" fill="currentColor" text-anchor="end" opacity="0.9">cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="362" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.75">day since planting</text>
   <line x1="390" y1="205" x2="390" y2="310" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
   <line x1="390" y1="310" x2="390" y2="316" stroke="currentColor" stroke-width="1"/>
-  <text x="390" y="332" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.85">5</text>
-  <text x="396" y="296" font-size="10" fill="currentColor" text-anchor="start" opacity="0.8">day 5? a guess, not a measurement</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="332" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.85">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="296" font-size="10" fill="currentColor" text-anchor="start" opacity="0.8">day 5? a guess, not a measurement</text>
   ${(() => {
     const days = [0, 2, 4, 6, 8, 10];
     const h = [8, 11, 16, 18, 25, 28];
@@ -879,9 +879,9 @@ export const chapter10: Chapter = {
       // the first point labels below-right (no incoming segment there); the
       // rest label upper-left (clear of the rising outgoing segments).
       if (i === 0) {
-        out += `<text x="${p[0] + 7}" y="${p[1] + 16}" font-size="11" fill="currentColor" text-anchor="start">${h[i]}</text>`;
+        out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${p[0] + 7}" y="${p[1] + 16}" font-size="11" fill="currentColor" text-anchor="start">${h[i]}</text>`;
       } else {
-        out += `<text x="${p[0] - 7}" y="${p[1] - 4}" font-size="11" fill="currentColor" text-anchor="end">${h[i]}</text>`;
+        out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${p[0] - 7}" y="${p[1] - 4}" font-size="11" fill="currentColor" text-anchor="end">${h[i]}</text>`;
       }
     });
     return out;
@@ -965,7 +965,7 @@ export const chapter10: Chapter = {
           caption:
             'The travel survey as a pie chart, drawn from the angle table: starting at 12 o\u2019clock and turning clockwise, walk\u2019s radius sweeps 144°, bus\u2019s the next 108°, cycle\u2019s the next 72°, car\u2019s the last 36° — the four sectors sum to the whole circle exactly, because the four rows sum to the whole class. Each slice carries its category and its percent. One glance answers the share-question the bar chart answers only by comparing heights against the axis.',
           svg: `<svg viewBox="0 0 780 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pie chart of the travel survey: four sectors of 144, 108, 72 and 36 degrees for walk 40%, bus 30%, cycle 20% and car 10%, starting at 12 o'clock and turning clockwise">
-  <text x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the travel survey as a pie — each slice is its share of the turn</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the travel survey as a pie — each slice is its share of the turn</text>
   ${(() => {
     const cx = 330, cy = 190, r = 140;
     const sectors: Array<[string, number, number, number]> = [['walk', 40, 144, 8], ['bus', 30, 108, 6], ['cycle', 20, 72, 4], ['car', 10, 36, 2]];
@@ -979,18 +979,18 @@ export const chapter10: Chapter = {
       out += `<path d="M ${cx} ${cy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="currentColor" fill-opacity="${si % 2 === 0 ? 0.16 : 0.05}" stroke="currentColor" stroke-width="1.2"/>`;
       const tm = ((a0 + span / 2) * Math.PI) / 180;
       const lx = cx + 0.62 * r * Math.sin(tm), ly = cy - 0.62 * r * Math.cos(tm);
-      out += `<text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" font-size="11.5" fill="currentColor" text-anchor="middle">${name}</text>`;
-      out += `<text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.85">${f} · ${pc}%</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" font-size="11.5" fill="currentColor" text-anchor="middle">${name}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.85">${f} · ${pc}%</text>`;
       a0 = a1;
     });
     [0, 144, 252, 324].forEach((deg) => {
       const tb = (deg * Math.PI) / 180;
       const bx = cx + (r + 13) * Math.sin(tb), by = cy - (r + 13) * Math.cos(tb);
-      out += `<text x="${bx.toFixed(1)}" y="${(by + 3).toFixed(1)}" font-size="9.5" fill="currentColor" text-anchor="middle" opacity="0.7">${deg}°</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx.toFixed(1)}" y="${(by + 3).toFixed(1)}" font-size="9.5" fill="currentColor" text-anchor="middle" opacity="0.7">${deg}°</text>`;
     });
     out += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - r}" stroke="currentColor" stroke-width="1.3" stroke-dasharray="6 4" opacity="0.9"/>`;
     out += `<circle cx="${cx}" cy="${cy}" r="2.5" fill="currentColor"/>`;
-    out += `<text x="390" y="350" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.7">the dashed radius starts at 12 o'clock; the boundary degrees come from the angle table</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="350" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.7">the dashed radius starts at 12 o'clock; the boundary degrees come from the angle table</text>`;
     return out;
   })()}
 </svg>`,
@@ -1019,7 +1019,7 @@ export const chapter10: Chapter = {
           caption:
             'The travel survey as a pictograph at the key “one symbol = 2 students”. Walk draws four walkers (8), bus three buses (6), cycle two cycles (4), car one car (2). Reading is counting: 4 + 3 + 2 + 1 symbols, each cashed at 2 students — (4 + 3 + 2 + 1) × 2 = 20 = N, the check-sum law wearing pictures.',
           svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A pictograph of the travel survey with four walker symbols for walk 8, three bus symbols for bus 6, two cycle symbols for cycle 4 and one car symbol for car 2, with a key saying one symbol equals 2 students">
-  <text x="300" y="22" font-size="13" fill="currentColor" text-anchor="middle">the travel survey as a pictograph — count the symbols, cash the key</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="22" font-size="13" fill="currentColor" text-anchor="middle">the travel survey as a pictograph — count the symbols, cash the key</text>
   <rect x="548" y="34" width="196" height="52" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1"/>
   <g stroke="currentColor" stroke-width="1.7" fill="none">
     <circle cx="580" cy="39" r="4" fill="currentColor"/><line x1="580" y1="44" x2="580" y2="54"/><line x1="574" y1="48" x2="586" y2="48"/><line x1="580" y1="54" x2="575" y2="62"/><line x1="580" y1="54" x2="585" y2="62"/>
@@ -1035,18 +1035,18 @@ export const chapter10: Chapter = {
     <path d="M177 293 L183 285 L197 285 L203 293 L203 302 L177 302 Z"/><line x1="184" y1="289" x2="188" y2="289"/><line x1="192" y1="289" x2="196" y2="289"/><circle cx="183" cy="304" r="2.6"/><circle cx="197" cy="304" r="2.6"/>
   </g>
   <g font-size="12.5" fill="currentColor">
-    <text x="120" y="114" text-anchor="end">walk</text>
-    <text x="120" y="179" text-anchor="end">bus</text>
-    <text x="120" y="244" text-anchor="end">cycle</text>
-    <text x="120" y="299" text-anchor="end">car</text>
-    <text x="348" y="114">= 4 × 2 = 8</text>
-    <text x="308" y="179">= 3 × 2 = 6</text>
-    <text x="268" y="244">= 2 × 2 = 4</text>
-    <text x="228" y="299">= 1 × 2 = 2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="114" text-anchor="end">walk</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="179" text-anchor="end">bus</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="244" text-anchor="end">cycle</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="299" text-anchor="end">car</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="114">= 4 × 2 = 8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="308" y="179">= 3 × 2 = 6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="244">= 2 × 2 = 4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228" y="299">= 1 × 2 = 2</text>
   </g>
-  <text x="600" y="56" font-size="11" fill="currentColor">the key: one symbol</text>
-  <text x="600" y="72" font-size="11" fill="currentColor">= 2 students</text>
-  <text x="560" y="308" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">(4 + 3 + 2 + 1) × 2 = 20 = N ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="56" font-size="11" fill="currentColor">the key: one symbol</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="72" font-size="11" fill="currentColor">= 2 students</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="308" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">(4 + 3 + 2 + 1) × 2 = 20 = N ✓</text>
 </svg>`,
         },
         {
@@ -1082,10 +1082,10 @@ export const chapter10: Chapter = {
           caption:
             'One survey — twelve friends, three fruits (mango 4, banana 5, guava 3, the pie of the example) — drawn three ways, and the shape of the data decides which picture is honest. Left: the BAR chart is the right picture for categories — separate kinds get separate bars with gaps between them, and heights compare at a glance (banana wins). Middle: joining the same three values with a LINE is exactly the lie the matching table refuses — the segments claim a change running from mango to banana to guava, but there is no "between" two kinds and no order to climb. Right: the PIE is the honest picture only when the question is shares of the ONE whole — mango 120°, banana 150°, guava 90°, closing on 360° exactly as the check-sum law promises. Same table, three pictures: the data shape, not the drawer, chooses.',
           svg: `<svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three chart types on one fruit survey: a bar chart of four five and three with gaps between bars, a line graph wrongly joining the unordered categories, and a pie chart with slices of one hundred twenty, one hundred fifty and ninety degrees">
-  <text x="390" y="22" font-size="13" fill="currentColor" text-anchor="middle">one survey, three pictures — the data shape decides which is honest</text>
-  <text x="130" y="44" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">categories: the BAR is honest</text>
-  <text x="390" y="44" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">no order: the LINE lies</text>
-  <text x="650" y="44" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">parts of a whole: the PIE</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="22" font-size="13" fill="currentColor" text-anchor="middle">one survey, three pictures — the data shape decides which is honest</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="44" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">categories: the BAR is honest</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="44" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">no order: the LINE lies</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="44" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">parts of a whole: the PIE</text>
   <g stroke="currentColor" stroke-width="0.8" opacity="0.6">
     <path d="M30 280H250 M45 70V290"/>
     <path d="M280 280H500 M295 70V290"/>
@@ -1094,47 +1094,47 @@ export const chapter10: Chapter = {
   <rect x="138" y="120" width="34" height="160" fill="#0d9488"/>
   <rect x="213" y="184" width="34" height="96" fill="#0d9488"/>
   <g fill="currentColor" font-size="11" text-anchor="middle">
-    <text x="80" y="144">4</text>
-    <text x="155" y="112">5</text>
-    <text x="230" y="176">3</text>
-    <text x="80" y="298">mango</text>
-    <text x="155" y="298">banana</text>
-    <text x="230" y="298">guava</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="144">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="112">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="176">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="298">mango</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="298">banana</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="298">guava</text>
   </g>
-  <path d="M330 152L390 120L450 184" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <path d="M330 152L390 120L450 184" fill="none" stroke="#dc2626" stroke-width="2"/>
   <circle cx="330" cy="152" r="3.4" fill="#dc2626"/>
   <circle cx="390" cy="120" r="3.4" fill="#dc2626"/>
   <circle cx="450" cy="184" r="3.4" fill="#dc2626"/>
   <g fill="currentColor" font-size="11" text-anchor="middle">
-    <text x="330" y="144">4</text>
-    <text x="390" y="112">5</text>
-    <text x="450" y="176">3</text>
-    <text x="330" y="298">mango</text>
-    <text x="390" y="298">banana</text>
-    <text x="450" y="298">guava</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="144">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="112">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="176">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="298">mango</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="298">banana</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="298">guava</text>
   </g>
   <g fill="#dc2626" font-size="11" text-anchor="middle">
-    <text x="390" y="216">no "between" exists</text>
-    <text x="390" y="232">between two kinds</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="216">no "between" exists</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="232">between two kinds</text>
   </g>
   <path d="M650 170 L650 92 A78 78 0 0 1 717.5 209 Z" fill="#fcd34d" stroke="#166534" stroke-width="1"/>
   <path d="M650 170 L717.5 209 A78 78 0 0 1 572 170 Z" fill="#0f766e" stroke="#fffdf5" stroke-width="1"/>
   <path d="M650 170 L572 170 A78 78 0 0 1 650 92 Z" fill="#ea580c" stroke="#fffdf5" stroke-width="1"/>
   <g font-size="11" text-anchor="middle">
-    <text x="690" y="150" fill="#166534">120°</text>
-    <text x="638" y="213" fill="#fffdf5">150°</text>
-    <text x="618" y="138" fill="#fffdf5">90°</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="150" fill="#166534">120°</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="638" y="213" fill="#fffdf5">150°</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="618" y="138" fill="#fffdf5">90°</text>
   </g>
   <circle cx="522" cy="281" r="5" fill="#fcd34d" stroke="#166534" stroke-width="1"/>
-  <text x="532" y="285" font-size="11" fill="currentColor">mango 4/12</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="285" font-size="11" fill="currentColor">mango 4/12</text>
   <circle cx="606" cy="281" r="5" fill="#0f766e"/>
-  <text x="616" y="285" font-size="11" fill="currentColor">banana 5/12</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="285" font-size="11" fill="currentColor">banana 5/12</text>
   <circle cx="692" cy="281" r="5" fill="#ea580c"/>
-  <text x="702" y="285" font-size="11" fill="currentColor">guava 3/12</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="702" y="285" font-size="11" fill="currentColor">guava 3/12</text>
   <g fill="currentColor" font-size="11.5" opacity="0.85" text-anchor="middle">
-    <text x="130" y="350">bars compare separate kinds — the gaps are the point</text>
-    <text x="390" y="350">segments claim change between kinds — a lie here</text>
-    <text x="650" y="350">slices carry shares — the angles close on 360°</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="330">bars compare separate kinds — the gaps are the point</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="350">segments claim change between kinds — a lie here</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="350">slices carry shares — the angles close on 360°</text>
   </g>
 </svg>`,
         },
@@ -1331,7 +1331,7 @@ export const chapter10: Chapter = {
                       caption:
                         'The sapling’s climb as stair-steps: six measured platforms (8, 11, 16, 18, 25, 28 cm on days 0–10), each riser one change — +3, +5, +2, +7, +3. The five risers stack the whole climb: 3 + 5 + 2 + 7 + 3 = 20 = 28 − 8 — the check-sum idea, wearing slopes.',
                       svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A staircase of six platforms at heights 8, 11, 16, 18, 25 and 28 centimetres with the five risers labelled plus 3, plus 5, plus 2, plus 7, plus 3, and a brace showing they rebuild the 20-centimetre total">
-  <text x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">the sapling’s climb as stair-steps — each riser is a change, the flight is the total</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">the sapling’s climb as stair-steps — each riser is a change, the flight is the total</text>
   <g fill="currentColor" opacity="0.1">
     <rect x="70" y="202" width="102" height="48"/>
     <rect x="172" y="184" width="102" height="66"/>
@@ -1342,25 +1342,25 @@ export const chapter10: Chapter = {
   </g>
   <path d="M70 250 L70 202 L172 202 L172 184 L274 184 L274 154 L376 154 L376 142 L478 142 L478 100 L580 100 L580 82 L682 82 L682 250" fill="none" stroke="currentColor" stroke-width="1.6"/>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
-    <text x="121" y="194">8</text>
-    <text x="223" y="176">11</text>
-    <text x="325" y="146">16</text>
-    <text x="427" y="134">18</text>
-    <text x="529" y="92">25</text>
-    <text x="631.0" y="75.5">28</text>
-    <text x="121" y="270">day 0</text>
-    <text x="223" y="270">day 2</text>
-    <text x="325" y="270">day 4</text>
-    <text x="427" y="270">day 6</text>
-    <text x="529" y="270">day 8</text>
-    <text x="631" y="270">day 10</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="121" y="194">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="223" y="176">11</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="325" y="146">16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="427" y="134">18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529" y="92">25</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="631.0" y="75.5">28</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="121" y="270">day 0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="223" y="270">day 2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="325" y="270">day 4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="427" y="270">day 6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529" y="270">day 8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="631" y="270">day 10</text>
   </g>
   <g font-size="11.5" fill="currentColor" text-anchor="middle">
-    <text x="121" y="128">+3</text>
-    <text x="223" y="128">+5</text>
-    <text x="325" y="128">+2</text>
-    <text x="427" y="118">+7</text>
-    <text x="529" y="128">+3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="121" y="128">+3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="223" y="128">+5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="325" y="128">+2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="427" y="118">+7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529" y="128">+3</text>
   </g>
   <g stroke="currentColor" stroke-width="1" fill="none">
     <path d="M106 118 L106 108 L136 108 L136 118"/>
@@ -1370,8 +1370,8 @@ export const chapter10: Chapter = {
     <path d="M514 118 L514 108 L544 108 L544 118"/>
   </g>
   <path d="M70 62 L682 62" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 3"/>
-  <text x="376" y="54" font-size="12" fill="currentColor" text-anchor="middle">the five risers rebuild the whole climb: 3 + 5 + 2 + 7 + 3 = 20 = 28 − 8</text>
-  <text x="376" y="292" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">1 cm = 6 px throughout — equal scale, honest risers</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="376" y="54" font-size="12" fill="currentColor" text-anchor="middle">the five risers rebuild the whole climb: 3 + 5 + 2 + 7 + 3 = 20 = 28 − 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="376" y="292" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">1 cm = 6 px throughout — equal scale, honest risers</text>
 </svg>`,
                     },
                   ],
@@ -1405,28 +1405,28 @@ export const chapter10: Chapter = {
                       caption:
                         'Two pies, two wholes, one slice. Both halves own the same half-turn — 180°, a 50% share — but the left class holds 20 answers (the half is 10 students) and the right holds 100 (the half is 50). The drawing cannot tell you which is which: a pie never volunteers its size — read the printed totals first.',
                       svg: `<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two identical half pies side by side, each with a 180-degree half shaded, labelled class of 20 where the half is 10 students and class of 100 where the half is 50 students">
-  <text x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">the same slice on two different wholes — an angle says nothing about a crowd’s size</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">the same slice on two different wholes — an angle says nothing about a crowd’s size</text>
   <g>
     <path d="M210 60 A90 90 0 0 1 210 240 L210 150 Z" fill="#0d9488" stroke="currentColor" stroke-width="1.4"/>
     <path d="M210 60 A90 90 0 0 0 210 240 L210 150 Z" fill="#fcd34d" stroke="currentColor" stroke-width="1.4"/>
     <line x1="210" y1="60" x2="210" y2="240" stroke="currentColor" stroke-width="1.4"/>
-    <text x="152.9" y="118.9" font-size="12" fill="currentColor" text-anchor="middle">the half:</text>
-    <text x="154.5" y="136.3" font-size="12" fill="currentColor" text-anchor="middle">180° = 50%</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152.9" y="118.9" font-size="12" fill="currentColor" text-anchor="middle">the half:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="154.5" y="136.3" font-size="12" fill="currentColor" text-anchor="middle">180° = 50%</text>
   </g>
   <g>
     <path d="M550 60 A90 90 0 0 1 550 240 L550 150 Z" fill="#0d9488" stroke="currentColor" stroke-width="1.4"/>
     <path d="M550 60 A90 90 0 0 0 550 240 L550 150 Z" fill="#fcd34d" stroke="currentColor" stroke-width="1.4"/>
     <line x1="550" y1="60" x2="550" y2="240" stroke="currentColor" stroke-width="1.4"/>
-    <text x="587.5" y="118.9" font-size="12" fill="currentColor" text-anchor="middle">the same half:</text>
-    <text x="606.0" y="144.1" font-size="12" fill="currentColor" text-anchor="middle">180° = 50%</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="587.5" y="118.9" font-size="12" fill="currentColor" text-anchor="middle">the same half:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="606.0" y="144.1" font-size="12" fill="currentColor" text-anchor="middle">180° = 50%</text>
   </g>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
-    <text x="210" y="262">class of 20 → the half is 10 students</text>
-    <text x="550" y="262">class of 100 → the half is 50 students</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="262">class of 20 → the half is 10 students</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="262">class of 100 → the half is 50 students</text>
   </g>
-  <text x="380" y="118" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">same angle</text>
-  <text x="380" y="136" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">same share</text>
-  <text x="380" y="154" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">very different crowds</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="118" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">same angle</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="136" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">same share</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="154" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">very different crowds</text>
 </svg>`,
                     },
                   ],
@@ -1550,35 +1550,35 @@ export const chapter10: Chapter = {
           caption:
             'The same two prices, two framings. Left — honest: the axis starts at 0 (steps of 20 up to 60), the bars stand 208 and 224 px, and the eye correctly sees shop B a shade taller. Right — the lie: the axis starts at 50 (the baseline is labelled, but the eye still reads bar heights from where they stand) and the scale is stretched fivefold, so the bars stand 40 and 120 px and B looks three times A. The true ratio is 1.077\u00d7; the visual ratio is 3\u00d7; the exaggeration is 2.79\u00d7. The bars did not lie. The baseline did.',
           svg: `<svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bar charts of the same milk prices, Rs 52 and Rs 56: the left panel honest with a zero baseline, the right panel truncated at 50 with a stretched scale so the second bar looks three times the first">
-  <text x="390" y="22" font-size="13" fill="currentColor" text-anchor="middle">one carton of milk, two framings \u2014 the bars are honest, the baselines are not twins</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="22" font-size="13" fill="currentColor" text-anchor="middle">one carton of milk, two framings \u2014 the bars are honest, the baselines are not twins</text>
   ${(() => {
     let out = '';
     for (let v = 0; v <= 60; v += 20) {
       const y = 310 - v * 4;
       out += `<line x1="40" y1="${y}" x2="360" y2="${y}" stroke="currentColor" stroke-width="${v === 0 ? 1.4 : 0.6}" opacity="${v === 0 ? 1 : 0.45}"/>`;
-      out += `<text x="34" y="${y + 4}" font-size="10" fill="currentColor" text-anchor="end">${v}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="34" y="${y + 4}" font-size="10" fill="currentColor" text-anchor="end">${v}</text>`;
     }
-    out += `<text x="200" y="44" font-size="12" fill="currentColor" text-anchor="middle" font-weight="bold">honest \u2014 the axis starts at 0</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="44" font-size="12" fill="currentColor" text-anchor="middle" font-weight="bold">honest \u2014 the axis starts at 0</text>`;
     [[140, 52], [260, 56]].forEach(([x, v]) => {
       const h = v * 4;
       out += `<rect x="${x - 40}" y="${310 - h}" width="80" height="${h}" fill="none" stroke="currentColor" stroke-width="1.3"/>`;
-      out += `<text x="${x}" y="${310 - h - 8}" font-size="12" fill="currentColor" font-weight="bold" text-anchor="middle">${v}</text>`;
-      out += `<text x="${x}" y="330" font-size="11" fill="currentColor" text-anchor="middle">shop ${v === 52 ? 'A' : 'B'}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${310 - h - 8}" font-size="12" fill="currentColor" font-weight="bold" text-anchor="middle">${v}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="330" font-size="11" fill="currentColor" text-anchor="middle">shop ${v === 52 ? 'A' : 'B'}</text>`;
     });
-    out += `<text x="200" y="352" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">the eye reads it right: B is a shade dearer (1.08\u00d7)</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="352" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">the eye reads it right: B is a shade dearer (1.08\u00d7)</text>`;
     for (let v = 50; v <= 58; v += 2) {
       const y = 310 - (v - 50) * 20;
       out += `<line x1="420" y1="${y}" x2="740" y2="${y}" stroke="currentColor" stroke-width="${v === 50 ? 1.4 : 0.6}" opacity="${v === 50 ? 1 : 0.45}"/>`;
-      out += `<text x="414" y="${y + 4}" font-size="10" fill="currentColor" text-anchor="end">${v}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="414" y="${y + 4}" font-size="10" fill="currentColor" text-anchor="end">${v}</text>`;
     }
-    out += `<text x="580" y="44" font-size="12" fill="currentColor" text-anchor="middle" font-weight="bold">the lie \u2014 the axis starts at 50, stretched \u00d75</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="44" font-size="12" fill="currentColor" text-anchor="middle" font-weight="bold">the lie \u2014 the axis starts at 50, stretched \u00d75</text>`;
     [[520, 52], [640, 56]].forEach(([x, v]) => {
       const h = (v - 50) * 20;
       out += `<rect x="${x - 40}" y="${310 - h}" width="80" height="${h}" fill="none" stroke="currentColor" stroke-width="1.3"/>`;
-      out += `<text x="${x}" y="${310 - h - 8}" font-size="12" fill="currentColor" font-weight="bold" text-anchor="middle">${v}</text>`;
-      out += `<text x="${x}" y="330" font-size="11" fill="currentColor" text-anchor="middle">shop ${v === 52 ? 'A' : 'B'}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${310 - h - 8}" font-size="12" fill="currentColor" font-weight="bold" text-anchor="middle">${v}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="330" font-size="11" fill="currentColor" text-anchor="middle">shop ${v === 52 ? 'A' : 'B'}</text>`;
     });
-    out += `<text x="580" y="352" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">the eye reads it wrong: B looks 3\u00d7 A (truth: 1.08\u00d7 \u2014 exaggeration 2.79\u00d7)</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="352" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">the eye reads it wrong: B looks 3\u00d7 A (truth: 1.08\u00d7 \u2014 exaggeration 2.79\u00d7)</text>`;
     return out;
   })()}
 </svg>`,
@@ -1668,7 +1668,7 @@ export const chapter10: Chapter = {
           caption:
             'Three ways a drawing can contradict its data. Left: the SAME 8/6/4/2 answers drawn as a line through walk/bus/cycle/car — the segments claim transitions between categories that name nothing ("between walk and bus" is not a state any student was in). Middle: a pie whose slices cover only 252° — 40% + 30% drawn, the other 30% of the answers simply missing; the check-sum law demands the slices close on 360°. Right: the honest bar chart of the same travel data — the picture the data shape actually permits. A graph type is a claim about the data; the wrong type is a false claim even with perfect arithmetic.',
           svg: `<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three mini panels: a fraudulent line through unordered categories marked with a cross; a pie whose slices sum to only 70 percent leaving a visible gap; the honest bar chart of the travel data marked with a check">
-  <text x="390" y="22" font-size="13" fill="currentColor" text-anchor="middle">the mismatch gallery \u2014 the wrong graph is a wrong claim</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="22" font-size="13" fill="currentColor" text-anchor="middle">the mismatch gallery \u2014 the wrong graph is a wrong claim</text>
   ${(() => {
     let out = '';
     // panel 1: the line-through-categories fraud — the SAME 8/6/4/2 data,
@@ -1682,12 +1682,12 @@ export const chapter10: Chapter = {
       out += `<circle cx="${pt[0]}" cy="${pt[1]}" r="3" fill="currentColor"/>`;
     });
     fData.forEach((f, i) => {
-      out += `<text x="${60 + 60 * i}" y="${p1[i][1] - 10}" font-size="10" fill="currentColor" text-anchor="middle">${f}</text>`;
-      out += `<text x="${60 + 60 * i}" y="200" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">${['walk', 'bus', 'cycle', 'car'][i]}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${60 + 60 * i}" y="${p1[i][1] - 10}" font-size="10" fill="currentColor" text-anchor="middle">${f}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${60 + 60 * i}" y="200" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">${['walk', 'bus', 'cycle', 'car'][i]}</text>`;
     });
     out += `<line x1="44" y1="170" x2="256" y2="170" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>`;
-    out += `<text x="140" y="238" font-size="14" fill="currentColor" text-anchor="middle">\u2717 a line through categories</text>`;
-    out += `<text x="140" y="256" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">the same 8/6/4/2 \u2014 "between walk and bus" names nothing</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="238" font-size="14" fill="currentColor" text-anchor="middle">\u2717 a line through categories</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="256" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">the same 8/6/4/2 \u2014 "between walk and bus" names nothing</text>`;
     // panel 2: the pie that does not close
     const cx = 390, cy = 150, r = 55;
     const arc = (a0: number, a1: number) => {
@@ -1695,26 +1695,26 @@ export const chapter10: Chapter = {
       return `M ${cx} ${cy} L ${(cx + r * Math.sin(t0)).toFixed(1)} ${(cy - r * Math.cos(t0)).toFixed(1)} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${(cx + r * Math.sin(t1)).toFixed(1)} ${(cy - r * Math.cos(t1)).toFixed(1)} Z`;
     };
     out += `<path d="${arc(0, 144)}" fill="none" stroke="currentColor" stroke-width="1.1"/>`;
-    out += `<text x="${cx + 0.62 * r * Math.sin(72 * Math.PI / 180)}" y="${cy - 0.62 * r * Math.cos(72 * Math.PI / 180)}" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.85">40%</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 0.62 * r * Math.sin(72 * Math.PI / 180)}" y="${cy - 0.62 * r * Math.cos(72 * Math.PI / 180)}" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.85">40%</text>`;
     out += `<path d="${arc(144, 252)}" fill="none" stroke="currentColor" stroke-width="1.1"/>`;
-    out += `<text x="${cx + 0.62 * r * Math.sin(198 * Math.PI / 180)}" y="${cy - 0.62 * r * Math.cos(198 * Math.PI / 180)}" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.85">30%</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 0.62 * r * Math.sin(198 * Math.PI / 180)}" y="${cy - 0.62 * r * Math.cos(198 * Math.PI / 180)}" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.85">30%</text>`;
     const gapEnd = [cx + r * Math.sin((348 * Math.PI) / 180), cy - r * Math.cos((348 * Math.PI) / 180)];
     out += `<path d="M ${cx + r} ${cy} A ${r} ${r} 0 0 1 ${gapEnd[0].toFixed(1)} ${gapEnd[1].toFixed(1)} L ${cx} ${cy}" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.5"/>`;
-    out += `<text x="${cx}" y="${cy + r + 16}" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.85">slices drawn: 70% — the gap is the missing 30%</text>`;
-    out += `<text x="${cx}" y="${238}" font-size="12" fill="currentColor" text-anchor="middle">\u2717 a pie that does not close</text>`;
-    out += `<text x="${cx}" y="${256}" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.75">40% + 30% drawn \u2014 where did the other 30% go?</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy + r + 16}" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.85">slices drawn: 70% — the gap is the missing 30%</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${238}" font-size="12" fill="currentColor" text-anchor="middle">\u2717 a pie that does not close</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="256" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.75">40% + 30% drawn \u2014 where did the other 30% go?</text>`;
     // panel 3: the honest mini bars — same data, with baseline and values
     out += `<line x1="536" y1="170" x2="756" y2="170" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>`;
     [8, 6, 4, 2].forEach((f, i) => {
       const bx = 560 + 44 * i, h = f * 6;
       out += `<rect x="${bx - 14}" y="${170 - h}" width="28" height="${h}" fill="none" stroke="currentColor" stroke-width="1.1"/>`;
-      out += `<text x="${bx}" y="${170 - h - 6}" font-size="10" fill="currentColor" text-anchor="middle">${f}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx}" y="${170 - h - 6}" font-size="10" fill="currentColor" text-anchor="middle">${f}</text>`;
     });
     ['walk', 'bus', 'cycle', 'car'].forEach((c, i) => {
-      out += `<text x="${560 + 44 * i}" y="200" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">${c}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${560 + 44 * i}" y="200" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">${c}</text>`;
     });
-    out += `<text x="640" y="238" font-size="14" fill="currentColor" text-anchor="middle">\u2713 the honest bars</text>`;
-    out += `<text x="640" y="256" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">equal steps, gaps, baseline at zero</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="238" font-size="14" fill="currentColor" text-anchor="middle">\u2713 the honest bars</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="256" font-size="10.5" fill="currentColor" text-anchor="middle" opacity="0.8">equal steps, gaps, baseline at zero</text>`;
     return out;
   })()}
 </svg>`,
@@ -1962,8 +1962,8 @@ export const chapter10: Chapter = {
                     {
                       caption:
                         'One dataset, two scales — the travel bars at 2 px per student (left) and 10 px per student (right). The ranking walk > bus > cycle > car survives both (rescaling never reorders), but the walk bar stands 16 px tall on the left and 80 px on the right: the SAME 8 students. Cross-chart pixel comparisons read the scales, not the data.',
-                      svg: `<svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bar charts of the same travel data at scales of 2 and 10 pixels per student, the walk bars highlighted at 16 and 80 pixels with a connecting arc saying they are the same 8 students">
-  <text x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">one dataset, two scales — the ranking travels, the pixels do not</text>
+                      svg: `<svg viewBox="0 0 760 302" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bar charts of the same travel data at scales of 2 and 10 pixels per student, the walk bars highlighted at 16 and 80 pixels with a connecting arc saying they are the same 8 students">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">one dataset, two scales — the ranking travels, the pixels do not</text>
   <g>
     <line x1="70" y1="250" x2="350" y2="250" stroke="currentColor" stroke-width="1.6"/>
     <rect x="92" y="234" width="34" height="16" fill="#0d9488"/>
@@ -1971,16 +1971,16 @@ export const chapter10: Chapter = {
     <rect x="232" y="242" width="34" height="8" fill="currentColor" opacity="0.35"/>
     <rect x="302" y="246" width="34" height="4" fill="currentColor" opacity="0.35"/>
     <g font-size="11.5" fill="currentColor" text-anchor="middle">
-      <text x="109" y="228">8</text>
-      <text x="179" y="232">6</text>
-      <text x="249" y="236">4</text>
-      <text x="319" y="240">2</text>
-      <text x="109" y="270">walk</text>
-      <text x="179" y="270">bus</text>
-      <text x="249" y="270">cycle</text>
-      <text x="319" y="270">car</text>
-      <text x="210" y="60">scale: 2 px per student</text>
-      <text x="109" y="212">16 px</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="109" y="228">8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="179" y="232">6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="249" y="236">4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="319" y="240">2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="109" y="270">walk</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="179" y="270">bus</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="249" y="270">cycle</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="319" y="270">car</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="60">scale: 2 px per student</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="109" y="212">16 px</text>
     </g>
   </g>
   <g>
@@ -1990,20 +1990,20 @@ export const chapter10: Chapter = {
     <rect x="572" y="210" width="34" height="40" fill="currentColor" opacity="0.35"/>
     <rect x="642" y="230" width="34" height="20" fill="currentColor" opacity="0.35"/>
     <g font-size="11.5" fill="currentColor" text-anchor="middle">
-      <text x="449" y="164">8</text>
-      <text x="519" y="184">6</text>
-      <text x="589" y="204">4</text>
-      <text x="659" y="224">2</text>
-      <text x="449" y="270">walk</text>
-      <text x="519" y="270">bus</text>
-      <text x="589" y="270">cycle</text>
-      <text x="659" y="270">car</text>
-      <text x="550" y="60">scale: 10 px per student</text>
-      <text x="449" y="148">80 px</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="449" y="164">8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="519" y="184">6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="589" y="204">4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="659" y="224">2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="449" y="270">walk</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="519" y="270">bus</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="589" y="270">cycle</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="659" y="270">car</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="60">scale: 10 px per student</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="449" y="148">80 px</text>
     </g>
   </g>
   <path d="M128 220 C 240 90 420 90 430 160" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="380" y="282" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">16 px there and 80 px here are the SAME 8 students — return to the printed frequencies before comparing charts</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="290" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">16 px there and 80 px here are the SAME 8 students — return to the printed frequencies before comparing charts</text>
 </svg>`,
                     },
                   ],
@@ -2047,7 +2047,7 @@ export const chapter10: Chapter = {
                       caption:
                         'Two climbs, one cause. Ice-cream sales rise 30 → 90 thousand cones; drownings rise 12 → 40 — both fed by the summer heat (the third variable). The direct causal arrow between them is refused: remove the heat and the pair falls together for no reason linking them to each other.',
                       svg: `<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A sun labelled the summer heat feeding arrows into two rising lines, ice-cream sales rising from 30 to 90 thousand and drownings rising from 12 to 40, with a refused causal arrow between the two line ends">
-  <text x="280" y="22" font-size="13" fill="currentColor" text-anchor="middle">the third variable — one cause, two effects, zero causation between them</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="22" font-size="13" fill="currentColor" text-anchor="middle">the third variable — one cause, two effects, zero causation between them</text>
   <circle cx="560" cy="64" r="20" fill="#fcd34d" stroke="#166534" stroke-width="1.4"/>
   <g stroke="#166534" stroke-width="1.4">
     <line x1="560" y1="36" x2="560" y2="26"/><line x1="560" y1="102" x2="560" y2="92"/>
@@ -2055,22 +2055,22 @@ export const chapter10: Chapter = {
     <line x1="540" y1="44" x2="533" y2="37"/><line x1="580" y1="44" x2="587" y2="37"/>
     <line x1="540" y1="84" x2="533" y2="91"/><line x1="580" y1="84" x2="587" y2="91"/>
   </g>
-  <text x="583.0" y="126.8" font-size="12" fill="currentColor" text-anchor="middle">the summer heat — the third variable</text>
-  <line x1="130" y1="190" x2="350" y2="110" stroke="#0d9488" stroke-width="2.4"/>
-  <line x1="130" y1="225" x2="350" y2="185" stroke="#dc2626" stroke-width="2.4"/>
-  <circle cx="130" cy="190" r="3.4" fill="#0d9488"/><circle cx="350" cy="110" r="3.4" fill="#0d9488"/>
-  <circle cx="130" cy="225" r="3.4" fill="#dc2626"/><circle cx="350" cy="185" r="3.4" fill="#dc2626"/>
-  <text x="196" y="142" font-size="11.5" fill="#0d9488" text-anchor="middle">ice-cream sales: 30 → 90 thousand</text>
-  <text x="200" y="248" font-size="11.5" fill="#dc2626" text-anchor="middle">drownings: 12 → 40</text>
   <g stroke="currentColor" stroke-width="1.1" fill="none" stroke-dasharray="5 4">
     <path d="M534 82 L372 116"/>
     <path d="M534 94 L372 176"/>
   </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="583.0" y="126.8" font-size="12" fill="currentColor" text-anchor="middle">the summer heat — the third variable</text>
+  <line x1="130" y1="190" x2="350" y2="110" stroke="#0d9488" stroke-width="2"/>
+  <line x1="130" y1="225" x2="350" y2="185" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="130" cy="190" r="3.4" fill="#0d9488"/><circle cx="350" cy="110" r="3.4" fill="#0d9488"/>
+  <circle cx="130" cy="225" r="3.4" fill="#dc2626"/><circle cx="350" cy="185" r="3.4" fill="#dc2626"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="142" font-size="11.5" fill="#0d9488" text-anchor="middle">ice-cream sales: 30 → 90 thousand</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="248" font-size="11.5" fill="#dc2626" text-anchor="middle">drownings: 12 → 40</text>
   <polygon points="372,116 382,112 378,122" fill="currentColor"/>
   <polygon points="372,176 382,172 378,182" fill="currentColor"/>
   <line x1="350" y1="112" x2="350" y2="183" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <text x="344" y="170" font-size="12" fill="#dc2626" text-anchor="end">✗ causation — refused</text>
-  <text x="280" y="272" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">correlation: real — both climb · causation: refused · the heat raises both; remove it and the pair falls together</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="344" y="170" font-size="12" fill="#dc2626" text-anchor="end">✗ causation — refused</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">correlation: real — both climb · causation: refused · the heat raises both; remove it and the pair falls together</text>
 </svg>`,
                     },
                   ],
@@ -2210,14 +2210,14 @@ export const chapter10: Chapter = {
           caption:
             'The nine marks as equal weights on a beam ruled from 30 to 90 (the ruler of 9.1, horizontal). Each block is one student\u2019s mark; the mark 60 carries two blocks — the mode, standing taller. The fulcrum sits exactly under 60, and the beam tips neither way: the shortfalls (25 + 15 + 8 + 2 = 50) equal the excesses (8 + 15 + 27 = 50). Slide the fulcrum anywhere else and one arm wins — the balance law, drawn.',
           svg: `<svg viewBox="0 0 780 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The nine marks 35, 45, 52, 58, 60, 60, 68, 75, 87 as equal blocks on a beam ruled 30 to 90, balanced on a fulcrum at 60; the left arm owes 50 and the right arm owns 50">
-  <text x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the nine marks as weights on a beam — balanced exactly at the mean, 60</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the nine marks as weights on a beam — balanced exactly at the mean, 60</text>
   ${(() => {
     const x = (v: number) => 90 + (v - 30) * 10;
     let out = '';
     for (let v = 30; v <= 90; v += 10) {
       out += `<line x1="${x(v)}" y1="250" x2="${x(v)}" y2="256" stroke="currentColor" stroke-width="1"/>`;
       if ((v - 30) % 20 === 0) {
-        out += `<text x="${x(v)}" y="272" font-size="11" fill="currentColor" text-anchor="middle">${v}</text>`;
+        out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(v)}" y="272" font-size="11" fill="currentColor" text-anchor="middle">${v}</text>`;
       }
     }
     out += `<line x1="90" y1="250" x2="690" y2="250" stroke="currentColor" stroke-width="1.4"/>`;
@@ -2226,12 +2226,12 @@ export const chapter10: Chapter = {
       for (let b = 0; b < k; b++) {
         out += `<rect x="${x(v) - 5.5}" y="${250 - 18 * (b + 1)}" width="11" height="18" fill="none" stroke="currentColor" stroke-width="1.2"/>`;
       }
-      out += `<text x="${x(v)}" y="${250 - 18 * k - 6}" font-size="10.5" fill="currentColor" text-anchor="middle">${v}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(v)}" y="${250 - 18 * k - 6}" font-size="10.5" fill="currentColor" text-anchor="middle">${v}</text>`;
     });
-    out += `<text x="230" y="160" font-size="11.5" fill="currentColor" text-anchor="middle">the shortfalls: 25 + 15 + 8 + 2 = 50</text>`;
-    out += `<text x="550" y="160" font-size="11.5" fill="currentColor" text-anchor="middle">the excesses: 8 + 15 + 27 = 50</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="160" font-size="11.5" fill="currentColor" text-anchor="middle">the shortfalls: 25 + 15 + 8 + 2 = 50</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="160" font-size="11.5" fill="currentColor" text-anchor="middle">the excesses: 8 + 15 + 27 = 50</text>`;
     out += `<path d="M 390 252 L 368 308 L 412 308 Z" fill="none" stroke="currentColor" stroke-width="1.3"/>`;
-    out += `<text x="390" y="326" font-size="11.5" fill="currentColor" text-anchor="middle">60 — the mean, the balance point</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="326" font-size="11.5" fill="currentColor" text-anchor="middle">60 — the mean, the balance point</text>`;
     return out;
   })()}
 </svg>`,
@@ -2352,17 +2352,17 @@ export const chapter10: Chapter = {
           caption:
             'The fifteen shoe sizes of 10.1 laid out in order: five 4s, eight 5s, two 6s. The median is the 8th student\u2019s size — position (15 + 1)/2 = 8, ringed — with seven sizes below and seven above. No arithmetic with the values at all: the median is a member of the crowd, not an invention. The one dress in which the median may name a value nobody measured is the even-N one — the mean of the middle pair.',
           svg: `<svg viewBox="0 0 780 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The fifteen shoe sizes in order — five 4s, eight 5s, two 6s — with the eighth position ringed as the median">
-  <text x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the fifteen shoe sizes in order — the median is the 8th student\u2019s size</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the fifteen shoe sizes in order — the median is the 8th student\u2019s size</text>
   ${(() => {
     const cx = (i: number) => 79 + 42 * i;
     const sizes = [4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6];
     let out = '';
-    out += `<text x="390" y="60" font-size="11.5" fill="currentColor" text-anchor="middle">the median — position (15 + 1)/2 = 8</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="60" font-size="11.5" fill="currentColor" text-anchor="middle">the median — position (15 + 1)/2 = 8</text>`;
     out += `<line x1="390" y1="66" x2="390" y2="74" stroke="currentColor" stroke-width="1"/>`;
     sizes.forEach((s, i) => {
       out += `<rect x="${cx(i)}" y="80" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.2"/>`;
-      out += `<text x="${cx(i) + 17}" y="102" font-size="13" fill="currentColor" text-anchor="middle">${s}</text>`;
-      out += `<text x="${cx(i) + 17}" y="134" font-size="9" fill="currentColor" text-anchor="middle" opacity="0.7">${i + 1}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx(i) + 17}" y="102" font-size="13" fill="currentColor" text-anchor="middle">${s}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx(i) + 17}" y="134" font-size="9" fill="currentColor" text-anchor="middle" opacity="0.7">${i + 1}</text>`;
     });
     out += `<rect x="369" y="76" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" rx="6"/>`;
     const brackets: Array<[number, number, string, number]> = [[79, 281, 'five 4s', 180], [289, 617, 'eight 5s', 453], [625, 701, 'two 6s', 663]];
@@ -2370,9 +2370,9 @@ export const chapter10: Chapter = {
       out += `<line x1="${a}" y1="148" x2="${b}" y2="148" stroke="currentColor" stroke-width="1"/>`;
       out += `<line x1="${a}" y1="148" x2="${a}" y2="153" stroke="currentColor" stroke-width="1"/>`;
       out += `<line x1="${b}" y1="148" x2="${b}" y2="153" stroke="currentColor" stroke-width="1"/>`;
-      out += `<text x="${mid}" y="168" font-size="11" fill="currentColor" text-anchor="middle">${lab}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${mid}" y="168" font-size="11" fill="currentColor" text-anchor="middle">${lab}</text>`;
     });
-    out += `<text x="390" y="200" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.7">seven sizes sit below the ring and seven above — the median counts positions, not values</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="200" font-size="10" fill="currentColor" text-anchor="middle" opacity="0.7">seven sizes sit below the ring and seven above — the median counts positions, not values</text>`;
     return out;
   })()}
 </svg>`,
@@ -2699,7 +2699,7 @@ export const chapter10: Chapter = {
                       caption:
                         'The five quiz scores twice. As marked (i): 40, 45, 50, 55 and an outlier 260 — the mean flag stands at 90, dragged above four of the five marks, while the median flag sits at 50. Re-marked (ii): the 260 becomes 60 (Δ = 200) and the mean walks down by exactly Δ/N = 40 to 50 — where it lands ON the median flag, which never moved.',
                       svg: `<svg viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bar panels of five quiz scores: on the left 40 45 50 55 and 260 with mean flag at 90 and median flag at 50; on the right the 260 re-marked as 60, the mean flag moved down to 50 where it meets the unmoved median flag">
-  <text x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">the outlier drags one average only — the mean walks 40, the median stands</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">the outlier drags one average only — the mean walks 40, the median stands</text>
   <g>
     <line x1="70" y1="290" x2="390" y2="290" stroke="currentColor" stroke-width="1.6"/>
     <rect x="90" y="258" width="40" height="32" fill="currentColor" opacity="0.35"/>
@@ -2708,17 +2708,17 @@ export const chapter10: Chapter = {
     <rect x="270" y="246" width="40" height="44" fill="currentColor" opacity="0.35"/>
     <rect x="330" y="82" width="40" height="208" fill="#dc2626" opacity="0.75"/>
     <g font-size="11.5" fill="currentColor" text-anchor="middle">
-      <text x="112.2" y="270.7">40</text>
-      <text x="170" y="248">45</text>
-      <text x="230" y="244">50</text>
-      <text x="290" y="240">55</text>
-      <text x="350" y="74">260</text>
-      <text x="230" y="312">(i) the marks as scored</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112.2" y="270.7">40</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="248">45</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="244">50</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="290" y="240">55</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="74">260</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="312">(i) the marks as scored</text>
     </g>
     <line x1="70" y1="250" x2="390" y2="250" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
-    <text x="84" y="246" font-size="11" fill="currentColor">median 50</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="246" font-size="11" fill="currentColor">median 50</text>
     <line x1="70" y1="218" x2="390" y2="218" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/>
-    <text x="84" y="214" font-size="11" fill="#dc2626">mean 90</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="214" font-size="11" fill="#dc2626">mean 90</text>
   </g>
   <g>
     <line x1="420" y1="290" x2="690" y2="290" stroke="currentColor" stroke-width="1.6"/>
@@ -2728,20 +2728,20 @@ export const chapter10: Chapter = {
     <rect x="610" y="246" width="40" height="44" fill="currentColor" opacity="0.35"/>
     <rect x="670" y="242" width="40" height="48" fill="#0d9488"/>
     <g font-size="11.5" fill="currentColor" text-anchor="middle">
-      <text x="450" y="252">40</text>
-      <text x="510" y="248">45</text>
-      <text x="570" y="244">50</text>
-      <text x="630" y="240">55</text>
-      <text x="690" y="236" fill="#0d9488">60</text>
-      <text x="570" y="312">(ii) the 260 re-marked as 60</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="252">40</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="248">45</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="244">50</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="240">55</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="236" fill="#0d9488">60</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="312">(ii) the 260 re-marked as 60</text>
     </g>
     <line x1="420" y1="250" x2="690" y2="250" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
-    <text x="500" y="232" font-size="11" fill="currentColor" text-anchor="middle">mean = median = 50</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="232" font-size="11" fill="currentColor" text-anchor="middle">mean = median = 50</text>
   </g>
   <path d="M354 86 C 480 40 620 110 668 234" fill="none" stroke="#0d9488" stroke-width="1.1" stroke-dasharray="5 4"/>
   <polygon points="668,236 660,226 672,228" fill="#0d9488"/>
-  <text x="512" y="66" font-size="11.5" fill="#0d9488" text-anchor="middle">the 260 re-marked as 60 (Δ = 200)</text>
-  <text x="380" y="338" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">the mean moved by exactly Δ/N = 200/5 = 40 — the median never heard about it: positions, not values</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="512" y="66" font-size="11.5" fill="#0d9488" text-anchor="middle">the 260 re-marked as 60 (Δ = 200)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="338" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">the mean moved by exactly Δ/N = 200/5 = 40 — the median never heard about it: positions, not values</text>
 </svg>`,
                     },
                   ],
@@ -2800,18 +2800,18 @@ export const chapter10: Chapter = {
                       caption:
                         'The two sections on one beam. Section A (20 students, mean 60) and section B (30 students, mean 70) balance at the fulcrum 66 — closer to the heavier crowd. The arms trade places with the counts: 240 : 160 = 30 : 20, and 20 × 240 = 30 × 160 = 4,800 exactly. The naive midpoint 65 (equal arms) is marked and refused: totals add, counts add, means do not.',
                       svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A balanced beam with section A of 20 students at mean 60 on the left and section B of 30 students at mean 70 on the right, fulcrum at 66, the naive midpoint 65 marked and crossed, arm lengths 240 and 160 trading places with the counts">
-  <text x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">two sections on one beam — the fulcrum sits at 66, not the midpoint</text>
-  <line x1="90" y1="120" x2="670" y2="120" stroke="currentColor" stroke-width="2.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">two sections on one beam — the fulcrum sits at 66, not the midpoint</text>
+  <line x1="90" y1="120" x2="670" y2="120" stroke="currentColor" stroke-width="2"/>
   <polygon points="420,120 402,168 438,168" fill="currentColor" opacity="0.85"/>
   <rect x="140" y="84" width="80" height="36" fill="currentColor" opacity="0.12" stroke="currentColor" stroke-width="1.4"/>
-  <text x="180" y="108" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="108" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
   <rect x="540" y="84" width="80" height="36" fill="currentColor" opacity="0.12" stroke="currentColor" stroke-width="1.4"/>
-  <text x="580" y="108" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
-  <text x="180" y="70" font-size="11.5" fill="currentColor" text-anchor="middle">section A: 20 students · mean 60</text>
-  <text x="580" y="70" font-size="11.5" fill="currentColor" text-anchor="middle">section B: 30 students · mean 70</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="108" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="70" font-size="11.5" fill="currentColor" text-anchor="middle">section A: 20 students · mean 60</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="70" font-size="11.5" fill="currentColor" text-anchor="middle">section B: 30 students · mean 70</text>
   <g font-size="11" fill="currentColor" text-anchor="middle">
-    <text x="300" y="136">arm 240</text>
-    <text x="500" y="136">arm 160</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="136">arm 240</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="136">arm 160</text>
   </g>
   <g stroke="currentColor" stroke-width="0.9">
     <line x1="180" y1="124" x2="180" y2="128"/><line x1="420" y1="124" x2="420" y2="128"/><line x1="580" y1="124" x2="580" y2="128"/>
@@ -2819,10 +2819,10 @@ export const chapter10: Chapter = {
     <line x1="420" y1="128" x2="580" y2="128" stroke-dasharray="3 3"/>
   </g>
   <line x1="380" y1="108" x2="380" y2="132" stroke="#dc2626" stroke-width="2"/>
-  <text x="380" y="98" font-size="12.5" fill="#dc2626" text-anchor="middle">65 — the naive mid ✗</text>
-  <text x="420" y="192" font-size="13" fill="currentColor" text-anchor="middle">the combined mean: (1200 + 2100) ÷ 50 = 3300 ÷ 50 = 66</text>
-  <text x="420" y="212" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.9">arms 240 : 160 = 30 : 20 — and 20 × 240 = 30 × 160 = 4,800</text>
-  <text x="380" y="244" font-size="13" fill="currentColor" text-anchor="middle">totals add, counts add, means do not — 60 + 10 × (30/50) = 66</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="98" font-size="12.5" fill="#dc2626" text-anchor="middle">65 — the naive mid ✗</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="192" font-size="13" fill="currentColor" text-anchor="middle">the combined mean: (1200 + 2100) ÷ 50 = 3300 ÷ 50 = 66</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="212" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.9">arms 240 : 160 = 30 : 20 — and 20 × 240 = 30 × 160 = 4,800</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="244" font-size="13" fill="currentColor" text-anchor="middle">totals add, counts add, means do not — 60 + 10 × (30/50) = 66</text>
 </svg>`,
                     },
                   ],

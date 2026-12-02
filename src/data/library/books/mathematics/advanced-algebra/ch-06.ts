@@ -422,28 +422,28 @@ function routeTreeSvg(): string {
     { x: 330, name: 'Beacon' },
     { x: 545, name: 'Harbour' },
   ]
-    .map((s) => `<circle cx="${s.x}" cy="170" r="20" fill="#fef3c7" stroke="#16a34a" stroke-width="2.4"/><text x="${s.x}" y="207" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">${s.name}</text>`)
+    .map((s) => `<circle cx="${s.x}" cy="170" r="20" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${s.x}" y="207" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">${s.name}</text>`)
     .join('')
   return `<svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The route tree exhibit: three stations Ashvale, Beacon and Harbour. Three curves labelled trail 1, trail 2 and trail 3 run from Ashvale to Beacon; four curves labelled road 1 through road 4 run from Beacon to the Harbour. A fan of twelve orange dots at the right marks the twelve possible two-leg journeys, one dot per trail-and-road pairing: three times four equals twelve.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the route tree: three trails and four roads</text>
-  <text x="360" y="42" font-size="11" text-anchor="middle" fill="#0f766e">each trail meets each road: 3 × 4 = 12 two-leg journeys</text>
-  <path d="M115,170 Q212,86 310,170" fill="none" stroke="#16a34a" stroke-width="2.2"/>
-  <path d="M115,170 Q212,170 310,170" fill="none" stroke="#16a34a" stroke-width="2.2"/>
-  <path d="M115,170 Q212,254 310,170" fill="none" stroke="#16a34a" stroke-width="2.2"/>
-  <text x="212" y="118" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">trail 1</text>
-  <text x="212" y="156" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">trail 2</text>
-  <text x="212" y="230" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">trail 3</text>
-  <path d="M350,170 Q437,58 525,170" fill="none" stroke="#d97706" stroke-width="2.2"/>
-  <path d="M350,170 Q437,118 525,170" fill="none" stroke="#d97706" stroke-width="2.2"/>
-  <path d="M350,170 Q437,222 525,170" fill="none" stroke="#d97706" stroke-width="2.2"/>
-  <path d="M350,170 Q437,282 525,170" fill="none" stroke="#d97706" stroke-width="2.2"/>
-  <text x="437" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">road 1</text>
-  <text x="437" y="136" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">road 2</text>
-  <text x="437" y="190" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">road 3</text>
-  <text x="437" y="240" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">road 4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the route tree: three trails and four roads</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="42" font-size="11" text-anchor="middle" fill="#0f766e">each trail meets each road: 3 × 4 = 12 two-leg journeys</text>
+  <path d="M115,170 Q212,86 310,170" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <path d="M115,170 Q212,170 310,170" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <path d="M115,170 Q212,254 310,170" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="212" y="118" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">trail 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="212" y="156" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">trail 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="212" y="230" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">trail 3</text>
+  <path d="M350,170 Q437,58 525,170" fill="none" stroke="#d97706" stroke-width="2"/>
+  <path d="M350,170 Q437,118 525,170" fill="none" stroke="#d97706" stroke-width="2"/>
+  <path d="M350,170 Q437,222 525,170" fill="none" stroke="#d97706" stroke-width="2"/>
+  <path d="M350,170 Q437,282 525,170" fill="none" stroke="#d97706" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="437" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">road 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="437" y="136" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">road 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="437" y="190" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">road 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="437" y="240" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">road 4</text>
   ${stations}
   ${leaves}
-  <text x="652" y="336" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">the 12 journeys</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="336" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">the 12 journeys</text>
 </svg>`
 }
 
@@ -456,31 +456,31 @@ function boxChainsSvg(): string {
     .map((i) => {
       const x = 92 + 96 * i
       const cx = x + 31
-      return `<rect x="${x}" y="48" width="62" height="54" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/><text x="${cx}" y="82" font-size="20" font-weight="700" text-anchor="middle" fill="#166534">4</text><text x="${cx}" y="118" font-size="8.5" text-anchor="middle" fill="#65a30d">Q${i + 1}</text>`
+      return `<rect x="${x}" y="48" width="62" height="54" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="82" font-size="20" font-weight="700" text-anchor="middle" fill="#166534">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="118" font-size="8.5" text-anchor="middle" fill="#65a30d">Q${i + 1}</text>`
     })
     .join('')
   const topTimes = [0, 1, 2, 3, 4]
-    .map((i) => `<text x="${170 + 96 * i}" y="80" font-size="13" font-weight="700" text-anchor="middle" fill="#d97706">×</text>`)
+    .map((i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${170 + 96 * i}" y="80" font-size="13" font-weight="700" text-anchor="middle" fill="#d97706">×</text>`)
     .join('')
   const bottomBoxes = [0, 1, 2]
     .map((i) => {
       const x = 188 + 130 * i
       const cx = x + 42
-      return `<rect x="${x}" y="212" width="84" height="54" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/><text x="${cx}" y="246" font-size="22" font-weight="700" text-anchor="middle" fill="#166534">${['7', '6', '5'][i]}</text><text x="${cx}" y="284" font-size="8.5" text-anchor="middle" fill="#65a30d">place ${i + 1}</text>`
+      return `<rect x="${x}" y="212" width="84" height="54" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="246" font-size="22" font-weight="700" text-anchor="middle" fill="#166534">${['7', '6', '5'][i]}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="284" font-size="8.5" text-anchor="middle" fill="#65a30d">place ${i + 1}</text>`
     })
     .join('')
   const bottomTimes = [0, 1]
-    .map((i) => `<text x="${295 + 130 * i}" y="244" font-size="13" font-weight="700" text-anchor="middle" fill="#d97706">×</text>`)
+    .map((i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${295 + 130 * i}" y="244" font-size="13" font-weight="700" text-anchor="middle" fill="#d97706">×</text>`)
     .join('')
   return `<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two box-chains contrasted. Top: the free chain of the answer sheet — six boxes each holding 4, because with repetition every question keeps all four options: 4 times 4 times 4 times 4 times 4 times 4 equals 4 to the 6th, 4096 patterns. Bottom: the shrinking chain of the display row — three boxes holding 7, 6 and 5, because without repetition each place loses the colour already used: 7 times 6 times 5 equals 210 rows. A note adds that 7 cubed, 343 rows, is what the same stock would give if colours could repeat.">
-  <text x="360" y="26" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">with repetition: every stage free — the answer-sheet chain</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">with repetition: every stage free — the answer-sheet chain</text>
   ${topBoxes}
   ${topTimes}
-  <text x="360" y="142" font-size="10.5" text-anchor="middle" fill="#0f766e">4 × 4 × 4 × 4 × 4 × 4 = 4⁶ = 4096 answer patterns</text>
-  <text x="360" y="188" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">without repetition: each stage spends its colour — the display-row chain</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="142" font-size="10.5" text-anchor="middle" fill="#0f766e">4 × 4 × 4 × 4 × 4 × 4 = 4⁶ = 4096 answer patterns</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">without repetition: each stage spends its colour — the display-row chain</text>
   ${bottomBoxes}
   ${bottomTimes}
-  <text x="360" y="308" font-size="10.5" text-anchor="middle" fill="#0f766e">7 × 6 × 5 = 210 rows (7³ = 343 if colours could repeat)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="308" font-size="10.5" text-anchor="middle" fill="#0f766e">7 × 6 × 5 = 210 rows (7³ = 343 if colours could repeat)</text>
 </svg>`
 }
 
@@ -919,25 +919,25 @@ function shrinkingChainSvg(): string {
   const boxes = seats.map((v, i) => {
     const x = 40 + i * 108
     return `<rect x="${x}" y="70" width="100" height="62" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>` +
-      `<text x="${x + 50}" y="112" font-size="26" font-weight="700" text-anchor="middle" fill="#166534">${v}</text>` +
-      `<text x="${x + 50}" y="60" font-size="11" text-anchor="middle" fill="#0f766e">seat ${i + 1}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 50}" y="112" font-size="26" font-weight="700" text-anchor="middle" fill="#166534">${v}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 50}" y="60" font-size="11" text-anchor="middle" fill="#0f766e">seat ${i + 1}</text>`
   }).join('')
   const dots = running.map((v, i) => {
     const cx = 90 + i * 108
     const last = i === 5
     return `<circle cx="${cx}" cy="188" r="6" fill="${last ? '#ea580c' : '#16a34a'}"/>` +
-      `<text x="${cx}" y="172" font-size="11.5" font-weight="700" text-anchor="middle" fill="${last ? '#ea580c' : '#166534'}">${v}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="172" font-size="11.5" font-weight="700" text-anchor="middle" fill="${last ? '#ea580c' : '#166534'}">${v}</text>`
   }).join('')
   return `<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The shrinking chain as bookkeeping: six seats in a row, each labelled with the number of ways it can be filled — 6, 5, 4, 3, 2, 1 — with the running product underneath climbing 6, 30, 120, 360, 720, 720. The final value 720 is marked 6 factorial. A footer badge reads the recursion: 6 factorial equals 6 times 5 factorial, which is 6 times 120. Filling all six seats is the multiplication rule at full length, product 720.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the shrinking chain: six seats, one running product</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the shrinking chain: six seats, one running product</text>
   ${boxes}
-  <text x="360" y="140" font-size="10.5" text-anchor="middle" fill="#0f766e">each seat: one way fewer than the last — the chain of lesson 6.1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="140" font-size="10.5" text-anchor="middle" fill="#0f766e">each seat: one way fewer than the last — the chain of lesson 6.1</text>
   <line x1="60" y1="188" x2="680" y2="188" stroke="#d97706" stroke-width="1.6"/>
   ${dots}
-  <text x="360" y="212" font-size="10.5" text-anchor="middle" fill="#0f766e">the running product: 6 → 30 → 120 → 360 → 720 → 720 (all seats filled)</text>
-  <text x="360" y="244" font-size="12" font-weight="700" text-anchor="middle" fill="#ea580c">6! = 6 × 5! = 6 × 120 — remove the first seat and the rest is exactly 5!</text>
-  <text x="360" y="268" font-size="10.5" text-anchor="middle" fill="#0d9488">fill all six seats: the multiplication rule prices the full-length product 6·5·4·3·2·1 = 720</text>
-  <text x="360" y="288" font-size="10.5" text-anchor="middle" fill="#0d9488">the recursion badge is the same product read from its top end</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="212" font-size="10.5" text-anchor="middle" fill="#0f766e">the running product: 6 → 30 → 120 → 360 → 720 → 720 (all seats filled)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="244" font-size="12" font-weight="700" text-anchor="middle" fill="#ea580c">6! = 6 × 5! = 6 × 120 — remove the first seat and the rest is exactly 5!</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="268" font-size="10.5" text-anchor="middle" fill="#0d9488">fill all six seats: the multiplication rule prices the full-length product 6·5·4·3·2·1 = 720</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="288" font-size="10.5" text-anchor="middle" fill="#0d9488">the recursion badge is the same product read from its top end</text>
 </svg>`
 }
 
@@ -956,21 +956,21 @@ function legendreTallySvg(): string {
     const t = ticksOf(v)
     const ticks = [0, 1, 2].slice(0, t).map((k) => `<rect x="${x + 40 + k * 14}" y="${y + 44}" width="9" height="9" fill="#d97706"/>`).join('')
     return `<rect x="${x}" y="${y}" width="120" height="58" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>` +
-      `<text x="${x + 60}" y="${y + 34}" font-size="20" font-weight="700" text-anchor="middle" fill="#166534">${v}</text>` +
-      (ticks || `<text x="${x + 60}" y="${y + 52}" font-size="9.5" text-anchor="middle" fill="#5eead4">no 2s</text>`)
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 60}" y="${y + 34}" font-size="20" font-weight="700" text-anchor="middle" fill="#166534">${v}</text>` +
+      (ticks || `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 60}" y="${y + 52}" font-size="9.5" text-anchor="middle" fill="#5eead4">no 2s</text>`)
   }).join('')
   return `<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The donation census for the exponent of 2 in 10 factorial: the ten factors of the factorial in cells, each even number carrying one amber tick for its first donated 2, each multiple of 4 a second tick, and 8 a third. The tally lines read the floors: multiples of 2 — five of them; multiples of 4 — two; multiples of 8 — one; total 5 plus 2 plus 1 equals 8. This agrees with the roster audit, 10 factorial equals 2 to the 8 times 14175.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the donation census: the exponent of 2 in 10!</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the donation census: the exponent of 2 in 10!</text>
   ${cells}
-  <text x="360" y="206" font-size="10.5" text-anchor="middle" fill="#0f766e">one amber tick per donated 2 — a second for multiples of 4, a third for 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="206" font-size="10.5" text-anchor="middle" fill="#0f766e">one amber tick per donated 2 — a second for multiples of 4, a third for 8</text>
   <line x1="120" y1="222" x2="600" y2="222" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="120" y="244" font-size="11" fill="#166534">multiples of 2: 2, 4, 6, 8, 10</text>
-  <text x="600" y="244" font-size="11" text-anchor="end" fill="#166534">⌊10/2⌋ = 5</text>
-  <text x="120" y="264" font-size="11" fill="#166534">multiples of 4: 4, 8</text>
-  <text x="600" y="264" font-size="11" text-anchor="end" fill="#166534">⌊10/4⌋ = 2</text>
-  <text x="120" y="284" font-size="11" fill="#166534">multiples of 8: 8</text>
-  <text x="600" y="284" font-size="11" text-anchor="end" fill="#166534">⌊10/8⌋ = 1</text>
-  <text x="360" y="314" font-size="13" font-weight="700" text-anchor="middle" fill="#ea580c">E2(10!) = 5 + 2 + 1 = 8 — agreeing with 10! = 2⁸ · 14175</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="244" font-size="11" fill="#166534">multiples of 2: 2, 4, 6, 8, 10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="244" font-size="11" text-anchor="end" fill="#166534">⌊10/2⌋ = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="264" font-size="11" fill="#166534">multiples of 4: 4, 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="264" font-size="11" text-anchor="end" fill="#166534">⌊10/4⌋ = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="284" font-size="11" fill="#166534">multiples of 8: 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="284" font-size="11" text-anchor="end" fill="#166534">⌊10/8⌋ = 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="314" font-size="13" font-weight="700" text-anchor="middle" fill="#ea580c">E2(10!) = 5 + 2 + 1 = 8 — agreeing with 10! = 2⁸ · 14175</text>
 </svg>`
 }
 
@@ -987,8 +987,8 @@ function rowTenRampSvg(): string {
     const h = Math.max(3, Math.round(v * scale))
     const peak = r === 5
     return `<rect x="${x}" y="${base - h}" width="44" height="${h}" fill="${peak ? '#ea580c' : '#16a34a'}" opacity="${peak ? 1 : 0.88}"/>` +
-      `<text x="${x + 22}" y="${base - h - 6}" font-size="10" font-weight="700" text-anchor="middle" fill="${peak ? '#ea580c' : '#166534'}">${v}</text>` +
-      `<text x="${x + 22}" y="${base + 16}" font-size="10" text-anchor="middle" fill="#0f766e">r=${r}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 22}" y="${base - h - 6}" font-size="10" font-weight="700" text-anchor="middle" fill="${peak ? '#ea580c' : '#166534'}">${v}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 22}" y="${base + 16}" font-size="10" text-anchor="middle" fill="#0f766e">r=${r}</text>`
   }).join('')
   // staggered mirror brackets under the axis, innermost pair deepest
   const pairs: Array<[number, number]> = [[4, 6], [3, 7], [2, 8], [1, 9], [0, 10]]
@@ -1001,13 +1001,13 @@ function rowTenRampSvg(): string {
       `<line x1="${xb}" y1="${base + 20}" x2="${xb}" y2="${depth}" stroke="#d97706" stroke-width="1.1"/>`
   }).join('')
   return `<svg viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The row of ten as a ramp: the eleven coefficients of 10 choose r — 1, 10, 45, 120, 210, 252, 210, 120, 45, 10, 1 — drawn as bars of height proportional to value, labelled r = 0 through r = 10. The row climbs while the ratio 11 minus r over r exceeds 1, peaks at the middle seat r = 5 with 252, drawn as the orange bar, and mirrors down. Staggered amber brackets under the axis join the symmetric partner pairs, which sit at equal heights — 45, 120 and 210 twice each — and the peak is unique because 10 is even.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the row of ten: climbs to the middle, mirrors down</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the row of ten: climbs to the middle, mirrors down</text>
   ${bars}
   <line x1="40" y1="${base}" x2="700" y2="${base}" stroke="#0d9488" stroke-width="2"/>
   ${brackets}
-  <text x="700" y="46" font-size="11" font-weight="700" text-anchor="end" fill="#ea580c">the peak: 10C5 = 252 — unique, since 10 is even</text>
-  <text x="360" y="384" font-size="10.5" text-anchor="middle" fill="#0f766e">the mirror brackets: 10C2 = 10C8 = 45, 10C3 = 10C7 = 120, 10C4 = 10C6 = 210 — symmetric partners share a height</text>
-  <text x="360" y="402" font-size="10.5" text-anchor="middle" fill="#0d9488">the ratio law: 10C5 / 10C4 = 6/5 > 1 — one more climb; 10C6 / 10C5 = 5/6 < 1 — the fall begins</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="46" font-size="11" font-weight="700" text-anchor="end" fill="#ea580c">the peak: 10C5 = 252 — unique, since 10 is even</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="384" font-size="10.5" text-anchor="middle" fill="#0f766e">the mirror brackets: 10C2 = 10C8 = 45, 10C3 = 10C7 = 120, 10C4 = 10C6 = 210 — symmetric partners share a height</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="402" font-size="10.5" text-anchor="middle" fill="#0d9488">the ratio law: 10C5 / 10C4 = 6/5 > 1 — one more climb; 10C6 / 10C5 = 5/6 &lt; 1 — the fall begins</text>
 </svg>`
 }
 
@@ -1444,10 +1444,10 @@ function vacantPlacesSvg(): string {
   const counts = [8, 7, 6, 5]
   const bx = (i: number): number => 70 + i * 155
   const boxEls = boxes.map((b, i) => `
-  <rect x="${bx(i)}" y="92" width="120" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2.4"/>
-  <text x="${bx(i) + 60}" y="118" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">place ${b}</text>
-  <text x="${bx(i) + 60}" y="142" font-size="12" font-weight="700" text-anchor="middle" fill="#65a30d">${counts[i]} ways</text>
-  <line x1="${bx(i) + 60}" y1="196" x2="${bx(i) + 60}" y2="160" stroke="#ea580c" stroke-width="2.6" marker-end="url(#arrow)"/>`).join('')
+  <rect x="${bx(i)}" y="92" width="120" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx(i) + 60}" y="118" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">place ${b}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx(i) + 60}" y="142" font-size="12" font-weight="700" text-anchor="middle" fill="#65a30d">${counts[i]} ways</text>
+  <line x1="${bx(i) + 60}" y1="196" x2="${bx(i) + 60}" y2="160" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow)"/>`).join('')
   const poolEls = [8, 7, 6, 5].map((p, i) => `
   <rect x="${bx(i) + 12}" y="216" width="96" height="13" rx="6" fill="#d97706" opacity="${0.35 + 0.16 * i}"/>`).join('')
   const dots = [8, 7, 6, 5].map((p, i) => {
@@ -1458,15 +1458,15 @@ function vacantPlacesSvg(): string {
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ea580c"/></marker>
   </defs>
-  <text x="360" y="26" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">the r vacant places: n = 8 objects, r = 4 seats</text>
-  <text x="360" y="48" font-size="10.5" text-anchor="middle" fill="#0f766e">each place holds one object; each placement removes one object from the pool</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">the r vacant places: n = 8 objects, r = 4 seats</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="48" font-size="10.5" text-anchor="middle" fill="#0f766e">each place holds one object; each placement removes one object from the pool</text>
   ${boxEls}
-  <text x="360" y="185" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the pool, seat by seat:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="185" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the pool, seat by seat:</text>
   ${poolEls}
   ${dots}
-  <text x="360" y="254" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">8 × 7 × 6 × 5 = 1680 arrangements = 8P4</text>
-  <text x="360" y="278" font-size="11" text-anchor="middle" fill="#0f766e">four consecutive descending factors — the chain compressed: 8!/(8−4)! = 1680</text>
-  <text x="360" y="300" font-size="10.5" text-anchor="middle" fill="#0f766e">place 4 fills last, in 8 − 4 + 1 = 5 ways — the honest edge factor to check</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="254" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">8 × 7 × 6 × 5 = 1680 arrangements = 8P4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="278" font-size="11" text-anchor="middle" fill="#0f766e">four consecutive descending factors — the chain compressed: 8!/(8−4)! = 1680</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="300" font-size="10.5" text-anchor="middle" fill="#0f766e">place 4 fills last, in 8 − 4 + 1 = 5 ways — the honest edge factor to check</text>
 </svg>`
 }
 
@@ -1477,29 +1477,29 @@ function overcountDivisionSvg(): string {
   const honest = ['DDKK', 'DKDK', 'DKKD', 'KDDK', 'KDKD', 'KKDD']
   const honestEls = honest.map((w, i) => {
     const x = 52 + i * 103
-    const tiles = w.split('').map((c, j) => `<rect x="${x + j * 21}" y="76" width="18" height="24" rx="3" fill="${c === 'D' ? '#ffedd5' : '#fcd34d'}" stroke="${c === 'D' ? '#ea580c' : '#65a30d'}" stroke-width="1.6"/><text x="${x + j * 21 + 9}" y="93" font-size="12.5" font-weight="700" text-anchor="middle" fill="${c === 'D' ? '#ea580c' : '#166534'}">${c}</text>`).join('')
+    const tiles = w.split('').map((c, j) => `<rect x="${x + j * 21}" y="76" width="18" height="24" rx="3" fill="${c === 'D' ? '#ffedd5' : '#fcd34d'}" stroke="${c === 'D' ? '#ea580c' : '#65a30d'}" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + j * 21 + 9}" y="93" font-size="12.5" font-weight="700" text-anchor="middle" fill="${c === 'D' ? '#ea580c' : '#166534'}">${c}</text>`).join('')
     return `${tiles}`
   }).join('')
   const stamped = ['D₁K₁D₂K₂', 'D₁K₂D₂K₁', 'D₂K₁D₁K₂', 'D₂K₂D₁K₁']
   const stampEls = stamped.map((w, i) => {
     const x = 58 + i * 168
-    return `<text x="${x}" y="216" font-size="13" font-weight="700" fill="#166534">${w}</text>`
+    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="216" font-size="13" font-weight="700" fill="#166534">${w}</text>`
   }).join('')
   return `<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The overcount division on the multiset D, D, K, K. Top row: the six honest arrangements of two D tiles and two K tiles — DDKK, DKDK, DKKD, KDDK, KDKD and KKDD — drawn as tile strings. Middle: one honest arrangement, DKDK, fans into its four stamped copies D1K1D2K2, D1K2D2K1, D2K1D1K2 and D2K2D1K1 — the four label-swaps of its twin D pair and twin K pair, 2 factorial times 2 factorial. Footer: six arrangements times four stampings each equals twenty-four, which is 4 factorial; so the honest count is the overcount divided: 4 factorial over 2 factorial times 2 factorial equals 6.">
-  <text x="360" y="24" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">the overcount division: the multiset D, D, K, K</text>
-  <text x="360" y="46" font-size="10.5" text-anchor="middle" fill="#0f766e">the six honest arrangements — twins interchangeable, tiles drawn as pairs</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">the overcount division: the multiset D, D, K, K</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="10.5" text-anchor="middle" fill="#0f766e">the six honest arrangements — twins interchangeable, tiles drawn as pairs</text>
   ${honestEls}
-  <text x="360" y="130" font-size="11" font-weight="700" text-anchor="middle" fill="#0d9488">one honest arrangement fans into its 2! × 2! = 4 stampings:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="130" font-size="11" font-weight="700" text-anchor="middle" fill="#0d9488">one honest arrangement fans into its 2! × 2! = 4 stampings:</text>
   <rect x="212" y="146" width="150" height="34" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="287" y="168" font-size="13.5" font-weight="700" text-anchor="middle" fill="#166534">DKDK</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="287" y="168" font-size="13.5" font-weight="700" text-anchor="middle" fill="#166534">DKDK</text>
   <line x1="287" y1="146" x2="120" y2="204" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
   <line x1="287" y1="146" x2="290" y2="204" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
   <line x1="287" y1="146" x2="460" y2="204" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
   <line x1="287" y1="146" x2="630" y2="204" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
   ${stampEls}
-  <text x="360" y="250" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">6 arrangements × 4 stampings each = 24 = 4!</text>
-  <text x="360" y="274" font-size="11.5" text-anchor="middle" fill="#0f766e">so the honest count is the overcount divided: 4!/(2! · 2!) = 6</text>
-  <text x="360" y="296" font-size="10.5" text-anchor="middle" fill="#0f766e">the division is exact: every honest arrangement owns exactly the same 4 label-swaps</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="250" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">6 arrangements × 4 stampings each = 24 = 4!</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="274" font-size="11.5" text-anchor="middle" fill="#0f766e">so the honest count is the overcount divided: 4!/(2! · 2!) = 6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="296" font-size="10.5" text-anchor="middle" fill="#0f766e">the division is exact: every honest arrangement owns exactly the same 4 label-swaps</text>
 </svg>`
 }
 
@@ -1513,20 +1513,20 @@ function dictionaryPageSvg(): string {
     const hot = w === 'CAB'
     return `
   <rect x="150" y="${y - 4}" width="270" height="28" rx="6" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#fcd34d'}" stroke-width="${hot ? 2.2 : 1.2}"/>
-  <text x="176" y="${y + 16}" font-size="13" font-weight="${hot ? 700 : 400}" fill="${hot ? '#ea580c' : '#166534'}">${w}</text>
-  <text x="396" y="${y + 16}" font-size="12" font-weight="700" text-anchor="middle" fill="${hot ? '#ea580c' : '#0f766e'}">${i + 1}</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="176" y="${y + 16}" font-size="13" font-weight="${hot ? 700 : 400}" fill="${hot ? '#ea580c' : '#166534'}">${w}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="${y + 16}" font-size="12" font-weight="700" text-anchor="middle" fill="${hot ? '#ea580c' : '#0f766e'}">${i + 1}</text>`
   }).join('')
   return `<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The dictionary page of the letters A, B and C: the six arrangements listed alphabetically with rank numbers at the right — ABC at 1, ACB at 2, BAC at 3, BCA at 4, CAB highlighted in orange at 5, CBA at 6. A bracket on the left marks the four words before CAB — the two starting with A and the two starting with B — and the footer states the rank formula in miniature: the rank of CAB is one plus the four words before it, which is 5.">
-  <text x="360" y="26" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">the dictionary page of the letters A, B, C</text>
-  <text x="360" y="46" font-size="10.5" text-anchor="middle" fill="#0f766e">all 3! = 6 arrangements, written alphabetically — rank numbers at the right</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">the dictionary page of the letters A, B, C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="10.5" text-anchor="middle" fill="#0f766e">all 3! = 6 arrangements, written alphabetically — rank numbers at the right</text>
   ${rows}
-  <line x1="126" y1="84" x2="126" y2="196" stroke="#ea580c" stroke-width="2.4"/>
-  <line x1="120" y1="84" x2="126" y2="84" stroke="#ea580c" stroke-width="2.4"/>
-  <line x1="120" y1="196" x2="126" y2="196" stroke="#ea580c" stroke-width="2.4"/>
-  <text x="112" y="145" font-size="10" font-weight="700" text-anchor="end" fill="#ea580c">4 words</text>
-  <text x="112" y="158" font-size="10" font-weight="700" text-anchor="end" fill="#ea580c">before</text>
-  <text x="360" y="300" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">rank of CAB = 1 + 4 = 5</text>
-  <text x="360" y="318" font-size="10.5" text-anchor="middle" fill="#0f766e">the four before it: two starting with A, two starting with B — the ladder\u2019s first rung, already visible at n = 3</text>
+  <line x1="126" y1="84" x2="126" y2="196" stroke="#ea580c" stroke-width="2"/>
+  <line x1="120" y1="84" x2="126" y2="84" stroke="#ea580c" stroke-width="2"/>
+  <line x1="120" y1="196" x2="126" y2="196" stroke="#ea580c" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="145" font-size="10" font-weight="700" text-anchor="end" fill="#ea580c">4 words</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="158" font-size="10" font-weight="700" text-anchor="end" fill="#ea580c">before</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="300" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">rank of CAB = 1 + 4 = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="318" font-size="10.5" text-anchor="middle" fill="#0f766e">the four before it: two starting with A, two starting with B — the ladder\u2019s first rung, already visible at n = 3</text>
 </svg>`
 }
 
@@ -1932,7 +1932,7 @@ function shiftWheelSvg(): string {
     ['S', cx - r, cy],
   ]
   const dots = seats.map(([, x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="#ea580c"/>`).join('')
-  const labels = seats.map(([t, x, y]) => `<text x="${x}" y="${y + 4.5}" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">${t}</text>`).join('')
+  const labels = seats.map(([t, x, y]) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 4.5}" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">${t}</text>`).join('')
   const spokes = seats.map(([, x, y]) => `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 4"/>`).join('')
   // anticlockwise shift arrow: an arc just outside the circle, with a head
   const aR = r + 24
@@ -1946,19 +1946,19 @@ function shiftWheelSvg(): string {
   ]
   const rowSvg = rows.map(([lab, str], i) => `
   <rect x="356" y="${62 + i * 52}" width="330" height="40" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
-  <text x="372" y="${87 + i * 52}" font-size="11" font-weight="700" fill="#0f766e">${lab}</text>
-  <text x="524" y="${87 + i * 52}" font-size="14" font-weight="700" text-anchor="middle" fill="#166534" font-family="Georgia, serif">${str}</text>`).join('')
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="372" y="${87 + i * 52}" font-size="11" font-weight="700" fill="#0f766e">${lab}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="524" y="${87 + i * 52}" font-size="14" font-weight="700" text-anchor="middle" fill="#166534" font-family="Georgia, serif">${str}</text>`).join('')
   return `<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The shift argument at four seats. On the left a circle carries the letters P at top, Q at right, R at bottom and S at left, with a dashed amber arrow urging an anticlockwise shift: moving everyone one seat round changes no neighbour pair, so the four shifts are one seating. On the right, four amber rows show the same seating unwrapped at each cut point: cut before P reads P Q R S, cut before Q reads Q R S P, cut before R reads R S P Q, cut before S reads S P Q R — four rows, one circle, so twenty-four rows collapse to six circles, four unwrappings each.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the shift argument: rotate the circle, unwrap it four ways</text>
-  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the shift argument: rotate the circle, unwrap it four ways</text>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#16a34a" stroke-width="2"/>
   ${spokes}
   ${dots}
   ${labels}
-  <text x="${cx}" y="${cy - 14}" font-size="10" text-anchor="middle" fill="#0f766e">the table</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy - 14}" font-size="10" text-anchor="middle" fill="#0f766e">the table</text>
   <path d="M ${ax1} ${ay1} A ${aR} ${aR} 0 0 0 ${ax2} ${ay2}" fill="none" stroke="#d97706" stroke-width="2"/>
   <path d="M ${ax2} ${ay2} l 9 -4 l -3 10 z" fill="#d97706"/>
-  <text x="${cx}" y="290" font-size="10.5" text-anchor="middle" fill="#0f766e">shift one seat anticlockwise: every neighbour pair survives — same seating</text>
-  <text x="521" y="48" font-size="10.5" text-anchor="middle" fill="#0f766e">one circular seating = exactly 4 rows</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="290" font-size="10.5" text-anchor="middle" fill="#0f766e">shift one seat anticlockwise: every neighbour pair survives — same seating</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="521" y="48" font-size="10.5" text-anchor="middle" fill="#0f766e">one circular seating = exactly 4 rows</text>
   ${rowSvg}
 </svg>`
 }
@@ -1972,10 +1972,10 @@ function roundTableGapSvg(): string {
     const ang = (-90 + i * 72) * (Math.PI / 180)
     men.push([`M${i + 1}`, cx + rSeat * Math.cos(ang), cy + rSeat * Math.sin(ang), cx + (rSeat - 26) * Math.cos(ang), cy + (rSeat - 26) * Math.sin(ang)])
   }
-  const menSvg = men.map(([t, x, y, lx, ly]) => `
+  const spokesSvg = men.map(([, , , lx, ly]) => `<line x1="${lx}" y1="${ly}" x2="${cx}" y2="${cy}" stroke="#5eead4" stroke-width="1.1" stroke-dasharray="3 4"/>`).join('')
+  const menSvg = men.map(([t, x, y]) => `
   <circle cx="${x}" cy="${y}" r="15" fill="#16a34a"/>
-  <text x="${x}" y="${y + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">${t}</text>
-  <line x1="${lx}" y1="${ly}" x2="${cx}" y2="${cy}" stroke="#5eead4" stroke-width="1.1" stroke-dasharray="3 4"/>`).join('')
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">${t}</text>`).join('')
   // gaps sit midway between adjacent men, slightly outside the seat circle;
   // every gap position renders an amber slot backing — the three women sit
   // ON three of the five slots (the honest-drawing fix from the Q3 VLM
@@ -1996,32 +1996,33 @@ function roundTableGapSvg(): string {
   <text x="${x}" y="${y + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">W${i + 1}</text>`
     }
     return `${slot}
-  <text x="${x}" y="${y + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#d97706">gap</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#d97706">gap</text>`
   }).join('')
   const line1 = [
     { y: 66, txt: 'seat the 5 men first' },
     { y: 84, txt: '(5−1)! = 24 circles' },
-  ].map((o) => `<text x="508" y="${o.y}" font-size="11.5" font-weight="700" fill="#166534">${o.txt}</text>`).join('')
+  ].map((o) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="508" y="${o.y}" font-size="11.5" font-weight="700" fill="#166534">${o.txt}</text>`).join('')
   const line2 = [
     { y: 118, txt: 'a circle has no end seats:' },
     { y: 136, txt: '5 seated men create 5 gaps' },
-  ].map((o) => `<text x="508" y="${o.y}" font-size="11.5" fill="#0f766e">${o.txt}</text>`).join('')
+  ].map((o) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="508" y="${o.y}" font-size="11.5" fill="#0f766e">${o.txt}</text>`).join('')
   const line3 = [
     { y: 170, txt: '3 women into 3 distinct gaps' },
     { y: 188, txt: '5 × 4 × 3 = 60 placings' },
-  ].map((o) => `<text x="508" y="${o.y}" font-size="11.5" fill="#0f766e">${o.txt}</text>`).join('')
+  ].map((o) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="508" y="${o.y}" font-size="11.5" fill="#0f766e">${o.txt}</text>`).join('')
   const line4 = [
     { y: 222, txt: 'together: 24 × 60 = 1440' },
     { y: 240, txt: 'two empty gaps stay empty' },
-  ].map((o) => `<text x="508" y="${o.y}" font-size="11.5" font-weight="700" fill="#166534">${o.txt}</text>`).join('')
+  ].map((o) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="508" y="${o.y}" font-size="11.5" font-weight="700" fill="#166534">${o.txt}</text>`).join('')
   return `<svg viewBox="0 0 720 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The gap method at a round table. Five green dots marked M1 through M5 sit around a table; between each adjacent pair, slightly outside the circle, sits an amber gap slot — five amber slots in all. Three orange dots marked W1, W2 and W3 sit on three of the five slots, and the remaining two slots stay empty, labelled gap. A side panel reads: seat the five men first, that is five minus one factorial, twenty-four circles; a circle has no end seats, so five seated men create five gaps; three women into three distinct gaps, five times four times three equals sixty placings; together twenty-four times sixty, one thousand four hundred forty seatings, two empty gaps stay empty.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the gap method at a round table: five seated create five gaps</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the gap method at a round table: five seated create five gaps</text>
   <circle cx="${cx}" cy="${cy}" r="70" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>
-  <text x="${cx}" y="${cy + 4}" font-size="10.5" text-anchor="middle" fill="#0f766e">table</text>
+  ${spokesSvg}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy + 4}" font-size="10.5" text-anchor="middle" fill="#0f766e">table</text>
   <circle cx="${cx}" cy="${cy}" r="${rSeat}" fill="none" stroke="#16a34a" stroke-width="2"/>
   ${menSvg}
   ${gapSvg}
-  <text x="360" y="340" font-size="10.5" text-anchor="middle" fill="#0f766e">at most one woman per gap — the gap count equals the seated count, no end seats on a circle</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="340" font-size="10.5" text-anchor="middle" fill="#0f766e">at most one woman per gap — the gap count equals the seated count, no end seats on a circle</text>
   <line x1="470" y1="56" x2="470" y2="250" stroke="#fcd34d" stroke-width="1.2"/>
   ${line1}
   ${line2}
@@ -2049,28 +2050,28 @@ function necklaceFlipSvg(): string {
     const dots = pos
       .map(([x, y], i) => {
         const [t, fill] = beads[order[i]]
-        return `<circle cx="${x}" cy="${y}" r="16" fill="${fill}"/><text x="${x}" y="${y + 4.5}" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">${t}</text>`
+        return `<circle cx="${x}" cy="${y}" r="16" fill="${fill}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 4.5}" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">${t}</text>`
       })
       .join('')
     const dir = '↻'
     const label = 'read clockwise'
     const reading = order.map((i) => beads[i][0]).join(', ')
-    return `${dots}<text x="${cx}" y="${cy - 40}" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">${reading}</text><text x="${cx + 0}" y="${cy + 46}" font-size="10" text-anchor="middle" fill="#0f766e">${label} ${dir}</text>`
+    return `${dots}<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy - 40}" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">${reading}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 0}" y="${cy + 46}" font-size="10" text-anchor="middle" fill="#0f766e">${label} ${dir}</text>`
   }
   const left = ring(178, 170, 92, [0, 1, 2, 3], true)
   const right = ring(542, 170, 92, [0, 3, 2, 1], false)
   return `<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The necklace flip. Two views of one garland of four coloured beads. On the left, seen from side A, the beads read clockwise P, then Q, then R, then S. On the right, the same garland seen from side B reads clockwise P, then S, then R, then Q — the reverse reading. Two circular arrangements, one necklace: the mirror pairing that halves the circle count to one half of it. A dashed amber arrow between the two views marks the flip.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one garland, two clockwise reads — the necklace divide</text>
-  <text x="178" y="54" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">side A: clockwise P, Q, R, S</text>
-  <text x="542" y="54" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">side B: clockwise P, S, R, Q</text>
-  <circle cx="178" cy="170" r="92" fill="none" stroke="#16a34a" stroke-width="2.2"/>
-  <circle cx="542" cy="170" r="92" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one garland, two clockwise reads — the necklace divide</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="178" y="54" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">side A: clockwise P, Q, R, S</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="542" y="54" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">side B: clockwise P, S, R, Q</text>
+  <circle cx="178" cy="170" r="92" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <circle cx="542" cy="170" r="92" fill="none" stroke="#16a34a" stroke-width="2"/>
   ${left}
   ${right}
   <path d="M 300 170 L 420 170" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5"/>
   <path d="M 420 170 l -12 -7 l 0 14 z" fill="#d97706"/>
-  <text x="360" y="152" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">turn the garland over</text>
-  <text x="360" y="300" font-size="10.5" text-anchor="middle" fill="#0f766e">two circular arrangements, one necklace — so the circle count halves; at a round table the two reads are different seatings</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="152" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">turn the garland over</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="300" font-size="10.5" text-anchor="middle" fill="#0f766e">two circular arrangements, one necklace — so the circle count halves; at a round table the two reads are different seatings</text>
 </svg>`
 }
 
@@ -2503,27 +2504,27 @@ function selectThenArrangeSvg(): string {
     .map(([label, i, hot]) => `<circle cx="${pillX(i) + 26}" cy="${pillY(i) + 12}" r="12" fill="${hot ? '#ea580c' : '#16a34a'}"/><text x="${pillX(i) + 26}" y="${pillY(i) + 16}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">${label}</text>`)
     .join('')
   return `<svg viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two-step split on the roster a b c d. Left, in a green-framed panel: the six selections of two objects — ab, ac, ad, bc, bd, cd — drawn as green pills, with the pair ab highlighted in orange. An amber arrow with the stacked corridor label each cast arranges in 2! equals 2 ways (three lines between the panels) leads to the right panel, framed in orange: the pair a b shown with both its orderings, the ordered row a then b and the ordered row b then a, drawn as orange chips, with the label 6 times 2! equals 12 equals 4P2. A dashed bracket below joins the two orderings back to the single selection, labelled the ab equals ba collapse — two arrangements, one selection.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">select, then arrange — the two-step split on the roster a, b, c, d</text>
-  <rect x="52" y="62" width="280" height="168" rx="14" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/>
-  <text x="192" y="88" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the six selections of two</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">select, then arrange — the two-step split on the roster a, b, c, d</text>
+  <rect x="52" y="62" width="280" height="168" rx="14" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192" y="88" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the six selections of two</text>
   ${leftPills}
-  <text x="192" y="240" font-size="10.5" text-anchor="middle" fill="#0f766e">C(4,2) = 6 — order ignored</text>
-  <path d="M336,146 C368,146 376,120 404,104" fill="none" stroke="#d97706" stroke-width="2.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192" y="240" font-size="10.5" text-anchor="middle" fill="#0f766e">C(4,2) = 6 — order ignored</text>
+  <path d="M336,146 C368,146 376,120 404,104" fill="none" stroke="#d97706" stroke-width="2"/>
   <path d="M404,104 l-10,-1.5 l6,8 z" fill="#d97706"/>
-  <text x="370" y="162" font-size="10" font-weight="700" text-anchor="middle" fill="#d97706">each cast</text>
-  <text x="370" y="176" font-size="10" font-weight="700" text-anchor="middle" fill="#d97706">arranges in</text>
-  <text x="370" y="190" font-size="10" font-weight="700" text-anchor="middle" fill="#d97706">2! = 2 ways</text>
-  <rect x="410" y="62" width="262" height="168" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2"/>
-  <text x="541" y="88" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the pair {a, b} and its two orderings</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="162" font-size="10" font-weight="700" text-anchor="middle" fill="#d97706">each cast</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="176" font-size="10" font-weight="700" text-anchor="middle" fill="#d97706">arranges in</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="190" font-size="10" font-weight="700" text-anchor="middle" fill="#d97706">2! = 2 ways</text>
+  <rect x="410" y="62" width="262" height="168" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="541" y="88" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the pair {a, b} and its two orderings</text>
   <circle cx="492" cy="128" r="12" fill="#ea580c"/><text x="492" y="132" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">ab</text>
   <circle cx="590" cy="128" r="12" fill="#ea580c"/><text x="590" y="132" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">ba</text>
-  <text x="492" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">a then b</text>
-  <text x="590" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">b then a</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">a then b</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">b then a</text>
   <path d="M470,158 C500,190 580,190 612,158" fill="none" stroke="#65a30d" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <text x="541" y="204" font-size="10" text-anchor="middle" fill="#166534">the ab = ba collapse — two arrangements, one selection</text>
-  <text x="541" y="228" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ea580c">6 × 2! = 12 = 4P2</text>
-  <text x="360" y="262" font-size="10.5" text-anchor="middle" fill="#0f766e">the order divide: every arrangement = a selection + an ordering of that cast</text>
-  <text x="360" y="282" font-size="10.5" text-anchor="middle" fill="#0f766e">lesson 6.4 divided by n for the same reason — each circle unwrapped into n linear rows</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="541" y="204" font-size="10" text-anchor="middle" fill="#166534">the ab = ba collapse — two arrangements, one selection</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="541" y="228" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ea580c">6 × 2! = 12 = 4P2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="262" font-size="10.5" text-anchor="middle" fill="#0f766e">the order divide: every arrangement = a selection + an ordering of that cast</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="282" font-size="10.5" text-anchor="middle" fill="#0f766e">lesson 6.4 divided by n for the same reason — each circle unwrapped into n linear rows</text>
 </svg>`
 }
 
@@ -2546,38 +2547,38 @@ function pascalInOutSvg(): string {
   const row4 = [1, 4, 6, 4, 1]
   const row5 = [1, 5, 10, 10, 5, 1]
   const r4 = row4
-    .map((v, i) => `<text x="${168 + i * 64}" y="268" font-size="11" font-weight="${i === 1 || i === 2 ? 700 : 400}" text-anchor="middle" fill="${i === 1 || i === 2 ? '#d97706' : '#166534'}">${v}</text>`)
+    .map((v, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${168 + i * 64}" y="268" font-size="11" font-weight="${i === 1 || i === 2 ? 700 : 400}" text-anchor="middle" fill="${i === 1 || i === 2 ? '#d97706' : '#166534'}">${v}</text>`)
     .join('')
   const r5 = row5
-    .map((v, i) => `<text x="${136 + i * 64}" y="296" font-size="11" font-weight="${i === 3 ? 700 : 400}" text-anchor="middle" fill="${i === 3 ? '#ea580c' : '#166534'}">${v}</text>`)
+    .map((v, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${136 + i * 64}" y="296" font-size="11" font-weight="${i === 3 ? 700 : 400}" text-anchor="middle" fill="${i === 3 ? '#ea580c' : '#166534'}">${v}</text>`)
     .join('')
   return `<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The in/out split behind Pascal's identity. Top: a roster of four green numbered objects plus one orange starred newcomer object. Two branch arrows leave the newcomer: the orange IN branch, labelled IN — the newcomer joins the cast, pick the other r minus 1 from the remaining n objects in C(n, r minus 1) ways; and the green OUT branch, labelled OUT — the newcomer stays out, pick all r from the remaining n in C(n, r) ways. The branches merge into a bar reading total C(n plus 1, r) equals C(n, r) plus C(n, r minus 1). Below: the triangle rows 1 4 6 4 1 and 1 5 10 10 5 1, with the two amber parents 4 and 6 of the highlighted orange 10 marked — every entry of the lower row is the sum of its two parents.">
-  <text x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">Pascal’s identity — the in/out split on one marked object</text>
-  <text x="130" y="48" font-size="10" font-weight="700" fill="#166534">the roster of n objects…</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">Pascal’s identity — the in/out split on one marked object</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="48" font-size="10" font-weight="700" fill="#166534">the roster of n objects…</text>
   ${roster}${labels}
   <circle cx="284" cy="66" r="11" fill="#ea580c"/>
   <text x="284" y="70" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">★</text>
-  <text x="318" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#ea580c">the newcomer — the (n+1)st object</text>
-  <path d="M300,74 C340,100 366,124 404,140" fill="none" stroke="#ea580c" stroke-width="2.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#ea580c">the newcomer — the (n+1)st object</text>
+  <path d="M300,74 C340,100 366,124 404,140" fill="none" stroke="#ea580c" stroke-width="2"/>
   <path d="M404,140 l-11,-4 l3,11 z" fill="#ea580c"/>
-  <path d="M300,58 C340,66 372,64 404,62" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+  <path d="M300,58 C340,66 372,64 404,62" fill="none" stroke="#16a34a" stroke-width="2"/>
   <path d="M404,62 l-11,-3.5 l3.5,10 z" fill="#16a34a"/>
   <rect x="404" y="110" width="272" height="62" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-  <text x="540" y="128" font-size="10" font-weight="700" text-anchor="middle" fill="#ea580c">IN — join the cast</text>
-  <text x="540" y="146" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">pick the other r − 1 from the n</text>
-  <text x="540" y="164" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ea580c">C(n, r−1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="128" font-size="10" font-weight="700" text-anchor="middle" fill="#ea580c">IN — join the cast</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="146" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">pick the other r − 1 from the n</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="164" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ea580c">C(n, r−1)</text>
   <rect x="404" y="30" width="272" height="62" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="540" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">OUT — stay out of it</text>
-  <text x="540" y="66" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">pick all r from the n</text>
-  <text x="540" y="84" font-size="11.5" font-weight="700" text-anchor="middle" fill="#16a34a">C(n, r)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">OUT — stay out of it</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="66" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">pick all r from the n</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="84" font-size="11.5" font-weight="700" text-anchor="middle" fill="#16a34a">C(n, r)</text>
   <rect x="160" y="196" width="400" height="34" rx="8" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>
-  <text x="360" y="218" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">disjoint forks add: C(n+1, r) = C(n, r) + C(n, r−1)</text>
-  <text x="360" y="252" font-size="10.5" text-anchor="middle" fill="#0f766e">the split printed row under row — each entry is the sum of its two parents:</text>
-  ${r4}
-  ${r5}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="218" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">disjoint forks add: C(n+1, r) = C(n, r) + C(n, r−1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="252" font-size="10.5" text-anchor="middle" fill="#0f766e">the split printed row under row — each entry is the sum of its two parents:</text>
   <path d="M232,272 C244,282 252,286 260,288" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
   <path d="M296,272 C284,282 276,286 268,288" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <text x="470" y="312" font-size="9.5" text-anchor="middle" fill="#0f766e">the orange 10 = the amber 4 + 6 — 6.2 proved it by algebra; the split proves it by a stance</text>
+  ${r4}
+  ${r5}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="312" font-size="9.5" text-anchor="middle" fill="#0f766e">the orange 10 = the amber 4 + 6 — 6.2 proved it by algebra; the split proves it by a stance</text>
 </svg>`
 }
 
@@ -3109,22 +3110,22 @@ function barsGapsSvg(): string {
   const tick = (x: number, y: number, hot: boolean): string => `<line x1="${x}" y1="${y - 9}" x2="${x}" y2="${y + 9}" stroke="${hot ? '#ea580c' : '#5eead4'}" stroke-width="${hot ? 3.4 : 1.4}"/>`
   const seats = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((s) => {
     const hot = s === 2 || s === 6
-    return `<rect x="${80 + (s - 1) * 62 + 21}" y="128" width="20" height="14" rx="3" fill="${hot ? '#ea580c' : '#ffedd5'}"/><text x="${80 + (s - 1) * 62 + 31}" y="139" font-size="9.5" text-anchor="middle" fill="${hot ? '#ffffff' : '#166534'}" font-weight="700">${s}</text>`
+    return `<rect x="${80 + (s - 1) * 62 + 21}" y="128" width="20" height="14" rx="3" fill="${hot ? '#ea580c' : '#ffedd5'}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${80 + (s - 1) * 62 + 31}" y="139" font-size="9.5" text-anchor="middle" fill="${hot ? '#ffffff' : '#166534'}" font-weight="700">${s}</text>`
   }).join('')
   return `<svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The bars-and-gaps model for 7 identical objects and 3 persons, in two readings. Top row: the 7 objects drawn as dots with 2 orange bars placed between them, making 9 symbols in a row; the bar seats are numbered 1 to 9 beneath, and seats 2 and 6 are highlighted, giving the shares 1, 3 and 3 — the count of seat choices is C of 9 choose 2, which is 36, empty shares allowed. Bottom row: the same 7 dots with 6 inner gap ticks, of which gaps 2 and 3 are highlighted in orange, giving the shares 2, 1 and 4 — the count of gap choices is C of 6 choose 2, which is 15, no share empty.">
-  <text x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the bars-and-gaps model: 7 identical objects, 3 persons, 2 bars</text>
-  <text x="70" y="62" font-size="11.5" font-weight="700" fill="#166534">empty allowed — bars anywhere in the 9-symbol row</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the bars-and-gaps model: 7 identical objects, 3 persons, 2 bars</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="62" font-size="11.5" font-weight="700" fill="#166534">empty allowed — bars anywhere in the 9-symbol row</text>
   ${[1, 3, 4, 5, 7, 8, 9].map((s) => dot(80 + (s - 1) * 62 + 31, 100)).join('')}
   ${bar(80 + (2 - 1) * 62 + 31, 100)}${bar(80 + (6 - 1) * 62 + 31, 100)}
-  <text x="80" y="78" font-size="9.5" fill="#0f766e">seat 1 is before the first object — an empty first share</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="78" font-size="9.5" fill="#0f766e">seat 1 is before the first object — an empty first share</text>
   ${seats}
-  <text x="80" y="166" font-size="10.5" fill="#0f766e">the highlighted seats 2 and 6 give the shares (1, 3, 3) — choose 2 bar seats of 9: C(9,2) = 36 ways</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="166" font-size="10.5" fill="#0f766e">the highlighted seats 2 and 6 give the shares (1, 3, 3) — choose 2 bar seats of 9: C(9,2) = 36 ways</text>
   <line x1="60" y1="190" x2="690" y2="190" stroke="#fcd34d" stroke-width="1.6"/>
-  <text x="70" y="222" font-size="11.5" font-weight="700" fill="#166534">none empty — bars only in the 6 inner gaps</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="222" font-size="11.5" font-weight="700" fill="#166534">none empty — bars only in the 6 inner gaps</text>
   ${[1, 2, 3, 4, 5, 6, 7].map((s) => dot(80 + (s - 1) * 62 + 31, 262)).join('')}
   ${[1, 2, 3, 4, 5, 6].map((g) => tick(80 + (g - 1) * 62 + 62, 262, g === 2 || g === 3)).join('')}
-  <text x="80" y="318" font-size="10.5" fill="#0f766e">the highlighted gaps 2 and 3 give the shares (2, 1, 4) — choose 2 gaps of 6: C(6,2) = 15 ways</text>
-  <text x="360" y="342" font-size="10" text-anchor="middle" fill="#0f766e">same objects, same bars — the empty-allowed question counts seats, the none-empty question counts gaps</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="318" font-size="10.5" fill="#0f766e">the highlighted gaps 2 and 3 give the shares (2, 1, 4) — choose 2 gaps of 6: C(6,2) = 15 ways</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="342" font-size="10" text-anchor="middle" fill="#0f766e">same objects, same bars — the empty-allowed question counts seats, the none-empty question counts gaps</text>
 </svg>`
 }
 
@@ -3134,11 +3135,11 @@ function equalSizePairingSvg(): string {
   // brackets into the three true divisions; footer prices the divide by 2!
   const row = (y: number, a: string, b: string, c: string, d: string): string => `
   <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"><rect x="120" y="${y}" width="70" height="30" rx="5"/><rect x="220" y="${y}" width="70" height="30" rx="5"/></g>
-  <g font-size="13" font-weight="700" fill="#166534" text-anchor="middle"><text x="140" y="${y + 20}">${a}</text><text x="160" y="${y + 20}">${b}</text><text x="240" y="${y + 20}">${c}</text><text x="260" y="${y + 20}">${d}</text></g>`
+  <g font-size="13" font-weight="700" fill="#166534" text-anchor="middle"><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="${y + 20}">${a}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="${y + 20}">${b}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="${y + 20}">${c}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="${y + 20}">${d}</text></g>`
   return `<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The equal-size division honesty on four objects P, Q, R and S. Six ordered splits, each drawn as a first-pair cell and a second-pair cell: P Q with R S; P R with Q S; P S with Q R; Q R with P S; Q S with P R; and R S with P Q. A dashed amber bracket joins row one to row six, row two to row five and row three to row four, because each joined pair describes the same physical division. The six ordered splits collapse into three true divisions, so the ordered count 6 divides by 2 factorial to give 3.">
-  <text x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">equal-size division: six ordered splits, three true divisions</text>
-  <text x="155" y="56" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">first pair</text>
-  <text x="255" y="56" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">second pair</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">equal-size division: six ordered splits, three true divisions</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="56" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">first pair</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="255" y="56" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">second pair</text>
   ${row(70, 'P', 'Q', 'R', 'S')}
   ${row(122, 'P', 'R', 'Q', 'S')}
   ${row(174, 'P', 'S', 'Q', 'R')}
@@ -3154,18 +3155,18 @@ function equalSizePairingSvg(): string {
     <!-- run-115 QA: the label moved to the empty lower-left corner — it used
          to sit at (60,215) where the two bracket arcs' leftmost reaches
          (x ≈ 55–66) wove through the words -->
-    <text x="28" y="356">same</text>
-    <text x="28" y="368">division</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="28" y="356">same</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="28" y="372">division</text>
   </g>
   <g fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"><rect x="470" y="150" width="200" height="34" rx="6"/><rect x="470" y="196" width="200" height="34" rx="6"/><rect x="470" y="242" width="200" height="34" rx="6"/></g>
   <g font-size="12" fill="#166534" font-weight="700" text-anchor="middle">
-    <text x="570" y="172">{P, Q} and {R, S}</text>
-    <text x="570" y="218">{P, R} and {Q, S}</text>
-    <text x="570" y="264">{P, S} and {Q, R}</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="172">{P, Q} and {R, S}</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="218">{P, R} and {Q, S}</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="264">{P, S} and {Q, R}</text>
   </g>
-  <text x="570" y="130" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="middle">the three true divisions</text>
-  <text x="360" y="382" font-size="10.5" text-anchor="middle" fill="#0f766e">6 ordered splits ÷ 2! = 3 divisions — the two pair-slots are interchangeable when the sizes match</text>
-  <text x="360" y="398" font-size="10" text-anchor="middle" fill="#0f766e">with k equal groups the overcount is k! — the division count m! / ((x!)ᵏ · k!)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="130" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="middle">the three true divisions</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="382" font-size="10.5" text-anchor="middle" fill="#0f766e">6 ordered splits ÷ 2! = 3 divisions — the two pair-slots are interchangeable when the sizes match</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="398" font-size="10" text-anchor="middle" fill="#0f766e">with k equal groups the overcount is k! — the division count m! / ((x!)ᵏ · k!)</text>
 </svg>`
 }
 
@@ -3173,44 +3174,44 @@ function pieVennLadderSvg(): string {
   // left: two-set Venn with per-region net counts; right: three-set Venn with
   // all seven regions at net +1; footers state the alternating laws
   return `<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The inclusion and exclusion Venn ladder. Left panel: a rectangle labeled U containing two overlapping circles A and B. Three region tags: A alone plus 1, B alone plus 1, and the overlap plus 1 plus 1 minus 1 equals plus 1 — the union law n of A union B equals n of A plus n of B minus n of A intersect B. Right panel: three overlapping circles A, B and C with seven region tags, each netting to exactly plus 1: A only plus 1, B only plus 1, C only plus 1, A and B only plus 2 minus 1, A and C only plus 2 minus 1, B and C only plus 2 minus 1, and the triple plus 3 minus 3 plus 1. Every region lands at exactly one net count — that is the whole job of the sign alternation.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the PIE Venn ladder: every region lands at exactly +1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the PIE Venn ladder: every region lands at exactly +1</text>
   <g stroke="#16a34a" stroke-width="2" fill="none"><rect x="50" y="46" width="320" height="250" rx="8"/></g>
-  <text x="62" y="66" font-size="11.5" font-weight="700" fill="#0f766e">U</text>
-  <g stroke="#0d9488" stroke-width="2.4" fill="#fef3c7" fill-opacity="0.45">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="62" y="66" font-size="11.5" font-weight="700" fill="#0f766e">U</text>
+  <g stroke="#0d9488" stroke-width="2" fill="#fef3c7" fill-opacity="0.45">
     <circle cx="160" cy="170" r="72"/><circle cx="260" cy="170" r="72"/>
   </g>
-  <text x="112" y="174" font-size="13" font-weight="700" fill="#0f766e">A</text>
-  <text x="308" y="174" font-size="13" font-weight="700" fill="#0f766e">B</text>
-  <text x="108" y="126" font-size="10" font-weight="700" fill="#166534">A alone: +1</text>
-  <text x="262" y="126" font-size="10" font-weight="700" fill="#166534">B alone: +1</text>
-  <text x="164" y="238" font-size="10" font-weight="700" fill="#ea580c" text-anchor="middle">overlap: +1 +1 −1 = +1</text>
-  <text x="210" y="284" font-size="10" fill="#0f766e" text-anchor="middle">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="174" font-size="13" font-weight="700" fill="#0f766e">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="308" y="174" font-size="13" font-weight="700" fill="#0f766e">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="108" y="126" font-size="10" font-weight="700" fill="#166534">A alone: +1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262" y="126" font-size="10" font-weight="700" fill="#166534">B alone: +1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="164" y="238" font-size="10" font-weight="700" fill="#ea580c" text-anchor="middle">overlap: +1 +1 −1 = +1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="284" font-size="10" fill="#0f766e" text-anchor="middle">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</text>
   <g stroke="#16a34a" stroke-width="2" fill="none"><rect x="410" y="46" width="290" height="250" rx="8"/></g>
-  <text x="422" y="66" font-size="11.5" font-weight="700" fill="#0f766e">U</text>
-  <g stroke="#0d9488" stroke-width="2.2" fill="#fef3c7" fill-opacity="0.4">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422" y="66" font-size="11.5" font-weight="700" fill="#0f766e">U</text>
+  <g stroke="#0d9488" stroke-width="2" fill="#fef3c7" fill-opacity="0.4">
     <circle cx="500" cy="150" r="64"/><circle cx="590" cy="150" r="64"/><circle cx="545" cy="218" r="64"/>
   </g>
-  <text x="452" y="112" font-size="12" font-weight="700" fill="#0f766e">A</text>
-  <text x="632" y="112" font-size="12" font-weight="700" fill="#0f766e">B</text>
-  <text x="545" y="262" font-size="12" font-weight="700" fill="#0f766e">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="112" font-size="12" font-weight="700" fill="#0f766e">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="112" font-size="12" font-weight="700" fill="#0f766e">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="262" font-size="12" font-weight="700" fill="#0f766e">C</text>
   <g font-size="9.5" font-weight="700" fill="#166534">
-    <text x="446" y="146">A only: +1</text>
-    <text x="609.0" y="145.6">B only: +1</text>
-    <text x="520" y="128">A∩B: +2−1</text>
-    <text x="554" y="201">B∩C: +2−1</text>
-    <text x="484.0" y="194.6">A∩C: +2−1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="146">A only: +1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="609.0" y="145.6">B only: +1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="128">A∩B: +2−1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="554" y="201">B∩C: +2−1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484.0" y="194.6">A∩C: +2−1</text>
   </g>
   <!-- Q3 QA run-115: the triple accounting re-seated to the free lower-left
        canvas (it used to sit inside the triple region where the B-circle arc
        cut through the −3 term) and bound to the region by a dashed leader -->
-  <text x="418" y="256" font-size="9.5" font-weight="700" fill="#ea580c">A∩B∩C:</text>
-  <text x="418" y="268" font-size="9.5" font-weight="700" fill="#ea580c">+3−3+1 = +1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="418" y="256" font-size="9.5" font-weight="700" fill="#ea580c">A∩B∩C:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="418" y="268" font-size="9.5" font-weight="700" fill="#ea580c">+3−3+1 = +1</text>
   <line x1="492" y1="255" x2="543" y2="188" stroke="#ea580c" stroke-width="1.1" stroke-dasharray="3 3"/>
   <!-- Q3 QA: "C only: +1" re-seated fully inside the C-only region (below the
        B∩C lens, above the big C letter) so it no longer straddles B's arc -->
-  <text x="545" y="238" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">C only: +1</text>
-  <text x="569.2" y="294.4" font-size="10" fill="#0f766e" text-anchor="middle">singles in, pairs out, the triple back in — alternation to the end</text>
-  <text x="360" y="318" font-size="10" text-anchor="middle" fill="#0f766e">a point in exactly k of the sets is counted C(k,1) − C(k,2) + ⋯ times = exactly once — the alternating binomial collapse</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="238" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">C only: +1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="569.2" y="294.4" font-size="10" fill="#0f766e" text-anchor="middle">singles in, pairs out, the triple back in — alternation to the end</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="318" font-size="10" text-anchor="middle" fill="#0f766e">a point in exactly k of the sets is counted C(k,1) − C(k,2) + ⋯ times = exactly once — the alternating binomial collapse</text>
 </svg>`
 }
 
@@ -3644,7 +3645,7 @@ function decisionMapSvg(): string {
     { y: 258, q: 'is the seating round or flippable?', sub: 'line, circle, or cord' },
     { y: 318, q: 'groups or persons? empty allowed?', sub: 'the distribution licence' },
   ]
-    .map((c) => `<rect x="34" y="${c.y - 26}" width="252" height="46" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/><text x="160" y="${c.y - 6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${c.q}</text><text x="160" y="${c.y + 11}" font-size="9.5" text-anchor="middle" fill="#0f766e">${c.sub}</text>`)
+    .map((c) => `<rect x="34" y="${c.y - 26}" width="252" height="46" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="${c.y - 6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${c.q}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="${c.y + 11}" font-size="9.5" text-anchor="middle" fill="#0f766e">${c.sub}</text>`)
     .join('')
   const engines = [
     { y: 78, e: 'the principle — 6.1', sub: 'the chain and the fork' },
@@ -3654,7 +3655,7 @@ function decisionMapSvg(): string {
     { y: 318, e: 'the selection — 6.5', sub: 'nCr and the censuses' },
     { y: 378, e: 'the puzzle room — 6.6', sub: 'distributions and PIE' },
   ]
-    .map((c) => `<rect x="452" y="${c.y - 26}" width="236" height="46" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2.2"/><text x="570" y="${c.y - 6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${c.e}</text><text x="570" y="${c.y + 11}" font-size="9.5" text-anchor="middle" fill="#0f766e">${c.sub}</text>`)
+    .map((c) => `<rect x="452" y="${c.y - 26}" width="236" height="46" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="${c.y - 6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${c.e}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="${c.y + 11}" font-size="9.5" text-anchor="middle" fill="#0f766e">${c.sub}</text>`)
     .join('')
   const arrows = [
     'M286,78 Q370,58 452,78', 'M286,78 Q370,150 452,160', 'M286,78 Q370,240 452,262',
@@ -3666,15 +3667,15 @@ function decisionMapSvg(): string {
     .map((d) => `<path d="${d}" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="none"/>`)
     .join('')
   return `<svg viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The decision map of the counting room: five question chips on the left — does a stage spend its option, does order matter, are the objects alike, is the seating round or flippable, groups or persons and empty allowed — route by amber arrows to six engine boxes on the right: the principle of lesson 6.1, the toolkit of 6.2, the arrangement of 6.3, the circle of 6.4, the selection of 6.5 and the puzzle room of 6.6. A ground bar underneath reads: a count is the size of a set of outcomes; list the cases at size 2 or 3 before trusting any formula.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the decision map: five questions route every count</text>
-  <text x="160" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">ask, in order</text>
-  <text x="570" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the engine that owns the answer</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the decision map: five questions route every count</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">ask, in order</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the engine that owns the answer</text>
   ${questions}
   ${engines}
   ${arrows}
-  <rect x="34" y="420" width="654" height="40" rx="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2.2"/>
-  <text x="360" y="437" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the ground: a count is the size of a set of outcomes</text>
-  <text x="360" y="452" font-size="9.5" text-anchor="middle" fill="#0f766e">and the small-case census — list the cases at size 2 or 3 — guards every formula in the room</text>
+  <rect x="34" y="420" width="654" height="40" rx="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="437" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the ground: a count is the size of a set of outcomes</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="452" font-size="9.5" text-anchor="middle" fill="#0f766e">and the small-case census — list the cases at size 2 or 3 — guards every formula in the room</text>
 </svg>`
 }
 
@@ -3696,15 +3697,15 @@ function reunionRosterSvg(): string {
     .map((r, i) => {
       const y = y0 + i * rowH
       const w = Math.max(14, Math.round((r.value / 720) * 400))
-      return `<text x="188" y="${y + 16}" font-size="10.5" font-weight="700" text-anchor="end" fill="#166534">${r.label}</text><rect x="196" y="${y}" width="${w}" height="26" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text x="${202 + w}" y="${y + 17}" font-size="11" font-weight="700" fill="#ea580c">${r.formula}</text>`
+      return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="188" y="${y + 16}" font-size="10.5" font-weight="700" text-anchor="end" fill="#166534">${r.label}</text><rect x="196" y="${y}" width="${w}" height="26" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${202 + w}" y="${y + 17}" font-size="11" font-weight="700" fill="#ea580c">${r.formula}</text>`
     })
     .join('')
   return `<svg viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The reunion roster: one shelf of six distinct books taken through the chapter's engines, drawn as horizontal bars scaled by count. Three display seats with repetition free price at six cubed, 216; the same seats forced distinct price at 6P3 = 120; the selection of three books is C(6,3) = 20, and twenty times three factorial returns the 120 arrangements; the in-out census of the whole shelf prices at two to the sixth, 64; the round-table seating of all six books prices at five factorial, 120; the flippable necklace halves to 60; and the full-length shelf in a row prices at six factorial, 720 — the longest bar. A note beneath: the selection divides the arrangement by 3 factorial — 120 = 20 × 6 — and two different questions share the number 120, the engines tell them apart.">
-  <text x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one roster, six engines: six distinct books, every count at a glance</text>
-  <text x="360" y="44" font-size="10" text-anchor="middle" fill="#0f766e">bar lengths honest to the counts — the selection bar is small because selections ARE fewer</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">one roster, six engines: six distinct books, every count at a glance</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="44" font-size="10" text-anchor="middle" fill="#0f766e">bar lengths honest to the counts — the selection bar is small because selections ARE fewer</text>
   ${bars}
-  <text x="360" y="428" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the order divide drawn as a bar: 120 = 20 × 6 — select, then arrange</text>
-  <text x="360" y="446" font-size="9.5" text-anchor="middle" fill="#0f766e">two different questions share 120 (the arrangement and the circle) — the engines tell them apart; the census 64 is a freedom about the set, not the seats</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="428" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the order divide drawn as a bar: 120 = 20 × 6 — select, then arrange</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="446" font-size="9.5" text-anchor="middle" fill="#0f766e">two different questions share 120 (the arrangement and the circle) — the engines tell them apart; the census 64 is a freedom about the set, not the seats</text>
 </svg>`
 }
 

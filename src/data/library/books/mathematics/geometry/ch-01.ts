@@ -132,13 +132,13 @@ function geo11LadderSvg(): string {
   // panel 1: a single point
   out.push(geo11Dot(110, 135, 6.5, c101.accent))
   // panel 2: a line with three points on it
-  out.push(`<line x1="240" y1="135" x2="345" y2="135" stroke="${c101.teal}" stroke-width="2.4"/>`)
+  out.push(`<line x1="240" y1="135" x2="345" y2="135" stroke="${c101.teal}" stroke-width="2"/>`)
   out.push(geo11Dot(262, 135, 4.5, c101.accent))
   out.push(geo11Dot(292, 135, 4.5, c101.accent))
   out.push(geo11Dot(322, 135, 4.5, c101.accent))
   // panel 3: a plane with a line and a point lying in it
   out.push(`<polygon points="428,95 542,95 556,165 412,165" fill="${c101.panelB}" opacity="0.6" stroke="${c101.struct}" stroke-width="1.6"/>`)
-  out.push(`<line x1="438" y1="150" x2="538" y2="112" stroke="${c101.teal}" stroke-width="2.2"/>`)
+  out.push(`<line x1="438" y1="150" x2="538" y2="112" stroke="${c101.teal}" stroke-width="2"/>`)
   out.push(geo11Dot(488, 131, 5, c101.accent))
   // panel 4: space as a box (front square + offset back square, shifted down clear of the dim label)
   out.push(`<rect x="615" y="101" width="75" height="65" fill="none" stroke="${c101.struct}" stroke-width="1.8"/>`)
@@ -165,7 +165,7 @@ function geo11IncidenceSvg(): string {
     `<polygon points="170,70 620,70 720,230 270,230" fill="${c101.panelA}" opacity="0.55" stroke="${c101.struct}" stroke-width="1.8"/>`,
     geo11Txt(660, 58, 'plane π', 12.5, c101.ink, 'start', '600'),
     // the line, lying in the plane
-    `<line x1="300" y1="190" x2="620" y2="120" stroke="${c101.teal}" stroke-width="2.6"/>`,
+    `<line x1="300" y1="190" x2="620" y2="120" stroke="${c101.teal}" stroke-width="2.5"/>`,
     geo11Txt(628, 112, 'line l', 13, c101.tealInk, 'start', '600'),
     // point P on the line; point Q off it
     geo11Dot(460, 155, 6.5, c101.accent),
@@ -251,8 +251,8 @@ function geo11RenameSvg(): string {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The triangle model renamed: the same three points and three pair-lines, labelled a, b, c on the left and table, chair, beer mug on the right; the incidence census is unchanged.">`,
     geo11ArrowDef(),
   ]
-  for (const [x1, y1, x2, y2] of L) out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c101.teal}" stroke-width="2.2"/>`)
-  for (const [x1, y1, x2, y2] of R) out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c101.teal}" stroke-width="2.2"/>`)
+  for (const [x1, y1, x2, y2] of L) out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c101.teal}" stroke-width="2"/>`)
+  for (const [x1, y1, x2, y2] of R) out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c101.teal}" stroke-width="2"/>`)
   for (const [x, y] of [[130, 80], [60, 220], [260, 220]] as const) out.push(geo11Dot(x, y, 6, c101.accent))
   for (const [x, y] of [[460, 80], [390, 220], [590, 220]] as const) out.push(geo11Dot(x, y, 6, c101.accent))
   out.push(geo11Txt(130, 66, 'a', 13, c101.ink, 'middle', '600'))
@@ -2630,7 +2630,7 @@ function geo14FanoSvg(): string {
     geo14Seg(B.x, B.y, E.x, E.y, c104.accent, 2.6),
     geo14Seg(Cc.x, Cc.y, F.x, F.y, c104.accent, 2.6),
     // the circle (teal): DEF
-    `<circle cx="${circ.x.toFixed(1)}" cy="${circ.y.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${c104.teal}" stroke-width="2.6"/>`,
+    `<circle cx="${circ.x.toFixed(1)}" cy="${circ.y.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${c104.teal}" stroke-width="2.5"/>`,
     // line-name labels
     geo14Txt(186, 168, 'ABF', 10, c104.struct, 'end', '600'),
     geo14Txt(452, 350, 'BCD', 10, c104.struct, 'middle', '600'),
@@ -2709,7 +2709,7 @@ function geo14NonModelSvg(): string {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three non-models. Panel one breaks axiom I point one: two different lines pass through the same two points P and Q. Panel two breaks axiom I point two: a line whose point-set is exactly one point R. Panel three breaks axiom I point three: a two-point world with no third point at all.">`,
     ...panel(20, 'I.1 broken', 'two different lines through the same two points'),
     geo14Seg(80, 180, 210, 110, c104.struct, 2.2),
-    `<path d="M 80 180 Q 145 232 210 110" fill="none" stroke="${c104.accent}" stroke-width="2.2"/>`,
+    `<path d="M 80 180 Q 145 232 210 110" fill="none" stroke="${c104.accent}" stroke-width="2"/>`,
     geo14Dot(80, 180, 6, c104.warn), geo14Dot(210, 110, 6, c104.warn),
     geo14Txt(66, 194, 'P', 12, c104.ink, 'middle', '700'),
     geo14Txt(224, 102, 'Q', 12, c104.ink, 'middle', '700'),

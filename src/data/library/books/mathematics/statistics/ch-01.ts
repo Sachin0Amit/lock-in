@@ -55,7 +55,7 @@ const stat1ATxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c11.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r11(x)}" y="${r11(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r11(x)}" y="${r11(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const stat1ALine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -371,7 +371,7 @@ const stat1BTxt = (
   x: number, y: number, s: string,
   size = 13, color = c11.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1(x)}" y="${r1(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1(x)}" y="${r1(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const stat1BLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -562,7 +562,7 @@ const stat1BPolyFig = (): string => {
   })
   // THE POLYGON — one polyline through the computed knots (147,0)..(182,0)
   const pts = S102_POLY.map(([v, f]) => `${r1(stat1BX(v))},${r1(stat1BFY(f))}`).join(' ')
-  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.orange}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.orange}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`)
   // knot dots: anchors red, class knots ink
   stat1BDotInto(parts, S102_POLY, true)
   // axes
@@ -608,7 +608,7 @@ const stat1BOgiveFig = (): string => {
   parts.push(stat1BTxt(58, 384, '0', 11, c11.mid, 'end', '500'))
   // THE OGIVE — one polyline through the computed knots (149.5,0)..(179.5,40)
   const pts = S102_KNOTS.map(([v, cf]) => `${r1(stat1BX(v))},${r1(stat1BCY(cf))}`).join(' ')
-  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`)
   // knot dots
   S102_KNOTS.forEach(([, cf], i) => {
     const isMed = i === 3 // (164.5, 20)
@@ -715,7 +715,7 @@ const stat1BOgiveRead = (): string => {
   parts.push(stat1BTxt(58, 334, '0', 11, c11.mid, 'end', '500'))
   // the curve (polyline first — before any arrowhead polygons)
   const pts = S102_KNOTS.map(([v, cf]) => `${r1(gx(v))},${r1(gy(cf))}`).join(' ')
-  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`)
   S102_KNOTS.forEach(([v, cf], i) => {
     const isMed = i === 3
     const isP80 = i === 4
@@ -778,7 +778,7 @@ const stat1BOgiveMedRead = (): string => {
   parts.push(stat1BTxt(58, 334, '0', 11, c11.mid, 'end', '500'))
   // the curve (polyline first — before any arrowhead polygons)
   const pts = S102_KNOTS.map(([v, cf]) => `${r1(gx(v))},${r1(gy(cf))}`).join(' ')
-  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`)
   S102_KNOTS.forEach(([v, cf], i) => {
     parts.push(stat1BDot(gx(v), gy(cf), i === 3 ? c11.orange : c11.ink, i === 3 ? 4.5 : 3.5))
   })
@@ -817,7 +817,7 @@ const stat1CTxt = (
   x: number, y: number, s: string,
   size = 13, color = c11.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r11c(x)}" y="${r11c(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r11c(x)}" y="${r11c(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const stat1CLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -859,7 +859,7 @@ const stat1CShape = (
   prof: Array<[number, number]>, fill: string, stroke: string,
 ): string => {
   const pts = prof.map(([t, h]) => `${r11c(ox + t * w)},${r11c(base - h)}`).join(' ')
-  return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>`
+  return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 }
 
 /** stacked dot strip: repeats stack upward from the axis at pitch px */

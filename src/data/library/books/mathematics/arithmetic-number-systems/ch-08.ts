@@ -223,7 +223,7 @@ export const chapter08: Chapter = {
   ]
     .map(
       (l) =>
-        `<text x="${Math.round(l.mid[0] + l.dx)}" y="${Math.round(l.mid[1] + l.dy)}" font-size="12" fill="#ea580c" text-anchor="middle" font-style="italic">${l.t}</text>`
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${Math.round(l.mid[0] + l.dx)}" y="${Math.round(l.mid[1] + l.dy)}" font-size="12" fill="#ea580c" text-anchor="middle" font-style="italic">${l.t}</text>`
     )
     .join('\\n  ')}
   ${[
@@ -240,12 +240,12 @@ export const chapter08: Chapter = {
       const len = Math.hypot(nx, ny)
       const ox = (nx / len) * 16
       const oy = (ny / len) * 16
-      return `<text x="${Math.round(mx + ox)}" y="${Math.round(my + oy + 4)}" font-size="13" fill="currentColor" text-anchor="middle" font-style="italic">d</text>`
+      return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${Math.round(mx + ox)}" y="${Math.round(my + oy + 4)}" font-size="13" fill="currentColor" text-anchor="middle" font-style="italic">d</text>`
     })
     .join('\\n  ')}
-  <text x="${DIS_CX + DIS_S + 22}" y="${DIS_CY - DIS_S - 14}" font-size="12" fill="currentColor" opacity="0.75">hypotenuse ${DIS_HYP} px = d</text>
-  <text x="${DIS_CX - DIS_S - 18}" y="${DIS_CY + DIS_S + 26}" font-size="12" fill="currentColor" opacity="0.75">area = 4 × ½ = 2 — and also d²</text>
-  <text x="${DIS_CX - DIS_S - 18}" y="${DIS_CY + DIS_S + 44}" font-size="12.5" font-weight="700" fill="#ea580c">so d² = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${DIS_CX + DIS_S + 22}" y="${DIS_CY - DIS_S - 14}" font-size="12" fill="currentColor" opacity="0.75">hypotenuse ${DIS_HYP} px = d</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${DIS_CX - DIS_S - 18}" y="${DIS_CY + DIS_S + 26}" font-size="12" fill="currentColor" opacity="0.75">area = 4 × ½ = 2 — and also d²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${DIS_CX - DIS_S - 18}" y="${DIS_CY + DIS_S + 44}" font-size="12.5" font-weight="700" fill="#ea580c">so d² = 2</text>
 </svg>`,
         },
         {
@@ -410,17 +410,17 @@ export const chapter08: Chapter = {
     const g = zoomGeom(row.lo, row.hi)
     const labY = row.y + 16
     const above = i % 2 === 0
-    return `  <text x="10" y="${row.y + 4}" font-size="10.5" fill="currentColor" opacity="0.75">${row.name}</text>
+    return `  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="10" y="${row.y + 4}" font-size="10.5" fill="currentColor" opacity="0.75">${row.name}</text>
   <line x1="100" y1="${row.y}" x2="${g.xw1}" y2="${row.y}" stroke="currentColor" stroke-width="1" opacity="0.35"/>
-  <line x1="${g.xlo}" y1="${row.y}" x2="${g.xhi}" y2="${row.y}" stroke="#ea580c" stroke-width="2.4"/>
+  <line x1="${g.xlo}" y1="${row.y}" x2="${g.xhi}" y2="${row.y}" stroke="#ea580c" stroke-width="2"/>
   <line x1="${g.xlo}" y1="${row.y - 5}" x2="${g.xlo}" y2="${row.y + 5}" stroke="#ea580c" stroke-width="1.6"/>
   <line x1="${g.xhi}" y1="${row.y - 5}" x2="${g.xhi}" y2="${row.y + 5}" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="${g.xlo}" y="${labY}" font-size="11" fill="#ea580c" text-anchor="middle">${row.lo}</text>
-  <text x="${g.xhi}" y="${labY}" font-size="11" fill="#ea580c" text-anchor="middle">${row.hi}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${g.xlo}" y="${labY}" font-size="11" fill="#ea580c" text-anchor="middle">${row.lo}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${g.xhi}" y="${labY}" font-size="11" fill="#ea580c" text-anchor="middle">${row.hi}</text>
   <circle cx="${g.x2}" cy="${row.y}" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-  <text x="${g.x2}" y="${row.y - (above ? 10 : -18)}" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">√2</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${g.x2}" y="${row.y - (above ? 10 : -18)}" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">√2</text>`
   }).join('\\n')}
-  <text x="470" y="30" font-size="11" fill="currentColor" opacity="0.7" text-anchor="end">each row re-zooms on the previous bracket — the ring never lands</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="30" font-size="11" fill="currentColor" opacity="0.7" text-anchor="end">each row re-zooms on the previous bracket — the ring never lands</text>
 </svg>`,
         },
         { kind: 'heading', text: 'Density is not fullness: the hole at √2' },
@@ -1032,16 +1032,16 @@ export const chapter08: Chapter = {
         const dot = surd
           ? `<circle cx="${x}" cy="88" r="4" fill="none" stroke="#ea580c" stroke-width="1.8"/>`
           : `<circle cx="${x}" cy="88" r="3.4" fill="currentColor"/>`
-        return `<line x1="${x}" y1="${ty1}" x2="${x}" y2="${ty2}" stroke="${surd ? '#ea580c' : 'currentColor'}" stroke-width="1.2"/>${dot}<text x="${x}" y="${ly}" font-size="10.5" text-anchor="middle" fill="${surd ? '#ea580c' : 'currentColor'}" font-weight="${surd ? '700' : '400'}">${lab}</text>`
+        return `<line x1="${x}" y1="${ty1}" x2="${x}" y2="${ty2}" stroke="${surd ? '#ea580c' : 'currentColor'}" stroke-width="1.2"/>${dot}<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${ly}" font-size="10.5" text-anchor="middle" fill="${surd ? '#ea580c' : 'currentColor'}" font-weight="${surd ? '700' : '400'}">${lab}</text>`
       })
       .join('\n  ')
   })()}
   <line x1="60" y1="80" x2="60" y2="96" stroke="currentColor" stroke-width="1.4"/>
-  <text x="60" y="128" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="128" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">0</text>
   <line x1="460" y1="80" x2="460" y2="96" stroke="currentColor" stroke-width="1.4"/>
-  <text x="460" y="128" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">5</text>
-  <text x="480" y="34" font-size="11" fill="#ea580c" text-anchor="end">open rings: the surd family — holes in ℚ</text>
-  <text x="480" y="50" font-size="11" fill="currentColor" opacity="0.8" text-anchor="end">filled dots: the rational anchors between them</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="128" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="34" font-size="11" fill="#ea580c" text-anchor="end">open rings: the surd family — holes in ℚ</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="50" font-size="11" fill="currentColor" opacity="0.8" text-anchor="end">filled dots: the rational anchors between them</text>
 </svg>`,
         },
         {
@@ -1074,16 +1074,16 @@ export const chapter08: Chapter = {
       const lx = ORX + lr * Math.cos(ang)
       const ly = ORY - lr * Math.sin(ang)
       labels.push(
-        `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" font-size="9.5" text-anchor="middle" fill="${k % 2 === 1 ? 'currentColor' : '#ea580c'}" font-weight="600">√${k + 1}</text>`
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" font-size="9.5" text-anchor="middle" fill="${k % 2 === 1 ? 'currentColor' : '#ea580c'}" font-weight="600">√${k + 1}</text>`
       )
       prev = { x, y }
     }
     return polys.join('\n  ') + '\n  ' + labels.join('\n  ')
   })()}
   <circle cx="255" cy="150" r="2.4" fill="currentColor"/>
-  <text x="255" y="170" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.8">origin</text>
-  <text x="480" y="24" font-size="11" fill="currentColor" opacity="0.75" text-anchor="end">each outer edge = 1 unit leg</text>
-  <text x="480" y="40" font-size="11" fill="currentColor" opacity="0.75" text-anchor="end">winding ≈ 351° at √17 — Theodorus’ stop</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="255" y="170" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.8">origin</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="24" font-size="11" fill="currentColor" opacity="0.75" text-anchor="end">each outer edge = 1 unit leg</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="40" font-size="11" fill="currentColor" opacity="0.75" text-anchor="end">winding ≈ 351° at √17 — Theodorus’ stop</text>
 </svg>`,
         },
         { kind: 'heading', text: 'How many are they? The countability conversation' },
@@ -1596,7 +1596,7 @@ export const chapter08: Chapter = {
     const intMarks = ints
       .map(([lab, v]) => {
         const x = +FX(v).toFixed(1)
-        return `<line x1="${x}" y1="82" x2="${x}" y2="94" stroke="currentColor" stroke-width="1.2"/><circle cx="${x}" cy="88" r="3.2" fill="currentColor"/><text x="${x}" y="128" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">${lab}</text>`
+        return `<line x1="${x}" y1="82" x2="${x}" y2="94" stroke="currentColor" stroke-width="1.2"/><circle cx="${x}" cy="88" r="3.2" fill="currentColor"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="128" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">${lab}</text>`
       })
       .join('\n  ')
     // (label, value, label row: 'above' | 'below')
@@ -1613,12 +1613,12 @@ export const chapter08: Chapter = {
         const ly = row === 'above' ? 70 : 108
         const ty1 = row === 'above' ? 82 : 94
         const ty2 = row === 'above' ? 94 : 82
-        return `<line x1="${x}" y1="${ty1}" x2="${x}" y2="${ty2}" stroke="#ea580c" stroke-width="1.2"/><circle cx="${x}" cy="88" r="4" fill="none" stroke="#ea580c" stroke-width="1.8"/><text x="${x}" y="${ly}" font-size="10.5" text-anchor="middle" fill="#ea580c" font-weight="700">${lab}</text>`
+        return `<line x1="${x}" y1="${ty1}" x2="${x}" y2="${ty2}" stroke="#ea580c" stroke-width="1.2"/><circle cx="${x}" cy="88" r="4" fill="none" stroke="#ea580c" stroke-width="1.8"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${ly}" font-size="10.5" text-anchor="middle" fill="#ea580c" font-weight="700">${lab}</text>`
       })
       .join('\n  ')
     return intMarks + '\n  ' + surdMarks
   })()}
-  <text x="480" y="34" font-size="11" fill="#ea580c" text-anchor="end">rings: rational moves of √2 — every one irrational</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="34" font-size="11" fill="#ea580c" text-anchor="end">rings: rational moves of √2 — every one irrational</text>
 </svg>`,
         },
         {
@@ -2158,7 +2158,7 @@ export const chapter08: Chapter = {
           const x = +FX(v).toFixed(1)
           marks.push(`<line x1="${x}" y1="${y - 5}" x2="${x}" y2="${y + 5}" stroke="currentColor" stroke-width="1.1" opacity="0.7"/>`)
         }
-        return `<text x="34" y="${y + 4}" font-size="13" text-anchor="middle" fill="currentColor" font-weight="700">${name}</text><line x1="60" y1="${y}" x2="500" y2="${y}" stroke="currentColor" stroke-width="1.2"/>${marks.join('')}`
+        return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="34" y="${y + 4}" font-size="13" text-anchor="middle" fill="currentColor" font-weight="700">${name}</text><line x1="60" y1="${y}" x2="500" y2="${y}" stroke="currentColor" stroke-width="1.2"/>${marks.join('')}`
       })
       .join('\n  ')
     // fine ticks for Q and R rows (every quarter unit) — the dense crowd
@@ -2188,7 +2188,7 @@ export const chapter08: Chapter = {
       .map(([lab, v, row]) => {
         const x = +FX(v).toFixed(1)
         const ly = row === 'above' ? 26 : 62
-        return `<circle cx="${x}" cy="44" r="4.4" fill="none" stroke="#ea580c" stroke-width="1.9"/><line x1="${x}" y1="38" x2="${x}" y2="50" stroke="#ea580c" stroke-width="1.1"/><text x="${x}" y="${ly}" font-size="10.5" text-anchor="middle" fill="#ea580c" font-weight="700">${lab}</text>`
+        return `<circle cx="${x}" cy="44" r="4.4" fill="none" stroke="#ea580c" stroke-width="1.9"/><line x1="${x}" y1="38" x2="${x}" y2="50" stroke="#ea580c" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${ly}" font-size="10.5" text-anchor="middle" fill="#ea580c" font-weight="700">${lab}</text>`
       })
       .join('')
     // repair annotations between rows, left side
@@ -2197,11 +2197,11 @@ export const chapter08: Chapter = {
       ['ℚ repairs division — 3 ÷ 5 = 0.6; density arrives', 134],
       ['ℤ repairs subtraction — 3 − 5 = −2 joins', 194],
     ]
-      .map(([t, y]) => `<text x="66" y="${y}" font-size="9.5" fill="#ea580c" opacity="0.95">${t}</text>`)
+      .map(([t, y]) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="66" y="${y}" font-size="9.5" fill="#ea580c" opacity="0.95">${t}</text>`)
       .join('\n  ')
     return lineMarks + '\n  ' + crowd(104) + crowd(44) + '\n  ' + dotsZ + dotsN + '\n  ' + ringMarks + '\n  ' + notes
   })()}
-  <text x="500" y="246" font-size="9.5" text-anchor="end" fill="currentColor" opacity="0.8">axis [−3, 5] — same scale on every row</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="246" font-size="9.5" text-anchor="end" fill="currentColor" opacity="0.8">axis [−3, 5] — same scale on every row</text>
 </svg>`,
         },
         {
@@ -2650,13 +2650,13 @@ export const chapter08: Chapter = {
   ]
     .map(
       (l) =>
-        `<text x="${l.x}" y="${l.y}" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="600" fill="${l.fill}">${l.t}</text>`
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${l.x}" y="${l.y}" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="600" fill="${l.fill}">${l.t}</text>`
     )
     .join('\n  ')}
-  <text x="285" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#0f172a">= 16</text>
-  <text x="285" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#0f172a">= 4²</text>
-  <text x="90" y="228" font-family="Georgia, serif" font-size="12.5" fill="#334155">gnomons: each odd number grows the square</text>
-  <text x="90" y="244" font-family="Georgia, serif" font-size="12.5" fill="#334155">by one row and one column</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#14532d">= 16</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#14532d">= 4²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="228" font-family="Georgia, serif" font-size="12.5" fill="#0f766e">gnomons: each odd number grows the square</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="244" font-family="Georgia, serif" font-size="12.5" fill="#0f766e">by one row and one column</text>
 </svg>`,
         },
         {
@@ -2777,33 +2777,33 @@ export const chapter08: Chapter = {
           svg: `<svg viewBox="0 0 560 414" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The long division square root layout for the square root of two, showing answer digits one point four one four two on top, the paired radicand two, zero zero, zero zero, zero zero, and the trial products twenty four times four equals ninety six, two hundred eighty one, two thousand eight hundred twenty four times four equals eleven thousand two hundred ninety six, and twenty eight thousand two hundred eighty two times two equals fifty six thousand five hundred sixty four">
   <rect x="2" y="2" width="556" height="410" fill="#fafaf7" stroke="#d6d3d1" stroke-width="1"/>
   <line x1="150" y1="14" x2="150" y2="390" stroke="#a8a29e" stroke-width="1"/>
-  <text x="182" y="34" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" fill="#0f172a">1. 4  1  4  2</text>
-  <text x="86" y="72" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f766e">1</text>
-  <text x="196" y="72" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f172a">2 .  00   00   00   00</text>
-  <text x="196" y="104" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#334155">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="34" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" fill="#14532d">1. 4  1  4  2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="86" y="72" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f766e">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="72" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#14532d">2 .  00   00   00   00</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="104" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f766e">1</text>
   <line x1="180" y1="114" x2="420" y2="114" stroke="#a8a29e" stroke-width="1"/>
-  <text x="196" y="140" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#334155">1 00</text>
-  <text x="86" y="140" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#b45309">24</text>
-  <text x="470" y="140" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#0f766e">24·4 = 96</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="140" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f766e">1 00</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="86" y="140" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#b45309">24</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="140" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#0f766e">24·4 = 96</text>
   <line x1="180" y1="150" x2="420" y2="150" stroke="#a8a29e" stroke-width="1"/>
-  <text x="196" y="176" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#334155">96</text>
-  <text x="196" y="204" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f172a">4 00</text>
-  <text x="86" y="204" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#b45309">281</text>
-  <text x="470" y="204" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#0f766e">281·1 = 281</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="176" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f766e">96</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="204" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#14532d">4 00</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="86" y="204" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#b45309">281</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="204" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#0f766e">281·1 = 281</text>
   <line x1="180" y1="214" x2="420" y2="214" stroke="#a8a29e" stroke-width="1"/>
-  <text x="196" y="240" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#334155">2 81</text>
-  <text x="196" y="268" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f172a">1 19 00</text>
-  <text x="86" y="268" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#b45309">2824</text>
-  <text x="470" y="268" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#0f766e">2824·4 = 11,296</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="240" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f766e">2 81</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="268" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#14532d">1 19 00</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="86" y="268" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#b45309">2824</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="268" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#0f766e">2824·4 = 11,296</text>
   <line x1="180" y1="278" x2="420" y2="278" stroke="#a8a29e" stroke-width="1"/>
-  <text x="196" y="304" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#334155">11 296</text>
-  <text x="196" y="332" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f172a">6 04 00</text>
-  <text x="72" y="332" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#b45309">28282</text>
-  <text x="470" y="332" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#0f766e">28282·2 = 56,564</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="304" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f766e">11 296</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="332" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#14532d">6 04 00</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="332" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#b45309">28282</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="332" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#0f766e">28282·2 = 56,564</text>
   <line x1="180" y1="342" x2="420" y2="342" stroke="#a8a29e" stroke-width="1"/>
-  <text x="196" y="368" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#334155">56 564</text>
-  <text x="196" y="390" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#57534e">r = 3,836 ···</text>
-  <text x="196" y="406" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#57534e">the bracket certifies 1.4142² &lt; 2 &lt; 1.4143²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="368" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#0f766e">56 564</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="390" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#57534e">r = 3,836 ···</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="406" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#57534e">the bracket certifies 1.4142² &lt; 2 &lt; 1.4143²</text>
 </svg>`,
         },
         {

@@ -63,7 +63,7 @@ const mech3ATxt = (
   x: number, y: number, s: string,
   size = 13, color = c31.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r31(x)}" y="${r31(y)}" font-family="${f31}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r31(x)}" y="${r31(y)}" font-family="${f31}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const mech3ALine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -166,7 +166,7 @@ const mech3ATri = (o: {
     parts.push(mech3ATxt(Cx + 90, Cy, `${o.apexH} N`, 12.5, c31.orange, 'start'))
   }
   // supports + reactions
-  parts.push(`<polygon points="${Ax},${Ay + 6} ${Ax - 10},${Ay + 20} ${Ax + 10},${Ay + 20}" fill="${c31.panel2}" stroke="${c31.green}" stroke-width="2.4"/>`)
+  parts.push(`<polygon points="${Ax},${Ay + 6} ${Ax - 10},${Ay + 20} ${Ax + 10},${Ay + 20}" fill="${c31.panel2}" stroke="${c31.green}" stroke-width="2"/>`)
   parts.push(mech3ACircle(Bx, Ay + 14, 7, c31.panel2, c31.green, 2.4))
   if (o.rAy !== undefined && o.rAy !== 0) {
     if (o.rAy > 0) parts.push(mech3AArrow(Ax, 398, Ax, 356, c31.green, 3))
@@ -245,7 +245,7 @@ const mech3AKing = (o: {
   // supports + reactions
   parts.push(mech3AArrow(A[0], 398, A[0], 356, c31.green, 3))
   parts.push(mech3ATxt(A[0] - 14, 392, o.rA, 12, c31.green, 'end', '700'))
-  parts.push(`<polygon points="${A[0]},${A[1] + 6} ${A[0] - 10},${A[1] + 20} ${A[0] + 10},${A[1] + 20}" fill="${c31.panel2}" stroke="${c31.green}" stroke-width="2.4"/>`)
+  parts.push(`<polygon points="${A[0]},${A[1] + 6} ${A[0] - 10},${A[1] + 20} ${A[0] + 10},${A[1] + 20}" fill="${c31.panel2}" stroke="${c31.green}" stroke-width="2"/>`)
   parts.push(mech3ACircle(C[0], 344, 7, c31.panel2, c31.green, 2.4))
   parts.push(mech3AArrow(C[0], 398, C[0], 360, c31.green, 3))
   parts.push(mech3ATxt(C[0] + 14, 392, o.rC, 12, c31.green, 'start', '700'))
@@ -1103,7 +1103,7 @@ const mech3BTxt = (
   x: number, y: number, s: string,
   size = 13, color = c31.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1(x)}" y="${r1(y)}" font-family="${f31}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1(x)}" y="${r1(y)}" font-family="${f31}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const mech3BLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1112,7 +1112,7 @@ const mech3BLine = (
   `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const mech3BNode = (x: number, y: number, fill = c31.paper, r = 4.5): string =>
-  `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${fill}" stroke="${c31.ink}" stroke-width="2.2"/>`
+  `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${fill}" stroke="${c31.ink}" stroke-width="2"/>`
 
 const mech3BHead = (x: number, y: number, deg: number, color: string, s = 9): string => {
   const a = (deg * Math.PI) / 180
@@ -1134,7 +1134,7 @@ const mech3BSvg = (w: number, h: number, label: string, body: string | string[])
   `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${Array.isArray(body) ? body.join('') : body}</svg>`
 
 const mech3BRing = (x: number, y: number, color = c31.tealInk): string =>
-  `<circle cx="${r1(x)}" cy="${r1(y)}" r="13" fill="none" stroke="${color}" stroke-width="2.2"/>` +
+  `<circle cx="${r1(x)}" cy="${r1(y)}" r="13" fill="none" stroke="${color}" stroke-width="2"/>` +
   `<circle cx="${r1(x)}" cy="${r1(y)}" r="3" fill="${c31.orange}"/>`
 
 const mech3BRect = (x: number, y: number, w: number, h: number, fill: string, stroke = c31.sep, rx = 8): string =>
@@ -1413,16 +1413,16 @@ const mech3BRulesFig = (o: { aria: string }): string => {
     return p
   }
   drawMini(70, 276)
-  parts.push(`<polyline points="100,225 100,264 156,270 156,292" fill="none" stroke="${c31.tealInk}" stroke-width="2.2" stroke-dasharray="7 5" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="100,225 100,264 156,270 156,292" fill="none" stroke="${c31.tealInk}" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>`)
   parts.push(mech3BTxt(138, 200, '3 cuts — fine', 12, c31.tealInk, 'middle', '700'))
   // mini truss for rule 2: a(332,276) b(400,276) c(468,276) d(400,240); the line crosses
   // a-d at (389, 246), d-b at (400, 249), d-c at (434, 258) and b-c at (434, 276)
   drawMini(332, 276)
-  parts.push(`<polyline points="366,225 366,240 434,258 434,292" fill="none" stroke="${c31.red}" stroke-width="2.2" stroke-dasharray="7 5" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="366,225 366,240 434,258 434,292" fill="none" stroke="${c31.red}" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>`)
   parts.push(mech3BRing(332 + 68, 240, c31.red))
   parts.push(mech3BTxt(400, 200, '4 cuts — need the ringed point', 11, c31.red, 'middle', '700'))
   // mini FBD for rule 3: a body with two arrows pulling away
-  parts.push(`<polygon points="600,236 660,216 722,236 700,266 622,266" fill="${c31.panel2}" stroke="${c31.ink}" stroke-width="2.2"/>`)
+  parts.push(`<polygon points="600,236 660,216 722,236 700,266 622,266" fill="${c31.panel2}" stroke="${c31.ink}" stroke-width="2"/>`)
   parts.push(mech3BArrow(722, 236, 760, 222, c31.orange, 2.6))
   parts.push(mech3BArrow(700, 266, 724, 288, c31.orange, 2.6))
   parts.push(mech3BTxt(612, 200, 'kept body', 12, c31.ink, 'start', '700'))
@@ -1515,7 +1515,7 @@ const mech3BFourCut = (o: { aria: string }): string => {
   parts.push(...mech3BLoadDown('C', '1200 N', 'right', 50))
   parts.push(...mech3BReactUp('D', '1000 N', 'right'))
   const pts = [[316, 30], [316, 60], [316, 150], [366, 170], [400, 176], [438, 240], [452, 330]]
-  parts.push(`<polyline points="${pts.map((p) => `${p[0]},${p[1]}`).join(' ')}" fill="none" stroke="${c31.tealInk}" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="${pts.map((p) => `${p[0]},${p[1]}`).join(' ')}" fill="none" stroke="${c31.tealInk}" stroke-width="2" stroke-dasharray="8 6" stroke-linecap="round"/>`)
   parts.push(mech3BTxt(316, 20, 'the section', 12.5, c31.tealInk, 'middle', '700'))
   parts.push(mech3BRing(...px3B('F')))
   parts.push(mech3BTxt(456, 120, 'EF, BF and FC all pass through F', 12, c31.red, 'start', '700'))
@@ -2305,7 +2305,7 @@ const mech3CTxt = (
   x: number, y: number, s: string,
   size = 13, color = c31.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f31}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f31}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const mech3CLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2361,7 +2361,7 @@ const mech3CMoment = (cx: number, cy: number, r: number, a0: number, a1: number,
 
 /** pin support: a filled circle on a small triangle, hatch below */
 const mech3CPin = (x: number, y: number, size = 14): string =>
-  `<polygon points="${x},${y} ${x - size},${y + size * 1.3} ${x + size},${y + size * 1.3}" fill="${c31.panel}" stroke="${c31.green}" stroke-width="2.4"/>` +
+  `<polygon points="${x},${y} ${x - size},${y + size * 1.3} ${x + size},${y + size * 1.3}" fill="${c31.panel}" stroke="${c31.green}" stroke-width="2"/>` +
   mech3CCircle(x, y, 5.5, c31.white, c31.ink, 2.4)
 
 /** a hatched wall on the left of x (hatch strokes drawn to the left) */
@@ -2566,7 +2566,7 @@ const mech3CMachines = (o: { aria: string }): string => {
   parts.push(mech3CTxt(px(0.7) + 14, 244, 'P = 100 N', 12.5, c31.orange, 'start'))
   parts.push(mech3CTxt(px(0.3) + 24, 204, 'F_link = 100 N', 12.5, c31.tealInk, 'start'))
   // slider block + guides
-  parts.push(`<rect x="${px(0.7) - 14}" y="${py(0.1) - 12}" width="28" height="24" fill="${c31.panel}" stroke="${c31.ink}" stroke-width="2.4"/>`)
+  parts.push(`<rect x="${px(0.7) - 14}" y="${py(0.1) - 12}" width="28" height="24" fill="${c31.panel}" stroke="${c31.ink}" stroke-width="2"/>`)
   parts.push(mech3CLine(px(0.125), py(0.1) - 22, 660, py(0.1) - 22, c31.ink, 2.5))
   parts.push(mech3CLine(px(0.125), py(0.1) + 22, 660, py(0.1) + 22, c31.ink, 2.5))
   parts.push(mech3CArrow(px(0.7) + 14, py(0.1), px(0.7) + 72, py(0.1), c31.orange, 2.8))

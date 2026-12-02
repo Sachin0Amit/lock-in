@@ -295,30 +295,30 @@ export const chapter01: Chapter = {
       <path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/>
     </marker>
   </defs>
-  <text x="380" y="38" font-size="13" fill="currentColor" opacity="0.8" text-anchor="middle">each arrow applies S once — the whole system is one step, repeated</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="38" font-size="13" fill="currentColor" opacity="0.8" text-anchor="middle">each arrow applies S once — the whole system is one step, repeated</text>
   <!-- nodes 1..7 -->
   <g stroke="currentColor" stroke-width="1.5" fill="none">
     ${Array.from({ length: 7 }, (_, i) => `<circle cx="${80 + i * 92}" cy="80" r="17"/>`).join('\n    ')}
   </g>
   <g font-size="13" fill="currentColor" text-anchor="middle" font-weight="700">
-    ${Array.from({ length: 7 }, (_, i) => `<text x="${80 + i * 92}" y="84.5">${i + 1}</text>`).join('\n    ')}
+    ${Array.from({ length: 7 }, (_, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${80 + i * 92}" y="84.5">${i + 1}</text>`).join('\n    ')}
   </g>
   <!-- arrows between consecutive nodes, trimmed 19 px inside the rims -->
   <g stroke="currentColor" stroke-width="1.5">
     ${Array.from({ length: 6 }, (_, i) => `<line x1="${80 + i * 92 + 19}" y1="80" x2="${80 + (i + 1) * 92 - 21}" y2="80" marker-end="url(#succ-arrow)"/>`).join('\n    ')}
   </g>
-  <text x="126" y="66" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">S</text>
-  <text x="690" y="84" font-size="18" fill="currentColor" text-anchor="middle">…</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="126" y="66" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">S</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="84" font-size="18" fill="currentColor" text-anchor="middle">…</text>
   <!-- axiom (iv) annotation under node 1 -->
-  <text x="80" y="118" font-size="11.5" fill="#ea580c" text-anchor="middle">1 is nobody’s successor</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="118" font-size="11.5" fill="#ea580c" text-anchor="middle">1 is nobody’s successor</text>
   <!-- run bracket from node 2 to node 5 -->
   <g stroke="#ea580c" stroke-width="1.5" fill="none">
     <line x1="189" y1="150" x2="431" y2="150"/>
     <line x1="189" y1="144" x2="189" y2="156"/>
     <line x1="431" y1="144" x2="431" y2="156"/>
   </g>
-  <text x="310" y="172" font-size="12" fill="#ea580c" text-anchor="middle">the run from 2 to 5 is 3 steps ⇒ 2 &lt; 5 (and the distance is 3)</text>
-  <text x="380" y="205" font-size="12" fill="currentColor" opacity="0.8" text-anchor="middle">one-way traffic: S always moves right — following it never returns to a number already visited</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="172" font-size="12" fill="#ea580c" text-anchor="middle">the run from 2 to 5 is 3 steps ⇒ 2 &lt; 5 (and the distance is 3)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="205" font-size="12" fill="currentColor" opacity="0.8" text-anchor="middle">one-way traffic: S always moves right — following it never returns to a number already visited</text>
 </svg>`,
         },
         {
@@ -477,16 +477,16 @@ export const chapter01: Chapter = {
     const x = (n: number) => X0 + (n - 2) * PITCH;
     let out = '';
     for (let n = 2; n <= 9; n++) out += `<circle cx="${x(n)}" cy="${Y}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
-    for (let n = 2; n <= 9; n++) out += `<text x="${x(n)}" y="${Y + 4.5}" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">${n}</text>`;
+    for (let n = 2; n <= 9; n++) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(n)}" y="${Y + 4.5}" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">${n}</text>`;
     for (let n = 2; n < 9; n++) out += `<line x1="${x(n) + R + 2}" y1="${Y}" x2="${x(n + 1) - R - 4}" y2="${Y}" stroke="currentColor" stroke-width="1.1" opacity="0.55"/>`;
     out += `<path d="M ${x(2)},${Y - R - 4} Q ${(x(2) + x(5)) / 2},${Y - 76} ${x(5)},${Y - R - 4}" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#sp-amber)"/>`;
     out += `<path d="M ${x(5)},${Y - R - 4} Q ${(x(5) + x(9)) / 2},${Y - 76} ${x(9)},${Y - R - 4}" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#sp-teal)"/>`;
-    out += `<text x="${(x(2) + x(5)) / 2}" y="${Y - 72}" font-size="12" fill="#b45309" text-anchor="middle">run 2 → 5 : 3 steps</text>`;
-    out += `<text x="${(x(5) + x(9)) / 2}" y="${Y - 72}" font-size="12" fill="#0f766e" text-anchor="middle">run 5 → 9 : 4 steps</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(2) + x(5)) / 2}" y="${Y - 72}" font-size="12" fill="#b45309" text-anchor="middle">run 2 → 5 : 3 steps</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(5) + x(9)) / 2}" y="${Y - 72}" font-size="12" fill="#0f766e" text-anchor="middle">run 5 → 9 : 4 steps</text>`;
     const yB = Y + 58;
     out += `<g stroke="#16a34a" stroke-width="1.8"><line x1="${x(2)}" y1="${yB}" x2="${x(9)}" y2="${yB}"/><line x1="${x(2)}" y1="${yB - 6}" x2="${x(2)}" y2="${yB + 6}"/><line x1="${x(9)}" y1="${yB - 6}" x2="${x(9)}" y2="${yB + 6}"/></g>`;
-    out += `<text x="${(x(2) + x(9)) / 2}" y="${yB + 22}" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">one walk: 3 + 4 = 7 steps ⇒ 2 &lt; 9</text>`;
-    out += `<text x="380" y="${yB + 46}" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">the direct run agrees: 9 − 2 = 7 ✓</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(2) + x(9)) / 2}" y="${yB + 22}" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">one walk: 3 + 4 = 7 steps ⇒ 2 &lt; 9</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="${yB + 46}" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">the direct run agrees: 9 − 2 = 7 ✓</text>`;
     return out;
   })()}
 </svg>`,
@@ -512,16 +512,16 @@ export const chapter01: Chapter = {
     const x = (n: number) => X0 + (n - 8) * PITCH;
     let out = '';
     out += `<rect x="${x(8) + R + 1}" y="${Y - 18}" width="${x(21) - x(8) - 2 * R - 2}" height="36" rx="6" fill="#fef3c7"/>`;
-    out += `<text x="${x(8)}" y="44" font-size="12" fill="currentColor" text-anchor="middle">a = 8</text>`;
-    out += `<text x="${x(21)}" y="44" font-size="12" fill="currentColor" text-anchor="middle">b = 21</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(8)}" y="44" font-size="12" fill="currentColor" text-anchor="middle">a = 8</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(21)}" y="44" font-size="12" fill="currentColor" text-anchor="middle">b = 21</text>`;
     for (let n = 9; n <= 20; n++) out += `<circle cx="${x(n)}" cy="${Y}" r="5" fill="#16a34a"/>`;
-    for (let n = 9; n <= 20; n++) out += `<text x="${x(n)}" y="${Y + 32}" font-size="10.5" fill="#166534" text-anchor="middle">${n}</text>`;
-    out += `<circle cx="${x(8)}" cy="${Y}" r="${R}" fill="#0f766e"/><text x="${x(8)}" y="${Y + 4.5}" font-size="12.5" font-weight="700" fill="#fffdf5" text-anchor="middle">8</text>`;
-    out += `<circle cx="${x(21)}" cy="${Y}" r="${R}" fill="#0f766e"/><text x="${x(21)}" y="${Y + 4.5}" font-size="12.5" font-weight="700" fill="#fffdf5" text-anchor="middle">21</text>`;
+    for (let n = 9; n <= 20; n++) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(n)}" y="${Y + 32}" font-size="10.5" fill="#166534" text-anchor="middle">${n}</text>`;
+    out += `<circle cx="${x(8)}" cy="${Y}" r="${R}" fill="#0f766e"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(8)}" y="${Y + 4.5}" font-size="12.5" font-weight="700" fill="#fffdf5" text-anchor="middle">8</text>`;
+    out += `<circle cx="${x(21)}" cy="${Y}" r="${R}" fill="#0f766e"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(21)}" y="${Y + 4.5}" font-size="12.5" font-weight="700" fill="#fffdf5" text-anchor="middle">21</text>`;
     out += `<g stroke="#16a34a" stroke-width="1.6"><line x1="${x(9)}" y1="146" x2="${x(20)}" y2="146"/><line x1="${x(9)}" y1="141" x2="${x(9)}" y2="151"/><line x1="${x(20)}" y1="141" x2="${x(20)}" y2="151"/></g>`;
-    out += `<text x="${(x(9) + x(20)) / 2}" y="168" font-size="12" fill="#166534" text-anchor="middle">strictly between: 12 numbers — 20 − 9 + 1 = 12 ✓</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(9) + x(20)) / 2}" y="168" font-size="12" fill="#166534" text-anchor="middle">strictly between: 12 numbers — 20 − 9 + 1 = 12 ✓</text>`;
     out += `<g stroke="#ea580c" stroke-width="1.6"><line x1="${x(8)}" y1="190" x2="${x(21)}" y2="190"/><line x1="${x(8)}" y1="185" x2="${x(8)}" y2="195"/><line x1="${x(21)}" y1="185" x2="${x(21)}" y2="195"/></g>`;
-    out += `<text x="${(x(8) + x(21)) / 2}" y="212" font-size="12" fill="#c2410c" text-anchor="middle">the full run: 21 − 8 = 13 steps, 14 numbers touched — 21 − 8 − 1 = 12 strictly inside</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(8) + x(21)) / 2}" y="212" font-size="12" fill="#c2410c" text-anchor="middle">the full run: 21 − 8 = 13 steps, 14 numbers touched — 21 − 8 − 1 = 12 strictly inside</text>`;
     return out;
   })()}
 </svg>`,
@@ -572,21 +572,21 @@ export const chapter01: Chapter = {
     const ap = (deg: number) => { const a = (deg * Math.PI) / 180; return [CX + RA * Math.cos(a), CY + RA * Math.sin(a)] as const; };
     let out = '';
     for (let i = 1; i <= 12; i++) { const [px, py] = pt(i); out += `<circle cx="${px}" cy="${py}" r="${NR}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`; }
-    for (let i = 1; i <= 12; i++) { const [px, py] = pt(i); out += `<text x="${px}" y="${py + 4}" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">${i}</text>`; }
+    for (let i = 1; i <= 12; i++) { const [px, py] = pt(i); out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="${py + 4}" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">${i}</text>`; }
     for (let i = 1; i <= 12; i++) {
       const nxt = i === 12 ? 1 : i + 1;
       const mid = (ang(i) + ang(nxt)) / 2; // gap midpoint; for i = 12 this is -75 deg, no wrap correction needed
       const a1 = mid - GAP, a2 = mid + GAP; // short straight tangent chord — drawn as a LINE because arc-command markers render reversed in both major renderers (audit-bot finding, 2026-11-16)
       const [sx, sy] = ap(a1); const [ex, ey] = ap(a2);
-      if (i === 12) out += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#dc2626" stroke-width="2.4" marker-end="url(#clk-red)"/>`;
+      if (i === 12) out += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#dc2626" stroke-width="2" marker-end="url(#clk-red)"/>`;
       else out += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="currentColor" stroke-width="1.5" opacity="0.75" marker-end="url(#clk-arrow)"/>`;
     }
-    out += `<text x="300" y="22" font-size="11.5" fill="currentColor" opacity="0.8" text-anchor="middle">every clock number still has a next one — axiom (ii) holds; the failure is (iv)</text>`;
-    out += `<text x="356" y="96" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="start">S(12) = 1 — the wheel closes</text>`;
-    out += `<text x="356" y="120" font-size="12" fill="#dc2626" text-anchor="start">axiom (iv) fails: 1 is a successor</text>`;
-    out += `<text x="356" y="144" font-size="12" fill="currentColor" text-anchor="start">13 o\u2019clock is 1 again —</text>`;
-    out += `<text x="356" y="166" font-size="12" fill="currentColor" opacity="0.8" text-anchor="start">the tally never grows</text>`;
-    out += `<text x="230" y="272" font-size="11.5" fill="currentColor" opacity="0.8" text-anchor="middle">walk 12 steps from 1 and you are back at 1 — a wheel, not a line</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="22" font-size="11.5" fill="currentColor" opacity="0.8" text-anchor="middle">every clock number still has a next one — axiom (ii) holds; the failure is (iv)</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="96" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="start">S(12) = 1 — the wheel closes</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="120" font-size="12" fill="#dc2626" text-anchor="start">axiom (iv) fails: 1 is a successor</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="144" font-size="12" fill="currentColor" text-anchor="start">13 o\u2019clock is 1 again —</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="166" font-size="12" fill="currentColor" opacity="0.8" text-anchor="start">the tally never grows</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="272" font-size="11.5" fill="currentColor" opacity="0.8" text-anchor="middle">walk 12 steps from 1 and you are back at 1 — a wheel, not a line</text>`;
     return out;
   })()}
 </svg>`,
@@ -648,17 +648,17 @@ export const chapter01: Chapter = {
     const x = (n: number) => X0 + (n - 3) * PITCH;
     let out = '';
     for (let n = 3; n <= 8; n++) out += `<circle cx="${x(n)}" cy="${Y}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
-    for (let n = 3; n <= 8; n++) out += `<text x="${x(n)}" y="${Y + 4.5}" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">${n}</text>`;
+    for (let n = 3; n <= 8; n++) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(n)}" y="${Y + 4.5}" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">${n}</text>`;
     for (let n = 3; n < 8; n++) out += `<line x1="${x(n) + R + 2}" y1="${Y}" x2="${x(n + 1) - R - 4}" y2="${Y}" stroke="currentColor" stroke-width="1.1" opacity="0.55"/>`;
-    out += `<path d="M ${x(3)},${Y - R - 4} Q ${(x(3) + x(4)) / 2},${Y - 56} ${x(4)},${Y - R - 4}" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#sh-amber)"/>`;
+    out += `<path d="M ${x(3)},${Y - R - 4} Q ${(x(3) + x(4)) / 2},${Y - 56} ${x(4)},${Y - R - 4}" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#sh-amber)"/>`;
     out += `<path d="M ${x(4)},${Y - R - 4} Q ${(x(4) + x(8)) / 2},${Y - 92} ${x(8)},${Y - R - 4}" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#sh-teal)"/>`;
-    out += `<text x="${(x(3) + x(4)) / 2}" y="${Y - 70}" font-size="12" fill="#b45309" text-anchor="middle">S once</text>`;
-    out += `<text x="${(x(4) + x(8)) / 2}" y="${Y - 102}" font-size="12" fill="#0f766e" text-anchor="middle">then k = 4 steps: the run 4 → 8</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(3) + x(4)) / 2}" y="${Y - 70}" font-size="12" fill="#b45309" text-anchor="middle">S once</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(4) + x(8)) / 2}" y="${Y - 102}" font-size="12" fill="#0f766e" text-anchor="middle">then k = 4 steps: the run 4 → 8</text>`;
     out += `<g stroke="#0f766e" stroke-width="1.6"><line x1="${x(3)}" y1="${Y + 44}" x2="${x(7)}" y2="${Y + 44}"/><line x1="${x(3)}" y1="${Y + 39}" x2="${x(3)}" y2="${Y + 49}"/><line x1="${x(7)}" y1="${Y + 39}" x2="${x(7)}" y2="${Y + 49}"/></g>`;
-    out += `<text x="${(x(3) + x(7)) / 2}" y="${Y + 66}" font-size="12" fill="#0f766e" text-anchor="middle">run 3 → 7 : k = 4 steps</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(3) + x(7)) / 2}" y="${Y + 66}" font-size="12" fill="#0f766e" text-anchor="middle">run 3 → 7 : k = 4 steps</text>`;
     out += `<g stroke="#f59e0b" stroke-width="1.8"><line x1="${x(7)}" y1="${Y + 44}" x2="${x(8)}" y2="${Y + 44}"/><line x1="${x(7)}" y1="${Y + 39}" x2="${x(7)}" y2="${Y + 49}"/><line x1="${x(8)}" y1="${Y + 39}" x2="${x(8)}" y2="${Y + 49}"/></g>`;
-    out += `<text x="${(x(7) + x(8)) / 2}" y="${Y + 66}" font-size="12" fill="#b45309" text-anchor="middle">S once</text>`;
-    out += `<text x="380" y="222" font-size="11.5" fill="currentColor" opacity="0.8" text-anchor="middle">both walks land on 8: one step then k = k steps then one — the run 4 → 8 repeats the run 3 → 7 ⇒ 4 &lt; 8</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(7) + x(8)) / 2}" y="${Y + 66}" font-size="12" fill="#b45309" text-anchor="middle">S once</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="222" font-size="11.5" fill="currentColor" opacity="0.8" text-anchor="middle">both walks land on 8: one step then k = k steps then one — the run 4 → 8 repeats the run 3 → 7 ⇒ 4 &lt; 8</text>`;
     return out;
   })()}
 </svg>`,
@@ -775,19 +775,19 @@ export const chapter01: Chapter = {
       <path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/>
     </marker>
   </defs>
-  <text x="380" y="38" font-size="13" fill="currentColor" opacity="0.8" text-anchor="middle">the step: P(k) ⇒ P(k + 1) — each domino tips the next</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="38" font-size="13" fill="currentColor" opacity="0.8" text-anchor="middle">the step: P(k) ⇒ P(k + 1) — each domino tips the next</text>
   <g stroke="currentColor" stroke-width="1.5" fill="none">
     ${Array.from({ length: 8 }, (_, i) => `<rect x="${55 + i * 84}" y="60" width="48" height="115" rx="7"${i === 0 ? ' fill="#ea580c" fill-opacity="0.15" stroke="#ea580c" stroke-width="2"' : ''}/>`).join('\n    ')}
   </g>
   <g font-size="13" fill="currentColor" text-anchor="middle" font-weight="700">
-    ${Array.from({ length: 8 }, (_, i) => `<text x="${79 + i * 84}" y="122">P(${i + 1})</text>`).join('\n    ')}
+    ${Array.from({ length: 8 }, (_, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${79 + i * 84}" y="122">P(${i + 1})</text>`).join('\n    ')}
   </g>
   <g stroke="currentColor" stroke-width="1.2">
     ${Array.from({ length: 7 }, (_, i) => `<line x1="${105 + i * 84}" y1="117" x2="${135 + i * 84}" y2="117" marker-end="url(#dom-arrow)"/>`).join('\n    ')}
   </g>
-  <text x="715" y="122" font-size="18" fill="currentColor" text-anchor="middle">…</text>
-  <text x="79" y="205" font-size="12" fill="#ea580c" text-anchor="middle">base: P(1) is true</text>
-  <text x="480" y="205" font-size="12" fill="currentColor" opacity="0.8" text-anchor="middle">so P(n) holds for every n the chain reaches — that is, every n</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="715" y="122" font-size="18" fill="currentColor" text-anchor="middle">…</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="79" y="205" font-size="12" fill="#ea580c" text-anchor="middle">base: P(1) is true</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="205" font-size="12" fill="currentColor" opacity="0.8" text-anchor="middle">so P(n) holds for every n the chain reaches — that is, every n</text>
 </svg>`,
         },
         {
@@ -1263,16 +1263,16 @@ export const chapter01: Chapter = {
           const gnomon = r === 0 || c === 0;
           out += `<rect x="${s.x + c * CELL}" y="${Y0 + r * CELL}" width="${CELL}" height="${CELL}" ${gnomon ? 'fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"' : 'fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"'}/>`;
         }
-      out += `<text x="${s.x + 12}" y="${Y0 + 16.5}" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">+${2 * s.k - 1}</text>`;
-      out += `<text x="${s.x + 12 * s.k}" y="152" font-size="13" fill="currentColor" text-anchor="middle">${s.k === 1 ? '1 = 1²' : s.k === 2 ? '1 + 3 = 2²' : '1 + 3 + 5 = 3²'}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${s.x + 12}" y="${Y0 + 16.5}" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">+${2 * s.k - 1}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${s.x + 12 * s.k}" y="152" font-size="13" fill="currentColor" text-anchor="middle">${s.k === 1 ? '1 = 1²' : s.k === 2 ? '1 + 3 = 2²' : '1 + 3 + 5 = 3²'}</text>`;
     }
     return out;
   })()}
-  <text x="430" y="80" font-size="13" font-weight="700" fill="currentColor">the partial sums land on the squares:</text>
-  <text x="430" y="104" font-size="12.5" fill="currentColor">1, 4, 9, … — each new odd count wraps</text>
-  <text x="430" y="126" font-size="12.5" fill="currentColor">the previous square in an L of counters:</text>
-  <text x="430" y="148" font-size="12.5" fill="currentColor">that L is the gnomon, drawn amber.</text>
-  <text x="430" y="178" font-size="12.5" font-weight="700" fill="#166534">the step, drawn: k² + (2k+1) = (k+1)²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="80" font-size="13" font-weight="700" fill="currentColor">the partial sums land on the squares:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="104" font-size="12.5" fill="currentColor">1, 4, 9, … — each new odd count wraps</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="126" font-size="12.5" fill="currentColor">the previous square in an L of counters:</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="148" font-size="12.5" fill="currentColor">that L is the gnomon, drawn amber.</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="178" font-size="12.5" font-weight="700" fill="#166534">the step, drawn: k² + (2k+1) = (k+1)²</text>
 </svg>`,
                     },
                   ],
@@ -1326,24 +1326,24 @@ export const chapter01: Chapter = {
   <defs>
     <marker id="pp-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f59e0b"/></marker>
   </defs>
-  <text x="380" y="26" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="middle">the inductive step, drawn: peel a factor of ten, patch back nine</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="middle">the inductive step, drawn: peel a factor of ten, patch back nine</text>
   <rect x="24" y="48" width="200" height="56" rx="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
   <rect x="264" y="48" width="200" height="56" rx="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
   <rect x="504" y="48" width="232" height="56" rx="9" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="124" y="70" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">the inductive hypothesis</text>
-  <text x="124" y="90" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">the k-nine number = 9m</text>
-  <text x="364" y="70" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">peel a factor of ten</text>
-  <text x="364" y="90" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">ten × (9m) = 90m</text>
-  <text x="620" y="70" font-size="11.5" fill="#166534" opacity="0.85" text-anchor="middle">patch back nine — both parts divisible</text>
-  <text x="620" y="90" font-size="13" font-weight="600" fill="#166534" text-anchor="middle">90m + 9 = 9(10m + 1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="70" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">the inductive hypothesis</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="90" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">the k-nine number = 9m</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="364" y="70" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">peel a factor of ten</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="364" y="90" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">ten × (9m) = 90m</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="70" font-size="11.5" fill="#166534" opacity="0.85" text-anchor="middle">patch back nine — both parts divisible</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="90" font-size="13" font-weight="600" fill="#166534" text-anchor="middle">90m + 9 = 9(10m + 1)</text>
   <g stroke="#f59e0b" stroke-width="1.8">
     <line x1="228" y1="76" x2="258" y2="76" marker-end="url(#pp-arrow)"/>
     <line x1="468" y1="76" x2="498" y2="76" marker-end="url(#pp-arrow)"/>
   </g>
-  <text x="243" y="64" font-size="12" fill="#b45309" text-anchor="middle">× 10</text>
-  <text x="483" y="64" font-size="12" fill="#b45309" text-anchor="middle">+ 9</text>
-  <text x="380" y="146" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">the (k+1)-nine number is 9 × (10m + 1) — divisibility manufactured from divisibility</text>
-  <text x="380" y="172" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">instance n = 6: 999999 = 10 × 99999 + 9 = 9 × 111111 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="243" y="64" font-size="12" fill="#b45309" text-anchor="middle">× 10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483" y="64" font-size="12" fill="#b45309" text-anchor="middle">+ 9</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="146" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">the (k+1)-nine number is 9 × (10m + 1) — divisibility manufactured from divisibility</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="172" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">instance n = 6: 999999 = 10 × 99999 + 9 = 9 × 111111 ✓</text>
 </svg>`,
                     },
                   ],
@@ -1444,21 +1444,21 @@ export const chapter01: Chapter = {
   <defs>
     <marker id="fc-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/></marker>
   </defs>
-  <text x="380" y="36" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="middle">the floating chain: the step is valid everywhere — but no first push exists</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="36" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="middle">the floating chain: the step is valid everywhere — but no first push exists</text>
   <g stroke="currentColor" stroke-width="1.5" fill="none">
     ${Array.from({ length: 8 }, (_, i) => `<rect x="${55 + i * 84}" y="60" width="48" height="115" rx="7"${i === 0 ? ' stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"' : ''}/>`).join('\n    ')}
   </g>
   <g font-size="13" fill="currentColor" text-anchor="middle" font-weight="700">
-    ${Array.from({ length: 8 }, (_, i) => `<text x="${79 + i * 84}" y="122"${i === 0 ? ' fill="#dc2626"' : ''}>P(${i + 1})</text>`).join('\n    ')}
+    ${Array.from({ length: 8 }, (_, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${79 + i * 84}" y="122"${i === 0 ? ' fill="#dc2626"' : ''}>P(${i + 1})</text>`).join('\n    ')}
   </g>
   <g stroke="currentColor" stroke-width="1.2" opacity="0.7">
     ${Array.from({ length: 7 }, (_, i) => `<line x1="${105 + i * 84}" y1="117" x2="${135 + i * 84}" y2="117" marker-end="url(#fc-arrow)"/>`).join('\n    ')}
   </g>
   <circle cx="79" cy="38" r="11" fill="#dc2626"/>
-  <text x="79" y="42.5" font-size="13" font-weight="700" fill="#fffdf5" text-anchor="middle">✗</text>
-  <text x="16" y="205" font-size="12" font-weight="600" fill="#dc2626">P(1) = 3 — odd: the base fails</text>
-  <text x="744" y="205" font-size="12" fill="currentColor" opacity="0.85" text-anchor="end">the valid step transmits nothing without it</text>
-  <text x="380" y="227" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">in truth P(n) is false at every rung: k(k+1) is always even, so k² + k + 1 is always odd</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="79" y="42.5" font-size="13" font-weight="700" fill="#fffdf5" text-anchor="middle">✗</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="205" font-size="12" font-weight="600" fill="#dc2626">P(1) = 3 — odd: the base fails</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="744" y="205" font-size="12" fill="currentColor" opacity="0.85" text-anchor="end">the valid step transmits nothing without it</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="227" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">in truth P(n) is false at every rung: k(k+1) is always even, so k² + k + 1 is always odd</text>
 </svg>`,
                     },
                   ],
@@ -1485,11 +1485,11 @@ export const chapter01: Chapter = {
                         'Euler’s run as a strip: one cell per input n = 0..40, green while f(n) is prime — 40 consecutive hits, f(0) = 41 through f(39) = 1601 — and red at n = 40, where f(40) = 1681 = 41² turns composite. The first untested input betrays: finite checks bound nothing, and only the universal step certifies a “for all”.',
                       svg: `<svg viewBox="0 0 760 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A strip of 41 cells for n equals 0 through 40: the first 40 cells green for the consecutive prime values of Euler's polynomial, the last cell red for the composite value 1681 at n equals 40">
   ${Array.from({ length: 41 }, (_, n) => `<rect x="${40 + n * 17}" y="78" width="14" height="14" fill="${n <= 39 ? '#16a34a" fill-opacity="0.85' : '#dc2626'}"/>`).join('\n  ')}
-  <text x="47" y="68" font-size="11.5" fill="#166534" text-anchor="middle">f(0) = 41</text>
-  <text x="47" y="114" font-size="11" fill="currentColor" opacity="0.75" text-anchor="middle">n = 0</text>
-  <text x="387" y="114" font-size="11" fill="currentColor" opacity="0.75" text-anchor="middle">n = 20</text>
-  <text x="750" y="114" font-size="12" font-weight="700" fill="#dc2626" text-anchor="end">n = 40 → f(40) = 1681 = 41²</text>
-  <text x="380" y="150" font-size="12" font-weight="600" fill="#166534" text-anchor="middle">the first untested input kills the pattern — finite checks bound nothing; only the step certifies</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="47" y="68" font-size="11.5" fill="#166534" text-anchor="middle">f(0) = 41</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="47" y="114" font-size="11" fill="currentColor" opacity="0.75" text-anchor="middle">n = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="387" y="114" font-size="11" fill="currentColor" opacity="0.75" text-anchor="middle">n = 20</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="750" y="114" font-size="12" font-weight="700" fill="#dc2626" text-anchor="end">n = 40 → f(40) = 1681 = 41²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="150" font-size="12" font-weight="600" fill="#166534" text-anchor="middle">the first untested input kills the pattern — finite checks bound nothing; only the step certifies</text>
 </svg>`,
                     },
                   ],
@@ -1619,7 +1619,7 @@ export const chapter01: Chapter = {
     ${Array.from({ length: 15 }, (_, i) => `<line x1="${60 + i * 46}" y1="132" x2="${60 + i * 46}" y2="144"/>`).join('\n    ')}
   </g>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    ${Array.from({ length: 15 }, (_, i) => `<text x="${60 + i * 46}" y="170">${i + 1}</text>`).join('\n    ')}
+    ${Array.from({ length: 15 }, (_, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${60 + i * 46}" y="170">${i + 1}</text>`).join('\n    ')}
   </g>
   <g>
     ${Array.from({ length: 15 }, (_, i) => [4, 7, 8, 11, 14].includes(i + 1) ? `<circle cx="${60 + i * 46}" cy="138" r="6" fill="currentColor"/>` : `<circle cx="${60 + i * 46}" cy="138" r="5" fill="none" stroke="currentColor" stroke-width="1.3"/>`).join('\n    ')}
@@ -1627,9 +1627,9 @@ export const chapter01: Chapter = {
   <circle cx="198" cy="138" r="13" fill="none" stroke="#ea580c" stroke-width="2"/>
   <!-- annotation arrow aimed at the ring centre (198,138); the tip stops on the ring edge (r = 13, clearance 0.6) -->
   <line x1="140" y1="98" x2="187" y2="130" stroke="currentColor" stroke-width="1.3" marker-end="url(#lnp-arrow)"/>
-  <text x="320" y="88" font-size="12.5" fill="currentColor">the sweep stops at the first member of A — the least element</text>
-  <text x="130" y="205" font-size="12" fill="currentColor" text-anchor="middle">filled dots: members of A</text>
-  <text x="450" y="205" font-size="12" fill="currentColor" opacity="0.85" text-anchor="middle">the empty set has no sweep to run — hence “nonempty”</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="88" font-size="12.5" fill="currentColor">the sweep stops at the first member of A — the least element</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="205" font-size="12" fill="currentColor" text-anchor="middle">filled dots: members of A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="205" font-size="12" fill="currentColor" opacity="0.85" text-anchor="middle">the empty set has no sweep to run — hence “nonempty”</text>
 </svg>`,
         },
         {
@@ -1872,18 +1872,18 @@ export const chapter01: Chapter = {
     ${Array.from({ length: 5 }, (_, i) => `<rect x="90" y="${20 + 58 * i}" width="330" height="42" rx="8"${i === 4 ? ' fill="#ea580c" fill-opacity="0.12" stroke="#ea580c" stroke-width="2"' : ''}/>`).join('\n    ')}
   </g>
   <g font-size="16" fill="currentColor" text-anchor="middle">
-    ${['3 + 4', 'S(3 + 3)', 'S(S(3 + 2))', 'S(S(S(3 + 1)))', 'S(S(S(S(3))))'].map((t, i) => `<text x="255" y="${20 + 58 * i + 27}">${t}</text>`).join('\n    ')}
+    ${['3 + 4', 'S(3 + 3)', 'S(S(3 + 2))', 'S(S(S(3 + 1)))', 'S(S(S(S(3))))'].map((t, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="255" y="${20 + 58 * i + 27}">${t}</text>`).join('\n    ')}
   </g>
   <g font-size="11" fill="currentColor" opacity="0.75" text-anchor="end">
-    ${['0 S\u2019s', '1 S', '2 S\u2019s', '3 S\u2019s', '4 S\u2019s'].map((t, i) => `<text x="70" y="${20 + 58 * i + 27}">${t}</text>`).join('\n    ')}
+    ${['0 S\u2019s', '1 S', '2 S\u2019s', '3 S\u2019s', '4 S\u2019s'].map((t, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="${20 + 58 * i + 27}">${t}</text>`).join('\n    ')}
   </g>
   <g stroke="currentColor" stroke-width="1.2">
     ${Array.from({ length: 4 }, (_, i) => `<line x1="255" y1="${20 + 58 * i + 44}" x2="255" y2="${20 + 58 * (i + 1) - 2}" marker-end="url(#unroll-arrow)"/>`).join('\n    ')}
   </g>
   <g font-size="12" fill="currentColor" opacity="0.85">
-    ${['rule 2 peels one successor off 4', 'rule 2 peels one successor off 3', 'rule 2 peels one successor off 2', 'the second argument is 1 — the base rule fires', 'four S\u2019s wrap 3 — the value is 7'].map((t, i) => `<text x="445" y="${20 + 58 * i + 26}">${t}</text>`).join('\n    ')}
+    ${['rule 2 peels one successor off 4', 'rule 2 peels one successor off 3', 'rule 2 peels one successor off 2', 'the second argument is 1 — the base rule fires', 'four S\u2019s wrap 3 — the value is 7'].map((t, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="445" y="${20 + 58 * i + 26}">${t}</text>`).join('\n    ')}
   </g>
-  <text x="380" y="322" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">each peel adds one S; the base rule fires at 3 + 1; four S\u2019s wrap 3 — the value is 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="322" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">each peel adds one S; the base rule fires at 3 + 1; four S\u2019s wrap 3 — the value is 7</text>
 </svg>`,
         },
         {
@@ -2091,19 +2091,19 @@ export const chapter01: Chapter = {
     ${Array.from({ length: 4 }, (_, i) => `<rect x="100" y="${18 + 62 * i}" width="320" height="44" rx="8"${i === 3 ? ' fill="#ea580c" fill-opacity="0.12" stroke="#ea580c" stroke-width="2"' : ''}/>`).join('\n    ')}
   </g>
   <g font-size="16" fill="currentColor" text-anchor="middle">
-    ${['add(4, 3)', 'S(add(4, 2))', 'S(S(add(4, 1)))', 'S(S(S(4)))'].map((t, i) => `<text x="260" y="${18 + 62 * i + 27}">${t}</text>`).join('\n    ')}
+    ${['add(4, 3)', 'S(add(4, 2))', 'S(S(add(4, 1)))', 'S(S(S(4)))'].map((t, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="${18 + 62 * i + 27}">${t}</text>`).join('\n    ')}
   </g>
   <g font-size="11" fill="currentColor" opacity="0.75" text-anchor="end">
-    ${['0 S\u2019s', '1 S', '2 S\u2019s', '3 S\u2019s'].map((t, i) => `<text x="84" y="${18 + 62 * i + 27}">${t}</text>`).join('\n    ')}
+    ${['0 S\u2019s', '1 S', '2 S\u2019s', '3 S\u2019s'].map((t, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="${18 + 62 * i + 27}">${t}</text>`).join('\n    ')}
   </g>
   <g stroke="currentColor" stroke-width="1.2">
     ${Array.from({ length: 3 }, (_, i) => `<line x1="260" y1="${18 + 62 * i + 46}" x2="260" y2="${18 + 62 * (i + 1) - 2}" marker-end="url(#unroll43-a)"/>`).join('\n    ')}
   </g>
   <g font-size="12" fill="currentColor" opacity="0.85">
-    ${['rule 2 peels one successor off 3', 'rule 2 peels one successor off 2', 'the second argument is 1 — rule 1 fires'].map((t, i) => `<text x="450" y="${18 + 62 * i + 26}">${t}</text>`).join('\n    ')}
+    ${['rule 2 peels one successor off 3', 'rule 2 peels one successor off 2', 'the second argument is 1 — rule 1 fires'].map((t, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="${18 + 62 * i + 26}">${t}</text>`).join('\n    ')}
   </g>
-  <text x="450" y="${18 + 62 * 3 + 26}" font-size="12" fill="#16a34a">run the steps: 4 → 5 → 6 → 7</text>
-  <text x="380" y="288" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">two peels and a base — three applications of S wrap the 4 — the value is 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="${18 + 62 * 3 + 26}" font-size="12" fill="#16a34a">run the steps: 4 → 5 → 6 → 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="288" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">two peels and a base — three applications of S wrap the 4 — the value is 7</text>
 </svg>`,
                     },
                   ],
@@ -2131,19 +2131,19 @@ export const chapter01: Chapter = {
     ${Array.from({ length: 4 }, (_, i) => `<rect x="60" y="${18 + 62 * i}" width="330" height="44" rx="8"${i === 3 ? ' fill="#ea580c" fill-opacity="0.12" stroke="#ea580c" stroke-width="2"' : ''}/>`).join('\n    ')}
   </g>
   <g font-size="11" fill="currentColor" opacity="0.75" text-anchor="end">
-    ${['rule 2', 'rule 2', 'rule 2', 'rule 1'].map((t, i) => `<text x="48" y="${18 + 62 * i + 27}">${t}</text>`).join('\n    ')}
+    ${['rule 2', 'rule 2', 'rule 2', 'rule 1'].map((t, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="${18 + 62 * i + 27}">${t}</text>`).join('\n    ')}
   </g>
   <g font-size="15" fill="currentColor" text-anchor="middle">
-    ${['mul(3, 4) = add(mul(3, 3), 3)', 'mul(3, 3) = add(mul(3, 2), 3)', 'mul(3, 2) = add(mul(3, 1), 3)', 'mul(3, 1) = 3'].map((t, i) => `<text x="225" y="${18 + 62 * i + 27}">${t}</text>`).join('\n    ')}
+    ${['mul(3, 4) = add(mul(3, 3), 3)', 'mul(3, 3) = add(mul(3, 2), 3)', 'mul(3, 2) = add(mul(3, 1), 3)', 'mul(3, 1) = 3'].map((t, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="225" y="${18 + 62 * i + 27}">${t}</text>`).join('\n    ')}
   </g>
   <g stroke="currentColor" stroke-width="1.2">
     ${Array.from({ length: 3 }, (_, i) => `<line x1="225" y1="${18 + 62 * i + 46}" x2="225" y2="${18 + 62 * (i + 1) - 2}" marker-end="url(#mul34-a)"/>`).join('\n    ')}
   </g>
   <g font-size="12" fill="#16a34a">
-    ${['climb: add(9, 3) = 12', 'climb: add(6, 3) = 9', 'climb: add(3, 3) = 6'].map((t, i) => `<text x="415" y="${18 + 62 * i + 26}">${t}</text>`).join('\n    ')}
+    ${['climb: add(9, 3) = 12', 'climb: add(6, 3) = 9', 'climb: add(3, 3) = 6'].map((t, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="${18 + 62 * i + 26}">${t}</text>`).join('\n    ')}
   </g>
-  <text x="415" y="${18 + 62 * 3 + 26}" font-size="12" fill="currentColor" opacity="0.85">one copy of 3 is 3 — the ground floor</text>
-  <text x="380" y="288" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">down the unpack, up the climb: 3, 6, 9, 12 — one more 3 added at each link</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="${18 + 62 * 3 + 26}" font-size="12" fill="currentColor" opacity="0.85">one copy of 3 is 3 — the ground floor</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="288" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">down the unpack, up the climb: 3, 6, 9, 12 — one more 3 added at each link</text>
 </svg>`,
                     },
                   ],
@@ -2245,15 +2245,15 @@ export const chapter01: Chapter = {
       <path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/>
     </marker>
   </defs>
-  <text x="380" y="36" font-size="12.5" fill="currentColor" text-anchor="middle">every n ≥ 24 is formable: n − 4 ≥ 24 is formable by the hypothesis — add one 4-stamp</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="36" font-size="12.5" fill="currentColor" text-anchor="middle">every n ≥ 24 is formable: n − 4 ≥ 24 is formable by the hypothesis — add one 4-stamp</text>
   <path d="M 506 117 Q 402 48 298 117" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#stamp49-a)"/>
-  <text x="402" y="58" font-size="12.5" fill="currentColor" text-anchor="middle">the strong step: n − 4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="402" y="58" font-size="12.5" fill="currentColor" text-anchor="middle">the strong step: n − 4</text>
   <line x1="60" y1="130" x2="672" y2="130" stroke="currentColor" stroke-width="1.5"/>
   <g stroke="currentColor" stroke-width="1.2">
     ${Array.from({ length: 11 }, (_, i) => `<line x1="${90 + i * 52}" y1="124" x2="${90 + i * 52}" y2="136"/>`).join('\n    ')}
   </g>
   <g font-size="12" fill="currentColor" text-anchor="middle">
-    ${Array.from({ length: 11 }, (_, i) => `<text x="${90 + i * 52}" y="160">${20 + i}</text>`).join('\n    ')}
+    ${Array.from({ length: 11 }, (_, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${90 + i * 52}" y="160">${20 + i}</text>`).join('\n    ')}
   </g>
   <g>
     ${Array.from({ length: 11 }, (_, i) => {
@@ -2265,8 +2265,8 @@ export const chapter01: Chapter = {
     }).join('\n    ')}
   </g>
   <path d="M 286 176 L 286 182 L 466 182 L 466 176" fill="none" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="376" y="198" font-size="11.5" fill="#166534" text-anchor="middle">the four verified bases: 24, 25, 26, 27</text>
-  <text x="246" y="218" font-size="11.5" fill="#dc2626" text-anchor="middle">23: 23 − 9t = 23, 14, 5 — never a multiple of 4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="376" y="198" font-size="11.5" fill="#166534" text-anchor="middle">the four verified bases: 24, 25, 26, 27</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="246" y="218" font-size="11.5" fill="#dc2626" text-anchor="middle">23: 23 − 9t = 23, 14, 5 — never a multiple of 4</text>
 </svg>`,
                     },
                   ],
@@ -2295,9 +2295,9 @@ export const chapter01: Chapter = {
     </marker>
   </defs>
   <g font-size="16" fill="currentColor" text-anchor="middle">
-    <text x="380" y="73">induction</text>
-    <text x="165" y="258" font-size="14.5">least-number principle</text>
-    <text x="595" y="258">strong induction</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="73">induction</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="165" y="258" font-size="14.5">least-number principle</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="595" y="258">strong induction</text>
   </g>
   <g stroke="currentColor" stroke-width="1.5" fill="none">
     <rect x="270" y="40" width="220" height="52" rx="10"/>
@@ -2306,14 +2306,14 @@ export const chapter01: Chapter = {
   </g>
   <path d="M 285 96 C 240 130, 215 180, 224 219" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#eqtri-a)"/>
   <path d="M 250 219 C 270 178, 300 132, 336 98" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#eqtri-a)"/>
-  <text x="196" y="152" font-size="12.5" fill="currentColor" text-anchor="middle">(i)</text>
-  <text x="322" y="152" font-size="12.5" fill="currentColor" text-anchor="middle">(iii)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="152" font-size="12.5" fill="currentColor" text-anchor="middle">(i)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="322" y="152" font-size="12.5" fill="currentColor" text-anchor="middle">(iii)</text>
   <path d="M 465 96 C 492 140, 505 180, 513 219" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#eqtri-a)"/>
   <path d="M 556 219 C 534 170, 510 132, 482 99" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#eqtri-a)"/>
-  <text x="390" y="148" font-size="12.5" fill="currentColor" text-anchor="middle">(ii)</text>
-  <text x="390" y="166" font-size="11" fill="currentColor" opacity="0.75" text-anchor="middle">the conjunction Q(n)</text>
-  <text x="570" y="184" font-size="11" fill="currentColor" opacity="0.75">immediate from the definitions</text>
-  <text x="380" y="304" font-size="11.5" fill="currentColor" opacity="0.85" text-anchor="middle">(i), (ii), (iii) name the parts of Exercise L6; the dashed arrow is the strong-back-to-weak direction</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="148" font-size="12.5" fill="currentColor" text-anchor="middle">(ii)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="166" font-size="11" fill="currentColor" opacity="0.75" text-anchor="middle">the conjunction Q(n)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="184" font-size="11" fill="currentColor" opacity="0.75">immediate from the definitions</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="304" font-size="11.5" fill="currentColor" opacity="0.85" text-anchor="middle">(i), (ii), (iii) name the parts of Exercise L6; the dashed arrow is the strong-back-to-weak direction</text>
 </svg>`,
                     },
                   ],
@@ -2344,22 +2344,22 @@ export const chapter01: Chapter = {
     ${Array.from({ length: 4 }, (_, i) => `<rect x="60" y="${18 + 58 * i}" width="300" height="44" rx="8"${i === 2 ? ' fill="#ea580c" fill-opacity="0.12" stroke="#ea580c" stroke-width="2"' : i === 3 ? ' fill="#16a34a" fill-opacity="0.08" stroke="#16a34a" stroke-width="2"' : ''}/>`).join('\n    ')}
   </g>
   <g font-size="15" fill="currentColor" text-anchor="middle">
-    ${['100 = 89 + 11', '11 = 8 + 3', '3 — itself a Fibonacci ✓', '100 = 89 + 8 + 3 ✓'].map((t, i) => `<text x="210" y="${18 + 58 * i + 27}">${t}</text>`).join('\n    ')}
+    ${['100 = 89 + 11', '11 = 8 + 3', '3 — itself a Fibonacci ✓', '100 = 89 + 8 + 3 ✓'].map((t, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="${18 + 58 * i + 27}">${t}</text>`).join('\n    ')}
   </g>
   <g stroke="currentColor" stroke-width="1.2">
     ${Array.from({ length: 3 }, (_, i) => `<line x1="210" y1="${18 + 58 * i + 46}" x2="210" y2="${18 + 58 * (i + 1) - 2}" marker-end="url(#zeck-a)"/>`).join('\n    ')}
   </g>
   <g font-size="11.5" fill="currentColor" opacity="0.85">
-    <text x="390" y="${18 + 0 * 58 + 18}">largest Fibonacci ≤ 100 is the 11th: 89</text>
-    <text x="390" y="${18 + 0 * 58 + 34}">remainder 11 is below the 10th, 55</text>
-    <text x="390" y="${18 + 1 * 58 + 18}">largest Fibonacci ≤ 11 is the 6th: 8</text>
-    <text x="390" y="${18 + 1 * 58 + 34}">remainder 3 is below the 5th, 5</text>
-    <text x="390" y="${18 + 2 * 58 + 18}">no picking needed — the remainder</text>
-    <text x="390" y="${18 + 2 * 58 + 34}">is already a Fibonacci value</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${18 + 0 * 58 + 18}">largest Fibonacci ≤ 100 is the 11th: 89</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${18 + 0 * 58 + 34}">remainder 11 is below the 10th, 55</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${18 + 1 * 58 + 18}">largest Fibonacci ≤ 11 is the 6th: 8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${18 + 1 * 58 + 34}">remainder 3 is below the 5th, 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${18 + 2 * 58 + 18}">no picking needed — the remainder</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${18 + 2 * 58 + 34}">is already a Fibonacci value</text>
   </g>
   <g font-size="11.5" fill="#166534">
-    <text x="390" y="${18 + 3 * 58 + 18}">picks at ranks 11, 6, 4 — no two consecutive:</text>
-    <text x="390" y="${18 + 3 * 58 + 34}">the gaps 5 and 2 are both ≥ 2 ✓</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${18 + 3 * 58 + 18}">picks at ranks 11, 6, 4 — no two consecutive:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${18 + 3 * 58 + 34}">the gaps 5 and 2 are both ≥ 2 ✓</text>
   </g>
 </svg>`,
                     },

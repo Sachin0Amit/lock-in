@@ -61,7 +61,7 @@ const mech2ATxt = (
   x: number, y: number, s: string,
   size = 13, color = c21.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const mech2ALine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -301,7 +301,7 @@ const mech2ASupports = (o: { aria: string }): string => {
   // pin (top-middle): surface + triangle + two arrows
   parts.push(mech2ALine(280, 168, 380, 168, c21.ink, 2.5))
   for (let x = 288; x < 380; x += 22) parts.push(mech2ALine(x, 168, x - 8, 158, c21.teal, 1.6))
-  parts.push(`<polygon points="330,138 316,168 344,168" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.4"/>`)
+  parts.push(`<polygon points="330,138 316,168 344,168" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
   parts.push(mech2AArrow(330, 138, 330, 104, c21.orange, 2.6))
   parts.push(mech2AArrow(330, 138, 366, 138, c21.orange, 2.6))
   label(330, 'pin / hinge', '2 unknowns', 'two force components')
@@ -326,14 +326,14 @@ const mech2ASupports = (o: { aria: string }): string => {
   parts.push(mech2AArrow(110, 318, 82, 330, c21.orange, 2.4))
   label2(110, 'ball-and-socket', '3 unknowns', 'three force components')
   // journal bearing (bottom-middle): block + shaft + two radial arrows
-  parts.push(`<rect x="296" y="316" width="68" height="40" rx="6" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2.4"/>`)
+  parts.push(`<rect x="296" y="316" width="68" height="40" rx="6" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2"/>`)
   parts.push(mech2ALine(260, 336, 400, 336, c21.ink, 3.4))
   parts.push(mech2AArrow(330, 316, 330, 292, c21.orange, 2.4))
   parts.push(mech2AArrow(330, 316, 356, 326, c21.orange, 2.4))
   label2(330, 'journal bearing', '2 unknowns', 'radial forces, no axial')
   // thrust bearing (bottom-right): stepped collar + shaft + three arrows
-  parts.push(`<rect x="506" y="312" width="30" height="48" rx="4" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2.4"/>`)
-  parts.push(`<rect x="536" y="322" width="34" height="28" rx="4" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.4"/>`)
+  parts.push(`<rect x="506" y="312" width="30" height="48" rx="4" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2"/>`)
+  parts.push(`<rect x="536" y="322" width="34" height="28" rx="4" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
   parts.push(mech2ALine(476, 336, 606, 336, c21.ink, 3.4))
   parts.push(mech2AArrow(566, 322, 566, 294, c21.orange, 2.4))
   parts.push(mech2AArrow(566, 322, 592, 332, c21.orange, 2.4))
@@ -362,7 +362,7 @@ const mech2ABoom = (o: { aria: string; tLab?: string; oLab?: string; note?: stri
   const parts: string[] = []
   // wall plane y = 0 as a tinted parallelogram (x from −2.7 to 2.7, z from −0.6 to 4.7)
   const w1 = pr(-2.7, 0, -0.6), w2 = pr(2.7, 0, -0.6), w3 = pr(2.7, 0, 4.7), w4 = pr(-2.7, 0, 4.7)
-  parts.push(`<polygon points="${w1[0].toFixed(1)},${w1[1].toFixed(1)} ${w2[0].toFixed(1)},${w2[1].toFixed(1)} ${w3[0].toFixed(1)},${w3[1].toFixed(1)} ${w4[0].toFixed(1)},${w4[1].toFixed(1)}" fill="${c21.panel}" fill-opacity="0.3" stroke="${c21.green}" stroke-width="2.2"/>`)
+  parts.push(`<polygon points="${w1[0].toFixed(1)},${w1[1].toFixed(1)} ${w2[0].toFixed(1)},${w2[1].toFixed(1)} ${w3[0].toFixed(1)},${w3[1].toFixed(1)} ${w4[0].toFixed(1)},${w4[1].toFixed(1)}" fill="${c21.panel}" fill-opacity="0.3" stroke="${c21.green}" stroke-width="2"/>`)
   parts.push(mech2ATxt(196, 70, 'wall plane (y = 0)', 12, c21.tealInk))
   // anchors
   parts.push(mech2ADot(Bs[0], Bs[1], c21.ink, 4.5))
@@ -409,7 +409,7 @@ const mech2ABeamFbd = (o: { aria: string }): string => {
   const parts: string[] = []
   parts.push(mech2ALine(xA, y0, xB, y0, c21.ink, 4))
   // pin A: triangle + ground
-  parts.push(`<polygon points="${xA},${y0} ${xA - 15},${y0 + 30} ${xA + 15},${y0 + 30}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.4"/>`)
+  parts.push(`<polygon points="${xA},${y0} ${xA - 15},${y0 + 30} ${xA + 15},${y0 + 30}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
   parts.push(mech2ALine(xA - 26, y0 + 32, xA + 26, y0 + 32, c21.ink, 2.4))
   for (let x = xA - 20; x < xA + 26; x += 18) parts.push(mech2ALine(x, y0 + 32, x - 8, y0 + 42, c21.teal, 1.6))
   parts.push(mech2ATxt(xA - 18, y0 - 62, 'pin A', 12, c21.tealInk, 'end'))
@@ -1498,7 +1498,7 @@ const mech2BTxt = (
   x: number, y: number, s: string,
   size = 13, color = c21.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const mech2BLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1551,7 +1551,7 @@ const mech2BCouple = (cx: number, cy: number, r: number, color = c21.orange, w =
 /** pin support: triangle apex at (x, y) with hatched ground */
 const mech2BPin = (x: number, y: number): string[] => {
   const p: string[] = []
-  p.push(`<polygon points="${x},${y} ${x - 13},${y + 20} ${x + 13},${y + 20}" fill="${c21.paper}" stroke="${c21.green}" stroke-width="2.4"/>`)
+  p.push(`<polygon points="${x},${y} ${x - 13},${y + 20} ${x + 13},${y + 20}" fill="${c21.paper}" stroke="${c21.green}" stroke-width="2"/>`)
   p.push(mech2BLine(x - 22, y + 20, x + 22, y + 20, c21.ink, 2.2))
   for (let i = -18; i <= 18; i += 9) p.push(mech2BLine(x + i, y + 20, x + i - 7, y + 29, c21.teal, 1.4))
   return p
@@ -1560,7 +1560,7 @@ const mech2BPin = (x: number, y: number): string[] => {
 /** roller support: triangle on two circles with hatched ground */
 const mech2BRoller = (x: number, y: number): string[] => {
   const p: string[] = []
-  p.push(`<polygon points="${x},${y} ${x - 12},${y + 17} ${x + 12},${y + 17}" fill="${c21.paper}" stroke="${c21.green}" stroke-width="2.4"/>`)
+  p.push(`<polygon points="${x},${y} ${x - 12},${y + 17} ${x + 12},${y + 17}" fill="${c21.paper}" stroke="${c21.green}" stroke-width="2"/>`)
   p.push(mech2BCircle(x - 7, y + 24, 5.5, c21.paper, c21.green, 2))
   p.push(mech2BCircle(x + 7, y + 24, 5.5, c21.paper, c21.green, 2))
   p.push(mech2BLine(x - 22, y + 31, x + 22, y + 31, c21.ink, 2.2))
@@ -1599,7 +1599,7 @@ const mech2BConcept = (o: { aria: string }): string => {
     pts.push(`${(x0 + u * (x1 - x0)).toFixed(1)},${(yB - wAt(u)).toFixed(1)}`)
   }
   pts.push(`${x1},${yB}`)
-  parts.push(`<polygon points="${pts.join(' ')}" fill="${c21.panel}" fill-opacity="0.9" stroke="${c21.green}" stroke-width="2.4"/>`)
+  parts.push(`<polygon points="${pts.join(' ')}" fill="${c21.panel}" fill-opacity="0.9" stroke="${c21.green}" stroke-width="2"/>`)
   // faint vertical strips hinting at the slicing
   for (let i = 1; i < 10; i++) {
     const u = i / 10
@@ -1608,7 +1608,7 @@ const mech2BConcept = (o: { aria: string }): string => {
   // the highlighted strip at u = 0.42
   const su = 0.42, sw = 0.055
   const sx = x0 + su * (x1 - x0), sx2 = x0 + (su + sw) * (x1 - x0)
-  parts.push(`<rect x="${sx.toFixed(1)}" y="${(yB - wAt(su + sw / 2)).toFixed(1)}" width="${(sx2 - sx).toFixed(1)}" height="${wAt(su + sw / 2).toFixed(1)}" fill="${c21.panel2}" stroke="${c21.amber}" stroke-width="2.2"/>`)
+  parts.push(`<rect x="${sx.toFixed(1)}" y="${(yB - wAt(su + sw / 2)).toFixed(1)}" width="${(sx2 - sx).toFixed(1)}" height="${wAt(su + sw / 2).toFixed(1)}" fill="${c21.panel2}" stroke="${c21.amber}" stroke-width="2"/>`)
   parts.push(mech2BLine(sx, yB - wAt(su + sw / 2) - 34, sx, yB - wAt(su + sw / 2) - 2, c21.amber, 1.6, '4 3'))
   parts.push(mech2BTxt(sx - 14, yB - wAt(su + sw / 2) - 38, 'strip: force ≈ w(x)·dx', 12, c21.amber, 'end'))
   // the beam
@@ -1644,7 +1644,7 @@ const mech2BShapes = (o: { aria: string }): string => {
     parts.push(mech2BLine(xl - 12, yB, xr + 12, yB, c21.green, 3))
     // vertical intensity arrows inside each shape
     if (i === 0) {
-      parts.push(`<rect x="${xl}" y="${yB - h0}" width="${L}" height="${h0}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
+      parts.push(`<rect x="${xl}" y="${yB - h0}" width="${L}" height="${h0}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
       for (let k = 0; k < 4; k++) {
         const ax = xl + 18 + k * ((L - 36) / 3)
         parts.push(mech2BArrow(ax, yB - h0 + 6, ax, yB - 6, c21.amber, 1.8))
@@ -1654,7 +1654,7 @@ const mech2BShapes = (o: { aria: string }): string => {
       parts.push(mech2BTxt(cx, 96, 'R = w₀L', 12.5, c21.orange))
       parts.push(mech2BTxt(cx, 308, 'at L/2', 12, c21.tealInk))
     } else if (i === 1) {
-      parts.push(`<polygon points="${xl},${yB - h0} ${xl},${yB} ${xr},${yB}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
+      parts.push(`<polygon points="${xl},${yB - h0} ${xl},${yB} ${xr},${yB}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
       for (let k = 0; k < 4; k++) {
         const u = 0.14 + k * 0.21
         const ax = xl + u * L
@@ -1672,7 +1672,7 @@ const mech2BShapes = (o: { aria: string }): string => {
         ptsP.push(`${(xl + u * L).toFixed(1)},${(yB - h0 * (1 - u * u)).toFixed(1)}`)
       }
       ptsP.push(`${xr},${yB}`)
-      parts.push(`<polygon points="${ptsP.join(' ')}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
+      parts.push(`<polygon points="${ptsP.join(' ')}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
       for (let k = 0; k < 4; k++) {
         const u = 0.16 + k * 0.2
         const ax = xl + u * L
@@ -1702,12 +1702,12 @@ const mech2BSignature = (o: { aria: string }): string => {
   const xm = (m: number): number => x0 + m * s
   const parts: string[] = []
   // the two load blocks
-  parts.push(`<rect x="${xm(0)}" y="${yB - 600 * kH}" width="${4 * s}" height="${600 * kH}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
+  parts.push(`<rect x="${xm(0)}" y="${yB - 600 * kH}" width="${4 * s}" height="${600 * kH}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
   for (let k = 0; k < 5; k++) {
     const ax = xm(0.35 + k * 0.82)
     parts.push(mech2BArrow(ax, yB - 600 * kH + 5, ax, yB - 5, c21.amber, 1.8))
   }
-  parts.push(`<polygon points="${xm(4)},${yB - 1200 * kH} ${xm(4)},${yB} ${xm(8)},${yB}" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2.2"/>`)
+  parts.push(`<polygon points="${xm(4)},${yB - 1200 * kH} ${xm(4)},${yB} ${xm(8)},${yB}" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2"/>`)
   for (let k = 0; k < 4; k++) {
     const u = 0.16 + k * 0.21
     const ax = xm(4 + u * 4)
@@ -1756,7 +1756,7 @@ const mech2BCantileverTri = (o: { aria: string }): string => {
   const xm = (m: number): number => x0 + m * s
   const parts: string[] = []
   parts.push(...mech2BWall(x0, 120, 330))
-  parts.push(`<polygon points="${xm(0)},${yB} ${xm(3)},${yB} ${xm(3)},${yB - 1200 * kH}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
+  parts.push(`<polygon points="${xm(0)},${yB} ${xm(3)},${yB} ${xm(3)},${yB - 1200 * kH}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
   for (let k = 0; k < 4; k++) {
     const u = 0.18 + k * 0.21
     const ax = xm(u * 3)
@@ -1797,11 +1797,11 @@ const mech2BTrapezoid = (o: { aria: string; note?: string }): string => {
     const xEnd = x0 + 5 * s
     const hSteep = 750 * kH, hShallow = 300 * kH
     if (mode === 1) {
-      parts.push(`<rect x="${x0}" y="${yB - hShallow}" width="${5 * s}" height="${hShallow}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
-      parts.push(`<polygon points="${x0},${yB - hSteep} ${xEnd},${yB - hShallow} ${x0},${yB - hShallow}" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2.2"/>`)
+      parts.push(`<rect x="${x0}" y="${yB - hShallow}" width="${5 * s}" height="${hShallow}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
+      parts.push(`<polygon points="${x0},${yB - hSteep} ${xEnd},${yB - hShallow} ${x0},${yB - hShallow}" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2"/>`)
     } else {
-      parts.push(`<polygon points="${x0},${yB - hSteep} ${xEnd},${yB} ${x0},${yB}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
-      parts.push(`<polygon points="${x0},${yB} ${xEnd},${yB - hShallow} ${xEnd},${yB}" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2.2"/>`)
+      parts.push(`<polygon points="${x0},${yB - hSteep} ${xEnd},${yB} ${x0},${yB}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
+      parts.push(`<polygon points="${x0},${yB} ${xEnd},${yB - hShallow} ${xEnd},${yB}" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2"/>`)
     }
     parts.push(mech2BLine(x0 - 10, yB, xEnd + 10, yB, c21.green, 3))
     parts.push(mech2BTxt(x0 - 8, yB - hSteep + 4, '750', 11.5, c21.ink, 'end'))
@@ -1878,10 +1878,10 @@ const mech2BSpandrel = (o: { aria: string }): string => {
     pts.push(`${xm(m).toFixed(1)},${(yB - wAt(m) * kH).toFixed(1)}`)
   }
   pts.push(`${xm(4)},${yB}`)
-  parts.push(`<polygon points="${pts.join(' ')}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.4"/>`)
+  parts.push(`<polygon points="${pts.join(' ')}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
   // the integration strip at x = 1.2 m
   const sm = 1.2, smW = 0.18
-  parts.push(`<rect x="${xm(sm)}" y="${(yB - wAt(sm + smW / 2) * kH).toFixed(1)}" width="${(smW * s).toFixed(1)}" height="${(wAt(sm + smW / 2) * kH).toFixed(1)}" fill="${c21.panel2}" stroke="${c21.amber}" stroke-width="2.2"/>`)
+  parts.push(`<rect x="${xm(sm)}" y="${(yB - wAt(sm + smW / 2) * kH).toFixed(1)}" width="${(smW * s).toFixed(1)}" height="${(wAt(sm + smW / 2) * kH).toFixed(1)}" fill="${c21.panel2}" stroke="${c21.amber}" stroke-width="2"/>`)
   parts.push(mech2BLine(xm(0), yB, xm(4), yB, c21.green, 3.2))
   parts.push(mech2BTxt(180, 322, 'strip w(x)·dx', 12, c21.amber))
   parts.push(mech2BTxt(xm(4) + 16, yB + 6, 'L = 4 m', 12, c21.tealInk, 'start'))
@@ -1906,7 +1906,7 @@ const mech2BCantCouple = (o: { aria: string }): string => {
   const xm = (m: number): number => x0 + m * s
   const parts: string[] = []
   parts.push(...mech2BWall(x0, 120, 340))
-  parts.push(`<rect x="${xm(0)}" y="${yB - 500 * kH}" width="${4 * s}" height="${500 * kH}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
+  parts.push(`<rect x="${xm(0)}" y="${yB - 500 * kH}" width="${4 * s}" height="${500 * kH}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2"/>`)
   for (let k = 0; k < 5; k++) {
     const ax = xm(0.35 + k * 0.82)
     parts.push(mech2BArrow(ax, yB - 500 * kH + 5, ax, yB - 5, c21.amber, 1.8))

@@ -2278,8 +2278,8 @@ export const lessonGeo202: Lesson = {
                   parts.push(geo22bTxt(125, 258, 'tilts meet ℓ', 11, c22b.red))
                   // panel 2: two great circles through the poles — 2 antipodal meeting points
                   parts.push(geo22bCirc(380, 168, 78, c22b.green, 2.6))
-                  parts.push(`<ellipse cx="380" cy="168" rx="26" ry="78" fill="none" stroke="${c22b.teal}" stroke-width="2.2"/>`)
-                  parts.push(`<ellipse cx="380" cy="168" rx="58" ry="78" fill="none" stroke="${c22b.orange}" stroke-width="2.2"/>`)
+                  parts.push(`<ellipse cx="380" cy="168" rx="26" ry="78" fill="none" stroke="${c22b.teal}" stroke-width="2"/>`)
+                  parts.push(`<ellipse cx="380" cy="168" rx="58" ry="78" fill="none" stroke="${c22b.orange}" stroke-width="2"/>`)
                   parts.push(geo22bDot(380, 90, c22b.red, 4.5))
                   parts.push(geo22bDot(380, 246, c22b.red, 4.5))
                   parts.push(geo22bTxt(380, 78, '2 antipodal points', 11, c22b.red))
@@ -2288,9 +2288,9 @@ export const lessonGeo202: Lesson = {
                   parts.push(geo22bLine(540, 240, 730, 240, c22b.green, 3))
                   parts.push(`<path d="M 540 116 Q 590 124 635 128 Q 688 148 734 230" fill="none" stroke="${c22b.amber}" stroke-width="2" stroke-dasharray="6,5"/>`)
                   parts.push(`<path d="M 730 116 Q 680 124 635 128 Q 582 148 536 230" fill="none" stroke="${c22b.amber}" stroke-width="2" stroke-dasharray="6,5"/>`)
-                  parts.push(`<path d="M 552 196 Q 594 126 635 128 Q 676 126 718 196" fill="none" stroke="${c22b.teal}" stroke-width="2.2"/>`)
-                  parts.push(`<path d="M 566 172 Q 601 130 635 128 Q 669 130 704 172" fill="none" stroke="${c22b.tealInk}" stroke-width="2.2"/>`)
-                  parts.push(`<path d="M 560 100 Q 597 132 635 128 Q 673 132 710 100" fill="none" stroke="${c22b.green}" stroke-width="2.2"/>`)
+                  parts.push(`<path d="M 552 196 Q 594 126 635 128 Q 676 126 718 196" fill="none" stroke="${c22b.teal}" stroke-width="2"/>`)
+                  parts.push(`<path d="M 566 172 Q 601 130 635 128 Q 669 130 704 172" fill="none" stroke="${c22b.tealInk}" stroke-width="2"/>`)
+                  parts.push(`<path d="M 560 100 Q 597 132 635 128 Q 673 132 710 100" fill="none" stroke="${c22b.green}" stroke-width="2"/>`)
                   parts.push(geo22bDot(635, 128, c22b.ink, 4.5))
                   parts.push(geo22bTxt(644.2, 121.1, 'P', 12.5, c22b.ink))
                   parts.push(geo22bTxt(738, 244, 'ℓ', 12.5, c22b.ink))
@@ -2392,7 +2392,7 @@ const geo23Arrow = (
 
 /** labelled position node for the V4 square: circle + two-line label */
 const geo23CircleLbl = (x: number, y: number, top: string, bot: string): string =>
-  `<circle cx="${x}" cy="${y}" r="30" fill="${c23.paper}" stroke="${c23.green}" stroke-width="2.4"/>` +
+  `<circle cx="${x}" cy="${y}" r="30" fill="${c23.paper}" stroke="${c23.green}" stroke-width="2"/>` +
   geo23Txt(x, y - 2, top, 12.5, c23.ink) +
   geo23Txt(x, y + 16, bot, 13.5, c23.orange)
 
@@ -4377,7 +4377,7 @@ export const lessonGeo204: Lesson = {
                     parts.push(geo24Line(V0[0], V0[1], Pext[0], Pext[1], c24.orange, 2.2))
                     parts.push(geo24AngleArc(V0, Pext, V1, 40, c24.orange, 2.4, '30°', c24.orange))
                     // walk-around ring: dashed circular arrow
-                    parts.push(`<path d="M ${cx + 205} ${cy} A 205 205 0 1 1 ${cx - 205} ${cy - 0.01}" fill="none" stroke="${c24.amber}" stroke-width="2.2" stroke-dasharray="8,7"/>`)
+                    parts.push(`<path d="M ${cx + 205} ${cy} A 205 205 0 1 1 ${cx - 205} ${cy - 0.01}" fill="none" stroke="${c24.amber}" stroke-width="2" stroke-dasharray="8,7"/>`)
                     parts.push(geo24Head(cx - 205, cy, 180, c24.amber, 9))
                     parts.push(geo24Txt(cx, 62, 'one lap: 12 × 30° = 360°', 13, c24.amber, 'middle', '700'))
                     parts.push(geo24Txt(cx, 512, 'regular 12-gon: interior 150°, exterior 30°', 13, c24.ink, 'middle', '700'))

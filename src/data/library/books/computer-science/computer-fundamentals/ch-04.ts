@@ -64,7 +64,7 @@ const f41 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf41T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* right-pointing arrow: a line plus a small solid head */
@@ -92,7 +92,7 @@ function cf41CitySvg(): string {
   s.push(cf41T(W / 2, 30, 12, c41.teal, 'middle', 'THE CITY PLAN - ONE BOARD, EVERY DISTRICT LABELLED', true))
   s.push(cf41T(W / 2, 48, 9.5, c41.tealInk, 'middle', 'an ATX-style board to scale: 2.1 px per mm - the Mini-ITX ghost shows the small district on the same land'))
   /* the board outline, mm-true */
-  s.push(`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2.5"/>`)
+  s.push(`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2"/>`)
   s.push(`<line x1="${bx}" y1="60" x2="${bx + bw}" y2="60" stroke="${c41.ink}" stroke-width="1.5"/>`)
   s.push(`<line x1="${bx}" y1="55" x2="${bx}" y2="65" stroke="${c41.ink}" stroke-width="1.5"/>`)
   s.push(`<line x1="${bx + bw}" y1="55" x2="${bx + bw}" y2="65" stroke="${c41.ink}" stroke-width="1.5"/>`)
@@ -113,7 +113,7 @@ function cf41CitySvg(): string {
   s.push(cf41T(221, 178, 9.5, c41.ink, 'middle', 'VRM BANK', true))
   s.push(cf41T(221, 190, 9, c41.tealInk, 'middle', 'the power plant'))
   /* CPU socket, centre-top */
-  s.push(`<rect x="300" y="96" width="126" height="126" rx="6" fill="${c41.white}" stroke="${c41.struct}" stroke-width="2.5"/>`)
+  s.push(`<rect x="300" y="96" width="126" height="126" rx="6" fill="${c41.white}" stroke="${c41.struct}" stroke-width="2"/>`)
   for (let gx = 312; gx <= 414; gx += 14) s.push(`<line x1="${gx}" y1="104" x2="${gx}" y2="214" stroke="${c41.faint}" stroke-width="1.5"/>`)
   for (let gy = 108; gy <= 210; gy += 14) s.push(`<line x1="306" y1="${gy}" x2="420" y2="${gy}" stroke="${c41.faint}" stroke-width="1.5"/>`)
   s.push(cf41T(363, 150, 9.5, c41.ink, 'middle', 'CPU SOCKET', true))
@@ -145,7 +145,7 @@ function cf41CitySvg(): string {
   s.push(cf41T(640, 496, 9, c41.tealInk, 'middle', 'BIOS/UEFI'))
   /* CR2032 coin cell */
   s.push(cf41T(390, 462, 9, c41.ink, 'middle', 'CMOS CELL', true))
-  s.push(`<circle cx="390" cy="498" r="27" fill="${c41.white}" stroke="${c41.teal}" stroke-width="2.5"/>`)
+  s.push(`<circle cx="390" cy="498" r="27" fill="${c41.white}" stroke="${c41.teal}" stroke-width="2"/>`)
   s.push(`<circle cx="390" cy="498" r="18" fill="${c41.panelA}" stroke="${c41.teal}" stroke-width="1.5"/>`)
   s.push(cf41T(390, 495, 9, c41.ink, 'middle', 'CR2032'))
   s.push(cf41T(390, 507, 9, c41.tealInk, 'middle', '3 V'))
@@ -177,7 +177,7 @@ function cf41LadderSvg(): string {
   /* ATX row */
   const aw = 305 * k
   const ah = 244 * k
-  s.push(`<rect x="60" y="80" width="${aw}" height="${ah}" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2.5"/>`)
+  s.push(`<rect x="60" y="80" width="${aw}" height="${ah}" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2"/>`)
   s.push(cf41T(60 + aw / 2, 220, 14, c41.ink, 'middle', 'ATX', true))
   s.push(cf41T(60 + aw / 2, 240, 9.5, c41.tealInk, 'middle', '1995 - Intel'))
   s.push(cf41T(440, 180, 9.5, c41.ink, 'start', '305 x 244 mm'))
@@ -186,7 +186,7 @@ function cf41LadderSvg(): string {
   s.push(cf41T(440, 228, 9.5, c41.tealInk, 'start', '1,098 mm of edge'))
   /* microATX row */
   const mw = 244 * k
-  s.push(`<rect x="60" y="400" width="${mw}" height="${mw}" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2.5"/>`)
+  s.push(`<rect x="60" y="400" width="${mw}" height="${mw}" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2"/>`)
   s.push(cf41T(60 + mw / 2, 528, 13, c41.ink, 'middle', 'microATX', true))
   s.push(cf41T(60 + mw / 2, 548, 9.5, c41.tealInk, 'middle', '1996'))
   s.push(cf41T(360, 500, 9.5, c41.ink, 'start', '244 x 244 mm at most'))
@@ -196,7 +196,7 @@ function cf41LadderSvg(): string {
   s.push(cf41T(360, 564, 9.5, c41.tealInk, 'start', '976 mm of edge'))
   /* Mini-ITX row */
   const iw = 170 * k
-  s.push(`<rect x="60" y="720" width="${iw}" height="${iw}" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2.5"/>`)
+  s.push(`<rect x="60" y="720" width="${iw}" height="${iw}" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2"/>`)
   s.push(cf41T(60 + iw / 2, 806, 12, c41.ink, 'middle', 'Mini-ITX', true))
   s.push(cf41T(60 + iw / 2, 826, 9.5, c41.tealInk, 'middle', '2001 - VIA'))
   s.push(cf41T(278, 780, 9.5, c41.ink, 'start', '170 x 170 mm'))
@@ -235,17 +235,17 @@ function cf41PowerSvg(): string {
   s.push(cf41ArrowR(140, 96, 186, c41.accent))
   s.push(cf41ArrowR(140, 152, 186, c41.accent))
   /* the board strip with VRM and socket */
-  s.push(`<rect x="360" y="70" width="370" height="140" rx="8" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2.5"/>`)
+  s.push(`<rect x="360" y="70" width="370" height="140" rx="8" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2"/>`)
   for (const cx of [390, 420, 450]) s.push(`<rect x="${cx}" y="100" width="24" height="24" rx="4" fill="${c41.white}" stroke="${c41.struct}" stroke-width="2"/>`)
   s.push(cf41T(432, 148, 9.5, c41.ink, 'middle', 'VRM BANK', true))
   s.push(cf41ArrowR(476, 124, 534, c41.conn))
-  s.push(`<rect x="540" y="96" width="120" height="70" rx="6" fill="${c41.white}" stroke="${c41.struct}" stroke-width="2.5"/>`)
+  s.push(`<rect x="540" y="96" width="120" height="70" rx="6" fill="${c41.white}" stroke="${c41.struct}" stroke-width="2"/>`)
   s.push(cf41T(600, 128, 9.5, c41.ink, 'middle', 'CPU SOCKET', true))
   s.push(cf41T(600, 142, 9, c41.tealInk, 'middle', '(stepped down)'))
   s.push(`<line x1="322" y1="96" x2="386" y2="110" stroke="${c41.accent}" stroke-width="2"/>`)
   s.push(`<line x1="322" y1="152" x2="386" y2="136" stroke="${c41.accent}" stroke-width="2"/>`)
   /* the metronome */
-  s.push(`<circle cx="140" cy="265" r="40" fill="${c41.white}" stroke="${c41.teal}" stroke-width="2.5"/>`)
+  s.push(`<circle cx="140" cy="265" r="40" fill="${c41.white}" stroke="${c41.teal}" stroke-width="2"/>`)
   for (let t = 0; t < 12; t++) {
     const a = (t * Math.PI) / 6
     s.push(`<line x1="${(140 + 33 * Math.cos(a)).toFixed(2)}" y1="${(265 + 33 * Math.sin(a)).toFixed(2)}" x2="${(140 + 39 * Math.cos(a)).toFixed(2)}" y2="${(265 + 39 * Math.sin(a)).toFixed(2)}" stroke="${c41.teal}" stroke-width="1.5"/>`)
@@ -279,7 +279,7 @@ function cf41LayersSvg(): string {
   s.push(cf41T(W / 2, 28, 12, c41.teal, 'middle', 'THE BOARD EDGE-ON - SIX COPPER LAYERS AND ONE VIA', true))
   s.push(cf41T(W / 2, 46, 9.5, c41.tealInk, 'middle', 'a modern board commonly carries 6 to 10 copper layers - six are drawn here, with one trace changing levels'))
   /* the slab */
-  s.push(`<rect x="90" y="74" width="470" height="190" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2.5"/>`)
+  s.push(`<rect x="90" y="74" width="470" height="190" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2"/>`)
   s.push(`<rect x="90" y="66" width="470" height="6" fill="${c41.teal}"/>`)
   s.push(cf41T(570, 70, 9, c41.tealInk, 'start', 'solder mask: the colour'))
   const ys = [84, 118, 152, 186, 220, 254]
@@ -295,7 +295,7 @@ function cf41LayersSvg(): string {
   s.push(cf41T(306, 276, 9.5, c41.ink, 'middle', 'THE VIA', true))
   s.push(cf41T(306, 290, 9, c41.tealInk, 'middle', 'a drilled, plated flyover between layers'))
   /* the trace: along L1, down the via, along L4 */
-  s.push(`<polyline points="100,84 268,84 306,186 330,186 545,186" fill="none" stroke="${c41.teal}" stroke-width="2.5"/>`)
+  s.push(`<polyline points="100,84 268,84 306,186 330,186 545,186" fill="none" stroke="${c41.teal}" stroke-width="2"/>`)
   s.push(cf41T(450, 172, 9, c41.tealInk, 'middle', 'a trace changing layers'))
   /* the strip beneath */
   s.push(`<rect x="16" y="316" width="${W - 32}" height="38" rx="8" fill="${c41.panelB}" stroke="${c41.conn}" stroke-width="2"/>`)
@@ -316,7 +316,7 @@ function cf41SolCropSvg(): string {
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f41}" role="img" aria-label="A mini city plan for the labelling drill: a small board rectangle carrying the CPU socket as a square top-centre, two DIMM slots to its right, two PCIe slots along the bottom, the chipset square beside them, the CR2032 coin cell as a small circle bottom-left, and the 24-pin connector on the right edge. Each plot is named by a label to the right of the board: the socket is the processor's plot, the DIMM slots carry memory at 288 pins each, the PCIe slots are where expansion districts ride in, the chipset is the town hall, the CR2032 is the 3-volt coin, and the 24-pin is the main power lead.">`)
   s.push(cf41T(W / 2, 30, 11, c41.teal, 'middle', 'THE PLOTS, LABELLED - A MINI CITY PLAN', true))
-  s.push(`<rect x="50" y="60" width="330" height="210" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2.5"/>`)
+  s.push(`<rect x="50" y="60" width="330" height="210" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2"/>`)
   s.push(`<rect x="150" y="84" width="70" height="70" rx="4" fill="${c41.white}" stroke="${c41.struct}" stroke-width="2"/>`)
   s.push(cf41T(185, 122, 9, c41.ink, 'middle', 'SOCKET', true))
   s.push(`<rect x="270" y="76" width="14" height="120" rx="2" fill="${c41.panelA}" stroke="${c41.accent}" stroke-width="1.8"/>`)
@@ -417,14 +417,14 @@ function cf41SolStackSvg(): string {
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f41}" role="img" aria-label="The trace route for the layer drill: a substrate slab carrying six copper layers labelled L1 through L6, with a vertical plated via drilling through the slab at centre. A teal trace runs along layer 1 from the left, dives down the via, and continues along layer 4 to the right - the label reads, the trace hops from L1 to L4. A note beside the slab says six copper layers, commonly 6 to 10 on a modern board, and the strip beneath calls the via a drilled, plated tube, the flyover between copper layers.">`)
   s.push(cf41T(W / 2, 28, 11, c41.teal, 'middle', 'THE TRACE\'S ROUTE - DOWN THE VIA, ALONG LAYER 4', true))
-  s.push(`<rect x="60" y="70" width="420" height="170" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2.5"/>`)
+  s.push(`<rect x="60" y="70" width="420" height="170" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2"/>`)
   const ys = [84, 114, 144, 174, 204, 234]
   ys.forEach((y, i) => {
     s.push(`<rect x="60" y="${y - 2}" width="420" height="4" fill="${i === 0 || i === 5 ? c41.struct : c41.mid}"/>`)
     s.push(cf41T(54, y + 3, 9, c41.tealInk, 'end', `L${i + 1}`))
   })
   s.push(`<rect x="240" y="78" width="12" height="162" rx="4" fill="${c41.panelB}" stroke="${c41.conn}" stroke-width="2"/>`)
-  s.push(`<polyline points="80,84 234,84 246,174 470,174" fill="none" stroke="${c41.teal}" stroke-width="2.5"/>`)
+  s.push(`<polyline points="80,84 234,84 246,174 470,174" fill="none" stroke="${c41.teal}" stroke-width="2"/>`)
   s.push(cf41T(350, 160, 9, c41.tealInk, 'middle', 'the trace hops from L1 to L4'))
   s.push(cf41T(492, 100, 9, c41.tealInk, 'start', 'six copper layers,'))
   s.push(cf41T(492, 114, 9, c41.tealInk, 'start', 'commonly 6 to 10'))
@@ -448,7 +448,7 @@ function cf41SolGhostSvg(): string {
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f41}" role="img" aria-label="The ghost box: the ATX outline of 305 by 244 millimetres drawn as a large rectangle at 1.6 pixels per millimetre, with a dashed Mini-ITX square of 170 by 170 millimetres overlaid at the top-left corner. Dashed divider lines mark the spare land: 135 millimetres of length and 74 millimetres of depth stay free beyond the ghost, and the free region is labelled 45,520 square millimetres. Labels print both areas - the ghost covers 0.388336 of the ATX face - and a strip beneath states that 45,520 of 74,420 square millimetres stays free.">`)
   s.push(cf41T(W / 2, 30, 11, c41.teal, 'middle', 'THE GHOST BOX - MINI-ITX LAND INSIDE THE ATX OUTLINE', true))
   s.push(cf41T(W / 2, 48, 9.5, c41.tealInk, 'middle', 'one scale for both outlines: 1.6 px per mm'))
-  s.push(`<rect x="96" y="70" width="${bw}" height="${bh}" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2.5"/>`)
+  s.push(`<rect x="96" y="70" width="${bw}" height="${bh}" rx="6" fill="${c41.paper}" stroke="${c41.ink}" stroke-width="2"/>`)
   s.push(`<rect x="96" y="70" width="${gw}" height="${gw}" rx="4" fill="${c41.panelA}" stroke="${c41.teal}" stroke-width="2" stroke-dasharray="9 6"/>`)
   s.push(cf41T(232, 200, 12, c41.tealInk, 'middle', 'MINI-ITX', true))
   s.push(cf41T(232, 218, 9.5, c41.ink, 'middle', '170 x 170 mm'))
@@ -984,7 +984,7 @@ const f42 = 'ui-sans-serif, system-ui, sans-serif'
 
 /* text helper — one canonical attribute order so audits can parse labels */
 function cf42T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* round helper for computed trig geometry */
@@ -1023,7 +1023,7 @@ function cf42CycleWheelSvg(): string {
     const rad = (st.a * Math.PI) / 180
     const px = cx + R * Math.cos(rad)
     const py = cy + R * Math.sin(rad)
-    s.push(`<rect x="${cf42R(px - 65)}" y="${cf42R(py - 23)}" width="130" height="46" rx="8" fill="${c42.white}" stroke="${st.col}" stroke-width="2.5"/>`)
+    s.push(`<rect x="${cf42R(px - 65)}" y="${cf42R(py - 23)}" width="130" height="46" rx="8" fill="${c42.white}" stroke="${st.col}" stroke-width="2"/>`)
     s.push(cf42T(px, py - 2, 10.5, c42.ink, 'middle', st.name, true))
     s.push(cf42T(px, py + 15, 9, c42.tealInk, 'middle', st.sub))
   }
@@ -1036,7 +1036,7 @@ function cf42CycleWheelSvg(): string {
     const y1 = cy + RA * Math.sin(a1)
     const x2 = cx + RA * Math.cos(a2)
     const y2 = cy + RA * Math.sin(a2)
-    s.push(`<path d="M ${cf42R(x1)} ${cf42R(y1)} A ${RA} ${RA} 0 0 1 ${cf42R(x2)} ${cf42R(y2)}" fill="none" stroke="${c42.ink}" stroke-width="2.5"/>`)
+    s.push(`<path d="M ${cf42R(x1)} ${cf42R(y1)} A ${RA} ${RA} 0 0 1 ${cf42R(x2)} ${cf42R(y2)}" fill="none" stroke="${c42.ink}" stroke-width="2"/>`)
     /* arrowhead along the clockwise tangent at a2 */
     const tx = Math.cos(a2 + Math.PI / 2)
     const ty = Math.sin(a2 + Math.PI / 2)
@@ -1093,7 +1093,7 @@ function cf42ClockHistorySvg(): string {
   const x05 = xOf(2005)
   const y05 = yOf(5e9)
   const x24 = xOf(2024)
-  s.push(`<polyline points="${cf42R(x71)},${cf42R(y71)} ${cf42R(x00)},${cf42R(y00)} ${cf42R(x05)},${cf42R(y05)} ${cf42R(x24)},${cf42R(y05)}" fill="none" stroke="${c42.accent}" stroke-width="3"/>`)
+  s.push(`<polyline points="${cf42R(x71)},${cf42R(y71)} ${cf42R(x00)},${cf42R(y00)} ${cf42R(x05)},${cf42R(y05)} ${cf42R(x24)},${cf42R(y05)}" fill="none" stroke="${c42.accent}" stroke-width="2.5"/>`)
   /* markers */
   const marks = [
     { x: x71, y: y71, col: c42.struct },
@@ -1130,7 +1130,7 @@ function cf42CoreTeamSvg(): string {
   /* left panel: one core */
   s.push(`<rect x="40" y="60" width="300" height="250" rx="10" fill="${c42.paper}" stroke="${c42.struct}" stroke-width="2"/>`)
   s.push(cf42T(190, 86, 11, c42.ink, 'middle', 'ONE CORE - ONE WORKER', true))
-  s.push(`<rect x="100" y="110" width="180" height="70" rx="8" fill="${c42.white}" stroke="${c42.teal}" stroke-width="2.5"/>`)
+  s.push(`<rect x="100" y="110" width="180" height="70" rx="8" fill="${c42.white}" stroke="${c42.teal}" stroke-width="2"/>`)
   s.push(cf42T(190, 136, 10.5, c42.ink, 'middle', 'ONE CORE', true))
   s.push(cf42T(190, 154, 9, c42.tealInk, 'middle', 'fetch, decode, execute - all its own'))
   s.push(cf42T(190, 171, 9.5, c42.accent, 'middle', '3 GHz', true))
@@ -1227,7 +1227,7 @@ function cf42SolCycleStripSvg(): string {
     { x: 415, name: 'WRITE BACK', sub: 'store the result', col: c42.struct },
   ]
   for (const ch of chips) {
-    s.push(`<rect x="${ch.x}" y="56" width="105" height="56" rx="8" fill="${c42.white}" stroke="${ch.col}" stroke-width="2.5"/>`)
+    s.push(`<rect x="${ch.x}" y="56" width="105" height="56" rx="8" fill="${c42.white}" stroke="${ch.col}" stroke-width="2"/>`)
     s.push(cf42T(ch.x + 52, 78, 9.5, c42.ink, 'middle', ch.name, true))
     s.push(cf42T(ch.x + 52, 96, 9, c42.tealInk, 'middle', ch.sub))
   }
@@ -1366,8 +1366,8 @@ function cf42SolPocketSvg(): string {
   s.push(`<circle cx="345" cy="118" r="11" fill="${c42.white}" stroke="${c42.conn}" stroke-width="2"/>`)
   s.push(cf42T(345, 121, 9, c42.tealInk, 'middle', 'T', true))
   s.push(`<line x1="356" y1="118" x2="392" y2="118" stroke="${c42.ink}" stroke-width="2"/>`)
-  s.push(`<line x1="392" y1="106" x2="392" y2="130" stroke="${c42.ink}" stroke-width="3"/>`)
-  s.push(`<line x1="402" y1="106" x2="402" y2="130" stroke="${c42.ink}" stroke-width="3"/>`)
+  s.push(`<line x1="392" y1="106" x2="392" y2="130" stroke="${c42.ink}" stroke-width="2.5"/>`)
+  s.push(`<line x1="402" y1="106" x2="402" y2="130" stroke="${c42.ink}" stroke-width="2.5"/>`)
   s.push(`<line x1="402" y1="118" x2="425" y2="118" stroke="${c42.ink}" stroke-width="2"/>`)
   s.push(cf42T(402, 152, 9, c42.tealInk, 'middle', 'the capacitor holds the bit as charge'))
   s.push(cf42T(402, 170, 9, c42.tealInk, 'middle', 'charge leaks - it must be refreshed'))
@@ -1810,7 +1810,7 @@ const f43 = 'ui-sans-serif, system-ui, sans-serif'
 /* text helper — one canonical attribute order (x, y, weight, size,
    fill, anchor) so the engine's clip audit can parse every label */
 function cf43T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* ================================================================== */
@@ -1928,8 +1928,8 @@ function cf43CellsSvg(): string {
   s.push(`<rect x="95" y="112" width="30" height="28" rx="4" fill="${c43.white}" stroke="${c43.struct}" stroke-width="2"/>`)
   s.push(cf43T(110, 131, 11, c43.ink, 'middle', 'T', true))
   s.push(`<line x1="110" y1="140" x2="110" y2="170" stroke="${c43.ink}" stroke-width="2"/>`)
-  s.push(`<line x1="85" y1="170" x2="135" y2="170" stroke="${c43.ink}" stroke-width="2.5"/>`)
-  s.push(`<line x1="85" y1="190" x2="135" y2="190" stroke="${c43.ink}" stroke-width="2.5"/>`)
+  s.push(`<line x1="85" y1="170" x2="135" y2="170" stroke="${c43.ink}" stroke-width="2"/>`)
+  s.push(`<line x1="85" y1="190" x2="135" y2="190" stroke="${c43.ink}" stroke-width="2"/>`)
   s.push(cf43T(170, 182, 9.5, c43.tealInk, 'start', 'capacitor'))
   s.push(`<line x1="150" y1="132" x2="150" y2="214" stroke="${c43.warn}" stroke-width="2" stroke-dasharray="5 4"/>`)
   s.push(`<polygon points="146,214 154,214 150,222" fill="${c43.warn}"/>`)
@@ -2082,8 +2082,8 @@ function cf43SolCellSvg(): string {
   s.push(`<rect x="115" y="100" width="30" height="28" rx="4" fill="${c43.white}" stroke="${c43.struct}" stroke-width="2"/>`)
   s.push(cf43T(130, 119, 11, c43.ink, 'middle', 'T', true))
   s.push(`<line x1="130" y1="128" x2="130" y2="150" stroke="${c43.ink}" stroke-width="2"/>`)
-  s.push(`<line x1="105" y1="150" x2="155" y2="150" stroke="${c43.ink}" stroke-width="2.5"/>`)
-  s.push(`<line x1="105" y1="170" x2="155" y2="170" stroke="${c43.ink}" stroke-width="2.5"/>`)
+  s.push(`<line x1="105" y1="150" x2="155" y2="150" stroke="${c43.ink}" stroke-width="2"/>`)
+  s.push(`<line x1="105" y1="170" x2="155" y2="170" stroke="${c43.ink}" stroke-width="2"/>`)
   s.push(cf43T(250, 162, 9.5, c43.tealInk, 'start', 'capacitor - the leaky bucket'))
   s.push(`<line x1="185" y1="132" x2="185" y2="186" stroke="${c43.warn}" stroke-width="2" stroke-dasharray="5 4"/>`)
   s.push(`<polygon points="181,186 189,186 185,194" fill="${c43.warn}"/>`)
@@ -2674,7 +2674,7 @@ const f44 = 'ui-sans-serif, system-ui, sans-serif'
 
 /* text helper — one canonical attribute order so audits can parse labels */
 function cf44T(x: number, y: number, size: number, fill: string, anchor: 'start' | 'middle' | 'end', txt: string, bold = false): string {
-  return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
 /* ------------------------------------------------------------------ */
@@ -2712,7 +2712,7 @@ function cf44BusStripSvg(): string {
   ]
   for (const g of segs) {
     for (const L of lines) {
-      s.push(`<line x1="${g.x0}" y1="${L.y}" x2="${g.x1}" y2="${L.y}" stroke="${L.col}" stroke-width="3"/>`)
+      s.push(`<line x1="${g.x0}" y1="${L.y}" x2="${g.x1}" y2="${L.y}" stroke="${L.col}" stroke-width="2.5"/>`)
       s.push(`<circle cx="${g.x0}" cy="${L.y}" r="3" fill="${L.col}"/>`)
       s.push(`<circle cx="${g.x1}" cy="${L.y}" r="3" fill="${L.col}"/>`)
     }
@@ -2924,7 +2924,7 @@ function cf44SolThreeBusSvg(): string {
     { y: 92, col: c44.conn, name: 'CONTROL - when and how' },
   ]
   for (const r of rows) {
-    s.push(`<line x1="110" y1="${r.y}" x2="350" y2="${r.y}" stroke="${r.col}" stroke-width="3"/>`)
+    s.push(`<line x1="110" y1="${r.y}" x2="350" y2="${r.y}" stroke="${r.col}" stroke-width="2.5"/>`)
     s.push(cf44T(230, r.y - 5, 9, r.col, 'middle', r.name, true))
   }
   const chips = [
@@ -2951,7 +2951,7 @@ function cf44SolWidth30Svg(): string {
   s.push(`<rect x="40" y="56" width="440" height="52" rx="8" fill="${c44.white}" stroke="${c44.warn}" stroke-width="2"/>`)
   s.push(cf44T(W / 2, 78, 10, c44.ink, 'middle', '29 lines name 2^29 = 536,870,912 B = 512 MiB', true))
   s.push(cf44T(W / 2, 96, 9.5, c44.warn, 'middle', 'falls short - half of what is asked'))
-  s.push(`<rect x="40" y="136" width="440" height="52" rx="8" fill="${c44.panelA}" stroke="${c44.accent}" stroke-width="2.5"/>`)
+  s.push(`<rect x="40" y="136" width="440" height="52" rx="8" fill="${c44.panelA}" stroke="${c44.accent}" stroke-width="2"/>`)
   s.push(cf44T(W / 2, 158, 10, c44.ink, 'middle', '30 lines name 2^30 = 1,073,741,824 B = 1 GiB', true))
   s.push(cf44T(W / 2, 176, 9.5, c44.struct, 'middle', 'reaches exactly - the least width that suffices'))
   s.push(`<rect x="40" y="208" width="440" height="36" rx="8" fill="${c44.panelB}" stroke="${c44.conn}" stroke-width="2"/>`)
@@ -3478,7 +3478,7 @@ const c4R = {
 const f4R = 'ui-sans-serif, system-ui, sans-serif'
 
 function cf4RT(x: number, y: number, s: string, size = 11, fill = c4R.ink, anchor = 'middle', weight = 'normal'): string {
-  return `<text x="${x}" y="${y}" font-family="${f4R}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f4R}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 }
 function cf4RBox(x: number, y: number, w: number, h: number, fill: string, stroke: string, rx = 7): string {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`

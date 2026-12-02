@@ -229,8 +229,8 @@ export const chapter03: Chapter = {
     </marker>
   </defs>
   <g font-size="13" fill="currentColor" opacity="0.85">
-    <text x="260" y="30" text-anchor="middle">the machine: divide by 16</text>
-    <text x="620" y="30" text-anchor="middle">the remainder</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="30" text-anchor="middle">the machine: divide by 16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="30" text-anchor="middle">the remainder</text>
   </g>
   <!-- three machine rows -->
   <g fill="none" stroke="currentColor" stroke-width="1.4">
@@ -242,14 +242,14 @@ export const chapter03: Chapter = {
     <rect x="555" y="292" width="130" height="56"/>
   </g>
   <g font-size="16" fill="currentColor" text-anchor="middle">
-    <text x="260" y="86">2025 ÷ 16</text>
-    <text x="260" y="206">126 ÷ 16</text>
-    <text x="260" y="326">7 ÷ 16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="86">2025 ÷ 16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="206">126 ÷ 16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="326">7 ÷ 16</text>
   </g>
   <g font-size="16" fill="currentColor" text-anchor="middle">
-    <text x="620" y="86">r = 9</text>
-    <text x="620" y="206">r = 14 = E</text>
-    <text x="620" y="326">r = 7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="86">r = 9</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="206">r = 14 = E</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="326">r = 7</text>
   </g>
   <!-- quotient carried down -->
   <g stroke="currentColor" stroke-width="1.3">
@@ -257,14 +257,14 @@ export const chapter03: Chapter = {
     <line x1="260" y1="228" x2="260" y2="290" marker-end="url(#cas-arrow)"/>
   </g>
   <g font-size="12" fill="currentColor" opacity="0.85">
-    <text x="274" y="145">quotient</text>
-    <text x="274" y="265">quotient</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="274" y="145">quotient</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="274" y="265">quotient</text>
   </g>
   <!-- the row equations, between the columns -->
   <g font-size="13.5" fill="currentColor" text-anchor="middle">
-    <text x="430" y="84">2025 = 126 × 16 + 9</text>
-    <text x="430" y="204">126 = 7 × 16 + 14</text>
-    <text x="430" y="324">7 = 0 × 16 + 7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="84">2025 = 126 × 16 + 9</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="204">126 = 7 × 16 + 14</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="324">7 = 0 × 16 + 7</text>
   </g>
   <!-- remainder column wired to the read-upward arrow -->
   <g stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.7">
@@ -273,8 +273,8 @@ export const chapter03: Chapter = {
     <line x1="685" y1="320" x2="786" y2="320"/>
   </g>
   <line x1="800" y1="330" x2="800" y2="96" stroke="currentColor" stroke-width="1.4" marker-end="url(#cas-arrow)"/>
-  <text x="800" y="50" font-size="13" fill="currentColor" text-anchor="middle">read the remainders upward</text>
-  <text x="800" y="398" font-size="16" fill="currentColor" text-anchor="middle">2025 = 7E9<tspan dy="4" font-size="11">16</tspan></text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="800" y="50" font-size="13" fill="currentColor" text-anchor="middle">read the remainders upward</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="800" y="398" font-size="16" fill="currentColor" text-anchor="middle">2025 = 7E9<tspan dy="4" font-size="11">16</tspan></text>
 </svg>`,
         },
         {
@@ -510,7 +510,7 @@ export const chapter03: Chapter = {
       <path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/>
     </marker>
   </defs>
-  <text x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">the engine on 13 — divide by 2, keep the remainder, feed the quotient down</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">the engine on 13 — divide by 2, keep the remainder, feed the quotient down</text>
   ${(() => {
     const rows = [[13, 6, 1], [6, 3, 0], [3, 1, 1], [1, 0, 1]];
     const tops = [44, 100, 156, 212], bh = 40;
@@ -520,20 +520,20 @@ export const chapter03: Chapter = {
       const cy = tops[i] + bh / 2 + 5;
       out += `<rect x="${mx}" y="${tops[i]}" width="${mw}" height="${bh}" fill="none" stroke="currentColor" stroke-width="1.4"/>`;
       out += `<rect x="${rx}" y="${tops[i]}" width="${rw}" height="${bh}" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>`;
-      out += `<text x="${mx + mw / 2}" y="${cy}" font-size="16" fill="currentColor" text-anchor="middle">${n} ÷ 2</text>`;
-      out += `<text x="${rx + rw / 2}" y="${cy}" font-size="15" fill="currentColor" text-anchor="middle">r = ${r} = d${['\u2080', '\u2081', '\u2082', '\u2083'][i]}</text>`;
-      out += `<text x="430" y="${cy}" font-size="13.5" fill="currentColor" text-anchor="middle">${n} = ${q} × 2 + ${r}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${mx + mw / 2}" y="${cy}" font-size="16" fill="currentColor" text-anchor="middle">${n} ÷ 2</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rx + rw / 2}" y="${cy}" font-size="15" fill="currentColor" text-anchor="middle">r = ${r} = d${['\u2080', '\u2081', '\u2082', '\u2083'][i]}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="${cy}" font-size="13.5" fill="currentColor" text-anchor="middle">${n} = ${q} × 2 + ${r}</text>`;
       out += `<line x1="${rx + rw + 4}" y1="${tops[i] + bh / 2}" x2="708" y2="${tops[i] + bh / 2}" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.7"/>`;
       if (i < rows.length - 1) {
         out += `<line x1="${mx + mw / 2}" y1="${tops[i] + bh + 2}" x2="${mx + mw / 2}" y2="${tops[i + 1] - 3}" stroke="currentColor" stroke-width="1.3" marker-end="url(#casc13-arrow)"/>`;
-        out += `<text x="${mx + mw / 2 + 8}" y="${Math.round((tops[i] + bh + tops[i + 1]) / 2) + 4}" font-size="11" fill="currentColor" opacity="0.8">quotient</text>`;
+        out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${mx + mw / 2 + 8}" y="${Math.round((tops[i] + bh + tops[i + 1]) / 2) + 4}" font-size="11" fill="currentColor" opacity="0.8">quotient</text>`;
       }
     });
     return out;
   })()}
   <line x1="712" y1="240" x2="712" y2="70" stroke="currentColor" stroke-width="1.4" marker-end="url(#casc13-arrow)"/>
-  <text x="712" y="30" font-size="12.5" fill="currentColor" text-anchor="middle">read upward</text>
-  <text x="380" y="300" font-size="15" fill="#16a34a" text-anchor="middle">13 = 1101<tspan dy="4" font-size="11">2</tspan><tspan dy="-4"> — four machines, four bits; rebuild: 8 + 4 + 0 + 1 = 13 ✓</tspan></text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="712" y="30" font-size="12.5" fill="currentColor" text-anchor="middle">read upward</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="300" font-size="15" fill="#16a34a" text-anchor="middle">13 = 1101<tspan dy="4" font-size="11">2</tspan><tspan dy="-4"> — four machines, four bits; rebuild: 8 + 4 + 0 + 1 = 13 ✓</tspan></text>
 </svg>`,
                     },
                   ],
@@ -587,20 +587,20 @@ export const chapter03: Chapter = {
                       caption:
                         '2F₁₆ rebuilt seat by seat: the digit 2 in the sixteens seat worth 32, the letter-digit F (the charter\u2019s fifteen) in the ones seat worth 15 — 32 + 15 = 47, the letter read as a value, not an unknown.',
                       svg: `<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two seat cells rebuilding 2F in base sixteen: the digit 2 in the sixteens seat contributes 2 times 16 equals 32, and the letter F carrying fifteen in the ones seat contributes 15 times 1 equals 15, the sum 47">
-  <text x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">rebuilding 2F<tspan dy="4" font-size="11">16</tspan><tspan dy="-4"> — two seats, one letter-digit</tspan></text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">rebuilding 2F<tspan dy="4" font-size="11">16</tspan><tspan dy="-4"> — two seats, one letter-digit</tspan></text>
   <rect x="210" y="56" width="130" height="84" fill="none" stroke="currentColor" stroke-width="1.4"/>
   <rect x="420" y="56" width="130" height="84" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="275" y="104" font-size="30" fill="currentColor" text-anchor="middle">2</text>
-  <text x="485" y="104" font-size="30" fill="currentColor" text-anchor="middle">F</text>
-  <text x="275" y="128" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.8">the sixteens seat</text>
-  <text x="485" y="128" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.8">the ones seat</text>
-  <text x="380" y="104" font-size="22" fill="currentColor" text-anchor="middle">+</text>
-  <text x="560" y="100" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="start">the charter: F carries 15</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="275" y="104" font-size="30" fill="currentColor" text-anchor="middle">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="485" y="104" font-size="30" fill="currentColor" text-anchor="middle">F</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="275" y="128" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.8">the sixteens seat</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="485" y="128" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.8">the ones seat</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="104" font-size="22" fill="currentColor" text-anchor="middle">+</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="100" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="start">the charter: F carries 15</text>
   <line x1="275" y1="146" x2="275" y2="170" stroke="currentColor" stroke-width="1.2"/>
   <line x1="485" y1="146" x2="485" y2="170" stroke="currentColor" stroke-width="1.2"/>
-  <text x="275" y="192" font-size="15" font-weight="600" fill="#166534" text-anchor="middle">2 × 16 = 32</text>
-  <text x="485" y="192" font-size="15" font-weight="600" fill="#166534" text-anchor="middle">15 × 1 = 15</text>
-  <text x="380" y="218" font-size="15" fill="#16a34a" text-anchor="middle">32 + 15 = 47 — the letter is a digit, not an unknown</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="275" y="192" font-size="15" font-weight="600" fill="#166534" text-anchor="middle">2 × 16 = 32</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="485" y="192" font-size="15" font-weight="600" fill="#166534" text-anchor="middle">15 × 1 = 15</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="218" font-size="15" fill="#16a34a" text-anchor="middle">32 + 15 = 47 — the letter is a digit, not an unknown</text>
 </svg>`,
                     },
                   ],
@@ -641,25 +641,25 @@ export const chapter03: Chapter = {
       <path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/>
     </marker>
   </defs>
-  <text x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">the five-digit window in base three: 3<tspan dy="-5" font-size="11">4</tspan><tspan dy="5"> ≤ n ≤ 3</tspan><tspan dy="-5" font-size="11">5</tspan><tspan dy="5"> − 1</tspan></text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">the five-digit window in base three: 3<tspan dy="-5" font-size="11">4</tspan><tspan dy="5"> ≤ n ≤ 3</tspan><tspan dy="-5" font-size="11">5</tspan><tspan dy="5"> − 1</tspan></text>
   ${(() => {
     const x = (v) => 90 + 2.2 * v;
     let out = '';
     out += `<rect x="${x(81)}" y="138" width="${x(242) - x(81)}" height="24" fill="#ffedd5"/>`;
-    out += `<line x1="${x(81)}" y1="128" x2="${x(81)}" y2="166" stroke="#16a34a" stroke-width="2.5"/>`;
-    out += `<line x1="${x(242)}" y1="128" x2="${x(242)}" y2="166" stroke="#16a34a" stroke-width="2.5"/>`;
+    out += `<line x1="${x(81)}" y1="128" x2="${x(81)}" y2="166" stroke="#16a34a" stroke-width="2"/>`;
+    out += `<line x1="${x(242)}" y1="128" x2="${x(242)}" y2="166" stroke="#16a34a" stroke-width="2"/>`;
     out += `<line x1="${x(0)}" y1="146" x2="${x(0)}" y2="154" stroke="currentColor" stroke-width="1" opacity="0.7"/>`;
-    out += `<text x="${x(0)}" y="172" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.8">0</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(0)}" y="172" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.8">0</text>`;
     return out;
   })()}
   <line x1="60" y1="150" x2="700" y2="150" stroke="currentColor" stroke-width="1.3" marker-end="url(#win3-arrow)"/>
-  <text x="262" y="112" font-size="13" fill="#166534" text-anchor="start">81 = 10000<tspan dy="4" font-size="11">3</tspan><tspan dy="-4"> — smallest</tspan></text>
-  <text x="628" y="112" font-size="13" fill="#166534" text-anchor="end">242 = 22222<tspan dy="4" font-size="11">3</tspan><tspan dy="-4"> — largest</tspan></text>
-  <text x="170" y="112" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">0 … 80: four digits at most</text>
-  <text x="688" y="112" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">243 …: six digits</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262" y="112" font-size="13" fill="#166534" text-anchor="start">81 = 10000<tspan dy="4" font-size="11">3</tspan><tspan dy="-4"> — smallest</tspan></text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="628" y="112" font-size="13" fill="#166534" text-anchor="end">242 = 22222<tspan dy="4" font-size="11">3</tspan><tspan dy="-4"> — largest</tspan></text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="112" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">0 … 80: four digits at most</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="688" y="112" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">243 …: six digits</text>
   ${(() => {
     const x = (v) => 90 + 2.2 * v;
-    return `<path d="M ${x(81)} 196 L ${x(81)} 202 L ${x(242)} 202 L ${x(242)} 196" fill="none" stroke="#166534" stroke-width="1.3"/>\n  <text x="${(x(81) + x(242)) / 2}" y="222" font-size="13.5" fill="#166534" text-anchor="middle">162 numbers — 3<tspan dy="-5" font-size="11">5</tspan><tspan dy="5"> − 3</tspan><tspan dy="-5" font-size="11">4</tspan><tspan dy="5"> = 243 − 81</tspan></text>`;
+    return `<path d="M ${x(81)} 196 L ${x(81)} 202 L ${x(242)} 202 L ${x(242)} 196" fill="none" stroke="#166534" stroke-width="1.3"/>\n  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(81) + x(242)) / 2}" y="222" font-size="13.5" fill="#166534" text-anchor="middle">162 numbers — 3<tspan dy="-5" font-size="11">5</tspan><tspan dy="5"> − 3</tspan><tspan dy="-5" font-size="11">4</tspan><tspan dy="5"> = 243 − 81</tspan></text>`;
   })()}
 </svg>`,
                     },
@@ -723,8 +723,8 @@ export const chapter03: Chapter = {
                       caption:
                         'The counting argument for b = 2, k = 4 drawn to scale, each window one cell per value: {0}, [1, 1], [2, 3], [4, 7], [8, 15] sit at their true positions and butt-joint into [0, 15], and the running totals climb 1, 2, 4, 8, 16 — ending at 2⁴ = 16, the count of at-most-four-bit values.',
                       svg: `<svg viewBox="0 0 760 322" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stacked windows drawn one cell per value for base two and four bits: the windows hold 1, 1, 2, 4 and 8 values, tile the sixteen cells holding values 0 through 15 exactly with no gap and no overlap, and the running totals climb the powers of two 1, 2, 4, 8, 16">
-  <text x="380" y="18" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">at most four bits: the windows stack into one interval — the totals climb the powers of two (b = 2, k = 4)</text>
-  <text x="380" y="34" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.8">one cell = one value · the ticks 0, 1, 2, 4, 8 name each window\u2019s first value · the last tick, 16 = 2<tspan dy="-4" font-size="9">4</tspan><tspan dy="4">, is one past the last value — the count itself</tspan></text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="18" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">at most four bits: the windows stack into one interval — the totals climb the powers of two (b = 2, k = 4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="34" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.8">one cell = one value · the ticks 0, 1, 2, 4, 8 name each window\u2019s first value · the last tick, 16 = 2<tspan dy="-4" font-size="9">4</tspan><tspan dy="4">, is one past the last value — the count itself</tspan></text>
   ${(() => {
     const x = (v) => 100 + 34 * v;
     const rows = [
@@ -738,19 +738,19 @@ export const chapter03: Chapter = {
     let out = '';
     rows.forEach((r, i) => {
       const y = tops[i];
-      out += `<text x="88" y="${y + 14}" font-size="12.5" fill="currentColor" text-anchor="end" opacity="0.85">${r.label}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="${y + 14}" font-size="12.5" fill="currentColor" text-anchor="end" opacity="0.85">${r.label}</text>`;
       out += `<rect x="${x(r.a)}" y="${y}" width="${x(r.b + 1) - x(r.a)}" height="${h}" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
-      out += `<text x="${x(r.b + 1) + 10}" y="${y + 14}" font-size="12" fill="#166534" text-anchor="start">${r.count}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(r.b + 1) + 10}" y="${y + 14}" font-size="12" fill="#166534" text-anchor="start">${r.count}</text>`;
     });
     out += `<rect x="${x(0)}" y="224" width="${x(16) - x(0)}" height="22" fill="none" stroke="#16a34a" stroke-width="2"/>`;
-    out += `<text x="${(x(0) + x(16)) / 2}" y="239" font-size="13.5" fill="#166534" text-anchor="middle">at most four bits: exactly 0 through 15 — 2<tspan dy="-5" font-size="11">4</tspan><tspan dy="5"> = 16 numbers</tspan></text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(0) + x(16)) / 2}" y="239" font-size="13.5" fill="#166534" text-anchor="middle">at most four bits: exactly 0 through 15 — 2<tspan dy="-5" font-size="11">4</tspan><tspan dy="5"> = 16 numbers</tspan></text>`;
     [0, 1, 2, 4, 8, 16].forEach((v) => {
       out += `<line x1="${x(v)}" y1="246" x2="${x(v)}" y2="256" stroke="currentColor" stroke-width="1" opacity="0.7"/>`;
-      out += `<text x="${x(v)}" y="274" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.8">${v}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(v)}" y="274" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.8">${v}</text>`;
     });
     return out;
   })()}
-  <text x="380" y="304" font-size="12.5" fill="currentColor" text-anchor="middle" opacity="0.85">no gap, no overlap — the same stacking gives (2, 8): 256 values 0–255, and (10, 3): 1000 values 0–999</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="304" font-size="12.5" fill="currentColor" text-anchor="middle" opacity="0.85">no gap, no overlap — the same stacking gives (2, 8): 256 values 0–255, and (10, 3): 1000 values 0–999</text>
 </svg>`,
                     },
                   ],
@@ -858,7 +858,7 @@ export const chapter03: Chapter = {
               caption:
                 'The naming engine on 2025, drawn as the eleven machines it is: each row one division-algorithm instance, each remainder one bit, emitted top to bottom. The green arrow reads the chips upward — last first, because the first remainder sits in the units seat — into $11111101001_2$, rebuilt as $1024 + 512 + 256 + 128 + 64 + 32 + 8 + 1 = 2025$ ✓.',
               svg: `<svg viewBox="0 0 560 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eleven division machines for 2025 in base two: each row shows the quotient times two plus the remainder, the remainder bits stacked in chips on the right, and a green arrow reading them upward into 11111101001, rebuilt as 1024 plus 512 plus 256 plus 128 plus 64 plus 32 plus 8 plus 1 equals 2025.">
-  <text x="280" y="22" font-size="13" fill="currentColor" text-anchor="middle">the engine on 2025: eleven machines, one bit each</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="22" font-size="13" fill="currentColor" text-anchor="middle">the engine on 2025: eleven machines, one bit each</text>
   ${(() => {
     const rows: Array<[number, number, number]> = [
       [2025, 1012, 1], [1012, 506, 0], [506, 253, 0], [253, 126, 1], [126, 63, 0],
@@ -868,20 +868,20 @@ export const chapter03: Chapter = {
     let out = '';
     rows.forEach(([n, q, r], i) => {
       const y = y0 + i * rowH + 16;
-      out += `<text x="236" y="${y}" font-size="12.5" fill="currentColor" text-anchor="end">${n} = ${q} · 2 + ${r}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="236" y="${y}" font-size="12.5" fill="currentColor" text-anchor="end">${n} = ${q} · 2 + ${r}</text>`;
       out += `<rect x="252" y="${y - 14}" width="34" height="20" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.2"/>`;
-      out += `<text x="269" y="${y + 1}" font-size="13" font-weight="600" fill="#166534" text-anchor="middle">${r}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="269" y="${y + 1}" font-size="13" font-weight="600" fill="#166534" text-anchor="middle">${r}</text>`;
     });
     // read-upward arrow beside the chip column, spanning its vertical extent
     out += `<line x1="316" y1="308" x2="316" y2="56" stroke="#166534" stroke-width="1.8"/>`;
     out += `<polygon points="316,46 311,58 321,58" fill="#166534"/>`;
-    out += `<text x="330" y="40" font-size="12.5" font-weight="600" fill="#166534" text-anchor="start">read upward — last first</text>`;
-    out += `<text x="330" y="58" font-size="11.5" fill="currentColor" text-anchor="start" opacity="0.75">first emitted = the units digit</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="40" font-size="12.5" font-weight="600" fill="#166534" text-anchor="start">read upward — last first</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="58" font-size="11.5" fill="currentColor" text-anchor="start" opacity="0.75">first emitted = the units digit</text>`;
     return out;
   })()}
-  <text x="280" y="330" font-size="12.5" fill="currentColor" text-anchor="middle">the name: 11111101001 — the bits read upward, last first</text>
-  <text x="280" y="348" font-size="12.5" fill="currentColor" text-anchor="middle">rebuilt: 1024 + 512 + 256 + 128 + 64 + 32 + 8 + 1 = 2025 ✓</text>
-  <text x="280" y="364" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.75">eleven machines, eleven bits — window check: 1024 ≤ 2025 &lt; 2048</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="330" font-size="12.5" fill="currentColor" text-anchor="middle">the name: 11111101001 — the bits read upward, last first</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="348" font-size="12.5" fill="currentColor" text-anchor="middle">rebuilt: 1024 + 512 + 256 + 128 + 64 + 32 + 8 + 1 = 2025 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="364" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.75">eleven machines, eleven bits — window check: 1024 ≤ 2025 &lt; 2048</text>
 </svg>`,
             },
           ],
@@ -1051,13 +1051,13 @@ export const chapter03: Chapter = {
           caption:
             'The regrouping machine: the twelve padded bits of 2025 (011111101001 — the leading zero is padding, Lesson 3.1) split from the right into four-bit nibbles, giving 7 · E · 9 = 7E9₁₆, and into three-bit triples, giving 3 · 7 · 5 · 1 = 3751₈. Both regroupings were certified against the division engine: 7E9₁₆ = 3751₈ = 11111101001₂ = 2025. No arithmetic anywhere — the tables translate, the seats regroup.',
           svg: `<svg viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Twelve bit boxes 011111101001 regrouping into three nibbles 7 E 9 and four triples 3 7 5 1">
-  <text x="432" y="55" font-size="14" fill="currentColor" text-anchor="middle" opacity="0.85">the bits of 2025, padded to twelve</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="55" font-size="14" fill="currentColor" text-anchor="middle" opacity="0.85">the bits of 2025, padded to twelve</text>
   <!-- twelve bit boxes -->
   <g fill="none" stroke="currentColor" stroke-width="1.3">
     <rect x="54" y="84" width="52" height="52"/><rect x="118" y="84" width="52" height="52"/><rect x="182" y="84" width="52" height="52"/><rect x="246" y="84" width="52" height="52"/><rect x="310" y="84" width="52" height="52"/><rect x="374" y="84" width="52" height="52"/><rect x="438" y="84" width="52" height="52"/><rect x="502" y="84" width="52" height="52"/><rect x="566" y="84" width="52" height="52"/><rect x="630" y="84" width="52" height="52"/><rect x="694" y="84" width="52" height="52"/><rect x="758" y="84" width="52" height="52"/>
   </g>
   <g font-size="19" fill="currentColor" text-anchor="middle">
-    <text x="80" y="117">0</text><text x="144" y="117">1</text><text x="208" y="117">1</text><text x="272" y="117">1</text><text x="336" y="117">1</text><text x="400" y="117">1</text><text x="464" y="117">1</text><text x="528" y="117">0</text><text x="592" y="117">1</text><text x="656" y="117">0</text><text x="720" y="117">0</text><text x="784" y="117">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="117">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="144" y="117">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="208" y="117">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="272" y="117">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="336" y="117">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="117">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="464" y="117">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="528" y="117">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="592" y="117">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="656" y="117">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="720" y="117">0</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="784" y="117">1</text>
   </g>
   <!-- nibble braces: groups of 4 — brace edges are the GROUP edges, derived from the box
        constants (x0 = 54, pitch = 64, bw = 52; group g spans [x0 + g*(4*pitch), x0 + g*(4*pitch) + 3*pitch + bw]):
@@ -1068,11 +1068,11 @@ export const chapter03: Chapter = {
     <path d="M566,150 L566,160 L810,160 L810,150"/>
   </g>
   <g font-size="21" fill="currentColor" text-anchor="middle">
-    <text x="176" y="196">7</text>
-    <text x="432" y="196">E</text>
-    <text x="688" y="196">9</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="176" y="196">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="196">E</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="688" y="196">9</text>
   </g>
-  <text x="860" y="196" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">in fours: 7E9</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="860" y="196" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">in fours: 7E9</text>
   <!-- triple braces: groups of 3 -->
   <g fill="none" stroke="currentColor" stroke-width="1.2">
     <path d="M54,235 L54,245 L234,245 L234,235"/>
@@ -1081,14 +1081,14 @@ export const chapter03: Chapter = {
     <path d="M630,235 L630,245 L810,245 L810,235"/>
   </g>
   <g font-size="21" fill="currentColor" text-anchor="middle">
-    <text x="144" y="281">3</text>
-    <text x="336" y="281">7</text>
-    <text x="528" y="281">5</text>
-    <text x="720" y="281">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="144" y="281">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="336" y="281">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="528" y="281">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="720" y="281">1</text>
   </g>
-  <text x="860" y="281" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">in threes: 3751</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="860" y="281" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">in threes: 3751</text>
   <!-- the bottom line -->
-  <text x="432" y="352" font-size="16" fill="currentColor" text-anchor="middle">2025 = 7E9<tspan dy="4" font-size="11">16</tspan><tspan dy="-4" font-size="16"> = 3751</tspan><tspan dy="4" font-size="11">8</tspan><tspan dy="-4" font-size="16"> = 11111101001</tspan><tspan dy="4" font-size="11">2</tspan></text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="352" font-size="16" fill="currentColor" text-anchor="middle">2025 = 7E9<tspan dy="4" font-size="11">16</tspan><tspan dy="-4" font-size="16"> = 3751</tspan><tspan dy="4" font-size="11">8</tspan><tspan dy="-4" font-size="16"> = 11111101001</tspan><tspan dy="4" font-size="11">2</tspan></text>
 </svg>`,
         },
         {
@@ -1122,7 +1122,7 @@ export const chapter03: Chapter = {
               caption:
                 'The bridge, run twice: each crossing is one certified leg up — the rebuild into the green base-ten middleman — and one certified leg down — the engine in the target base. $1209_{12}$ lands on $31100_5$; $67_{12}$ lands on $2221_3$; every leg survives its own rebuild.',
               svg: `<svg viewBox="0 0 620 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bridge lanes through base ten. Lane one: 1209 in base twelve, up by rebuild to 2025, down by the engine on five to 31100 in base five. Lane two: 67 in base twelve, up to 79, down by the engine on three to 2221 in base three. Every leg certified by rebuilding.">
-  <text x="310" y="22" font-size="13" fill="currentColor" text-anchor="middle">the base-ten bridge: up by rebuild, down by the engine</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="22" font-size="13" fill="currentColor" text-anchor="middle">the base-ten bridge: up by rebuild, down by the engine</text>
   ${(() => {
     const bw1 = 150, bw2 = 120, bw3 = 150, bh = 40;
     const lanes = [
@@ -1134,7 +1134,7 @@ export const chapter03: Chapter = {
     const xa = 16, xm = 250, xc = 460;
     const box = (x: number, w: number, y: number, label: string, mid: boolean) => `
       <rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="9" fill="currentColor" fill-opacity="0.06" stroke="${mid ? '#166534' : 'currentColor'}" stroke-width="${mid ? 1.8 : 1.4}"/>
-      <text x="${x + w / 2}" y="${y + bh / 2 + 5}" font-size="13.5" fill="currentColor" text-anchor="middle">${label}</text>`;
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + bh / 2 + 5}" font-size="13.5" fill="currentColor" text-anchor="middle">${label}</text>`;
     const arrow = (xa2: number, xb: number, y: number, green: boolean) => {
       const col = green ? '#166534' : 'currentColor';
       return `<line x1="${xa2}" y1="${y}" x2="${xb - 8}" y2="${y}" stroke="${col}" stroke-width="1.6"/>
@@ -1149,14 +1149,14 @@ export const chapter03: Chapter = {
       out += arrow(xa + bw1, xm, ym, false);
       out += arrow(xm + bw2, xc, ym, true);
       const g1 = (xa + bw1 + xm) / 2, g2 = (xm + bw2 + xc) / 2;
-      out += `<text x="${g1}" y="${L.y + 62}" font-size="11.5" fill="currentColor" text-anchor="middle">up: rebuild</text>`;
-      out += `<text x="${g1}" y="${L.y + 76}" font-size="11.5" fill="currentColor" text-anchor="middle">${L.up}</text>`;
-      out += `<text x="${g2}" y="${L.y + 62}" font-size="11.5" font-weight="600" fill="#166534" text-anchor="middle">${L.down[0]}</text>`;
-      out += `<text x="${g2}" y="${L.y + 76}" font-size="11.5" fill="#166534" text-anchor="middle">${L.down[1]}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${g1}" y="${L.y + 62}" font-size="11.5" fill="currentColor" text-anchor="middle">up: rebuild</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${g1}" y="${L.y + 76}" font-size="11.5" fill="currentColor" text-anchor="middle">${L.up}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${g2}" y="${L.y + 62}" font-size="11.5" font-weight="600" fill="#166534" text-anchor="middle">${L.down[0]}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${g2}" y="${L.y + 76}" font-size="11.5" fill="#166534" text-anchor="middle">${L.down[1]}</text>`;
     });
     return out;
   })()}
-  <text x="310" y="240" font-size="12.5" fill="currentColor" text-anchor="middle">every leg certified: 3·625 + 125 + 25 = 2025 ✓ · 54 + 18 + 6 + 1 = 79 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="240" font-size="12.5" fill="currentColor" text-anchor="middle">every leg certified: 3·625 + 125 + 25 = 2025 ✓ · 54 + 18 + 6 + 1 = 79 ✓</text>
 </svg>`,
             },
           ],
@@ -1344,32 +1344,32 @@ export const chapter03: Chapter = {
                       caption:
                         'The exam order, drawn: the digit band vetoes every base below 6 before algebra speaks — a name carrying the digit 5 has no seat for it in base 5 — then the rebuild turns $35_b$ into the straight line $3b + 5 = 23$: $b = 6$, and the check $3 \\cdot 6 + 5 = 23$ closes it.',
                       svg: `<svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The unknown base 35 sub b equals 23. Left: the digit band of base five holds chips zero through four, and a dashed chip five has no seat — vetoed; the band of base six holds zero through five, so five finds its seat — admissible. Right: the rebuild turns the string into the line 3b plus 5 equals 23, giving b equals 6, checked by 3 times 6 plus 5 equals 23.">
-  <text x="340" y="22" font-size="13" fill="currentColor" text-anchor="middle">the unknown base: the band vetoes first, the line solves second</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="22" font-size="13" fill="currentColor" text-anchor="middle">the unknown base: the band vetoes first, the line solves second</text>
   ${(() => {
     const chip = (v: number, x: number, y: number, tone: string) => {
       const stroke = tone === 'amber' ? '#b45309' : tone === 'green' ? '#166534' : 'currentColor';
       const dash = tone === 'amber' ? ' stroke-dasharray="3 2"' : '';
       return `<rect x="${x}" y="${y}" width="28" height="22" rx="6" fill="currentColor" fill-opacity="0.06" stroke="${stroke}" stroke-width="1.3"${dash}/>
-      <text x="${x + 14}" y="${y + 15.5}" font-size="13" fill="currentColor" text-anchor="middle">${v}</text>`;
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 14}" y="${y + 15.5}" font-size="13" fill="currentColor" text-anchor="middle">${v}</text>`;
     };
     let out = '';
-    out += `<text x="148" y="52" font-size="12.5" fill="currentColor" text-anchor="middle">the digit band of base b: 0 … b − 1</text>`;
-    out += `<text x="16" y="76" font-size="12" fill="currentColor" text-anchor="start">b = 5:</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="148" y="52" font-size="12.5" fill="currentColor" text-anchor="middle">the digit band of base b: 0 … b − 1</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="76" font-size="12" fill="currentColor" text-anchor="start">b = 5:</text>`;
     for (let i = 0; i < 5; i++) out += chip(i, 60 + i * 34, 60, 'ink');
     out += chip(5, 230, 60, 'amber');
-    out += `<text x="16" y="102" font-size="11.5" fill="#b45309" text-anchor="start">5 has no seat in the band — vetoed</text>`;
-    out += `<text x="16" y="140" font-size="12" fill="currentColor" text-anchor="start">b = 6:</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="102" font-size="11.5" fill="#b45309" text-anchor="start">5 has no seat in the band — vetoed</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="140" font-size="12" fill="currentColor" text-anchor="start">b = 6:</text>`;
     for (let i = 0; i < 6; i++) out += chip(i, 60 + i * 34, 124, i === 5 ? 'green' : 'ink');
-    out += `<text x="16" y="166" font-size="11.5" fill="#166534" text-anchor="start">the digit 5 finds its seat — admissible</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="166" font-size="11.5" fill="#166534" text-anchor="start">the digit 5 finds its seat — admissible</text>`;
     out += `<line x1="292" y1="44" x2="292" y2="180" stroke="currentColor" stroke-width="1" opacity="0.25"/>`;
-    out += `<text x="482" y="52" font-size="12.5" fill="currentColor" text-anchor="middle">then the rebuild speaks</text>`;
-    out += `<text x="482" y="84" font-size="13" fill="currentColor" text-anchor="middle">35 (base b) = 3b + 5</text>`;
-    out += `<text x="482" y="114" font-size="13" fill="currentColor" text-anchor="middle">3b + 5 = 23, so 3b = 18</text>`;
-    out += `<text x="482" y="146" font-size="15" font-weight="700" fill="#166534" text-anchor="middle">b = 6</text>`;
-    out += `<text x="482" y="172" font-size="12.5" fill="currentColor" text-anchor="middle" opacity="0.8">check: 3·6 + 5 = 23 ✓</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="52" font-size="12.5" fill="currentColor" text-anchor="middle">then the rebuild speaks</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="84" font-size="13" fill="currentColor" text-anchor="middle">35 (base b) = 3b + 5</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="114" font-size="13" fill="currentColor" text-anchor="middle">3b + 5 = 23, so 3b = 18</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="146" font-size="15" font-weight="700" fill="#166534" text-anchor="middle">b = 6</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="172" font-size="12.5" fill="currentColor" text-anchor="middle" opacity="0.8">check: 3·6 + 5 = 23 ✓</text>`;
     return out;
   })()}
-  <text x="340" y="212" font-size="12.5" fill="currentColor" text-anchor="middle">band veto and straight line agree — b = 6, unique because the line is straight</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="212" font-size="12.5" fill="currentColor" text-anchor="middle">band veto and straight line agree — b = 6, unique because the line is straight</text>
 </svg>`,
                     },
                   ],
@@ -1633,28 +1633,28 @@ export const chapter03: Chapter = {
             'The column machine in base five: 342₅ + 213₅ = 1110₅. Each column is one division-algorithm instance — the write is the remainder, the carry is the quotient (one seat up). The carry row reads 1, 1, 1 leftward; the final carry opens the new 125s seat. Rebuilding, 97 + 58 = 155 = 1·125 + 1·25 + 1·5 + 0.',
           svg: `<svg viewBox="0 0 920 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column addition of 342 and 213 in base five: carry row above the 125s, 25s and 5s seats, green arrows mark the two carries that feed existing columns, result 1110">
   <g font-size="13" fill="currentColor" opacity="0.85">
-    <text x="240" y="42" text-anchor="middle">the machine: add each column,</text>
-    <text x="240" y="60" text-anchor="middle">carry the quotient one seat left</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="42" text-anchor="middle">the machine: add each column,</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="60" text-anchor="middle">carry the quotient one seat left</text>
   </g>
   <g font-size="13.5" fill="currentColor" text-anchor="middle">
-    <text x="240" y="106">2 + 3 = 10₅ → write 0, carry 1</text>
-    <text x="240" y="190">4 + 1 + 1 = 11₅ → write 1, carry 1</text>
-    <text x="240" y="264">3 + 2 + 1 = 11₅ → write 1, carry 1</text>
-    <text x="240" y="336">the last carry opens the 125s seat</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="106">2 + 3 = 10₅ → write 0, carry 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="190">4 + 1 + 1 = 11₅ → write 1, carry 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="264">3 + 2 + 1 = 11₅ → write 1, carry 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="336">the last carry opens the 125s seat</text>
   </g>
-  <text x="240" y="390" font-size="15" fill="currentColor" text-anchor="middle">342₅ + 213₅ = 1110₅  (= 97 + 58 = 155)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="390" font-size="15" fill="currentColor" text-anchor="middle">342₅ + 213₅ = 1110₅  (= 97 + 58 = 155)</text>
   <!-- seat grid, most significant seat leftmost: 125s | 25s | 5s | 1s at x = 520 | 600 | 680 | 760 -->
   <!-- carry row: boxes centered on the seats they feed (125s, 25s, 5s) -->
-  <text x="600" y="72" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">carries</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="72" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">carries</text>
   <g fill="none" stroke="currentColor" stroke-width="1.4">
     <rect x="492" y="78" width="56" height="40"/>
     <rect x="572" y="78" width="56" height="40"/>
     <rect x="652" y="78" width="56" height="40"/>
   </g>
   <g font-size="16" fill="currentColor" text-anchor="middle">
-    <text x="520" y="104">1</text>
-    <text x="600" y="104">1</text>
-    <text x="680" y="104">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="104">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="104">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="104">1</text>
   </g>
   <!-- carry arrows: the 25s and 5s carries feed the addend columns directly below;
        the 125s carry opens a brand-new seat, so nothing receives an arrow there -->
@@ -1674,12 +1674,12 @@ export const chapter03: Chapter = {
     <rect x="732" y="226" width="56" height="48"/>
   </g>
   <g font-size="17" fill="currentColor" text-anchor="middle">
-    <text x="600" y="188">3</text>
-    <text x="680" y="188">4</text>
-    <text x="760" y="188">2</text>
-    <text x="600" y="256">2</text>
-    <text x="680" y="256">1</text>
-    <text x="760" y="256">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="188">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="188">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="188">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="256">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="256">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="256">3</text>
   </g>
   <!-- the rule -->
   <line x1="492" y1="292" x2="788" y2="292" stroke="currentColor" stroke-width="1.6"/>
@@ -1691,17 +1691,17 @@ export const chapter03: Chapter = {
     <rect x="732" y="308" width="56" height="48"/>
   </g>
   <g font-size="17" fill="currentColor" text-anchor="middle">
-    <text x="520" y="338">1</text>
-    <text x="600" y="338">1</text>
-    <text x="680" y="338">1</text>
-    <text x="760" y="338">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="338">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="338">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="338">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="338">0</text>
   </g>
   <!-- seat brackets -->
   <g font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">
-    <text x="520" y="390">125s</text>
-    <text x="600" y="390">25s</text>
-    <text x="680" y="390">5s</text>
-    <text x="760" y="390">1s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="390">125s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="390">25s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="390">5s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="390">1s</text>
   </g>
 </svg>`,
         },
@@ -2063,11 +2063,11 @@ export const chapter03: Chapter = {
                         'The two borrows of 312₅ − 144₅ drawn as the loan chain they are: each green arrow carries one next-seat unit into the seat that cannot pay, where it arrives worth 5 units of the lower seat (one 25 becomes 5 fives; one 5 becomes 5 units). Every seat\u2019s line pays its debts and writes what stands: 3 − 1 − 1 = 1, (1 − 1 + 5) − 4 = 1, (2 + 5) − 4 = 3 — the name 113₅, rebuilt as 1·25 + 1·5 + 3 = 33 = 82 − 49 ✓, and certified by adding back: 113₅ + 144₅ = 312₅ ✓.',
                       svg: `<svg viewBox="0 0 920 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Borrow chain for 312 minus 144 in base five: two green loan arrows feed the seats that cannot pay, and the written digits 1, 1, 3 give 113">
   <g font-size="13" fill="currentColor" opacity="0.85">
-    <text x="230" y="48" text-anchor="middle">a borrow is a licensed loan:</text>
-    <text x="230" y="66" text-anchor="middle">one next-seat unit is worth b units here</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="48" text-anchor="middle">a borrow is a licensed loan:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="66" text-anchor="middle">one next-seat unit is worth b units here</text>
   </g>
-  <text x="230" y="340" font-size="15" fill="currentColor" text-anchor="middle">312₅ − 144₅ = 113₅</text>
-  <text x="230" y="366" font-size="13.5" fill="currentColor" text-anchor="middle">add back: 113₅ + 144₅ = 312₅ ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="340" font-size="15" fill="currentColor" text-anchor="middle">312₅ − 144₅ = 113₅</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="366" font-size="13.5" fill="currentColor" text-anchor="middle">add back: 113₅ + 144₅ = 312₅ ✓</text>
   <!-- loan chain: lender column -> borrower column, one seat right -->
   <g stroke="#16a34a" stroke-width="1.6" fill="#16a34a">
     <line x1="500" y1="90" x2="622" y2="90"/>
@@ -2076,8 +2076,8 @@ export const chapter03: Chapter = {
     <polygon points="760,90 752,86 752,94" stroke="none"/>
   </g>
   <g font-size="12" fill="#16a34a" text-anchor="middle">
-    <text x="565" y="76">+5 fives</text>
-    <text x="695" y="76">+5 units</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="76">+5 fives</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="695" y="76">+5 units</text>
   </g>
   <!-- minuend stock: 312 -->
   <g fill="none" stroke="currentColor" stroke-width="1.4">
@@ -2086,20 +2086,20 @@ export const chapter03: Chapter = {
     <rect x="732" y="100" width="56" height="44"/>
   </g>
   <g font-size="17" fill="currentColor" text-anchor="middle">
-    <text x="500" y="128">3</text>
-    <text x="630" y="128">1</text>
-    <text x="760" y="128">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="128">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="128">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="128">2</text>
   </g>
   <g font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">
-    <text x="500" y="172">25s</text>
-    <text x="630" y="172">5s</text>
-    <text x="760" y="172">1s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="172">25s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="172">5s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="172">1s</text>
   </g>
   <!-- each seat pays its debts and writes what stands -->
   <g font-size="13.5" fill="currentColor" text-anchor="middle">
-    <text x="500" y="215">3 − 1 − 1 = 1</text>
-    <text x="630" y="215">(1−1+5) − 4 = 1</text>
-    <text x="760" y="215">(2+5) − 4 = 3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="215">3 − 1 − 1 = 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="215">(1−1+5) − 4 = 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="215">(2+5) − 4 = 3</text>
   </g>
   <line x1="472" y1="248" x2="788" y2="248" stroke="currentColor" stroke-width="1.6"/>
   <!-- written digits -->
@@ -2109,11 +2109,11 @@ export const chapter03: Chapter = {
     <rect x="732" y="268" width="56" height="44"/>
   </g>
   <g font-size="17" fill="currentColor" text-anchor="middle">
-    <text x="500" y="296">1</text>
-    <text x="630" y="296">1</text>
-    <text x="760" y="296">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="296">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="296">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="296">3</text>
   </g>
-  <text x="630" y="372" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">rebuild: 1 · 25 + 1 · 5 + 3 = 33 = 82 − 49</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="372" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">rebuild: 1 · 25 + 1 · 5 + 3 = 33 = 82 − 49</text>
 </svg>`,
                     },
                   ],
@@ -2202,18 +2202,18 @@ export const chapter03: Chapter = {
                         'The in-base division ladder for 4231₅ ÷ 3₅: four rungs, each one division-algorithm instance run in base five\u2019s own digits — divide what stands, write the quotient digit into the name, keep the remainder (always below 3), bring the next digit down. The quotient digits read 1, 2, 2, 3 left to right into 1223₅, and the last remainder, 2₅, stands outside the name; certified through ten: 566 = 188 · 3 + 2 with 188 = 1223₅ ✓.',
                       svg: `<svg viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Division ladder of 4231 base five by 3: four rungs yield quotient digits 1, 2, 2, 3 and remainder 2; 1223 base five is 188, and 188 times 3 plus 2 equals 566">
   <g font-size="13" fill="currentColor" opacity="0.85">
-    <text x="230" y="48" text-anchor="middle">each rung: divide what has been brought down,</text>
-    <text x="230" y="66" text-anchor="middle">write the quotient digit, keep the remainder in band</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="48" text-anchor="middle">each rung: divide what has been brought down,</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="66" text-anchor="middle">write the quotient digit, keep the remainder in band</text>
   </g>
-  <text x="230" y="340" font-size="15" fill="currentColor" text-anchor="middle">quotient 1223₅, remainder 2₅</text>
-  <text x="230" y="366" font-size="13.5" fill="currentColor" text-anchor="middle">566 = 188 · 3 + 2 ✓  and  188 = 1223₅ ✓</text>
-  <text x="230" y="390" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">every rung: s = q · 3 + r, 0 ≤ r &lt; 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="340" font-size="15" fill="currentColor" text-anchor="middle">quotient 1223₅, remainder 2₅</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="366" font-size="13.5" fill="currentColor" text-anchor="middle">566 = 188 · 3 + 2 ✓  and  188 = 1223₅ ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="390" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">every rung: s = q · 3 + r, 0 ≤ r &lt; 3</text>
   <!-- ladder header -->
   <g font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">
-    <text x="500" y="110">rung</text>
-    <text x="650" y="110">the working</text>
-    <text x="800" y="110">q</text>
-    <text x="860" y="110">r</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="110">rung</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="110">the working</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="800" y="110">q</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="860" y="110">r</text>
   </g>
   <line x1="470" y1="122" x2="900" y2="122" stroke="currentColor" stroke-width="1" opacity="0.4"/>
   <!-- rung chips -->
@@ -2224,17 +2224,17 @@ export const chapter03: Chapter = {
     <circle cx="500" cy="295" r="14"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="500" y="150">1</text>
-    <text x="500" y="200">2</text>
-    <text x="500" y="250">3</text>
-    <text x="500" y="300">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="150">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="200">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="250">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="300">4</text>
   </g>
   <!-- working lines -->
   <g font-size="13" fill="currentColor" text-anchor="middle">
-    <text x="648" y="150">4 ÷ 3:  4 = 1 · 3 + 1</text>
-    <text x="648" y="200">bring down 2 → 12₅ = 7;  7 = 2·3 + 1</text>
-    <text x="648" y="250">bring down 3 → 13₅ = 8;  8 = 2·3 + 2</text>
-    <text x="648" y="300">bring down 1 → 21₅ = 11;  11 = 3·3 + 2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="648" y="150">4 ÷ 3:  4 = 1 · 3 + 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="648" y="200">bring down 2 → 12₅ = 7;  7 = 2·3 + 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="648" y="250">bring down 3 → 13₅ = 8;  8 = 2·3 + 2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="648" y="300">bring down 1 → 21₅ = 11;  11 = 3·3 + 2</text>
   </g>
   <!-- q and r chips -->
   <g fill="none" stroke="currentColor" stroke-width="1.4">
@@ -2248,10 +2248,10 @@ export const chapter03: Chapter = {
     <rect x="842" y="281" width="36" height="28"/>
   </g>
   <g font-size="14" fill="currentColor" text-anchor="middle">
-    <text x="800" y="150">1</text><text x="860" y="150">1</text>
-    <text x="800" y="200">2</text><text x="860" y="200">1</text>
-    <text x="800" y="250">2</text><text x="860" y="250">2</text>
-    <text x="800" y="300">3</text><text x="860" y="300">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="800" y="150">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="860" y="150">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="800" y="200">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="860" y="200">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="800" y="250">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="860" y="250">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="800" y="300">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="860" y="300">2</text>
   </g>
   <!-- row dividers -->
   <g stroke="currentColor" stroke-width="1" opacity="0.4">
@@ -2259,7 +2259,7 @@ export const chapter03: Chapter = {
     <line x1="470" y1="222" x2="900" y2="222"/>
     <line x1="470" y1="272" x2="900" y2="272"/>
   </g>
-  <text x="685" y="395" font-size="13" fill="currentColor" text-anchor="middle">quotient digits left to right: 1, 2, 2, 3 → 1223₅, remainder 2₅</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="685" y="395" font-size="13" fill="currentColor" text-anchor="middle">quotient digits left to right: 1, 2, 2, 3 → 1223₅, remainder 2₅</text>
 </svg>`,
                     },
                   ],
@@ -2280,12 +2280,12 @@ export const chapter03: Chapter = {
                         'The direct conversion 1209₁₂ → 31100₅ as the machine cascade it is: five division-algorithm instances run entirely in base twelve\u2019s digits, each quotient feeding the next machine and each remainder emitted as one base-five digit into an amber chip. The green arrow reads the chips upward — last remainder first, because the first remainder sits in the units seat — into 3, 1, 1, 0, 0 → 31100₅, rebuilt as 3·625 + 1·125 + 1·25 = 2025 ✓.',
                       svg: `<svg viewBox="0 0 920 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cascade of five division machines converting 1209 base twelve directly to 31100 base five; the amber remainder chips read upward give 3, 1, 1, 0, 0">
   <g font-size="13" fill="currentColor" opacity="0.85">
-    <text x="230" y="48" text-anchor="middle">divide by the target base, in the source</text>
-    <text x="230" y="66" text-anchor="middle">base\u2019s own digits — ten never appears;</text>
-    <text x="230" y="84" text-anchor="middle">read the remainder chips upward, last first</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="48" text-anchor="middle">divide by the target base, in the source</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="66" text-anchor="middle">base\u2019s own digits — ten never appears;</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="84" text-anchor="middle">read the remainder chips upward, last first</text>
   </g>
-  <text x="230" y="400" font-size="15" fill="currentColor" text-anchor="middle">1209₁₂ = 31100₅ = 2025</text>
-  <text x="230" y="426" font-size="13.5" fill="currentColor" text-anchor="middle">3 · 625 + 1 · 125 + 1 · 25 = 2025 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="400" font-size="15" fill="currentColor" text-anchor="middle">1209₁₂ = 31100₅ = 2025</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="426" font-size="13.5" fill="currentColor" text-anchor="middle">3 · 625 + 1 · 125 + 1 · 25 = 2025 ✓</text>
   <!-- value boxes: each machine's input, chained by division -->
   <g fill="none" stroke="currentColor" stroke-width="1.4">
     <rect x="524" y="90" width="72" height="44"/>
@@ -2296,12 +2296,12 @@ export const chapter03: Chapter = {
     <rect x="524" y="390" width="72" height="44"/>
   </g>
   <g font-size="16" fill="currentColor" text-anchor="middle">
-    <text x="560" y="118">1209₁₂</text>
-    <text x="560" y="178">299₁₂</text>
-    <text x="560" y="238">69₁₂</text>
-    <text x="560" y="298">14₁₂</text>
-    <text x="560" y="358">3</text>
-    <text x="560" y="418">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="118">1209₁₂</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="178">299₁₂</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="238">69₁₂</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="298">14₁₂</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="358">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="418">0</text>
   </g>
   <!-- division arrows down, each labelled ÷ 5 -->
   <g stroke="currentColor" stroke-width="1.4" fill="currentColor">
@@ -2317,11 +2317,11 @@ export const chapter03: Chapter = {
     <polygon points="560,390 556,383 564,383" stroke="none"/>
   </g>
   <g font-size="12" fill="currentColor" text-anchor="end" opacity="0.85">
-    <text x="516" y="147">÷ 5</text>
-    <text x="516" y="207">÷ 5</text>
-    <text x="516" y="267">÷ 5</text>
-    <text x="516" y="327">÷ 5</text>
-    <text x="516" y="387">÷ 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="147">÷ 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="207">÷ 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="267">÷ 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="327">÷ 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="387">÷ 5</text>
   </g>
   <!-- remainder chips: one base-five digit per machine -->
   <g stroke="currentColor" stroke-width="1" opacity="0.5">
@@ -2339,19 +2339,19 @@ export const chapter03: Chapter = {
     <circle cx="700" cy="352" r="15"/>
   </g>
   <g font-size="15" fill="#92400e" text-anchor="middle">
-    <text x="700" y="117">0</text>
-    <text x="700" y="177">0</text>
-    <text x="700" y="237">1</text>
-    <text x="700" y="297">1</text>
-    <text x="700" y="357">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="117">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="177">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="237">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="297">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="357">3</text>
   </g>
   <!-- the upward reading -->
   <g stroke="#16a34a" stroke-width="1.6" fill="#16a34a">
     <line x1="770" y1="385" x2="770" y2="100"/>
     <polygon points="770,94 766,102 774,102" stroke="none"/>
   </g>
-  <text x="770" y="240" font-size="12.5" fill="#16a34a" text-anchor="middle" transform="rotate(-90 770 240)">read upward</text>
-  <text x="640" y="448" font-size="13.5" fill="currentColor" text-anchor="middle">chips upward: 3, 1, 1, 0, 0 → 31100₅</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="770" y="240" font-size="12.5" fill="#16a34a" text-anchor="middle" transform="rotate(-90 770 240)">read upward</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="448" font-size="13.5" fill="currentColor" text-anchor="middle">chips upward: 3, 1, 1, 0, 0 → 31100₅</text>
 </svg>`,
                     },
                   ],
@@ -2487,10 +2487,10 @@ export const chapter03: Chapter = {
             'The anatomy of a byte: 01000001, the machine\u2019s dress of the character “A”. Eight bit-boxes in two nibble groups; the hex symbols 4 and 1 ride above the groups (16 = 2⁴ patterns per nibble = one symbol, the regrouping theorem as furniture); the weights 128 through 1 stand below; the two on-bits sum to 64 + 1 = 65. Charter: one byte = 2 nibbles = 8 bits = exactly two hex symbols.',
           svg: `<svg viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A byte of eight bits 01000001 split into nibbles 0100 and 0001, hex symbols 4 and 1, weights 128 down to 1, on-bits sum 64 plus 1 equals 65">
   <!-- hex symbols above the two nibble groups -->
-  <text x="205" y="44" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">high nibble</text>
-  <text x="480" y="44" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">low nibble</text>
-  <text x="205" y="66" font-size="20" fill="currentColor" text-anchor="middle">4</text>
-  <text x="480" y="66" font-size="20" fill="currentColor" text-anchor="middle">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="44" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">high nibble</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="44" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">low nibble</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="66" font-size="20" fill="currentColor" text-anchor="middle">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="66" font-size="20" fill="currentColor" text-anchor="middle">1</text>
   <!-- nibble braces -->
   <path d="M 72 104 L 72 96 L 338 96 L 338 104" fill="none" stroke="currentColor" stroke-width="1.3"/>
   <path d="M 347 104 L 347 96 L 613 96 L 613 104" fill="none" stroke="currentColor" stroke-width="1.3"/>
@@ -2506,28 +2506,28 @@ export const chapter03: Chapter = {
     <rect x="562" y="120" width="56" height="56"/>
   </g>
   <g font-size="20" fill="currentColor" text-anchor="middle">
-    <text x="100" y="155">0</text>
-    <text x="170" y="155">1</text>
-    <text x="240" y="155">0</text>
-    <text x="310" y="155">0</text>
-    <text x="380" y="155">0</text>
-    <text x="450" y="155">0</text>
-    <text x="520" y="155">0</text>
-    <text x="590" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="155">1</text>
   </g>
   <!-- weights below -->
   <g font-size="12.5" fill="currentColor" text-anchor="middle" opacity="0.85">
-    <text x="100" y="230">128</text>
-    <text x="170" y="230">64</text>
-    <text x="240" y="230">32</text>
-    <text x="310" y="230">16</text>
-    <text x="380" y="230">8</text>
-    <text x="450" y="230">4</text>
-    <text x="520" y="230">2</text>
-    <text x="590" y="230">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="230">128</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="230">64</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="230">32</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="230">16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="230">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="230">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="230">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="230">1</text>
   </g>
-  <text x="345" y="284" font-size="15" fill="currentColor" text-anchor="middle">the on-bits: 64 + 1 = 65</text>
-  <text x="345" y="352" font-size="15.5" fill="currentColor" text-anchor="middle">one byte = 2 nibbles = 8 bits — and “A” = 65 = 01000001₂ = 41₁₆</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="284" font-size="15" fill="currentColor" text-anchor="middle">the on-bits: 64 + 1 = 65</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="352" font-size="15.5" fill="currentColor" text-anchor="middle">one byte = 2 nibbles = 8 bits — and “A” = 65 = 01000001₂ = 41₁₆</text>
 </svg>`,
         },
         { kind: 'heading', text: 'The bit operations — the machine tables in action' },
@@ -2608,7 +2608,7 @@ export const chapter03: Chapter = {
               caption:
                 'The ripple-carry adder, run by hand on 1011 + 0110: every column shows a, b, the arrived carry (orange where lit), the XOR-triple sum (green row: 0001) and the majority-vote carry out (amber where lit). The top carry leaves the 4-bit register — the walked-out carry IS the overflow witness — and the true sum 10001₂ = 17 = 11 + 6 sits in five bits, exactly as the charter demanded.',
               svg: `<svg viewBox="0 0 780 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ripple-carry adder run by hand on 1011 plus 0110: columns for bit weights 8 4 2 1, rows for a, b, carry-in, sum and carry-out; the sum row reads 0001, three carry-outs are lit, and the top carry leaves the register as the overflow witness; true sum 10001 in base two equals 17">
-  <text x="390" y="24" font-size="14" fill="currentColor" text-anchor="middle">the ripple-carry adder, run by hand on 1011 + 0110 (11 + 6)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="14" fill="currentColor" text-anchor="middle">the ripple-carry adder, run by hand on 1011 + 0110 (11 + 6)</text>
   ${(() => {
     const CW = 52, CH = 28, X0 = 150, ROWS = [66, 96, 126, 156, 186]
     const labels = ['a', 'b', 'carry in', 'sum', 'carry out']
@@ -2622,24 +2622,24 @@ export const chapter03: Chapter = {
     const weights = [8, 4, 2, 1]
     let out = ''
     weights.forEach((w, j) => {
-      out += `<text x="${X0 + j * CW + CW / 2}" y="54" font-size="12.5" fill="currentColor" text-anchor="middle" opacity="0.85">${w}</text>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + j * CW + CW / 2}" y="54" font-size="12.5" fill="currentColor" text-anchor="middle" opacity="0.85">${w}</text>`
     })
     ROWS.forEach((ry, r) => {
-      out += `<text x="140" y="${ry + 19}" font-size="13" fill="currentColor" text-anchor="end">${labels[r]}</text>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="${ry + 19}" font-size="13" fill="currentColor" text-anchor="end">${labels[r]}</text>`
       vals[r].forEach((v, j) => {
         const fill = r === 3 ? '#dcfce7' : r === 4 && v === 1 ? '#fef3c7' : r === 2 && v === 1 ? '#ffedd5' : 'none'
         const stroke = r === 3 ? '#16a34a' : r === 4 && v === 1 ? '#f59e0b' : r === 2 && v === 1 ? '#ea580c' : 'currentColor'
         out += `<rect x="${X0 + j * CW}" y="${ry}" width="${CW}" height="${CH}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`
-        out += `<text x="${X0 + j * CW + CW / 2}" y="${ry + 19}" font-size="14" fill="currentColor" text-anchor="middle">${v}</text>`
+        out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + j * CW + CW / 2}" y="${ry + 19}" font-size="14" fill="currentColor" text-anchor="middle">${v}</text>`
       })
     })
     return out
   })()}
   <path d="M 176 214 L 176 232" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
   <path d="M 176 236 L 171 228 L 181 228 Z" fill="#f59e0b"/>
-  <text x="110" y="252" font-size="12.5" fill="currentColor" text-anchor="start">carry walks out — the overflow</text>
-  <text x="390" y="272" font-size="13.5" fill="currentColor" text-anchor="middle">true sum 10001₂ = 17 = 11 + 6 ✓</text>
-  <text x="390" y="292" font-size="13" fill="currentColor" text-anchor="middle">the 4-bit register keeps 0001 — the walked-out carry IS the overflow witness</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="252" font-size="12.5" fill="currentColor" text-anchor="start">carry walks out — the overflow</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="272" font-size="13.5" fill="currentColor" text-anchor="middle">true sum 10001₂ = 17 = 11 + 6 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="292" font-size="13" fill="currentColor" text-anchor="middle">the 4-bit register keeps 0001 — the walked-out carry IS the overflow witness</text>
 </svg>`,
             },
           ],
@@ -2659,7 +2659,7 @@ export const chapter03: Chapter = {
               caption:
                 'The case law in one picture: “A” = 65 and “a” = 97 differ in exactly one seat — the 32s seat (bit five, orange); XOR with the mask 00100000 flips that seat and nothing else, and the same gate runs both ways.',
               svg: `<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The bytes for A 01000001 worth 65 and a 01100001 worth 97 stacked with the XOR mask 00100000 worth 32 between them; the 32s seat is highlighted in orange in all three rows with a dashed guide running through it — one seat separates every lowercase letter from its uppercase twin">
-  <text x="390" y="30" font-size="14" fill="currentColor" text-anchor="middle">one seat — the 32s seat (bit five) — is the whole distance between “A” and “a”</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="30" font-size="14" fill="currentColor" text-anchor="middle">one seat — the 32s seat (bit five) — is the whole distance between “A” and “a”</text>
   ${(() => {
     const BW = 44, PITCH = 50, X0 = 250, BOXH = 40, ROWY = [70, 140, 210]
     const rows = [
@@ -2670,19 +2670,19 @@ export const chapter03: Chapter = {
     let out = ''
     out += `<line x1="${X0 + 2 * PITCH + BW / 2}" y1="62" x2="${X0 + 2 * PITCH + BW / 2}" y2="252" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 3"/>`
     rows.forEach((row, r) => {
-      out += `<text x="240" y="${ROWY[r] + 26}" font-size="14" fill="currentColor" text-anchor="end">${row.label}</text>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="${ROWY[r] + 26}" font-size="14" fill="currentColor" text-anchor="end">${row.label}</text>`
       row.bits.forEach((bit, s) => {
         const hot = s === 2
         const fill = r === 1 && hot ? '#fef3c7' : hot ? '#ffedd5' : 'none'
         const stroke = hot ? '#f59e0b' : 'currentColor'
         out += `<rect x="${X0 + s * PITCH}" y="${ROWY[r]}" width="${BW}" height="${BOXH}" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>`
-        out += `<text x="${X0 + s * PITCH + BW / 2}" y="${ROWY[r] + 26}" font-size="17" fill="currentColor" text-anchor="middle">${bit}</text>`
+        out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + s * PITCH + BW / 2}" y="${ROWY[r] + 26}" font-size="17" fill="currentColor" text-anchor="middle">${bit}</text>`
       })
-      out += `<text x="690" y="${ROWY[r] + 26}" font-size="13" fill="currentColor" text-anchor="start">${row.dec}</text>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="${ROWY[r] + 26}" font-size="13" fill="currentColor" text-anchor="start">${row.dec}</text>`
     })
     return out
   })()}
-  <text x="390" y="280" font-size="13" fill="currentColor" text-anchor="middle">97 − 65 = 32 = 00100000₂ — one seat, for every letter pair; XOR with it flips the case</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="280" font-size="13" fill="currentColor" text-anchor="middle">97 − 65 = 32 = 00100000₂ — one seat, for every letter pair; XOR with it flips the case</text>
 </svg>`,
             },
           ],
@@ -2831,7 +2831,7 @@ export const chapter03: Chapter = {
                       caption:
                         'Seat-wise AND with the low-nibble mask: the mask\u2019s four open seats (amber) keep 0110 (green) and zero 1101 — 214 mod 16 = 6, made visible seat by seat. Masking is modular arithmetic you can see.',
                       svg: `<svg viewBox="0 0 780 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seat-wise AND of 11010110 with the mask 00001111 giving 00000110: the mask row shows its four open low seats in amber, the result row keeps the low nibble 0110 in green worth 6, and the high nibble is zeroed — 214 mod 16 made visible">
-  <text x="390" y="30" font-size="14" fill="currentColor" text-anchor="middle">seat-wise AND with the low-nibble mask 00001111</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="30" font-size="14" fill="currentColor" text-anchor="middle">seat-wise AND with the low-nibble mask 00001111</text>
   ${(() => {
     const BW = 44, PITCH = 50, X0 = 250, BOXH = 40, ROWY = [60, 130, 200]
     const rows = [
@@ -2841,23 +2841,23 @@ export const chapter03: Chapter = {
     ]
     let out = ''
     rows.forEach((row, r) => {
-      out += `<text x="240" y="${ROWY[r] + 26}" font-size="14" fill="currentColor" text-anchor="end">${row.label}</text>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="${ROWY[r] + 26}" font-size="14" fill="currentColor" text-anchor="end">${row.label}</text>`
       row.bits.forEach((bit, s) => {
         const open = s >= 4
         const fill = r === 1 && open ? '#fef3c7' : r === 2 && open ? '#dcfce7' : 'none'
         const stroke = r === 1 && open ? '#f59e0b' : r === 2 && open ? '#16a34a' : 'currentColor'
         out += `<rect x="${X0 + s * PITCH}" y="${ROWY[r]}" width="${BW}" height="${BOXH}" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>`
-        out += `<text x="${X0 + s * PITCH + BW / 2}" y="${ROWY[r] + 26}" font-size="17" fill="currentColor" text-anchor="middle">${bit}</text>`
+        out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + s * PITCH + BW / 2}" y="${ROWY[r] + 26}" font-size="17" fill="currentColor" text-anchor="middle">${bit}</text>`
       })
-      out += `<text x="690" y="${ROWY[r] + 26}" font-size="13" fill="currentColor" text-anchor="start">${row.dec}</text>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="${ROWY[r] + 26}" font-size="13" fill="currentColor" text-anchor="start">${row.dec}</text>`
     })
     return out
   })()}
   <path d="M 250 246 L 250 254 L 444 254 L 444 246" fill="none" stroke="currentColor" stroke-width="1.3"/>
   <path d="M 450 246 L 450 254 L 644 254 L 644 246" fill="none" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="347" y="272" font-size="12.5" fill="currentColor" text-anchor="middle">zeroed: 1101 (13) gone</text>
-  <text x="547" y="272" font-size="12.5" fill="#166534" text-anchor="middle">kept: 0110 = 6 = 214 mod 16</text>
-  <text x="390" y="298" font-size="13" fill="currentColor" text-anchor="middle">AND keeps where the mask is 1, zeroes where it is 0 — modular arithmetic, seat by seat</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="272" font-size="12.5" fill="currentColor" text-anchor="middle">zeroed: 1101 (13) gone</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="547" y="272" font-size="12.5" fill="#166534" text-anchor="middle">kept: 0110 = 6 = 214 mod 16</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="298" font-size="13" fill="currentColor" text-anchor="middle">AND keeps where the mask is 1, zeroes where it is 0 — modular arithmetic, seat by seat</text>
 </svg>`,
                     },
                   ],
@@ -2918,7 +2918,7 @@ export const chapter03: Chapter = {
                       caption:
                         'The three two-place tables run seat-wise on 0110 and 1011: AND in amber (2), OR in orange (15), XOR in green (13) — and the identity the exercise proves, OR = AND + XOR, reads straight off the rows: 2 + 13 = 15.',
                       svg: `<svg viewBox="0 0 780 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seat-wise bit operations on 0110 and 1011: rows for a, b, AND 0010 worth 2, OR 1111 worth 15 and XOR 1101 worth 13, the three result rows tinted amber, orange and green, with the identity OR equals AND plus XOR verified as 2 plus 13 equals 15">
-  <text x="390" y="30" font-size="14" fill="currentColor" text-anchor="middle">all three two-place operations on 0110 and 1011, seat by seat</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="30" font-size="14" fill="currentColor" text-anchor="middle">all three two-place operations on 0110 and 1011, seat by seat</text>
   ${(() => {
     const BW = 44, PITCH = 50, X0 = 290, BOXH = 40, ROWY = [52, 106, 172, 226, 280]
     const rows = [
@@ -2930,16 +2930,16 @@ export const chapter03: Chapter = {
     ]
     let out = ''
     rows.forEach((row, r) => {
-      out += `<text x="280" y="${ROWY[r] + 26}" font-size="14" fill="currentColor" text-anchor="end">${row.label}</text>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="${ROWY[r] + 26}" font-size="14" fill="currentColor" text-anchor="end">${row.label}</text>`
       row.bits.forEach((bit, s) => {
         out += `<rect x="${X0 + s * PITCH}" y="${ROWY[r]}" width="${BW}" height="${BOXH}" fill="${row.fill}" stroke="${row.stroke}" stroke-width="1.4"/>`
-        out += `<text x="${X0 + s * PITCH + BW / 2}" y="${ROWY[r] + 26}" font-size="17" fill="currentColor" text-anchor="middle">${bit}</text>`
+        out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + s * PITCH + BW / 2}" y="${ROWY[r] + 26}" font-size="17" fill="currentColor" text-anchor="middle">${bit}</text>`
       })
-      out += `<text x="530" y="${ROWY[r] + 26}" font-size="13" fill="currentColor" text-anchor="start">${row.dec}</text>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="${ROWY[r] + 26}" font-size="13" fill="currentColor" text-anchor="start">${row.dec}</text>`
     })
     return out
   })()}
-  <text x="390" y="344" font-size="13.5" fill="currentColor" text-anchor="middle">every seat: OR = AND + XOR — here 2 + 13 = 15 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="344" font-size="13.5" fill="currentColor" text-anchor="middle">every seat: OR = AND + XOR — here 2 + 13 = 15 ✓</text>
 </svg>`,
                     },
                   ],
@@ -2985,26 +2985,26 @@ export const chapter03: Chapter = {
                       caption:
                         'The peel at width three, visible in the register: 2025 = 11111101001₂ shifted right three seats — the kept eight bits (green) read 11111101₂ = 253 = ⌊2025/8⌋, the three dropped seats (amber) read 001 = 1 = 2025 mod 8, and 253 · 8 + 1 = 2025 certifies the split.',
                       svg: `<svg viewBox="0 0 780 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The eleven-bit register 11111101001 for 2025 shifted right by three: the kept eight bits in green read 253 as the quotient, the three dropped seats in amber read 001 worth 1 as the remainder, with the certification 253 times 8 plus 1 equals 2025">
-  <text x="390" y="22" font-size="14" fill="currentColor" text-anchor="middle">2025 = 11111101001₂ — shift right three seats: the peel, visible</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="22" font-size="14" fill="currentColor" text-anchor="middle">2025 = 11111101001₂ — shift right three seats: the peel, visible</text>
   ${(() => {
     const BW = 44, PITCH = 50, X0 = 110, BOXH = 44, Y0 = 70
     const bits = [1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1]
     let out = ''
-    out += `<text x="307" y="40" font-size="12" fill="#166534" text-anchor="middle">kept: 11111101₂ = 253 = ⌊2025/8⌋</text>`
-    out += `<text x="582" y="40" font-size="12" fill="#b45309" text-anchor="middle">dropped: 001 = 1</text>`
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="307" y="40" font-size="12" fill="#166534" text-anchor="middle">kept: 11111101₂ = 253 = ⌊2025/8⌋</text>`
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="582" y="40" font-size="12" fill="#b45309" text-anchor="middle">dropped: 001 = 1</text>`
     out += `<path d="M 110 46 L 110 54 L 504 54 L 504 46" fill="none" stroke="#16a34a" stroke-width="1.3"/>`
     out += `<path d="M 510 46 L 510 54 L 654 54 L 654 46" fill="none" stroke="#f59e0b" stroke-width="1.3"/>`
     bits.forEach((bit, s) => {
       const kept = s <= 7
       out += `<rect x="${X0 + s * PITCH}" y="${Y0}" width="${BW}" height="${BOXH}" fill="${kept ? '#dcfce7' : '#fef3c7'}" stroke="${kept ? '#16a34a' : '#f59e0b'}" stroke-width="1.4"/>`
-      out += `<text x="${X0 + s * PITCH + BW / 2}" y="${Y0 + 27}" font-size="16" fill="currentColor" text-anchor="middle">${bit}</text>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + s * PITCH + BW / 2}" y="${Y0 + 27}" font-size="16" fill="currentColor" text-anchor="middle">${bit}</text>`
     })
     return out
   })()}
   <line x1="507" y1="62" x2="507" y2="128" stroke="#0f766e" stroke-width="1.6"/>
-  <text x="307" y="140" font-size="13" fill="#166534" text-anchor="middle">quotient ⌊2025/8⌋ = 253</text>
-  <text x="582" y="140" font-size="13" fill="#b45309" text-anchor="middle">remainder 2025 mod 8 = 1</text>
-  <text x="390" y="166" font-size="14" fill="currentColor" text-anchor="middle">253 · 8 + 1 = 2025 ✓ — the division algorithm, read off the register</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="307" y="140" font-size="13" fill="#166534" text-anchor="middle">quotient ⌊2025/8⌋ = 253</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="582" y="140" font-size="13" fill="#b45309" text-anchor="middle">remainder 2025 mod 8 = 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="166" font-size="14" fill="currentColor" text-anchor="middle">253 · 8 + 1 = 2025 ✓ — the division algorithm, read off the register</text>
 </svg>`,
                     },
                   ],
