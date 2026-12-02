@@ -4161,18 +4161,18 @@ function compoundLadderSvg(): string {
 /* Solution figure (L2 b) — the row-47 route strip                    */
 /* ------------------------------------------------------------------ */
 function row47RouteSvg(): string {
-  const W = 748
+  const W = 720
   const H = 240
   const rowVals = [6721, 6730, 6739, 6749, 6758, 6767, 6776, 6785, 6794, 6803]
   const mdVals = [1, 2, 3, 4, 5, 6, 6, 7, 8]
-  const cellW = 44
+  const cellW = 41
   const cellH = 32
   const rowY = 62
   const mdW = 40
   const mdY = 142
   const X0 = 64
-  const landing = { x: 516, y: 48, w: 220, h: 62 }
-  const engine = { x: 516, y: 150, w: 220, h: 62 }
+  const landing = { x: 488, y: 48, w: 220, h: 62 }
+  const engine = { x: 488, y: 150, w: 220, h: 62 }
   let rowCells = ''
   for (let c = 0; c <= 9; c++) {
     const x = X0 + c * cellW
@@ -4195,7 +4195,7 @@ function row47RouteSvg(): string {
   ${rowCells}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0}" y="124" font-size="10" font-weight="700" fill="#0d9488">row 47 · mean differences (digits 1–9)</text>
   ${mdCells}
-  <line x1="246" y1="78" x2="${landing.x - 6}" y2="78" stroke="#d97706" stroke-width="1.8"/><path d="M ${landing.x - 4} 78 l -8 -5 v 10 z" fill="#d97706"/>
+  <line x1="187" y1="78" x2="${landing.x - 6}" y2="78" stroke="#d97706" stroke-width="1.8"/><path d="M ${landing.x - 4} 78 l -8 -5 v 10 z" fill="#d97706"/>
   <line x1="428" y1="158" x2="${landing.x - 6}" y2="158" stroke="#d97706" stroke-width="1.8"/><path d="M ${landing.x - 4} 158 l -8 -5 v 10 z" fill="#d97706"/>
   <rect x="${landing.x}" y="${landing.y}" width="${landing.w}" height="${landing.h}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${landing.x + landing.w / 2}" y="${landing.y + 18}" font-size="10" font-weight="800" fill="#0d9488" text-anchor="middle">THE ROUTE</text>

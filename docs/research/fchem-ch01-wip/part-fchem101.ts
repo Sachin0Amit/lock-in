@@ -6,7 +6,7 @@ const fA = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem1Svg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fATxt = (x: number, y: number, s: string, size = 13, color = fc1.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${fA}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fA}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fALine = (x1: number, y1: number, x2: number, y2: number, color = fc1.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -125,9 +125,6 @@ export const lessonFchem101: Lesson = {
       fABox(30, 30, 220, 170, fc1.panel, fc1.tealInk),
       fABox(270, 30, 220, 170, fc1.panel2, fc1.amber),
       fABox(510, 30, 220, 170, fc1.white, fc1.tealInk),
-      fATxt(140, 58, 'SOLID', 13, fc1.tealInk, 'middle', '700'),
-      fATxt(380, 58, 'LIQUID', 13, fc1.amber, 'middle', '700'),
-      fATxt(620, 58, 'GAS', 13, fc1.tealInk, 'middle', '700'),
       fACircle(85, 90, 9, fc1.green), fACircle(115, 90, 9, fc1.green), fACircle(145, 90, 9, fc1.green), fACircle(175, 90, 9, fc1.green),
       fACircle(85, 120, 9, fc1.green), fACircle(115, 120, 9, fc1.green), fACircle(145, 120, 9, fc1.green), fACircle(175, 120, 9, fc1.green),
       fACircle(85, 150, 9, fc1.green), fACircle(115, 150, 9, fc1.green), fACircle(145, 150, 9, fc1.green), fACircle(175, 150, 9, fc1.green),
@@ -135,6 +132,9 @@ export const lessonFchem101: Lesson = {
       fACircle(318, 138, 9, fc1.orange), fACircle(348, 146, 9, fc1.orange), fACircle(378, 136, 9, fc1.orange), fACircle(406, 148, 9, fc1.orange), fACircle(428, 132, 9, fc1.orange),
       fACircle(338, 172, 9, fc1.orange), fACircle(368, 178, 9, fc1.orange), fACircle(396, 168, 9, fc1.orange),
       fACircle(548, 80, 8, fc1.teal), fACircle(640, 62, 8, fc1.teal), fACircle(590, 120, 8, fc1.teal), fACircle(680, 112, 8, fc1.teal), fACircle(556, 156, 8, fc1.teal), fACircle(668, 168, 8, fc1.teal),
+      fATxt(140, 58, 'SOLID', 13, fc1.tealInk, 'middle', '700'),
+      fATxt(380, 58, 'LIQUID', 13, fc1.amber, 'middle', '700'),
+      fATxt(620, 58, 'GAS', 13, fc1.tealInk, 'middle', '700'),
       fATxt(140, 218, 'vibrate about fixed sites', 11, fc1.ink),
       fATxt(380, 218, 'slide past touching neighbours', 11, fc1.ink),
       fATxt(620, 218, 'fly free — mostly empty space', 11, fc1.ink),

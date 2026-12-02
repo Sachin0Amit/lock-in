@@ -153,7 +153,7 @@ function extensionLadderSvg(): string {
       const y2 = y + BH / 2 - RISE + 8
       arrows +=
         `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#d97706" stroke-width="2" fill="none"/>` +
-        `<polygon points="0,0 -10,3 -7,-7" transform="translate(${x2},${y2}) rotate(-67)" fill="#d97706"/>`
+        `<polygon points="${x2},${y2} ${(x2 - 1.1).toFixed(1)},${(y2 + 10.4).toFixed(1)} ${(x2 - 9.2).toFixed(1)},${(y2 + 3.7).toFixed(1)}" fill="#d97706"/>`
     }
   })
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The extension ladder of number systems: five rising boxes for the naturals, integers, rationals, reals and complex numbers. Each box names the closure failure that forced the next system: x plus 5 equals 3 forced the integers (needs minus 2), 3x equals 7 forced the rationals (needs 7 thirds), x squared equals 2 forced the reals (needs root 2), and x squared plus 1 equals 0 forces the complex numbers (needs i). The complex box at the top is highlighted. Amber arrows climb left to right; a caption states that every rung keeps the field laws the rungs below already proved.">
@@ -221,14 +221,14 @@ function argandOrbitSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1)}" y="${OY + 14}">1</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="${OY + 14}">2</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(2) + 4}" text-anchor="end">2</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(1) + 4}" text-anchor="end">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 4}" y="${py(1) + 4}" text-anchor="start">1</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(-1) + 4}" text-anchor="end">−1</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(-2) + 4}" text-anchor="end">−2</text>
   </g>
   ${tags}
   ${sides}
   <path d="M${arcStartX.toFixed(1)} ${arcStartY.toFixed(1)} A 46 46 0 0 0 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}" stroke="#0d9488" stroke-width="2" fill="none"/>
-  <polygon points="0,0 -10,3 -6,-7" transform="translate(${arcEndX.toFixed(1)},${arcEndY.toFixed(1)}) rotate(153)" fill="#0d9488"/>
+  <polygon points="${arcEndX.toFixed(1)},${arcEndY.toFixed(1)} ${(arcEndX + 7.5).toFixed(1)},${(arcEndY - 7.2).toFixed(1)} ${(arcEndX + 8.5).toFixed(1)},${(arcEndY + 3.5).toFixed(1)}" fill="#0d9488"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(OX + 56 * Math.cos((71.6 * Math.PI) / 180)).toFixed(1)}" y="${(OY - 56 * Math.sin((71.6 * Math.PI) / 180)).toFixed(1)}" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f766e">× i</text>
   ${dots}
   <rect x="470" y="60" width="236" height="150" rx="9" fill="#fef3c7" stroke="#0d9488" stroke-width="2"/>
@@ -403,7 +403,7 @@ function modulusDistanceSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="308" font-size="10.5" text-anchor="middle" fill="#ea580c" font-weight="700">direct: |sum| = √10 ≈ 3.16 — never longer</text>
   ${right}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="88" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">the circle locus |z − z₀| = r</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="304" font-size="10.5" text-anchor="middle" fill="#0d9488">centre z₀ = 3+4i, radius 5 — and the origin lies ON it</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="308" font-size="10.5" text-anchor="middle" fill="#0d9488">centre z₀ = 3+4i, radius 5 — and the origin lies ON it</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="320" font-size="10.5" text-anchor="middle" fill="#0d9488">12 lattice seats in all (six marked) — the 3-4-5 offsets from (3, 4)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="10.5" text-anchor="middle" fill="#0f766e">a modulus equation is a geometry statement: |z − z₀| = r reads “distance from z₀ equals r”</text>
 </svg>`
@@ -1878,8 +1878,8 @@ function pentagonSeatsSvg(): string {
   ${label(2, -118, -8, 'cis 4π/5', '#c2410c')}
   ${label(3, -128, 14, 'cis 6π/5', '#c2410c')}
   ${label(4, 12, 22, 'cis 8π/5', '#c2410c')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="8" y="56" font-size="10" fill="#0f766e">exact: cis 2π/5 = (√5−1)/4 + i√(10+2√5)/4</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="8" y="72" font-size="10" fill="#0f766e">exact: cis 4π/5 = −(√5+1)/4 + i√(10−2√5)/4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="8" y="40" font-size="10" fill="#0f766e">exact: cis 2π/5 = (√5−1)/4 + i√(10+2√5)/4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="8" y="56" font-size="10" fill="#0f766e">exact: cis 4π/5 = −(√5+1)/4 + i√(10−2√5)/4</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="404" font-size="10.5" text-anchor="middle" fill="#0f766e">five seats · five equal spokes of 2π/5 · sum 0 · product +1 · one pentagon</text>
 </svg>`
 }
@@ -1949,7 +1949,7 @@ function equilateralConditionSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 8}" y="${py(Math.sqrt(3)) - 0}" font-size="11" fill="#0f766e">2√3</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 6}" y="${py(0) - 8}" font-size="11" fill="#0f766e">2</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1) - 6}" y="${py(0) - 12}" font-size="11" fill="#0f766e">4</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2.9)}" y="${py(1.6)}" font-size="11" fill="#0f766e">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(3.2)}" y="${py(1.78)}" font-size="11" fill="#0f766e">4</text>
   <path d="M ${px(1.05)} ${py(0.05)} A 14 14 0 0 0 ${px(1.05)} ${py(0.32)}" fill="none" stroke="#d97706" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1.02) + 4}" y="${py(0.62)}" font-size="10.5" font-weight="700" fill="#b45309">60°</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="380" font-size="10.5" text-anchor="middle" fill="#0f766e">sides |z₁−z₂| = |z₂−z₃| = |z₃−z₁| = 4 · the apex at 60°</text>
@@ -2300,7 +2300,7 @@ function storeyWiringSvg(): string {
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="${y + 31}" font-size="9.5" fill="#0f766e">${s.engine.length > 90 ? s.engine.slice(0, 90) : s.engine}</text>` +
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${88 + BW - 24}" y="${y + 16}" font-size="9" text-anchor="end" fill="#65a30d">${s.witness}</text>`
     if (i < storeys.length - 1) {
-      bars += `<polygon points="0,0 -6,9 6,9" transform="translate(122,${y - 7})" fill="#d97706"/>`
+      bars += `<polygon points="122,${y - 7} 116,${y + 2} 128,${y + 2}" fill="#d97706"/>`
     }
   })
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five-storey wiring diagram of chapter three. Five stacked bars run from lesson 3.1 at the bottom to lesson 3.5 at the top: 3.1 the field is forced, 3.2 the bookkeeping, 3.3 the doors, 3.4 the second address, 3.5 the powers. Each bar names its engine and its anchor witness. A teal spine on the left reads moduli multiply, arguments add. An orange arrow enters bottom-left from chapter 2 carrying the filed-away negative-discriminant family; an orange arrow leaves top-right toward chapter 4, the classical inequality engine.">
@@ -2309,10 +2309,10 @@ function storeyWiringSvg(): string {
   <path d="M4 320 L4 34" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
   ${bars}
   <path d="M6 290 Q 50 296 80 297" stroke="#ea580c" stroke-width="2" fill="none"/>
-  <polygon points="0,0 -10,3 -7,-7" transform="translate(83,297) rotate(6)" fill="#ea580c"/>
+  <polygon points="83,297 72.7,298.9 76.8,289.3" fill="#ea580c"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="6" y="334" font-size="9.5" fill="#ea580c">ch. 2 files the D &lt; 0 family here</text>
   <path d="M644 103 Q 660 80 682 66" stroke="#ea580c" stroke-width="2" fill="none"/>
-  <polygon points="0,0 -10,3 -7,-7" transform="translate(684,64) rotate(15)" fill="#ea580c"/>
+  <polygon points="684,64 673.6,64.3 679.1,55.4" fill="#ea580c"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="38" font-size="9.5" text-anchor="end" fill="#ea580c">exit: ch. 4 \u2014 the triangle inequality</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="50" font-size="9.5" text-anchor="end" fill="#ea580c">is its first resident</text>
 </svg>`
@@ -2339,10 +2339,10 @@ function readingsPlateSvg(): string {
   <circle cx="${mx}" cy="${my}" r="5" fill="#16a34a"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${mx + 9}" y="${my + 15}" font-size="10.5" fill="#166534">z\u0304 = \u221a3 \u2212 i</text>
   <path d="M${OX + 42} ${OY} A 42 42 0 0 0 ${OX + 42 * Math.cos(Math.PI / 6)} ${OY - 42 * Math.sin(Math.PI / 6)}" stroke="#d97706" stroke-width="2" fill="none"/>
-  <rect x="178" y="159" width="58" height="14" fill="#fffdf5"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="170" font-size="10.5" font-weight="700" fill="#ea580c">|z| = 2</text>
+  <rect x="174" y="158" width="58" height="14" fill="#fffdf5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="174" y="171" font-size="10.5" font-weight="700" fill="#ea580c">|z| = 2</text>
   <line x1="212" y1="181" x2="216" y2="186" stroke="#d97706" stroke-width="1.2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="216" y="190" font-size="10.5" fill="#d97706">\u03c0/6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="192" font-size="10.5" fill="#d97706">\u03c0/6</text>
   <circle cx="${qx}" cy="${qy}" r="5" fill="#0d9488"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qx + 9}" y="${qy + 4}" font-size="10.5" fill="#0f766e">z\u00b2 = 2 + 2\u221a3i</text>
   <g>

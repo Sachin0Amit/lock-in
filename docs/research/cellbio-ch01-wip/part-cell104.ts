@@ -62,7 +62,7 @@ const cell1DTxt = (
   x: number, y: number, s: string,
   size = 13, color = c1d.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1d(x)}" y="${r1d(y)}" font-family="${f1d}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1d(x)}" y="${r1d(y)}" font-family="${f1d}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const cell1DLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -148,9 +148,9 @@ const cell1DFig1 = (o: { aria: string }): string => {
   p.push(cell1DLine(148, 118, 148, 268, c1d.amber, 5)) // pestle rod
   p.push(cell1DRrect(132, 268, 33, 42, 10, c1d.sep, c1d.amber, 2.2)) // Teflon tip
   p.push(cell1DLine(180, 150, 180, 300, c1d.faint, 1.6, '4 4'))
-  p.push(cell1DTxt(231, 236, 'tight, controlled', 11, c1d.tealInk, 'start'))
-  p.push(cell1DTxt(231, 254, 'clearance — gentle', 11, c1d.tealInk, 'start'))
-  p.push(cell1DTxt(231, 272, 'shear', 11, c1d.tealInk, 'start'))
+  p.push(cell1DTxt(209, 236, 'tight, controlled', 11, c1d.tealInk, 'start'))
+  p.push(cell1DTxt(209, 254, 'clearance — gentle', 11, c1d.tealInk, 'start'))
+  p.push(cell1DTxt(209, 272, 'shear', 11, c1d.tealInk, 'start'))
   p.push(cell1DTxt(165, 358, 'soft animal tissue,', 12, c1d.ink))
   p.push(cell1DTxt(165, 376, 'organelles intact', 12, c1d.green, 'middle', '700'))
   /* panel B — Dounce */
@@ -179,7 +179,7 @@ const cell1DFig1 = (o: { aria: string }): string => {
 }
 /* the Dounce glass pestle tip — a smooth round knob */
 function cell1DRcellTip(): string {
-  return `<circle cx="442" cy="262" r="17" fill="${c1d.faint}" stroke="${c1d.tealInk}" stroke-width="2.2"/>`
+  return `<circle cx="442" cy="262" r="17" fill="${c1d.faint}" stroke="${c1d.tealInk}" stroke-width="2"/>`
 }
 
 /* ------------------------------------------------------------------ */
@@ -263,7 +263,7 @@ const cell1DFig3 = (o: { aria: string }): string => {
   p.push(cell1DLine(cx, cy, cx + 170, cy, c1d.tealInk, 2, '6 5'))
   p.push(cell1DTxt(cx + 92, cy - 14, 'r = 8 cm', 13, c1d.tealInk, 'middle', '700'))
   /* rotation arc */
-  p.push(`<path d="M ${cx - 66} ${cy - 26} A 72 72 0 0 1 ${cx + 64} ${cy - 28}" fill="none" stroke="${c1d.orange}" stroke-width="2.6"/>`)
+  p.push(`<path d="M ${cx - 66} ${cy - 26} A 72 72 0 0 1 ${cx + 64} ${cy - 28}" fill="none" stroke="${c1d.orange}" stroke-width="2.5"/>`)
   p.push(cell1DHead(cx + 64, cy - 28, 12, c1d.orange, 10))
   p.push(cell1DTxt(cx, cy - 96, '15,000 RPM', 13.5, c1d.orange, 'middle', '700'))
   p.push(cell1DTxt(cx, cy + 8, 'rotor', 12, c1d.tealInk, 'middle', '700'))
@@ -488,12 +488,14 @@ const cell1DSol3 = (o: { aria: string }): string => {
   p.push(cell1DTxt(230, base - 70, '4 U/mg', 12.5, c1d.tealInk, 'middle', '700'))
   p.push(cell1DTxt(230, base + 24, 'assay at once', 12, c1d.ink, 'middle'))
   /* harsh branch */
+  /* the 240-tall bar (the honest 4:1 ratio) re-enters its label box, so
+     bar + value are painted first; box + labels sit over them (halo-safe) */
+  p.push(cell1DBar(500, base - 240, 110, 240, c1d.orange, c1d.amber, 2.2))
+  p.push(cell1DTxt(555, base - 252, '16 U/mg', 12.5, c1d.orange, 'middle', '700'))
   p.push(cell1DRrect(430, 84, 250, 60, 12, c1d.panel2, c1d.red, 2.2))
   p.push(cell1DTxt(555, 110, 'HARSH: freeze–thaw,', 12, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(555, 130, 'detergent, blade', 12, c1d.ink, 'middle'))
   p.push(cell1DArrow(555, 144, 555, base - 246, c1d.amber, 2.4))
-  p.push(cell1DBar(500, base - 240, 110, 240, c1d.orange, c1d.amber, 2.2))
-  p.push(cell1DTxt(555, base - 250, '16 U/mg', 12.5, c1d.orange, 'middle', '700'))
   p.push(cell1DTxt(555, base + 24, 'assay after breakage', 12, c1d.ink, 'middle'))
   /* ratio annotation */
   p.push(cell1DLine(340, base - 240, 340, base - 60, c1d.tealInk, 2))

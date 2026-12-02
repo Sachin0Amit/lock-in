@@ -51,7 +51,7 @@ const cell1CTxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c1c.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1c(x)}" y="${r1c(y)}" font-family="${f1c}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1c(x)}" y="${r1c(y)}" font-family="${f1c}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const cell1CLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -97,8 +97,8 @@ const cell1CSvg = (w: number, h: number, label: string, body: string | string[])
 /* an electromagnetic lens drawn as two facing wedges with a gap */
 const cell1CLens = (cx: number, cy: number, half = 40, color = c1c.amber): string => {
   const parts: string[] = []
-  parts.push(`<polygon points="${r1c(cx - half)},${r1c(cy - 25)} ${r1c(cx - 8)},${r1c(cy)} ${r1c(cx - half)},${r1c(cy + 25)}" fill="${c1c.panel2}" stroke="${color}" stroke-width="2.2"/>`)
-  parts.push(`<polygon points="${r1c(cx + half)},${r1c(cy - 25)} ${r1c(cx + 8)},${r1c(cy)} ${r1c(cx + half)},${r1c(cy + 25)}" fill="${c1c.panel2}" stroke="${color}" stroke-width="2.2"/>`)
+  parts.push(`<polygon points="${r1c(cx - half)},${r1c(cy - 25)} ${r1c(cx - 8)},${r1c(cy)} ${r1c(cx - half)},${r1c(cy + 25)}" fill="${c1c.panel2}" stroke="${color}" stroke-width="2"/>`)
+  parts.push(`<polygon points="${r1c(cx + half)},${r1c(cy - 25)} ${r1c(cx + 8)},${r1c(cy)} ${r1c(cx + half)},${r1c(cy + 25)}" fill="${c1c.panel2}" stroke="${color}" stroke-width="2"/>`)
   return parts.join('')
 }
 
