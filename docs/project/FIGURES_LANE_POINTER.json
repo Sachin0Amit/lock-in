@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-02 (run 10 done)",
+  "updated": "2026-12-03 (run 11 done)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
     "chapter": 3,
-    "lessonId": "fm-highest-common-factor",
-    "lessonTitle": "Highest Common Factor",
+    "lessonId": "fm-lowest-common-multiple",
+    "lessonTitle": "Lowest Common Multiple",
     "status": "pending"
   },
   "order": [
@@ -53,8 +53,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 5,
-  "styleCursorNote": "run 10 used slot 4 (paper-cut layered collage — the two trays of tiles: one packing a perfect grid, one refusing) for fm-prime-numbers-factorisation; cursor advances to slot 5 (retro screen-print with grain, limited warm palette) for fm-highest-common-factor.",
+  "styleCursor": 0,
+  "styleCursorNote": "run 11 attempted slot 5 (retro screen-print) for fm-highest-common-factor — raster SKIPPED after 5 VLM rejects across 3 pivoted scenes (the generator cannot draw honest equal-segment rows or perfect tile grids; full ledger in SOURCE_LOG run-11); the cursor still advances per lesson, so run 12 for fm-lowest-common-multiple uses slot 0 (flat vector textbook illustration, warm amber-orange-teal palette on cream).",
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
     "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
@@ -68,10 +68,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-prime-numbers-factorisation",
-    "date": "2026-12-02",
-    "run": "figures lane run 10 (job 557902 fire, 12:05 IST slot; step-0 pull ebdb2ef..5d22f69 — LANG RUN 3 push + maths RUN 142/143 + chemistry RUN 6 synced, clean fast-forward)",
-    "summary": "Pass A: body factor-trees figure DOM 0 both states; VLM light flagged the dashed convergence curves ending ~11px above the '2 · 2 · 3 · 5' text — fixed at source with recomputed curve endpoints y302 (23px clearance); re-audit DOM 0 + VLM light 6/6 + dark PASS (cream figure-card is the blocks.tsx design in both themes). Pass B: paper-cut layered collage raster of the two trays (style slot 4), SHIP on attempt 3 after 2 rejects (corner-pyramid artifacts; giant-curl scene), 5/5 VLM, embedded after the opening mosaic-maker para with caption tying 48 = 6 x 8 packing vs 47 refusing, no exact tile counts claimed. Pass C: six solution SVGs (L1Q1 treaty sort shelves 1..12 with factor counts; L2Q1 sieve board 20-50 per-worker strikes + 7 survivors; L2Q2 221 ladder five misses + HIT 13x17; L3Q1 twin atom panels 84/126 ringed shared atoms -> 42; L4Q2 prime-power staircase 7^0..7^4; L5Q1 divisor lattice 96 -> 12 cells) — every value code-verified via scripts/verify-fm-32-figures.py (40 checks ALL OK); L4Q1/L5Q2/L6Q1 skipped deliberately. Gates: tsc 0 FM (333 total pre-existing other-lane wip), lint 0, pack verify PASS, route 200, KaTeX 329/0, DOM 0 all 7 figures expanded, VLM light+dark 7/7 PASS, e2e-fm-32 ALL PASS 1280+390+dark (quiz 5/5 intended 2/1/2/0/3, raster naturalWidth>0, 7 figures after expand, 0 console errors, no overflow). Ops: dev server found dead mid-fire (curl 000) — restarted via setsid nohup bun run dev. Ledgers: audit +9, SOURCE_LOG run-10 block, queue 3.2 -> 7 figures done, WORK_INVENTORY regenerated, DETAILED_LOG line, WORKLOG run-10."
+    "lessonId": "fm-highest-common-factor",
+    "date": "2026-12-03",
+    "run": "figures lane run 11 (job 557902 fire, 00:05 +08 slot; step-0 pull 5d22f69..3f3a00c — the style-sweep close stack + pre-push re-gate fixes synced, clean fast-forward)",
+    "summary": "Pass A: body Venn figure (96/720 territories, overlap 48, union 1,440) DOM 0 + VLM light 6/6 + dark PASS — the lane's first Pass A needing no fixes. Pass B: raster SKIPPED per the section-11 law — 5 z-ai generations across 3 pivoted scenes all REJECT on the strict 5-point audit (ruler tick glyphs; intact skeins; embroidery collapse; knotted tangles; misaligned tile grid); the generator cannot draw honest equal-segment rows for this lesson's stories; styleCursor still advances. Pass C: six solution SVGs (L1Q1 factor chips 36/54 with green common core + divisor-set-of-18 band; L2Q1 three atoms-route lanes 12/34/9; L2Q2 folding ladder 105/70 -> 35 + fold 175 = 5x35; L5Q1 subtract-then-HCF 684/1,116/1,692 -> 36 with atoms + rebuild; L5Q2 differences 125/150/275 -> 25 + divide-back remainder 2; L6Q1 six coprime splits of 13 -> six pairs HCF 12 sum 156) — every value code-verified (scripts/verify-fm-33-figures.py, 29 checks ALL OK); L1Q2/L3Q1/L4Q1/L4Q2 skipped deliberately. Gates: tsc 0 FM (338 pre-existing other-lane), lint 0, pack verify PASS, route 200, KaTeX 264/0, DOM 0 all 7 figures expanded, VLM light 6/6 + dark 6/6 (f4 dark FAIL = VLM resolution misread of 3², disproven by 3x zoom), e2e-fm-33 ALL PASS 1280+390 (quiz 5/5 intended 1/3/2/0/1, 7 figures after expand, 0 console errors, no overflow). Ops: dev server died twice mid-fire — restarted via setsid nohup bun run dev; audit work re-bundled into single shell calls (scripts/run11-audit-bundle.sh). Ledgers: audit +8, SOURCE_LOG run-11 block, queue 3.3 -> 7 figures done, WORK_INVENTORY regenerated, pointer -> fm-lowest-common-multiple (3.4) styleCursor 0, DETAILED_LOG line, WORKLOG run-11."
   },
   "history": [
     {
@@ -143,6 +143,13 @@
       "lesson": "fm-prime-numbers-factorisation",
       "verdict": "done",
       "figures": "1 body re-audited (1 dash-clearance fix) + 1 raster added (after 2 rejects, pivoted scene) + 6 solution SVGs added (all first-pass PASS)"
+    },
+    {
+      "run": 11,
+      "date": "2026-12-03",
+      "lesson": "fm-highest-common-factor",
+      "verdict": "done",
+      "figures": "1 body re-audited (0 fixes — first clean Pass A) + raster SKIPPED per protocol (5 rejects across 3 pivoted scenes) + 6 solution SVGs added (all first-pass PASS)"
     }
   ]
 }

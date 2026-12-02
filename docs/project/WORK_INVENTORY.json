@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-02 18:54:57 (Asia/Kolkata)",
+  "generated": "2026-12-02 22:04:22 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -722,8 +722,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5599,
-                "readMins": 28,
+                "words": 5865,
+                "readMins": 29,
                 "concepts": [
                   "Common factors of two numbers",
                   "HCF as the greatest common divisor",
@@ -913,7 +913,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 28917
+            "words": 29183
           },
           {
             "number": 4,
@@ -62732,13 +62732,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 555,
-      "totalLines": 333523,
+      "totalLines": 333641,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 292583,
+        "src/data/library (content model + books)": 292701,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -104180,6 +104180,280 @@
           "del": 2
         }
       ]
+    },
+    {
+      "sha": "05bc79d575f88a77f2966a213ccced34c3a1aca9",
+      "short": "05bc79d",
+      "date": "2026-12-02 13:25",
+      "message": "ALL-BOOKS SVG STYLE SWEEP closed: ledgers (FIGURE_AUDIT_LOG census entry, WORKLOG run record, WORK_INVENTORY regenerated); verifier syncs (pf/stat part files replayed, geometry ch06 palette set + failure-print); tuple types widened (ANS timeline noteX, anatomy mu-ladder dy/anchor) — sweep final state 1998 figures / 0 real issues / 0 badxml, 9 rotated-label false positives adjudicated; gates: 51 verifiers pass + 39 pre-existing byte-identical, tsc 338 baseline, lint 0 errors, lib:pack 353 written PASS + check PASS, 10 routes 200, VLM spot checks clean",
+      "filesChanged": 19,
+      "insertions": 989,
+      "deletions": 36,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 935,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf101.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf102.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf103.ts",
+          "add": 5,
+          "del": 6
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf104.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf105.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf1R.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/part-stat101.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/part-stat102.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/stat-ch01-wip/part-stat103.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/part-stat201.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/part-stat202.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/stat-ch02-wip/part-stat203.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "full",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book5-ch06.ts",
+          "add": 4,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-09.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-01.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "3254ededdfa9f31c853c0bdac843c049f3f0b1c8",
+      "short": "3254ede",
+      "date": "2026-12-02 13:25",
+      "message": "push record: PENDING (no ssh / no one-time PAT URL in this session) — reconcile+push rides the next lane fire per FIRST-SHIPPED-STANDS",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "03b89d2a44c948e50910c829dcbc0af67d2e55b0",
+      "short": "03b89d2",
+      "date": "2026-12-02 14:55",
+      "message": "Pre-push re-gate fixes: AA ch-09 row-47 route rescaled to the 720 law (cells 41px, boxes x=488, mantissa arrow re-rooted at the hot 6739 cell — DOM re-audit 0 issues, P09/K+L green) + fchem/cellbio part files replayed (23 files: 37 line edits + 4 block-moves the sweep applied to the books but only replayed for pf/stat; 17 regressed PT pairs restored, 6 pre-existing-drift pairs byte-identical to base) — 68-verifier battery: zero residual regressions vs pushed base, tsc 338 baseline, lint 0, lib:pack/check PASS, db repacked v2; WORKLOG re-gate record (incl. close-note correction: fchem/cellbio PT was NOT pre-existing)",
+      "filesChanged": 25,
+      "insertions": 63,
+      "deletions": 49,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell101.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell102.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell103.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell104.ts",
+          "add": 10,
+          "del": 8
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem101.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem102.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem103.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem104.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem105.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem1R.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem201.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem202.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem203.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem204.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem205.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem206.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem2R.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem301.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem302.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem303.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem304.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem305.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem3R.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-09.ts",
+          "add": 5,
+          "del": 5
+        }
+      ]
+    },
+    {
+      "sha": "3f3a00cb9ff60abbb77ef9bf33a9f104ec7e0b4b",
+      "short": "3f3a00c",
+      "date": "2026-12-02 14:56",
+      "message": "push record: 261dff0..03b89d2 synced (ls-remote verified) — 11 commits incl. the style-sweep close stack and the pre-push re-gate fixes; PENDING rider discharged (stale-ref false alarm, clean descendant, no rebase needed); PAT one-time URL only, origin stays token-free",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -104189,7 +104463,7 @@
     "chaptersWritten": 78,
     "chaptersInProgress": 1,
     "lessonsWritten": 353,
-    "wordsAuthored": 2511711,
+    "wordsAuthored": 2511977,
     "termsDefined": 3236,
     "quizItems": 1765,
     "exerciseQuestions": 4739,
