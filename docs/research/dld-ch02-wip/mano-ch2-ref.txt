@@ -1,0 +1,6450 @@
+32 Chapter 2
+
+Example: The element 0 is an identity element with respect to operation + on the set of
+integers I = {... ,−3, −2, −1, 0, 1, 2, 3, ... } since:
+x+0=0+x=x
+
+for any x ∈ I
+
+The set of natural numbers N has no identity element since 0 is excluded from the set.
+5. Inverse. A set S having the identity element e with respect to a binary operator * is said to
+have an inverse whenever, for every x ∈ S, there exists an element y ∈ S such that:
+x* y = e
+
+Example: In the set of integers I with e = 0, the inverse of an element a is (-a) since
+a + (-a) = 0.
+6. Distributive law. If * and • are two binary operators on a set S, * is said to be distributive
+over • whenever:
+x*(y • z) = (x*y) • (x*z)
+An example of an algebraic structure is a field. A field is a set of elements, together with two
+binary operators, each having properties 1 to 5 and both operators combined to give property 6.
+The set of real numbers together with the binary operators + and • form the field of real numbers.
+The field of real numbers is the basis for arithmetic and ordinary algebra. The operators and
+postulates have the following meanings:
+The binary operator + defines addition.
+The additive identity is 0.
+The additive inverse defines subtraction.
+The binary operator • defines multiplication.
+The multiplicative identity is 1.
+The multiplicative inverse of a = 1/a defines division, i.e., a • 1/a = 1.
+The only distributive law applicable is that of • over +:
+a • (b + c) = (a • b) + (a • c)
+
+2.2 Axiomatic Definition of Boolean Algebra
+In 1854 George Boole (1) introduced a systematic treatment of logic and developed for this
+purpose an algebraic system now called Boolean algebra. In 1938 C. E. Shannon (2) introduced
+a two-valued Boolean algebra called switching algebra, in which he demonstrated that the properties of bistable electrical switching circuits can be represented by this algebra. For the formal
+definition of Boolean algebra, we shall employ the postulates formulated by E. V. Huntington (3)
+in 1904. These postulates or axioms are not unique for defining Boolean algebra. Other sets of
+postulates have been used.* Boolean algebra is an algebraic structure defined on a set of elements
+See, for example, Birkoff and Bartee (4), Chapter 5.
+
+*
+
+Boolean Algebra and Logic Gates 33
+
+B together with two binary operators + and • provided the following (Huntington) postulates are
+satisfied:
+1. (a) Closure with respect to the operator +.
+(b) Closure with respect to the operator.
+2. (a) An identity element with respect to +, designated by 0: x + 0 = 0 + x = x.
+(b) An identity element with respect to •, designated by 1: x 1 = 1 • x = x.
+3. (a) Commutative with respect to +: x + y = y + x.
+(b) Commutative with respect to : x y = y • x.
+4. (a) • is distributive over + : x • (y + z) = (x • y) + (x • z).
+(b) + is distributive over: x + (y • z) = (x + y) • (x + z).
+5. For every element x ∈ B, there exists an element x′ ∈ B (called the complement of x) such
+that: (a) x + x′= 1 and (b) x • x′ = 0.
+6. There exists at least two elements x, y ∈ B such that x ¹ y.
+
+Comparing Boolean algebra with arithmetic and ordinary algebra (the field of real numbers), we note the following differences:
+
+1. Huntington postulates do not include the associative law. However, this law holds for Boolean algebra and can be derived (for both operators) from the other postulates.
+2. The distributive law of + over •, i.e., x + (y • z) = (x + y) • (x + z), is valid for Boolean algebra, but not for ordinary algebra.
+3. Boolean algebra does not have additive or multiplicative inverses; therefore, there are no
+subtraction or division operations.
+4. Postulate 5 defines an operator called complement which is not available in ordinary
+algebra.
+5. Ordinary algebra deals with the real numbers, which constitute an infinite set of elements.
+Boolean algebra deals with the as yet undefined set of elements B, but in the two-valued
+Boolean algebra defined below (and of interest in our subsequent use of this algebra), B is
+defined as a set with only two elements, 0 and 1.
+Boolean algebra resembles ordinary algebra in some respects. The choice of symbols + and
+• is intentional to facilitate Boolean algebraic manipulations by persons already familiar with
+ordinary algebra. Although one can use some knowledge from ordinary algebra to deal with
+Boolean algebra, the beginner must be careful not to substitute the rules of ordinary algebra
+where they are not applicable.
+It is important to distinguish between the elements of the set of an algebraic structure and
+the variables of an algebraic system. For example, the elements of the field of real numbers are
+numbers, whereas variables such as a, b, c, etc., used in ordinary algebra, are symbols that stand
+for real numbers. Similarly in Boolean algebra, one defines the elements of the set B, and variables such as x, y. z are merely symbols that represent the elements. At this point, it is important
+to realize that in order to have a Boolean algebra, one must show:
+
+34 Chapter 2
+
+1. the elements of the set B,
+2. the rules of operation for the two binary operators, and
+3. that the set of elements B, together with the two operators, satisfies the six Huntington
+postulates.
+One can formulate many Boolean algebras, depending on the choice of elements of B and
+the rules of operation.* In our subsequent work, we deal only with a two-valued Boolean algebra,
+i.e., one with only two elements. Two-valued Boolean algebra has applications in set theory (the
+algebra of classes) and in propositional logic. Our interest here is with the application of Boolean
+algebra to gate-type circuits.
+
+2.2.2 Two-Valued Boolean Algebra
+A two-valued Boolean algebra is defined on a set of two elements, B = {0, 1}, with rules for the
+two binary operators + and • as shown in the following operator tables (the rule for the complement operator is for verification of postulate 5):
+
+0 0
+
+x•y
+0
+
+x y
+0 0
+
+x+y
+0
+
+x
+0
+
+x'
+1
+
+0 1
+
+0
+
+0
+
+0
+
+1
+1
+
+1
+
+1 0
+
+0 1
+1 0
+
+1 1
+
+1
+
+1 1
+
+1
+
+x y
+
+  
+
+  
+
+These rules are exactly the same as the AND, OR, and NOT operations, respectively,
+defined in Table 1-6. We must now show that the Huntington postulates are valid for the set
+B = {0, 1} and the two binary operators defined above.
+1. Closure is obvious from the tables since the result of each operation is either 1 or 0 and 1,
+0 ∈ B.
+2. From the tables we see that:
+(a) 0 + 0 = 0
+(b) 1 • 1 = 1
+
+0+1−1+0=1
+1•0=0•1=0
+
+which establishes the two identity elements 0 for + and 1 for • as defined by postulate 2.
+3. The commutative laws are obvious from the symmetry of the binary operator tables.
+4. (a) The distribute law x • (y + z) = (x • y) + (x • z) can be shown to hold true from the
+operator tables by forming a truth table of all possible values of x, y, and z. For each
+combination, we derive x • (y + z) and show that the value is the same as (x • y)
++ (x • z).
+See, for example, Hohn (6), Whitesitt (7), or Birkhoff and Bartee (4).
+
+*
+
+Boolean Algebra and Logic Gates 35
+
+x y z
+
+y+z
+
+x • (y + z)
+
+x•y
+
+x•z
+
+(x • y) + (x • z)
+
+0
+0
+0
+0
+1
+1
+1
+1
+
+0
+1
+1
+1
+0
+1
+1
+1
+
+0
+0
+0
+0
+0
+1
+1
+1
+
+0
+0
+0
+0
+0
+0
+1
+1
+
+0
+0
+0
+0
+0
+1
+0
+1
+
+0
+0
+0
+0
+0
+1
+1
+1
+
+0
+0
+1
+1
+0
+0
+1
+1
+
+0
+1
+0
+1
+0
+1
+0
+1
+
+(b) The distributive law of + over • can be shown to hold true by means of a truth table
+similar to the one above.
+5. From the complement table it is easily shown that:
+(a) x + x′ = 1, since 0 + 0′ = 0 + 1 = 1 and 1 + 1′ = 1 + 0 = 1
+(b) x • x′ = 0, since 0 • 0′ = 0 • 1 = 0 and 1 • 1′ = 1 • 0 = 0 which verifies postulate 5.
+6. Postulate 6 is satisfied because the two-valued Boolean algebra has two distinct elements
+1 and 0 with 1 ¹ 0.
+We have just established a two-valued Boolean algebra having a set of two elements, 1 and
+0, two binary operators with operation rules equivalent to the AND and OR operations, and a
+complement operator equivalent to the NOT operator. Thus, Boolean algebra has been defined in
+a formal mathematical manner and has been shown to be equivalent to the binary logic presented
+heuristically in Section 1-8. The heuristic presentation is helpful in understanding the application
+of Boolean algebra to gate-type circuits. The formal presentation is necessary for developing the
+theorems and properties of the algebraic system. The two-valued Boolean algebra defined in this
+section is also called “switching algebra” by engineers. To emphasize the similarities between
+two-valued Boolean algebra and other binary systems, this algebra was called “binary logic” in
+Section 1-8. From here on, we shall drop the adjective “two-valued” from Boolean algebra in
+subsequent discussions.
+
+2.3 Basic Theorems and Properties of Boolean Algebra
+2.3.1
+
+Duality
+
+The Huntington postulates have been listed in pairs and designated by part (a) and part (b). One
+part may be obtained from the other if the binary operators and the identity elements are interchanged. This important property of Boolean algebra is called the duality principle. It states that
+every algebraic expression deducible from the postulates of Boolean algebra remains valid if the
+operators and identity elements are interchanged. In a two-valued Boolean algebra, the identity
+elements and the elements of the set B are the same: 1 and 0. The duality principle has many applications. If the dual of an algebraic expression is desired, we simply interchange OR and AND
+operators and replace 1’s by 0’s and 0’s by 1’s.
+
+36 Chapter 2
+
+Table 2–1
+
+Postulates and theorems of Boolean algebra
+
+Postulate 2
+
+(a) x + 0 = x
+
+(b) x • 1 = x
+
+Postulate 5
+
+(a) x + x′ = 1
+
+(b) x • x′ = 0
+
+Theorem 1
+
+(a) x + x = x
+
+(b) x • x = x
+
+Theorem 2
+
+(a) x + 1 = 1
+
+(b) x • 0 = 0
+
+Theorem 3, involution
+
+(x′)′ = x
+
+Postulate 3, commutative
+
+(a) x + y = y + x
+
+(b) xy = yx
+
+Theorem 4, associative
+
+(a) x + (y + z) = (x + y) + z
+
+(b) x(yz) = (xy) z
+
+Postulate 4, distributive
+
+(a) x (y + z) = xy + xz
+
+(b) x + yz = (x + y) (x + z)
+
+Theorem 5, DeMorgan
+
+(a) (x + y)′ = x′ y′
+
+(b) (xy)′ = x′ + y′
+
+Theorem 6, absorption
+
+(a) x + xy = x
+
+(b) x(x + y) = x
+
+2.3.2 Basic Theorems
+Table 2-1 lists six theorems of Boolean algebra and four of its postulates. The notation is simplified by omitting the • whenever this does not lead to confusion. The theorems and postulates
+listed are the most basic relationships in Boolean algebra. The reader is advised to become familiar with them as soon as possible. The theorems, like the postulates, are listed in pairs; each
+relation is the dual of the one paired with it. The postulates are basic axioms of the algebraic
+structure and need no proof. The theorems must be proven from the postulates. The proofs of the
+theorems with one variable are presented below. At the right is listed the number of the postulate
+which justifies each step of the proof.
+THEOREM 1(a): x + x = x.
+x + x = (x + x) • 1
+
+by postulate: 2(b)
+
+= (x + x)(x + x′)
+
+5(a)
+
+= x + xx′
+
+4(b)
+
+=x+0
+
+5(b)
+
+=x
+
+2(a)
+
+THEOREM 1(b): x • x = x.
+x • x = xx + 0
+
+by postulate: 2(a)
+
+= xx + xx′
+
+5(b)
+
+= x(x + x′)
+
+4(a)
+
+=x•1
+
+5(a)
+
+=x
+
+2(b)
+
+Note that theorem 1(b) is the dual of theorem 1(a) and that each step of the proof in part
+(b) is the dual of part (a). Any dual theorem can be similarly derived from the proof of its corresponding pair.
+
+Boolean Algebra and Logic Gates 37
+
+THEOREM 2(a): x + 1 = 1.
+x + 1 = 1 • (x + 1)
+= (x + x′) (x + 1)
+= x + x′ • 1
+= x + x′
+=1
+
+by postulate: 2(b)
+5(a)
+4(b)
+2(b)
+5(a)
+
+THEOREM 2 (b): x • 0 = 0 by duality.
+THEOREM 3: (x′)′ = x. From postulate 5, we have x + x′ = 1 and x • x′ = 0, which defines the
+complement of x. The complement of x′ is x and is also (x′)′. Therefore, since the complement is
+unique, we have that (x′)′ = x.
+The theorems involving two or three variables may be proven algebraically from the postulates and the theorems which have already been proven. Take, for example, the absorption
+theorem.
+THEOREM 6(a): x + xy − x.
+x + xy = x • 1 + xy
+= x (1 + y)
+= x (y + 1)
+=x•1
+=x
+
+by postulate 2(b)
+by postulate 4(a)
+by postulate 3(a)
+by theorem 2(a)
+by postulate 2(b)
+
+THEOREM 6(b): x(x + y) = x by duality.
+The theorems of Boolean algebra can be shown to hold true by means of truth tables. In
+truth tables, both sides of the relation are checked to yield identical results for all possible combinations of variables involved. The following truth table verifies the first absorption theorem.
+=
+x
+
+y
+
+xy
+
+x + xy
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+The algebraic proofs of the associative law and De Morgan’s theorem are long and will not be
+shown here. However, their validity is easily shown with truth tables. For example, the truth table
+for the first De Morgan’s theorem (x + y)′ = x′ y′ is shown below.
+x
+
+y
+
+x+y
+
+(x + y)′
+
+x′
+
+y′
+
+x′ y′
+
+0
+
+0
+
+0
+
+1
+
+1
+
+1
+
+[
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+0
+
+0
+
+0
+
+0
+
+38 Chapter 2
+
+2.3.3 Operator Precedence
+The operator precedence for evaluating Boolean expressions is (1) parentheses, (2) NOT, (3)
+AND, and (4) OR. In other words, the expression inside the parentheses must be evaluated before
+all other operations. The next operation that holds precedence is the complement, then follows
+the AND, and finally the OR. As an example, consider the truth table for De Morgan’s theorem.
+The left side of the expression is (x + y)′. Therefore, the expression inside the parentheses is
+evaluated first and the result then complemented. The right side of the expression is x′ y′. Therefore, the complement of x and the complement of y are both evaluated first and the result is then
+ANDed. Note that in ordinary arithmetic the same precedence holds (except for the complement)
+when multiplication and addition are replaced by AND and OR, respectively.
+EXAMPLE 2-1: Using basic Boolean theorem prove:
+(a) (x + y)(x + z) = x + yz
+Soln: (x + y) (x + z)
+= x ⋅ x + x ⋅ z + y ⋅ x + y ⋅ z 			
+= x + xz + yx + yz
+= x (1 + z) + yx + yz 			
+= x + yx + yz
+= x (1 + y) + yz 				
+= x + yz (Proved)
+
+since x.x = x
+since (1 + z) = 1
+since (1 + y) = 1
+
+(b) xy + xz + yz′ = xz + yz′
+Soln: xy + xz + yz′
+= xy(z + z′) + xz(y + y′) + yz′(x + x′) 		
+since x + x′ = 1
+= xyz + xyz′ + xyz + xy′z + xyz′ + x′yz′
+= xyz + xyz′ +xy′z + x′yz′ 			since xyz + xyz = xyz
+= xyz + xy′z + xyz′ + x′yz′ 			rearranging
+= xz(y + y′) + yz′(x + x′) 			since y + y′ = 1 and x + x′ = 1
+= xz + yz′ (Proved)
+
+2.3.4 Venn Diagram
+A helpful illustration that may be used to visualize the relationships among the variables of a
+Boolean expression is the Venn diagram. This diagram consists of a rectangle such as shown
+x
+xy′
+
+y
+xy
+
+x′y
+x′y′
+
+Figure 2.1
+
+Venn diagram for two variables
+
+Boolean Algebra and Logic Gates 39
+
+x
+
+Figure 2.2
+
+y
+
+Venn diagram illustration x = xy + x
+
+in Fig. 2-1, inside of which are drawn overlapping circles, one for each variable. Each circle is
+labeled by a variable. We designate all points inside a circle as belonging to the named variable
+and all points outside a circle as not belonging to the variable. Take, for example, the circle labeled x. If we are inside the circle, we say that x = 1; when outside, we say x = 0. Now, with two
+overlapping circles, there are four distinct areas inside the rectangle: the area not belonging to
+either x or y (x′ y′), the area inside circle y but outside x (x′ y), the area inside circle x but outside
+y (xy′), and the area inside both circles (xy).
+Venn diagrams may be used to illustrate the postulates of Boolean algebra or to show the
+validity of theorems. Figure 2-2, for example, illustrates that the area belonging to xy is inside
+the circle x and therefore x + xy = x. Figure 2-3 illustrates the distributive law x(y + z) = xy + xz.
+In this diagram we have three overlapping circles, one for each of the variables x, y, and z. It is
+possible to distinguish eight distinct areas in a three-variable Venn diagram. For this particular
+example, the distributive law is demonstrated by noting that the area intersecting the circle x with
+the area enclosing y or z is the same area belonging to xy or xz.
+
+2.4 Boolean Functions
+A binary variable can take the value of 0 or 1. A Boolean function is an expression formed with
+binary variables, the two binary operators OR and AND, the unary operator NOT, parentheses,
+and equal sign. For a given value of the variables, the function can be either 0 or 1. Consider, for
+example, the Boolean function:
+F1 = xyz′
+The function F1 is equal to 1 if x = 1 and y = 1 and z′ = 1; otherwise F1 = 0, The above is an
+example of a Boolean function represented as an algebraic expression. A Boolean function may
+also be represented in a truth table. To represent a function in a truth table, we need a list of the
+2n combinations of l’s and 0’s of the n binary variables, and a column showing the combinations
+x
+
+y
+
+x
+
+y
+
+z
+
+x(y + z)
+
+Figure 2.3
+
+z
+xy + xz
+
+Venn diagram illustration of the distributive law
+
+40 Chapter 2
+
+Table 2-2 Truth tables for F1 = xyz′, F2 = x + y′ z,
+F3 = x′ y′ z + x′ yz + xy′, and F4 = xy′ + x′ z
+x
+
+y
+
+z
+
+F1
+
+F2
+
+F3
+
+F4
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+for which the function is equal to 1 or 0. As shown in Table 2-2, there are eight possible distinct
+combinations for assigning bits to three variables. The column labeled F1 contains either a 0 or
+a 1 for each of these combinations. The table shows that the function F1 is equal to 1 only when
+x = 1, y = 1, and z — 0. It is equal to 0 otherwise. (Note that the statement z′ = 1 is equivalent to
+saying that z = 0.) Consider now the function:
+F2 - x + y′ z
+F2 = 1 if x = 1 or if y = 0, while z = 1. In Table 2-2, x = 1 in the last four rows and yz = 01 in rows
+001 and 101. The latter combination applies also for x = 1. Therefore, there are five combinations
+that make F2 = 1. As a third example, consider the function:
+F3 = x′ y′ z + x′ y z + xy′
+This is shown in Table 2-2 with four l’s and four 0’s. F4 is the same as F3 and is considered
+below.
+Any Boolean function can be represented in a truth table. The number of rows in the table
+is 2n, where n is the number of binary variables in the function. The 1’s and 0’s combinations for
+each row is easily obtained from the binary numbers by counting from 0 to 2n - 1. For each row
+of the table, there is a value for the function equal to either 1 or 0. The question now arises, Is an
+algebraic expression of a given Boolean function unique? In other words, Is it possible to find
+two algebraic expressions that specify the same function? The answer to this question is yes. As
+a matter of fact, the manipulation of Boolean algebra is applied mostly to the problem of finding
+simpler expressions for the same function. Consider, for example, the function:
+F4 = xy′ + x′ z
+From Table 2-2, we find that F4 is the same as F3 since both have identical 1’s and 0’s for each
+combination of values of the three binary variables. In general, two functions of n binary variables are said to be equal if they have the same value for all possible 2n combinations of the n
+variables.
+A Boolean function may be transformed from an algebraic expression into a logic diagram
+composed of AND, OR, and NOT gates. The implementation of the four functions introduced in
+
+Boolean Algebra and Logic Gates 41
+
+x
+y
+
+z
+
+F1
+
+y
+
+z
+
+(a) F1 = xyz′
+
+F2
+
+x
+
+(b) F2 = x + y′z
+
+x
+y
+
+F3
+
+z
+
+(c) F3 = x′y′z + x′yz + xy′
+x
+y
+
+F4
+
+z
+
+(d) F4 = xy′ + x′z
+Figure 2.4
+
+Implementation of Boolean function with gates
+
+the previous discussion is shown in Fig. 2-4. The logic diagram includes an inverter circuit for
+every variable present in its complement form. (The inverter is unnecessary if the complement of
+the variable is available.) There is an AND gate for each term in the expression, and an OR gate
+is used to combine two or more terms. From the diagrams, it is obvious that the implementation
+of F4 requires fewer gates and fewer inputs than F3. Since F4 and F3 are equal Boolean functions,
+it is more economical to implement the F4 form than the F3 form. To find simpler circuits, one
+must know how to manipulate Boolean functions to obtain equal and simpler expressions. What
+constitutes the best form of a Boolean function depends on the particular application. In this
+section, consideration is given to the criterion of equipment minimization.
+
+2.4.1 Algebraic Manipulation
+A literal is a primed or unprimed variable. When a Boolean function is implemented with logic
+gates, each literal in the function designates an input to a gate, and each term is implemented
+with a gate. The minimization of the number of literals and the number of terms results in a
+circuit with less equipment. It is not always possible to minimize both simultaneously; usually,
+further criteria must be available. At the moment, we shall narrow the minimization criterion to
+literal minimization. We shall discuss other criteria in Chapter 5. The number of literals in a Boolean function can be minimized by algebraic manipulations. Unfortunately, there are no specific
+rules to follow that will guarantee the final answer. The only method available is a cut-and-try
+
+42 Chapter 2
+
+procedure employing the postulates, the basic theorems, and any other manipulation method
+which becomes familiar with use. The following examples illustrate this procedure.
+EXAMPLE 2-2: Simplify the following Boolean functions to a minimum number of literals.
+
+1. x + x′ y – (x + x′)(x + y) = 1 • (x + y) = x + y
+2. x (x′ + y) = xx′ + xy = 0 + xy = xy
+3. x′ y′ z + x′ yz + xy′ = x′ z(y′ + y) + xy′ = x′ z + xy′
+4. xy + x′ z + yz = xy + x′ z + yz(x + x′)
+			
+= xy + x′ z + xyz + x′ yz
+			
+= xy (1 + z) + x′ z (1 + y)
+			
+= xy + x′ z
+5. (x + y) (x′ + z) (y + z) = (x + y) (x′ + z) by duality from function 4.
+Functions 1 and 2 are the duals of each other and use dual expressions in corresponding steps.
+Function 3 shows the equality of the functions F3 and F4 discussed previously. The fourth illustrates the fact that an increase in the number of literals sometimes leads to a final simpler
+expression. Function 5 is not minimized directly but can be derived from the dual of the steps
+used to derive function 4.
+
+2.4.2 Complement of a Function
+The complement of a function F is F′ and is obtained from an interchange of 0’s for 1’s and l’s
+for 0’s in the value of F. The complement of a function may be derived algebraically through
+De Morgan’s theorem. This pair of theorems is listed in Table 2-1 for two variables. De Morgan’s theorems can be extended to three or more variables. The three-variable form of the
+first De Morgan’s theorem is derived below. The postulates and theorems are those listed in
+Table 2-1.
+(A + B + C)′ = (A + X)′
+= A′ X′
+= A′ • (B + C)′
+= A′ • (B′ C′)
+= A′ B′ C′
+
+let B + C = X
+by theorem 5(a) (De Morgan)
+substitute B + C = X
+by theorem 5(a) (De Morgan)
+by theorem 4(b) (associative)
+
+De Morgan’s theorems for any number of variables resemble in form the two-variable case and
+can be derived by successive substitutions similar to the method used in the above derivation.
+These theorems can be generalized as follows:
+(A + B + C + D + … + F)′ = A′B′C′D′ … F′
+(ABCD … F)′ = A′ + B′ + C′ + D′ + … + F′
+
+Boolean Algebra and Logic Gates 43
+
+The generalized form of De Morgan’s theorem states that the complement of a function is
+obtained by interchanging AND and OR operators and complementing each literal.
+EXAMPLE 2-3: Find the complement of the functions F1 = x′ yz′ + x′ y′ z and F2 = x
+(y’z’ + yz). Applying De Morgan’s theorem as many times as necessary, the complements are
+obtained as follows:
+F′1 = (x′ yz′ + x′ y′ z)′ = (x′ yz′)′(x′ y′ z)′ = (x + y′ + z)(x + y + z′)
+F′2 = [x (y′ z′ + yz)]′ = x′ + (y′ z′ + yz)′ = x′ + (y′ z′)′ • (yz) ′
+= x′ + (y + z)(y′ + z′)
+A simpler procedure for deriving the complement of a function is to take the dual of the
+function and complement each literal. This method follows from the generalized De Morgan’s
+theorem. Remember that the dual of a function is obtained from the interchange of AND and OR
+operators and 1’s and 0’s.
+EXAMPLE 2-4: Find the complement of the functions F1 and F2 of Example 2-3 by taking
+their duals and complementing each literal.
+1. F1 = x′ yz′ + x′ y′ z.
+The dual of F1 is (x′ + y + z′) (x′ + y′ + z).
+Complement each literal: (x + y′ + z)(x + y + z′) = F1′.
+2. F2 – x (y′ z′ + yz).
+The dual of F2 is x + (y′ + z′) (y + z).
+Complement each literal: x′ + (y + z)(y′ + z′) = F2′.
+
+2.5 Canonical and Standard Forms
+2.5.1 Minterms and Maxterms
+A binary variable may appear either in its normal form (x) or in its complement form (x′). Now
+consider two binary variables x and y combined with an AND operation. Since each variable
+may appear in either form, there are four possible combinations: x′y′, x′y, xy′, and xy. Each of
+these four AND terms represents one of the distinct areas in the Venn diagram of Fig. 2-1 and
+is called a minterm or a standard product. In a similar manner, n variables can he combined to
+form 2n minterms. The 2n different minterms may be determined by a method similar to the one
+shown in Table 2-3 for three variables. The binary numbers from 0 to 2n - 1 are listed under the
+n variables. Each minterm is obtained from an AND term of the n variables, with each variable
+being primed if the corresponding bit of the binary number is a 0 and imprinted if a 1. A symbol
+for each mineterns is also shown in the table and is of the form mj, where j denotes the decimal
+equivalent of the binary number of the minterm designated.
+
+44 Chapter 2
+
+Table 2-3
+
+Minterms and maxterms for three binary variables
+
+Minterms
+
+Maxterms
+
+x
+
+y
+
+z
+
+Term
+
+Designation
+
+Term
+
+Designation
+
+0
+
+0
+
+0
+
+x′y′z′
+
+m0
+
+x+y+z
+
+M0
+
+0
+
+0
+
+1
+
+x′y′z
+
+m1
+
+x + y + z′
+
+M1
+
+0
+
+1
+
+0
+
+x′yz′
+
+m2
+
+x + y′ + z
+
+M2
+
+0
+
+1
+
+1
+
+x′yz
+
+m3
+
+x + y′ + z′
+
+M3
+
+1
+
+0
+
+0
+
+xy′z′
+
+m4
+
+x′ + y + z
+
+M4
+
+1
+
+0
+
+1
+
+xy′z
+
+m5
+
+x′ + y + z′
+
+M5
+
+1
+
+1
+
+0
+
+xyz′
+
+m6
+
+x′ + y′ + z
+
+M6
+
+1
+
+1
+
+1
+
+xyz
+
+m7
+
+x′ + y′ + z′
+
+M7
+
+In a similar fashion, n variables forming an OR term, with each variable being primed or
+unprimed, provide 1, 2n possible combinations, called maxterms or standard sums. The eight
+maxterms for three variables, together with their symbolic designation, are listed in Table 2-3.
+Any 2 n maxterms for n variables may be determined similarly. Each maxterm is obtained from
+an OR term of the n variables, with each variable being unprimed if the corresponding bit is a
+0 and primed if a 1.* Note that each maxterm is the complement of its corresponding minterm,
+and vice versa.
+A Boolean function may be expressed algebraically from a given truth table by forming a
+minterm for each combination of the variables which produces a 1 in the function, and then taking the OR of all those terms. For example, the function f1 in Table 2-4 is determined by expressing the combinations 001, 100, and 111 as x′y′z, xy′z′, and xyz, respectively. Since each one of
+these minterms results in f1 = 1, we should have:
+f1 = x′y′z + xy′z′ + xyz = m1 + m4 + m7
+Similarly, it may be easily verified that:
+f2 = x′yz + xy′z + xyz′ + xyz = m3 + m5 + m6 + m7
+These examples demonstrate an important property of Boolean algebra: Any Boolean function
+can be expressed as a sum of mjnterms (by “sum” is meant the ORing of terms).
+Now consider the complement of a Boolean function. It may be read from the truth table by
+forming a minterm for each combination that produces a 0 in the function and then ORing those
+terms. The complement of f1 is read as:
+f1′ = x′y′z′ + x′yz′ + x′yz + xy′z + xyz′
+*Some books define a maxterm as an OR term of the n variables, with each variable being unprimed if the bit
+is a 1 and primed if a 0. The definition adopted in this book is preferable as it leads to simpler conversions
+between maxterm- and minterm-type functions.
+
+Boolean Algebra and Logic Gates 45
+
+Table 2-4
+
+Functions of three variables
+
+x
+
+y
+
+z
+
+Function f1
+
+Function f2
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+1
+
+I
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+If we take the complement of f1′, we obtain the function f1:
+
+		
+
+f1 = (x + y + z)(x + y′+ z)(x + y′ + z′)(x′ + y + z′)(x′ + y′ + z)
+= M0⋅M2⋅M3⋅M5⋅M6
+
+Similarly, it is possible to read the expression for f2 from the table;
+f2 = (x + y + z)(x + y +z′)(x + y′ + z)(x′ + y + z) = M0M1M2M4
+These examples demonstrate a second important property of Boolean algebra: Any Boolean
+function can be expressed as a product of maxterms (by “product” is meant the ANDing of
+terms). The procedure for obtaining the product of maxterms directly from the truth table is as
+follows. Form a maxterm for each combination of the variables which produces a 0 in the function, and then form the AND of all those maxterms. Boolean functions expressed as a sum of
+minterms or product of maxterms are said to be in canonical form.
+
+2.5.2 Sum of Minterms
+It was previously stated that for n binary variables, one can obtain 2n distinct minterms. and that
+any Boolean function can be expressed as a sum of minterms. The minterms whose sum defines
+the Boolean function are those that give the l’s of the function in a truth table. Since the function can be either 1 or 0 for each minterm. and since there are 2n minterms, one can calculate
+the possible functions that can be formed with n variables to be 2n. It is sometimes convenient
+to express the Boolean function in its sum-of-minterms form. If not in this form, it can be made
+so by first expanding the expression into a sum of AND terms. Each term is then inspected to
+see if it contains all the variables. If it misses one or more variables, it is ANDed with an expression such as x + x′, where x is one of the missing variables. The following example clarifies this
+procedure.
+
+46 Chapter 2
+
+EXAMPLE 2-5: Express the Boolean function F = A + B’C in a sum of minterms. The function has three variables A, B, and C. The first term A is missing two variables; therefore:
+A = A(B + B′) = AB + AB’
+This is still missing one variable:
+A = AB(C + C′) + AB′(C + C′)
+= ABC + ABC′ + AB′C + AB′C ′
+The second term B′C is missing one variable:
+B′C = B′C (A + A′) = AB′C + A′B′C
+Combining all terms, we have:
+F = A + B′C
+= ABC + ABC ′ + AB′C + AB′C ′ + AB′C + A′B′C
+But AB′C appears twice, and according to theorem 1 (x + x = x), it is possible to remove one
+of them. Rearranging the minterms in ascending order, we finally obtain:
+F = A′B′C + AB′C ′ + AB′C + ABC ′ + ABC
+= m1 + m4 + m5 + m6 + m7
+
+It is sometimes convenient to express the Boolean function, when in its sum of minterms,
+in the following short notation:
+F(A,B,C) = ∑ (1,4, 5,6,7)
+The summation symbol ∑ stands for the ORing of terms; the numbers following it are the
+minterms of the function. The letters in parentheses following F form a list of the variables in the
+order taken when the minterm is converted to an AND term.
+
+2.5.3 Product of Maxterms
+Each of the 22n functions of n binary variables can be also expressed as a product of maxterms.
+To express the Boolean function as a product of maxterms, it must first be brought into a form
+of OR terms. This may be done by using the distributive law x + yz = (x + y)(x + z). Then any
+missing variable x in each OR term is ORed with xx′. This procedure is clarified by the following
+example.
+
+Boolean Algebra and Logic Gates 47
+
+EXAMPLE 2-6: Express the Boolean function F = xy + x′z in a product of maxterm form.
+First convert the function into OR terms using the distributive law:
+F = xy + x′z = (xy + x′)(xy + z)
+= ( x + x′)(y + x′)(x + z)(y + z)
+= (x′ + y)(x + z)(y + z)
+The function has three variables: x, y, and z. Each OR term is missing one variable; therefore:
+x′ + y = x′ + y + zz′ = (x′ + y + z)(x′ + y + z′)
+x + z = x + z + yy′ = (x + y + z)(x + y′ + z)
+y + z=y + z + xx′ = (x + y + z)(x′ + y + z)
+Combining all the terms and removing those that appear more than once, we finally obtain:
+F = (x + y + z)(x + y′ + z)(x′ + y + z)(x′ + y + z′)
+= M0M2M4M5
+A convenient way to express this function is as follows:
+F(x,y,z) = ∏(0,2, 4, 5)
+The product symbol, ∏, denotes the ANDing of maxterms; the numbers, are the maxterms
+of the function.
+
+2.5.4 Conversion between Canonical Forms
+The complement of a function expressed as the sum of minterms equals the sum of minterms
+missing from the original function. This is because the original function is expressed by those
+minterms that make the function equal to I, while its complement is a 1 for those minterms that
+the function is a 0. As an example, consider the function:
+F(A,B, C) = ∑(1,4,5,6,7)
+This has a complement that can be expressed as:
+F′(A, B, C) = ∑ (0, 2, 3) = m0 + m2 + m3
+Now, if we take the complement of F′ by De Morgan’s theorem, we obtain F in a different form:
+F = (m0 + m2 + m3)′ = m′0 .m′2 .m′3= M0M2M3 = ∏ (0, 2, 3)
+
+The last conversion follows from the definition of minterms and maxterms as shown in Table 2-3.
+From the table, it is clear that the following relation holds true:
+M′j = Mj
+
+That is, the maxterm with subscript j is a complement of the minterm with the same subscript j,
+and vice versa.
+
+48 Chapter 2
+
+The last example demonstrates the conversion between a function expressed in sum of minterms and its equivalent in product of maxterms. A similar argument will show that the conversion between the product of maxterms and the sum of minterms is similar. We now state a general
+conversion procedure. To convert from one canonical form to another, interchange the symbols
+∑ and ∏ and list those numbers missing from the original form. As another example, the function:
+F(x, y, z) = ∏ (0, 2, 4, 5)
+is expressed in the product of maxterm form. Its conversion to sum of minterms is:
+F(x, y, z) = ∑ (1,3,6,7)
+Note that, in order to find the missing terms, one must realize that the total number of minterms
+or maxterms is 2n, where n is the number of binary variables in the function.
+
+2.5.5 Standard Forms
+The two canonical forms of Boolean algebra are basic forms that one obtains from reading a
+function from the truth table. These forms are very seldom the ones with the least number of
+literals, because each minterm or maxterm must contain, by definition, all the variables either
+complemented or uncomplemented.
+Another way to express Boolean functions is in standard form. In this configuration, the
+terms that form the function may contain one, two or any number of literals. There are two types
+of standard forms: the sum of products and product of sums.
+The sum of products is a Boolean expression containing AND terms, called product terms,
+of one or more literals each. The sum denotes the ORing of these terms. An example of a function
+expressed in sum of products is:
+F1 = y′ + xy + x′yz′
+The expression has three product terms of one, two, and three literals each, respectively. Their
+sum is in effect an OR operation.
+A product of sums is a Boolean expression containing OR terms, called sum terms. Each
+term may have any number of literals. The product denotes the AN Ding of these terms. An example of a function expressed in product of sums is:
+F2 = x(y′ + z)(x′ + y + z′ + w)
+This expression has three sum terms of one, two, and four literals each. The product is an AND
+operation. The use of the words product and sum stems from the similarity of the AND operation
+to the arithmetic product (multiplication) and the similarity of the OR operation to the arithmetic
+sum (addition).
+A Boolean function may be expressed in a nonstandard form. For example, the function:
+F3 = (AB + CD)(A′B′ + C′D′)
+is neither in sum of products nor in product of sums. It can be changed to a standard form by
+using the distributive law to remove the parentheses:
+F3 = A′B′CD + ABC′D′
+
+Boolean Algebra and Logic Gates 49
+
+Table 2-5
+
+Truth tables for the 16 functions of two binary variables
+
+x
+
+y
+
+F0
+
+F1
+
+F2
+
+F3
+
+F4
+
+F5
+
+F6
+
+F7
+
+F8
+
+F9
+
+F10
+
+F11
+
+F12
+
+F13
+
+F14
+
+F15
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+⊕
+
++
+
+↓
+
+
+
+⊃
+
+­↑
+
+Operator
+Symbol
+
+/
+
+/
+
+⊂
+
+2.6 Other Logic Operations
+When the binary operators AND and OR are placed between two variables x and y, they form two
+Boolean functions x ⋅ y and x + y, respectively. It was stated previously that there are 22n functions
+for n binary variables. For two variables, n = 2 and the number of possible Boolean functions is
+16. Therefore, the AND and OR functions are only two of a total of 16 possible functions formed
+with two binary variables. It would be instructive to find the other 14 functions and investigate
+their properties.
+The truth tables for the 16 functions formed with two binary variables x and y are listed in
+Table 2-5. In this table, each of the 16 columns F0 to F15 represents a truth table of one possible
+function for the two given variables x and y. Note that the functions are determined from the 16
+binary combinations that can be assigned to F. Some of the functions are shown with an operator
+symbol. For example, F1 represents the truth table for AND and F7 represents the truth table for
+OR. The operator symbols for these functions are (⋅) and ( + ), respectively.
+The 16 functions listed in truth table form can be expressed algebraically by means of Boolean expressions. This is shown in the first column of Table 2-6. The Boolean expressions listed
+are simplified to their minimum number of literals.
+Although each function can be expressed in terms of the Boolean operators AND, OR, and
+NOT, there is no reason one cannot assign special operator symbols for expressing the other functions. Such operator symbols are listed in the second column of Table 2-6. However, all the new
+symbols shown, except for the exclusive-OR symbol ⊕, are not in common use by digital designers.
+Each of the functions in Table 2-6 is listed with an accompanying name and a comment that
+explains the function in some way. The 16 functions listed can be subdivided into three categories:
+
+1. Two functions that produce a constant 0 or 1.
+2. Four functions with unary operations complement and transfer.
+3. Ten functions with binary operators that define eight different operations AND, OR,
+NAND, NOR, exclusive-OR, equivalence, inhibition, and implication.
+Any function can be equal to a constant, but a binary function can be equal to only 1 or 0.
+The complement function produces the complement of each of the binary variables. A function
+which is equal to an input variable has been given the name transfer, because the variable x or y
+is transferred through the gate that forms the function without changing its value. Of the eight
+binary operators, two (inhibition and implication) are used by logicians but are seldom used in
+
+50 Chapter 2
+
+Table 2-6
+Boolean functions
+
+Boolean expressions for the 16 functions of two variables
+Operator symbol
+
+F0 = 0
+
+Name
+
+Comments
+
+Null
+
+Binary constant 0
+x and y
+
+F1 = xy
+
+x⋅y
+
+AND
+
+F2 = xy′
+
+x/y
+
+Inhibition
+
+x but not y
+
+Transfer
+
+x
+
+y/x
+
+Inhibition
+
+y but not x
+
+Transfer
+
+y
+
+F6 = xy′ + x′y
+
+x⊕y
+
+Exciusive-OR
+
+x or y but not both
+
+F7 = x +y
+
+x+y
+
+OR
+
+x or y
+
+F8 = (x + y)′
+
+x↓y
+
+NOR
+
+Not-OR
+
+F9 = xy + x′y′
+
+xy
+
+Equivalence*
+
+x equals y
+
+F10 = y′
+
+y′
+
+Complement
+
+Not y
+
+F11 = x + y′
+
+x⊂y
+
+Implication
+
+If y then x
+
+F12 = x′
+
+x′
+
+Complement
+
+Not x
+
+F13 = x′ + y
+
+x⊃y
+
+Implication
+
+If x then y
+
+F14 = (xy)′
+
+x↑y
+
+NAND
+
+Not-AND
+
+Identity
+
+Binary constant 1
+
+F3 = x
+F4 = x′y
+F5 = y
+
+F15 = 1
+
+*Equivalence is also known as equality, coincidence, and exclusive-NOR.
+
+computer logic. The AND and OR operators have been mentioned in conjunction with Boolean
+algebra. The other four functions are extensively used in the design of digital systems.
+The NOR function is the complement of the OR function and its name is an abbreviation
+of not-OR. Similarly, NAND is the complement of AND and is an abbreviation of not-AND. The
+exclusive-OR, abbreviated XOR or EOR, is similar to OR but excludes the combination of both
+x and y being equal to 1. The equivalence is a function that is 1 when the two binary variables are
+equal, i.e., when both are 0 or both are 1. The exclusive-OR and equivalence functions are the
+complements of each other. This can be easily verified by inspecting Table 2-5. The truth table
+for the exclusive-OR is F6 and for the equivalence is F9, and these two functions are the complements of each other. For this reason, the equivalence function is often called exclusive-NOR, i.e.,
+exclusive-OR-NOT.
+Boolean algebra, as defined in Sections 2-2, has two binary operators, which we have called
+AND and OR, and a unary operator, NOT (complement). From the definitions, we have deduced
+a number of properties of these operators and now have defined other binary operators in terms
+of them. There is nothing unique about this procedure. We could have just as well started with the
+operator NOR (↓), for example, and later defined AND, OR, and NOT in terms of it. There are,
+nevertheless, good reasons for introducing Boolean algebra in the way it has been introduced.
+The concepts of “and,” “or,” and “not” are familiar and are used by people to express everyday
+logical ideas. Moreover, the Huntington postulates reflect the dual nature of the algebra, emphasizing the symmetry of + and · with respect to each other.
+
+Boolean Algebra and Logic Gates 51
+
+2.7 Digital Logic Gates
+Since Boolean functions are expressed in terms of AND, OR, and NOT operations, it is easier
+to implement a Boolean function with these types of gates. The possibility of constructing gates
+for the other logic operations is of practical interest. Factors to be weighed when considering the
+construction of other types of logic gates are (1) the feasibility and economy of producing the
+gate with physical components, (2) the possibility of extending the gate to more than two inputs,
+(3) the basic properties of the binary operator such as commutativity and associativity, and (4)
+the ability of the gate to implement Boolean functions alone or in conjuction with other gates.
+Of the 16 functions defined in Table 2-6, two are equal to a constant and four others are repeated twice. There are only ten functions left to be considered as candidates for logic gates. Two,
+inhibition and implication, are not commutative or associative and thus are impractical to use as
+standard logic gates. The other eight: complement, transfer, AND, OR, NAND, NOR, exclusiveOR, and equivalence, are used as standard gates in digital design.
+The graphic symbols and truth tables of the eight gates are shown in Fig. 2-5. Each gate has
+one or two binary input variables designated by x and y and one binary output variable designated
+by F. The AND, OR, and inverter circuits were defined in Fig. 1-6. The inverter circuit inverts the
+logic sense of a binary variable. It produces the NOT, or complement, function. The small circle
+in the output of the graphic symbol of an inverter designates the logic complement. The triangle
+symbol by itself designates a buffer circuit. A buffer produces the transfer function but does not
+produce any particular logic operation, since the binary value of the output is equal to the binary
+value of the input. This circuit is used merely for power amplification of the signal and is equivalent to two inverters connected in cascade.
+The NAND function is the complement of the AND function, as indicated by a graphic
+symbol which consists of an AND graphic symbol followed by a small circle. The NOR function
+is the complement of the OR function and uses an OR graphic symbol followed by a small circle.
+The NAND and NOR gates are extensively used as standard logic gates and are in fact far more
+popular than the AND and OR gates. This is because NAND and NOR gates are easily constructed with transistor circuits and because Boolean functions can be easily implemented with them.
+The exclusive-OR gate has a graphic symbol similar to that of the OR gate, except for the additional curved line on the input side. The equivalence, or exclusive-NOR, gate is the complement
+of the exclusive-OR, as indicated by the small circle on the output side of the graphic symbol.
+
+2.7.1 Extension to Multiple Inputs
+The gates shown in Fig. 2-5, except for the inverter and buffer, can be extended to have more than
+two inputs. A gate can be extended to have multiple inputs if the binary operation it represents is
+commutative and associative. The AND and OR operations, defined in Boolean algebra, possess
+these two properties. For the OR function we have:
+x+y=y+x
+
+commutative
+
+and
+(x + y) + z = x + (y + z) = x + y + z
+
+associative
+
+which indicates that the gate inputs can be interchanged and that the OR function can be extended to three or more variables.
+
+52 Chapter 2
+
+Name
+
+Graphic
+symbol
+
+x
+y
+
+AND
+
+F
+
+x
+y
+
+OR
+
+Inverter
+
+x
+
+Buffer
+
+x
+
+x
+y
+
+NAND
+
+NOR
+
+Algebraic
+function
+
+x
+y
+
+F = xy
+
+F
+
+F=x+y
+
+Truth
+table
+x
+0
+0
+1
+1
+
+y
+0
+1
+0
+1
+
+F
+0
+0
+0
+1
+
+x
+0
+0
+1
+1
+
+y
+0
+1
+0
+1
+
+F
+0
+1
+1
+1
+F
+1
+0
+
+F
+
+F = x′
+
+x
+0
+1
+
+F
+
+F=x
+
+x
+0
+1
+
+F
+0
+1
+
+F
+
+F = (xy)′
+
+x
+0
+0
+1
+1
+
+y
+0
+1
+0
+1
+
+F
+1
+1
+1
+0
+
+F
+
+x
+0
+F = (x + y)′ 0
+1
+1
+
+y
+0
+1
+0
+1
+
+F
+1
+0
+0
+0
+
+x
+0
+F = xy′ + x′y 0
+=x⊕y
+1
+1
+
+y
+0
+1
+0
+1
+
+F
+0
+1
+1
+0
+
+y
+0
+1
+0
+1
+
+F
+1
+0
+0
+1
+
+Exclusive-OR
+(XOR)
+
+x
+y
+
+F
+
+Exclusive-NOR
+or
+equivalence
+
+x
+y
+
+x
+0
+F F = xy + x′y′ 0
+=xy
+1
+1
+
+Figure 2.5
+
+Digital logic gates
+
+Boolean Algebra and Logic Gates 53
+
+x
+y
+(x ↓ y) ↓ z = (x + y)z′
+
+z
+x
+
+x ↓ (y ↓ z)
+
+x′(y + z)
+
+y
+z
+
+Figure 2.6
+
+Demonstrating the nonassciativity of the NOR operator; (x ↓ y) ↓ z ≠ x(y ↓ z)
+
+The NAND and NOR functions are commutative and their gates can be extended to have
+more than two inputs, provided the definition of the operation is slightly modified. The difficulty
+is that the NAND and NOR operators are not associative, i.e., (x ↓ y) ↓z ≠ x ↓ (y ↓ z), as shown
+in Fig. 2-6 and below:
+(x ↓ y) ↓z = [(x + y)′ + z]′ = (x + y)z′ = xz′ + yz′
+x ↓ (y ↓ z) = [x + (y + z)′]′ − x′(y + z) − x′y + x′z
+To overcome this difficulty, we define the multiple NOR (or NAND) gate as a complemented OR
+(or AND) gate. Thus, by definition, we have:
+x ↓ y ↓ z = (x + y + z)′
+x ↑ y ↑ z = (xyz)′
+The graphic symbols for the three-input gates are shown in Fig. 2-7. In writing cascaded NOR
+and NAND operations, one must use the correct parentheses to signify the proper sequence of
+the gates. To demonstrate this, consider the circuit of Fig. 2-7(c). The Boolean function for the
+circuit must be written as:
+F = [(ABC)′(DE)′]′ = ABC + DE
+The second expression is obtained from De Morgan’s theorem. It also shows that an expression in
+sum of products can be implemented with NAND gates. Further discussion of NAND and NOR
+gates can be found in Sections 3-6, 4-7, and 4-8.
+x
+y
+z
+
+(x + y + z)′
+
+(a) Three-input NOR gate
+A
+B
+C
+
+x
+y
+z
+
+(xyz)′
+
+(b) Three-input NAND gate
+
+F = [(ABC)′:(DE)]′ = ABC + DE
+
+D
+E
+
+(c) Cascaded NAND gate
+Figure 2.7
+
+Multiple-input and Cascaded NOR and NAND gate
+
+54 Chapter 2
+
+x
+y
+
+x
+y
+z
+
+F=x⊕y⊕z
+
+z
+
+F=x⊕y⊕z
+
+(a) Using two-input gates
+x
+0
+0
+0
+0
+1
+1
+1
+1
+
+(b) A three-input gate
+y
+0
+0
+1
+1
+0
+0
+1
+1
+
+z
+0
+1
+0
+1
+0
+1
+0
+1
+
+F
+0
+1
+1
+0
+1
+0
+0
+1
+
+(c) Truth table
+Figure 2.8 Three-input exclusive-OR gate
+
+The exclusive-OR and equivalence gates are both commutative and associative and can be
+extended to more than two inputs. However, multiple-input exclusive-OR gates are uncommon
+from the hardware standpoint. In fact, even a two-input function is usually constructed with other
+types of gates. Moreover, the definition of these functions must be modified when extended to
+more than two variables. The exclusive-OR is an odd function, i.e., it is equal to 1 if the input
+variables have an odd number of 1’s. The equivalence function is an even function, i.e., it is equal
+to 1 if the input variables have an even number of 0’s. The construction of a three-input exclusiveOR function is shown in Fig. 2-8. It is normally implemented by cascading two-input gates as
+shown in (a). Graphically, it can be represented with a single three-input gate as shown in (b). The
+truth table in (c) clearly indicates that the output F is equal to 1 if only one input is equal to 1 or
+if all three inputs are equal to 1, i.e., when the total number of 1’s in the input variables is odd.
+Further discussion of exclusive-OR and equivalence can be found in Section 4-9.
+EXAMPLE 2-7: Construct AND Gate using NOR Gate
+Soln: A.B = (A.B)ˮ = (A′ + B′)′ using D Morgan’s theorem
+A'
+A
+y = (A' + B')' = A.B
+
+B'
+B
+
+2.8 IC Digital Logic Families
+The IC was introduced in Section 1-9, where it was stated that digital circuits are invariably
+constructed with ICs. Having discussed various digital logic gates in the previous section, we are
+now in a position to present IC gates and discuss their general properties.
+
+Boolean Algebra and Logic Gates 55
+
+Digital IC gates are classified not only by their logic operation, but also by the specific
+logic-circuit family to which they belong. Each logic family has its own basic electronic circuit
+upon which more complex digital circuits and functions are developed. The basic circuit in each
+family is either a NAND or a NOR gate. The electronic components employed in the construction of the basic circuit are usually used to name the logic family. Many different logic families of
+digital ICs have been introduced commercially. The ones that have achieved widespread popularity are listed below.
+TTL
+
+Transistor-transistor logic
+
+ECL
+
+Emitter-coupled logic
+
+MOS
+
+Metal-oxide semiconductor
+
+CMOS
+
+Complementary metal-oxide semiconductor
+
+I2L		
+
+Integrated-injection logic
+
+TTL has an extensive list of digital functions and is currently the most popular logic family.
+ECL is used in systems requiring high-speed operations. MOS and I2L are used in circuits requiring high component density, and CMOS is used in systems requiring low power consumption.
+The analysis of the basic electronic circuit in each logic family is presented in Chapter 13.
+The reader familiar with basic electronics can refer to Chapter 13 at this time to become acquainted with these electronic circuits. Here we restrict the discussion to the general properties
+of the various IC gates available commercially.
+Because of the high density with which transistors can be fabricated in MOS and I2L, these
+two families are mostly used for LSI functions. The other three families. TTL, ECL, and CMOS,
+have LSI devices and also a large number of MSI and SSI devices. SSI devices are those that
+come with a small number of gates or flip-flops (presented in Section 6.2) in one IC package.
+The limit on the number of circuits in SSI devices is the number of pins in the package, A 14-pin
+package, for example, can accommodate only four two-input gates, because each gate requires
+three external pins—two each for inputs and one each for output, for a total of 12 pins. The remaining two pins are needed for supplying power to the circuits.
+Some typical SSI circuits are shown in Fig. 2-9. Each IC is enclosed within a 14- or 16-pin
+package. The pins are numbered along the two sides of the package and specify the connections
+that can be made. The gates drawn inside the ICs are for information only and cannot be seen
+because the actual IC package appears as shown in Fig. 1-8.
+TTL ICs are usually distinguished by numerical designation as the 5400 and 7400 series.
+The former has a wide operating-temperature range, suitable for military use, and the latter has
+a narrower temperature range, suitable for industrial use. The numeric designation of the 7400
+series means that IC packages are numbered as 7400, 7401, 7402, etc. Some vendors make available TTL ICs with different numerical designations, such as the 9000 or the 8000 series.
+Figure 2-9(a) shows two TTL SSI circuits. The 7404 provides six (hex) inverters in a package. The 7400 provides four (quadruple) 2-input NAND gates. The terminals marked Vcc and
+GND are the power supply pins which require a voltage of 5 volts for proper operation.
+The most common ECL type is designated as the 10,000 series. Figure 2-9(b) shows two
+ECL circuits. The 10102 provides four 2-input NOR gates. Note that an ECL gate may have two
+outputs, one for the NOR function and another for the OR function (pin 9 of the 10102 IC). The
+10107 IC provides three exclusive-OR gates. Here again there are two outputs from each gate; the
+
+56 Chapter 2
+
+vcc
+
+vcc
+14
+
+13
+
+1
+
+2
+
+12
+
+10
+
+11
+
+3
+
+4
+
+5
+
+9
+
+8
+
+6
+
+7
+
+7404–Hex inverters
+
+12
+
+13
+
+14
+
+11
+
+10
+
+8
+
+9
+
+7
+GND
+7400–Quadruple 2-input NAND gates
+
+GND
+
+1
+
+2
+
+3
+
+4
+
+15
+
+14
+
+13
+
+12
+
+5
+
+6
+
+(a) TTL gates
+vcc2
+
+vcc2
+16 15 14
+
+13
+
+12
+
+11
+
+10 9
+
+1 2
+vcc1
+
+4
+
+5
+
+6
+
+7
+
+3
+
+16
+
+8
+VEE
+
+11
+
+10
+
+7
+8
+6
+NC
+VEE
+10107–Triple exclusive-OR/NOR gates
+
+1 2
+vcc1
+
+10102–Quadruple 2-input NOR gates
+
+3
+
+4
+
+5
+
+14
+
+NC
+13 12
+
+(b) ECL gates
+VDD
+14 13
+
+1
+
+2
+
+12 11
+
+3
+
+4
+
+10
+
+5
+
+9
+
+NC
+8
+
+7
+6
+Vss
+NC
+4002–Dual 4-input NOR gates.
+
+NC
+16 15
+
+1
+VDD
+
+2
+
+3
+
+4
+
+10
+
+11
+
+5
+
+6
+
+4050–Hex buffers.
+
+(c) CMOS gates
+Figure 2.9
+
+9
+
+Some typical integrated-circuit gates
+
+9
+
+7
+
+Vss
+
+Boolean Algebra and Logic Gates 57
+
+Logic
+value
+
+Signal
+value
+
+Logic
+value
+
+Signal
+value
+
+1
+
+H
+
+0
+
+H
+
+0
+
+L
+
+1
+
+L
+
+(a) Positive logic
+Figure 2.10
+
+(b) Negative logic
+
+Signal-amplitude assignment and type of logic
+
+other output gives the exclusive-NOR function or equivalence. ECL gates have three terminals
+for power supply. VCC1 and VCC2 are usually connected to ground, and VEE to a - 5.2-volt supply.
+CMOS circuits of the 4000 series are shown in Fig. 2-9(c). Only two 4-input NOR gates
+can be accommodated in the 4002 because of pin limitation. The 4050 type provides six buffer
+gates, Both ICs have two unused terminals marked NC (no connection). The terminal marked
+VDD requires a power supply voltage from 3 to 15 volts, while Vss is usually connected to ground.
+
+2.8.1 Positive and Negative Logic
+The binary signal at the inputs or output of any gate can have one of two values, except during
+transition. One signal value represents logic-1 and the other, logic-0. Since two signal values are
+assigned to two logic values, there exist two different assignments of signals to logic. Because of
+the principle of duality of Boolean algebra, an interchange of signal-value assignment results in
+a dual-function implementation.
+Consider the two values of a binary signal as shown in Fig. 2-10. One value must be higher
+than the other since the two values must be different in order to distinguish between them. We
+designate the higher level by H and the lower level by L. There are two choices for logic-value
+assignment. Choosing the high-level H to represent logic-1, as shown in Fig. 2-10(a), defines a
+positive-logic system. Choosing the low-level L to represent logic-1, as shown in Fig. 2-10(b),
+defines a negative-logic system. The terms positive and negative are somewhat misleading since
+both signal values may be positive or both may be negative. It is not signal polarity that determines the type of logic, but rather the assignment of logic values according to the relative amplitudes of the signals.
+Integrated-circuit data sheets define digital functions not in terms of logic-1 or logic-0, but
+rather in terms of H and L levels. It is up to the user to decide on a positive or negative logic assignment. The high-level and low-level voltages for the three IC digital logic families are listed
+in Table 2-7. In each family, there is a range of voltage values that the circuit will recognize as a
+high or low level. The typical value is the most commonly encountered. The table also lists the
+voltage-supply requirements for each family as a reference.
+TTL has typical values of H = 3.5 volts and L = 0.2 volt. ECL has two negative values, with
+H = − 0.8 volt and L = − 1.8 volt. Note that even though both levels are negative, the higher one
+is -0.8. CMOS gates can use a supply voltage VDD anywhere from 3 to 15 volts; typically, either
+5 or 10 volts is used. The signal values in CMOS are a function of the supply voltage with H =
+VDD and L = 0 volt. The polarity assignments for positive and negative logic are also indicated in
+the table.
+In light of this discussion, it would be necessary to justify the logic symbols used for the ICs
+listed in Fig. 2-9. Take, for example, one of the gates of the 7400 IC. This gate is shown in block
+
+58 Chapter 2
+
+Table 2-7
+IC family
+type
+
+Voltage
+supply (V)
+
+H and L levels in IC logic families
+High-level voltage (V)
+
+Low-level voltage (V)
+
+Range
+
+Range
+
+2.4 - 5
+VCC = 5
+VEE = − 5.2 - 0.95 -0.7
+VDD = 3 - 10 VDD
+
+TTL			
+ECL			
+CMOS		
+
+Typical
+
+Typical
+
+0 − 0.4
+-1.9 - -1.6
+0 - 0.5
+
+3.5
+-0.8
+VDD
+
+0.2
+-1.8
+0
+logic-0
+logic-1
+
+logic-1
+logic-0
+
+Positive logic:
+Negative logic:
+
+diagram form in Fig. 2-11(b). The manufacturer’s truth table for this gate given in a data sheet
+is shown in Fig. 2-11(a). This specifies the physical behavior of the gate, with H being typically
+3.5 volts and L being 0.2 volt. This physical gate can function as either a NAND or NOR gate,
+depending on the polarity assignment.
+The truth table of Fig. 2-11(c) assumes positive-logic assignment with H = 1 and L = 0.
+Checking this truth table with the truth tables in Fig. 2-5, we recognize it as a NAND gate. The
+graphic symbol for a positive-logic NAND gate is shown in Fig. 2-11(d) and is similar to the one
+adopted previously.
+Now consider the negative-logic assignment for this physical gate with L = 1 and H = 0.
+The result is the truth table shown in Fig. 2-11(e). This table can be recognized to represent the
+x
+L
+L
+H
+H
+
+y
+L
+H
+L
+H
+
+z
+H
+H
+H
+L
+
+(a) Truth table in terms
+of H and L
+x
+0
+0
+1
+1
+
+y
+0
+1
+0
+1
+
+y
+1
+0
+1
+0
+
+z
+0
+0
+0
+1
+
+(e)  Truth table for nagative logic;
+L = 1, H = 0
+Figure 2.11
+
+y
+
+z
+
+(b) Gate block diagram
+
+z
+1
+1
+1
+0
+
+(c) Truth table for positive logic; H
+= 1, L = 0
+x
+1
+1
+0
+0
+
+TTL
+7400
+gate
+
+x
+
+x
+y
+
+z
+
+(d)  Graphic symbol for positive logic NAND gate.
+
+x
+y
+
+z
+
+(f)  Graphic symbol for nagative logic NOR gate.
+
+Demonstration of positive and negative logic
+
+Boolean Algebra and Logic Gates 59
+
+NOR function even though its entries are listed backwards. The graphic symbol for a negativelogic NOR gate is shown in Fig. 2-11(f). The small triangle in the input and output wires designates a polarity indicator. The presence of this polarity indicator along a terminal indicates that
+negative logic is assigned to the terminal. Thus, the same physical gate can function either as a
+positive-logic NAND or as a negative-logic NOR. The one drawn in the diagram is completely
+dependent on the polarity assignment that the designer wishes to employ.
+In a similar manner, it is possible to show that a positive-logic NOR is the same physical
+gate as a negative-logic NAND. The same relation holds between AND and OR gates or between
+exclusive-OR and equivalence gates, In any case, if negative logic is assumed in any input or output terminal, it is necessary to include the polarity indicator triangle symbol along the terminal.
+Some digital designers use this convention to facilitate the design of digital circuits when NAND
+or NOR gates are used exclusively. We will not use this symbology in this book but will resort
+to other methods for designing with NAND and NOR gates. Note that the ICs presented in Fig.
+2-9 are shown with their positive-logic graphic symbols. They could have been shown with their
+negative-logic symbols if one wished to do so.
+The conversion from positive logic to negative logic, and vice versa, is essentially an operation that changes l’s to 0’s and 0’s to 1’s in both inputs and output of a gate. Since this operation
+produces the dual of a function, the change of all terminals from one polarity to the other results
+in taking the dual of the function. The result of this conversion is that all AND operations are
+converted to OR operations (or graphic symbols) and vice versa. In addition, one must not forget
+to include the polarity indicator in graphic symbols when negative logic is assumed.
+The small triangle that represents a polarity indicator and the small circle that represents
+a complementation have similar effects but different meanings. Therefore, one can be replaced
+by the other, but the interpretation is different. A circle followed by a triangle, as in Fig. 2-11(f),
+represents a complementation followed by a negative-logic polarity indicator. The two cancel
+each other and both can be removed. But if both are removed, then the inputs and output of the
+gate will represent different polarities.
+
+2.8.2 Special Characteristics
+The characteristics of IC digital logic families are usually compared by analyzing the circuit of
+the basic gate in each family. The most important parameters that are evaluated and compared are
+fan-out, power dissipation, propagation delay, and noise margin. We first explain the properties
+of these parameters and then use them to compare the IC logic families.
+Fan-out specifies the number of standard loads that the output of a gate can drive without
+impairing its normal operation. A standard load is usually defined as the amount of current
+needed by an input of another gate in the same IC family. Sometimes the term loading is used
+instead of fan-out. This term is derived from the fact that the output of a gate can supply a limited
+amount of current, above which it ceases to operate property and is said to be overloaded. The
+output of a gate is usually connected to the inputs of other similar gates, Each input consumes a
+certain amount of power from the gate input, so that each additional connection adds to the load
+of the gate. “Loading rules” are usually listed for a family of standard digital circuits. These rules
+specify the maximum amount of loading allowed for each output of each circuit. Exceeding the
+specified maximum load may cause a malfunction because the circuit cannot supply the power
+demanded from it. The fan-out is the maximum number of inputs that can be connected to the
+output of a gate, and it is expressed by a number.
+
+60 Chapter 2
+
+The fan-out capabilities of a gate must be considered when simplifying Boolean functions.
+Care must be taken not to develop expressions that result in an overloaded gate. Noninverting
+amplifiers or buffers are sometimes employed to provide additional driving capabilities for heavy
+loads.
+Power dissipation is the supplied power required to operate the gate. This parameter is expressed in milliwatts (mW) and represents the actual power dissipated in the gate. The number
+that represents this parameter does not include the power delivered from another gate; rather,
+it represents the power delivered to the gate from the power supply. An IC with four gates will
+require, from its power supply, four times the power dissipated in each gate. In a given system,
+there may be many ICs, and the power required by each IC must be considered. The total power
+dissipation in a system is the sum total of the power dissipated in all ICs.
+Propagation delay is the average transition delay time for a signal to propagate from input
+to output when the binary signals change in value. The signals through a gate take a certain
+amount of time to propagate from the inputs to the output. This interval of time is defined as the
+propagation delay of the gate. Propagation delay is expressed in nanoseconds (ns), and 1 ns is
+equal to 10−9 of a second.
+The signals that travel from the inputs of a digital circuit to its outputs pass through a series
+of gates. The sum of the propagation delays through the gates is the total propagation delay of
+the circuit. When speed of operation is important, each gate must have a small propagation delay
+and the digital circuit must have a minimum number of series gates between inputs and outputs.
+The input signals in most digital circuits are applied simultaneously to more than one gate.
+All those gates that receive their inputs exclusively from external inputs constitute the first logic
+level of the circuit. Gates that receive at least one input from an output of a first-logic-level gate
+are considered to be in the second logic level, and similarly for third and higher levels. The total
+propagation delay of the circuit is equal to the propagation delay of a gate times the number of
+logic levels in the circuit. Thus, a reduction in the number of logic levels results in a reduction of
+signal delay and faster circuits. The reduction of the propagation delay in circuits may be more
+important than the reduction in the total number of gates if speed of operation is a major factor.
+Noise margin is the maximum noise voltage added to the input signal of a digital circuit
+that does not cause an undesirable change in the circuit output. There are two types of noise to be
+considered. DC noise is caused by a drift in the voltage levels of a signal. AC noise is a random
+pulse that may be created by other switching signals. Thus, noise is a term used to denote an
+undesirable signal that is superimposed upon the normal operating signal. The ability of circuits
+to operate reliably in a noise environment is important in many applications. Noise margin is
+expressed in volts (V) and represents the maximum noise signal that can be tolerated by the gate.
+
+2.8.3 Characteristics of IC Logic Families
+The basic circuit of the TTL logic family is the NAND gate. There are many versions of TTL, and
+three of them are listed in Table 2-8. This table gives the general characteristics of the IC logic
+families. Values listed are representative on a comparison basis. For any one family or version,
+the values may vary somewhat.
+The standard TTL gate was the first version of the TTL family. Additional improvements
+were added as the technology progressed. The Schottky TTL is a later improvement that reduces
+the propagation delay but results in an increase in power dissipation. The low-power Schottky
+TTL version sacrifices some speed for reduced power dissipation. It has the same propagation
+
+Boolean Algebra and Logic Gates 61
+
+Table 2.8
+IC logic
+family
+
+Typical characteristics of IC logic families
+
+Fan-out
+
+Power dissipation
+(mW)
+
+Propagation
+delay (ns)
+
+Noise margin
+(V)
+
+Standard TTL
+
+10
+
+10
+
+10
+
+0.4
+
+Schottky TTL
+
+10
+
+22
+
+3
+
+0.4
+
+Low-power
+20
+
+2
+
+10
+
+0.4
+
+ECL
+
+Schottky TTL
+
+25
+
+25
+
+2
+
+0.2
+
+CMOS
+
+50
+
+0.1
+
+25
+
+3
+
+delay as the standard TTL, but the power dissipation is reduced considerably. The fan-out of the
+standard TTL is 10 but the low-power Schottky version has a fan-out of 20. Under certain conditions the other versions may also have a fan-out of 20. The noise margin is better than 0.4 V, with
+a typical value of 1 V.
+The basic circuit of the ECL family is the NOR gate. The special advantage of ECL gates
+is their low propagation delay. Some ECL versions may have a propagation delay as low as 0.5
+ns. The power dissipation in ECL gales is comparatively high and the noise margin low. These
+two parameters impose a disadvantage when choosing ECL over other logic families. However,
+because of its low propagation delay, ECL offers the highest speed of any family and is the ultimate choice for very fast systems.
+The basic circuit of CMOS is the inverter from which both NAND and NOR gates can be
+constructed. The special advantage of CMOS is its extremely low power dissipation. Under static
+conditions, the CMOS gate power dissipation is negligible and averages about 10 nW. When
+the gate signal changes state, there is a dynamic power dissipation which is proportional to the
+frequency at which the circuit is exercised. The number listed in the table is a typical value of
+dynamic power dissipation in CMOS gates.
+The one major disadvantage of CMOS is its high propagation delay. This means that it is
+not practical for use in systems requiring high-speed operations. The characteristic parameters
+for the CMOS gate depend on the power supply voltage VDD that is used. The power dissipation
+increases with increase in voltage supply. The propagation delay decreases with increase in voltage supply, and the noise margin is estimated to be about 40% of the voltage supply value.
+
+REFERENCES
+1.
+
+Boole, G., An Investigation of the Laws of Thought. New York: Dover Rub., 1954.
+
+2.
+
+Shannon. C, E., “A Symbolic Analysis of Relay and Switching Circuits.” Trans. of the AIEE, Vol. 57
+(1938), 713-23.
+
+3.
+
+Huntington, E. V., “Sets of Independent Postulates far the Algebra of Logic.” Trans. Am. Math. Soc.,
+Vol. 5 (1904), 288-309.
+
+4.
+
+Birkhoff, G., and T. C. Bartee, Modern Applied Algebra, New York: McGraw-Hill Book Co., 1970.
+
+5.
+
+Birkhoff, G., and S. Maclane, A Survey of Modern Algebra, 3rd ed. New York: The Macmillan Co.,
+1965.
+
+6.
+
+Hohn, F. E., Applied Boolean Algebra, 2nd ed. New York: The Macmillan Co., 1966.
+
+62 Chapter 2
+
+7.
+
+Whitesitt, J. E., Boolean Algebra and its Applications. Reading, Mass.: Addison-Wesley Pub. Co.,
+1961.
+
+8.
+
+The TTL Data Book for Design Engineers, Dallas, Texas: Texas Instruments Inc., 1976.
+
+9.
+
+MECL integrated Circuits Data Book. Phoenix, Ariz.: Motorola Semiconductor Products, Inc., 1972.
+
+10.
+
+RCA Solid State Data Book Series: COS/MOS Digital Integrated Circuits. Somerville, N. J.: RCA
+Solid State Div., 1974.
+
+PROBLEMS
+2-1.
+
+Which of the six basic laws (closure, associative, commutative, identity, inverse, and distributive) are
+satisfied for the pair of binary operators listed below?
++
+
+0
+
+1
+
+2
+
+0
+
+1
+
+2
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+2
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+2
+
+2
+
+0
+
+1
+
+2
+
+2
+
+2
+
+2
+
+2
+
+2-2.
+
+Show that the set of three elements {0, 1, 2} and the two binary operators + and · as defined by the
+above table is not a Boolean algebra. State which of the Huntington postulates is not satisfied?
+
+2-3.
+
+Demonstrate by means of truth tables the validity of the following theorems of Boolean algebra.
+(a) The associative laws.
+(b) De Morgan’s theorems for three variables.
+(c) The distributive law of + over
+
+2-4.
+
+Repeat problem 2-3 using Venn diagrams.
+
+2-5.
+
+Simplify the following Boolean functions to a minimum number of literals.
+(a) xy + xy′
+(b) (x + y)(x + y′)
+(c) xyz + x′y + xyz′
+(d) zx + zx′y
+(e) (A + B)′(A′ + B′)′
+(f)
+
+2-6.
+
+2-7.
+
+y(wz′ + wz) + xy
+
+Reduce the following Boolean expressions to the required number of literals.
+(a) ABC + A′B′C + A′BC + ABC′ + A′B′C′		
+
+to five literals
+
+(b) BC + AC′ + AB + BCD			
+
+to four literals
+
+(c) [(CD)′ + A]′ + A + CD + AB			
+
+to three literals
+
+(d) (A + C + D)(A + C + D′)(A + C + D)(A + B′)
+
+to four literals
+
+Find the complement of the following Boolean functions and reduce them to a minimum number of
+literals.
+(a) (BC′ + A′D)(AB′ + CD′)
+(b) B′D + A′BC′ + ACD + A′BC
+(c) [(AB)′A][(AB)′B]
+(d) AB′ + C′D′
+
+Boolean Algebra and Logic Gates 63
+
+2-8.
+
+Given two Boolean functions F1 and F2:
+(a) Show that the Boolean function E = F1 + F2 obtained by ORing the two functions, contains the
+sum of all the minterms in F1 and F2.
+(b) Show that the Boolean function G = F1F2, obtained from ANDing the two functions, contains
+those minterms common to both F1 and F2.
+
+2-9.
+
+Obtain the truth table of the function:
+
+F = xy + xy′ + y′ z
+2-10. Implement the simplified Boolean functions from problem 2-6 with logic gates.
+2-11. Given the Boolean function:
+
+F = xy + x′y′ + y′z
+(a) Implement it with AND, OR, and NOT gates,
+(b) Implement it with only OR and NOT gates.
+(c) Implement it with only AND and NOT gates.
+2-12. Simplify the functions T1 and T2 to a minimum number of literals.
+A
+
+B
+
+C
+
+T1
+
+T2
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+0
+
+1
+
+2-13. Express the following functions in a sum of minterms and a product of maxterms.
+(a) F(A, B, C, D)= D(A′ + B) + B′D
+(b) F(w, x, y, z) = y′z + wxy′ + wxz′ + w′x′z
+(c) F(A, B, C, D) = (A + B′ + C)(A + B′)(A + C′ + D′)
+(A′ + B + C + D′)(B + C′ + D′)
+(d) F(A, B, C) = (A′ + B)(B′ + C)
+(e) F(x,y,z) = 1
+(f)
+
+F(x, y, z) = (xy + z)(y + xz)
+
+2-14. Convert the following to the other canonical form.
+(a) F(x,y,z) = ∑(1.3, 7)
+(b) F(A, B, C, D) = ∑(0, 2, 6,11,13, 14)
+(c) F(x,y,z) = ∏(0, 3, 6, 7)
+(d) F(A, B, C, D) = ∏(0, 1, 2, 3, 4, 6, 12)
+
+64 Chapter 2
+
+2-15. What is the difference between canonical form and standard form? Which form is preferable when
+implementing a Boolean function with gates? Which form is obtained when reading a function from
+a truth table?
+2-16. The sum of all minterms of a Boolean function of n variables is 1.
+(a) Prove the above statement for n = 3.
+(b) Suggest a procedure for a general proof.
+2-17. The product of all maxterms of a Boolean function of n variables is 0
+(a) Prove the above statement for n =3.
+(b) Suggest a procedure for a general proof. Can we use the duality principle after proving (b) of
+problem 2-16?
+2-18. Show that the dual of the exclusive-OR is equal to its complement.
+2-19. By substituting the Boolean function equivalent of the binary operations as defined in Table 2 6,
+show that:
+(a) The inhibition and implication operators are neither commutative nor associative.
+(b) The exclusive-OR and equivalence operators are commutative and associative.
+(c) The NAND operator is not associative.
+(d) The NOR and NAND operators are not distributive.
+2-20. A majority gate is a digital circuit whose output is equal to 1 if the majority of the inputs are l’s. The
+output is 0 otherwise. By means of a truth table, find the Boolean function implemented by a 3-input
+majority gate. Simplify the function.
+2-21. Verify the truth table for the 3-input exclusive-OR gate listed in Fig. 2-8(c). List all eight combinations of x, y, and z; evaluate A = x ⊕ y; then evaluate F = A ⊕ z = x ⊕ y ⊕ z.
+2-22. TTL SSI come mostly in 14-pin packages. Two pins are reserved for power supply and the other
+pins are used for input and output terminals. How many gates are enclosed in one such package if it
+contains the following types of gates:
+(a) 2-input exclusive-OR gates.
+(b) 3-input AND gates.
+(c) 4-input NAND gates.
+(d) 5-input NOR gates.
+(e) 8-input NAND gates.
+2-23. Show that a positive-logic AND gate is a negative-logic OR gate, and vice versa.
+2-24. An IC logic family has NAND gates with fan-out of 5 and buffer gates with fan-out of 10. Show how
+the output signal of a single NAND gate can be applied to 50 other gate inputs.
+2-25. Implement EX-NOR gate using minimum number of NAND gate and NAND gates using minimum
+number of NOR gates.
+2-26. Show that (x ⊕ y)  z = x ⊕ (y  z)
+2-27. With examples, make out difference between (a) min term & max term (b) positive and negative
+logic.
+2-28. Differentiate between Standard TTL, Schottky TTL, ECL and CMOS IC logic families in terms of
+fan-out, noise margin, propagation delay and power dissipation.
+
+3
+
+C h a p t e r
+
+Simplification of Boolean Functions
+
+3.1 The Map Method
+The complexity of the digital logic gates that implement a Boolean function is directly related
+to the complexity of the algebraic expression from which the function is implemented. Although
+the truth table representation of a function is unique, expressed algebraically, it can appear in
+many different forms. Boolean functions may be simplified by algebraic means as discussed in
+Section 2-4. However, this procedure of minimization is awkward because it lacks specific rules
+to predict each succeeding step in the manipulative process. The map method provides a simple
+straightforward procedure for minimizing Boolean functions. This method may be regarded either as a pictorial form of a truth table or as an extension of the Venn diagram. The map method,
+first proposed by Veitch (1) and slightly modified by Karnaugh (2), is also known as the “Veitch
+diagram” or the “Karnaugh map.”
+The map is a diagram made up of squares. Each square represents one minterm. Since any
+Boolean function can be expressed as a sum of minterms, it follows that a Boolean function is
+recognized graphically in the map from the area enclosed by those squares whose minterms are
+included in the function. In fact, the map presents a visual diagram of all possible ways a function
+may be expressed in a standard form. By recognizing various patterns, the user can derive alternative algebraic expressions for the same function, from which he can select the simplest one. We
+shall assume that the simplest algebraic expression is any one in a sum of products or product of
+sums that has a minimum number of literals. (This expression is not necessarily unique.)
+
+3.2 Two- and Three-variable Maps
+A two-variable map is shown in Fig. 3-1. There are four minterms for two variables; hence the
+map consists of four squares, one for each minterm. The map is redrawn in (b) to show the relationship between the squares and the two variables. The 0’s and 1’s marked for each row and each
+column designate the values of variables x and y, respectively. Notice that x appears primed in
+row 0 and unprimed in row 1. Similarly, y appears primed in column 0 and unprimed in column 1.
+If we mark the squares whose minterms belong to a given function, the two-variable map
+becomes another useful way to represent any one of the 16 Boolean functions of two variables.
+As an example, the function xy is shown in Fig. 3-2(a). Since xy is equal to m3, a 1 is placed inside
+the square that belongs to m3 Similarly, the function x + y is represented in the map of Fig. 3-2(b)
+
+66 Chapter 3
+
+x
+
+y
+
+y
+
+1
+
+m0
+
+m1
+
+0
+
+x′y′
+
+x′y
+
+m2
+
+m3
+
+x 1
+
+xy′
+
+xy
+
+(b)
+
+(a)
+Figure 3.1
+
+y
+
+x
+
+0
+
+Two-variable map
+
+y
+0
+
+x
+
+1
+
+0
+
+y
+
+y
+
+0
+
+1
+1
+
+0
+
+x 1
+
+x 1
+
+1
+
+(a) xy
+Figure 3-2
+
+1
+
+1
+
+(b) x + y
+
+Representation of functions in the map
+
+by three squares marked with l’s. These squares are found from the minterms of the function:
+x + y = x′y + xy′ + xy = m1 + m2 + m3
+The three squares could have also been determined from the intersection of variable x in the
+second row and variable y in the second column, which encloses the area belonging to x or y.
+A three-variable map is shown in Fig. 3-3. There are eight minterms for three binary variables. Therefore, a map consists of eight squares. Note that the minterms are arranged, not in a
+binary sequence, but in a sequence similar to the reflected code listed in Table 1-4. The characteristic of this sequence is that only one bit changes from 1 to 0 or from 0 to 1 in the listing sequence. The map drawn in part (b) is marked with numbers in each row and each column to show
+the relationship between the squares and the three variables. For example, the square assigned to
+m5 corresponds to row 1 and column 01. When these two numbers are concatenated, they give the
+binary number 101, whose decimal equivalent is 5.
+
+m1
+
+m3
+
+m2
+
+m4
+
+m5
+
+m7
+
+m6
+
+y
+00
+
+01
+
+11
+
+10
+
+0 x′y′z′
+
+x′y′z
+
+x′yz
+
+x′yz′
+
+x 1 xy′z′
+
+xy′z
+
+xyz
+
+xyz′
+
+x
+
+m0
+
+yz
+
+z
+
+(b)
+
+(a)
+Figure 3-3
+
+Three-variable map
+
+Simplification of Boolean Functions 67
+
+Another way of looking at square m5 = xy′z is to consider it to be in the row marked x and
+the column belonging to y′z (column 01). Note that there are four squares where each variable is
+equal to 1 and four where each is equal to 0. The variable appears unprimed in those four squares
+where it is equal to 1 and primed in those squares where it is equal to 0. For convenience, we
+write the variable with its letter symbol under the four squares where it is unprimed.
+To understand the usefulness of the map for simplifying Boolean functions, we must recognize the basic property possessed by adjacent squares. Any two adjacent squares in the map
+differ by only one variable which is primed in one square and unprimed in the other. For example,
+m5 and m7 lie in two adjacent squares. Variable y is primed in m5 and unprimed in m7, while the
+other two variables are the same in both squares. From the postulates of Boolean algebra, it follows that the sum of two minterms in adjacent squares can be simplified to a single AND term
+consisting of only two literals. To clarify this, consider the sum of two adjacent squares such as
+m5 and m7:
+m5 + m7 = xy′z + xyz = xz(y′ + y) = xz
+Here the two squares differ by the variable y, which can be removed when the sum of the
+two minterms is formed. Thus, any two minterms in adjacent squares that are ORed together
+will cause a removal of the different variable. The following example explains the procedure for
+minimizing a Boolean function with a map.
+EXAMPLE 3-1: Simplify the Boolean function:
+F = x′yz + x′yz′ + xy′z′ + xy′z
+First, a 1 is marked in each square as needed to represent the function as shown in Fig. 3-4.
+This can be accomplished in two ways: either by converting each minterm to a binary number
+and then marking a 1 in the corresponding square, or by obtaining the coincidence of the
+variables in each term. For example, the term x′yz has the corresponding binary number 011
+and represents minterm m3, in square 011. The second way to recognize the square is by the
+coincidence of variables x′, y, and z, which is found in the map by observing that x′ belongs
+to the four squares in the first row, y belongs to the four squares in the two right columns, and
+z belongs to the four squares in the two middle columns. The area that belongs to all three
+literals is the single square in the first row and third column. In a similar manner, the other
+three squares belonging to the function F are marked by l’s in the map. The function is thus
+represented by an area containing four squares, each marked with a 1, as shown in Fig. 3-4.
+
+x
+0
+x 1
+
+y
+
+yz
+00
+
+1
+
+01
+
+11
+
+10
+
+1
+
+1
+
+1
+z
+
+Figure 3.4
+
+Map for Example 3-1; x′yz + x′yz′ + xy′z′ + xy′z = x′y + xy′
+
+68 Chapter 3
+
+The next step is to subdivide the given area into adjacent squares. These are indicated in the
+map by two rectangles, each enclosing two 1’s. The upper right rectangle represents the area
+enclosed by x′y; the lower left, the area enclosed by xy′. The sum of these two terms gives the
+answer:
+F = x′y + xy′
+Next consider the two squares labeled m0 and m2 in Fig. 3-3(a) or x′y′z′ and x′yz′ in
+Fig. 3-3 (b). These two minterms also differ by one variable y, and their sum can be simplified to
+a two-literal expression:
+x′y′z′ + x′yz′ = x′z′
+Consequently, we must modify the definition of adjacent squares to include this and other
+similar cases. This is done by considering the map as being drawn on a surface where the right
+and left edges touch each other to form adjacent squares.
+EXAMPLE 3-2: Simplify the Boolean function:
+F = x′yz + xy′z′ + xyz + xyz′
+The map for this function is shown in Fig. 3-5. There are four squares marked with l’s, one
+for each minterm of the function. Two adjacent squares are combined in the third column to
+give a two-literal term yz. The remaining two squares with l’s are also adjacent by the new
+definition and are shown in the diagram enclosed by half rectangles. These two squares, when
+combined, give the two-literal term xz′. The simplified function becomes:
+F = yz + xz′
+Consider now any combination of four adjacent squares in the three-variable map. Any
+such combination represents the ORing of four adjacent minterms and results in an expression of
+only one literal. As an example, the sum of the four adjacent minterms m0, m2, m4, and m6 reduces
+to the single literal z′ as shown:
+x′y′z′ + x′yz′ + xy′z′ + xyz′ = x′z′(y′ + y) + xz′(y′ + y)
+= x′z′ + xz′ = z′(x′ + x) = z′
+
+x
+0
+x 1
+
+yz
+00
+
+y
+01
+
+11
+
+10
+
+1
+1
+
+1
+
+1
+
+z
+
+Figure 3.5
+
+Map for Example 3-2; x′yz + xy′z′ + xyz + xyz′ = xz + xz′
+
+Simplification of Boolean Functions 69
+
+A
+0
+A 1
+
+BC
+00
+
+B
+01
+
+11
+1
+
+1
+
+1
+
+1
+
+10
+1
+1
+
+C
+
+Figure 3.6
+
+Map for Example 3-3; A′C + A′B + AB′C + BC = C + A′B
+
+EXAMPLE 3-3: Simplify the Boolean function:
+F = A′C + A′B + AB′C + BC
+The map to simplify this function is shown in Fig. 3-6. Some of the terms in the function have
+less than three literals and are represented in the map by more than one square. For example,
+to find the squares corresponding to A′C, we form the coincidence of A′ (first row) and C (two
+middle coiumns) and obtain squares 001 and 011. Note that when marking 1’s in the squares,
+it is possible to find a 1 already placed there by a preceding term. In this example, the second
+term A′B has l’s in squares 011 and 010, but square 011 is common to the first term A′C and
+only one 1 is marked in it. The function in this example has five minterms, as indicated by
+the five squares marked with l’s. It is simplified by combining four squares in the center to
+give the literal C. The remaining single square marked with a 1 in 010 is combined with an
+adjacent square that has already been used once. This is permissible and even desirable since
+the combination of the two squares gives the term A′B while the single minterm represented
+by the square gives the three-variable term A′BC′. The simplified function is:
+F = C + A′B
+
+EXAMPLE 3-4: Simplify the Boolean function:
+F(x,y, z) = ∑(0, 2, 4, 5, 6)
+Here we are given the minterms by their decimal numbers. The corresponding squares are marked
+by l’s as shown in Fig. 3-7. From the map we obtain the simplified function:
+F = z′ + xy′
+
+3.3
+
+Four-variable Map
+
+The map for Boolean functions of four binary variables is shown in Fig. 3-8. In (a) are listed the
+16 minterms and the squares assigned to each. In (b) the map is redrawn to show the relationship with the four variables. The rows and columns are numbered in a reflected-code sequence,
+with only one digit changing value between two adjacent rows or columns. The minterm
+
+70 Chapter 3
+
+x
+0
+x 1
+
+y
+
+yz
+00
+
+01
+
+11
+
+10
+
+1
+1
+
+1
+1
+
+1
+z
+
+Figure 3.7
+
+f(x,y,z) = ∑(0,2,4,5,6) = z′ + xy′
+
+corresponding to each square can be obtained from the concatenation of the row number with
+the column number. For example, the numbers of the third row (11) and the second column (01),
+when concatenated, give the binary number 1101, the binary equivalent of decimal 13. Thus, the
+square in the third row and second column represents minterm m13.
+The map minimization of four-variable Boolean functions is similar to the method used to
+minimize three-variable functions. Adjacent squares are defined to be squares next to each other.
+In addition, the map is considered to lie on a surface with the top and bottom edges, as well as the
+right and left edges, touching each other to form adjacent squares. For example, m0 and m2 form
+adjacent squares, as do m3 and m11. The combination of adjacent squares that is useful during the
+simplification process is easily determined from inspection of the four-variable map:
+One square represents one minterm, giving a term of four literals.
+Two adjacent squares represent a term of three literals.
+Four adjacent squares represent a term of two literals.
+Eight adjacent squares represent a term of one literal.
+Sixteen adjacent squares represent the function equal to 1.
+No other combination of squares can simplify the function. The following two examples show
+the procedure used to simplify four-variable Boolean functions.
+
+wx
+m0
+
+m1
+
+m3
+
+m2
+
+m4
+
+m5
+
+m7
+
+m6
+
+m12
+
+m13
+
+m15
+
+m14
+
+m8
+
+m9
+
+m11
+
+m10
+
+y
+
+yz
+00
+
+01
+
+10
+
+00 w′x′y′z′ w′x′y′z w′x′yz w′x′yz′
+01 w′xy′z′ w′xy′z
+
+w′xyz w′xyz′
+
+11
+
+wxyz
+
+wxy′z′
+
+wxy′z
+
+wxyz′
+
+w
+10 wx′y′z′ wx′y′z
+
+(a)
+
+(b)
+Figure 3.8
+
+11
+
+Four-variable map
+
+wx′yz wx′yz′
+
+x
+
+Simplification of Boolean Functions 71
+
+wx
+00
+01
+
+y
+
+yz
+00
+
+01
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+11
+
+10
+
+x
+w
+
+11
+
+1
+
+1
+
+10
+
+1
+
+1
+
+1
+
+z
+
+Figure 3.9
+
+Map for Example 3-5; F(w,x,y,z) = ∑(0, 1, 2, 4, 5, 6, 8, 9, 12, 13, 14) = y′ + w′z′ + xz′
+
+EXAMPLE 3-5: Simplify the Boolean function;
+F(w, x,y, z) = ∑(0, 1, 2, 4, 5, 6, 8, 9, 12, 13, 14)
+Since the Function has four variables, a four-variable map must be used. The minterms listed
+in the sum are marked by l’s in the map of Fig. 3-9. Eight adjacent squares marked with l’s
+can be combined to form the one literal term y′. The remaining three l’s on the right cannot be
+combined together to give a simplified term. They must be combined as two or four adjacent
+squares. The larger the number of squares combined, the less the number of literals in the
+term. In this example, the top two l’s on the right are combined with the top two l’s on the left
+to give the term w′z′. Note that it is permissible to use the same square more than once. We are
+now left with a square marked by 1 in the third row and fourth column (square 1110). Instead
+of taking this square alone (which will give a term of four literals), we combine it with squares
+already used to form an area of four adjacent squares. These squares comprise the two middle
+rows and the two end columns, giving the term xz′. The simplified function is:
+F = y′ + w′z′ + xz′
+
+EXAMPLE 3-6: Simplify the Boolean function:
+F = A′B′C′ + B′CD′ + A′BCD′ + AB′C′
+The area in the map covered by this function consists of the squares marked with l’s in
+Fig. 3-10. This function has four variables and, as expressed, consists of three terms, each
+with three literals, and one term of four literals. Each term of three literals is represented in
+the map by two squares, For example, A′B′C′ is represented in squares 0000 and 0001. The
+function can be simplified in the map by taking the l’s in the four corners to give the term
+B′D′. This is possible because these four squares are adjacent when the map is drawn in a
+surface with top and bottom or left and right edges touching one another. The two left-hand
+1’s in the top row are combined with the two 1’s in the bottom row to give the term B′C′.
+
+72 Chapter 3
+
+CD
+AB 00
+1
+
+00
+
+C
+01
+
+11
+
+1
+
+10
+1
+
+01
+
+1
+B
+
+11
+A
+
+10
+
+1
+
+1
+
+1
+D
+
+Figure 3.10
+
+Map for Example 3-6: A′B′C′ + B′CD + A′BCD′ + AB′C′ = B′D′ + B′C′ + A′CD′
+
+The remaining 1 may be combined in a two-square area to give the term A′CD′. The simplified function is:
+F = B′D′ + B′C + A′CD′
+
+3.4 Five- and Six-Variable Maps
+Maps of more than four variables are not as simple to use. The number of squares becomes excessively large and the geometry for combining adjacent squares becomes more involved. The
+number of squares is always equal to the number of minterms. For five-variable maps, we need
+32 squares; for six-variable maps, we need 64 squares. Maps with seven or more variables need
+too many squares. They are impractical to use. The five- and six-variable maps are shown in Figs.
+3-11 and 3-12, respectively. The rows and columns are numbered in a reflected-code sequence;
+the minterm assigned to each square is read from these numbers. In this way, the square in the
+third row (11) and second column (001), in the five-variable map, is number 11001, the equivalent of decimal 25. Therefore, this square represents minterm m25. The letter symbol of each
+variable is marked along those squares where the corresponding bit value of the reflected-code
+
+11
+
+10
+
+110
+
+111
+
+101
+
+100
+
+00
+
+0
+
+1
+
+3
+
+2
+
+6
+
+7
+
+5
+
+4
+
+01
+
+8
+
+9
+
+11
+
+10
+
+14
+
+15
+
+13
+
+12
+
+11
+
+24
+
+25
+
+27
+
+26
+
+30
+
+31
+
+29
+
+28
+
+10
+
+16
+
+17
+
+19
+
+18
+
+22
+
+23
+
+21
+
+20
+
+AB
+
+A
+
+C
+
+CDE
+00
+01
+
+D
+E
+
+Figure 3.11
+
+E
+
+Five-variable map
+
+B
+
+Simplification of Boolean Functions 73
+
+D
+
+DEF
+000
+
+001
+
+011
+
+010
+
+110
+
+111
+
+101
+
+100
+
+0
+
+1
+
+3
+
+2
+
+6
+
+7
+
+5
+
+4
+
+001
+
+8
+
+9
+
+11
+
+10
+
+14
+
+15
+
+13
+
+12
+
+011
+
+24
+
+25
+
+27
+
+26
+
+30
+
+31
+
+29
+
+28
+
+010
+
+16
+
+17
+
+19
+
+18
+
+22
+
+23
+
+21
+
+20
+
+ABC
+000
+
+C
+
+B
+
+A
+
+110
+
+48
+
+49
+
+51
+
+50
+
+54
+
+55
+
+53
+
+52
+
+111
+
+56
+
+57
+
+59
+
+58
+
+62
+
+63
+
+61
+
+60
+
+101
+
+40
+
+41
+
+43
+
+42
+
+46
+
+47
+
+45
+
+44
+
+100
+
+32
+
+33
+
+35
+
+34
+
+38
+
+39
+
+37
+
+36
+
+C
+
+E
+F
+
+Figure 3.12
+
+F
+
+Six-variable map
+
+number is a 1. For example, in the five-variable map, the variable A is a 1 in the last two rows; B is
+a 1 in the middle two rows. The reflected numbers in the columns show variable C with a 1 in the
+rightmost four columns, variable D with a 1 in the middle four columns, and the 1’s for variable
+E not physically adjacent but split in two parts. The variable assignment in the six-variable map
+is determined similarly.
+The definition of adjacent squares for the maps of Figs. 3-11 and 3-12 must be modified
+again to take into account the fact that some variables are split into two parts. The five-variable
+map must be thought to consist of two four-variable maps, and the six-variable map to consist
+of four four-variable maps. Each of these four-variable maps is recognized from the double lines
+in the center of the map; each retains the previously defined adjacency when taken individually.
+In addition, the center double line must be considered as the center of a book, with each half of
+the map being a page. When the book is closed, two adjacent squares will fall one on the other.
+In other words, the center double line is like a mirror with each square being adjacent, not only
+to its four neighboring squares, but also to its mirror image. For example, minterm 31 in the
+five-variable map is adjacent to minterms 30, 15, 29, 23, and 27. The same minterm in the sixvariable map is adjacent to all these minterms plus minterm 63.
+From inspection, and taking into account the new definition of adjacent squares, it is possible to show that any 2k adjacent squares, for k = 0, 1, 2, . . . , n, in an n-variable map, will represent
+an area that gives a term of n - k literals. For the above statement to have any meaning, n must
+be larger than k. When n = k, the entire area of the map is combined to give the identity function.
+Table 3-1 shows the relationship between the number of adjacent squares and the number of
+literals in the term. For example, eight adjacent squares combine an area in the five-variable map
+to give a term of two literals.
+
+74 Chapter 3
+
+Table 3-1
+
+The relationship between the number of adjacent squares and the number of
+literals in the term
+
+Number of adjacent
+squares
+
+Number of literals in a term in an n-variable map
+
+k
+
+2
+
+k
+
+n=2
+
+n=3
+
+n=4
+
+n=5
+
+n=6
+
+n=7
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+1
+
+2
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+2
+
+4
+
+0
+
+3
+
+8
+
+4
+
+16
+
+5
+
+32
+
+6
+
+64
+
+1
+
+2
+
+3
+
+4
+
+5
+
+0
+
+1
+
+2
+
+3
+
+4
+
+0
+
+1
+
+2
+
+3
+
+0
+
+1
+
+2
+
+0
+
+1
+
+EXAMPLE 3-7: Simplify the Boolean function:
+F(A, B, C, D, E) = ∑(0, 2, 4, 6, 9, 11, 13, 15, 17, 21, 25, 27, 29, 31)
+The five-variable map of this function is shown in Fig. 3-13. Each minterm is converted to
+its equivalent binary number and the 1’s are marked in their corresponding squares. It is now
+necessary to find combinations of adjacent squares that will result in the largest possible area.
+The four squares in the center of the right-half map are reflected across the double line and are
+combined with the four squares in the center of the left-half map to give eight allowable adjacent squares equivalent to the term BE. The two l’s in the bottom row are the reflection of each
+other about the center double line. By combining them with the other two adjacent squares,
+we obtain the term AD′E. The four l’s in the top row are all adjacent and can be combined to
+give the term A′B′E′. All the l’s are now included. The simplified function is:
+F = BE + AD′E + A′B′E′
+C
+
+CDE
+AB 000 001 011 010
+00
+01
+A
+
+11
+10
+
+1
+
+110
+
+1
+
+1
+
+1
+
+1
+1
+
+101 100
+
+111
+
+1
+
+1
+
+1
+
+1
+
+1
+
+B
+
+1
+
+1
+D
+E
+
+E
+
+Figure 3.13 Map for Example 3.7; F(A, B, C, D, E) = (0, 2, 4, 6, 9, 11, 13, 15, 17, 21, 25, 27,
+29, 31) = BE + AD′E + A′B′E′
+
+Simplification of Boolean Functions 75
+
+3.5 Product of Sums Simplification
+The minimized Boolean functions derived from the map in all previous examples were expressed
+in the sum of products form. With a minor modification, the product of sums form can be obtained.
+The procedure for obtaining a minimized function in product of sums follows from the
+basic properties of Boolean functions. The 1’s placed in the squares of the map represent the
+minterms of the function. The minterms not included in the function denote the complement of
+the function. From this we see that the complement of a function is represented in the map by
+the squares not marked by 1’s. If we mark the empty squares by 0’s and combine them into valid
+adjacent squares, we obtain a simplified expression of the complement of the function, i.e., of
+F′. The complement of F′ gives us back the function F. Because of the generalized DeMorgan’s
+theorem, the function so obtained is automatically in the product of sums form. The best way to
+show this is by example.
+EXAMPLE 3-8: Simplify the following Boolean function in (a) sum of products and (b)
+product of sums.
+F (A, B, C, D) = ∑(0, 1, 2, 5, 8, 9, 10)
+The 1’s marked in the map of Fig. 3-14 represent all the minterms of the function. The squares
+marked with 0’s represent the minterms not included in F and therefore denote the complement of F. Combining the squares with 1’s gives the simplified function in sum of products:
+(a)
+
+F = B′D′ + B′C′ + A′C′D
+
+If the squares marked with 0’s are combined, as shown in the diagram, we obtain the simplified complemented function:
+F′ = AB + CD + BD′
+Applying DeMorgan’s theorem (by taking the dual and complementing each literal as described in Section 2-4), we obtain the simplified function in product of sums:
+(b)
+
+F = (A′ + B′) (C′ + D′) (B′ + D)
+
+C
+
+CD
+000
+
+001
+
+011
+
+010
+
+1
+
+1
+
+0
+
+1
+
+01
+
+0
+
+1
+
+0
+
+0
+
+11
+
+0
+
+0
+
+0
+
+0
+
+10
+
+1
+
+1
+
+0
+
+1
+
+AB
+00
+
+B
+A
+
+D
+
+Figure 3.14 Map for Example 3.8; F(A, B, C, D) = ∑ (0, 1, 2, 5, 8, 9, 10) = B′ D′ + B′ C′ + A′ C′
+D′ = (A′ + B′)(C′ + D′)(B′ + D)
+
+76 Chapter 3
+
+A′
+B′
+
+B′
+D′
+F
+
+C′
+A′
+D
+
+C′
+D′
+
+F
+
+D
+
+(a) F = B′D′ + B′C′ + A′C′D
+Figure 3.15
+
+(b) F = (A′ + B′)(C′ + D′)(B′ + D)
+
+Gate implementation of the function of Example 3-8
+
+The implementation of the simplified expressions obtained in Example 3-8 is shown in
+Fig. 3-15. The sum of products expression is implemented in (a) with a group of AND gates,
+one for each AND term. The outputs of the AND gates are connected to the inputs of a single
+OR gate. The same function is implemented in (b) in its product of sums form with a group of
+OR gates, one for each OR term. The outputs of the OR gates are connected to the inputs of a
+single AND gate, in each case, it is assumed that the input variables are directly available in their
+complement, so inverters are not needed. The configuration pattern established in Fig. 3-15 is
+the general form by which any Boolean function is implemented when expressed in one of the
+standard forms. AND gates are connected to a single UR gate when in sum of products; OR gates
+are connected to a single AND gate when in product of sums. Either configuration forms two
+levels of gates. Thus, the implementation of a function in a standard form is said to be a two-level
+implementation.
+Example 3-8 showed the procedure for obtaining the product of sums simplification when
+the function is originally expressed in the sum of minterms canonical form. The procedure is also
+valid when the function is originally expressed in the product of maxterm canonical form. Consider, for example, the truth table that defines the function F in Table 3-2. In sum of minterms,
+this function is expressed as:
+F (x, y, z) = ∑(1,3,4,6)
+
+Table 3-2
+
+Truth table of function F
+
+x
+
+y
+
+z
+
+F
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+1
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1
+
+0
+
+Simplification of Boolean Functions 77
+
+y
+
+x
+
+yz
+00
+
+01
+
+11
+
+10
+
+0
+
+1
+
+1
+
+1
+
+0
+
+x 1
+
+1
+
+0
+
+0
+
+1
+
+z
+
+Figure 3.16
+
+Map for the function of Table 3.2
+
+In product of maxterms, it is expressed as:
+F (x, y, z) = ∏ (0, 2, 5, 7)
+In other words, the 1’s of the function represent the minterms, and the 0’s represent the maxterms.
+The map for this function is drawn in Fig. 3-16. One can start simplifying this function by first
+marking the 1’s for each minterm that the function is a 1. The remaining squares are marked by
+0’s. If, on the other hand, the product of maxterms is initially given, one can start marking 0’s in
+those squares listed in the function; the remaining squares are then marked by 1’s. Once the 1’s
+and 0’s are marked, the function can be simplified in either one of the standard forms. For the sum
+of products, we combine the 1’s to obtain:
+F = x′ z + x z′
+For the product of sums, we combine the 0’s to obtain the simplified complemented function:
+F′ = x z + x′z′
+which shows that the exclusive-OR function is the complement of the equivalence function (Section 2-6). Taking the complement of F′, we obtain the simplified function in product of sums:
+F = (x′ + z′) (x + z)
+To enter a function expressed in product of sums in the map, take the complement of the function
+and from it find the squares to be marked by 0’s. For example, the function:
+F = (A′ + B′ + C)(B + D)
+can be entered in the map by first taking its complement:
+F′ = ABC′ + B′D′
+and then marking 0’s in the squares representing the minterms of F′. The remaining squares are
+marked with 1’s.
+
+3.6 Nand and Nor Implementation
+Digital circuits are more frequently constructed with NAND or NOR gates than with AND and
+OR gates. NAND and NOR gates are easier to fabricate with electronic components and are the
+
+78 Chapter 3
+
+basic gates used in all IC digital logic families. Because of the prominence of NAND and NOR
+gates in the design of digital circuits, rules and procedures have been developed for the conversion from Boolean functions given in terms of AND, OR, and NOT into equivalent NAND or
+NOR logic diagrams. The procedure for two-level implementation is presented in this section.
+Multilevel implementation is discussed in Section 4-7.
+To facilitate the conversion to NAND and NOR logic, it is convenient to define two other graphic symbols for these gates. Two equivalent symbols for the NAND gate are shown in
+Fig. 3-17(a). The AND-invert symbol has been defined previously and consists of an AND graphic symbol followed by a small circle. Instead, it is possible to represent a NAND gate by an
+OR graphic symbol preceded by small circles in all the inputs. The invert-OR symbol for the
+NAND gate follows from DeMorgan’s theorem and from the convention that small circles denote
+complementation.
+Similarly, there are two graphic symbols for the NOR gate as shown in Fig. 3-17(b). The
+OR-invert is the conventional symbol. The invert-AND is a convenient alternative that utilizes
+DeMorgan’s theorem and the convention that small circles in the inputs denote complementation.
+A one-input NAND or NOR gate behaves like an inverter. As a consequence, an inverter
+gate can be drawn in three different ways as shown in Fig. 3-17(c). The small circles in all inverter
+symbols can be transferred to the input terminal without changing the logic of the gate.
+It should be pointed out that the alternate symbols for the NAND and NOR gates could
+be drawn with small triangles in all input terminals instead of the circles. A small triangle is a
+negative-logic polarity indicator (see Section 2-8 and Fig. 2-11). With small triangles in the input
+terminals, the graphic symbol denotes a negative-logic polarity for the inputs, but the output of
+the gate (not having a triangle) would have a positive-logic assignment. In this book, we prefer to
+stay with positive logic throughout and employ small circles when necessary to denote complementation.
+
+x
+y
+z
+AND- invert
+
+x
+F = (xyz)′ y
+z
+
+F = x′ + y′ + z′ = (xyz)′
+Invert-OR
+
+(a) Two grapic symbol for NAND gate
+x
+y
+z
+
+x
+F = (x + y + z)′ y
+z
+
+F = x′y′z′ = (x + y + z)′
+invert-AND
+
+OR-Invert
+
+(b) Two grapic symbols for NOR gate.
+x
+
+x′
+Buffer- invert
+
+x′ x
+
+x
+AND- invert
+
+x′
+OR-Invert
+
+(c) Three grapic symbols for inverter.
+Figure 3.17
+
+Graphic symbols for NAND and NOR gates
+
+Simplification of Boolean Functions 79
+
+A
+
+A
+
+A
+
+B
+
+B
+
+B
+
+C
+
+F
+
+D
+E
+
+C
+
+F
+
+D
+
+C
+
+E
+
+E
+
+(a)
+
+(b)
+Figure 3.18
+
+F
+
+D
+
+(c)
+
+Three ways to implement F = AB + CD + E
+
+3.6.1 NAND Implementation
+The implementation of a Boolean function with NAND gates requires that the function be simplified in the sum of products form. To see the relationship between a sum of products expression
+and its equivalent NAND implementation, consider the logic diagrams drawn in Fig. 3-18. All
+three diagrams are equivalent and implement the function:
+F = AB + CD + E
+The function is implemented in Fig. 3-18 (a) in sum of products form with AND and OR gates.
+In (b) the AND gates are replaced by NAND gates and the OR gate is replaced by a NAND gate
+with an invert-OR symbol. The single variable E is complemented and applied to the second-level invert-OR gate. Remember that a small circle denotes complementation. Therefore, two circles
+on the same line represent double complementation and both can be removed. The complement
+of E goes through a small circle which complements the variable again to produce the normal
+value of E. Removing the small circles in the gates of Fig. 3-18 (b) produces the circuit in (a).
+Therefore, the two diagrams implement the same function and are equivalent.
+In Fig. 3-18 (c), the output NAND gate is redrawn with the conventional symbol. The oneinput NAND gate complements variable E. It is possible to remove this inverter and apply E′
+directly to the input of the second-level NAND gate. The diagram in (c) is equivalent to the one in
+(b), which in turn is equivalent to the diagram in (a). Note the similarity between the diagrams in
+(a) and (c). The AND and OR gates have been changed to NAND gates, but an additional NAND
+gate has been included with the single variable E. When drawing NAND logic diagrams, the
+circuit shown in either (b) or (c) is acceptable. The one in (b), however, represents a more direct
+relationship to the Boolean expression it implements.
+The NAND implementation in Fig. 3-18(c) can be verified algebraically. The NAND function
+it implements can be easily converted to a sum of products form by using DeMorgan’s theorem:
+F = [(AB)′ • (CD)′ • E′]′ = AB + CD + E
+From the transformation shown in Fig. 3-18, we conclude that a Boolean function can be
+implemented with two levels of NAND gates. The rule for obtaining the NAND logic diagram
+from a Boolean function is as follows:
+1. Simplify the function and express it in sum of products.
+2. Draw a NAND gate for each product term of the function that has at least two literals. The
+inputs to each NAND gate are the literals of the term, This constitutes a group of first-level
+gates.
+
+80 Chapter 3
+
+3. Draw a single NAND gate (using the AND-invert or invert-OR graphic symbol) in the
+second level, with inputs coming from outputs of first-level gates.
+4. A term with a single literal requires an inverter in the first level or may be complemented
+and applied as an input to the second-level NAND gate.
+Before applying these rules to a specific example, it should be mentioned that there is a
+second way to implement a Boolean function with NAND gates. Remember that if we combine
+the 0’s in a map, we obtain the simplified expression of the complement of the function in sum
+of products. The complement of the function can then be implemented with two levels of NAND
+gates using the rules stated above. If the normal output is desired, it would be necessary to insert
+a one-input NAND or inverter gate to generate the true value of the output variable. There are occasions where the designer may want to generate the complement of the function; so this second
+method may be preferable.
+EXAMPLE 3-9: Implement the following function with NAND gates:
+F(x, y, z) = ∑ (0, 6)
+The first step is to simplify the function in sum of products form. This is attempted with the
+map shown in Fig. 3-19(a). There are only two l’s in the map, and they cannot be combined.
+The simplified function in sum of products for this example is:
+F = x′ y′ z′ + x y z′
+The two-level NAND implementation is shown in Fig. 3-19(b). Next we try to simplify the
+complement of the function in sum of products. This is done by combining the 0’s in the map:
+F′ = x′ y + x y′ + z
+The two-level NAND gate for generating F′ is shown in Fig. 3-19(c). If output F is required,
+it is necessary to add a one-input NAND gate to invert the function. This gives a three-level
+implementation. In each case, it is assumed that the input variables are available in both the
+normal and complement forms. If they were available in only one form, it would be necessary to insert inverters in the inputs, which would add another level to the circuits. The oneinput NAND gate associated with the single variable z can be removed provided the input is
+changed to z′.
+
+3.6.2 NOR Implementation
+The NOR function is the dual of the NAND function. For this reason, all procedures and rules
+for NOR logic are the dual of the corresponding procedures and rules developed for NAND
+logic.
+The implementation of a Boolean function with NOR gates requires that the function be
+simplified in product of sums form. A product of sums expression specifies a group of OR gates
+for the sum terms, followed by an AND gate to produce the product. The transformation from
+the OR-AND to the NOR-NOR diagram is depicted in Fig. 3-20. It is similar to the NAND
+
+Simplification of Boolean Functions 81
+
+x
+0
+x 1
+
+y
+
+yz
+00
+
+01
+
+11
+
+10
+
+1
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+F = x′y′z′ + xyz′
+F = x′y + xy′ + z
+
+z
+
+(a) Map simplification in sum of products
+x′
+y′
+z′
+F
+x
+y
+z′
+
+(b) F = x′ y′ z′ + x y z
+x′
+
+F
+
+y
+x
+y′
+
+F
+
+z
+
+(c) F′ = x′ y + x y′ + z′
+Figure 3.19
+
+Implementation of the function of Example 3.9 with NAND gates
+
+transformation discussed previously, except that now we use the product of sums expression:
+F = (A + B) (C + D) E
+The rule for obtaining the NOR logic diagram from a Boolean function can be derived from
+this transformation. It is similar to the three-step NAND rule, except that the simplified expression must be in the product of sums and the terms for the first-level NOR gates are the sum terms.
+A term with a single literal requires a one-input NOR or inverter gate or may be complemented
+and applied directly to the second-level NOR gate.
+A
+B
+
+A
+B
+
+A
+B
+
+C
+D
+
+F
+
+C
+D
+
+F
+
+(a)
+Figure 3.20
+
+F
+
+E
+
+E’
+
+E
+
+C
+D
+
+(b)
+
+(c)
+
+Three ways to implement F = (A + B) (C + D)E
+
+82 Chapter 3
+
+A second way to implement a function with NOR gates would be to use the expression for
+the complement of the function in product of sums. This will give a two-level implementation for
+F′ and a three-level implementation if the normal output F is required.
+To obtain the simplified product of sums from a map, it is necessary to combine the 0’s in
+the map and then complement the function. To obtain the simplified product of sums expression for the complement of the function, it is necessary to combine the 1’s in the map and then
+complement the function. The following example demonstrates the procedure for NOR implementation.
+EXAMPLE 3-10: Implement the function of Example 3-9 with NOR gates.
+The map of this function is drawn in Fig. 3-19(a). First, combine the 0’s in the map to
+obtain:
+F′ = x′ y + x y′ + z
+This is the complement of the function in sum of products. Complement F′ to obtain the simplified function in product of sums as required for NOR implementation:
+F = (x + y′) (x′ + y) z′
+The two-level implementation with NOR gates is shown in Fig. 3-21(a). The term with a
+single literal z′ requires a one-input NOR or inverter gate. This gate can be removed and input
+z applied directly to the input of the second-level NOR gate.
+A second implementation is possible from the complement of the function in product of
+sums. For this case, first combine the 1’s in the map to obtain:
+F = x′ y′ z′ + x y z′
+This is the simplified expression in sum of products. Complement this function to obtain the
+complement of the function in product of sums as required for NOR implementation:
+F′ = (x + y + z) (x′ +y′ + z)
+The two-level implementation for F′ is shown in Fig. 3-21(b). If output F is desired, it can be
+generated with an inverter in the third level.
+x
+y
+z
+
+x
+y´
+
+F
+F’
+
+x´
+y
+
+F
+
+x’
+y’
+
+z’
+
+z
+
+(a) F = (x + y′) (x′ + y) z′
+Figure 3.21
+
+(b) F′ = (x + y + z) (x′ + y′ + z)
+Implementation with NOR gate
+
+Simplification of Boolean Functions 83
+
+Table 3-3
+
+Rules for NAND and NOR implementation
+
+Case
+
+Function to
+simplify
+
+Standard form to
+use
+
+How to derive
+
+Implement
+with
+
+Number of levels
+to F
+
+(a)
+
+F
+
+Sum of products
+
+Combine 1’s in map
+
+NAND
+
+2
+
+(b)
+
+F′
+
+Sum of products
+
+Combine 0’s in map
+
+NAND
+
+3
+
+(c)
+
+F
+
+Product of sums
+
+Complement F′ in (b)
+
+NOR
+
+2
+
+(d)
+
+F′
+
+Product of sums
+
+Complement F in (a)
+
+NOR
+
+3
+
+Table 3-3 summarizes the procedures for NAND or NOR implementation. One should not
+forget to always simplify the function in order to reduce the number of gates in the implementation. The standard forms obtained from the map simplification procedures apply directly and are
+very useful when dealing with NAND or NOR logic.
+
+3.7 Other Two-level Implementations
+The types of gates most often found in integrated circuits are NAND and NOR. For this reason,
+NAND and NOR logic implementations are the most important from a practical-point of view.
+Some NAND or NOR gates (but not all) allow the possibility of a wire connection between the
+outputs of two gates to provide a specific logic function. This type of logic is called wired logic.
+For example, open-collector TTL NAND gates, when tied together, perform the wired-AND
+logic, (The open-collector TTL gate is shown in Chapter 13, Fig, 13-11). The wired-AND logic
+performed with two NAND gates is depicted in Fig. 3-22(a). The AND gate is drawn with the
+lines going through the center of the gate to distinguish it from a conventional gate. The wiredAND gate is not a physical gate but only a symbol to designate the function obtained from the
+indicated wired connection. The logic function implemented by the circuit of Fig. 3-22(a) is:
+F = (AB)′ • (CD)′ = (AB + CD)′
+and is called an AND-OR-INVERT function.
+Similarly, the NOR output of ECL gates can be tied together to perform a wired-OR function. The logic function implemented by the circuit of Fig. 3-22(b) is:
+F = (A + B)′ + (C + D)′ = [(A + B) (C + D)]′
+and is called an OR-AND-INVERT function.
+x
+y’
+
+A
+B
+C
+
+F=(AB+CD)’
+
+D
+
+(a) Wired - And in open – collector
+TTL NAND gates
+(AND - OR - INVERT)
+Figure 3.22
+
+F={(A+B) (C+D)}’
+x
+y
+
+(b) Wired-OR in ECL gates
+(OR – AND - INVERT)
+Wired logic
+
+84 Chapter 3
+
+A wired-logic gate does not produce a physical second-level gate since it is just a wire
+connection. Nevertheless, for discussion purposes, we will consider the circuits of Fig. 3-22 as
+two-level implementations. The first level consists of NAND (or NOR) gates and the second level
+has a single AND (or OR) gate. The wired connection in the graphic symbol will be omitted in
+subsequent discussions.
+
+3.7.1 Nondegenerate Forms
+It will be instructive from a theoretical point of view to find out how many two-level combinations of gates are possible. We consider four types of gates: AND, OR, NAND, and NOR. If we
+assign one type of gate for the first level and one type for the second level, we find that there
+are 16 possible combinations of two-level forms. (The same type of gate can be in the first and
+second levels, as in NAND-NAND implementation.) Eight of these combinations are said to be
+degenerate forms because they degenerate to a single operation. This can be seen from a circuit
+with AND gates in the first level and an AND gate in the second level. The output of the circuit
+is merely the AND function of all input variables.
+The other eight nondegenerate forms produce an implementation in sum of products or
+product of sums. The eight nondegenerate forms are:
+AND-OR		 OR-AND
+NAND-NAND		
+NOR-NOR
+NOR-OR		 NAND-AND
+OR-NAND		 AND-NOR
+The first gate listed in each of the forms constitutes a first level in the implementation. The second gate listed is a single gate placed in the second level. Note that any two forms listed in the
+same line are the duals of each other.
+The AND-OR and OR-AND forms are the basic two-level forms discussed in Section 3-5.
+The NAND-NAND and NOR-NOR were introduced in Section 3-6. The remaining four forms
+are investigated in this section.
+
+3.7.2 AND-OR-INVERT Implementation
+The two forms NAND-AND and AND-NOR are equivalent forms and can be treated together.
+Both perform the AND-OR-INVERT function, as shown in Fig. 3-23. The AND-NOR form resembles the AND-OR form with an inversion done by the small circle in the output of the NOR
+gate. It implements the function:
+F = (AB + CD + E)′
+A
+
+A
+
+B
+
+B
+
+B
+
+C
+
+C
+
+A
+
+F
+
+D
+
+F
+
+D
+
+(a) AND – NOR
+Figure 3.23
+
+F
+
+D
+E
+
+E
+
+E
+
+C
+
+(b) AND – NOR
+
+(c) NAND – AND
+
+AND – OR – INVERT circuits; F = (AB + CD + E)′
+
+Simplification of Boolean Functions 85
+
+By using the alternate graphic symbol for the NOR gate, we obtain the diagram of Fig.
+3-23(b). Note that the single variable E is not complemented because the only change made is
+in the graphic symbol of the NOR gate. Now we move the circles from the input terminal of the
+second-level gate to the output terminals of the first-level gates. An inverter is needed for the
+single variable to maintain the circle. Alternatively, the inverter can be removed provided input E
+is complemented. The circuit of Fig. 3-23(c) is a NAND - AND form and was shown in Fig. 3-22
+to implement the AND-OR-INVERT function.
+An AND-OR implementation requires an expression in sum of products. The AND-ORINVERT implementation is similar except for the inversion. Therefore, if the complement of the
+function is simplified in sum of products (by combining the 0’s in the map), it will be possible to
+implement F′ with the AND-OR part of the function. When F′ passes through the always present
+output inversion (the INVERT part), it will generate the output F of the function. An example for
+the AND-OR-INVERT implementation will be shown subsequently.
+
+3.7.3 OR-AND-INVERT Implementation
+The OR-NAND and NOR-OR forms perform the OR-AND-INVERT function. This is shown in
+Fig. 3-24, The OR-NAND form resembles the OR-AND form, except for the inversion done by
+the circle in the NAND gate. It implements the function:
+F = [(A + B) (C + D) E]′
+By using the alternate graphic symbol for the NAND gate, we obtain the diagram of Fig.
+3-24(b). The circuit in (c) is obtained by moving the small circles from the inputs of the secondlevel gate to the outputs of the first-level gates. The circuit of Fig. 3-24(c) is a NOR-OR form and
+was shown in Fig. 3-22 to implement the OR-AND-INVERT function.
+The OR-AND-INVERT implementation requires an expression in product of sums. If the
+complement of the function is simplified in product of sums, we can implement F′ with the ORAND part of the function. When F′ passes through the INVERT part, we obtain the complement
+of F′, or F, in the output.
+
+3.7.4 Tabular Summary and Example
+Table 3-4 summarizes the procedures for implementing a Boolean function in any one of the four
+two-level forms. Because of the INVERT part in each case, it is convenient to use the simplification of F′ (the complement) of the function. When F′ is implemented in one of these forms, we
+A
+
+A
+
+B
+
+B
+
+C
+
+C
+
+F
+
+D
+
+E
+
+A
+B
+F C
+
+D
+
+E
+
+E
+
+(a) OR – NAND
+Figure 3.24
+
+F
+
+D
+
+(b) OR – NAND
+
+(c) NOR – OR
+
+OR – AND – INVERT circuits; F = [(A + B) (C + D) E]′
+
+86 Chapter 3
+
+Table 3-4
+Equivalent
+nondegenerate
+form
+
+Implementation with other two-level forms
+Implements
+the
+function
+
+Simplify
+F′
+in
+
+To get an
+output of
+
+(a)
+
+(b)*
+
+AND-NOR
+
+NAND - AND
+
+AND-OR-INVERT
+
+Sum of products by combining
+0’s in the map
+
+F
+
+OR-NAND
+
+NOR-OR
+
+OR-AND-INVERT
+
+Product of sums by combining
+1’s in the map and then complementing
+
+F
+
+*Form (b) requires a one-input NAND or NOR (inverter) gate for a single literal term.
+
+obtain the complement of the function in the AND-OR or OR-AND form. The four two-level
+forms invert this function, giving an output which is the complement of F′. This is the normal
+output F.
+EXAMPLE 3-11: Implement the function of Fig. 3-19(a) with the four two-level forms listed
+in Table 3-4. The complement of the function is simplified in sum of products by combining
+the 0’s in the map:
+F′ = x′ y + x y′ + z
+The normal output for this function can be expressed as
+F = (x′ y + x y′ + z)′
+which is in the AND-OR-INVERT form. The AND-NOR and NAND-AND implementations
+are shown in Fig. 3-25(a). Note that a one-input NAND or inverter gate is needed in the
+NAND-AND implementation, but not in the AND-NOR case. The inverter can be removed if
+we apply the input variable z′ instead of z.
+The OR-AND-INVERT forms require a simplified expression of the complement of the
+function in product of sums. To obtain this expression, we must first combine the 1’s in the
+map:
+F = x′ y′ z′ + x y z′
+Then we take the complement of the function:
+F′ = (x + y + z) (x′ + y′ + z)
+The normal output F can now be expressed in the form:
+F = [(x + y + z)(x′ + y′ + z)]′
+which is in the OR-AND-INVERT form. From this expression we can implement the function
+in the OR-NAND and NOR-OR forms as shown in Fig. 3-25(b).
+
+Simplification of Boolean Functions 87
+
+x’
+
+x’
+
+y
+
+y
+
+x
+y’
+
+F
+
+x
+y’
+
+F
+
+z
+
+z
+
+AND-NOR
+NAND-AND
+(a) F = (x′ y + x y′ + z)′
+x
+
+x
+
+y
+
+y
+
+z
+
+z
+F
+
+F
+x’
+
+x’
+
+y’
+
+y’
+
+z
+
+z
+
+OR-NAND
+NOR-OR
+(b) F = [(x + y + z) (x′ + y′ + z)]′
+Figure 3.25
+
+Other two-level implementations
+
+3.8 Don’t-care Conditions
+The 1’s and 0’s in the map signify the combination of variables that makes the function equal to
+1 or 0, respectively. The combinations are usually obtained from a truth table that lists the conditions under which the function is a 1. The function is assumed equal to 0 under all other conditions. This assumption is not always true since there are applications where certain combinations
+of input variables never occur. A four-bit decimal code, for example, has six combinations which
+are not used. Any digital circuit using this code operates under the assumption that these unused
+combinations will never occur as long as the system is working properly. As a result, we don’t
+care what the function output is to be for these combinations of the variables because they are
+guaranteed never to occur. These don’t-care conditions can be used on a map to provide further
+simplification of the function.
+It should be realized that a don’t-care combination cannot be marked with a 1 on the map
+because it would require that the function always be a 1 for such input combination. Likewise,
+putting a 0 in the square requires the function to be 0. To distinguish the don’t-care conditions
+from 1’s and 0’s, an X will be used.
+When choosing adjacent squares to simplify the function in the map, the X’s may be assumed to be either 0 or 1, whichever gives the simplest expression. In addition, an X need not be
+used at all if it does not contribute to covering a larger area. In each case, the choice depends only
+on the simplification that can be achieved.
+
+88 Chapter 3
+
+EXAMPLE 3-12: Simplify the Boolean function:
+F(w, x, y, z) = ∑(1,3, 7, 11, 15)
+and the don’t-care conditions:
+d(w, x, y, z) = ∑(0, 2, 5)
+The minterms of F are the variable combinations that make the function equal to 1. The
+minterms of d are the don’t-care combinations known never to occur. The minimization is
+shown in Fig. 3-26. The minterms of F are marked by 1’s, those of d are marked by X’s, and
+the remaining squares are filled with 0’s. In (a), the 1’s and X’s are combined in any convenient manner so as to enclose the maximum number of adjacent squares. It is not necessary
+to include all or any of the X’s, but only those useful for simplifying a term. One combination
+that gives a minimum function encloses one X and leaves two out. This results in a simplified
+sum-of-products function:
+F = w′ z + y z
+In (b), the 0’s are combined with any X’s convenient to simplify the complement of the function. The best results are obtained if we enclose the two X’s as shown. The complement function is simplified to:
+F′ = z′ + w y′
+Complementing again, we obtain a simplified product of sums function:
+F = z (w′ + y)
+The two expressions obtained in Example 3-12 give two functions which can be shown to
+be algebraically equal. This is not always the case when don’t-care conditions are involved. As
+y
+
+wx
+
+yz
+00
+
+01
+
+11
+
+10
+
+00
+
+x
+
+1
+
+1
+
+x
+
+01
+
+0
+
+x
+
+1
+
+0
+
+y
+
+wx
+
+yz
+00
+
+01
+
+11
+
+10
+
+00
+
+x
+
+1
+
+1
+
+x
+
+01
+
+0
+
+x
+
+1
+
+0
+x
+
+x
+11
+w
+
+0
+
+0
+
+1
+
+0
+
+11
+
+0
+
+0
+
+1
+
+0
+
+10
+
+0
+
+0
+
+1
+
+0
+
+w
+10
+
+0
+
+0
+
+1
+
+0
+
+z
+
+z
+
+(a) Combining 1′s and X′s F = w′ z + y z
+
+(b) Combining 0′s and X′s F = z (w′ + y)
+
+Figure 3.26
+
+Example with don’t-care conditions
+
+Simplification of Boolean Functions 89
+
+a matter of fact, if an X is used as a 1 when combining the 1’s and again as a 0 when combining
+the 0’s, the two resulting functions will not yield algebraically equal answers. The selection of the
+don’t-care condition as a 1 in the first case and as a 0 in the second results in different minterm
+expressions and thus different functions. This can be seen from Example 3-12. In the solution of
+this example, the X chosen to be a 1 was not chosen to be a 0. Now, if in Fig. 3-26(a) we choose
+the term w′ x′ instead of w′ z, we still obtain a minimized function:
+F = w′ x′ + y z
+But it is not algebraically equal to the one obtained in product of sums because the same X’s
+are used as 1’s in the first minimization and as 0’s in the second.
+This example also demonstrates that an expression with the minimum number of literals is
+not necessarily unique. Sometimes the designer is confronted with a choice between two terms
+with an equal number of literals, with either choice resulting in a minimized expression.
+
+More Solved Problems
+3.
+
+Simplify by K-Map
+1.
+
+Simplify the following equation by K-Map
+F(A, B, C) = ∑m(0, 2, 4) + ∑d(1, 3, 5, 6, 7)
+
+Simplify the following equation by K-Map
+F(A, B, C, D) = ∑m(2, 4, 5, 13, 14) + ∑d(0, 1,
+8, 10)
+CD
+
+BC
+A
+
+00
+
+0
+
+1
+
+01
+0
+
+X
+
+4
+
+X
+
+1
+
+		
+
+11
+1
+
+X
+
+5
+
+X
+
+AB
+
+10
+3
+
+1
+
+2
+
+00
+
+X
+
+6
+
+01
+
+1
+
+X
+
+11
+
+F(A, B, C) = C′
+2.
+
+Simplify π(0, 2, 3.6) by K-Map
+
+10
+
+BC
+A
+0
+
+00
+
+01
+0
+
+11
+1
+
+0
+
+0
+4
+
+5
+
+2
+
+0
+7
+
+1
+
+		
+
+11
+
+10
+
+1
+
+3
+
+5
+
+7
+
+13
+
+15
+
+9
+
+11
+
+X
+4
+
+1
+
+2
+
+6
+
+1
+12
+
+1
+8
+
+1
+X
+
+14
+
+10
+
+		
+
+10
+3
+
+01
+0
+
+7
+
+X
+
+00
+
+Ans. F = A′C′ + BC′D + B′CD′ + ACD′
+
+6
+
+0
+
+f = (A + C) (A + B′) (B′ + C)
+
+3.9 The Tabulation Method
+The map method of simplification is convenient as long as the number of variables does not exceed five or six. As the number of variables increases, the excessive number of squares prevents
+a reasonable selection of adjacent squares. The obvious disadvantage of the map is that it is essentially a trial-and-error procedure which relies on the ability of the human user to recognize
+certain patterns. For functions of six or more variables, it is difficult to be sure that the best selection has been made.
+
+90 Chapter 3
+
+The tabulation method overcomes this difficulty. It is a specific step-by-step procedure that
+is guaranteed to produce a simplified standard-form expression for a function. It can be applied
+to problems with many variables and has the advantage of being suitable for machine computation. However, it is quite tedious for human use and is prone to mistakes because of its routine,
+monotonous process. The tabulation method was first formulated by Quine (3) and later improved by McCluskey (4). It is also known as the Quine-McCluskey method.
+The tabular method of simplification consists of two parts. The first is to find by an exhaustive search all the terms that are candidates for inclusion in the simplified function. These terms
+are called prime-implicants. The second operation is to choose among the prime-implicants
+those that give an expression with the least number of literals.
+
+3.10 Determination of Prime-implicants
+The starting point of the tabulation method is the list of minterms that specify the function. The
+first tabular operation is to find the prime-implicants by using a matching process. This process
+compares each minterm with every other minterm. If two minterms differ in only one variable,
+that variable is removed and a term with one less literal is found. This process is repeated for
+every minterm until the exhaustive search is completed. The matching-process cycle is repeated
+for those new terms just found. Third and further cycles are continued until a single pass through
+a cycle yields no further elimination of literals. The remaining terms and all the terms that did not
+match during the process comprise the prime-implicants. This tabulation method is illustrated by
+the following example.
+EXAMPLE 3-13: Simplify the following Boolean function by using the tabulation method:
+F = ∑(0, 1, 2, 8, 10, 11, 14, 15)
+Step 1: Group binary representation of the minterms according to the number of 1’s
+contained, as shown in Table 3-5, column (a). This is done by grouping the minterms into five
+sections separated by horizontal lines. The first section contains the number with no 1’s in it.
+The second section contains those numbers that have only one 1, The third, fourth, and fifth
+sections contain those binary numbers with two, three, and four 1’s, respectively. The decimal
+equivalents of the minterms are also carried along for identification.
+Step 2: Any two minterms which differ from each other by only one variable can be
+combined, and the unmatched variable removed. Two minterm numbers fit into this category
+if they both have the same bit value in all positions except one. The minterms in one section
+are compared with those of the next section down only, because two terms differing by more
+than one bit cannot match. The minterm in the first section is compared with each of the three
+minterms in the second section. If any two numbers are the same in every position but one, a
+check is placed to the right of both minterms to show that they have been used. The resulting
+term, together with the decimal equivalents, is listed in column (b) of the table. The variable eliminated during the matching is denoted by a dash in its original position. In this case
+m0 (0000) combines with m1, (0001) to form (000 -). This combination is equivalent to the
+
+Simplification of Boolean Functions 91
+
+Table 3-5
+
+Determination of prime-implicants for Example 3-13
+
+(a)
+
+(b)
+
+wxyz
+
+wx y z
+
+(c)
+wxyz
+
+0      0 0 0 0 √
+
+0, 1
+0, 2
+
+0 0   0 0 0   - 0 √
+
+0, 2, 8, 10 - 0 – 0
+0, 8, 2, 10 - 0 - 0
+
+1      0 0 0 1 √
+2      0 0 1 0 √
+
+0, 8
+
+-0 0 0√
+
+10, 11, 14, 15   1   - 1   10, 14, 11, 15 1   - 1   -
+
+8      1 0 0 0 √
+
+2,   10 - 0 1   0 √
+8,   10 1 0 - 0 √
+
+10 1 0 1 0 √
+
+10, 11 1 0 1 - √
+
+11 1 0 1 1 √
+14 1 1 1 0 √
+
+10, 14 1 - 1 0 √
+
+15    1 1 1 1 √
+
+11, 15 1 - 1 1 √
+14, 15 1 1   1 - √
+
+algebraic operation:
+m0 + m1 = w′ x′ y′ z′ + w′ x′ y′ z = w′ x′ y′
+Minterm m0 also combines with m2 to form (00-0) and with m8 to form (-000). The result of
+this comparison is entered into the first section of column (b). The minterms of sections two
+and three of column (a) are next compared to produce the terms listed in the second section of
+column (b). All other sections of (a) are similarly compared and subsequent sections formed
+in (b). This exhaustive comparing process results in the four sections of (b).
+Step 3: The terms of column (b) have only three variables. A 1 under the variable means
+it is unprimed, a 0 means it is primed, and a dash means the variable is not included in the
+term. The searching and comparing process is repeated for the terms in column (b) to form
+the two-variable terms of column (c). Again, terms in each section need to be compared only
+if they have dashes in the same position. Note that the term (000-) does not match with any
+other term. Therefore, it has no check mark at its right. The decimal equivalents are written
+on the left-hand side of each entry for identification purposes. The comparing process should
+be carried out again in column (c) and in subsequent columns as long as proper matching is
+encountered. In the present example, the operation stops at the third column.
+Step 4: The unchecked terms in the table form the prime-implicants. In this example
+we have the term w′ x′ y′ (000-) in column (b), and the terms x′ z′(-0-0) and wy (1-1-) in
+column (c). Note that each term in column (c) appears twice in the table, and as long as the
+term forms a prime-implicants, it is unnecessary to use the same term twice. The sum of the
+prime-implicants gives a simplified expression for the function. This is because each checked
+term in the table has been taken into account by an entry of a simpler term in a subsequent
+column. Therefore, the unchecked entries (prime-implicants) are the terms left to formulate
+the function. For the present example, the sum of prime-implicants gives the minimized function in sum of products:
+F = w′ x′ y′ + x′ z′ + w y
+
+92 Chapter 3
+
+y
+
+wx
+
+yz
+00
+
+01
+
+00
+
+1
+
+1
+
+11
+
+10
+1
+
+01
+x
+11
+
+1
+
+1
+
+1
+
+1
+
+w
+10
+
+1
+z
+
+Figure 3.27
+
+Map for the function of Example 3.13: F = w′ x′ y′ + x′ z′ + w y
+
+It is worth comparing this answer with that obtained by the map method. Figure 3-27 shows
+the map simplification of this function. The combinations of adjacent squares give the three
+prime-implicants of the function. The sum of these three terms is the simplified expression in
+sum of products.
+It is important to point out that Example 3-13 was purposely chosen to give the simplified
+function from the sum of prime-implicants. In most other cases, the sum of prime-implicants
+does not necessarily form the expression with the minimum number of terms. This is demonstrated in Example 3-14.
+The tedious manipulation that one must undergo when using the tabulation method is reduced if the comparing is done with decimal numbers instead of binary. A method will now be
+shown that uses subtraction of decimal numbers instead of the comparing and matching of binary
+numbers. We note that each 1 in a binary number represents the coefficient multiplied by a power
+of 2. When two minterms are the same in every position except one, the minterm with the extra
+1 must be larger than the number of the other minterm by a power of 2. Therefore, two minterms can be combined if the number of the first minterm differs by a power of 2 from a second
+larger number in the next section down the table. We shall illustrate this procedure by repeating
+Example 3-13.
+As shown in Table 3-6, column (a), the minterms are arranged in sections as before, except
+that now only the decimal equivalents of the minterms are listed. The process of comparing minterms is as follows: Inspect every two decimal numbers in adjacent sections of the table. If the
+number in the section below is greater than the number in the section above by a power of 2 (i.e.,
+1, 2, 4, 8, 16, etc.), check both numbers to show that they have been used, and write them down
+in column (b). The pair of numbers transferred to column (b) includes a third number in parentheses that designates the power of 2 by which the numbers differ. The number in parentheses
+tells us the position of the dash in the binary notation. The result of all comparisons of column
+(a) is shown in column (b).
+The comparison between adjacent sections in column (b) is carried out in a similar fashion,
+except that only those terms with the same number in parentheses are compared. The pair of
+numbers in one section must differ by a power of 2 from the pair of numbers in the next section.
+And the numbers in the next section below must be greater for the combination to take place. In
+
+Simplification of Boolean Functions 93
+
+Table 3-6 Determination of prime-implicants of
+Example 3-13 with decimal notation
+(a)
+
+(b)
+
+(c)
+
+0
+
+√
+
+0, 1 (1)
+0, 2 (2)
+
+√
+
+1
+
+√
+
+0, 8 (8)
+
+√
+
+0, 2,
+
+8, 10 (2, 8)
+
+0, 2,
+
+8, 10 (2, 8)
+
+2
+
+√
+
+2, 10 (8)
+
+√
+
+10, 11, 14, 15 (1, 4)
+
+8
+
+√
+
+8, 10 (2)
+
+√
+
+10, 11, 14, 15 (1, 4)
+
+√
+
+10, 11 (1)
+
+√
+
+10
+11
+
+√
+
+10, 14 (4)
+
+√
+
+14
+
+√
+
+15
+
+√
+
+11, 15 (4)
+
+√
+
+14, 15 (1)
+
+√
+
+column (c), write all four decimal numbers with the two numbers in parentheses designating the
+positions of the dashes. A comparison of Tables 3-5 and 3-6 may be helpful in understanding the
+derivations in Table 3-6.
+The prime-implicants are those terms not checked in the table. These are the same as before, except that they are given in decimal notation. To convert from decimal notation to binary,
+convert all decimal numbers in the term to binary and then insert a dash in those positions designated by the numbers in parentheses. Thus 0, 1 (1) is converted to binary as 0000, 0001; a dash
+in the first position of either number results in (000-). Similarly, 0, 2, 8, 10 (2, 8) is converted to
+the binary notation from 0000, 0010, 1000, and 1010, and a dash inserted in positions 2 and 8,
+to result in (-0-0)
+EXAMPLE 3-14: Determine the prime-implicants of the function:
+F (w, x, y, z) = Σ(1, 4, 6, 7, 8, 9, 10, 11, 15)
+The minterm numbers are grouped in sections as shown in Table 3-7, column (a). The binary
+equivalent of the minterm is included for the purpose of counting the number of 1’s. The
+binary numbers in the first section have only one 1; in the second section, two 1’s; etc. The
+minterm numbers are compared by the decimal method and a match is found if the number in
+the section below is greater than that in the section above. If the number in the section below
+is smaller than the one above, a match is not recorded even if the two numbers differ by a
+power of 2. The exhaustive search in column (a) results in the terms of column (b), with all
+minterms in column (a) being checked. There are only two matches of terms in column (b).
+Each gives the same two-literal term recorded in column (c). The prime-implicants consist of
+all the unchecked terms in the table. The conversion from the decimal to the binary notation
+is shown at the bottom of the table. The prime-implicants are found to be x′ y′ z, w′ x z′, w′ x
+y, x y z, w y z, and w x′.
+
+94 Chapter 3
+
+Table 3-7
+
+Determination of prime-implicants for Example 3-14
+
+(a)
+
+(b)
+
+(c)
+
+0001
+
+1
+
+√
+
+1, 9
+
+(8)
+
+8, 9, 10, 11 (1, 2)
+
+0100
+
+4
+
+√
+
+4, 6
+
+(2)
+
+8, 9, 10, 11 (1, 2)
+
+1000
+
+8
+
+√
+
+8, 9
+
+(1)
+
+√
+
+8, 10
+
+(2)
+
+√
+
+0110
+
+6
+
+√
+
+1001
+
+9
+
+√
+
+6, 7
+
+(1)
+
+1010
+
+10
+
+√
+
+9, 11
+
+(2)
+
+√
+
+10, 11
+
+(1)
+
+√
+
+7, 15
+
+(8)
+
+11,15
+
+(4)
+
+0111
+
+7
+
+√
+
+1011
+
+11
+
+√
+
+1111
+
+15
+
+√
+Prime-implicants
+
+Decimal
+
+Binary
+w xy z
+
+Term
+
+1, 9 (8)
+
+- 001
+
+x′ y′ z
+
+4, 6 (2)
+
+0 1 -0
+
+w′xz′
+
+6, 7(1)
+
+0 1 1    -
+
+w′xy
+
+7, 15 (8)
+
+- 1 1   1
+
+xyz
+
+11, 15(4)
+
+1 - 1   1
+
+wyz
+
+8, 9, 10, 11 (1, 2)
+
+1 0 --
+
+wx′
+
+The sum of the prime-implicants gives a valid algebraic expression for the function.
+However, this expression is not necessaily the one with the minimum number of terms. This
+can be demonstrated from inspection of the map for the function of Example 3-14. As shown in
+Fig. 3-28, the minimized function is recognized to be:
+F = x′ y′z + w′ x z′ + x y z + w x′
+which consists of the sum of four of the six prime-implicants derived in Example 3-14. The tabular procedure for selecting the prime-implicants that give the minimized function is the subject
+of the next section.
+
+3.11
+
+Selection Of Prime-implicants
+
+The selection of prime-implicants that form the minimized function is made from a prime-implicant table. In this table, each prime-implicant is represented in a row and each minterm in
+a column. Crosses are placed in each row to show the composition of minterms that make the
+
+Simplification of Boolean Functions 95
+
+y
+
+yz
+00
+
+wx
+
+01
+
+00
+01
+
+11
+
+10
+
+1
+
+1
+
+1
+1
+
+11
+
+x
+
+1
+
+w
+10
+
+1
+
+1
+
+1
+
+1
+
+z
+
+Figure 3.28
+
+Map for the function of Example 3.14; F = x′ y′ z + w′ x z′ + x y z + w x′
+
+prime-implicants. A minimum set of prime-implicants is then chosen that covers all the minterms
+in the function. This procedure is illustrated in Example 3-15.
+EXAMPLE 3-15: Minimize the function of Example 3-14. The prime-implicant table for
+this example is shown in Table 3-8. There are six rows, one for each prime-implicant (derived
+in Example 3-14), and nine columns, each representing one minterm of the function. Crosses
+are placed in each row to indicate the minterms contained in the prime-implicant of that row.
+For example, the two crosses in the first row indicate that minterms 1 and 9 are contained in
+the prime-implicant x′ y′ z. It is advisable to include the decimal equivalent of the prime-implicant in each row, as it conveniently gives the minterms contained in it. After all the crosses
+have been marked, we proceed to select a minimum number of prime-implicants.
+The completed prime-implicant table is inspected for columns containing only a single
+cross. In this example, there are four minterms whose columns have a single cross: 1, 4, 8,
+and 10. Minterm 1 is covered by prime-implicant x′ y′ z, i.e., the selection of prime-implicant
+x′ y′ z guarantees that minterm 1 is included in the function. Similarly, minterm 4 is covered
+by prime-implicant w′ x z′, and minterms 8 and 10, by prime-implicant w x′. Prime-implicants
+
+Table 3-8
+
+Prime-implicant table for Example 3-15
+1
+
+√ x′ y′ z
+
+1, 9
+
+√ w′ x z′
+
+4, 6
+
+w′ x y
+
+6, 7
+
+xyz
+
+7, 15
+
+wyz
+
+11, 15
+
+√ w x′
+
+4
+
+6
+
+X
+
+X
+
+7
+
+8
+
+X
+
+9
+
+10
+
+11
+
+15
+
+X
+
+X
+
+X
+X
+
+X
+X
+
+8, 9, 10, 11
+√
+
+√
+
+√
+
+X
+X
+
+X
+
+X
+
+X
+
+√
+
+√
+
+√
+
+√
+
+96 Chapter 3
+
+that cover minterms with a single cross in their column are called essential prime-implicants.
+To enable the final simplified expression to contain all the minterms, we have no alternative
+but to include essential prime-implicants. A check mark is placed in the table next to the essential prime-implicants to indicate that they have been selected.
+Next we check each column whose minterm is covered by the selected essential primeimplicants. For example, the selected prime-implicant x′ y′ z covers minterms 1 and 9. A
+check is inserted in the bottom of the columns. Similarly, prime-implicant w′ x z′ covers minterms 4 and 6, and w x′ covers minterms 8, 9, 10, and 11. Inspection of the prime-implicant
+table shows that the selection of the essential prime-implicants covers all the minterms of
+the function except 7 and 15. These two minterms must be included by the selection of one
+or more prime-implicants. In this example, it is clear that prime-implicant x y z covers both
+minterms and is therefore the one to be selected. We have thus found the minimum set of
+prime-implicants whose sum gives the required minimized function:
+F = x′ y′ z + w′ x z′ + w x′ + x y z
+
+The simplified expressions derived in the preceding examples were all in the sum of products form. The tabulation method can be adapted to give a simplified expression in product of
+sums. As in the map method, we have to start with the complement of the function by taking the
+0’s as the initial list of minterms. This list contains those minterms not included in the original
+function which are numerically equal to the maxterms of the function. The tabulation process
+is carried out with the 0’s of the function and terminates with a simplified expression in sum
+of products of the complement of the function. By taking the complement again, we obtain the
+simplified product of sums expression.
+A function with don’t-care conditions can be simplified by the tabulation method after a
+slight modification. The don’t-care terms are included in the list of minterms when the primeimplicants are determined. This allows the derivation of prime-implicants with the least number
+of literals. The don’t-care terms are not included in the list of minterms when the prime-implicant table is set up, because don’t-care terms do not have to be covered by the selected primeimplicants.
+
+3.12
+
+Concluding Remarks
+
+Two methods of Boolean function simplification were introduced in this chapter. The criterion
+for simplification was taken to be the minimization of the number of literals in sum of products
+or product of sums expressions. Both the map and the tabulation methods are restricted in their
+capabilities since they are useful for simplifying only Boolean functions expressed in the standard forms. Although this is a disadvantage of the methods, it is not very critical. Most applications prefer the standard forms over any other form. We have seen from Fig. 3-15 that the gate
+implementation of expressions in standard form consists of no more than two levels of gates.
+Expressions not in the standard form are implemented with more than two levels. Humphrey (5)
+shows an extension of the map method that produces simplified multilevel expressions.
+One should recognize that the reflected-code sequence chosen for the maps is not unique. It
+is possible to draw a map and assign a binary reflected-code sequence to the rows and columns
+
+Simplification of Boolean Functions 97
+
+z
+0
+z 1
+
+x
+
+xy
+00
+
+01
+
+11
+
+10
+
+0
+
+2
+
+6
+
+4
+
+1
+
+3
+
+7
+
+yz
+
+0
+
+x
+1
+
+00
+
+0
+
+4
+
+01
+
+1
+
+5
+
+11
+
+3
+
+7
+
+10
+
+2
+
+6
+
+z
+
+5
+
+y
+
+y
+
+			
+
+(a)				
+Figure 3.29
+
+(b)
+
+Variations of the three-variable map
+
+different from the sequence employed here. As long as the binary sequence chosen produces a
+change in only one bit between adjacent squares, it will produce a valid and useful map.
+Two alternate versions of the three-variable maps which are often found in the digital logic
+literature are shown in Fig. 3-29. The minterm numbers are written in each square for reference.
+In (a), the assignment of the variables to the rows and columns is different from the one used in
+this book. In (b), the map has been rotated in a vertical position. The minterm number assignment in all maps remains in the order x y z. For example, the square for minterm 6 is found by
+assigning to the ordered variables the binary number x y z = 110. The square for this minterm is
+found in (a) from the column marked x y = 11 and the row with z = 0. The corresponding square
+in (b) belongs in the column marked with x = 1 and the row with y z = 10. The simplification
+procedure with these maps is exactly the same as described in this chapter except, of course, for
+the variations in minterm and variable assignment.
+Two other versions of the four-variable map are shown in Fig. 3-30. The map in (a) is very
+popular and is used quite often in the literature. Here again, the difference is slight and is manifested by a mere interchange of variable assignment from rows to columns and vice versa. The
+map in (b) is the original Veitch diagram (1) which Karnaugh (2) modified to the one shown in
+A
+
+CD
+
+AB
+00
+
+01
+
+11
+
+10
+
+00
+
+0
+
+4
+
+12
+
+8
+
+1
+
+5
+
+13
+
+9
+
+11
+
+3
+
+7
+
+15
+
+10
+
+2
+
+6
+
+14
+
+01
+
+A
+12
+
+14
+
+6
+
+4
+
+13
+
+15
+
+7
+
+5
+
+11
+
+9
+
+11
+
+3
+
+1
+
+10
+
+8
+
+10
+
+2
+
+0
+
+B
+D
+
+C
+
+			
+
+B
+
+C
+
+(a)				
+
+(b)
+
+Figure 3.30
+
+Variation of the four-variable map
+
+D
+
+

@@ -1,0 +1,19 @@
+# SPEC seat 2.3 — 'Canonical and Standard Forms' (part files part-dld23-a/b/c.ts, blocks23a/b/c)
+
+**Lesson meta:** id dld-canonical-standard-forms, number 2.3, concepts: [minterm, maxterm, m_i = M_i', canonical SOP Σ, canonical POS Π, conversion between canonical forms, standard (reduced) forms, the expansion law, two-level implementation preview, gate-input cost], objectives: [build the minterm/maxterm census for three variables, read canonical forms straight off a truth table, convert Σ↔Π and expand standard forms to canonical, price a form in literals and gate inputs]. Prerequisites: dld-boolean-theorems-duality. Sources: ['cs-dld-mano-ch2', 'cs-dld-nptel-ds'].
+
+**Arc (sections):**
+1. The vocabulary the minimization chapter weaponizes: minterm (an AND term containing every variable exactly once, primed or unprimed — 1 on exactly ONE row) and maxterm (an OR term containing every variable once — 0 on exactly ONE row). Three-variable census m0..m7 and M0..M7 (each named by its binary row; maxterm literal is UNPRIMED when the row bit is 0 and PRIMED when the bit is 1 — the mirror of the minterm rule), with the law m_i = M_i' (engine-verified on all 64 checks).
+2. Canonical forms from the truth table: F = Σ(list of rows where F=1) — the sum of minterms; F = Π(list of rows where F=0) — the product of maxterms. OUR witness: F = Σ(1,3,5) with column [0,1,0,1,0,1,0,0] (rows 0..7 for xyz = 000..111, x the MSB). Build the SOP x'y'z + x'yz + xy'z (engine-verified equal) and the POS Π(0,2,4,6,7) (engine-verified equal). Print BOTH forms and both checks.
+3. The conversion laws: F' = Σ(the zeros) = Π(the ones) (engine-verified: F' = Σ(0,2,4,6,7) = Π(1,3,5)); going Σ→Π for F itself is reading the zeros; the m_i = M_i' bridge makes the two forms complements of each other's complement-lists.
+4. Standard (reduced) forms: xy + x'z is STANDARD (not every variable in every term); the expansion law restores canonical: xy(z+z') + x'z(y+y') = xyz + xyz' + x'yz + x'y'z = Σ(7,6,3,1) = Σ(1,3,6,7) — engine column [0,1,0,1,0,0,1,1] and ones at rows 1,3,6,7 (pinned). The honest note: the dual-looking (x+y)(x'+z) is NOT a POS of G (differs at row (0,0,1): 0 vs 1 — engine witness); G' = (x'+y')(x+z') is the engine-verified complement, and a standard POS for G itself must be read from G's zero rows.
+5. Cost census: literals and gate inputs per form; the SOP xy + x'z carries 4 literals, 3 gate terms (2 AND + 1 OR, plus implicit inversions) while its canonical Σ(1,3,6,7) carries 12 literals + 4 AND + 1 OR (pinned) — the price of uniformity; standard forms exist to be simplified (ch.3's map method).
+6. Two-level preview: SOP = AND-plane into OR-plane (why 'sum of products' maps straight onto two-level gate circuits); forward to ch.4's combinational design.
+
+**Pinned witnesses:** m_i/M_i' duality all True; F = Σ(1,3,5) column [0,1,0,1,0,1,0,0]; SOP and POS both engine-equal; F' = Σ(0,2,4,6,7) = Π(1,3,5); G = xy + x'z column [0,1,0,1,0,0,1,1], canonical Σ(1,3,6,7); G' = (x'+y')(x+z') engine-verified; literal counts 4 vs 12; the (x+y)(x'+z) not-a-POS witness at (0,0,1).
+
+**Quiz key (V-DLD23): [2, 4, 0, 1, 3]** — correct option indexes exactly these.
+
+**Figure plan:** body: (1) the minterm/maxterm census grid (rows 000-111 with m_i and M_i names side by side and the m_i=M_i' bridge arrows), (2) the truth-table → Σ/Π reading flow for F = Σ(1,3,5) (ones column → minterms; zeros column → maxterms), (3) the expansion chain diagram (xy + x'z → insert (z+z') and (y+y') → Σ(1,3,6,7) as a rewrite chain). solution: a Σ↔Π conversion flow; a two-level SOP gate sketch (AND-plane → OR-plane) for the witness function.
+
+**Illustrations:** Illustration 1: build m5 and M5 for variables x,y,z and verify m5 = M5'; Illustration 2: read F = Σ(1,3,5) off its table and write BOTH canonical forms; Illustration 3: expand xy + x'z to canonical and price both in literals.
