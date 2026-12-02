@@ -51,7 +51,7 @@ const c101 = {
 const f101 = 'ui-sans-serif, system-ui, sans-serif'
 
 function geo11Txt(x: number, y: number, s: string, size: number, color: string, anchor = 'middle', weight = '400'): string {
-  return `<text x="${x}" y="${y}" font-family="${f101}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  return `<text x="${x}" y="${y}" font-family="${f101}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 }
 function geo11ArrowDef(): string {
   return `<defs><marker id="geo11Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="${c101.conn}"/></marker></defs>`
@@ -700,7 +700,7 @@ const geo12Txt = (
   x: number, y: number, s: string,
   size = 13, color = c102.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f102}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f102}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo12Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -895,7 +895,7 @@ export const lessonGeo102: Lesson = {
         geo12Dot(876, 95, c102.red, 4.5),
         geo12Txt(872, 84, 'X', 12, c102.red, 'middle', '700'),
         geo12Txt(786, 138, 'α', 12, c102.red), geo12Txt(806, 66, 'β', 12, c102.red),
-        geo12Txt(810, 198, 'α + β < 180°: they meet', 10.5, c102.slate, 'middle', '500'),
+        geo12Txt(810, 198, 'α + β &lt; 180°: they meet', 10.5, c102.slate, 'middle', '500'),
       ].join('')),
     },
     { kind: 'heading', text: 'P1 — the joiner' },
@@ -945,7 +945,7 @@ export const lessonGeo102: Lesson = {
       kind: 'figure',
       caption: 'The fifth-postulate configuration, drawn true to scale with α = 100° and β = 70°. The interior angles on the right of transversal r sum to 170° < 180°, so lines m and n, extended far enough, meet at X on that side — and the angle the lines make at X is exactly the shortfall, 10°.',
       svg: geo12Svg(880, 260, 'Transversal r crosses line m at A and line n at B. The interior angles on the right side are alpha 100 degrees at A and beta 70 degrees at B; the lines meet at X on the right, where they make a 10 degree angle equal to the shortfall.', [
-        geo12Txt(440, 26, 'α + β = 170° < 180°:  shortfall = 180° − 170° = 10°', 14.5, c102.ink, 'middle', '700'),
+        geo12Txt(440, 26, 'α + β = 170° &lt; 180°:  shortfall = 180° − 170° = 10°', 14.5, c102.ink, 'middle', '700'),
         geo12Txt(440, 46, 'the angle the two lines make at their meeting point X is exactly the shortfall', 12, c102.slate, 'middle', '500'),
         geo12Line(30, 205, 850, 205, c102.blue, 2.5),
         geo12Txt(842, 194, 'm', 14, c102.blue, 'middle', '700'),
@@ -1551,7 +1551,7 @@ const geo13Txt = (
   x: number, y: number, s: string,
   size = 13, color = c103.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f103}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f103}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo13Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2533,7 +2533,7 @@ const c104 = {
 const f104 = 'ui-sans-serif, system-ui, sans-serif'
 
 function geo14Txt(x: number, y: number, s: string, size: number, color: string, anchor = 'middle', weight = '400'): string {
-  return `<text x="${x}" y="${y}" font-family="${f104}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  return `<text x="${x}" y="${y}" font-family="${f104}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 }
 function geo14Box(x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 1.6): string {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
@@ -2762,7 +2762,7 @@ function geo14Example1Svg(): string {
 
 /* (solution figure) the recount configuration drawn alone: the 13 lines */
 function geo14RecountSvg(): string {
-  const W = 780, H = 340
+  const W = 780, H = 370
   const s = 110, ox = 120, oy = 300
   const pts: P14[] = [
     { x: ox, y: oy }, { x: ox + s, y: oy }, { x: ox + 2 * s, y: oy },
@@ -2791,7 +2791,7 @@ function geo14RecountSvg(): string {
   out.push(geo14Txt(629, 144, 'minus 3 pairs merged into one line', 11, c104.ink))
   out.push(geo14Txt(629, 172, 'plus that 1 collinear line', 11, c104.ink))
   out.push(geo14Txt(629, 216, '15 - 3 + 1 = 13', 16, c104.warn, 'middle', '700'))
-  out.push(geo14Txt(240, 326, 'every one of the other 12 pairs still gives its own line', 10, c104.tealInk, 'middle'))
+  out.push(geo14Txt(240, 360, 'every one of the other 12 pairs still gives its own line', 10, c104.tealInk, 'middle'))
   out.push(`</svg>`)
   return out.join('')
 }

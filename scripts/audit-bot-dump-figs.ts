@@ -21,7 +21,9 @@ const renderable = (svg: string) =>
   // and back the paper with white so the VLM sees light mode.
   svg
     .replace(/currentColor/g, '#1c1917')
-    .replace(/(<svg[^>]*>)/, '$1<rect x="-10" y="-10" width="10000" height="10000" fill="#ffffff"/>')
+    // insert after the real end of the <svg ...> tag; an aria-label may
+    // legally contain '>' so a naive tag regex would split the attribute
+    .replace('xmlns="http://www.w3.org/2000/svg">', 'xmlns="http://www.w3.org/2000/svg"><rect x="-10" y="-10" width="10000" height="10000" fill="#ffffff"/>')
 
 let n = 0
 const manifest: { file: string; caption: string }[] = []

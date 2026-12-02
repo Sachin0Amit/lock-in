@@ -61,7 +61,7 @@ const geo31Txt = (
   x: number, y: number, s: string,
   size = 13, color = c31.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f31}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f31}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo31Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -158,6 +158,10 @@ const geo31Corr = (aria: string): string => {
   parts.push(geo31Txt(511, 362, '8', 13, c31.amber))
   parts.push(geo31Txt(391, 272, '6', 13, c31.amber))
   parts.push(geo31Txt(531.8, 255.4, '10', 13, c31.amber))
+  // correspondence arrows (labels are painted last, over the arrow heads)
+  parts.push(geo31CurveArrow(89, 352, 250, 424, 411, 352, c31.orange, 2.4))
+  parts.push(geo31CurveArrow(85, 140, 300, 36, 603, 330, c31.orange, 2.4))
+  parts.push(geo31Arrow(233, 336, 411, 200, c31.amber, 2.4))
   // vertex labels
   parts.push(geo31Txt(72, 358, 'A', 13, c31.ink))
   parts.push(geo31Txt(229, 362, 'B', 13, c31.ink))
@@ -165,10 +169,6 @@ const geo31Corr = (aria: string): string => {
   parts.push(geo31Txt(415, 362, 'A\u2032', 13, c31.orange))
   parts.push(geo31Txt(607, 362, 'B\u2032', 13, c31.orange))
   parts.push(geo31Txt(403, 188, 'C\u2032', 13, c31.orange))
-  // correspondence arrows
-  parts.push(geo31CurveArrow(89, 352, 250, 424, 411, 352, c31.orange, 2.4))
-  parts.push(geo31CurveArrow(85, 140, 300, 36, 603, 330, c31.orange, 2.4))
-  parts.push(geo31Arrow(233, 336, 411, 200, c31.amber, 2.4))
   parts.push(geo31Txt(250, 416, 'A \u2192 A\u2032', 13, c31.orange))
   parts.push(geo31Txt(222, 98, 'C \u2192 B\u2032', 13, c31.orange))
   parts.push(geo31Txt(334, 300, 'B \u2192 C\u2032', 13, c31.amber))
@@ -1212,7 +1212,7 @@ const geo32Txt = (
   x: number, y: number, s: string,
   size = 13, color = c32.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f32}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f32}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo32Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2328,7 +2328,7 @@ const geo33Txt = (
   x: number, y: number, s: string,
   size = 13, color = c33.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f33}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f33}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo33Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2368,11 +2368,15 @@ const geo33Svg = (w: number, h: number, label: string, body: string | string[]):
 const geo33Arc = (
   cx: number, cy: number, r: number, a0: number, a1: number, color: string, w = 2, dash = '',
 ): string => {
-  const x1 = cx + r * Math.cos(a0), y1 = cy + r * Math.sin(a0)
-  const x2 = cx + r * Math.cos(a1), y2 = cy + r * Math.sin(a1)
-  const ccw = a1 < a0
-  const big = Math.abs(a1 - a0) > Math.PI ? 1 : 0
-  return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${big} ${ccw ? 0 : 1} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+  // sampled polyline on the intended circle: SVG's A command can choose the
+  // other centre and bulge the wrong way (the base-angle arcs did exactly that)
+  const n = Math.max(10, Math.ceil(Math.abs(a1 - a0) / 0.05))
+  let d = ''
+  for (let i = 0; i <= n; i++) {
+    const a = a0 + ((a1 - a0) * i) / n
+    d += `${i ? ' L ' : 'M '}${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`
+  }
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 }
 
 /** single tick mark (equal-side marker) at the midpoint of a segment, perpendicular to it */
@@ -2462,8 +2466,8 @@ const geo33Tri = (o: {
   parts.push(geo33Dot(A[0], A[1], c33.ink, 4.5) + geo33Dot(B[0], B[1], c33.ink, 4.5) + geo33Dot(C[0], C[1], c33.ink, 4.5))
   if (o.axis) parts.push(geo33Dot(M[0], M[1], c33.tealInk, 3.6))
   parts.push(geo33Txt(A[0], A[1] - 16, o.aLab ?? 'A', 13.5, c33.ink))
-  parts.push(geo33Txt(B[0] - 16, B[1] + 20, o.bLab ?? 'B', 13.5, c33.ink))
-  parts.push(geo33Txt(C[0] + 16, C[1] + 20, o.cLab ?? 'C', 13.5, c33.ink))
+  parts.push(geo33Txt(B[0] - 22, B[1] + (o.truss ? 46 : 28), o.bLab ?? 'B', 13.5, c33.ink))
+  parts.push(geo33Txt(C[0] + 26, C[1] + (o.truss ? 46 : 32), o.cLab ?? 'C', 13.5, c33.ink))
   if (o.axis) parts.push(geo33Txt(M[0] + (o.baseL ? 0 : 14), M[1] + 20, o.mLab ?? 'M', 13, c33.tealInk))
   // side labels (on the legs, outside)
   const midAB: [number, number] = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]
@@ -2473,7 +2477,7 @@ const geo33Tri = (o: {
   if (o.baseL) parts.push(geo33Txt(cx, yB + 44, o.baseL, 13, c33.tealInk))
   if (o.halfL) parts.push(geo33Txt(cx - o.hb * k / 2, yB + 20, o.halfL, 12.5, c33.mid))
   if (o.halfR) parts.push(geo33Txt(cx + o.hb * k / 2, yB + 20, o.halfR, 12.5, c33.mid))
-  if (o.hLab) parts.push(`<text x="${cx + 14}" y="${yB - 26}" font-family="${f33}" font-size="13" fill="${c33.tealInk}" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke">${o.hLab}</text>`)
+  if (o.hLab) parts.push(`<text x="${cx + (o.truss ? 50 : 14)}" y="${yB - 76}" font-family="${f33}" font-size="13" fill="${c33.tealInk}" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke">${o.hLab}</text>`)
   // angle arcs
   const angBA = Math.atan2(B[1] - A[1], B[0] - A[0]) // ray A->B (down-left, screen angle in (90,180)deg)
   const angCA = Math.atan2(C[1] - A[1], C[0] - A[0]) // ray A->C (down-right)
@@ -2504,12 +2508,13 @@ const geo33Tri = (o: {
     parts.push(geo33Txt(bx, B[1] + Math.sin(bis) * 48, o.bAngLab, 12.5, c33.green, bx < 70 ? 'start' : bx > W - 70 ? 'end' : 'middle'))
   }
   const angAC = Math.atan2(A[1] - C[1], A[0] - C[0]) // ray C->A (up-left)
-  parts.push(geo33Arc(C[0], C[1], 24, Math.PI, angAC, c33.green, 2.4))
+  parts.push(geo33Arc(C[0], C[1], 24, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 2.4))
   if (o.cAngLab) {
     if (o.cAngAt) {
       parts.push(geo33Txt(o.cAngAt[0], o.cAngAt[1], o.cAngLab, 12.5, c33.green))
     } else {
-      const bis = (Math.PI + angAC) / 2
+      const aC = angAC < 0 ? angAC + 2 * Math.PI : angAC
+      const bis = (Math.PI + aC) / 2
       const cx2 = C[0] + Math.cos(bis) * 48
       parts.push(geo33Txt(cx2, C[1] + Math.sin(bis) * 48, o.cAngLab, 12.5, c33.green, cx2 < 70 ? 'start' : cx2 > W - 70 ? 'end' : 'middle'))
     }
@@ -2599,8 +2604,8 @@ const geo33Equi = (o: {
   parts.push(geo33Tick(B[0], B[1], C[0], C[1], c33.orange))
   parts.push(geo33Dot(A[0], A[1], c33.ink, 4.5) + geo33Dot(B[0], B[1], c33.ink, 4.5) + geo33Dot(C[0], C[1], c33.ink, 4.5) + geo33Dot(M[0], M[1], c33.tealInk, 3.6))
   parts.push(geo33Txt(A[0], A[1] - 16, 'A', 13.5, c33.ink))
-  parts.push(geo33Txt(B[0] - 16, B[1] + 20, 'B', 13.5, c33.ink))
-  parts.push(geo33Txt(C[0] + 16, C[1] + 20, 'C', 13.5, c33.ink))
+  parts.push(geo33Txt(B[0] - 22, B[1] + 28, 'B', 13.5, c33.ink))
+  parts.push(geo33Txt(C[0] + 30, C[1] + 38, 'C', 13.5, c33.ink))
   parts.push(geo33Txt(M[0], M[1] + 20, 'M', 13, c33.tealInk))
   // angle labels: all 60, half-apex 30 at A
   const angBA = Math.atan2(B[1] - A[1], B[0] - A[0])
@@ -2613,8 +2618,8 @@ const geo33Equi = (o: {
   parts.push(geo33Arc(B[0], B[1], 24, 0, angAB, c33.green, 2.4))
   parts.push(geo33Txt(B[0] + Math.cos(angAB / 2) * 48, B[1] + Math.sin(angAB / 2) * 48, '60\u00b0', 12.5, c33.green))
   const angAC = Math.atan2(A[1] - C[1], A[0] - C[0])
-  parts.push(geo33Arc(C[0], C[1], 24, Math.PI, angAC, c33.green, 2.4))
-  parts.push(geo33Txt(C[0] + Math.cos((Math.PI + angAC) / 2) * 48, C[1] + Math.sin((Math.PI + angAC) / 2) * 48, '60\u00b0', 12.5, c33.green))
+  parts.push(geo33Arc(C[0], C[1], 24, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 2.4))
+  parts.push(geo33Txt(C[0] + Math.cos((Math.PI + (angAC < 0 ? angAC + 2 * Math.PI : angAC)) / 2) * 48, C[1] + Math.sin((Math.PI + (angAC < 0 ? angAC + 2 * Math.PI : angAC)) / 2) * 48, '60\u00b0', 12.5, c33.green))
   // side labels
   parts.push(geo33Txt((A[0] + B[0]) / 2 - 30, (A[1] + B[1]) / 2 - 8, o.sideLab ?? '1', 13, c33.mid, 'end'))
   parts.push(geo33Txt((A[0] + C[0]) / 2 + 30, (A[1] + C[1]) / 2 - 8, o.sideLab ?? '1', 13, c33.mid, 'start'))
@@ -2678,8 +2683,8 @@ const geo33Walk = (o: { aria: string; bExpr: string; cExpr: string; note: string
   parts.push(geo33Line(A[0], A[1], C[0], C[1], c33.ink, 2.6))
   parts.push(geo33Dot(A[0], A[1], c33.ink, 4.5) + geo33Dot(B[0], B[1], c33.ink, 4.5) + geo33Dot(C[0], C[1], c33.ink, 4.5))
   parts.push(geo33Txt(A[0], A[1] - 16, 'A', 13.5, c33.ink))
-  parts.push(geo33Txt(B[0] - 16, B[1] + 20, 'B', 13.5, c33.ink))
-  parts.push(geo33Txt(C[0] + 16, C[1] + 20, 'C', 13.5, c33.ink))
+  parts.push(geo33Txt(B[0] - 22, B[1] + 28, 'B', 13.5, c33.ink))
+  parts.push(geo33Txt(C[0] + 30, C[1] + 38, 'C', 13.5, c33.ink))
   const angBA = Math.atan2(B[1] - A[1], B[0] - A[0])
   const angCA = Math.atan2(C[1] - A[1], C[0] - A[0])
   parts.push(geo33Arc(A[0], A[1], 30, angCA, angBA, c33.orange, 3))
@@ -2689,8 +2694,8 @@ const geo33Walk = (o: { aria: string; bExpr: string; cExpr: string; note: string
   parts.push(geo33Arc(B[0], B[1], 38, 0, angAB, c33.green, 2))
   parts.push(geo33Txt(B[0] + Math.cos(angAB / 2) * 74, B[1] + Math.sin(angAB / 2) * 74, o.bExpr, 13, c33.green))
   const angAC = Math.atan2(A[1] - C[1], A[0] - C[0])
-  parts.push(geo33Arc(C[0], C[1], 30, Math.PI, angAC, c33.green, 3))
-  parts.push(geo33Arc(C[0], C[1], 38, Math.PI, angAC, c33.green, 2))
+  parts.push(geo33Arc(C[0], C[1], 30, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 3))
+  parts.push(geo33Arc(C[0], C[1], 38, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 2))
   parts.push(geo33Txt(C[0] + Math.cos((Math.PI + angAC) / 2) * 74, C[1] + Math.sin((Math.PI + angAC) / 2) * 74, o.cExpr, 13, c33.green))
   parts.push(geo33Txt(320, 384, o.note, 12.5, c33.tealInk))
   return geo33Svg(W, H, o.aria, parts)
@@ -3569,7 +3574,7 @@ export const lessonGeo303: Lesson = {
                     halfLab: '3',
                     hLab: 'h = 3\u221a3 \u2248 5.196152',
                     hLabX: 486,
-                    hLabY: 430,
+                    hLabY: 446,
                     note: 'area = (\u221a3/4)(36) = 9\u221a3; height = 3\u221a3 \u2248 5.196152',
                   }),
                 },
@@ -3659,7 +3664,7 @@ const geo34Txt = (
   x: number, y: number, s: string,
   size = 13, color = c34.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f34}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f34}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo34Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -3851,7 +3856,7 @@ const geo34Exterior = (aria: string): string => {
 const geo34I20 = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo34Txt(320, 24, 'EUCLID\u2019S I.20 CHAIN: THE ISOSCELES DETOUR', 13, c34.ink, 'middle', '700'))
-  parts.push(geo34Txt(320, 46, 'I.19 on triangle ABD: BD = 8 > BA = 7, so BA < BC + CA', 12, c34.tealInk))
+  parts.push(geo34Txt(320, 46, 'I.19 on triangle ABD: BD = 8 > BA = 7, so BA &lt; BC + CA', 12, c34.tealInk))
   const s = 40
   const y0 = 296
   const B: [number, number] = [50, y0], C: [number, number] = [50 + 3 * s, y0], D: [number, number] = [50 + 8 * s, y0]
@@ -3944,7 +3949,7 @@ const geo34SolHinge = (aria: string): string => {
   parts.push(geo34Txt(127.3, 149.0, '60°', 11.5, c34.orange, 'end'))
   parts.push(geo34Txt(212, 160, '≈ 3.42', 12, c34.amber, 'start'))
   parts.push(geo34Txt(173.1, 123.0, '= 5', 12, c34.orange, 'end'))
-  parts.push(geo34Txt(210, 218, 'arms 5 and 5: 10 sin 20° ≈ 3.42 < 10 sin 30° = 5', 11.5, c34.tealInk))
+  parts.push(geo34Txt(210, 218, 'arms 5 and 5: 10 sin 20° ≈ 3.42 &lt; 10 sin 30° = 5', 11.5, c34.tealInk))
   return geo34Svg(420, 230, aria, parts)
 }
 
@@ -4781,7 +4786,7 @@ const geo35Txt = (
   x: number, y: number, s: string,
   size = 13, color = c35.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f35}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f35}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo35Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -5934,7 +5939,7 @@ const geo36Txt = (
   x: number, y: number, s: string,
   size = 13, color = c36.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f36}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f36}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo36Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -6127,10 +6132,10 @@ const geo36F4 = (): string => {
   // labels
   parts.push(geo36Txt(120, 84, '(0, 225) = c\u00b2', 11.5, c36.ink, 'start'))
   parts.push(geo36Txt(mx(4), 246, '(4, 169)', 11.5, c36.ink))
-  parts.push(geo36Txt(296, 328, '(6, 153)', 11.5, c36.ink))
+  parts.push(geo36Txt(296, 312, '(6, 153)', 11.5, c36.ink))
   parts.push(geo36Txt(mx(10), 322, '(10, 145)', 11.5, c36.ink))
   // legend for the median / bisector / minimum cluster
-  parts.push(geo36Rect(150, 340, 260, 50, c36.panel, c36.green))
+  parts.push(geo36Rect(150, 326, 260, 50, c36.panel, c36.green))
   parts.push(geo36Dot(166, 356, c36.orange, 4.5))
   parts.push(geo36Txt(178, 360, 'median (7, 148)', 11.5, c36.ink, 'start'))
   parts.push(geo36Dot(166, 372, c36.amber, 4.5))

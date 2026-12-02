@@ -64,7 +64,7 @@ const geo81Txt = (
   x: number, y: number, s: string,
   size = 13, color = c81.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f81}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f81}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo81Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -187,9 +187,6 @@ const geo81Equi = (aria: string): string => {
   // the two construction arcs (r = 6 = AB), the portions that matter
   parts.push(geo81Arc(A[0], A[1], 6 * u, (-46 * Math.PI) / 180, 0, c81.mid, 2.4))
   parts.push(geo81Arc(B[0], B[1], 6 * u, Math.PI, (240 * Math.PI) / 180, c81.mid, 2.4))
-  // faint full circles to show where the arcs came from
-  parts.push(geo81Circ(A[0], A[1], 6 * u, c81.faint, 1.4, '4 5'))
-  parts.push(geo81Circ(B[0], B[1], 6 * u, c81.faint, 1.4, '4 5'))
   // the triangle
   parts.push(geo81Poly([A, B, C], c81.panel, 0.55, c81.ink, 2.8))
   // the height
@@ -205,7 +202,7 @@ const geo81Equi = (aria: string): string => {
   parts.push(geo81Txt(px(3), py(0) + 30, 'base AB = 6', 11.5, c81.ink))
   parts.push(geo81Txt(px(1.1), py(2.1), 'arc r = 6, centre A', 11, c81.mid, 'middle'))
   parts.push(geo81Txt(px(5.1), py(2.1), 'arc r = 6, centre B', 11, c81.mid, 'middle'))
-  parts.push(geo81Txt(C[0] + 14, (C[1] + M[1]) / 2 + 20, 'height = 3√3 ≈ 5.1961524', 11.5, c81.amber, 'start'))
+  parts.push(geo81Txt(C[0] + 14, (C[1] + M[1]) / 2 - 6, 'height = 3√3 ≈ 5.1961524', 11.5, c81.amber, 'start'))
   parts.push(geo81Txt(320, 396, 'CA = CB = AB = 6 — SSS seals the triangle', 12, c81.teal))
   return geo81Svg(640, 414, aria, parts)
 }
@@ -359,8 +356,8 @@ const geo81Imposs = (aria: string): string => {
   parts.push(geo81Line(P[0], P[1], ray(40, 100)[0], ray(40, 100)[1], c81.teal, 1.8, '4 4'))
   parts.push(cross(202, 218))
   parts.push(geo81Txt(146.5, 301.8, 'trisect the 60°: the 20° rays', 11.5, c81.ink))
-  parts.push(geo81Txt(130, 336, 'do not exist for the compass', 11.5, c81.ink))
-  parts.push(geo81Txt(143.5, 371.9, 'cubic: 8x³ − 6x − 1 = 0', 11, c81.teal))
+  parts.push(geo81Txt(130, 314, 'do not exist for the compass', 11.5, c81.ink))
+  parts.push(geo81Txt(143.5, 348, 'cubic: 8x³ − 6x − 1 = 0', 11, c81.teal))
   // panel B: doubling the cube
   const sq = (x: number, y: number, s: number): string => {
     const d = s * 0.42
@@ -371,9 +368,9 @@ const geo81Imposs = (aria: string): string => {
   parts.push(sq(70, 268, 44))
   parts.push(sq(122, 276, 56))
   parts.push(cross(214, 236))
-  parts.push(geo81Txt(150, 318, 'double the altar\u2019s volume:', 11.5, c81.ink))
-  parts.push(geo81Txt(147.0, 375.9, 'side ∛2 = 1.2599210', 11.5, c81.ink))
-  parts.push(geo81Txt(150, 356, 'degree 3 — no tower of √s', 11, c81.teal))
+  parts.push(geo81Txt(150, 336, 'double the altar\u2019s volume:', 11.5, c81.ink))
+  parts.push(geo81Txt(147.0, 380, 'side ∛2 = 1.2599210', 11.5, c81.ink))
+  parts.push(geo81Txt(150, 362, 'degree 3 — no tower of √s', 11, c81.teal))
   // panel C: squaring the circle
   parts.push(geo81Circ(392, 240, 44, c81.mid, 2.4))
   parts.push(`<rect x="478" y="196" width="88" height="88" fill="${c81.panel}" fill-opacity="0.5" stroke="${c81.ink}" stroke-width="2"/>`)
@@ -1330,7 +1327,7 @@ const geo82Txt = (
   x: number, y: number, s: string,
   size = 13, color = c82.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f82}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f82}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo82Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1363,11 +1360,15 @@ const geo82Head = (x: number, y: number, deg: number, color: string, s = 9): str
 const geo82Arc = (
   cx: number, cy: number, r: number, a0: number, a1: number, color: string, w = 2, dash = '',
 ): string => {
-  const x1 = cx + r * Math.cos(a0), y1 = cy + r * Math.sin(a0)
-  const x2 = cx + r * Math.cos(a1), y2 = cy + r * Math.sin(a1)
-  const ccw = a1 < a0
-  const big = Math.abs(a1 - a0) > Math.PI ? 1 : 0
-  return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${big} ${ccw ? 0 : 1} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+  // sampled polyline on the intended circle: SVG's A command can pick the
+  // other centre for a chord/radius pair, silently drawing the wrong arc
+  const n = Math.max(10, Math.ceil(Math.abs(a1 - a0) / 0.05))
+  let d = ''
+  for (let i = 0; i <= n; i++) {
+    const a = a0 + ((a1 - a0) * i) / n
+    d += `${i ? ' L ' : 'M '}${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`
+  }
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 }
 
 const geo82Circ = (cx: number, cy: number, r: number, color = c82.mid, w = 2.6, dash = ''): string =>
@@ -1474,9 +1475,9 @@ const geo82AngRhombus = (aria: string, desc: string): string => {
   // shaded 60 sector at O
   parts.push(geo82Sector(px(0), py(0), 2.2 * u, 0, 60, c82.panel, 0.6))
   // marking arc (centred O through P and Q) and the two W arcs (faint)
-  parts.push(geo82Arc(px(0), py(0), 3 * u, (-18 * Math.PI) / 180, (78 * Math.PI) / 180, c82.amber, 2, '5 4'))
-  parts.push(geo82Arc(P[0], P[1], 3 * u, (110 * Math.PI) / 180, (185 * Math.PI) / 180, c82.faint, 2, '4 4'))
-  parts.push(geo82Arc(Q[0], Q[1], 3 * u, (-95 * Math.PI) / 180, (-20 * Math.PI) / 180, c82.faint, 2, '4 4'))
+  parts.push(geo82Arc(px(0), py(0), 3 * u, 0, (-60 * Math.PI) / 180, c82.amber, 2, '5 4'))
+  parts.push(geo82Arc(P[0], P[1], 3 * u, (-80 * Math.PI) / 180, (-10 * Math.PI) / 180, c82.faint, 2, '4 4'))
+  parts.push(geo82Arc(Q[0], Q[1], 3 * u, (-35 * Math.PI) / 180, (35 * Math.PI) / 180, c82.faint, 2, '4 4'))
   // the rhombus OPWQ
   parts.push(geo82Poly([O, P, W, Q], c82.panel, 0.5, c82.sep, 1.6))
   // rays beyond the marks, PQ, OW
@@ -1503,15 +1504,15 @@ const geo82AngRhombus = (aria: string, desc: string): string => {
   parts.push(geo82Dot(W[0], W[1], c82.green, 4.5))
   // labels
   parts.push(geo82Txt(O[0] - 14, O[1] + 4, 'O', 12.5, c82.red, 'end'))
-  parts.push(geo82Txt(P[0] + 4, P[1] + 18, 'P (3, 0)', 12.5, c82.ink))
+  parts.push(geo82Txt(P[0] + 4, P[1] + 10, 'P (3, 0)', 12.5, c82.ink))
   parts.push(geo82Txt(Q[0] - 6, Q[1] - 10, 'Q (1.5, 2.598)', 12.5, c82.ink, 'end'))
   parts.push(geo82Txt(W[0] + 10, W[1] - 8, 'W (4.5, 2.598)', 12.5, c82.ink, 'start'))
-  parts.push(geo82Txt(px(3.6), py(-0.22), 'OP = OQ = PW = WQ = 3', 11.5, c82.mid))
+  parts.push(geo82Txt(px(3.6), 426, 'OP = OQ = PW = WQ = 3', 11.5, c82.mid))
   parts.push(geo82Txt(px(2.62), py(1.62), 'PQ = 3', 11.5, c82.teal, 'start'))
   parts.push(geo82Txt(px(1.32), py(0.5), '30°', 11.5, c82.red))
   parts.push(geo82Txt(px(1.5), py(0.95), '30°', 11.5, c82.red))
-  parts.push(geo82Txt(320, 428, 'W completes the rhombus: diagonal OW bisects and crosses PQ at right angles', 12, c82.teal))
-  return geo82Svg(640, 448, aria, desc ?? aria, parts)
+  parts.push(geo82Txt(320, 444, 'W completes the rhombus: diagonal OW bisects and crosses PQ at right angles', 12, c82.teal))
+  return geo82Svg(640, 456, aria, desc ?? aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -1670,7 +1671,7 @@ const geo82Drop = (aria: string, desc: string): string => {
   parts.push(geo82Txt(400, 250, 'PM ⊥ line at M', 11.5, c82.green, 'start'))
   parts.push(geo82Txt(400, 272, 'the 3–4–5 again', 11.5, c82.orange, 'start'))
   parts.push(geo82Txt(320, 428, 'the rhombus X₁ P X₂ P′ hides behind the arcs: its diagonal PM is the drop', 12, c82.teal))
-  return geo82Svg(640, 448, aria, desc ?? aria, parts)
+  return geo82Svg(640, 456, aria, desc ?? aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -1760,11 +1761,11 @@ const geo82SSSArcs = (aria: string, desc: string): string => {
   parts.push(geo82Txt(C[0] + 8, C[1] + 18, 'C (6, 0)', 12.5, c82.ink, 'start'))
   parts.push(geo82Txt(A1[0] + 10, A1[1] - 6, 'A (3.75, 3.3072)', 12.5, c82.green, 'start'))
   parts.push(geo82Txt(A2[0] + 10, A2[1] + 14, 'A′ (3.75, −3.3072)', 12.5, c82.mid, 'start'))
-  parts.push(geo82Txt(px(3.75) + 8, py(0) + 16, 'h down from x = 3.75', 11.5, c82.red, 'start'))
+  parts.push(geo82Txt(px(3.75) - 8, py(0) + 16, 'h down from x = 3.75', 11.5, c82.red, 'end'))
   parts.push(geo82Txt(px(1.2), py(2.9), 'r_B = 5', 11.5, c82.amber))
   parts.push(geo82Txt(px(5.4), py(2.6), 'r_C = 4', 11.5, c82.mid))
   // annotation column (start-anchored, x = 470)
-  parts.push(geo82Txt(470, 130, 'gate: |5 − 4| < 6 < 9', 11.5, c82.orange, 'start'))
+  parts.push(geo82Txt(470, 130, 'gate: |5 − 4| &lt; 6 &lt; 9', 11.5, c82.orange, 'start'))
   parts.push(geo82Txt(470, 158, 'x = 3.75 from the', 11.5, c82.teal, 'start'))
   parts.push(geo82Txt(470, 180, 'coordinate machine', 11.5, c82.teal, 'start'))
   parts.push(geo82Txt(470, 208, 'h = √10.9375 =', 11.5, c82.red, 'start'))
@@ -1880,11 +1881,11 @@ const geo82DoubleTriangle = (aria: string, desc: string): string => {
   parts.push(geo82Dot(B[0], B[1], c82.red, 4))
   parts.push(geo82Dot(C[0], C[1], c82.red, 4))
   // labels
-  parts.push(geo82Txt(P[0] - 6, P[1] + 18, 'P', 12.5, c82.ink, 'end'))
-  parts.push(geo82Txt(Q[0] + 6, Q[1] + 18, 'Q', 12.5, c82.ink, 'start'))
+  parts.push(geo82Txt(P[0] - 6, P[1] + 12, 'P', 12.5, c82.ink, 'end'))
+  parts.push(geo82Txt(Q[0] + 6, Q[1] + 12, 'Q', 12.5, c82.ink, 'start'))
   parts.push(geo82Txt(R[0] + 6, R[1] - 10, 'R', 12.5, c82.ink, 'start'))
-  parts.push(geo82Txt(B[0] - 4, B[1] + 18, 'B', 12.5, c82.red, 'end'))
-  parts.push(geo82Txt(C[0] + 4, C[1] + 18, 'C', 12.5, c82.red, 'start'))
+  parts.push(geo82Txt(B[0] - 4, B[1] + 12, 'B', 12.5, c82.red, 'end'))
+  parts.push(geo82Txt(C[0] + 4, C[1] + 12, 'C', 12.5, c82.red, 'start'))
   parts.push(geo82Txt(96, 330, '30°', 11.5, c82.red, 'end'))
   parts.push(geo82Txt(520, 330, '40°', 11.5, c82.red, 'start'))
   parts.push(geo82Txt(300, 296, '110°', 11.5, c82.red, 'end'))
@@ -2028,11 +2029,11 @@ const geo82SolIso = (aria: string, desc?: string): string => {
   parts.push(geo82Txt(A1[0], A1[1] - 12, 'A (4, 3)', 12.5, c82.green))
   parts.push(geo82Txt(A2[0], A2[1] + 18, 'A′ (4, −3)', 12.5, c82.mid))
   parts.push(geo82Txt(px(4) + 8, py(0) + 16, 'foot (4, 0)', 11.5, c82.red, 'start'))
-  parts.push(geo82Txt(455, 160, 'gate: 0 < 8 < 10', 11.5, c82.orange, 'start'))
+  parts.push(geo82Txt(455, 160, 'gate: 0 &lt; 8 &lt; 10', 11.5, c82.orange, 'start'))
   parts.push(geo82Txt(455, 188, 'x = 64/16 = 4', 11.5, c82.teal, 'start'))
   parts.push(geo82Txt(455, 216, 'h = √(25 − 16) = 3', 11.5, c82.red, 'start'))
   parts.push(geo82Txt(455, 244, '|AB| = |AC| = 5', 11.5, c82.mid, 'start'))
-  parts.push(geo82Txt(320, 414, 'gate 0 < 8 < 10; height √(25 − 16) = 3; mirror twin below', 12, c82.teal))
+  parts.push(geo82Txt(320, 414, 'gate 0 &lt; 8 &lt; 10; height √(25 − 16) = 3; mirror twin below', 12, c82.teal))
   return geo82Svg(640, 432, aria, desc ?? aria, parts)
 }
 
@@ -2064,11 +2065,11 @@ const geo82SolDouble9 = (aria: string, desc?: string): string => {
   parts.push(geo82Dot(R[0], R[1], c82.ink, 4.5))
   parts.push(geo82Dot(B[0], B[1], c82.red, 4))
   parts.push(geo82Dot(C[0], C[1], c82.red, 4))
-  parts.push(geo82Txt(P[0] - 6, P[1] + 18, 'P', 12.5, c82.ink, 'end'))
-  parts.push(geo82Txt(Q[0] + 6, Q[1] + 18, 'Q', 12.5, c82.ink, 'start'))
+  parts.push(geo82Txt(P[0] - 6, P[1] + 12, 'P', 12.5, c82.ink, 'end'))
+  parts.push(geo82Txt(Q[0] + 6, Q[1] + 12, 'Q', 12.5, c82.ink, 'start'))
   parts.push(geo82Txt(R[0] + 8, R[1] - 6, 'R', 12.5, c82.ink, 'start'))
-  parts.push(geo82Txt(B[0] - 4, B[1] + 18, 'B', 12.5, c82.red, 'end'))
-  parts.push(geo82Txt(C[0] + 4, C[1] + 18, 'C', 12.5, c82.red, 'start'))
+  parts.push(geo82Txt(B[0] - 4, B[1] + 12, 'B', 12.5, c82.red, 'end'))
+  parts.push(geo82Txt(C[0] + 4, C[1] + 12, 'C', 12.5, c82.red, 'start'))
   parts.push(geo82Txt(122, 348, '30°', 11.5, c82.red, 'end'))
   parts.push(geo82Txt(414, 348, '40°', 11.5, c82.red, 'start'))
   parts.push(geo82Txt(226, 366, '60°', 11.5, c82.orange, 'end'))
@@ -2104,7 +2105,7 @@ const geo82SolRHS = (aria: string, desc?: string): string => {
   parts.push(geo82Txt(B[0] - 10, B[1] + 16, 'B (0, 0)', 12.5, c82.ink, 'end'))
   parts.push(geo82Txt(C[0] + 10, C[1] + 16, 'C (3, 0)', 12.5, c82.ink, 'start'))
   parts.push(geo82Txt(A[0] - 10, A[1] - 8, 'A (0, 4)', 12.5, c82.green, 'end'))
-  parts.push(geo82Txt(px(1.5), py(0) + 30, '3', 11.5, c82.orange))
+  parts.push(geo82Txt(px(1.5), py(0) + 18, '3', 11.5, c82.orange))
   parts.push(geo82Txt(px(0) - 14, py(2), '4', 11.5, c82.ink, 'end'))
   parts.push(geo82Txt(px(1.7), py(2.4), '5', 11.5, c82.amber))
   parts.push(geo82Txt(150, 200, 'right angle at B built', 11.5, c82.red, 'start'))
@@ -2951,7 +2952,7 @@ const geo83Txt = (
   x: number, y: number, s: string,
   size = 13, color = c83.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f83}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f83}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo83Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -3276,10 +3277,10 @@ const geo83ScaleDown = (aria: string): string => {
   parts.push(geo83Txt(92, 150, 'C (0, 4)', 12, c83.ink, 'end'))
   parts.push(geo83Txt(92, 220, 'C′ (0, 2.4)', 12, c83.green, 'end'))
   parts.push(geo83Txt(140.5, 320, '1.8', 11.5, c83.orange, 'middle'))
-  parts.push(geo83Txt(108, 282, '2.4', 11.5, c83.orange, 'start'))
+  parts.push(geo83Txt(118, 268, '2.4', 11.5, c83.orange, 'start'))
   parts.push(geo83Txt(200, 262, '3.0', 11.5, c83.orange, 'middle'))
   parts.push(geo83Txt(452, 58, 'k = 3/5 → 1.8, 2.4, 3.0', 11, c83.orange, 'start'))
-  parts.push(geo83Txt(320, 388, 'k < 1 builds INSIDE: sides 1.8, 2.4, 3.0; area 2.16 = 6 × 9/25', 12, c83.teal))
+  parts.push(geo83Txt(320, 388, 'k &lt; 1 builds INSIDE: sides 1.8, 2.4, 3.0; area 2.16 = 6 × 9/25', 12, c83.teal))
   return geo83Svg(640, 400, aria, parts)
 }
 
@@ -3317,11 +3318,11 @@ const geo83Dial = (aria: string): string => {
   parts.push(geo83Txt(156, 244, 'O', 12.5, c83.red, 'end'))
   parts.push(geo83Txt(402, 255, 'P (5, 0)', 12, c83.ink, 'middle'))
   parts.push(geo83Txt(249, 108, 'A (1.8, 2.4)', 12, c83.ink, 'middle'))
-  parts.push(geo83Txt(249, 372, 'B (1.8, −2.4)', 12, c83.ink, 'middle'))
+  parts.push(geo83Txt(249, 390, 'B (1.8, −2.4)', 12, c83.ink, 'middle'))
   parts.push(geo83Txt(320.9, 218.0, '36.8698976°', 11, c83.red, 'end'))
   parts.push(geo83Txt(336, 266, '36.8698976°', 11, c83.red, 'end'))
   parts.push(geo83Txt(394, 170, '73.7397953°', 11, c83.orange, 'end'))
-  parts.push(geo83Txt(262, 272, '106.2602047°', 11, c83.teal, 'start'))
+  parts.push(geo83Txt(262, 288, '106.2602047°', 11, c83.teal, 'start'))
   parts.push(geo83Txt(140, 180, '53.1301024°', 11, c83.green, 'middle'))
   parts.push(geo83Txt(268, 120, '90°', 11.5, c83.red, 'start'))
   parts.push(geo83Txt(268, 368, '90°', 11.5, c83.red, 'start'))
@@ -3487,7 +3488,7 @@ const geo83SolKite = (aria: string): string => {
   parts.push(geo83Txt(156, 244, 'O', 12.5, c83.red, 'end'))
   parts.push(geo83Txt(402, 255, 'P (5, 0)', 12, c83.ink, 'middle'))
   parts.push(geo83Txt(249, 112, 'A (1.8, 2.4)', 12, c83.ink, 'middle'))
-  parts.push(geo83Txt(249, 372, 'B (1.8, −2.4)', 12, c83.ink, 'middle'))
+  parts.push(geo83Txt(249, 390, 'B (1.8, −2.4)', 12, c83.ink, 'middle'))
   parts.push(geo83Txt(292.7, 252.5, 'OP = 5 (axis)', 11.5, c83.teal, 'middle'))
   parts.push(geo83Txt(256, 225, 'AB = 4.8', 11.5, c83.teal, 'start'))
   parts.push(geo83Txt(150, 310, 'OA = OB = 3', 11.5, c83.green, 'middle'))
@@ -4272,7 +4273,7 @@ const geo84Txt = (
   x: number, y: number, s: string,
   size = 13, color = c84.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f84}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f84}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo84Line = (
   x1: number, y1: number, x2: number, y2: number,

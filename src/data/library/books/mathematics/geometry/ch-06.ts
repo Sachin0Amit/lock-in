@@ -61,7 +61,7 @@ const geo61Txt = (
   x: number, y: number, s: string,
   size = 13, color = c61.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f61}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f61}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo61Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -160,15 +160,18 @@ const g61num = (n: number): string => (n < 0 ? `−${Math.abs(n)}` : String(n))
 /** coordinate grid + axes + tick labels: math point (x, y) sits at pixel (ox + x*u, oy − y*u) */
 const geo61Grid = (
   x0: number, x1: number, y0: number, y1: number,
-  u: number, ox: number, oy: number, step = 2,
+  u: number, ox: number, oy: number, step = 2, top = 30,
 ): string => {
+  // `top` is the first pixel row the grid may occupy: every grid line,
+  // axis and tick above it is suppressed so the figure header stays clean.
+  const yTop = Math.max(oy - y1 * u, top)
   let s = ''
-  for (let x = x0; x <= x1; x++) s += geo61Line(ox + x * u, oy - y1 * u, ox + x * u, oy - y0 * u, c61.faint, 1.2)
-  for (let y = y0; y <= y1; y++) s += geo61Line(ox + x0 * u, oy - y * u, ox + x1 * u, oy - y * u, c61.faint, 1.2)
+  for (let x = x0; x <= x1; x++) s += geo61Line(ox + x * u, yTop, ox + x * u, oy - y0 * u, c61.faint, 1.2)
+  for (let y = y0; y <= y1; y++) if (oy - y * u >= top) s += geo61Line(ox + x0 * u, oy - y * u, ox + x1 * u, oy - y * u, c61.faint, 1.2)
   s += geo61Line(ox + x0 * u, oy, ox + x1 * u, oy, c61.mid, 2)
-  s += geo61Line(ox, oy - y1 * u, ox, oy - y0 * u, c61.mid, 2)
-  for (let x = Math.ceil(x0 / step) * step; x <= x1; x += step) if (x !== 0) s += geo61Txt(ox + x * u, oy + 14, g61num(x), 11, c61.teal)
-  for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) if (y !== 0) s += geo61Txt(ox - 8, oy - y * u + 4, g61num(y), 11, c61.teal, 'end')
+  s += geo61Line(ox, yTop, ox, oy - y0 * u, c61.mid, 2)
+  for (let x = Math.ceil(x0 / step) * step; x <= x1; x += step) if (x !== 0) s += geo61Txt(ox + x * u, oy + 16, g61num(x), 11, c61.teal)
+  for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) if (y !== 0 && oy - y * u >= top) s += geo61Txt(ox - 8, oy - y * u + 4, g61num(y), 11, c61.teal, 'end')
   s += geo61Txt(ox - 10, oy + 14, 'O', 11, c61.ink, 'end')
   return s
 }
@@ -197,8 +200,8 @@ const geo61Run = (aria: string): string => {
   parts.push(geo61Dot(px(7), py(1), c61.ink, 4.5))
   parts.push(geo61Dot(px(9), py(5), c61.ink, 4.5))
   parts.push(geo61Dot(px(3), py(5), c61.ink, 4.5))
-  parts.push(geo61Txt(px(1) - 10, py(1) + 18, 'A (1, 1)', 12.5, c61.ink, 'end'))
-  parts.push(geo61Txt(px(7) + 10, py(1) + 18, 'B (7, 1)', 12.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(1) - 10, py(1) + 32, 'A (1, 1)', 12.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(7) + 10, py(1) + 32, 'B (7, 1)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(9) + 8, py(5) - 12, 'C (9, 5)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(3) - 8, py(5) - 12, 'D (3, 5)', 12.5, c61.ink, 'end'))
   parts.push(geo61Txt(320, 395, 'AB = DC = 6 and AD = BC = 2√5 ≈ 4.4721', 12.5, c61.teal))
@@ -235,8 +238,8 @@ const geo61Split = (aria: string): string => {
   parts.push(geo61Dot(px(7), py(1), c61.ink, 4.5))
   parts.push(geo61Dot(px(9), py(5), c61.ink, 4.5))
   parts.push(geo61Dot(px(3), py(5), c61.ink, 4.5))
-  parts.push(geo61Txt(px(1) - 10, py(1) + 18, 'A (1, 1)', 12.5, c61.ink, 'end'))
-  parts.push(geo61Txt(px(7) + 10, py(1) + 18, 'B (7, 1)', 12.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(1) - 10, py(1) + 32, 'A (1, 1)', 12.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(7) + 10, py(1) + 32, 'B (7, 1)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(9) + 8, py(5) - 12, 'C (9, 5)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(3) - 8, py(5) - 12, 'D (3, 5)', 12.5, c61.ink, 'end'))
   parts.push(geo61Txt(320, 395, 'one tick: angle BAC = angle DCA (alternate interior)', 12, c61.orange))
@@ -274,8 +277,8 @@ const geo61Cascade70 = (aria: string): string => {
   parts.push(geo61Dot(px(5), py(0), c61.ink, 4.5))
   parts.push(geo61Dot(R[0], R[1], c61.ink, 4.5))
   parts.push(geo61Dot(S[0], S[1], c61.ink, 4.5))
-  parts.push(geo61Txt(px(0) - 12, py(0) + 18, 'P (0, 0)', 12.5, c61.ink, 'end'))
-  parts.push(geo61Txt(px(5) + 12, py(0) + 18, 'Q (5, 0)', 12.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(0) - 12, py(0) + 32, 'P (0, 0)', 12.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(5) + 12, py(0) + 32, 'Q (5, 0)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(R[0] + 12, R[1] - 6, 'R', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(S[0] - 12, S[1] - 6, 'S', 12.5, c61.ink, 'end'))
   parts.push(geo61Txt(320, 298, 'adjacent angles are supplementary (70 + 110 = 180); opposite angles are equal', 12.5, c61.teal))
@@ -305,8 +308,8 @@ const geo61Bisect = (aria: string): string => {
   parts.push(geo61Dot(px(7), py(1), c61.ink, 4.5))
   parts.push(geo61Dot(px(9), py(5), c61.ink, 4.5))
   parts.push(geo61Dot(px(3), py(5), c61.ink, 4.5))
-  parts.push(geo61Txt(px(1) - 10, py(1) + 18, 'A (1, 1)', 12.5, c61.ink, 'end'))
-  parts.push(geo61Txt(px(7) + 10, py(1) + 18, 'B (7, 1)', 12.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(1) - 10, py(1) + 32, 'A (1, 1)', 12.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(7) + 10, py(1) + 32, 'B (7, 1)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(9) + 8, py(5) - 12, 'C (9, 5)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(3) - 8, py(5) - 12, 'D (3, 5)', 12.5, c61.ink, 'end'))
   parts.push(geo61Txt(462.7, 134.6, 'AO = OC = √20 ≈ 4.4721', 12, c61.amber, 'start'))
@@ -388,10 +391,10 @@ const geo61Trap = (aria: string): string => {
   parts.push(geo61Dot(px(4), py(0), c61.ink, 4.5))
   parts.push(geo61Dot(px(5), py(3), c61.ink, 4.5))
   parts.push(geo61Dot(px(1), py(4), c61.ink, 4.5))
-  parts.push(geo61Txt(px(0) - 12, py(0) + 18, 'A (0, 0)', 12.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(0) - 12, py(0) + 32, 'A (0, 0)', 12.5, c61.ink, 'end'))
   parts.push(geo61Txt(px(4) + 12, py(0) + 18, 'B (4, 0)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(5) + 12, py(3) - 2, 'C (5, 3)', 12.5, c61.ink, 'start'))
-  parts.push(geo61Txt(px(1) - 12, py(4) - 6, 'D (1, 4)', 12.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(1) - 12, py(4) - 14, 'D (1, 4)', 12.5, c61.ink, 'end'))
   parts.push(geo61Txt(370, 70, 'vertex law: A + C = (5, 3)', 12, c61.ink, 'start'))
   parts.push(geo61Txt(370, 88, 'but B + D = (5, 4)', 12, c61.orange, 'start'))
   parts.push(geo61Txt(370, 106, 'the diagonal midpoints', 11.5, c61.teal, 'start'))
@@ -421,9 +424,9 @@ const geo61Tree = (aria: string): string => {
   parts.push(geo61Txt(186, 182, 'RECTANGLES', 12.5, c61.teal, 'middle', '700'))
   parts.push(geo61Txt(186, 202, 'diagonals', 11.5, c61.teal))
   parts.push(geo61Txt(186, 220, 'equal', 11.5, c61.teal))
-  parts.push(geo61Txt(340, 182, 'RHOMBUSES', 12.5, c61.orange, 'middle', '700'))
-  parts.push(geo61Txt(340, 202, 'diagonals', 11.5, c61.orange))
-  parts.push(geo61Txt(352, 220, 'perpendicular', 11.5, c61.orange))
+  parts.push(geo61Txt(370, 182, 'RHOMBUSES', 12.5, c61.orange, 'middle', '700'))
+  parts.push(geo61Txt(370, 202, 'diagonals', 11.5, c61.orange))
+  parts.push(geo61Txt(370, 220, 'perpendicular', 11.5, c61.orange))
   parts.push(geo61Txt(265, 250, 'SQUARES', 12.5, c61.red, 'middle', '700'))
   parts.push(geo61Txt(265, 268, 'BOTH', 11.5, c61.red))
   parts.push(geo61Txt(265, 286, 'families', 11.5, c61.red))
@@ -458,8 +461,8 @@ const geo61RectDiag = (aria: string): string => {
   parts.push(geo61Dot(px(8), py(0), c61.ink, 4.5))
   parts.push(geo61Dot(px(8), py(5), c61.ink, 4.5))
   parts.push(geo61Dot(px(0), py(5), c61.ink, 4.5))
-  parts.push(geo61Txt(px(0) - 12, py(0) + 18, 'A (0, 0)', 12.5, c61.ink, 'end'))
-  parts.push(geo61Txt(px(8) + 12, py(0) + 18, 'B (8, 0)', 12.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(0) - 12, py(0) + 32, 'A (0, 0)', 12.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(8) + 12, py(0) + 32, 'B (8, 0)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(8) + 12, py(5) - 8, 'C (8, 5)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(0) - 12, py(5) - 8, 'D (0, 5)', 12.5, c61.ink, 'end'))
   parts.push(geo61Txt(467.2, 134.6, 'AC = BD = √89 ≈ 9.4340', 12, c61.amber, 'start'))
@@ -478,7 +481,7 @@ const geo61Rhombus10 = (aria: string): string => {
   const u = 16, ox = 200, oy = 215
   const px = (x: number): number => ox + x * u
   const py = (y: number): number => oy - y * u
-  parts.push(geo61Txt(320, 22, 'THE RHOMBUS FROM DIAGONALS 10 AND 24: SIDE √(5² + 12²) = 13', 13, c61.ink, 'middle', '700'))
+  parts.push(geo61Txt(320, 14, 'THE RHOMBUS FROM DIAGONALS 10 AND 24: SIDE √(5² + 12²) = 13', 13, c61.ink, 'middle', '700'))
   parts.push(geo61Grid(-6, 6, -12, 12, u, ox, oy))
   parts.push(geo61Poly([[px(-5), py(0)], [px(0), py(12)], [px(5), py(0)], [px(0), py(-12)]], c61.panel, 0.35, c61.mid, 3))
   parts.push(geo61Line(px(-5), py(0), px(5), py(0), c61.amber, 2.6, '8 6'))
@@ -497,10 +500,10 @@ const geo61Rhombus10 = (aria: string): string => {
   parts.push(geo61Dot(px(5), py(0), c61.ink, 4.5))
   parts.push(geo61Dot(px(0), py(12), c61.ink, 4.5))
   parts.push(geo61Dot(px(0), py(-12), c61.ink, 4.5))
-  parts.push(geo61Txt(px(-5) - 12, py(0) + 4, 'L (−5, 0)', 11.5, c61.ink, 'end'))
-  parts.push(geo61Txt(px(5) + 12, py(0) + 4, 'R (5, 0)', 11.5, c61.ink, 'start'))
-  parts.push(geo61Txt(px(0) + 12, py(12) - 4, 'T (0, 12)', 11.5, c61.ink, 'start'))
-  parts.push(geo61Txt(px(0) + 12, py(-12) + 4, 'B (0, −12)', 11.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(-5) - 12, py(0) + 34, 'L (−5, 0)', 11.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(5) + 12, py(0) + 34, 'R (5, 0)', 11.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(0) + 12, 44, 'T (0, 12)', 11.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(0) + 14, 416, 'B (0, −12)', 11.5, c61.ink, 'start'))
   parts.push(geo61Txt(320, 100, 'side = √(5² + 12²) = 13', 12, c61.ink, 'start'))
   parts.push(geo61Txt(320, 120, 'area = ½ · 10 · 24 = 120', 12, c61.green, 'start'))
   parts.push(geo61Txt(320, 140, 'diagonals ⊥, bisecting', 11.5, c61.teal, 'start'))
@@ -527,8 +530,8 @@ const geo61VertexLaw = (aria: string): string => {
   parts.push(geo61Dot(px(7), py(1), c61.ink, 4.5))
   parts.push(geo61Dot(px(9), py(5), c61.ink, 4.5))
   parts.push(geo61Dot(px(3), py(5), c61.ink, 4.5))
-  parts.push(geo61Txt(px(1) - 10, py(1) + 18, 'A (1, 1)', 12.5, c61.ink, 'end'))
-  parts.push(geo61Txt(px(7) + 10, py(1) + 18, 'B (7, 1)', 12.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(1) - 10, py(1) + 32, 'A (1, 1)', 12.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(7) + 10, py(1) + 32, 'B (7, 1)', 12.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(9) - 8, py(5) - 12, 'C (9, 5)', 12.5, c61.ink, 'end'))
   parts.push(geo61Txt(px(3) - 8, py(5) - 12, 'D (3, 5)', 12.5, c61.ink, 'end'))
   parts.push(geo61Txt(460.6, 121.5, 'A + C = (1, 1) + (9, 5)', 11.5, c61.amber, 'start'))
@@ -559,8 +562,8 @@ const geo61SolTrap = (aria: string): string => {
   parts.push(geo61Dot(px(4), py(0), c61.ink, 4.5))
   parts.push(geo61Dot(px(5), py(3), c61.ink, 4.5))
   parts.push(geo61Dot(px(1), py(4), c61.ink, 4.5))
-  parts.push(geo61Txt(px(0) - 12, py(0) + 16, 'A (0, 0)', 11.5, c61.ink, 'end'))
-  parts.push(geo61Txt(px(4) + 12, py(0) + 16, 'B (4, 0)', 11.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(0) - 12, py(0) + 32, 'A (0, 0)', 11.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(4) + 12, py(0) + 32, 'B (4, 0)', 11.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(5) + 12, py(3) - 4, 'C (5, 3)', 11.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(1) - 12, py(4) - 8, 'D (1, 4)', 11.5, c61.ink, 'end'))
   parts.push(geo61Txt(260, 340, 'the would-be midpoints miss by 0.5: NOT a parallelogram', 12, c61.teal))
@@ -584,10 +587,10 @@ const geo61SolRhombus = (aria: string): string => {
   parts.push(geo61Dot(px(0), py(12), c61.ink, 4))
   parts.push(geo61Dot(px(0), py(-12), c61.ink, 4))
   parts.push(geo61Dot(px(0), py(0), c61.red, 4))
-  parts.push(geo61Txt(px(5) + 12, py(0) + 4, 'R (5, 0)', 11.5, c61.ink, 'start'))
-  parts.push(geo61Txt(px(-5) - 12, py(0) + 4, 'L (−5, 0)', 11.5, c61.ink, 'end'))
-  parts.push(geo61Txt(px(0) + 12, py(12) - 5, 'T (0, 12)', 11.5, c61.ink, 'start'))
-  parts.push(geo61Txt(px(0) + 12, py(-12) + 4, 'B (0, −12)', 11.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(5) + 12, py(0) + 34, 'R (5, 0)', 11.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(-5) - 12, py(0) + 34, 'L (−5, 0)', 11.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(0) + 12, 44, 'T (0, 12)', 11.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(0) + 14, 416, 'B (0, −12)', 11.5, c61.ink, 'start'))
   parts.push(geo61Txt(320, 80, 'side² = 5² + 12² = 169', 12, c61.amber, 'start'))
   parts.push(geo61Txt(320, 100, 'side = √169 = 13', 12, c61.ink, 'start'))
   parts.push(geo61Txt(320, 120, 'area = ½ · 10 · 24 = 120', 12, c61.green, 'start'))
@@ -610,8 +613,8 @@ const geo61SolCoord = (aria: string): string => {
   parts.push(geo61Dot(px(6), py(0), c61.ink, 4.5))
   parts.push(geo61Dot(px(8), py(4), c61.ink, 4.5))
   parts.push(geo61Dot(px(2), py(4), c61.ink, 4.5))
-  parts.push(geo61Txt(px(0) - 12, py(0) + 18, 'A (0, 0)', 11.5, c61.ink, 'end'))
-  parts.push(geo61Txt(px(6) + 12, py(0) + 18, 'B (6, 0)', 11.5, c61.ink, 'start'))
+  parts.push(geo61Txt(px(0) - 12, py(0) + 34, 'A (0, 0)', 11.5, c61.ink, 'end'))
+  parts.push(geo61Txt(px(6) + 12, py(0) + 34, 'B (6, 0)', 11.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(8) + 10, py(4) - 6, 'C (8, 4)', 11.5, c61.ink, 'start'))
   parts.push(geo61Txt(px(2), py(4) - 10, 'D (2, 4)', 11.5, c61.ink))
   parts.push(geo61Txt(30, 42, 'A + C = (0, 0) + (8, 4) = (8, 4)', 11.5, c61.amber, 'start'))
@@ -1442,7 +1445,7 @@ const geo62Txt = (
   x: number, y: number, s: string,
   size = 13, color = c62.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f62}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f62}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo62Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1675,7 +1678,7 @@ const geo62TrapeziumMid = (aria: string): string => {
   p.push(geo62Txt(258, 284, 'AB = 12', 11.5, c62.teal))
   p.push(geo62Txt(258, 168, 'DC = 6', 11.5, c62.teal))
   p.push(geo62Txt(320, 316, 'the midsegment joins the legs\u2019 midpoints: EF = 9, dead parallel to both bases', 12, c62.mid))
-  p.push(geo62Txt(320, 334, 'EF = ½(12 + 6) = 9, and 6 < 9 < 12 — the average fact, witnessed', 12, c62.mid))
+  p.push(geo62Txt(320, 334, 'EF = ½(12 + 6) = 9, and 6 &lt; 9 &lt; 12 — the average fact, witnessed', 12, c62.mid))
   return geo62Svg(640, 340, aria, p)
 }
 
@@ -1811,7 +1814,7 @@ const geo62RoundTrip = (aria: string): string => {
   p.push(geo62Txt(316, 138, 'C (9, 4)', 11.5, c62.ink, 'start'))
   p.push(geo62Txt(152, 138, 'D (3, 4)', 11.5, c62.ink, 'end'))
   p.push(geo62Txt(320, 296, 'round-trip: the midsegment m and one base give the other — DC = 2 × 9 − 12 = 6', 12, c62.mid))
-  p.push(geo62Txt(320, 312, 'then check the order: 6 < 9 < 12 — the average sits strictly between', 12, c62.mid))
+  p.push(geo62Txt(320, 312, 'then check the order: 6 &lt; 9 &lt; 12 — the average sits strictly between', 12, c62.mid))
   return geo62Svg(640, 320, aria, p)
 }
 
@@ -2460,8 +2463,8 @@ export const lessonGeo02: Lesson = {
               answer: 'DC = 2 × 9 − 12 = 6, verified forwards as ½(12 + 6) = 9, with 6 < 9 < 12',
               figures: [
                 {
-                  caption: 'Solution figure — the midsegment round-trip for Exercise 11: from m = 9 and AB = 12 the midsegment law runs backwards to DC = 2 × 9 − 12 = 6, and the order check 6 < 9 < 12 closes the trip on the pinned trapezium A (0, 0), B (12, 0), C (9, 4), D (3, 4).',
-                  svg: geo62RoundTrip('Solution diagram: the trapezium A (0, 0), B (12, 0), C (9, 4), D (3, 4) with the orange midsegment EF = 9 joining the legs midpoints, bottom base AB = 12 and recovered top base DC = 2 times 9 minus 12 = 6, order check 6 < 9 < 12 captioned below.'),
+                  caption: 'Solution figure — the midsegment round-trip for Exercise 11: from m = 9 and AB = 12 the midsegment law runs backwards to DC = 2 × 9 − 12 = 6, and the order check 6 &lt; 9 &lt; 12 closes the trip on the pinned trapezium A (0, 0), B (12, 0), C (9, 4), D (3, 4).',
+                  svg: geo62RoundTrip('Solution diagram: the trapezium A (0, 0), B (12, 0), C (9, 4), D (3, 4) with the orange midsegment EF = 9 joining the legs midpoints, bottom base AB = 12 and recovered top base DC = 2 times 9 minus 12 = 6, order check 6 &lt; 9 &lt; 12 captioned below.'),
                 },
               ],
             },
@@ -2633,7 +2636,7 @@ const geo63Txt = (
   x: number, y: number, s: string,
   size = 13, color = c63.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f63}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f63}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo63Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2869,11 +2872,11 @@ const geo63WalkPent = (aria: string): string => {
     parts.push(geo63Txt(p[0] + 40 * Math.cos(bis), p[1] + 40 * Math.sin(bis), '72°', 11.5, c63.amber, 'middle', '700'))
   }
   v.forEach((p) => parts.push(geo63Dot(p[0], p[1], c63.ink, 3.6)))
-  parts.push(geo63Txt(v[0][0], v[0][1] - 14, 'V0', 12, c63.ink, 'middle', '700'))
-  parts.push(geo63Txt(v[1][0] + 25, v[1][1] - 2, 'V1', 12, c63.ink, 'middle', '700'))
-  parts.push(geo63Txt(v[2][0] - 20, v[2][1] + 26, 'V2', 12, c63.ink, 'middle', '700'))
-  parts.push(geo63Txt(v[3][0] - 18, v[3][1] + 18, 'V3', 12, c63.ink, 'middle', '700'))
-  parts.push(geo63Txt(v[4][0] - 24, v[4][1] - 2, 'V4', 12, c63.ink, 'middle', '700'))
+  parts.push(geo63Txt(v[0][0], v[0][1] - 26, 'V0', 12, c63.ink, 'middle', '700'))
+  parts.push(geo63Txt(v[1][0] + 32, v[1][1] - 2, 'V1', 12, c63.ink, 'middle', '700'))
+  parts.push(geo63Txt(v[2][0] - 24, v[2][1] + 32, 'V2', 12, c63.ink, 'middle', '700'))
+  parts.push(geo63Txt(v[3][0] - 24, v[3][1] + 24, 'V3', 12, c63.ink, 'middle', '700'))
+  parts.push(geo63Txt(v[4][0] - 32, v[4][1] - 2, 'V4', 12, c63.ink, 'middle', '700'))
   parts.push(geo63Txt(450, 320, '5 × 72° = 360° — one full turn', 13, c63.orange, 'middle', '700'))
   return geo63Svg(900, 340, aria, parts)
 }

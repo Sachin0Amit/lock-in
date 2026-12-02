@@ -57,7 +57,7 @@ const geo21Txt = (
   x: number, y: number, s: string,
   size = 13, color = c21.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo21Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -492,7 +492,7 @@ export const lessonGeo201: Lesson = {
         parts.push(geo21Txt(114, 231, 'A', 13, c21.ink))
         parts.push(geo21Txt(772, 231, 'B', 13, c21.ink))
         parts.push(geo21Txt(544, 82, 'C', 13, c21.ink))
-        parts.push(geo21Txt(356, 414, 'D', 13, c21.ink))
+        parts.push(geo21Txt(356, 406, 'D', 13, c21.ink))
         parts.push(geo21Txt(ox, oy + 30, 'O', 13, c21.ink))
         // angle labels at radius 62
         const lab = (r: number, mathDeg: number, s: string): void => {
@@ -1186,9 +1186,9 @@ export const lessonGeo201: Lesson = {
                     }
                     t(70, 150, '118°', 12.5, c21.ink)
                     t(70, 25, '62°', 12.5, c21.ink)
-                    t(55, 150.5, '59°', 12, c21.orange)
+                    t(105, 165, '59°', 12, c21.orange)
                     t(80, 91.5, '59°', 12, c21.orange)
-                    t(80, 15.5, '31°', 12, c21.red)
+                    t(110, 15.5, '31°', 12, c21.red)
                     t(55, 46.5, '31°', 12, c21.red)
                     const [p1x, p1y] = pt(38, 121)
                     const [pcx, pcy] = pt(38, 76)
@@ -1259,7 +1259,7 @@ const geo22Txt = (
   x: number, y: number, s: string,
   size = 13, color = c22.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f22}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f22}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo22Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1378,7 +1378,7 @@ const geo22bTxt = (
   x: number, y: number, s: string,
   size = 13, color = c22b.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${geo22bR1(x)}" y="${geo22bR1(y)}" font-family="${f22b}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${geo22bR1(x)}" y="${geo22bR1(y)}" font-family="${f22b}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo22bLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2029,7 +2029,7 @@ export const lessonGeo202: Lesson = {
                   parts.push(geo22bTxt(670, 96, 'n', 13, c22b.ink))
                   parts.push(geo22bTxt(672, 190, 'm', 13, c22b.ink))
                   parts.push(geo22bTxt(686, 150, '360° − 168° = 192°', 11.5, c22b.teal))
-                  parts.push(geo22bTxt(380, 418, 'left of t: 47° + 121° = 168° < 180° → meet on this side', 12.5, c22b.tealInk))
+                  parts.push(geo22bTxt(380, 418, 'left of t: 47° + 121° = 168° &lt; 180° → meet on this side', 12.5, c22b.tealInk))
                   return geo22bSvg(760, 440, 'Two lines n and m cut by a vertical transversal t, with left-side interior angles 47 degrees at A and 121 degrees at B tinted as a triangle; the lines converge to the meeting point M on the left, where the closing angle is 12 degrees; the right side carries 192 degrees.', parts)
                 })(),
               },
@@ -2357,7 +2357,7 @@ const geo23Txt = (
   x: number, y: number, s: string,
   size = 13, color = c23.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f23}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f23}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo23Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2461,8 +2461,6 @@ const geo23Census = (o: {
   parts.push(geo23Txt(596, yN - 10, 'n', 13.5, c23.ink))
   parts.push(geo23Txt(476, 34, 't', 13.5, c23.tealInk, 'start'))
   parts.push(geo23Dot(P[0], P[1], c23.ink, 4.5) + geo23Dot(Q[0], Q[1], c23.ink, 4.5))
-  parts.push(geo23Txt(P[0] + 13, P[1] + 16, 'P', 13, c23.ink))
-  parts.push(geo23Txt(Q[0] + 13, Q[1] + 16, 'Q', 13, c23.ink))
   if (o.band) parts.push(geo23Txt(84, (yM + yN) / 2 + 4, 'interior band', 11.5, c23.tealInk))
   const hl = new Set(o.hl ?? [])
   for (let i = 0; i < 8; i++) {
@@ -2471,13 +2469,15 @@ const geo23Census = (o: {
     parts.push(geo23Arc(cx, cy, 22, a0, a1, hl.has(i) ? (o.hlColor ?? c23.orange) : c23.teal, hl.has(i) ? 3 : 2))
     if (hl.has(i)) parts.push(geo23Arc(cx, cy, 28.5, a0, a1, o.hlColor ?? c23.orange, 2))
   }
+  parts.push(geo23Txt(P[0] + 13, P[1] + 16, 'P', 13, c23.ink))
+  parts.push(geo23Txt(Q[0] + 13, Q[1] + 16, 'Q', 13, c23.ink))
   const labels = o.labels ?? ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8']
   for (let i = 0; i < 8; i++) {
     const [vx, vy] = V[i]
     const q = quad[qd[i]]
     parts.push(geo23Txt(vx + q[0] * 42, vy + q[1] * 42, labels[i], 13.5, hl.has(i) ? (o.hlColor ?? c23.orange) : c23.ink))
     const sub = o.subs?.[i]
-    if (sub) parts.push(geo23Txt(vx + q[0] * 66, vy + q[1] * 66, sub, 11.5, hl.has(i) ? (o.hlColor ?? c23.orange) : c23.mid))
+    if (sub) parts.push(geo23Txt(vx + q[0] * 88, vy + q[1] * 88, sub, 11.5, hl.has(i) ? (o.hlColor ?? c23.orange) : c23.mid))
   }
   return geo23Svg(W, H, o.aria, parts)
 }
@@ -2519,8 +2519,6 @@ const geo23Mini = (x0: number, y0: number, hi: number[], color: string, title: s
   parts.push(geo23Line(x0 + 20, yN, x0 + 400, yN, c23.ink, 2.2))
   parts.push(geo23Line(T1[0], T1[1], T2[0], T2[1], c23.tealInk, 2.2))
   parts.push(geo23Dot(P[0], P[1], c23.ink, 3.5) + geo23Dot(Q[0], Q[1], c23.ink, 3.5))
-  parts.push(geo23Txt(P[0] + 10, P[1] + 14, 'P', 11.5, c23.ink))
-  parts.push(geo23Txt(Q[0] + 10, Q[1] + 14, 'Q', 11.5, c23.ink))
   const hset = new Set(hi)
   for (let i = 0; i < 8; i++) {
     const [cx, cy] = V[i]
@@ -2528,11 +2526,15 @@ const geo23Mini = (x0: number, y0: number, hi: number[], color: string, title: s
     if (hset.has(i)) {
       parts.push(geo23Arc(cx, cy, 25, a0, a1, color, 3))
       parts.push(geo23Arc(cx, cy, 32, a0, a1, color, 2))
-      const q = quad[qd[i]]
-      parts.push(geo23Txt(cx + q[0] * 46, cy + q[1] * 46, `a${i + 1}`, 13, color))
     } else {
       parts.push(geo23Arc(cx, cy, 20, a0, a1, c23.faint, 1.6))
     }
+  }
+  parts.push(geo23Txt(P[0] + 10, P[1] + 14, 'P', 11.5, c23.ink))
+  parts.push(geo23Txt(Q[0] + 10, Q[1] + 14, 'Q', 11.5, c23.ink))
+  for (let i = 0; i < 8; i++) if (hset.has(i)) {
+    const q = quad[qd[i]]
+    parts.push(geo23Txt(V[i][0] + q[0] * 46, V[i][1] + q[1] * 46, `a${i + 1}`, 13, color))
   }
   parts.push(geo23Txt(x0 + 210, y0 + 236, title, 12.5, c23.ink))
   return parts
@@ -3432,7 +3434,7 @@ const geo24Txt = (
   x: number, y: number, s: string,
   size = 13, color = c24.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f24}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f24}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo24Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -3605,7 +3607,7 @@ const geo24OctantSphere = (withArea: boolean): string => {
   parts.push(geo24Txt(E2[0] + 46, E2[1] - 14, '90°', 12.5, c24.red, 'middle', '700'))
   // labels
   parts.push(geo24Txt(N[0], N[1] - 12, 'N', 13, c24.ink, 'middle', '700'))
-  parts.push(geo24Txt(S[0], S[1] + 20, 'S', 12.5, c24.tealInk, 'middle', '700'))
+  parts.push(geo24Txt(S[0] - 14, S[1] - 44, 'S', 12.5, c24.tealInk, 'end', '700'))
   parts.push(geo24Txt(E1[0] + 20, E1[1] + 18, 'E1', 12.5, c24.ink, 'middle', '700'))
   parts.push(geo24Txt(E2[0] - 20, E2[1] + 18, 'E2', 12.5, c24.ink, 'middle', '700'))
   parts.push(geo24Txt(geo24SPX, geo24SPY + geo24SPR * Math.sin(tau) + 22, 'equator', 12, c24.tealInk))
@@ -3617,7 +3619,7 @@ const geo24OctantSphere = (withArea: boolean): string => {
   } else {
     parts.push(geo24Txt(geo24SPX, geo24SPY + 152, 'three right angles: sum = 270°', 13.5, c24.orange, 'middle', '700'))
     parts.push(geo24Txt(geo24SPX, geo24SPY + 178, 'spherical excess = 270° − 180° = 90°', 13, c24.ink, 'middle', '700'))
-    parts.push(geo24Txt(geo24SPX, geo24SPY + 202, 'hyperbolic triangles: sum < 180°', 12, c24.tealInk, 'middle', '600'))
+    parts.push(geo24Txt(geo24SPX, geo24SPY + 202, 'hyperbolic triangles: sum &lt; 180°', 12, c24.tealInk, 'middle', '600'))
   }
   return geo24Svg(760, 560, withArea
     ? 'The octant triangle on a sphere with its area computed by Girard: one eighth of the surface, 50 pi for radius 10.'
@@ -4237,7 +4239,7 @@ export const lessonGeo204: Lesson = {
                 {
                   caption: 'The $2:3:4$ triangle, constructed from its angles: arcs $40^\\circ$ at $B$, $60^\\circ$ at $C$, $80^\\circ$ at the apex $A$ — every arc computed from the constructed coordinates.',
                   svg: (() => {
-                    const B: PT = [130, 350], C: PT = [430, 350]
+                    const B: PT = [160, 380], C: PT = [400, 380]
                     const A: PT = geo24Apex(B, C, 60, 80)
                     const parts: string[] = []
                     parts.push(geo24Poly([A, B, C], c24.green, 3, '', c24.paper))

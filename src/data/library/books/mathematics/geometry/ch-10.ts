@@ -63,7 +63,7 @@ const geo101Txt = (
   x: number, y: number, s: string,
   size = 13, color = c101.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f101}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f101}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo101Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -148,7 +148,7 @@ const geo101FigB1 = (): string => {
   parts.push(geo101Line(cx + 3 * u, top + 2, cx + 3 * u, bot - 2, c101.red, 1.6, '2 3'))
   parts.push(geo101Txt(cx, 182, 'at distance d = 3 the chord is', 11, c101.orange))
   parts.push(geo101Txt(cx, 198, '2√(5² − 3²) = 8, not the diameter', 11, c101.orange))
-  parts.push(geo101Txt(cx, 216, 'area 8 × 12 = 96 < 120', 11, c101.ink))
+  parts.push(geo101Txt(cx, 216, 'area 8 × 12 = 96 &lt; 120', 11, c101.ink))
   return geo101Svg(
     760, 236,
     'One cylinder sliced three ways: horizontal, axial and off-axis cuts',
@@ -1428,7 +1428,7 @@ const geo102Txt = (
   x: number, y: number, s: string,
   size = 13, color = c102.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${f102}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${f102}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo102Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1594,7 +1594,7 @@ const geo102FigB3 = (): string => {
   parts.push(geo102Txt(136, 36, 'r = 7', 11.5, c102.orange))
   parts.push(geo102Line(190, 60, 190, 150, c102.amber, 1.8))
   parts.push(geo102Head(190, 60, -90, c102.amber, 7), geo102Head(190, 150, 90, c102.amber, 7))
-  parts.push(geo102Txt(200, 108, 'h = 10', 11, c102.amber, 'start'))
+  parts.push(geo102Txt(200, 96, 'h = 10', 11, c102.amber, 'start'))
   parts.push(geo102Txt(105, 184, 'the rim: 2πr = 14π ≈ 43.98', 10.5, c102.orange))
   parts.push(geo102Txt(105, 200, 'wraps once, exactly', 10.5, c102.teal))
   // arrow to the flat label
@@ -1717,7 +1717,7 @@ const geo102FigB6 = (): string => {
   parts.push(geo102Rect(40, 64, 300, 240, c102.panel2, 0.9, c102.ink, 2.4))
   parts.push(geo102Rect(46, 70, 288, 228, c102.white, 1, c102.mid, 2.2))
   parts.push(geo102Txt(190, 56, '50 cm', 11.5, c102.ink, 'middle', '700'))
-  parts.push(`<text x="26" y="184" font-family="${f102}" font-size="11.5" fill="${c102.ink}" text-anchor="middle" font-weight="700" transform="rotate(-90 26 184)">40 cm</text>`)
+  parts.push(`<text x="20" y="184" font-family="${f102}" font-size="11.5" fill="${c102.ink}" text-anchor="middle" font-weight="700" transform="rotate(-90 20 184)">40 cm</text>`)
   parts.push(geo102Txt(190, 180, 'inner cavity: 48 × 38', 12, c102.ink, 'middle', '700'))
   parts.push(geo102Txt(190, 198, 'the water only ever touches this', 10, c102.teal))
   parts.push(geo102Line(337, 80, 392, 60, c102.amber, 1.4))
@@ -1839,7 +1839,7 @@ const geo102FigS1 = (): string => {
   // arrow between panels
   parts.push(geo102Line(215, 156, 368, 156, c102.amber, 2))
   parts.push(geo102Head(368, 156, 0, c102.amber, 8))
-  parts.push(geo102Txt(292, 142, 'the floor diagonal is one leg of the vertical triangle', 10.5, c102.teal))
+  parts.push(geo102Txt(292, 116, 'the floor diagonal is one leg of the vertical triangle', 10.5, c102.teal))
   // panel B: the vertical triangle — legs 15 and 8 at 8 px per unit
   parts.push(geo102Txt(460, 96, 'B. the vertical triangle: legs 15 and 8', 11.5, c102.mid, 'middle', '700'))
   parts.push(geo102Poly([[400, 200], [520, 200], [400, 136]], c102.panel2, 0.6, c102.teal, 2.4))
@@ -2782,7 +2782,7 @@ const geo103Txt = (
   x: number, y: number, s: string,
   size = 13, color = c103.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f103}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f103}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo103Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -3264,7 +3264,7 @@ const geo103Fig8 = (aria: string): string => {
   parts.push(geo103Txt(240, 426, 'apex', 10.5, c103.red))
   parts.push(geo103Txt(290, 212, 'r = 6', 11.5, c103.amber))
   parts.push(geo103Txt(230, 300, 'h = 12', 11.5, c103.teal, 'end'))
-  parts.push(geo103Txt(280, 350, 'r_w = 2', 11, c103.amber, 'start', '700'))
+  parts.push(geo103Txt(282, 330, 'r_w = 2', 11, c103.amber, 'start', '700'))
   parts.push(geo103DimV(300, 344, 408, 'depth 4', c103.teal, 'start', 10))
   parts.push(geo103DimV(372, 216, 408, 'h = 12', c103.mid, 'start', 10))
   parts.push(geo103Txt(480, 130, 'similar triangles:', 11.5, c103.teal, 'middle', '700'))
@@ -3313,7 +3313,8 @@ const geo103Sol3 = (aria: string): string => {
   parts.push(geo103Txt(486, 312, 'l = √(4² + 3²) = 5', 11.5, c103.ink, 'middle'))
   parts.push(geo103Txt(486, 332, 'CSA = π·9·5 = 45π ≈ 141.3716694', 11, c103.ink, 'middle'))
   parts.push(geo103Txt(486, 352, 'TSA = 45π + 36π + 9π = 90π', 11, c103.ink, 'middle'))
-  parts.push(geo103Txt(320, 470, 'the dashed completion cone carries the rim on its sides: the similarity ratio 3/6 = 4/8 = 1/2 is the picture, and the algebra agrees', 11, c103.teal))
+  parts.push(geo103Txt(320, 462, 'the dashed completion cone carries the rim on its sides:', 11, c103.teal))
+  parts.push(geo103Txt(320, 478, 'the similarity ratio 3/6 = 4/8 = 1/2 is the picture, and the algebra agrees', 11, c103.teal))
   return geo103Svg(640, 486, aria, parts)
 }
 
@@ -4214,7 +4215,7 @@ const geo104Txt = (
   x: number, y: number, s: string,
   size = 13, color = c104.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f104}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f104}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo104Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -4430,7 +4431,7 @@ const geo104Toy = (title: string, desc: string): string => {
   parts.push(geo104Ell(ax, yJ, r, ry, 'none', 0, c104.red, 2, '6 4'))
   parts.push(geo104Cross(280, yJ, 8), geo104Cross(360, yJ, 8))
   parts.push(geo104Line(ax, yT, ax, yJ, c104.teal, 1.8, '5 4'))
-  parts.push(geo104Txt(330, 160, 'h = 5', 12, c104.teal, 'start'))
+  parts.push(geo104Txt(356, 132, 'h = 5', 12, c104.teal, 'start'))
   parts.push(geo104Line(ax, yJ, ax + r, yJ, c104.ink, 2))
   parts.push(geo104Txt(398, 224, 'r = 3', 12, c104.ink, 'start'))
   const mx = (ax + ax + r) / 2, my = (yT + yJ) / 2
@@ -4456,7 +4457,7 @@ const geo104Tent = (title: string, desc: string): string => {
   parts.push(geo104Ell(ax, yJ, r, ry, 'none', 0, c104.red, 2, '5 4'))
   parts.push(geo104Cross(300, yJ, 7))
   parts.push(geo104Line(ax, yC, ax, yJ, c104.teal, 1.8, '5 4'))
-  parts.push(geo104Txt(328, 148, 'h = 4', 12, c104.teal, 'start'))
+  parts.push(geo104Txt(356, 124, 'h = 4', 12, c104.teal, 'start'))
   parts.push(geo104Dot((ax + ax + r) / 2, (yC + yJ) / 2, c104.orange, 3.5))
   parts.push(geo104Txt(378, 140, 'l = 5 (3-4-5)', 12, c104.orange, 'start'))
   parts.push(geo104Line(249, yJ, 249, yB, c104.amber, 2))
@@ -4630,7 +4631,7 @@ const geo104SolToy = (title: string, desc: string): string => {
   parts.push(geo104Ell(ax, yJ, r, ry, 'none', 0, c104.red, 2, '6 4'))
   parts.push(geo104Cross(280, yJ, 8), geo104Cross(360, yJ, 8))
   parts.push(geo104Line(ax, yT, ax, yJ, c104.teal, 1.8, '5 4'))
-  parts.push(geo104Txt(330, 155, 'h = 5', 12, c104.teal, 'start'))
+  parts.push(geo104Txt(356, 132, 'h = 5', 12, c104.teal, 'start'))
   parts.push(geo104Dot(353, 150, c104.orange, 3.5))
   parts.push(geo104Txt(398, 147, 'l = √34 ≈ 5.8309519', 12, c104.orange, 'start'))
   parts.push(geo104Txt(398, 217, 'r = 3', 12, c104.ink, 'start'))
@@ -5500,7 +5501,7 @@ const geo105Txt = (
   x: number, y: number, s: string,
   size = 13, color = c105.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f105}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f105}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo105Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -5750,7 +5751,7 @@ const geo105B5 = (title: string, desc: string): string => {
   parts.push(geo105Line(x0, y0, x0, 56, c105.ink, 2.4))
   parts.push(geo105Head(x0, 56, -90, c105.ink))
   parts.push(geo105Txt(320, 392, 'α — the half angle, in degrees', 12, c105.ink))
-  parts.push(geo105Txt(40, 64, 'Ω (sr)', 12, c105.ink, 'start'))
+  parts.push(geo105Txt(26, 64, 'Ω (sr)', 12, c105.ink, 'start'))
   // the curve: Ω(α) = 2π(1 − cos α), sampled every 5°
   const pts: string[] = []
   for (let a = 0; a <= 90; a += 5) {
@@ -5936,7 +5937,7 @@ const geo105S3 = (): string => {
   for (let i = 0; i < 3; i++) {
     const r = rads[i], ex = ax + r, ey = ay + r * Math.sin((60 * Math.PI) / 180)
     parts.push(geo105Arc(ax, ay, r, (60 * Math.PI) / 180, (120 * Math.PI) / 180, cols[i], 2.8))
-    parts.push(geo105Txt(ex + 10, ey + 4, areas[i], 11.5, cols[i], 'start', '700'))
+    parts.push(geo105Txt(ex - 8, ey + 4, areas[i], 11.5, cols[i], 'end', '700'))
     parts.push(geo105Txt(ax - 12, ay + r * 0.55, rLabels[i], 11, c105.teal, 'end'))
   }
   parts.push(geo105Dot(ax, ay, c105.red, 4.5))

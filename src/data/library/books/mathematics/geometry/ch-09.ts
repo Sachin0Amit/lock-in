@@ -66,7 +66,7 @@ const geo91Txt = (
   x: number, y: number, s: string,
   size = 13, color = c91.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f91}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f91}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo91Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -140,7 +140,7 @@ const geo91FigRect = (alt: string): string => {
   parts.push(geo91Line(x0, y0 + 8 * u + 30, x0 + 12 * u, y0 + 8 * u + 30, c91.amber, 2))
   parts.push(geo91Line(x0, y0 + 8 * u + 24, x0, y0 + 8 * u + 36, c91.amber, 2))
   parts.push(geo91Line(x0 + 12 * u, y0 + 8 * u + 24, x0 + 12 * u, y0 + 8 * u + 36, c91.amber, 2))
-  parts.push(geo91Txt(x0 + 6 * u, y0 + 8 * u + 54, 'base b = 12', 12.5, c91.ink))
+  parts.push(geo91Txt(x0 + 6 * u, y0 + 8 * u + 26, 'base b = 12', 12.5, c91.ink))
   parts.push(geo91Line(x0 - 30, y0, x0 - 30, y0 + 8 * u, c91.amber, 2))
   parts.push(geo91Line(x0 - 36, y0, x0 - 24, y0, c91.amber, 2))
   parts.push(geo91Line(x0 - 36, y0 + 8 * u, x0 - 24, y0 + 8 * u, c91.amber, 2))
@@ -207,7 +207,7 @@ const geo91FigTwin = (alt: string): string => {
   parts.push(geo91Poly([B, D, C], c91.panel2, 0.7, c91.amber, 2.4))
   parts.push(geo91Line(A[0], A[1], D[0], D[1], c91.faint, 1.6, '6 5'))
   parts.push(geo91Txt(A[0], A[1] + 22, 'A', 12.5, c91.ink), geo91Txt(B[0], B[1] + 22, 'B', 12.5, c91.ink))
-  parts.push(geo91Txt(C[0] - 4, C[1] - 12, 'C', 12.5, c91.ink), geo91Txt(D[0] + 6, D[1] - 12, 'D', 12.5, c91.ink))
+  parts.push(geo91Txt(C[0] + 16, C[1] - 4, 'C', 12.5, c91.ink), geo91Txt(D[0] + 6, D[1] - 12, 'D', 12.5, c91.ink))
   parts.push(geo91Tick(B[0] + 18, 126, 45, c91.green, 1.6))
   parts.push(geo91Tick(C[0] + 130, 126, -45, c91.green, 1.6))
   parts.push(geo91Txt(320, 250, 'the amber twin completes the parallelogram A C D B — so the triangle is HALF of it', 12, c91.teal))
@@ -342,11 +342,11 @@ const geo91FigObtuseSol = (alt: string): string => {
   parts.push(geo91Txt(350, 138, '15', 12, c91.orange))
   parts.push(geo91Txt(250, 158, '12', 12, c91.amber, 'end'))
   parts.push(geo91Txt(215, 252, '5', 12, c91.red))
-  parts.push(geo91Txt(470, 130, '13² = 5² + h²  →  h² = 169 − 25', 12, c91.ink, 'start'))
-  parts.push(geo91Txt(470, 152, 'h = 12  (the 5-12-13 triple again)', 12, c91.teal, 'start'))
-  parts.push(geo91Txt(470, 178, 'A = ½ · 4 · 12 = 24', 13, c91.orange, 'start', '700'))
-  parts.push(geo91Txt(470, 204, 'Heron cross-check:', 11.5, c91.ink, 'start'))
-  parts.push(geo91Txt(470, 224, 's = 16 → √(16·3·1·12) = √576 = 24', 11.5, c91.green, 'start'))
+  parts.push(geo91Txt(445, 130, '13² = 5² + h²  →  h² = 169 − 25', 12, c91.ink, 'start'))
+  parts.push(geo91Txt(445, 152, 'h = 12  (the 5-12-13 triple again)', 12, c91.teal, 'start'))
+  parts.push(geo91Txt(445, 178, 'A = ½ · 4 · 12 = 24', 13, c91.orange, 'start', '700'))
+  parts.push(geo91Txt(445, 204, 'Heron cross-check:', 11.5, c91.ink, 'start'))
+  parts.push(geo91Txt(445, 224, 's = 16 → √(16·3·1·12) = √576 = 24', 11.5, c91.green, 'start'))
   parts.push(geo91Head('SOLUTION FIGURE: THE OBTUSE COMPUTATION', 'the external foot, the 5-12-13 rescue, and the Heron agreement'))
   return `<svg viewBox="0 0 640 260" role="img" xmlns="http://www.w3.org/2000/svg"><title>${alt}</title><desc>The obtuse 13-15-4 triangle with external foot, altitude 12, the Pythagoras line giving h from the 5-12-13 triple, and the Heron cross-check arriving at the same area 24.</desc>${parts.join('')}</svg>`
 }
@@ -362,9 +362,9 @@ const geo91FigComposite = (alt: string): string => {
   parts.push(geo91Txt(320, 96, '30 m', 12, c91.ink))
   parts.push(geo91Txt(56, 168, '20 m', 12, c91.ink))
   parts.push(geo91Txt(320, 226, 'paths width 2', 11.5, c91.amber))
-  parts.push(geo91Txt(500, 130, 'paths = 60 + 40 − 4', 12, c91.ink, 'start'))
-  parts.push(geo91Txt(500, 152, '= 96  (the cross counted twice)', 11.5, c91.teal, 'start'))
-  parts.push(geo91Txt(500, 178, 'grass = 600 − 96 = 504', 12.5, c91.green, 'start', '700'))
+  parts.push(geo91Txt(470, 130, 'paths = 60 + 40 − 4', 12, c91.ink, 'start'))
+  parts.push(geo91Txt(470, 152, '= 96  (the cross counted twice)', 11.5, c91.teal, 'start'))
+  parts.push(geo91Txt(470, 178, 'grass = 600 − 96 = 504', 12.5, c91.green, 'start', '700'))
   parts.push(geo91Head('SOLUTION FIGURE: THE CROSS-PATHS MACHINE', 'add the two path strips, subtract the doubly-counted crossing once'))
   return `<svg viewBox="0 0 640 260" role="img" xmlns="http://www.w3.org/2000/svg"><title>${alt}</title><desc>A thirty by twenty field with one vertical and one horizontal path strip of width two crossing at a red-marked two by two square, annotated with the add-subtract computation to grass area 504.</desc>${parts.join('')}</svg>`
 }
@@ -1117,7 +1117,7 @@ const geo92Txt = (
   x: number, y: number, s: string,
   size = 13, color = c92.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f92}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f92}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo92Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1149,8 +1149,8 @@ const geo92RA = (
 
 const geo92Head = (title: string, sub: string): string => {
   const parts: string[] = []
-  parts.push(geo92Txt(320, 24, title, 13, c92.ink, 'middle', '700'))
-  parts.push(geo92Txt(320, 42, sub, 11.5, c92.teal, 'middle', '400'))
+  parts.push(geo92Txt(320, 16, title, 13, c92.ink, 'middle', '700'))
+  parts.push(geo92Txt(320, 32, sub, 11.5, c92.teal, 'middle', '400'))
   return parts.join('')
 }
 
@@ -1167,7 +1167,7 @@ const geo92FigStall = (alt: string): string => {
   parts.push(geo92Line(L[0], L[1], A[0], A[1], c92.faint, 1.6, '5 5'))
   parts.push(geo92Dot(L[0], L[1], c92.faint, 3))
   parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
-  parts.push(geo92Txt(A[0], A[1] - 12, 'A', 12.5, c92.ink))
+  parts.push(geo92Txt(A[0], A[1] + 20, 'A', 12.5, c92.ink))
   parts.push(geo92Txt(150, 140, '13', 13, c92.ink, 'end', '700'))
   parts.push(geo92Txt(280, 140, '15', 13, c92.ink, 'start', '700'))
   parts.push(geo92Txt(222, 254, '14', 13, c92.orange, 'middle', '700'))
@@ -1190,7 +1190,7 @@ const geo92FigAL = (alt: string): string => {
   parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 3))
   parts.push(geo92RA(L[0], L[1], -1, 0, 0, -1, 12, c92.red))
   parts.push(geo92Txt(B[0] - 12, B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 18, C[1] + 26, 'C', 12.5, c92.ink))
-  parts.push(geo92Txt(A[0], A[1] - 12, 'A', 12.5, c92.ink))
+  parts.push(geo92Txt(A[0], A[1] + 20, 'A', 12.5, c92.ink))
   parts.push(geo92Txt(L[0] - 10, L[1] + 28, 'L', 12.5, c92.amber))
   parts.push(geo92Line(B[0], B[1] + 14, L[0], L[1] + 14, c92.orange, 2))
   parts.push(geo92Line(B[0], B[1] + 9, B[0], B[1] + 19, c92.orange, 2))
@@ -1220,7 +1220,7 @@ const geo92FigSys = (alt: string): string => {
   parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 2.6))
   parts.push(geo92RA(L[0], L[1], -1, 0, 0, -1, 12, c92.red))
   parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
-  parts.push(geo92Txt(A[0], A[1] - 12, 'A', 12.5, c92.ink), geo92Txt(L[0] - 6, L[1] + 20, 'L', 12.5, c92.amber))
+  parts.push(geo92Txt(A[0], A[1] + 20, 'A', 12.5, c92.ink), geo92Txt(L[0] - 6, L[1] + 20, 'L', 12.5, c92.amber))
   parts.push(geo92Txt(140, 140, 'c = 13', 12, c92.ink, 'end'))
   parts.push(geo92Txt(273, 140, 'b = 15', 12, c92.ink, 'start'))
   parts.push(geo92Txt(104, 200, 'right triangle ALB', 10.5, c92.amber, 'end'))
@@ -1266,7 +1266,7 @@ const geo92FigThree = (alt: string): string => {
   parts.push(geo92Poly([A, B, C], c92.panel, 0.5, c92.mid, 2.6))
   parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 2.4, '5 4'))
   parts.push(geo92Txt(B[0] - 2, B[1] + 18, 'B', 11.5, c92.ink), geo92Txt(C[0] + 4, C[1] + 18, 'C', 11.5, c92.ink))
-  parts.push(geo92Txt(A[0], A[1] - 10, 'A', 11.5, c92.ink))
+  parts.push(geo92Txt(A[0], A[1] + 20, 'A', 11.5, c92.ink))
   parts.push(geo92Txt(218, 150, '13', 11.5, c92.ink, 'end', '700'))
   parts.push(geo92Txt(334, 150, '15', 11.5, c92.ink, 'start', '700'))
   parts.push(geo92Txt(290, 244, '14', 11.5, c92.orange, 'middle', '700'))
@@ -1301,7 +1301,7 @@ const geo92FigOff = (alt: string): string => {
   parts.push(geo92Dot(T2[0], T2[1], c92.teal, 3))
   parts.push(geo92Dot(T3[0], T3[1], c92.teal, 3))
   parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
-  parts.push(geo92Txt(A[0], A[1] - 12, 'A', 12.5, c92.ink))
+  parts.push(geo92Txt(A[0], A[1] + 20, 'A', 12.5, c92.ink))
   parts.push(geo92Txt(150, 262, 's − b = 6', 12, c92.orange, 'middle', '700'))
   parts.push(geo92Txt(280, 262, 's − c = 8', 12, c92.teal, 'middle', '700'))
   parts.push(geo92Txt(148, 100, 's − a = 7', 12, c92.ink, 'end', '700'))
@@ -1324,7 +1324,7 @@ const geo92FigRatio = (alt: string): string => {
   parts.push(geo92Poly([A, B, C], c92.panel, 0.55, c92.mid, 2.8))
   parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 2, '5 4'))
   parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
-  parts.push(geo92Txt(A[0] + 6, A[1] - 10, 'A', 12.5, c92.ink))
+  parts.push(geo92Txt(A[0] + 6, A[1] + 20, 'A', 12.5, c92.ink))
   parts.push(geo92Txt(196, 196, '100', 12.5, c92.ink, 'end', '700'))
   parts.push(geo92Txt(352, 196, '60', 12.5, c92.ink, 'start', '700'))
   parts.push(geo92Txt(250, 262, '140', 12.5, c92.orange, 'middle', '700'))
@@ -1402,7 +1402,7 @@ const geo92FigScale = (alt: string): string => {
   const A = [190, 38], B = [110, 230], C = [334, 230]
   parts.push(geo92Poly([A, B, C], c92.panel, 0.55, c92.mid, 2.6))
   parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
-  parts.push(geo92Txt(A[0], A[1] - 12, 'A', 12.5, c92.ink))
+  parts.push(geo92Txt(A[0], A[1] + 20, 'A', 12.5, c92.ink))
   parts.push(geo92Txt(150, 140, '13', 12.5, c92.ink, 'end', '700'))
   parts.push(geo92Txt(280, 140, '15', 12.5, c92.ink, 'start', '700'))
   parts.push(geo92Txt(222, 254, '14', 12.5, c92.orange, 'middle', '700'))
@@ -2139,7 +2139,7 @@ const geo93Txt = (
   x: number, y: number, s: string,
   size = 13, color = c93.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f93}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f93}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo93Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2206,7 +2206,7 @@ const geo93Ngon = (cx: number, cy: number, r: number, n: number, a0: number, fil
 const geo93SectorPlate = (aria: string): string => {
   const parts: string[] = []
   const u = 29
-  const cx = 168, cy = 208, r = 6 * u // 174 px
+  const cx = 180, cy = 208, r = 6 * u // 174 px
   const p = (m: number): [number, number] => [cx + r * Math.cos((m * Math.PI) / 180), cy - r * Math.sin((m * Math.PI) / 180)]
   const P0 = p(30), P1 = p(90)
   parts.push(geo93Circ(cx, cy, r, c93.faint, 1.6))
@@ -2242,7 +2242,7 @@ const geo93SectorPlate = (aria: string): string => {
   parts.push(geo93Txt(320, 24, 'THE SECTOR PLATE AT r = 6, θ = 60°', 13, c93.ink, 'middle', '700'))
   parts.push(geo93Txt(408, 40, 'the whole plate is 36π ≈ 113.0973355;', 11.5, c93.teal, 'start', '400'))
   parts.push(geo93Txt(408, 58, 'the 60° slice owns exactly one sixth of it', 11.5, c93.teal, 'start', '400'))
-  return geo93Svg(640, 340, aria, 'A circle of radius 6 with the 60 degree sector shaded: two ink radii from the centre O, the amber arc labelled 2 pi, about 6.2831853, the dashed teal chord labelled 6, and the red 60 degree angle at the centre; the right column prices the slice as 6 pi, about 18.8495559, and the arc-chord gap as about 0.2831853.', parts)
+  return geo93Svg(640, 400, aria, 'A circle of radius 6 with the 60 degree sector shaded: two ink radii from the centre O, the amber arc labelled 2 pi, about 6.2831853, the dashed teal chord labelled 6, and the red 60 degree angle at the centre; the right column prices the slice as 6 pi, about 18.8495559, and the arc-chord gap as about 0.2831853.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -2281,7 +2281,7 @@ const geo93Dials = (aria: string): string => {
 const geo93Quarter = (aria: string): string => {
   const parts: string[] = []
   const u = 25
-  const cx = 150, cy = 224, r = 7 * u // 175
+  const cx = 180, cy = 224, r = 7 * u // 175
   parts.push(geo93Sector(cx, cy, r, 0, 90, c93.panel, 0.7, c93.mid, 2.6))
   parts.push(geo93Arc(cx, cy, r, 0, 90, c93.amber, 4, ''))
   parts.push(geo93Dot(cx, cy, c93.red, 5))
@@ -2302,7 +2302,7 @@ const geo93Quarter = (aria: string): string => {
   parts.push(geo93Txt(408, 282, 'a decimal convenience, never', 11.5, c93.ink, 'start'))
   parts.push(geo93Txt(408, 300, 'a definition — π is a limit', 11.5, c93.ink, 'start'))
   parts.push(geo93Head('THE QUARTER OF RADIUS 7, PRICED TWICE', 'the machine is exact in π; the fraction rounds the quarter up by 0.0154900'))
-  return geo93Svg(640, 330, aria, 'A quarter circle of radius 7 with the right angle marked at the centre and both radii labelled 7; the right column prices the quarter as 49 pi over 4, about 38.4845100, and as the 22 over 7 fraction giving exactly 38.5, with the honest gap of about 0.0154900 between them.', parts)
+  return geo93Svg(640, 404, aria, 'A quarter circle of radius 7 with the right angle marked at the centre and both radii labelled 7; the right column prices the quarter as 49 pi over 4, about 38.4845100, and as the 22 over 7 fraction giving exactly 38.5, with the honest gap of about 0.0154900 between them.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -2422,7 +2422,7 @@ const geo93Doubling = (aria: string): string => {
   parts.push(geo93Txt(408, 262, '→ 6.2820639 → 2π = 6.2831853', 11.5, c93.teal, 'start'))
   parts.push(geo93Txt(408, 282, 'always BEHIND the rim', 11.5, c93.ink, 'start'))
   parts.push(geo93Head('THE DOUBLING WALK: 6 → 12 → 24 SIDES ON THE r = 1 CIRCLE', 'each doubling fills more of the disc — the polygons march to π from below, forever'))
-  return geo93Svg(640, 314, aria, 'One circle of radius 1 carrying three nested polygons: the violet 6-gon, the amber 12-gon and the faint 24-gon outline, with a radius drawn and the column listing the census areas 2.5980762, 3.0000000, 3.1058285, 3.1393502 and 3.1410320 marching toward pi 3.1415927 from below.', parts)
+  return geo93Svg(640, 330, aria, 'One circle of radius 1 carrying three nested polygons: the violet 6-gon, the amber 12-gon and the faint 24-gon outline, with a radius drawn and the column listing the census areas 2.5980762, 3.0000000, 3.1058285, 3.1393502 and 3.1410320 marching toward pi 3.1415927 from below.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -2480,8 +2480,8 @@ const geo93Window = (aria: string): string => {
   parts.push(geo93Dot(cx, y0, c93.red, 4))
   parts.push(geo93Txt(cx + 26, y0 - r / 2, 'r = 2', 12, c93.teal, 'start', '700'))
   parts.push(geo93Txt(x0 + w / 2, y0 + h / 2 + 4, '4 × 3', 12.5, c93.ink, 'middle', '700'))
-  parts.push(geo93Line(x0, y0 + h + 22, x0 + w, y0 + h + 22, c93.ink, 2))
-  parts.push(geo93Txt(x0 + w / 2, y0 + h + 44, '4', 12, c93.ink, 'middle', '700'))
+  parts.push(geo93Line(x0, y0 + h + 8, x0 + w, y0 + h + 8, c93.ink, 2))
+  parts.push(geo93Txt(x0 + w / 2, y0 + h + 22, '4', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Line(x0 - 20, y0, x0 - 20, y0 + h, c93.ink, 2))
   parts.push(geo93Txt(x0 - 30, y0 + h / 2 + 4, '3', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Txt(408, 84, 'split → machine → sum:', 11.5, c93.teal, 'start', '700'))
@@ -2495,7 +2495,7 @@ const geo93Window = (aria: string): string => {
   parts.push(geo93Txt(408, 248, 'the rectangle’s top edge is', 11.5, c93.teal, 'start'))
   parts.push(geo93Txt(408, 266, 'INSIDE — it is never priced', 11.5, c93.ink, 'start'))
   parts.push(geo93Head('THE WINDOW: RECTANGLE 4 × 3 PLUS SEMICIRCLE r = 2', 'glass 18.2831853, frame 16.2831853 — two different questions'))
-  return geo93Svg(640, 300, aria, 'A window drawn true to scale: a four by three rectangle with a semicircle of radius 2 on its top edge, the dashed radius marked, and a column pricing the glass as 12 plus 2 pi, about 18.2831853, and the frame as 10 plus 2 pi, about 16.2831853, warning that the rectangle top edge is interior and never priced.', parts)
+  return geo93Svg(640, 304, aria, 'A window drawn true to scale: a four by three rectangle with a semicircle of radius 2 on its top edge, the dashed radius marked, and a column pricing the glass as 12 plus 2 pi, about 18.2831853, and the frame as 10 plus 2 pi, about 16.2831853, warning that the rectangle top edge is interior and never priced.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -2512,8 +2512,8 @@ const geo93Garden = (aria: string): string => {
   parts.push(`<rect x="${(px - u).toFixed(1)}" y="${y0}" width="${2 * u}" height="${H}" fill="${c93.panel2}" fill-opacity="0.85" stroke="${c93.amber}" stroke-width="2"/>`)
   parts.push(`<rect x="${(px - u).toFixed(1)}" y="${(pz - u).toFixed(1)}" width="${2 * u}" height="${2 * u}" fill="${c93.white}" fill-opacity="0.9" stroke="${c93.red}" stroke-width="2.6"/>`)
   parts.push(geo93Txt(px, pz + 4, '2×2', 11.5, c93.red, 'middle', '700'))
-  parts.push(geo93Line(x0, y0 + H + 22, x0 + W, y0 + H + 22, c93.ink, 2))
-  parts.push(geo93Txt(x0 + W / 2, y0 + H + 42, '30', 12, c93.ink, 'middle', '700'))
+  parts.push(geo93Line(x0, y0 + H + 8, x0 + W, y0 + H + 8, c93.ink, 2))
+  parts.push(geo93Txt(x0 + W / 2, y0 + H + 22, '30', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Line(x0 - 20, y0, x0 - 20, y0 + H, c93.ink, 2))
   parts.push(geo93Txt(x0 - 30, y0 + H / 2 + 4, '20', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Txt(px + 96, pz + 28, 'width 2', 11.5, c93.amber, 'middle', '700'))
@@ -2591,7 +2591,7 @@ const geo93SolSeg120 = (aria: string): string => {
   parts.push(geo93Txt(408, 226, 'priced at radius 6: lengths double,', 11.5, c93.teal, 'start'))
   parts.push(geo93Txt(408, 244, 'areas quadruple — hypotenuse 12', 11.5, c93.teal, 'start'))
   parts.push(geo93Head('EXERCISE 7, SOLVED ON THE PLATE', 'sector 48π minus O-triangle 36√3 — Chapter 8 ratios at radius 12'))
-  return geo93Svg(640, 280, aria, 'The 120 degree segment drill at radius 12: violet sector priced 48 pi, the white O-triangle halved by the dashed teal apothem into two 30-60-90 right triangles with hypotenuse 12, and the priced column ending at segment 48 pi minus 36 root 3, about 88.4426183.', parts)
+  return geo93Svg(640, 320, aria, 'The 120 degree segment drill at radius 12: violet sector priced 48 pi, the white O-triangle halved by the dashed teal apothem into two 30-60-90 right triangles with hypotenuse 12, and the priced column ending at segment 48 pi minus 36 root 3, about 88.4426183.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -2617,7 +2617,7 @@ const geo93SolShaded = (aria: string): string => {
   parts.push(geo93Txt(408, 224, 'all four at once — additivity', 11.5, c93.teal, 'start'))
   parts.push(geo93Txt(408, 242, 'run backwards (the hole rule)', 11.5, c93.teal, 'start'))
   parts.push(geo93Head('EXERCISE 12, SOLVED ON THE PLATE', 'square 196 minus circle 49π — the subtract-the-hole machine'))
-  return geo93Svg(640, 280, aria, 'A fourteen by fourteen square with its inscribed circle of radius 7 removed white, the dashed radius marked, and the column pricing the shaded corners as 196 minus 49 pi, about 42.0619600.', parts)
+  return geo93Svg(640, 390, aria, 'A fourteen by fourteen square with its inscribed circle of radius 7 removed white, the dashed radius marked, and the column pricing the shaded corners as 196 minus 49 pi, about 42.0619600.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -2649,7 +2649,7 @@ const geo93SolWalk = (aria: string): string => {
   parts.push(geo93Txt(408, 236, 'perimeter stays behind 2π —', 11.5, c93.ink, 'start'))
   parts.push(geo93Txt(408, 254, 'and the gap quarters each time', 11.5, c93.ink, 'start'))
   parts.push(geo93Head('EXERCISE 14, SOLVED ON THE PLATE', 'the doubling step, true to scale: one red vertex lands mid-arc'))
-  return geo93Svg(640, 290, aria, 'A circle with the amber 12-gon and the violet hexagon nested, one dashed radius to the new mid-arc vertex at 30 degrees marked red, twin amber arcs marking the halved 30 degree step, and the column pricing the perimeter march 6 to 6.2116571 toward 2 pi.', parts)
+  return geo93Svg(640, 330, aria, 'A circle with the amber 12-gon and the violet hexagon nested, one dashed radius to the new mid-arc vertex at 30 degrees marked red, twin amber arcs marking the halved 30 degree step, and the column pricing the perimeter march 6 to 6.2116571 toward 2 pi.', parts)
 }
 
 /* ------------------------------------------------------------------ */

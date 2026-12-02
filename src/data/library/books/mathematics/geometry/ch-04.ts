@@ -59,7 +59,7 @@ const geo41Txt = (
   x: number, y: number, s: string,
   size = 13, color = c41.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f41}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f41}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo41Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1192,7 +1192,7 @@ const geo42Txt = (
   x: number, y: number, s: string,
   size = 13, color = c42.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f42}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f42}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo42Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1522,8 +1522,8 @@ const geo42MidCalc = (aria: string): string => {
   parts.push(geo42Txt((D[0] + E[0]) / 2, (D[1] + E[1]) / 2 - 10, 'DE = 9', 12.5, c42.orange, 'middle', '700'))
   parts.push(geo42Txt((D[0] + F[0]) / 2 - 16, (D[1] + F[1]) / 2 + 4, 'DF = 7', 12.5, c42.tealInk, 'end'))
   parts.push(geo42Txt((E[0] + F[0]) / 2 + 16, (E[1] + F[1]) / 2 + 4, 'EF = 5', 12.5, c42.tealInk, 'start'))
-  parts.push(geo42Txt(150, 210, 'AB = 10', 12.5, c42.tealInk, 'end'))
-  parts.push(geo42Txt(496, 210, 'AC = 14', 12.5, c42.tealInk, 'start'))
+  parts.push(geo42Txt(150, 194, 'AB = 10', 12.5, c42.tealInk, 'end'))
+  parts.push(geo42Txt(496, 194, 'AC = 14', 12.5, c42.tealInk, 'start'))
   parts.push(geo42Txt(170, 330, 'BC = 18', 12.5, c42.tealInk))
   parts.push(geo42Txt(320, 352, 'perimeter of △DEF: 9 + 7 + 5 = 21 = 42/2', 13, c42.ink, 'middle', '700'))
   parts.push(geo42Txt(320, 372, 'each midsegment is half the side it misses', 12.5, c42.tealInk))
@@ -2482,7 +2482,7 @@ const geo43Txt = (
   x: number, y: number, s: string,
   size = 13, color = c43.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f43}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f43}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo43Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2679,7 +2679,7 @@ const geo43SSSCensus = (aria: string): string => {
   parts.push(geo43Txt(358.7, 183.1, '9', 13, c43.ink))
   parts.push(geo43Txt(510, 298, '12', 13, c43.ink))
   parts.push(geo43Txt(545, 176, '15', 13, c43.ink))
-  parts.push(geo43Txt(374, 294, 'O\u2032', 12.5, c43.ink))
+  parts.push(geo43Txt(374, 282, 'O\u2032', 12.5, c43.ink))
   parts.push(geo43Txt(620, 294, 'B\u2032', 12.5, c43.ink))
   parts.push(geo43Txt(374, 88, 'C\u2032', 12.5, c43.ink))
   // ratio chips between the triangles
@@ -2690,9 +2690,9 @@ const geo43SSSCensus = (aria: string): string => {
   chip(320, 130, '9/6 = 3/2', true)
   chip(320, 178, '12/8 = 3/2', true)
   chip(320, 226, '15/10 = 3/2', true)
-  parts.push(geo43Arrow(296, 130, 246, 150, c43.amber, 2))
-  parts.push(geo43Arrow(296, 178, 296, 186, c43.amber, 2))
-  parts.push(geo43Arrow(296, 226, 252, 208, c43.amber, 2))
+  parts.push(geo43Arrow(268, 130, 246, 150, c43.amber, 2))
+  parts.push(geo43Arrow(268, 178, 268, 186, c43.amber, 2))
+  parts.push(geo43Arrow(268, 226, 252, 208, c43.amber, 2))
   // the counter strip
   parts.push(geo43Rect(70, 320, 500, 60, c43.white, 0.9, c43.red, 2))
   parts.push(geo43Txt(320, 344, 'THE COUNTER: 6, 8, 11 against 9, 12, 15', 12.5, c43.red, 'middle', '700'))
@@ -2884,13 +2884,13 @@ const geo43Workshop = (aria: string): string => {
   // building at x = 250, height 18 m
   parts.push(geo43Rect(250, g - 18 * m, 64, 18 * m, c43.panel, 0.5, c43.green, 2.4))
   parts.push(geo43RA(250, g, 1, 0, 0, -1, 9, c43.green))
-  parts.push(geo43Txt(282, g - 18 * m - 10, 'h = 18 m', 12.5, c43.green))
+  parts.push(geo43Txt(282, 36, 'h = 18 m', 12.5, c43.green))
   // building shadow 24 m
   parts.push(geo43Line(314, g, 314 + 24 * m - 64, g, c43.amber, 4))
   parts.push(geo43Txt(450, g + 18, '24 m', 12.5, c43.amber))
   // ray from building top to shadow tip
   parts.push(geo43Line(250, g - 18 * m, 314 + 24 * m - 64, g, c43.orange, 1.6, '5 4'))
-  parts.push(geo43Txt(282, g - 18 * m + 18, 'same sun \u2014 same ratios', 11.5, c43.orange))
+  parts.push(geo43Txt(282, 106, 'same sun \u2014 same ratios', 11.5, c43.orange))
   // the proportion panel
   parts.push(geo43Rect(170, 52, 300, 42, c43.panel, 0.9, c43.tealInk, 2))
   parts.push(geo43Txt(332.1, 83.9, 'h/24 = 2.4/3.2 = 3/4, so h = 18 m', 13, c43.tealInk, 'middle', '700'))
@@ -3717,7 +3717,7 @@ const geo44Txt = (
   x: number, y: number, s: string,
   size = 13, color = c44.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f44}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f44}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo44Line = (
   x1: number, y1: number, x2: number, y2: number,

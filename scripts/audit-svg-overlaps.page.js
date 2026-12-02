@@ -24,7 +24,10 @@
     var vb = svg.viewBox && svg.viewBox.baseVal;
     var W = vb && vb.width ? vb.width : 0;
     var H = vb && vb.height ? vb.height : 0;
+    var fig = svg.closest('figure');
     var cap = svg.getAttribute('aria-label') || 'svg#' + si;
+    var file = fig ? (fig.getAttribute('data-file') || '') : '';
+    var lesson = fig ? (fig.getAttribute('data-lesson') || '') : '';
 
     var texts = [];
     Array.prototype.forEach.call(svg.querySelectorAll('text'), function (t, ti) {
@@ -35,6 +38,8 @@
         ti: ti,
         s: (t.textContent || '').replace(/\s+/g, ' ').trim(),
         x: b.x, y: b.y, w: b.width, h: b.height,
+        halo: t.getAttribute('paint-order') === 'stroke',
+        el: t,
       });
     });
 
@@ -49,7 +54,7 @@
         var q = p.getPointAtLength((L * i) / n);
         pts.push([q.x, q.y]);
       }
-      geoms.push({ gi: gi, kind: 'path', pts: pts });
+      geoms.push({ gi: gi, kind: 'path', pts: pts, el: p });
     });
     Array.prototype.forEach.call(svg.querySelectorAll('line'), function (l, gi) {
       var x1 = l.x1.baseVal.value, y1 = l.y1.baseVal.value,
@@ -58,7 +63,7 @@
       for (var i = 0; i <= 24; i++) {
         pts.push([x1 + ((x2 - x1) * i) / 24, y1 + ((y2 - y1) * i) / 24]);
       }
-      geoms.push({ gi: gi, kind: 'line', pts: pts });
+      geoms.push({ gi: gi, kind: 'line', pts: pts, el: l });
     });
     Array.prototype.forEach.call(svg.querySelectorAll('circle'), function (c, gi) {
       var cx = c.cx.baseVal.value, cy = c.cy.baseVal.value, r = c.r.baseVal.value;
@@ -67,7 +72,7 @@
         var a = (i / 64) * 2 * Math.PI;
         pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
       }
-      geoms.push({ gi: gi, kind: 'circle', cx: cx, cy: cy, r: r, pts: pts });
+      geoms.push({ gi: gi, kind: 'circle', cx: cx, cy: cy, r: r, pts: pts, el: c });
     });
     Array.prototype.forEach.call(svg.querySelectorAll('rect'), function (rc, gi) {
       var x = rc.x.baseVal.value, y = rc.y.baseVal.value,
@@ -76,7 +81,7 @@
       var i;
       for (i = 0; i <= 24; i++) { pts.push([x + (w * i) / 24, y]); pts.push([x + (w * i) / 24, y + h]); }
       for (i = 0; i <= 12; i++) { pts.push([x, y + (h * i) / 12]); pts.push([x + w, y + (h * i) / 12]); }
-      geoms.push({ gi: gi, kind: 'rect', x: x, y: y, w: w, h: h, pts: pts });
+      geoms.push({ gi: gi, kind: 'rect', x: x, y: y, w: w, h: h, pts: pts, el: rc });
     });
 
     var issues = [];
@@ -102,6 +107,11 @@
     // 2. text vs geometry
     texts.forEach(function (T) {
       geoms.forEach(function (G) {
+        // A white paint-order halo interrupts any geometry drawn BEFORE the
+        // text, so the label is visually clean even where a grid line or
+        // edge passes behind it. Only geometry painted on top of a haloed
+        // label is a real collision.
+        if (T.halo && G.el && (T.el.compareDocumentPosition(G.el) & Node.DOCUMENT_POSITION_PRECEDING)) return;
         if (G.kind === 'circle') {
           // intentional ring: circle fully encloses this text
           var enc =
@@ -145,6 +155,7 @@
     // 3. viewBox overflow
     if (W && H) {
       texts.forEach(function (T) {
+        if (T.el && T.el.closest('g[clip-path]')) return;
         if (T.x < -CLIP || T.y < -CLIP || T.x + T.w > W + CLIP || T.y + T.h > H + CLIP) {
           issues.push({
             type: 'CLIP/text',
@@ -155,6 +166,7 @@
         }
       });
       geoms.forEach(function (G) {
+        if (G.el && G.el.closest('g[clip-path]')) return;
         var out = null;
         for (var k = 0; k < G.pts.length; k++) {
           var px = G.pts[k][0], py = G.pts[k][1];
@@ -166,7 +178,7 @@
       });
     }
 
-    reports.push({ svg: si, cap: cap, W: W, H: H, texts: texts.length, issues: issues });
+    reports.push({ svg: si, cap: cap, file: file, lesson: lesson, W: W, H: H, texts: texts.length, issues: issues });
   });
   return JSON.stringify(reports);
 })()

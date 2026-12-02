@@ -68,7 +68,7 @@ const geo71Txt = (
   x: number, y: number, s: string,
   size = 13, color = c71.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f71}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f71}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo71Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1406,7 +1406,7 @@ const geo72Txt = (
   x: number, y: number, s: string,
   size = 13, color = c72.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f72}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f72}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo72Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2896,7 +2896,7 @@ const geo73Txt = (
   x: number, y: number, s: string,
   size = 13, color = c73.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f73}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f73}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo73Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -3027,14 +3027,14 @@ const geo73Fig1 = (aria: string): string => {
   {
     const rad = (215 * Math.PI) / 180
     const u: [number, number] = [Math.cos(rad), Math.sin(rad)]
-    parts.push(geo73Line(P[0] - 20 * u[0], P[1] - 20 * u[1], P[0] + s1.tFar + 26 * u[0], P[1] + s1.tFar + 26 * u[1], c73.faint, 2, '6 5'))
+    parts.push(geo73Line(P[0] - 20 * u[0], P[1] - 20 * u[1], P[0] + (s1.tFar + 26) * u[0], P[1] + (s1.tFar + 26) * u[1], c73.faint, 2, '6 5'))
     parts.push(geo73Dot(s1.near[0], s1.near[1], c73.ink, 3.6))
     parts.push(geo73Dot(s1.far[0], s1.far[1], c73.ink, 3.6))
   }
   {
     const rad = (232 * Math.PI) / 180
     const u: [number, number] = [Math.cos(rad), Math.sin(rad)]
-    parts.push(geo73Line(P[0] - 20 * u[0], P[1] - 20 * u[1], P[0] + s2.tFar + 26 * u[0], P[1] + s2.tFar + 26 * u[1], c73.teal, 2, '6 5'))
+    parts.push(geo73Line(P[0] - 20 * u[0], P[1] - 20 * u[1], P[0] + (s2.tFar + 26) * u[0], P[1] + (s2.tFar + 26) * u[1], c73.teal, 2, '6 5'))
     parts.push(geo73Dot(s2.near[0], s2.near[1], c73.ink, 3.6))
     parts.push(geo73Dot(s2.far[0], s2.far[1], c73.ink, 3.6))
   }
@@ -3373,7 +3373,7 @@ const geo73Fig9 = (aria: string): string => {
   parts.push(geo73Txt(96, 296, 'C', 12.5, c73.green, 'end'))
   parts.push(geo73Txt(346, 168, 'D', 12.5, c73.red, 'start'))
   parts.push(geo73Txt(381, 120, 'true tangent', 11.5, c73.green, 'start'))
-  parts.push(geo73Txt(314.8, 97.9, 'false line: cuts again', 11.5, c73.red, 'end'))
+  parts.push(geo73Txt(250, 76, 'false line: cuts again', 11.5, c73.red, 'start'))
   parts.push(geo73Txt(320, 428, 'the 40° line cuts the circle again at D: a secant, not a tangent', 11.5, c73.teal))
   return geo73Svg(640, 445, aria, parts)
 }
@@ -4496,7 +4496,7 @@ const geo74Txt = (
   x: number, y: number, s: string,
   size = 13, color = c74.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f74}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f74}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo74Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -5762,7 +5762,7 @@ const geo75Txt = (
   x: number, y: number, s: string,
   size = 13, color = c75.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f75}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f75}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo75Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -5930,7 +5930,7 @@ const geo75SignCensus = (aria: string): string => {
   parts.push(geo75Txt(508, 148, 'd = 13 → pow = +144', 12, c75.red, 'middle'))
   parts.push(geo75Txt(208, 58, 'T', 12, c75.amber, 'middle'))
   parts.push(geo75Txt(400, 96, 'PT = √144 = 12', 12, c75.amber, 'middle'))
-  parts.push(geo75Txt(320, 344, 'inside d < r → pow < 0 · on d = r → pow = 0 · outside d > r → pow > 0', 12.5, c75.teal, 'middle'))
+  parts.push(geo75Txt(320, 344, 'inside d &lt; r → pow &lt; 0 · on d = r → pow = 0 · outside d > r → pow > 0', 12.5, c75.teal, 'middle'))
   return geo75Svg(640, 360, aria, parts)
 }
 
@@ -6979,7 +6979,7 @@ const geo76Txt = (
   x: number, y: number, s: string,
   size = 13, color = c76.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f76}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f76}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo76Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -7308,11 +7308,11 @@ const geo76Sine = (aria: string): string => {
   parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.8))
   parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.8))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink))
-  parts.push(geo76Txt(404, 244, 'A (0°)', 12, c76.ink, 'start'))
+  parts.push(geo76Txt(404, 228, 'A (0°)', 12, c76.ink, 'start'))
   parts.push(geo76Txt(383, 158, 'B (30°)', 12, c76.ink, 'start'))
   parts.push(geo76Txt(240, 74, 'C (90°)', 12, c76.ink, 'middle'))
   parts.push(geo76Txt(331, 390, 'D (−60°)', 12, c76.ink, 'start'))
-  parts.push(geo76Txt(383.0, 184.8, 'AB = 2 sin 15°', 12, c76.teal, 'start'))
+  parts.push(geo76Txt(383.0, 174, 'AB = 2 sin 15°', 12, c76.teal, 'start'))
   parts.push(geo76Txt(330, 106, 'BC = 2 sin 30° = 1', 12, c76.green, 'start'))
   parts.push(geo76Txt(208, 262, 'CD = 2 sin 75°', 12, c76.teal, 'end'))
   parts.push(geo76Txt(367.0, 330.3, 'DA = 2 sin 30° = 1', 12, c76.green, 'start'))
@@ -7367,7 +7367,7 @@ const geo76Ineq = (aria: string): string => {
   parts.push(geo76Txt(464, 248, 'BD = 1', 11.5, c76.orange, 'middle'))
   parts.push(geo76Txt(470, 60, 'FLEXED 60°: THE RHOMBUS (STRICT)', 13, c76.red, 'middle', '700'))
   parts.push(geo76Txt(470, 86, 'the same four sides, flexed', 12, c76.teal, 'middle'))
-  parts.push(geo76Txt(470, 396, '√3 ≈ 1.7320508 < 2 — STRICT', 12.5, c76.red, 'middle', '700'))
+  parts.push(geo76Txt(470, 396, '√3 ≈ 1.7320508 &lt; 2 — STRICT', 12.5, c76.red, 'middle', '700'))
   parts.push(geo76Txt(320, 420, 'same sides, two flexes — equality iff the four points are concyclic', 12.5, c76.teal))
   return geo76Svg(640, 430, aria, parts)
 }
@@ -7491,7 +7491,7 @@ const geo76SolChase = (aria: string): string => {
   parts.push(geo76Txt(242.25, 115, 'CD = 3', 12, c76.teal, 'middle'))
   parts.push(geo76Txt(94, 208, 'DA = 5', 12, c76.teal, 'end'))
   parts.push(geo76Txt(205, 205, 'AC ≈ 6.3971', 12, c76.amber, 'middle'))
-  parts.push(geo76Txt(315.1, 172.5, 'BD ≈ 5.9402', 12, c76.orange, 'start'))
+  parts.push(geo76Txt(370, 172.5, 'BD ≈ 5.9402', 12, c76.orange, 'end'))
   parts.push(geo76Txt(380, 150, 'Ptolemy twice:', 12.5, c76.ink, 'start'))
   parts.push(geo76Txt(380, 174, 'AC·BD = 6·3 + 4·5 = 38', 12.5, c76.amber, 'start'))
   parts.push(geo76Txt(380, 198, 'cos B = 3/13', 12, c76.teal, 'start'))
@@ -7527,9 +7527,9 @@ const geo76SolFlex = (aria: string): string => {
   parts.push(geo76Txt(360, 190, 'sides 4, 3, 4, 3:', 12.5, c76.ink, 'start'))
   parts.push(geo76Txt(360, 216, 'rectangle: 25 = 25', 12.5, c76.green, 'start'))
   parts.push(geo76Txt(360, 246, '60° flex:', 12.5, c76.ink, 'start'))
-  parts.push(geo76Txt(360, 272, '21.9317122 < 25', 12.5, c76.red, 'start'))
+  parts.push(geo76Txt(360, 272, '21.9317122 &lt; 25', 12.5, c76.red, 'start'))
   parts.push(geo76Txt(360, 300, 'equality iff cyclic', 12.5, c76.teal, 'start'))
-  parts.push(geo76Txt(240, 320, 'the 60° flex: √37 · √13 = √481 ≈ 21.9317122 < 25', 12, c76.teal, 'middle'))
+  parts.push(geo76Txt(240, 320, 'the 60° flex: √37 · √13 = √481 ≈ 21.9317122 &lt; 25', 12, c76.teal, 'middle'))
   return geo76Svg(580, 350, aria, parts)
 }
 
@@ -7864,13 +7864,13 @@ export const lessonGeo706: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The inequality makes Ptolemy a CYCLICITY TEST, the partner to Lesson 7.4\u2019s opposite-angle test: compute the two readings; if they come out equal, the quadrilateral is cyclic; if the diagonal product comes out strictly less, it is not — and no quadrilateral can ever make the diagonal product come out GREATER. Watch the test work on a parallelogram: a $3 \\times 4$ rectangle (cyclic) reads $25 = 16 + 9$: equality. Flex the same four sides to a $60^\\circ$ parallelogram: the engine measures diagonals $\\sqrt{37} \\approx 6.0827625$ and $\\sqrt{13} \\approx 3.6055513$, product $\\sqrt{481} \\approx 21.9317122 < 25$ — strictly less, so not cyclic, exactly as 7.4 promised (a parallelogram is cyclic iff it is a rectangle). The engine\u2019s brute sweep makes the converse just as solid: among all quadrilaterals with given four sides, the cyclic one is the unique equality case — the unique maximiser of the diagonal product, the sibling of 7.4\u2019s maximality theorem for area.',
+      text: 'The inequality makes Ptolemy a CYCLICITY TEST, the partner to Lesson 7.4\u2019s opposite-angle test: compute the two readings; if they come out equal, the quadrilateral is cyclic; if the diagonal product comes out strictly less, it is not — and no quadrilateral can ever make the diagonal product come out GREATER. Watch the test work on a parallelogram: a $3 \\times 4$ rectangle (cyclic) reads $25 = 16 + 9$: equality. Flex the same four sides to a $60^\\circ$ parallelogram: the engine measures diagonals $\\sqrt{37} \\approx 6.0827625$ and $\\sqrt{13} \\approx 3.6055513$, product $\\sqrt{481} \\approx 21.9317122 &lt; 25$ — strictly less, so not cyclic, exactly as 7.4 promised (a parallelogram is cyclic iff it is a rectangle). The engine\u2019s brute sweep makes the converse just as solid: among all quadrilaterals with given four sides, the cyclic one is the unique equality case — the unique maximiser of the diagonal product, the sibling of 7.4\u2019s maximality theorem for area.',
     },
     {
       kind: 'callout',
       tone: 'theorem',
       title: 'Ptolemy\u2019s inequality (every quadrilateral)',
-      text: 'For any four points $A$, $B$, $C$, $D$: $AC \\cdot BD \\leq AB \\cdot CD + BC \\cdot DA$, with equality if and only if the four points are concyclic (or collinear) in cyclic order. The witnesses: square $2 = 2$ (equality, cyclic); $60^\\circ$ rhombus $\\sqrt{3} \\approx 1.7320508 < 2$ and at side 5: $25\\sqrt{3} \\approx 43.3012702 < 50$ (strict, not cyclic); $3 \\times 4$ rectangle $25 = 16 + 9$ (equality) against its $60^\\circ$ flex $\\sqrt{481} \\approx 21.9317122 < 25$ (strict). Engine audit: 2000 random quadrilaterals strictly below, 2000 concyclic quadruples exactly equal, zero violations.',
+      text: 'For any four points $A$, $B$, $C$, $D$: $AC \\cdot BD \\leq AB \\cdot CD + BC \\cdot DA$, with equality if and only if the four points are concyclic (or collinear) in cyclic order. The witnesses: square $2 = 2$ (equality, cyclic); $60^\\circ$ rhombus $\\sqrt{3} \\approx 1.7320508 < 2$ and at side 5: $25\\sqrt{3} \\approx 43.3012702 < 50$ (strict, not cyclic); $3 \\times 4$ rectangle $25 = 16 + 9$ (equality) against its $60^\\circ$ flex $\\sqrt{481} \\approx 21.9317122 &lt; 25$ (strict). Engine audit: 2000 random quadrilaterals strictly below, 2000 concyclic quadruples exactly equal, zero violations.',
     },
     {
       kind: 'para',
@@ -7955,7 +7955,7 @@ export const lessonGeo706: Lesson = {
       kind: 'formula',
       name: 'Ptolemy\u2019s inequality (every quadrilateral)',
       latex: 'AC \\cdot BD \\leq AB \\cdot CD + BC \\cdot DA',
-      note: 'equality iff the four points are concyclic (cyclic order) — witnesses: 60° rhombus √3 ≈ 1.7320508 < 2 (side 1) and 25√3 ≈ 43.3012702 < 50 (side 5); the 3×4 flex √481 ≈ 21.9317122 < 25; engine sweep 2000/2000 strict, 2000/2000 cyclic equalities',
+      note: 'equality iff the four points are concyclic (cyclic order) — witnesses: 60° rhombus √3 ≈ 1.7320508 &lt; 2 (side 1) and 25√3 ≈ 43.3012702 < 50 (side 5); the 3×4 flex √481 ≈ 21.9317122 &lt; 25; engine sweep 2000/2000 strict, 2000/2000 cyclic equalities',
     },
     {
       kind: 'formula',
@@ -7987,7 +7987,7 @@ export const lessonGeo706: Lesson = {
         { term: 'Cyclic order', def: 'The naming of a polygon\u2019s vertices in their order around the circle. Ptolemy\u2019s identity is married to it: the same four points named in a scrambled order pair the wrong chords and the sentence fails. A point placed BEFORE the first (at $-b$, say) still counts.' },
         { term: 'Golden ratio', def: 'The number $\\varphi = (1+\\sqrt{5})/2 = 1.6180340$, defined by $\\varphi^2 = 1 + \\varphi$. Ptolemy DERIVES it: the diagonal of the unit regular pentagon satisfies $d^2 = 1 + d$, so $d = \\varphi$; the golden rectangle (φ × 1 minus its square) repeats the ratio since $\\varphi - 1 = 1/\\varphi \\approx 0.6180340$.' },
         { term: 'Chord engine', def: 'The formula $c = 2R\\sin(\\theta/2)$ for a chord subtending central angle $\\theta$. Witnesses: $60^\\circ \\to R$ (hexagon side = radius), $90^\\circ \\to \\sqrt{2}R \\approx 1.4142136R$, $120^\\circ \\to \\sqrt{3}R \\approx 1.7320508R$, $180^\\circ \\to 2R$. It converts Ptolemy into trigonometry.' },
-        { term: 'Ptolemy\u2019s inequality', def: 'For ANY four points: $AC \\cdot BD \\leq AB \\cdot CD + BC \\cdot DA$, with equality iff concyclic in cyclic order — the maximal case. Witnesses: the $60^\\circ$ rhombus $\\sqrt{3} \\approx 1.7320508 < 2$; its side-5 cousin $25\\sqrt{3} \\approx 43.3012702 < 50$; the flexed $3\\times4$ parallelogram $\\sqrt{481} \\approx 21.9317122 < 25$.' },
+        { term: 'Ptolemy\u2019s inequality', def: 'For ANY four points: $AC \\cdot BD \\leq AB \\cdot CD + BC \\cdot DA$, with equality iff concyclic in cyclic order — the maximal case. Witnesses: the $60^\\circ$ rhombus $\\sqrt{3} \\approx 1.7320508 < 2$; its side-5 cousin $25\\sqrt{3} \\approx 43.3012702 < 50$; the flexed $3\\times4$ parallelogram $\\sqrt{481} \\approx 21.9317122 &lt; 25$.' },
         { term: 'Sine-addition formula', def: '$\\sin(a+b) = \\sin a \\cos b + \\cos a \\sin b$ — Ptolemy\u2019s theorem on the unit-circle seat $C(-2b), A(0^\\circ), B(2a), D(180^\\circ)$, divided by 4. Witness: $\\sin 90^\\circ = 1 = 0.25 + 0.75$ at $a = 30^\\circ$, $b = 60^\\circ$; the four points $0^\\circ, 30^\\circ, 90^\\circ, -60^\\circ$ carry the numeric run.' },
         { term: 'Diagonal chase', def: 'The exam register move: four known sides of a cyclic quadrilateral force both diagonals — first diagonal by the supplementary-angle run ($\\cos B = 3/13$ on the 6-4-3-5 witness), second by Ptolemy ($BD = 38/AC \\approx 5.9401780$), cross-checked by a second independent run ($BD^2 = 247/7$).' },
         { term: 'Brahmagupta\u2013Ptolemy handshake', def: 'The two great cyclic-quad laws hold simultaneously: on the 5-6-7-8 quadrilateral Brahmagupta gives area $4\\sqrt{105} \\approx 40.9878031$ (7.4) while Ptolemy gives $AC \\cdot BD = 83$ with $AC \\approx 8.8960404$, $BD \\approx 9.3299936$ — area inside, diagonals crossing, shape pinned.' },
@@ -8041,7 +8041,7 @@ export const lessonGeo706: Lesson = {
           options: [
             '√3 = 2 — every rhombus is cyclic, so equality',
             '√3 > 2 — the inequality reverses for obtuse angles',
-            '√3 ≈ 1.7320508 < 2, strictly less: the 60° flex is not cyclic — equality would force the square',
+            '√3 ≈ 1.7320508 &lt; 2, strictly less: the 60° flex is not cyclic — equality would force the square',
             '2 − √3 ≈ 0.2679492 is the area of the rhombus',
             'the inequality cannot be applied without the diagonals',
           ],
@@ -8233,13 +8233,13 @@ export const lessonGeo706: Lesson = {
                 'Sol. Coordinates: $A = (0, 0)$, $B = (4, 0)$, $D = (3\\cos 60^\\circ, 3\\sin 60^\\circ) = (1.5, 2.5980762)$, $C = B + D = (5.5, 2.5980762)$.',
                 'Diagonal $AC$: from $(0,0)$ to $(5.5, 2.5980762)$: $\\sqrt{30.25 + 6.75} = \\sqrt{37} \\approx 6.0827625$.',
                 'Diagonal $BD$: from $(4, 0)$ to $(1.5, 2.5980762)$: $\\sqrt{6.25 + 6.75} = \\sqrt{13} \\approx 3.6055513$.',
-                'Ptolemy\u2019s inequality: $AC \\cdot BD = \\sqrt{37} \\cdot \\sqrt{13} = \\sqrt{481} \\approx 21.9317122$ against $AB \\cdot CD + BC \\cdot DA = 4 \\cdot 4 + 3 \\cdot 3 = 25$: $21.9317122 < 25$, STRICTLY less.',
+                'Ptolemy\u2019s inequality: $AC \\cdot BD = \\sqrt{37} \\cdot \\sqrt{13} = \\sqrt{481} \\approx 21.9317122$ against $AB \\cdot CD + BC \\cdot DA = 4 \\cdot 4 + 3 \\cdot 3 = 25$: $21.9317122 &lt; 25$, STRICTLY less.',
                 'Verdict: not cyclic (a parallelogram is cyclic iff it is a rectangle); the same four sides as the 3×4 rectangle — which reads $25 = 16 + 9$ with equality — lose about 3.07 units of diagonal product in the flex.',
               ],
-              answer: 'AC·BD = √481 ≈ 21.9317122 < 25, strictly — the 60° flex is not cyclic',
+              answer: 'AC·BD = √481 ≈ 21.9317122 &lt; 25, strictly — the 60° flex is not cyclic',
               figures: [
                 {
-                  caption: 'The flex drill for Exercise 12: the 3×4 parallelogram at 60° with diagonals √37 ≈ 6.0828 and √13 ≈ 3.6056 — product √481 ≈ 21.9317122 < 25, against the cyclic rectangle\u2019s 25 = 25.',
+                  caption: 'The flex drill for Exercise 12: the 3×4 parallelogram at 60° with diagonals √37 ≈ 6.0828 and √13 ≈ 3.6056 — product √481 ≈ 21.9317122 &lt; 25, against the cyclic rectangle\u2019s 25 = 25.',
                   svg: geo76SolFlex('Solution diagram: the three-by-four parallelogram flexed to sixty degrees with both diagonals drawn, beside the ghost of the cyclic rectangle; the product is strictly below twenty-five.'),
                 },
               ],
@@ -8281,11 +8281,11 @@ export const lessonGeo706: Lesson = {
               solution: [
                 'Sol. The sides: $AB = 4$; $CD = |(5.5 - 1.5, 0)| = 4$; $BC = \\sqrt{(5.5-4)^2 + 2.5980762^2} = \\sqrt{2.25 + 6.75} = \\sqrt{9} = 3$; $DA = \\sqrt{1.5^2 + 2.5980762^2} = \\sqrt{9} = 3$ — a parallelogram with sides 4, 3, 4, 3.',
                 'The diagonals: $AC = \\sqrt{5.5^2 + 2.5980762^2} = \\sqrt{30.25 + 6.75} = \\sqrt{37} \\approx 6.0827625$; $BD = \\sqrt{(4 - 1.5)^2 + 2.5980762^2} = \\sqrt{6.25 + 6.75} = \\sqrt{13} \\approx 3.6055513$.',
-                'Ptolemy\u2019s inequality: $AC \\cdot BD = \\sqrt{37} \\cdot \\sqrt{13} = \\sqrt{481} \\approx 21.9317122$ against $AB \\cdot CD + BC \\cdot DA = 16 + 9 = 25$: $21.9317122 < 25$, STRICTLY less — the quadrilateral is NOT cyclic.',
+                'Ptolemy\u2019s inequality: $AC \\cdot BD = \\sqrt{37} \\cdot \\sqrt{13} = \\sqrt{481} \\approx 21.9317122$ against $AB \\cdot CD + BC \\cdot DA = 16 + 9 = 25$: $21.9317122 &lt; 25$, STRICTLY less — the quadrilateral is NOT cyclic.',
                 'The re-flex: the same four sides 4, 3, 4, 3 laid out as the 3×4 RECTANGLE have both diagonals equal to 5, and Ptolemy reads $5 \\cdot 5 = 25 = 16 + 9$ — EQUALITY, because the rectangle is cyclic.',
-                'The conclusion, in full: the diagonal product 21.9317122 < 25 convicts the 60° flex; the maximal flex (the cyclic one) restores equality — Ptolemy\u2019s inequality with equality iff cyclic, witnessed on one pair of quadrilaterals that share their sides.',
+                'The conclusion, in full: the diagonal product 21.9317122 &lt; 25 convicts the 60° flex; the maximal flex (the cyclic one) restores equality — Ptolemy\u2019s inequality with equality iff cyclic, witnessed on one pair of quadrilaterals that share their sides.',
               ],
-              answer: 'AC·BD ≈ 21.9317122 < 25 = AB·CD + BC·DA, strictly: not cyclic; the 3×4 rectangle re-flex restores 25 = 25 — equality iff cyclic',
+              answer: 'AC·BD ≈ 21.9317122 &lt; 25 = AB·CD + BC·DA, strictly: not cyclic; the 3×4 rectangle re-flex restores 25 = 25 — equality iff cyclic',
             },
           ],
         },
@@ -8327,7 +8327,7 @@ const geo77Txt = (
   x: number, y: number, s: string,
   size = 12, color = c77.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f77}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f77}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo77Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -9646,7 +9646,7 @@ const geo78Txt = (
   x: number, y: number, s: string,
   size = 13, color = c78.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f78}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f78}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo78Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -9768,7 +9768,7 @@ const geo78ThreeCentres = (aria: string): string => {
   parts.push(geo78Txt(300, 436, 'medians: G (8/3, 4/3)', 11.5, c78.amber, 'start'))
   parts.push(geo78Txt(470, 436, 'bisectors: O (3, 1)', 11.5, c78.green, 'start'))
   parts.push(geo78Txt(320, 458, 'two lines per family locate the centre; the third is forced to follow', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -9799,7 +9799,7 @@ const geo78Altitudes = (aria: string): string => {
   parts.push(geo78Txt(200, 256, 'H (2, 2)', 11.5, c78.red, 'start', '700'))
   parts.push(geo78Txt(320, 456, 'AC has slope 2 so the altitude from B has slope −1/2;', 12, c78.teal))
   parts.push(geo78Txt(320, 469, 'AB is horizontal so the altitude from C is x = 2; they meet at H (2, 2)', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -9833,7 +9833,7 @@ const geo78Circum = (aria: string): string => {
   parts.push(geo78Txt(208, 224, '√10', 11.5, c78.orange, 'end'))
   parts.push(geo78Txt(320, 456, 'the bisector of AB (x = 3) and of AC (through (1, 2), slope −1/2)', 12, c78.teal))
   parts.push(geo78Txt(320, 469, 'meet at O (3, 1); OA = OB = OC = √10 ≈ 3.1622777', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -9864,7 +9864,7 @@ const geo78EulerLine = (aria: string): string => {
   parts.push(geo78Txt(248, 310, '1', 11.5, c78.amber, 'start'))
   parts.push(geo78Txt(216, 278, '2', 11.5, c78.red, 'start'))
   parts.push(geo78Txt(325.7, 463.7, 'OG = (−1/3, 1/3), GH = (−2/3, 2/3) = 2 × OG — the ratio 1 : 2, with N waiting', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -9899,7 +9899,7 @@ const geo78Vector = (aria: string): string => {
   parts.push(geo78Txt(486, 284, 'h = (2, 2)', 11.5, c78.red, 'start'))
   parts.push(geo78Txt(486, 304, '3g − 2o = h', 11.5, c78.ink, 'start', '700'))
   parts.push(geo78Txt(320, 458, '3g = (8, 4); subtract 2o = (6, 2) and you land on h = (2, 2): H = 3G − 2O', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -9949,7 +9949,7 @@ const geo78NinePoints = (aria: string): string => {
   parts.push(geo78Txt(491.7, 213.7, '(midpoints to H)', 11, c78.teal, 'start'))
   parts.push(geo78Txt(320, 456, 'all nine points in place — the dashed circle they share', 12, c78.teal))
   parts.push(geo78Txt(320, 469, 'is the nine-point circle: centre N (2.5, 1.5), radius √10/2 ≈ 1.5811388', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -9990,7 +9990,7 @@ const geo78NPCircle = (aria: string): string => {
   parts.push(geo78Txt(320, 246, 'R = √10', 11.5, c78.orange, 'start'))
   parts.push(geo78Txt(229.5, 178.3, 'R/2 = √10/2', 11.5, c78.green, 'start'))
   parts.push(geo78Txt(320, 458, 'centre N (2.5, 1.5), the midpoint of OH; radius √10/2 ≈ 1.5811388 = R/2', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -10031,7 +10031,7 @@ const geo78Homothety = (aria: string): string => {
   parts.push(geo78Txt(247.5, 169.8, 'scale −1/2', 11, c78.amber, 'start'))
   parts.push(geo78Txt(320, 456, 'homothety H scale 1/2 → the Euler-midpoint circle; homothety G scale −1/2 →', 12, c78.teal))
   parts.push(geo78Txt(320, 469, 'the side-midpoint circle — 3G = H + 2O makes the two images ONE circle', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -10115,7 +10115,7 @@ const geo78Panels = (aria: string): string => {
   }
   parts.push(geo78Txt(320, 448, 'nothing was special about the witness:', 12, c78.teal))
   parts.push(geo78Txt(320, 462, 'every triangle owns its Euler line and its nine-point circle', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -10128,10 +10128,14 @@ const geo78Feuerbach = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo78Txt(320, 22, 'FEUERBACH\u2019S THEOREM: STATED HERE, WITNESSED HERE, PROVED LATER', 13, c78.ink, 'middle', '700'))
   parts.push(geo78Poly([[px(0), py(0)], [px(6), py(0)], [px(2), py(4)]], c78.paper, 0.5, c78.mid, 2))
-  // incircle, nine-point circle, three excircles
-  parts.push(geo78Circ(px(8.0645), py(4.9841), 4.9841 * u, c78.orange, 2, '6 5'))
-  parts.push(geo78Circ(px(-2.0645), py(3.3404), 3.3404 * u, c78.orange, 2, '6 5'))
-  parts.push(geo78Circ(px(3.5924), py(-5.8126), 5.8126 * u, c78.orange, 2, '6 5'))
+  // incircle, nine-point circle, three excircles (the excircles are clipped
+  // to the plate: they are huge dashed witnesses, not page-filling circles)
+  parts.push(`<defs><clipPath id="feuerClip"><rect x="0" y="0" width="640" height="480"/></clipPath></defs>`)
+  parts.push(`<g clip-path="url(#feuerClip)">` +
+    geo78Circ(px(8.0645), py(4.9841), 4.9841 * u, c78.orange, 2, '6 5') +
+    geo78Circ(px(-2.0645), py(3.3404), 3.3404 * u, c78.orange, 2, '6 5') +
+    geo78Circ(px(3.5924), py(-5.8126), 5.8126 * u, c78.orange, 2, '6 5') +
+    `</g>`)
   parts.push(geo78Circ(px(2.4076), py(1.4880), 1.4880 * u, c78.amber, 2.2))
   parts.push(geo78Circ(px(2.5), py(1.5), (Math.sqrt(10) / 2) * u, c78.green, 2.6))
   // tangency points
@@ -10153,16 +10157,21 @@ const geo78Feuerbach = (aria: string): string => {
   // the ×8 zoom inset on the tangency
   parts.push(`<rect x="470" y="150" width="160" height="130" fill="${c78.panel2}" stroke="${c78.sep}" stroke-width="1.5"/>`)
   parts.push(geo78Txt(515.7, 170.3, '×8 zoom at F', 11, c78.ink, 'middle', '700'))
-  parts.push(geo78Arc(722.5, 192.6, 173.9, 3.06, 4.79, c78.green, 2.2))
-  parts.push(geo78Arc(712.3, 193.9, 163.7, 3.05, 4.8, c78.amber, 2))
+  // the inset is a true 8x zoom about F: both circle centres and radii are
+  // scaled from the witness, so the two circles kiss at F exactly as claimed
+  const zf = 8
+  const nC: [number, number] = [550 + (2.5 - 0.932) * zf, 215 - (1.5 - 1.296) * zf]
+  const iC: [number, number] = [550 + (2.4076 - 0.932) * zf, 215 - (1.488 - 1.296) * zf]
+  parts.push(geo78Circ(nC[0], nC[1], (Math.sqrt(10) / 2) * zf, c78.green, 2.2))
+  parts.push(geo78Circ(iC[0], iC[1], 1.488 * zf, c78.amber, 2))
   parts.push(geo78Dot(550, 215, c78.red, 3.5))
-  parts.push(geo78Txt(470.8, 184.8, 'nine-point', 11, c78.green, 'start'))
-  parts.push(geo78Txt(478, 200, 'circle', 11, c78.green, 'start'))
-  parts.push(geo78Txt(478, 262, 'incircle', 11, c78.amber, 'start'))
-  parts.push(geo78Txt(544, 240, 'the Feuerbach point', 11, c78.ink, 'end'))
+  parts.push(geo78Txt(476, 184.8, 'nine-point', 11, c78.green, 'start'))
+  parts.push(geo78Txt(476, 200, 'circle', 11, c78.green, 'start'))
+  parts.push(geo78Txt(476, 262, 'incircle', 11, c78.amber, 'start'))
+  parts.push(geo78Txt(622, 240, 'the Feuerbach point', 11, c78.ink, 'end'))
   parts.push(geo78Txt(320, 452, 'Feuerbach (stated, proved in the trigonometry book): the nine-point circle', 12, c78.teal))
-  parts.push(geo78Txt(331.1, 480.3, 'touches the incircle at F and all three excircles: |NI| = R/2 − r, witnessed', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  parts.push(geo78Txt(331.1, 468, 'touches the incircle at F and all three excircles: |NI| = R/2 − r, witnessed', 12, c78.teal))
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -10197,7 +10206,7 @@ const geo78SolCentres = (aria: string): string => {
   parts.push(geo78Txt(174, 204, '(24/13, 36/13)', 11, c78.amber, 'start'))
   parts.push(geo78Txt(320, 452, 'H at the right angle, O the hypotenuse midpoint (3, 2), G the average (2, 4/3),', 12, c78.teal))
   parts.push(geo78Txt(320, 466, 'N = (1.5, 1); the circle of radius √13/2 ≈ 1.8027756 carries the nine points', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -10226,7 +10235,7 @@ const geo78SolEuler = (aria: string): string => {
   parts.push(geo78Txt(150, 300, '|GN| = √2/6', 11.5, c78.ink, 'end'))
   parts.push(geo78Txt(320, 456, 'the ratio chase: |OG| = √2/3 ≈ 0.4714045 and |GH| = 2√2/3 ≈ 0.9428090 —', 12, c78.teal))
   parts.push(geo78Txt(320, 469, 'exactly 1 : 2; |OH| = √2 ≈ 1.4142136 = 3|OG| and |GN| = √2/6 ≈ 0.2357023', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -10267,7 +10276,7 @@ const geo78SolSecond = (aria: string): string => {
   parts.push(geo78Txt(88, 296, '(0.5, 1.5)', 11, c78.red, 'end'))
   parts.push(geo78Txt(320, 456, 'O (2, 1), G (5/3, 1), H (1, 1), N (1.5, 1) — one line, the Euler line rerun', 12, c78.teal))
   parts.push(geo78Txt(320, 469, 'R = √5 ≈ 2.2360680; all nine points at distance² 1.25 = 5/4 from N', 12, c78.teal))
-  return geo78Svg(640, 470, aria, parts)
+  return geo78Svg(640, 480, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
