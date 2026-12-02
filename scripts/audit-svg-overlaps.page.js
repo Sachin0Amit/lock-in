@@ -83,6 +83,31 @@
       for (i = 0; i <= 12; i++) { pts.push([x, y + (h * i) / 12]); pts.push([x + w, y + (h * i) / 12]); }
       geoms.push({ gi: gi, kind: 'rect', x: x, y: y, w: w, h: h, pts: pts, el: rc });
     });
+    Array.prototype.forEach.call(svg.querySelectorAll('ellipse'), function (el, gi) {
+      var cx = el.cx.baseVal.value, cy = el.cy.baseVal.value,
+          rx = el.rx.baseVal.value, ry = el.ry.baseVal.value;
+      var pts = [];
+      for (var i = 0; i < 72; i++) {
+        var a = (i / 72) * 2 * Math.PI;
+        pts.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]);
+      }
+      geoms.push({ gi: gi, kind: 'ellipse', pts: pts, el: el });
+    });
+    var samplePoly = function (el, kind) {
+      var raw = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number);
+      var vs = [];
+      for (var i = 0; i + 1 < raw.length; i += 2) vs.push([raw[i], raw[i + 1]]);
+      var pts = [];
+      for (var s = 0; s < vs.length - 1; s++) {
+        var ax = vs[s][0], ay = vs[s][1], bx = vs[s + 1][0], by = vs[s + 1][1];
+        var n = Math.max(6, Math.ceil(Math.hypot(bx - ax, by - ay) / 2.5));
+        for (var k = 0; k < n; k++) pts.push([ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n]);
+      }
+      if (vs.length) pts.push(vs[vs.length - 1]);
+      geoms.push({ gi: geoms.length, kind: kind, pts: pts, el: el });
+    };
+    Array.prototype.forEach.call(svg.querySelectorAll('polygon'), function (el) { samplePoly(el, 'polygon'); });
+    Array.prototype.forEach.call(svg.querySelectorAll('polyline'), function (el) { samplePoly(el, 'polyline'); });
 
     var issues = [];
 
