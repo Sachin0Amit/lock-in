@@ -845,7 +845,7 @@ function fn102ExLadderSvg(): string {
   const x0 = 150, barH = 24, top = 52, dy = 32
   // scale kept so the widest rung (35 -> ends 406) and its value label
   // stay clear of the right-hand laws panel (x >= 440)
-  const w = (v: number) => 46 + v * 6
+  const w = (v: number) => 46 + v * 5.6
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The seed-5 ladder: rungs f of 1 through f of 7 take values 5, 10, 15, 20, 25, 30, 35, with f of 7 highlighted at 35.">`,
     fn102ArrowDef(),
@@ -877,12 +877,12 @@ function fn102Ex3CycleSvg(): string {
     { a: 30, v: '1/2' },
   ]
   const pos = (a: number) => ({ x: cx + R * Math.cos((a * Math.PI) / 180), y: cy + R * Math.sin((a * Math.PI) / 180) })
-  // each drawn arc passes the third node, so edge labels ride the CLEAR
-  // arc segments: f on the right gap, f-squared top-left, f-cubed bottom
+  // the three 164-degree arcs overlap; labels sit in the two gap sectors
+  // no arc crosses (f bottom-right, f-squared top-left, f-cubed bottom-left)
   const edge = [
-    { from: 0, to: 1, lab: 'f', labA: -11 },
-    { from: 1, to: 2, lab: 'f²', labA: 229 },
-    { from: 2, to: 0, lab: 'f³ = id', labA: 100 },
+    { from: 0, to: 1, lab: 'f', labA: 55 },
+    { from: 1, to: 2, lab: 'f²', labA: 240 },
+    { from: 2, to: 0, lab: 'f³ = id', labA: 122 },
   ]
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The order-3 machine 1 over (1 minus x): the witness 2 orbits 2 to −1 to 1/2 and back to 2 in three steps.">`,
@@ -2662,12 +2662,12 @@ function rv10R3CycleSvg(): string {
     { a: 30, v: '2/3' },
   ]
   const pos = (a: number) => ({ x: cx + R * Math.cos((a * Math.PI) / 180), y: cy + R * Math.sin((a * Math.PI) / 180) })
-  // each drawn arc passes the third node, so edge labels ride the CLEAR
-  // arc segments: f on the right gap, f-squared top-left, f-cubed bottom
+  // the three 164-degree arcs overlap; labels sit in the two gap sectors
+  // no arc crosses (f bottom-right, f-squared top-left, f-cubed bottom-left)
   const edge = [
-    { from: 0, to: 1, lab: 'f', labA: -11 },
-    { from: 1, to: 2, lab: 'f²', labA: 229 },
-    { from: 2, to: 0, lab: 'f³ = id', labA: 100 },
+    { from: 0, to: 1, lab: 'f', labA: 55 },
+    { from: 1, to: 2, lab: 'f²', labA: 240 },
+    { from: 2, to: 0, lab: 'f³ = id', labA: 122 },
   ]
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The order-3 machine 1 over (1 minus x) at the fresh witness 3: the orbit 3 to −1/2 to 2/3 and back to 3.">`,

@@ -140,6 +140,7 @@ function directVariationLineSvg(): string {
   s += '<line x1="70" y1="300" x2="700" y2="300" stroke="#16a34a" stroke-width="1.6" marker-end="url(#axisGreen12)"/>'
   s += '<line x1="90" y1="306" x2="90" y2="40" stroke="#16a34a" stroke-width="1.6" marker-end="url(#axisGreen12)"/>'
   // x ticks 0,2,4,6,8,10 -> px 90,206,322,438,554,670
+  s += '<circle cx="90" cy="300" r="3.5" fill="#16a34a"/>'
   for (const [t, px] of [[0, 90], [2, 206], [4, 322], [6, 438], [8, 554], [10, 670]] as [number, number][]) {
     s += `<line x1="${px}" y1="300" x2="${px}" y2="306" stroke="#16a34a" stroke-width="1.2"/>`
     s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="314" text-anchor="middle" font-family="serif" font-size="12" fill="#0f766e">${t}</text>`
@@ -167,7 +168,6 @@ function directVariationLineSvg(): string {
     s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="539" y="${py + 5}" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#0f766e">${chips[i]}</text>`
   }
   // the origin fingerprint note
-  s += '<circle cx="90" cy="300" r="3.5" fill="#16a34a"/>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="332" text-anchor="start" font-family="serif" font-size="12" fill="#dc2626">y = 7x + 3 misses the origin — the ratio y/x is not constant there (17 / 2 = 8.5, not 7)</text>'
   s += '</svg>'
   return s
