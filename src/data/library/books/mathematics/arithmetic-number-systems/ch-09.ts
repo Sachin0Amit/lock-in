@@ -260,7 +260,7 @@ function zeroTimelineSvg(): string {
   parts.push('<line x1="50" y1="210" x2="664" y2="210" stroke="#0d9488" stroke-width="2"/>')
   parts.push('<polygon points="670,210 660,205 660,215" fill="#0d9488"/>')
   // nodes: [year, x, above?, name, note]
-  const nodes: Array<[string, number, boolean, string, string]> = [
+  const nodes: Array<[string, number, boolean, string, string, number?]> = [
     ['458', 82, false, 'Lokavibhāga', 'śūnya in place value'],
     ['499', 109, true, 'Āryabhaṭa', '“place to place, ten times”'],
     ['628', 194, false, 'Brahmagupta', 'zero gets arithmetic'],

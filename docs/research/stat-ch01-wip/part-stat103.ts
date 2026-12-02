@@ -30,7 +30,7 @@ const stat1CTxt = (
   x: number, y: number, s: string,
   size = 13, color = c11.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r11(x)}" y="${r11(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r11(x)}" y="${r11(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const stat1CLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -72,7 +72,7 @@ const stat1CShape = (
   prof: Array<[number, number]>, fill: string, stroke: string,
 ): string => {
   const pts = prof.map(([t, h]) => `${r11(ox + t * w)},${r11(base - h)}`).join(' ')
-  return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>`
+  return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 }
 
 /** stacked dot strip: repeats stack upward from the axis at pitch px */

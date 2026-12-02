@@ -6,7 +6,7 @@ const f4 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4Svg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf4Txt = (x: number, y: number, s: string, size = 13, color = c4.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f4}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f4}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const pf4Line = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf4Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -60,9 +60,9 @@ export const lessonPf104: Lesson = {
       pf4Circle(80, 320, 5, c4.teal),
       pf4Txt(80, 338, 'observer', 11, c4.tealInk, 'middle'),
       pf4Line(120, 320, 135, 320, c4.orange, 2),
-      pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
       pf4Line(135, 320, 135, 298, c4.orange, 1.5),
-      pf4Box(150, 232, 250, 40, c4.panel2, c4.amber, 7),
+pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
+            pf4Box(150, 232, 250, 40, c4.panel2, c4.amber, 7),
       pf4Txt(275, 248, 'tan 36.87 = 3/4 = 0.75', 13, c4.amber, 'middle', '700'),
       pf4Txt(275, 265, 'h = 30 x 0.75 = 22.5 m', 12.5, c4.ink, 'middle'),
       pf4Line(480, 230, 480, 260, c4.sep, 2),
@@ -217,7 +217,7 @@ export const lessonPf104: Lesson = {
           pf4Line(60, 150, 200, 100, c4.amber, 2),
           pf4Txt(130, 168, '3-4-5 anchor', 11, c4.ink, 'middle'),
           pf4Txt(240, 122, 'tan = 3/4 = 0.75', 11.5, c4.orange, 'middle', '700'),
-          pf4Arrow(215, 122, 265, 122, c4.mid, 2),
+          pf4Arrow(215, 138, 265, 138, c4.mid, 2),
           pf4Txt(240, 108, 'scale x2', 10, c4.mid, 'middle'),
           pf4Line(265, 170, 465, 170, c4.ink, 2.5),
           pf4Line(465, 170, 465, 70, c4.green, 4.5),

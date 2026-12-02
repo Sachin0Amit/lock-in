@@ -38,7 +38,7 @@ const stat2CTxt = (
   x: number, y: number, s: string,
   size = 12, color = c21.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r2(x)}" y="${r2(y)}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r2(x)}" y="${r2(y)}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const stat2CLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -50,7 +50,7 @@ const stat2CDot = (x: number, y: number, color = c21.ink, r = 5): string =>
   `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r}" fill="${color}"/>`
 
 const stat2CRing = (x: number, y: number, color = c21.amber, r = 6): string =>
-  `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r}" fill="${c21.paper}" stroke="${color}" stroke-width="2.2"/>`
+  `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r}" fill="${c21.paper}" stroke="${color}" stroke-width="2"/>`
 
 const stat2CBar = (
   x: number, y: number, w: number, h: number,

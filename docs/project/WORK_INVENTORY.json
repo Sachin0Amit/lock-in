@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-02 10:00:41 (Asia/Kolkata)",
+  "generated": "2026-12-02 18:54:57 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -62732,13 +62732,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 555,
-      "totalLines": 333405,
+      "totalLines": 333523,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 292465,
+        "src/data/library (content model + books)": 292583,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -103246,6 +103246,938 @@
           "path": "WORKLOG.md",
           "add": 1,
           "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a5bd2308659cd13b0d81d048f1c74e9133b69841",
+      "short": "a5bd230",
+      "date": "2026-12-02 04:32",
+      "message": "figures lane RUN 10: FM lesson 3.2 fm-prime-numbers-factorisation enriched — Pass A body factor-trees re-audited (DOM 0 both states; VLM flagged dashed curves ending ~11px above the '2 · 2 · 3 · 5' text — fixed at source with recomputed curve endpoints y302, 23px clearance; re-audit DOM 0, VLM light 6/6 + dark PASS), Pass B paper-cut layered collage raster of the two trays (style slot 4; SHIP on attempt 3 after 2 rejects — corner-pyramid artifacts, then giant-curl scene; 5/5 VLM; honesty law: caption claims no exact tile counts) embedded after the opening mosaic-maker para, Pass C six solution SVGs (L1Q1 treaty sort shelves 1..12 with factor counts; L2Q1 sieve board 20-50 per-worker strikes + 7 green survivors incl. the solution's own 45=5x9 grouping; L2Q2 221 ladder five misses + HIT 13x17; L3Q1 twin atom panels 84/126 ringed shared atoms -> 42; L4Q2 prime-power staircase 7^0..7^4; L5Q1 divisor lattice 96 -> 12 cells) — every drawn value code-verified first (scripts/verify-fm-32-figures.py, 40 checks ALL OK), L4Q1/L5Q2/L6Q1 skipped deliberately (0-2/exercise discipline); gates tsc 0 FM (333 pre-existing other-lane wip), lint 0, pack verify PASS, route 200, KaTeX 329/0, DOM 0 all 7 figures expanded, VLM light+dark 7/7 PASS, e2e-fm-32 ALL PASS 1280+390+dark (quiz 5/5 intended 2/1/2/0/3, raster naturalWidth>0, 0 console errors, no overflow); ledgers appended (audit +9, SOURCE_LOG run-10 block, queue 3.2 -> 7 figures done, WORK_INVENTORY regenerated, pointer -> fm-highest-common-factor (3.3) styleCursor 5, DETAILED_LOG, WORKLOG run-10)",
+      "filesChanged": 9,
+      "insertions": 414,
+      "deletions": 24,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 15,
+          "del": 8
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 43,
+          "del": 6
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 41,
+          "del": 8
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-3-2-tiles-trays.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
+          "add": 288,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "2b2381f22b1bd706e86baebd60dfd46e9bc4b15f",
+      "short": "2b2381f",
+      "date": "2026-12-02 04:32",
+      "message": "figures lane RUN 10 push record: 5d22f69..a5bd230 synced (ls-remote verified) — pointer at fm-highest-common-factor (3.3), styleCursor 5",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7afac11262242c0cc9ee99e9e1062ed4ede83352",
+      "short": "7afac11",
+      "date": "2026-12-02 05:31",
+      "message": "GEOMETRY SVG AUDIT: 492 figures across ch.1-10 swept to 0 overlap/clip issues; arcs, secants, Feuerbach inset and 17 unescaped < labels fixed at source",
+      "filesChanged": 13,
+      "insertions": 376,
+      "deletions": 308,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-bot-dump-figs.ts",
+          "add": 3,
+          "del": 1
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.page.js",
+          "add": 17,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-01.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-02.ts",
+          "add": 21,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-03.ts",
+          "add": 38,
+          "del": 33
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-04.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-05.ts",
+          "add": 57,
+          "del": 34
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-06.ts",
+          "add": 51,
+          "del": 48
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-07.ts",
+          "add": 62,
+          "del": 53
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
+          "add": 45,
+          "del": 44
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-09.ts",
+          "add": 35,
+          "del": 35
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
+          "add": 17,
+          "del": 16
+        }
+      ]
+    },
+    {
+      "sha": "261dff040f51379b3420cb56f7fcddfc2f51bf9d",
+      "short": "261dff0",
+      "date": "2026-12-02 08:22",
+      "message": "GEOMETRY SVG AUDIT push record: 2b2381f..7afac11 synced (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 6,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8ef5b4fadad9ad672ff9a5355184e694b2ce8c39",
+      "short": "8ef5b4f",
+      "date": "2026-12-02 09:07",
+      "message": "acf76114-a9f6-48c3-b2cd-c8f831b03ccc",
+      "filesChanged": 7,
+      "insertions": 90,
+      "deletions": 68,
+      "files": [
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-06.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-07.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-08.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
+          "add": 40,
+          "del": 40
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-03.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-04.ts",
+          "add": 11,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-05.ts",
+          "add": 6,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3d78073323a14c75d09ca92742c3bc8473aaa31b",
+      "short": "3d78073",
+      "date": "2026-12-02 10:50",
+      "message": "SVG STYLE SWEEP bank: EA thin-line law applied to all 15 authored books (868 stroke-width remaps >2.5->2.0/2.5, halo+translucent exemptions); palette migration to warm house law (410 hexes — DLD blues wholesale, geometry blue/violet/indigo lesson palettes, 3 verifier allowed-sets synced); white paint-order halos on 9346 SVG texts (svgtag.py template-aware scanner); 25 strict-XML escapes (bare < in math labels, ATT&CK/C&D ampersands, &nbsp; entities); CF counting-strip duplicated row-label bug (256 detector issues); DLD 74/77 overlap fixes + 3 rotated-adjudicated; FM 34/34 overlap fixes (subagent reports)",
+      "filesChanged": 83,
+      "insertions": 9437,
+      "deletions": 9369,
+      "files": [
+        {
+          "path": "scripts-map-figs.ts",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book5-ch05.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch06.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book5-ch08.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/ch-01.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-01.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-02.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-03.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-01.ts",
+          "add": 239,
+          "del": 239
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-02.ts",
+          "add": 359,
+          "del": 355
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-03.ts",
+          "add": 507,
+          "del": 500
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-04.ts",
+          "add": 34,
+          "del": 34
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-05.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-06.ts",
+          "add": 18,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-07.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-08.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
+          "add": 509,
+          "del": 509
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-01.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-02.ts",
+          "add": 25,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-03.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-01.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-02.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-03.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-04.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-01.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-02.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-01.ts",
+          "add": 356,
+          "del": 356
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-02.ts",
+          "add": 120,
+          "del": 120
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-03.ts",
+          "add": 215,
+          "del": 215
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-04.ts",
+          "add": 206,
+          "del": 206
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-05.ts",
+          "add": 21,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-06.ts",
+          "add": 202,
+          "del": 201
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-07.ts",
+          "add": 227,
+          "del": 224
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-08.ts",
+          "add": 395,
+          "del": 395
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-09.ts",
+          "add": 564,
+          "del": 564
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-10.ts",
+          "add": 184,
+          "del": 184
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-01.ts",
+          "add": 109,
+          "del": 109
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-02.ts",
+          "add": 178,
+          "del": 178
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-03.ts",
+          "add": 230,
+          "del": 230
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-04.ts",
+          "add": 321,
+          "del": 321
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-05.ts",
+          "add": 166,
+          "del": 166
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-06.ts",
+          "add": 193,
+          "del": 193
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-07.ts",
+          "add": 133,
+          "del": 133
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-08.ts",
+          "add": 54,
+          "del": 54
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-09.ts",
+          "add": 49,
+          "del": 49
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-10.ts",
+          "add": 41,
+          "del": 41
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-01.ts",
+          "add": 46,
+          "del": 46
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-02.ts",
+          "add": 62,
+          "del": 62
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-03.ts",
+          "add": 83,
+          "del": 83
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-04.ts",
+          "add": 103,
+          "del": 103
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-05.ts",
+          "add": 73,
+          "del": 73
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-06.ts",
+          "add": 117,
+          "del": 117
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-07.ts",
+          "add": 76,
+          "del": 76
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-08.ts",
+          "add": 139,
+          "del": 139
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-09.ts",
+          "add": 214,
+          "del": 214
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-10.ts",
+          "add": 155,
+          "del": 155
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-11.ts",
+          "add": 71,
+          "del": 71
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-12.ts",
+          "add": 54,
+          "del": 54
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-01.ts",
+          "add": 215,
+          "del": 215
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-02.ts",
+          "add": 556,
+          "del": 556
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
+          "add": 286,
+          "del": 286
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-04.ts",
+          "add": 91,
+          "del": 91
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-05.ts",
+          "add": 187,
+          "del": 187
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-06.ts",
+          "add": 139,
+          "del": 139
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-07.ts",
+          "add": 65,
+          "del": 65
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-08.ts",
+          "add": 162,
+          "del": 162
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-09.ts",
+          "add": 188,
+          "del": 188
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-10.ts",
+          "add": 209,
+          "del": 209
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-11.ts",
+          "add": 145,
+          "del": 145
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-01.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-02.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-03.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-04.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-05.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-06.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-07.ts",
+          "add": 27,
+          "del": 27
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-09.ts",
+          "add": 27,
+          "del": 27
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
+          "add": 37,
+          "del": 37
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-01.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-02.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-01.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-01.ts",
+          "add": 6,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "ec261afc561f058df76f3e7db27c18f5f717c1b5",
+      "short": "ec261af",
+      "date": "2026-12-02 11:23",
+      "message": "CF overlap fixes complete: 20/20 (homoglyph advance fix, ladder strides, CLIP widenings, reorders) — agent re-sweep 0 issues across all 338 CF figures",
+      "filesChanged": 11,
+      "insertions": 122,
+      "deletions": 94,
+      "files": [
+        {
+          "path": "--full-page",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-04.ts",
+          "add": 15,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-05.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-08.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-01.ts",
+          "add": 28,
+          "del": 28
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-04.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-05.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-08.ts",
+          "add": 37,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-09.ts",
+          "add": 15,
+          "del": 11
+        }
+      ]
+    },
+    {
+      "sha": "01cc3a5701262995516aea8502ff071f624ce8f4",
+      "short": "01cc3a5",
+      "date": "2026-12-02 11:39",
+      "message": "Small-book overlap fixes round 1: ANS (cascade stride, fermat circle reorders, sign-test boxes, nibble/captions, timeline note stagger), EA (tick lift, grid respacing, sieve widened, corner-cut reorder, tab titles, dup label removed, door label), English (C2 rung restored + strikethrough reorders + frame-rect heights + locator last column + hours-span vb + border dots + gloss labels + comparative vb); detector CLIP now respects negative viewBox minX/minY",
+      "filesChanged": 14,
+      "insertions": 74,
+      "deletions": 72,
+      "files": [
+        {
+          "path": "scripts/audit-svg-overlaps.page.js",
+          "add": 7,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-01.ts",
+          "add": 10,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-02.ts",
+          "add": 19,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-03.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-05.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-07.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-08.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-09.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-03.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-04.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-05.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-10.ts",
+          "add": 1,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-12.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "9bf35cdbc900edb7e8c58358e469346359ad5f6b",
+      "short": "9bf35cd",
+      "date": "2026-12-02 11:54",
+      "message": "Small-book overlap fixes round 2: WH (calendar label stagger, Shiji stagger, periodisation, radiocarbon, travellers reorders, reform-jump strikes, Sahel/Polo reorders, Ashokan lift, Augustus line), anatomy (body labels after strips, mu-ladder end-anchor, panels, midclavicular 9ch->3ch bug, 12cm bar scale repair), physics (Eratosthenes clip group + label rescue, ladder values, flagpole arrow, tree reorder), mechanics (concurrency below dot, pulley arc/label, 0.24m along arm, incline note, F2 label), geometry (sol12 captions, C label, hinge 5, composite vb 400), chemistry (headers after circles, distillation caption, pencil baselines after baths, y-axis title), cell-bio (meat dot, clearance labels, harsh bar under box)",
+      "filesChanged": 12,
+      "insertions": 85,
+      "deletions": 81,
+      "files": [
+        {
+          "path": "src/data/library/books/biology/cell-biology/ch-01.ts",
+          "add": 8,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-01.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-01.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-02.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-01.ts",
+          "add": 31,
+          "del": 28
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-04.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-03.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-09.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-01.ts",
+          "add": 15,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-01.ts",
+          "add": 8,
+          "del": 9
+        }
+      ]
+    },
+    {
+      "sha": "e1d4a1251a059a59a9e296ada7ce4dbc178893bd",
+      "short": "e1d4a12",
+      "date": "2026-12-02 12:36",
+      "message": "AA overlap fixes complete: both ladder builders' connector geometry reordered before labels (19), 3-cycle edge labels re-seated on clear arc segments + cycles dropped 20px (10), 4-cycle centre labels lifted (4), log-stair base/height, fn102 ladder rescale, witness row staggered, synthesis sol4/5/6 + review ladders rescaled, row-47 boxes moved past strip, crossing label, squeeze arrow reorder, Gauss panel top-left, log-duel respacing; ch-03 rotated spine + ch-07 rotated axis-title adjudicated false positives (unrotated-bbox artifact)",
+      "filesChanged": 3,
+      "insertions": 57,
+      "deletions": 52,
+      "files": [
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-09.ts",
+          "add": 7,
+          "del": 10
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-10.ts",
+          "add": 49,
+          "del": 41
+        }
+      ]
+    },
+    {
+      "sha": "a9eaea7517e94675e612d5ae9d604c2111c599ea",
+      "short": "a9eaea7",
+      "date": "2026-12-02 12:40",
+      "message": "Final residual fixes: fn102 ladder 5.6 scale, both 3-cycle label angles into arc-free gaps, EA origin dot before ticks, WH Sahel label after route arrows, Ashokan shaft labels end-anchored",
+      "filesChanged": 4,
+      "insertions": 15,
+      "deletions": 15,
+      "files": [
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-01.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-10.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-12.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "66ff0a3bccaada5eb59d11b97e93d34c75f1cddd",
+      "short": "66ff0a3",
+      "date": "2026-12-02 12:42",
+      "message": "Last residuals: f-cubed label angle 110 (node-circle clearance), Ashokan shaft labels below the edicts box",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 4,
+      "files": [
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-01.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-10.ts",
+          "add": 2,
+          "del": 2
         }
       ]
     }

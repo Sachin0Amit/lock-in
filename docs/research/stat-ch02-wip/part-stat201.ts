@@ -31,7 +31,7 @@ const stat2ATxt = (
   x: number, y: number, s: string,
   size = 13, color = c21.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r21(x)}" y="${r21(y)}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r21(x)}" y="${r21(y)}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const stat2ALine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -43,7 +43,7 @@ const stat2ADot = (x: number, y: number, color = c21.ink, r = 4): string =>
   `<circle cx="${r21(x)}" cy="${r21(y)}" r="${r}" fill="${color}"/>`
 
 const stat2ARing = (x: number, y: number, color = c21.green, r = 10): string =>
-  `<circle cx="${r21(x)}" cy="${r21(y)}" r="${r}" fill="${c21.panel}" stroke="${color}" stroke-width="2.4"/>`
+  `<circle cx="${r21(x)}" cy="${r21(y)}" r="${r}" fill="${c21.panel}" stroke="${color}" stroke-width="2"/>`
 
 const stat2ABar = (
   x: number, y: number, w: number, h: number,

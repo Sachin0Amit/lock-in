@@ -30,7 +30,7 @@ const stat1ATxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c11.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r11(x)}" y="${r11(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r11(x)}" y="${r11(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const stat1ALine = (
   x1: number, y1: number, x2: number, y2: number,

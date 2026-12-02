@@ -6,7 +6,7 @@ const f3 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf3Svg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf3Txt = (x: number, y: number, s: string, size = 13, color = c3.ink, anchor = 'middle', weight = '600'): string =>
-  `<text x="${x}" y="${y}" font-family="${f3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const pf3Line = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -132,7 +132,8 @@ export const lessonPf103: Lesson = {
     { kind: 'para', text: 'The measurement\u2019s genius is what it did not need. No ruler long enough to span the two cities, no clock, no instrument beyond a shadow-casting pillar and a well: the parallel-ray assumption and the circle\u2019s fifty-fold division did the heavy lifting. The structure \u2014 one local angle, one arc distance, one circle relation \u2014 is the template for every indirect measurement this book performs, including the tool-kit lesson coming next. When lesson 1.4 measures a tree\u2019s height from its shadow it will run Eratosthenes\u2019 chain on a backyard scale, and later chapters run the same logic again: place the unknown in a ratio with something measurable.' },
     { kind: 'figure', caption: 'Eratosthenes\u2019 measurement: parallel noon rays, an overhead Sun at Syene, and a 7.2-degree shadow angle at Alexandria that divides the full circle fifty times.', svg: pf3Svg(640, 400, 'Eratosthenes geometry with parallel sun rays and the 7.2 degree shadow angle', [
       pf3Txt(320, 26, 'Two Cities, One Noon, One Angle', 16, c3.tealInk, 'middle', '700'),
-      pf3Circle(320, 1080, 810, c3.paper, c3.tealInk, 2.5),
+      '<defs><clipPath id="pf3erato"><rect x="0" y="0" width="640" height="400"/></clipPath></defs>',
+      '<g clip-path="url(#pf3erato)">' + pf3Circle(320, 1080, 810, c3.paper, c3.tealInk, 2.5) + pf3Line(240, 262, 320, 560, c3.mid, 2, '6 5') + pf3Line(470, 244, 320, 560, c3.mid, 2, '6 5') + '</g>',
       pf3Line(240, 271, 240, 60, c3.amber, 2),
       pf3Line(470, 253, 470, 60, c3.amber, 2),
       pf3Arrow(240, 120, 240, 262, c3.amber, 2),
@@ -146,10 +147,8 @@ export const lessonPf103: Lesson = {
       pf3Txt(470, 232, 'the well, Sun overhead', 10.5, c3.tealInk, 'middle'),
       pf3Txt(186, 310, 'Alexandria', 12.5, c3.ink, 'middle', '700'),
       pf3Txt(470, 292, 'Syene', 12.5, c3.ink, 'middle', '700'),
-      pf3Line(240, 262, 320, 560, c3.mid, 2, '6 5'),
-      pf3Line(470, 244, 320, 560, c3.mid, 2, '6 5'),
-      pf3Txt(320, 610, 'Earth\u2019s centre (off-map)', 10.5, c3.mid, 'middle'),
-      pf3Txt(238, 345, '7.2 deg', 12, c3.orange, 'middle', '700'),
+      pf3Txt(450, 368, 'Earth\u2019s centre (off-map)', 10.5, c3.mid, 'start'),
+      pf3Txt(196, 262, '7.2 deg', 12, c3.orange, 'middle', '700'),
       pf3Txt(320, 340, 'central angle between the cities = 7.2 deg = 360/50', 11.5, c3.orange, 'middle'),
       pf3Arrow(262, 300, 448, 300, c3.tealInk, 2.5),
       pf3Txt(355, 292, '5000 stadia apart', 11.5, c3.tealInk, 'middle'),

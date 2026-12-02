@@ -626,7 +626,7 @@ const anat1BSF2 = ({ aria }: { aria: string }): string => {
   // mu ladder: 0, 0.5, 1.0, 1.5, 2.0 x water with HU chips
   parts.push(anat1BRect(10, 10, 380, 170, c1B.paper, c1B.green, 1.4, 10))
   parts.push(anat1BLine(40, 120, 360, 120, c1B.green, 2.6))
-  const pts: Array<[number, number, string, string]> = [
+  const pts: Array<[number, number, string, string, number?, string?]> = [
     [60, 0, '\u22121000', 'air (mu 0)'],
     [230, 1, '0', 'water (mu 1)'],
     [310, 1.5, '+500', 'midpoint', 0, 'end'],

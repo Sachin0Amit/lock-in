@@ -545,6 +545,7 @@ async function runPins(): Promise<void> {
   await runPins()
   const ep = engine.filter((c) => c.ok).length
   const pp = pins.filter((c) => c.ok).length
+  pins.filter((c) => !c.ok).forEach((c) => console.log('  FAILED PIN: ' + c.name + ' — ' + String(c.detail).slice(0, 90)))
   return { id: 'Geo601 engines+pins', pass: ep + pp, fail: engine.length - ep + pins.length - pp }
 }
 
@@ -913,7 +914,7 @@ async function runPins(): Promise<void> {
   const texts = svgs.flatMap((s) => [...s.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]))
   pcheck('P09c SVG text is PLAIN: no $ and no backslash TeX', texts.length > 0 && texts.every((t) => !t.includes('$') && !/\\/.test(t)), `texts=${texts.length}`)
   pcheck('P09d SVG text minus law: no hyphen-minus directly before a digit (U+2212 only)', texts.every((t) => !/-\s?\d/.test(t)), texts.filter((t) => /-\s?\d/.test(t)).join(' | '))
-  const allowed = new Set(['#166534', '#0d9488', '#0e7490', '#d97706', '#ea580c', '#dc2626', '#16a34a', '#fef3c7', '#fef3c7', '#fcd34d', '#5eead4', '#ffffff', '#eef2ff'])
+  const allowed = new Set(['#166534', '#0d9488', '#0e7490', '#d97706', '#ea580c', '#dc2626', '#16a34a', '#fef3c7', '#ffedd5', '#fcd34d', '#5eead4', '#ffffff', '#eef2ff'])
   const hexes = svgs.flatMap((s) => (s.match(/#[0-9a-fA-F]{6}\b/g) ?? []))
   const badHex = [...new Set(hexes.filter((h) => !allowed.has(h.toLowerCase())))]
   pcheck('P09e every SVG hex is from the c62 indigo palette (+ white)', badHex.length === 0, badHex.join(','))
@@ -1032,6 +1033,7 @@ async function runPins(): Promise<void> {
   await runPins()
   const ep = engine.filter((c) => c.ok).length
   const pp = pins.filter((c) => c.ok).length
+  pins.filter((c) => !c.ok).forEach((c) => console.log('  FAILED PIN: ' + c.name + ' — ' + String(c.detail).slice(0, 90)))
   return { id: 'Geo602 engines+pins', pass: ep + pp, fail: engine.length - ep + pins.length - pp }
 }
 
@@ -1528,6 +1530,7 @@ async function runPins(): Promise<void> {
   await runPins()
   const ep = engine.filter((c) => c.ok).length
   const pp = pins.filter((c) => c.ok).length
+  pins.filter((c) => !c.ok).forEach((c) => console.log('  FAILED PIN: ' + c.name + ' — ' + String(c.detail).slice(0, 90)))
   return { id: 'Geo603 engines+pins', pass: ep + pp, fail: engine.length - ep + pins.length - pp }
 }
 
