@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-02 05:29:29 (Asia/Kolkata)",
+  "generated": "2026-12-02 07:29:00 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -51259,7 +51259,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6890,
+                "words": 6884,
                 "readMins": 34,
                 "concepts": [
                   "The Bohr model's successes",
@@ -51376,7 +51376,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 39024
+            "words": 39018
           },
           {
             "number": 4,
@@ -51389,10 +51389,7 @@
               "The Map’s History",
               "Groups and Periods",
               "The First Trends",
-              "The Family Census",
-              "Variation of IE Across the Periods and Down the Group",
-              "Population Issues - Gender and Special Groups",
-              "Hydrophilic And Hydrophobic Groups, Micelle And Bilayer Formation"
+              "The Family Census"
             ],
             "lessons": [],
             "words": 0
@@ -62734,13 +62731,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 555,
-      "totalLines": 333115,
+      "totalLines": 333119,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 292175,
+        "src/data/library (content model + books)": 292179,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -102918,6 +102915,306 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "1d2cd338f3bd7510b4c104fb22984c5061b87996",
+      "short": "1d2cd33",
+      "date": "2026-12-01 23:59",
+      "message": "MATHS RUN 143: ch.9 rider CLOSED inline — 91-dark re-audit banked 8/8 PASS, four label/clip fixes at source in ch-09.ts ('right triangle ALB' 104/200 end, 'h = 12' 172/170, C vertex clear of the teal tick, Brah witness line fs 10.5 inside the panel), verify-book5-ch09 304/0; 93's split verdicts consolidated (5 dark sites queued); ch.10 polish ROUND 1 banked by the R3 agent (101 PASS both themes, 14 remaining sites enumerated at vlm-audit-142-re/, verify-book5-ch10 568/0); ch.11 strays STAGED (part-geo111/112/113.ts bodies 100/80/92KB, keys 40213/12043/34102 verified disjoint from all 45 shipped, v-harnesses pending the run-144 validation); six agent gateway-wall deaths + the dev-server OOM + the stale-cache crop trap all worked around; ch.8 queue rides (fourth attempt = RUN 144 inline); pointer -> RUN 144",
+      "filesChanged": 27,
+      "insertions": 3206,
+      "deletions": 81,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 35,
+          "del": 3
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/vlm-audit-141/91-dark.txt",
+          "add": 29,
+          "del": 13
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/vlm-audit-141/92-light.txt",
+          "add": 29,
+          "del": 13
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/vlm-audit-141/92-refixed-dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/vlm-audit-141/92-refixed-light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/vlm-audit-141/93-consolidated.txt",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/vlm-audit-141/93-disputed-rerun.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/vlm-audit-141/93-refixed-dark.txt",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch09-wip/vlm-audit-141/93-refixed-light.txt",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142-re/101-refix-dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142-re/101-refix-light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142-re/102-refix-dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142-re/102-refix-light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142-re/103-refix-dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142-re/103-refix-light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142-re/105-refix-dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/vlm-audit-142-re/105-refix-light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch11-wip/part-geo111.ts",
+          "add": 1014,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch11-wip/part-geo112.ts",
+          "add": 780,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch11-wip/part-geo113.ts",
+          "add": 887,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-09.ts",
+          "add": 35,
+          "del": 27
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
+          "add": 22,
+          "del": 21
+        }
+      ]
+    },
+    {
+      "sha": "6a018e17eee8d5fc10c983fd5f217e9d2e30a802",
+      "short": "6a018e1",
+      "date": "2026-12-01 23:59",
+      "message": "MATHS RUN 143 push record: 1f3b684..1d2cd33 synced (ls-remote verified) — pointer at RUN 144 (validate the ch.11 strays + assemble + battery; then ch.8 inline, ch.10 round 2, ch.9 visual pass, 93 queue)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f0135e59b1cc3d3eb27fb7885a32f97de60f0389",
+      "short": "f0135e5",
+      "date": "2026-12-02 01:57",
+      "message": "CHEMISTRY RUN 6 bank (post-recycle rebuild): ch.3 glossary DT term fix (3 LaTeX->Unicode, DT fields do not KaTeX-render); ch.4 step-(a) trim banked (four-title spine, IE fold into First Trends, HSS+biochem leaks trimmed); ch.4 wip seeded — pin_check_fchem4.py ALL GREEN, five harnesses v-fchem401..4R ENGINE green, SPEC_CORE + five seat briefs; NOTE: the first-pass RUN 6 work (riders 1-2, three green seats) was lost to a mid-run sandbox recycle before push — rebuilt items re-banked here bank-first",
+      "filesChanged": 16,
+      "insertions": 1011,
+      "deletions": 8,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/SPEC_CORE.md",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/pin_check_fchem4.py",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/spec-fchem401.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/spec-fchem402.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/spec-fchem403.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/spec-fchem404.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/spec-fchem4R.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/v-fchem401.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/v-fchem402.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/v-fchem403.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/v-fchem404.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/v-fchem4R.ts",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fchem4_harnesses.py",
+          "add": 228,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/book.ts",
+          "add": 8,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-03.ts",
+          "add": 3,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "44171d322d31a3600cef9684e6bf9f9b106d8a49",
+      "short": "44171d3",
+      "date": "2026-12-02 01:58",
+      "message": "CHEMISTRY RUN 6 rebuild cont.: fchem-35 halo fix re-applied (the rider-2 real defect), SOURCE_LOG run-6 provenance re-logged, WORKLOG run entry",
+      "filesChanged": 3,
+      "insertions": 16,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-03.ts",
+          "add": 2,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "02d85b074745c00a85836af7e7f8eccbfb284c2b",
+      "short": "02d85b0",
+      "date": "2026-12-02 01:58",
+      "message": "CHEMISTRY RUN 6 ledgers: PROGRESS chemistryRun6 (the recycle run — riders 1-2 paid, 3/5 seats landed, rebuild banked), pointer -> RUN 7 debt-first riders (e2e battery + VLM sweep re-runs, five ch.4 seats, rasters, assembly)",
+      "filesChanged": 2,
+      "insertions": 17,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 14,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -102927,7 +103224,7 @@
     "chaptersWritten": 78,
     "chaptersInProgress": 1,
     "lessonsWritten": 353,
-    "wordsAuthored": 2511346,
+    "wordsAuthored": 2511340,
     "termsDefined": 3236,
     "quizItems": 1765,
     "exerciseQuestions": 4739,
