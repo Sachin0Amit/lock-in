@@ -1116,10 +1116,7 @@ function baseFamily92Svg(): string {
   <line x1="${PX0}" y1="40" x2="${PX0}" y2="390" stroke="#16a34a" stroke-width="2.5"/>
   <line x1="${PX0}" y1="${py(0)}" x2="${PX1}" y2="${py(0)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${PX1} ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
-  ${[1, 2, 4, 8].map(tickX).join('')}
-  ${[3, 1, -1, -3].map(tickY).join('')}
   ${curves}
-  <circle cx="${px(1)}" cy="${py(0)}" r="6" fill="#166534"/>
   <circle cx="${px(1)}" cy="${py(0)}" r="6" fill="#166534"/>
   ${[1, 2, 4, 8].map(tickX).join('')}
   ${[3, 1, -1, -3].map(tickY).join('')}
@@ -1320,10 +1317,10 @@ function solfigCrossL4a92Svg(): string {
   <path d="M ${px(8)} ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
   <line x1="${px(0)}" y1="${py(-0.5)}" x2="${px(0)}" y2="${py(4.5)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(0)} ${py(4.5)} l -5 12 h 10 z" fill="#16a34a"/>
-  ${[0, 2, 4, 8].map(tickX).join('')}
-  ${[1, 2, 3, 4].map(tickY).join('')}
   <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
   <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  ${[0, 2, 4, 8].map(tickX).join('')}
+  ${[1, 2, 3, 4].map(tickY).join('')}
   <circle cx="${px(1)}" cy="${py(3)}" r="6.5" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1) + 10}" y="${py(3) - 23}" font-size="11" font-weight="800" fill="#ea580c">(1, 3)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 18}" y="${py(4) - 6}" font-size="10.5" font-weight="700" fill="#d97706">y = 4 − x</text>
@@ -2628,7 +2625,7 @@ function crossing94Svg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="90" font-size="9.5" font-weight="700" fill="#65a30d">gap at x = 1: h(1) ≈ −1.42 &lt; 0</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="106" font-size="9.5" font-weight="700" fill="#65a30d">gap at x = 3: h(3) ≈ +1.32 &gt; 0</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(4.6) + 8)}" y="${f(py(Math.log2(6.6)) - 2)}" font-size="11" font-weight="700" fill="#166534">y = log₂(x + 2)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(4.45) + 8)}" y="${f(py(-0.45) - 4)}" font-size="11" font-weight="700" fill="#d97706">y = 4 − x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(4.45) + 8)}" y="${f(py(-0.45) + 12)}" font-size="11" font-weight="700" fill="#d97706">y = 4 − x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="560" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">the rising log meets the falling line exactly once; the dashed orange spans measure the gap h at x = 1 (negative) and x = 3 (positive)</text>
 </svg>`
 }
@@ -2660,7 +2657,6 @@ function wingsParabola94Svg(): string {
   }
   return `<svg viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The wings of the inequality log base two of two x squared minus five x minus three greater than one, drawn as the parabola y equals two x squared minus five x minus three against the horizontal line y equals two. The half-plane above the line y equals two is tinted amber. The parabola enters top left, descends through the orange dot at x approximately minus zero point seven six six on the line y equals two, crosses the x-axis at the teal dot at x equals minus zero point five, dips to its vertex at x equals one point two five, rises through the teal dot at x equals three, then through the orange dot at x approximately three point two six six on the line y equals two, and exits top right. The parabola lives in the tinted band only on the two wings beyond the orange dots, which are the answer; between an orange dot and a teal dot the argument is positive but below two.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the wings of log₂(2x² − 5x − 3) &gt; 1: the parabola against the line y = 2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="44" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">the argument clears 2 exactly on the two wings beyond the orange dots; the teal dots are the argument's zeros</text>
   <rect x="${f(px(XM))}" y="${f(py(7))}" width="${f(px(XMAX) - px(XM))}" height="${f(py(2) - py(7))}" fill="#fef3c7"/>
   <line x1="${f(px(XM))}" y1="${f(py(2))}" x2="${f(px(XMAX))}" y2="${f(py(2))}" stroke="#d97706" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(XM) + 6)}" y="${f(py(2) - 8)}" font-size="10.5" font-weight="700" fill="#d97706">y = 2</text>
@@ -2670,6 +2666,7 @@ function wingsParabola94Svg(): string {
   <line x1="${f(px(0))}" y1="${f(py(7))}" x2="${f(px(0))}" y2="${f(py(-7))}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(0), py(7), 0, -1, 11, '#16a34a')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) + 10)}" y="${f(py(7) + 16)}" font-size="11" font-weight="700" fill="#166534">y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="44" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">the argument clears 2 exactly on the two wings beyond the orange dots; the teal dots are the argument's zeros</text>
   ${ticksX}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) - 8)}" y="${f(py(2) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">2</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) - 8)}" y="${f(py(0) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">0</text>
@@ -4164,7 +4161,7 @@ function compoundLadderSvg(): string {
 /* Solution figure (L2 b) — the row-47 route strip                    */
 /* ------------------------------------------------------------------ */
 function row47RouteSvg(): string {
-  const W = 720
+  const W = 748
   const H = 240
   const rowVals = [6721, 6730, 6739, 6749, 6758, 6767, 6776, 6785, 6794, 6803]
   const mdVals = [1, 2, 3, 4, 5, 6, 6, 7, 8]
@@ -4174,8 +4171,8 @@ function row47RouteSvg(): string {
   const mdW = 40
   const mdY = 142
   const X0 = 64
-  const landing = { x: 470, y: 48, w: 220, h: 62 }
-  const engine = { x: 470, y: 150, w: 220, h: 62 }
+  const landing = { x: 516, y: 48, w: 220, h: 62 }
+  const engine = { x: 516, y: 150, w: 220, h: 62 }
   let rowCells = ''
   for (let c = 0; c <= 9; c++) {
     const x = X0 + c * cellW

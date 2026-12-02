@@ -119,11 +119,6 @@ function in101LadderSvg(): string {
     in101Txt(20, 28, 'x + 1/x = 3', 13.5, c101.mid, 'start', '600'),
     in101Txt(nodeX + 60, 28, 's(k+1) = 3·s(k) − s(k−1)', 12.5, c101.conn, 'middle', '600'),
   ]
-  rungs.forEach((v, i) => {
-    out.push(`<rect x="${x0}" y="${y(i)}" width="${(w(v)).toFixed(1)}" height="${barH}" rx="5" fill="${c101.teal}" stroke="${c101.tealInk}" stroke-width="1.2"/>`)
-    out.push(in101Txt(x0 - 12, y(i) + 17, `s${i + 1} = ${v}`, 14, c101.ink, 'end', '600'))
-    out.push(in101Txt(x0 + w(v) + 12, y(i) + 17, `${v}`, 13, c101.tealInk, 'start'))
-  })
   for (let k = 1; k <= 3; k++) {
     const srcA = { x: x0 + w(rungs[k - 1]) + 6, y: y(k - 1) + barH / 2 }
     const srcB = { x: x0 + w(rungs[k]) + 6, y: y(k) + barH / 2 }
@@ -133,6 +128,11 @@ function in101LadderSvg(): string {
     out.push(`<circle cx="${nodeX}" cy="${tgt.y}" r="3.2" fill="${c101.accent}"/>`)
     out.push(`<path d="M ${nodeX} ${tgt.y} H ${tgt.x}" stroke="${c101.conn}" stroke-width="1.4" marker-end="url(#aa101Arrow)" fill="none"/>`)
   }
+  rungs.forEach((v, i) => {
+    out.push(`<rect x="${x0}" y="${y(i)}" width="${(w(v)).toFixed(1)}" height="${barH}" rx="5" fill="${c101.teal}" stroke="${c101.tealInk}" stroke-width="1.2"/>`)
+    out.push(in101Txt(x0 - 12, y(i) + 17, `s${i + 1} = ${v}`, 14, c101.ink, 'end', '600'))
+    out.push(in101Txt(x0 + w(v) + 12, y(i) + 17, `${v}`, 13, c101.tealInk, 'start'))
+  })
   out.push(in101Txt(W / 2, H - 10, 'two rungs below are all a new rung ever needs', 12, c101.mid))
   out.push(`</svg>`)
   return out.join('')
@@ -180,11 +180,11 @@ function in101AmgmSvg(): string {
 
 /* (d) the log-ordering chain as a decreasing staircase */
 function in101LogStairSvg(): string {
-  const W = 640, H = 272
+  const W = 640, H = 300
   const vals = [1.5849625, 1.2618595, 1.1609640, 1.1132828, 1.0860331]
   const show = ['1.5850', '1.2619', '1.1610', '1.1133', '1.0860']
   const names = ['log2 3', 'log3 4', 'log4 5', 'log5 6', 'log6 7']
-  const base = 212, bw = 76, gap = 22, x0 = 60, hScale = 116
+  const base = 240, bw = 76, gap = 22, x0 = 60, hScale = 116
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A decreasing staircase of logarithms: log base n of n plus one falls strictly from 1.5850 down to 1.0860.">`,
     in101Txt(60, 28, 'add 1 to base and argument — the value still falls', 12.5, c101.mid, 'start', '600'),
@@ -247,11 +247,6 @@ function in101Ex8Svg(): string {
     in101Txt(20, 28, 'x + 1/x = 5', 13.5, c101.mid, 'start', '600'),
     in101Txt(nodeX + 64, 28, 's(k+1) = 5·s(k) − s(k−1)', 12.5, c101.conn, 'middle', '600'),
   ]
-  rungs.forEach((v, i) => {
-    out.push(`<rect x="${x0}" y="${top + i * dy}" width="${w(v).toFixed(1)}" height="${barH}" rx="5" fill="${c101.teal}" stroke="${c101.tealInk}" stroke-width="1.2"/>`)
-    out.push(in101Txt(x0 - 12, top + i * dy + 17, `s${i + 1} = ${v}`, 14, c101.ink, 'end', '600'))
-    out.push(in101Txt(x0 + w(v) + 12, top + i * dy + 17, `${v}`, 13, c101.tealInk, 'start'))
-  })
   for (let k = 1; k <= 3; k++) {
     const tgtY = top + (k + 1) * dy + barH / 2
     out.push(`<path d="M ${(x0 + w(rungs[k - 1]) + 6).toFixed(1)} ${top + (k - 1) * dy + barH / 2} H ${nodeX} V ${tgtY}" stroke="${c101.conn}" stroke-width="1.4" fill="none"/>`)
@@ -259,6 +254,11 @@ function in101Ex8Svg(): string {
     out.push(`<circle cx="${nodeX}" cy="${tgtY}" r="3.2" fill="${c101.accent}"/>`)
     out.push(`<path d="M ${nodeX} ${tgtY} H ${x0 - 8}" stroke="${c101.conn}" stroke-width="1.4" marker-end="url(#aa101Arrow)" fill="none"/>`)
   }
+  rungs.forEach((v, i) => {
+    out.push(`<rect x="${x0}" y="${top + i * dy}" width="${w(v).toFixed(1)}" height="${barH}" rx="5" fill="${c101.teal}" stroke="${c101.tealInk}" stroke-width="1.2"/>`)
+    out.push(in101Txt(x0 - 12, top + i * dy + 17, `s${i + 1} = ${v}`, 14, c101.ink, 'end', '600'))
+    out.push(in101Txt(x0 + w(v) + 12, top + i * dy + 17, `${v}`, 13, c101.tealInk, 'start'))
+  })
   out.push(in101Txt(W / 2, H - 10, 'bar length on a log scale — the rung still doubles the read', 12, c101.mid))
   out.push(`</svg>`)
   return out.join('')
@@ -280,12 +280,12 @@ function in101Ex13Svg(): string {
     const h = b.v * hScale
     out.push(`<rect x="${b.x}" y="${(base - h).toFixed(1)}" width="${b.w}" height="${h.toFixed(1)}" rx="6" fill="${b.col}" stroke="${c101.tealInk}" stroke-width="1.2"/>`)
     out.push(in101Txt(b.x + b.w / 2, base - h - 9, b.top, 13, c101.ink, 'middle', '600'))
-    out.push(in101Txt(b.x + b.w / 2, base + 22, b.lab, 12.5, c101.mid))
+    out.push(in101Txt(b.x + b.w / 2, base + 16, b.lab, 12.5, c101.mid))
   }
   out.push(`<line x1="${bars[0].x + bars[0].w}" y1="${(base - bars[0].v * hScale).toFixed(1)}" x2="${bars[1].x}" y2="${(base - bars[1].v * hScale).toFixed(1)}" stroke="${c101.accent}" stroke-width="1.6" stroke-dasharray="5 4"/>`)
   out.push(`<line x1="150" y1="${base}" x2="530" y2="${base}" stroke="${c101.struct}" stroke-width="1.6"/>`)
-  out.push(in101Txt(320, H - 34, 'integer check: (4^5)^10 = 1024^10 beats (5^4)^10 = 625^10', 12.5, c101.tealInk, 'middle', '600'))
-  out.push(in101Txt(320, H - 12, 'same tenth-power read, no logarithm needed at all', 12, c101.mid))
+  out.push(in101Txt(320, H - 28, 'integer check: (4^5)^10 = 1024^10 beats (5^4)^10 = 625^10', 12.5, c101.tealInk, 'middle', '600'))
+  out.push(in101Txt(320, H - 8, 'same tenth-power read, no logarithm needed at all', 12, c101.mid))
   out.push(`</svg>`)
   return out.join('')
 }
@@ -802,7 +802,7 @@ function fn102CycleSvg(): string {
     out.push(fn102Txt(p.x, p.y - 4, s.lab, 12.5, c102.ink, 'middle', '600'))
     out.push(fn102Txt(p.x, p.y + 14, `witness: ${s.wit}`, 11.5, c102.accent, 'middle', '600'))
   })
-  out.push(fn102Txt(cx, cy + 4, 'f⁴ = identity', 14, c102.tealInk, 'middle', '700'))
+  out.push(fn102Txt(cx, cy - 38, 'f⁴ = identity', 14, c102.tealInk, 'middle', '700'))
   out.push(fn102Txt(cx, H - 30, '2026 ≡ 2 (mod 4), so f^2026 = f²: the remote iterate is −1/x', 12.5, c102.mid))
   out.push(fn102Txt(cx, H - 10, 'a Möbius machine nobody planted — the rule grew it', 12, c102.mid))
   out.push(`</svg>`)
@@ -823,13 +823,13 @@ function fn102SqueezeSvg(): string {
     fn102ArrowDef(),
     fn102Txt(W / 2, 26, 'monotone brackets become bands on f(√2)', 13.5, c102.tealInk, 'middle', '600'),
   ]
+  out.push(`<path d="M ${xOf(2.8284) + 20} 104 L ${xOf(c)} 136" stroke="${c102.conn}" stroke-width="1.4" fill="none" marker-end="url(#fn102Arrow)"/>`)
   bands.forEach((b) => {
     out.push(`<rect x="${xOf(b.lo).toFixed(1)}" y="${b.y}" width="${(xOf(b.hi) - xOf(b.lo)).toFixed(1)}" height="34" rx="6" fill="${c102.panelA}" stroke="${c102.accent}" stroke-width="1.4"/>`)
     out.push(fn102Txt(xOf(b.lo) - 8, b.y + 22, `${b.lo.toFixed(4)}`, 11.5, c102.ink, 'end', '600'))
     out.push(fn102Txt(xOf(b.hi) + 8, b.y + 22, `${b.hi.toFixed(4)}`, 11.5, c102.ink, 'start', '600'))
     out.push(fn102Txt(W / 2, b.y - 8, b.lab, 11.5, c102.mid))
   })
-  out.push(`<path d="M ${xOf(2.8284) + 20} 104 L ${xOf(c)} 136" stroke="${c102.conn}" stroke-width="1.4" fill="none" marker-end="url(#fn102Arrow)"/>`)
   out.push(`<circle cx="${xOf(c).toFixed(1)}" cy="196" r="5.5" fill="${c102.accent}" stroke="${c102.white}" stroke-width="1.4"/>`)
   out.push(`<line x1="${xOf(c).toFixed(1)}" y1="174" x2="${xOf(c).toFixed(1)}" y2="218" stroke="${c102.teal}" stroke-width="1.6" stroke-dasharray="5 4"/>`)
   out.push(fn102Txt(xOf(c) + 12, 200, 'f(√2) = 2√2 = 2.8284271', 13, c102.tealInk, 'start', '600'))
@@ -843,7 +843,9 @@ function fn102ExLadderSvg(): string {
   const W = 640, H = 300
   const rungs = [5, 10, 15, 20, 25, 30, 35] // f(1)..f(7) for seed 5
   const x0 = 150, barH = 24, top = 52, dy = 32
-  const w = (v: number) => 46 + v * 8.4
+  // scale kept so the widest rung (35 -> ends 406) and its value label
+  // stay clear of the right-hand laws panel (x >= 440)
+  const w = (v: number) => 46 + v * 6
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The seed-5 ladder: rungs f of 1 through f of 7 take values 5, 10, 15, 20, 25, 30, 35, with f of 7 highlighted at 35.">`,
     fn102ArrowDef(),
@@ -867,18 +869,20 @@ function fn102ExLadderSvg(): string {
 
 /* (S2) the order-3 cycle of 1/(1−x) */
 function fn102Ex3CycleSvg(): string {
-  const W = 640, H = 250
-  const cx = W / 2, R = 88, cy = 128
+  const W = 640, H = 270
+  const cx = W / 2, R = 88, cy = 148
   const st = [
     { a: -90, v: '2' },
     { a: 150, v: '−1' },
     { a: 30, v: '1/2' },
   ]
   const pos = (a: number) => ({ x: cx + R * Math.cos((a * Math.PI) / 180), y: cy + R * Math.sin((a * Math.PI) / 180) })
+  // each drawn arc passes the third node, so edge labels ride the CLEAR
+  // arc segments: f on the right gap, f-squared top-left, f-cubed bottom
   const edge = [
-    { from: 0, to: 1, lab: 'f' },
-    { from: 1, to: 2, lab: 'f²' },
-    { from: 2, to: 0, lab: 'f³ = id' },
+    { from: 0, to: 1, lab: 'f', labA: -11 },
+    { from: 1, to: 2, lab: 'f²', labA: 229 },
+    { from: 2, to: 0, lab: 'f³ = id', labA: 100 },
   ]
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The order-3 machine 1 over (1 minus x): the witness 2 orbits 2 to −1 to 1/2 and back to 2 in three steps.">`,
@@ -889,7 +893,7 @@ function fn102Ex3CycleSvg(): string {
     const p1 = pos(st[e.from].a + 38), p2 = pos(st[e.to].a - 38)
     const ccw = 1
     out.push(`<path d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${R} ${R} 0 0 ${ccw} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}" stroke="${c102.conn}" stroke-width="1.8" fill="none" marker-end="url(#fn102Arrow)"/>`)
-    const mid = pos((st[e.from].a + st[e.to].a) / 2 + (st[e.to].a < st[e.from].a ? 180 : 0))
+    const mid = pos(e.labA)
     out.push(fn102Txt(mid.x, mid.y + 4, e.lab, 12.5, c102.conn, 'middle', '600'))
   })
   st.forEach((s) => {
@@ -942,9 +946,11 @@ function fn102ExGaussSvg(): string {
     out.push(fn102Txt(x + bw / 2, base - h(v) - 8, `${v}`, 12.5, c102.tealInk, 'middle', '600'))
     out.push(fn102Txt(x + bw / 2, base + 20, `f(${i + 1})`, 12, c102.ink, 'middle', '600'))
   })
-  out.push(`<rect x="452" y="52" width="164" height="66" rx="9" fill="${c102.panelB}" stroke="${c102.teal}" stroke-width="1.4"/>`)
-  out.push(fn102Txt(534, 76, 'the same law, far out:', 11.5, c102.mid))
-  out.push(fn102Txt(539.7, 103.7, 'f(100) = 5050', 14, c102.ink, 'middle', '600'))
+  // the far-out panel sits top-left, above the SHORT stair steps (the tall
+  // 21-step and its label own the right side)
+  out.push(`<rect x="70" y="40" width="164" height="66" rx="9" fill="${c102.panelB}" stroke="${c102.teal}" stroke-width="1.4"/>`)
+  out.push(fn102Txt(152, 64, 'the same law, far out:', 11.5, c102.mid))
+  out.push(fn102Txt(152, 92, 'f(100) = 5050', 14, c102.ink, 'middle', '600'))
   out.push(fn102Txt(W / 2, H - 10, 'each stair adds one more than the last — f(n+1) = f(n) + n + 1', 12, c102.mid))
   out.push(`</svg>`)
   return out.join('')
@@ -1377,7 +1383,7 @@ function syn103Wiring(): string {
     s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + x.toFixed(1) + '" y="' + (railY + 4.5) + '" text-anchor="middle" font-size="11.5" font-weight="bold" fill="' + SYN.white + '">' + st[i][0] + '</text>'
     s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + x.toFixed(1) + '" y="' + (railY + 36) + '" text-anchor="middle" font-size="11" font-weight="bold" fill="' + SYN.primary + '">' + st[i][1] + '</text>'
     s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + x.toFixed(1) + '" y="' + (railY + 50) + '" text-anchor="middle" font-size="9.5" fill="' + SYN.mid + '">' + st[i][2] + '</text>'
-    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + x.toFixed(1) + '" y="' + (railY + 64) + '" text-anchor="middle" font-size="9" fill="' + SYN.tealInk + '">' + st[i][3] + '</text>'
+    s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + x.toFixed(1) + '" y="' + (railY + (i % 2 === 0 ? 64 : 78)) + '" text-anchor="middle" font-size="9" fill="' + SYN.tealInk + '">' + st[i][3] + '</text>'
   }
   s += '</svg>'
   return s
@@ -1468,7 +1474,7 @@ function syn103Pen(): string {
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(6) + 8) + '" y="' + (Y(48) + 14) + '" font-size="10" fill="' + SYN.tealInk + '">A(4) = A(6) = 48</text>'
   s += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="3.2" fill="' + SYN.warn + '"/>'
   s += '<circle cx="' + X(10) + '" cy="' + Y(0) + '" r="3.2" fill="' + SYN.warn + '"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(10) - 10) + '" y="' + (Y(0) + 16) + '" font-size="10" fill="' + SYN.warn + '">x = 10 (degenerate)</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(10) - 2) + '" y="' + (Y(0) + 16) + '" text-anchor="end" font-size="10" fill="' + SYN.warn + '">x = 10 (degenerate)</text>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(0) + 6) + '" y="' + (Y(0) + 16) + '" font-size="10" fill="' + SYN.warn + '">x = 0</text>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(5) + 6) + '" y="' + (Y(0) - 8) + '" font-size="10" fill="' + SYN.conn + '">axis x = 5</text>'
   s += '</svg>'
@@ -1503,7 +1509,7 @@ function syn103Complex(): string {
   s += '<circle cx="' + (ox - 8 * u) + '" cy="' + oy + '" r="4.2" fill="' + SYN.teal + '"/>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (ox - 8 * u - 8) + '" y="' + (oy + 22) + '" font-size="11.5" font-weight="bold" fill="' + SYN.tealInk + '">z³ = −8</text>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (ox - 14) + '" y="' + (oy + 16) + '" font-size="10.5" fill="' + SYN.mid + '">O</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (ox + 2 * u - 6) + '" y="' + (zy - 10) + '" font-size="9.5" fill="' + SYN.faint + '">circle |z| = 2</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (ox - 26) + '" y="' + (oy + 2 * u + 16) + '" font-size="9.5" fill="' + SYN.faint + '">circle |z| = 2</text>'
   s += '</svg>'
   return s
 }
@@ -1524,7 +1530,7 @@ function syn103Fence(): string {
   s += '<path d="' + syn103Poly(pts) + '" fill="none" stroke="' + SYN.structure + '" stroke-width="2"/>'
   s += '<circle cx="' + X(10) + '" cy="' + Y(100) + '" r="4" fill="' + SYN.accent + '"/>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(10) + 8) + '" y="' + (Y(100) - 4) + '" font-size="11" font-weight="bold" fill="' + SYN.accent + '">square: max 100 at x = 10</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + X(10) + '" y="' + (Y(96) - 6) + '" text-anchor="middle" font-size="10.5" font-weight="bold" fill="' + SYN.tealInk + '">area ≥ 96</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + X(10) + '" y="' + (Y(96) + 16) + '" text-anchor="middle" font-size="10.5" font-weight="bold" fill="' + SYN.tealInk + '">area ≥ 96</text>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(12) + 6) + '" y="' + (Y(96) + 18) + '" font-size="10" fill="' + SYN.primary + '">3 rectangles:</text>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(12) + 6) + '" y="' + (Y(96) + 32) + '" font-size="10" font-weight="bold" fill="' + SYN.primary + '">96 · 99 · 100</text>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (X(12) + 6) + '" y="' + (Y(96) + 46) + '" font-size="10" fill="' + SYN.tealInk + '">their sum 295</text>'
@@ -2585,7 +2591,7 @@ function rv10RCycleSvg(): string {
     out.push(rv10RTxt(p.x, p.y - 3, s.lab, 12.5, c10R.ink, 'middle', '600'))
     out.push(rv10RTxt(p.x, p.y + 15, `witness ${s.wit}`, 11.5, c10R.accent, 'middle', '600'))
   })
-  out.push(rv10RTxt(cx, cy + 4, 'f⁴ = identity', 13.5, c10R.tealInk, 'middle', '700'))
+  out.push(rv10RTxt(cx, cy - 38, 'f⁴ = identity', 13.5, c10R.tealInk, 'middle', '700'))
   out.push(rv10RTxt(cx, H - 30, '2026 ≡ 2 (mod 4): the remote iterate f^2026(x) is just −1/x', 12.5, c10R.mid))
   out.push(rv10RTxt(cx, H - 10, 'redrawn, not recalled — the review\'s own layout, the same four stations', 12, c10R.mid))
   out.push(`</svg>`)
@@ -2625,7 +2631,7 @@ function rv10RLadderSvg(): string {
   const W = 640, H = 300
   const rungs = [5, 23, 110, 527, 2525, 12098] // s1..s6 at seed 5
   const x0 = 150, barH = 24, top = 52, dy = 38
-  const w = (v: number) => 56 + 250 * (Math.log10(v) / Math.log10(12098))
+  const w = (v: number) => 40 + 195 * (Math.log10(v) / Math.log10(12098))
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The seed-5 ladder for the review bench: rungs 5, 23, 110, 527, 2525, 12098 on log-scaled bars, with the sixth rung highlighted.">`,
     rv10RArrowDef(),
@@ -2648,18 +2654,20 @@ function rv10RLadderSvg(): string {
 
 /* (S2) the order-3 orbit of 3 */
 function rv10R3CycleSvg(): string {
-  const W = 640, H = 250
-  const cx = W / 2, R = 88, cy = 126
+  const W = 640, H = 270
+  const cx = W / 2, R = 88, cy = 146
   const st = [
     { a: -90, v: '3' },
     { a: 150, v: '−1/2' },
     { a: 30, v: '2/3' },
   ]
   const pos = (a: number) => ({ x: cx + R * Math.cos((a * Math.PI) / 180), y: cy + R * Math.sin((a * Math.PI) / 180) })
+  // each drawn arc passes the third node, so edge labels ride the CLEAR
+  // arc segments: f on the right gap, f-squared top-left, f-cubed bottom
   const edge = [
-    { from: 0, to: 1, lab: 'f' },
-    { from: 1, to: 2, lab: 'f²' },
-    { from: 2, to: 0, lab: 'f³ = id' },
+    { from: 0, to: 1, lab: 'f', labA: -11 },
+    { from: 1, to: 2, lab: 'f²', labA: 229 },
+    { from: 2, to: 0, lab: 'f³ = id', labA: 100 },
   ]
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The order-3 machine 1 over (1 minus x) at the fresh witness 3: the orbit 3 to −1/2 to 2/3 and back to 3.">`,
@@ -2669,7 +2677,7 @@ function rv10R3CycleSvg(): string {
   edge.forEach((e) => {
     const p1 = pos(st[e.from].a + 38), p2 = pos(st[e.to].a - 38)
     out.push(`<path d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${R} ${R} 0 0 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}" stroke="${c10R.conn}" stroke-width="1.8" fill="none" marker-end="url(#rv10RArrow)"/>`)
-    const mid = pos((st[e.from].a + st[e.to].a) / 2 + (st[e.to].a < st[e.from].a ? 180 : 0))
+    const mid = pos(e.labA)
     out.push(rv10RTxt(mid.x, mid.y + 4, e.lab, 12.5, c10R.conn, 'middle', '600'))
   })
   st.forEach((s) => {
@@ -2720,10 +2728,10 @@ function rv10RHStairSvg(): string {
 
 /* (S4) the seed-6 bridge: a^n + b^n on the roots of x² − 6x + 1 */
 function rv10RBridgeSvg(): string {
-  const W = 640, H = 280
+  const W = 640, H = 304
   const rungs = [6, 34, 198, 1154, 6726] // a+b, a²+b², ..., a⁵+b⁵
   const x0 = 150, barH = 26, top = 56, dy = 40
-  const w = (v: number) => 52 + 250 * (Math.log10(v) / Math.log10(6726))
+  const w = (v: number) => 36 + 195 * (Math.log10(v) / Math.log10(6726))
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The seed-6 bridge: for the roots of x squared minus 6x plus 1, the sums a to the n plus b to the n climb 6, 34, 198, 1154, 6726 on log-scaled bars.">`,
     rv10RArrowDef(),
