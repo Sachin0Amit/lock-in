@@ -176,7 +176,7 @@ function singleCrossing81Svg(): string {
     path += `${i === 0 ? 'M' : 'L'} ${px(x).toFixed(1)} ${py(y).toFixed(1)} `
   }
   const crossX = px(-0.6823)
-  return `<svg viewBox="0 0 640 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The curve y equals x cubed plus x plus one, plotted from the polynomial itself on axes running from x equals minus two to one point five and y equals minus six to six. The curve climbs strictly — x cubed and x each increase with x, so their sum plus one takes each real value exactly once — and it crosses the x-axis exactly one time, at approximately minus point six eight, marked by an orange dot with the label minus point six eight two three on the axis row. Two amber dots mark the sign-change bracket: the point at x equals minus one has y equal to minus one, below the axis, and the point at x equals zero has y equal to one, above it, so the crossing is trapped between minus one and zero and the bisection engine pins it at minus point six eight two three.">
+  return `<svg viewBox="0 0 790 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The curve y equals x cubed plus x plus one, plotted from the polynomial itself on axes running from x equals minus two to one point five and y equals minus six to six. The curve climbs strictly — x cubed and x each increase with x, so their sum plus one takes each real value exactly once — and it crosses the x-axis exactly one time, at approximately minus point six eight, marked by an orange dot with the label minus point six eight two three on the axis row. Two amber dots mark the sign-change bracket: the point at x equals minus one has y equal to minus one, below the axis, and the point at x equals zero has y equal to one, above it, so the crossing is trapped between minus one and zero and the bisection engine pins it at minus point six eight two three.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the single crossing of y = x³+x+1 — strictly increasing, so it crosses once</text>
   <line x1="${PX0}" y1="${py(0)}" x2="${PX1}" y2="${py(0)}" stroke="#0d9488" stroke-width="2"/>
   <path d="M ${PX1} ${py(0)} l -10 -5 v 10 z" fill="#0d9488"/>
@@ -184,7 +184,6 @@ function singleCrossing81Svg(): string {
   <line x1="${px(0)}" y1="${PY1}" x2="${px(0)}" y2="${PY0}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(0)} ${PY1} l -5 10 h 10 z" fill="#16a34a"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 10}" y="${PY1 + 10}" font-size="11" font-weight="700" fill="#166534">y</text>
-  ${[-2, -1, 0, 1].map((k) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(k)}" y="${py(0) + 18}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`).join('')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="84" font-size="12" font-weight="800" fill="#166534">y = x³+x+1</text>
   <path d="${path}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
   <circle cx="${px(-1)}" cy="${py(-1)}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
@@ -192,8 +191,9 @@ function singleCrossing81Svg(): string {
   <circle cx="${px(0)}" cy="${py(1)}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 12}" y="${py(1) - 8}" font-size="10.5" font-weight="800" fill="#d97706">f(0) = 1 &gt; 0</text>
   <circle cx="${crossX}" cy="${py(0)}" r="6.5" fill="#ea580c" stroke="#166534" stroke-width="1.5"/>
+  ${[-2, -1, 0, 1].map((k) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(k)}" y="${py(0) + 18}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`).join('')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="${py(0) + 18}" font-size="11" font-weight="800" fill="#ea580c" text-anchor="start">≈ −0.6823</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="378" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">x³ + x climbs at every step, so the curve meets the axis exactly once — the odd-degree corollary guarantees the crossing, monotonicity makes it unique</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395" y="378" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">x³ + x climbs at every step, so the curve meets the axis exactly once — the odd-degree corollary guarantees the crossing, monotonicity makes it unique</text>
 </svg>`
 }
 
@@ -210,13 +210,18 @@ function rootHunt81Svg(): string {
   ks.forEach((k, i) => {
     const x = pxk(k)
     const col = vals[i] < 0 ? '#dc2626' : vals[i] > 0 ? '#166534' : '#ea580c'
-    ticks += `<line x1="${x}" y1="144" x2="${x}" y2="156" stroke="#0f766e" stroke-width="1.8"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="172" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
-    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="100" font-size="11.5" font-weight="800" fill="${col}" text-anchor="middle">${vals[i] === -30 ? '−30' : vals[i]}</text>`
+    // geometry first, labels after: the haloed value labels then sit ON TOP of
+    // the root rings instead of being struck through by them
+    ticks += `<line x1="${x}" y1="144" x2="${x}" y2="156" stroke="#0f766e" stroke-width="1.8"/>`
     if (rootAt.has(k)) {
       ticks += `<circle cx="${x}" cy="150" r="7.5" fill="#ea580c" stroke="#166534" stroke-width="1.6"/><circle cx="${x}" cy="150" r="12.5" fill="none" stroke="#ea580c" stroke-width="1.6"/>`
-      ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="198" font-size="10.5" font-weight="800" fill="#ea580c" text-anchor="middle">root ${k < 0 ? '−' + Math.abs(k) : k}</text>`
     } else {
       ticks += `<circle cx="${x}" cy="150" r="4" fill="#166534"/>`
+    }
+    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="172" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
+    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="100" font-size="11.5" font-weight="800" fill="${col}" text-anchor="middle">${vals[i] === -30 ? '−30' : vals[i]}</text>`
+    if (rootAt.has(k)) {
+      ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="198" font-size="10.5" font-weight="800" fill="#ea580c" text-anchor="middle">root ${k < 0 ? '−' + Math.abs(k) : k}</text>`
     }
   })
   return `<svg viewBox="0 0 720 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The root hunt for x cubed minus seven x plus six on a number line from minus four to three. Above each integer tick the engine printed the sampled value: minus thirty at minus four, zero at minus three, twelve at minus two, twelve at minus one, six at zero, zero at one, zero at two, and twelve at three — negative values in red, positive in green, zeros in orange. Sign bands above the line show minus to the left of minus three, plus between minus three and one, minus between one and two, plus after two. The three roots minus three, one and two are orange dots ringed on the line. The caption: the sign flips at minus three, at one and at two — three flips, three crossings, the full degree-three census.">
@@ -1699,11 +1704,13 @@ function threeCases84Svg(): string {
     // frame + axis
     body += `<rect x="${left}" y="${plotTop - 12}" width="${panelW}" height="${plotBot - plotTop + 24}" rx="7" fill="#fffdf5" stroke="#16a34a" stroke-width="1.4"/>`
     body += `<line x1="${left + 6}" y1="${py(0)}" x2="${left + panelW - 6}" y2="${py(0)}" stroke="#0d9488" stroke-width="1.6"/>`
-    // integer ticks
+    // integer ticks (labels collected and painted AFTER the root markers so
+    // the haloed digits clear the double-root ring)
+    let tickLbls = ''
     for (let t = Math.ceil(p.x0); t <= Math.floor(p.x1); t++) {
       if (Math.abs(t) < 1e-9) continue
       body += `<line x1="${px(t)}" y1="${py(0) - 4}" x2="${px(t)}" y2="${py(0) + 4}" stroke="#0d9488" stroke-width="1.1"/>`
-      body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${py(0) + 15}" font-size="8.5" fill="#65a30d" text-anchor="middle">${t}</text>`
+      tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${py(0) + 15}" font-size="8.5" fill="#65a30d" text-anchor="middle">${t}</text>`
     }
     // the sampled curve — the x-domain is inset 8% per side so the curve's
     // endpoints sit visibly INSIDE the frame (no edge-truncation reads)
@@ -1725,6 +1732,7 @@ function threeCases84Svg(): string {
         body += `<circle cx="${rx}" cy="${py(0)}" r="4.6" fill="#ea580c" stroke="#166534" stroke-width="1.2"/>`
       }
     })
+    body += tickLbls
     // labels
     body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotTop - 32}" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">${p.title}</text>`
     body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotTop - 19}" font-size="10" font-weight="700" fill="#65a30d" text-anchor="middle">${p.sub}</text>`
@@ -1782,16 +1790,19 @@ function bombelli84Svg(): string {
   const px = (re: number) => OX + re * U
   const py = (im: number) => OY - im * U
   let body = ''
+  // tick labels are collected and painted after ALL geometry (arrows, points,
+  // rings, dashed pairings) so their halos clear the marks they sit on
+  let tickLbls = ''
   // axes
   body += `<line x1="${px(-0.6)}" y1="${OY}" x2="${px(5.9)}" y2="${OY}" stroke="#0d9488" stroke-width="1.8"/>`
   body += `<line x1="${OX}" y1="${py(12)}" x2="${OX}" y2="${py(-12)}" stroke="#0d9488" stroke-width="1.8"/>`
   for (const t of [1, 2, 3, 4, 5]) {
     body += `<line x1="${px(t)}" y1="${OY - 4}" x2="${px(t)}" y2="${OY + 4}" stroke="#0d9488" stroke-width="1.2"/>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${OY + 16}" font-size="9.5" fill="#65a30d" text-anchor="middle">${t}</text>`
+    tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${OY + 16}" font-size="9.5" fill="#65a30d" text-anchor="middle">${t}</text>`
   }
   for (const t of [5, 10, -5, -10]) {
     body += `<line x1="${OX - 4}" y1="${py(t)}" x2="${OX + 4}" y2="${py(t)}" stroke="#0d9488" stroke-width="1.2"/>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 9}" y="${py(t) + 3.5}" font-size="9.5" fill="#65a30d" text-anchor="end">${String(t).replace('-', '−')}</text>`
+    tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 9}" y="${py(t) + 3.5}" font-size="9.5" fill="#65a30d" text-anchor="end">${String(t).replace('-', '−')}</text>`
   }
   // the cubing arrows u -> u³ and v -> v³
   body += `<line x1="${px(2)}" y1="${py(1)}" x2="${px(2)}" y2="${py(11)}" stroke="#ea580c" stroke-width="2"/>`
@@ -1834,11 +1845,12 @@ function bombelli84Svg(): string {
   body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="385" font-size="11" font-weight="700" fill="#0f766e">leftover quadratic x² + 4x + 1 = 0</text>`
   body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="413" font-size="11.5" font-weight="800" fill="#166534">Complex numbers entered algebra as</text>`
   body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="432" font-size="11.5" font-weight="800" fill="#166534">the price of REAL answers — 1572.</text>`
+  body += tickLbls
   return `<svg viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Bombelli miracle on the complex plane at equal scale. The green points u equals 2 plus i and v equals 2 minus i sit one unit above and below the real axis at real part 2; two orange arrows cube them straight up and straight down to the orange points u cubed equals 2 plus 11 i and v cubed equals 2 minus 11 i. The check by expansion: 2 plus i cubed equals 8 plus 12 i plus 6 i squared plus i cubed equals 2 plus 11 i exactly. The conjugate pair sums to the ringed orange point x equals 4 on the real axis, the real root of x cubed minus 15 x minus 4. Annotations note the De Moivre modulus check: the modulus of 2 plus i is sqrt 5, and sqrt 5 cubed is 5 times sqrt 5, the modulus of 2 plus 11 i; and that the other two roots are minus 2 plus or minus sqrt 3.">
+  ${body}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">Bombelli’s 1572 miracle on x³ − 15x − 4: cube roots of complex numbers, real answers</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 8}" y="490" font-size="9.5" font-weight="700" fill="#0d9488">imaginary axis</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-0.6) + 6}" y="${OY - 10}" font-size="10" font-weight="700" fill="#0d9488" text-anchor="start">real axis</text>
-  ${body}
 </svg>`
 }
 
@@ -1862,12 +1874,15 @@ function casusPlane84Svg(): string {
     [1, 0, 1],
   ]
   let body = ''
+  // tick labels are collected and painted after the pair circles/rings so
+  // their halos clear the sum rings they sit under
+  let tickLbls = ''
   // axes
   body += `<line x1="${px(-3.6)}" y1="${OY}" x2="${px(2.9)}" y2="${OY}" stroke="#0d9488" stroke-width="1.8"/>`
   body += `<line x1="${OX}" y1="${py(2.1)}" x2="${OX}" y2="${py(-2.1)}" stroke="#0d9488" stroke-width="1.8"/>`
   for (const t of [-3, -2, -1, 1, 2]) {
     body += `<line x1="${px(t)}" y1="${OY - 4}" x2="${px(t)}" y2="${OY + 4}" stroke="#0d9488" stroke-width="1.2"/>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${OY + 16}" font-size="9.5" fill="#65a30d" text-anchor="middle">${String(t).replace('-', '−')}</text>`
+    tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${OY + 16}" font-size="9.5" fill="#65a30d" text-anchor="middle">${String(t).replace('-', '−')}</text>`
   }
   // the three conjugate pairs + their sums
   const pairs: { u: [number, number]; sum: number; labels: [string, string] }[] = [
@@ -1891,6 +1906,7 @@ function casusPlane84Svg(): string {
     body += `<circle cx="${px(sum)}" cy="${OY}" r="8" fill="none" stroke="#ea580c" stroke-width="2.5"/>`
     body += `<circle cx="${px(sum)}" cy="${OY}" r="3.2" fill="#ea580c"/>`
   })
+  body += tickLbls
   body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 12}" y="${OY - 12}" font-size="11" font-weight="800" fill="#ea580c">u₀ + v₀ = 2</text>`
   body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-3) - 10}" y="${OY - 12}" font-size="11" font-weight="800" fill="#ea580c" text-anchor="end">u₁ + v₁ = −3</text>`
   body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1) + 11}" y="${OY + 36}" font-size="11" font-weight="800" fill="#ea580c">u₂ + v₂ = 1</text>`
@@ -2331,8 +2347,15 @@ function threeMovesSvg85(): string {
     const X = (v: number) => 70 + (v / spanMax) * 580
     let s = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="${yTop - 24}" font-size="12.5" font-weight="800" fill="${col}">${label}</text>`
     s += `<line x1="70" y1="${yTop}" x2="650" y2="${yTop}" stroke="#0d9488" stroke-width="2"/>`
-    for (const [v, t] of ticks) s += `<line x1="${X(v).toFixed(1)}" y1="${yTop - 5}" x2="${X(v).toFixed(1)}" y2="${yTop + 5}" stroke="#0d9488" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(v).toFixed(1)}" y="${yTop - 11}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">${t}</text>`
     for (const [v, t] of srcs) s += chip(X(v), yTop, '#16a34a', t)
+    for (const [v, t] of ticks) {
+      // a source chip sitting on this tick hides the tick line entirely (the
+      // filled circle covers it), so only the value label is drawn there;
+      // everywhere else the tick line + label follow the chips, keeping the
+      // haloed labels on top of the chip edges
+      if (!srcs.some(([sv]) => sv === v)) s += `<line x1="${X(v).toFixed(1)}" y1="${yTop - 5}" x2="${X(v).toFixed(1)}" y2="${yTop + 5}" stroke="#0d9488" stroke-width="1.5"/>`
+      s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(v).toFixed(1)}" y="${yTop - 11}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">${t}</text>`
+    }
     s += `<line x1="70" y1="${yTop + 52}" x2="650" y2="${yTop + 52}" stroke="#5eead4" stroke-width="2"/>`
     for (const [v, t] of tgts) s += chip(X(v), yTop + 52, col, t, t.length > 2 ? 8.5 : 10)
     for (let i = 0; i < srcs.length; i++) {
@@ -2472,7 +2495,7 @@ function shiftSolutionSvg85(): string {
   return `<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line with chips at 1, 2 and 3, and arrows carrying each chip right by 2 onto new chips at 3, 4 and 5. Below, the cubic P and its shifted cousin P of x minus 2 are sketched: the second curve is the first translated right by 2, crossing the axis at 3, 4 and 5 — the roots increased by 2.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="24" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor">the shift by +2: chips 1, 2, 3 ride right onto 3, 4, 5</text>
   <line x1="60" y1="58" x2="640" y2="58" stroke="#0d9488" stroke-width="2"/>
-  ${[0, 1, 2, 3, 4, 5, 6].map((v) => `<line x1="${XP(v).toFixed(1)}" y1="53" x2="${XP(v).toFixed(1)}" y2="63" stroke="#0d9488" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${XP(v).toFixed(1)}" y="44" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">${v}</text>`).join('')}
+  ${[0, 1, 2, 3, 4, 5, 6].map((v) => `${[1, 2, 3].includes(v) ? '' : `<line x1="${XP(v).toFixed(1)}" y1="53" x2="${XP(v).toFixed(1)}" y2="63" stroke="#0d9488" stroke-width="1.5"/>`}<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${XP(v).toFixed(1)}" y="44" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">${v}</text>`).join('')}
   ${chip(XP(1), 58, '#16a34a', '1')}${chip(XP(2), 58, '#16a34a', '2')}${chip(XP(3), 58, '#16a34a', '3')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="88" font-size="11" font-weight="800" fill="#d97706">each root +2</text>
   <line x1="60" y1="108" x2="640" y2="108" stroke="#5eead4" stroke-width="2"/>

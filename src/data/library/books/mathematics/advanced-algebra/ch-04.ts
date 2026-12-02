@@ -834,7 +834,7 @@ function weightReplicationSvg(): string {
     `<path d="M${x1},${y - 14} q6,10 14,10 h${x2 - x1 - 28} q8,0 14,-10" fill="none" stroke="#16a34a" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1 + x2) / 2}" y="${ly}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">${label}</text>`
   const bar = (y: number, len: number, color: string, label: string, val: string): string =>
     `<rect x="428" y="${y}" width="${len}" height="24" rx="4" fill="${color}"/><text x="440" y="${y + 17}" font-size="12" font-weight="700" fill="#ffffff">${label}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${428 + len + 10}" y="${y + 17}" font-size="12" font-weight="700" fill="#166534">${val}</text>`
-  return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels about weights as repetitions. Left panel: the weights three and two on the pair four and nine drawn as the plain five-entry list four, four, four, nine, nine — a green brace under the three fours labelled weight 3 on x, x repeated 3 times, and under the two nines labelled weight 2 on y, y repeated 2 times; below, the plain arithmetic mean of the list is 6 and the plain geometric mean is the fifth root of four cubed times nine squared, about 5.53. Right panel: the same facts read as weighted means — the amber bar A weighted equals 6 against the orange bar G weighted about 5.53, with the verdict the weighted law is the plain law on the longer list.">
+  return `<svg viewBox="0 0 780 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels about weights as repetitions. Left panel: the weights three and two on the pair four and nine drawn as the plain five-entry list four, four, four, nine, nine — a green brace under the three fours labelled weight 3 on x, x repeated 3 times, and under the two nines labelled weight 2 on y, y repeated 2 times; below, the plain arithmetic mean of the list is 6 and the plain geometric mean is the fifth root of four cubed times nine squared, about 5.53. Right panel: the same facts read as weighted means — the amber bar A weighted equals 6 against the orange bar G weighted about 5.53, with the verdict the weighted law is the plain law on the longer list.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the replication engine — weights (3, 2) on (4, 9)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the same engine, read as weights</text>
   <line x1="360" y1="44" x2="360" y2="316" stroke="#fcd34d" stroke-width="1.4"/>
@@ -871,7 +871,7 @@ function powerLadderSvg(): string {
   }
   const right = (v: number, val: string): string => {
     const y = y0 - U * v
-    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="${(y + 4).toFixed(1)}" font-size="11.5" font-weight="700" fill="#0f766e">${val}</text>`
+    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="${(y + 4).toFixed(1)}" font-size="11.5" font-weight="700" text-anchor="end" fill="#0f766e">${val}</text>`
   }
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The power-mean ladder of the tuple one, two, six. Two green rails; a teal baseline at zero; five rungs bottom to top: the harmonic rung r equals minus one reading nine fifths, one point eight; the geometric rung r equals zero reading twelve to the one third, about two point two eight nine, marked as the honest limit case; a dashed fractional rung r equals one half at about two point six two eight; the arithmetic rung r equals one reading exactly three; the quadratic rung r equals two reading the square root of forty one thirds, about three point six nine seven. The annotation says climb the order and the mean climbs; the rungs meet only at an all-equal tuple.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the power-mean ladder of (1, 2, 6) — the mean climbs as the order climbs</text>
@@ -1743,7 +1743,7 @@ function chordAboveCurveSvg(): string {
   const P = [px(1), py(1)] // (1, 1)
   const Q = [px(3), py(9)] // (3, 9)
   const N = [px(2), py(5)] // the short chord's midpoint
-  return `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The convexity discipline on the parabola y equals x squared. Two chords of the same convex curve: the long chord from the point zero zero to the point four sixteen, and the short chord from one one to three nine. At the shared abscissa two, the long chord rides eight units up while the curve reads four — a drop of four — and even the short chord keeps its midpoint at height five, a full unit above the curve at four. Every chord of a convex graph lies on or above the graph between its seats.">
+  return `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The convexity discipline on the parabola y equals x squared. Two chords of the same convex curve: the long chord from the point zero zero to the point four sixteen, and the short chord from one one to three nine. At the shared abscissa two, the long chord rides eight units up while the curve reads four — a drop of four — and even the short chord keeps its midpoint at height five, a full unit above the curve at four. Every chord of a convex graph lies on or above the graph between its seats.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">convexity through chords — every chord rides above the cup</text>
   <g stroke="currentColor" stroke-width="0.8" opacity="0.5">
     <path d="M40 ${py(0)}H620 M${px(0)} 292V20"/>
@@ -1789,7 +1789,7 @@ function chordAboveCurveSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${N[0] - 12}" y="${N[1] - 6}" font-size="11" font-weight="700" fill="#ea580c" text-anchor="end">N (2, 5)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${C[0] + 12}" y="${C[1] + 16}" font-size="11" font-weight="700" fill="#166534">C (2, 4)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${C[0] + 12}" y="${C[1] - 10}" font-size="10" font-weight="700" fill="#0f766e">drop = 4</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="292" font-size="10.5" text-anchor="middle" fill="#0d9488">both midpoints sit below their chords — the drops are (x−y)²/4 = 4 and 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="312" font-size="10.5" text-anchor="middle" fill="#0d9488">both midpoints sit below their chords — the drops are (x−y)²/4 = 4 and 1</text>
 </svg>`
 }
 
@@ -1842,7 +1842,7 @@ function sineCapCentroidSvg(): string {
   <circle cx="${D[0]}" cy="${D[1]}" r="4.5" fill="#16a34a"/>
   <circle cx="${G[0]}" cy="${G[1]}" r="4.5" fill="#ea580c"/>
   <circle cx="${E[0]}" cy="${E[1]}" r="3.2" fill="#d97706"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="62" font-size="11.5" font-weight="700" fill="#166534">y = sin x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="62" font-size="11.5" font-weight="700" fill="#166534">y = sin x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${P[0] - 12}" y="${P[1] + 4}" font-size="11" font-weight="700" fill="#16a34a" text-anchor="end">P (35°)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${Q[0] - 12}" y="${Q[1] - 4}" font-size="11" font-weight="700" fill="#166534" text-anchor="end">Q (65°)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${R[0] + 12}" y="${R[1] - 2}" font-size="11" font-weight="700" fill="#166534">R (80°)</text>
@@ -2732,12 +2732,6 @@ function engineMapSvg(): string {
   <rect x="330" y="40" width="240" height="52" rx="9" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">the exhibit you face</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="80" font-size="10" text-anchor="middle" fill="#0f766e">name the shape first, reach second</text>
-  ${box(40, 150, 265, 86, 'AM-GM (4.1)', 'fixed sum, symmetric product', 'fixed product, minimum sum', 'the square certificate ties at a = b')}
-  ${box(40, 262, 265, 86, 'the weighted AM-GM (4.2)', 'asymmetric product', 'the exponent-priced split a : b', 'the ladder H ≤ G ≤ A ≤ Q')}
-  ${box(40, 374, 265, 86, 'Jensen (4.5)', 'curved shape → the chord', 'cups read ≤, caps read ≥', 'the sine cap: 3√3 / 2')}
-  ${box(595, 150, 265, 86, 'Cauchy-Schwarz + Engel (4.3)', 'dot product → the list-sizes', 'fraction sum → the floor', 'ties at proportional lists')}
-  ${box(595, 262, 265, 86, 'rearrangement + Chebyshev (4.4)', 'sorted lists, a pairing to choose', 'the sorted pairing is the max', 'the direction follows the sort')}
-  ${box(595, 374, 265, 86, 'the triangle family (4.6)', 'distance bound → the band', 'the verdicts |f| &lt; g, |f| &gt; g', 'the detour tax: |x−a| + |x−b|')}
   <g stroke="#d97706" stroke-width="1.6" fill="none">
     <path d="M400 92 C 340 118, 260 128, 172 150"/>
     <path d="M450 92 C 450 120, 172 118, 172 262"/>
@@ -2758,6 +2752,12 @@ function engineMapSvg(): string {
     <path d="M172 460 V 480"/>
     <path d="M728 460 V 480"/>
   </g>
+  ${box(40, 150, 265, 86, 'AM-GM (4.1)', 'fixed sum, symmetric product', 'fixed product, minimum sum', 'the square certificate ties at a = b')}
+  ${box(40, 262, 265, 86, 'the weighted AM-GM (4.2)', 'asymmetric product', 'the exponent-priced split a : b', 'the ladder H ≤ G ≤ A ≤ Q')}
+  ${box(40, 374, 265, 86, 'Jensen (4.5)', 'curved shape → the chord', 'cups read ≤, caps read ≥', 'the sine cap: 3√3 / 2')}
+  ${box(595, 150, 265, 86, 'Cauchy-Schwarz + Engel (4.3)', 'dot product → the list-sizes', 'fraction sum → the floor', 'ties at proportional lists')}
+  ${box(595, 262, 265, 86, 'rearrangement + Chebyshev (4.4)', 'sorted lists, a pairing to choose', 'the sorted pairing is the max', 'the direction follows the sort')}
+  ${box(595, 374, 265, 86, 'the triangle family (4.6)', 'distance bound → the band', 'the verdicts |f| &lt; g, |f| &gt; g', 'the detour tax: |x−a| + |x−b|')}
   <rect x="40" y="480" width="820" height="62" rx="9" fill="#ffedd5" stroke="#0d9488" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="503" font-size="12" font-weight="700" text-anchor="middle" fill="#0f766e">the ordered real-number system — the ground: the Real Number System and Inequalities line</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="522" font-size="10" text-anchor="middle" fill="#0f766e">trichotomy · the sign discipline · a strike by a negative flips · a real square is never negative</text>
@@ -2789,10 +2789,10 @@ function reunionLadderSvg(): string {
   }
   return `<svg viewBox="0 0 700 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The reunion ladder: the power-mean ladder of the tuple one, two, three at four rungs — the harmonic mean eighteen elevenths about one point six four, the geometric mean the cube root of six about one point eight two marked as the honest limit rung, the arithmetic mean two, and the quadratic mean the square root of fourteen thirds about two point one six. Climb the order r and the mean climbs — one monotone law; three different engines prove its rungs, and all four rungs meet only at an all-equal tuple.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="24" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">the reunion ladder — the tuple (1, 2, 3) at four rungs</text>
-  ${inner}
   <path d="M141 186 C 260 130, 420 110, 591 76" stroke="#ea580c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
   <polygon points="591,76 578,72 583,85" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="108" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="middle">climb the order r and the mean climbs — one monotone law</text>
+  ${inner}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="74" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="middle">climb the order r and the mean climbs — one monotone law</text>
   <path d="M60 280 H 660" stroke="#0d9488" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="296" font-size="10" font-weight="700" text-anchor="end" fill="#0f766e">the order r</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="322" font-size="9.5" text-anchor="middle" fill="#0f766e">M(−1) ≤ M(0) by reciprocals (4.1) · M(0) ≤ M(1) is AM-GM itself · M(1) ≤ M(2) by the variance square (4.2), the all-ones Cauchy read (4.3), and Jensen on x² (4.5)</text>

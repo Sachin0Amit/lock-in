@@ -166,7 +166,7 @@ function in21ScannerRasterSvg(): string {
   const pageH = Math.round((pageW * 11) / 8.5)
   const pageX = M + 6
   const pageY = 92
-  const sweepY = pageY + Math.round(pageH * 0.42)
+  const sweepY = pageY + Math.round(pageH * 0.46)
   const cell = 10
   const gridX = pageX + 3
   const gridY = pageY + 3

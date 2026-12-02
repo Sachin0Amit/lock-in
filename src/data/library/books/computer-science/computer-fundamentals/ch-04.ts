@@ -324,6 +324,8 @@ function cf41SolCropSvg(): string {
   s.push(`<rect x="70" y="224" width="200" height="12" rx="2" fill="${c41.white}" stroke="${c41.teal}" stroke-width="1.8"/>`)
   s.push(`<rect x="70" y="246" width="140" height="12" rx="2" fill="${c41.white}" stroke="${c41.teal}" stroke-width="1.8"/>`)
   s.push(`<rect x="230" y="200" width="56" height="48" rx="4" fill="${c41.panelB}" stroke="${c41.conn}" stroke-width="1.8"/>`)
+  /* the PCIe leader is drawn BEFORE the CHIPSET label so its halo sits over the line */
+  s.push(`<line x1="272" y1="230" x2="424" y2="160" stroke="${c41.faint}" stroke-width="1.5"/>`)
   s.push(cf41T(258, 226, 9, c41.ink, 'middle', 'CHIPSET', true))
   s.push(`<circle cx="120" cy="190" r="16" fill="${c41.white}" stroke="${c41.teal}" stroke-width="2"/>`)
   s.push(cf41T(120, 193, 9, c41.ink, 'middle', '3 V'))
@@ -339,7 +341,6 @@ function cf41SolCropSvg(): string {
   for (const [txt, ly] of labels) s.push(cf41T(430, ly, 9, c41.ink, 'start', txt))
   s.push(`<line x1="224" y1="119" x2="424" y2="100" stroke="${c41.faint}" stroke-width="1.5"/>`)
   s.push(`<line x1="312" y1="136" x2="424" y2="130" stroke="${c41.faint}" stroke-width="1.5"/>`)
-  s.push(`<line x1="272" y1="230" x2="424" y2="160" stroke="${c41.faint}" stroke-width="1.5"/>`)
   s.push(`<line x1="288" y1="224" x2="424" y2="190" stroke="${c41.faint}" stroke-width="1.5"/>`)
   s.push(`<line x1="136" y1="190" x2="424" y2="220" stroke="${c41.faint}" stroke-width="1.5"/>`)
   s.push(`<line x1="380" y1="145" x2="424" y2="250" stroke="${c41.faint}" stroke-width="1.5"/>`)
@@ -1177,8 +1178,8 @@ function cf42MooreLadderSvg(): string {
   s.push(cf42T(W / 2, 48, 9, c42.tealInk, 'middle', 'transistor counts on a log scale - each equal step of height is ten times the count'))
   const base = 500
   const unit = 44
-  const x0 = 70
-  const stride = 88
+  const x0 = 64
+  const stride = 94
   const barW = 66
   const bars = [
     { yr: '1971', val: 2300, lab: '2,300', tag: 'the 4004', star: false },
@@ -1199,7 +1200,7 @@ function cf42MooreLadderSvg(): string {
     s.push(cf42T(x + barW / 2, cf42R(top - 7), 9, c42.tealInk, 'middle', b.tag))
     s.push(cf42T(x + barW / 2, base + 18, 10, i >= 5 ? c42.accent : c42.ink, 'middle', b.yr, true))
   }
-  s.push(`<line x1="50" y1="${base}" x2="680" y2="${base}" stroke="${c42.ink}" stroke-width="2"/>`)
+  s.push(`<line x1="50" y1="${base}" x2="706" y2="${base}" stroke="${c42.ink}" stroke-width="2"/>`)
   s.push(cf42T(W / 2, 534, 9, c42.tealInk, 'middle', 'the two 2023 bars stand side by side: the prediction of the law against the chip that shipped'))
   /* the verdict strip */
   s.push(`<rect x="40" y="546" width="640" height="46" rx="8" fill="${c42.panelB}" stroke="${c42.conn}" stroke-width="2"/>`)
@@ -1257,7 +1258,7 @@ function cf42SolClockRatioSvg(): string {
     { name: '1 GHz (2000)', hz: 1e9, val: '1,000,000,000 cycles/s' },
     { name: '5 GHz core', hz: 5e9, val: '5,000,000,000 cycles/s' },
   ]
-  const bx = 150
+  const bx = 138
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i]
     const y = 60 + i * 44
@@ -1969,7 +1970,7 @@ function cf43LocalitySvg(): string {
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f43}" role="img" aria-label="The locality pair: two readers, ten page requests each, with a pocket that opens a line of five neighbouring pages at every fetch. Pattern A, a chapter read top to bottom, asks for pages 5 through 14 in order: the first fetch misses and the other nine all hit, a hit fraction of 90 percent. Pattern B, a reader leafing for an answer, asks for pages 5, 23, 7, 41, 2, 19, 33, 8, 27 and 14: every ask lands outside the line the last fetch opened, a hit fraction of 0 percent.">`)
   s.push(cf43T(W / 2, 28, 12, c43.teal, 'middle', 'THE LOCALITY PAIR - TEN ASKS, ONE POCKET', true))
-  s.push(cf43T(W / 2, 44, 10.5, c43.ink, 'start', 'PATTERN A - ONE CHAPTER READ TOP TO BOTTOM (ALL LOCALITY)', true))
+  s.push(cf43T(W / 2, 44, 10.5, c43.ink, 'middle', 'PATTERN A - ONE CHAPTER READ TOP TO BOTTOM (ALL LOCALITY)', true))
   pagesA.forEach((p, k) => {
     const x = 110 + k * 56
     const hit = k > 0
@@ -1978,7 +1979,7 @@ function cf43LocalitySvg(): string {
     s.push(cf43T(x + 22, 110, 9.5, hit ? c43.tealInk : c43.warn, 'middle', hit ? 'H' : 'M', true))
   })
   s.push(cf43T(W / 2, 132, 10, c43.ink, 'middle', 'hits: 9 of 10 = 90% - every ask lands inside the line the last fetch opened'))
-  s.push(cf43T(W / 2, 158, 10.5, c43.ink, 'start', 'PATTERN B - LEAFING FOR AN ANSWER (NO LOCALITY)', true))
+  s.push(cf43T(W / 2, 158, 10.5, c43.ink, 'middle', 'PATTERN B - LEAFING FOR AN ANSWER (NO LOCALITY)', true))
   pagesB.forEach((p, k) => {
     const x = 110 + k * 56
     s.push(`<rect x="${x}" y="170" width="44" height="44" rx="6" fill="${c43.panelA}" stroke="${c43.warn}" stroke-width="2"/>`)
@@ -2748,7 +2749,7 @@ function cf44WidthBarsSvg(): string {
   const W = 720
   const unit = 5.5
   const base = 480
-  const H = 560
+  const H = 574
   const x0 = 100
   const stride = 150
   const barW = 88
@@ -2774,9 +2775,9 @@ function cf44WidthBarsSvg(): string {
   s.push(`<line x1="60" y1="${base}" x2="660" y2="${base}" stroke="${c44.ink}" stroke-width="2"/>`)
   s.push(cf44T(W / 2, base + 20, 9.5, c44.tealInk, 'middle', 'bar heights step one doubling per rung - each added line doubles the memory named'))
   /* the witness strip */
-  s.push(`<rect x="40" y="496" width="640" height="48" rx="8" fill="${c44.panelB}" stroke="${c44.conn}" stroke-width="2"/>`)
-  s.push(cf44T(W / 2, 514, 10.5, c44.ink, 'middle', 'THE WITNESS: 32 lines name exactly 4,294,967,296 bytes = 4 GiB', true))
-  s.push(cf44T(W / 2, 532, 9.5, c44.tealInk, 'middle', 'the honest ladder closes the loop: 4,294,967,296 / 2^30 = 4'))
+  s.push(`<rect x="40" y="510" width="640" height="48" rx="8" fill="${c44.panelB}" stroke="${c44.conn}" stroke-width="2"/>`)
+  s.push(cf44T(W / 2, 528, 10.5, c44.ink, 'middle', 'THE WITNESS: 32 lines name exactly 4,294,967,296 bytes = 4 GiB', true))
+  s.push(cf44T(W / 2, 546, 9.5, c44.tealInk, 'middle', 'the honest ladder closes the loop: 4,294,967,296 / 2^30 = 4'))
   s.push('</svg>')
   return s.join('')
 }
@@ -3560,7 +3561,7 @@ function cf4RBannerSvg(): string {
 function cf4RFormFactorSvg(): string {
   const W = 760, H = 208
   const s: string[] = []
-  const X0 = 250, W_MAX = 460
+  const X0 = 250, W_MAX = 315
   const wM = 0.8 * W_MAX
   const wI = (28900 / 74420) * W_MAX
   const bars: [string, number, string, string][] = [
@@ -3953,7 +3954,7 @@ export const lesson4R: Lesson = {
 function cf4RMooreSvg(): string {
   const W = 760, H = 236
   const s: string[] = []
-  const X0 = 300, W_BAR = 320
+  const X0 = 300, W_BAR = 260
   const wA = (134e9 / 154350387200) * W_BAR
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f4R}" role="img" aria-label="The Moore census. A chain on the left: the 4004 of 15 November 1971 with 2,300 transistors, then an arrow labelled 26 doublings at the revised two-year pace. On the right, two bars to one scale: the prediction 2,300 times 2 to the 26 is 154,350,387,200 transistors, the full width; the M2 Ultra actually shipped 134,000,000,000, about four-fifths of the bar. The prediction stands 1.151869 times high, 15.1869 percent above the actual.">`)
   s.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${c4R.paper}"/>`)
@@ -4027,9 +4028,9 @@ function cf4RPortsSvg(): string {
   s.push(cf4RT(16, 219, 'HDMI + SATA', 9.5, c4R.tealInk, 'start', 'bold'))
   s.push(cf4RBox(96, 200, 178, 32, c4R.panelA, c4R.conn))
   s.push(cf4RT(185, 221, 'HDMI 1.0 (2002): 4.95 Gbit/s', 9.5, c4R.ink))
+  s.push(cf4RBox(322, 200, 170, 32, c4R.panelB, c4R.conn))
   s.push(cf4RArrowH(274, 322, 216, c4R.conn))
   s.push(cf4RT(298, 210, '9.69697x', 10, c4R.warn, 'middle', 'bold'))
-  s.push(cf4RBox(322, 200, 170, 32, c4R.panelB, c4R.conn))
   s.push(cf4RT(407, 215, 'HDMI 2.1 (2017): 48 Gbit/s', 9.5, c4R.ink))
   s.push(cf4RBox(540, 200, 210, 32, c4R.panelA, c4R.struct))
   s.push(cf4RT(645, 214, 'SATA 3.0: 6 Gbit/s, 8b/10b', 9.5, c4R.ink))

@@ -302,7 +302,7 @@ function cf51SolWheelSvg(): string {
   const H = 366
   const hubX = 340
   const hubY = 190
-  const R = 140
+  const R = 134
   const panels = [
     { a: -90, l1: 'ANTIVIRUS', l2: 'quarantines infected files' },
     { a: -30, l1: 'BACKUP', l2: 'keeps copies of your work' },
@@ -313,7 +313,7 @@ function cf51SolWheelSvg(): string {
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f51}" role="img" aria-label="The utility family drawn as a wheel of six panels around one hub. The hub says the machine keeps its own house. The six panels read: antivirus, which quarantines infected files; backup, which keeps copies of your work; disk cleanup and defragmenter, which gathers scattered pieces; compression, which shrinks files to travel; uninstaller, which removes applications cleanly; and the task manager, which shows running processes and ends the frozen ones.">`)
-  s.push(cf51T(W / 2, 30, 11, c51.teal, 'middle', 'THE UTILITY FAMILY WHEEL - SIX SPECIALISTS, ONE HOUSE', true))
+  s.push(cf51T(W / 2, 24, 11, c51.teal, 'middle', 'THE UTILITY FAMILY WHEEL - SIX SPECIALISTS, ONE HOUSE', true))
   panels.forEach((p) => {
     const rad = (p.a * Math.PI) / 180
     const cx = hubX + R * Math.cos(rad)

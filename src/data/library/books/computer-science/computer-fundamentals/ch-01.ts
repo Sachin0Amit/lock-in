@@ -943,7 +943,7 @@ function powerPerformanceSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="42" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">from the pinned desktop band upward — estimates vary</text>
   <line x1="104" y1="48" x2="104" y2="390" stroke="#0d9488" stroke-width="2"/>
   <path d="M 104 48 l -5 10 h 10 z" fill="#0d9488"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="220" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle" transform="rotate(-90 40 220)">watts drawn (log scale)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="210" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle" transform="rotate(-90 58 210)">watts drawn (log scale)</text>
   ${axis}
   ${pinnedBands}
   ${openBands}

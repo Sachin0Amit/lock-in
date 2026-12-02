@@ -123,10 +123,10 @@ function mod5ClassesSvg(): string {
       const x = 12 + i * 141
       const items = (vals as string[]).map((v, j) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 64}" y="${128 + j * 34}" text-anchor="middle" font-size="19" font-weight="600" fill="#166534">${v}</text>`).join('')
       return (
-        `<rect x="${x}" y="66" width="128" height="170" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>` +
-        `<rect x="${x}" y="66" width="128" height="40" rx="10" fill="#16a34a"/>` +
+        `<rect x="${x}" y="58" width="128" height="178" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>` +
+        `<rect x="${x}" y="58" width="128" height="48" rx="10" fill="#16a34a"/>` +
         `<rect x="${x}" y="90" width="128" height="16" fill="#16a34a"/>` +
-        `<text x="${x + 64}" y="93" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">${label}</text>` +
+        `<text x="${x + 64}" y="81" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">${label}</text>` +
         items
       )
     })
@@ -410,34 +410,34 @@ const lesson11: Lesson = {
 
 /** 1.2 — the horizontal probe: one-one vs many-one twin graphs */
 function horizontalProbeSvg(): string {
-  return `<svg viewBox="-72 0 863 307" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two graphs: a one-one curve cut once by every horizontal probe, and a many-one curve cut twice by the probe y equals 5">
+  return `<svg viewBox="0 0 863 307" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two graphs: a one-one curve cut once by every horizontal probe, and a many-one curve cut twice by the probe y equals 5">
   <!-- left panel: y = x^3 + x + 1 -->
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">y = x³ + x + 1 — every probe cuts once</text>
-  <line x1="30" y1="160" x2="330" y2="160" stroke="#65a30d" stroke-width="1.4"/>
-  <line x1="180" y1="50" x2="180" y2="260" stroke="#65a30d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="326" y="176" text-anchor="end" font-size="12" fill="#0f766e">x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="188" y="58" font-size="12" fill="#0f766e">y</text>
-  <polyline points="60,250 90,199 120,170 150,156 180,150 210,144 240,130 270,101 300,50" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <line x1="40" y1="110" x2="320" y2="110" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
-  <circle cx="263" cy="110" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="263" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">one cut</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="106" font-size="12" fill="#ea580c">probe y = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="257" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">y = x³ + x + 1 — every probe cuts once</text>
+  <line x1="102" y1="160" x2="402" y2="160" stroke="#65a30d" stroke-width="1.4"/>
+  <line x1="252" y1="50" x2="252" y2="260" stroke="#65a30d" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="176" text-anchor="end" font-size="12" fill="#0f766e">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="58" font-size="12" fill="#0f766e">y</text>
+  <polyline points="132,250 162,199 192,170 222,156 252,150 282,144 312,130 342,101 372,50" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="112" y1="110" x2="392" y2="110" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
+  <circle cx="335" cy="110" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">one cut</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="106" font-size="12" fill="#ea580c">probe y = 5</text>
 
   <!-- right panel: y = x^2 + 1 -->
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">y = x² + 1 — the probe cuts twice</text>
-  <line x1="380" y1="258" x2="680" y2="258" stroke="#65a30d" stroke-width="1.4"/>
-  <line x1="530" y1="50" x2="530" y2="258" stroke="#65a30d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676" y="274" text-anchor="end" font-size="12" fill="#0f766e">x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="538" y="58" font-size="12" fill="#0f766e">y</text>
-  <polyline points="380,47 410,113 440,165 470,201 500,223 530,231 560,223 590,201 620,165 650,113 680,47" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <line x1="390" y1="113" x2="690" y2="113" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
-  <circle cx="410" cy="113" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
-  <circle cx="650" cy="113" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">f(−2) = 5</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">f(2) = 5</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="133" text-anchor="middle" font-size="12" fill="#ea580c">probe y = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="607" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">y = x² + 1 — the probe cuts twice</text>
+  <line x1="452" y1="258" x2="752" y2="258" stroke="#65a30d" stroke-width="1.4"/>
+  <line x1="602" y1="50" x2="602" y2="258" stroke="#65a30d" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="748" y="274" text-anchor="end" font-size="12" fill="#0f766e">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="58" font-size="12" fill="#0f766e">y</text>
+  <polyline points="452,47 482,113 512,165 542,201 572,223 602,231 632,223 662,201 692,165 722,113 752,47" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="462" y1="113" x2="762" y2="113" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
+  <circle cx="482" cy="113" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
+  <circle cx="722" cy="113" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="476" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">f(−2) = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="724" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">f(2) = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="607" y="133" text-anchor="middle" font-size="12" fill="#ea580c">probe y = 5</text>
 
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="294" text-anchor="middle" font-size="14" fill="#0f766e">the horizontal probe: a full-width sweep of horizontal lines — at most one cut each means one-one; any double cut means many-one</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="294" text-anchor="middle" font-size="14" fill="#0f766e">the horizontal probe: a full-width sweep of horizontal lines — at most one cut each means one-one; any double cut means many-one</text>
 </svg>`
 }
 

@@ -277,7 +277,7 @@ const cf81HomoglyphSvg = (): string => {
   const H = 310
   const s: string[] = []
   const fs = 22
-  const adv = 0.62 * fs /* the audit's own per-character estimate, used as the layout advance */
+  const adv = 1.2 * fs /* per-character layout advance: clears the audit's widest lowercase glyph ('m' ~0.98em) with 4px+ spacing */
   const realX = 120
   const fakeX = 470
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f81}" role="img" aria-label="The homoglyph compare board: two pairs of near-identical strings. The real word modern, six characters ending in the letter cluster r n, against the impostor modem, five characters ending in a single m; and the real word paypal against the impostor paypa1, where the letter l is replaced by the digit one.">`)
@@ -292,7 +292,7 @@ const cf81HomoglyphSvg = (): string => {
   const fake1 = 'modem'
   for (let i = 0; i < real1.length; i++) s.push(cf81T(realX + i * adv, 86, fs, c81.ink, 'start', real1[i]))
   for (let i = 0; i < fake1.length; i++) s.push(cf81T(fakeX + i * adv, 86, fs, c81.ink, 'start', fake1[i]))
-  s.push(cf81T(345, 80, 9.5, c81.accent, 'middle', 'rn collapses to m'))
+  s.push(cf81T(355, 80, 9.5, c81.accent, 'middle', 'rn collapses to m'))
   s.push(cf81T(realX, 112, 9, c81.tealInk, 'start', 'modern - 6 characters'))
   s.push(cf81T(fakeX, 112, 9, c81.tealInk, 'start', 'modem - 5 characters'))
   /* pair 2: paypal vs paypa1, the letter l against the digit 1 */
@@ -304,7 +304,7 @@ const cf81HomoglyphSvg = (): string => {
   const fake2 = 'paypa1'
   for (let i = 0; i < real2.length; i++) s.push(cf81T(realX + i * adv, 170, fs, c81.ink, 'start', real2[i]))
   for (let i = 0; i < fake2.length; i++) s.push(cf81T(fakeX + i * adv, 170, fs, c81.ink, 'start', fake2[i]))
-  s.push(cf81T(345, 164, 9.5, c81.accent, 'middle', 'the letter l becomes the digit 1'))
+  s.push(cf81T(355, 164, 9.5, c81.accent, 'middle', 'the letter l becomes the digit 1'))
   s.push(cf81T(realX, 196, 9, c81.tealInk, 'start', 'paypal - 6 characters'))
   s.push(cf81T(fakeX, 196, 9, c81.tealInk, 'start', 'paypa1 - the digit 1 (0x31)'))
   /* the verdict strip */

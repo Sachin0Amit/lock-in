@@ -257,13 +257,14 @@ function familyPortraitSvg(): string {
   s += `<circle cx="${xPx(0).toFixed(1)}" cy="${yPx(1).toFixed(1)}" r="5" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`
   s += `<line x1="146" y1="252" x2="330" y2="265" stroke="#d97706" stroke-width="1.2"/>`
   s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="250" font-size="10" fill="#166534">(0, 1)</text>`
-  // legend (verified clear pocket)
-  s += `<rect x="240" y="42" width="128" height="56" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>`
-  let ly = 52
+  // legend (verified clear pocket — moved below the y-axis label and given a
+  // 17px row pitch so the five curve names clear each other by 4px)
+  s += `<rect x="240" y="60" width="128" height="90" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>`
+  let ly = 70
   for (const [b, color, name] of CURVES) {
     s += `<line x1="246" y1="${ly}" x2="258" y2="${ly}" stroke="${color}" stroke-width="2"/>`
     s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262" y="${ly + 3.5}" font-size="10" fill="#166534">${name}</text>`
-    ly += 10
+    ly += 17
   }
   s += `</svg>`
   return s
@@ -1019,11 +1020,11 @@ function mirrorFigure92Svg(): string {
   <line x1="${px(0)}" y1="${py(XM)}" x2="${px(0)}" y2="${py(8)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(0)} ${py(8)} l -5 12 h 10 z" fill="#16a34a"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 14}" y="${py(8) + 22}" font-size="11" font-weight="700" fill="#166534">y</text>
-  ${[-1, 0, 1, 2, 4, 8].map(tickX).join('')}
-  ${[-2, -1, 1, 2, 4, 8].map(tickY).join('')}
   <path d="${pathOf(expPts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
   <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
   <line x1="${px(XM)}" y1="${py(XM)}" x2="${px(8)}" y2="${py(8)}" stroke="#0d9488" stroke-width="2.5"/>
+  ${[-1, 0, 1, 2, 4, 8].map(tickX).join('')}
+  ${[-2, -1, 1, 2, 4, 8].map(tickY).join('')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636" y="98" font-size="11" font-weight="700" fill="#0f766e">y = x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="108" y="414" font-size="11.5" font-weight="700" fill="#d97706">y = 2ˣ</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="326" font-size="11.5" font-weight="700" fill="#166534">y = log₂ x</text>
@@ -1042,7 +1043,7 @@ function mirrorFigure92Svg(): string {
   ${lbl(px(0.25) + 12, py(-2) + 5, '(¼, −2)', 'start', '#166534')}
   <line x1="470" y1="${py(0)}" x2="620" y2="${py(0)}" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="7 5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="${py(0) + 44}" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="middle">y = 0 — the exp's horizontal asymptote</text>
-  <line x1="${px(0)}" y1="${py(0) + 12}" x2="${px(0)}" y2="620" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <line x1="${px(0)}" y1="${py(0) + 24}" x2="${px(0)}" y2="620" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="7 5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 32}" y="604" font-size="10.5" font-weight="700" fill="#ea580c">x = 0 — the log's vertical asymptote</text>
   <line x1="80" y1="636" x2="640" y2="636" stroke="#fcd34d" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="654" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the reflection swaps every coordinate pair — and the asymptotes with them: y = 0 ↔ x = 0</text>
@@ -1119,9 +1120,12 @@ function baseFamily92Svg(): string {
   ${[3, 1, -1, -3].map(tickY).join('')}
   ${curves}
   <circle cx="${px(1)}" cy="${py(0)}" r="6" fill="#166534"/>
+  <circle cx="${px(1)}" cy="${py(0)}" r="6" fill="#166534"/>
+  ${[1, 2, 4, 8].map(tickX).join('')}
+  ${[3, 1, -1, -3].map(tickY).join('')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="316" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">all five pass through (1, 0)</text>
   <line x1="${px(8)}" y1="40" x2="${px(8)}" y2="390" stroke="#d97706" stroke-width="1.8" stroke-dasharray="8 5"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8)}" y="34" font-size="10.5" font-weight="800" fill="#d97706" text-anchor="middle">x = 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8)}" y="52" font-size="10.5" font-weight="800" fill="#d97706" text-anchor="middle">x = 8</text>
   ${valMarks}
   <rect x="102" y="44" width="132" height="88" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
   ${family
@@ -3334,7 +3338,7 @@ function partialsStaircase95Svg(): string {
   panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298" y="${(yE - 28).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">gap 3.06×10⁻⁶</text>`
   panelA += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388" y="${(yE - 42).toFixed(1)}" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">gap 2.73×10⁻⁸</text>`
   // the gap ladder: one bar per gap, width proportional to −log10(gap)
-  const rows = [316, 344, 372, 400]
+  const rows = [326, 354, 382, 410]
   const ORIGIN = 210
   const DECADE = 55
   let panelB = ''
@@ -3353,7 +3357,7 @@ function partialsStaircase95Svg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="66" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the value axis starts at 2.60 — the climb is visible; the last two gaps are not</text>
   ${panelA}
   <line x1="60" y1="286" x2="696" y2="286" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="300" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">the gap ladder — bar length ∝ −log₁₀(gap): each gridline is one decade</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="297" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">the gap ladder — bar length ∝ −log₁₀(gap): each gridline is one decade</text>
   ${panelB}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="458" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">S₁₁’s gap is a hundred-millionth of S₄’s — the staircase looks finished long before it is</text>
 </svg>`
@@ -3562,8 +3566,8 @@ function twoLaddersL5cSvg(): string {
     { x: 300, v: 0.6930222, lab: '0.6930222', lx: 300, ly: 148 },
   ]
   for (const d of slow) {
-    left += `<circle cx="${d.x}" cy="${L_Y(d.v).toFixed(1)}" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.3"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${d.x}" y="206" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${d.x === 140 ? '100' : d.x === 220 ? '1 000' : '4 000'} terms</text>`
     left += `<line x1="${d.x}" y1="${(L_Y(d.v) + 6).toFixed(1)}" x2="${d.x}" y2="196" stroke="#d97706" stroke-width="1" stroke-dasharray="2 2"/>`
+    left += `<circle cx="${d.x}" cy="${L_Y(d.v).toFixed(1)}" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.3"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${d.x}" y="206" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${d.x === 140 ? '100' : d.x === 220 ? '1 000' : '4 000'} terms</text>`
     left += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${d.lx}" y="${d.ly}" font-size="9.5" font-weight="700" fill="#166534">${d.lab}</text>`
   }
   left += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="338" y="${(yLn2L - 8).toFixed(1)}" font-size="9.5" font-weight="800" fill="#ea580c" text-anchor="end">ln 2 = 0.6931472</text>`
