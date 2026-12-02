@@ -2830,7 +2830,7 @@ function cf7RMapSvg(): string {
     },
   ]
   const HEAD_Y = 58, HEAD_H = 42, NODE_Y0 = 124, NODE_H = 60, NODE_GAP = 10, PW = 268
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chapter map of unit 7: three lesson panels - file management with the tree and paths, file formats with the extension census and magic numbers, managing and protecting with the storage ladder and 3-2-1 backup - joined by cross-links into the completion review bar at the bottom.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chapter map of unit 7: three lesson panels - file management with the tree and paths, file formats with the extension census and magic numbers, managing and protecting with the storage ladder and 3-2-1 backup - joined by cross-links into the completion review bar at the bottom.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf7RC.paper}"/>`
   s += cf7RT(W / 2, 30, 'THE CHAPTER MAP: FILES AND YOUR DIGITAL SPACE', 17, cf7RC.ink, 'middle', '700')
   s += cf7RT(W / 2, 50, 'the teaching chain: the tree (7.1) -> the contracts (7.2) -> the protection (7.3) -> the review (7.R)', 11.5, cf7RC.tealInk, 'middle')
@@ -2892,7 +2892,7 @@ function cf7RTrapSvg(): string {
     },
   ]
   const CW = 440, CH = 250
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The exam trap board: four panels - the 1000 versus 1024 storage gap, the hidden double extension trick, the version-sort trap where v10 precedes v2, and the lossy-zip misconception - each with its repair.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The exam trap board: four panels - the 1000 versus 1024 storage gap, the hidden double extension trick, the version-sort trap where v10 precedes v2, and the lossy-zip misconception - each with its repair.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf7RC.paper}"/>`
   s += cf7RT(W / 2, 30, 'THE EXAM TRAP BOARD: FOUR CLASSIC TRAPS, FOUR REPAIRS', 16, cf7RC.ink, 'middle', '700')
   s += cf7RT(W / 2, 52, 'every wrong option in this chapter\'s examinations grows from one of these four', 11.5, cf7RC.tealInk, 'middle')
@@ -2930,7 +2930,7 @@ function cf7RLadderSvg(): string {
     ['FOOTPRINT', 'active vs passive', '7.3'],
   ]
   const COLS = 4, BW = 214, BH = 62, GX = 18, GY = 22, X0 = (W - (COLS * BW + (COLS - 1) * GX)) / 2, Y0 = 92
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The night-before ladder: eleven revision chips in reading order - file, folder, path, extension, format, compression, storage unit, backup, password, malware, footprint - each with its one-line fact and owning lesson.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The night-before ladder: eleven revision chips in reading order - file, folder, path, extension, format, compression, storage unit, backup, password, malware, footprint - each with its one-line fact and owning lesson.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf7RC.paper}"/>`
   s += cf7RT(W / 2, 30, 'THE NIGHT-BEFORE LADDER: THE WHOLE UNIT IN ONE STRIP', 16, cf7RC.ink, 'middle', '700')
   s += cf7RT(W / 2, 52, 'eleven chips, reading order left to right - if any chip is dark, its lesson is tonight\'s revision', 11.5, cf7RC.tealInk, 'middle')
@@ -2962,7 +2962,7 @@ function cf7RPathSvg(): string {
     { t: 'song.mp3', l: '/home/mira/Music/song.mp3', sub: 'the file, absolute' },
   ]
   const CW = 140, GAP = 10, X0 = 14, Y = 88, CH = 84
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Path walk: resolving dot dot slash Music slash song dot mp3 from /home/mira/Documents/school - pop school, pop Documents, arrive at /home/mira, push Music, reach the file.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Path walk: resolving dot dot slash Music slash song dot mp3 from /home/mira/Documents/school - pop school, pop Documents, arrive at /home/mira, push Music, reach the file.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf7RC.paper}"/>`
   s += cf7RT(W / 2, 28, 'THE 2-UP WALK, RE-RUN ON THE PINNED TREE', 14, cf7RC.ink, 'middle', '700')
   s += cf7RT(W / 2, 48, 'relative path ../../Music/song.mp3 from /home/mira/Documents/school', 11, cf7RC.tealInk, 'middle')
@@ -2992,7 +2992,7 @@ function cf7RSniffSvg(): string {
     { hex: '50 4B 03 04', fmt: 'ZIP', fam: 'archives (5 exts)', comp: 'lossless' },
   ]
   const Y0 = 96, RH = 52
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sniff and classify board: four byte signatures - PNG 89 50 4E 47, JPEG FF D8 FF, PDF 25 50 44 46, ZIP 50 4B 03 04 - each mapped to its format, family and compression class.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sniff and classify board: four byte signatures - PNG 89 50 4E 47, JPEG FF D8 FF, PDF 25 50 44 46, ZIP 50 4B 03 04 - each mapped to its format, family and compression class.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf7RC.paper}"/>`
   s += cf7RT(W / 2, 28, 'SNIFF BYTES -> NAME FORMAT -> CLASSIFY', 14, cf7RC.ink, 'middle', '700')
   s += cf7RT(W / 2, 48, 'the signature column is what file-type checkers and antivirus actually read', 11, cf7RC.tealInk, 'middle')
@@ -3015,7 +3015,7 @@ function cf7RSniffSvg(): string {
 /* ---------- solution figure S3: the 3-2-1 + storage audit combined diagram ---------- */
 function cf7RBackupSvg(): string {
   const W = 760, H = 360
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Backup audit diagram: three copies - laptop SSD original, external HDD backup, cloud backup offsite - checked against the 3-2-1 rule: three copies, two media kinds, one offsite; with the optical ladder CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB alongside.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Backup audit diagram: three copies - laptop SSD original, external HDD backup, cloud backup offsite - checked against the 3-2-1 rule: three copies, two media kinds, one offsite; with the optical ladder CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB alongside.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf7RC.paper}"/>`
   s += cf7RT(W / 2, 28, 'THE 3-2-1 AUDIT: THREE COPIES, TWO MEDIA, ONE OFFSITE', 13.5, cf7RC.ink, 'middle', '700')
   /* the house outline: the in-room drives live inside it */
@@ -3071,7 +3071,7 @@ function cf7REntropySvg(): string {
     { who: '16 full-mix', L: 16, N: 62, bits: '95.27' },
   ]
   const Y0 = 106, RH = 44
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Entropy computation board: the law E = L times log base 2 of N applied to four pinned rows - 8 lowercase 37.60 bits, 8 full-mix 47.63, 16 lowercase 75.21, 16 full-mix 95.27 - with length beating complexity highlighted.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Entropy computation board: the law E = L times log base 2 of N applied to four pinned rows - 8 lowercase 37.60 bits, 8 full-mix 47.63, 16 lowercase 75.21, 16 full-mix 95.27 - with length beating complexity highlighted.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf7RC.paper}"/>`
   s += cf7RT(W / 2, 28, 'THE LAW AT WORK: E = L x log2(N)', 14, cf7RC.ink, 'middle', '700')
   s += cf7RT(W / 2, 50, 'L characters over an alphabet of N symbols: multiply, do not add', 11, cf7RC.tealInk, 'middle')
@@ -3096,7 +3096,7 @@ function cf7REntropySvg(): string {
 /* ---------- solution figure S5: the version-sort trap board ---------- */
 function cf7RSortSvg(): string {
   const W = 760, H = 300
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Version sort trap board: string order runs v1, v10, v2, v9 because character 1 sorts before character 2; the zero-padded repair runs v01, v02, v09, v10 in honest numeric order.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Version sort trap board: string order runs v1, v10, v2, v9 because character 1 sorts before character 2; the zero-padded repair runs v01, v02, v09, v10 in honest numeric order.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf7RC.paper}"/>`
   s += cf7RT(W / 2, 28, 'THE VERSION-SORT TRAP, SIDE BY SIDE', 14, cf7RC.ink, 'middle', '700')
   /* left panel: the trap */
@@ -3128,7 +3128,7 @@ function cf7RSortSvg(): string {
 /* ---------- solution figure S6: the RLE arithmetic board ---------- */
 function cf7RRleSvg(): string {
   const W = 760, H = 330
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Run-length encoding board: twelve A's compress to the pair 12A, ratio 4 to 1, saving 75 percent; the failure case ABABABAB doubles to sixteen bytes; and a new run of twenty B's compresses to 20B, ratio 6.67 to 1, saving 85 percent.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Run-length encoding board: twelve A's compress to the pair 12A, ratio 4 to 1, saving 75 percent; the failure case ABABABAB doubles to sixteen bytes; and a new run of twenty B's compresses to 20B, ratio 6.67 to 1, saving 85 percent.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf7RC.paper}"/>`
   s += cf7RT(W / 2, 28, 'RLE: THE WIN, THE FAILURE, THE NEW RUN', 14, cf7RC.ink, 'middle', '700')
   /* the win */

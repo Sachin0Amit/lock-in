@@ -101,6 +101,7 @@ function balanceMovesSvg(): string {
   parts.push('<text x="160" y="320" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">lawful moves keep the balance</text>')
   parts.push('<rect x="300" y="305" width="200" height="22" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
   parts.push('<text x="400" y="320" font-size="11" fill="#166534" text-anchor="middle">the solution set never changes</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -152,6 +153,7 @@ function verdictStripSvg(): string {
   parts.push('<text x="180" y="324" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">the census is a preview instrument</text>')
   parts.push('<rect x="360" y="308" width="240" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
   parts.push('<text x="480" y="324" font-size="11" fill="#166534" text-anchor="middle">5.3 prices all three verdicts in full</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -200,6 +202,7 @@ function pipelineSvg(): string {
   parts.push('<rect x="30" y="284" width="660" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
   parts.push('<rect x="220" y="291" width="280" height="26" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
   parts.push('<text x="360" y="308" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">habit — check in the ORIGINAL: 8 = 8 ✓</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -256,6 +259,7 @@ function invariantSetSvg(): string {
   parts.push('<text x="180" y="324" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">the last line speaks for the first</text>')
   parts.push('<rect x="340" y="308" width="250" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
   parts.push('<text x="465" y="324" font-size="11" fill="#166534" text-anchor="middle">the collapse cases belong to 5.3</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -320,6 +324,7 @@ function verdictMachineSvg(): string {
     parts.push(`<rect x="${x}" y="308" width="190" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>`)
     parts.push(`<text x="${x + 95}" y="324" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">${label}</text>`)
   })
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -380,6 +385,7 @@ function verdictLinesSvg(): string {
   parts.push('<text x="180" y="324" font-size="11" fill="#166534" text-anchor="middle" font-weight="700">one dot — the census lands once (5.1)</text>')
   parts.push('<rect x="360" y="308" width="240" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>')
   parts.push('<text x="480" y="324" font-size="11" fill="#166534" text-anchor="middle">no dot or every dot — the collapse decided</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 

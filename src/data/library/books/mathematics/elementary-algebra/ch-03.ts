@@ -95,6 +95,7 @@ function termAnatomySvg(): string {
   })
   // footer
   parts.push('<text x="360" y="336" font-size="11.5" fill="#0d9488" text-anchor="middle">names by shape (term count) and by degree — the two questions every polynomial answers</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -131,6 +132,7 @@ function polynomialSieveSvg(): string {
     parts.push(`<text x="462" y="${y + 22}" font-size="11" fill="#0d9488" text-anchor="start">${reason}</text>`)
   })
   parts.push('<text x="360" y="316" font-size="11.5" fill="#0d9488" text-anchor="middle">the boundary lives in the exponent of the letter part — never in the coefficient</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -191,6 +193,7 @@ function distributiveGridSvg(): string {
     parts.push(`<rect x="${cx}" y="280" width="200" height="24" rx="5" fill="none" stroke="#0d9488" stroke-width="1"/>`)
     parts.push(`<text x="${cx + 100}" y="296" font-size="11.5" fill="#166534" text-anchor="middle">${label}</text>`)
   }
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -232,6 +235,7 @@ function convolutionColumnsSvg(): string {
     parts.push(`<text x="${cx + 90}" y="274" font-size="11" fill="#0d9488" text-anchor="middle">${sub}</text>`)
   }
   parts.push('<text x="360" y="336" font-size="11.5" fill="#0d9488" text-anchor="middle">the diagonal is the collection: products of equal degree-sum share a column — x² + 5x + 6</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -285,6 +289,7 @@ function cornerCutSquareSvg(): string {
     parts.push(`<text x="545" y="${y + 40}" font-size="9.5" fill="#0d9488" text-anchor="middle">${sub}</text>`)
   })
   parts.push('<text x="360" y="336" font-size="11.5" fill="#0d9488" text-anchor="middle">the dashed inner square is the answer: (a − b)² = a² − 2ab + b² — the middle term arrives NEGATIVE</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -343,6 +348,7 @@ function cubeGridsSvg(): string {
   parts.push('<rect x="400" y="292" width="260" height="28" rx="5" fill="none" stroke="#16a34a" stroke-width="1.2"/>')
   parts.push('<text x="530" y="311" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">middle four cancel → a³ − b³</text>')
   parts.push('<text x="360" y="346" font-size="11.5" fill="#0d9488" text-anchor="middle">the same cancellation the (x − 1)(x² + x + 1) = x³ − 1 teaser showed — now with letters, at every value</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -390,6 +396,7 @@ function divisionTableauSvg(): string {
     parts.push(`<text x="580" y="${y + 34}" font-size="9" fill="#0d9488" text-anchor="middle">${sub}</text>`)
   })
   parts.push('<text x="360" y="336" font-size="11.5" fill="#0d9488" text-anchor="middle">the quotient rides on the bracket at ( x + 5 — the same shelf the arithmetic long division of FM ch. 2 used</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 
@@ -439,6 +446,7 @@ function remainderMapSvg(): string {
   parts.push('<rect x="540" y="280" width="150" height="24" rx="5" fill="none" stroke="#16a34a" stroke-width="1.2"/>')
   parts.push('<text x="615" y="296" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">so r = f(a)</text>')
   parts.push('<text x="360" y="340" font-size="11.5" fill="#0d9488" text-anchor="middle">evaluate, never divide — the substitution machine of 1.3, promoted to a theorem</text>')
+  parts.push('</svg>')
   return parts.join('')
 }
 

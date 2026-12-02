@@ -3006,7 +3006,7 @@ function cf6RMapSvg(): string {
     },
   ]
   const HEAD_Y = 60, HEAD_H = 44, NODE_Y0 = 130, NODE_H = 62, NODE_GAP = 12
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Unit map of chapter 6: three lesson columns - The Network Idea, The Internet, Browsing the Web - each with five census nodes, chained by arrows, all feeding the completion review bar at the bottom.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Unit map of chapter 6: three lesson columns - The Network Idea, The Internet, Browsing the Web - each with five census nodes, chained by arrows, all feeding the completion review bar at the bottom.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf6RC.paper}"/>`
   s += cf6RT(W / 2, 32, 'THE UNIT MAP: CONNECTING COMPUTERS', 17, cf6RC.ink, 'middle', '700')
   s += cf6RT(W / 2, 54, 'the teaching chain: the conversation (6.1) -> the joined networks (6.2) -> the citizen Web (6.3) -> the review (6.R)', 11.5, cf6RC.tealInk, 'middle')
@@ -3060,7 +3060,7 @@ function cf6RClassifySvg(): string {
     },
   ]
   const CARD_H = 150, CARD_GAP = 12, CARD_Y0 = 108, CW = 215
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The Classify-12 board: twelve short clues placed into four family columns - span, topology, protocol-speaker and web-word - three items in each column, with the answer and a one-line reason on every card.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The Classify-12 board: twelve short clues placed into four family columns - span, topology, protocol-speaker and web-word - three items in each column, with the answer and a one-line reason on every card.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf6RC.paper}"/>`
   s += cf6RT(W / 2, 30, 'THE CLASSIFY-12 BOARD: TWELVE ITEMS, FOUR FAMILIES, 3-3-3-3', 16, cf6RC.ink, 'middle', '700')
   fams.forEach((f, fi) => {
@@ -3096,7 +3096,7 @@ function cf6RTimelineSvg(): string {
     { t: 1993.25, row: 'above', l1: 'Apr 1993 CERN', l2: 'Web to public domain' },
     { t: 1995.6, row: 'deep', l1: 'Aug 1995 VSNL', l2: 'India online, 9.6 kbit/s', end: true },
   ]
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The chapter timeline re-priced: eight dated beats from ARPANET 1969 to VSNL 1995 on one axis, with the gaps 14, 3 and 2-2-2 printed on the arrows, the 9-year ERNET-to-VSNL bracket below, and the whole-span bracket 26 years above.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The chapter timeline re-priced: eight dated beats from ARPANET 1969 to VSNL 1995 on one axis, with the gaps 14, 3 and 2-2-2 printed on the arrows, the 9-year ERNET-to-VSNL bracket below, and the whole-span bracket 26 years above.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf6RC.paper}"/>`
   s += cf6RT(W / 2, 30, 'THE TIMELINE, RE-PRICED: GAPS ON THE ARROWS', 16, cf6RC.ink, 'middle', '700')
   s += cf6RT(W / 2, 52, 'eight beats, seven pinned gaps: 14 / 3 / 9 / 26 / 2 / 2 / 2', 12, cf6RC.tealInk, 'middle')
@@ -3157,7 +3157,7 @@ function cf6RSpanStripSvg(): string {
     { name: 'WAN', span: 'countries', ex: 'continents joined' },
   ]
   const BW = 168, GAP = 16, X0 = 20, Y = 60, BH = 95
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Span census strip: PAN about 10 metres, LAN up to 1 kilometre, MAN 30 to 40 kilometres, WAN countries and continents, with the Internet named as the largest WAN.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Span census strip: PAN about 10 metres, LAN up to 1 kilometre, MAN 30 to 40 kilometres, WAN countries and continents, with the Internet named as the largest WAN.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf6RC.paper}"/>`
   s += cf6RT(W / 2, 28, 'THE SPAN CENSUS, ONE STRIP', 14.5, cf6RC.ink, 'middle', '700')
   boxes.forEach((b, i) => {
@@ -3183,7 +3183,7 @@ function cf6RUnitsSvg(): string {
     { sym: '1 Tbps = 2^40 bps', val: '1,099,511,627,776 bps' },
   ]
   const BW = 178, X0 = 16, BH = 48
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Units ladder: 1 Kbps is 2 to the 10, 1,024 bps; 1 Mbps is 2 to the 20, 1,048,576 bps; 1 Gbps is 2 to the 30; 1 Tbps is 2 to the 40; with the byte law 1 MBps = 8 Mbps in a bar below.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Units ladder: 1 Kbps is 2 to the 10, 1,024 bps; 1 Mbps is 2 to the 20, 1,048,576 bps; 1 Gbps is 2 to the 30; 1 Tbps is 2 to the 40; with the byte law 1 MBps = 8 Mbps in a bar below.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf6RC.paper}"/>`
   s += cf6RT(W / 2, 26, 'THE UNITS LADDER, CLIMBED', 14.5, cf6RC.ink, 'middle', '700')
   rungs.forEach((r, i) => {
@@ -3209,7 +3209,7 @@ function cf6RResolveSvg(): string {
     { name: 'authoritative server', sub: 'the book' },
   ]
   const CW = 136, GAP = 14, X0 = 12, Y = 70, CH = 64
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="DNS lookup order: browser asks the recursive resolver, which asks a root server, then the TLD server, then the authoritative server; the answer returns and the browser sends HTTP to the IP. Port 53 and thirteen root servers noted.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="DNS lookup order: browser asks the recursive resolver, which asks a root server, then the TLD server, then the authoritative server; the answer returns and the browser sends HTTP to the IP. Port 53 and thirteen root servers noted.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf6RC.paper}"/>`
   s += cf6RT(W / 2, 26, 'THE DNS LOOKUP, IN ORDER', 14.5, cf6RC.ink, 'middle', '700')
   chips.forEach((c, i) => {
@@ -3299,7 +3299,7 @@ function cf6RTopoDrillSvg(): string {
     },
   ]
   const PW = 178, GAP = 10, X0 = 9, PY = 54, PH = 285
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Topology drill board: star, bus, ring and mesh panels drawn at six nodes each, with formulas and the counts at n = 10 - 9, 1, 10 and 45 links.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Topology drill board: star, bus, ring and mesh panels drawn at six nodes each, with formulas and the counts at n = 10 - 9, 1, 10 and 45 links.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf6RC.paper}"/>`
   s += cf6RT(W / 2, 26, 'THE TOPOLOGY COUNTS, PICTURED AT n = 6, PRICED AT n = 10', 13.5, cf6RC.ink, 'middle', '700')
   panels.forEach((p, i) => {
@@ -3328,7 +3328,7 @@ function cf6RPatienceSvg(): string {
     { v: '13.9 h', n: '13 hrs 53 min' },
   ]
   const CW = 104, GAP = 12, X0 = 38, Y = 70, CH = 62
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The 1995 patience calculation as a chain: 60 MB times 8 is 480 Mbit; divided by the 9,600 bps line this is 50,000 seconds, which is 13.9 hours.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The 1995 patience calculation as a chain: 60 MB times 8 is 480 Mbit; divided by the 9,600 bps line this is 50,000 seconds, which is 13.9 hours.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${cf6RC.paper}"/>`
   s += cf6RT(W / 2, 26, 'THE 1995 PATIENCE CALCULATION', 14.5, cf6RC.ink, 'middle', '700')
   chips.forEach((c, i) => {

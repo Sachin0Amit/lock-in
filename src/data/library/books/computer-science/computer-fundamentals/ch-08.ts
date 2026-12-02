@@ -3051,7 +3051,7 @@ function cf8RMapSvg(): string {
     },
   ]
   const QW = 444, QH = 270, HEAD_H = 32, LINE_H = 17
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chapter map of unit 8 as four quadrants: 8.1 security basics with the APWG register, the red-flag and factor censuses and the attack-time ladder; 8.2 the computer in society with the divide rows, the jobs triangle, the AI milestone ladder and the e-waste register; 8.3 the whole-machine map with its eight stops, the nine doors and the three reader paths; and 8.R this completion review with the book census and the mixed bench of fifteen questions.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chapter map of unit 8 as four quadrants: 8.1 security basics with the APWG register, the red-flag and factor censuses and the attack-time ladder; 8.2 the computer in society with the divide rows, the jobs triangle, the AI milestone ladder and the e-waste register; 8.3 the whole-machine map with its eight stops, the nine doors and the three reader paths; and 8.R this completion review with the book census and the mixed bench of fifteen questions.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${c8R.paper}"/>`
   s += cf8RT(W / 2, 30, 'THE CHAPTER IN ONE MAP: THE SYNTHESIS AND THE DOORSTEP', 17, c8R.ink, 'middle', '700')
   s += cf8RT(W / 2, 52, 'four quadrants - 8.1 the steward, 8.2 the honest register, 8.3 the map and the doors, 8.R this review', 11.5, c8R.tealInk, 'middle')
@@ -3089,7 +3089,7 @@ function cf8RBookSvg(): string {
   ]
   const Y0 = 106, RH = 64, GAP = 10
   let running = 0
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The book in one map: the eight chapters of this book as a ladder of eight rungs, from The Computing Machine to The Synthesis and the Doorstep, each rung carrying its chapter number, its verbatim title, its lesson count of four or nine or five, and its one carried witness, with the I-P-O-S spine above and the closing census strip below reading four plus four plus nine plus five plus four plus four plus four plus four equals thirty-eight written lessons.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The book in one map: the eight chapters of this book as a ladder of eight rungs, from The Computing Machine to The Synthesis and the Doorstep, each rung carrying its chapter number, its verbatim title, its lesson count of four or nine or five, and its one carried witness, with the I-P-O-S spine above and the closing census strip below reading four plus four plus nine plus five plus four plus four plus four plus four equals thirty-eight written lessons.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${c8R.paper}"/>`
   s += cf8RT(W / 2, 30, 'THE BOOK IN ONE MAP: EIGHT CHAPTERS, THIRTY-EIGHT LESSONS', 16, c8R.ink, 'middle', '700')
   s += cf8RT(W / 2, 52, 'one rung per chapter, one carried witness per rung - the ladder this book climbed, closed by this review', 11, c8R.tealInk, 'middle')
@@ -3142,7 +3142,7 @@ function cf8RFamSvg(): string {
     },
   ]
   const PW = 176, PH = 268, GAPX = 14, X0 = 12, PY = 76, LINE_H = 16.5
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The five key families of the chapter as a strip of five panels: the security family with five red flags, three factor kinds and four defence rings; the society family with its four registers; the honesty family with the four AI limits and estimate-labelling; the synthesis family with the eight stops, nine doors and forty-four shelf books; and the carried family with the witnesses the map re-derives from earlier chapters.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The five key families of the chapter as a strip of five panels: the security family with five red flags, three factor kinds and four defence rings; the society family with its four registers; the honesty family with the four AI limits and estimate-labelling; the synthesis family with the eight stops, nine doors and forty-four shelf books; and the carried family with the witnesses the map re-derives from earlier chapters.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${c8R.paper}"/>`
   s += cf8RT(W / 2, 30, 'THE FIVE KEY FAMILIES OF THE CHAPTER', 16, c8R.ink, 'middle', '700')
   s += cf8RT(W / 2, 52, 'hear the clue, reach for the family, quote the witness - the drill the bench will run', 11, c8R.tealInk, 'middle')
@@ -3176,7 +3176,7 @@ function cf8RBarSvg(): string {
     { label: '16 full-mix', bits: 95.27, res: 'clears' },
   ]
   const Y0 = 100, RH = 36
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The sixty-six-bit bar drawn against the six pinned entropy rows: 47.63 and 56.41 bits fall below the bar an offline year of guessing cannot cross, while 71.45, 75.21, 94.01 and 95.27 bits clear it, each row drawn as a bar on a scale from 40 to 100 bits.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The sixty-six-bit bar drawn against the six pinned entropy rows: 47.63 and 56.41 bits fall below the bar an offline year of guessing cannot cross, while 71.45, 75.21, 94.01 and 95.27 bits clear it, each row drawn as a bar on a scale from 40 to 100 bits.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${c8R.paper}"/>`
   s += cf8RT(W / 2, 28, 'THE 66-BIT BAR AGAINST THE ENTROPY ROWS', 14, c8R.ink, 'middle', '700')
   s += cf8RT(W / 2, 50, 'an attacker at 10^12 guesses per second, running a full year, expects half of a 2^66 space', 10.5, c8R.tealInk, 'middle')
@@ -3211,7 +3211,7 @@ function cf8RCensusSvg(): string {
   const counts = [4, 4, 9, 5, 4, 4, 4, 4]
   const BW = 80, GAPX = 8, X0 = 32, BY = 84, BH = 76
   let running = 0
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The book census verified brick by brick: eight blocks labelled chapter one to chapter eight carrying the lesson counts four, four, nine, five, four, four, four and four, with the running totals four, eight, seventeen, twenty-two, twenty-six, thirty, thirty-four and thirty-eight underneath, closing at thirty-eight written lessons.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The book census verified brick by brick: eight blocks labelled chapter one to chapter eight carrying the lesson counts four, four, nine, five, four, four, four and four, with the running totals four, eight, seventeen, twenty-two, twenty-six, thirty, thirty-four and thirty-eight underneath, closing at thirty-eight written lessons.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${c8R.paper}"/>`
   s += cf8RT(W / 2, 28, 'THE BOOK CENSUS, VERIFIED BRICK BY BRICK', 14, c8R.ink, 'middle', '700')
   s += cf8RT(W / 2, 50, 'eight chapters, running totals underneath - the drumbeat ends at thirty-eight', 10.5, c8R.tealInk, 'middle')
@@ -3235,7 +3235,7 @@ function cf8RCensusSvg(): string {
 /* ---------- solution figure S3: the mixed-chapter journey board ---------- */
 function cf8RJourneySvg(): string {
   const W = 760, H = 330
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The photo priced at two stops of the whole-machine map: at the bits stop, twelve megapixels at three bytes per pixel give thirty-six million bytes, which is thirty-six decimal megabytes or thirty-four point three three mebibytes; at the network stop, the rate witness of four times eight equals thirty-two megabits per second is four megabytes per second, so the upload takes nine seconds.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The photo priced at two stops of the whole-machine map: at the bits stop, twelve megapixels at three bytes per pixel give thirty-six million bytes, which is thirty-six decimal megabytes or thirty-four point three three mebibytes; at the network stop, the rate witness of four times eight equals thirty-two megabits per second is four megabytes per second, so the upload takes nine seconds.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${c8R.paper}"/>`
   s += cf8RT(W / 2, 28, 'THE PHOTO PRICED AT TWO STOPS', 14, c8R.ink, 'middle', '700')
   s += cf8RT(W / 2, 50, 'one artefact, two chapters, one arithmetic - the vertical slice made numeric', 10.5, c8R.tealInk, 'middle')
@@ -3276,7 +3276,7 @@ function cf8RLadderSvg(): string {
     { label: '16 full-mix', secs: 2.3836e16, time: '755 million years', rate: '10^12/s' },
   ]
   const Y0 = 100, RH = 48
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The attack-time ladder re-drawn to scale: five rungs placed by log ten of their seconds - the four-digit pin at five hundred seconds, the eight-character full mix at thirty point three hours at a billion guesses per second and one hundred and nine seconds at a trillion, sixteen lowercase at six hundred and ninety-one years, and sixteen full mix at seven hundred and fifty-five million years.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The attack-time ladder re-drawn to scale: five rungs placed by log ten of their seconds - the four-digit pin at five hundred seconds, the eight-character full mix at thirty point three hours at a billion guesses per second and one hundred and nine seconds at a trillion, sixteen lowercase at six hundred and ninety-one years, and sixteen full mix at seven hundred and fifty-five million years.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${c8R.paper}"/>`
   s += cf8RT(W / 2, 28, 'THE ATTACK-TIME LADDER, RE-DRAWN TO SCALE', 14, c8R.ink, 'middle', '700')
   s += cf8RT(W / 2, 50, 'each rung placed by log10 of its seconds, at its pinned rate - expected time is half the space', 10.5, c8R.tealInk, 'middle')
@@ -3305,7 +3305,7 @@ function cf8REWasteSvg(): string {
   const W = 760, H = 300
   const BX0 = 40, BX1 = 720, GEN = 62, COLL = 13.8
   const wColl = (COLL / GEN) * (BX1 - BX0)
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The sixty-two megatonne e-waste register re-derived: the full bar is the sixty-two megatonnes generated in 2022, split into thirteen point eight megatonnes formally collected at twenty-two point three percent and forty-eight point two megatonnes uncollected, with three chips for the thirty-four point one megatonne 2010 baseline, the 2022 record and the eighty-two megatonne 2030 projection.">`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The sixty-two megatonne e-waste register re-derived: the full bar is the sixty-two megatonnes generated in 2022, split into thirteen point eight megatonnes formally collected at twenty-two point three percent and forty-eight point two megatonnes uncollected, with three chips for the thirty-four point one megatonne 2010 baseline, the 2022 record and the eighty-two megatonne 2030 projection.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${c8R.paper}"/>`
   s += cf8RT(W / 2, 28, 'THE 62-MT REGISTER, RE-DERIVED', 14, c8R.ink, 'middle', '700')
   s += cf8RT(W / 2, 50, '22.3% of 62 Mt collected, 77.7% uncollected - and the register closes: 13.8 + 48.2 = 62', 10.5, c8R.tealInk, 'middle')
