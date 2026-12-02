@@ -204,8 +204,8 @@ const mech1AIncline = (o: {
     parts.push(mech1AArrow(P[0] + u[0] * 50, P[1] + u[1] * 50, P[0] + u[0] * 50 - Math.cos(th) * 96, P[1] + u[1] * 50 - Math.sin(th) * 96, c11.red, 2.6))
     parts.push(mech1ATxt(P[0] + u[0] * 50 - Math.cos(th) * 118, P[1] + u[1] * 50 - Math.sin(th) * 106, o.fricLab, 12, c11.red, 'middle'))
   }
-  if (o.note) parts.push(mech1ATxt(320, 442, o.note, 12, c11.tealInk))
-  return mech1ASvg(W, H, o.aria, parts)
+  if (o.note) parts.push(mech1ATxt(320, 454, o.note, 12, c11.tealInk))
+  return mech1ASvg(W, H + 12, o.aria, parts)
 }
 
 const rad = (deg: number): number => (deg * Math.PI) / 180
@@ -2232,7 +2232,7 @@ export const lessonMech102: Lesson = {
                     mech1BDot(120, 330, c11.ink, 4.5),
                     mech1BTxt(104, 346, 'O', 13, c11.ink, 'middle', '700'),
                     mech1BTxt(250, 255, 'F1 = (400, 300) N', 12, c11.orange, 'start'),
-                    mech1BTxt(240, 24, 'F2 = (\u2212100, 240) N', 12, c11.tealInk, 'middle'),
+                    mech1BTxt(278, 60, 'F2 = (\u2212100, 240) N', 12, c11.tealInk, 'end'),
                     mech1BTxt(205, 150, 'R = (300, 540) N', 12, c11.ink, 'end'),
                     mech1BTxt(230, 344, '400', 11.5, c11.amber),
                     mech1BTxt(352, 250, '300', 11.5, c11.amber, 'start'),

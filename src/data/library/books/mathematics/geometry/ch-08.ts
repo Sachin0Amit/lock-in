@@ -4700,9 +4700,9 @@ const geo84SolBuild = (aria: string): string => {
   parts.push(geo84Txt(px(0) - 12, py(0) + 16, 'A (0, 0)', 12, c84.ink))
   parts.push(geo84Txt(px(4) + 10, py(0) + 16, 'B (4, 0)', 12, c84.ink))
   parts.push(geo84Txt(px(0) - 12, py(3) - 10, 'C (0, 3)', 12, c84.ink))
-  parts.push(geo84Txt(320, 406, 'Exercise 12 solved: incircle r = 1 at I (1, 1); circumcircle R = 2.5 at O (2, 1.5)', 12, c84.teal))
-  parts.push(geo84Txt(320, 428, 'Euler check: OI² = 6.25 − 5 = 1.25 and the coordinates give √1.25 = 1.1180340', 12, c84.teal))
-  return geo84Svg(640, 446, aria, parts)
+  parts.push(geo84Txt(320, 414, 'Exercise 12 solved: incircle r = 1 at I (1, 1); circumcircle R = 2.5 at O (2, 1.5)', 12, c84.teal))
+  parts.push(geo84Txt(320, 436, 'Euler check: OI² = 6.25 − 5 = 1.25 and the coordinates give √1.25 = 1.1180340', 12, c84.teal))
+  return geo84Svg(640, 454, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -4776,7 +4776,7 @@ const geo84SolFresh = (aria: string): string => {
   parts.push(geo84Dot(px(6), py(4), c84.green, 5))
   parts.push(geo84Txt(px(6) + 12, py(4) - 14, 'I (6, 4)', 12, c84.green, 'start'))
   parts.push(geo84Txt(px(6) + 10, py(2) + 4, 'r = 4', 12, c84.red, 'start'))
-  parts.push(geo84Txt(px(5) - 10, py(12) - 8, 'C (5, 12)', 12, c84.ink, 'start'))
+  parts.push(geo84Txt(px(5) + 12, py(12) - 2, 'C (5, 12)', 12, c84.ink, 'start'))
   parts.push(geo84Txt(px(0) - 12, py(0) + 16, 'A (0, 0)', 12, c84.ink))
   parts.push(geo84Txt(px(14) + 6, py(0) + 16, 'B (14, 0)', 12, c84.ink, 'middle'))
   parts.push(geo84Txt(px(7), py(0) + 16, 'AB = 14', 11.5, c84.ink))

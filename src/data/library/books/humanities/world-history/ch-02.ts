@@ -509,6 +509,7 @@ const wh2BF1 = (): string => {
   b.push(wh2BTxt(507, 240, 'peak \u2192 fall = 359 years', 12, c22.orange))
   b.push(wh2BDot(411, 210, c22.red, 5))
   // year strip
+  b.push(wh2BLine(345, 250, 345, 266, c22.amber, 1.6))
   b.push(wh2BTxt(75.5, 261.0, '509 BCE', 11.5, c22.ink))
   b.push(wh2BTxt(216.8, 260.7, '264', 11.5, c22.ink))
   b.push(wh2BTxt(271.7, 260.9, '146', 11.5, c22.ink))
@@ -516,7 +517,6 @@ const wh2BF1 = (): string => {
   b.push(wh2BTxt(411.7, 260.9, '117', 11.5, c22.ink))
   b.push(wh2BTxt(604.1, 261.0, '476', 11.5, c22.ink))
   // Augustus label
-  b.push(wh2BLine(345, 250, 345, 266, c22.amber, 1.6))
   b.push(wh2BTxt(345, 280, 'Augustus 27 BCE \u2013 14 CE = 40 years', 11.5, c22.amber))
   // Trajan labels
   b.push(wh2BTxt(480, 104, 'Trajan\u2019s peak: 117 CE', 12, c22.ink))

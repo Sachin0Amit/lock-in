@@ -3791,7 +3791,7 @@ const geo34Hinge = (aria: string): string => {
   parts.push(geo34Txt(O[0] - 14, O[1] + 6, 'O', 13, c34.ink))
   parts.push(geo34Txt(P1[0] + 12, P1[1] + 6, 'T', 13, c34.ink))
   // labels: arm lengths, openings, third-side values
-  parts.push(geo34Txt(204.8, 318.9, '5', 13, c34.mid))
+  parts.push(geo34Txt(204.8, 292, '5', 13, c34.mid))
   parts.push(geo34Txt(150, 246, '5', 13, c34.mid, 'end'))
   parts.push(geo34Txt(146, 226, '5', 13, c34.mid))
   parts.push(geo34Txt(193.9, 276.8, '40°', 12.5, c34.amber, 'end'))

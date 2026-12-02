@@ -188,8 +188,8 @@ const wh1AF4 = (): string => {
     parts.push(wh1ATxt(lx, y - 8, lbl, 11.5, c11.ink, useEnd ? 'end' : 'start', '500'))
   })
   const gx0 = yearX(-425), gx1 = yearX(-145)
-  parts.push(wh1ALine(gx0, yMid - 44, gx1, yMid - 44, c11.red, 1.8, '4 4'))
-  parts.push(wh1ATxt((gx0 + gx1) / 2, yMid - 52, '569 years (no year zero)', 11.5, c11.red, 'middle', '600'))
+  parts.push(wh1ALine(gx0, yMid - 102, gx1, yMid - 102, c11.red, 1.8, '4 4'))
+  parts.push(wh1ATxt((gx0 + gx1) / 2, yMid - 110, '569 years (no year zero)', 11.5, c11.red, 'middle', '600'))
   parts.push(wh1ALine(yearX(-484), 348, yearX(1377), 348, c11.mid, 1.8, '4 4'))
   parts.push(wh1ATxt((yearX(-484) + yearX(1377)) / 2, 366, 'Herodotus to the Muqaddimah: 484 + 1377 \u2212 1 = 1860 years', 11.5, c11.tealInk, 'middle', '600'))
   return wh1ASvg(640, 400, 'The historiographical lineage on one scaled time axis from 500 BCE to 2000 CE, with the 569-year gap between Herodotus and Sima Qian and the 1860-year reach to Ibn Khaldun', parts)
@@ -198,11 +198,11 @@ const wh1AF4 = (): string => {
 const wh1AF5 = (): string => {
   const parts: string[] = []
   const segs = [
-    { n: 12, label: 'annals', col: c11.green },
-    { n: 10, label: 'tables', col: c11.teal },
-    { n: 8, label: 'treatises', col: c11.amber },
-    { n: 30, label: 'houses', col: c11.orange },
-    { n: 70, label: 'biographies', col: c11.mid },
+    { n: 12, label: 'annals', col: c11.green, dy: 0 },
+    { n: 10, label: 'tables', col: c11.teal, dy: 18 },
+    { n: 8, label: 'treatises', col: c11.amber, dy: 0 },
+    { n: 30, label: 'houses', col: c11.orange, dy: 0 },
+    { n: 70, label: 'biographies', col: c11.mid, dy: 0 },
   ]
   const total = segs.reduce((m, s) => m + s.n, 0)
   const X0 = 70, W = 500, y = 120, H = 56
@@ -211,7 +211,7 @@ const wh1AF5 = (): string => {
     const w = (s.n / total) * W
     parts.push(`<rect x="${(X0 + acc).toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${H}" fill="${s.col}" fill-opacity="0.85" stroke="${c11.paper}" stroke-width="1.6"/>`)
     if (w > 44) parts.push(wh1ATxt(X0 + acc + w / 2, y + 33, `${s.n}`, 13.5, c11.white, 'middle', '700'))
-    parts.push(wh1ATxt(X0 + acc + w / 2, y + H + 22, `${s.label} (${s.n})`, 11.5, c11.ink))
+    parts.push(wh1ATxt(X0 + acc + w / 2, y + H + 22 + (s.dy ?? 0), `${s.label} (${s.n})`, 11.5, c11.ink))
     acc += w
   })
   parts.push(wh1ATxt(X0 + W / 2, 60, 'The Shiji census: 12 + 10 + 8 + 30 + 70 = 130 chapters', 13, c11.ink, 'middle', '700'))
@@ -924,9 +924,9 @@ const wh1BF2 = (): string => {
   b.push(wh1BTxt(275, 84, 'Layer C \u2014 youngest', 13, c12.ink))
   b.push(wh1BTxt(275, 106, 'deposit of the latest occupation', 11.5, c12.amber))
   b.push(wh1BBox(60, 146, 430, 66, c12.panel2, c12.orange))
+  b.push(wh1BDot(200, 179, c12.red, 7))
   b.push(wh1BTxt(275, 174, 'Layer B \u2014 middle', 13, c12.ink))
   b.push(wh1BTxt(287.5, 196.4, 'a painted sherd is sealed inside', 11.5, c12.orange))
-  b.push(wh1BDot(200, 179, c12.red, 7))
   b.push(wh1BTxt(200, 163, 'sherd', 11.5, c12.red))
   b.push(wh1BBox(60, 236, 430, 66, c12.sep, c12.mid))
   b.push(wh1BTxt(275, 264, 'Layer A \u2014 oldest', 13, c12.ink))
@@ -968,7 +968,7 @@ const wh1BF3 = (): string => {
     b.push(wh1BLine(fx(yr), y0, fx(yr), y0 + 6, c12.ink, 1.8))
   }
   b.push(wh1BTxt((x0 + x1) / 2, y0 + 44, 'years since death', 13, c12.ink))
-  b.push(wh1BTxt(x0 - 34, (y0 + yTop) / 2, 'carbon\u201114 remaining', 12, c12.ink))
+  b.push(wh1BTxt(x0 + 42, yTop - 22, 'carbon\u201114 remaining', 12, c12.ink, 'start'))
   b.push(wh1BArrow(476, fy(Math.pow(1 / 2, 16600 / 5730)), 548, 108))
   b.push(wh1BBox(452, 74, 156, 40, c12.panel, c12.amber))
   b.push(wh1BTxt(530, 90, 'at 50,000 years', 12, c12.amber))
@@ -984,6 +984,13 @@ const wh1BF4 = (): string => {
   const yMin = -350, yMax = 1100
   const fx = (yr: number): number => x0 + ((yr - yMin) / (yMax - yMin)) * (x1 - x0)
   b.push(wh1BLine(x0, y, x1, y, c12.ink, 2.6))
+  const bands: Array<[number, number, string]> = [[399, 414, 'Fa\u2011Hien'], [630, 645, 'Xuanzang'], [973, 1048, 'Al\u2011Biruni']]
+  for (const [a, c2, nm] of bands) {
+    b.push(wh1BBox(fx(a), y - 12, fx(c2) - fx(a), 24, c12.teal, c12.tealInk, 6))
+    b.push(wh1BTxt((fx(a) + fx(c2)) / 2, y + 46, nm, 12, c12.tealInk))
+    b.push(wh1BTxt((fx(a) + fx(c2)) / 2, y + 62, `${a}\u2013${c2}`, 11.5, c12.tealInk))
+    b.push(wh1BLine((fx(a) + fx(c2)) / 2, y + 12, (fx(a) + fx(c2)) / 2, y + 34, c12.tealInk, 1.4))
+  }
   for (const yr of [-300, 0, 400, 800]) {
     b.push(wh1BLine(fx(yr), y, fx(yr), y + 7, c12.ink, 1.8))
     b.push(wh1BTxt(fx(yr), y + 24, yr === 0 ? '0' : String(Math.abs(yr)), 11.5, c12.ink))
@@ -992,13 +999,6 @@ const wh1BF4 = (): string => {
   b.push(wh1BDot(fx(-302), y, c12.red, 6))
   b.push(wh1BTxt(fx(-302), y - 16, 'Megasthenes', 12, c12.red))
   b.push(wh1BTxt(fx(-302), y - 32, 'c. \u2212302', 11.5, c12.red))
-  const bands: Array<[number, number, string]> = [[399, 414, 'Fa\u2011Hien'], [630, 645, 'Xuanzang'], [973, 1048, 'Al\u2011Biruni']]
-  for (const [a, c2, nm] of bands) {
-    b.push(wh1BBox(fx(a), y - 12, fx(c2) - fx(a), 24, c12.teal, c12.tealInk, 6))
-    b.push(wh1BTxt((fx(a) + fx(c2)) / 2, y + 46, nm, 12, c12.tealInk))
-    b.push(wh1BTxt((fx(a) + fx(c2)) / 2, y + 62, `${a}\u2013${c2}`, 11.5, c12.tealInk))
-    b.push(wh1BLine((fx(a) + fx(c2)) / 2, y + 12, (fx(a) + fx(c2)) / 2, y + 34, c12.tealInk, 1.4))
-  }
   b.push(wh1BArrow(fx(-302) + 6, y - 46, fx(399) - 6, y - 46, c12.amber))
   b.push(wh1BTxt((fx(-302) + fx(399)) / 2, y - 58, 'gap = 700 years', 12, c12.amber))
   b.push(wh1BArrow(fx(414) + 4, y - 84, fx(630) - 4, y - 84, c12.orange))
@@ -1022,8 +1022,8 @@ const wh1BF5 = (): string => {
   b.push(wh1BBox(448, y0 + 8, 152, 76, c12.panel, c12.amber))
   b.push(wh1BTxt(524, y0 + 38, '14 + 32 + 54', 13.5, c12.amber))
   b.push(wh1BTxt(524, y0 + 62, '= 100 lines', 13.5, c12.amber))
-  b.push(wh1BTxt(320, 252, 'The Rosetta Stone carries one Memphis decree in three scripts \u2014 the Greek unlocked the rest.', 12.5, c12.amber))
-  return wh1BSvg(620, 276, 'Rosetta Stone three-register census: 14 hieroglyphic, 32 Demotic and 54 Greek lines', b)
+  b.push(wh1BTxt(320, 270, 'The Rosetta Stone carries one Memphis decree in three scripts \u2014 the Greek unlocked the rest.', 12.5, c12.amber))
+  return wh1BSvg(620, 284, 'Rosetta Stone three-register census: 14 hieroglyphic, 32 Demotic and 54 Greek lines', b)
 }
 
 const wh1BF6 = (): string => {
@@ -1033,8 +1033,8 @@ const wh1BF6 = (): string => {
   b.push(wh1BLine(292, 60, 330, 60, c12.orange, 3))
   b.push(wh1BArrow(326, 58, 344, 46, c12.orange))
   b.push(wh1BLine(266, 96, 266, 306, c12.ink, 1.6, '6 5'))
-  b.push(wh1BTxt(252, 204, 'shaft', 12, c12.ink))
-  b.push(wh1BTxt(252, 222, '12\u201315 m', 12.5, c12.ink))
+  b.push(wh1BTxt(252, 190, 'shaft', 12, c12.ink))
+  b.push(wh1BTxt(252, 208, '12\u201315 m', 12.5, c12.ink))
   b.push(wh1BBox(380, 120, 188, 66, c12.paper, c12.tealInk))
   b.push(wh1BTxt(474, 146, 'monolithic polished', 12, c12.tealInk))
   b.push(wh1BTxt(474, 164, 'sandstone, up to 50 t', 12, c12.tealInk))
@@ -1352,24 +1352,24 @@ const wh1CF2 = (): string => {
   const b: string[] = []
   b.push(wh1CBox(40, 30, 240, 210, c13.paper, c13.ink))
   b.push(wh1CTxt(160, 56, 'October 1582', 13.5, c13.ink))
+  b.push(wh1CLine(74, 88, 130, 156, c13.red, 2.2))
   for (let d = 1; d <= 31; d++) {
     const col = (d - 1) % 7, row = Math.floor((d - 1) / 7)
     const x = 66 + col * 30, yy = 76 + row * 26
     const gone = d >= 5 && d <= 14
     b.push(wh1CTxt(x, yy + 16, String(d), 11.5, gone ? c13.red : c13.ink))
   }
-  b.push(wh1CLine(74, 88, 130, 156, c13.red, 2.2))
   b.push(wh1CTxt(160, 256, 'Thu 4 -> Fri 15', 12.5, c13.red))
   b.push(wh1CTxt(160, 274, '10 dates skipped', 12.5, c13.amber))
   b.push(wh1CBox(340, 30, 240, 210, c13.paper, c13.ink))
   b.push(wh1CTxt(460, 56, 'September 1752', 13.5, c13.ink))
+  b.push(wh1CLine(374, 88, 400, 140, c13.red, 2.2))
   for (let d = 1; d <= 30; d++) {
     const col = (d - 1) % 7, row = Math.floor((d - 1) / 7)
     const x = 366 + col * 30, yy = 76 + row * 26
     const gone = d >= 3 && d <= 13
     b.push(wh1CTxt(x, yy + 16, String(d), 11.5, gone ? c13.red : c13.ink))
   }
-  b.push(wh1CLine(374, 88, 400, 140, c13.red, 2.2))
   b.push(wh1CTxt(460, 256, 'Wed 2 -> Thu 14', 12.5, c13.red))
   b.push(wh1CTxt(460, 274, '11 dates skipped', 12.5, c13.amber))
   b.push(wh1CBox(150, 306, 320, 64, c13.panel, c13.amber))
@@ -1387,7 +1387,9 @@ const wh1CF3 = (): string => {
   const bands: Array<[number, number, string, string]> = [[400, 476, 'Ancient', c13.teal], [476, 1453, 'Medieval', c13.amber], [1453, 1600, 'Modern', c13.green]]
   for (const [a, c2, nm, col] of bands) {
     b.push(wh1CBox(fx(a), 56, fx(c2) - fx(a), 42, col, c13.ink, 6))
-    b.push(wh1CTxt((fx(a) + fx(c2)) / 2, 83, nm, 12.5, c13.white))
+    // the Ancient band is only ~24px wide — its label rides above the box
+    const narrow = fx(c2) - fx(a) < 60
+    b.push(wh1CTxt((fx(a) + fx(c2)) / 2, narrow ? 48 : 83, nm, 12.5, narrow ? col : c13.white))
   }
   for (const [yr, lab] of [[476, '476'], [1453, '1453']] as Array<[number, string]>) {
     b.push(wh1CLine(fx(yr), 56, fx(yr), y + 10, c13.red, 2.2, '5 4'))
@@ -1397,7 +1399,8 @@ const wh1CF3 = (): string => {
   b.push(wh1CTxt((fx(476) + fx(1453)) / 2, 200, 'medieval band = 977 years', 12.5, c13.orange))
   b.push(wh1CLine(fx(1200), 56, fx(1200), 40, c13.tealInk, 2.2))
   b.push(wh1CTxt(fx(1200), 30, 'AP baseline c. 1200', 12, c13.tealInk))
-  b.push(wh1CTxt(310, 262, 'The boundaries are conventions: 476 (Romulus Augustulus deposed), 1453 (Constantinople falls) \u2014 chosen, not found.', 12.5, c13.amber))
+  b.push(wh1CTxt(310, 254, 'The boundaries are conventions: 476 (Romulus Augustulus deposed), 1453 (Constantinople falls) \u2014', 12.5, c13.amber))
+  b.push(wh1CTxt(310, 272, 'chosen, not found.', 12.5, c13.amber))
   return wh1CSvg(620, 288, 'Periodisation convention timeline with ancient, medieval and modern bands and the 977-year medieval width', b)
 }
 
@@ -1444,11 +1447,11 @@ const wh1CF6 = (): string => {
   const yMin = -60, yMax = 2000
   const fx = (yr: number): number => x0 + ((yr - yMin) / (yMax - yMin)) * (x1 - x0)
   b.push(wh1CLine(x0, y, x1, y, c13.ink, 2.6))
-  const marks: Array<[number, string, string]> = [[-45, 'Julian calendar', c13.teal], [1582, 'Gregorian reform', c13.amber], [1752, 'Britain adopts', c13.orange], [1923, 'Greece adopts', c13.green]]
-  for (const [yr, lab, col] of marks) {
+  const marks: Array<[number, string, string, number]> = [[-45, 'Julian calendar', c13.teal, 0], [1582, 'Gregorian reform', c13.amber, 0], [1752, 'Britain adopts', c13.orange, -18], [1923, 'Greece adopts', c13.green, -36]]
+  for (const [yr, lab, col, dy] of marks) {
     b.push(wh1CLine(fx(yr), y - 8, fx(yr), y + 8, col, 2.4))
     b.push(wh1CDot(fx(yr), y, col, 6))
-    b.push(wh1CTxt(fx(yr), y - 22, lab, 12, col))
+    b.push(wh1CTxt(fx(yr), y - 22 + dy, lab, 12, col))
     const lbl = yr < 0 ? `\u2212${Math.abs(yr)}` : String(yr)
     b.push(wh1CTxt(fx(yr), y + 28, lbl, 12, col))
   }

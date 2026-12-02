@@ -366,7 +366,7 @@ const geo91FigComposite = (alt: string): string => {
   parts.push(geo91Txt(470, 152, '= 96  (the cross counted twice)', 11.5, c91.teal, 'start'))
   parts.push(geo91Txt(470, 178, 'grass = 600 − 96 = 504', 12.5, c91.green, 'start', '700'))
   parts.push(geo91Head('SOLUTION FIGURE: THE CROSS-PATHS MACHINE', 'add the two path strips, subtract the doubly-counted crossing once'))
-  return `<svg viewBox="0 0 640 260" role="img" xmlns="http://www.w3.org/2000/svg"><title>${alt}</title><desc>A thirty by twenty field with one vertical and one horizontal path strip of width two crossing at a red-marked two by two square, annotated with the add-subtract computation to grass area 504.</desc>${parts.join('')}</svg>`
+  return `<svg viewBox="0 0 640 400" role="img" xmlns="http://www.w3.org/2000/svg"><title>${alt}</title><desc>A thirty by twenty field with one vertical and one horizontal path strip of width two crossing at a red-marked two by two square, annotated with the add-subtract computation to grass area 504.</desc>${parts.join('')}</svg>`
 }
 
 export const lessonGeo901: Lesson = {

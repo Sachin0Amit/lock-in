@@ -456,7 +456,7 @@ const mech2ALadder = (o: { aria: string }): string => {
   parts.push(mech2ALine(Cp[0], Cp[1], B[0], Cp[1], c21.teal, 1.6, '5 4'))
   parts.push(mech2ALine(A[0], A[1], Cp[0], Cp[1], c21.teal, 1.6, '5 4'))
   parts.push(mech2ADot(Cp[0], Cp[1], c21.red, 5))
-  parts.push(mech2ATxt(Cp[0], Cp[1] - 18, 'concurrency (2, 3)', 11.5, c21.red, 'middle', '700'))
+  parts.push(mech2ATxt(Cp[0], Cp[1] + 18, 'concurrency (2, 3)', 11.5, c21.red, 'middle', '700'))
   // weight at mid
   parts.push(mech2AArrow(M[0], M[1], M[0], M[1] + 70, c21.orange, 3))
   parts.push(mech2ATxt(M[0] + 10, M[1] + 62, 'W = 400 N', 12.5, c21.orange, 'start'))
@@ -491,14 +491,14 @@ const mech2AShaft = (o: { aria: string }): string => {
   // pulley
   parts.push(mech2ACircle(Cx, y0, r, c21.panel, c21.green, 2.8))
   parts.push(mech2ADot(Cx, y0, c21.ink, 3.5))
+  parts.push(mech2AArc(Cx, y0, r + 18, 0.5, 2.4, c21.red, 2.4))
   // belt strands: 300 N up at the top rim, 100 N down at the bottom rim
   parts.push(mech2AArrow(Cx, y0 - r, Cx, y0 - r - 50, c21.orange, 2.8))
   parts.push(mech2ATxt(Cx + 10, y0 - r - 40, '300 N', 12.5, c21.orange, 'start'))
   parts.push(mech2AArrow(Cx, y0 + r, Cx, y0 + r + 25, c21.orange, 2.8))
   parts.push(mech2ATxt(Cx + 10, y0 + r + 22, '100 N', 12.5, c21.orange, 'start'))
   // the couple arc about the shaft axis
-  parts.push(mech2AArc(Cx, y0, r + 18, 0.5, 2.4, c21.red, 2.4))
-  parts.push(mech2ATxt(Cx - r - 26, y0 + 6, '48 N·m', 12.5, c21.red, 'end', '700'))
+  parts.push(mech2ATxt(Cx - r - 26, y0 - 28, '48 N·m', 12.5, c21.red, 'end', '700'))
   // bearings
   parts.push(mech2ACircle(Ax, y0, 11, c21.panel2, c21.green, 2.6))
   parts.push(mech2ACircle(Bx, y0, 11, c21.panel2, c21.green, 2.6))
@@ -550,7 +550,7 @@ const mech2ACrank = (o: { aria: string }): string => {
   // perpendicular from A to the cable line: the 0.24 m arm
   parts.push(mech2ALine(A[0], A[1], foot[0], foot[1], c21.amber, 2, '5 4'))
   parts.push(mech2ARight(foot[0], foot[1], 0.6, 0.8, 0.8, -0.6, 12))
-  parts.push(mech2ATxt(foot[0] - 12, foot[1] + 24, '0.24 m', 12, c21.amber, 'end'))
+  parts.push(mech2ATxt(foot[0] + 35.2, foot[1] + 45.6, '0.24 m', 12, c21.amber, 'end'))
   // pin
   parts.push(mech2ACircle(A[0], A[1], 7, c21.paper, c21.green, 2.6))
   parts.push(mech2ATxt(A[0] - 14, A[1] + 24, 'pin A', 12, c21.tealInk, 'end'))
