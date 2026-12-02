@@ -463,3 +463,9 @@ Every drawn value code-verified from the solutions' own numbers BEFORE drawing (
 **Tooling:** scripts/audit-svg-overlaps.page.js now (a) accounts for white halos (geometry painted before a haloed label is not a collision), (b) ignores clip-path-clipped geometry in CLIP checks, (c) records file/lesson for every report; scripts/audit-bot-dump-figs.ts inserts the light-mode paper rect after the real end of the `<svg>` tag (an aria-label may legally contain `>`).
 
 **Gates:** all eight geometry verify harnesses re-run GREEN — ch01 431/0, ch02 435/0, ch03 677/0, ch05 392/0, ch06 256/0, ch08 365/0, ch09 304/0, ch10 568/0; detector 492 figures / 0 issues; XML well-formed 492/492; visual contact-sheet check on 32 figures (3 sheets) clean.
+
+## 2026-12-02 — GEOMETRY SVG AUDIT push record (no token)
+
+**Reconcile:** the figures lane's RUN 10 (a5bd230 + its push record 2b2381f) landed mid-audit — FIRST-SHIPPED-STANDS: anonymous fetch, clean rebase (their ledger lives in docs/project/WORKLOG.md, the maths lane's in the root WORKLOG.md — no shared-file conflict), audit commit replayed as 7afac11.
+
+**Push verified:** 2b2381f..7afac11 main -> main; anonymous ls-remote confirms refs/heads/main == 7afac11262242c0cc9ee99e9e1062ed4ede83352 == local HEAD — **SYNCED**. The PAT lived only inside the single-use HTTPS URL of the one push command (never written to any file, config, log or message, never echoed); origin stays token-free. Tree clean; the geometry audit (492 figures, 0 issues, harnesses green) is live.
