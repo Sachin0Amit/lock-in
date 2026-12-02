@@ -650,35 +650,38 @@ export const chapter03: Chapter = {
                     {
                       caption:
                         'The two honest splits for 2,376, side by side. Left: 6 = 2 × 3 — even, and digit sum 18 = 3 × 6, so 2,376 = 396 × 6. Right: 12 = 3 × 4, the coprime split — digit sum 18 passes 3 and the tail 76 = 4 × 19 passes 4, so 2,376 = 198 × 12. The warning strip is why the split matters: 2 × 6 shares a factor of 2, and 18 slips through that dishonest screen.',
-                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels testing 2,376: left panel 6 as 2 times 3 with both screens passing, quotient 396; right panel 12 as 3 times 4 coprime with both screens passing, quotient 198; bottom warning never to use the split 2 times 6">
-  <g font-size="13" fill="currentColor">
-    <rect x="24" y="20" width="350" height="240" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-    <rect x="386" y="20" width="350" height="240" rx="12" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
-    <g text-anchor="middle" font-size="15" font-weight="700">
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="199" y="48">test 6 = 2 × 3</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="561" y="48">test 12 = 3 × 4 · coprime</text>
-    </g>
-    <g>
-      <rect x="44" y="68" width="310" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="91">even? last digit 6 — yes</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="91" text-anchor="end" font-weight="700" fill="#166534">PASS</text>
-      <rect x="44" y="112" width="310" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="135">digit sum 18 = 3 × 6 — yes</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="135" text-anchor="end" font-weight="700" fill="#166534">PASS</text>
-      <rect x="406" y="68" width="310" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="91">digit sum 18 → 3 passes</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="702" y="91" text-anchor="end" font-weight="700" fill="#166534">PASS</text>
-      <rect x="406" y="112" width="310" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="135">tail 76 = 4 × 19 — 4 passes</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="702" y="135" text-anchor="end" font-weight="700" fill="#166534">PASS</text>
-    </g>
-    <rect x="44" y="162" width="310" height="40" rx="8" fill="#166534"/>
-    <text x="199" y="187" text-anchor="middle" font-weight="700" fill="#ffffff">6 | 2,376 — 2,376 = 396 × 6</text>
-    <rect x="406" y="162" width="310" height="40" rx="8" fill="#166534"/>
-    <text x="561" y="187" text-anchor="middle" font-weight="700" fill="#ffffff">12 | 2,376 — 2,376 = 198 × 12</text>
-    <rect x="24" y="276" width="712" height="38" rx="8" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="299" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">never test 12 as 2 × 6 — the shared factor 2 over-admits: 18 passes 2 and 6, fails 12</text>
-  </g>
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line of laps of 288: the stops 288, 576 and 864 fall short of 1,000 by 136, so the fourth lap 4 times 288 = 1,152 is the smallest four-digit number divisible by 18, 24 and 32">
+  <defs><marker id="arw5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#0f766e" stroke-width="1.2"/></marker></defs>
+  <line x1="70" y1="180" x2="730" y2="180" stroke="currentColor" stroke-width="1.5" opacity="0.65"/>
+  <circle cx="228.4" cy="146" r="7" fill="#f59e0b"/>
+  <line x1="228.4" y1="154" x2="228.4" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="136" font-size="12" font-weight="700" text-anchor="middle">288</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="204" font-size="11" text-anchor="middle" opacity="0.85">288</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 1</text>
+  <circle cx="386.8" cy="146" r="7" fill="#f59e0b"/>
+  <line x1="386.8" y1="154" x2="386.8" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="136" font-size="12" font-weight="700" text-anchor="middle">576</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="204" font-size="11" text-anchor="middle" opacity="0.85">576</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 2</text>
+  <circle cx="545.2" cy="146" r="7" fill="#f59e0b"/>
+  <line x1="545.2" y1="154" x2="545.2" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="136" font-size="12" font-weight="700" text-anchor="middle">864</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="204" font-size="11" text-anchor="middle" opacity="0.85">864</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 3</text>
+  <line x1="620.0" y1="110" x2="620.0" y2="232" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="586.0" y="88" width="68" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620.0" y="105" font-size="12" font-weight="700" text-anchor="middle">1,000</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="606.0" y="234" font-size="11" font-weight="700" text-anchor="end">four digits begin</text>
+  <circle cx="703.6" cy="152" r="11" fill="#0f766e"/>
+  <circle cx="703.6" cy="152" r="19" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <line x1="703.6" y1="171" x2="703.6" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="126" font-size="13" font-weight="700" text-anchor="middle">1,152</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="204" font-size="11" font-weight="700" text-anchor="middle">1,152</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="222" font-size="10.5" font-weight="700" text-anchor="middle">lap 4 — the answer</text>
+  <path d="M 545.2 240 Q 582.6 258 620.0 240" fill="none" stroke="#0f766e" stroke-width="1.3" marker-end="url(#arw5)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="582.6" y="276" font-size="11.5" font-weight="700" text-anchor="middle">136 short of the gate</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="13" font-weight="700" text-anchor="middle">1,000 = 3 × 288 + 136 → three laps are not enough; 4 × 288 = 1,152</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="304" font-size="12.5" text-anchor="middle">both checks land: 1,152 = 64 × 18 = 48 × 24 = 36 × 32</text>
 </svg>`,
                     },
                   ],
@@ -1090,58 +1093,68 @@ export const chapter03: Chapter = {
           kind: 'figure',
           caption:
             'Two factor trees for 60. Tree A opens with the cut 6 × 10; tree B opens with 4 × 15. The intermediate pieces differ, but both trees terminate in exactly the same leaves — 2, 2, 3, 5. The leaves are the prime factorisation; the branches are scaffolding.',
-          svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two factor trees for 60, one splitting into 6 and 10, the other into 4 and 15, both ending in the same leaves 2, 2, 3, 5">
-  <g font-size="14" fill="currentColor">
-    <g text-anchor="middle" font-weight="700">
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="34">60</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="34">60</text>
-    </g>
-    <g stroke="currentColor" stroke-width="1.4" opacity="0.55" fill="none">
-      <line x1="182" y1="42" x2="128" y2="94"/>
-      <line x1="198" y1="42" x2="252" y2="94"/>
-      <line x1="562" y1="42" x2="508" y2="94"/>
-      <line x1="578" y1="42" x2="632" y2="94"/>
-      <line x1="120" y1="122" x2="90" y2="180"/>
-      <line x1="130" y1="122" x2="160" y2="180"/>
-      <line x1="248" y1="122" x2="222" y2="180"/>
-      <line x1="258" y1="122" x2="292" y2="180"/>
-      <line x1="500" y1="122" x2="470" y2="180"/>
-      <line x1="510" y1="122" x2="540" y2="180"/>
-      <line x1="628" y1="122" x2="606" y2="180"/>
-      <line x1="638" y1="122" x2="672" y2="180"/>
-    </g>
-    <g text-anchor="middle" font-weight="700">
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="112">6</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="112">10</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="504" y="112">4</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636" y="112">15</text>
-    </g>
-    <g text-anchor="middle" font-weight="700" fill="#ea580c">
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="86" y="198">2</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="164" y="198">3</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="218" y="198">2</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="296" y="198">5</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="466" y="198">2</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="544" y="198">2</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="602" y="198">3</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676" y="198">5</text>
-    </g>
-    <g text-anchor="middle" opacity="0.7" font-size="13">
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="238">first cut: 6 × 10</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="238">first cut: 4 × 15</text>
-    </g>
-    <g stroke="#ea580c" stroke-width="1.4" opacity="0.6" fill="none" stroke-dasharray="5 4">
-      <path d="M190 252 C 190 284, 320 292, 366 302"/>
-      <path d="M570 252 C 570 284, 440 292, 394 302"/>
-    </g>
-    <g text-anchor="middle" font-weight="700" fill="#ea580c" font-size="16">
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="340">2 · 2 · 3 · 5</text>
-    </g>
-    <g text-anchor="middle" opacity="0.75" font-size="13">
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="366">both roads end at the same four atoms</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="386" opacity="0.7">60 = 2 · 2 · 3 · 5, regrouped as 2² · 3 · 5</text>
-    </g>
-  </g>
+          svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The pair-hunt for LCM a b equals 18: the divisors 1, 2, 3, 6, 9 and 18 give fifteen pairs; seven winners reach LCM 18 and eight losers fall short, so the list is complete">
+  <rect x="179" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="60" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <rect x="253" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="279" y="60" font-size="14" font-weight="700" text-anchor="middle">2</text>
+  <rect x="327" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="60" font-size="14" font-weight="700" text-anchor="middle">3</text>
+  <rect x="401" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="427" y="60" font-size="14" font-weight="700" text-anchor="middle">6</text>
+  <rect x="475" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="501" y="60" font-size="14" font-weight="700" text-anchor="middle">9</text>
+  <rect x="549" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="60" font-size="14" font-weight="700" text-anchor="middle">18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="60" font-size="12.5" font-weight="700" text-anchor="end">divisors of 18:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="60" font-size="11" text-anchor="start" opacity="0.8">every pair sits here</text>
+  <rect x="92" y="106" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="130" font-size="14.5" font-weight="700" text-anchor="middle">(1, 2)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="147" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 2 — out</text>
+  <rect x="222" y="106" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="130" font-size="14.5" font-weight="700" text-anchor="middle">(1, 3)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="147" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 3 — out</text>
+  <rect x="352" y="106" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="130" font-size="14.5" font-weight="700" text-anchor="middle">(1, 6)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="147" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 6 — out</text>
+  <rect x="482" y="106" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="130" font-size="14.5" font-weight="700" text-anchor="middle">(1, 9)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="147" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 9 — out</text>
+  <rect x="612" y="106" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="130" font-size="14.5" font-weight="700" text-anchor="middle">(1, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="146" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="92" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="210" font-size="14.5" font-weight="700" text-anchor="middle">(2, 3)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="227" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 6 — out</text>
+  <rect x="222" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="210" font-size="14.5" font-weight="700" text-anchor="middle">(2, 6)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="227" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 6 — out</text>
+  <rect x="352" y="186" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="210" font-size="14.5" font-weight="700" text-anchor="middle">(2, 9)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="226" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="482" y="186" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="210" font-size="14.5" font-weight="700" text-anchor="middle">(2, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="226" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="612" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="210" font-size="14.5" font-weight="700" text-anchor="middle">(3, 6)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="227" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 6 — out</text>
+  <rect x="92" y="266" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="290" font-size="14.5" font-weight="700" text-anchor="middle">(3, 9)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="307" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 9 — out</text>
+  <rect x="222" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="290" font-size="14.5" font-weight="700" text-anchor="middle">(3, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="306" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="352" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="290" font-size="14.5" font-weight="700" text-anchor="middle">(6, 9)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="306" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="482" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="290" font-size="14.5" font-weight="700" text-anchor="middle">(6, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="306" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="612" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="290" font-size="14.5" font-weight="700" text-anchor="middle">(9, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="306" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="92" y="352" width="612" height="36" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="375" font-size="12.5" font-weight="700" text-anchor="middle">7 winners, 8 losers, 15 pairs — every pair of divisors was tested, so the list is complete</text>
 </svg>`,
         },
         {
@@ -2560,6 +2573,13 @@ export const chapter03: Chapter = {
           text: 'Two buses leave the depot at 6:00 am sharp — same gate, same corner. Bus A runs every $12$ minutes; bus B runs every $18$. A passenger who can take either bus wants to know: when do they next leave **together**? Bus A\'s departures are the multiples of $12$ — $12$, $24$, $36$, $48$, $60$ — and bus B\'s are the multiples of $18$ — $18$, $36$, $54$, $72$. The two lists climb the number line by different stairs, and the first landing they share is $36$: three bus-A intervals, two bus-B intervals. After that they part, and meet again at $72$, then $108$. Lesson 3.3 promised exactly this picture — "bells that ring together, buses that leave together, timetables that collide" — and the object it promised has a name: the **lowest common multiple**.',
         },
         {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-3-4-bus-depot.webp',
+          alt: 'A flat vector textbook illustration of two buses side by side at a depot gate at dawn: one bus painted warm amber-orange, the other deep teal, both before an arched depot building under a peach dawn sky with a low cream sun, lamp posts and flat clouds, on a cream ground.',
+          caption:
+            'The lesson\'s opening story, drawn in flat vector. Two buses stand at the same depot gate under the same dawn sky — but they do not run on the same timetable: one departs every $12$ minutes, the other every $18$. The passenger standing between them can board either, and the question the whole lesson answers is the one the scene poses: when do the two timetables next say **together**? The picture carries no numbers — the stair-climbing lists, and their first shared landing at $36$, belong to the timelines drawn further down this lesson.',
+        },
+        {
           kind: 'para',
           text: 'The lesson is the mirror image of Lesson 3.3, with the same two numbers in the lead. There, the question was: what is the **largest** number that divides both $96$ and $720$? Here it is: what is the **smallest** number that both $96$ and $720$ divide? Dividing and being divided — factor and multiple — are the two ends of $n = q \\times d$, and every question about one end has a twin at the other. The HCF hunt assembled the **shared** primes at the **smaller** powers; the LCM hunt assembles **all** the primes at the **larger** powers — the promise Lesson 3.2 made when it closed. Even the three routes mirror: walking lists instead of walking factors, the atoms read top-down instead of bottom-up, and a ladder that now multiplies where the old one divided.',
         },
@@ -2662,6 +2682,47 @@ export const chapter03: Chapter = {
         {
           kind: 'para',
           text: 'Lesson 3.3 drew the Venn picture for $96$ and $720$ and left one territory unclaimed. The atoms: $96 = 2^5 \\times 3$ and $720 = 2^4 \\times 3^2 \\times 5$. The overlap held the shared part $2^4 \\times 3 = 48$ — the HCF. The two outside territories held what each number owns alone: one extra $2$ on the $96$ side; a $3$ and a $5$ on the $720$ side. The LCM is the **whole picture** — overlap and both outside territories, each multiplied in exactly once.',
+        },
+        {
+          kind: 'figure',
+          caption:
+            'The Venn picture Lesson 3.3 left unfinished, now read for the LCM. The overlap holds the shared atoms 2⁴ × 3 = 48 — the HCF. The 96-only territory holds one more 2; the 720-only territory holds 3 and 5. The LCM is the whole union — 48 × 2 × 15 = 1,440 — and it divides back exactly: 1,440 = 15 × 96 = 2 × 720.',
+          svg: `<svg viewBox="0 0 760 462" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn picture of the LCM of 96 and 720: the overlap 2 to the 4 times 3 equals 48 is the HCF, the left-only territory holds one more 2, the right-only territory holds 3 and 5, and the union product 48 times 2 times 15 equals 1,440 is the LCM">
+  <defs><clipPath id="rightc"><circle cx="490" cy="200" r="148"/></clipPath></defs>
+  <circle cx="270" cy="200" r="148" fill="#fef3c7" opacity="0.55"/>
+  <circle cx="270" cy="200" r="148" fill="#f59e0b" clip-path="url(#rightc)" opacity="0.30"/>
+  <circle cx="490" cy="200" r="148" fill="#ffedd5" opacity="0.55"/>
+  <circle cx="270" cy="200" r="148" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="490" cy="200" r="148" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="44" font-size="14" font-weight="700" text-anchor="middle">96 = 2⁵ × 3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="44" font-size="14" font-weight="700" text-anchor="middle">720 = 2⁴ × 3² × 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="180" font-size="13" font-weight="700" text-anchor="middle">2<tspan baseline-shift="super" font-size="9">4</tspan></text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="202" font-size="13" text-anchor="middle">× 3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="230" font-size="15" font-weight="700" text-anchor="middle">= 48</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="230" font-size="16" font-weight="700" text-anchor="middle">2<tspan baseline-shift="super" font-size="11">1</tspan></text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="257" font-size="11" text-anchor="middle" opacity="0.9">one more 2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="275" font-size="11" text-anchor="middle" opacity="0.7">(96 alone)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="245" font-size="14" font-weight="700" text-anchor="middle">3 and 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="270" font-size="13" text-anchor="middle">= 15</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="292" font-size="11" text-anchor="middle" opacity="0.7">(720 alone)</text>
+  <rect x="76.0" y="360" width="108" height="44" rx="10" fill="#fef3c7" stroke="#0f766e" stroke-width="1.6" opacity="0.9"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="388" font-size="17" font-weight="700" text-anchor="middle">48</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="422" font-size="11" text-anchor="middle" opacity="0.8">overlap</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192.0" y="388" font-size="16" font-weight="700" text-anchor="middle">×</text>
+  <rect x="246.0" y="360" width="108" height="44" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" opacity="0.9"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="388" font-size="17" font-weight="700" text-anchor="middle">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="422" font-size="11" text-anchor="middle" opacity="0.8">96 alone</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="362.0" y="388" font-size="16" font-weight="700" text-anchor="middle">×</text>
+  <rect x="404.0" y="360" width="108" height="44" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" opacity="0.9"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="458" y="388" font-size="17" font-weight="700" text-anchor="middle">15</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="458" y="422" font-size="11" text-anchor="middle" opacity="0.8">720 alone</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520.0" y="388" font-size="16" font-weight="700" text-anchor="middle">×</text>
+  <rect x="562.0" y="360" width="108" height="44" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.6" opacity="0.9"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="388" font-size="17" font-weight="700" text-anchor="middle">1,440</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="422" font-size="11" text-anchor="middle" opacity="0.8">the LCM</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="554.0" y="388" font-size="16" font-weight="700" text-anchor="middle">=</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="448" font-size="12.5" text-anchor="middle">the union product 48 × 2 × 15 = 1,440 — and it divides back: 1,440 = 15 × 96 = 2 × 720</text>
+</svg>`,
         },
         {
           kind: 'callout',
@@ -2907,6 +2968,71 @@ export const chapter03: Chapter = {
                     'Common: $12, 24, 36, 48$ — and each is a multiple of $12$, exactly as the theorem claims: $12 = 1 \\times 12$, $24 = 2 \\times 12$, $36 = 3 \\times 12$, $48 = 4 \\times 12$.',
                     'The first shared stop is $\\mathrm{lcm}(4, 6) = 12$.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The two timetables of 4 and 6 walked on one number line up to 50: multiples of 4 above, multiples of 6 below, and the shared stops 12, 24, 36, 48 ringed — each exactly one lap of 12, the structure theorem visible on the line.',
+                      svg: `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from 0 to 50 with the multiples of 4 marked above the line, the multiples of 6 below it, and rings around the shared stops 12, 24, 36 and 48">
+  <line x1="60" y1="195" x2="720" y2="195" stroke="currentColor" stroke-width="1.5" opacity="0.65"/>
+  <line x1="60.0" y1="195" x2="60.0" y2="201" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60.0" y="219" font-size="11" text-anchor="middle" opacity="0.8">0</text>
+  <line x1="192.0" y1="195" x2="192.0" y2="201" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192.0" y="219" font-size="11" text-anchor="middle" opacity="0.8">10</text>
+  <line x1="324.0" y1="195" x2="324.0" y2="201" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="324.0" y="219" font-size="11" text-anchor="middle" opacity="0.8">20</text>
+  <line x1="456.0" y1="195" x2="456.0" y2="201" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="456.0" y="219" font-size="11" text-anchor="middle" opacity="0.8">30</text>
+  <line x1="588.0" y1="195" x2="588.0" y2="201" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="588.0" y="219" font-size="11" text-anchor="middle" opacity="0.8">40</text>
+  <line x1="720.0" y1="195" x2="720.0" y2="201" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="720.0" y="219" font-size="11" text-anchor="middle" opacity="0.8">50</text>
+  <circle cx="112.8" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="165.6" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="218.4" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="271.2" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="324.0" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="376.8" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="429.6" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="482.4" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="535.2" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="588.0" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="640.8" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="693.6" cy="169" r="5" fill="#f59e0b"/>
+  <circle cx="139.2" cy="233" r="5" fill="#0f766e"/>
+  <circle cx="218.4" cy="233" r="5" fill="#0f766e"/>
+  <circle cx="297.6" cy="233" r="5" fill="#0f766e"/>
+  <circle cx="376.8" cy="233" r="5" fill="#0f766e"/>
+  <circle cx="456.0" cy="233" r="5" fill="#0f766e"/>
+  <circle cx="535.2" cy="233" r="5" fill="#0f766e"/>
+  <circle cx="614.4" cy="233" r="5" fill="#0f766e"/>
+  <circle cx="693.6" cy="233" r="5" fill="#0f766e"/>
+  <line x1="218.4" y1="175" x2="218.4" y2="227" stroke="#16a34a" stroke-width="1.3" opacity="0.75"/>
+  <ellipse cx="218.4" cy="199" rx="17" ry="48" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="196.4" y="253" width="44" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="218.4" y="270" font-size="13" font-weight="700" text-anchor="middle">12</text>
+  <line x1="376.8" y1="175" x2="376.8" y2="227" stroke="#16a34a" stroke-width="1.3" opacity="0.75"/>
+  <ellipse cx="376.8" cy="199" rx="17" ry="48" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="354.8" y="253" width="44" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="376.8" y="270" font-size="13" font-weight="700" text-anchor="middle">24</text>
+  <line x1="535.2" y1="175" x2="535.2" y2="227" stroke="#16a34a" stroke-width="1.3" opacity="0.75"/>
+  <ellipse cx="535.2" cy="199" rx="17" ry="48" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="513.2" y="253" width="44" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535.2" y="270" font-size="13" font-weight="700" text-anchor="middle">36</text>
+  <line x1="693.6" y1="175" x2="693.6" y2="227" stroke="#16a34a" stroke-width="1.3" opacity="0.75"/>
+  <ellipse cx="693.6" cy="199" rx="17" ry="48" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="671.6" y="253" width="44" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="693.6" y="270" font-size="13" font-weight="700" text-anchor="middle">48</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="218.4" y="295" font-size="11.5" font-weight="700" text-anchor="middle">the first shared stop — the LCM</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="108" font-size="11.5" text-anchor="middle">the rings repeat every 12 — the structure theorem at work</text>
+  <circle cx="120" cy="36" r="6" fill="#f59e0b"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="41" font-size="12" text-anchor="start">multiples of 4 (above the line)</text>
+  <circle cx="120" cy="62" r="6" fill="#0f766e"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="67" font-size="12" text-anchor="start">multiples of 6 (below the line)</text>
+  <ellipse cx="408" cy="49" rx="17" ry="26" fill="none" stroke="#16a34a" stroke-width="2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="54" font-size="12" text-anchor="start">common to both</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2929,6 +3055,37 @@ export const chapter03: Chapter = {
                     'Nothing is shared, so everything must be taken.',
                     'No method is needed beyond the one-line check that no prime is shared: $9 = 3^2$ and $35 = 5 \\times 7$.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The larger-power panel for 18 and 24: the 2-column takes 2³ (from 24), the 3-column takes 3² (from 18), and the winners multiply to 2³ × 3² = 72 — with both divide-backs exact.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Larger-power panel for 18 and 24: the 2-column shows 2 and 2 cubed with 2 cubed the larger power, the 3-column shows 3 squared and 3 with 3 squared the larger power, and the LCM is 2 cubed times 3 squared equals 72">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="77" font-size="15" font-weight="700" text-anchor="end">18 =</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="157" font-size="15" font-weight="700" text-anchor="end">24 =</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="40" font-size="12" text-anchor="middle" opacity="0.85">the 2-column</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="40" font-size="12" text-anchor="middle" opacity="0.85">the 3-column</text>
+  <rect x="190.0" y="50.0" width="120" height="54" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.6" opacity="0.75"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="84" font-size="16" font-weight="700" text-anchor="middle">2<tspan baseline-shift="super" font-size="11">1</tspan></text>
+  <rect x="380.0" y="50.0" width="120" height="54" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.6"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="84" font-size="16" font-weight="700" text-anchor="middle">3<tspan baseline-shift="super" font-size="11">2</tspan></text>
+  <rect x="190.0" y="130.0" width="120" height="54" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.6"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="164" font-size="16" font-weight="700" text-anchor="middle">2<tspan baseline-shift="super" font-size="11">3</tspan></text>
+  <rect x="380.0" y="130.0" width="120" height="54" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.6" opacity="0.75"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="164" font-size="16" font-weight="700" text-anchor="middle">3<tspan baseline-shift="super" font-size="11">1</tspan></text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="118" font-size="11" font-weight="700" text-anchor="middle">larger power: 3²</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="198" font-size="11" font-weight="700" text-anchor="middle">larger power: 2³</text>
+  <rect x="580" y="90" width="150" height="130" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6" opacity="0.95"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="122" font-size="11.5" text-anchor="middle">take the winners</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="615" y="152" font-size="15" font-weight="700" text-anchor="middle">2<tspan baseline-shift="super" font-size="10">3</tspan></text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="633" y="152" font-size="14" font-weight="700" text-anchor="middle">×</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="152" font-size="15" font-weight="700" text-anchor="middle">3<tspan baseline-shift="super" font-size="10">2</tspan></text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="182" font-size="14" font-weight="700" text-anchor="middle">= 8 × 9 = 72</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="206" font-size="11.5" font-weight="700" text-anchor="middle">the LCM</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="268" font-size="12.5" text-anchor="middle">both divisions come out exact: 72 = 4 × 18 and 72 = 3 × 24</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="296" font-size="11.5" text-anchor="middle" opacity="0.85">(the HCF of the same pair is 2 × 3 = 6, and 6 × 72 = 432 = 18 × 24)</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2946,6 +3103,92 @@ export const chapter03: Chapter = {
                     'Product of divisors: $2 \\times 2 \\times 2 \\times 3 \\times 5 = 120$.',
                     'The switch after the third row is forced: $2$ has no customer left — its largest demand is met.',
                     'Check: $120 = 15 \\times 8 = 10 \\times 12 = 8 \\times 15 = 6 \\times 20$.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The ladder for 8, 12, 15, 20: five rows of division by 2, 2, 2, 3 and 5 — the odd 15 carrying down twice (amber) — ending at 1, 1, 1, 1. Every divisor multiplies: 2 × 2 × 2 × 3 × 5 = 120.',
+                      svg: `<svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Common-division ladder for 8, 12, 15 and 20: rows divided by 2, 2, 2, 3 and 5, with the 15 carrying down twice, ending at 1, 1, 1, 1; the product of divisors 2 times 2 times 2 times 3 times 5 equals 120">
+  <defs><marker id="arw4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="currentColor" stroke-width="1.2"/></marker></defs>
+  <rect x="290" y="53" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="75" font-size="14" font-weight="700" text-anchor="middle">8</text>
+  <rect x="400" y="53" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="75" font-size="14" font-weight="700" text-anchor="middle">12</text>
+  <rect x="510" y="53" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="75" font-size="14" font-weight="700" text-anchor="middle">15</text>
+  <rect x="620" y="53" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="75" font-size="14" font-weight="700" text-anchor="middle">20</text>
+  <rect x="290" y="113" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="135" font-size="14" font-weight="700" text-anchor="middle">4</text>
+  <rect x="400" y="113" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="135" font-size="14" font-weight="700" text-anchor="middle">6</text>
+  <rect x="510" y="113" width="60" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="135" font-size="14" font-weight="700" text-anchor="middle">15</text>
+  <rect x="620" y="113" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="135" font-size="14" font-weight="700" text-anchor="middle">10</text>
+  <rect x="290" y="173" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="195" font-size="14" font-weight="700" text-anchor="middle">2</text>
+  <rect x="400" y="173" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="195" font-size="14" font-weight="700" text-anchor="middle">3</text>
+  <rect x="510" y="173" width="60" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="195" font-size="14" font-weight="700" text-anchor="middle">15</text>
+  <rect x="620" y="173" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="195" font-size="14" font-weight="700" text-anchor="middle">5</text>
+  <rect x="290" y="233" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="255" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <rect x="400" y="233" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="255" font-size="14" font-weight="700" text-anchor="middle">3</text>
+  <rect x="510" y="233" width="60" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="255" font-size="14" font-weight="700" text-anchor="middle">15</text>
+  <rect x="620" y="233" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="255" font-size="14" font-weight="700" text-anchor="middle">5</text>
+  <rect x="290" y="293" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="315" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <rect x="400" y="293" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="315" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <rect x="510" y="293" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="315" font-size="14" font-weight="700" text-anchor="middle">5</text>
+  <rect x="620" y="293" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="315" font-size="14" font-weight="700" text-anchor="middle">5</text>
+  <rect x="290" y="353" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="375" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <rect x="400" y="353" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="375" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <rect x="510" y="353" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="375" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <rect x="620" y="353" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="375" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <circle cx="205" cy="100.0" r="16" fill="#f59e0b"/>
+    <text x="205" y="105.0" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+  <path d="M 226 100.0 L 283 100.0" stroke="currentColor" stroke-width="1.3" opacity="0.7" marker-end="url(#arw4)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="91.0" font-size="11.5" font-weight="700" text-anchor="middle">÷ 2</text>
+  <circle cx="205" cy="160.0" r="16" fill="#f59e0b"/>
+    <text x="205" y="165.0" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+  <path d="M 226 160.0 L 283 160.0" stroke="currentColor" stroke-width="1.3" opacity="0.7" marker-end="url(#arw4)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="151.0" font-size="11.5" font-weight="700" text-anchor="middle">÷ 2</text>
+  <circle cx="205" cy="220.0" r="16" fill="#f59e0b"/>
+    <text x="205" y="225.0" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+  <path d="M 226 220.0 L 283 220.0" stroke="currentColor" stroke-width="1.3" opacity="0.7" marker-end="url(#arw4)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="211.0" font-size="11.5" font-weight="700" text-anchor="middle">÷ 2</text>
+  <circle cx="205" cy="280.0" r="16" fill="#f59e0b"/>
+    <text x="205" y="285.0" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+  <path d="M 226 280.0 L 283 280.0" stroke="currentColor" stroke-width="1.3" opacity="0.7" marker-end="url(#arw4)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="271.0" font-size="11.5" font-weight="700" text-anchor="middle">÷ 3</text>
+  <circle cx="205" cy="340.0" r="16" fill="#f59e0b"/>
+    <text x="205" y="345.0" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+  <path d="M 226 340.0 L 283 340.0" stroke="currentColor" stroke-width="1.3" opacity="0.7" marker-end="url(#arw4)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="331.0" font-size="11.5" font-weight="700" text-anchor="middle">÷ 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="96" font-size="10.5" font-weight="700" text-anchor="middle" opacity="0.9">15 carries down (odd)</text>
+  <rect x="30" y="150" width="155" height="140" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6" opacity="0.95"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107" y="180" font-size="11.5" text-anchor="middle">multiply everything:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107" y="206" font-size="14.5" font-weight="700" text-anchor="middle">2 × 2 × 2 × 3 × 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107" y="236" font-size="16" font-weight="700" text-anchor="middle">= 120</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107" y="264" font-size="11.5" font-weight="700" text-anchor="middle">the LCM</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107" y="318" font-size="11.5" text-anchor="middle">the switch to 3 is forced:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107" y="336" font-size="11.5" text-anchor="middle" opacity="0.9">2 has no customer left</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="426" font-size="12.5" text-anchor="middle">check: 120 = 15 × 8 = 10 × 12 = 8 × 15 = 6 × 20</text>
+</svg>`,
+                    },
                   ],
                 },
                 {
@@ -2981,6 +3224,45 @@ export const chapter03: Chapter = {
                     'Check: $1{,}152 = 64 \\times 18 = 48 \\times 24 = 36 \\times 32$.',
                   ],
                   answer: 'Answer: $1{,}152$ — the structure theorem turning a search into one division.',
+                  figures: [
+                    {
+                      caption:
+                        'The laps of 288 up to the four-digit world: 288, 576, 864 are three laps — still 136 short of 1,000 — so the fourth lap 4 × 288 = 1,152 is the smallest four-digit number divisible by 18, 24 and 32.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line of laps of 288: the stops 288, 576 and 864 fall short of 1,000 by 136, so the fourth lap 4 times 288 = 1,152 is the smallest four-digit number divisible by 18, 24 and 32">
+  <defs><marker id="arw5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#0f766e" stroke-width="1.2"/></marker></defs>
+  <line x1="70" y1="180" x2="730" y2="180" stroke="currentColor" stroke-width="1.5" opacity="0.65"/>
+  <circle cx="228.4" cy="146" r="7" fill="#f59e0b"/>
+  <line x1="228.4" y1="154" x2="228.4" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="136" font-size="12" font-weight="700" text-anchor="middle">288</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="204" font-size="11" text-anchor="middle" opacity="0.85">288</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 1</text>
+  <circle cx="386.8" cy="146" r="7" fill="#f59e0b"/>
+  <line x1="386.8" y1="154" x2="386.8" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="136" font-size="12" font-weight="700" text-anchor="middle">576</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="204" font-size="11" text-anchor="middle" opacity="0.85">576</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 2</text>
+  <circle cx="545.2" cy="146" r="7" fill="#f59e0b"/>
+  <line x1="545.2" y1="154" x2="545.2" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="136" font-size="12" font-weight="700" text-anchor="middle">864</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="204" font-size="11" text-anchor="middle" opacity="0.85">864</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 3</text>
+  <line x1="620.0" y1="110" x2="620.0" y2="232" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="586.0" y="88" width="68" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620.0" y="105" font-size="12" font-weight="700" text-anchor="middle">1,000</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612.0" y="234" font-size="11" font-weight="700" text-anchor="end">four digits begin</text>
+  <circle cx="703.6" cy="152" r="11" fill="#0f766e"/>
+  <circle cx="703.6" cy="152" r="19" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <line x1="703.6" y1="171" x2="703.6" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="126" font-size="13" font-weight="700" text-anchor="middle">1,152</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="204" font-size="11" font-weight="700" text-anchor="middle">1,152</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="222" font-size="10.5" font-weight="700" text-anchor="middle">lap 4 — the answer</text>
+  <path d="M 545.2 240 Q 582.6 258 620.0 240" fill="none" stroke="#0f766e" stroke-width="1.3" marker-end="url(#arw5)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="582.6" y="276" font-size="11.5" font-weight="700" text-anchor="middle">136 short of the gate</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="13" font-weight="700" text-anchor="middle">1,000 = 3 × 288 + 136 → three laps are not enough; 4 × 288 = 1,152</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="304" font-size="12.5" text-anchor="middle">both checks land: 1,152 = 64 × 18 = 48 × 24 = 36 × 32</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -3004,6 +3286,37 @@ export const chapter03: Chapter = {
                     'Rebuild: $51 = 12 \\times 4 + 3$, $51 = 15 \\times 3 + 6$, $51 = 20 \\times 2 + 11$.',
                   ],
                   answer: 'Answer: $51$ — the deficiency twin of the $+r$ pattern.',
+                  figures: [
+                    {
+                      caption:
+                        'Why 51 works: each of its divisions falls short of its divisor by the same 9 (12 − 3 = 15 − 6 = 20 − 11 = 9), so N + 9 must be a common multiple — the LCM 60 — and N = 60 − 9 = 51.',
+                      svg: `<svg viewBox="0 0 760 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equal-deficiency panel for the least number leaving remainders 3, 6 and 11 on 12, 15 and 20: each division of 51 falls short of its divisor by the same 9, so N plus 9 equals the LCM 60 and N equals 51">
+  <defs><marker id="arw6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#0f766e" stroke-width="1.2"/></marker></defs>
+  <rect x="120" y="58" width="230" height="40" rx="9" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235" y="83" font-size="14" font-weight="700" text-anchor="middle">51 = 12 × 4 + 3</text>
+  <path d="M 358 78 L 452 78" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arw6)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405" y="68" font-size="10.5" text-anchor="middle" opacity="0.85">short by</text>
+  <rect x="460" y="58" width="170" height="40" rx="9" fill="#ffedd5" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="83" font-size="14" font-weight="700" text-anchor="middle">12 − 3 = 9</text>
+  <rect x="120" y="118" width="230" height="40" rx="9" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235" y="143" font-size="14" font-weight="700" text-anchor="middle">51 = 15 × 3 + 6</text>
+  <path d="M 358 138 L 452 138" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arw6)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405" y="128" font-size="10.5" text-anchor="middle" opacity="0.85">short by</text>
+  <rect x="460" y="118" width="170" height="40" rx="9" fill="#ffedd5" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="143" font-size="14" font-weight="700" text-anchor="middle">15 − 6 = 9</text>
+  <rect x="120" y="178" width="230" height="40" rx="9" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235" y="203" font-size="14" font-weight="700" text-anchor="middle">51 = 20 × 2 + 11</text>
+  <path d="M 358 198 L 452 198" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arw6)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405" y="188" font-size="10.5" text-anchor="middle" opacity="0.85">short by</text>
+  <rect x="460" y="178" width="170" height="40" rx="9" fill="#ffedd5" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="203" font-size="14" font-weight="700" text-anchor="middle">20 − 11 = 9</text>
+  <rect x="120" y="240" width="510" height="52" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6" opacity="0.95"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="262" font-size="12.5" text-anchor="middle">the deficiencies match at 9 → N + 9 is a common multiple:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="283" font-size="14" font-weight="700" text-anchor="middle">N + 9 = lcm(12, 15, 20) = 60  →  N = 60 − 9 = 51</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="316" font-size="11.5" text-anchor="middle" opacity="0.85">all three rows rebuilt from the answer: quotients 4, 3, 2 — remainders 3, 6, 11</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -3022,6 +3335,75 @@ export const chapter03: Chapter = {
                     '$(6, 9)$ — $6 = 2 \\times 3$, $9 = 3^2$, union $2 \\times 3^2 = 18$.',
                     'Losers (8), with their actual LCMs: $(1,2) \\to 2$, $(1,3) \\to 3$, $(1,6) \\to 6$, $(1,9) \\to 9$, $(2,3) \\to 6$, $(2,6) \\to 6$, $(3,6) \\to 6$, $(3,9) \\to 9$.',
                     'Seven winners, eight losers, fifteen pairs — the list is complete because every possible pair had to be a pair of divisors of 18, and all fifteen were tested.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The complete pair-hunt for LCM(a, b) = 18: both members must be divisors of 18, and the six divisors give exactly fifteen pairs — 7 winners reach LCM 18 (green), 8 do not — so the winner list is provably complete.',
+                      svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The pair-hunt for LCM a b equals 18: the divisors 1, 2, 3, 6, 9 and 18 give fifteen pairs; seven winners reach LCM 18 and eight losers fall short, so the list is complete">
+  <rect x="179" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="60" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <rect x="253" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="279" y="60" font-size="14" font-weight="700" text-anchor="middle">2</text>
+  <rect x="327" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="60" font-size="14" font-weight="700" text-anchor="middle">3</text>
+  <rect x="401" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="427" y="60" font-size="14" font-weight="700" text-anchor="middle">6</text>
+  <rect x="475" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="501" y="60" font-size="14" font-weight="700" text-anchor="middle">9</text>
+  <rect x="549" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="60" font-size="14" font-weight="700" text-anchor="middle">18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="60" font-size="12.5" font-weight="700" text-anchor="end">divisors of 18:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="60" font-size="11" text-anchor="start" opacity="0.8">every pair sits here</text>
+  <rect x="92" y="106" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="132" font-size="14.5" font-weight="700" text-anchor="middle">(1, 2)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="156" font-size="11" text-anchor="middle" opacity="0.75">LCM 2 — out</text>
+  <rect x="222" y="106" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="132" font-size="14.5" font-weight="700" text-anchor="middle">(1, 3)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="156" font-size="11" text-anchor="middle" opacity="0.75">LCM 3 — out</text>
+  <rect x="352" y="106" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="132" font-size="14.5" font-weight="700" text-anchor="middle">(1, 6)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="156" font-size="11" text-anchor="middle" opacity="0.75">LCM 6 — out</text>
+  <rect x="482" y="106" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="132" font-size="14.5" font-weight="700" text-anchor="middle">(1, 9)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="156" font-size="11" text-anchor="middle" opacity="0.75">LCM 9 — out</text>
+  <rect x="612" y="106" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="132" font-size="14.5" font-weight="700" text-anchor="middle">(1, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="156" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="92" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="212" font-size="14.5" font-weight="700" text-anchor="middle">(2, 3)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="236" font-size="11" text-anchor="middle" opacity="0.75">LCM 6 — out</text>
+  <rect x="222" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="212" font-size="14.5" font-weight="700" text-anchor="middle">(2, 6)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="236" font-size="11" text-anchor="middle" opacity="0.75">LCM 6 — out</text>
+  <rect x="352" y="186" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="212" font-size="14.5" font-weight="700" text-anchor="middle">(2, 9)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="236" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="482" y="186" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="212" font-size="14.5" font-weight="700" text-anchor="middle">(2, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="236" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="612" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="212" font-size="14.5" font-weight="700" text-anchor="middle">(3, 6)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="236" font-size="11" text-anchor="middle" opacity="0.75">LCM 6 — out</text>
+  <rect x="92" y="266" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="292" font-size="14.5" font-weight="700" text-anchor="middle">(3, 9)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="316" font-size="11" text-anchor="middle" opacity="0.75">LCM 9 — out</text>
+  <rect x="222" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="292" font-size="14.5" font-weight="700" text-anchor="middle">(3, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="316" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="352" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="292" font-size="14.5" font-weight="700" text-anchor="middle">(6, 9)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="316" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="482" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="292" font-size="14.5" font-weight="700" text-anchor="middle">(6, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="316" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="612" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="292" font-size="14.5" font-weight="700" text-anchor="middle">(9, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="316" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
+  <rect x="92" y="352" width="612" height="36" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="375" font-size="12.5" font-weight="700" text-anchor="middle">7 winners, 8 losers, 15 pairs — every pair of divisors was tested, so the list is complete</text>
+</svg>`,
+                    },
                   ],
                 },
               ],
