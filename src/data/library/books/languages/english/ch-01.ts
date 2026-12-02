@@ -50,7 +50,7 @@ const T = (x: number, y: number, s: string, size = 13, color = c11.ink, anchor =
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
-const svgStaircase = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="The six CEFR rungs from A1 to C2 grouped into three broad bands">${[
+const svgStaircase = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -66 640 466" role="img" aria-label="The six CEFR rungs from A1 to C2 grouped into three broad bands">${[
   Box(40, 40, 120, 340, 'none', c11.teal, 10),
   T(100, 88, 'PROFICIENT', 12, c11.tealInk),
   T(100, 106, 'USER', 12, c11.tealInk),
@@ -75,8 +75,9 @@ const svgStaircase = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 4
   Box(432, 12, 184, 64, c11.panel2, c11.orange, 6),
   T(524, 40, 'C1', 20, c11.ink, 'middle', '700'),
   T(524, 60, 'flexible + implicit', 11, c11.orange),
-  T(524, -8, 'C2', 20, c11.ink, 'middle', '700'),
-  T(524, 8, 'ease + nuance', 11, c11.orange),
+  Box(432, -58, 184, 64, c11.panel2, c11.orange, 6),
+  T(524, -30, 'C2', 20, c11.ink, 'middle', '700'),
+  T(524, -10, 'ease + nuance', 11, c11.orange),
 ].join('')}</svg>`
 const Bar = (x: number, y: number, w: number, h: number, fill: string, stroke: string): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
@@ -235,7 +236,7 @@ const svgPlacement = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 1
   T(460, 78, 'owned can-do row', 11, c11.tealInk),
   T(460, 96, 'names the rung', 11, c11.tealInk),
 ].join('')}</svg>`
-const svgHoursSpan = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" role="img" aria-label="The two guideline-hour spans compared: A1 to B1 and B2 to C2">${[
+const svgHoursSpan = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" role="img" aria-label="The two guideline-hour spans compared: A1 to B1 and B2 to C2">${[
   T(60, 40, 'A1', 13, c11.ink),
   Arow(80, 36, 190, 36, c11.amber, 3),
   T(135, 24, '280 h', 12, c11.ink),
@@ -837,6 +838,9 @@ const borderMarkersSvg = (): string => {
   zones.forEach((z) => {
     parts.push(eng1BRect(x(z[0]), 96, x(z[1]) - x(z[0]), 40, c11b[z[2] as keyof typeof c11b] as string, c11b[z[3] as keyof typeof c11b] as string))
   })
+  parts.push(eng1BDot(290, 116, 7, c11b.green))
+  parts.push(eng1BDot(334, 116, 7, c11b.red))
+  parts.push(eng1BDot(383, 116, 7, c11b.green))
   parts.push(eng1BTxt(138.5, 121, 'B1', 14.5, c11b.ink, 'middle', '700'))
   parts.push(eng1BTxt(285, 121, 'B2', 14.5, c11b.ink, 'middle', '700'))
   parts.push(eng1BTxt(432, 121, 'C1', 14.5, c11b.ink, 'middle', '700'))
@@ -845,9 +849,6 @@ const borderMarkersSvg = (): string => {
   parts.push(eng1BTxt(390, 32, '7.0 reads C1', 12, c11b.ink, 'middle', '700'))
   parts.push(eng1BTxt(334, 48, '6.5 sits on', 11.5, c11b.amber, 'middle', '700'))
   parts.push(eng1BTxt(334, 63, 'the B2/C1 border', 11.5, c11b.amber, 'middle', '700'))
-  parts.push(eng1BDot(290, 116, 7, c11b.green))
-  parts.push(eng1BDot(334, 116, 7, c11b.red))
-  parts.push(eng1BDot(383, 116, 7, c11b.green))
   parts.push(eng1BLine(36, 160, 590, 160, c11b.ink, 1.5))
   const ticks = [4.0, 5.0, 5.5, 6.5, 7.0, 8.0, 8.5, 9.0]
   ticks.forEach((t) => {
@@ -1495,7 +1496,7 @@ const svgSolTrees = eng1CSvg(640, 300, 'English SVO sentence and its Hindi-style
   eng1CTxt(196, 102, 'S', 11, c11c.tealInk, 'middle', '700'),
   eng1CTxt(284, 102, 'V', 11, c11c.tealInk, 'middle', '700'),
   eng1CTxt(378, 102, 'O', 11, c11c.tealInk, 'middle', '700'),
-  eng1CTxt(70, 152, 'Hindi-style gloss', 12, c11c.tealInk, 'start', '700'),
+  eng1CTxt(70, 124, 'Hindi-style gloss', 12, c11c.tealInk, 'start', '700'),
   eng1CBox(160, 132, 72, 44, c11c.panel, c11c.amber),
   eng1CTxt(196, 159, 'Meera', 13, c11c.ink),
   eng1CBox(248, 132, 84, 44, c11c.white, c11c.teal),
@@ -1505,7 +1506,7 @@ const svgSolTrees = eng1CSvg(640, 300, 'English SVO sentence and its Hindi-style
   eng1CTxt(196, 192, 'S', 11, c11c.tealInk, 'middle', '700'),
   eng1CTxt(290, 192, 'O', 11, c11c.tealInk, 'middle', '700'),
   eng1CTxt(398, 192, 'V', 11, c11c.tealInk, 'middle', '700'),
-  eng1CTxt(70, 242, 'Japanese-style gloss', 12, c11c.tealInk, 'start', '700'),
+  eng1CTxt(70, 214, 'Japanese-style gloss', 12, c11c.tealInk, 'start', '700'),
   eng1CBox(160, 222, 96, 44, c11c.panel, c11c.amber),
   eng1CTxt(208, 249, 'Meera wa', 13, c11c.ink),
   eng1CBox(272, 222, 116, 44, c11c.white, c11c.teal),

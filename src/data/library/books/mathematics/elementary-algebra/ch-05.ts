@@ -285,7 +285,7 @@ function verdictMachineSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">gather the claim — the coefficient of x DECIDES; the three doors are exhaustive</text>')
   // LEFT panel: the gather
   parts.push('<rect x="30" y="84" width="300" height="200" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the gather</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="102" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the gather</text>')
   const forms: [string, string][] = [
     ['ax + b = cx + d', 'any dressed linear claim'],
     ['(a − c)·x = d − b', 'the gathered form — two lawful moves'],

@@ -108,7 +108,7 @@ function termAnatomySvg(): string {
 function polynomialSieveSvg(): string {
   const parts: string[] = []
   parts.push(
-    '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The polynomial sieve: five expressions pass or fail the family test. x cubed minus two x plus one passes, the constant eight passes, one over x fails for its negative exponent, root x fails for its fractional exponent, and two to the power x fails because the variable sits in the exponent.">'
+    '<svg viewBox="0 0 736 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The polynomial sieve: five expressions pass or fail the family test. x cubed minus two x plus one passes, the constant eight passes, one over x fails for its negative exponent, root x fails for its fractional exponent, and two to the power x fails because the variable sits in the exponent.">'
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
@@ -129,7 +129,7 @@ function polynomialSieveSvg(): string {
     const ink = verdict === 'PASS' ? '#16a34a' : '#dc2626'
     parts.push(`<rect x="360" y="${y}" width="84" height="34" rx="17" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="402" y="${y + 22}" font-size="12.5" fill="${ink}" text-anchor="middle" font-weight="700">${pill}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="${y + 22}" font-size="11" fill="#0d9488" text-anchor="start">${reason}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="448" y="${y + 22}" font-size="11" fill="#0d9488" text-anchor="start">${reason}</text>`)
   })
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="316" font-size="11.5" fill="#0d9488" text-anchor="middle">the boundary lives in the exponent of the letter part — never in the coefficient</text>')
   parts.push('</svg>')
@@ -159,10 +159,10 @@ function distributiveGridSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="106" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">the four cells</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="126" font-size="12" fill="#65a30d" text-anchor="middle">× | x        −4   (columns of x − 4)</text>')
   const cells: [number, number, string, string][] = [
-    [60, 130, '2x²', '2x · x'],
-    [200, 130, '−8x', '2x · (−4)'],
-    [60, 192, '3x', '3 · x'],
-    [200, 192, '−12', '3 · (−4)'],
+    [60, 134, '2x²', '2x · x'],
+    [200, 134, '−8x', '2x · (−4)'],
+    [60, 196, '3x', '3 · x'],
+    [200, 196, '−12', '3 · (−4)'],
   ]
   for (const [cx, cy, big, small] of cells) {
     parts.push(`<rect x="${cx}" y="${cy}" width="130" height="54" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>`)
@@ -171,7 +171,7 @@ function distributiveGridSvg(): string {
   }
   // RIGHT panel: why the grid is lawful
   parts.push('<rect x="410" y="84" width="280" height="170" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="106" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">why every cell is legal</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="102" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">why every cell is legal</text>')
   const notes: [string, string][] = [
     ['distributivity twice', 'a(b + c) = ab + ac, applied twice — AL 1.1’s field law'],
     ['the exponent laws run it', '2x · x = 2x² — coefficients multiply, exponents add (2.1)'],
@@ -260,6 +260,7 @@ function cornerCutSquareSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">the a×a square, cut by two b-strips — the corner counted twice, added back</text>')
   // LEFT panel: the square with its strips
   parts.push('<rect x="30" y="84" width="340" height="220" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<path d="M 70 96 L 245 96 L 245 271 L 70 271 Z" fill="none" stroke="#65a30d" stroke-width="1.2" stroke-dasharray="5 4"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="108" font-size="12" fill="#65a30d" text-anchor="middle">a</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="257" y="108" font-size="12" fill="#dc2626" text-anchor="middle">b</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="200" font-size="12" fill="#65a30d" text-anchor="middle">a</text>')
@@ -268,7 +269,6 @@ function cornerCutSquareSvg(): string {
   parts.push('<rect x="245" y="96" width="25" height="200" rx="2" fill="none" stroke="#dc2626" stroke-width="1.2"/>')
   parts.push('<rect x="70" y="271" width="200" height="25" rx="2" fill="none" stroke="#dc2626" stroke-width="1.2"/>')
   parts.push('<rect x="245" y="271" width="25" height="25" rx="2" fill="none" stroke="#dc2626" stroke-width="1.5"/>')
-  parts.push('<path d="M 70 96 L 245 96 L 245 271 L 70 271 Z" fill="none" stroke="#65a30d" stroke-width="1.2" stroke-dasharray="5 4"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="178" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">(a − b)²</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="196" font-size="10.5" fill="#0d9488" text-anchor="middle">the inner square, side a − b</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="257" y="152" font-size="11" fill="#dc2626" text-anchor="middle">ab</text>')

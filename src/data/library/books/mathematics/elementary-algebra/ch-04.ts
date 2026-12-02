@@ -269,7 +269,7 @@ function recognitionShelfSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">every identity is a factorization; the collected form carries the question that names its product</text>')
   // LEFT panel: the shelf
   parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the shelf, backwards</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="102" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the shelf, backwards</text>')
   const shelf: string[] = ['a² − b² = (a + b)(a − b)', 'a² ± 2ab + b² = (a ± b)²', 'a³ ± b³ = (a ± b)(a² ∓ ab + b²)']
   shelf.forEach((s, i) => {
     const y = 110 + i * 56
@@ -372,7 +372,7 @@ function rootFactorBridgeSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">the root-to-factor bridge</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#65a30d" text-anchor="middle">the remainder theorem with the remainder pinned to zero — 3.4’s rule becomes 4.4’s engine</text>')
   parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the division identity, at r = 0</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="102" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the division identity, at r = 0</text>')
   parts.push('<rect x="60" y="110" width="260" height="56" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="132" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">f(x) = (x − a)·q(x) + r</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="150" font-size="10.5" fill="#0d9488" text-anchor="middle">r = f(a) — evaluate, never divide</text>')

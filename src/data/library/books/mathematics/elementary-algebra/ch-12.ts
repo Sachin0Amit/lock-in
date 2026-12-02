@@ -142,7 +142,7 @@ function directVariationLineSvg(): string {
   // x ticks 0,2,4,6,8,10 -> px 90,206,322,438,554,670
   for (const [t, px] of [[0, 90], [2, 206], [4, 322], [6, 438], [8, 554], [10, 670]] as [number, number][]) {
     s += `<line x1="${px}" y1="300" x2="${px}" y2="306" stroke="#16a34a" stroke-width="1.2"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="320" text-anchor="middle" font-family="serif" font-size="12" fill="#0f766e">${t}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="314" text-anchor="middle" font-family="serif" font-size="12" fill="#0f766e">${t}</text>`
   }
   // y ticks 0,14,28,42,56,70 -> py 300,250,199,149,98,48
   for (const [t, py] of [[0, 300], [14, 250], [28, 199], [42, 149], [56, 98], [70, 48]] as [number, number][]) {

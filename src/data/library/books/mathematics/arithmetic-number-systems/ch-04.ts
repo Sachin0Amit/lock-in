@@ -1483,7 +1483,7 @@ export const chapter04: Chapter = {
       [25, 5, 5],
       [5, 1, 5],
     ]
-    const tops = [44, 100, 156, 212, 268, 324], bh = 40
+    const tops = [44, 104, 164, 224, 284, 344], bh = 40
     const mx = 110, mw = 200, rx = 470, rw = 150
     const collected = ['3', '3 · 3', '3 · 3 · 3', '3 · 3 · 3 · 3', '3 · 3 · 3 · 3 · 5', '3 · 3 · 3 · 3 · 5 · 5']
     let out = ''

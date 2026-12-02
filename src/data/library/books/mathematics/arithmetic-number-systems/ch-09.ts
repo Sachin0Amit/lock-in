@@ -264,24 +264,24 @@ function zeroTimelineSvg(): string {
     ['458', 82, false, 'Lokavibhāga', 'śūnya in place value'],
     ['499', 109, true, 'Āryabhaṭa', '“place to place, ten times”'],
     ['628', 194, false, 'Brahmagupta', 'zero gets arithmetic'],
-    ['825', 324, true, 'al-Khwārizmī', 'the Baghdad textbook'],
+    ['825', 324, true, 'al-Khwārizmī', 'the Baghdad textbook', 308],
     ['876', 357, false, 'Gwalior', 'a dated zero on stone'],
-    ['952', 408, true, 'al-Uqlīdisī', 'decimal fractions'],
+    ['952', 408, true, 'al-Uqlīdisī', 'decimal fractions', 424],
     ['1202', 572, false, 'Fibonacci', 'Liber Abaci'],
     ['1299', 636, true, 'Florence', 'the numerals banned'],
   ]
-  for (const [yr, x, above, name, note] of nodes) {
+  for (const [yr, x, above, name, note, nx] of nodes) {
     parts.push(`<circle cx="${x}" cy="210" r="4" fill="#0d9488"/>`)
     if (above) {
       parts.push(`<line x1="${x}" y1="204" x2="${x}" y2="118" stroke="#5eead4" stroke-width="1"/>`)
       parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="80" font-size="12" font-weight="600" fill="#0f766e" text-anchor="middle">${yr}</text>`)
       parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="96" font-size="11.5" fill="#0d9488" text-anchor="middle">${name}</text>`)
-      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="111" font-size="10" fill="#0d9488" text-anchor="middle">${note}</text>`)
+      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nx ?? x}" y="111" font-size="10" fill="#0d9488" text-anchor="middle">${note}</text>`)
     } else {
       parts.push(`<line x1="${x}" y1="216" x2="${x}" y2="238" stroke="#5eead4" stroke-width="1"/>`)
       parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="254" font-size="12" font-weight="600" fill="#0f766e" text-anchor="middle">${yr}</text>`)
       parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="270" font-size="11.5" fill="#0d9488" text-anchor="middle">${name}</text>`)
-      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="285" font-size="10" fill="#0d9488" text-anchor="middle">${note}</text>`)
+      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nx ?? x}" y="285" font-size="10" fill="#0d9488" text-anchor="middle">${note}</text>`)
     }
   }
   parts.push('</svg>')

@@ -691,7 +691,7 @@ export const chapter07: Chapter = {
                   answer: '$\\tfrac{2}{5}$',
                   figures: [{
                     caption: 'One ray, one class: the slope-2/5 ray through the amber seed (2, 5); every hop of (+2, +5) names the same value, and (10, 25) — four hops out — sits on the same ray: 2 · 25 = 50 = 5 · 10.',
-                    svg: `<svg viewBox="0 0 514 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zoom on one ray of the fraction lattice: the slope two-fifths ray from the origin through the amber seed pair two comma five, with four hops of plus two plus five marking the equivalent pairs four comma ten, six comma fifteen, eight comma twenty, up to ten comma twenty five, all on the same ray">
+                    svg: `<svg viewBox="0 0 514 274" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zoom on one ray of the fraction lattice: the slope two-fifths ray from the origin through the amber seed pair two comma five, with four hops of plus two plus five marking the equivalent pairs four comma ten, six comma fifteen, eight comma twenty, up to ten comma twenty five, all on the same ray">
   <line x1="56" y1="196" x2="488" y2="196" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
   <line x1="56" y1="212" x2="56" y2="28.0" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="20" font-size="12" text-anchor="end" fill="currentColor" opacity="0.75">a &#8593;</text>
@@ -722,8 +722,8 @@ export const chapter07: Chapter = {
   <circle cx="456" cy="36" r="4.6" fill="currentColor" opacity="0.85"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="184" font-size="13" font-weight="700" fill="#ea580c">seed (2, 5)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="22" font-size="13" font-weight="700" text-anchor="end" fill="currentColor">(10, 25) &#8212; four hops out</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="228" font-size="12.5" fill="currentColor" opacity="0.85">2 &#183; 25 = 50 = 5 &#183; 10 &#8212; same ray, same class</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="246" font-size="12.5" fill="currentColor" opacity="0.85">four hops of (+2, +5) carry the seed (2, 5) to (10, 25)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="236" font-size="12.5" fill="currentColor" opacity="0.85">2 &#183; 25 = 50 = 5 &#183; 10 &#8212; same ray, same class</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="258" font-size="12.5" fill="currentColor" opacity="0.85">four hops of (+2, +5) carry the seed (2, 5) to (10, 25)</text>
 </svg>`,
                   }],
                 },
@@ -1524,22 +1524,22 @@ export const chapter07: Chapter = {
     <line x1="30" y1="96" x2="462" y2="96" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
     <line x1="129.3" y1="91" x2="129.3" y2="101" stroke="currentColor" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="129.3" y="118" font-size="12" fill="currentColor" text-anchor="middle">−7/12</text>
-    <rect x="60" y="26" width="138.6" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-    <line x1="129.3" y1="56" x2="129.3" y2="90" stroke="#f59e0b" stroke-width="0.9" stroke-dasharray="2 2.5"/>
+    <rect x="60" y="26" width="138.6" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <line x1="129.3" y1="62" x2="129.3" y2="90" stroke="#f59e0b" stroke-width="0.9" stroke-dasharray="2 2.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="129.3" y="38.5" font-size="11.5" fill="currentColor" text-anchor="middle">(−7)·12 = −84 &lt; 0</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="129.3" y="51.5" font-size="11.5" fill="#ea580c" font-weight="600" text-anchor="middle">negative</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="129.3" y="56.5" font-size="11.5" fill="#ea580c" font-weight="600" text-anchor="middle">negative</text>
     <line x1="246" y1="91" x2="246" y2="101" stroke="currentColor" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="246" y="118" font-size="12" fill="currentColor" text-anchor="middle">0</text>
-    <rect x="215.7" y="58" width="60.6" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <rect x="215.7" y="52" width="60.6" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
     <line x1="246" y1="88" x2="246" y2="90" stroke="#f59e0b" stroke-width="0.9" stroke-dasharray="2 2.5"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="246" y="70.5" font-size="11.5" fill="currentColor" text-anchor="middle">0·9 = 0</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="246" y="83.5" font-size="11.5" fill="#1c1917" font-weight="600" text-anchor="middle">zero</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="246" y="64.5" font-size="11.5" fill="currentColor" text-anchor="middle">0·9 = 0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="246" y="82.5" font-size="11.5" fill="#1c1917" font-weight="600" text-anchor="middle">zero</text>
     <line x1="412.7" y1="91" x2="412.7" y2="101" stroke="currentColor" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="412.7" y="118" font-size="12" fill="currentColor" text-anchor="middle">5/6</text>
-    <rect x="359.1" y="26" width="107.1" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-    <line x1="412.7" y1="56" x2="412.7" y2="90" stroke="#f59e0b" stroke-width="0.9" stroke-dasharray="2 2.5"/>
+    <rect x="359.1" y="26" width="107.1" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <line x1="412.7" y1="62" x2="412.7" y2="90" stroke="#f59e0b" stroke-width="0.9" stroke-dasharray="2 2.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="412.7" y="38.5" font-size="11.5" fill="currentColor" text-anchor="middle">5·6 = 30 &gt; 0</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="412.7" y="51.5" font-size="11.5" fill="#16a34a" font-weight="600" text-anchor="middle">positive</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="412.7" y="56.5" font-size="11.5" fill="#16a34a" font-weight="600" text-anchor="middle">positive</text>
   </svg>`,
                     },
                   ],
@@ -2104,7 +2104,7 @@ export const chapter07: Chapter = {
   <line x1="194" y1="36" x2="194" y2="62" stroke="#ea580c" stroke-width="1.6"/>
   <circle cx="194" cy="28" r="4" fill="#ea580c"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="34" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="end">1/7 = 0.142857…</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="20" font-size="12" fill="currentColor" opacity="0.75">window (0.14, 0.15) — one tick per thousandth</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="14" font-size="12" fill="currentColor" opacity="0.75">window (0.14, 0.15 — one tick per thousandth</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="118" font-size="11.5" fill="currentColor" opacity="0.7" text-anchor="end">every added digit re-zooms: (0.142, 0.143) → (0.1428, 0.1429) → …</text>
 </svg>`,
         },

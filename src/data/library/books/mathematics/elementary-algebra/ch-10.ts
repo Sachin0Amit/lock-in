@@ -589,7 +589,6 @@ function verdictStripSvg(): string {
   parts.push('<line x1="265" y1="140" x2="425" y2="240" stroke="#d97706" stroke-width="2"/>')
   parts.push('<circle cx="341.7" cy="187.8" r="9" fill="none" stroke="#0d9488" stroke-width="1.5"/>')
   parts.push('<circle cx="341.7" cy="187.8" r="5.5" fill="#ea580c"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="120" font-size="10" fill="#16a34a">y = 2x + 1</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="196" font-size="10" fill="#16a34a">y = 2x + 1</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="180" font-size="10" fill="#d97706">(2, 5)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="270" font-size="10" fill="#d97706" text-anchor="end">y = −x + 7</text>')
@@ -855,7 +854,7 @@ function parabolaWorkhorseSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="100" font-size="11" fill="#166534">y = 2x² − 7x + 3</text>')
   // ---- the doors ----
   parts.push('<circle cx="172.5" cy="240" r="5" fill="#ea580c"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="166" y="268" font-size="10.5" fill="#d97706" text-anchor="end">(1/2, 0)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="166" y="274" font-size="10.5" fill="#d97706" text-anchor="end">(1/2, 0)</text>')
   parts.push('<circle cx="285" cy="240" r="5" fill="#ea580c"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="262" font-size="10.5" fill="#d97706" text-anchor="middle">(3, 0)</text>')
   // ---- the y-intercept ----

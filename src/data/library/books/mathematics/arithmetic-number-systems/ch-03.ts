@@ -2487,8 +2487,8 @@ export const chapter03: Chapter = {
             'The anatomy of a byte: 01000001, the machine\u2019s dress of the character “A”. Eight bit-boxes in two nibble groups; the hex symbols 4 and 1 ride above the groups (16 = 2⁴ patterns per nibble = one symbol, the regrouping theorem as furniture); the weights 128 through 1 stand below; the two on-bits sum to 64 + 1 = 65. Charter: one byte = 2 nibbles = 8 bits = exactly two hex symbols.',
           svg: `<svg viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A byte of eight bits 01000001 split into nibbles 0100 and 0001, hex symbols 4 and 1, weights 128 down to 1, on-bits sum 64 plus 1 equals 65">
   <!-- hex symbols above the two nibble groups -->
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="44" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">high nibble</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="44" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">low nibble</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="38" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">high nibble</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="38" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">low nibble</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="66" font-size="20" fill="currentColor" text-anchor="middle">4</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="66" font-size="20" fill="currentColor" text-anchor="middle">1</text>
   <!-- nibble braces -->

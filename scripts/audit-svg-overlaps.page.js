@@ -152,16 +152,18 @@
       });
     });
 
-    // 3. viewBox overflow
+    // 3. viewBox overflow (respects a non-zero viewBox minX/minY — 13
+    // authored figures legitimately open at negative x)
     if (W && H) {
+      var L = vb.x || 0, T0 = vb.y || 0, R = L + W, B = T0 + H;
       texts.forEach(function (T) {
         if (T.el && T.el.closest('g[clip-path]')) return;
-        if (T.x < -CLIP || T.y < -CLIP || T.x + T.w > W + CLIP || T.y + T.h > H + CLIP) {
+        if (T.x < L - CLIP || T.y < T0 - CLIP || T.x + T.w > R + CLIP || T.y + T.h > B + CLIP) {
           issues.push({
             type: 'CLIP/text',
             a: T.s,
             aAt: [Math.round(T.x), Math.round(T.y), Math.round(T.w), Math.round(T.h)],
-            vb: [W, H],
+            vb: [L, T0, W, H],
           });
         }
       });
@@ -170,10 +172,10 @@
         var out = null;
         for (var k = 0; k < G.pts.length; k++) {
           var px = G.pts[k][0], py = G.pts[k][1];
-          if (px < -CLIP || py < -CLIP || px > W + CLIP || py > H + CLIP) { out = [px, py]; break; }
+          if (px < L - CLIP || py < T0 - CLIP || px > R + CLIP || py > B + CLIP) { out = [px, py]; break; }
         }
         if (out) {
-          issues.push({ type: 'CLIP/' + G.kind, g: G.kind + '#' + G.gi, at: [Math.round(out[0]), Math.round(out[1])], vb: [W, H] });
+          issues.push({ type: 'CLIP/' + G.kind, g: G.kind + '#' + G.gi, at: [Math.round(out[0]), Math.round(out[1])], vb: [L, T0, W, H] });
         }
       });
     }

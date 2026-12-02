@@ -420,7 +420,7 @@ export const chapter08: Chapter = {
   <circle cx="${g.x2}" cy="${row.y}" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${g.x2}" y="${row.y - (above ? 10 : -18)}" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">√2</text>`
   }).join('\\n')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="30" font-size="11" fill="currentColor" opacity="0.7" text-anchor="end">each row re-zooms on the previous bracket — the ring never lands</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="24" font-size="11" fill="currentColor" opacity="0.7" text-anchor="end">each row re-zooms on the previous bracket — the ring never lands</text>
 </svg>`,
         },
         { kind: 'heading', text: 'Density is not fullness: the hole at √2' },

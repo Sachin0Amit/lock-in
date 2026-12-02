@@ -329,11 +329,11 @@ const b21Ex: Block[] = [
           eng2ABox(15, 15, 630, 250, 'none', c21.teal, 12),
           eng2AT(330, 44, 'THE CASE REPAIRS \u2014 WRONG CELL CROSSED, RIGHT CELL FILLED', 12.5, c21.tealInk, 'middle', '700'),
           eng2ALine(45, 58, 615, 58, c21.sep, 2),
-          eng2AT(60, 84, 'to my sister and I', 12, c21.red, 'start'), eng2ALine(60, 78, 200, 78, c21.red, 2),
+          eng2ALine(60, 78, 200, 78, c21.red, 2), eng2AT(60, 84, 'to my sister and I', 12, c21.red, 'start'),
           eng2AT(240, 84, '\u2192', 14, c21.amber), eng2AT(280, 84, 'to my sister and me', 12, c21.green, 'start'), eng2AT(480, 84, 'OBJECT cell', 10.5, c21.tealInk, 'start', '700'),
-          eng2AT(60, 128, 'The basket is her', 12, c21.red, 'start'), eng2ALine(60, 122, 205, 122, c21.red, 2),
+          eng2ALine(60, 122, 205, 122, c21.red, 2), eng2AT(60, 128, 'The basket is her', 12, c21.red, 'start'),
           eng2AT(240, 128, '\u2192', 14, c21.amber), eng2AT(280, 128, 'The basket is hers', 12, c21.green, 'start'), eng2AT(480, 128, 'POSS. PRON cell', 10.5, c21.tealInk, 'start', '700'),
-          eng2AT(60, 172, 'They hurt theirselves', 12, c21.red, 'start'), eng2ALine(60, 166, 230, 166, c21.red, 2),
+          eng2ALine(60, 166, 230, 166, c21.red, 2), eng2AT(60, 172, 'They hurt theirselves', 12, c21.red, 'start'),
           eng2AT(240, 172, '\u2192', 14, c21.amber), eng2AT(280, 172, 'They hurt themselves', 12, c21.green, 'start'), eng2AT(480, 172, 'REFLEXIVE cell', 10.5, c21.tealInk, 'start', '700'),
           eng2AT(330, 216, 'the job decides the cell \u2014 the table has all 35 answers', 11.5, c21.tealInk),
           eng2AT(330, 240, 'her vs hers: the highlighted trap of the seven-person census', 11, c21.ink),
@@ -343,9 +343,9 @@ const b21Ex: Block[] = [
     { level: 'L4', questions: [
       { q: 'The comparative build \u2014 send four adjectives down their lanes: quick, happy, careful, dangerous. Name each lane and give both the comparative and the superlative.',
         solution: ['Split \u2014 count the syllables first, then pick the lane.', 'Take \u2014 quick is one syllable, so the -er/-est lane: quicker, quickest.', 'Take \u2014 happy ends in -y, so the -y lane trades y for -ier/-iest: happier, happiest.', 'Take \u2014 careful and dangerous are longer words, so the helper lane: more careful, most careful; more dangerous, most dangerous.', 'Check \u2014 no lane-jumping: more quicker and carefuller are the two classic wrong turns the lanes exist to prevent.', 'Hence \u2014 the ladder figure below places all four climbs; the irregular trio (good, bad, far) never enters these lanes at all.'],
-        figures: [{ caption: 'The comparative ladder re-drawn with this exercise\u2019s four adjectives placed on their lanes.', svg: eng2ASvg(660, 300, 'Four adjectives placed on their comparative lanes with the comparative and superlative forms', [
-          eng2ABox(15, 15, 630, 270, 'none', c21.teal, 12),
-          eng2AT(330, 44, 'THE FOUR CLIMBS, EACH ON ITS OWN LANE', 12.5, c21.tealInk, 'middle', '700'),
+        figures: [{ caption: 'The comparative ladder re-drawn with this exercise\u2019s four adjectives placed on their lanes.', svg: eng2ASvg(700, 300, 'Four adjectives placed on their comparative lanes with the comparative and superlative forms', [
+          eng2ABox(15, 15, 670, 270, 'none', c21.teal, 12),
+          eng2AT(350, 44, 'THE FOUR CLIMBS, EACH ON ITS OWN LANE', 12.5, c21.tealInk, 'middle', '700'),
           eng2AT(70, 80, 'LANE 1 (-er/-est)', 11, c21.ink, 'start', '700'), eng2AT(70, 104, 'quick \u2192 quicker \u2192 quickest', 12, c21.green, 'start'),
           eng2AT(70, 150, 'LANE 2 (-ier/-iest)', 11, c21.ink, 'start', '700'), eng2AT(70, 174, 'happy \u2192 happier \u2192 happiest', 12, c21.green, 'start'),
           eng2AT(70, 220, 'LANE 3 (more/most)', 11, c21.ink, 'start', '700'), eng2AT(70, 244, 'careful \u2192 more careful \u2192 most careful', 12, c21.green, 'start'),
@@ -353,7 +353,7 @@ const b21Ex: Block[] = [
           eng2ABox(400, 140, 220, 60, c21.panel, c21.orange, 8),
           eng2AT(510, 162, 'NEVER MIXED', 11.5, c21.orange, 'middle', '700'),
           eng2AT(510, 182, 'more quicker \u00b7 carefuller', 11.5, c21.red),
-          eng2AT(330, 256, 'count syllables first \u2014 the lane follows the count', 11.5, c21.tealInk),
+          eng2AT(350, 256, 'count syllables first \u2014 the lane follows the count', 11.5, c21.tealInk),
         ]) }],
         answer: 'quicker/quickest \u00b7 happier/happiest \u00b7 more careful/most careful \u00b7 more dangerous/most dangerous' },
     ] },
@@ -599,7 +599,7 @@ const b22Ex: Block[] = [
     { level: 'L1', questions: [
       { q: 'The aspect read \u2014 name the aspect each sentence claims: (a) Meera cooks on Fridays. (b) Meera was chopping onions at six. (c) Meera has cooked lunch already. (d) Meera had been cooking for an hour when they rang the bell.',
         solution: ['Split \u2014 read the claim, not the words: which camera is parked where?', 'Take \u2014 (a) states a routine fact: present SIMPLE \u2014 the camera outside, the habit named.', 'Take \u2014 (b) parks the camera inside a past moment: past CONTINUOUS \u2014 was + -ing, the middle of the chopping.', 'Take \u2014 (c) holds a finished action against the present: present PERFECT \u2014 the two dots, before-point read from now.', 'Check \u2014 (d) runs the clock between two past moments: past perfect CONTINUOUS \u2014 had been + -ing, duration claimed.', 'Hence \u2014 four sentences, four different cameras \u2014 the aspects are readable from the claim alone.'],
-                figures: [{ caption: 'Four cameras over one kitchen day: each sentence of the aspect read parked beside the claim it makes.', svg: (() => { const parts: string[] = [eng2BBox(10, 10, 640, 260, 'none', c21b.teal, 12), eng2BT(320, 42, 'FOUR SENTENCES, FOUR CAMERAS', 13, c21b.tealInk, 'middle', '700'), eng2BBox(30, 62, 580, 40, c21b.paper, c21b.green, 6), eng2BT(320, 88, '(a) cooks on Fridays \u2014 present simple \u00b7 the habit camera', 11.5), eng2BBox(30, 110, 580, 40, c21b.paper, c21b.green, 6), eng2BT(320, 136, '(b) was chopping at six \u2014 past continuous \u00b7 inside the moment', 11.5), eng2BBox(30, 158, 580, 40, c21b.panel, c21b.orange, 6), eng2BT(320, 184, '(c) has cooked already \u2014 present perfect \u00b7 the two dots', 11.5), eng2BBox(30, 206, 580, 40, c21b.panel, c21b.orange, 6), eng2BT(320, 232, '(d) had been cooking for an hour \u2014 running clock in the past', 11.5)]; return eng2BSvg(660, 260, 'Four sentences parked beside the aspect claims they make', parts) })() }],
+                figures: [{ caption: 'Four cameras over one kitchen day: each sentence of the aspect read parked beside the claim it makes.', svg: (() => { const parts: string[] = [eng2BBox(10, 10, 640, 240, 'none', c21b.teal, 12), eng2BT(320, 42, 'FOUR SENTENCES, FOUR CAMERAS', 13, c21b.tealInk, 'middle', '700'), eng2BBox(30, 62, 580, 40, c21b.paper, c21b.green, 6), eng2BT(320, 88, '(a) cooks on Fridays \u2014 present simple \u00b7 the habit camera', 11.5), eng2BBox(30, 110, 580, 40, c21b.paper, c21b.green, 6), eng2BT(320, 136, '(b) was chopping at six \u2014 past continuous \u00b7 inside the moment', 11.5), eng2BBox(30, 158, 580, 40, c21b.panel, c21b.orange, 6), eng2BT(320, 184, '(c) has cooked already \u2014 present perfect \u00b7 the two dots', 11.5), eng2BBox(30, 206, 580, 40, c21b.panel, c21b.orange, 6), eng2BT(320, 232, '(d) had been cooking for an hour \u2014 running clock in the past', 11.5)]; return eng2BSvg(660, 260, 'Four sentences parked beside the aspect claims they make', parts) })() }],
         answer: 'present simple \u00b7 past continuous \u00b7 present perfect \u00b7 past perfect continuous' },
     ] },
     { level: 'L2', questions: [
@@ -614,9 +614,9 @@ const b22Ex: Block[] = [
         'Hence \u2014 all six placed; the locator grid below marks them on the twelve-cell board.'],
         figures: [{ caption: 'The cell-locator grid: the six asked sentences marked on the twelve-cell board.', svg: (() => {
           const cells = [
-            { x: 150, y: 100, label: 'PS' }, { x: 360, y: 100, label: 'PC' }, { x: 570, y: 100, label: 'PP' }, { x: 780, y: 100, label: 'PPC' },
-            { x: 150, y: 214, label: 'PrS' }, { x: 360, y: 214, label: 'PrC' }, { x: 570, y: 214, label: 'PrP' }, { x: 780, y: 214, label: 'PrPC' },
-            { x: 150, y: 328, label: 'FS' }, { x: 360, y: 328, label: 'FC' }, { x: 570, y: 328, label: 'FP' }, { x: 780, y: 328, label: 'FPC' },
+            { x: 150, y: 100, label: 'PS', w: 200 }, { x: 360, y: 100, label: 'PC', w: 200 }, { x: 570, y: 100, label: 'PP', w: 200 }, { x: 780, y: 100, label: 'PPC', w: 160 },
+            { x: 150, y: 214, label: 'PrS', w: 200 }, { x: 360, y: 214, label: 'PrC', w: 200 }, { x: 570, y: 214, label: 'PrP', w: 200 }, { x: 780, y: 214, label: 'PrPC', w: 160 },
+            { x: 150, y: 328, label: 'FS', w: 200 }, { x: 360, y: 328, label: 'FC', w: 200 }, { x: 570, y: 328, label: 'FP', w: 200 }, { x: 780, y: 328, label: 'FPC', w: 160 },
           ]
           const marked = ['PS', 'PrC', 'PP', 'PrPC', 'FS', 'FC', 'FP']
           const parts: string[] = [
@@ -627,9 +627,9 @@ const b22Ex: Block[] = [
           ]
           cells.forEach((c) => {
             const on = marked.includes(c.label)
-            parts.push(eng2BBox(c.x, c.y, 200, 100, on ? c21b.panel : 'none', on ? c21b.orange : c21b.sep, 8))
-            parts.push(eng2BT(c.x + 100, c.y + 44, c.label, 13, on ? c21b.orange : c21b.faint, 'middle', on ? '700' : '400'))
-            if (on) parts.push(eng2BDot(c.x + 100, c.y + 70, 5, c21b.orange))
+            parts.push(eng2BBox(c.x, c.y, c.w, 100, on ? c21b.panel : 'none', on ? c21b.orange : c21b.sep, 8))
+            parts.push(eng2BT(c.x + c.w / 2, c.y + 44, c.label, 13, on ? c21b.orange : c21b.faint, 'middle', on ? '700' : '400'))
+            if (on) parts.push(eng2BDot(c.x + c.w / 2, c.y + 70, 5, c21b.orange))
           })
           parts.push(eng2BT(480, 452, 'orange = the six asked cells \u00b7 the two new sentences land in future continuous and future perfect', 11.5, c21b.tealInk))
           return eng2BSvg(960, 490, 'The twelve-cell locator grid with the six asked cells marked in orange', parts)
@@ -642,7 +642,7 @@ const b22Ex: Block[] = [
         'Hence \u2014 the two dots decide everything: connected, present perfect; disconnected, past simple.'],
         figures: [{ caption: 'The two dots, drawn for this exercise: the connected pair the present perfect claims, and the severed pair the past simple states.', svg: (() => {
           const parts: string[] = [
-            eng2BBox(10, 10, 640, 300, 'none', c21b.teal, 12),
+            eng2BBox(10, 10, 640, 280, 'none', c21b.teal, 12),
             eng2BT(320, 42, 'TWO DOTS, TWO CLAIMS', 13.5, c21b.tealInk, 'middle', '700'),
             eng2BLine(50, 150, 590, 150, c21b.ink, 2),
             eng2BDot(180, 150, 8, c21b.orange), eng2BDot(360, 150, 8, c21b.orange), eng2BLine(180, 150, 360, 150, c21b.orange, 4),
@@ -663,7 +663,7 @@ const b22Ex: Block[] = [
         'Hence \u2014 two regular, six irregular; the sorter figure below parks all eight in their lanes.'],
         figures: [{ caption: 'The participle sorter with this exercise\u2019s eight verbs parked in the regular and irregular lanes.', svg: (() => {
           const parts: string[] = [
-            eng2BBox(10, 10, 640, 300, 'none', c21b.teal, 12),
+            eng2BBox(10, 10, 640, 280, 'none', c21b.teal, 12),
             eng2BT(320, 42, 'THE SORTER \u2014 EIGHT VERBS, TWO LANES', 13.5, c21b.tealInk, 'middle', '700'),
             eng2BBox(30, 70, 280, 190, c21b.paper, c21b.green, 10), eng2BT(170, 96, 'REGULAR LANE (-ed)', 12, c21b.ink, 'middle', '700'),
             eng2BT(170, 130, 'walk \u2192 walked \u2192 walked', 12), eng2BT(170, 158, 'cook \u2192 cooked \u2192 cooked', 12),
@@ -899,7 +899,7 @@ const b23Ex: Block[] = [
             ['Meera cooked dinner.', 'ACTIVE', 'default storytelling'],
             ['The suspect was arrested.', 'PASSIVE', 'doer obvious'],
           ]
-          const parts: string[] = [eng2CBox(10, 10, 660, 280, 'none', c21c.teal, 12), eng2CT(340, 42, 'THE VOICE READ \u2014 FRAME, VOICE, JOB', 13, c21c.tealInk, 'middle', '700')]
+          const parts: string[] = [eng2CBox(10, 10, 660, 260, 'none', c21c.teal, 12), eng2CT(340, 42, 'THE VOICE READ \u2014 FRAME, VOICE, JOB', 13, c21c.tealInk, 'middle', '700')]
           rows.forEach((r, i) => {
             const y = 64 + i * 48
             parts.push(eng2CT(50, y + 18, r[0], 11.5, c21c.ink, 'start'))
@@ -922,7 +922,7 @@ const b23Ex: Block[] = [
             ['has been approved', 'present perfect'],
             ['will be announced', 'future simple'],
           ]
-          const parts: string[] = [eng2CBox(10, 10, 660, 300, 'none', c21c.teal, 12), eng2CT(340, 42, 'THE SWAP WORKBENCH \u2014 FOUR BE-STRINGS, ONE PARTICIPLE LAW', 12.5, c21c.tealInk, 'middle', '700')]
+          const parts: string[] = [eng2CBox(10, 10, 660, 280, 'none', c21c.teal, 12), eng2CT(340, 42, 'THE SWAP WORKBENCH \u2014 FOUR BE-STRINGS, ONE PARTICIPLE LAW', 12.5, c21c.tealInk, 'middle', '700')]
           rows.forEach((r, i) => {
             const y = 70 + i * 56
             parts.push(eng2CBox(30, y, 300, 44, c21c.panel, c21c.orange, 6), eng2CT(180, y + 27, 'be-string: ' + r[0], 12, c21c.orange, 'middle', '700'))
@@ -951,7 +951,7 @@ const b23Ex: Block[] = [
             ['committee are (AmE)', 'collective unit', 'committee is'],
             ['much friends', 'countability', 'many friends'],
           ]
-          const parts: string[] = [eng2CBox(10, 10, 660, 310, 'none', c21c.teal, 12), eng2CT(340, 42, 'THE TRAP WARD \u2014 FIVE SLIPS, FIVE NAMED CURES', 13, c21c.tealInk, 'middle', '700')]
+          const parts: string[] = [eng2CBox(10, 10, 660, 290, 'none', c21c.teal, 12), eng2CT(340, 42, 'THE TRAP WARD \u2014 FIVE SLIPS, FIVE NAMED CURES', 13, c21c.tealInk, 'middle', '700')]
           rows.forEach((r, i) => {
             const y = 66 + i * 46
             parts.push(eng2CT(70, y + 16, r[0], 11.5, c21c.red, 'start'), eng2CLine(70, y + 22, 205, y + 22, c21c.red, 2))
