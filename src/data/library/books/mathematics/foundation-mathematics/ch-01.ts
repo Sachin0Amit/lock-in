@@ -1904,7 +1904,7 @@ export const chapter01: Chapter = {
   <line x1="560" y1="37" x2="560" y2="51" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
   <circle cx="365" cy="44" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="32" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">15</text>
-  <line x1="560" y1="35" x2="560" y2="53" stroke="#0f766e" stroke-width="2.5"/>
+  <line x1="560" y1="35" x2="560" y2="53" stroke="#0f766e" stroke-width="1.8"/>
   <line x1="373" y1="58" x2="556" y2="58" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="76" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">+5</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="49" font-size="13.5" fill="currentColor" text-anchor="end">10</text>
@@ -1914,7 +1914,7 @@ export const chapter01: Chapter = {
   <line x1="560" y1="91" x2="560" y2="105" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
   <circle cx="365" cy="98" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="86" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">25</text>
-  <line x1="170" y1="89" x2="170" y2="107" stroke="#0f766e" stroke-width="2.5"/>
+  <line x1="170" y1="89" x2="170" y2="107" stroke="#0f766e" stroke-width="1.8"/>
   <line x1="357" y1="112" x2="174" y2="112" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="130" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">-5</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="103" font-size="13.5" fill="currentColor" text-anchor="end">20</text>
@@ -1924,7 +1924,7 @@ export const chapter01: Chapter = {
   <line x1="560" y1="145" x2="560" y2="159" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
   <circle cx="365" cy="152" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="140" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">35</text>
-  <line x1="560" y1="143" x2="560" y2="161" stroke="#0f766e" stroke-width="2.5"/>
+  <line x1="560" y1="143" x2="560" y2="161" stroke="#0f766e" stroke-width="1.8"/>
   <line x1="373" y1="166" x2="556" y2="166" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="184" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">+5</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="157" font-size="13.5" fill="currentColor" text-anchor="end">30</text>
@@ -1934,7 +1934,7 @@ export const chapter01: Chapter = {
   <line x1="560" y1="199" x2="560" y2="213" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
   <circle cx="365" cy="206" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="194" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">45</text>
-  <line x1="170" y1="197" x2="170" y2="215" stroke="#0f766e" stroke-width="2.5"/>
+  <line x1="170" y1="197" x2="170" y2="215" stroke="#0f766e" stroke-width="1.8"/>
   <line x1="357" y1="220" x2="174" y2="220" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="238" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">-5</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="211" font-size="13.5" fill="currentColor" text-anchor="end">40</text>

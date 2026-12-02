@@ -154,14 +154,14 @@ function anat1AFig1({ aria }: { aria: string }): string {
   p.push(`<circle cx="280" cy="96" r="24" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="2"/>`)
   p.push(anat1ADot(272, 92, 2.6, anat1APAL.inkOnPaper))
   p.push(anat1ADot(288, 92, 2.6, anat1APAL.inkOnPaper))
-  p.push(anat1ALine(280, 120, 280, 136, anat1APAL.structure, 2.2))
-  p.push(anat1ALine(280, 136, 280, 276, anat1APAL.structure, 2.2))
-  p.push(anat1ALine(280, 146, 246, 254, anat1APAL.structure, 2.2))
-  p.push(anat1ALine(280, 146, 314, 254, anat1APAL.structure, 2.2))
+  p.push(anat1ALine(280, 120, 280, 136, anat1APAL.structure, 1.8))
+  p.push(anat1ALine(280, 136, 280, 276, anat1APAL.structure, 1.8))
+  p.push(anat1ALine(280, 146, 246, 254, anat1APAL.structure, 1.8))
+  p.push(anat1ALine(280, 146, 314, 254, anat1APAL.structure, 1.8))
   p.push(`<circle cx="244" cy="262" r="7" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="2"/>`)
   p.push(`<circle cx="316" cy="262" r="7" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="2"/>`)
-  p.push(anat1ALine(280, 276, 258, 408, anat1APAL.structure, 2.2))
-  p.push(anat1ALine(280, 276, 302, 408, anat1APAL.structure, 2.2))
+  p.push(anat1ALine(280, 276, 258, 408, anat1APAL.structure, 1.8))
+  p.push(anat1ALine(280, 276, 302, 408, anat1APAL.structure, 1.8))
   p.push(`<ellipse cx="254" cy="414" rx="12" ry="4.5" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="1.6"/>`)
   p.push(`<ellipse cx="306" cy="414" rx="12" ry="4.5" fill="${anat1APAL.white}" stroke="${anat1APAL.structure}" stroke-width="1.6"/>`)
   // call-out badges 1..5 (the 5 components)
@@ -271,7 +271,7 @@ function anat1AFig4({ aria }: { aria: string }): string {
   const p: string[] = []
   p.push(anat1ATxt(320, 30, 'the 2 divisions of the body', { size: 15, anchor: 'middle', bold: true, fill: anat1APAL.ink }))
   p.push(`<circle cx="300" cy="86" r="24" fill="${anat1APAL.tintA}" stroke="${anat1APAL.structure}" stroke-width="2"/>`)
-  p.push(anat1ALine(300, 110, 300, 128, anat1APAL.structure, 2.2))
+  p.push(anat1ALine(300, 110, 300, 128, anat1APAL.structure, 1.8))
   p.push(`<rect x="278" y="128" width="44" height="196" rx="14" fill="${anat1APAL.tintA}" stroke="${anat1APAL.structure}" stroke-width="2"/>`)
   p.push(`<path d="M 276,142 Q 300,128 324,142" fill="none" stroke="${anat1APAL.teal}" stroke-width="2"/>`)
   p.push(`<path d="M 284,296 Q 300,308 316,296" fill="none" stroke="${anat1APAL.teal}" stroke-width="2"/>`)
@@ -372,12 +372,12 @@ function anat1ASol2({ aria }: { aria: string }): string {
   p.push(anat1ATxt(460, 50, 'midline', { size: 11, anchor: 'middle', fill: anat1APAL.tealInk }))
   p.push(anat1ADot(200, 116, 6, anat1APAL.accent))
   p.push(anat1ADot(200, 196, 6, anat1APAL.accent))
-  p.push(anat1ALine(200, 122, 200, 190, anat1APAL.structure, 2.2))
+  p.push(anat1ALine(200, 122, 200, 190, anat1APAL.structure, 1.8))
   p.push(anat1ATxt(212, 120, 'right shoulder', { size: 12.5 }))
   p.push(anat1ATxt(212, 200, 'right hip', { size: 12.5 }))
   p.push(anat1ADot(510, 116, 6, anat1APAL.accent))
   p.push(anat1ADot(410, 196, 6, anat1APAL.accent))
-  p.push(anat1ALine(510, 122, 410, 190, anat1APAL.warn, 2.2))
+  p.push(anat1ALine(510, 122, 410, 190, anat1APAL.warn, 1.8))
   p.push(anat1ATxt(522, 120, 'right shoulder', { size: 12.5 }))
   p.push(anat1ATxt(398, 200, 'left hip', { size: 12.5, anchor: 'end' }))
   p.push(anat1ATxt(200, 244, 'ipsilateral: 0 crossings', { size: 13, anchor: 'middle', bold: true, fill: anat1APAL.tealInk }))
@@ -485,7 +485,7 @@ const anat1BTxt = (
 
 const anat1BLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c1B.ink, w = 2.4, dash = '',
+  color = c1B.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r1B(x1)}" y1="${r1B(y1)}" x2="${r1B(x2)}" y2="${r1B(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -503,7 +503,7 @@ const anat1BFig1 = ({ aria }: { aria: string }): string => {
   const parts: string[] = []
   parts.push(anat1BRect(10, 10, 380, 330, c1B.paper, c1B.green, 1.4, 10))
   // the body block (a stylised torso)
-  parts.push(anat1BRect(90, 60, 220, 210, c1B.panel, c1B.green, 2.6, 18))
+  parts.push(anat1BRect(90, 60, 220, 210, c1B.panel, c1B.green, 1.8, 18))
   // sagittal cut: vertical front-to-back line (drawn as a vertical plane strip)
   parts.push(anat1BRect(120, 70, 26, 190, c1B.faint, c1B.teal, 2, 8, 0.85))
   parts.push(anat1BTxt(133, 285, 'sagittal', 12.5, c1B.tealInk, 'middle', '700'))
@@ -526,7 +526,7 @@ const anat1BFig2 = ({ aria }: { aria: string }): string => {
   const parts: string[] = []
   parts.push(anat1BRect(10, 10, 380, 300, c1B.paper, c1B.green, 1.4, 10))
   // torso outline
-  parts.push(anat1BRect(120, 50, 160, 200, 'none', c1B.green, 2.4, 24))
+  parts.push(anat1BRect(120, 50, 160, 200, 'none', c1B.green, 1.8, 24))
   parts.push(anat1BDot(200, 46, c1B.green, 14))
   // parasagittal planes (lighter parallels)
   parts.push(anat1BLine(150, 60, 150, 244, c1B.teal, 2, '7 5'))
@@ -534,7 +534,7 @@ const anat1BFig2 = ({ aria }: { aria: string }): string => {
   parts.push(anat1BTxt(150, 266, 'parasagittal', 11, c1B.tealInk))
   parts.push(anat1BTxt(250, 266, 'parasagittal', 11, c1B.tealInk))
   // the midsagittal plane (bold, exactly central)
-  parts.push(anat1BLine(200, 56, 200, 248, c1B.orange, 3.6))
+  parts.push(anat1BLine(200, 56, 200, 248, c1B.orange, 2))
   parts.push(anat1BTxt(200, 288, 'midsagittal (median): exactly ONE', 12.5, c1B.orange, 'middle', '700'))
   parts.push(anat1BTxt(200.0, 73.5, 'the parasagittal family is infinite', 11, c1B.mid))
   return anat1BSvg(400, 320, aria, parts.join(''))
@@ -548,13 +548,13 @@ const anat1BFig3 = ({ aria }: { aria: string }): string => {
   // bar: air at x=60, water at x=230, +1000 at x=400
   parts.push(anat1BRect(60, 90, 340, 26, c1B.panel, c1B.green, 2, 8))
   // the zero tick (water)
-  parts.push(anat1BLine(230, 78, 230, 128, c1B.green, 3))
+  parts.push(anat1BLine(230, 78, 230, 128, c1B.green, 2))
   parts.push(anat1BTxt(230, 68, 'water: 0', 12, c1B.ink, 'middle', '700'))
   // air end
-  parts.push(anat1BLine(60, 78, 60, 128, c1B.teal, 3))
+  parts.push(anat1BLine(60, 78, 60, 128, c1B.teal, 2))
   parts.push(anat1BTxt(60, 68, 'air: \u22121000', 12, c1B.tealInk, 'middle', '700'))
   // bone end
-  parts.push(anat1BLine(400, 78, 400, 128, c1B.amber, 3))
+  parts.push(anat1BLine(400, 78, 400, 128, c1B.amber, 2))
   parts.push(anat1BTxt(400, 68, 'dense bone: about +1000', 12, c1B.amber, 'end', '700'))
   // contrast arc
   parts.push(anat1BTxt(145, 150, 'the air\u2192water contrast = 1000 HU', 11.5, c1B.orange, 'middle', '700'))
@@ -571,11 +571,11 @@ const anat1BFig4 = ({ aria }: { aria: string }): string => {
   const parts: string[] = []
   parts.push(anat1BRect(10, 10, 470, 300, c1B.paper, c1B.green, 1.4, 10))
   // the body block
-  parts.push(anat1BRect(30, 70, 120, 170, c1B.panel, c1B.green, 2.2, 14))
+  parts.push(anat1BRect(30, 70, 120, 170, c1B.panel, c1B.green, 1.8, 14))
   parts.push(anat1BTxt(90, 60, 'the body', 12, c1B.tealInk))
-  parts.push(anat1BLine(60, 100, 120, 100, c1B.orange, 2.6))
-  parts.push(anat1BLine(60, 155, 120, 155, c1B.teal, 2.6))
-  parts.push(anat1BLine(90, 80, 90, 210, c1B.amber, 2.6))
+  parts.push(anat1BLine(60, 100, 120, 100, c1B.orange, 1.8))
+  parts.push(anat1BLine(60, 155, 120, 155, c1B.teal, 1.8))
+  parts.push(anat1BLine(90, 80, 90, 210, c1B.amber, 1.8))
   // three arrows to three panels
   const arrow = (x1: number, y1: number, x2: number, y2: number, color: string): string =>
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2" stroke-linecap="round"/>` +
@@ -611,8 +611,8 @@ const anat1BFig4 = ({ aria }: { aria: string }): string => {
 const anat1BSF1 = ({ aria }: { aria: string }): string => {
   const parts: string[] = []
   // the perpendicular triad
-  parts.push(anat1BLine(30, 120, 210, 120, c1B.green, 3))
-  parts.push(anat1BLine(120, 30, 120, 210, c1B.teal, 3))
+  parts.push(anat1BLine(30, 120, 210, 120, c1B.green, 2))
+  parts.push(anat1BLine(120, 30, 120, 210, c1B.teal, 2))
   parts.push(anat1BTxt(120, 22, 'coronal axis', 11, c1B.tealInk))
   parts.push(anat1BTxt(212, 134, 'sagittal axis', 11, c1B.ink, 'end'))
   parts.push(anat1BRect(108, 96, 24, 24, c1B.panel2, c1B.amber, 1.8, 4))
@@ -625,7 +625,7 @@ const anat1BSF2 = ({ aria }: { aria: string }): string => {
   const parts: string[] = []
   // mu ladder: 0, 0.5, 1.0, 1.5, 2.0 x water with HU chips
   parts.push(anat1BRect(10, 10, 380, 170, c1B.paper, c1B.green, 1.4, 10))
-  parts.push(anat1BLine(40, 120, 360, 120, c1B.green, 2.6))
+  parts.push(anat1BLine(40, 120, 360, 120, c1B.green, 1.8))
   const pts: Array<[number, number, string, string, number?, string?]> = [
     [60, 0, '\u22121000', 'air (mu 0)'],
     [230, 1, '0', 'water (mu 1)'],
@@ -714,7 +714,7 @@ const anat1CTxt = (
 
 const anat1CLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c1C.ink, w = 2.4, dash = '',
+  color = c1C.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r1C(x1)}" y1="${r1C(y1)}" x2="${r1C(x2)}" y2="${r1C(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -733,23 +733,23 @@ const anat1CFig1 = ({ aria }: { aria: string }): string => {
   parts.push(anat1CRect(10, 10, 460, 320, c1C.paper, c1C.green, 1.4, 10))
   // dorsal column
   parts.push(anat1CTxt(105, 42, 'DORSAL', 13, c1C.tealInk, 'middle', '700'))
-  parts.push(anat1CRect(40, 56, 130, 60, c1C.panel, c1C.teal, 2.2, 8))
+  parts.push(anat1CRect(40, 56, 130, 60, c1C.panel, c1C.teal, 1.8, 8))
   parts.push(anat1CTxt(105, 80, 'cranial', 12, c1C.tealInk))
   parts.push(anat1CTxt(105, 98, 'the brain', 10.5, c1C.mid))
-  parts.push(anat1CRect(40, 124, 130, 60, c1C.panel, c1C.teal, 2.2, 8))
+  parts.push(anat1CRect(40, 124, 130, 60, c1C.panel, c1C.teal, 1.8, 8))
   parts.push(anat1CTxt(105, 148, 'vertebral', 12, c1C.tealInk))
   parts.push(anat1CTxt(105, 166, 'the spinal cord', 10.5, c1C.mid))
   parts.push(anat1CLine(105, 116, 105, 124, c1C.teal, 2))
   // ventral column
   parts.push(anat1CTxt(345, 42, 'VENTRAL', 13, c1C.orange, 'middle', '700'))
-  parts.push(anat1CRect(240, 56, 210, 70, c1C.panel2, c1C.amber, 2.2, 8))
+  parts.push(anat1CRect(240, 56, 210, 70, c1C.panel2, c1C.amber, 1.8, 8))
   parts.push(anat1CTxt(345, 82, 'thoracic', 12, c1C.amber, 'middle', '700'))
   parts.push(anat1CTxt(345, 100, 'heart and lungs', 10.5, c1C.mid))
   // the diaphragm divider
-  parts.push(anat1CLine(240, 134, 450, 134, c1C.red, 3.4))
+  parts.push(anat1CLine(240, 134, 450, 134, c1C.red, 2))
   parts.push(anat1CTxt(445.2, 120.3, 'the diaphragm', 11, c1C.red, 'end', '700'))
   parts.push(anat1CTxt(452, 146, 'the divider', 10, c1C.red, 'end'))
-  parts.push(anat1CRect(240, 156, 210, 110, c1C.panel2, c1C.amber, 2.2, 8))
+  parts.push(anat1CRect(240, 156, 210, 110, c1C.panel2, c1C.amber, 1.8, 8))
   parts.push(anat1CTxt(345, 196, 'abdominopelvic', 12, c1C.amber, 'middle', '700'))
   parts.push(anat1CTxt(345, 214, 'abdomen + pelvis', 10.5, c1C.mid))
   parts.push(anat1CTxt(230, 300, 'two dorsal subcavities + two ventral divisions, one muscular divider', 11, c1C.ink))
@@ -796,8 +796,8 @@ const anat1CFig3 = ({ aria }: { aria: string }): string => {
     parts.push(anat1CTxt(x + cw / 2, y + 42, quads[i][0], 12, c1C.ink, 'middle', '700'))
     parts.push(anat1CTxt(x + cw / 2, y + 62, quads[i][1], 12, c1C.orange, 'middle', '700'))
   }
-  parts.push(anat1CLine(x0 + cw, y0, x0 + cw, y0 + 2 * ch, c1C.orange, 2.8))
-  parts.push(anat1CLine(x0, y0 + ch, x0 + 2 * cw, y0 + ch, c1C.orange, 2.8))
+  parts.push(anat1CLine(x0 + cw, y0, x0 + cw, y0 + 2 * ch, c1C.orange, 2))
+  parts.push(anat1CLine(x0, y0 + ch, x0 + 2 * cw, y0 + ch, c1C.orange, 2))
   parts.push(anat1CTxt(x0 + cw, y0 - 8, 'median plane', 10.5, c1C.orange))
   parts.push(anat1CTxt(x0 + 2 * cw + 6, y0 + ch, 'transumbilical plane', 10.5, c1C.orange, 'start'))
   parts.push(anat1CDot(x0 + cw, y0 + ch, c1C.red, 4))
@@ -811,7 +811,7 @@ const anat1CFig4 = ({ aria }: { aria: string }): string => {
   const parts: string[] = []
   parts.push(anat1CRect(10, 10, 460, 270, c1C.paper, c1C.green, 1.4, 10))
   // the line ASIS -> umbilicus
-  parts.push(anat1CLine(70, 190, 390, 90, c1C.green, 3))
+  parts.push(anat1CLine(70, 190, 390, 90, c1C.green, 2))
   parts.push(anat1CDot(70, 190, c1C.amber, 5))
   parts.push(anat1CTxt(70, 212, 'right ASIS', 11.5, c1C.amber, 'middle', '700'))
   parts.push(anat1CDot(390, 90, c1C.teal, 5))
@@ -834,7 +834,7 @@ const anat1CSF1 = ({ aria }: { aria: string }): string => {
   const parts: string[] = []
   parts.push(anat1CRect(10, 10, 380, 150, c1C.paper, c1C.green, 1.4, 10))
   // the thirds ladder
-  parts.push(anat1CLine(40, 80, 340, 80, c1C.green, 3))
+  parts.push(anat1CLine(40, 80, 340, 80, c1C.green, 2))
   for (const fx of [140, 240]) parts.push(anat1CLine(fx, 70, fx, 90, c1C.teal, 2))
   parts.push(anat1CTxt(90, 60, '1/3', 12, c1C.red, 'middle', '700'))
   parts.push(anat1CTxt(190, 60, '1/3', 12, c1C.mid, 'middle'))

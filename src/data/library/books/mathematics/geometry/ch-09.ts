@@ -70,7 +70,7 @@ const geo91Txt = (
 
 const geo91Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c91.ink, w = 2.5, dash = '',
+  color = c91.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -78,7 +78,7 @@ const geo91Dot = (x: number, y: number, color = c91.ink, r = 4): string =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
 
 const geo91Poly = (
-  pts: number[][], fill: string, opacity: number, stroke: string, w = 2.6,
+  pts: number[][], fill: string, opacity: number, stroke: string, w = 1.8,
 ): string =>
   `<polygon points="${pts.map((p) => p.join(',')).join(' ')}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`
 
@@ -112,7 +112,7 @@ const geo91FigUnit = (alt: string): string => {
   const parts: string[] = []
   const u = 40
   const x0 = 170, y0 = 70
-  parts.push(`<rect x="${x0}" y="${y0}" width="${5 * u}" height="${3 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="2.5"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${5 * u}" height="${3 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="1.8"/>`)
   for (let i = 1; i < 5; i++)
     parts.push(geo91Line(x0 + i * u, y0, x0 + i * u, y0 + 3 * u, c91.faint, 1.4))
   for (let j = 1; j < 3; j++)
@@ -136,7 +136,7 @@ const geo91FigRect = (alt: string): string => {
   const parts: string[] = []
   const u = 24
   const x0 = 120, y0 = 70
-  parts.push(`<rect x="${x0}" y="${y0}" width="${12 * u}" height="${8 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="2.5"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${12 * u}" height="${8 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="1.8"/>`)
   parts.push(geo91Line(x0, y0 + 8 * u + 30, x0 + 12 * u, y0 + 8 * u + 30, c91.amber, 2))
   parts.push(geo91Line(x0, y0 + 8 * u + 24, x0, y0 + 8 * u + 36, c91.amber, 2))
   parts.push(geo91Line(x0 + 12 * u, y0 + 8 * u + 24, x0 + 12 * u, y0 + 8 * u + 36, c91.amber, 2))
@@ -158,11 +158,11 @@ const geo91FigSlide = (alt: string): string => {
   const u = 32
   const A = [60, 240], B = [380, 240], D = [156, 112], C = [476, 112]
   const H = [156, 240]
-  parts.push(geo91Poly([A, B, C, D], c91.panel, 0.6, c91.mid, 2.8))
-  parts.push(geo91Poly([A, D, H], c91.panel2, 0.85, c91.amber, 2.6))
-  parts.push(geo91Line(H[0], H[1], B[0], B[1], c91.ink, 2.2, '7 5'))
-  parts.push(geo91Poly([B, C, [476, 240]], 'none', 0, c91.amber, 2.4))
-  parts.push(geo91Poly([[380, 240], [476, 112], [476, 240]], c91.panel2, 0.55, c91.amber, 2.4, ))
+  parts.push(geo91Poly([A, B, C, D], c91.panel, 0.6, c91.mid, 2))
+  parts.push(geo91Poly([A, D, H], c91.panel2, 0.85, c91.amber, 1.8))
+  parts.push(geo91Line(H[0], H[1], B[0], B[1], c91.ink, 1.8, '7 5'))
+  parts.push(geo91Poly([B, C, [476, 240]], 'none', 0, c91.amber, 1.8))
+  parts.push(geo91Poly([[380, 240], [476, 112], [476, 240]], c91.panel2, 0.55, c91.amber, 1.8, ))
   parts.push(geo91RA(H[0], H[1], -1, 0, 0, -1, 12, c91.red))
   parts.push(geo91Txt(A[0], A[1] + 22, 'A', 12.5, c91.ink), geo91Txt(B[0] + 2, B[1] + 22, 'B', 12.5, c91.ink))
   parts.push(geo91Txt(D[0] - 4, D[1] - 12, 'D', 12.5, c91.ink), geo91Txt(C[0] + 6, C[1] - 12, 'C', 12.5, c91.ink))
@@ -182,10 +182,10 @@ const geo91FigSlide = (alt: string): string => {
 const geo91FigDiag = (alt: string): string => {
   const parts: string[] = []
   const A = [90, 250], B = [410, 250], D = [186, 122], C = [506, 122]
-  parts.push(geo91Poly([A, B, C, D], c91.panel, 0.5, c91.mid, 2.8))
-  parts.push(geo91Poly([A, B, D], c91.panel2, 0.75, c91.amber, 2.4))
-  parts.push(geo91Line(A[0], A[1], C[0], C[1], c91.ink, 2.2))
-  parts.push(geo91Line(B[0], B[1], D[0], D[1], c91.amber, 2.2, ''))
+  parts.push(geo91Poly([A, B, C, D], c91.panel, 0.5, c91.mid, 2))
+  parts.push(geo91Poly([A, B, D], c91.panel2, 0.75, c91.amber, 1.8))
+  parts.push(geo91Line(A[0], A[1], C[0], C[1], c91.ink, 1.8))
+  parts.push(geo91Line(B[0], B[1], D[0], D[1], c91.amber, 1.8, ''))
   const M = [298, 186]
   parts.push(geo91Dot(M[0], M[1], c91.red, 4.5))
   parts.push(geo91Txt(A[0], A[1] + 22, 'A', 12.5, c91.ink), geo91Txt(B[0], B[1] + 22, 'B', 12.5, c91.ink))
@@ -203,8 +203,8 @@ const geo91FigDiag = (alt: string): string => {
 const geo91FigTwin = (alt: string): string => {
   const parts: string[] = []
   const A = [80, 190], B = [400, 190], C = [240, 62], D = [560, 62]
-  parts.push(geo91Poly([A, B, C], c91.panel, 0.7, c91.mid, 2.8))
-  parts.push(geo91Poly([B, D, C], c91.panel2, 0.7, c91.amber, 2.4))
+  parts.push(geo91Poly([A, B, C], c91.panel, 0.7, c91.mid, 2))
+  parts.push(geo91Poly([B, D, C], c91.panel2, 0.7, c91.amber, 1.8))
   parts.push(geo91Line(A[0], A[1], D[0], D[1], c91.faint, 1.6, '6 5'))
   parts.push(geo91Txt(A[0], A[1] + 22, 'A', 12.5, c91.ink), geo91Txt(B[0], B[1] + 22, 'B', 12.5, c91.ink))
   parts.push(geo91Txt(C[0] + 16, C[1] - 4, 'C', 12.5, c91.ink), geo91Txt(D[0] + 6, D[1] - 12, 'D', 12.5, c91.ink))
@@ -225,7 +225,7 @@ const geo91Tick = (x: number, y: number, deg: number, color: string, n = 1): str
     const cy = y + Math.sin(((deg + 90) * Math.PI) / 180) * off
     const dx = (L / 2) * Math.cos((deg * Math.PI) / 180)
     const dy = (L / 2) * Math.sin((deg * Math.PI) / 180)
-    out.push(geo91Line(cx - dx, cy - dy, cx + dx, cy + dy, color, 2.2))
+    out.push(geo91Line(cx - dx, cy - dy, cx + dx, cy + dy, color, 1.8))
   }
   return out.join('')
 }
@@ -235,9 +235,9 @@ const geo91FigObtuse = (alt: string): string => {
   const parts: string[] = []
   const u = 16
   const B = [320, 260], C = [384, 260], A = [240, 68], L = [240, 260]
-  parts.push(geo91Poly([A, B, C], c91.panel, 0.6, c91.mid, 2.8))
+  parts.push(geo91Poly([A, B, C], c91.panel, 0.6, c91.mid, 2))
   parts.push(geo91Line(B[0], B[1], L[0], L[1], c91.faint, 2, '6 5'))
-  parts.push(geo91Line(A[0], A[1], L[0], L[1], c91.amber, 2.4))
+  parts.push(geo91Line(A[0], A[1], L[0], L[1], c91.amber, 1.8))
   parts.push(geo91RA(L[0], L[1], 1, 0, 0, -1, 12, c91.red))
   parts.push(geo91Txt(A[0] - 14, A[1], 'A', 12.5, c91.ink))
   parts.push(geo91Txt(B[0] + 4, B[1] + 22, 'B', 12.5, c91.ink), geo91Txt(C[0] + 6, C[1] + 22, 'C', 12.5, c91.ink))
@@ -260,9 +260,9 @@ const geo91FigObtuse = (alt: string): string => {
 const geo91FigSweep = (alt: string): string => {
   const parts: string[] = []
   const A = [120, 240], B = [440, 240]
-  parts.push(geo91Line(A[0] - 40, 240, B[0] + 90, 240, c91.ink, 2.2))
+  parts.push(geo91Line(A[0] - 40, 240, B[0] + 90, 240, c91.ink, 1.8))
   parts.push(geo91Line(80, 112, 560, 112, c91.teal, 1.8, '8 6'))
-  parts.push(geo91Poly([A, B, [280, 112]], c91.panel, 0.65, c91.mid, 2.8))
+  parts.push(geo91Poly([A, B, [280, 112]], c91.panel, 0.65, c91.mid, 2))
   parts.push(geo91Poly([A, B, [200, 112]], 'none', 0, c91.faint, 2))
   parts.push(geo91Poly([A, B, [360, 112]], 'none', 0, c91.faint, 2))
   parts.push(geo91Dot(200, 112, c91.teal, 4), geo91Dot(280, 112, c91.orange, 5), geo91Dot(360, 112, c91.teal, 4))
@@ -283,9 +283,9 @@ const geo91FigL = (alt: string): string => {
   const parts: string[] = []
   const u = 24
   const x0 = 80, y0 = 60
-  parts.push(`<polygon points="${x0},${y0} ${x0 + 5 * u},${y0} ${x0 + 5 * u},${y0 + 5 * u} ${x0 + 12 * u},${y0 + 5 * u} ${x0 + 12 * u},${y0 + 10 * u} ${x0},${y0 + 10 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="2.5"/>`)
-  parts.push(geo91Line(x0 + 5 * u, y0, x0 + 5 * u, y0 + 10 * u, c91.amber, 2.2, '6 5'))
-  parts.push(geo91Line(x0 + 5 * u, y0 + 5 * u, x0 + 12 * u, y0 + 5 * u, c91.amber, 2.2, '6 5'))
+  parts.push(`<polygon points="${x0},${y0} ${x0 + 5 * u},${y0} ${x0 + 5 * u},${y0 + 5 * u} ${x0 + 12 * u},${y0 + 5 * u} ${x0 + 12 * u},${y0 + 10 * u} ${x0},${y0 + 10 * u}" fill="${c91.panel}" fill-opacity="0.55" stroke="${c91.mid}" stroke-width="1.8"/>`)
+  parts.push(geo91Line(x0 + 5 * u, y0, x0 + 5 * u, y0 + 10 * u, c91.amber, 1.8, '6 5'))
+  parts.push(geo91Line(x0 + 5 * u, y0 + 5 * u, x0 + 12 * u, y0 + 5 * u, c91.amber, 1.8, '6 5'))
   parts.push(geo91Poly([[x0 + 5 * u + 4, y0 + 5 * u + 4], [x0 + 12 * u - 4, y0 + 5 * u + 4], [x0 + 12 * u - 4, y0 + 10 * u - 4], [x0 + 5 * u + 4, y0 + 10 * u - 4]], c91.panel2, 0.7, 'none', 0))
   parts.push(geo91Txt(x0 + 2.5 * u, y0 + 5 * u, '5 × 10', 12.5, c91.ink))
   parts.push(geo91Txt(x0 + 2.5 * u, y0 + 5 * u + 20, '= 50', 12.5, c91.orange, 'middle', '700'))
@@ -307,19 +307,19 @@ const geo91FigReassemble = (alt: string): string => {
   const parts: string[] = []
   const band = (x0: number) => geo91Line(x0, 250, x0 + 170, 250, c91.faint, 1.4)
   // panel 1: the parallelogram
-  parts.push(geo91Poly([[30, 210], [150, 210], [190, 130], [70, 130]], c91.panel, 0.6, c91.mid, 2.4))
+  parts.push(geo91Poly([[30, 210], [150, 210], [190, 130], [70, 130]], c91.panel, 0.6, c91.mid, 1.8))
   parts.push(band(20))
   parts.push(geo91Txt(110, 236, 'the parallelogram', 11.5, c91.ink))
   parts.push(geo91Txt(110, 254, 'base 10, height 4', 11, c91.teal))
   // panel 2: cut
-  parts.push(geo91Poly([[240, 210], [360, 210], [400, 130], [280, 130]], c91.panel, 0.6, c91.mid, 2.4))
-  parts.push(geo91Poly([[240, 210], [280, 130], [280, 210]], c91.panel2, 0.85, c91.amber, 2.2))
+  parts.push(geo91Poly([[240, 210], [360, 210], [400, 130], [280, 130]], c91.panel, 0.6, c91.mid, 1.8))
+  parts.push(geo91Poly([[240, 210], [280, 130], [280, 210]], c91.panel2, 0.85, c91.amber, 1.8))
   parts.push(geo91Line(280, 210, 360, 210, c91.amber, 1.8, '5 4'))
   parts.push(band(230))
   parts.push(geo91Txt(320, 236, 'cut the left flank', 11.5, c91.ink))
   parts.push(geo91Txt(320, 254, '(the amber triangle)', 11, c91.teal))
   // panel 3: rectangle
-  parts.push(`<rect x="460" y="130" width="160" height="80" fill="${c91.panel}" fill-opacity="0.6" stroke="${c91.green}" stroke-width="2.5"/>`)
+  parts.push(`<rect x="460" y="130" width="160" height="80" fill="${c91.panel}" fill-opacity="0.6" stroke="${c91.green}" stroke-width="1.8"/>`)
   parts.push(band(450))
   parts.push(geo91Txt(540, 236, 'the rectangle 10 × 4', 11.5, c91.green, 'middle', '700'))
   parts.push(geo91Txt(540, 254, 'A = 40 — done', 11.5, c91.orange, 'middle', '700'))
@@ -333,9 +333,9 @@ const geo91FigObtuseSol = (alt: string): string => {
   const parts: string[] = []
   const u = 13
   const B = [330, 230], C = [382, 230], A = [265, 74], L = [265, 230]
-  parts.push(geo91Poly([A, B, C], c91.panel, 0.6, c91.mid, 2.6))
+  parts.push(geo91Poly([A, B, C], c91.panel, 0.6, c91.mid, 1.8))
   parts.push(geo91Line(B[0], B[1], L[0], L[1], c91.faint, 2, '5 4'))
-  parts.push(geo91Line(A[0], A[1], L[0], L[1], c91.amber, 2.2))
+  parts.push(geo91Line(A[0], A[1], L[0], L[1], c91.amber, 1.8))
   parts.push(geo91RA(L[0], L[1], 1, 0, 0, -1, 11, c91.red))
   parts.push(geo91Txt(330, 252, '4', 12, c91.ink))
   parts.push(geo91Txt(300, 150, '13', 12, c91.orange, 'end'))
@@ -355,7 +355,7 @@ const geo91FigObtuseSol = (alt: string): string => {
 const geo91FigComposite = (alt: string): string => {
   const parts: string[] = []
   const x0 = 90, y0 = 60, u = 16
-  parts.push(`<rect x="${x0}" y="${y0}" width="${30 * u}" height="${20 * u}" fill="${c91.panel}" fill-opacity="0.45" stroke="${c91.mid}" stroke-width="2.5"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${30 * u}" height="${20 * u}" fill="${c91.panel}" fill-opacity="0.45" stroke="${c91.mid}" stroke-width="1.8"/>`)
   parts.push(`<rect x="${x0 + 13 * u}" y="${y0}" width="${2 * u}" height="${20 * u}" fill="${c91.panel2}" stroke="${c91.amber}" stroke-width="1.6"/>`)
   parts.push(`<rect x="${x0}" y="${y0 + 9 * u}" width="${30 * u}" height="${2 * u}" fill="${c91.panel2}" stroke="${c91.amber}" stroke-width="1.6"/>`)
   parts.push(`<rect x="${x0 + 13 * u}" y="${y0 + 9 * u}" width="${2 * u}" height="${2 * u}" fill="${c91.sep}" stroke="${c91.red}" stroke-width="1.6"/>`)
@@ -1121,7 +1121,7 @@ const geo92Txt = (
 
 const geo92Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c92.ink, w = 2.5, dash = '',
+  color = c92.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1129,7 +1129,7 @@ const geo92Dot = (x: number, y: number, color = c92.ink, r = 4): string =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
 
 const geo92Poly = (
-  pts: number[][], fill: string, opacity: number, stroke: string, w = 2.6,
+  pts: number[][], fill: string, opacity: number, stroke: string, w = 1.8,
 ): string =>
   `<polygon points="${pts.map((p) => p.join(',')).join(' ')}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`
 
@@ -1163,7 +1163,7 @@ const geo92Head = (title: string, sub: string): string => {
 const geo92FigStall = (alt: string): string => {
   const parts: string[] = []
   const A = [190, 38], B = [110, 230], C = [334, 230], L = [190, 230]
-  parts.push(geo92Poly([A, B, C], c92.panel, 0.6, c92.mid, 2.8))
+  parts.push(geo92Poly([A, B, C], c92.panel, 0.6, c92.mid, 2))
   parts.push(geo92Line(L[0], L[1], A[0], A[1], c92.faint, 1.6, '5 5'))
   parts.push(geo92Dot(L[0], L[1], c92.faint, 3))
   parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
@@ -1186,8 +1186,8 @@ const geo92FigStall = (alt: string): string => {
 const geo92FigAL = (alt: string): string => {
   const parts: string[] = []
   const A = [190, 38], B = [110, 230], C = [334, 230], L = [190, 230]
-  parts.push(geo92Poly([A, B, C], c92.panel, 0.45, c92.mid, 2.8))
-  parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 3))
+  parts.push(geo92Poly([A, B, C], c92.panel, 0.45, c92.mid, 2))
+  parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 2))
   parts.push(geo92RA(L[0], L[1], -1, 0, 0, -1, 12, c92.red))
   parts.push(geo92Txt(B[0] - 12, B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 18, C[1] + 26, 'C', 12.5, c92.ink))
   parts.push(geo92Txt(A[0], A[1] + 20, 'A', 12.5, c92.ink))
@@ -1215,9 +1215,9 @@ const geo92FigAL = (alt: string): string => {
 const geo92FigSys = (alt: string): string => {
   const parts: string[] = []
   const A = [190, 38], B = [110, 230], C = [334, 230], L = [190, 230]
-  parts.push(geo92Poly([A, L, B], c92.panel2, 0.8, c92.amber, 2.4))
-  parts.push(geo92Poly([A, L, C], c92.panel, 0.8, c92.mid, 2.4))
-  parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 2.6))
+  parts.push(geo92Poly([A, L, B], c92.panel2, 0.8, c92.amber, 1.8))
+  parts.push(geo92Poly([A, L, C], c92.panel, 0.8, c92.mid, 1.8))
+  parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 1.8))
   parts.push(geo92RA(L[0], L[1], -1, 0, 0, -1, 12, c92.red))
   parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
   parts.push(geo92Txt(A[0], A[1] + 20, 'A', 12.5, c92.ink), geo92Txt(L[0] - 6, L[1] + 20, 'L', 12.5, c92.amber))
@@ -1263,8 +1263,8 @@ const geo92FigFact = (alt: string): string => {
 const geo92FigThree = (alt: string): string => {
   const parts: string[] = []
   const A = [258, 60], B = [178, 226], C = [402, 226], L = [258, 226]
-  parts.push(geo92Poly([A, B, C], c92.panel, 0.5, c92.mid, 2.6))
-  parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 2.4, '5 4'))
+  parts.push(geo92Poly([A, B, C], c92.panel, 0.5, c92.mid, 1.8))
+  parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 1.8, '5 4'))
   parts.push(geo92Txt(B[0] - 2, B[1] + 18, 'B', 11.5, c92.ink), geo92Txt(C[0] + 4, C[1] + 18, 'C', 11.5, c92.ink))
   parts.push(geo92Txt(A[0], A[1] + 20, 'A', 11.5, c92.ink))
   parts.push(geo92Txt(218, 150, '13', 11.5, c92.ink, 'end', '700'))
@@ -1293,7 +1293,7 @@ const geo92FigOff = (alt: string): string => {
   const T1 = [206, 230]
   const T2 = [146.9, 141.4]
   const T3 = [257.2, 127.6]
-  parts.push(geo92Poly([A, B, C], c92.panel, 0.4, c92.mid, 2.6))
+  parts.push(geo92Poly([A, B, C], c92.panel, 0.4, c92.mid, 1.8))
   parts.push(`<circle cx="${I[0]}" cy="${I[1]}" r="${r}" fill="${c92.white}" fill-opacity="0.85" stroke="${c92.teal}" stroke-width="2"/>`)
   parts.push(geo92Dot(I[0], I[1], c92.teal, 3.5))
   parts.push(geo92Line(I[0], I[1], T1[0], T1[1], c92.faint, 1.6, '4 4'))
@@ -1321,7 +1321,7 @@ const geo92FigOff = (alt: string): string => {
 const geo92FigRatio = (alt: string): string => {
   const parts: string[] = []
   const A = [295.7, 165.8], B = [110, 240], C = [390, 240], L = [295.7, 240]
-  parts.push(geo92Poly([A, B, C], c92.panel, 0.55, c92.mid, 2.8))
+  parts.push(geo92Poly([A, B, C], c92.panel, 0.55, c92.mid, 2))
   parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 2, '5 4'))
   parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
   parts.push(geo92Txt(A[0] + 6, A[1] + 20, 'A', 12.5, c92.ink))
@@ -1348,7 +1348,7 @@ const geo92FigRatio = (alt: string): string => {
 const geo92FigBrah = (alt: string): string => {
   const parts: string[] = []
   parts.push(`<circle cx="128" cy="140" r="80" fill="none" stroke="${c92.faint}" stroke-width="2" stroke-dasharray="5 5"/>`)
-  parts.push(`<rect x="80" y="76" width="96" height="128" fill="${c92.panel}" fill-opacity="0.7" stroke="${c92.mid}" stroke-width="2.5"/>`)
+  parts.push(`<rect x="80" y="76" width="96" height="128" fill="${c92.panel}" fill-opacity="0.7" stroke="${c92.mid}" stroke-width="1.8"/>`)
   parts.push(geo92Txt(128, 144, '6', 12.5, c92.ink, 'middle', '700'))
   parts.push(geo92Txt(160, 68, '8', 12.5, c92.ink, 'middle', '700'))
   parts.push(geo92Txt(128, 236, 'cyclic rectangle 6 × 8', 11, c92.teal, 'middle'))
@@ -1376,8 +1376,8 @@ const geo92FigBrah = (alt: string): string => {
 const geo92FigWalk = (alt: string): string => {
   const parts: string[] = []
   const A = [80, 144], B = [40, 240], C = [152, 240], L = [80, 240]
-  parts.push(geo92Poly([A, B, C], c92.panel, 0.55, c92.mid, 2.2))
-  parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 2.2))
+  parts.push(geo92Poly([A, B, C], c92.panel, 0.55, c92.mid, 1.8))
+  parts.push(geo92Line(A[0], A[1], L[0], L[1], c92.amber, 1.8))
   parts.push(geo92RA(L[0], L[1], -1, 0, 0, -1, 9, c92.red))
   parts.push(geo92Txt(96, 140, '13-14-15', 10.5, c92.teal, 'start'))
   const steps: [number, string][] = [
@@ -1400,7 +1400,7 @@ const geo92FigWalk = (alt: string): string => {
 const geo92FigScale = (alt: string): string => {
   const parts: string[] = []
   const A = [190, 38], B = [110, 230], C = [334, 230]
-  parts.push(geo92Poly([A, B, C], c92.panel, 0.55, c92.mid, 2.6))
+  parts.push(geo92Poly([A, B, C], c92.panel, 0.55, c92.mid, 1.8))
   parts.push(geo92Txt(B[0], B[1] + 22, 'B', 12.5, c92.ink), geo92Txt(C[0] + 2, C[1] + 22, 'C', 12.5, c92.ink))
   parts.push(geo92Txt(A[0], A[1] + 20, 'A', 12.5, c92.ink))
   parts.push(geo92Txt(150, 140, '13', 12.5, c92.ink, 'end', '700'))
@@ -2143,7 +2143,7 @@ const geo93Txt = (
 
 const geo93Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c93.ink, w = 2.5, dash = '',
+  color = c93.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2152,7 +2152,7 @@ const geo93Dot = (x: number, y: number, color = c93.ink, r = 4): string =>
 
 const geo93Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2176,7 +2176,7 @@ const geo93Arc = (cx: number, cy: number, r: number, m0: number, m1: number, col
 }
 
 /** filled sector: centre, radius, math angles m0..m1 in degrees (anticlockwise positive) */
-const geo93Sector = (cx: number, cy: number, r: number, m0: number, m1: number, fill: string, fillOp: number, stroke: string, w = 2.6): string => {
+const geo93Sector = (cx: number, cy: number, r: number, m0: number, m1: number, fill: string, fillOp: number, stroke: string, w = 1.8): string => {
   const p = (m: number): [number, number] => [cx + r * Math.cos((m * Math.PI) / 180), cy - r * Math.sin((m * Math.PI) / 180)]
   const [x0, y0] = p(m0), [x1, y1] = p(m1)
   const sweep = m1 > m0 ? 0 : 1
@@ -2184,14 +2184,14 @@ const geo93Sector = (cx: number, cy: number, r: number, m0: number, m1: number, 
   return `<path d="M ${cx} ${cy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 ${big} ${sweep} ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`
 }
 
-const geo93Circ = (cx: number, cy: number, r: number, color = c93.mid, w = 2.6, dash = ''): string =>
+const geo93Circ = (cx: number, cy: number, r: number, color = c93.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo93Svg = (w: number, h: number, aria: string, desc: string, body: string | string[]): string =>
   `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${aria}" xmlns="http://www.w3.org/2000/svg"><title>${aria}</title><desc>${desc}</desc>${Array.isArray(body) ? body.join('') : body}</svg>`
 
 /** regular n-gon inscribed in a circle, first vertex at math-angle a0 (degrees) */
-const geo93Ngon = (cx: number, cy: number, r: number, n: number, a0: number, fill: string, fillOp: number, stroke: string, w = 2.2): string => {
+const geo93Ngon = (cx: number, cy: number, r: number, n: number, a0: number, fill: string, fillOp: number, stroke: string, w = 1.8): string => {
   const pts: Array<[number, number]> = []
   for (let k = 0; k < n; k++) {
     const m = a0 + (k * 360) / n
@@ -2210,11 +2210,11 @@ const geo93SectorPlate = (aria: string): string => {
   const p = (m: number): [number, number] => [cx + r * Math.cos((m * Math.PI) / 180), cy - r * Math.sin((m * Math.PI) / 180)]
   const P0 = p(30), P1 = p(90)
   parts.push(geo93Circ(cx, cy, r, c93.faint, 1.6))
-  parts.push(geo93Sector(cx, cy, r, 30, 90, c93.panel, 0.65, c93.mid, 2.6))
-  parts.push(geo93Arc(cx, cy, r, 30, 90, c93.amber, 4, ''))
-  parts.push(geo93Line(cx, cy, P1[0], P1[1], c93.ink, 2.6))
-  parts.push(geo93Line(cx, cy, P0[0], P0[1], c93.ink, 2.6))
-  parts.push(geo93Line(P0[0], P0[1], P1[0], P1[1], c93.teal, 2.2, '7 5'))
+  parts.push(geo93Sector(cx, cy, r, 30, 90, c93.panel, 0.65, c93.mid, 1.8))
+  parts.push(geo93Arc(cx, cy, r, 30, 90, c93.amber, 1.8, ''))
+  parts.push(geo93Line(cx, cy, P1[0], P1[1], c93.ink, 1.8))
+  parts.push(geo93Line(cx, cy, P0[0], P0[1], c93.ink, 1.8))
+  parts.push(geo93Line(P0[0], P0[1], P1[0], P1[1], c93.teal, 1.8, '7 5'))
   parts.push(geo93Dot(cx, cy, c93.red, 5))
   parts.push(geo93Txt(cx - 16, cy + 16, 'O', 12.5, c93.red))
   // the central-angle mark at 60°
@@ -2258,7 +2258,7 @@ const geo93Dials = (aria: string): string => {
   ]
   for (const [cxx, half, frac, cap] of dials) {
     parts.push(geo93Circ(cxx, cy, r, c93.faint, 1.6))
-    parts.push(geo93Sector(cxx, cy, r, 0, half, c93.panel, 0.8, c93.mid, 2.4))
+    parts.push(geo93Sector(cxx, cy, r, 0, half, c93.panel, 0.8, c93.mid, 1.8))
     parts.push(geo93Dot(cxx, cy, c93.red, 4))
     parts.push(geo93Txt(cxx, cy + r + 24, cap, 12, c93.ink, 'middle', '700'))
     parts.push(geo93Txt(cxx, cy + r + 44, `fraction ${frac}`, 11.5, c93.orange, 'middle', '700'))
@@ -2282,8 +2282,8 @@ const geo93Quarter = (aria: string): string => {
   const parts: string[] = []
   const u = 25
   const cx = 180, cy = 224, r = 7 * u // 175
-  parts.push(geo93Sector(cx, cy, r, 0, 90, c93.panel, 0.7, c93.mid, 2.6))
-  parts.push(geo93Arc(cx, cy, r, 0, 90, c93.amber, 4, ''))
+  parts.push(geo93Sector(cx, cy, r, 0, 90, c93.panel, 0.7, c93.mid, 1.8))
+  parts.push(geo93Arc(cx, cy, r, 0, 90, c93.amber, 1.8, ''))
   parts.push(geo93Dot(cx, cy, c93.red, 5))
   parts.push(geo93Txt(cx - 16, cy + 16, 'O', 12.5, c93.red))
   parts.push(geo93RA(cx, cy, 1, 0, 0, -1, 16, c93.red))
@@ -2314,9 +2314,9 @@ const geo93Seg90 = (aria: string): string => {
   const cx = 160, cy = 232, r = 6 * u // 168
   const p = (m: number): [number, number] => [cx + r * Math.cos((m * Math.PI) / 180), cy - r * Math.sin((m * Math.PI) / 180)]
   const P0 = p(0), P1 = p(90)
-  parts.push(geo93Sector(cx, cy, r, 0, 90, c93.panel, 0.55, c93.mid, 2.4))
-  parts.push(geo93Poly([[cx, cy], [P0[0], P0[1]], [P1[0], P1[1]]], c93.white, 0.82, c93.ink, 2.2))
-  parts.push(geo93Arc(cx, cy, r, 0, 90, c93.amber, 4, ''))
+  parts.push(geo93Sector(cx, cy, r, 0, 90, c93.panel, 0.55, c93.mid, 1.8))
+  parts.push(geo93Poly([[cx, cy], [P0[0], P0[1]], [P1[0], P1[1]]], c93.white, 0.82, c93.ink, 1.8))
+  parts.push(geo93Arc(cx, cy, r, 0, 90, c93.amber, 1.8, ''))
   parts.push(geo93Dot(cx, cy, c93.red, 5))
   parts.push(geo93Txt(cx - 16, cy + 16, 'O', 12.5, c93.red))
   parts.push(geo93RA(cx, cy, 1, 0, 0, -1, 16, c93.red))
@@ -2342,12 +2342,12 @@ const geo93OTri120 = (aria: string): string => {
   const p = (m: number): [number, number] => [cx + r * Math.cos((m * Math.PI) / 180), cy - r * Math.sin((m * Math.PI) / 180)]
   const Pup = p(60), Pdn = p(-60), M: [number, number] = [cx + 3 * u, cy]
   parts.push(geo93Circ(cx, cy, r, c93.faint, 1.5))
-  parts.push(geo93Sector(cx, cy, r, -60, 60, c93.panel, 0.45, c93.mid, 2.2))
+  parts.push(geo93Sector(cx, cy, r, -60, 60, c93.panel, 0.45, c93.mid, 1.8))
   parts.push(geo93Poly([[cx, cy], [M[0], M[1]], Pup], c93.amber, 0.5, c93.amber, 2))
   parts.push(geo93Poly([[cx, cy], [M[0], M[1]], Pdn], c93.teal, 0.45, c93.teal, 2))
-  parts.push(geo93Arc(cx, cy, r, -60, 60, c93.amber, 3.6, ''))
-  parts.push(geo93Line(Pup[0], Pup[1], Pdn[0], Pdn[1], c93.ink, 2.6))
-  parts.push(geo93Line(cx, cy, M[0], M[1], c93.ink, 2.4))
+  parts.push(geo93Arc(cx, cy, r, -60, 60, c93.amber, 2, ''))
+  parts.push(geo93Line(Pup[0], Pup[1], Pdn[0], Pdn[1], c93.ink, 1.8))
+  parts.push(geo93Line(cx, cy, M[0], M[1], c93.ink, 1.8))
   parts.push(geo93Dot(cx, cy, c93.red, 5))
   parts.push(geo93Dot(M[0], M[1], c93.red, 4))
   parts.push(geo93RA(M[0], M[1], -1, 0, 0, -1, 12, c93.red))
@@ -2381,9 +2381,9 @@ const geo93SolSeg90 = (aria: string): string => {
   const cx = 150, cy = 200, r = 6 * u // 144
   const p = (m: number): [number, number] => [cx + r * Math.cos((m * Math.PI) / 180), cy - r * Math.sin((m * Math.PI) / 180)]
   const P0 = p(0), P1 = p(90)
-  parts.push(geo93Sector(cx, cy, r, 0, 90, c93.panel, 0.5, c93.mid, 2.2))
+  parts.push(geo93Sector(cx, cy, r, 0, 90, c93.panel, 0.5, c93.mid, 1.8))
   parts.push(geo93Poly([[cx, cy], [P0[0], P0[1]], [P1[0], P1[1]]], c93.white, 0.85, c93.ink, 2))
-  parts.push(geo93Arc(cx, cy, r, 0, 90, c93.amber, 3.4, ''))
+  parts.push(geo93Arc(cx, cy, r, 0, 90, c93.amber, 2, ''))
   parts.push(geo93Dot(cx, cy, c93.red, 4.5))
   parts.push(geo93RA(cx, cy, 1, 0, 0, -1, 14, c93.red))
   parts.push(geo93Txt(cx - 30, cy - 78, 'r = 6', 12, c93.ink, 'middle', '700'))
@@ -2401,12 +2401,12 @@ const geo93SolSeg90 = (aria: string): string => {
 const geo93Doubling = (aria: string): string => {
   const parts: string[] = []
   const cx = 190, cy = 186, R = 138
-  parts.push(geo93Circ(cx, cy, R, c93.mid, 2.6))
+  parts.push(geo93Circ(cx, cy, R, c93.mid, 1.8))
   parts.push(geo93Ngon(cx, cy, R, 24, 0, c93.white, 0.0, c93.faint, 1.6))
   parts.push(geo93Ngon(cx, cy, R, 12, 0, c93.panel2, 0.5, c93.orange, 2))
-  parts.push(geo93Ngon(cx, cy, R, 6, 0, c93.panel, 0.62, c93.teal, 2.6))
+  parts.push(geo93Ngon(cx, cy, R, 6, 0, c93.panel, 0.62, c93.teal, 1.8))
   const v0: [number, number] = [cx + R, cy]
-  parts.push(geo93Line(cx, cy, v0[0], v0[1], c93.ink, 2.4))
+  parts.push(geo93Line(cx, cy, v0[0], v0[1], c93.ink, 1.8))
   parts.push(geo93Dot(cx, cy, c93.red, 5))
   parts.push(geo93Txt(cx - 14, cy + 16, 'O', 12.5, c93.red))
   parts.push(geo93Txt(cx + 62, cy + 24, 'r = 1', 12, c93.ink, 'middle', '700'))
@@ -2437,7 +2437,7 @@ const geo93Bounds = (aria: string): string => {
   const bx0 = X(3 + 10 / 71), bx1 = X(3 + 1 / 7)
   parts.push(`<rect x="${bx0.toFixed(1)}" y="128" width="${(bx1 - bx0).toFixed(1)}" height="44" fill="${c93.panel}" fill-opacity="0.65" stroke="${c93.mid}" stroke-width="1.8"/>`)
   parts.push(geo93Txt((bx0 + bx1) / 2, 120, 'the Archimedes window', 11.5, c93.mid, 'middle', '700'))
-  parts.push(geo93Line(x0, axisY, x1, axisY, c93.ink, 2.4))
+  parts.push(geo93Line(x0, axisY, x1, axisY, c93.ink, 1.8))
   // markers: [value, above-label, below-label, color]
   const marks: Array<[number, string, string, string]> = [
     [3.1393502, '96-gon 3.1393502', '', c93.teal],
@@ -2448,7 +2448,7 @@ const geo93Bounds = (aria: string): string => {
   ]
   for (const [v, above, below, color] of marks) {
     const mx = X(v)
-    parts.push(geo93Line(mx, axisY - 16, mx, axisY + 16, color, 2.2))
+    parts.push(geo93Line(mx, axisY - 16, mx, axisY + 16, color, 1.8))
     parts.push(geo93Dot(mx, axisY, color, 4))
     if (above) parts.push(geo93Txt(mx, 152, above, 11.5, color, 'middle', '700'))
     if (below) parts.push(geo93Txt(mx, 206, below, 11.5, color, 'middle', '700'))
@@ -2473,9 +2473,9 @@ const geo93Window = (aria: string): string => {
   const parts: string[] = []
   const u = 34
   const x0 = 140, y0 = 176, w = 4 * u, h = 3 * u // 136 × 102
-  parts.push(`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${c93.panel}" fill-opacity="0.6" stroke="${c93.mid}" stroke-width="2.5"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${c93.panel}" fill-opacity="0.6" stroke="${c93.mid}" stroke-width="1.8"/>`)
   const cx = x0 + w / 2, r = 2 * u // 68
-  parts.push(`<path d="M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x0 + w} ${y0} Z" fill="${c93.panel2}" fill-opacity="0.7" stroke="${c93.amber}" stroke-width="2.5"/>`)
+  parts.push(`<path d="M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x0 + w} ${y0} Z" fill="${c93.panel2}" fill-opacity="0.7" stroke="${c93.amber}" stroke-width="1.8"/>`)
   parts.push(geo93Line(cx, y0, cx, y0 - r, c93.teal, 2, '6 4'))
   parts.push(geo93Dot(cx, y0, c93.red, 4))
   parts.push(geo93Txt(cx + 26, y0 - r / 2, 'r = 2', 12, c93.teal, 'start', '700'))
@@ -2505,12 +2505,12 @@ const geo93Garden = (aria: string): string => {
   const parts: string[] = []
   const u = 12
   const x0 = 60, y0 = 44, W = 30 * u, H = 20 * u // 360 × 240
-  parts.push(`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="${c93.panel}" fill-opacity="0.5" stroke="${c93.mid}" stroke-width="2.5"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="${c93.panel}" fill-opacity="0.5" stroke="${c93.mid}" stroke-width="1.8"/>`)
   const px = x0 + W / 2, pz = y0 + H / 2
   // horizontal path 30 × 2, vertical path 20 × 2
   parts.push(`<rect x="${x0}" y="${(pz - u).toFixed(1)}" width="${W}" height="${2 * u}" fill="${c93.panel2}" fill-opacity="0.85" stroke="${c93.amber}" stroke-width="2"/>`)
   parts.push(`<rect x="${(px - u).toFixed(1)}" y="${y0}" width="${2 * u}" height="${H}" fill="${c93.panel2}" fill-opacity="0.85" stroke="${c93.amber}" stroke-width="2"/>`)
-  parts.push(`<rect x="${(px - u).toFixed(1)}" y="${(pz - u).toFixed(1)}" width="${2 * u}" height="${2 * u}" fill="${c93.white}" fill-opacity="0.9" stroke="${c93.red}" stroke-width="2.5"/>`)
+  parts.push(`<rect x="${(px - u).toFixed(1)}" y="${(pz - u).toFixed(1)}" width="${2 * u}" height="${2 * u}" fill="${c93.white}" fill-opacity="0.9" stroke="${c93.red}" stroke-width="1.8"/>`)
   parts.push(geo93Txt(px, pz + 4, '2×2', 11.5, c93.red, 'middle', '700'))
   parts.push(geo93Line(x0, y0 + H + 8, x0 + W, y0 + H + 8, c93.ink, 2))
   parts.push(geo93Txt(x0 + W / 2, y0 + H + 22, '30', 12, c93.ink, 'middle', '700'))
@@ -2539,9 +2539,9 @@ const geo93Trap = (aria: string): string => {
   const x0 = 120, y0 = 252
   const A: [number, number] = [x0, y0], B: [number, number] = [x0 + 10 * u, y0]
   const C: [number, number] = [x0 + 8 * u, y0 - 4 * u], D: [number, number] = [x0 + 2 * u, y0 - 4 * u]
-  parts.push(geo93Poly([A, B, C, D], c93.panel, 0.6, c93.mid, 2.6))
+  parts.push(geo93Poly([A, B, C, D], c93.panel, 0.6, c93.mid, 1.8))
   const scx = x0 + 5 * u, scr = 2 * u, sy = y0 - 4 * u
-  parts.push(`<path d="M ${(scx - scr).toFixed(1)} ${sy} A ${scr} ${scr} 0 0 1 ${(scx + scr).toFixed(1)} ${sy} Z" fill="${c93.panel2}" fill-opacity="0.75" stroke="${c93.amber}" stroke-width="2.5"/>`)
+  parts.push(`<path d="M ${(scx - scr).toFixed(1)} ${sy} A ${scr} ${scr} 0 0 1 ${(scx + scr).toFixed(1)} ${sy} Z" fill="${c93.panel2}" fill-opacity="0.75" stroke="${c93.amber}" stroke-width="1.8"/>`)
   parts.push(geo93Line(scx, sy, scx, sy - scr, c93.teal, 2, '6 4'))
   parts.push(geo93Txt(scx + 12, sy - scr / 2, 'r = 2', 12, c93.teal, 'start', '700'))
   parts.push(geo93Dot(scx, sy, c93.red, 4))
@@ -2573,11 +2573,11 @@ const geo93SolSeg120 = (aria: string): string => {
   const cx = 160, cy = 176, r = 12 * u // 132
   const p = (m: number): [number, number] => [cx + r * Math.cos((m * Math.PI) / 180), cy - r * Math.sin((m * Math.PI) / 180)]
   const Pup = p(60), Pdn = p(-60), M: [number, number] = [cx + 6 * u, cy] // apothem 6 units = 66 px
-  parts.push(geo93Sector(cx, cy, r, -60, 60, c93.panel, 0.5, c93.mid, 2.2))
+  parts.push(geo93Sector(cx, cy, r, -60, 60, c93.panel, 0.5, c93.mid, 1.8))
   parts.push(geo93Poly([[cx, cy], [M[0], M[1]], Pup], c93.white, 0.85, c93.ink, 1.8))
   parts.push(geo93Poly([[cx, cy], [M[0], M[1]], Pdn], c93.white, 0.85, c93.ink, 1.8))
-  parts.push(geo93Arc(cx, cy, r, -60, 60, c93.amber, 3.4, ''))
-  parts.push(geo93Line(cx, cy, M[0], M[1], c93.teal, 2.2, '5 4'))
+  parts.push(geo93Arc(cx, cy, r, -60, 60, c93.amber, 2, ''))
+  parts.push(geo93Line(cx, cy, M[0], M[1], c93.teal, 1.8, '5 4'))
   parts.push(geo93Dot(cx, cy, c93.red, 4.5))
   parts.push(geo93RA(M[0], M[1], -1, 0, 0, -1, 11, c93.red))
   parts.push(geo93Txt(cx + 22, cy + 4, '6', 11.5, c93.teal, 'start', '700'))
@@ -2601,9 +2601,9 @@ const geo93SolShaded = (aria: string): string => {
   const parts: string[] = []
   const u = 22
   const x0 = 130, y0 = 60, S = 14 * u // 308
-  parts.push(`<rect x="${x0}" y="${y0}" width="${S}" height="${S}" fill="${c93.panel}" fill-opacity="0.6" stroke="${c93.mid}" stroke-width="2.5"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${S}" height="${S}" fill="${c93.panel}" fill-opacity="0.6" stroke="${c93.mid}" stroke-width="1.8"/>`)
   const cx = x0 + S / 2, cy = y0 + S / 2, R = 7 * u
-  parts.push(`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${c93.white}" fill-opacity="0.92" stroke="${c93.amber}" stroke-width="2.5"/>`)
+  parts.push(`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${c93.white}" fill-opacity="0.92" stroke="${c93.amber}" stroke-width="1.8"/>`)
   parts.push(geo93Line(cx, cy, cx + R, cy, c93.teal, 2, '6 4'))
   parts.push(geo93Dot(cx, cy, c93.red, 4.5))
   parts.push(geo93Txt(cx + R / 2, cy - 8, 'r = 7', 11.5, c93.teal, 'middle', '700'))
@@ -2626,9 +2626,9 @@ const geo93SolShaded = (aria: string): string => {
 const geo93SolWalk = (aria: string): string => {
   const parts: string[] = []
   const cx = 190, cy = 178, R = 132
-  parts.push(geo93Circ(cx, cy, R, c93.mid, 2.4))
+  parts.push(geo93Circ(cx, cy, R, c93.mid, 1.8))
   parts.push(geo93Ngon(cx, cy, R, 12, 0, c93.panel2, 0.45, c93.orange, 2))
-  parts.push(geo93Ngon(cx, cy, R, 6, 0, c93.panel, 0.55, c93.teal, 2.6))
+  parts.push(geo93Ngon(cx, cy, R, 6, 0, c93.panel, 0.55, c93.teal, 1.8))
   // one bisection: from vertex at 0° to vertex at 60°, new vertex at 30°
   const p = (m: number): [number, number] => [cx + R * Math.cos((m * Math.PI) / 180), cy - R * Math.sin((m * Math.PI) / 180)]
   const V30 = p(30)

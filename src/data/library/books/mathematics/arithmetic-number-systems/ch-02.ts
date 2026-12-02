@@ -750,12 +750,12 @@ export const chapter02: Chapter = {
       const [bx, by] = pos(cycle[(i + 1) % 12]);
       const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
       const bold = i <= 2;
-      out += `<line x1="${ax + ux * TRIM}" y1="${ay + uy * TRIM}" x2="${bx - ux * TRIM}" y2="${by - uy * TRIM}" stroke="currentColor" stroke-width="${bold ? 2.2 : 1.1}" opacity="${bold ? 1 : 0.45}"${bold ? ' marker-end="url(#ck-arrow)"' : ''}/>`;
+      out += `<line x1="${ax + ux * TRIM}" y1="${ay + uy * TRIM}" x2="${bx - ux * TRIM}" y2="${by - uy * TRIM}" stroke="currentColor" stroke-width="${bold ? 1.8 : 1.1}" opacity="${bold ? 1 : 0.45}"${bold ? ' marker-end="url(#ck-arrow)"' : ''}/>`;
     }
     for (let n = 1; n <= 12; n++) {
       const [px, py] = pos(n);
       const join = n === 8;
-      out += `<circle cx="${px}" cy="${py}" r="${NR}" fill="${join ? '#dcfce7' : '#fffdf5'}" stroke="${join ? '#16a34a' : 'currentColor'}" stroke-width="${join ? 2.2 : 1.5}"/>`;
+      out += `<circle cx="${px}" cy="${py}" r="${NR}" fill="${join ? '#dcfce7' : '#fffdf5'}" stroke="${join ? '#16a34a' : 'currentColor'}" stroke-width="${join ? 1.8 : 1.5}"/>`;
       out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="${py + 4}" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">${n}</text>`;
     }
     const note = ['each hop subtracts 5', '(five predecessors);', 'after twelve hops every', 'clock number is visited', 'the walk returns to 3 —', 'no least element at all'];
@@ -2247,7 +2247,7 @@ export const chapter02: Chapter = {
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="34" font-size="13.5" font-weight="600" fill="currentColor" text-anchor="middle">lcm(210, 45) = (210 · 45) / gcd = 9,450 / 15 = 630</text>`;
     out += `<line x1="150" y1="60" x2="180" y2="60" stroke="#f59e0b" stroke-width="2"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="188" y="64" font-size="12" fill="currentColor" opacity="0.85">multiples of 45</text>`;
-    out += `<line x1="430" y1="60" x2="460" y2="60" stroke="#16a34a" stroke-width="2.5"/>`;
+    out += `<line x1="430" y1="60" x2="460" y2="60" stroke="#16a34a" stroke-width="1.8"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="468" y="64" font-size="12" fill="currentColor" opacity="0.85">multiples of 210</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="112" font-size="11" fill="#b45309" text-anchor="middle">210 = 4 · 45 + 30 — the 45-ladder misses by 30</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="566" y="112" font-size="11" fill="#b45309" text-anchor="middle">420 = 9 · 45 + 15 — misses by 15</text>`;
@@ -2256,7 +2256,7 @@ export const chapter02: Chapter = {
       out += `<line x1="${gx}" y1="135" x2="${gx}" y2="${AXY}" stroke="#f59e0b" stroke-width="2"/>`;
     }
     [210, 420, 630].forEach(v => {
-      out += `<line x1="${x(v)}" y1="118" x2="${x(v)}" y2="${AXY}" stroke="#16a34a" stroke-width="2.5"/>`;
+      out += `<line x1="${x(v)}" y1="118" x2="${x(v)}" y2="${AXY}" stroke="#16a34a" stroke-width="1.8"/>`;
     });
     out += `<line x1="${X0}" y1="${AXY}" x2="850" y2="${AXY}" stroke="currentColor" stroke-width="1.5"/>`;
     out += `<circle cx="${x(630)}" cy="${AXY}" r="15" fill="none" stroke="#16a34a" stroke-width="2"/>`;

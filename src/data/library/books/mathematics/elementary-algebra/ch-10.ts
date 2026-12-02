@@ -241,9 +241,9 @@ function wallProbesSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="207" y="76" font-size="13" fill="#0f766e" font-style="italic">y</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192" y="258" font-size="11" fill="#d97706" text-anchor="end">O</text>')
   // the horizontal wall y = 2 and the vertical wall x = −1
-  parts.push('<line x1="64" y1="189" x2="336" y2="189" stroke="#16a34a" stroke-width="2.5"/>')
+  parts.push('<line x1="64" y1="189" x2="336" y2="189" stroke="#16a34a" stroke-width="1.8"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="182" font-size="13" fill="#166534" font-weight="700">y = 2</text>')
-  parts.push('<line x1="172" y1="84" x2="172" y2="308" stroke="#16a34a" stroke-width="2.5"/>')
+  parts.push('<line x1="172" y1="84" x2="172" y2="308" stroke="#16a34a" stroke-width="1.8"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="178" y="96" font-size="13" fill="#166534" font-weight="700">x = −1</text>')
   // riders and the crossing
   parts.push('<circle cx="312" cy="189" r="5" fill="#ea580c"/>')
@@ -268,7 +268,7 @@ function wallProbesSvg(): string {
   // h = 0 probe coincides with the y-axis itself, so it is drawn as THICK
   // amber dashes riding the axis (a thin dash would vanish under it)
   parts.push('<line x1="468" y1="245" x2="468" y2="293" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6,4"/>')
-  parts.push('<line x1="540" y1="245" x2="540" y2="229" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,4"/>')
+  parts.push('<line x1="540" y1="245" x2="540" y2="229" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4"/>')
   parts.push('<line x1="648" y1="245" x2="648" y2="133" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6,4"/>')
   parts.push('<circle cx="468" cy="293" r="5" fill="#0d9488"/>')
   parts.push('<circle cx="540" cy="229" r="5" fill="#0d9488"/>')

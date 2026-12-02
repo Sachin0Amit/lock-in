@@ -285,7 +285,7 @@ function threeMeetingsSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586" y="118" font-size="9.5" fill="#65a30d" text-anchor="middle">2x + 3y = 6 · 4x + 6y = 12</text>')
   parts.push('<line x1="498" y1="228" x2="676" y2="228" stroke="#d97706" stroke-width="1"/>')
   parts.push('<line x1="514" y1="134" x2="514" y2="248" stroke="#d97706" stroke-width="1"/>')
-  parts.push('<line x1="518" y1="150" x2="668" y2="210" stroke="#16a34a" stroke-width="2.5"/>')
+  parts.push('<line x1="518" y1="150" x2="668" y2="210" stroke="#16a34a" stroke-width="1.8"/>')
   parts.push('<line x1="518" y1="150" x2="668" y2="210" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="6 5"/>')
   // sample shared points along the single line
   parts.push('<circle cx="538" cy="158" r="3" fill="#0d9488"/>')

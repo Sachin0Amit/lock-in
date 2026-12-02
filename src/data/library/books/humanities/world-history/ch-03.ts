@@ -45,7 +45,7 @@ const wh3ASvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh3ATxt = (x: number, y: number, s: string, size = 13, color = c31.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f31}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh3ALine = (x1: number, y1: number, x2: number, y2: number, color = c31.ink, w = 2.5, dash = ''): string =>
+const wh3ALine = (x1: number, y1: number, x2: number, y2: number, color = c31.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh3ABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -73,9 +73,9 @@ const wh3AF1 = (): string => {
   b.push(wh3ARect(588, 44, 36, 292, c31.faint))
   b.push(wh3ATxt(150, 81, 'Golden Horn', 11.5, c31.tealInk))
   b.push(wh3ATxt(600, 40, 'Bosphorus', 11.5, c31.tealInk))
-  b.push(wh3ALine(566, 58, 566, 94, c31.red, 4, '6 4'))
+  b.push(wh3ALine(566, 58, 566, 94, c31.red, 1.8, '6 4'))
   b.push(wh3ATxt(558, 52, 'the chain', 11.5, c31.red, 'end'))
-  b.push(wh3ALine(178, 104, 178, 336, c31.ink, 3))
+  b.push(wh3ALine(178, 104, 178, 336, c31.ink, 2))
   for (const y of [120, 180, 240, 300]) b.push(wh3ARect(171, y, 14, 14, c31.paper, c31.ink, 1.6))
   b.push(wh3ADot(178, 150, c31.red, 6))
   b.push(wh3ADot(178, 214, c31.red, 6))
@@ -86,7 +86,7 @@ const wh3AF1 = (): string => {
   b.push(wh3ATxt(330, 190, 'Constantinople', 14, c31.ink))
   b.push(wh3ARect(178, 336, 410, 24, c31.faint))
   b.push(wh3ATxt(383, 352, 'Sea of Marmara', 11.5, c31.tealInk))
-  b.push(wh3AArrow(598, 118, 452, 86, c31.amber, 2.4))
+  b.push(wh3AArrow(598, 118, 452, 86, c31.amber, 1.8))
   b.push(wh3ADot(560, 110, c31.amber, 4))
   b.push(wh3ADot(490, 95, c31.amber, 4))
   b.push(wh3ATxt(496, 134, '22 April: the fleet dragged overland', 11.5, c31.amber))
@@ -103,7 +103,7 @@ const wh3AF1 = (): string => {
 const wh3AF2 = (): string => {
   const b: string[] = []
   b.push(wh3ATxt(320, 20, 'Three thrones on one axis, 1453\u20131653', 14, c31.ink))
-  b.push(wh3AArrow(56, 172, 612, 172, c31.ink, 2.6))
+  b.push(wh3AArrow(56, 172, 612, 172, c31.ink, 1.8))
   const tks: Array<[number, string]> = [[80.6, '1453'], [204, '1501'], [237.4, '1514'], [252.9, '1520'], [268.3, '1526'], [345.4, '1556'], [471.4, '1605'], [540.9, '1632']]
   for (const [x, yr] of tks) b.push(wh3ALine(x, 172, x, 179, c31.ink, 1.8))
   for (const [x, yr] of [[80.6, '1453'], [237.4, '1514'], [268.3, '1526'], [471.4, '1605']] as Array<[number, string]>) b.push(wh3ATxt(x, 196, yr, 11.5, c31.ink))
@@ -235,7 +235,7 @@ const wh3AF6 = (): string => {
   const b: string[] = []
   b.push(wh3ATxt(310, 22, 'Empire lifespan against Mughal landmarks', 13.5, c31.ink))
   b.push(wh3ATxt(58, 110, 'years', 11.5, c31.tealInk))
-  b.push(wh3ALine(70, 190, 580, 190, c31.ink, 2.4))
+  b.push(wh3ALine(70, 190, 580, 190, c31.ink, 1.8))
   b.push(wh3ABox(100, 40, 120, 150, c31.teal, c31.tealInk, 4))
   b.push(wh3ATxt(160, 62, 'Safavid Empire', 12, c31.white))
   b.push(wh3ATxt(160, 100, '235 years', 13.5, c31.white))
@@ -495,7 +495,7 @@ const wh3BSvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh3BTxt = (x: number, y: number, s: string, size = 13, color = c32.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f32}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh3BLine = (x1: number, y1: number, x2: number, y2: number, color = c32.ink, w = 2.5, dash = ''): string =>
+const wh3BLine = (x1: number, y1: number, x2: number, y2: number, color = c32.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh3BBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -526,7 +526,7 @@ const wh3BF1 = (): string => {
   b.push(wh3BTxt((fx(1368) + fx(1644)) / 2, 115, 'MING 1368–1644', 12, c32.white))
   b.push(wh3BBox(fx(1644), 96, fx(1912) - fx(1644), 30, c32.green, c32.ink, 6))
   b.push(wh3BTxt((fx(1644) + fx(1912)) / 2, 115, 'QING 1644–1912', 12, c32.white))
-  b.push(wh3BLine(60, 134, 600, 134, c32.ink, 2.4))
+  b.push(wh3BLine(60, 134, 600, 134, c32.ink, 1.8))
   for (const yr of [1368, 1644, 1912]) {
     b.push(wh3BLine(fx(yr), 134, fx(yr), 140, c32.ink, 1.6))
     b.push(wh3BTxt(fx(yr), 152, String(yr), 11.5, c32.ink))
@@ -553,7 +553,7 @@ const wh3BF1 = (): string => {
 const wh3BF2 = (): string => {
   const b: string[] = []
   b.push(`<rect x="20" y="20" width="600" height="260" rx="10" fill="${c32.paper}" stroke="${c32.faint}" stroke-width="2"/>`)
-  b.push(`<polyline points="120,74 150,120 230,150 300,110 380,150 470,120 560,88" fill="none" stroke="${c32.teal}" stroke-width="2.5"/>`)
+  b.push(`<polyline points="120,74 150,120 230,150 300,110 380,150 470,120 560,88" fill="none" stroke="${c32.teal}" stroke-width="1.8"/>`)
   b.push(wh3BLine(540, 78, 160, 64, c32.mid, 2, '6 5'))
   b.push(wh3BDot(160, 64, c32.mid, 3.5))
   b.push(wh3BTxt(350, 52, 'the homeward legs', 11, c32.mid))
@@ -584,13 +584,13 @@ const wh3BF3 = (): string => {
   b.push(`<circle cx="320" cy="158" r="64" fill="${c32.panel}" stroke="${c32.ink}" stroke-width="2"/>`)
   b.push(wh3BTxt(320, 150, 'The emperor', 13.5, c32.ink))
   b.push(wh3BTxt(320, 172, 'of the order', 11, c32.tealInk))
-  b.push(wh3BArrow(180, 92, 268, 124, c32.amber, 2.2))
+  b.push(wh3BArrow(180, 92, 268, 124, c32.amber, 1.8))
   b.push(wh3BTxt(196, 98, 'tribute in', 11, c32.amber, 'start'))
-  b.push(wh3BArrow(180, 228, 268, 192, c32.tealInk, 2.2))
+  b.push(wh3BArrow(180, 228, 268, 192, c32.tealInk, 1.8))
   b.push(wh3BTxt(250, 246, 'kowtow in', 11, c32.tealInk, 'start'))
-  b.push(wh3BArrow(372, 124, 452, 92, c32.green, 2.2))
+  b.push(wh3BArrow(372, 124, 452, 92, c32.green, 1.8))
   b.push(wh3BTxt(398, 80, 'titles out', 11, c32.green, 'end'))
-  b.push(wh3BArrow(372, 196, 452, 228, c32.orange, 2.2))
+  b.push(wh3BArrow(372, 196, 452, 228, c32.orange, 1.8))
   b.push(wh3BTxt(459.9, 234.8, 'gifts out', 11, c32.orange, 'start'))
   b.push(wh3BBox(70, 40, 168, 46, c32.paper, c32.tealInk))
   b.push(wh3BTxt(154, 58, 'Envoy missions arrive', 12, c32.ink))
@@ -657,7 +657,7 @@ const wh3BF5 = (): string => {
 const wh3BF6 = (): string => {
   const fx = (yr: number): number => 70 + (yr - 1400) * 11.8
   const b: string[] = []
-  b.push(wh3BLine(60, 150, 590, 150, c32.ink, 2.4))
+  b.push(wh3BLine(60, 150, 590, 150, c32.ink, 1.8))
   for (const yr of [1400, 1405, 1410, 1420, 1430, 1433]) {
     const hot = yr === 1405 || yr === 1433
     b.push(wh3BLine(fx(yr), 150, fx(yr), 156, hot ? c32.amber : c32.ink, 1.4))
@@ -678,7 +678,7 @@ const wh3BF6 = (): string => {
 
 const wh3BF7 = (): string => {
   const b: string[] = []
-  b.push(wh3BLine(60, 230, 580, 230, c32.ink, 2.4))
+  b.push(wh3BLine(60, 230, 580, 230, c32.ink, 1.8))
   b.push(wh3BBox(120, 218.1, 90, 11.9, c32.amber, c32.orange, 4))
   b.push(wh3BTxt(165, 194, 'build', 11.5, c32.ink))
   b.push(wh3BTxt(165, 210, '14 years', 12.5, c32.orange))
@@ -954,7 +954,7 @@ const wh3CSvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh3CTxt = (x: number, y: number, s: string, size = 13, color = c33.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f33}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh3CLine = (x1: number, y1: number, x2: number, y2: number, color = c33.ink, w = 2.5, dash = ''): string =>
+const wh3CLine = (x1: number, y1: number, x2: number, y2: number, color = c33.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh3CBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -985,8 +985,8 @@ const wh3CF1 = (): string => {
   b.push(wh3CEll(370, 250, 310, 140, c33.faint, c33.tealInk, 2))
   b.push(wh3CTxt(370, 132, 'Lake Texcoco', 12, c33.tealInk))
   b.push(wh3CTxt(370, 165, '1428: Tenochtitlan–Texcoco–Tlacopan', 11.5, c33.tealInk))
-  b.push(wh3CArrow(560, 208, 449, 240, c33.amber, 2.5))
-  b.push(wh3CArrow(180, 208, 291, 240, c33.amber, 2.5))
+  b.push(wh3CArrow(560, 208, 449, 240, c33.amber, 1.8))
+  b.push(wh3CArrow(180, 208, 291, 240, c33.amber, 1.8))
   b.push(wh3CBox(295, 205, 150, 84, c33.white, c33.ink))
   b.push(wh3CTxt(370, 228, 'Tenochtitlan', 13, c33.ink, 'middle', '700'))
   b.push(wh3CTxt(370, 248, 'the island capital', 11.5, c33.tealInk))
@@ -1011,10 +1011,10 @@ const wh3CF2 = (): string => {
   b.push(wh3CBox(185, 12, 370, 44, c33.panel, c33.ink))
   b.push(wh3CTxt(370, 30, 'Tawantinsuyu — the four quarters together', 12.5, c33.ink, 'middle', '700'))
   b.push(wh3CTxt(370, 48, 'Pachacuti, the ninth Sapa Inca, r. 1438–1471', 11.5, c33.tealInk))
-  b.push(wh3CLine(300, 205, 180, 150, c33.tealInk, 2.4, '6 5'))
-  b.push(wh3CLine(440, 205, 560, 150, c33.tealInk, 2.4, '6 5'))
-  b.push(wh3CLine(300, 275, 180, 330, c33.tealInk, 2.4, '6 5'))
-  b.push(wh3CLine(440, 275, 560, 330, c33.tealInk, 2.4, '6 5'))
+  b.push(wh3CLine(300, 205, 180, 150, c33.tealInk, 1.8, '6 5'))
+  b.push(wh3CLine(440, 205, 560, 150, c33.tealInk, 1.8, '6 5'))
+  b.push(wh3CLine(300, 275, 180, 330, c33.tealInk, 1.8, '6 5'))
+  b.push(wh3CLine(440, 275, 560, 330, c33.tealInk, 1.8, '6 5'))
   b.push(wh3CTxt(370, 188, 'road spokes of the Qhapaq Nan', 11.5, c33.amber))
   b.push(wh3CBox(290, 205, 160, 70, c33.white, c33.ink))
   b.push(wh3CTxt(370, 232, 'Cusco', 13, c33.ink, 'middle', '700'))
@@ -1043,10 +1043,10 @@ const wh3CF3 = (): string => {
   b.push(wh3CTxt(370, 30, 'The quipu — an empire read in knots', 13, c33.ink, 'middle', '700'))
   b.push(wh3CTxt(370, 48, 'censuses, stores and accounts — no writing', 11.5, c33.tealInk))
   b.push(wh3CTxt(370, 125, 'the main cord', 11.5, c33.tealInk))
-  b.push(wh3CLine(80, 140, 660, 140, c33.ink, 5))
+  b.push(wh3CLine(80, 140, 660, 140, c33.ink, 1.8))
   const px = [140, 220, 300, 380, 460, 540]
   px.forEach((x) => {
-    b.push(wh3CLine(x, 140, x, 300, c33.tealInk, 2.2))
+    b.push(wh3CLine(x, 140, x, 300, c33.tealInk, 1.8))
     b.push(wh3CDot(x, 180, c33.orange, 5))
     b.push(wh3CDot(x, 204, c33.amber, 3.5))
     b.push(wh3CDot(x, 226, c33.mid, 2.5))
@@ -1097,18 +1097,18 @@ const wh3CF4 = (): string => {
 const wh3CF5 = (): string => {
   const b: string[] = []
   b.push(wh3CTxt(380, 30, 'The Tenochtitlan ladder — founded to fall', 13, c33.ink, 'middle', '700'))
-  b.push(wh3CLine(100, 90, 640, 90, c33.red, 2.2))
-  b.push(wh3CLine(100, 84, 100, 96, c33.red, 2.2))
-  b.push(wh3CLine(640, 84, 640, 96, c33.red, 2.2))
+  b.push(wh3CLine(100, 90, 640, 90, c33.red, 1.8))
+  b.push(wh3CLine(100, 84, 100, 96, c33.red, 1.8))
+  b.push(wh3CLine(640, 84, 640, 96, c33.red, 1.8))
   b.push(wh3CTxt(370, 78, '196 years — founding to fall', 12.5, c33.red, 'middle', '700'))
-  b.push(wh3CLine(100, 118, 384, 118, c33.amber, 2.2))
-  b.push(wh3CLine(100, 112, 100, 124, c33.amber, 2.2))
-  b.push(wh3CLine(384, 112, 384, 124, c33.amber, 2.2))
+  b.push(wh3CLine(100, 118, 384, 118, c33.amber, 1.8))
+  b.push(wh3CLine(100, 112, 100, 124, c33.amber, 1.8))
+  b.push(wh3CLine(384, 112, 384, 124, c33.amber, 1.8))
   b.push(wh3CTxt(242, 108, '103 years', 11.5, c33.amber, 'middle', '700'))
-  b.push(wh3CLine(384, 118, 640, 118, c33.orange, 2.2))
-  b.push(wh3CLine(640, 112, 640, 124, c33.orange, 2.2))
+  b.push(wh3CLine(384, 118, 640, 118, c33.orange, 1.8))
+  b.push(wh3CLine(640, 112, 640, 124, c33.orange, 1.8))
   b.push(wh3CTxt(512, 108, '93 years — alliance to fall', 11.5, c33.orange, 'middle', '700'))
-  b.push(wh3CLine(80, 180, 680, 180, c33.ink, 3))
+  b.push(wh3CLine(80, 180, 680, 180, c33.ink, 2))
   b.push(wh3CDot(100, 180, c33.red, 6))
   b.push(wh3CDot(384, 180, c33.orange, 6))
   b.push(wh3CDot(640, 180, c33.green, 6))
@@ -1132,7 +1132,7 @@ const wh3CF6 = (): string => {
   b.push(wh3CRect(232, 90, 468, 36, c33.panel, c33.green, 2))
   b.push(wh3CTxt(466, 78, '33 years — the ninth Sapa Inca', 12.5, c33.green, 'middle', '700'))
   b.push(wh3CTxt(466, 113, 'r. 1438–1471', 11.5, c33.ink))
-  b.push(wh3CLine(70, 170, 720, 170, c33.ink, 2.5))
+  b.push(wh3CLine(70, 170, 720, 170, c33.ink, 1.8))
   b.push(wh3CDot(90, 170, c33.ink, 4))
   b.push(wh3CDot(232, 170, c33.ink, 4))
   b.push(wh3CDot(700, 170, c33.ink, 4))
@@ -1337,7 +1337,7 @@ export const lessonWh303: Lesson = {
         ], answer: 'Tenochtitlan 13 August 1521; Cajamarca November 1532; 1532 − 1521 = 11 years — both American empires fell within 11 years', figures: [
           { caption: 'The falls gap chart for the solution: 13 August 1521 at Tenochtitlan; November 1532 at Cajamarca; the band 1532 − 1521 = 11 years; the execution of 1533, about 8 months of captivity.', svg: wh3CSvg(760, 280, 'The falls gap chart: Tenochtitlan falls 13 August 1521, Cajamarca November 1532, an 11-year band between the falls, and the execution of 1533 after about 8 months of captivity', [
             wh3CTxt(380, 28, 'The falls gap — 1521 and 1532', 13, c33.ink, 'middle', '700'),
-            wh3CLine(70, 100, 710, 100, c33.ink, 2.5),
+            wh3CLine(70, 100, 710, 100, c33.ink, 1.8),
             wh3CRect(110, 100, 504, 44, c33.panel, c33.amber, 2),
             wh3CTxt(362, 127, 'the 11-year band: 1532 − 1521 = 11', 12.5, c33.ink),
             wh3CDot(110, 100, c33.red, 6),
@@ -1409,7 +1409,7 @@ const wh3DSvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh3DTxt = (x: number, y: number, s: string, size = 13, color = c34.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f34}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh3DLine = (x1: number, y1: number, x2: number, y2: number, color = c34.ink, w = 2.5, dash = ''): string =>
+const wh3DLine = (x1: number, y1: number, x2: number, y2: number, color = c34.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh3DBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -1540,7 +1540,7 @@ const wh3DF3 = (): string => {
 const wh3DF4 = (): string => {
   const b: string[] = []
   const fx = (yr: number): number => 80 + (yr - 1500) * (620 / 240)
-  b.push(wh3DLine(80, 240, 700, 240, c34.ink, 2.4))
+  b.push(wh3DLine(80, 240, 700, 240, c34.ink, 1.8))
   for (const yr of [1500, 1550, 1600, 1650, 1700]) {
     b.push(wh3DLine(fx(yr), 240, fx(yr), 247, c34.ink, 1.8))
     b.push(wh3DTxt(fx(yr), 264, String(yr), 11.5, c34.ink))
@@ -1561,7 +1561,7 @@ const wh3DF4 = (): string => {
 const wh3DF5 = (): string => {
   const b: string[] = []
   const fx = (yr: number): number => 80 + (yr - 1600) * (620 / 60)
-  b.push(wh3DLine(80, 200, 700, 200, c34.ink, 2.4))
+  b.push(wh3DLine(80, 200, 700, 200, c34.ink, 1.8))
   b.push(wh3DDot(fx(1605), 200, c34.red, 6))
   b.push(wh3DDot(fx(1632), 200, c34.amber, 6))
   b.push(wh3DDot(fx(1653), 200, c34.green, 6))
@@ -1580,7 +1580,7 @@ const wh3DF5 = (): string => {
 const wh3DF6 = (): string => {
   const b: string[] = []
   const fx = (yr: number): number => 80 + (yr - 1570) * (620 / 45)
-  b.push(wh3DLine(80, 210, 700, 210, c34.ink, 2.4))
+  b.push(wh3DLine(80, 210, 700, 210, c34.ink, 1.8))
   b.push(wh3DDot(fx(1582), 210, c34.amber, 6))
   b.push(wh3DDot(fx(1605), 210, c34.red, 6))
   b.push(wh3DTxt(fx(1582), 186, 'Din-i-Ilahi \u2014 1582', 12, c34.amber))

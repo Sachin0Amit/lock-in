@@ -67,7 +67,7 @@ const geo51Txt = (
 
 const geo51Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c51.ink, w = 2.5, dash = '',
+  color = c51.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -76,13 +76,13 @@ const geo51Dot = (x: number, y: number, color = c51.ink, r = 4): string =>
 
 const geo51Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo51Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"/>`
 
@@ -170,10 +170,10 @@ const geo51Slide = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo51Txt(320, 22, 'THE SLIDE T_(3, −2): EVERY POINT MOVES BY THE SAME VECTOR', 13, c51.ink, 'middle', '700'))
   parts.push(geo51Grid(-1, 12, -4, 4, u, ox, oy))
-  parts.push(geo51Line(px(0), py(0), px(5), py(1), c51.mid, 3))
-  parts.push(geo51Line(px(3), py(-2), px(8), py(-1), c51.orange, 3))
-  parts.push(geo51Arrow(px(5), py(1), px(8), py(-1), c51.amber, 2.2))
-  parts.push(geo51Arrow(px(0), py(0), px(3), py(-2), c51.amber, 2.2))
+  parts.push(geo51Line(px(0), py(0), px(5), py(1), c51.mid, 2))
+  parts.push(geo51Line(px(3), py(-2), px(8), py(-1), c51.orange, 2))
+  parts.push(geo51Arrow(px(5), py(1), px(8), py(-1), c51.amber, 1.8))
+  parts.push(geo51Arrow(px(0), py(0), px(3), py(-2), c51.amber, 1.8))
   parts.push(geo51Dot(px(5), py(1), c51.ink, 4.5))
   parts.push(geo51Dot(px(8), py(-1), c51.orange, 4.5))
   parts.push(geo51Dot(px(0), py(0), c51.ink, 4.5))
@@ -198,9 +198,9 @@ const geo51Mirror = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo51Txt(320, 22, 'THE MIRROR MACHINE x = 3: P (1, 2) → P′ (5, 2)', 13, c51.ink, 'middle', '700'))
   parts.push(geo51Grid(-1, 7, -1, 5, u, ox, oy))
-  parts.push(geo51Line(px(3), py(5), px(3), py(-1), c51.green, 3.2))
+  parts.push(geo51Line(px(3), py(5), px(3), py(-1), c51.green, 2))
   parts.push(geo51Txt(px(3), py(5) - 8, 'the mirror x = 3', 12, c51.green, 'middle', '700'))
-  parts.push(geo51Line(px(1), py(2), px(5), py(2), c51.amber, 2.2, '6 4'))
+  parts.push(geo51Line(px(1), py(2), px(5), py(2), c51.amber, 1.8, '6 4'))
   parts.push(geo51RA(px(3), py(2), 1, 0, 0, -1, 12, c51.red))
   parts.push(geo51Dot(px(1), py(2), c51.ink, 4.5))
   parts.push(geo51Dot(px(5), py(2), c51.orange, 4.5))
@@ -223,9 +223,9 @@ const geo51Swap = (aria: string): string => {
   const px = (x: number): number => ox + x * u
   const py = (y: number): number => oy - y * u
   parts.push(geo51Grid(-5, 6, -5, 6, u, ox, oy))
-  parts.push(geo51Line(px(-5), py(-5), px(6), py(6), c51.green, 3, '8 5'))
+  parts.push(geo51Line(px(-5), py(-5), px(6), py(6), c51.green, 2, '8 5'))
   parts.push(geo51Txt(px(5.4), py(4.6), 'y = x', 12.5, c51.green, 'middle', '700'))
-  parts.push(geo51Line(px(-3), py(4), px(4), py(-3), c51.amber, 2.2, '6 4'))
+  parts.push(geo51Line(px(-3), py(4), px(4), py(-3), c51.amber, 1.8, '6 4'))
   parts.push(geo51RA(px(0.5), py(0.5), 0.707, -0.707, 0.707, 0.707, 11, c51.red))
   parts.push(geo51Dot(px(-3), py(4), c51.ink, 4.5))
   parts.push(geo51Dot(px(4), py(-3), c51.orange, 4.5))
@@ -256,9 +256,9 @@ const geo51Turns = (aria: string): string => {
   const A: [number, number] = [px(4), py(1)], Ap: [number, number] = [px(-1), py(4)]
   const B: [number, number] = [px(2), py(5)], Bp: [number, number] = [px(-2), py(-5)]
   const Cp: [number, number] = [px(1), py(-4)]
-  parts.push(geo51Arc(ox, oy, Math.hypot(A[0] - ox, A[1] - oy), ang(A), ang(Ap), c51.teal, 2.4))
-  parts.push(geo51Arc(ox, oy, Math.hypot(B[0] - ox, B[1] - oy), ang(B), ang(Bp) - 2 * Math.PI, c51.orange, 2.4))
-  parts.push(geo51Arc(ox, oy, Math.hypot(A[0] - ox, A[1] - oy), ang(A), ang(Cp) - 2 * Math.PI, c51.amber, 2.4))
+  parts.push(geo51Arc(ox, oy, Math.hypot(A[0] - ox, A[1] - oy), ang(A), ang(Ap), c51.teal, 1.8))
+  parts.push(geo51Arc(ox, oy, Math.hypot(B[0] - ox, B[1] - oy), ang(B), ang(Bp) - 2 * Math.PI, c51.orange, 1.8))
+  parts.push(geo51Arc(ox, oy, Math.hypot(A[0] - ox, A[1] - oy), ang(A), ang(Cp) - 2 * Math.PI, c51.amber, 1.8))
   parts.push(geo51GridLabels(-5, 6, -6, 5, u, ox, oy, 2, 30))
   parts.push(geo51Dot(ox, oy, c51.red, 5))
   parts.push(geo51Dot(A[0], A[1], c51.ink, 4.5))
@@ -297,8 +297,8 @@ const geo51Foreign = (aria: string): string => {
   parts.push(geo51Grid(-1, 8, -2, 8, u, ox, oy))
   const C: [number, number] = [px(2), py(3)], P: [number, number] = [px(5), py(3)], Pp: [number, number] = [px(2), py(6)]
   const R: [number, number] = [px(5), py(0)], Rp: [number, number] = [px(5), py(6)]
-  parts.push(geo51Arc(C[0], C[1], Math.hypot(P[0] - C[0], P[1] - C[1]), 0, -Math.PI / 2, c51.teal, 2.2))
-  parts.push(geo51Arc(C[0], C[1], Math.hypot(R[0] - C[0], R[1] - C[1]), Math.PI / 4, -Math.PI / 4, c51.orange, 2.2))
+  parts.push(geo51Arc(C[0], C[1], Math.hypot(P[0] - C[0], P[1] - C[1]), 0, -Math.PI / 2, c51.teal, 1.8))
+  parts.push(geo51Arc(C[0], C[1], Math.hypot(R[0] - C[0], R[1] - C[1]), Math.PI / 4, -Math.PI / 4, c51.orange, 1.8))
   parts.push(geo51Line(C[0], C[1], P[0], P[1], c51.teal, 1.8))
   parts.push(geo51Line(C[0], C[1], Pp[0], Pp[1], c51.teal, 1.8))
   parts.push(geo51Line(C[0], C[1], R[0], R[1], c51.orange, 1.8))
@@ -335,8 +335,8 @@ const geo51MidInv = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo51Txt(320, 22, 'MIDPOINTS TRAVEL WITH THE SLIDE: T_(3, −2)', 13, c51.ink, 'middle', '700'))
   parts.push(geo51Grid(0, 6, -2, 5, u, ox, oy))
-  parts.push(geo51Line(px(1), py(1), px(1), py(4), c51.mid, 3.2))
-  parts.push(geo51Line(px(4), py(-1), px(4), py(2), c51.orange, 3.2))
+  parts.push(geo51Line(px(1), py(1), px(1), py(4), c51.mid, 2))
+  parts.push(geo51Line(px(4), py(-1), px(4), py(2), c51.orange, 2))
   parts.push(geo51Arrow(px(1), py(1), px(4), py(-1), c51.amber, 2))
   parts.push(geo51Arrow(px(1), py(4), px(4), py(2), c51.amber, 2))
   parts.push(geo51Arrow(px(1), py(2.5), px(4), py(0.5), c51.red, 2, '5 4'))
@@ -370,7 +370,7 @@ const geo51Orient = (aria: string): string => {
     const py = (y: number): number => 250 - y * u
     parts.push(geo51Line(px(-4), py(0), px(4.6), py(0), c51.mid, 1.8))
     parts.push(geo51Line(px(0), py(-1), px(0), py(4.6), c51.mid, 1.8))
-    parts.push(geo51Poly(pts.map((p) => [px(p[0]), py(p[1])] as [number, number]), fill, 0.35, stroke, 2.6))
+    parts.push(geo51Poly(pts.map((p) => [px(p[0]), py(p[1])] as [number, number]), fill, 0.35, stroke, 1.8))
     parts.push(geo51Dot(px(0), py(0), c51.red, 3.5))
     // orientation arrow about the centroid (1.33, 1)
     const cx = px(4 / 3), cy = py(1)
@@ -385,10 +385,10 @@ const geo51Orient = (aria: string): string => {
   panel(110, [[0, 0], [4, 0], [0, 3]], c51.mid, c51.panel, 'area +6, anticlockwise', '+6', true, 155, 'middle')
   panel(320, [[0, 0], [-4, 0], [0, 3]], c51.orange, c51.panel2, 'area −6, clockwise', '−6', false, 365, 'middle')
   panel(530, [[0, 0], [0, 4], [-3, 0]], c51.green, c51.sep, 'area +6, anticlockwise', '+6', true, 630, 'end')
-  parts.push(geo51Arrow(196, 196, 250, 196, c51.amber, 2.2))
+  parts.push(geo51Arrow(196, 196, 250, 196, c51.amber, 1.8))
   parts.push(geo51Txt(223, 186, 'mirror', 11.5, c51.amber, 'middle', '700'))
   parts.push(geo51Txt(223, 212, 'y-axis', 11.5, c51.amber, 'middle'))
-  parts.push(geo51Arrow(406, 196, 460, 196, c51.amber, 2.2))
+  parts.push(geo51Arrow(406, 196, 460, 196, c51.amber, 1.8))
   parts.push(geo51Txt(433, 186, 'turn', 11.5, c51.amber, 'middle', '700'))
   parts.push(geo51Txt(433, 212, '90° CCW', 11.5, c51.amber, 'middle'))
   parts.push(geo51Txt(320, 296, 'shoelace: +6, then −6 in the mirror, then +6 in the turn', 12.5, c51.teal))
@@ -405,8 +405,8 @@ const geo51Identify = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo51Txt(320, 22, 'NAME THAT MOTION: PREIMAGE AND IMAGE', 13, c51.ink, 'middle', '700'))
   parts.push(geo51Grid(-5, 5, -4, 4, u, ox, oy))
-  parts.push(geo51Poly([[px(0), py(0)], [px(4), py(0)], [px(4), py(3)]], c51.panel, 0.4, c51.mid, 3))
-  parts.push(geo51Poly([[px(0), py(0)], [px(-4), py(0)], [px(-4), py(-3)]], c51.panel2, 0.45, c51.orange, 3, '7 5'))
+  parts.push(geo51Poly([[px(0), py(0)], [px(4), py(0)], [px(4), py(3)]], c51.panel, 0.4, c51.mid, 2))
+  parts.push(geo51Poly([[px(0), py(0)], [px(-4), py(0)], [px(-4), py(-3)]], c51.panel2, 0.45, c51.orange, 2, '7 5'))
   parts.push(geo51Dot(px(0), py(0), c51.red, 5))
   parts.push(geo51Txt(px(0) - 12, py(0) - 14, 'O', 12, c51.red, 'end'))
   parts.push(geo51Txt(px(2), py(0) + 30, 'preimage (0, 0), (4, 0), (4, 3)', 12, c51.mid, 'middle'))
@@ -425,9 +425,9 @@ const geo51Craft = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo51Txt(320, 22, 'PLOT THE VERTICES ONE BY ONE: THE MIRROR y = x', 13, c51.ink, 'middle', '700'))
   parts.push(geo51Grid(-1, 6, -1, 6, u, ox, oy))
-  parts.push(geo51Line(px(-1), py(-1), px(6), py(6), c51.green, 3, '8 5'))
-  parts.push(geo51Poly([[px(0), py(0)], [px(4), py(0)], [px(4), py(3)]], c51.panel, 0.4, c51.mid, 2.8))
-  parts.push(geo51Poly([[px(0), py(0)], [px(0), py(4)], [px(3), py(4)]], c51.panel2, 0.5, c51.orange, 2.8))
+  parts.push(geo51Line(px(-1), py(-1), px(6), py(6), c51.green, 2, '8 5'))
+  parts.push(geo51Poly([[px(0), py(0)], [px(4), py(0)], [px(4), py(3)]], c51.panel, 0.4, c51.mid, 2))
+  parts.push(geo51Poly([[px(0), py(0)], [px(0), py(4)], [px(3), py(4)]], c51.panel2, 0.5, c51.orange, 2))
   parts.push(geo51Line(px(4), py(0), px(0), py(4), c51.amber, 1.8, '5 4'))
   parts.push(geo51Line(px(4), py(3), px(3), py(4), c51.amber, 1.8, '5 4'))
   parts.push(geo51Dot(px(2), py(2), c51.red, 4))
@@ -456,8 +456,8 @@ const geo51SolMirror3 = (aria: string): string => {
   const px = (x: number): number => ox + x * u
   const py = (y: number): number => oy - y * u
   parts.push(geo51Grid(-1, 7, -1, 5, u, ox, oy))
-  parts.push(geo51Line(px(3), py(5), px(3), py(-1), c51.green, 3))
-  parts.push(geo51Line(px(1), py(2), px(5), py(2), c51.amber, 2.2, '6 4'))
+  parts.push(geo51Line(px(3), py(5), px(3), py(-1), c51.green, 2))
+  parts.push(geo51Line(px(1), py(2), px(5), py(2), c51.amber, 1.8, '6 4'))
   parts.push(geo51RA(px(3), py(2), 1, 0, 0, -1, 11, c51.red))
   parts.push(geo51Dot(px(1), py(2), c51.ink, 4.5))
   parts.push(geo51Dot(px(5), py(2), c51.orange, 4.5))
@@ -478,7 +478,7 @@ const geo51SolForeign = (aria: string): string => {
   const ang = (p: [number, number]): number => Math.atan2(oy - p[1], p[0] - ox)
   parts.push(geo51Grid(0, 7, -4, 7, u, ox, oy))
   const R: [number, number] = [px(5), py(0)], T1: [number, number] = [px(3), py(-3)], T2: [number, number] = [px(3), py(3)], Rp: [number, number] = [px(5), py(6)]
-  parts.push(geo51Arc(ox, oy, Math.hypot(T1[0] - ox, T1[1] - oy), ang(T1), ang(T2), c51.teal, 2.4))
+  parts.push(geo51Arc(ox, oy, Math.hypot(T1[0] - ox, T1[1] - oy), ang(T1), ang(T2), c51.teal, 1.8))
   parts.push(geo51Arrow(R[0], R[1], T1[0], T1[1], c51.amber, 2))
   parts.push(geo51Arrow(T2[0], T2[1], Rp[0], Rp[1], c51.amber, 2))
   parts.push(geo51Dot(R[0], R[1], c51.ink, 4.5))
@@ -505,9 +505,9 @@ const geo51SolIdentify = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   const ang = (p: [number, number]): number => Math.atan2(oy - p[1], p[0] - ox)
   parts.push(geo51Grid(-5, 5, -4, 4, u, ox, oy, 2, 30, true))
-  parts.push(geo51Poly([[px(0), py(0)], [px(4), py(0)], [px(4), py(3)]], c51.panel, 0.4, c51.mid, 2.8))
-  parts.push(geo51Poly([[px(0), py(0)], [px(-4), py(0)], [px(-4), py(-3)]], c51.panel2, 0.5, c51.orange, 2.8, '7 5'))
-  parts.push(geo51Arc(ox, oy, 4 * u, ang([px(4), py(0)]), ang([px(-4), py(0)]), c51.amber, 2.2))
+  parts.push(geo51Poly([[px(0), py(0)], [px(4), py(0)], [px(4), py(3)]], c51.panel, 0.4, c51.mid, 2))
+  parts.push(geo51Poly([[px(0), py(0)], [px(-4), py(0)], [px(-4), py(-3)]], c51.panel2, 0.5, c51.orange, 2, '7 5'))
+  parts.push(geo51Arc(ox, oy, 4 * u, ang([px(4), py(0)]), ang([px(-4), py(0)]), c51.amber, 1.8))
   parts.push(geo51GridLabels(-5, 5, -4, 4, u, ox, oy, 2, 30))
   parts.push(geo51Txt(ox + 46, py(4) + 16, '180°', 12, c51.amber, 'middle', '700'))
   parts.push(geo51Dot(px(0), py(0), c51.red, 5))
@@ -523,10 +523,10 @@ const geo51SolLine = (aria: string): string => {
   const u = 30, ox = 60, oy = 150
   const px = (x: number): number => ox + x * u
   const py = (y: number): number => oy - y * u
-  parts.push(geo51Line(px(-1), py(0), px(11), py(0), c51.mid, 3))
-  parts.push(geo51Line(px(-1), py(-2), px(11), py(-2), c51.orange, 3))
-  parts.push(geo51Arrow(px(0), py(0), px(3), py(-2), c51.amber, 2.2))
-  parts.push(geo51Arrow(px(7), py(0), px(10), py(-2), c51.amber, 2.2))
+  parts.push(geo51Line(px(-1), py(0), px(11), py(0), c51.mid, 2))
+  parts.push(geo51Line(px(-1), py(-2), px(11), py(-2), c51.orange, 2))
+  parts.push(geo51Arrow(px(0), py(0), px(3), py(-2), c51.amber, 1.8))
+  parts.push(geo51Arrow(px(7), py(0), px(10), py(-2), c51.amber, 1.8))
   parts.push(geo51Dot(px(0), py(0), c51.ink, 4.5))
   parts.push(geo51Dot(px(7), py(0), c51.ink, 4.5))
   parts.push(geo51Dot(px(3), py(-2), c51.orange, 4.5))
@@ -1315,7 +1315,7 @@ const geo52Txt = (
 
 const geo52Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c52.ink, w = 2.5, dash = '',
+  color = c52.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1324,13 +1324,13 @@ const geo52Dot = (x: number, y: number, color = c52.ink, r = 4): string =>
 
 const geo52Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo52Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}" rx="6"/>`
 
@@ -1381,18 +1381,18 @@ const geo52ComposeMap = (aria: string): string => {
   p.push(geo52Txt(320, 24, 'THE COMPOSITION MAP: ONE POINT THROUGH TWO MACHINES', 13, c52.ink, 'middle', '700'))
   p.push(geo52Dot(80, 170, c52.ink, 5))
   p.push(geo52Txt(80, 148, 'P = (3, 1)', 12, c52.ink))
-  p.push(geo52Arrow(95, 170, 148, 170, c52.amber, 2.2))
-  p.push(geo52Rect(150, 130, 120, 80, c52.panel, 0.8, c52.mid, 2.2))
+  p.push(geo52Arrow(95, 170, 148, 170, c52.amber, 1.8))
+  p.push(geo52Rect(150, 130, 120, 80, c52.panel, 0.8, c52.mid, 1.8))
   p.push(geo52Txt(210, 165, 'T(2, 0)', 13, c52.ink, 'middle', '700'))
   p.push(geo52Txt(210, 187, 'the slide', 11.5, c52.mid))
-  p.push(geo52Arrow(272, 170, 325, 170, c52.amber, 2.2))
+  p.push(geo52Arrow(272, 170, 325, 170, c52.amber, 1.8))
   p.push(geo52Dot(340, 170, c52.mid, 5))
   p.push(geo52Txt(340, 148, 'T(P) = (5, 1)', 12, c52.mid))
-  p.push(geo52Arrow(358, 170, 408, 170, c52.amber, 2.2))
-  p.push(geo52Rect(410, 130, 120, 80, c52.panel2, 0.9, c52.green, 2.2))
+  p.push(geo52Arrow(358, 170, 408, 170, c52.amber, 1.8))
+  p.push(geo52Rect(410, 130, 120, 80, c52.panel2, 0.9, c52.green, 1.8))
   p.push(geo52Txt(470, 165, 'F x = 0', 13, c52.ink, 'middle', '700'))
   p.push(geo52Txt(470, 187, 'the mirror', 11.5, c52.green))
-  p.push(geo52Arrow(532, 170, 570, 170, c52.amber, 2.2))
+  p.push(geo52Arrow(532, 170, 570, 170, c52.amber, 1.8))
   p.push(geo52Dot(586, 170, c52.orange, 5.5))
   p.push(geo52Txt(586, 148, '(−5, 1)', 12, c52.orange, 'middle', '700'))
   p.push(geo52Txt(320, 250, '(S ∘ T)(P) = S(T(P)) : apply the right-hand motion first', 12.5, c52.mid))
@@ -1408,29 +1408,29 @@ const geo52OrderPair = (aria: string): string => {
   p.push(geo52Txt(320, 24, 'ORDER MATTERS: THE SAME TWO MACHINES, DIFFERENT DESTINATIONS', 13, c52.ink, 'middle', '700'))
   // panel A: slide first, then flip
   p.push(geo52Txt(170, 120, 'SLIDE FIRST, THEN FLIP', 12.5, c52.ink, 'middle', '700'))
-  p.push(geo52Line(170, 150, 170, 280, c52.green, 3))
+  p.push(geo52Line(170, 150, 170, 280, c52.green, 2))
   p.push(geo52Txt(170, 144, 'mirror x = 0', 11.5, c52.green))
   p.push(geo52Line(30, 252, 310, 252, c52.faint, 1.2, '4 6'))
   p.push(geo52Dot(236, 230, c52.ink, 4.5))
   p.push(geo52Txt(236, 216, 'P (3, 1)', 11.5, c52.ink))
-  p.push(geo52Arrow(236, 230, 276, 230, c52.amber, 2.2))
+  p.push(geo52Arrow(236, 230, 276, 230, c52.amber, 1.8))
   p.push(geo52Dot(280, 230, c52.mid, 4.5))
   p.push(geo52Txt(280, 216, '(5, 1)', 11.5, c52.mid))
-  p.push(geo52Arrow(280, 230, 66, 230, c52.red, 2.2, '7 5'))
+  p.push(geo52Arrow(280, 230, 66, 230, c52.red, 1.8, '7 5'))
   p.push(geo52Dot(60, 230, c52.orange, 5.5))
   p.push(geo52Txt(60, 216, '(−5, 1)', 12, c52.orange, 'middle', '700'))
   p.push(geo52Txt(170, 296, 'lands at (−5, 1)', 12.5, c52.orange, 'middle', '700'))
   // panel B: flip first, then slide
   p.push(geo52Txt(470, 120, 'FLIP FIRST, THEN SLIDE', 12.5, c52.ink, 'middle', '700'))
-  p.push(geo52Line(470, 150, 470, 280, c52.green, 3))
+  p.push(geo52Line(470, 150, 470, 280, c52.green, 2))
   p.push(geo52Txt(470, 144, 'mirror x = 0', 11.5, c52.green))
   p.push(geo52Line(330, 252, 610, 252, c52.faint, 1.2, '4 6'))
   p.push(geo52Dot(536, 230, c52.ink, 4.5))
   p.push(geo52Txt(536, 216, 'P (3, 1)', 11.5, c52.ink))
-  p.push(geo52Arrow(536, 230, 408, 230, c52.red, 2.2, '7 5'))
+  p.push(geo52Arrow(536, 230, 408, 230, c52.red, 1.8, '7 5'))
   p.push(geo52Dot(404, 230, c52.mid, 4.5))
   p.push(geo52Txt(404, 216, '(−3, 1)', 11.5, c52.mid))
-  p.push(geo52Arrow(404, 230, 444, 230, c52.amber, 2.2))
+  p.push(geo52Arrow(404, 230, 444, 230, c52.amber, 1.8))
   p.push(geo52Dot(448, 230, c52.orange, 5.5))
   p.push(geo52Txt(448, 216, '(−1, 1)', 12, c52.orange, 'middle', '700'))
   p.push(geo52Txt(470, 296, 'lands at (−1, 1)', 12.5, c52.green, 'middle', '700'))
@@ -1445,28 +1445,28 @@ const geo52ParallelMirrors = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'TWO PARALLEL MIRRORS: THE DOUBLE-GAP SLIDE', 13, c52.ink, 'middle', '700'))
   const M = geo52Map(140, 210, 48)
-  p.push(geo52Line(M([1, 0])[0], 60, M([1, 0])[0], 260, c52.green, 3))
-  p.push(geo52Line(M([4, 0])[0], 60, M([4, 0])[0], 260, c52.green, 3))
+  p.push(geo52Line(M([1, 0])[0], 60, M([1, 0])[0], 260, c52.green, 2))
+  p.push(geo52Line(M([4, 0])[0], 60, M([4, 0])[0], 260, c52.green, 2))
   p.push(geo52Txt(M([1, 0])[0], 50, 'mirror x = 1', 11.5, c52.green))
   p.push(geo52Txt(M([4, 0])[0], 50, 'mirror x = 4', 11.5, c52.green))
   p.push(geo52Line(60, 210, 560, 210, c52.faint, 1.2, '4 6'))
   // witness point (0,0)
   p.push(geo52Dot(M([0, 0])[0], M([0, 0])[1], c52.ink, 4.5))
   p.push(geo52Txt(M([0, 0])[0], M([0, 0])[1] + 24, '(0, 0)', 11.5, c52.ink))
-  p.push(geo52Arrow(M([0, 0])[0], M([0, 0])[1], M([2, 0])[0], M([2, 0])[1], c52.amber, 2.2))
+  p.push(geo52Arrow(M([0, 0])[0], M([0, 0])[1], M([2, 0])[0], M([2, 0])[1], c52.amber, 1.8))
   p.push(geo52Dot(M([2, 0])[0], M([2, 0])[1], c52.mid, 4.5))
   p.push(geo52Txt(M([2, 0])[0], M([2, 0])[1] + 24, '(2, 0)', 11.5, c52.mid))
-  p.push(geo52Arrow(M([2, 0])[0], M([2, 0])[1], M([6, 0])[0], M([6, 0])[1], c52.amber, 2.2))
+  p.push(geo52Arrow(M([2, 0])[0], M([2, 0])[1], M([6, 0])[0], M([6, 0])[1], c52.amber, 1.8))
   p.push(geo52Dot(M([6, 0])[0], M([6, 0])[1], c52.orange, 5.5))
   p.push(geo52Txt(M([6, 0])[0], M([6, 0])[1] + 24, '(6, 0)', 12, c52.orange, 'middle', '700'))
   // witness point (1,2)
   p.push(geo52Dot(M([1, 2])[0], M([1, 2])[1], c52.ink, 4.5))
   p.push(geo52Txt(M([1, 2])[0], M([1, 2])[1] - 14, '(1, 2)', 11.5, c52.ink))
-  p.push(geo52Arrow(M([1, 2])[0], M([1, 2])[1], M([7, 2])[0], M([7, 2])[1], c52.amber, 2.2, '7 5'))
+  p.push(geo52Arrow(M([1, 2])[0], M([1, 2])[1], M([7, 2])[0], M([7, 2])[1], c52.amber, 1.8, '7 5'))
   p.push(geo52Dot(M([7, 2])[0], M([7, 2])[1], c52.orange, 5.5))
   p.push(geo52Txt(M([7, 2])[0], M([7, 2])[1] - 14, '(7, 2)', 12, c52.orange, 'middle', '700'))
   // net slide arrow
-  p.push(geo52Arrow(140, 248, M([6, 0])[0], 248, c52.orange, 2.2))
+  p.push(geo52Arrow(140, 248, M([6, 0])[0], 248, c52.orange, 1.8))
   p.push(geo52Txt(284, 272, 'shift 6 = 2 × gap 3', 12, c52.orange, 'middle', '700'))
   p.push(geo52Txt(320, 296, 'mirror x = 1 acts first, then x = 4: every point slides right by 6', 12, c52.mid))
   return geo52Svg(640, 312, aria, p)
@@ -1480,24 +1480,24 @@ const geo52IntersectMirrors = (aria: string): string => {
   p.push(geo52Txt(320, 24, 'TWO CROSSING MIRRORS: THE DOUBLE-ANGLE TURN', 13, c52.ink, 'middle', '700'))
   const M = geo52Map(200, 240, 34)
   // mirrors: x-axis (solid) and y = x (dashed)
-  p.push(geo52Line(120, M([0, 0])[1], 520, M([0, 0])[1], c52.green, 3))
-  p.push(geo52Line(M([-2, -2])[0], M([-2, -2])[1], M([6, 6])[0], M([6, 6])[1], c52.green, 3, '9 6'))
+  p.push(geo52Line(120, M([0, 0])[1], 520, M([0, 0])[1], c52.green, 2))
+  p.push(geo52Line(M([-2, -2])[0], M([-2, -2])[1], M([6, 6])[0], M([6, 6])[1], c52.green, 2, '9 6'))
   p.push(geo52Txt(500, M([0, 0])[1] + 20, 'the x-axis mirror', 11.5, c52.green))
   p.push(geo52Txt(390, M([6, 6])[1] + 16, 'mirror y = x', 11.5, c52.green))
   // the turn arc at the origin
   const a0 = Math.atan2(M([2, 5])[1] - M([0, 0])[1], M([2, 5])[0] - M([0, 0])[0])
   const a1 = Math.atan2(M([5, -2])[1] - M([0, 0])[1], M([5, -2])[0] - M([0, 0])[0])
-  p.push(geo52Arc(M([0, 0])[0], M([0, 0])[1], 56, a0, a1, c52.orange, 2.2))
+  p.push(geo52Arc(M([0, 0])[0], M([0, 0])[1], 56, a0, a1, c52.orange, 1.8))
   p.push(geo52Txt(276, 222, 'turn 2θ = −90°', 12, c52.orange, 'start', '700'))
   p.push(geo52Dot(M([0, 0])[0], M([0, 0])[1], c52.ink, 4))
   p.push(geo52Txt(160, 268, 'the mirrors meet at the origin', 11.5, c52.green, 'middle'))
   // the point path
   p.push(geo52Dot(M([2, 5])[0], M([2, 5])[1], c52.ink, 4.5))
   p.push(geo52Txt(250, 62, '(2, 5)', 11.5, c52.ink, 'end'))
-  p.push(geo52Arrow(M([2, 5])[0], M([2, 5])[1], M([5, 2])[0], M([5, 2])[1], c52.amber, 2.2))
+  p.push(geo52Arrow(M([2, 5])[0], M([2, 5])[1], M([5, 2])[0], M([5, 2])[1], c52.amber, 1.8))
   p.push(geo52Dot(M([5, 2])[0], M([5, 2])[1], c52.mid, 4.5))
   p.push(geo52Txt(392, 168, '(5, 2)', 11.5, c52.mid, 'start'))
-  p.push(geo52Arrow(M([5, 2])[0], M([5, 2])[1], M([5, -2])[0], M([5, -2])[1], c52.amber, 2.2, '7 5'))
+  p.push(geo52Arrow(M([5, 2])[0], M([5, 2])[1], M([5, -2])[0], M([5, -2])[1], c52.amber, 1.8, '7 5'))
   p.push(geo52Dot(M([5, -2])[0], M([5, -2])[1], c52.orange, 5.5))
   p.push(geo52Txt(392, 312, '(5, −2)', 12, c52.orange, 'start', '700'))
   p.push(geo52Txt(320, 346, 'y = x first, then the x-axis: net turn 2 × 45° clockwise — (x, y) → (y, −x)', 12, c52.mid))
@@ -1511,15 +1511,15 @@ const geo52DoubleIdentity = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 32, 'THE DOUBLE MIRROR: F THEN F AGAIN IS THE IDENTITY', 13, c52.ink, 'middle', '700'))
   const M = geo52Map(120, 150, 30)
-  p.push(geo52Line(60, 150, 580, 150, c52.green, 3))
+  p.push(geo52Line(60, 150, 580, 150, c52.green, 2))
   p.push(geo52Txt(606.0, 154.3, 'y = 0', 11.5, c52.green, 'end'))
   // witness (3,2) round trip
   p.push(geo52Dot(M([3, 2])[0], M([3, 2])[1], c52.ink, 4.5))
   p.push(geo52Txt(M([3, 2])[0], M([3, 2])[1] - 16, '(3, 2)', 11.5, c52.ink))
-  p.push(geo52Arrow(M([3, 2])[0] - 6, M([3, 2])[1], M([3, -2])[0] - 6, M([3, -2])[1], c52.amber, 2.2))
+  p.push(geo52Arrow(M([3, 2])[0] - 6, M([3, 2])[1], M([3, -2])[0] - 6, M([3, -2])[1], c52.amber, 1.8))
   p.push(geo52Dot(M([3, -2])[0], M([3, -2])[1], c52.mid, 4.5))
   p.push(geo52Txt(M([3, -2])[0] - 20, M([3, -2])[1] + 4, '(3, −2)', 11.5, c52.mid, 'end'))
-  p.push(geo52Arrow(M([3, -2])[0] + 6, M([3, -2])[1], M([3, 2])[0] + 6, M([3, 2])[1], c52.green, 2.2, '7 5'))
+  p.push(geo52Arrow(M([3, -2])[0] + 6, M([3, -2])[1], M([3, 2])[0] + 6, M([3, 2])[1], c52.green, 1.8, '7 5'))
   // witness (5,1)
   p.push(geo52Dot(M([5, 1])[0], M([5, 1])[1], c52.ink, 4))
   p.push(geo52Arrow(M([5, 1])[0] + 8, M([5, 1])[1], M([5, -1])[0] + 8, M([5, -1])[1], c52.amber, 1.8, '5 4'))
@@ -1536,7 +1536,7 @@ const geo52DoubleIdentity = (aria: string): string => {
 const geo52Footprints = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'FOOTPRINTS: MIRROR + SLIDE ALONG THE MIRROR = THE GLIDE', 13, c52.ink, 'middle', '700'))
-  p.push(geo52Line(50, 170, 590, 170, c52.green, 3))
+  p.push(geo52Line(50, 170, 590, 170, c52.green, 2))
   p.push(geo52Txt(593.0, 182.3, 'the glide axis', 11.5, c52.green, 'end'))
   const xs = [90, 170, 250, 330, 410, 490]
   xs.forEach((x, i) => {
@@ -1556,25 +1556,25 @@ const geo52Footprints = (aria: string): string => {
 const geo52PerpSlide = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'A SLIDE PERPENDICULAR TO THE MIRROR IS NOT A GLIDE', 13, c52.ink, 'middle', '700'))
-  p.push(geo52Line(60, 178, 440, 178, c52.green, 3))
+  p.push(geo52Line(60, 178, 440, 178, c52.green, 2))
   p.push(geo52Txt(376, 140, 'the collapsed mirror y = 1.5', 11.5, c52.green, 'start'))
   p.push(geo52Dot(302, 178, c52.green, 3.5))
   p.push(geo52Dot(158, 178, c52.green, 3.5))
-  p.push(geo52Line(60, 250, 440, 250, c52.amber, 2.4, '8 6'))
+  p.push(geo52Line(60, 250, 440, 250, c52.amber, 1.8, '8 6'))
   p.push(geo52Txt(250, 272, 'the original mirror y = 0', 11.5, c52.amber))
   // point A: (4,1) -> mirror -> (4,-1) -> slide -> (4,2)
   p.push(geo52Dot(302, 202, c52.ink, 4.5))
   p.push(geo52Txt(322, 206, '(4, 1)', 11.5, c52.ink, 'start'))
-  p.push(geo52Arrow(302, 202, 302, 294, c52.amber, 2.2))
+  p.push(geo52Arrow(302, 202, 302, 294, c52.amber, 1.8))
   p.push(geo52Dot(302, 298, c52.mid, 4))
   p.push(geo52Txt(322, 302, '(4, −1)', 11.5, c52.mid, 'start'))
-  p.push(geo52Arrow(302, 298, 302, 160, c52.amber, 2.2, '7 5'))
+  p.push(geo52Arrow(302, 298, 302, 160, c52.amber, 1.8, '7 5'))
   p.push(geo52Dot(302, 154, c52.orange, 5.5))
   p.push(geo52Txt(322, 150, '(4, 2)', 12, c52.orange, 'start', '700'))
   // point B: (1,0) on the mirror, slides to (1,3)
   p.push(geo52Dot(158, 250, c52.ink, 4.5))
   p.push(geo52Txt(134, 270, '(1, 0)', 11.5, c52.ink, 'end'))
-  p.push(geo52Arrow(158, 250, 158, 112, c52.amber, 2.2, '7 5'))
+  p.push(geo52Arrow(158, 250, 158, 112, c52.amber, 1.8, '7 5'))
   p.push(geo52Dot(158, 106, c52.orange, 5.5))
   p.push(geo52Txt(138, 110, '(1, 3)', 12, c52.orange, 'end', '700'))
   p.push(geo52Txt(320, 334, 'mirror y = 0 + slide (0, 3) = the single reflection in y = 1.5', 12.5, c52.mid))
@@ -1588,15 +1588,15 @@ const geo52PerpSlide = (aria: string): string => {
 const geo52ParityTree = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'THE PARITY TREE: COUNT THE MIRRORS, NAME THE MOTION', 13, c52.ink, 'middle', '700'))
-  p.push(geo52Rect(230, 44, 180, 40, c52.panel, 0.8, c52.ink, 2.2))
+  p.push(geo52Rect(230, 44, 180, 40, c52.panel, 0.8, c52.ink, 1.8))
   p.push(geo52Txt(320, 68, 'count the mirrors', 12.5, c52.ink, 'middle', '700'))
   p.push(geo52Line(320, 84, 320, 100, c52.ink, 1.6))
   p.push(geo52Line(160, 100, 480, 100, c52.ink, 1.6))
   p.push(geo52Line(160, 100, 160, 120, c52.green, 1.6))
   p.push(geo52Line(480, 100, 480, 120, c52.red, 1.6))
-  p.push(geo52Rect(50, 120, 220, 36, c52.panel, 0.7, c52.green, 2.2))
+  p.push(geo52Rect(50, 120, 220, 36, c52.panel, 0.7, c52.green, 1.8))
   p.push(geo52Txt(160, 143, 'EVEN — orientation kept', 12, c52.green, 'middle', '700'))
-  p.push(geo52Rect(370, 120, 220, 36, c52.panel2, 0.9, c52.red, 2.2))
+  p.push(geo52Rect(370, 120, 220, 36, c52.panel2, 0.9, c52.red, 1.8))
   p.push(geo52Txt(480, 143, 'ODD — orientation reversed', 12, c52.red, 'middle', '700'))
   const box = (x: number, y: number, head: string, sub: string, stroke: string): void => {
     p.push(geo52Rect(x, y, 240, 54, c52.paper, 0.9, stroke, 1.8))
@@ -1626,20 +1626,20 @@ const geo52Sandwich = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'THE SANDWICH: TRIANGLE BETWEEN TWO PARALLEL MIRRORS', 13, c52.ink, 'middle', '700'))
   const M = geo52Map(160, 300, 28)
-  p.push(geo52Line(90, M([0, 0])[1], 420, M([0, 0])[1], c52.green, 3))
+  p.push(geo52Line(90, M([0, 0])[1], 420, M([0, 0])[1], c52.green, 2))
   p.push(geo52Txt(420, M([0, 0])[1] + 20, 'mirror y = 0', 11.5, c52.green, 'end'))
-  p.push(geo52Line(90, M([0, 2])[1], 420, M([0, 2])[1], c52.green, 3))
+  p.push(geo52Line(90, M([0, 2])[1], 420, M([0, 2])[1], c52.green, 2))
   p.push(geo52Txt(100, M([0, 2])[1] - 8, 'mirror y = 2', 11.5, c52.green, 'start'))
   // faint intermediate (after mirror y = 0)
   p.push(geo52Poly([M([1, -3]), M([0, 0]), M([4, 0])], c52.white, 0.6, c52.faint, 2, '6 5'))
   p.push(geo52Txt(M([1, -3])[0], M([1, -3])[1] + 20, '(1, −3)', 11.5, c52.mid))
   // original triangle
-  p.push(geo52Poly([M([1, 3]), M([0, 0]), M([4, 0])], c52.panel, 0.45, c52.ink, 2.4))
+  p.push(geo52Poly([M([1, 3]), M([0, 0]), M([4, 0])], c52.panel, 0.45, c52.ink, 1.8))
   p.push(geo52Txt(M([0, 0])[0], M([0, 0])[1] + 20, '(0, 0)', 11.5, c52.ink))
   p.push(geo52Txt(M([4, 0])[0], M([4, 0])[1] + 20, '(4, 0)', 11.5, c52.ink))
   p.push(geo52Txt(M([1, 3])[0], M([1, 3])[1] - 12, '(1, 3)', 11.5, c52.ink))
   // final image
-  p.push(geo52Poly([M([1, 7]), M([0, 4]), M([4, 4])], c52.panel2, 0.6, c52.orange, 2.4))
+  p.push(geo52Poly([M([1, 7]), M([0, 4]), M([4, 4])], c52.panel2, 0.6, c52.orange, 1.8))
   p.push(geo52Txt(146, 182, '(0, 4)', 11.5, c52.orange, 'end'))
   p.push(geo52Txt(286, 182, '(4, 4)', 11.5, c52.orange, 'start'))
   p.push(geo52Txt(M([1, 7])[0], M([1, 7])[1] - 12, '(1, 7)', 12, c52.orange, 'middle', '700'))
@@ -1648,7 +1648,7 @@ const geo52Sandwich = (aria: string): string => {
   p.push(geo52Txt(238, 144, '√18 ≈ 4.24', 11.5, c52.amber, 'start'))
   p.push(geo52Txt(166, 144, '√10 ≈ 3.16', 11.5, c52.amber, 'end'))
   // net slide arrow
-  p.push(geo52Arrow(146, 296, 146, 194, c52.orange, 2.2))
+  p.push(geo52Arrow(146, 296, 146, 194, c52.orange, 1.8))
   p.push(geo52Txt(122.3, 256.2, 'shift 4', 11.5, c52.orange, 'end'))
   p.push(geo52Txt(320, 416, 'y = 0 first, then y = 2: up 4 = 2 × gap 2, every side length intact', 12, c52.mid))
   return geo52Svg(640, 430, aria, p)
@@ -1661,11 +1661,11 @@ const geo52CongruenceWitness = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'CONGRUENCE BY MOTION: ONE SLIDE CARRIES THE TRIANGLE OVER', 13, c52.ink, 'middle', '700'))
   const M = geo52Map(70, 310, 26)
-  p.push(geo52Poly([M([4, 3]), M([0, 0]), M([4, 0])], c52.panel, 0.45, c52.ink, 2.4))
+  p.push(geo52Poly([M([4, 3]), M([0, 0]), M([4, 0])], c52.panel, 0.45, c52.ink, 1.8))
   p.push(geo52Txt(70, 330, 'A (0, 0)', 11.5, c52.ink))
   p.push(geo52Txt(174, 330, 'B (4, 0)', 11.5, c52.ink))
   p.push(geo52Txt(192, 224, 'C (4, 3)', 11.5, c52.ink, 'start'))
-  p.push(geo52Poly([M([10, 8]), M([6, 5]), M([10, 5])], c52.panel2, 0.6, c52.orange, 2.4))
+  p.push(geo52Poly([M([10, 8]), M([6, 5]), M([10, 5])], c52.panel2, 0.6, c52.orange, 1.8))
   p.push(geo52Txt(226, 166, 'A′ (6, 5)', 11.5, c52.orange))
   p.push(geo52Txt(M([10, 5])[0] + 8, M([10, 5])[1] + 24, 'B′ (10, 5)', 11.5, c52.orange, 'start'))
   p.push(geo52Txt(348, 96, 'C′ (10, 8)', 11.5, c52.orange, 'start'))
@@ -1696,11 +1696,11 @@ const geo52NonIsometry = (aria: string): string => {
     p.push(geo52Line(110 + i * 44, 176, 110 + i * 44, 184, c52.mid, 1.4))
     p.push(geo52Txt(110 + i * 44, 202, String(i), 11, c52.mid))
   }
-  p.push(geo52Line(110, 180, 242, 180, c52.ink, 5))
+  p.push(geo52Line(110, 180, 242, 180, c52.ink, 1.8))
   p.push(geo52Dot(110, 180, c52.ink, 4.5))
   p.push(geo52Dot(242, 180, c52.ink, 4.5))
   p.push(geo52Txt(98, 167, 'length 3', 12, c52.ink, 'end', '700'))
-  p.push(geo52Line(110, 150, 374, 150, c52.orange, 5, '10 7'))
+  p.push(geo52Line(110, 150, 374, 150, c52.orange, 1.8, '10 7'))
   p.push(geo52Dot(374, 150, c52.orange, 4.5))
   p.push(geo52Txt(242, 132, 'length 6', 12, c52.orange, 'middle', '700'))
   p.push(geo52Arrow(242, 222, 374, 222, c52.orange, 2))
@@ -1716,24 +1716,24 @@ const geo52TwoMirrorTrace = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'THE TWO-MIRROR TRACE: x = 0 THEN x = 3', 13, c52.ink, 'middle', '700'))
   const M = geo52Map(190, 190, 34)
-  p.push(geo52Line(M([0, 0])[0], 70, M([0, 0])[0], 280, c52.green, 3))
-  p.push(geo52Line(M([3, 0])[0], 70, M([3, 0])[0], 280, c52.green, 3))
+  p.push(geo52Line(M([0, 0])[0], 70, M([0, 0])[0], 280, c52.green, 2))
+  p.push(geo52Line(M([3, 0])[0], 70, M([3, 0])[0], 280, c52.green, 2))
   p.push(geo52Txt(M([0, 0])[0], 60, 'x = 0', 11.5, c52.green))
   p.push(geo52Txt(M([3, 0])[0], 60, 'x = 3', 11.5, c52.green))
   p.push(geo52Dot(M([1, 2])[0], M([1, 2])[1], c52.ink, 4.5))
   p.push(geo52Txt(M([1, 2])[0], M([1, 2])[1] - 14, '(1, 2)', 11.5, c52.ink))
-  p.push(geo52Arrow(M([1, 2])[0], M([1, 2])[1], M([-1, 2])[0], M([-1, 2])[1], c52.amber, 2.2))
+  p.push(geo52Arrow(M([1, 2])[0], M([1, 2])[1], M([-1, 2])[0], M([-1, 2])[1], c52.amber, 1.8))
   p.push(geo52Dot(M([-1, 2])[0], M([-1, 2])[1], c52.mid, 4.5))
   p.push(geo52Txt(M([-1, 2])[0], M([-1, 2])[1] - 14, '(−1, 2)', 11.5, c52.mid))
-  p.push(geo52Arrow(M([-1, 2])[0], M([-1, 2])[1], M([7, 2])[0], M([7, 2])[1], c52.amber, 2.2, '7 5'))
+  p.push(geo52Arrow(M([-1, 2])[0], M([-1, 2])[1], M([7, 2])[0], M([7, 2])[1], c52.amber, 1.8, '7 5'))
   p.push(geo52Dot(M([7, 2])[0], M([7, 2])[1], c52.orange, 5.5))
   p.push(geo52Txt(M([7, 2])[0], M([7, 2])[1] - 14, '(7, 2)', 12, c52.orange, 'middle', '700'))
   p.push(geo52Dot(M([4, -1])[0], M([4, -1])[1], c52.ink, 4.5))
   p.push(geo52Txt(M([4, -1])[0], M([4, -1])[1] + 22, '(4, −1)', 11.5, c52.ink))
-  p.push(geo52Arrow(M([4, -1])[0], M([4, -1])[1], M([-4, -1])[0], M([-4, -1])[1], c52.amber, 2.2))
+  p.push(geo52Arrow(M([4, -1])[0], M([4, -1])[1], M([-4, -1])[0], M([-4, -1])[1], c52.amber, 1.8))
   p.push(geo52Dot(M([-4, -1])[0], M([-4, -1])[1], c52.mid, 4.5))
   p.push(geo52Txt(M([-4, -1])[0], M([-4, -1])[1] + 22, '(−4, −1)', 11.5, c52.mid))
-  p.push(geo52Arrow(M([-4, -1])[0], M([-4, -1])[1], M([10, -1])[0], M([10, -1])[1], c52.amber, 2.2, '7 5'))
+  p.push(geo52Arrow(M([-4, -1])[0], M([-4, -1])[1], M([10, -1])[0], M([10, -1])[1], c52.amber, 1.8, '7 5'))
   p.push(geo52Dot(M([10, -1])[0], M([10, -1])[1], c52.orange, 5.5))
   p.push(geo52Txt(M([10, -1])[0], M([10, -1])[1] + 22, '(10, −1)', 12, c52.orange, 'middle', '700'))
   p.push(geo52Arrow(M([1, 2])[0], 140, M([7, 2])[0], 140, c52.orange, 2))
@@ -1749,7 +1749,7 @@ const geo52GlideAxis = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'THE GLIDE-AXIS CONSTRUCTION: MIRROR x-AXIS, SLIDE (2, 0) ALONG IT', 13, c52.ink, 'middle', '700'))
   const M = geo52Map(80, 200, 40)
-  p.push(geo52Line(40, M([0, 0])[1], 600, M([0, 0])[1], c52.green, 3))
+  p.push(geo52Line(40, M([0, 0])[1], 600, M([0, 0])[1], c52.green, 2))
   p.push(geo52Txt(520, M([0, 0])[1] - 12, 'the glide axis y = 0', 11.5, c52.green, 'end'))
   const pair = (a: Pt, b: Pt, la: string, lb: string, laSide: 'start' | 'end' | 'middle', laX: number, laY: number, lbX: number, lbY: number): void => {
     p.push(geo52Dot(M(a)[0], M(a)[1], c52.ink, 4.5))
@@ -1773,11 +1773,11 @@ const geo52MatrixWitness = (aria: string): string => {
   const p: string[] = []
   p.push(geo52Txt(320, 24, 'THE DISTANCE-MATRIX WITNESS FOR EXERCISE 11', 13, c52.ink, 'middle', '700'))
   const M = geo52Map(80, 280, 28)
-  p.push(geo52Poly([M([4, 3]), M([0, 0]), M([4, 0])], c52.panel, 0.45, c52.ink, 2.4))
+  p.push(geo52Poly([M([4, 3]), M([0, 0]), M([4, 0])], c52.panel, 0.45, c52.ink, 1.8))
   p.push(geo52Txt(80, 302, 'A(0, 0)', 11.5, c52.ink))
   p.push(geo52Txt(192, 302, 'B(4, 0)', 11.5, c52.ink))
   p.push(geo52Txt(210, 190, 'C(4, 3)', 11.5, c52.ink, 'start'))
-  p.push(geo52Poly([M([10, 8]), M([6, 5]), M([10, 5])], c52.panel2, 0.6, c52.orange, 2.4))
+  p.push(geo52Poly([M([10, 8]), M([6, 5]), M([10, 5])], c52.panel2, 0.6, c52.orange, 1.8))
   p.push(geo52Txt(248, 126, 'A′(6, 5)', 11.5, c52.orange))
   p.push(geo52Txt(360, 158, 'B′(10, 5)', 11.5, c52.orange))
   p.push(geo52Txt(378, 50, 'C′(10, 8)', 11.5, c52.orange, 'start'))
@@ -2576,7 +2576,7 @@ const geo53Txt = (
 
 const geo53Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c53.ink, w = 2.5, dash = '',
+  color = c53.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2588,22 +2588,22 @@ const geo53Open = (x: number, y: number, color = c53.red, r = 5): string =>
 
 const geo53Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo53Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"/>`
 
 const geo53Path = (
-  pts: Array<[number, number]>, color: string, w = 2.2, dash = '',
+  pts: Array<[number, number]>, color: string, w = 1.8, dash = '',
 ): string =>
   `<polyline points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
-const geo53Circle = (cx: number, cy: number, r: number, color: string, w = 2.4, dash = ''): string =>
+const geo53Circle = (cx: number, cy: number, r: number, color: string, w = 1.8, dash = ''): string =>
   `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo53Head = (x: number, y: number, deg: number, color: string, s = 9): string => {
@@ -2644,7 +2644,7 @@ const geo53Rot = (p: [number, number], c: [number, number], deg: number): [numbe
 }
 
 /** a capital letter drawn as strokes inside a 30 by 40 box at (x, y), scaled by s */
-const geo53Letter = (ch: string, x: number, y: number, s: number, color: string, w = 2.4): string => {
+const geo53Letter = (ch: string, x: number, y: number, s: number, color: string, w = 1.8): string => {
   const P: Record<string, number[][][]> = {
     A: [[[0, 40], [15, 0], [30, 40]], [[7, 26], [23, 26]]],
     M: [[[0, 40], [0, 0], [15, 20], [30, 0], [30, 40]]],
@@ -2681,7 +2681,7 @@ const geo53SymIdea = (aria: string): string => {
   parts.push(geo53Txt(320, 22, 'A SYMMETRY IS A MOTION THAT CARRIES THE FIGURE ONTO ITSELF', 13, c53.ink, 'middle', '700'))
   // left: line symmetry
   parts.push(geo53Txt(130, 52, 'LINE SYMMETRY (A REFLECTION)', 12.5, c53.mid, 'middle', '700'))
-  parts.push(geo53Poly([[60, 240], [200, 240], [130, 110]], c53.panel, 0.5, c53.ink, 2.6))
+  parts.push(geo53Poly([[60, 240], [200, 240], [130, 110]], c53.panel, 0.5, c53.ink, 1.8))
   parts.push(geo53Line(130, 92, 130, 256, c53.amber, 2, '6 4'))
   parts.push(geo53Dot(130, 110, c53.orange, 3.5))
   parts.push(geo53Arrow(122, 130, 108, 146, c53.amber, 1.8))
@@ -2693,11 +2693,11 @@ const geo53SymIdea = (aria: string): string => {
   const blade = (deg: number): void => {
     const p1 = geo53Rot([hub[0] + 72, hub[1] - 14], hub, deg)
     const p2 = geo53Rot([hub[0] + 92, hub[1]], hub, deg)
-    parts.push(geo53Poly([hub, p1, p2], c53.panel2, 0.75, c53.orange, 2.2))
+    parts.push(geo53Poly([hub, p1, p2], c53.panel2, 0.75, c53.orange, 1.8))
   }
   ;[0, 90, 180, 270].forEach((d) => blade(d))
   parts.push(geo53Dot(hub[0], hub[1], c53.ink, 4.5))
-  parts.push(geo53Arc(hub[0], hub[1], 46, 0, Math.PI / 2, c53.amber, 2.2))
+  parts.push(geo53Arc(hub[0], hub[1], 46, 0, Math.PI / 2, c53.amber, 1.8))
   parts.push(geo53Head(hub[0] + 46 * Math.cos(Math.PI / 2 - 0.12), hub[1] + 46 * Math.sin(Math.PI / 2 - 0.12) + 2, 90 - 7 + 90, c53.amber, 8))
   parts.push(geo53Txt(hub[0] + 62, hub[1] + 42, '90°', 12.5, c53.amber, 'start', '700'))
   parts.push(geo53Txt(460, 276, 'a 90° turn maps it to itself — order 4', 12, c53.mid, 'middle'))
@@ -2716,7 +2716,7 @@ const geo53RegularCensus = (aria: string): string => {
     const t = ((90 + 60 * k) * Math.PI) / 180
     return [HX + R * Math.cos(t), HY - R * Math.sin(t)]
   }
-  parts.push(geo53Poly([0, 1, 2, 3, 4, 5].map(hex), c53.panel, 0.4, c53.ink, 2.8))
+  parts.push(geo53Poly([0, 1, 2, 3, 4, 5].map(hex), c53.panel, 0.4, c53.ink, 2))
   for (const a of [0, 30, 60, 90, 120, 150]) {
     const t = (a * Math.PI) / 180
     parts.push(geo53Line(HX - R * Math.cos(t), HY + R * Math.sin(t), HX + R * Math.cos(t), HY - R * Math.sin(t), c53.amber, 1.8, '6 4'))
@@ -2730,7 +2730,7 @@ const geo53RegularCensus = (aria: string): string => {
       const t = ((90 + (360 / n) * k) * Math.PI) / 180
       return [cx + R2 * Math.cos(t), cy - R2 * Math.sin(t)]
     }
-    parts.push(geo53Poly(Array.from({ length: n }, (_, k) => vs(k)), c53.panel, 0.4, c53.ink, 2.2))
+    parts.push(geo53Poly(Array.from({ length: n }, (_, k) => vs(k)), c53.panel, 0.4, c53.ink, 1.8))
     for (const a of angles) {
       const t = (a * Math.PI) / 180
       parts.push(geo53Line(cx - R2 * Math.cos(t), cy + R2 * Math.sin(t), cx + R2 * Math.cos(t), cy - R2 * Math.sin(t), c53.amber, 1.5, '5 4'))
@@ -2756,7 +2756,7 @@ const geo53QuadCensus = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo53Txt(320, 22, 'FOUR SIDES, FOUR DIFFERENT MIRROR CENSUSES', 13, c53.ink, 'middle', '700'))
   // square: all four lines
-  parts.push(geo53Rect(50, 100, 120, 120, c53.panel, 0.4, c53.ink, 2.6))
+  parts.push(geo53Rect(50, 100, 120, 120, c53.panel, 0.4, c53.ink, 1.8))
   parts.push(geo53Line(110, 100, 110, 220, c53.green, 1.8, '6 4'))
   parts.push(geo53Line(50, 160, 170, 160, c53.green, 1.8, '6 4'))
   parts.push(geo53Line(50, 100, 170, 220, c53.amber, 1.8, '6 4'))
@@ -2764,7 +2764,7 @@ const geo53QuadCensus = (aria: string): string => {
   parts.push(geo53Txt(110, 248, 'square: 4 lines', 12.5, c53.ink, 'middle', '700'))
   parts.push(geo53Txt(110, 266, 'order 4, angle 90°', 11.5, c53.mid, 'middle'))
   // rectangle: the two midlines only
-  parts.push(geo53Rect(250, 110, 140, 100, c53.panel, 0.4, c53.ink, 2.6))
+  parts.push(geo53Rect(250, 110, 140, 100, c53.panel, 0.4, c53.ink, 1.8))
   parts.push(geo53Line(320, 110, 320, 210, c53.green, 1.8, '6 4'))
   parts.push(geo53Line(250, 160, 390, 160, c53.green, 1.8, '6 4'))
   parts.push(geo53Line(250, 110, 390, 210, c53.red, 1.5, '3 4'))
@@ -2772,7 +2772,7 @@ const geo53QuadCensus = (aria: string): string => {
   parts.push(geo53Txt(320, 248, 'rectangle: exactly 2', 12.5, c53.ink, 'middle', '700'))
   parts.push(geo53Txt(320, 266, 'the midlines (diagonals fail)', 11.5, c53.mid, 'middle'))
   // rhombus: the two diagonals only
-  parts.push(geo53Poly([[470, 160], [530, 110], [590, 160], [530, 210]], c53.panel, 0.4, c53.ink, 2.6))
+  parts.push(geo53Poly([[470, 160], [530, 110], [590, 160], [530, 210]], c53.panel, 0.4, c53.ink, 1.8))
   parts.push(geo53Line(470, 160, 590, 160, c53.amber, 1.8, '6 4'))
   parts.push(geo53Line(530, 110, 530, 210, c53.amber, 1.8, '6 4'))
   parts.push(geo53Line(500, 135, 560, 185, c53.red, 1.5, '3 4'))
@@ -2791,7 +2791,7 @@ const geo53FailedMirror = (aria: string): string => {
   const T = (p: [number, number]): [number, number] => [120 + 48 * p[0], 250 - 48 * p[1]]
   const A = T([0, 0]), B = T([5, 0]), C = T([6, 2]), D = T([1, 2])
   parts.push(geo53Txt(320, 22, 'THE PARALLELOGRAM\u2019S FAILED MIRROR: THE VERTEX CHASE', 13, c53.ink, 'middle', '700'))
-  parts.push(geo53Poly([A, B, C, D], c53.panel, 0.4, c53.ink, 2.8))
+  parts.push(geo53Poly([A, B, C, D], c53.panel, 0.4, c53.ink, 2))
   parts.push(geo53Line(A[0], A[1], C[0], C[1], c53.red, 2, '7 5'))
   parts.push(geo53Txt(460, 282, 'attempted mirror: diagonal AC', 12, c53.red, 'middle'))
   parts.push(geo53Txt(240, 270, '5', 12.5, c53.amber, 'middle', '700'))
@@ -2821,14 +2821,14 @@ const geo53OrderWheel = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo53Txt(320, 22, 'THE ROTATIONAL-ORDER WHEEL: 8 SPOKES, ANGLE 45°', 13, c53.ink, 'middle', '700'))
   const CX = 240, CY = 178, R = 118
-  parts.push(geo53Circle(CX, CY, R, c53.ink, 2.8))
-  parts.push(geo53Circle(CX, CY, 12, c53.ink, 2.2))
+  parts.push(geo53Circle(CX, CY, R, c53.ink, 2))
+  parts.push(geo53Circle(CX, CY, 12, c53.ink, 1.8))
   for (let k = 0; k < 8; k++) {
     const t = (k * 45 * Math.PI) / 180
-    parts.push(geo53Line(CX, CY, CX + (R - 14) * Math.cos(t), CY + (R - 14) * Math.sin(t), k % 2 === 0 ? c53.mid : c53.mid, 3))
+    parts.push(geo53Line(CX, CY, CX + (R - 14) * Math.cos(t), CY + (R - 14) * Math.sin(t), k % 2 === 0 ? c53.mid : c53.mid, 2))
     parts.push(geo53Dot(CX + (R - 8) * Math.cos(t), CY + (R - 8) * Math.sin(t), c53.orange, 4))
   }
-  parts.push(geo53Arc(CX, CY, 64, 0, Math.PI / 4, c53.amber, 2.6))
+  parts.push(geo53Arc(CX, CY, 64, 0, Math.PI / 4, c53.amber, 1.8))
   parts.push(geo53Head(CX + 64 * Math.cos(Math.PI / 4 - 0.1), CY + 64 * Math.sin(Math.PI / 4 - 0.1), 45 + 80, c53.amber, 8))
   parts.push(geo53Txt(CX + 92, CY - 52, '45°', 13, c53.amber, 'middle', '700'))
   parts.push(geo53Txt(CX, 316, 'the wheel matches itself 8 times in a full turn', 12, c53.mid, 'middle'))
@@ -2851,12 +2851,12 @@ const geo53CentreWitness = (aria: string): string => {
   const T = (p: [number, number]): [number, number] => [120 + 48 * p[0], 250 - 48 * p[1]]
   const A = T([0, 0]), B = T([5, 0]), C = T([6, 2]), D = T([1, 2]), O = T([3, 1])
   parts.push(geo53Txt(320, 22, 'THE 180° WITNESS: HALF A TURN ABOUT (3,1) MAPS IT ONTO ITSELF', 13, c53.ink, 'middle', '700'))
-  parts.push(geo53Poly([A, B, C, D], c53.panel, 0.4, c53.ink, 2.8))
+  parts.push(geo53Poly([A, B, C, D], c53.panel, 0.4, c53.ink, 2))
   parts.push(geo53Line(A[0], A[1], C[0], C[1], c53.amber, 2, '7 5'))
   parts.push(geo53Line(B[0], B[1], D[0], D[1], c53.amber, 2, '7 5'))
   parts.push(geo53Dot(O[0], O[1], c53.orange, 5))
   parts.push(geo53Txt(O[0] - 17, O[1] - 18, '(3,1)', 12, c53.orange, 'start', '700'))
-  parts.push(geo53Arc(O[0], O[1], 34, -0.5, 2.6, c53.green, 2.2))
+  parts.push(geo53Arc(O[0], O[1], 34, -0.5, 2.6, c53.green, 1.8))
   parts.push(geo53Head(O[0] + 34 * Math.cos(2.6 + 0.14), O[1] + 34 * Math.sin(2.6 + 0.14), (2.6 * 180) / Math.PI + 90, c53.green, 8))
   parts.push(geo53Txt(O[0] + 66, O[1] + 8, '180°', 12.5, c53.green, 'middle', '700'))
   parts.push(geo53Dot(A[0], A[1], c53.ink, 4)); parts.push(geo53Dot(B[0], B[1], c53.ink, 4))
@@ -2874,19 +2874,19 @@ const geo53TriCensus = (aria: string): string => {
   parts.push(geo53Txt(320, 22, 'THE TRIANGLE CENSUS: 3 LINES, 1 LINE, 0 LINES', 13, c53.ink, 'middle', '700'))
   // equilateral: 3 mirrors
   const E1: [number, number] = [60, 240], E2: [number, number] = [192, 240], E3: [number, number] = [126, 126]
-  parts.push(geo53Poly([E1, E2, E3], c53.panel, 0.4, c53.ink, 2.6))
+  parts.push(geo53Poly([E1, E2, E3], c53.panel, 0.4, c53.ink, 1.8))
   parts.push(geo53Line(E3[0], E3[1], 126, 240, c53.amber, 1.8, '6 4'))
   parts.push(geo53Line(E1[0], E1[1], 159, 183, c53.amber, 1.8, '6 4'))
   parts.push(geo53Line(E2[0], E2[1], 93, 183, c53.amber, 1.8, '6 4'))
   parts.push(geo53Txt(126, 272, 'equilateral: 3, order 3', 12, c53.ink, 'middle', '700'))
   // isosceles: 1 mirror
   const I1: [number, number] = [250, 240], I2: [number, number] = [426, 240], I3: [number, number] = [338, 108]
-  parts.push(geo53Poly([I1, I2, I3], c53.panel, 0.4, c53.ink, 2.6))
+  parts.push(geo53Poly([I1, I2, I3], c53.panel, 0.4, c53.ink, 1.8))
   parts.push(geo53Line(338, 108, 338, 240, c53.amber, 1.8, '6 4'))
   parts.push(geo53Txt(338, 272, 'isosceles: 1 line, no rotation', 12, c53.ink, 'middle', '700'))
   // scalene: nothing
   const S1: [number, number] = [450, 240], S2: [number, number] = [620, 240], S3: [number, number] = [518, 138]
-  parts.push(geo53Poly([S1, S2, S3], c53.panel, 0.4, c53.ink, 2.6))
+  parts.push(geo53Poly([S1, S2, S3], c53.panel, 0.4, c53.ink, 1.8))
   parts.push(geo53Txt(535, 272, 'scalene: nothing at all', 12, c53.red, 'middle', '700'))
   parts.push(geo53Txt(535, 290, 'sides 5, 4.24, 3.61', 11.5, c53.mid, 'middle'))
   parts.push(geo53Txt(320, 308, 'the isosceles triangle is the letter A archetype: mirror without rotation', 11.5, c53.mid, 'middle'))
@@ -2900,7 +2900,7 @@ const geo53AlphabetStrip = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo53Txt(320, 22, 'THE ALPHABET CENSUS', 13, c53.ink, 'middle', '700'))
   const cell = (x: number, y: number, ch: string, s: number, label: string[], mirror: 'vert' | 'both' | 'none', rot = false): void => {
-    parts.push(geo53Letter(ch, x + 15, y, s, c53.ink, 2.6))
+    parts.push(geo53Letter(ch, x + 15, y, s, c53.ink, 1.8))
     if (mirror === 'vert') parts.push(geo53Line(x + 30, y - 6, x + 30, y + 46 * s + 6, c53.amber, 1.6, '5 4'))
     if (mirror === 'both') {
       parts.push(geo53Line(x + 30, y - 6, x + 30, y + 46 * s + 6, c53.amber, 1.6, '5 4'))
@@ -2931,7 +2931,7 @@ const geo53FourWay = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo53Txt(320, 22, 'THE FOUR-WAY CLASSIFICATION', 13, c53.ink, 'middle', '700'))
   const box = (x: number, y: number, head: string, headColor: string, sub: string, members: string, glyph: string): void => {
-    parts.push(geo53Rect(x, y, 295, 148, c53.paper, 1, headColor, 2.2))
+    parts.push(geo53Rect(x, y, 295, 148, c53.paper, 1, headColor, 1.8))
     parts.push(geo53Txt(x + 148, y + 26, head, 12.5, headColor, 'middle', '700'))
     parts.push(geo53Txt(x + 148, y + 46, sub, 11.5, c53.ink, 'middle'))
     if (glyph === 'square') {
@@ -2954,7 +2954,7 @@ const geo53FourWay = (aria: string): string => {
     }
     parts.push(geo53Txt(x + 190, y + 96, members.split(' | ')[0], 11, c53.mid, 'middle', '400'))
     parts.push(geo53Txt(x + 190, y + 114, members.split(' | ')[1] ?? '', 11, c53.mid, 'middle', '400'))
-    if (members.split(' | ')[2]) parts.push(geo53Letter(members.split(' | ')[2], x + 110, y + 62, 1.5, c53.ink, 2.2))
+    if (members.split(' | ')[2]) parts.push(geo53Letter(members.split(' | ')[2], x + 110, y + 62, 1.5, c53.ink, 1.8))
   }
   box(15, 44, 'BOTH', c53.green, 'mirrors AND order of at least 2', 'square 4 · rectangle 2 · rhombus 2 | regular n-gons · H · I · X', 'square')
   box(330, 44, 'ONLY LINE', c53.amber, 'exactly one mirror, order 1', 'the isosceles triangle | letters A · M · T · U · V · W · Y', 'iso')
@@ -2973,11 +2973,11 @@ const geo53Fan = (aria: string): string => {
   const u = (deg: number, r: number): [number, number] => [CX + r * Math.cos((deg * Math.PI) / 180), CY + r * Math.sin((deg * Math.PI) / 180)]
   for (let k = 0; k < 5; k++) {
     const a = 90 + 72 * k
-    parts.push(geo53Poly([u(a - 14, 30), u(a, 112), u(a + 14, 30)], c53.panel2, 0.8, c53.orange, 2.2))
+    parts.push(geo53Poly([u(a - 14, 30), u(a, 112), u(a + 14, 30)], c53.panel2, 0.8, c53.orange, 1.8))
     parts.push(geo53Line(CX, CY, u(a, 104)[0], u(a, 104)[1], c53.amber, 1.4, '4 3'))
   }
   parts.push(geo53Dot(CX, CY, c53.ink, 6))
-  parts.push(geo53Arc(CX, CY, 56, (90 * Math.PI) / 180, (162 * Math.PI) / 180, c53.green, 2.4))
+  parts.push(geo53Arc(CX, CY, 56, (90 * Math.PI) / 180, (162 * Math.PI) / 180, c53.green, 1.8))
   parts.push(geo53Head(u(162, 56)[0] + 6, u(162, 56)[1] + 2, 162 + 90, c53.green, 8))
   parts.push(geo53Txt(u(126, 78)[0] + 24, u(126, 78)[1] + 4, '72°', 13, c53.green, 'middle', '700'))
   parts.push(geo53Txt(CX, 300, '5 blades · 5 matches per turn · 360/5 = 72°', 12.5, c53.mid, 'middle', '700'))
@@ -2996,7 +2996,7 @@ const geo53SweepSketch = (aria: string): string => {
   const T = (p: [number, number]): [number, number] => [140 + 40 * p[0], 250 - 40 * p[1]]
   const A = T([0, 0]), B = T([5, 0]), C = T([6, 2]), D = T([1, 2]), O = T([3, 1])
   parts.push(geo53Txt(320, 22, 'THE MIRROR SWEEP ON THE PARALLELOGRAM', 13, c53.ink, 'middle', '700'))
-  parts.push(geo53Poly([A, B, C, D], c53.panel, 0.4, c53.ink, 2.6))
+  parts.push(geo53Poly([A, B, C, D], c53.panel, 0.4, c53.ink, 1.8))
   for (let d = 0; d < 180; d += 15) {
     const t = (d * Math.PI) / 180
     const hot = d === 0 || d === 90
@@ -3020,7 +3020,7 @@ const geo53ParaContradiction = (aria: string): string => {
   const T = (p: [number, number]): [number, number] => [120 + 48 * p[0], 258 - 48 * p[1]]
   const A = T([0, 0]), B = T([5, 0]), C = T([6, 2]), D = T([1, 2])
   parts.push(geo53Txt(320, 22, 'THE CONTRADICTION DIAGRAM: A MIRROR MUST SWAP EQUAL SIDES', 13, c53.ink, 'middle', '700'))
-  parts.push(geo53Poly([A, B, C, D], c53.panel, 0.4, c53.ink, 2.8))
+  parts.push(geo53Poly([A, B, C, D], c53.panel, 0.4, c53.ink, 2))
   parts.push(geo53Line(A[0], A[1], C[0], C[1], c53.red, 2, '7 5'))
   parts.push(geo53Txt(292, 178, 'candidate mirror AC', 12, c53.red, 'middle'))
   parts.push(geo53Txt(240, 278, 'AB = 5', 12.5, c53.amber, 'middle', '700'))
@@ -3044,14 +3044,14 @@ const geo53AlphabetAnswer = (aria: string): string => {
   parts.push(geo53Txt(320, 22, 'THE ALPHABET ANSWER STRIP', 13, c53.ink, 'middle', '700'))
   const col = (x: number, head: string, hc: string, glyphs: string[], sub: string): void => {
     parts.push(geo53Txt(x, 54, head, 12, hc, 'middle', '700'))
-    glyphs.forEach((g, i) => parts.push(geo53Letter(g, x - 42 + i * 42, 70, 1.35, c53.ink, 2.2)))
+    glyphs.forEach((g, i) => parts.push(geo53Letter(g, x - 42 + i * 42, 70, 1.35, c53.ink, 1.8)))
     parts.push(geo53Txt(x, 140, sub, 11.5, c53.mid, 'middle'))
   }
   col(95, 'ONE LINE', c53.amber, ['A', 'M', 'T'], 'also U V W Y')
   col(245, 'TWO LINES + ORDER 2', c53.green, ['H', 'I', 'X'], 'the double-mirror club')
   col(405, 'ORDER 2, NO MIRROR', c53.orange, ['N', 'S', 'Z'], 'rotational only')
   col(555, 'NOTHING', c53.red, ['F', 'P', 'L'], 'also G J R')
-  parts.push(geo53Letter('O', 300, 165, 1.35, c53.ink, 2.2))
+  parts.push(geo53Letter('O', 300, 165, 1.35, c53.ink, 1.8))
   parts.push(geo53Txt(430, 195, 'O: every diameter a mirror, every angle a rotation', 11.5, c53.mid, 'middle'))
   parts.push(geo53Txt(320, 240, 'four cells, every letter placed: both · only line · only rotational · neither', 12.5, c53.ink, 'middle', '700'))
   parts.push(geo53Txt(320, 262, 'the engine verified N and Z by coordinate outline: 0 of 360 candidate mirrors, order 2', 11.5, c53.mid, 'middle'))
@@ -3066,7 +3066,7 @@ const geo53RectDiagWitness = (aria: string): string => {
   const T = (p: [number, number]): [number, number] => [140 + 40 * p[0], 250 - 40 * p[1]]
   const A = T([0, 0]), B = T([6, 0]), C = T([6, 4]), D = T([0, 4])
   parts.push(geo53Txt(323.2, 17.0, 'WHY THE RECTANGLE DIAGONAL FAILS: THE VERTEX CHASE', 13, c53.ink, 'middle', '700'))
-  parts.push(geo53Rect(140, 90, 240, 160, c53.panel, 0.4, c53.ink, 2.8))
+  parts.push(geo53Rect(140, 90, 240, 160, c53.panel, 0.4, c53.ink, 2))
   parts.push(geo53Line(A[0], A[1], C[0], C[1], c53.red, 2, '7 5'))
   parts.push(geo53Txt(282, 182, 'attempted mirror AC', 12, c53.red, 'middle'))
   const Bim = T([30 / 13, 72 / 13]), Dim = T([48 / 13, -20 / 13])
@@ -3903,7 +3903,7 @@ const geo54Txt = (
 
 const geo54Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c54.ink, w = 2.5, dash = '',
+  color = c54.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -3912,17 +3912,17 @@ const geo54Dot = (x: number, y: number, color = c54.ink, r = 4): string =>
 
 const geo54Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo54Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"/>`
 
-const geo54Circle = (cx: number, cy: number, r: number, fill: string, fillOp: number, stroke: string, sw = 2.6, dash = ''): string =>
+const geo54Circle = (cx: number, cy: number, r: number, fill: string, fillOp: number, stroke: string, sw = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo54RA = (cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 14, color = c54.ink): string =>
@@ -3961,8 +3961,8 @@ const geo54Machine = (aria: string): string => {
   parts.push(geo54Line(O[0], O[1], P(12, 0)[0], O[1], c54.amber, 1.8, '5 4'))
   parts.push(geo54Line(O[0], O[1], P(0, 9)[0], P(0, 9)[1], c54.amber, 1.8, '5 4'))
   // image triangle, then original on top
-  parts.push(geo54Poly([O, P(12, 0), P(0, 9)], c54.panel2, 0.55, c54.green, 2.6))
-  parts.push(geo54Poly([O, P(4, 0), P(0, 3)], c54.panel, 0.95, c54.mid, 2.6))
+  parts.push(geo54Poly([O, P(12, 0), P(0, 9)], c54.panel2, 0.55, c54.green, 1.8))
+  parts.push(geo54Poly([O, P(4, 0), P(0, 3)], c54.panel, 0.95, c54.mid, 1.8))
   parts.push(geo54RA(O[0], O[1], 1, 0, 0, -1, 11, c54.ink))
   // the pinned witness point
   parts.push(geo54Dot(P(2, 1)[0], P(2, 1)[1], c54.orange, 4.5))
@@ -3976,7 +3976,7 @@ const geo54Machine = (aria: string): string => {
   parts.push(geo54Txt(P(0, 3)[0] - 8, P(0, 3)[1] - 6, '(0,3)', 11.5, c54.mid, 'end'))
   parts.push(geo54Txt(P(12, 0)[0] - 6, O[1] + 16, '(12,0)', 11.5, c54.green, 'end'))
   parts.push(geo54Txt(P(0, 9)[0] - 8, P(0, 9)[1] - 6, '(0,9)', 11.5, c54.green, 'end'))
-  parts.push(geo54Arrow(262, 176, 420, 176, c54.orange, 2.2))
+  parts.push(geo54Arrow(262, 176, 420, 176, c54.orange, 1.8))
   parts.push(geo54Txt(341, 166, 'k = 3', 12.5, c54.orange, 'middle', '700'))
   parts.push(geo54Txt(300, 236, 'area 6 → 54 = 9 × 6', 12, c54.teal, 'start'))
   parts.push(geo54Txt(320, 420, 'every ray from O is kept; every distance from O is tripled', 12.5, c54.teal))
@@ -3993,9 +3993,9 @@ const geo54KFamily = (aria: string): string => {
   const P = (x: number, y: number): [number, number] => [O[0] + u * x, O[1] - u * y]
   parts.push(geo54Line(O[0], O[1], P(12, 0)[0], O[1], c54.faint, 1.4, '4 4'))
   parts.push(geo54Line(O[0], O[1], P(0, 9)[0], P(0, 9)[1], c54.faint, 1.4, '4 4'))
-  parts.push(geo54Poly([O, P(12, 0), P(0, 9)], c54.panel2, 0.5, c54.orange, 2.6))
-  parts.push(geo54Poly([O, P(4, 0), P(0, 3)], c54.sep, 0.5, c54.green, 2.4))
-  parts.push(geo54Poly([O, P(2, 0), P(0, 1.5)], c54.panel, 0.95, c54.teal, 2.6))
+  parts.push(geo54Poly([O, P(12, 0), P(0, 9)], c54.panel2, 0.5, c54.orange, 1.8))
+  parts.push(geo54Poly([O, P(4, 0), P(0, 3)], c54.sep, 0.5, c54.green, 1.8))
+  parts.push(geo54Poly([O, P(2, 0), P(0, 1.5)], c54.panel, 0.95, c54.teal, 1.8))
   parts.push(geo54RA(O[0], O[1], 1, 0, 0, -1, 10, c54.ink))
   parts.push(geo54Txt(O[0] - 12, O[1] + 16, 'O', 12.5, c54.ink, 'end', '700'))
   parts.push(geo54Txt(150, 322, 'k = 1/2', 12, c54.teal, 'start', '700'))
@@ -4025,8 +4025,8 @@ const geo54NegK = (aria: string): string => {
   parts.push(geo54Txt(P(1, 2)[0] + 10, P(1, 2)[1] - 4, '(1,2)', 11.5, c54.ink, 'start'))
   parts.push(geo54Txt(P(-2, -4)[0] - 10, P(-2, -4)[1] + 16, '(−2,−4)', 11.5, c54.orange, 'end'))
   // a small flag triangle and its half-turned image
-  parts.push(geo54Poly([P(1, 0), P(2, 0), P(1, 1)], c54.panel, 0.9, c54.teal, 2.4))
-  parts.push(geo54Poly([P(-2, 0), P(-4, 0), P(-2, -2)], c54.panel2, 0.9, c54.green, 2.4))
+  parts.push(geo54Poly([P(1, 0), P(2, 0), P(1, 1)], c54.panel, 0.9, c54.teal, 1.8))
+  parts.push(geo54Poly([P(-2, 0), P(-4, 0), P(-2, -2)], c54.panel2, 0.9, c54.green, 1.8))
   parts.push(geo54Txt(P(1.5, 0.5)[0] + 14, P(1.5, 0.5)[1], 'a small flag', 11.5, c54.teal, 'start'))
   parts.push(geo54Txt(P(-3, -1)[0] - 14, P(-3, -1)[1] + 4, 'its image', 11.5, c54.green, 'end'))
   parts.push(geo54Txt(O[0] + 10, O[1] + 16, 'O', 12.5, c54.ink, 'start', '700'))
@@ -4046,7 +4046,7 @@ const geo54Lines = (aria: string): string => {
   const OL: [number, number] = [100, 296], uL = 30
   const PL = (x: number, y: number): [number, number] => [OL[0] + uL * x, OL[1] - uL * y]
   parts.push(geo54Line(56, 318, 290, 84, c54.faint, 1.4))
-  parts.push(geo54Line(OL[0], OL[1], PL(3.6, 7.2)[0], PL(3.6, 7.2)[1], c54.mid, 2.6))
+  parts.push(geo54Line(OL[0], OL[1], PL(3.6, 7.2)[0], PL(3.6, 7.2)[1], c54.mid, 1.8))
   parts.push(geo54Dot(PL(1, 2)[0], PL(1, 2)[1], c54.ink, 4.5))
   parts.push(geo54Dot(PL(3, 6)[0], PL(3, 6)[1], c54.orange, 4.5))
   parts.push(geo54Txt(OL[0] - 10, OL[1] + 16, 'O', 12.5, c54.ink, 'end', '700'))
@@ -4058,8 +4058,8 @@ const geo54Lines = (aria: string): string => {
   const OR: [number, number] = [380, 268], uR = 24
   const PR = (x: number, y: number): [number, number] => [OR[0] + uR * x, OR[1] - uR * y]
   parts.push(geo54Line(OR[0] - 14, OR[1] + 10, OR[0] + 6, OR[1] - 38, c54.faint, 1.4, '3 4'))
-  parts.push(geo54Line(PR(0, 1)[0] - 20, PR(0, 1)[1] + 40, PR(1, 3)[0] + 14, PR(1, 3)[1] - 28, c54.mid, 2.6))
-  parts.push(geo54Line(PR(0, 3)[0] - 30, PR(0, 3)[1] - 4, PR(3, 9)[0] + 4, PR(3, 9)[1] - 6, c54.green, 2.6, '7 5'))
+  parts.push(geo54Line(PR(0, 1)[0] - 20, PR(0, 1)[1] + 40, PR(1, 3)[0] + 14, PR(1, 3)[1] - 28, c54.mid, 1.8))
+  parts.push(geo54Line(PR(0, 3)[0] - 30, PR(0, 3)[1] - 4, PR(3, 9)[0] + 4, PR(3, 9)[1] - 6, c54.green, 1.8, '7 5'))
   parts.push(geo54Dot(PR(0, 1)[0], PR(0, 1)[1], c54.ink, 4.5))
   parts.push(geo54Dot(PR(1, 3)[0], PR(1, 3)[1], c54.ink, 4.5))
   parts.push(geo54Dot(PR(0, 3)[0], PR(0, 3)[1], c54.orange, 4.5))
@@ -4106,13 +4106,13 @@ const geo54AreaGrid = (aria: string): string => {
 const geo54RectFail = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo54Txt(320, 22, 'THE HONEST FAILURE: 2×6 AGAINST 3×4', 13, c54.ink, 'middle', '700'))
-  parts.push(geo54Rect(100, 90, 52, 156, c54.panel, 0.8, c54.mid, 2.4))
+  parts.push(geo54Rect(100, 90, 52, 156, c54.panel, 0.8, c54.mid, 1.8))
   parts.push(geo54Txt(126, 172, '2×6', 13, c54.ink, 'middle', '700'))
   parts.push(geo54Txt(126, 266, 'short/long = 2/6 = 1/3', 11.5, c54.mid))
-  parts.push(geo54Rect(300, 138, 78, 104, c54.panel2, 0.8, c54.teal, 2.4))
+  parts.push(geo54Rect(300, 138, 78, 104, c54.panel2, 0.8, c54.teal, 1.8))
   parts.push(geo54Txt(339, 192, '3×4', 13, c54.ink, 'middle', '700'))
   parts.push(geo54Txt(339, 266, 'short/long = 3/4', 11.5, c54.teal))
-  parts.push(geo54Arrow(170, 170, 285, 170, c54.amber, 2.2))
+  parts.push(geo54Arrow(170, 170, 285, 170, c54.amber, 1.8))
   parts.push(geo54Txt(227, 158, 'k = ?', 12.5, c54.amber, 'middle', '700'))
   parts.push(geo54Txt(320, 292, 'same angles, same area 12 — the ratio test still refuses', 12, c54.teal))
   parts.push(geo54Txt(320, 320, 'walk one onto the other: 2/3, 3/2, 2/3, 3/2 — TWO values, no single k', 12.5, c54.ink, 'middle', '700'))
@@ -4127,10 +4127,10 @@ const geo54Family13 = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo54Txt(320, 22, 'THE HONEST 1 : 3 FAMILY — ONE KNOB, FOUR SIZES', 13, c54.ink, 'middle', '700'))
   const O: [number, number] = [150, 395], u = 22
-  parts.push(geo54Rect(O[0], O[1] - 15 * u, 5 * u, 15 * u, c54.panel2, 0.55, c54.orange, 2.6))
-  parts.push(geo54Rect(O[0], O[1] - 12 * u, 4 * u, 12 * u, c54.panel, 0.6, c54.green, 2.4))
-  parts.push(geo54Rect(O[0], O[1] - 9 * u, 3 * u, 9 * u, c54.panel, 0.8, c54.teal, 2.4))
-  parts.push(geo54Rect(O[0], O[1] - 3 * u, 1 * u, 3 * u, c54.panel, 1, c54.mid, 2.6))
+  parts.push(geo54Rect(O[0], O[1] - 15 * u, 5 * u, 15 * u, c54.panel2, 0.55, c54.orange, 1.8))
+  parts.push(geo54Rect(O[0], O[1] - 12 * u, 4 * u, 12 * u, c54.panel, 0.6, c54.green, 1.8))
+  parts.push(geo54Rect(O[0], O[1] - 9 * u, 3 * u, 9 * u, c54.panel, 0.8, c54.teal, 1.8))
+  parts.push(geo54Rect(O[0], O[1] - 3 * u, 1 * u, 3 * u, c54.panel, 1, c54.mid, 1.8))
   const leaders: Array<[number, string, string]> = [
     [O[1] - 15 * u, 'k = 5: 5 × 15 (area 75)', c54.orange],
     [O[1] - 12 * u, 'k = 4: 4 × 12 (area 48)', c54.green],
@@ -4155,10 +4155,10 @@ const geo54Shadow = (aria: string): string => {
   parts.push(geo54Txt(320, 44, 'one dilation, centre O at the shadow tip: k = 18/2.4 = 7.5', 12, c54.teal))
   const O: [number, number] = [30, 392], s = 26
   const W = (x: number, y: number): [number, number] => [O[0] + s * x, O[1] - s * y]
-  parts.push(geo54Line(20, O[1], 566, O[1], c54.ink, 2.2))
+  parts.push(geo54Line(20, O[1], 566, O[1], c54.ink, 1.8))
   parts.push(geo54Line(O[0], O[1], W(18, 12.75)[0], W(18, 12.75)[1], c54.amber, 1.8, '6 5'))
-  parts.push(geo54Line(W(2.4, 0)[0], W(2.4, 0)[1], W(2.4, 1.7)[0], W(2.4, 1.7)[1], c54.mid, 5, ''))
-  parts.push(geo54Line(W(18, 0)[0], W(18, 0)[1], W(18, 12.75)[0], W(18, 12.75)[1], c54.green, 6, ''))
+  parts.push(geo54Line(W(2.4, 0)[0], W(2.4, 0)[1], W(2.4, 1.7)[0], W(2.4, 1.7)[1], c54.mid, 1.8, ''))
+  parts.push(geo54Line(W(18, 0)[0], W(18, 0)[1], W(18, 12.75)[0], W(18, 12.75)[1], c54.green, 1.8, ''))
   parts.push(geo54Dot(O[0], O[1], c54.orange, 5))
   parts.push(geo54Dot(W(2.4, 1.7)[0], W(2.4, 1.7)[1], c54.mid, 4))
   parts.push(geo54Dot(W(18, 12.75)[0], W(18, 12.75)[1], c54.green, 4))
@@ -4180,10 +4180,10 @@ const geo54Altitude = (aria: string): string => {
   const u = 36
   const A: [number, number] = [240, 390], B: [number, number] = [240 + 3 * u, 390], C: [number, number] = [240, 390 - 4 * u]
   const F: [number, number] = [240 + 1.92 * u, 390 - 1.44 * u]
-  parts.push(geo54Poly([A, B, C], c54.panel, 0.5, c54.mid, 2.6))
+  parts.push(geo54Poly([A, B, C], c54.panel, 0.5, c54.mid, 1.8))
   parts.push(geo54Poly([A, B, F], c54.panel, 0.85, c54.teal, 2))
   parts.push(geo54Poly([A, F, C], c54.panel2, 0.85, c54.green, 2))
-  parts.push(geo54Line(A[0], A[1], F[0], F[1], c54.orange, 2.4, '6 4'))
+  parts.push(geo54Line(A[0], A[1], F[0], F[1], c54.orange, 1.8, '6 4'))
   parts.push(geo54RA(A[0], A[1], 1, 0, 0, -1, 11, c54.ink))
   parts.push(geo54RA(F[0], F[1], -0.6, -0.8, 0.8, -0.6, 10, c54.ink))
   parts.push(geo54Txt(A[0] - 12, A[1] + 16, 'A', 12.5, c54.ink, 'end', '700'))
@@ -4210,8 +4210,8 @@ const geo54Similitude = (aria: string): string => {
   parts.push(geo54Txt(320, 22, 'THE DOORSTEP: TWO CENTRES OF SIMILITUDE', 13, c54.ink, 'middle', '700'))
   const S = 28, OY = 215
   const W = (x: number): number => 8 + (x + 5) * S
-  parts.push(geo54Circle(W(0), OY, 2 * S, c54.panel, 0.6, c54.mid, 2.6))
-  parts.push(geo54Circle(W(10), OY, 6 * S, c54.white, 0, c54.green, 2.6))
+  parts.push(geo54Circle(W(0), OY, 2 * S, c54.panel, 0.6, c54.mid, 1.8))
+  parts.push(geo54Circle(W(10), OY, 6 * S, c54.white, 0, c54.green, 1.8))
   parts.push(geo54Line(W(-5), OY, W(16), OY, c54.faint, 1.4, '4 4'))
   parts.push(geo54Arrow(W(0) + 8, OY - 8, W(10) - 10, OY - 8, c54.amber, 2))
   parts.push(geo54Txt((W(0) + W(10)) / 2, OY - 14, 'k = +3 maps O1 onto O2', 12, c54.amber, 'middle', '700'))
@@ -4237,8 +4237,8 @@ const geo54Foreign = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo54Txt(320, 22, 'CONSTRUCTION: D AT CENTRE (1,1) WITH k = 2 AT (3,5)', 13, c54.ink, 'middle', '700'))
   parts.push(geo54Line(120, 300, 255, 165, c54.faint, 1.4, '4 4'))
-  parts.push(geo54Arrow(120, 300, 180, 240, c54.amber, 2.2))
-  parts.push(geo54Arrow(120, 300, 240, 180, c54.teal, 2.2))
+  parts.push(geo54Arrow(120, 300, 180, 240, c54.amber, 1.8))
+  parts.push(geo54Arrow(120, 300, 240, 180, c54.teal, 1.8))
   parts.push(geo54Dot(120, 300, c54.ink, 4.5))
   parts.push(geo54Dot(180, 240, c54.ink, 4.5))
   parts.push(geo54Dot(240, 180, c54.orange, 4.5))
@@ -4261,8 +4261,8 @@ const geo54ShadowSol = (aria: string): string => {
   const W = (x: number, y: number): [number, number] => [O[0] + s * x, O[1] - s * y]
   parts.push(geo54Line(20, O[1], 560, O[1], c54.ink, 2))
   parts.push(geo54Line(O[0], O[1], W(18, 12.75)[0], W(18, 12.75)[1], c54.amber, 1.6, '5 4'))
-  parts.push(geo54Line(W(2.4, 0)[0], W(2.4, 0)[1], W(2.4, 1.7)[0], W(2.4, 1.7)[1], c54.mid, 4))
-  parts.push(geo54Line(W(18, 0)[0], W(18, 0)[1], W(18, 12.75)[0], W(18, 12.75)[1], c54.green, 5))
+  parts.push(geo54Line(W(2.4, 0)[0], W(2.4, 0)[1], W(2.4, 1.7)[0], W(2.4, 1.7)[1], c54.mid, 1.8))
+  parts.push(geo54Line(W(18, 0)[0], W(18, 0)[1], W(18, 12.75)[0], W(18, 12.75)[1], c54.green, 1.8))
   parts.push(geo54Dot(O[0], O[1], c54.orange, 4.5))
   parts.push(geo54Dot(W(2.4, 1.7)[0], W(2.4, 1.7)[1], c54.mid, 3.5))
   parts.push(geo54Dot(W(18, 12.75)[0], W(18, 12.75)[1], c54.green, 3.5))
@@ -4283,8 +4283,8 @@ const geo54SimSol = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo54Txt(320, 22, 'THE TWO CENTRES IN ONE PICTURE', 13, c54.ink, 'middle', '700'))
   parts.push(geo54Line(40, 180, 600, 180, c54.faint, 1.4, '4 4'))
-  parts.push(geo54Circle(127.5, 180, 35, c54.panel, 0.6, c54.mid, 2.4))
-  parts.push(geo54Circle(312.5, 180, 105, c54.white, 0, c54.green, 2.4))
+  parts.push(geo54Circle(127.5, 180, 35, c54.panel, 0.6, c54.mid, 1.8))
+  parts.push(geo54Circle(312.5, 180, 105, c54.white, 0, c54.green, 1.8))
   parts.push(geo54Dot(40, 180, c54.red, 5))
   parts.push(geo54Dot(127.5, 180, c54.ink, 5))
   parts.push(geo54Dot(181, 180, c54.orange, 5))
@@ -4330,9 +4330,9 @@ const geo54AreaBars = (aria: string): string => {
 const geo54Walk = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo54Txt(320, 22, 'THE WALKING AUDIT: 2/3, 3/2, 2/3, 3/2', 13, c54.ink, 'middle', '700'))
-  parts.push(geo54Rect(120, 60, 48, 144, c54.panel, 0.8, c54.mid, 2.4))
+  parts.push(geo54Rect(120, 60, 48, 144, c54.panel, 0.8, c54.mid, 1.8))
   parts.push(geo54Txt(144, 136, '2×6', 12.5, c54.ink, 'middle', '700'))
-  parts.push(geo54Rect(420, 84, 72, 96, c54.panel2, 0.8, c54.teal, 2.4))
+  parts.push(geo54Rect(420, 84, 72, 96, c54.panel2, 0.8, c54.teal, 1.8))
   parts.push(geo54Txt(456, 136, '3×4', 12.5, c54.ink, 'middle', '700'))
   parts.push(geo54Arrow(180, 90, 410, 90, c54.amber, 2))
   parts.push(geo54Txt(295, 80, 'side 2 → 3: ratio 2/3', 12, c54.amber, 'middle'))
@@ -4349,8 +4349,8 @@ const geo54Walk = (aria: string): string => {
 const geo54Centre = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo54Txt(320, 22, 'RECOVERING A HIDDEN CENTRE AT k = 2', 13, c54.ink, 'middle', '700'))
-  parts.push(geo54Arrow(140, 240, 276, 172, c54.amber, 2.2))
-  parts.push(geo54Arrow(140, 240, 412, 104, c54.teal, 2.2))
+  parts.push(geo54Arrow(140, 240, 276, 172, c54.amber, 1.8))
+  parts.push(geo54Arrow(140, 240, 412, 104, c54.teal, 1.8))
   parts.push(geo54Dot(140, 240, c54.ink, 4.5))
   parts.push(geo54Dot(276, 172, c54.ink, 4.5))
   parts.push(geo54Dot(412, 104, c54.orange, 4.5))

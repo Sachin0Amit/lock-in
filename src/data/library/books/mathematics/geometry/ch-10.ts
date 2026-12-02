@@ -67,7 +67,7 @@ const geo101Txt = (
 
 const geo101Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c101.ink, w = 2.5, dash = '',
+  color = c101.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -76,23 +76,23 @@ const geo101Dot = (x: number, y: number, color = c101.ink, r = 4): string =>
 
 const geo101Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo101Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4, dash = '',
+  fill: string, fillOp: number, stroke: string, sw = 1.8, dash = '',
 ): string =>
   `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo101Ell = (
   cx: number, cy: number, rx: number, ry: number,
-  fill = 'none', fillOp = 0, stroke = c101.mid, sw = 2.4, dash = '',
+  fill = 'none', fillOp = 0, stroke = c101.mid, sw = 1.8, dash = '',
 ): string =>
   `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
-const geo101Circ = (cx: number, cy: number, r: number, color = c101.mid, w = 2.6, dash = ''): string =>
+const geo101Circ = (cx: number, cy: number, r: number, color = c101.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo101RA = (
@@ -117,12 +117,12 @@ const geo101FigB1 = (): string => {
   // panel A: horizontal cut
   const ax = 110
   parts.push(geo101Txt(ax, 40, 'A. horizontal cuts', 12, c101.mid, 'middle', '700'))
-  parts.push(geo101Ell(ax, top, r, ry, '', 0, c101.mid, 2.2))
-  parts.push(geo101Ell(ax, bot, r, ry, '', 0, c101.mid, 2.2))
-  parts.push(geo101Line(ax - r, top, ax - r, bot, c101.mid, 2.2))
-  parts.push(geo101Line(ax + r, top, ax + r, bot, c101.mid, 2.2))
+  parts.push(geo101Ell(ax, top, r, ry, '', 0, c101.mid, 1.8))
+  parts.push(geo101Ell(ax, bot, r, ry, '', 0, c101.mid, 1.8))
+  parts.push(geo101Line(ax - r, top, ax - r, bot, c101.mid, 1.8))
+  parts.push(geo101Line(ax + r, top, ax + r, bot, c101.mid, 1.8))
   const sA = (top + bot) / 2
-  parts.push(geo101Ell(ax, sA, r, ry, c101.panel, 0.9, c101.teal, 2.4, '5 4'))
+  parts.push(geo101Ell(ax, sA, r, ry, c101.panel, 0.9, c101.teal, 1.8, '5 4'))
   parts.push(geo101Line(ax - r, sA, ax + r, sA, c101.teal, 1.6, '2 3'))
   parts.push(geo101Txt(ax, 182, 'every horizontal slice is the', 11, c101.teal))
   parts.push(geo101Txt(ax, 198, 'base again: a disc of radius 5', 11, c101.teal))
@@ -130,7 +130,7 @@ const geo101FigB1 = (): string => {
   // panel B: vertical cut through the axis
   const bx = 350
   parts.push(geo101Txt(bx, 40, 'B. cut through the axis', 12, c101.mid, 'middle', '700'))
-  parts.push(geo101Rect(bx - r, top, 2 * r, h, c101.panel, 0.75, c101.mid, 2.4))
+  parts.push(geo101Rect(bx - r, top, 2 * r, h, c101.panel, 0.75, c101.mid, 1.8))
   parts.push(geo101Line(bx, top - 4, bx, bot + 4, c101.faint, 1.6, '3 4'))
   parts.push(geo101Txt(bx, 182, 'the axial plane meets a rectangle', 11, c101.teal))
   parts.push(geo101Txt(bx, 198, '2r × h = 10 × 12, full height', 11, c101.teal))
@@ -143,7 +143,7 @@ const geo101FigB1 = (): string => {
   parts.push(geo101Ell(cx, top, r, ry, '', 0, c101.faint, 1.6, '4 4'))
   parts.push(geo101Ell(cx, bot, r, ry, '', 0, c101.faint, 1.6, '4 4'))
   const half = 4 * u // chord half-width 2√(5² − 3²)/2 = 4 units
-  parts.push(geo101Rect(cx - half, top, 2 * half, h, c101.panel2, 0.85, c101.orange, 2.4))
+  parts.push(geo101Rect(cx - half, top, 2 * half, h, c101.panel2, 0.85, c101.orange, 1.8))
   parts.push(geo101Line(cx, top - 4, cx, bot + 4, c101.faint, 1.6, '3 4'))
   parts.push(geo101Line(cx + 3 * u, top + 2, cx + 3 * u, bot - 2, c101.red, 1.6, '2 3'))
   parts.push(geo101Txt(cx, 182, 'at distance d = 3 the chord is', 11, c101.orange))
@@ -166,19 +166,19 @@ const geo101FigB2 = (): string => {
   const u = 14
   const ax = 240, apexY = 64, baseY = apexY + 12 * u, R = 6 * u
   parts.push(geo101Txt(380, 20, 'THE CONE SLICE MACHINE — r = 6, h = 12, TRUE TO SCALE', 13, c101.ink, 'middle', '700'))
-  parts.push(geo101Poly([[ax, apexY], [ax - R, baseY], [ax + R, baseY]], c101.panel, 0.4, c101.mid, 2.6))
-  parts.push(geo101Ell(ax, baseY, R, 14, c101.panel, 0.85, c101.mid, 2.4))
+  parts.push(geo101Poly([[ax, apexY], [ax - R, baseY], [ax + R, baseY]], c101.panel, 0.4, c101.mid, 1.8))
+  parts.push(geo101Ell(ax, baseY, R, 14, c101.panel, 0.85, c101.mid, 1.8))
   parts.push(geo101Line(ax, apexY - 8, ax, baseY, c101.faint, 1.6, '3 4'))
   // the slices at y = 3, 6, 9 (screen y = baseY − y·u), radii 4.5, 3, 1.5
   const slice = (y: number): number => baseY - y * u
   const rad = (y: number): number => (6 * (12 - y) * u) / 12
   for (const y of [3, 6, 9]) {
-    parts.push(geo101Line(ax - rad(y), slice(y), ax + rad(y), slice(y), c101.teal, 2.8))
+    parts.push(geo101Line(ax - rad(y), slice(y), ax + rad(y), slice(y), c101.teal, 2))
     parts.push(geo101Dot(ax - rad(y), slice(y), c101.teal, 3), geo101Dot(ax + rad(y), slice(y), c101.teal, 3))
     parts.push(geo101RA(ax, slice(y), 0, 1, 1, 0, 9, c101.red))
   }
   // the similar-triangle legs at y = 6: vertical h − y = 6 along the axis
-  parts.push(geo101Line(ax, apexY, ax, slice(6), c101.amber, 2.4, '5 4'))
+  parts.push(geo101Line(ax, apexY, ax, slice(6), c101.amber, 1.8, '5 4'))
   parts.push(geo101Txt(150, 110, 'h − y = 6', 11, c101.amber))
   parts.push(geo101Line(162, 114, ax - 4, slice(6) - 16, c101.amber, 1.4, '2 3'))
   // labels with leaders, right side
@@ -221,12 +221,12 @@ const geo101FigB3 = (): string => {
     [540, 10, '2.25π ≈ 7.0685835', 'y = 9, r = 1.5'],
   ]
   for (const [x, hgt, val, lab] of bars) {
-    parts.push(geo101Rect(x, base - hgt, 120, hgt, c101.sep, 0.9, c101.mid, 2.2))
+    parts.push(geo101Rect(x, base - hgt, 120, hgt, c101.sep, 0.9, c101.mid, 1.8))
     parts.push(geo101Txt(x + 60, base - hgt - 8, val, 11.5, c101.ink, 'middle', '700'))
     parts.push(geo101Txt(x + 60, base + 18, lab.split(',')[0], 11.5, c101.teal))
     parts.push(geo101Txt(x + 60, base + 34, lab.split(',')[1], 11.5, c101.amber))
   }
-  parts.push(geo101Line(70, base, 700, base, c101.ink, 2.2))
+  parts.push(geo101Line(70, base, 700, base, c101.ink, 1.8))
   return geo101Svg(
     760, 306,
     'Bar chart of cone slice areas at heights 0, 3, 6 and 9',
@@ -246,16 +246,16 @@ const geo101FigB4 = (): string => {
   const d = 3 * u, rho = 4 * u
   const fy = cy - d, px = cx + rho
   parts.push(geo101Txt(380, 20, 'THE SPHERE SLICE LAW — R = 5, d = 3, ρ = 4, TRUE TO SCALE', 13, c101.ink, 'middle', '700'))
-  parts.push(geo101Circ(cx, cy, R, c101.mid, 2.6))
+  parts.push(geo101Circ(cx, cy, R, c101.mid, 1.8))
   parts.push(geo101Line(cx - R, cy, cx + R, cy, c101.faint, 1.4, '3 4'))
   parts.push(geo101Line(cx, cy - R, cx, cy + R, c101.faint, 1.4, '3 4'))
   // the slice: a circle of radius ρ = 4 seen edge-on (flattened ellipse) at height d = 3
-  parts.push(geo101Ell(cx, fy, rho, 16, c101.panel, 0.55, c101.teal, 2.2, '4 4'))
-  parts.push(geo101Line(cx - rho, fy, cx + rho, fy, c101.teal, 2.8))
+  parts.push(geo101Ell(cx, fy, rho, 16, c101.panel, 0.55, c101.teal, 1.8, '4 4'))
+  parts.push(geo101Line(cx - rho, fy, cx + rho, fy, c101.teal, 2))
   // the centre–foot–point right triangle
-  parts.push(geo101Line(cx, cy, cx, fy, c101.amber, 2.8))
-  parts.push(geo101Line(cx, fy, px, fy, c101.orange, 2.8))
-  parts.push(geo101Line(cx, cy, px, fy, c101.red, 2.8))
+  parts.push(geo101Line(cx, cy, cx, fy, c101.amber, 2))
+  parts.push(geo101Line(cx, fy, px, fy, c101.orange, 2))
+  parts.push(geo101Line(cx, cy, px, fy, c101.red, 2))
   parts.push(geo101RA(cx, fy, 0, 1, 1, 0, 12, c101.red))
   parts.push(geo101Dot(cx, cy, c101.red, 4.5), geo101Dot(cx, fy, c101.amber, 3.5), geo101Dot(px, fy, c101.orange, 4))
   parts.push(geo101Txt(cx - 12, cy + 16, 'C', 12.5, c101.red, 'middle', '700'))
@@ -283,15 +283,15 @@ const geo101FigB5 = (): string => {
   const u = 26
   const cx = 280, cy = 180, R = 5 * u
   parts.push(geo101Txt(380, 20, 'GREAT AND SMALL CIRCLES ON THE SPHERE R = 5', 13, c101.ink, 'middle', '700'))
-  parts.push(geo101Circ(cx, cy, R, c101.mid, 2.6))
+  parts.push(geo101Circ(cx, cy, R, c101.mid, 1.8))
   parts.push(geo101Line(cx, cy - R, cx, cy + R, c101.faint, 1.4, '3 4'))
   // great circle: through the centre, radius R
-  parts.push(geo101Ell(cx, cy, R, 30, c101.panel, 0.45, c101.mid, 2.8))
+  parts.push(geo101Ell(cx, cy, R, 30, c101.panel, 0.45, c101.mid, 2))
   parts.push(geo101Dot(cx, cy, c101.red, 4.5))
   // small circles at d = 3 (ρ = 4) and d = 4 (ρ = 3)
   const y3 = cy - 3 * u, y4 = cy - 4 * u
-  parts.push(geo101Ell(cx, y3, 4 * u, 24, 'none', 0, c101.teal, 2.4, '5 4'))
-  parts.push(geo101Ell(cx, y4, 3 * u, 18, 'none', 0, c101.orange, 2.2, '5 4'))
+  parts.push(geo101Ell(cx, y3, 4 * u, 24, 'none', 0, c101.teal, 1.8, '5 4'))
+  parts.push(geo101Ell(cx, y4, 3 * u, 18, 'none', 0, c101.orange, 1.8, '5 4'))
   parts.push(geo101Dot(cx, y3, c101.teal, 3), geo101Dot(cx, y4, c101.orange, 3))
   parts.push(geo101Txt(440, 184, 'great circle: d = 0, ρ = R = 5', 12, c101.mid, 'start', '700'))
   parts.push(geo101Txt(440, 210, 'the plane through the centre — the full diameter', 10.5, c101.mid, 'start'))
@@ -315,26 +315,26 @@ const geo101FigB6 = (): string => {
   const parts: string[] = []
   const ax = 200, apexY = 60, baseY = 300, R = 130
   parts.push(geo101Txt(380, 20, 'ONE CONE, FOUR PLANES, FOUR CURVES — THE CONIC SECTIONS', 13, c101.ink, 'middle', '700'))
-  parts.push(geo101Poly([[ax, apexY], [ax - R, baseY], [ax + R, baseY]], c101.panel, 0.35, c101.mid, 2.6))
+  parts.push(geo101Poly([[ax, apexY], [ax - R, baseY], [ax + R, baseY]], c101.panel, 0.35, c101.mid, 1.8))
   parts.push(geo101Ell(ax, baseY, R, 20, 'none', 0, c101.faint, 1.6, '4 4'))
   parts.push(geo101Line(ax, apexY - 20, ax, baseY + 30, c101.faint, 1.4, '3 4'))
   parts.push(geo101Txt(ax + 8, apexY - 24, 'axis', 10.5, c101.faint, 'start'))
   // circle: horizontal cut at y = 200 (half-width (200−60)/240·130 = 75.8)
   const hw = (y: number): number => ((y - apexY) / (baseY - apexY)) * R
-  parts.push(geo101Line(ax - hw(200), 200, ax + hw(200), 200, c101.teal, 2.8))
+  parts.push(geo101Line(ax - hw(200), 200, ax + hw(200), 200, c101.teal, 2))
   parts.push(geo101Line(ax + hw(200), 200, 340, 188, c101.faint, 1.4))
   parts.push(geo101Txt(348, 192, 'circle — plane perpendicular to the axis', 11.5, c101.teal, 'start', '700'))
   // ellipse: gentle incline, left side at y = 180 to right side at y = 240 (slope ≈ 20°)
-  parts.push(geo101Line(ax - hw(180), 180, ax + hw(240), 240, c101.amber, 2.8))
+  parts.push(geo101Line(ax - hw(180), 180, ax + hw(240), 240, c101.amber, 2))
   parts.push(geo101Line(ax + hw(240), 240, 340, 246, c101.faint, 1.4))
   parts.push(geo101Txt(348, 250, 'ellipse — a gentle incline', 11.5, c101.amber, 'start', '700'))
   // parabola: parallel to the right generator (slope 240/130), from left side at y = 140
   const xL = ax - hw(140)
-  parts.push(geo101Line(xL, 140, xL + 160 * (R / (baseY - apexY)), 300, c101.orange, 2.8))
+  parts.push(geo101Line(xL, 140, xL + 160 * (R / (baseY - apexY)), 300, c101.orange, 2))
   parts.push(geo101Line(xL + 160 * (R / (baseY - apexY)), 300, 340, 304, c101.faint, 1.4))
   parts.push(geo101Txt(348, 308, 'parabola — parallel to a generator', 11.5, c101.orange, 'start', '700'))
   // hyperbola branch: steeper than every generator — a vertical plane left of the axis
-  parts.push(geo101Line(120, 140, 120, 345, c101.red, 2.8))
+  parts.push(geo101Line(120, 140, 120, 345, c101.red, 2))
   parts.push(geo101Line(120, 345, 138, 364, c101.faint, 1.4))
   parts.push(geo101Txt(146, 368, 'hyperbola branch — steeper than every generator', 11.5, c101.red, 'start', '700'))
   parts.push(geo101Txt(380, 384, 'named honestly here; their equations belong to Coordinate Geometry', 11, c101.ink))
@@ -357,17 +357,17 @@ const geo101FigB7 = (): string => {
   const top = 70, bot = top + hgt
   parts.push(geo101Txt(380, 20, 'CAVALIERI’S EXPERIMENT — SAME BASE, SAME HEIGHT, SAME SLICES', 13, c101.ink, 'middle', '700'))
   // right prism: the rectangle
-  parts.push(geo101Rect(90, top, base, hgt, c101.panel, 0.55, c101.mid, 2.6))
-  parts.push(geo101Line(90, bot, 90 + base, bot, c101.ink, 3))
+  parts.push(geo101Rect(90, top, base, hgt, c101.panel, 0.55, c101.mid, 1.8))
+  parts.push(geo101Line(90, bot, 90 + base, bot, c101.ink, 2))
   // oblique prism: the parallelogram sheared 4 units to the right
-  parts.push(geo101Poly([[330, bot], [330 + base, bot], [330 + base + shear, top], [330 + shear, top]], c101.panel2, 0.55, c101.amber, 2.6))
-  parts.push(geo101Line(330, bot, 330 + base, bot, c101.ink, 3))
+  parts.push(geo101Poly([[330, bot], [330 + base, bot], [330 + base + shear, top], [330 + shear, top]], c101.panel2, 0.55, c101.amber, 1.8))
+  parts.push(geo101Line(330, bot, 330 + base, bot, c101.ink, 2))
   // equal-height slice lines at 2, 4, 6 units above the base
   for (const k of [2, 4, 6]) {
     const y = bot - k * u
     const x0 = 330 + ((bot - y) / hgt) * shear
-    parts.push(geo101Line(90, y, 90 + base, y, c101.teal, 2.2, '5 4'))
-    parts.push(geo101Line(x0, y, x0 + base, y, c101.teal, 2.2, '5 4'))
+    parts.push(geo101Line(90, y, 90 + base, y, c101.teal, 1.8, '5 4'))
+    parts.push(geo101Line(x0, y, x0 + base, y, c101.teal, 1.8, '5 4'))
   }
   parts.push(geo101Txt(80, (top + bot) / 2, 'h = 8', 11.5, c101.teal, 'end'))
   parts.push(geo101Txt(129, 196, 'right prism', 12, c101.mid, 'middle', '700'))
@@ -399,13 +399,13 @@ const geo101FigS1 = (): string => {
   const u = 12
   const ax = 150, apexY = 64, baseY = apexY + 12 * u, R = 6 * u
   parts.push(geo101Txt(380, 20, 'THE WITNESS TABLE AS A PICTURE — CONE r = 6, h = 12', 13, c101.ink, 'middle', '700'))
-  parts.push(geo101Poly([[ax, apexY], [ax - R, baseY], [ax + R, baseY]], c101.panel, 0.4, c101.mid, 2.4))
-  parts.push(geo101Ell(ax, baseY, R, 11, c101.panel, 0.85, c101.mid, 2.2))
+  parts.push(geo101Poly([[ax, apexY], [ax - R, baseY], [ax + R, baseY]], c101.panel, 0.4, c101.mid, 1.8))
+  parts.push(geo101Ell(ax, baseY, R, 11, c101.panel, 0.85, c101.mid, 1.8))
   parts.push(geo101Line(ax, apexY, ax, baseY, c101.faint, 1.4, '3 4'))
   const slice = (y: number): number => baseY - y * u
   const rad = (y: number): number => (6 * (12 - y) * u) / 12
   for (const y of [3, 6, 9]) {
-    parts.push(geo101Line(ax - rad(y), slice(y), ax + rad(y), slice(y), c101.teal, 2.6))
+    parts.push(geo101Line(ax - rad(y), slice(y), ax + rad(y), slice(y), c101.teal, 1.8))
     parts.push(geo101Txt(ax, slice(y) - 6, `y = ${y}`, 10, c101.teal))
   }
   parts.push(geo101Txt(ax, baseY + 26, 'witness cone: r = 6, h = 12', 11, c101.ink))
@@ -448,19 +448,19 @@ const geo101FigS2 = (): string => {
   const cx = 230, cy = 200, R = 5 * u
   const fy = cy - 3 * u, fy4 = cy - 4 * u
   parts.push(geo101Txt(380, 20, 'THE 3-4-5 SLICE WITH THE FOOT CONSTRUCTION — R = 5', 13, c101.ink, 'middle', '700'))
-  parts.push(geo101Circ(cx, cy, R, c101.mid, 2.6))
+  parts.push(geo101Circ(cx, cy, R, c101.mid, 1.8))
   parts.push(geo101Line(cx - R, cy, cx + R, cy, c101.faint, 1.4, '3 4'))
   parts.push(geo101Line(cx, cy - R, cx, cy + R, c101.faint, 1.4, '3 4'))
   // slice at d = 3: solid, ρ = 4
-  parts.push(geo101Ell(cx, fy, 4 * u, 16, c101.panel, 0.5, c101.teal, 2.2, '4 4'))
-  parts.push(geo101Line(cx - 4 * u, fy, cx + 4 * u, fy, c101.teal, 2.8))
+  parts.push(geo101Ell(cx, fy, 4 * u, 16, c101.panel, 0.5, c101.teal, 1.8, '4 4'))
+  parts.push(geo101Line(cx - 4 * u, fy, cx + 4 * u, fy, c101.teal, 2))
   // slice at d = 4: dashed, ρ = 3 (the swap)
-  parts.push(geo101Ell(cx, fy4, 3 * u, 12, 'none', 0, c101.orange, 2.2, '4 4'))
-  parts.push(geo101Line(cx - 3 * u, fy4, cx + 3 * u, fy4, c101.orange, 2.4, '6 4'))
+  parts.push(geo101Ell(cx, fy4, 3 * u, 12, 'none', 0, c101.orange, 1.8, '4 4'))
+  parts.push(geo101Line(cx - 3 * u, fy4, cx + 3 * u, fy4, c101.orange, 1.8, '6 4'))
   // both centre–foot–point triangles
-  parts.push(geo101Line(cx, cy, cx, fy4, c101.amber, 2.6))
-  parts.push(geo101Line(cx, fy, cx + 4 * u, fy, c101.orange, 2.6))
-  parts.push(geo101Line(cx, cy, cx + 4 * u, fy, c101.red, 2.6))
+  parts.push(geo101Line(cx, cy, cx, fy4, c101.amber, 1.8))
+  parts.push(geo101Line(cx, fy, cx + 4 * u, fy, c101.orange, 1.8))
+  parts.push(geo101Line(cx, cy, cx + 4 * u, fy, c101.red, 1.8))
   parts.push(geo101Line(cx, fy4, cx + 3 * u, fy4, c101.orange, 1.8, '4 4'))
   parts.push(geo101Line(cx, cy, cx + 3 * u, fy4, c101.red, 1.8, '4 4'))
   parts.push(geo101RA(cx, fy, 0, 1, 1, 0, 12, c101.red))
@@ -500,7 +500,7 @@ const geo101FigB8 = (): string => {
   parts.push(geo101Rect(200 - 6 * u, 84, 2 * 6 * u, 4 * u, 'none', 0, c101.faint, 1.6, '4 4'))
   parts.push(geo101Ell(200, 84, 6 * u, 10, 'none', 0, c101.faint, 1.6, '4 4'))
   parts.push(geo101Ell(200, 84 + 4 * u, 6 * u, 10, 'none', 0, c101.faint, 1.6, '4 4'))
-  parts.push(geo101Rect(200, 84, 6 * u, 4 * u, c101.panel2, 0.75, c101.amber, 2.6))
+  parts.push(geo101Rect(200, 84, 6 * u, 4 * u, c101.panel2, 0.75, c101.amber, 1.8))
   parts.push(geo101Txt(200 + 6 * u / 2, 84 + 4 * u / 2 + 4, '6 × 4', 10, c101.ink))
   parts.push(geo101Txt(258, 74, 'axis = side 4', 10, c101.faint, 'start'))
   parts.push(geo101Txt(200, 156, 'about side 4 → cylinder r = 6, h = 4', 11.5, c101.ink, 'middle', '700'))
@@ -510,7 +510,7 @@ const geo101FigB8 = (): string => {
   parts.push(geo101Rect(520 - 4 * u, 70, 2 * 4 * u, 6 * u, 'none', 0, c101.faint, 1.6, '4 4'))
   parts.push(geo101Ell(520, 70, 4 * u, 9, 'none', 0, c101.faint, 1.6, '4 4'))
   parts.push(geo101Ell(520, 70 + 6 * u, 4 * u, 9, 'none', 0, c101.faint, 1.6, '4 4'))
-  parts.push(geo101Rect(520, 70, 4 * u, 6 * u, c101.panel2, 0.75, c101.amber, 2.6))
+  parts.push(geo101Rect(520, 70, 4 * u, 6 * u, c101.panel2, 0.75, c101.amber, 1.8))
   parts.push(geo101Txt(520 + 4 * u / 2, 70 + 6 * u / 2 + 4, '6 × 4', 10, c101.ink))
   parts.push(geo101Txt(558, 62, 'axis = side 6', 10, c101.faint, 'start'))
   parts.push(geo101Txt(520, 156, 'about side 6 → cylinder r = 4, h = 6', 11.5, c101.ink, 'middle', '700'))
@@ -537,7 +537,7 @@ const geo101FigB9 = (): string => {
   parts.push(geo101Line(180, 64, 180, 156, c101.faint, 1.6, '3 4'))
   parts.push(geo101Line(180, 70, 120, 150, c101.faint, 1.6, '4 4'))
   parts.push(geo101Ell(180, 150, 6 * u, 12, 'none', 0, c101.faint, 1.6, '4 4'))
-  parts.push(geo101Poly([[180, 70], [180, 150], [180 + 6 * u, 150]], c101.panel2, 0.75, c101.amber, 2.6))
+  parts.push(geo101Poly([[180, 70], [180, 150], [180 + 6 * u, 150]], c101.panel2, 0.75, c101.amber, 1.8))
   parts.push(geo101Txt(198, 124, '6 × 8', 10, c101.ink))
   parts.push(geo101Txt(180, 58, 'axis = leg 8', 10, c101.faint))
   parts.push(geo101Txt(180, 184, 'right triangle 6 × 8 about leg 8 → cone r = 6, h = 8', 11.5, c101.ink, 'middle', '700'))
@@ -545,7 +545,7 @@ const geo101FigB9 = (): string => {
   // panel B: semicircle r = 5 about its diameter
   parts.push(geo101Line(520, 60, 520, 180, c101.faint, 1.6, '3 4'))
   parts.push(geo101Circ(520, 120, 5 * u, c101.faint, 1.6, '4 4'))
-  parts.push(`<path d="M 520 70 A ${5 * u} ${5 * u} 0 0 1 520 170 Z" fill="${c101.panel2}" fill-opacity="0.75" stroke="${c101.amber}" stroke-width="2.5"/>`)
+  parts.push(`<path d="M 520 70 A ${5 * u} ${5 * u} 0 0 1 520 170 Z" fill="${c101.panel2}" fill-opacity="0.75" stroke="${c101.amber}" stroke-width="1.8"/>`)
   parts.push(geo101Txt(575, 126, 'r = 5', 10, c101.ink, 'start'))
   parts.push(geo101Txt(520, 58, 'axis = diameter', 10, c101.faint))
   parts.push(geo101Txt(520, 208, 'semicircle r = 5 about its diameter → sphere', 11.5, c101.ink, 'middle', '700'))
@@ -570,10 +570,10 @@ const geo101FigS3 = (): string => {
   const base = 6 * u, hgt = 8 * u, shear = 4 * u
   const top = 70, bot = top + hgt
   parts.push(geo101Txt(380, 20, 'EQUAL HEIGHT + EQUAL SLICES AT EVERY LEVEL: 192 = 192', 13, c101.ink, 'middle', '700'))
-  parts.push(geo101Rect(90, top, base, hgt, c101.panel, 0.45, c101.mid, 2.6))
-  parts.push(geo101Line(90, bot, 90 + base, bot, c101.ink, 3))
-  parts.push(geo101Poly([[330, bot], [330 + base, bot], [330 + base + shear, top], [330 + shear, top]], c101.panel2, 0.45, c101.amber, 2.6))
-  parts.push(geo101Line(330, bot, 330 + base, bot, c101.ink, 3))
+  parts.push(geo101Rect(90, top, base, hgt, c101.panel, 0.45, c101.mid, 1.8))
+  parts.push(geo101Line(90, bot, 90 + base, bot, c101.ink, 2))
+  parts.push(geo101Poly([[330, bot], [330 + base, bot], [330 + base + shear, top], [330 + shear, top]], c101.panel2, 0.45, c101.amber, 1.8))
+  parts.push(geo101Line(330, bot, 330 + base, bot, c101.ink, 2))
   // faint slice lines at 2 and 6 units
   for (const k of [2, 6]) {
     const y = bot - k * u
@@ -582,9 +582,9 @@ const geo101FigS3 = (): string => {
     parts.push(geo101Line(x0, y, x0 + base, y, c101.teal, 1.6, '5 4'))
   }
   // the highlighted slab at 4 units: the same 6 × 4 slice in both solids
-  parts.push(geo101Rect(90, 116, base, 12, c101.panel, 0.95, c101.teal, 2.4))
+  parts.push(geo101Rect(90, 116, base, 12, c101.panel, 0.95, c101.teal, 1.8))
   parts.push(geo101Txt(129, 109, 'the 6 × 4 slab: area 24', 10.5, c101.teal, 'middle', '700'))
-  parts.push(geo101Poly([[359, 116], [437, 116], [431, 128], [353, 128]], c101.panel, 0.95, c101.teal, 2.4))
+  parts.push(geo101Poly([[359, 116], [437, 116], [431, 128], [353, 128]], c101.panel, 0.95, c101.teal, 1.8))
   parts.push(geo101Txt(395, 109, 'sheared: still area 24', 10.5, c101.teal, 'middle', '700'))
   parts.push(geo101Txt(129, 196, 'right prism', 12, c101.mid, 'middle', '700'))
   parts.push(geo101Txt(129, 214, '24 × 8 = 192', 12, c101.green, 'middle', '700'))
@@ -613,7 +613,7 @@ const geo101FigS4 = (): string => {
   parts.push(geo101Rect(200 - 6 * u, 84, 2 * 6 * u, 4 * u, 'none', 0, c101.faint, 1.6, '4 4'))
   parts.push(geo101Ell(200, 84, 6 * u, 10, 'none', 0, c101.faint, 1.6, '4 4'))
   parts.push(geo101Ell(200, 84 + 4 * u, 6 * u, 10, 'none', 0, c101.faint, 1.6, '4 4'))
-  parts.push(geo101Rect(200, 84, 6 * u, 4 * u, c101.panel2, 0.75, c101.amber, 2.6))
+  parts.push(geo101Rect(200, 84, 6 * u, 4 * u, c101.panel2, 0.75, c101.amber, 1.8))
   parts.push(geo101Txt(200, 156, 'about side 4: r = 6, h = 4', 11.5, c101.ink, 'middle', '700'))
   parts.push(geo101Txt(200, 174, 'V = π r²h = π·36·4 = 144π ≈ 452.3893421', 11.5, c101.amber, 'middle', '700'))
   parts.push(geo101Txt(200, 192, 'centroid path 2π·3 = 6π; 24 × 6π = 144π — Pappus agrees', 10.5, c101.teal))
@@ -622,7 +622,7 @@ const geo101FigS4 = (): string => {
   parts.push(geo101Rect(520 - 4 * u, 70, 2 * 4 * u, 6 * u, 'none', 0, c101.faint, 1.6, '4 4'))
   parts.push(geo101Ell(520, 70, 4 * u, 9, 'none', 0, c101.faint, 1.6, '4 4'))
   parts.push(geo101Ell(520, 70 + 6 * u, 4 * u, 9, 'none', 0, c101.faint, 1.6, '4 4'))
-  parts.push(geo101Rect(520, 70, 4 * u, 6 * u, c101.panel2, 0.75, c101.amber, 2.6))
+  parts.push(geo101Rect(520, 70, 4 * u, 6 * u, c101.panel2, 0.75, c101.amber, 1.8))
   parts.push(geo101Txt(520, 156, 'about side 6: r = 4, h = 6', 11.5, c101.ink, 'middle', '700'))
   parts.push(geo101Txt(520, 174, 'V = π r²h = π·16·6 = 96π ≈ 301.5928947', 11.5, c101.amber, 'middle', '700'))
   parts.push(geo101Txt(520, 192, 'centroid path 2π·2 = 4π; 24 × 4π = 96π — Pappus agrees', 10.5, c101.teal))
@@ -1432,7 +1432,7 @@ const geo102Txt = (
 
 const geo102Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c102.ink, w = 2.5, dash = '',
+  color = c102.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1441,23 +1441,23 @@ const geo102Dot = (x: number, y: number, color = c102.ink, r = 4): string =>
 
 const geo102Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo102Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4, dash = '',
+  fill: string, fillOp: number, stroke: string, sw = 1.8, dash = '',
 ): string =>
   `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo102Ell = (
   cx: number, cy: number, rx: number, ry: number,
-  fill = 'none', fillOp = 0, stroke = c102.mid, sw = 2.4, dash = '',
+  fill = 'none', fillOp = 0, stroke = c102.mid, sw = 1.8, dash = '',
 ): string =>
   `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
-const geo102Circ = (cx: number, cy: number, r: number, color = c102.mid, w = 2.6, dash = ''): string =>
+const geo102Circ = (cx: number, cy: number, r: number, color = c102.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo102RA = (
@@ -1493,9 +1493,9 @@ const geo102FigB1 = (): string => {
   const bA: Array<[number, number]> = [[70, 228], [180, 228], [215, 196], [105, 196]]
   const up = 88
   const tA: Array<[number, number]> = bA.map((p) => [p[0], p[1] - up] as [number, number])
-  for (const p of bA) parts.push(geo102Line(p[0], p[1], p[0], p[1] - up, c102.amber, 2.2))
-  parts.push(geo102Poly(tA, c102.white, 0.65, c102.teal, 2.2, '5 4'))
-  parts.push(geo102Poly(bA, c102.panel, 0.95, c102.mid, 2.6))
+  for (const p of bA) parts.push(geo102Line(p[0], p[1], p[0], p[1] - up, c102.amber, 1.8))
+  parts.push(geo102Poly(tA, c102.white, 0.65, c102.teal, 1.8, '5 4'))
+  parts.push(geo102Poly(bA, c102.panel, 0.95, c102.mid, 1.8))
   parts.push(geo102Txt(142, 250, 'the base region', 11.5, c102.ink))
   parts.push(geo102Txt(142, 98, 'copies at every height', 10.5, c102.teal))
   parts.push(geo102Line(238, 228, 238, 140, c102.amber, 1.8))
@@ -1507,9 +1507,9 @@ const geo102FigB1 = (): string => {
   const bB: Array<[number, number]> = [[410, 228], [520, 228], [555, 196], [445, 196]]
   const dx = 46, dy = 78
   const tB: Array<[number, number]> = bB.map((p) => [p[0] + dx, p[1] - dy] as [number, number])
-  for (const p of bB) parts.push(geo102Line(p[0], p[1], p[0] + dx, p[1] - dy, c102.amber, 2.2))
-  parts.push(geo102Poly(tB, c102.white, 0.65, c102.teal, 2.2, '5 4'))
-  parts.push(geo102Poly(bB, c102.panel, 0.95, c102.mid, 2.6))
+  for (const p of bB) parts.push(geo102Line(p[0], p[1], p[0] + dx, p[1] - dy, c102.amber, 1.8))
+  parts.push(geo102Poly(tB, c102.white, 0.65, c102.teal, 1.8, '5 4'))
+  parts.push(geo102Poly(bB, c102.panel, 0.95, c102.mid, 1.8))
   parts.push(geo102Txt(492, 250, 'the same base region', 11.5, c102.ink))
   // perpendicular height marker: vertical from A up to the top plane
   parts.push(geo102Line(410, 228, 410, 150, c102.teal, 1.8, '4 4'))
@@ -1532,20 +1532,20 @@ const geo102FigB2 = (): string => {
   const x0 = 95, yT = 100, yB = yT + hh // row top 100, bottom 230
   parts.push(geo102Txt(200, 20, 'THE 3-4-5 PRISM, UNFOLDED', 13, c102.ink, 'middle', '700'))
   // the three lateral rectangles
-  parts.push(geo102Rect(x0, yT, w3, hh, c102.panel, 0.55, c102.mid, 2.4))
-  parts.push(geo102Rect(x0 + w3, yT, w4, hh, c102.panel, 0.55, c102.mid, 2.4))
-  parts.push(geo102Rect(x0 + w3 + w4, yT, w5, hh, c102.panel2, 0.75, c102.orange, 2.4))
+  parts.push(geo102Rect(x0, yT, w3, hh, c102.panel, 0.55, c102.mid, 1.8))
+  parts.push(geo102Rect(x0 + w3, yT, w4, hh, c102.panel, 0.55, c102.mid, 1.8))
+  parts.push(geo102Rect(x0 + w3 + w4, yT, w5, hh, c102.panel2, 0.75, c102.orange, 1.8))
   // fold lines
   parts.push(geo102Line(x0 + w3, yT, x0 + w3, yB, c102.sep, 1.6, '4 4'))
   parts.push(geo102Line(x0 + w3 + w4, yT, x0 + w3 + w4, yB, c102.sep, 1.6, '4 4'))
   // top cap on rect 3: right angle at (x0, yT), legs 39 (along edge) and 52 (up)
   const capT: Array<[number, number]> = [[x0, yT], [x0 + w3, yT], [x0, yT - w4]]
-  parts.push(geo102Poly(capT, c102.white, 0.9, c102.teal, 2.4))
+  parts.push(geo102Poly(capT, c102.white, 0.9, c102.teal, 1.8))
   parts.push(geo102RA(x0, yT, 1, 0, 0, -1, 9, c102.red))
   // bottom cap on rect 4: attached along its 52-wide bottom edge, right angle at (186, 230)
   const x4r = x0 + w3 + w4
   const capB: Array<[number, number]> = [[x0 + w3, yB], [x4r, yB], [x4r, yB + w3]]
-  parts.push(geo102Poly(capB, c102.white, 0.9, c102.teal, 2.4))
+  parts.push(geo102Poly(capB, c102.white, 0.9, c102.teal, 1.8))
   parts.push(geo102RA(x4r, yB, -1, 0, 0, 1, 9, c102.red))
   // width labels on free edges
   parts.push(geo102Txt(x0 + w3 / 2, yB + 16, '3 cm', 11, c102.ink))
@@ -1585,10 +1585,10 @@ const geo102FigB3 = (): string => {
   const rx0 = 250, ry0 = 55
   parts.push(geo102Txt(340, 18, 'THE UNROLLED LABEL — TRUE TO SCALE', 13, c102.ink, 'middle', '700'))
   // left: the cylinder r = 7, h = 10
-  parts.push(geo102Ell(105, 60, R, 17, c102.panel, 0.5, c102.orange, 2.6))
-  parts.push(geo102Ell(105, 150, R, 17, '', 0, c102.mid, 2.2, '5 4'))
-  parts.push(geo102Line(105 - R, 60, 105 - R, 150, c102.mid, 2.4))
-  parts.push(geo102Line(105 + R, 60, 105 + R, 150, c102.mid, 2.4))
+  parts.push(geo102Ell(105, 60, R, 17, c102.panel, 0.5, c102.orange, 1.8))
+  parts.push(geo102Ell(105, 150, R, 17, '', 0, c102.mid, 1.8, '5 4'))
+  parts.push(geo102Line(105 - R, 60, 105 - R, 150, c102.mid, 1.8))
+  parts.push(geo102Line(105 + R, 60, 105 + R, 150, c102.mid, 1.8))
   parts.push(geo102Line(105, 60, 105 + R, 60, c102.orange, 2))
   parts.push(geo102Dot(105, 60, c102.orange, 3.5))
   parts.push(geo102Txt(136, 36, 'r = 7', 11.5, c102.orange))
@@ -1601,7 +1601,7 @@ const geo102FigB3 = (): string => {
   parts.push(geo102Line(216, 110, 244, 110, c102.amber, 2))
   parts.push(geo102Head(244, 110, 0, c102.amber, 8))
   // right: the flat label rectangle 395.8 × 90
-  parts.push(geo102Rect(rx0, ry0, W, H, c102.panel, 0.75, c102.mid, 2.4))
+  parts.push(geo102Rect(rx0, ry0, W, H, c102.panel, 0.75, c102.mid, 1.8))
   parts.push(geo102Line(rx0 + 2, ry0 - 8, rx0 + 2, ry0 + 8, c102.ink, 1.6))
   parts.push(geo102Line(rx0 + W - 2, ry0 - 8, rx0 + W - 2, ry0 + 8, c102.ink, 1.6))
   parts.push(geo102Txt(rx0 + W / 2, 40, '2πr = 14π ≈ 43.98  (one full wrap)', 11.5, c102.ink, 'middle', '700'))
@@ -1638,18 +1638,18 @@ const geo102FigB4 = (): string => {
   parts.push(geo102Line(D[0], D[1], C[0], C[1], c102.mid, 1.8, '4 4'))
   parts.push(geo102Line(D[0], D[1], D2[0], D2[1], c102.mid, 1.8, '4 4'))
   // visible edges
-  parts.push(geo102Line(A[0], A[1], B[0], B[1], c102.mid, 2.4))
-  parts.push(geo102Line(B[0], B[1], C[0], C[1], c102.mid, 2.4))
-  parts.push(geo102Line(C[0], C[1], C2[0], C2[1], c102.mid, 2.4))
-  parts.push(geo102Line(B[0], B[1], B2[0], B2[1], c102.mid, 2.4))
-  parts.push(geo102Line(A[0], A[1], A2[0], A2[1], c102.mid, 2.4))
-  parts.push(geo102Line(A2[0], A2[1], B2[0], B2[1], c102.mid, 2.4))
-  parts.push(geo102Line(B2[0], B2[1], C2[0], C2[1], c102.mid, 2.4))
-  parts.push(geo102Line(C2[0], C2[1], D2[0], D2[1], c102.mid, 2.4))
-  parts.push(geo102Line(D2[0], D2[1], A2[0], A2[1], c102.mid, 2.4))
+  parts.push(geo102Line(A[0], A[1], B[0], B[1], c102.mid, 1.8))
+  parts.push(geo102Line(B[0], B[1], C[0], C[1], c102.mid, 1.8))
+  parts.push(geo102Line(C[0], C[1], C2[0], C2[1], c102.mid, 1.8))
+  parts.push(geo102Line(B[0], B[1], B2[0], B2[1], c102.mid, 1.8))
+  parts.push(geo102Line(A[0], A[1], A2[0], A2[1], c102.mid, 1.8))
+  parts.push(geo102Line(A2[0], A2[1], B2[0], B2[1], c102.mid, 1.8))
+  parts.push(geo102Line(B2[0], B2[1], C2[0], C2[1], c102.mid, 1.8))
+  parts.push(geo102Line(C2[0], C2[1], D2[0], D2[1], c102.mid, 1.8))
+  parts.push(geo102Line(D2[0], D2[1], A2[0], A2[1], c102.mid, 1.8))
   // featured segments: floor diagonal, then body diagonal
-  parts.push(geo102Line(A[0], A[1], C[0], C[1], c102.amber, 3.2))
-  parts.push(geo102Line(A[0], A[1], C2[0], C2[1], c102.orange, 3.2))
+  parts.push(geo102Line(A[0], A[1], C[0], C[1], c102.amber, 2))
+  parts.push(geo102Line(A[0], A[1], C2[0], C2[1], c102.orange, 2))
   // right angles: at B (floor triangle), at C (vertical triangle)
   parts.push(geo102RA(B[0], B[1], -0.8, -0.6, -1, 0, 10, c102.red))
   parts.push(geo102RA(C[0], C[1], -0.857, 0.514, 0, -1, 10, c102.red))
@@ -1685,18 +1685,18 @@ const geo102FigB5 = (): string => {
   parts.push(geo102Line(A2[0], A2[1], B2[0], B2[1], c102.mid, 1.8, '4 4'))
   parts.push(geo102Line(A2[0], A2[1], D2[0], D2[1], c102.mid, 1.8, '4 4'))
   // visible edges
-  parts.push(geo102Line(A[0], A[1], B[0], B[1], c102.mid, 2.4))
-  parts.push(geo102Line(B[0], B[1], C[0], C[1], c102.mid, 2.4))
-  parts.push(geo102Line(C[0], C[1], D[0], D[1], c102.mid, 2.4))
-  parts.push(geo102Line(D[0], D[1], A[0], A[1], c102.mid, 2.4))
-  parts.push(geo102Line(B[0], B[1], B2[0], B2[1], c102.mid, 2.4))
-  parts.push(geo102Line(B2[0], B2[1], C2[0], C2[1], c102.mid, 2.4))
-  parts.push(geo102Line(C[0], C[1], C2[0], C2[1], c102.mid, 2.4))
-  parts.push(geo102Line(D[0], D[1], D2[0], D2[1], c102.mid, 2.4))
-  parts.push(geo102Line(D2[0], D2[1], C2[0], C2[1], c102.mid, 2.4))
+  parts.push(geo102Line(A[0], A[1], B[0], B[1], c102.mid, 1.8))
+  parts.push(geo102Line(B[0], B[1], C[0], C[1], c102.mid, 1.8))
+  parts.push(geo102Line(C[0], C[1], D[0], D[1], c102.mid, 1.8))
+  parts.push(geo102Line(D[0], D[1], A[0], A[1], c102.mid, 1.8))
+  parts.push(geo102Line(B[0], B[1], B2[0], B2[1], c102.mid, 1.8))
+  parts.push(geo102Line(B2[0], B2[1], C2[0], C2[1], c102.mid, 1.8))
+  parts.push(geo102Line(C[0], C[1], C2[0], C2[1], c102.mid, 1.8))
+  parts.push(geo102Line(D[0], D[1], D2[0], D2[1], c102.mid, 1.8))
+  parts.push(geo102Line(D2[0], D2[1], C2[0], C2[1], c102.mid, 1.8))
   // floor diagonal then body diagonal
-  parts.push(geo102Line(A[0], A[1], B2[0], B2[1], c102.teal, 2.4, '6 4'))
-  parts.push(geo102Line(A[0], A[1], C2[0], C2[1], c102.orange, 3.2))
+  parts.push(geo102Line(A[0], A[1], B2[0], B2[1], c102.teal, 1.8, '6 4'))
+  parts.push(geo102Line(A[0], A[1], C2[0], C2[1], c102.orange, 2))
   parts.push(geo102Dot(A[0], A[1], c102.ink, 4), geo102Dot(C2[0], C2[1], c102.ink, 4))
   parts.push(geo102Txt(190, 230, 'a = 4', 11, c102.ink))
   parts.push(geo102Txt(180, 205, 'a√2', 10, c102.teal, 'start'))
@@ -1714,8 +1714,8 @@ const geo102FigB6 = (): string => {
   const parts: string[] = []
   parts.push(geo102Txt(300, 18, 'WHY CAPACITY SUBTRACTS THE WALLS (TOP VIEW)', 13, c102.ink, 'middle', '700'))
   // main tank, u = 6: outer 300 × 240, wall 6 px
-  parts.push(geo102Rect(40, 64, 300, 240, c102.panel2, 0.9, c102.ink, 2.4))
-  parts.push(geo102Rect(46, 70, 288, 228, c102.white, 1, c102.mid, 2.2))
+  parts.push(geo102Rect(40, 64, 300, 240, c102.panel2, 0.9, c102.ink, 1.8))
+  parts.push(geo102Rect(46, 70, 288, 228, c102.white, 1, c102.mid, 1.8))
   parts.push(geo102Txt(190, 56, '50 cm', 11.5, c102.ink, 'middle', '700'))
   parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="184" font-family="${f102}" font-size="11.5" fill="${c102.ink}" text-anchor="middle" font-weight="700" transform="rotate(-90 20 184)">40 cm</text>`)
   parts.push(geo102Txt(190, 180, 'inner cavity: 48 × 38', 12, c102.ink, 'middle', '700'))
@@ -1727,8 +1727,8 @@ const geo102FigB6 = (): string => {
   parts.push(geo102Rect(410, 104, 200, 14, c102.panel2, 0.9, 'none', 1.2))
   parts.push(geo102Rect(596, 118, 14, 122, c102.panel2, 0.9, 'none', 1.2))
   parts.push(geo102Rect(410, 118, 186, 122, c102.panel, 0.6, 'none', 1.2))
-  parts.push(geo102Line(410, 104, 610, 104, c102.ink, 2.2))
-  parts.push(geo102Line(610, 104, 610, 240, c102.ink, 2.2))
+  parts.push(geo102Line(410, 104, 610, 104, c102.ink, 1.8))
+  parts.push(geo102Line(610, 104, 610, 240, c102.ink, 1.8))
   parts.push(geo102Line(410, 118, 596, 118, c102.mid, 2))
   parts.push(geo102Line(596, 118, 596, 240, c102.mid, 2))
   parts.push(geo102Line(596, 196, 610, 196, c102.red, 2))
@@ -1751,14 +1751,14 @@ const geo102FigB7 = (): string => {
   parts.push(geo102Line(330, 34, 330, 296, c102.sep, 1.6, '4 5'))
   // panel A: equal radii, heights 4 vs 6 (u = 13)
   parts.push(geo102Txt(165, 42, 'equal radii: V grows as h', 12, c102.mid, 'middle', '700'))
-  parts.push(geo102Ell(100, 158, 39, 10, c102.panel, 0.85, c102.mid, 2.2))
+  parts.push(geo102Ell(100, 158, 39, 10, c102.panel, 0.85, c102.mid, 1.8))
   parts.push(geo102Ell(100, 210, 39, 10, '', 0, c102.mid, 2, '5 4'))
-  parts.push(geo102Line(61, 158, 61, 210, c102.mid, 2.2))
-  parts.push(geo102Line(139, 158, 139, 210, c102.mid, 2.2))
-  parts.push(geo102Ell(230, 132, 39, 10, c102.panel, 0.85, c102.mid, 2.2))
+  parts.push(geo102Line(61, 158, 61, 210, c102.mid, 1.8))
+  parts.push(geo102Line(139, 158, 139, 210, c102.mid, 1.8))
+  parts.push(geo102Ell(230, 132, 39, 10, c102.panel, 0.85, c102.mid, 1.8))
   parts.push(geo102Ell(230, 210, 39, 10, '', 0, c102.mid, 2, '5 4'))
-  parts.push(geo102Line(191, 132, 191, 210, c102.mid, 2.2))
-  parts.push(geo102Line(269, 132, 269, 210, c102.mid, 2.2))
+  parts.push(geo102Line(191, 132, 191, 210, c102.mid, 1.8))
+  parts.push(geo102Line(269, 132, 269, 210, c102.mid, 1.8))
   parts.push(geo102Txt(100, 238, 'r = 3, h = 4', 11, c102.ink))
   parts.push(geo102Txt(100, 254, 'V = 36π ≈ 113.10', 11, c102.amber, 'middle', '700'))
   parts.push(geo102Txt(230, 238, 'r = 3, h = 6', 11, c102.ink))
@@ -1766,14 +1766,14 @@ const geo102FigB7 = (): string => {
   parts.push(geo102Txt(165, 288, '36π : 54π = 2 : 3 — exactly the height ratio 4 : 6', 11.5, c102.mid, 'middle', '700'))
   // panel B: equal volumes, (6,2) vs (3,8) (u = 10)
   parts.push(geo102Txt(495, 42, 'equal volumes: r²h fixed', 12, c102.mid, 'middle', '700'))
-  parts.push(geo102Ell(430, 190, 60, 12, c102.panel, 0.85, c102.teal, 2.2))
+  parts.push(geo102Ell(430, 190, 60, 12, c102.panel, 0.85, c102.teal, 1.8))
   parts.push(geo102Ell(430, 210, 60, 12, '', 0, c102.teal, 2, '5 4'))
-  parts.push(geo102Line(370, 190, 370, 210, c102.teal, 2.2))
-  parts.push(geo102Line(490, 190, 490, 210, c102.teal, 2.2))
-  parts.push(geo102Ell(575, 130, 30, 8, c102.panel, 0.85, c102.teal, 2.2))
+  parts.push(geo102Line(370, 190, 370, 210, c102.teal, 1.8))
+  parts.push(geo102Line(490, 190, 490, 210, c102.teal, 1.8))
+  parts.push(geo102Ell(575, 130, 30, 8, c102.panel, 0.85, c102.teal, 1.8))
   parts.push(geo102Ell(575, 210, 30, 8, '', 0, c102.teal, 2, '5 4'))
-  parts.push(geo102Line(545, 130, 545, 210, c102.teal, 2.2))
-  parts.push(geo102Line(605, 130, 605, 210, c102.teal, 2.2))
+  parts.push(geo102Line(545, 130, 545, 210, c102.teal, 1.8))
+  parts.push(geo102Line(605, 130, 605, 210, c102.teal, 1.8))
   parts.push(geo102Txt(430, 238, 'r = 6, h = 2', 11, c102.ink))
   parts.push(geo102Txt(430, 254, 'V = 72π ≈ 226.19', 11, c102.amber, 'middle', '700'))
   parts.push(geo102Txt(575, 238, 'r = 3, h = 8', 11, c102.ink))
@@ -1793,8 +1793,8 @@ const geo102FigB8 = (): string => {
   // annulus, u = 16: outer 80, inner 64
   parts.push(`<circle cx="170" cy="170" r="80" fill="${c102.panel2}" fill-opacity="0.9"/>`)
   parts.push(`<circle cx="170" cy="170" r="64" fill="${c102.white}"/>`)
-  parts.push(geo102Circ(170, 170, 80, c102.ink, 2.6))
-  parts.push(geo102Circ(170, 170, 64, c102.orange, 2.2))
+  parts.push(geo102Circ(170, 170, 80, c102.ink, 1.8))
+  parts.push(geo102Circ(170, 170, 64, c102.orange, 1.8))
   parts.push(geo102Dot(170, 170, c102.ink, 3.5))
   parts.push(geo102Line(170, 170, 250, 170, c102.ink, 2))
   parts.push(geo102Txt(206, 188, 'R = 5', 11, c102.ink))
@@ -1808,7 +1808,7 @@ const geo102FigB8 = (): string => {
   // side view, u = 9: outer 90 wide, 180 tall; walls 36 px
   parts.push(geo102Rect(430, 80, 36, 180, c102.panel2, 0.9, 'none', 1.2))
   parts.push(geo102Rect(484, 80, 36, 180, c102.panel2, 0.9, 'none', 1.2))
-  parts.push(geo102Rect(430, 80, 90, 180, 'none', 0, c102.ink, 2.4))
+  parts.push(geo102Rect(430, 80, 90, 180, 'none', 0, c102.ink, 1.8))
   parts.push(geo102Line(466, 80, 466, 260, c102.orange, 1.8, '4 4'))
   parts.push(geo102Line(484, 80, 484, 260, c102.orange, 1.8, '4 4'))
   parts.push(geo102Line(530, 80, 530, 260, c102.amber, 1.8))
@@ -1829,8 +1829,8 @@ const geo102FigS1 = (): string => {
   parts.push(geo102Txt(330, 20, 'THE TWO TRIANGLES OF THE 12-9-8 ROOM, TRUE TO SCALE', 13, c102.ink, 'middle', '700'))
   // panel A: the floor triangle — legs 12 and 9 at 8 px per unit
   parts.push(geo102Txt(138, 96, 'A. the floor triangle: legs 12 and 9', 11.5, c102.mid, 'middle', '700'))
-  parts.push(geo102Poly([[90, 190], [186, 190], [90, 118]], c102.panel, 0.75, c102.mid, 2.4))
-  parts.push(geo102Line(186, 190, 90, 118, c102.amber, 3.2))
+  parts.push(geo102Poly([[90, 190], [186, 190], [90, 118]], c102.panel, 0.75, c102.mid, 1.8))
+  parts.push(geo102Line(186, 190, 90, 118, c102.amber, 2))
   parts.push(geo102RA(90, 190, 1, 0, 0, -1, 9, c102.red))
   parts.push(geo102Dot(186, 190, c102.ink, 4), geo102Dot(90, 118, c102.ink, 4))
   parts.push(geo102Txt(138, 206, '12 m', 11, c102.ink))
@@ -1842,8 +1842,8 @@ const geo102FigS1 = (): string => {
   parts.push(geo102Txt(292, 116, 'the floor diagonal is one leg of the vertical triangle', 10.5, c102.teal))
   // panel B: the vertical triangle — legs 15 and 8 at 8 px per unit
   parts.push(geo102Txt(460, 96, 'B. the vertical triangle: legs 15 and 8', 11.5, c102.mid, 'middle', '700'))
-  parts.push(geo102Poly([[400, 200], [520, 200], [400, 136]], c102.panel2, 0.6, c102.teal, 2.4))
-  parts.push(geo102Line(520, 200, 400, 136, c102.orange, 3.2))
+  parts.push(geo102Poly([[400, 200], [520, 200], [400, 136]], c102.panel2, 0.6, c102.teal, 1.8))
+  parts.push(geo102Line(520, 200, 400, 136, c102.orange, 2))
   parts.push(geo102RA(400, 200, 1, 0, 0, -1, 9, c102.red))
   parts.push(geo102Dot(520, 200, c102.ink, 4), geo102Dot(400, 136, c102.ink, 4))
   parts.push(geo102Txt(460, 216, '15 m', 11, c102.ink))
@@ -1866,10 +1866,10 @@ const geo102FigS2 = (): string => {
   const H = 10 * s // 45
   parts.push(geo102Txt(340, 18, 'LABEL, BAND AND CAPS AT ONE SCALE (4.5 px PER UNIT)', 13, c102.ink, 'middle', '700'))
   // the witness cylinder, small
-  parts.push(geo102Ell(80, 70, R, 7, c102.panel, 0.85, c102.orange, 2.4))
-  parts.push(geo102Ell(80, 115, R, 7, '', 0, c102.mid, 2.2, '5 4'))
-  parts.push(geo102Line(48.5, 70, 48.5, 115, c102.mid, 2.4))
-  parts.push(geo102Line(111.5, 70, 111.5, 115, c102.mid, 2.4))
+  parts.push(geo102Ell(80, 70, R, 7, c102.panel, 0.85, c102.orange, 1.8))
+  parts.push(geo102Ell(80, 115, R, 7, '', 0, c102.mid, 1.8, '5 4'))
+  parts.push(geo102Line(48.5, 70, 48.5, 115, c102.mid, 1.8))
+  parts.push(geo102Line(111.5, 70, 111.5, 115, c102.mid, 1.8))
   parts.push(geo102Line(80, 70, 111.5, 70, c102.orange, 2))
   parts.push(geo102Dot(80, 70, c102.orange, 3.5))
   parts.push(geo102Txt(80, 50, 'r = 7', 11, c102.orange))
@@ -1879,15 +1879,15 @@ const geo102FigS2 = (): string => {
   parts.push(geo102Line(185, 92, 225, 92, c102.amber, 2))
   parts.push(geo102Head(225, 92, 0, c102.amber, 8))
   // the flat band, true to scale
-  parts.push(geo102Rect(240, 62, W, H, c102.panel, 0.75, c102.mid, 2.4))
+  parts.push(geo102Rect(240, 62, W, H, c102.panel, 0.75, c102.mid, 1.8))
   parts.push(geo102Txt(240 + W / 2, 52, '2πr = 14π ≈ 43.98  (one full wrap)', 11.5, c102.ink, 'middle', '700'))
   parts.push(geo102Txt(240 + W / 2, 88, '140π ≈ 439.82', 12, c102.mid, 'middle', '700'))
   parts.push(geo102Line(240 + W + 10, 62, 240 + W + 10, 107, c102.amber, 1.8))
   parts.push(geo102Head(240 + W + 10, 62, -90, c102.amber, 7), geo102Head(240 + W + 10, 107, 90, c102.amber, 7))
   parts.push(geo102Txt(240 + W + 18, 88, '10', 11, c102.amber, 'start'))
   // the two caps, same scale
-  parts.push(geo102Circ(515, 85, R, c102.mid, 2.4))
-  parts.push(geo102Circ(600, 85, R, c102.mid, 2.4))
+  parts.push(geo102Circ(515, 85, R, c102.mid, 1.8))
+  parts.push(geo102Circ(600, 85, R, c102.mid, 1.8))
   parts.push(geo102Line(515, 85, 546.5, 85, c102.orange, 2))
   parts.push(geo102Txt(515, 130, 'cap πr² = 49π', 10.5, c102.ink))
   parts.push(geo102Txt(600, 130, 'cap πr² = 49π', 10.5, c102.ink))
@@ -1911,14 +1911,14 @@ const geo102FigS3 = (): string => {
   parts.push(geo102Txt(150, 44, 'the cross-section (16 px per unit)', 11, c102.teal, 'middle', '700'))
   parts.push(`<circle cx="150" cy="140" r="80" fill="${c102.panel2}" fill-opacity="0.9"/>`)
   parts.push(`<circle cx="150" cy="140" r="64" fill="${c102.white}"/>`)
-  parts.push(geo102Circ(150, 140, 80, c102.ink, 2.6))
-  parts.push(geo102Circ(150, 140, 64, c102.orange, 2.2))
+  parts.push(geo102Circ(150, 140, 80, c102.ink, 1.8))
+  parts.push(geo102Circ(150, 140, 64, c102.orange, 1.8))
   parts.push(geo102Dot(150, 140, c102.ink, 3.5))
   parts.push(geo102Line(150, 140, 230, 140, c102.ink, 2))
   parts.push(geo102Txt(190, 132, 'R = 5', 11, c102.ink))
   parts.push(geo102Line(150, 140, 195.3, 94.7, c102.orange, 2))
   parts.push(geo102Txt(216, 74, 'r = 4', 11, c102.orange))
-  parts.push(geo102Line(214, 140, 230, 140, c102.red, 2.4))
+  parts.push(geo102Line(214, 140, 230, 140, c102.red, 1.8))
   parts.push(geo102Head(214, 140, 180, c102.red, 6), geo102Head(230, 140, 0, c102.red, 6))
   parts.push(geo102Txt(222, 158, '1', 10.5, c102.red, 'middle', '700'))
   // arrow
@@ -1929,7 +1929,7 @@ const geo102FigS3 = (): string => {
   parts.push(geo102Txt(375, 44, 'the pipe from the side (9 px per unit)', 11, c102.teal, 'middle', '700'))
   parts.push(geo102Rect(330, 50, 9, 180, c102.panel2, 0.9, 'none', 1.2))
   parts.push(geo102Rect(411, 50, 9, 180, c102.panel2, 0.9, 'none', 1.2))
-  parts.push(geo102Rect(330, 50, 90, 180, 'none', 0, c102.ink, 2.4))
+  parts.push(geo102Rect(330, 50, 90, 180, 'none', 0, c102.ink, 1.8))
   parts.push(geo102Line(339, 50, 339, 230, c102.orange, 1.8, '4 4'))
   parts.push(geo102Line(411, 50, 411, 230, c102.orange, 1.8, '4 4'))
   parts.push(geo102Line(430, 50, 430, 230, c102.amber, 1.8))
@@ -2786,7 +2786,7 @@ const geo103Txt = (
 
 const geo103Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c103.ink, w = 2.5, dash = '',
+  color = c103.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2795,13 +2795,13 @@ const geo103Dot = (x: number, y: number, color = c103.ink, r = 4): string =>
 
 const geo103Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo103Ell = (
   cx: number, cy: number, rx: number, ry: number,
-  fill: string, fillOp: number, stroke: string, w = 2.2, dash = '',
+  fill: string, fillOp: number, stroke: string, w = 1.8, dash = '',
 ): string =>
   `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2828,7 +2828,7 @@ const geo103Arc = (
   return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${big} ${ccw ? 0 : 1} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 }
 
-const geo103Circ = (cx: number, cy: number, r: number, color = c103.mid, w = 2.6, dash = ''): string =>
+const geo103Circ = (cx: number, cy: number, r: number, color = c103.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** filled sector: math angles m0..m1 in degrees, anticlockwise positive */
@@ -2851,7 +2851,7 @@ const geo103Tick = (x: number, y: number, ang: number, color: string, n = 1, hal
   let s = ''
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * gap
-    s += geo103Line(x + ux * o - vx * half, y + uy * o - vy * half, x + ux * o + vx * half, y + uy * o + vy * half, color, 2.2)
+    s += geo103Line(x + ux * o - vx * half, y + uy * o - vy * half, x + ux * o + vx * half, y + uy * o + vy * half, color, 1.8)
   }
   return s
 }
@@ -2886,13 +2886,13 @@ const geo103Fig1 = (aria: string): string => {
   parts.push(geo103Line(A[0], A[1], C[0], C[1], c103.faint, 1.4, '3 4'))
   parts.push(geo103Line(B[0], B[1], D[0], D[1], c103.faint, 1.4, '3 4'))
   parts.push(geo103Poly([V, A, B], c103.panel, 0.4, 'none', 0))
-  parts.push(geo103Line(V[0], V[1], C[0], C[1], c103.ink, 2.2))
-  parts.push(geo103Line(V[0], V[1], D[0], D[1], c103.ink, 2.2))
-  parts.push(geo103Poly([A, B, C, D], c103.panel2, 0, c103.ink, 2.2))
-  parts.push(geo103Poly([V, A, B], c103.panel, 0, c103.ink, 2.4))
-  parts.push(geo103Line(V[0], V[1], O[0], O[1], c103.amber, 2.2, '5 4'))
-  parts.push(geo103Line(O[0], O[1], M[0], M[1], c103.amber, 2.2, '5 4'))
-  parts.push(geo103Line(V[0], V[1], M[0], M[1], c103.orange, 3.2))
+  parts.push(geo103Line(V[0], V[1], C[0], C[1], c103.ink, 1.8))
+  parts.push(geo103Line(V[0], V[1], D[0], D[1], c103.ink, 1.8))
+  parts.push(geo103Poly([A, B, C, D], c103.panel2, 0, c103.ink, 1.8))
+  parts.push(geo103Poly([V, A, B], c103.panel, 0, c103.ink, 1.8))
+  parts.push(geo103Line(V[0], V[1], O[0], O[1], c103.amber, 1.8, '5 4'))
+  parts.push(geo103Line(O[0], O[1], M[0], M[1], c103.amber, 1.8, '5 4'))
+  parts.push(geo103Line(V[0], V[1], M[0], M[1], c103.orange, 2))
   parts.push(geo103RA(O[0], O[1], -0.14, -0.99, -0.85, 0.53, 12, c103.amber))
   parts.push(geo103Dot(V[0], V[1], c103.red, 4.5))
   parts.push(geo103Dot(O[0], O[1], c103.amber, 3.5), geo103Dot(M[0], M[1], c103.orange, 3.5))
@@ -2906,9 +2906,9 @@ const geo103Fig1 = (aria: string): string => {
   // right: the hidden right triangle, true to scale (17 px per unit)
   const O2: [number, number] = [490, 390], M2: [number, number] = [575, 390], V2: [number, number] = [490, 186]
   parts.push(geo103Txt(532, 152, 'the face-slant machine', 12, c103.teal, 'middle', '700'))
-  parts.push(geo103Line(O2[0], O2[1], V2[0], V2[1], c103.amber, 2.6))
-  parts.push(geo103Line(O2[0], O2[1], M2[0], M2[1], c103.amber, 2.6))
-  parts.push(geo103Line(V2[0], V2[1], M2[0], M2[1], c103.orange, 3))
+  parts.push(geo103Line(O2[0], O2[1], V2[0], V2[1], c103.amber, 1.8))
+  parts.push(geo103Line(O2[0], O2[1], M2[0], M2[1], c103.amber, 1.8))
+  parts.push(geo103Line(V2[0], V2[1], M2[0], M2[1], c103.orange, 2))
   parts.push(geo103RA(O2[0], O2[1], 1, 0, 0, -1, 11, c103.red))
   parts.push(geo103Dot(V2[0], V2[1], c103.red, 4), geo103Dot(M2[0], M2[1], c103.orange, 3.5), geo103Dot(O2[0], O2[1], c103.amber, 3.5))
   parts.push(geo103Txt(532, 410, 'a/2 = 5', 11, c103.amber))
@@ -2936,17 +2936,17 @@ const geo103Fig2 = (aria: string): string => {
   parts.push(geo103Line(BBL[0], BBL[1], BBR[0], BBR[1], c103.sep, 1.8, '5 4'))
   parts.push(geo103Line(BBL[0], BBL[1], BTL[0], BTL[1], c103.sep, 1.8, '5 4'))
   // visible cube wireframe
-  parts.push(geo103Line(FBL[0], FBL[1], FBR[0], FBR[1], c103.ink, 2.2))
-  parts.push(geo103Line(FBR[0], FBR[1], FTR[0], FTR[1], c103.ink, 2.2))
-  parts.push(geo103Line(FTR[0], FTR[1], FTL[0], FTL[1], c103.ink, 2.2))
-  parts.push(geo103Line(FTL[0], FTL[1], FBL[0], FBL[1], c103.ink, 2.2))
+  parts.push(geo103Line(FBL[0], FBL[1], FBR[0], FBR[1], c103.ink, 1.8))
+  parts.push(geo103Line(FBR[0], FBR[1], FTR[0], FTR[1], c103.ink, 1.8))
+  parts.push(geo103Line(FTR[0], FTR[1], FTL[0], FTL[1], c103.ink, 1.8))
+  parts.push(geo103Line(FTL[0], FTL[1], FBL[0], FBL[1], c103.ink, 1.8))
   parts.push(geo103Line(FTL[0], FTL[1], BTL[0], BTL[1], c103.ink, 2))
   parts.push(geo103Line(BTL[0], BTL[1], BTR[0], BTR[1], c103.ink, 2))
   parts.push(geo103Line(BTR[0], BTR[1], FTR[0], FTR[1], c103.ink, 2))
   parts.push(geo103Line(BTR[0], BTR[1], BBR[0], BBR[1], c103.ink, 2))
   parts.push(geo103Line(BBR[0], BBR[1], FBR[0], FBR[1], c103.ink, 2))
   // the pyramid fan from the common apex
-  parts.push(geo103Line(BTR[0], BTR[1], FBL[0], FBL[1], c103.red, 3))
+  parts.push(geo103Line(BTR[0], BTR[1], FBL[0], FBL[1], c103.red, 2))
   parts.push(geo103Line(BTR[0], BTR[1], FTL[0], FTL[1], c103.amber, 1.7, '4 3'))
   parts.push(geo103Line(BTR[0], BTR[1], FBR[0], FBR[1], c103.amber, 1.7, '4 3'))
   parts.push(geo103Line(BTR[0], BTR[1], BBL[0], BBL[1], c103.amber, 1.7, '4 3'))
@@ -2971,9 +2971,9 @@ const geo103Fig3 = (aria: string): string => {
   // left: the face-slant triangle (5-12-13), 16 px per unit
   const O: [number, number] = [150, 290], M: [number, number] = [230, 290], V: [number, number] = [150, 98]
   parts.push(geo103Poly([O, M, V], c103.panel, 0.4, 'none', 0))
-  parts.push(geo103Line(O[0], O[1], V[0], V[1], c103.amber, 2.6))
-  parts.push(geo103Line(O[0], O[1], M[0], M[1], c103.amber, 2.6))
-  parts.push(geo103Line(V[0], V[1], M[0], M[1], c103.orange, 3.2))
+  parts.push(geo103Line(O[0], O[1], V[0], V[1], c103.amber, 1.8))
+  parts.push(geo103Line(O[0], O[1], M[0], M[1], c103.amber, 1.8))
+  parts.push(geo103Line(V[0], V[1], M[0], M[1], c103.orange, 2))
   parts.push(geo103RA(O[0], O[1], 1, 0, 0, -1, 11, c103.red))
   parts.push(geo103Dot(V[0], V[1], c103.red, 4), geo103Dot(M[0], M[1], c103.orange, 3.5), geo103Dot(O[0], O[1], c103.amber, 3.5))
   parts.push(geo103Txt(190, 312, 'a/2 = 5', 11, c103.amber))
@@ -2985,7 +2985,7 @@ const geo103Fig3 = (aria: string): string => {
   parts.push(geo103Poly([O2, M2, V2], c103.panel2, 0.4, 'none', 0))
   parts.push(geo103Line(O2[0], O2[1], V2[0], V2[1], c103.amber, 2, '5 4'))
   parts.push(geo103Line(O2[0], O2[1], M2[0], M2[1], c103.amber, 2, '5 4'))
-  parts.push(geo103Line(V2[0], V2[1], M2[0], M2[1], c103.orange, 2.6, '6 4'))
+  parts.push(geo103Line(V2[0], V2[1], M2[0], M2[1], c103.orange, 1.8, '6 4'))
   parts.push(geo103RA(O2[0], O2[1], 1, 0, 0, -1, 11, c103.red))
   parts.push(geo103Dot(V2[0], V2[1], c103.red, 4), geo103Dot(M2[0], M2[1], c103.orange, 3.5), geo103Dot(O2[0], O2[1], c103.amber, 3.5))
   parts.push(geo103Txt(456, 312, 'a√2/2 ≈ 7.0710678', 10.5, c103.amber))
@@ -3004,12 +3004,12 @@ const geo103Fig4 = (aria: string): string => {
   parts.push(geo103Txt(320, 24, 'THE RIGHT CONE — PYTHAGORAS IN THE ELEVATION (6-8-10)', 13, c103.ink, 'middle', '700'))
   const V: [number, number] = [250, 74], O: [number, number] = [250, 218]
   parts.push(geo103Poly([V, [142, 218], [358, 218]], c103.panel, 0.35, 'none', 0))
-  parts.push(geo103Ell(O[0], O[1], 108, 22, c103.white, 0.55, c103.mid, 2.4))
-  parts.push(geo103Line(V[0], V[1], 142, 218, c103.ink, 2.6))
-  parts.push(geo103Line(V[0], V[1], 358, 218, c103.ink, 2.6))
+  parts.push(geo103Ell(O[0], O[1], 108, 22, c103.white, 0.55, c103.mid, 1.8))
+  parts.push(geo103Line(V[0], V[1], 142, 218, c103.ink, 1.8))
+  parts.push(geo103Line(V[0], V[1], 358, 218, c103.ink, 1.8))
   parts.push(geo103Arc(250, 218, 108, Math.PI, 2 * Math.PI, c103.sep, 1.6, '4 4'))
-  parts.push(geo103Line(V[0], V[1], O[0], O[1], c103.amber, 2.2, '5 4'))
-  parts.push(geo103Line(O[0], O[1], 358, 218, c103.amber, 2.6))
+  parts.push(geo103Line(V[0], V[1], O[0], O[1], c103.amber, 1.8, '5 4'))
+  parts.push(geo103Line(O[0], O[1], 358, 218, c103.amber, 1.8))
   parts.push(geo103RA(250, 218, 0, -1, 1, 0, 11, c103.red))
   parts.push(geo103Dot(V[0], V[1], c103.red, 4.5), geo103Dot(O[0], O[1], c103.amber, 3.5))
   parts.push(geo103Txt(300, 238, 'r = 6', 11.5, c103.amber))
@@ -3028,9 +3028,9 @@ const geo103Fig5 = (aria: string): string => {
   parts.push(geo103Txt(320, 24, 'THE UNROLL CERTIFICATE — THE CURVED SIDE BECOMES A SECTOR', 13, c103.ink, 'middle', '700'))
   const C: [number, number] = [230, 245]
   parts.push(geo103Sector(C[0], C[1], 130, -18, 198, c103.panel, 0.45))
-  parts.push(geo103Line(C[0], C[1], C[0] + 130 * Math.cos((-18 * Math.PI) / 180), C[1] - 130 * Math.sin((-18 * Math.PI) / 180), c103.mid, 2.4))
-  parts.push(geo103Line(C[0], C[1], C[0] + 130 * Math.cos((198 * Math.PI) / 180), C[1] - 130 * Math.sin((198 * Math.PI) / 180), c103.mid, 2.4))
-  parts.push(geo103Arc(C[0], C[1], 130, (18 * Math.PI) / 180, (-198 * Math.PI) / 180, c103.mid, 2.8))
+  parts.push(geo103Line(C[0], C[1], C[0] + 130 * Math.cos((-18 * Math.PI) / 180), C[1] - 130 * Math.sin((-18 * Math.PI) / 180), c103.mid, 1.8))
+  parts.push(geo103Line(C[0], C[1], C[0] + 130 * Math.cos((198 * Math.PI) / 180), C[1] - 130 * Math.sin((198 * Math.PI) / 180), c103.mid, 1.8))
+  parts.push(geo103Arc(C[0], C[1], 130, (18 * Math.PI) / 180, (-198 * Math.PI) / 180, c103.mid, 2))
   parts.push(geo103Arc(C[0], C[1], 42, (18 * Math.PI) / 180, (-198 * Math.PI) / 180, c103.orange, 2))
   parts.push(geo103Dot(C[0], C[1], c103.red, 4.5))
   parts.push(geo103Txt(C[0] + 5, C[1] + 18, 'apex', 10.5, c103.red, 'start'))
@@ -3042,7 +3042,7 @@ const geo103Fig5 = (aria: string): string => {
   parts.push(geo103Txt(482, 174, '= π · 100 · 0.6 = 60π', 11.5, c103.ink))
   parts.push(geo103Txt(482, 194, '≈ 188.4955592', 12.5, c103.orange, 'middle', '700'))
   parts.push(geo103Txt(482, 214, '= CSA = π r l ✓', 12.5, c103.green, 'middle', '700'))
-  parts.push(geo103Circ(490, 330, 72, c103.teal, 2.2))
+  parts.push(geo103Circ(490, 330, 72, c103.teal, 1.8))
   parts.push(geo103Line(490, 330, 562, 330, c103.teal, 2))
   parts.push(geo103Txt(534, 326, 'r = 6', 10.5, c103.teal))
   parts.push(geo103Txt(490, 416, 'the base circle: 2π · 6 = 12π', 11, c103.teal))
@@ -3063,12 +3063,12 @@ const geo103Fig6 = (aria: string): string => {
   parts.push(geo103Line(APEX[0], APEX[1], 340, 408, c103.faint, 1.8, '5 4'))
   parts.push(geo103Line(APEX[0], APEX[1], 250, 318, c103.orange, 1.8, '5 4'))
   parts.push(geo103Line(APEX[0], APEX[1], 310, 318, c103.orange, 1.8, '5 4'))
-  parts.push(geo103Line(220, 408, 250, 318, c103.ink, 2.8))
-  parts.push(geo103Line(340, 408, 310, 318, c103.ink, 2.8))
-  parts.push(geo103Ell(280, 408, 60, 12, c103.panel2, 0.5, c103.mid, 2.2))
+  parts.push(geo103Line(220, 408, 250, 318, c103.ink, 2))
+  parts.push(geo103Line(340, 408, 310, 318, c103.ink, 2))
+  parts.push(geo103Ell(280, 408, 60, 12, c103.panel2, 0.5, c103.mid, 1.8))
   parts.push(geo103Ell(280, 318, 30, 7, c103.panel, 0.6, c103.orange, 2))
   parts.push(geo103Line(APEX[0], APEX[1], 280, 408, c103.teal, 1.8, '4 4'))
-  parts.push(geo103Line(280, 408, 340, 408, c103.amber, 2.4))
+  parts.push(geo103Line(280, 408, 340, 408, c103.amber, 1.8))
   parts.push(geo103Line(280, 318, 310, 318, c103.amber, 2))
   parts.push(geo103Dot(APEX[0], APEX[1], c103.red, 4.5))
   parts.push(geo103Txt(280, 218, 'apex (completed)', 10.5, c103.red))
@@ -3093,9 +3093,9 @@ const geo103Fig7 = (aria: string): string => {
   // frustum, scale 22 px per unit: R=4 (rx 88), r=2 (rx 44), h=6 (132)
   parts.push(geo103Poly([[142, 372], [318, 372], [297.3, 310], [162.7, 310]], c103.teal, 0.35, 'none', 0))
   parts.push(geo103Ell(230, 310, 67.3, 13, c103.teal, 0.4, c103.teal, 1.8))
-  parts.push(geo103Ell(230, 372, 88, 18, c103.panel2, 0.45, c103.mid, 2.2))
-  parts.push(geo103Line(142, 372, 186, 240, c103.ink, 2.6))
-  parts.push(geo103Line(318, 372, 274, 240, c103.ink, 2.6))
+  parts.push(geo103Ell(230, 372, 88, 18, c103.panel2, 0.45, c103.mid, 1.8))
+  parts.push(geo103Line(142, 372, 186, 240, c103.ink, 1.8))
+  parts.push(geo103Line(318, 372, 274, 240, c103.ink, 1.8))
   parts.push(geo103Ell(230, 240, 44, 10, c103.panel, 0.55, c103.mid, 2))
   parts.push(geo103Line(230, 240, 230, 372, c103.amber, 1.8, '4 4'))
   parts.push(geo103Txt(230, 350, 'water (level drawn, not full)', 10, c103.teal))
@@ -3108,7 +3108,7 @@ const geo103Fig7 = (aria: string): string => {
   parts.push(geo103Txt(500, 218, 'the wall\u2019s right triangle', 11.5, c103.teal, 'middle', '700'))
   parts.push(geo103Line(O2[0], O2[1], V2[0], V2[1], c103.teal, 2))
   parts.push(geo103Line(O2[0], O2[1], M2[0], M2[1], c103.amber, 2))
-  parts.push(geo103Line(V2[0], V2[1], M2[0], M2[1], c103.orange, 2.8))
+  parts.push(geo103Line(V2[0], V2[1], M2[0], M2[1], c103.orange, 2))
   parts.push(geo103RA(O2[0], O2[1], 1, 0, 0, -1, 10, c103.red))
   parts.push(geo103Dot(V2[0], V2[1], c103.red, 3.5), geo103Dot(M2[0], M2[1], c103.orange, 3), geo103Dot(O2[0], O2[1], c103.amber, 3))
   parts.push(geo103Txt(468, 316, 'h = 6', 10.5, c103.teal, 'end'))
@@ -3127,11 +3127,11 @@ const geo103Ill1 = (aria: string): string => {
   const V: [number, number] = [210, 66], O: [number, number] = [210, 210]
   parts.push(geo103Line(70, 236, 376, 236, c103.ink, 2))
   parts.push(geo103Poly([V, [102, 210], [318, 210]], c103.panel, 0.45, 'none', 0))
-  parts.push(geo103Ell(210, 210, 108, 22, c103.white, 0.6, c103.mid, 2.2))
-  parts.push(geo103Poly([V, [102, 210], [318, 210]], c103.panel, 0, c103.mid, 2.4))
+  parts.push(geo103Ell(210, 210, 108, 22, c103.white, 0.6, c103.mid, 1.8))
+  parts.push(geo103Poly([V, [102, 210], [318, 210]], c103.panel, 0, c103.mid, 1.8))
   parts.push(geo103Poly([V, [186, 210], [234, 210]], c103.white, 0.85, c103.teal, 1.6))
   parts.push(geo103Line(V[0], V[1], O[0], O[1], c103.amber, 2, '5 4'))
-  parts.push(geo103Line(O[0], O[1], 318, 210, c103.amber, 2.4))
+  parts.push(geo103Line(O[0], O[1], 318, 210, c103.amber, 1.8))
   parts.push(geo103RA(210, 210, 0, -1, 1, 0, 11, c103.red))
   parts.push(geo103Dot(V[0], V[1], c103.red, 4), geo103Dot(O[0], O[1], c103.amber, 3.5))
   parts.push(geo103Txt(266, 228, 'r = 6', 11, c103.amber))
@@ -3159,10 +3159,10 @@ const geo103Ill2 = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo103Txt(320, 24, 'THE DRINKING GLASS — THE DIRECT FORMULA, CERTIFIED', 13, c103.ink, 'middle', '700'))
   parts.push(geo103Poly([[192, 90], [288, 90], [264, 308], [216, 308]], c103.panel2, 0.5, 'none', 0))
-  parts.push(geo103Ell(240, 90, 48, 10, c103.white, 0.6, c103.mid, 2.2))
+  parts.push(geo103Ell(240, 90, 48, 10, c103.white, 0.6, c103.mid, 1.8))
   parts.push(geo103Ell(240, 308, 24, 8, c103.panel2, 0.6, c103.mid, 2))
-  parts.push(geo103Line(192, 90, 216, 308, c103.ink, 2.6))
-  parts.push(geo103Line(288, 90, 264, 308, c103.ink, 2.6))
+  parts.push(geo103Line(192, 90, 216, 308, c103.ink, 1.8))
+  parts.push(geo103Line(288, 90, 264, 308, c103.ink, 1.8))
   parts.push(geo103DimV(150, 90, 308, 'h = 14', c103.teal, 'end', 10))
   parts.push(geo103Txt(296, 84, 'R = 2 (the rim)', 11, c103.amber, 'start'))
   parts.push(geo103Txt(300, 330, 'r = 1 (the base)', 11, c103.amber, 'start'))
@@ -3204,7 +3204,7 @@ const geo103Sol1 = (aria: string): string => {
   parts.push(geo103Line(BTR[0], BTR[1], FTR[0], FTR[1], c103.ink, 1.8))
   parts.push(geo103Line(BTR[0], BTR[1], BBR[0], BBR[1], c103.ink, 1.8))
   parts.push(geo103Line(BBR[0], BBR[1], FBR[0], FBR[1], c103.ink, 1.8))
-  parts.push(geo103Line(BTR[0], BTR[1], FBL[0], FBL[1], c103.red, 2.8))
+  parts.push(geo103Line(BTR[0], BTR[1], FBL[0], FBL[1], c103.red, 2))
   parts.push(geo103Line(BTR[0], BTR[1], FTL[0], FTL[1], c103.amber, 1.6, '4 3'))
   parts.push(geo103Line(BTR[0], BTR[1], FBR[0], FBR[1], c103.amber, 1.6, '4 3'))
   parts.push(geo103Line(BTR[0], BTR[1], BBL[0], BBL[1], c103.amber, 1.6, '4 3'))
@@ -3226,9 +3226,9 @@ const geo103Sol2 = (aria: string): string => {
   parts.push(geo103Txt(320, 22, 'SOLVED ON THE FIGURE — THE UNROLL AT r = 6, l = 10', 13, c103.ink, 'middle', '700'))
   const C: [number, number] = [240, 230]
   parts.push(geo103Sector(C[0], C[1], 122, -18, 198, c103.panel, 0.45))
-  parts.push(geo103Line(C[0], C[1], C[0] + 122 * Math.cos((-18 * Math.PI) / 180), C[1] - 122 * Math.sin((-18 * Math.PI) / 180), c103.mid, 2.2))
-  parts.push(geo103Line(C[0], C[1], C[0] + 122 * Math.cos((198 * Math.PI) / 180), C[1] - 122 * Math.sin((198 * Math.PI) / 180), c103.mid, 2.2))
-  parts.push(geo103Arc(C[0], C[1], 122, (18 * Math.PI) / 180, (-198 * Math.PI) / 180, c103.mid, 2.6))
+  parts.push(geo103Line(C[0], C[1], C[0] + 122 * Math.cos((-18 * Math.PI) / 180), C[1] - 122 * Math.sin((-18 * Math.PI) / 180), c103.mid, 1.8))
+  parts.push(geo103Line(C[0], C[1], C[0] + 122 * Math.cos((198 * Math.PI) / 180), C[1] - 122 * Math.sin((198 * Math.PI) / 180), c103.mid, 1.8))
+  parts.push(geo103Arc(C[0], C[1], 122, (18 * Math.PI) / 180, (-198 * Math.PI) / 180, c103.mid, 1.8))
   parts.push(geo103Arc(C[0], C[1], 40, (18 * Math.PI) / 180, (-198 * Math.PI) / 180, c103.orange, 2))
   parts.push(geo103Dot(C[0], C[1], c103.red, 4.5))
   parts.push(geo103Txt(C[0] + 5, C[1] + 17, 'apex', 10, c103.red, 'start'))
@@ -3252,13 +3252,13 @@ const geo103Fig8 = (aria: string): string => {
   parts.push(geo103Txt(320, 24, 'THE SLICE MACHINE RETURNS — WATER IN THE INVERTED CONE', 13, c103.ink, 'middle', '700'))
   const APEX: [number, number] = [240, 408]
   parts.push(geo103Poly([APEX, [144, 216], [336, 216]], c103.panel, 0.35, 'none', 0))
-  parts.push(geo103Ell(240, 216, 96, 20, c103.white, 0.55, c103.mid, 2.2))
-  parts.push(geo103Line(APEX[0], APEX[1], 144, 216, c103.ink, 2.6))
-  parts.push(geo103Line(APEX[0], APEX[1], 336, 216, c103.ink, 2.6))
+  parts.push(geo103Ell(240, 216, 96, 20, c103.white, 0.55, c103.mid, 1.8))
+  parts.push(geo103Line(APEX[0], APEX[1], 144, 216, c103.ink, 1.8))
+  parts.push(geo103Line(APEX[0], APEX[1], 336, 216, c103.ink, 1.8))
   parts.push(`<path d="M 240 408 L 208 344 A 32 7 0 0 1 272 344 Z" fill="${c103.teal}" fill-opacity="0.45"/>`)
   parts.push(geo103Ell(240, 344, 32, 7, c103.teal, 0.5, c103.teal, 1.8))
-  parts.push(geo103Line(240, 344, 272, 344, c103.amber, 2.2))
-  parts.push(geo103Line(240, 216, 336, 216, c103.amber, 2.2))
+  parts.push(geo103Line(240, 344, 272, 344, c103.amber, 1.8))
+  parts.push(geo103Line(240, 216, 336, 216, c103.amber, 1.8))
   parts.push(geo103Line(240, 216, 240, 408, c103.teal, 1.6, '4 4'))
   parts.push(geo103Dot(APEX[0], APEX[1], c103.red, 4.5))
   parts.push(geo103Txt(240, 426, 'apex', 10.5, c103.red))
@@ -3286,14 +3286,14 @@ const geo103Sol3 = (aria: string): string => {
   // true to scale at 26 px per unit: base centre (230, 410), H = 8 → apex (230, 202), h = 4 → rim (230, 306)
   const APEX: [number, number] = [230, 202]
   parts.push(geo103Poly([[74, 410], [386, 410], [308, 306], [152, 306]], c103.panel2, 0.5, 'none', 0))
-  parts.push(geo103Ell(230, 410, 156, 26, c103.white, 0.6, c103.mid, 2.4))
-  parts.push(geo103Ell(230, 306, 78, 13, c103.panel, 0.5, c103.ink, 2.2))
+  parts.push(geo103Ell(230, 410, 156, 26, c103.white, 0.6, c103.mid, 1.8))
+  parts.push(geo103Ell(230, 306, 78, 13, c103.panel, 0.5, c103.ink, 1.8))
   parts.push(geo103Line(230, 202, 74, 410, c103.amber, 2, '6 4'))
   parts.push(geo103Line(230, 202, 386, 410, c103.amber, 2, '6 4'))
   parts.push(geo103Line(230, 202, 152, 306, c103.orange, 1.8, '4 3'))
   parts.push(geo103Line(230, 202, 308, 306, c103.orange, 1.8, '4 3'))
-  parts.push(geo103Line(74, 410, 152, 306, c103.ink, 2.6))
-  parts.push(geo103Line(386, 410, 308, 306, c103.ink, 2.6))
+  parts.push(geo103Line(74, 410, 152, 306, c103.ink, 1.8))
+  parts.push(geo103Line(386, 410, 308, 306, c103.ink, 1.8))
   parts.push(geo103Line(230, 410, 230, 202, c103.teal, 1.6, '4 4'))
   parts.push(geo103Dot(APEX[0], APEX[1], c103.red, 4.5))
   parts.push(geo103Txt(244, 196, 'shared apex', 10, c103.red, 'start'))
@@ -3329,11 +3329,11 @@ const geo103Sol4 = (aria: string): string => {
   parts.push(geo103Poly([APEX, [108, 156], [372, 156]], c103.panel, 0.3, 'none', 0))
   parts.push(`<path d="M 240 420 L 174 288 A 66 12 0 0 1 306 288 Z" fill="${c103.teal}" fill-opacity="0.45"/>`)
   parts.push(geo103Ell(240, 288, 66, 12, c103.teal, 0.55, c103.teal, 2))
-  parts.push(geo103Ell(240, 156, 132, 24, c103.white, 0.55, c103.mid, 2.4))
-  parts.push(geo103Line(240, 420, 108, 156, c103.ink, 2.6))
-  parts.push(geo103Line(240, 420, 372, 156, c103.ink, 2.6))
-  parts.push(geo103Line(240, 288, 306, 288, c103.amber, 2.2))
-  parts.push(geo103Line(240, 156, 372, 156, c103.amber, 2.2))
+  parts.push(geo103Ell(240, 156, 132, 24, c103.white, 0.55, c103.mid, 1.8))
+  parts.push(geo103Line(240, 420, 108, 156, c103.ink, 1.8))
+  parts.push(geo103Line(240, 420, 372, 156, c103.ink, 1.8))
+  parts.push(geo103Line(240, 288, 306, 288, c103.amber, 1.8))
+  parts.push(geo103Line(240, 156, 372, 156, c103.amber, 1.8))
   parts.push(geo103Line(240, 156, 240, 420, c103.teal, 1.6, '4 4'))
   parts.push(geo103Dot(APEX[0], APEX[1], c103.red, 4.5))
   parts.push(geo103Txt(240, 438, 'apex', 10.5, c103.red))
@@ -4219,7 +4219,7 @@ const geo104Txt = (
 
 const geo104Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c104.ink, w = 2.5, dash = '',
+  color = c104.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -4228,18 +4228,18 @@ const geo104Dot = (x: number, y: number, color = c104.ink, r = 4): string =>
 
 const geo104Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** ellipse (the 3-D disc: equators, flat faces, tank rims) */
 const geo104Ell = (
   cx: number, cy: number, rx: number, ry: number,
-  fill: string, fillOp: number, stroke: string, w = 2.4, dash = '',
+  fill: string, fillOp: number, stroke: string, w = 1.8, dash = '',
 ): string =>
   `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
-const geo104Circ = (cx: number, cy: number, r: number, color = c104.mid, w = 2.6, dash = ''): string =>
+const geo104Circ = (cx: number, cy: number, r: number, color = c104.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** arc on a circle (screen coords: 0 = east, positive = downward on screen) */
@@ -4266,7 +4266,7 @@ const geo104RA = (cx: number, cy: number, ux: number, uy: number, vx: number, vy
   `<path d="M ${(cx + ux * s).toFixed(1)} ${(cy + uy * s).toFixed(1)} L ${(cx + (ux + vx) * s).toFixed(1)} ${(cy + (uy + vy) * s).toFixed(1)} L ${(cx + vx * s).toFixed(1)} ${(cy + vy * s).toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.6"/>`
 
 /** the death mark ×: two short crossing strokes (a hidden face dies here) */
-const geo104Cross = (x: number, y: number, s = 7, color = c104.red, w = 2.6): string =>
+const geo104Cross = (x: number, y: number, s = 7, color = c104.red, w = 1.8): string =>
   geo104Line(x - s, y - s, x + s, y + s, color, w) + geo104Line(x - s, y + s, x + s, y - s, color, w)
 
 const geo104Svg = (w: number, h: number, title: string, desc: string, body: string | string[]): string =>
@@ -4281,8 +4281,8 @@ const geo104B1 = (title: string, desc: string): string => {
   // left panel: the semicircle of radius 5 about its diameter (u = 26, r_px = 130)
   const cxL = 185, cyL = 240, rL = 130
   parts.push(`<path d="M ${(cxL - rL).toFixed(1)} ${cyL} A ${rL} ${rL} 0 0 1 ${(cxL + rL).toFixed(1)} ${cyL} Z" fill="${c104.panel}" fill-opacity="0.4" stroke="none"/>`)
-  parts.push(`<path d="M ${(cxL - rL).toFixed(1)} ${cyL} A ${rL} ${rL} 0 0 1 ${(cxL + rL).toFixed(1)} ${cyL}" fill="none" stroke="${c104.mid}" stroke-width="2.5" stroke-linecap="round"/>`)
-  parts.push(geo104Line(cxL - rL - 18, cyL, cxL + rL + 18, cyL, c104.teal, 2.2, '7 5'))
+  parts.push(`<path d="M ${(cxL - rL).toFixed(1)} ${cyL} A ${rL} ${rL} 0 0 1 ${(cxL + rL).toFixed(1)} ${cyL}" fill="none" stroke="${c104.mid}" stroke-width="1.8" stroke-linecap="round"/>`)
+  parts.push(geo104Line(cxL - rL - 18, cyL, cxL + rL + 18, cyL, c104.teal, 1.8, '7 5'))
   // rotation hint: dashed ellipse with two arrowheads (computed tangents)
   parts.push(geo104Ell(cxL, cyL, rL + 20, 24, 'none', 0, c104.faint, 1.8, '5 6'))
   const hA = 208 * Math.PI / 180, hB = 332 * Math.PI / 180
@@ -4301,7 +4301,7 @@ const geo104B1 = (title: string, desc: string): string => {
   parts.push(geo104Txt(cxL, 344, 'LEFT: the generator · RIGHT: the swept solid', 11.5, c104.teal))
   // right panel: the sphere, equator dashed, r = 5 marked
   const cxR = 475, cyR = 240
-  parts.push(geo104Circ(cxR, cyR, rL, c104.mid, 2.8))
+  parts.push(geo104Circ(cxR, cyR, rL, c104.mid, 2))
   parts.push(geo104Ell(cxR, cyR, rL, 34, 'none', 0, c104.teal, 2, '6 5'))
   parts.push(geo104Line(cxR, cyR, cxR - 92, cyR - 92, c104.ink, 2))
   parts.push(geo104Dot(cxR, cyR, c104.red, 4))
@@ -4323,13 +4323,13 @@ const geo104B2 = (title: string, desc: string): string => {
   const y1 = 198, y2 = 150
   const rx1 = Math.sqrt(R * R - (cy - y1) ** 2), rx2 = Math.sqrt(R * R - (cy - y2) ** 2)
   parts.push(`<path d="M ${(cx - rx2).toFixed(1)} ${y2} L ${(cx + rx2).toFixed(1)} ${y2} A ${R} ${R} 0 0 1 ${(cx + rx1).toFixed(1)} ${y1} L ${(cx - rx1).toFixed(1)} ${y1} A ${R} ${R} 0 0 1 ${(cx - rx2).toFixed(1)} ${y2} Z" fill="${c104.panel}" fill-opacity="0.6" stroke="none"/>`)
-  parts.push(geo104Circ(cx, cy, R, c104.mid, 2.8))
+  parts.push(geo104Circ(cx, cy, R, c104.mid, 2))
   // latitude ellipses (dashed) + equator (solid)
   parts.push(geo104Ell(cx, y2, rx2, rx2 * 0.25, 'none', 0, c104.teal, 2, '6 5'))
   parts.push(geo104Ell(cx, y1, rx1, rx1 * 0.25, 'none', 0, c104.teal, 2, '6 5'))
-  parts.push(geo104Ell(cx, cy, R, 30, 'none', 0, c104.amber, 2.2))
+  parts.push(geo104Ell(cx, cy, R, 30, 'none', 0, c104.amber, 1.8))
   // band height arrow
-  parts.push(geo104Line(cx, y2, cx, y1, c104.orange, 2.2))
+  parts.push(geo104Line(cx, y2, cx, y1, c104.orange, 1.8))
   parts.push(geo104Head(cx, y1, 90, c104.orange, 7), geo104Head(cx, y2, -90, c104.orange, 7))
   parts.push(geo104Txt(cx + 12, 178, 'h = 2', 12, c104.orange, 'start'))
   // radius mark to lower right
@@ -4352,8 +4352,8 @@ const geo104Hemi = (title: string, desc: string): string => {
   parts.push(geo104Txt(320, 24, 'THE HEMISPHERE FACE CENSUS — DOME PLUS DISC', 13, c104.ink, 'middle', '700'))
   const cx = 320, cy = 242, r = 96, ry = 22 // r = 6 at u = 16
   parts.push(`<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy} A ${r} ${ry} 0 0 1 ${cx - r} ${cy} Z" fill="${c104.panel}" fill-opacity="0.45" stroke="none"/>`)
-  parts.push(`<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="${c104.mid}" stroke-width="2.5" stroke-linecap="round"/>`)
-  parts.push(geo104Ell(cx, cy, r, ry, c104.sep, 0.9, c104.mid, 2.4))
+  parts.push(`<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="${c104.mid}" stroke-width="1.8" stroke-linecap="round"/>`)
+  parts.push(geo104Ell(cx, cy, r, ry, c104.sep, 0.9, c104.mid, 1.8))
   parts.push(geo104Line(cx, cy, cx + r, cy, c104.ink, 2))
   parts.push(geo104Dot(cx, cy, c104.red, 4))
   parts.push(geo104Txt(cx + r + 8, cy + 4, 'r = 6', 12, c104.ink, 'start'))
@@ -4372,10 +4372,10 @@ const geo104Arch = (title: string, desc: string): string => {
   parts.push(geo104Txt(320, 24, 'THE ARCHIMEDES CERTIFICATE — SPHERE IN ITS CIRCUMSCRIBING CYLINDER (R = 3)', 12.5, c104.ink, 'middle', '700'))
   const cx = 320, top = 150, bot = 306, rx = 78, ry = 18 // R = 3 at u = 26; height 6u = 156
   parts.push(`<path d="M ${cx - rx} ${top} L ${cx + rx} ${top} L ${cx + rx} ${bot} A ${rx} ${ry} 0 0 1 ${cx - rx} ${bot} Z" fill="${c104.panel}" fill-opacity="0.35" stroke="none"/>`)
-  parts.push(geo104Line(cx - rx, top, cx - rx, bot, c104.mid, 2.6), geo104Line(cx + rx, top, cx + rx, bot, c104.mid, 2.6))
-  parts.push(geo104Ell(cx, top, rx, ry, c104.white, 0.55, c104.mid, 2.4))
-  parts.push(`<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bot}" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
-  parts.push(geo104Circ(cx, 228, 78, c104.ink, 2.8))
+  parts.push(geo104Line(cx - rx, top, cx - rx, bot, c104.mid, 1.8), geo104Line(cx + rx, top, cx + rx, bot, c104.mid, 1.8))
+  parts.push(geo104Ell(cx, top, rx, ry, c104.white, 0.55, c104.mid, 1.8))
+  parts.push(`<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bot}" fill="none" stroke="${c104.mid}" stroke-width="1.8"/>`)
+  parts.push(geo104Circ(cx, 228, 78, c104.ink, 2))
   parts.push(geo104Ell(cx, 228, 78, 17, 'none', 0, c104.teal, 1.8, '6 5'))
   const ra = ((-35) * Math.PI) / 180
   parts.push(geo104Line(cx, 228, cx + 78 * Math.cos(ra), 228 + 78 * Math.sin(ra), c104.ink, 2))
@@ -4402,9 +4402,9 @@ const geo104Capsule = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(geo104Txt(320, 24, 'THE CAPSULE — CYLINDER r = 3, h = 10 WITH TWO HEMISPHERICAL CAPS', 12.5, c104.ink, 'middle', '700'))
   const xL = 290, xR = 356, yT = 160, yB = 270, r = 33
-  parts.push(`<path d="M ${xL} ${yT} L ${xR} ${yT} A ${r} ${r} 0 0 1 ${xR} ${yB} L ${xL} ${yB} A ${r} ${r} 0 0 1 ${xL} ${yT} Z" fill="${c104.panel}" fill-opacity="0.4" stroke="${c104.mid}" stroke-width="2.5" stroke-linejoin="round"/>`)
+  parts.push(`<path d="M ${xL} ${yT} L ${xR} ${yT} A ${r} ${r} 0 0 1 ${xR} ${yB} L ${xL} ${yB} A ${r} ${r} 0 0 1 ${xL} ${yT} Z" fill="${c104.panel}" fill-opacity="0.4" stroke="${c104.mid}" stroke-width="1.8" stroke-linejoin="round"/>`)
   // the two flat faces die (dashed red seams + crosses)
-  parts.push(geo104Line(xL, yT, xL, yB, c104.red, 2.2, '5 4'), geo104Line(xR, yT, xR, yB, c104.red, 2.2, '5 4'))
+  parts.push(geo104Line(xL, yT, xL, yB, c104.red, 1.8, '5 4'), geo104Line(xR, yT, xR, yB, c104.red, 1.8, '5 4'))
   parts.push(geo104Cross(xL, 215, 8), geo104Cross(xR, 215, 8))
   // dimensions
   parts.push(geo104Line(xL, 140, xR, 140, c104.amber, 2))
@@ -4425,9 +4425,9 @@ const geo104Toy = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(geo104Txt(320, 24, 'THE TOY — CONE r = 3, h = 5 ON A HEMISPHERE r = 3', 12.5, c104.ink, 'middle', '700'))
   const ax = 320, yT = 100, yJ = 210, r = 66, ry = 14
-  parts.push(geo104Poly([[ax, yT], [ax - r, yJ], [ax + r, yJ]], c104.panel, 0.5, c104.mid, 2.6))
+  parts.push(geo104Poly([[ax, yT], [ax - r, yJ], [ax + r, yJ]], c104.panel, 0.5, c104.mid, 1.8))
   parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ} A ${r} ${ry} 0 0 1 ${ax - r} ${yJ} Z" fill="${c104.panel2}" fill-opacity="0.55" stroke="none"/>`)
-  parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ}" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
+  parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ}" fill="none" stroke="${c104.mid}" stroke-width="1.8"/>`)
   parts.push(geo104Ell(ax, yJ, r, ry, 'none', 0, c104.red, 2, '6 4'))
   parts.push(geo104Cross(280, yJ, 8), geo104Cross(360, yJ, 8))
   parts.push(geo104Line(ax, yT, ax, yJ, c104.teal, 1.8, '5 4'))
@@ -4451,9 +4451,9 @@ const geo104Tent = (title: string, desc: string): string => {
   parts.push(geo104Txt(320, 24, 'THE TENT — CYLINDER r = 3, h = 5 UNDER A CONE r = 3, h = 4 (l = 5)', 12.5, c104.ink, 'middle', '700'))
   const ax = 320, yC = 110, yJ = 178, yB = 263, r = 51, ry = 13
   parts.push(`<path d="M ${ax - r} ${yJ} L ${ax + r} ${yJ} L ${ax + r} ${yB} A ${r} ${ry} 0 0 1 ${ax - r} ${yB} Z" fill="${c104.panel2}" fill-opacity="0.4" stroke="none"/>`)
-  parts.push(geo104Line(ax - r, yJ, ax - r, yB, c104.mid, 2.6), geo104Line(ax + r, yJ, ax + r, yB, c104.mid, 2.6))
-  parts.push(`<path d="M ${ax - r} ${yB} A ${r} ${ry} 0 0 0 ${ax + r} ${yB}" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
-  parts.push(geo104Poly([[ax, yC], [ax - r, yJ], [ax + r, yJ]], c104.panel, 0.5, c104.mid, 2.6))
+  parts.push(geo104Line(ax - r, yJ, ax - r, yB, c104.mid, 1.8), geo104Line(ax + r, yJ, ax + r, yB, c104.mid, 1.8))
+  parts.push(`<path d="M ${ax - r} ${yB} A ${r} ${ry} 0 0 0 ${ax + r} ${yB}" fill="none" stroke="${c104.mid}" stroke-width="1.8"/>`)
+  parts.push(geo104Poly([[ax, yC], [ax - r, yJ], [ax + r, yJ]], c104.panel, 0.5, c104.mid, 1.8))
   parts.push(geo104Ell(ax, yJ, r, ry, 'none', 0, c104.red, 2, '5 4'))
   parts.push(geo104Cross(300, yJ, 7))
   parts.push(geo104Line(ax, yC, ax, yJ, c104.teal, 1.8, '5 4'))
@@ -4477,12 +4477,12 @@ const geo104Cubes = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(geo104Txt(320, 24, 'THE JOINED-CUBES TRAP — TWO CUBES OF SIDE 4, END TO END', 12.5, c104.ink, 'middle', '700'))
   const x0 = 70, y0 = 170, w = 176, h = 88, dx = 26, dy = -16, seam = x0 + w / 2
-  parts.push(geo104Poly([[x0, y0], [x0 + w, y0], [x0 + w + dx, y0 + dy], [x0 + dx, y0 + dy]], c104.panel, 0.3, c104.mid, 2.2))
-  parts.push(geo104Poly([[x0 + w, y0], [x0 + w + dx, y0 + dy], [x0 + w + dx, y0 + dy + h], [x0 + w, y0 + h]], c104.panel2, 0.3, c104.mid, 2.2))
-  parts.push(geo104Poly([[x0, y0], [seam, y0], [seam, y0 + h], [x0, y0 + h]], c104.panel, 0.5, c104.mid, 2.4))
-  parts.push(geo104Poly([[seam, y0], [x0 + w, y0], [x0 + w, y0 + h], [seam, y0 + h]], c104.panel2, 0.5, c104.mid, 2.4))
+  parts.push(geo104Poly([[x0, y0], [x0 + w, y0], [x0 + w + dx, y0 + dy], [x0 + dx, y0 + dy]], c104.panel, 0.3, c104.mid, 1.8))
+  parts.push(geo104Poly([[x0 + w, y0], [x0 + w + dx, y0 + dy], [x0 + w + dx, y0 + dy + h], [x0 + w, y0 + h]], c104.panel2, 0.3, c104.mid, 1.8))
+  parts.push(geo104Poly([[x0, y0], [seam, y0], [seam, y0 + h], [x0, y0 + h]], c104.panel, 0.5, c104.mid, 1.8))
+  parts.push(geo104Poly([[seam, y0], [x0 + w, y0], [x0 + w, y0 + h], [seam, y0 + h]], c104.panel2, 0.5, c104.mid, 1.8))
   // the dead seam face (one 4×4 square, but TWO faces die)
-  parts.push(geo104Poly([[seam, y0], [seam + dx, y0 + dy], [seam + dx, y0 + dy + h], [seam, y0 + h]], c104.red, 0.12, c104.red, 2.2, '5 4'))
+  parts.push(geo104Poly([[seam, y0], [seam + dx, y0 + dy], [seam + dx, y0 + dy + h], [seam, y0 + h]], c104.red, 0.12, c104.red, 1.8, '5 4'))
   parts.push(geo104Cross(seam + 13, y0 + 44, 8), geo104Cross(seam + 13, y0 + 62, 8))
   // dimension labels
   parts.push(geo104Txt((x0 + seam) / 2, y0 - 8, '4', 12, c104.ink))
@@ -4504,21 +4504,21 @@ const geo104Cubes = (title: string, desc: string): string => {
 const geo104Melt = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(geo104Txt(320, 24, 'MELTING IS VOLUME CONSERVATION — SPHERE r = 4.2 RECAST AS CYLINDER r = 6, h = 2.744', 12, c104.ink, 'middle', '700'))
-  parts.push(geo104Circ(150, 180, 63, c104.mid, 2.8))
+  parts.push(geo104Circ(150, 180, 63, c104.mid, 2))
   parts.push(geo104Ell(150, 180, 63, 15, 'none', 0, c104.teal, 1.8, '6 5'))
   parts.push(geo104Line(150, 180, 150 + 63 * Math.cos((-40 * Math.PI) / 180), 180 + 63 * Math.sin((-40 * Math.PI) / 180), c104.ink, 2))
   parts.push(geo104Txt(196, 140, 'r = 4.2', 12, c104.ink))
   parts.push(geo104Txt(150, 282, 'sphere r = 4.2', 12.5, c104.ink))
   parts.push(geo104Txt(150, 304, '(4.2)³ = 74.088 → V = 98.784π ≈ 310.3390887', 12, c104.ink))
-  parts.push(geo104Line(240, 180, 330, 180, c104.amber, 3))
+  parts.push(geo104Line(240, 180, 330, 180, c104.amber, 2))
   parts.push(geo104Head(330, 180, 0, c104.amber, 9))
   parts.push(geo104Txt(285, 164, 'melt + recast', 12, c104.amber, 'middle', '700'))
   parts.push(geo104Txt(285, 200, 'V unchanged', 11.5, c104.amber))
   const rx = 90, ry = 16, top = 160, bot = 201
   parts.push(`<path d="M 350 ${top} L 530 ${top} L 530 ${bot} A ${rx} ${ry} 0 0 1 350 ${bot} Z" fill="${c104.panel2}" fill-opacity="0.45" stroke="none"/>`)
-  parts.push(geo104Line(350, top, 350, bot, c104.mid, 2.6), geo104Line(530, top, 530, bot, c104.mid, 2.6))
-  parts.push(geo104Ell(440, top, rx, ry, c104.white, 0.5, c104.mid, 2.4))
-  parts.push(`<path d="M 350 ${bot} A ${rx} ${ry} 0 0 0 530 ${bot}" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
+  parts.push(geo104Line(350, top, 350, bot, c104.mid, 1.8), geo104Line(530, top, 530, bot, c104.mid, 1.8))
+  parts.push(geo104Ell(440, top, rx, ry, c104.white, 0.5, c104.mid, 1.8))
+  parts.push(`<path d="M 350 ${bot} A ${rx} ${ry} 0 0 0 530 ${bot}" fill="none" stroke="${c104.mid}" stroke-width="1.8"/>`)
   parts.push(geo104Txt(440, 282, 'cylinder r = 6, h = 2.744', 12.5, c104.ink))
   parts.push(geo104Txt(440, 304, '36π × 2.744 = 98.784π ✓ (π cancels)', 12, c104.green))
   parts.push(geo104Txt(320, 332, 'h = 98.784π ÷ 36π = 98.784 ÷ 36 = 2.744 EXACT — decimal arithmetic, no rounding anywhere', 12, c104.teal))
@@ -4534,13 +4534,13 @@ const geo104Tank = (title: string, desc: string): string => {
   const xL = 180, xR = 380, yT = 110, yB = 250, yA = 167.2, yBe = 170
   parts.push(`<rect x="${xL}" y="${yA.toFixed(1)}" width="200" height="${(yB - yA).toFixed(1)}" fill="${c104.sep}" fill-opacity="0.6"/>`)
   parts.push(`<rect x="${xL}" y="${yA.toFixed(1)}" width="200" height="${(yBe - yA).toFixed(1)}" fill="${c104.panel2}" fill-opacity="0.95"/>`)
-  parts.push(geo104Circ(280, 220, 30, c104.mid, 2.4))
+  parts.push(geo104Circ(280, 220, 30, c104.mid, 1.8))
   parts.push(geo104Ell(280, 220, 30, 7, 'none', 0, c104.teal, 1.4, '5 4'))
   parts.push(geo104Line(280, 220, 310, 220, c104.ink, 2))
   parts.push(geo104Txt(322, 224, 'r = 3', 11.5, c104.ink, 'start'))
   parts.push(geo104Line(xL, yBe, xR, yBe, c104.teal, 2, '6 4'))
-  parts.push(geo104Line(xL, yT, xL, yB, c104.ink, 2.6), geo104Line(xR, yT, xR, yB, c104.ink, 2.6), geo104Line(xL, yB, xR, yB, c104.ink, 2.6))
-  parts.push(geo104Line(xL, yA, xR, yA, c104.amber, 2.4))
+  parts.push(geo104Line(xL, yT, xL, yB, c104.ink, 1.8), geo104Line(xR, yT, xR, yB, c104.ink, 1.8), geo104Line(xL, yB, xR, yB, c104.ink, 1.8))
+  parts.push(geo104Line(xL, yA, xR, yA, c104.amber, 1.8))
   parts.push(geo104Txt(392, 160, 'after', 11.5, c104.amber, 'start'))
   parts.push(geo104Txt(392, 184, 'before', 11.5, c104.teal, 'start'))
   parts.push(geo104Txt(320, 96, 'the sliver is drawn true to scale: 0.2827433 cm at u = 10 → 2.8 px', 11.5, c104.amber))
@@ -4555,9 +4555,9 @@ const geo104Tank = (title: string, desc: string): string => {
 const geo104SolSeam = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(geo104Txt(320, 24, 'EXERCISE 8, ON THE FIGURE — THE SEAM CENSUS', 12.5, c104.ink, 'middle', '700'))
-  parts.push(geo104Poly([[140, 80], [260, 80], [260, 200], [140, 200]], c104.panel, 0.5, c104.mid, 2.4))
-  parts.push(geo104Poly([[260, 80], [380, 80], [380, 200], [260, 200]], c104.panel2, 0.5, c104.mid, 2.4))
-  parts.push(geo104Line(260, 80, 260, 200, c104.red, 3.4))
+  parts.push(geo104Poly([[140, 80], [260, 80], [260, 200], [140, 200]], c104.panel, 0.5, c104.mid, 1.8))
+  parts.push(geo104Poly([[260, 80], [380, 80], [380, 200], [260, 200]], c104.panel2, 0.5, c104.mid, 1.8))
+  parts.push(geo104Line(260, 80, 260, 200, c104.red, 2))
   parts.push(geo104Cross(260, 140, 9))
   parts.push(geo104Txt(200, 222, '4', 12, c104.ink))
   parts.push(geo104Txt(320, 222, '4', 12, c104.ink))
@@ -4578,10 +4578,10 @@ const geo104SolArch = (title: string, desc: string): string => {
   parts.push(geo104Txt(320, 24, 'EXERCISE 10, ON THE FIGURE — THE CERTIFICATE AT R = 5', 12.5, c104.ink, 'middle', '700'))
   const cx = 320, top = 130, bot = 260, rx = 65, ry = 15
   parts.push(`<path d="M ${cx - rx} ${top} L ${cx + rx} ${top} L ${cx + rx} ${bot} A ${rx} ${ry} 0 0 1 ${cx - rx} ${bot} Z" fill="${c104.panel}" fill-opacity="0.35" stroke="none"/>`)
-  parts.push(geo104Line(cx - rx, top, cx - rx, bot, c104.mid, 2.4), geo104Line(cx + rx, top, cx + rx, bot, c104.mid, 2.4))
-  parts.push(geo104Ell(cx, top, rx, ry, c104.white, 0.55, c104.mid, 2.2))
+  parts.push(geo104Line(cx - rx, top, cx - rx, bot, c104.mid, 1.8), geo104Line(cx + rx, top, cx + rx, bot, c104.mid, 1.8))
+  parts.push(geo104Ell(cx, top, rx, ry, c104.white, 0.55, c104.mid, 1.8))
   parts.push(`<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bot}" fill="none" stroke="${c104.mid}" stroke-width="2"/>`)
-  parts.push(geo104Circ(cx, 195, 65, c104.ink, 2.6))
+  parts.push(geo104Circ(cx, 195, 65, c104.ink, 1.8))
   parts.push(geo104Ell(cx, 195, 65, 14, 'none', 0, c104.teal, 1.6, '6 5'))
   parts.push(geo104Line(cx, 195, cx + 65 * Math.cos((-40 * Math.PI) / 180), 195 + 65 * Math.sin((-40 * Math.PI) / 180), c104.ink, 2))
   parts.push(geo104Txt(378, 150, 'R = 5', 12, c104.ink, 'start'))
@@ -4604,12 +4604,12 @@ const geo104SolRise = (title: string, desc: string): string => {
   parts.push(`<rect x="${xL}" y="${yA.toFixed(1)}" width="200" height="${(yB - yA).toFixed(1)}" fill="${c104.sep}" fill-opacity="0.6"/>`)
   parts.push(`<rect x="${xL}" y="${yA.toFixed(1)}" width="200" height="${(yBe - yA).toFixed(1)}" fill="${c104.panel2}" fill-opacity="0.95"/>`)
   parts.push(`<path d="M 240 190 A 60 60 0 0 0 360 190 A 60 12 0 0 1 240 190 Z" fill="${c104.panel}" fill-opacity="0.7" stroke="none"/>`)
-  parts.push(`<path d="M 240 190 A 60 60 0 0 0 360 190" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
+  parts.push(`<path d="M 240 190 A 60 60 0 0 0 360 190" fill="none" stroke="${c104.mid}" stroke-width="1.8"/>`)
   parts.push(geo104Ell(300, 190, 60, 12, 'none', 0, c104.red, 1.8, '5 4'))
   parts.push(geo104Cross(300, 190, 7))
   parts.push(geo104Line(xL, yBe, xR, yBe, c104.teal, 2, '6 4'))
-  parts.push(geo104Line(xL, yT, xL, yB, c104.ink, 2.6), geo104Line(xR, yT, xR, yB, c104.ink, 2.6), geo104Line(xL, yB, xR, yB, c104.ink, 2.6))
-  parts.push(geo104Line(xL, yA, xR, yA, c104.amber, 2.4))
+  parts.push(geo104Line(xL, yT, xL, yB, c104.ink, 1.8), geo104Line(xR, yT, xR, yB, c104.ink, 1.8), geo104Line(xL, yB, xR, yB, c104.ink, 1.8))
+  parts.push(geo104Line(xL, yA, xR, yA, c104.amber, 1.8))
   parts.push(geo104Txt(412, 142, 'after', 11.5, c104.amber, 'start'))
   parts.push(geo104Txt(412, 156, 'before', 11.5, c104.teal, 'start'))
   parts.push(geo104Txt(300, 126, 'rise = 144π/400 = 0.36π ≈ 1.1309734 cm', 12, c104.amber, 'middle', '700'))
@@ -4625,9 +4625,9 @@ const geo104SolToy = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(geo104Txt(320, 24, 'EXERCISE 7, ON THE FIGURE — THE TOY, CENSUSED', 12.5, c104.ink, 'middle', '700'))
   const ax = 320, yT = 95, yJ = 205, r = 66, ry = 14
-  parts.push(geo104Poly([[ax, yT], [ax - r, yJ], [ax + r, yJ]], c104.panel, 0.5, c104.mid, 2.6))
+  parts.push(geo104Poly([[ax, yT], [ax - r, yJ], [ax + r, yJ]], c104.panel, 0.5, c104.mid, 1.8))
   parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ} A ${r} ${ry} 0 0 1 ${ax - r} ${yJ} Z" fill="${c104.panel2}" fill-opacity="0.55" stroke="none"/>`)
-  parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ}" fill="none" stroke="${c104.mid}" stroke-width="2.5"/>`)
+  parts.push(`<path d="M ${ax - r} ${yJ} A ${r} ${r} 0 0 0 ${ax + r} ${yJ}" fill="none" stroke="${c104.mid}" stroke-width="1.8"/>`)
   parts.push(geo104Ell(ax, yJ, r, ry, 'none', 0, c104.red, 2, '6 4'))
   parts.push(geo104Cross(280, yJ, 8), geo104Cross(360, yJ, 8))
   parts.push(geo104Line(ax, yT, ax, yJ, c104.teal, 1.8, '5 4'))
@@ -5505,7 +5505,7 @@ const geo105Txt = (
 
 const geo105Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c105.ink, w = 2.5, dash = '',
+  color = c105.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -5514,18 +5514,18 @@ const geo105Dot = (x: number, y: number, color = c105.ink, r = 4): string =>
 
 const geo105Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** ellipse (the 3-D disc: cone bases, beam cross-sections, cap rims) */
 const geo105Ell = (
   cx: number, cy: number, rx: number, ry: number,
-  fill: string, fillOp: number, stroke: string, w = 2.4, dash = '',
+  fill: string, fillOp: number, stroke: string, w = 1.8, dash = '',
 ): string =>
   `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
-const geo105Circ = (cx: number, cy: number, r: number, color = c105.mid, w = 2.6, dash = ''): string =>
+const geo105Circ = (cx: number, cy: number, r: number, color = c105.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** arc on a circle (screen coords: 0 = east, positive = downward on screen) */
@@ -5580,17 +5580,17 @@ const geo105B1 = (title: string, desc: string): string => {
   parts.push(geo105Txt(320, 24, 'THE APEX RIGHT TRIANGLE OF THE CONE (r = 6, h = 8, l = 10)', 13, c105.ink, 'middle', '700'))
   // the cone: back rim dashed, front rim solid, sides to the apex
   parts.push(geo105Ell(bx, by, 180, 34, c105.panel, 0.35, c105.faint, 1.6, '5 5'))
-  parts.push(`<path d="M ${lx} ${by} A 180 34 0 0 0 ${rx} ${by}" fill="none" stroke="${c105.mid}" stroke-width="2.5"/>`)
-  parts.push(geo105Line(ax, ay, lx, by, c105.ink, 2.6))
-  parts.push(geo105Line(ax, ay, rx, by, c105.ink, 2.6))
+  parts.push(`<path d="M ${lx} ${by} A 180 34 0 0 0 ${rx} ${by}" fill="none" stroke="${c105.mid}" stroke-width="1.8"/>`)
+  parts.push(geo105Line(ax, ay, lx, by, c105.ink, 1.8))
+  parts.push(geo105Line(ax, ay, rx, by, c105.ink, 1.8))
   // the through-axis cross-section: shaded triangle apex–diameter
-  parts.push(geo105Poly([[ax, ay], [lx, by], [rx, by]], c105.panel, 0.5, c105.mid, 2.8))
+  parts.push(geo105Poly([[ax, ay], [lx, by], [rx, by]], c105.panel, 0.5, c105.mid, 2))
   // axis (dashed) and radius, with the right angle at the base centre
-  parts.push(geo105Line(ax, ay, bx, by, c105.teal, 2.2, '6 5'))
-  parts.push(geo105Line(bx, by, rx, by, c105.mid, 2.6))
+  parts.push(geo105Line(ax, ay, bx, by, c105.teal, 1.8, '6 5'))
+  parts.push(geo105Line(bx, by, rx, by, c105.mid, 1.8))
   parts.push(geo105RA(bx, by, 0, -1, 1, 0, 13, c105.red))
   // half-angle arcs at the apex: axis is screen 90°, right slant is 53.130°
-  parts.push(geo105Arc(ax, ay, 100, (53.13 * Math.PI) / 180, Math.PI / 2, c105.orange, 2.6))
+  parts.push(geo105Arc(ax, ay, 100, (53.13 * Math.PI) / 180, Math.PI / 2, c105.orange, 1.8))
   parts.push(geo105Arc(ax, ay, 100, Math.PI / 2, (126.87 * Math.PI) / 180, c105.faint, 1.8, '4 4'))
   parts.push(geo105Txt(392, 138, 'θ/2 = 36.8698976°', 12.5, c105.orange, 'start', '700'))
   // labels
@@ -5618,16 +5618,16 @@ const geo105B2 = (title: string, desc: string): string => {
   parts.push(geo105Txt(320, 24, 'THE 5-12-13 FLASHLIGHT CONE — TRUE TO SCALE AT 22.6198649°', 13, c105.ink, 'middle', '700'))
   // the torch body
   parts.push(`<rect x="54" y="176" width="46" height="48" rx="7" fill="${c105.panel}" stroke="${c105.ink}" stroke-width="2"/>`)
-  parts.push(geo105Line(100, 184, 100, 216, c105.ink, 3))
+  parts.push(geo105Line(100, 184, 100, 216, c105.ink, 2))
   parts.push(geo105Txt(76, 244, 'torch', 11, c105.ink))
   // the beam wedge (panel fill) and its two edge rays
-  parts.push(geo105Poly([[ax, ay], [ex, top], [ex, bot]], c105.panel2, 0.5, c105.amber, 2.8))
+  parts.push(geo105Poly([[ax, ay], [ex, top], [ex, bot]], c105.panel2, 0.5, c105.amber, 2))
   // the axis (dashed) and the beam disc at distance 12
   parts.push(geo105Line(ax, ay, ex, ey, c105.teal, 2, '6 5'))
-  parts.push(geo105Ell(ex, ey, 14, 120, c105.panel, 0.6, c105.mid, 2.6))
-  parts.push(geo105Line(ex, top, ex, bot, c105.mid, 2.4))
+  parts.push(geo105Ell(ex, ey, 14, 120, c105.panel, 0.6, c105.mid, 1.8))
+  parts.push(geo105Line(ex, top, ex, bot, c105.mid, 1.8))
   // half-angle arc (upper) and mirror arc (lower, fainter)
-  parts.push(geo105Arc(ax, ay, 96, (-22.62 * Math.PI) / 180, 0, c105.orange, 2.6))
+  parts.push(geo105Arc(ax, ay, 96, (-22.62 * Math.PI) / 180, 0, c105.orange, 1.8))
   parts.push(geo105Arc(ax, ay, 96, 0, (22.62 * Math.PI) / 180, c105.faint, 1.8, '4 4'))
   parts.push(geo105Txt(204, 172, 'half-angle = 22.6198649°', 12.5, c105.orange, 'start', '700'))
   // labels
@@ -5656,10 +5656,10 @@ const geo105B3 = (title: string, desc: string): string => {
   parts.push(geo105Txt(170, 60, 'THE RADIAN: PLANE ANGLE', 12.5, c105.mid, 'middle', '700'))
   parts.push(geo105Circ(cxL, cyL, rL, c105.faint, 1.6))
   // the arc subtending θ = 60° (from screen −60° to 0°), thick amber
-  parts.push(geo105Arc(cxL, cyL, rL, (-60 * Math.PI) / 180, 0, c105.amber, 4))
-  parts.push(geo105Line(cxL, cyL, cxL + rL, cyL, c105.ink, 2.2))
-  parts.push(geo105Line(cxL, cyL, cxL + rL * Math.cos((-60 * Math.PI) / 180), cyL + rL * Math.sin((-60 * Math.PI) / 180), c105.ink, 2.2))
-  parts.push(geo105Arc(cxL, cyL, 36, (-60 * Math.PI) / 180, 0, c105.red, 2.2))
+  parts.push(geo105Arc(cxL, cyL, rL, (-60 * Math.PI) / 180, 0, c105.amber, 1.8))
+  parts.push(geo105Line(cxL, cyL, cxL + rL, cyL, c105.ink, 1.8))
+  parts.push(geo105Line(cxL, cyL, cxL + rL * Math.cos((-60 * Math.PI) / 180), cyL + rL * Math.sin((-60 * Math.PI) / 180), c105.ink, 1.8))
+  parts.push(geo105Arc(cxL, cyL, 36, (-60 * Math.PI) / 180, 0, c105.red, 1.8))
   parts.push(geo105Txt(210, 210, 'θ rad', 11.5, c105.red, 'start'))
   parts.push(geo105Txt(232, 240, 'r', 12, c105.mid, 'middle'))
   parts.push(geo105Txt(296, 152, 'arc s = rθ', 12, c105.amber, 'start', '700'))
@@ -5681,10 +5681,10 @@ const geo105B3 = (title: string, desc: string): string => {
   parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xRr.toFixed(1)} ${bndY}" fill="none" stroke="${c105.mid}" stroke-width="2"/>`)
   // axis to the pole, radius to the rim, the half-angle α at the centre
   parts.push(geo105Line(cxR, cyR, cxR, poleY, c105.teal, 2, '6 5'))
-  parts.push(geo105Line(cxR, cyR, xRr, bndY, c105.ink, 2.2))
+  parts.push(geo105Line(cxR, cyR, xRr, bndY, c105.ink, 1.8))
   parts.push(geo105Line(515, 114, 490, 145, c105.amber, 1.6))
   parts.push(geo105Txt(600, 112, 'cap A = ω r²', 12, c105.amber, 'end', '700'))
-  parts.push(geo105Arc(cxR, cyR, 46, (-90 * Math.PI) / 180, (-30 * Math.PI) / 180, c105.red, 2.2))
+  parts.push(geo105Arc(cxR, cyR, 46, (-90 * Math.PI) / 180, (-30 * Math.PI) / 180, c105.red, 1.8))
   parts.push(geo105Txt(495, 168, 'α = 60°', 11.5, c105.red, 'start'))
   parts.push(geo105Txt(524, 196, 'r', 12, c105.mid, 'start'))
   parts.push(geo105Dot(cxR, cyR, c105.ink, 4))
@@ -5716,8 +5716,8 @@ const geo105B4 = (title: string, desc: string): string => {
   parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xRr.toFixed(1)} ${bndY}" fill="none" stroke="${c105.mid}" stroke-width="2"/>`)
   // axis, radius, half-angle at the centre (true scale: 60° between them)
   parts.push(geo105Line(cx, cy, cx, poleY, c105.teal, 2, '6 5'))
-  parts.push(geo105Line(cx, cy, xRr, bndY, c105.ink, 2.4))
-  parts.push(geo105Arc(cx, cy, 58, (-90 * Math.PI) / 180, (-30 * Math.PI) / 180, c105.orange, 2.6))
+  parts.push(geo105Line(cx, cy, xRr, bndY, c105.ink, 1.8))
+  parts.push(geo105Arc(cx, cy, 58, (-90 * Math.PI) / 180, (-30 * Math.PI) / 180, c105.orange, 1.8))
   parts.push(geo105Txt(302, 204, 'α = 60°', 12.5, c105.orange, 'end', '700'))
   parts.push(geo105Txt(446, 180, 'r = 1 (unit sphere)', 12, c105.ink, 'start'))
   parts.push(geo105Txt(cx, 108, 'cap A = π', 12.5, c105.amber, 'middle', '700'))
@@ -5746,9 +5746,9 @@ const geo105B5 = (title: string, desc: string): string => {
   parts.push(geo105Txt(82, py(Math.PI) + 4, 'π', 12, c105.teal, 'end'))
   parts.push(geo105Txt(82, py(2 * Math.PI) + 4, '2π', 12, c105.teal, 'end'))
   // axes
-  parts.push(geo105Line(x0, y0, 566, y0, c105.ink, 2.4))
+  parts.push(geo105Line(x0, y0, 566, y0, c105.ink, 1.8))
   parts.push(geo105Head(566, y0, 0, c105.ink))
-  parts.push(geo105Line(x0, y0, x0, 56, c105.ink, 2.4))
+  parts.push(geo105Line(x0, y0, x0, 56, c105.ink, 1.8))
   parts.push(geo105Head(x0, 56, -90, c105.ink))
   parts.push(geo105Txt(320, 392, 'α — the half angle, in degrees', 12, c105.ink))
   parts.push(geo105Txt(26, 64, 'Ω (sr)', 12, c105.ink, 'start'))
@@ -5758,7 +5758,7 @@ const geo105B5 = (title: string, desc: string): string => {
     const om = 2 * Math.PI * (1 - Math.cos((a * Math.PI) / 180))
     pts.push(`${px(a).toFixed(1)},${py(om).toFixed(1)}`)
   }
-  parts.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c105.mid}" stroke-width="2.5"/>`)
+  parts.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c105.mid}" stroke-width="1.8"/>`)
   // witnesses at 30, 60, 90
   const wit: Array<[number, number, string]> = [
     [30, 2 * Math.PI * (1 - Math.cos(Math.PI / 6)), '0.8417872'],
@@ -5794,12 +5794,12 @@ const geo105B6 = (title: string, desc: string): string => {
   parts.push(geo105Sector(ax, ay, r2, -eL, -eR, c105.panel2, 0.5))
   parts.push(geo105Sector(ax, ay, r1, -eL, -eR, c105.panel, 0.65))
   // edges + axis
-  parts.push(geo105Line(ax, ay, p(210, eR)[0], p(210, eR)[1], c105.ink, 2.6))
-  parts.push(geo105Line(ax, ay, p(210, eL)[0], p(210, eL)[1], c105.ink, 2.6))
+  parts.push(geo105Line(ax, ay, p(210, eR)[0], p(210, eR)[1], c105.ink, 1.8))
+  parts.push(geo105Line(ax, ay, p(210, eL)[0], p(210, eL)[1], c105.ink, 1.8))
   parts.push(geo105Line(ax, ay, ax, ay + 218, c105.teal, 1.8, '6 5'))
   // the two cap arcs (the caps sit on spheres centred at the apex)
-  parts.push(geo105Arc(ax, ay, r2, (eR * Math.PI) / 180, (eL * Math.PI) / 180, c105.amber, 3))
-  parts.push(geo105Arc(ax, ay, r1, (eR * Math.PI) / 180, (eL * Math.PI) / 180, c105.mid, 3))
+  parts.push(geo105Arc(ax, ay, r2, (eR * Math.PI) / 180, (eL * Math.PI) / 180, c105.amber, 2))
+  parts.push(geo105Arc(ax, ay, r1, (eR * Math.PI) / 180, (eL * Math.PI) / 180, c105.mid, 2))
   // labels at the arc endpoints (the endpoints ride the cone edges)
   parts.push(geo105Txt(365, 118, 'r = 1', 11.5, c105.mid, 'start'))
   parts.push(geo105Txt(405, 182, 'r = 2', 11.5, c105.amber, 'start'))
@@ -5831,21 +5831,21 @@ const geo105B7 = (title: string, desc: string): string => {
   parts.push(geo105Txt(320, 24, 'THE LIGHTHOUSE SWEEP — HALF-ANGLE 10°, FAN 20° WIDE', 13, c105.ink, 'middle', '700'))
   // the fan (elevation cross-section, true to scale) and its edge rays
   parts.push(geo105Sector(lx, ly, fanR, -10, 10, c105.panel2, 0.5))
-  parts.push(geo105Line(lx, ly, lx + fanR, ly - drop(fanR), c105.amber, 2.6))
-  parts.push(geo105Line(lx, ly, lx + fanR, ly + drop(fanR), c105.amber, 2.6))
+  parts.push(geo105Line(lx, ly, lx + fanR, ly - drop(fanR), c105.amber, 1.8))
+  parts.push(geo105Line(lx, ly, lx + fanR, ly + drop(fanR), c105.amber, 1.8))
   parts.push(geo105Line(lx, ly, lx + fanR, ly, c105.teal, 2, '6 5'))
   // the two patch arcs (endpoints ride the fan edges): 3 km inner, 6 km outer
-  parts.push(geo105Arc(lx, ly, r1, -aRad, aRad, c105.mid, 2.8))
-  parts.push(geo105Arc(lx, ly, r2, -aRad, aRad, c105.orange, 2.8))
+  parts.push(geo105Arc(lx, ly, r1, -aRad, aRad, c105.mid, 2))
+  parts.push(geo105Arc(lx, ly, r2, -aRad, aRad, c105.orange, 2))
   parts.push(geo105Txt(lx + r1 + 8, ly - 14, '3 km: ≈ 47,728 m²', 11.5, c105.mid, 'start', '700'))
   parts.push(geo105Txt(lx + r2 + 8, ly - 30, '6 km: ≈ 190,911 m²', 11.5, c105.orange, 'start', '700'))
   // the half angle between axis and upper edge
-  parts.push(geo105Arc(lx, ly, 84, -aRad, 0, c105.red, 2.4))
+  parts.push(geo105Arc(lx, ly, 84, -aRad, 0, c105.red, 1.8))
   parts.push(geo105Txt(lx + 96, ly - 22, 'α = 10°', 12, c105.red, 'start', '700'))
   parts.push(geo105Txt(404, ly + 22, 'the beam axis (sea level)', 11, c105.teal))
   parts.push(geo105Txt(336, ly - 96, 'the instant fan: azimuth Φ = 20°, elevation ±10°', 11.5, c105.amber, 'start', '700'))
   // the lighthouse: lantern room on a tower, below the beam origin
-  parts.push(geo105Poly([[lx - 12, ly + 10], [lx + 12, ly + 10], [lx + 22, ly + 160], [lx - 22, ly + 160]], c105.panel, 0.9, c105.ink, 2.4))
+  parts.push(geo105Poly([[lx - 12, ly + 10], [lx + 12, ly + 10], [lx + 22, ly + 160], [lx - 22, ly + 160]], c105.panel, 0.9, c105.ink, 1.8))
   parts.push(`<rect x="${lx - 15}" y="${ly - 16}" width="30" height="26" rx="4" fill="${c105.amber}" fill-opacity="0.85" stroke="${c105.ink}" stroke-width="2"/>`)
   parts.push(geo105Dot(lx, ly - 3, c105.red, 4.5))
   parts.push(geo105Txt(lx - 30, ly + 4, 'lamp', 10.5, c105.red, 'end'))
@@ -5869,12 +5869,12 @@ const geo105S1 = (): string => {
   const slantDeg = (Math.atan2(by - ay, rx - ax) * 180) / Math.PI // screen angle of the slant
   parts.push(geo105Txt(320, 24, 'EXERCISE: THE APEX RIGHT TRIANGLE OF THE 9-12-15 CONE', 13, c105.ink, 'middle', '700'))
   parts.push(geo105Ell(bx, by, 144, 28, c105.panel, 0.35, c105.faint, 1.6, '5 5'))
-  parts.push(`<path d="M ${lx} ${by} A 144 28 0 0 0 ${rx} ${by}" fill="none" stroke="${c105.mid}" stroke-width="2.5"/>`)
-  parts.push(geo105Poly([[ax, ay], [lx, by], [rx, by]], c105.panel, 0.5, c105.mid, 2.6))
-  parts.push(geo105Line(ax, ay, bx, by, c105.teal, 2.2, '6 5'))
-  parts.push(geo105Line(bx, by, rx, by, c105.mid, 2.6))
+  parts.push(`<path d="M ${lx} ${by} A 144 28 0 0 0 ${rx} ${by}" fill="none" stroke="${c105.mid}" stroke-width="1.8"/>`)
+  parts.push(geo105Poly([[ax, ay], [lx, by], [rx, by]], c105.panel, 0.5, c105.mid, 1.8))
+  parts.push(geo105Line(ax, ay, bx, by, c105.teal, 1.8, '6 5'))
+  parts.push(geo105Line(bx, by, rx, by, c105.mid, 1.8))
   parts.push(geo105RA(bx, by, 0, -1, 1, 0, 13, c105.red))
-  parts.push(geo105Arc(ax, ay, 88, (slantDeg * Math.PI) / 180, Math.PI / 2, c105.orange, 2.6))
+  parts.push(geo105Arc(ax, ay, 88, (slantDeg * Math.PI) / 180, Math.PI / 2, c105.orange, 1.8))
   parts.push(geo105Txt(ax + 100, ay + 66, 'θ/2 = 36.8698976°', 12.5, c105.orange, 'start', '700'))
   parts.push(geo105Txt(rx + 10, (ay + by) / 2 + 4, 'l = 15', 12, c105.ink, 'start'))
   parts.push(geo105Txt((bx + rx) / 2, by + 22, 'r = 9', 12, c105.mid, 'middle'))
@@ -5904,8 +5904,8 @@ const geo105S2 = (): string => {
   parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY.toFixed(1)} A ${bndRx.toFixed(1)} ${ryE} 0 0 0 ${xRr.toFixed(1)} ${bndY.toFixed(1)}" fill="none" stroke="${c105.faint}" stroke-width="1.4" stroke-dasharray="4 4"/>`)
   parts.push(`<path d="M ${xLr.toFixed(1)} ${bndY.toFixed(1)} A ${bndRx.toFixed(1)} ${ryE} 0 0 1 ${xRr.toFixed(1)} ${bndY.toFixed(1)}" fill="none" stroke="${c105.mid}" stroke-width="2"/>`)
   parts.push(geo105Line(cx, cy, cx, cy - R, c105.teal, 2, '6 5'))
-  parts.push(geo105Line(cx, cy, xRr, bndY, c105.ink, 2.4))
-  parts.push(geo105Arc(cx, cy, 52, -Math.PI / 2, -Math.PI / 4, c105.orange, 2.6))
+  parts.push(geo105Line(cx, cy, xRr, bndY, c105.ink, 1.8))
+  parts.push(geo105Arc(cx, cy, 52, -Math.PI / 2, -Math.PI / 4, c105.orange, 1.8))
   parts.push(geo105Txt(cx + 14, cy - 62, 'α = 45°', 12.5, c105.orange, 'start', '700'))
   parts.push(geo105Txt(cx + 60, (cy + bndY) / 2, 'r = 5', 12, c105.ink, 'start'))
   parts.push(geo105Txt(cx, cy - R + 22, 'cap A = 46.0075592', 12.5, c105.amber, 'middle', '700'))
@@ -5931,12 +5931,12 @@ const geo105S3 = (): string => {
   const rLabels = ['r = 1', 'r = 2', 'r = 3']
   parts.push(geo105Txt(320, 24, 'EXERCISE: ONE CONE, THREE SPHERES — THE PATCH GROWS AS r²', 13, c105.ink, 'middle', '700'))
   parts.push(geo105Sector(ax, ay, 210, -60, -120, c105.panel2, 0.45))
-  parts.push(geo105Line(ax, ay, ax + 218, ay + 218, c105.ink, 2.6))
-  parts.push(geo105Line(ax, ay, ax - 218, ay + 218, c105.ink, 2.6))
+  parts.push(geo105Line(ax, ay, ax + 218, ay + 218, c105.ink, 1.8))
+  parts.push(geo105Line(ax, ay, ax - 218, ay + 218, c105.ink, 1.8))
   parts.push(geo105Line(ax, ay, ax, ay + 228, c105.teal, 1.8, '6 5'))
   for (let i = 0; i < 3; i++) {
     const r = rads[i], ex = ax + r, ey = ay + r * Math.sin((60 * Math.PI) / 180)
-    parts.push(geo105Arc(ax, ay, r, (60 * Math.PI) / 180, (120 * Math.PI) / 180, cols[i], 2.8))
+    parts.push(geo105Arc(ax, ay, r, (60 * Math.PI) / 180, (120 * Math.PI) / 180, cols[i], 2))
     parts.push(geo105Txt(ex - 8, ey + 4, areas[i], 11.5, cols[i], 'end', '700'))
     parts.push(geo105Txt(ax - 12, ay + r * 0.55, rLabels[i], 11, c105.teal, 'end'))
   }

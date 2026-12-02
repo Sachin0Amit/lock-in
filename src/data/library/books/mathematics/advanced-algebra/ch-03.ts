@@ -356,9 +356,9 @@ function modulusDistanceSvg(): string {
     `<g stroke="currentColor" stroke-width="0.8" opacity="0.5"><path d="M${px(-3.2)} ${OY}H${px(4.2)} M${OX} ${py(4.6)}V${py(-0.5)}"/></g>` +
     `<path d="M${OX} ${OY}L${px(z2[0])} ${py(z2[1])}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.45" fill="none"/>` +
     `<path d="M${px(z2[0])} ${py(z2[1])}L${px(s[0])} ${py(s[1])}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.45" fill="none"/>` +
-    `<path d="M${OX} ${OY}L${px(z1[0])} ${py(z1[1])}" stroke="#16a34a" stroke-width="2.5" fill="none"/>` +
-    `<path d="M${px(z1[0])} ${py(z1[1])}L${px(s[0])} ${py(s[1])}" stroke="#d97706" stroke-width="2.5" fill="none"/>` +
-    `<path d="M${OX} ${OY}L${px(s[0])} ${py(s[1])}" stroke="#ea580c" stroke-width="2.5" fill="none"/>` +
+    `<path d="M${OX} ${OY}L${px(z1[0])} ${py(z1[1])}" stroke="#16a34a" stroke-width="1.8" fill="none"/>` +
+    `<path d="M${px(z1[0])} ${py(z1[1])}L${px(s[0])} ${py(s[1])}" stroke="#d97706" stroke-width="1.8" fill="none"/>` +
+    `<path d="M${OX} ${OY}L${px(s[0])} ${py(s[1])}" stroke="#ea580c" stroke-width="1.8" fill="none"/>` +
     `<circle cx="${OX}" cy="${OY}" r="3.4" fill="#166534"/>` +
     `<circle cx="${px(z1[0])}" cy="${py(z1[1])}" r="4.6" fill="#16a34a"/>` +
     `<circle cx="${px(z2[0])}" cy="${py(z2[1])}" r="4.6" fill="#65a30d"/>` +
@@ -1089,7 +1089,7 @@ function doorsMirrorSvg(): string {
   ${[-1, 0, 1, 2, 3, 4, 5].map((t) => `<line x1="${px(t)}" y1="300" x2="${px(t)}" y2="306" stroke="#0d9488" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="318" font-size="10" text-anchor="middle" fill="#0f766e">${t}</text>`).join('')}
   <line x1="167" y1="300" x2="167" y2="44" stroke="#d97706" stroke-width="1.6" stroke-dasharray="7 5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="167" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#d97706">x = 2 · the axis of symmetry</text>
-  <path d="M47,45 Q167,245 287,45" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="M47,45 Q167,245 287,45" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <circle cx="167" cy="145" r="6" fill="#ea580c"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="178" y="163" font-size="11.5" font-weight="700" fill="#166534">vertex (2, 9)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="167" y="336" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">no real door — D = −36 &lt; 0 (the curve floats 9 above)</text>
@@ -1474,7 +1474,7 @@ function polarRotationSvg(): string {
   <line x1="${RX}" y1="${RY}" x2="${qx(1)}" y2="${qy(Math.sqrt(3))}" stroke="#d97706" stroke-width="2"/>
   <circle cx="${qx(1)}" cy="${qy(Math.sqrt(3))}" r="5.5" fill="#d97706"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qx(1) + 8}" y="${qy(Math.sqrt(3)) - 10}" font-size="11.5" font-weight="700" fill="#b45309">1 + √3 i</text>
-  <line x1="${RX}" y1="${RY}" x2="${qx(0)}" y2="${qy(4)}" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="${RX}" y1="${RY}" x2="${qx(0)}" y2="${qy(4)}" stroke="#ea580c" stroke-width="1.8"/>
   <circle cx="${qx(0)}" cy="${qy(4)}" r="6" fill="#ea580c"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qx(0) + 14}" y="${qy(4) + 6}" font-size="12" font-weight="700" fill="#c2410c">4i</text>
   <path d="M ${RX + 34},${RY} A 34 34 0 0 0 ${RX + 34 * Math.cos(Math.PI / 6)},${RY - 34 * Math.sin(Math.PI / 6)}" fill="none" stroke="#16a34a" stroke-width="1.6"/>
@@ -1505,9 +1505,9 @@ function rayMeetSvg(): string {
   <!-- left panel: the meet -->
   <line x1="${px(-3)}" y1="${py(0)}" x2="${px(3)}" y2="${py(0)}" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="${px(0)}" y1="${py(-0.05)}" x2="${px(0)}" y2="${py(4.4)}" stroke="#5eead4" stroke-width="1.4"/>
-  <line x1="${px(0)}" y1="${py(3)}" x2="${px(-2.6)}" y2="${py(3)}" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="${px(0)}" y1="${py(3)}" x2="${px(-2.6)}" y2="${py(3)}" stroke="#16a34a" stroke-width="1.8"/>
   <circle cx="${px(0)}" cy="${py(3)}" r="5.5" fill="none" stroke="#16a34a" stroke-width="2"/>
-  <line x1="${px(-2)}" y1="${py(0.6)}" x2="${px(-2)}" y2="${py(4.4)}" stroke="#d97706" stroke-width="2.5"/>
+  <line x1="${px(-2)}" y1="${py(0.6)}" x2="${px(-2)}" y2="${py(4.4)}" stroke="#d97706" stroke-width="1.8"/>
   <circle cx="${px(-2)}" cy="${py(1)}" r="5.5" fill="none" stroke="#d97706" stroke-width="2"/>
   <circle cx="${px(-2)}" cy="${py(3)}" r="6.5" fill="#ea580c"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-2) + 12}" y="${py(3) - 16}" font-size="12.5" font-weight="700" fill="#c2410c">−2 + 3i · the meet</text>
@@ -1522,9 +1522,9 @@ function rayMeetSvg(): string {
   <!-- right panel: the no-meet -->
   <line x1="${rx(-3)}" y1="${ry(0)}" x2="${rx(3)}" y2="${ry(0)}" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="${rx(0)}" y1="${ry(-0.05)}" x2="${rx(0)}" y2="${ry(4.4)}" stroke="#5eead4" stroke-width="1.4"/>
-  <line x1="${rx(0)}" y1="${ry(2)}" x2="${rx(-2.2)}" y2="${ry(4.2)}" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="${rx(0)}" y1="${ry(2)}" x2="${rx(-2.2)}" y2="${ry(4.2)}" stroke="#16a34a" stroke-width="1.8"/>
   <circle cx="${rx(0)}" cy="${ry(2)}" r="5.5" fill="none" stroke="#16a34a" stroke-width="2"/>
-  <line x1="${rx(-1)}" y1="${ry(1)}" x2="${rx(2.4)}" y2="${ry(4.4)}" stroke="#d97706" stroke-width="2.5"/>
+  <line x1="${rx(-1)}" y1="${ry(1)}" x2="${rx(2.4)}" y2="${ry(4.4)}" stroke="#d97706" stroke-width="1.8"/>
   <circle cx="${rx(-1)}" cy="${ry(1)}" r="5.5" fill="none" stroke="#d97706" stroke-width="2"/>
   <circle cx="${rx(0)}" cy="${ry(2)}" r="8.5" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 3"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rx(1.35)}" y="${ry(3.62)}" font-size="10.5" font-weight="700" fill="#b45309">arg(z + 1 − i) = π/4</text>
@@ -1938,7 +1938,7 @@ function equilateralConditionSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">an equilateral triangle as a complex condition</text>
   <line x1="30" y1="${py(0)}" x2="440" y2="${py(0)}" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="${px(0)}" y1="40" x2="${px(0)}" y2="${py(0)}" stroke="#5eead4" stroke-width="1.4"/>
-  <polygon points="${px(A[0])},${py(A[1])} ${px(B[0])},${py(B[1])} ${px(C[0])},${py(C[1])}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <polygon points="${px(A[0])},${py(A[1])} ${px(B[0])},${py(B[1])} ${px(C[0])},${py(C[1])}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <line x1="${px(2)}" y1="${py(0)}" x2="${px(2)}" y2="${py(2 * Math.sqrt(3))}" stroke="#5eead4" stroke-width="1.1" stroke-dasharray="4 3"/>
   <circle cx="${px(A[0])}" cy="${py(A[1])}" r="5" fill="#ea580c"/>
   <circle cx="${px(B[0])}" cy="${py(B[1])}" r="5" fill="#ea580c"/>
@@ -2306,7 +2306,7 @@ function storeyWiringSvg(): string {
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five-storey wiring diagram of chapter three. Five stacked bars run from lesson 3.1 at the bottom to lesson 3.5 at the top: 3.1 the field is forced, 3.2 the bookkeeping, 3.3 the doors, 3.4 the second address, 3.5 the powers. Each bar names its engine and its anchor witness. A teal spine on the left reads moduli multiply, arguments add. An orange arrow enters bottom-left from chapter 2 carrying the filed-away negative-discriminant family; an orange arrow leaves top-right toward chapter 4, the classical inequality engine.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the complex-number tower \u2014 five storeys, one field, one plane</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="170" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle" transform="rotate(-90 30 170)">moduli multiply, arguments add</text>
-  <path d="M4 320 L4 34" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+  <path d="M4 320 L4 34" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/>
   ${bars}
   <path d="M6 290 Q 50 296 80 297" stroke="#ea580c" stroke-width="2" fill="none"/>
   <polygon points="83,297 72.7,298.9 76.8,289.3" fill="#ea580c"/>
@@ -2333,7 +2333,7 @@ function readingsPlateSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 128}" y="${OY + 14}" font-size="10" fill="#166534">Re</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 14}" y="${OY - 128}" font-size="10" fill="#166534">Im</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${OY + 14}" font-size="10" fill="#166534">O</text>
-  <line x1="${OX}" y1="${OY}" x2="${zx}" y2="${zy}" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="${OX}" y1="${OY}" x2="${zx}" y2="${zy}" stroke="#ea580c" stroke-width="1.8"/>
   <circle cx="${zx}" cy="${zy}" r="6" fill="#ea580c"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${zx + 10}" y="${zy - 8}" font-size="11.5" font-weight="700" fill="#166534">z = \u221a3 + i</text>
   <circle cx="${mx}" cy="${my}" r="5" fill="#16a34a"/>

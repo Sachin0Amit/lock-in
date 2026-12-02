@@ -67,7 +67,7 @@ const stat2ATxt = (
 
 const stat2ALine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c21.ink, w = 2.5, dash = '',
+  color = c21.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r21(x1)}" y1="${r21(y1)}" x2="${r21(x2)}" y2="${r21(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -99,7 +99,7 @@ const stat2AHead = (x: number, y: number, deg: number, color: string, s = 9): st
 }
 
 const stat2AArrow = (
-  x1: number, y1: number, x2: number, y2: number, color = c21.orange, w = 2.4, dash = '',
+  x1: number, y1: number, x2: number, y2: number, color = c21.orange, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return stat2ALine(x1, y1, x2, y2, color, w, dash) + stat2AHead(x2, y2, a, color, 8.5)
@@ -136,7 +136,7 @@ const stat2ASeesawFig = (): string => {
   const p: string[] = []
   p.push(stat2ATxt(384, 26, 'the see-saw of D1: ten study-hour values pivoting at the mean 6', 13, c21.ink, 'middle', '700'))
   // beam + fulcrum
-  p.push(stat2ALine(80, BEAM, 690, BEAM, c21.green, 3))
+  p.push(stat2ALine(80, BEAM, 690, BEAM, c21.green, 2))
   p.push(`<polygon points="384,${BEAM + 4} 370,${BEAM + 28} 398,${BEAM + 28}" fill="${c21.amber}" stroke="${c21.orange}" stroke-width="1.8"/>`)
   p.push(stat2ATxt(384, BEAM + 48, 'pivot = mean = 6', 12, c21.orange, 'middle', '700'))
   // the ten dots, arms and deviation labels (the two 5s stack; labels stagger)
@@ -173,7 +173,7 @@ const stat2ALadderFig = (): string => {
     p.push(stat2ARail(40, y, 480, 56, c21.panel, c21.green, 1.8))
     p.push(stat2ATxt(60, y + 24, name, 12.5, c21.ink, 'start', '700'))
     p.push(stat2ATxt(60, y + 44, work, 12, c21.tealInk, 'start', '600'))
-    p.push(stat2AArrow(528, y + 28, 576, y + 28, c21.orange, 2.4))
+    p.push(stat2AArrow(528, y + 28, 576, y + 28, c21.orange, 1.8))
     p.push(stat2ABar(584, y + 8, 88, 40, c21.panel2, c21.orange, 2))
     p.push(stat2ATxt(628, y + 33, '30.75', 14, c21.orange, 'middle', '700'))
   }
@@ -199,10 +199,10 @@ const stat2AWeightedFig = (): string => {
   p.push(stat2ATxt(566, Y(85) - 4, 'simple 85', 12, c21.tealInk, 'start', '700'))
   p.push(stat2ATxt(566, Y(84.3) + 22, 'weighted 84.3', 12, c21.orange, 'start', '700'))
   // axis + three grade bars, width proportional to credits (3, 4, 3)
-  p.push(stat2ALine(50, 320, 460, 320, c21.green, 2.5))
+  p.push(stat2ALine(50, 320, 460, 320, c21.green, 1.8))
   p.push(stat2ABar(70, Y(85), 84, 320 - Y(85), c21.teal, c21.tealInk, 1.8, 0.75))
   p.push(stat2ATxt(112, Y(85) + 24, '85', 13, c21.white, 'middle', '700'))
-  p.push(stat2ABar(186, Y(78), 112, 320 - Y(78), c21.panel2, c21.orange, 2.2))
+  p.push(stat2ABar(186, Y(78), 112, 320 - Y(78), c21.panel2, c21.orange, 1.8))
   p.push(stat2ATxt(242, Y(78) + 24, '78', 13, c21.orange, 'middle', '700'))
   p.push(stat2ABar(330, Y(92), 84, 320 - Y(92), c21.teal, c21.tealInk, 1.8, 0.75))
   p.push(stat2ATxt(372, Y(92) + 24, '92', 13, c21.white, 'middle', '700'))
@@ -222,7 +222,7 @@ const stat2AOutlierFig = (): string => {
   const X = (v: number): number => 60 + 28 * (v - 2) // v = 2 .. 22
   const p: string[] = []
   p.push(stat2ATxt(370, 26, 'the outlier pull: one 20 drags the mean from 7 to 9', 13, c21.ink, 'middle', '700'))
-  p.push(stat2ALine(50, 150, 640, 150, c21.green, 2.5))
+  p.push(stat2ALine(50, 150, 640, 150, c21.green, 1.8))
   p.push(stat2ATxt(60, 172, '2', 11.5, c21.teal, 'middle', '600'))
   p.push(stat2ATxt(620, 172, '22', 11.5, c21.teal, 'middle', '600'))
   // the five original values
@@ -236,7 +236,7 @@ const stat2AOutlierFig = (): string => {
   p.push(stat2ATxt(X(20), 112, '20', 12.5, c21.orange, 'middle', '700'))
   // the mean markers, old and new, with the pull arrow
   p.push(stat2ARing(200, 186, c21.green, 11))
-  p.push(stat2AArrow(213, 186, 243, 186, c21.orange, 2.6))
+  p.push(stat2AArrow(213, 186, 243, 186, c21.orange, 1.8))
   p.push(stat2ARing(256, 186, c21.orange, 11))
   p.push(stat2ATxt(200, 216, 'mean 7', 12.5, c21.green, 'middle', '700'))
   p.push(stat2ATxt(256, 244, 'mean 9', 12.5, c21.orange, 'middle', '700'))
@@ -279,7 +279,7 @@ const stat2AWeightMiniFig = (): string => {
   p.push(stat2ALine(40, Y(81.8), 430, Y(81.8), c21.orange, 1.8, '2 4'))
   p.push(stat2ATxt(438, Y(79) + 16, 'simple 79', 12, c21.tealInk, 'start', '600'))
   p.push(stat2ATxt(438, Y(81.8) - 6, 'mean 81.8', 12, c21.orange, 'start', '700'))
-  p.push(stat2ALine(40, 190, 460, 190, c21.green, 2.2))
+  p.push(stat2ALine(40, 190, 460, 190, c21.green, 1.8))
   p.push(stat2ABar(90, Y(72), 84, 190 - Y(72), c21.teal, c21.tealInk, 1.6, 0.75))
   p.push(stat2ATxt(132, Y(72) + 22, '72', 12.5, c21.white, 'middle', '700'))
   p.push(stat2ABar(240, Y(86), 196, 190 - Y(86), c21.panel2, c21.orange, 2))
@@ -297,7 +297,7 @@ const stat2ABalanceFig = (): string => {
   const W = 620, H = 200
   const p: string[] = []
   p.push(stat2ATxt(310, 24, 'the missing deviation: the arms must cancel', 12.5, c21.ink, 'middle', '700'))
-  p.push(stat2ALine(60, 100, 560, 100, c21.green, 2.5))
+  p.push(stat2ALine(60, 100, 560, 100, c21.green, 1.8))
   p.push(`<polygon points="310,102 296,126 324,126" fill="${c21.amber}" stroke="${c21.orange}" stroke-width="1.6"/>`)
   const arms: Array<[number, string, string]> = [
     [130, '−4', c21.tealInk], [210, '−1', c21.tealInk], [290, 'x = ?', c21.orange], [410, '2', c21.tealInk], [470, '6', c21.tealInk],
@@ -335,7 +335,7 @@ const stat2BTxt = (
 
 const stat2BLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c21.ink, w = 2.5, dash = '',
+  color = c21.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${stat2BR(x1)}" y1="${stat2BR(y1)}" x2="${stat2BR(x2)}" y2="${stat2BR(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -343,7 +343,7 @@ const stat2BDot = (x: number, y: number, color = c21.tealInk, r = 5): string =>
   `<circle cx="${stat2BR(x)}" cy="${stat2BR(y)}" r="${r}" fill="${color}"/>`
 
 const stat2BRing = (x: number, y: number, color = c21.orange, r = 11): string =>
-  `<circle cx="${stat2BR(x)}" cy="${stat2BR(y)}" r="${r}" fill="none" stroke="${color}" stroke-width="2.5"/>`
+  `<circle cx="${stat2BR(x)}" cy="${stat2BR(y)}" r="${r}" fill="none" stroke="${color}" stroke-width="1.8"/>`
 
 const stat2BBar = (
   x: number, y: number, w: number, h: number,
@@ -367,7 +367,7 @@ const stat2BHead = (x: number, y: number, deg: number, color: string, s = 9): st
 }
 
 const stat2BArrow = (
-  x1: number, y1: number, x2: number, y2: number, color = c21.orange, w = 2.4, dash = '',
+  x1: number, y1: number, x2: number, y2: number, color = c21.orange, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return stat2BLine(x1, y1, x2, y2, color, w, dash) + stat2BHead(x2, y2, a, color, 8.5)
@@ -479,7 +479,7 @@ const stat2BFigLadder = (): string => {
     const x = 70 + i * 120
     const top = base - D6CF[i]! * s
     const med = i === 2
-    p.push(stat2BBar(x, top, 96, base - top, med ? c21.panel2 : c21.panel, med ? c21.orange : c21.green, med ? 2.2 : 1.8))
+    p.push(stat2BBar(x, top, 96, base - top, med ? c21.panel2 : c21.panel, med ? c21.orange : c21.green, med ? 1.8 : 1.8))
     p.push(stat2BTxt(x + 48, top - 10, String(D6CF[i]!), 12, med ? c21.orange : c21.mid, 'middle', '700'))
     p.push(stat2BTxt(x + 48, base + 22, D6CLS[i]!, 12, med ? c21.orange : c21.ink, 'middle', med ? '700' : '600'))
   }
@@ -493,7 +493,7 @@ const stat2BFigLadder = (): string => {
   p.push(stat2BLine(320, 166, 320, 204, c21.orange, 2))
   p.push(stat2BTxt(332, 192, 'f = 10', 11.5, c21.orange, 'start', '700'))
   p.push(stat2BTxt(322, 264, 'L = 30', 11.5, c21.amber, 'start', '700'))
-  p.push(stat2BArrow(316, 308, 400, 308, c21.amber, 2.2))
+  p.push(stat2BArrow(316, 308, 400, 308, c21.amber, 1.8))
   p.push(stat2BTxt(358, 326, 'h = 10', 11.5, c21.amber, 'middle', '700'))
   // receipts
   p.push(stat2BTxt(390, 348, 'the median class 30–40: L = 30, cf = 12, f = 10, h = 10', 12.5, c21.tealInk, 'middle', '700'))
@@ -515,7 +515,7 @@ const stat2BFigModeHist = (): string => {
     const x = 80 + i * 124
     const top = base - D6F[i]! * s
     const mod = i === 3
-    p.push(stat2BBar(x, top, 120, base - top, mod ? c21.panel2 : c21.panel, mod ? c21.orange : c21.green, mod ? 2.2 : 1.8))
+    p.push(stat2BBar(x, top, 120, base - top, mod ? c21.panel2 : c21.panel, mod ? c21.orange : c21.green, mod ? 1.8 : 1.8))
     p.push(stat2BTxt(x + 60, top - 8, String(D6F[i]!), 12, mod ? c21.orange : c21.mid, 'middle', '700'))
     p.push(stat2BTxt(x + 60, base + 22, D6CLS[i]!, 12, mod ? c21.orange : c21.ink, 'middle', mod ? '700' : '600'))
   }
@@ -523,7 +523,7 @@ const stat2BFigModeHist = (): string => {
   const xm = 452 + 2 * s // 42 sits 2 units (24 px) in from L = 40
   p.push(stat2BLine(xm, 130, xm, base, c21.teal, 2, '5 4'))
   p.push(stat2BTxt(584, 140, 'mode = 42', 12.5, c21.tealInk, 'start', '700'))
-  p.push(stat2BArrow(458, 240, 472, 240, c21.amber, 2.4))
+  p.push(stat2BArrow(458, 240, 472, 240, c21.amber, 1.8))
   p.push(stat2BTxt(448, 272, '40', 11.5, c21.amber, 'end', '700'))
   p.push(stat2BTxt(xm, 272, '42', 11.5, c21.amber, 'middle', '700'))
   p.push(stat2BTxt(388, 210, '(11 − 10) ÷ 5 × 10 = 2', 11.5, c21.tealInk, 'middle', '700'))
@@ -581,7 +581,7 @@ const stat2BSolLadder = (): string => {
     const x = 46 + i * 152
     const top = base - cf[i]! * s
     const med = i === 1
-    p.push(stat2BBar(x, top, 130, base - top, med ? c21.panel2 : c21.panel, med ? c21.orange : c21.green, med ? 2.2 : 1.8))
+    p.push(stat2BBar(x, top, 130, base - top, med ? c21.panel2 : c21.panel, med ? c21.orange : c21.green, med ? 1.8 : 1.8))
     p.push(stat2BTxt(x + 65, top - 8, String(cf[i]!), 11.5, med ? c21.orange : c21.mid, 'middle', '700'))
     p.push(stat2BTxt(x + 65, base + 22, cls[i]!, 12, med ? c21.orange : c21.ink, 'middle', med ? '700' : '600'))
   }
@@ -611,14 +611,14 @@ const stat2BSolModal = (): string => {
     const x = 56 + i * 180
     const top = base - f[i]! * s
     const mod = i === 1
-    p.push(stat2BBar(x, top, 170, base - top, mod ? c21.panel2 : c21.panel, mod ? c21.orange : c21.green, mod ? 2.2 : 1.8))
+    p.push(stat2BBar(x, top, 170, base - top, mod ? c21.panel2 : c21.panel, mod ? c21.orange : c21.green, mod ? 1.8 : 1.8))
     p.push(stat2BTxt(x + 85, top - 8, String(f[i]!), 11.5, mod ? c21.orange : c21.mid, 'middle', '700'))
     p.push(stat2BTxt(x + 85, base + 22, cls[i]!, 12, mod ? c21.orange : c21.ink, 'middle', mod ? '700' : '600'))
   }
   const xm = 236 + 6 * 17 // 16 sits 6 units in from L = 10
   p.push(stat2BLine(xm, 102, xm, base, c21.teal, 2, '5 4'))
   p.push(stat2BTxt(348, 94, 'mode = 16', 12, c21.tealInk, 'start', '700'))
-  p.push(stat2BArrow(240, 200, 330, 200, c21.amber, 2.2))
+  p.push(stat2BArrow(240, 200, 330, 200, c21.amber, 1.8))
   p.push(stat2BTxt(285, 188, '(3 ÷ 5) × 10 = 6', 11, c21.amber, 'middle', '700'))
   p.push(stat2BTxt(320, 272, 'mode = 10 + ((9 − 6) ÷ 5) × 10 = 16', 12.5, c21.tealInk, 'middle', '700'))
   p.push(stat2BTxt(320, 292, 'the denominator: 2 × 9 − 6 − 7 = 5', 11.5, c21.teal, 'middle', '600'))
@@ -674,7 +674,7 @@ const stat2CTxt = (
 
 const stat2CLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c21.ink, w = 2.2, dash = '',
+  color = c21.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -700,7 +700,7 @@ const stat2CHead = (x: number, y: number, deg: number, color: string, s = 9): st
 }
 
 const stat2CArrow = (
-  x1: number, y1: number, x2: number, y2: number, color = c21.orange, w = 2.4, dash = '',
+  x1: number, y1: number, x2: number, y2: number, color = c21.orange, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return stat2CLine(x1, y1, x2, y2, color, w, dash) + stat2CHead(x2, y2, a, color, 8.5)
@@ -735,7 +735,7 @@ const stat2CSkewLawFig = (): string => {
   const p: string[] = []
   p.push(stat2CTxt(340, 26, 'the skew law: mean versus median decides the tail', 13, c21.ink, 'middle', '700'))
   // top line — D6, the negative (left) skew ladder
-  p.push(stat2CLine(80, 170, 600, 170, c21.ink, 2.4))
+  p.push(stat2CLine(80, 170, 600, 170, c21.ink, 1.8))
   p.push(stat2CHead(600, 170, 0, c21.ink, 8.5))
   p.push(stat2CArrow(150, 158, 104, 158, c21.amber, 2, '5 4'))
   p.push(stat2CDot(202, 170, c21.teal))
@@ -746,7 +746,7 @@ const stat2CSkewLawFig = (): string => {
   p.push(stat2CTxt(274, 210, 'mode 42', 12, c21.orange))
   p.push(stat2CTxt(190, 244, 'negative (left) skew', 12, c21.ink, 'middle', '700'))
   // bottom line — D4, the positive (right) skew pair
-  p.push(stat2CLine(80, 340, 600, 340, c21.ink, 2.4))
+  p.push(stat2CLine(80, 340, 600, 340, c21.ink, 1.8))
   p.push(stat2CHead(600, 340, 0, c21.ink, 8.5))
   for (const v of [4, 5, 6]) {
     const x = 100 + (v - 3) * 90
@@ -769,7 +769,7 @@ const stat2CExtrapFig = (): string => {
   const W = 680, H = 310
   const p: string[] = []
   p.push(stat2CTxt(340, 24, 'the empirical relation as a two-step extrapolation', 13, c21.ink, 'middle', '700'))
-  p.push(stat2CLine(80, 190, 620, 190, c21.ink, 2.4))
+  p.push(stat2CLine(80, 190, 620, 190, c21.ink, 1.8))
   p.push(stat2CHead(620, 190, 0, c21.ink, 8.5))
   p.push(stat2CDot(240, 190, c21.teal))
   p.push(stat2CDot(260, 190, c21.green))
@@ -800,7 +800,7 @@ const stat2CMergeFig = (): string => {
   p.push(stat2CTxt(415, 114, 'n = 20 students, mean 74', 12, c21.ink))
   p.push(stat2CTxt(415, 142, 'total = 20 × 74 = 1480', 12.5, c21.orange, 'middle', '700'))
   p.push(stat2CArrow(415, 190, 415, 222, c21.orange))
-  p.push(stat2CBar(170, 226, 340, 110, c21.panel2, c21.orange, 2.4))
+  p.push(stat2CBar(170, 226, 340, 110, c21.panel2, c21.orange, 1.8))
   p.push(stat2CTxt(340, 254, 'GROUP A + B — THE MERGED CLASS', 12.5, c21.ink, 'middle', '700'))
   p.push(stat2CTxt(340, 282, 'n = 50, total = 3340', 12.5, c21.ink))
   p.push(stat2CTxt(340, 312, 'combined mean = 3340/50 = 66.8', 13, c21.orange, 'middle', '700'))
@@ -821,7 +821,7 @@ const stat2CContrastFig = (): string => {
     p.push(stat2CLine(100, y, 600, y, c21.faint, 1.2))
     p.push(stat2CTxt(94, y + 4, String(v), 11, c21.mid, 'end', '500'))
   }
-  p.push(stat2CLine(100, 340, 600, 340, c21.ink, 2.4))
+  p.push(stat2CLine(100, 340, 600, 340, c21.ink, 1.8))
   // the naive bar: two EQUAL segments (the sizes ignored), value 68
   p.push(stat2CBar(120, 196, 98, 144, c21.panel, c21.red, 2, '6 4'))
   p.push(stat2CBar(218, 196, 98, 144, c21.panel, c21.red, 2, '6 4'))
@@ -846,7 +846,7 @@ const stat2CLadderFrag = (): string => {
   const W = 660, H = 170
   const p: string[] = []
   p.push(stat2CTxt(330, 24, 'the D6 ladder: 37, 38, 42 in rank order', 13, c21.ink, 'middle', '700'))
-  p.push(stat2CLine(50, 96, 610, 96, c21.ink, 2.2))
+  p.push(stat2CLine(50, 96, 610, 96, c21.ink, 1.8))
   p.push(stat2CHead(610, 96, 0, c21.ink, 8.5))
   p.push(stat2CDot(252, 96, c21.teal, 4.5))
   p.push(stat2CDot(288, 96, c21.green, 4.5))
@@ -875,7 +875,7 @@ const stat2CMergeFrag = (): string => {
   p.push(stat2CTxt(361, 96, 'n = 10, mean 85', 12, c21.ink))
   p.push(stat2CTxt(361, 122, 'total 10 × 85 = 850', 12, c21.orange, 'middle', '700'))
   p.push(stat2CArrow(330, 154, 330, 180, c21.orange))
-  p.push(stat2CBar(170, 180, 320, 100, c21.panel2, c21.orange, 2.4))
+  p.push(stat2CBar(170, 180, 320, 100, c21.panel2, c21.orange, 1.8))
   p.push(stat2CTxt(330, 206, 'A + B MERGED', 12.5, c21.ink, 'middle', '700'))
   p.push(stat2CTxt(330, 232, 'n = 50, total 3050', 12.5, c21.ink))
   p.push(stat2CTxt(330, 260, 'true mean = 3050/50 = 61', 13, c21.orange, 'middle', '700'))
@@ -898,10 +898,10 @@ const stat2CExtrapFrag = (): string => {
   p.push(stat2CTxt(238, 48, 'predicted', 11.5, c21.ink, 'start', '600'))
   p.push(stat2CDot(320, 44, c21.orange, 4.5))
   p.push(stat2CTxt(333, 48, 'actual', 11.5, c21.ink, 'start', '600'))
-  p.push(stat2CLine(50, 110, 610, 110, c21.ink, 2.2))
+  p.push(stat2CLine(50, 110, 610, 110, c21.ink, 1.8))
   p.push(stat2CHead(610, 110, 0, c21.ink, 8.5))
-  p.push(stat2CLine(216, 110, 260, 110, c21.amber, 3.5, '5 4'))
-  p.push(stat2CLine(260, 110, 304, 110, c21.red, 3.5, '5 4'))
+  p.push(stat2CLine(216, 110, 260, 110, c21.amber, 2, '5 4'))
+  p.push(stat2CLine(260, 110, 304, 110, c21.red, 2, '5 4'))
   p.push(stat2CDot(194, 110, c21.teal, 4.5))
   p.push(stat2CDot(216, 110, c21.green, 4.5))
   p.push(stat2CRing(260, 110, c21.amber, 5))
@@ -931,7 +931,7 @@ const stat2CBeforeAfterFrag = (): string => {
   p.push(stat2CTxt(367, 96, 'n = 10, mean 40', 12, c21.ink))
   p.push(stat2CTxt(367, 122, 'total 10 × 40 = 400', 12, c21.orange, 'middle', '700'))
   p.push(stat2CArrow(330, 154, 330, 180, c21.orange))
-  p.push(stat2CBar(170, 180, 320, 100, c21.panel2, c21.orange, 2.4))
+  p.push(stat2CBar(170, 180, 320, 100, c21.panel2, c21.orange, 1.8))
   p.push(stat2CTxt(330, 206, 'THE MERGED 60', 12.5, c21.ink, 'middle', '700'))
   p.push(stat2CTxt(330, 232, 'total 3340 + 400 = 3740', 12.5, c21.ink))
   p.push(stat2CTxt(330, 260, 'mean 3740/60 = 187/3 ≈ 62.33', 13, c21.orange, 'middle', '700'))

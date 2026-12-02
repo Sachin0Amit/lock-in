@@ -65,7 +65,7 @@ const geo61Txt = (
 
 const geo61Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c61.ink, w = 2.5, dash = '',
+  color = c61.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -74,13 +74,13 @@ const geo61Dot = (x: number, y: number, color = c61.ink, r = 4): string =>
 
 const geo61Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo61Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"/>`
 
@@ -186,7 +186,7 @@ const geo61Run = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo61Txt(320, 22, 'THE RUNNING PARALLELOGRAM ABCD: BOTH PAIRS OF OPPOSITE SIDES PARALLEL', 13, c61.ink, 'middle', '700'))
   parts.push(geo61Grid(-1, 11, -1, 6, u, ox, oy))
-  parts.push(geo61Poly([[px(1), py(1)], [px(7), py(1)], [px(9), py(5)], [px(3), py(5)]], c61.panel, 0.35, c61.mid, 3))
+  parts.push(geo61Poly([[px(1), py(1)], [px(7), py(1)], [px(9), py(5)], [px(3), py(5)]], c61.panel, 0.35, c61.mid, 2))
   // equality marks: single ticks on the AB/DC pair, double ticks on the AD/BC pair
   parts.push(geo61Ticks(px(4), py(1), 1, 0, c61.ink, 1))
   parts.push(geo61Ticks(px(6), py(5), 1, 0, c61.ink, 1))
@@ -219,9 +219,9 @@ const geo61Split = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo61Txt(320, 22, 'ONE DIAGONAL SPLITS ABCD INTO TWO CONGRUENT TRIANGLES (ASA)', 13, c61.ink, 'middle', '700'))
   parts.push(geo61Grid(-1, 11, -1, 6, u, ox, oy))
-  parts.push(geo61Poly([[px(1), py(1)], [px(7), py(1)], [px(9), py(5)]], c61.panel, 0.35, c61.mid, 2.8))
-  parts.push(geo61Poly([[px(9), py(5)], [px(3), py(5)], [px(1), py(1)]], c61.panel2, 0.45, c61.amber, 2.8))
-  parts.push(geo61Line(px(1), py(1), px(9), py(5), c61.orange, 2.8, '8 6'))
+  parts.push(geo61Poly([[px(1), py(1)], [px(7), py(1)], [px(9), py(5)]], c61.panel, 0.35, c61.mid, 2))
+  parts.push(geo61Poly([[px(9), py(5)], [px(3), py(5)], [px(1), py(1)]], c61.panel2, 0.45, c61.amber, 2))
+  parts.push(geo61Line(px(1), py(1), px(9), py(5), c61.orange, 2, '8 6'))
   // angle arcs: one tick = the BAC/DCA pair, two ticks = the DAC/BCA pair
   parts.push(geo61Arc(px(1), py(1), 30, -26.57 * Math.PI / 180, 0, c61.orange, 2))
   parts.push(geo61ArcTicks(px(1), py(1), 30, -13.3, c61.orange, 1))
@@ -260,15 +260,15 @@ const geo61Cascade70 = (aria: string): string => {
   const R: [number, number] = [px(5 + 3 * Math.cos(t)), py(3 * Math.sin(t))]
   parts.push(geo61Txt(320, 22, 'THE ANGLE CASCADE WITNESS: 70°, 110°, 70°, 110°', 13, c61.ink, 'middle', '700'))
   parts.push(geo61Grid(-1, 8, -1, 4, u, ox, oy))
-  parts.push(geo61Poly([[px(0), py(0)], [px(5), py(0)], R, S], c61.panel, 0.35, c61.mid, 3))
+  parts.push(geo61Poly([[px(0), py(0)], [px(5), py(0)], R, S], c61.panel, 0.35, c61.mid, 2))
   parts.push(geo61Ticks(px(2.5), py(0), 1, 0, c61.ink, 1))
   parts.push(geo61Ticks(px(6.5), py(2.8191), 1, 0, c61.ink, 1))
   parts.push(geo61Ticks(px(1.5), py(1.4095), Math.cos(t), -Math.sin(t), c61.ink, 2))
   parts.push(geo61Ticks(px(6.5), py(1.4095), Math.cos(t), -Math.sin(t), c61.ink, 2))
-  parts.push(geo61Arc(px(0), py(0), 26, -70 * Math.PI / 180, 0, c61.orange, 2.2))
-  parts.push(geo61Arc(px(5), py(0), 26, -180 * Math.PI / 180, -110 * Math.PI / 180, c61.orange, 2.2))
-  parts.push(geo61Arc(R[0], R[1], 26, 110 * Math.PI / 180, 180 * Math.PI / 180, c61.orange, 2.2))
-  parts.push(geo61Arc(S[0], S[1], 26, 0, 110 * Math.PI / 180, c61.orange, 2.2))
+  parts.push(geo61Arc(px(0), py(0), 26, -70 * Math.PI / 180, 0, c61.orange, 1.8))
+  parts.push(geo61Arc(px(5), py(0), 26, -180 * Math.PI / 180, -110 * Math.PI / 180, c61.orange, 1.8))
+  parts.push(geo61Arc(R[0], R[1], 26, 110 * Math.PI / 180, 180 * Math.PI / 180, c61.orange, 1.8))
+  parts.push(geo61Arc(S[0], S[1], 26, 0, 110 * Math.PI / 180, c61.orange, 1.8))
   parts.push(geo61Txt(180, 206, '70°', 12.5, c61.orange, 'middle', '700'))
   parts.push(geo61Txt(347, 197, '110°', 12.5, c61.orange, 'middle', '700'))
   parts.push(geo61Txt(409.2, 119.7, '70°', 12.5, c61.orange, 'start', '700'))
@@ -295,9 +295,9 @@ const geo61Bisect = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo61Txt(320, 22, 'THE DIAGONALS BISECT EACH OTHER: O (5, 3) DIVIDES BOTH IN HALF', 13, c61.ink, 'middle', '700'))
   parts.push(geo61Grid(-1, 11, -1, 6, u, ox, oy))
-  parts.push(geo61Poly([[px(1), py(1)], [px(7), py(1)], [px(9), py(5)], [px(3), py(5)]], c61.panel, 0.3, c61.mid, 3))
-  parts.push(geo61Line(px(1), py(1), px(9), py(5), c61.amber, 2.6, '8 6'))
-  parts.push(geo61Line(px(7), py(1), px(3), py(5), c61.orange, 2.6, '8 6'))
+  parts.push(geo61Poly([[px(1), py(1)], [px(7), py(1)], [px(9), py(5)], [px(3), py(5)]], c61.panel, 0.3, c61.mid, 2))
+  parts.push(geo61Line(px(1), py(1), px(9), py(5), c61.amber, 1.8, '8 6'))
+  parts.push(geo61Line(px(7), py(1), px(3), py(5), c61.orange, 1.8, '8 6'))
   parts.push(geo61Ticks(px(3), py(2), 0.894, -0.447, c61.amber, 1))
   parts.push(geo61Ticks(px(7), py(4), 0.894, -0.447, c61.amber, 1))
   parts.push(geo61Ticks(px(6), py(2), 0.707, 0.707, c61.orange, 2))
@@ -330,7 +330,7 @@ const geo61Converse = (aria: string): string => {
   // panel 1 — both pairs of opposite sides equal
   {
     const A: [number, number] = [68, 157], B: [number, number] = [146, 157], C: [number, number] = [172, 105], D: [number, number] = [94, 105]
-    parts.push(geo61Poly([A, B, C, D], c61.panel, 0.4, c61.mid, 2.8))
+    parts.push(geo61Poly([A, B, C, D], c61.panel, 0.4, c61.mid, 2))
     parts.push(geo61Ticks(107, 157, 1, 0, c61.ink, 1))
     parts.push(geo61Ticks(133, 105, 1, 0, c61.ink, 1))
     parts.push(geo61Ticks(81, 131, 0.447, -0.894, c61.ink, 2))
@@ -342,7 +342,7 @@ const geo61Converse = (aria: string): string => {
   // panel 2 — ONE pair equal AND parallel
   {
     const A: [number, number] = [278, 157], B: [number, number] = [356, 157], C: [number, number] = [382, 105], D: [number, number] = [304, 105]
-    parts.push(geo61Poly([A, B, C, D], c61.panel, 0.4, c61.mid, 2.8))
+    parts.push(geo61Poly([A, B, C, D], c61.panel, 0.4, c61.mid, 2))
     parts.push(geo61Ticks(317, 157, 1, 0, c61.ink, 1))
     parts.push(geo61Ticks(343, 105, 1, 0, c61.ink, 1))
     parts.push(geo61Chevron(300, 166, 1, 0, c61.amber))
@@ -354,9 +354,9 @@ const geo61Converse = (aria: string): string => {
   // panel 3 — diagonals bisect each other
   {
     const A: [number, number] = [488, 157], B: [number, number] = [566, 157], C: [number, number] = [592, 105], D: [number, number] = [514, 105]
-    parts.push(geo61Poly([A, B, C, D], c61.panel, 0.4, c61.mid, 2.8))
-    parts.push(geo61Line(A[0], A[1], C[0], C[1], c61.amber, 2.2, '6 5'))
-    parts.push(geo61Line(B[0], B[1], D[0], D[1], c61.orange, 2.2, '6 5'))
+    parts.push(geo61Poly([A, B, C, D], c61.panel, 0.4, c61.mid, 2))
+    parts.push(geo61Line(A[0], A[1], C[0], C[1], c61.amber, 1.8, '6 5'))
+    parts.push(geo61Line(B[0], B[1], D[0], D[1], c61.orange, 1.8, '6 5'))
     parts.push(geo61Ticks(526, 143, 0.894, -0.447, c61.amber, 1))
     parts.push(geo61Ticks(554, 119, 0.894, -0.447, c61.amber, 1))
     parts.push(geo61Ticks(553, 143, 0.707, 0.707, c61.orange, 1))
@@ -379,7 +379,7 @@ const geo61Trap = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo61Txt(320, 22, 'THE TRAP: FOUR POINTS, FOUR SIDES — BUT NOT A PARALLELOGRAM', 13, c61.ink, 'middle', '700'))
   parts.push(geo61Grid(-1, 7, 0, 5, u, ox, oy))
-  parts.push(geo61Poly([[px(0), py(0)], [px(4), py(0)], [px(5), py(3)], [px(1), py(4)]], c61.panel2, 0.4, c61.red, 3))
+  parts.push(geo61Poly([[px(0), py(0)], [px(4), py(0)], [px(5), py(3)], [px(1), py(4)]], c61.panel2, 0.4, c61.red, 2))
   parts.push(geo61Dot(px(2.5), py(1.5), c61.teal, 5))
   parts.push(geo61Dot(px(2.5), py(2), c61.orange, 5))
   parts.push(geo61Txt(232, 268, 'M₁', 11.5, c61.teal, 'start'))
@@ -409,12 +409,12 @@ const geo61Trap = (aria: string): string => {
 const geo61Tree = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo61Txt(320, 22, 'THE FAMILY TREE: EACH BOX LIVES INSIDE THE ONE ABOVE IT', 13, c61.ink, 'middle', '700'))
-  parts.push(geo61Rect(30, 40, 580, 350, c61.white, 0.6, c61.ink, 2.4))
-  parts.push(geo61Rect(50, 80, 540, 290, c61.sep, 0.5, c61.green, 2.4))
-  parts.push(geo61Rect(70, 120, 400, 230, c61.panel, 0.8, c61.mid, 2.6))
-  parts.push(geo61Rect(90, 160, 210, 170, c61.white, 0.8, c61.teal, 2.6))
-  parts.push(geo61Rect(230, 160, 210, 170, c61.white, 0.8, c61.orange, 2.6))
-  parts.push(geo61Rect(230, 160, 70, 170, c61.sep, 0.85, c61.green, 2.4))
+  parts.push(geo61Rect(30, 40, 580, 350, c61.white, 0.6, c61.ink, 1.8))
+  parts.push(geo61Rect(50, 80, 540, 290, c61.sep, 0.5, c61.green, 1.8))
+  parts.push(geo61Rect(70, 120, 400, 230, c61.panel, 0.8, c61.mid, 1.8))
+  parts.push(geo61Rect(90, 160, 210, 170, c61.white, 0.8, c61.teal, 1.8))
+  parts.push(geo61Rect(230, 160, 210, 170, c61.white, 0.8, c61.orange, 1.8))
+  parts.push(geo61Rect(230, 160, 70, 170, c61.sep, 0.85, c61.green, 1.8))
   parts.push(geo61Txt(29.5, 61.9, 'QUADRILATERALS', 13, c61.ink, 'start', '700'))
   parts.push(geo61Txt(155, 62, '— every four-sided figure', 11.5, c61.teal, 'start'))
   parts.push(geo61Txt(60, 102, 'TRAPEZIUMS (inclusive)', 12.5, c61.green, 'start', '700'))
@@ -448,13 +448,13 @@ const geo61RectDiag = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo61Txt(320, 22, 'THE RECTANGLE 8×5: ONE RIGHT ANGLE — AND THE DIAGONALS COME OUT EQUAL', 13, c61.ink, 'middle', '700'))
   parts.push(geo61Grid(-1, 10, -1, 6, u, ox, oy))
-  parts.push(geo61Poly([[px(0), py(0)], [px(8), py(0)], [px(8), py(5)], [px(0), py(5)]], c61.panel, 0.35, c61.mid, 3))
+  parts.push(geo61Poly([[px(0), py(0)], [px(8), py(0)], [px(8), py(5)], [px(0), py(5)]], c61.panel, 0.35, c61.mid, 2))
   parts.push(geo61RA(px(0), py(0), 1, 0, 0, -1, 13, c61.red))
   parts.push(geo61RA(px(8), py(0), -1, 0, 0, -1, 13, c61.red))
   parts.push(geo61RA(px(8), py(5), -1, 0, 0, 1, 13, c61.red))
   parts.push(geo61RA(px(0), py(5), 1, 0, 0, 1, 13, c61.red))
-  parts.push(geo61Line(px(0), py(0), px(8), py(5), c61.amber, 2.4, '8 6'))
-  parts.push(geo61Line(px(8), py(0), px(0), py(5), c61.orange, 2.4, '8 6'))
+  parts.push(geo61Line(px(0), py(0), px(8), py(5), c61.amber, 1.8, '8 6'))
+  parts.push(geo61Line(px(8), py(0), px(0), py(5), c61.orange, 1.8, '8 6'))
   parts.push(geo61Dot(px(4), py(2.5), c61.red, 5))
   parts.push(geo61Txt(292, 190, 'O (4, 2.5)', 12, c61.red, 'start'))
   parts.push(geo61Dot(px(0), py(0), c61.ink, 4.5))
@@ -483,9 +483,9 @@ const geo61Rhombus10 = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo61Txt(320, 14, 'THE RHOMBUS FROM DIAGONALS 10 AND 24: SIDE √(5² + 12²) = 13', 13, c61.ink, 'middle', '700'))
   parts.push(geo61Grid(-6, 6, -12, 12, u, ox, oy))
-  parts.push(geo61Poly([[px(-5), py(0)], [px(0), py(12)], [px(5), py(0)], [px(0), py(-12)]], c61.panel, 0.35, c61.mid, 3))
-  parts.push(geo61Line(px(-5), py(0), px(5), py(0), c61.amber, 2.6, '8 6'))
-  parts.push(geo61Line(px(0), py(12), px(0), py(-12), c61.orange, 2.6, '8 6'))
+  parts.push(geo61Poly([[px(-5), py(0)], [px(0), py(12)], [px(5), py(0)], [px(0), py(-12)]], c61.panel, 0.35, c61.mid, 2))
+  parts.push(geo61Line(px(-5), py(0), px(5), py(0), c61.amber, 1.8, '8 6'))
+  parts.push(geo61Line(px(0), py(12), px(0), py(-12), c61.orange, 1.8, '8 6'))
   parts.push(geo61Ticks(px(2.5), py(0), 1, 0, c61.amber, 1))
   parts.push(geo61Ticks(px(-2.5), py(0), 1, 0, c61.amber, 1))
   parts.push(geo61Ticks(px(0), py(6), 0, 1, c61.orange, 2))
@@ -521,9 +521,9 @@ const geo61VertexLaw = (aria: string): string => {
   const py = (y: number): number => oy - y * u
   parts.push(geo61Txt(320, 22, 'THE VERTEX LAW: A + C = B + D — ONE SENTENCE, WHOLE BISECTION', 13, c61.ink, 'middle', '700'))
   parts.push(geo61Grid(-1, 11, -1, 6, u, ox, oy))
-  parts.push(geo61Poly([[px(1), py(1)], [px(7), py(1)], [px(9), py(5)], [px(3), py(5)]], c61.panel, 0.35, c61.mid, 3))
-  parts.push(geo61Line(px(1), py(1), px(9), py(5), c61.amber, 2.4, '8 6'))
-  parts.push(geo61Line(px(7), py(1), px(3), py(5), c61.orange, 2.4, '8 6'))
+  parts.push(geo61Poly([[px(1), py(1)], [px(7), py(1)], [px(9), py(5)], [px(3), py(5)]], c61.panel, 0.35, c61.mid, 2))
+  parts.push(geo61Line(px(1), py(1), px(9), py(5), c61.amber, 1.8, '8 6'))
+  parts.push(geo61Line(px(7), py(1), px(3), py(5), c61.orange, 1.8, '8 6'))
   parts.push(geo61Dot(px(5), py(3), c61.red, 5.5))
   parts.push(geo61Txt(280, 147, 'O (5, 3)', 12, c61.red))
   parts.push(geo61Dot(px(1), py(1), c61.ink, 4.5))
@@ -551,7 +551,7 @@ const geo61SolTrap = (aria: string): string => {
   const px = (x: number): number => ox + x * u
   const py = (y: number): number => oy - y * u
   parts.push(geo61Grid(-1, 7, 0, 5, u, ox, oy))
-  parts.push(geo61Poly([[px(0), py(0)], [px(4), py(0)], [px(5), py(3)], [px(1), py(4)]], c61.panel2, 0.4, c61.red, 3))
+  parts.push(geo61Poly([[px(0), py(0)], [px(4), py(0)], [px(5), py(3)], [px(1), py(4)]], c61.panel2, 0.4, c61.red, 2))
   parts.push(geo61Dot(px(2.5), py(1.5), c61.teal, 5))
   parts.push(geo61Dot(px(2.5), py(2), c61.orange, 5))
   parts.push(geo61Txt(202, 224, 'M₁', 11.5, c61.teal, 'start'))
@@ -576,8 +576,8 @@ const geo61SolRhombus = (aria: string): string => {
   const px = (x: number): number => ox + x * u
   const py = (y: number): number => oy - y * u
   parts.push(geo61Grid(-6, 6, -12, 12, u, ox, oy))
-  parts.push(geo61Poly([[px(-5), py(0)], [px(0), py(12)], [px(5), py(0)], [px(0), py(-12)]], c61.panel, 0.3, c61.mid, 2.6))
-  parts.push(geo61Poly([[px(0), py(0)], [px(5), py(0)], [px(0), py(12)]], c61.panel2, 0.5, c61.amber, 3))
+  parts.push(geo61Poly([[px(-5), py(0)], [px(0), py(12)], [px(5), py(0)], [px(0), py(-12)]], c61.panel, 0.3, c61.mid, 1.8))
+  parts.push(geo61Poly([[px(0), py(0)], [px(5), py(0)], [px(0), py(12)]], c61.panel2, 0.5, c61.amber, 2))
   parts.push(geo61RA(px(0), py(0), 1, 0, 0, 1, 12, c61.red))
   parts.push(geo61Txt(207, 231, '5', 11.5, c61.amber))
   parts.push(geo61Txt(180, 129, '12', 11.5, c61.orange, 'start'))
@@ -604,9 +604,9 @@ const geo61SolCoord = (aria: string): string => {
   const px = (x: number): number => ox + x * u
   const py = (y: number): number => oy - y * u
   parts.push(geo61Grid(-1, 9, -1, 5, u, ox, oy))
-  parts.push(geo61Poly([[px(0), py(0)], [px(6), py(0)], [px(8), py(4)], [px(2), py(4)]], c61.panel, 0.35, c61.mid, 3))
-  parts.push(geo61Line(px(0), py(0), px(8), py(4), c61.amber, 2.2, '7 5'))
-  parts.push(geo61Line(px(6), py(0), px(2), py(4), c61.orange, 2.2, '7 5'))
+  parts.push(geo61Poly([[px(0), py(0)], [px(6), py(0)], [px(8), py(4)], [px(2), py(4)]], c61.panel, 0.35, c61.mid, 2))
+  parts.push(geo61Line(px(0), py(0), px(8), py(4), c61.amber, 1.8, '7 5'))
+  parts.push(geo61Line(px(6), py(0), px(2), py(4), c61.orange, 1.8, '7 5'))
   parts.push(geo61Dot(px(4), py(2), c61.red, 5))
   parts.push(geo61Txt(236, 174, 'O (4, 2)', 11.5, c61.red, 'start'))
   parts.push(geo61Dot(px(0), py(0), c61.ink, 4.5))
@@ -1449,7 +1449,7 @@ const geo62Txt = (
 
 const geo62Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c62.ink, w = 2.5, dash = '',
+  color = c62.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1458,13 +1458,13 @@ const geo62Dot = (x: number, y: number, color = c62.ink, r = 4): string =>
 
 const geo62Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo62Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}" rx="6"/>`
 
@@ -1509,9 +1509,9 @@ const geo62Witness = (aria: string): string => {
   const M = geo62Map(110, 240, 30)
   const A = M([0, 0]), B = M([8, 0]), C = M([2, 6]), Mp = M([4, 0]), Np = M([1, 3])
   p.push(geo62Txt(320, 24, 'THE WITNESS TRIANGLE: MN JOINS THE MIDPOINTS', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([A, B, C], c62.panel, 0.45, c62.ink, 2.6))
-  p.push(geo62Line(B[0], B[1], C[0], C[1], c62.teal, 3.4))
-  p.push(geo62Line(Mp[0], Mp[1], Np[0], Np[1], c62.orange, 4.2))
+  p.push(geo62Poly([A, B, C], c62.panel, 0.45, c62.ink, 1.8))
+  p.push(geo62Line(B[0], B[1], C[0], C[1], c62.teal, 2))
+  p.push(geo62Line(Mp[0], Mp[1], Np[0], Np[1], c62.orange, 1.8))
   p.push(geo62Dot(A[0], A[1], c62.ink, 4.5))
   p.push(geo62Dot(B[0], B[1], c62.ink, 4.5))
   p.push(geo62Dot(C[0], C[1], c62.ink, 4.5))
@@ -1537,11 +1537,11 @@ const geo62DoubleExtend = (aria: string): string => {
   const M = geo62Map(160, 250, 28)
   const A = M([0, 0]), B = M([8, 0]), C = M([2, 6]), Mp = M([4, 0]), Np = M([1, 3]), Pp = M([-2, 6])
   p.push(geo62Txt(320, 24, 'PROOF ONE: DOUBLE MN, THEN CLOSE THE PARALLELOGRAM', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([Mp, B, C, Pp], c62.panel2, 0.55, c62.orange, 2.4))
-  p.push(geo62Poly([A, B, C], c62.panel, 0.4, c62.ink, 2.6))
-  p.push(geo62Line(C[0], C[1], Pp[0], Pp[1], c62.amber, 2.2, '6 5'))
-  p.push(geo62Line(Pp[0], Pp[1], B[0], B[1], c62.amber, 2.2, '6 5'))
-  p.push(geo62Line(Mp[0], Mp[1], Pp[0], Pp[1], c62.orange, 4.2))
+  p.push(geo62Poly([Mp, B, C, Pp], c62.panel2, 0.55, c62.orange, 1.8))
+  p.push(geo62Poly([A, B, C], c62.panel, 0.4, c62.ink, 1.8))
+  p.push(geo62Line(C[0], C[1], Pp[0], Pp[1], c62.amber, 1.8, '6 5'))
+  p.push(geo62Line(Pp[0], Pp[1], B[0], B[1], c62.amber, 1.8, '6 5'))
+  p.push(geo62Line(Mp[0], Mp[1], Pp[0], Pp[1], c62.orange, 1.8))
   p.push(geo62Dot(A[0], A[1], c62.ink, 4.5))
   p.push(geo62Dot(B[0], B[1], c62.ink, 4.5))
   p.push(geo62Dot(C[0], C[1], c62.ink, 4.5))
@@ -1568,11 +1568,11 @@ const geo62CoordProof = (aria: string): string => {
   const M = geo62Map(200, 240, 24)
   const A = M([0, 0]), B = M([8, 0]), C = M([2, 6]), Mp = M([4, 0]), Np = M([1, 3])
   p.push(geo62Txt(320, 24, 'PROOF TWO: THE COORDINATE CHASE, VECTOR BY VECTOR', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([A, B, C], c62.panel, 0.4, c62.ink, 2.6))
+  p.push(geo62Poly([A, B, C], c62.panel, 0.4, c62.ink, 1.8))
   p.push(geo62Line(C[0], C[1], 392, 96, c62.faint, 1.5, '5 5'))
   p.push(geo62Line(392, 96, B[0], B[1], c62.faint, 1.5, '5 5'))
-  p.push(geo62Arrow(Mp[0], Mp[1], Np[0], Np[1], c62.amber, 4))
-  p.push(geo62Arrow(B[0], B[1], C[0], C[1], c62.orange, 3.4))
+  p.push(geo62Arrow(Mp[0], Mp[1], Np[0], Np[1], c62.amber, 1.8))
+  p.push(geo62Arrow(B[0], B[1], C[0], C[1], c62.orange, 2))
   p.push(geo62Dot(A[0], A[1], c62.ink, 4.5))
   p.push(geo62Dot(B[0], B[1], c62.ink, 4.5))
   p.push(geo62Dot(C[0], C[1], c62.ink, 4.5))
@@ -1600,8 +1600,8 @@ const geo62Converse = (aria: string): string => {
   const M = geo62Map(180, 250, 28)
   const A = M([0, 0]), B = M([8, 0]), C = M([2, 6]), Mp = M([4, 0]), Np = M([1, 3])
   p.push(geo62Txt(320, 24, 'THE CONVERSE: ONE PARALLEL THROUGH M, ONE MEETING POINT', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([A, B, C], c62.panel, 0.4, c62.ink, 2.6))
-  p.push(geo62Line(152, 110, Mp[0], Mp[1], c62.green, 2.6, '8 6'))
+  p.push(geo62Poly([A, B, C], c62.panel, 0.4, c62.ink, 1.8))
+  p.push(geo62Line(152, 110, Mp[0], Mp[1], c62.green, 1.8, '8 6'))
   p.push(`<circle cx="${Np[0]}" cy="${Np[1]}" r="7" fill="none" stroke="${c62.green}" stroke-width="2"/>`)
   p.push(geo62Dot(A[0], A[1], c62.ink, 4.5))
   p.push(geo62Dot(B[0], B[1], c62.ink, 4.5))
@@ -1628,10 +1628,10 @@ const geo62Varignon = (aria: string): string => {
   const A = M([0, 0]), B = M([10, 0]), C = M([8, 6]), D = M([2, 7])
   const P = M([5, 0]), Q = M([9, 3]), R = M([5, 6.5]), S = M([1, 3.5])
   p.push(geo62Txt(320, 24, 'VARIGNON: JOIN THE FOUR MIDPOINTS OF ANY QUADRILATERAL', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 2.6))
+  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 1.8))
   p.push(geo62Line(A[0], A[1], C[0], C[1], c62.faint, 1.5, '6 6'))
   p.push(geo62Line(B[0], B[1], D[0], D[1], c62.faint, 1.5, '6 6'))
-  p.push(geo62Poly([P, Q, R, S], c62.panel2, 0.6, c62.orange, 2.6))
+  p.push(geo62Poly([P, Q, R, S], c62.panel2, 0.6, c62.orange, 1.8))
   for (const v of [A, B, C, D]) p.push(geo62Dot(v[0], v[1], c62.ink, 4.5))
   for (const v of [P, Q, R, S]) p.push(geo62Dot(v[0], v[1], c62.orange, 5))
   p.push(geo62Txt(A[0], A[1] + 22, 'A (0, 0)', 11.5, c62.ink))
@@ -1664,8 +1664,8 @@ const geo62TrapeziumMid = (aria: string): string => {
   const A = M([0, 0]), B = M([12, 0]), C = M([9, 4]), D = M([3, 4])
   const E = M([1.5, 2]), F = M([10.5, 2])
   p.push(geo62Txt(320, 24, 'THE TRAPEZIUM AND ITS MIDSEGMENT: THE AVERAGE MADE VISIBLE', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 2.6))
-  p.push(geo62Line(E[0], E[1], F[0], F[1], c62.orange, 4.2))
+  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 1.8))
+  p.push(geo62Line(E[0], E[1], F[0], F[1], c62.orange, 1.8))
   for (const v of [A, B, C, D]) p.push(geo62Dot(v[0], v[1], c62.ink, 4.5))
   for (const v of [E, F]) p.push(geo62Dot(v[0], v[1], c62.orange, 5))
   p.push(geo62Txt(A[0], A[1] + 22, 'A (0, 0)', 11.5, c62.ink))
@@ -1693,10 +1693,10 @@ const geo62ExtendLegs = (aria: string): string => {
   p.push(geo62Txt(320, 24, 'EXTEND THE LEGS: SIMILAR TRIANGLES DO THE WORK', 13, c62.ink, 'middle', '700'))
   p.push(geo62Line(O[0], O[1], D[0], D[1], c62.amber, 2, '6 5'))
   p.push(geo62Line(O[0], O[1], C[0], C[1], c62.amber, 2, '6 5'))
-  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 2.6))
-  p.push(geo62Line(D[0], D[1], C[0], C[1], c62.teal, 3.2))
-  p.push(geo62Line(A[0], A[1], B[0], B[1], c62.teal, 3.2))
-  p.push(geo62Line(E[0], E[1], F[0], F[1], c62.orange, 3.6, '9 6'))
+  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 1.8))
+  p.push(geo62Line(D[0], D[1], C[0], C[1], c62.teal, 2))
+  p.push(geo62Line(A[0], A[1], B[0], B[1], c62.teal, 2))
+  p.push(geo62Line(E[0], E[1], F[0], F[1], c62.orange, 2, '9 6'))
   for (const v of [O, A, B, C, D, E, F]) p.push(geo62Dot(v[0], v[1], v === O || v === E || v === F ? c62.orange : c62.ink, v === O ? 5.5 : 4.5))
   p.push(geo62Txt(224, 64, 'the apex O', 11.5, c62.orange, 'end'))
   p.push(geo62Txt(108, 170, 'D (−4, 4)', 11.5, c62.ink, 'end'))
@@ -1723,9 +1723,9 @@ const geo62IsoMirror = (aria: string): string => {
   const M = geo62Map(100, 250, 32)
   const A = M([0, 0]), B = M([10, 0]), C = M([8, 4]), D = M([2, 4])
   p.push(geo62Txt(320, 24, 'THE ISOSCELES TRAPEZIUM FOLDS ONTO ITSELF', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 2.6))
-  p.push(geo62Line(260, 60, 260, 285, c62.green, 3))
-  p.push(geo62Arc(A[0], A[1], 30, 0, -1.107, c62.amber, 2.2))
+  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 1.8))
+  p.push(geo62Line(260, 60, 260, 285, c62.green, 2))
+  p.push(geo62Arc(A[0], A[1], 30, 0, -1.107, c62.amber, 1.8))
   for (const v of [A, B, C, D]) p.push(geo62Dot(v[0], v[1], c62.ink, 4.5))
   p.push(geo62Txt(260, 50, 'mirror x = 5', 11.5, c62.green, 'middle', '700'))
   p.push(geo62Txt(A[0], A[1] + 22, 'A (0, 0)', 11.5, c62.ink))
@@ -1749,9 +1749,9 @@ const geo62IsoDiagonals = (aria: string): string => {
   const M = geo62Map(100, 250, 32)
   const A = M([0, 0]), B = M([10, 0]), C = M([8, 4]), D = M([2, 4])
   p.push(geo62Txt(320, 24, 'EQUAL DIAGONALS: THE ISOSCELES SIGNATURE', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 2.6))
-  p.push(geo62Line(A[0], A[1], C[0], C[1], c62.amber, 3))
-  p.push(geo62Line(B[0], B[1], D[0], D[1], c62.teal, 3))
+  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 1.8))
+  p.push(geo62Line(A[0], A[1], C[0], C[1], c62.amber, 2))
+  p.push(geo62Line(B[0], B[1], D[0], D[1], c62.teal, 2))
   p.push(geo62Dot(260, 170, c62.orange, 4))
   for (const v of [A, B, C, D]) p.push(geo62Dot(v[0], v[1], c62.ink, 4.5))
   p.push(geo62Txt(145, 242, 'AC', 11.5, c62.amber, 'start', '700'))
@@ -1774,8 +1774,8 @@ const geo62VarignonHalf = (aria: string): string => {
   const A = M([0, 0]), B = M([10, 0]), C = M([8, 6]), D = M([2, 7])
   const P = M([5, 0]), Q = M([9, 3]), R = M([5, 6.5]), S = M([1, 3.5])
   p.push(geo62Txt(320, 24, 'THE HALF-AREA DIAGRAM: 26 INSIDE 52', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([A, B, C, D], c62.panel, 0.35, c62.ink, 2.4))
-  p.push(geo62Poly([P, Q, R, S], c62.panel2, 0.65, c62.orange, 2.6))
+  p.push(geo62Poly([A, B, C, D], c62.panel, 0.35, c62.ink, 1.8))
+  p.push(geo62Poly([P, Q, R, S], c62.panel2, 0.65, c62.orange, 1.8))
   for (const v of [A, B, C, D]) p.push(geo62Dot(v[0], v[1], c62.ink, 4))
   for (const v of [P, Q, R, S]) p.push(geo62Dot(v[0], v[1], c62.orange, 4.5))
   p.push(geo62Txt(A[0], A[1] + 22, 'A (0, 0)', 11.5, c62.ink))
@@ -1802,8 +1802,8 @@ const geo62RoundTrip = (aria: string): string => {
   const A = M([0, 0]), B = M([12, 0]), C = M([9, 4]), D = M([3, 4])
   const E = M([1.5, 2]), F = M([10.5, 2])
   p.push(geo62Txt(320, 24, 'THE MIDSEGMENT ROUND-TRIP: FROM m AND ONE BASE TO THE OTHER', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 2.6))
-  p.push(geo62Line(E[0], E[1], F[0], F[1], c62.orange, 4))
+  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 1.8))
+  p.push(geo62Line(E[0], E[1], F[0], F[1], c62.orange, 1.8))
   for (const v of [A, B, C, D]) p.push(geo62Dot(v[0], v[1], c62.ink, 4))
   for (const v of [E, F]) p.push(geo62Dot(v[0], v[1], c62.orange, 4.5))
   p.push(geo62Txt(234, 180, 'EF = 9', 11.5, c62.orange, 'middle', '700'))
@@ -1826,9 +1826,9 @@ const geo62IsoDiagCheck = (aria: string): string => {
   const M = geo62Map(80, 240, 24)
   const A = M([0, 0]), B = M([10, 0]), C = M([8, 4]), D = M([2, 4])
   p.push(geo62Txt(320, 24, 'THE ISOSCELES DIAGONAL CHECK: TWO ROUTES, ONE VALUE', 13, c62.ink, 'middle', '700'))
-  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 2.4))
-  p.push(geo62Line(A[0], A[1], C[0], C[1], c62.amber, 3))
-  p.push(geo62Line(B[0], B[1], D[0], D[1], c62.teal, 3))
+  p.push(geo62Poly([A, B, C, D], c62.panel, 0.4, c62.ink, 1.8))
+  p.push(geo62Line(A[0], A[1], C[0], C[1], c62.amber, 2))
+  p.push(geo62Line(B[0], B[1], D[0], D[1], c62.teal, 2))
   p.push(geo62Dot(200, 192, c62.orange, 4))
   for (const v of [A, B, C, D]) p.push(geo62Dot(v[0], v[1], c62.ink, 4))
   p.push(geo62Txt(A[0], A[1] + 22, 'A (0, 0)', 11.5, c62.ink))
@@ -2640,7 +2640,7 @@ const geo63Txt = (
 
 const geo63Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c63.ink, w = 2.5, dash = '',
+  color = c63.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2652,22 +2652,22 @@ const geo63Open = (x: number, y: number, color = c63.red, r = 5): string =>
 
 const geo63Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo63Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"/>`
 
 const geo63Path = (
-  pts: Array<[number, number]>, color: string, w = 2.2, dash = '',
+  pts: Array<[number, number]>, color: string, w = 1.8, dash = '',
 ): string =>
   `<polyline points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
-const geo63Circle = (cx: number, cy: number, r: number, color: string, w = 2.4, dash = ''): string =>
+const geo63Circle = (cx: number, cy: number, r: number, color: string, w = 1.8, dash = ''): string =>
   `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo63Head = (x: number, y: number, deg: number, color: string, s = 9): string => {
@@ -2717,7 +2717,7 @@ const geo63Zoo = (aria: string): string => {
   parts.push(geo63Txt(155, 52, 'CONVEX', 13, c63.green, 'middle', '700'))
   parts.push(geo63Txt(155, 70, 'every diagonal stays inside', 12, c63.mid, 'middle', '600'))
   const pent = geo63Reg(5, 155, 168, 78)
-  parts.push(geo63Poly(pent, c63.panel, 0.55, c63.ink, 2.8))
+  parts.push(geo63Poly(pent, c63.panel, 0.55, c63.ink, 2))
   for (let i = 0; i < 5; i++) for (let j = i + 2; j < 5; j++) {
     if (i === 0 && j === 4) continue
     parts.push(geo63Line(pent[i][0], pent[i][1], pent[j][0], pent[j][1], c63.green, 1.4))
@@ -2731,7 +2731,7 @@ const geo63Zoo = (aria: string): string => {
   const sy = (y: number): number => 268 - y * 45
   const A: [number, number] = [sx(0), sy(0)], B: [number, number] = [sx(4), sy(0)]
   const C: [number, number] = [sx(1), sy(1)], D: [number, number] = [sx(0), sy(4)]
-  parts.push(geo63Poly([A, B, C, D], c63.panel, 0.55, c63.ink, 2.8))
+  parts.push(geo63Poly([A, B, C, D], c63.panel, 0.55, c63.ink, 2))
   parts.push(geo63Line(B[0], B[1], D[0], D[1], c63.red, 2, '6 4'))
   parts.push(geo63Line(A[0], A[1], C[0], C[1], c63.green, 1.6))
   parts.push(geo63Dot(C[0], C[1], c63.red, 4))
@@ -2745,7 +2745,7 @@ const geo63Zoo = (aria: string): string => {
   // panel 3 — the bowtie impostor
   parts.push(geo63Txt(748, 52, 'NOT A POLYGON', 13, c63.red, 'middle', '700'))
   parts.push(geo63Txt(748, 70, 'the sides cross — not simple', 12, c63.mid, 'middle', '600'))
-  parts.push(geo63Path([[648, 100], [848, 228], [648, 228], [848, 100], [648, 100]], c63.mid, 2.8))
+  parts.push(geo63Path([[648, 100], [848, 228], [648, 228], [848, 100], [648, 100]], c63.mid, 2))
   parts.push(geo63Txt(748, 196, '✕', 14.5, c63.red, 'middle', '700'))
   parts.push(geo63Txt(748, 288, 'a crossed chain is no polygon', 12, c63.teal, 'middle', '600'))
   return geo63Svg(900, 306, aria, parts)
@@ -2778,7 +2778,7 @@ const geo63ConvexTest = (aria: string): string => {
   // panel 1 — convex pentagon passes
   parts.push(geo63Txt(150, 48, 'the convex witness', 12.5, c63.mid, 'middle', '700'))
   const pent = geo63Reg(5, 150, 166, 78)
-  parts.push(geo63Poly(pent, c63.panel, 0.55, c63.ink, 2.8))
+  parts.push(geo63Poly(pent, c63.panel, 0.55, c63.ink, 2))
   for (let i = 0; i < 5; i++) for (let j = i + 2; j < 5; j++) {
     if (i === 0 && j === 4) continue
     parts.push(geo63Line(pent[i][0], pent[i][1], pent[j][0], pent[j][1], c63.green, 1.4))
@@ -2792,7 +2792,7 @@ const geo63ConvexTest = (aria: string): string => {
   const sy = (y: number): number => 252 - y * 46
   const A: [number, number] = [sx(0), sy(0)], B: [number, number] = [sx(4), sy(0)]
   const C: [number, number] = [sx(1), sy(1)], D: [number, number] = [sx(0), sy(4)]
-  parts.push(geo63Poly([A, B, C, D], c63.panel, 0.55, c63.ink, 2.8))
+  parts.push(geo63Poly([A, B, C, D], c63.panel, 0.55, c63.ink, 2))
   parts.push(geo63Line(B[0], B[1], D[0], D[1], c63.red, 2, '6 4'))
   parts.push(geo63Line(A[0], A[1], C[0], C[1], c63.green, 1.6))
   parts.push(geo63Open((B[0] + D[0]) / 2, (B[1] + D[1]) / 2, c63.red, 4.5))
@@ -2806,7 +2806,7 @@ const geo63ConvexTest = (aria: string): string => {
   // panel 3 — the contrast square passes
   parts.push(geo63Txt(790, 48, 'the contrast square', 12.5, c63.mid, 'middle', '700'))
   const sq: Array<[number, number]> = [[736, 220], [844, 220], [844, 112], [736, 112]]
-  parts.push(geo63Poly(sq, c63.panel, 0.55, c63.ink, 2.8))
+  parts.push(geo63Poly(sq, c63.panel, 0.55, c63.ink, 2))
   parts.push(geo63Line(736, 220, 844, 112, c63.green, 1.4))
   parts.push(geo63Line(844, 220, 736, 112, c63.green, 1.4))
   sq.forEach((p) => parts.push(geo63Dot(p[0], p[1], c63.ink, 3.4)))
@@ -2821,13 +2821,13 @@ const geo63TriFan = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo63Txt(460, 24, 'THE TRIANGULATION FAN: 9-GON → 7 TRIANGLES', 13.5, c63.ink, 'middle', '700'))
   const v = geo63Reg(9, 280, 170, 112)
-  parts.push(geo63Poly(v, c63.paper, 0.9, c63.ink, 2.8))
+  parts.push(geo63Poly(v, c63.paper, 0.9, c63.ink, 2))
   for (let k = 2; k <= 7; k++) parts.push(geo63Line(v[0][0], v[0][1], v[k][0], v[k][1], c63.mid, 1.6))
   const shade = (i: number, j: number, k: number, fill: string): void => {
     parts.push(`<polygon points="${v[i].map((x) => x.toFixed(1)).join(',')},${v[j].map((x) => x.toFixed(1)).join(',')},${v[k].map((x) => x.toFixed(1)).join(',')}" fill="${fill}" fill-opacity="0.55" stroke="none"/>`)
   }
   for (let k = 1; k <= 7; k++) shade(0, k, k + 1, k % 2 === 0 ? c63.panel : c63.panel2)
-  parts.push(geo63Poly(v, 'none', 0, c63.ink, 2.8))
+  parts.push(geo63Poly(v, 'none', 0, c63.ink, 2))
   for (let k = 2; k <= 7; k++) parts.push(geo63Line(v[0][0], v[0][1], v[k][0], v[k][1], c63.mid, 1.6))
   v.forEach((p) => parts.push(geo63Dot(p[0], p[1], c63.ink, 3.4)))
   parts.push(geo63Txt(v[0][0], v[0][1] - 12, 'V0', 12, c63.orange, 'middle', '700'))
@@ -2860,14 +2860,14 @@ const geo63WalkPent = (aria: string): string => {
   for (let k = 0; k < 5; k++) {
     const a = v[k], b = v[(k + 1) % 5]
     const ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI
-    parts.push(geo63Line(a[0], a[1], b[0], b[1], c63.ink, 2.6))
+    parts.push(geo63Line(a[0], a[1], b[0], b[1], c63.ink, 1.8))
     parts.push(geo63Head(b[0], b[1], ang, c63.ink, 9))
   }
   for (let k = 0; k < 5; k++) {
     const p = v[k], q = v[(k + 4) % 5], r = v[(k + 1) % 5]
     const tin = (Math.atan2(p[1] - q[1], p[0] - q[0]) * 180) / Math.PI
     const tout = (Math.atan2(r[1] - p[1], r[0] - p[0]) * 180) / Math.PI
-    parts.push(geo63Arc(p[0], p[1], 22, (tin * Math.PI) / 180, (tout * Math.PI) / 180, c63.amber, 2.2))
+    parts.push(geo63Arc(p[0], p[1], 22, (tin * Math.PI) / 180, (tout * Math.PI) / 180, c63.amber, 1.8))
     const bis = (((tin + tout) / 2) * Math.PI) / 180
     parts.push(geo63Txt(p[0] + 40 * Math.cos(bis), p[1] + 40 * Math.sin(bis), '72°', 11.5, c63.amber, 'middle', '700'))
   }
@@ -2892,7 +2892,7 @@ const geo63OctDiag = (aria: string): string => {
     const skip = (j - i + 8) % 8 === 1 || (i - j + 8) % 8 === 1 || (j - i + 8) % 8 === 7
     if (!skip) parts.push(geo63Line(v[i][0], v[i][1], v[j][0], v[j][1], i === 0 ? c63.amber : c63.teal, i === 0 ? 2 : 1.3))
   }
-  parts.push(geo63Poly(v, 'none', 0, c63.ink, 2.8))
+  parts.push(geo63Poly(v, 'none', 0, c63.ink, 2))
   v.forEach((p, i) => parts.push(geo63Dot(p[0], p[1], i === 0 ? c63.orange : c63.ink, i === 0 ? 4.5 : 3.4)))
   parts.push(geo63Txt(516, 44, '5 diagonals from V0', 12, c63.amber, 'start', '700'))
   parts.push(geo63Txt(450, 318, '8 sides + 20 diagonals = 28 pairs — every non-adjacent pair counted once', 12.5, c63.teal, 'middle', '600'))
@@ -2940,14 +2940,14 @@ const geo63HexSix = (aria: string): string => {
     const a = v[k], b = v[(k + 1) % 6]
     parts.push(`<polygon points="${ctr.map((x) => x.toFixed(1)).join(',')},${a.map((x) => x.toFixed(1)).join(',')},${b.map((x) => x.toFixed(1)).join(',')}" fill="${k % 2 === 0 ? c63.panel : c63.panel2}" fill-opacity="0.75" stroke="none"/>`)
   }
-  parts.push(geo63Poly(v, 'none', 0, c63.ink, 2.8))
+  parts.push(geo63Poly(v, 'none', 0, c63.ink, 2))
   parts.push(geo63Line(v[0][0], v[0][1], v[3][0], v[3][1], c63.teal, 1.6))
   parts.push(geo63Line(v[1][0], v[1][1], v[4][0], v[4][1], c63.teal, 1.6))
   parts.push(geo63Line(v[2][0], v[2][1], v[5][0], v[5][1], c63.teal, 1.6))
   parts.push(geo63Dot(240, 160, c63.ink, 3.6))
   const a0 = Math.atan2(v[0][1] - 160, v[0][0] - 240)
   const a1 = Math.atan2(v[1][1] - 160, v[1][0] - 240)
-  parts.push(geo63Arc(240, 160, 26, a0, a1, c63.amber, 2.2))
+  parts.push(geo63Arc(240, 160, 26, a0, a1, c63.amber, 1.8))
   const bis = (a0 + a1) / 2
   parts.push(geo63Txt(240 + 42 * Math.cos(bis), 160 + 42 * Math.sin(bis), '60°', 11.5, c63.amber, 'middle', '700'))
   parts.push(geo63Txt(298, 74, 's = 4', 11.5, c63.mid, 'middle', '700'))
@@ -2975,7 +2975,7 @@ const geo63PentSym = (aria: string): string => {
     const th = Math.atan2(cy - p[1], p[0] - cx)
     parts.push(geo63Line(p[0], p[1], cx - ap * Math.cos(th), cy + ap * Math.sin(th), c63.amber, 1.6, '6 4'))
   })
-  parts.push(geo63Poly(v, 'none', 0, c63.ink, 2.8))
+  parts.push(geo63Poly(v, 'none', 0, c63.ink, 2))
   v.forEach((p) => parts.push(geo63Dot(p[0], p[1], c63.ink, 3.4)))
   parts.push(geo63Dot(cx, cy, c63.ink, 3.4))
   parts.push(geo63Arc(cx, cy, 28, (18 * Math.PI) / 180, (90 * Math.PI) / 180, c63.mid, 2))
@@ -3031,7 +3031,7 @@ const geo63SolMissing = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo63Txt(320, 26, 'THE MISSING-ANGLE ENGINE', 13.5, c63.ink, 'middle', '700'))
   const v: Array<[number, number]> = [[100, 240], [375, 240], [397.5, 112], [285, 47], [117, 144]]
-  parts.push(geo63Poly(v, c63.panel, 0.55, c63.ink, 2.6))
+  parts.push(geo63Poly(v, c63.panel, 0.55, c63.ink, 1.8))
   v.forEach((p) => parts.push(geo63Dot(p[0], p[1], c63.ink, 3.4)))
   parts.push(geo63Txt(100, 258, '?', 13, c63.orange, 'middle', '700'))
   parts.push(geo63Txt(375, 258, '100°', 11.5, c63.ink, 'middle', '600'))
@@ -3050,7 +3050,7 @@ const geo63SolDiag = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo63Txt(320, 26, 'THE DECAGON DIAGONAL CHECK', 13.5, c63.ink, 'middle', '700'))
   const v = geo63Reg(10, 170, 145, 90)
-  parts.push(geo63Poly(v, 'none', 0, c63.ink, 2.4))
+  parts.push(geo63Poly(v, 'none', 0, c63.ink, 1.8))
   for (let k = 2; k <= 8; k++) parts.push(geo63Line(v[0][0], v[0][1], v[k][0], v[k][1], c63.amber, 1.8))
   v.forEach((p) => parts.push(geo63Dot(p[0], p[1], c63.ink, 3.2)))
   parts.push(geo63Dot(v[0][0], v[0][1], c63.orange, 4.2))
@@ -3072,11 +3072,11 @@ const geo63Sol144 = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo63Txt(320, 26, 'THE 144° SOLVE-BACK', 13.5, c63.ink, 'middle', '700'))
   const v = geo63Reg(10, 170, 145, 90)
-  parts.push(geo63Poly(v, c63.panel, 0.5, c63.ink, 2.4))
+  parts.push(geo63Poly(v, c63.panel, 0.5, c63.ink, 1.8))
   const V0 = v[0], V1 = v[9], V2 = v[8]
   const tin = Math.atan2(V1[1] - V0[1], V1[0] - V0[0])
   const tout = Math.atan2(V2[1] - V1[1], V2[0] - V1[0])
-  parts.push(geo63Arc(V1[0], V1[1], 22, tin, tout, c63.amber, 2.2))
+  parts.push(geo63Arc(V1[0], V1[1], 22, tin, tout, c63.amber, 1.8))
   parts.push(geo63Arc(V1[0], V1[1], 16, tout, tout + Math.PI * 0.8, c63.mid, 2))
   const eb = (tin + tout) / 2
   parts.push(geo63Txt(V1[0] + 38 * Math.cos(eb), V1[1] + 38 * Math.sin(eb), '36°', 11.5, c63.amber, 'middle', '700'))

@@ -62,7 +62,7 @@ const wh1ASvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh1ATxt = (x: number, y: number, s: string, size = 13, color = c11.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh1ALine = (x1: number, y1: number, x2: number, y2: number, color = c11.ink, w = 2.5, dash = ''): string =>
+const wh1ALine = (x1: number, y1: number, x2: number, y2: number, color = c11.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh1ABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -115,13 +115,13 @@ const wh1AF2 = (): string => {
   parts.push(wh1ABox(200, 40, 220, 52, c11.panel2, c11.orange, 9))
   parts.push(wh1ATxt(310, 62, 'THE EVENT', 13.5, c11.orange, 'middle', '700'))
   parts.push(wh1ATxt(310, 80, '(the past, as it happened)', 11.5, c11.tealInk))
-  parts.push(wh1AArrow(310, 96, 310, 150, c11.amber, 2.2))
+  parts.push(wh1AArrow(310, 96, 310, 150, c11.amber, 1.8))
   parts.push(wh1ATxt(452, 128, 'time arrow', 11.5, c11.amber, 'start'))
   parts.push(wh1ABox(155, 152, 310, 74, c11.panel, c11.green, 9))
   parts.push(wh1ATxt(310, 178, 'PRIMARY SOURCE', 13, c11.ink, 'middle', '700'))
   parts.push(wh1ATxt(310, 200, 'made by the period itself:', 11.5, c11.tealInk))
   parts.push(wh1ATxt(310, 216, 'edict, coin, sherd, eyewitness letter', 11.5, c11.tealInk))
-  parts.push(wh1AArrow(310, 230, 310, 286, c11.amber, 2.2))
+  parts.push(wh1AArrow(310, 230, 310, 286, c11.amber, 1.8))
   parts.push(wh1ABox(175, 288, 270, 74, c11.paper, c11.teal, 9))
   parts.push(wh1ATxt(310, 314, 'SECONDARY SOURCE', 13, c11.tealInk, 'middle', '700'))
   parts.push(wh1ATxt(310, 336, 'built later FROM the primaries:', 11.5, c11.tealInk))
@@ -158,7 +158,7 @@ const wh1AF4 = (): string => {
   const X0 = 80, X1 = 560
   const yMid = 210
   const yearX = (y: number): number => X0 + ((y + 500) / 2500) * (X1 - X0)
-  parts.push(wh1ALine(X0, yMid, X1, yMid, c11.green, 2.6))
+  parts.push(wh1ALine(X0, yMid, X1, yMid, c11.green, 1.8))
   for (const y of [-500, 0, 500, 1000, 1500, 2000]) {
     const x = yearX(y)
     parts.push(wh1ALine(x, yMid - 6, x, yMid + 6, c11.green, 1.6))
@@ -177,7 +177,7 @@ const wh1AF4 = (): string => {
   bars.forEach((b) => {
     const y = 92 + b.row * 38
     const x0 = yearX(b.y0), x1 = yearX(b.y1)
-    parts.push(wh1ALine(x0, y, Math.max(x1, x0 + 3), y, b.col, 5, ''))
+    parts.push(wh1ALine(x0, y, Math.max(x1, x0 + 3), y, b.col, 1.8, ''))
     parts.push(wh1ADot(x0, y, b.col, 3.5))
     parts.push(wh1ADot(Math.max(x1, x0 + 3), y, b.col, 3.5))
     const y0a = Math.abs(b.y0), y1a = Math.abs(b.y1)
@@ -227,7 +227,7 @@ const wh1AF6 = (): string => {
   parts.push(wh1ATxt(160, 160, 'a claim hangs on', 12, c11.ink))
   parts.push(wh1ATxt(160, 180, 'one writer\u2019s word', 12, c11.ink))
   parts.push(wh1ATxt(160, 204, 'error risk: full', 11.5, c11.red))
-  parts.push(wh1AArrow(300, 130, 350, 130, c11.amber, 2.2))
+  parts.push(wh1AArrow(300, 130, 350, 130, c11.amber, 1.8))
   parts.push(wh1ABox(368, 40, 230, 180, c11.panel, c11.green, 10))
   parts.push(wh1ATxt(483, 70, 'THREE, INDEPENDENT', 13, c11.ink, 'middle', '700'))
   parts.push(wh1ADot(433, 120, c11.green, 6))
@@ -845,10 +845,10 @@ function wh1AF7(): string {
   parts.push(yearX('1822', 520))
   parts.push(yearX('260 BCE', 200))
   parts.push(yearX('2026', 560))
-  parts.push(wh1ALine(200, 110, 560, 110, c11.orange, 4, ''))
+  parts.push(wh1ALine(200, 110, 560, 110, c11.orange, 1.8, ''))
   parts.push(wh1ATxt(380, 96, 'Ashoka\u2019s edicts \u2192 2026: 260 + 2026 \u2212 1 = 2285 years', 12, c11.orange, 'middle', '600'))
-  parts.push(wh1ALine(120, 250, 520, 250, c11.teal, 4, ''))
-  parts.push(wh1ALine(470, 250, 520, 250, c11.red, 4, ''))
+  parts.push(wh1ALine(120, 250, 520, 250, c11.teal, 1.8, ''))
+  parts.push(wh1ALine(470, 250, 520, 250, c11.red, 1.8, ''))
   parts.push(wh1ATxt(295, 236, 'in the ground: 1994 years', 12, c11.teal, 'middle', '600'))
   parts.push(wh1ATxt(495, 222, '23 to read', 11.5, c11.red, 'middle', '600'))
   parts.push(wh1ATxt(320, 382, 'Rosetta total: 196 + 1822 \u2212 1 = 2017 = 1994 + 23', 12, c11.ink, 'middle', '600'))
@@ -868,7 +868,7 @@ const wh1BSvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh1BTxt = (x: number, y: number, s: string, size = 13, color = c12.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f12}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh1BLine = (x1: number, y1: number, x2: number, y2: number, color = c12.ink, w = 2.5, dash = ''): string =>
+const wh1BLine = (x1: number, y1: number, x2: number, y2: number, color = c12.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh1BBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -931,7 +931,7 @@ const wh1BF2 = (): string => {
   b.push(wh1BBox(60, 236, 430, 66, c12.sep, c12.mid))
   b.push(wh1BTxt(275, 264, 'Layer A \u2014 oldest', 13, c12.ink))
   b.push(wh1BTxt(275, 286, 'the earliest deposit rests on the natural soil', 11.5, c12.mid))
-  b.push(wh1BLine(60, 236, 60, 56, c12.ink, 2.4))
+  b.push(wh1BLine(60, 236, 60, 56, c12.ink, 1.8))
   b.push(wh1BArrow(60, 122, 60, 142))
   b.push(wh1BArrow(60, 212, 60, 232))
   b.push(wh1BTxt(46, 160, 'time', 12, c12.ink))
@@ -951,14 +951,14 @@ const wh1BF3 = (): string => {
   const yrMax = 20000
   const fx = (yr: number): number => x0 + (yr / yrMax) * (x1 - x0)
   const fy = (frac: number): number => y0 - frac * (y0 - yTop)
-  b.push(wh1BLine(x0, y0, x1 + 8, y0, c12.ink, 2.4))
-  b.push(wh1BLine(x0, y0, x0, yTop - 14, c12.ink, 2.4))
+  b.push(wh1BLine(x0, y0, x1 + 8, y0, c12.ink, 1.8))
+  b.push(wh1BLine(x0, y0, x0, yTop - 14, c12.ink, 1.8))
   const pts: string[] = []
   for (let yr = 0; yr <= yrMax; yr += 400) {
     const frac = Math.pow(1 / 2, yr / 5730)
     pts.push(`${fx(yr).toFixed(1)},${fy(frac).toFixed(1)}`)
   }
-  b.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c12.teal}" stroke-width="2.5"/>`)
+  b.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c12.teal}" stroke-width="1.8"/>`)
   const marks: Array<[number, string]> = [[0, '1'], [5730, '1/2'], [11460, '1/4'], [17190, '1/8']]
   for (const [yr, lab] of marks) {
     const frac = Math.pow(1 / 2, yr / 5730)
@@ -983,7 +983,7 @@ const wh1BF4 = (): string => {
   const x0 = 70, x1 = 580, y = 150
   const yMin = -350, yMax = 1100
   const fx = (yr: number): number => x0 + ((yr - yMin) / (yMax - yMin)) * (x1 - x0)
-  b.push(wh1BLine(x0, y, x1, y, c12.ink, 2.6))
+  b.push(wh1BLine(x0, y, x1, y, c12.ink, 1.8))
   const bands: Array<[number, number, string]> = [[399, 414, 'Fa\u2011Hien'], [630, 645, 'Xuanzang'], [973, 1048, 'Al\u2011Biruni']]
   for (const [a, c2, nm] of bands) {
     b.push(wh1BBox(fx(a), y - 12, fx(c2) - fx(a), 24, c12.teal, c12.tealInk, 6))
@@ -1030,7 +1030,7 @@ const wh1BF6 = (): string => {
   const b: string[] = []
   b.push(wh1BBox(296, 96, 30, 210, c12.panel, c12.ink, 6))
   b.push(wh1BBox(288, 78, 46, 20, c12.panel2, c12.orange, 4))
-  b.push(wh1BLine(292, 60, 330, 60, c12.orange, 3))
+  b.push(wh1BLine(292, 60, 330, 60, c12.orange, 2))
   b.push(wh1BArrow(326, 58, 344, 46, c12.orange))
   b.push(wh1BLine(266, 96, 266, 306, c12.ink, 1.6, '6 5'))
   b.push(wh1BTxt(258, 236, 'shaft', 12, c12.ink, 'end'))
@@ -1305,7 +1305,7 @@ const wh1CSvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh1CTxt = (x: number, y: number, s: string, size = 13, color = c13.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f13}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh1CLine = (x1: number, y1: number, x2: number, y2: number, color = c13.ink, w = 2.5, dash = ''): string =>
+const wh1CLine = (x1: number, y1: number, x2: number, y2: number, color = c13.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh1CBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -1326,15 +1326,15 @@ const wh1CArrow = (x1: number, y1: number, x2: number, y2: number, color = c13.a
 const wh1CF1 = (): string => {
   const b: string[] = []
   const y = 180, x0 = 60, x1 = 560
-  b.push(wh1CLine(x0, y, x1, y, c13.ink, 2.6))
+  b.push(wh1CLine(x0, y, x1, y, c13.ink, 1.8))
   const ticks: Array<[number, string]> = [[100, '\u2212200'], [190, '\u2212100'], [280, '\u22121'], [320, '1'], [410, '100'], [500, '200']]
   for (const [x, lab] of ticks) {
-    b.push(wh1CLine(x, y - 8, x, y + 8, c13.ink, 2.2))
+    b.push(wh1CLine(x, y - 8, x, y + 8, c13.ink, 1.8))
     b.push(wh1CTxt(x, y + 26, lab, 12.5, c13.ink))
   }
   b.push(wh1CTxt(280, y - 18, 'BCE', 12.5, c13.tealInk))
   b.push(wh1CTxt(320, y - 18, 'CE', 12.5, c13.tealInk))
-  b.push(wh1CLine(300, y - 34, 300, y + 34, c13.amber, 2.2, '5 4'))
+  b.push(wh1CLine(300, y - 34, 300, y + 34, c13.amber, 1.8, '5 4'))
   b.push(`<circle cx="300" cy="98" r="44" fill="${c13.panel}" stroke="${c13.amber}" stroke-width="2"/>`)
   b.push(wh1CTxt(300, 90, 'no year 0', 13, c13.amber))
   b.push(wh1CTxt(300, 108, '1 BCE ->', 11.5, c13.amber))
@@ -1352,7 +1352,7 @@ const wh1CF2 = (): string => {
   const b: string[] = []
   b.push(wh1CBox(40, 30, 240, 210, c13.paper, c13.ink))
   b.push(wh1CTxt(160, 56, 'October 1582', 13.5, c13.ink))
-  b.push(wh1CLine(74, 88, 130, 156, c13.red, 2.2))
+  b.push(wh1CLine(74, 88, 130, 156, c13.red, 1.8))
   for (let d = 1; d <= 31; d++) {
     const col = (d - 1) % 7, row = Math.floor((d - 1) / 7)
     const x = 66 + col * 30, yy = 76 + row * 26
@@ -1363,7 +1363,7 @@ const wh1CF2 = (): string => {
   b.push(wh1CTxt(160, 274, '10 dates skipped', 12.5, c13.amber))
   b.push(wh1CBox(340, 30, 240, 210, c13.paper, c13.ink))
   b.push(wh1CTxt(460, 56, 'September 1752', 13.5, c13.ink))
-  b.push(wh1CLine(374, 88, 400, 140, c13.red, 2.2))
+  b.push(wh1CLine(374, 88, 400, 140, c13.red, 1.8))
   for (let d = 1; d <= 30; d++) {
     const col = (d - 1) % 7, row = Math.floor((d - 1) / 7)
     const x = 366 + col * 30, yy = 76 + row * 26
@@ -1383,7 +1383,7 @@ const wh1CF3 = (): string => {
   const b: string[] = []
   const x0 = 50, x1 = 570, y = 120, yMin = 400, yMax = 1600
   const fx = (yr: number): number => x0 + ((yr - yMin) / (yMax - yMin)) * (x1 - x0)
-  b.push(wh1CLine(x0, y, x1, y, c13.ink, 2.6))
+  b.push(wh1CLine(x0, y, x1, y, c13.ink, 1.8))
   const bands: Array<[number, number, string, string]> = [[400, 476, 'Ancient', c13.teal], [476, 1453, 'Medieval', c13.amber], [1453, 1600, 'Modern', c13.green]]
   for (const [a, c2, nm, col] of bands) {
     b.push(wh1CBox(fx(a), 56, fx(c2) - fx(a), 42, col, c13.ink, 6))
@@ -1392,12 +1392,12 @@ const wh1CF3 = (): string => {
     b.push(wh1CTxt((fx(a) + fx(c2)) / 2, narrow ? 48 : 83, nm, 12.5, narrow ? col : c13.white))
   }
   for (const [yr, lab] of [[476, '476'], [1453, '1453']] as Array<[number, string]>) {
-    b.push(wh1CLine(fx(yr), 56, fx(yr), y + 10, c13.red, 2.2, '5 4'))
+    b.push(wh1CLine(fx(yr), 56, fx(yr), y + 10, c13.red, 1.8, '5 4'))
     b.push(wh1CTxt(fx(yr), y + 30, lab, 12.5, c13.red))
   }
   b.push(wh1CArrow(fx(476) + 4, 210, fx(1453) - 4, 210, c13.orange))
   b.push(wh1CTxt((fx(476) + fx(1453)) / 2, 200, 'medieval band = 977 years', 12.5, c13.orange))
-  b.push(wh1CLine(fx(1200), 56, fx(1200), 40, c13.tealInk, 2.2))
+  b.push(wh1CLine(fx(1200), 56, fx(1200), 40, c13.tealInk, 1.8))
   b.push(wh1CTxt(fx(1200), 30, 'AP baseline c. 1200', 12, c13.tealInk))
   b.push(wh1CTxt(310, 254, 'The boundaries are conventions: 476 (Romulus Augustulus deposed), 1453 (Constantinople falls) \u2014', 12.5, c13.amber))
   b.push(wh1CTxt(310, 272, 'chosen, not found.', 12.5, c13.amber))
@@ -1446,10 +1446,10 @@ const wh1CF6 = (): string => {
   const x0 = 70, x1 = 560, y = 150
   const yMin = -60, yMax = 2000
   const fx = (yr: number): number => x0 + ((yr - yMin) / (yMax - yMin)) * (x1 - x0)
-  b.push(wh1CLine(x0, y, x1, y, c13.ink, 2.6))
+  b.push(wh1CLine(x0, y, x1, y, c13.ink, 1.8))
   const marks: Array<[number, string, string, number]> = [[-45, 'Julian calendar', c13.teal, 0], [1582, 'Gregorian reform', c13.amber, 0], [1752, 'Britain adopts', c13.orange, -18], [1923, 'Greece adopts', c13.green, -36]]
   for (const [yr, lab, col, dy] of marks) {
-    b.push(wh1CLine(fx(yr), y - 8, fx(yr), y + 8, col, 2.4))
+    b.push(wh1CLine(fx(yr), y - 8, fx(yr), y + 8, col, 1.8))
     b.push(wh1CDot(fx(yr), y, col, 6))
     b.push(wh1CTxt(fx(yr), y - 22 + dy, lab, 12, col))
     const lbl = yr < 0 ? `\u2212${Math.abs(yr)}` : String(yr)

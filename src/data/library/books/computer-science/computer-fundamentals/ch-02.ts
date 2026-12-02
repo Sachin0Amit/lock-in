@@ -131,7 +131,7 @@ function in21KeyboardMapSvg(): string {
     for (let k = 0; k < r.keys.length; k++) {
       const kx = rowX + k * (kw + kgap)
       const isHome = r.home.includes(k)
-      s.push(`<rect x="${kx}" y="${rowY}" width="${kw}" height="${kh}" rx="7" fill="${isHome ? '#ffedd5' : '#ffffff'}" stroke="${isHome ? '#ea580c' : '#16a34a'}" stroke-width="${isHome ? 2.5 : 2}"/>`)
+      s.push(`<rect x="${kx}" y="${rowY}" width="${kw}" height="${kh}" rx="7" fill="${isHome ? '#ffedd5' : '#ffffff'}" stroke="${isHome ? '#ea580c' : '#16a34a'}" stroke-width="${isHome ? 1.8 : 2}"/>`)
       s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${kx + kw / 2}" y="${rowY + kh / 2 + 5.5}" text-anchor="middle" font-size="16" font-weight="${isHome ? 'bold' : 'normal'}" fill="#166534">${r.keys[k]}</text>`)
     }
   })
@@ -350,7 +350,7 @@ function in21HomeRowSvg(): string {
   for (let k = 0; k < keys.length; k++) {
     const kx = x0 + k * (kw + kgap)
     const isHome = home.includes(k)
-    s.push(`<rect x="${kx}" y="${y0}" width="${kw}" height="${kh}" rx="8" fill="${isHome ? '#ffedd5' : '#ffffff'}" stroke="${isHome ? '#ea580c' : '#16a34a'}" stroke-width="${isHome ? 2.5 : 2}"/>`)
+    s.push(`<rect x="${kx}" y="${y0}" width="${kw}" height="${kh}" rx="8" fill="${isHome ? '#ffedd5' : '#ffffff'}" stroke="${isHome ? '#ea580c' : '#16a34a'}" stroke-width="${isHome ? 1.8 : 2}"/>`)
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${kx + kw / 2}" y="${y0 + kh / 2 + 5.5}" text-anchor="middle" font-size="17" font-weight="${isHome ? 'bold' : 'normal'}" fill="#166534">${keys[k]}</text>`)
   }
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="116" font-size="10" fill="#0f766e">the home row: A S D F … J K L ; — 8 home keys, G and H waiting between them</text>`)
@@ -1038,8 +1038,8 @@ function out22HandshakeSvg(): string {
   const FS_T = 12
   const FS_S = 11
   const FS_C = 10
-  const SW_BOX = 2.4
-  const SW_ARROW = 2.4
+  const SW_BOX = 1.8
+  const SW_ARROW = 1.8
   const arrowLen = 9
   const lanes = [0, 1, 2].map((i) => lane0 + i * laneGap)
   const med = [
@@ -2321,7 +2321,7 @@ function in23TimelineSvg(): string {
   s.push(`<path d="M 62 56 v -6 H 594 v 6" fill="none" stroke="#65a30d" stroke-width="1.8"/>`)
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="328" y="42" text-anchor="middle" font-size="10" fill="#65a30d">39 years — Bush's written vision to the Macintosh for the many</text>`)
   // the rail
-  s.push(`<line x1="36" y1="${railY}" x2="716" y2="${railY}" stroke="#16a34a" stroke-width="2.5"/>`)
+  s.push(`<line x1="36" y1="${railY}" x2="716" y2="${railY}" stroke="#16a34a" stroke-width="1.8"/>`)
   s.push(`<polygon points="726,${railY} 712,${railY - 6} 712,${railY + 6}" fill="#16a34a"/>`)
   ms.forEach((m) => {
     s.push(`<circle cx="${m.x}" cy="${railY}" r="5.5" fill="#ea580c" stroke="#166534" stroke-width="1.6"/>`)
@@ -2589,7 +2589,7 @@ function in23SolTimelineSvg(): string {
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="20" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d9488">the cascade, braced by its spans</text>`)
   s.push(`<path d="M 60 48 v -6 H 606 v 6" fill="none" stroke="#65a30d" stroke-width="1.8"/>`)
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="333" y="34" text-anchor="middle" font-size="9.5" fill="#65a30d">39 years — Bush's vision to the Macintosh</text>`)
-  s.push(`<line x1="36" y1="${railY}" x2="716" y2="${railY}" stroke="#16a34a" stroke-width="2.5"/>`)
+  s.push(`<line x1="36" y1="${railY}" x2="716" y2="${railY}" stroke="#16a34a" stroke-width="1.8"/>`)
   s.push(`<polygon points="726,${railY} 712,${railY - 6} 712,${railY + 6}" fill="#16a34a"/>`)
   ms.forEach((m) => {
     s.push(`<circle cx="${m.x}" cy="${railY}" r="4.5" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>`)
@@ -3250,13 +3250,13 @@ function interactionLoopSvg(): string {
   p.push(`<line x1="112" y1="248" x2="132" y2="248" stroke="${TICK}" stroke-width="2"/>`)
   // the input rail
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="326" y="78" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">the input unit — I</text>`)
-  p.push(`<line x1="326" y1="92" x2="326" y2="400" stroke="${TICK}" stroke-width="2.5"/>`)
+  p.push(`<line x1="326" y1="92" x2="326" y2="400" stroke="${TICK}" stroke-width="1.8"/>`)
   acts.forEach((_, k) => {
     const y = 108 + k * 56
     p.push(`<line x1="${chipX + chipW + 2}" y1="${y}" x2="318" y2="${y}" stroke="${ACC}" stroke-width="2"/>` + tri(326, y, 1, 0, ACC))
   })
   // the machine
-  p.push(`<line x1="326" y1="246" x2="356" y2="246" stroke="${ACC}" stroke-width="2.5"/>` + tri(363, 246, 1, 0, ACC))
+  p.push(`<line x1="326" y1="246" x2="356" y2="246" stroke="${ACC}" stroke-width="1.8"/>` + tri(363, 246, 1, 0, ACC))
   p.push(`<rect x="366" y="176" width="150" height="140" rx="10" fill="#ffedd5" stroke="${STRUCT}" stroke-width="2"/>`)
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="202" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">the machine</text>`)
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">P — the processing beat</text>`)
@@ -3266,8 +3266,8 @@ function interactionLoopSvg(): string {
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="292" font-size="9" text-anchor="middle" fill="${TEALINK}">S keeps the earned results</text>`)
   // the output rail
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546" y="78" font-size="9.5" font-weight="700" text-anchor="middle" fill="${INK}">the output unit — O</text>`)
-  p.push(`<line x1="546" y1="92" x2="546" y2="400" stroke="${TICK}" stroke-width="2.5"/>`)
-  p.push(`<line x1="516" y1="246" x2="538" y2="246" stroke="${ACC}" stroke-width="2.5"/>` + tri(546, 246, 1, 0, ACC))
+  p.push(`<line x1="546" y1="92" x2="546" y2="400" stroke="${TICK}" stroke-width="1.8"/>`)
+  p.push(`<line x1="516" y1="246" x2="538" y2="246" stroke="${ACC}" stroke-width="1.8"/>` + tri(546, 246, 1, 0, ACC))
   // the three output families
   const fams: [string, string, string, string][] = [
     ['SCREENS', 'numbers become light', 'the eye receives', '2,073,600 lamps at 1080p'],
@@ -3345,7 +3345,7 @@ function threeSeatsSvg(): string {
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="290" font-size="9" text-anchor="middle" fill="${TEALINK}">the laser chain 1969 → 1985</text>`)
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="307" font-size="9" text-anchor="middle" fill="${TEALINK}">the census: what the numbers become</text>`)
   // the thesis circle
-  p.push(`<circle cx="360" cy="235" r="88" fill="#ffedd5" stroke="${ACC}" stroke-width="2.5"/>`)
+  p.push(`<circle cx="360" cy="235" r="88" fill="#ffedd5" stroke="${ACC}" stroke-width="1.8"/>`)
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="204" font-size="9.5" font-weight="700" text-anchor="middle" fill="${TEALINK}">the thesis</text>`)
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="228" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">the best interface</text>`)
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="245" font-size="12" font-weight="800" text-anchor="middle" fill="${INK}">is the one you</text>`)
@@ -3381,7 +3381,7 @@ function chapterRailSvg(): string {
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the chapter's timeline — a 156-year rail, 1867 to 2023</text>`)
   p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="36" font-size="9.5" text-anchor="middle" fill="${TEAL}">x positions computed linearly from the years; every witness banked in the lesson that earned it</text>`)
   // the rail
-  p.push(`<line x1="40" y1="${RAILY}" x2="736" y2="${RAILY}" stroke="${STRUCT}" stroke-width="2.5"/>`)
+  p.push(`<line x1="40" y1="${RAILY}" x2="736" y2="${RAILY}" stroke="${STRUCT}" stroke-width="1.8"/>`)
   p.push(`<path d="M 744 ${RAILY} L 733 ${RAILY - 5} L 733 ${RAILY + 5} Z" fill="${STRUCT}"/>`)
   // decade ticks at 1900, 1950, 2000
   for (const yr of [1900, 1950, 2000]) {

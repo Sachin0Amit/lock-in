@@ -1235,7 +1235,7 @@ function termLatticeSvg(): string {
   seats.forEach((st) => {
     const { x, y } = P(st.q, st.r)
     if (st.mono === 'abc') {
-      nodes += `<circle cx="${x}" cy="${y}" r="33" fill="none" stroke="#ea580c" stroke-width="2.5"/>`
+      nodes += `<circle cx="${x}" cy="${y}" r="33" fill="none" stroke="#ea580c" stroke-width="1.8"/>`
     }
     nodes += `<circle cx="${x}" cy="${y}" r="26" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`
     nodes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y - 4}" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">${st.mono}</text>`
@@ -1669,7 +1669,7 @@ function vandermonde75Svg(): string {
       .map((v, k) => {
         const x = x0 + k * 46
         const isHot = k === hot
-        return `<rect x="${x}" y="${y0}" width="40" height="32" rx="5" fill="${isHot ? '#ffedd5' : '#fef3c7'}" stroke="${isHot ? '#ea580c' : '#16a34a'}" stroke-width="${isHot ? 2.4 : 1.2}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 20}" y="${y0 + 21}" font-size="12.5" font-weight="800" fill="${isHot ? '#ea580c' : '#166534'}" text-anchor="middle">${v}</text>`
+        return `<rect x="${x}" y="${y0}" width="40" height="32" rx="5" fill="${isHot ? '#ffedd5' : '#fef3c7'}" stroke="${isHot ? '#ea580c' : '#16a34a'}" stroke-width="${isHot ? 1.8 : 1.2}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 20}" y="${y0 + 21}" font-size="12.5" font-weight="800" fill="${isHot ? '#ea580c' : '#166534'}" text-anchor="middle">${v}</text>`
       })
       .join('')
   let body = ''
@@ -1736,7 +1736,7 @@ function complexWalk75Svg(): string {
   let dots = ''
   pts.forEach((p, i) => {
     if (i === pts.length - 1) {
-      dots += `<circle cx="${p.x}" cy="${p.y}" r="9" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>`
+      dots += `<circle cx="${p.x}" cy="${p.y}" r="9" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>`
     } else {
       dots += `<circle cx="${p.x}" cy="${p.y}" r="6.5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
     }
@@ -1799,7 +1799,7 @@ function mirrorSeats75Svg(): string {
   return `<svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The eleven seats of the expansion of x minus 1 over x to the tenth, drawn as a row of boxes. Seat r carries the exponent 10 minus 2r, so the exponents read 10, 8, 6, 4, 2, 0, minus 2, minus 4, minus 6, minus 8, minus 10 across the row, and each box also shows its coefficient: plus 1, minus 10, plus 45, minus 120, plus 210, minus 252, plus 210, minus 120, plus 45, minus 10, plus 1. Amber arcs below the row connect each mirror pair r and 10 minus r — equal coefficient magnitudes with exponents negated. The middle seat r equals 5 is ringed in orange: it alone carries x to the zero, the constant term, priced minus C of 10 choose 5 equals minus 252.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the eleven seats of (x − 1/x)¹⁰ — seat r carries the exponent 10 − 2r</text>
   ${boxes}
-  <rect x="326" y="48" width="68" height="82" rx="10" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+  <rect x="326" y="48" width="68" height="82" rx="10" fill="none" stroke="#ea580c" stroke-width="1.8"/>
   ${arcs}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="214" font-size="10.5" font-weight="700" fill="#d97706" text-anchor="middle">amber arcs: mirror pairs r ↔ 10 − r — equal coefficient magnitudes, exponents negated</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="240" font-size="11.5" font-weight="800" fill="#ea580c" text-anchor="middle">the middle seat r = 5 alone carries x⁰ — the constant term</text>
@@ -1822,7 +1822,7 @@ function equalBars75Svg(): string {
     const h = m * H
     const cx = 84 + k * 46
     const hot = k === 9 || k === 10
-    bars += `<rect x="${cx - 16}" y="${(base - h).toFixed(2)}" width="32" height="${h.toFixed(2)}" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 2.4 : 1.4}"/>`
+    bars += `<rect x="${cx - 16}" y="${(base - h).toFixed(2)}" width="32" height="${h.toFixed(2)}" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.4}"/>`
     bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="358" font-size="9" fill="#65a30d" text-anchor="middle">${k}</text>`
   })
   return `<svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The coefficient profile of the expansion of 2 plus 5x to the thirteenth: fourteen bars, one per seat k from 0 to 13, with heights proportional to the coefficient magnitudes C of 13 choose k times 2 to the 13 minus k times 5 to the k, normalized so the greatest pair reaches the full bar height. The magnitudes run 8192, 266240, about 4 million, 36.6 million, 229 million, 1.03 billion, 3.43 billion, 8.58 billion, 16.09 billion, 22.34 billion, 22.34 billion, 15.23 billion, 6.35 billion, 1.22 billion. The two equal bars at seats k equals 9 and k equals 10 are highlighted in orange and tied by a dashed line at their common top height; the early seats k from 0 to 3 are slivers at this scale. The seat law k equals b times n plus 1 over a plus b equals 5 times 14 over 7 equals 10 prices the equal pair.">
@@ -2339,14 +2339,14 @@ function linearTrio76Svg(): string {
   ${grid}
   <rect x="80" y="40" width="500" height="300" fill="none" stroke="#16a34a" stroke-width="1.6"/>
   <line x1="330" y1="40" x2="330" y2="340" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 4"/>
-  ${poly(trueY, '#16a34a', 2.6)}
-  ${poly(tanY, '#ea580c', 2.2, '9 6')}
-  ${poly(quadY, '#0d9488', 2.2, '2.5 4')}
+  ${poly(trueY, '#16a34a', 1.8)}
+  ${poly(tanY, '#ea580c', 1.8, '9 6')}
+  ${poly(quadY, '#0d9488', 1.8, '2.5 4')}
   ${dot(-0.4, trueY, '#16a34a')}${dot(0.4, trueY, '#16a34a')}
   ${dot(-0.4, tanY, '#ea580c')}${dot(0.4, tanY, '#ea580c')}
   ${dot(-0.4, quadY, '#0d9488')}${dot(0.4, quadY, '#0d9488')}
   <rect x="96" y="56" width="270" height="76" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <line x1="108" y1="80" x2="144" y2="80" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="108" y1="80" x2="144" y2="80" stroke="#16a34a" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="84" font-size="11.5" font-weight="700" fill="#166534">true curve y = √(1+x)</text>
   <line x1="108" y1="104" x2="144" y2="104" stroke="#ea580c" stroke-width="2" stroke-dasharray="9 6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="108" font-size="11.5" font-weight="700" fill="#166534">tangent 1 + x/2 (first-order read)</text>
@@ -2475,7 +2475,7 @@ function partialSumWalk76Svg(): string {
   for (let v = -20; v <= 20; v += 5) {
     const gy = py(v)
     const zero = v === 0
-    grid += `<line x1="84" y1="${gy.toFixed(1)}" x2="656" y2="${gy.toFixed(1)}" stroke="${zero ? '#16a34a' : '#5eead4'}" stroke-width="${zero ? 2.4 : 1.2}"/>`
+    grid += `<line x1="84" y1="${gy.toFixed(1)}" x2="656" y2="${gy.toFixed(1)}" stroke="${zero ? '#16a34a' : '#5eead4'}" stroke-width="${zero ? 1.8 : 1.2}"/>`
     if (v % 10 === 0) grid += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="${(gy + 4).toFixed(1)}" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">${v}</text>`
   }
   let path = ''
@@ -2503,7 +2503,7 @@ function partialSumWalk76Svg(): string {
   <line x1="84" y1="310" x2="656" y2="310" stroke="#16a34a" stroke-width="2"/>
   ${ticks}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="350" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">terms taken (k)</text>
-  <polyline points="${path.trim()}" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="${path.trim()}" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round"/>
   ${dots}
   ${stepTxt}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="158" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">0</text>
@@ -2511,7 +2511,7 @@ function partialSumWalk76Svg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="316" y="221" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">−6</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="424" y="74" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">15</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="302" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">−20</text>
-  <circle cx="${kx(5)}" cy="${py(S[5]).toFixed(1)}" r="11" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+  <circle cx="${kx(5)}" cy="${py(S[5]).toFixed(1)}" r="11" fill="none" stroke="#ea580c" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="44" font-size="11.5" font-weight="800" fill="#166534" text-anchor="end">15 = C(6,4)</text>
   <line x1="641" y1="49" x2="641" y2="74" stroke="#ea580c" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="366" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">the five steps are the signed row +1 − 7 + 21 − 35 + 35 = C(7,0) − C(7,1) + C(7,2) − C(7,3) + C(7,4)</text>

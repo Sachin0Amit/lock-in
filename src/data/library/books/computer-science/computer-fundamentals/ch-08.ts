@@ -244,7 +244,7 @@ const cf81RingsSvg = (): string => {
   s.push(cf81T(W / 2, 42, 9.5, c81.tealInk, 'middle', 'no single wall: each ring blunts what slips past the last'))
   const ringCols = [c81.teal, c81.conn, c81.accent, c81.struct]
   for (let i = 0; i < radii.length; i++) {
-    s.push(`<circle cx="${cx}" cy="${cy}" r="${radii[i]}" fill="${i === 0 ? c81.paper : 'none'}" stroke="${ringCols[i]}" stroke-width="2.5"/>`)
+    s.push(`<circle cx="${cx}" cy="${cy}" r="${radii[i]}" fill="${i === 0 ? c81.paper : 'none'}" stroke="${ringCols[i]}" stroke-width="1.8"/>`)
   }
   s.push(cf81T(cx, cy - 4, 10, c81.ink, 'middle', 'YOUR', true))
   s.push(cf81T(cx, cy + 10, 10, c81.ink, 'middle', 'DATA', true))

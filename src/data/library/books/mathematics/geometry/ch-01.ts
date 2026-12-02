@@ -165,7 +165,7 @@ function geo11IncidenceSvg(): string {
     `<polygon points="170,70 620,70 720,230 270,230" fill="${c101.panelA}" opacity="0.55" stroke="${c101.struct}" stroke-width="1.8"/>`,
     geo11Txt(660, 58, 'plane π', 12.5, c101.ink, 'start', '600'),
     // the line, lying in the plane
-    `<line x1="300" y1="190" x2="620" y2="120" stroke="${c101.teal}" stroke-width="2.5"/>`,
+    `<line x1="300" y1="190" x2="620" y2="120" stroke="${c101.teal}" stroke-width="1.8"/>`,
     geo11Txt(628, 112, 'line l', 13, c101.tealInk, 'start', '600'),
     // point P on the line; point Q off it
     geo11Dot(460, 155, 6.5, c101.accent),
@@ -704,12 +704,12 @@ const geo12Txt = (
 
 const geo12Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c102.ink, w = 2.5, dash = '',
+  color = c102.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo12Circ = (
-  cx: number, cy: number, r: number, color = c102.ink, w = 2.5, fill = 'none',
+  cx: number, cy: number, r: number, color = c102.ink, w = 1.8, fill = 'none',
 ): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`
 
@@ -850,14 +850,14 @@ export const lessonGeo102: Lesson = {
         // P1 panel
         geo12Rect(6, 8, 168, 204, c102.paper, c102.blue),
         geo12Txt(90, 32, 'P1 · the joiner', 12.5, c102.blueDeep, 'middle', '700'),
-        geo12Line(44, 118, 124, 118, c102.blue, 2.5),
+        geo12Line(44, 118, 124, 118, c102.blue, 1.8),
         geo12Dot(38, 118, c102.ink), geo12Dot(130, 118, c102.ink),
         geo12Txt(36, 140, 'A', 12, c102.ink), geo12Txt(132, 140, 'B', 12, c102.ink),
         geo12Txt(90, 198, 'join any point to any point', 10.5, c102.slate, 'middle', '500'),
         // P2 panel
         geo12Rect(186, 8, 168, 204, c102.paper, c102.teal),
         geo12Txt(270, 32, 'P2 · the extender', 12.5, c102.teal, 'middle', '700'),
-        geo12Line(216, 118, 286, 118, c102.teal, 2.5),
+        geo12Line(216, 118, 286, 118, c102.teal, 1.8),
         geo12Line(286, 118, 322, 118, c102.teal, 2, '5,5'),
         geo12Head(326, 118, 0, c102.teal, 9),
         geo12Dot(216, 118, c102.ink), geo12Dot(286, 118, c102.ink),
@@ -867,7 +867,7 @@ export const lessonGeo102: Lesson = {
         // P3 panel
         geo12Rect(366, 8, 168, 204, c102.paper, c102.purple),
         geo12Txt(450, 32, 'P3 · the circler', 12.5, c102.purple, 'middle', '700'),
-        geo12Circ(450, 118, 36, c102.purple, 2.5),
+        geo12Circ(450, 118, 36, c102.purple, 1.8),
         geo12Dot(450, 118, c102.purple, 3.5),
         geo12Line(450, 118, 477.6, 94.9, c102.purple, 2),
         geo12Dot(477.6, 94.9, c102.ink, 3.5),
@@ -876,12 +876,12 @@ export const lessonGeo102: Lesson = {
         // P4 panel
         geo12Rect(546, 8, 168, 204, c102.paper, c102.green),
         geo12Txt(630, 32, 'P4 · the uniform ruler', 12.5, c102.green, 'middle', '700'),
-        geo12Line(586, 92, 616, 92, c102.green, 2.5),
-        geo12Line(586, 92, 586, 122, c102.green, 2.5),
+        geo12Line(586, 92, 616, 92, c102.green, 1.8),
+        geo12Line(586, 92, 586, 122, c102.green, 1.8),
         geo12Line(586, 104, 598, 104, c102.green, 1.5),
         geo12Line(598, 104, 598, 92, c102.green, 1.5),
-        geo12Line(666, 152, 636, 152, c102.amber, 2.5),
-        geo12Line(666, 152, 666, 122, c102.amber, 2.5),
+        geo12Line(666, 152, 636, 152, c102.amber, 1.8),
+        geo12Line(666, 152, 666, 122, c102.amber, 1.8),
         geo12Line(666, 140, 654, 140, c102.amber, 1.5),
         geo12Line(654, 140, 666, 140, c102.amber, 1.5),
         geo12Txt(604, 116, '90°', 10.5, c102.green), geo12Txt(646, 132, '90°', 10.5, c102.amber),
@@ -889,8 +889,8 @@ export const lessonGeo102: Lesson = {
         // P5 panel
         geo12Rect(726, 8, 168, 204, c102.paper, c102.red),
         geo12Txt(810, 32, 'P5 · the parallel clause', 12.5, c102.red, 'middle', '700'),
-        geo12Line(746, 150, 876, 95, c102.blue, 2.5),
-        geo12Line(746, 60, 876, 95, c102.teal, 2.5),
+        geo12Line(746, 150, 876, 95, c102.blue, 1.8),
+        geo12Line(746, 60, 876, 95, c102.teal, 1.8),
         geo12Line(766, 180, 795, 55, c102.red, 2),
         geo12Dot(876, 95, c102.red, 4.5),
         geo12Txt(872, 84, 'X', 12, c102.red, 'middle', '700'),
@@ -947,11 +947,11 @@ export const lessonGeo102: Lesson = {
       svg: geo12Svg(880, 260, 'Transversal r crosses line m at A and line n at B. The interior angles on the right side are alpha 100 degrees at A and beta 70 degrees at B; the lines meet at X on the right, where they make a 10 degree angle equal to the shortfall.', [
         geo12Txt(440, 26, 'α + β = 170° &lt; 180°:  shortfall = 180° − 170° = 10°', 14.5, c102.ink, 'middle', '700'),
         geo12Txt(440, 46, 'the angle the two lines make at their meeting point X is exactly the shortfall', 12, c102.slate, 'middle', '500'),
-        geo12Line(30, 205, 850, 205, c102.blue, 2.5),
+        geo12Line(30, 205, 850, 205, c102.blue, 1.8),
         geo12Txt(842, 194, 'm', 14, c102.blue, 'middle', '700'),
-        geo12Line(36.2, 95.6, 775.2, 225.8, c102.teal, 2.5),
+        geo12Line(36.2, 95.6, 775.2, 225.8, c102.teal, 1.8),
         geo12Txt(40, 88, 'n', 14, c102.teal, 'middle', '700'),
-        geo12Line(176.9, 244.4, 149.2, 86.9, c102.red, 2.5),
+        geo12Line(176.9, 244.4, 149.2, 86.9, c102.red, 1.8),
         geo12Txt(153, 80, 'r', 14, c102.red, 'middle', '700'),
         geo12Dot(170, 205, c102.blue), geo12Txt(162, 226, 'A', 13, c102.ink, 'middle', '700'),
         geo12Dot(154.4, 116.4, c102.teal), geo12Txt(140, 112, 'B', 13, c102.ink, 'middle', '700'),
@@ -1377,7 +1377,7 @@ export const lessonGeo102: Lesson = {
                 {
                   caption: 'The shortfall at a glance: two bars against the 180° boundary — 170° is short by 10°, 110° is short by 70°.',
                   svg: geo12Svg(660, 190, 'Number-line bars: the 180 degree boundary line, a bar to 170 degrees labelled short by 10 degrees, and a bar to 110 degrees labelled short by 70 degrees.', [
-                    geo12Line(40, 40, 620, 40, c102.ink, 2.5),
+                    geo12Line(40, 40, 620, 40, c102.ink, 1.8),
                     geo12Head(620, 40, 0, c102.ink, 8),
                     geo12Txt(640, 44, '180°', 13, c102.ink, 'middle', '700'),
                     geo12Txt(330, 60, '90° + 90° = 180°: exactly two right angles — the boundary, the clause is silent', 12, c102.slate, 'middle', '600'),
@@ -1555,12 +1555,12 @@ const geo13Txt = (
 
 const geo13Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c103.ink, w = 2.5, dash = '',
+  color = c103.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo13Circ = (
-  cx: number, cy: number, r: number, color = c103.ink, w = 2.5, fill = 'none',
+  cx: number, cy: number, r: number, color = c103.ink, w = 1.8, fill = 'none',
 ): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`
 
@@ -1782,10 +1782,10 @@ export const lessonGeo103: Lesson = {
         geo13Txt(686, 234, 'swap AND negate', 12, c103.tealInk),
         geo13Txt(686, 258, 'rows: T F T T — same', 12, c103.amber),
         // equivalence arrows (green, double-headed, confined to the central corridor)
-        geo13Arrow(408, 104, 492, 218, c103.green, 2.5),
-        geo13Arrow(492, 218, 408, 104, c103.green, 2.5),
-        geo13Arrow(492, 104, 408, 218, c103.green, 2.5),
-        geo13Arrow(408, 218, 492, 104, c103.green, 2.5),
+        geo13Arrow(408, 104, 492, 218, c103.green, 1.8),
+        geo13Arrow(492, 218, 408, 104, c103.green, 1.8),
+        geo13Arrow(492, 104, 408, 218, c103.green, 1.8),
+        geo13Arrow(408, 218, 492, 104, c103.green, 1.8),
         // not-equivalent dashed (red)
         geo13Line(410, 96, 492, 96, c103.red, 2, '6,6'),
         geo13Txt(451, 86, 'not equivalent', 11, c103.red, 'middle', '700'),
@@ -1968,20 +1968,20 @@ export const lessonGeo103: Lesson = {
         // left panel
         geo13Rect(14, 42, 430, 196, c103.panel, c103.green),
         geo13Txt(229, 66, 'for every point ∃ a line', 13.5, c103.ink, 'middle', '700'),
-        geo13Line(70, 130, 150, 130, c103.green, 2.5),
+        geo13Line(70, 130, 150, 130, c103.green, 1.8),
         geo13Dot(90, 130, c103.ink), geo13Dot(130, 130, c103.ink),
         geo13Txt(90, 122, 'A', 12, c103.ink), geo13Txt(130, 122, 'B', 12, c103.ink),
-        geo13Line(220, 110, 300, 110, c103.teal, 2.5),
+        geo13Line(220, 110, 300, 110, c103.teal, 1.8),
         geo13Dot(240, 110, c103.ink), geo13Dot(280, 110, c103.ink),
         geo13Txt(240, 102, 'C', 12, c103.ink), geo13Txt(280, 102, 'D', 12, c103.ink),
-        geo13Line(340, 170, 420, 170, c103.amber, 2.5),
+        geo13Line(340, 170, 420, 170, c103.amber, 1.8),
         geo13Dot(360, 170, c103.ink), geo13Dot(400, 170, c103.ink),
         geo13Txt(395, 190, 'AB', 11.5, c103.tealInk),
         geo13Txt(229, 224, 'TRUE — each point gets its own line', 12, c103.green, 'middle', '700'),
         // right panel
         geo13Rect(456, 42, 430, 196, c103.panel2, c103.red),
         geo13Txt(671, 66, '∃ one line containing every point', 13.5, c103.red, 'middle', '700'),
-        geo13Line(540, 150, 800, 150, c103.green, 2.5),
+        geo13Line(540, 150, 800, 150, c103.green, 1.8),
         geo13Dot(600, 150, c103.ink), geo13Dot(740, 150, c103.ink),
         geo13Txt(600, 142, 'A', 12, c103.ink), geo13Txt(740, 142, 'B', 12, c103.ink),
         geo13Dot(670, 90, c103.ink), geo13Txt(670, 80, 'C escapes', 11.5, c103.red),
@@ -2333,12 +2333,12 @@ export const lessonGeo103: Lesson = {
                   caption: 'The four-point plane: four points, six pair-lines (a complete four-point web); 3 lines through each point and no line holding more than 2 points.',
                   svg: geo13Svg(360, 262, 'The four-point plane: points A, B, C, D at the corners of a rectangle with all six connecting pair-lines drawn; labels note three lines through each point and no line containing all four points.', [
                     geo13Txt(180, 24, 'THE FOUR-POINT PLANE — 6 PAIR-LINES', 13, c103.ink, 'middle', '700'),
-                    geo13Line(100, 90, 260, 90, c103.green, 2.2),
-                    geo13Line(100, 210, 260, 210, c103.green, 2.2),
-                    geo13Line(100, 90, 100, 210, c103.teal, 2.2),
-                    geo13Line(260, 90, 260, 210, c103.teal, 2.2),
-                    geo13Line(100, 90, 260, 210, c103.amber, 2.2),
-                    geo13Line(100, 210, 260, 90, c103.amber, 2.2),
+                    geo13Line(100, 90, 260, 90, c103.green, 1.8),
+                    geo13Line(100, 210, 260, 210, c103.green, 1.8),
+                    geo13Line(100, 90, 100, 210, c103.teal, 1.8),
+                    geo13Line(260, 90, 260, 210, c103.teal, 1.8),
+                    geo13Line(100, 90, 260, 210, c103.amber, 1.8),
+                    geo13Line(100, 210, 260, 90, c103.amber, 1.8),
                     geo13Dot(100, 90, c103.ink, 4.5), geo13Dot(260, 90, c103.ink, 4.5),
                     geo13Dot(100, 210, c103.ink, 4.5), geo13Dot(260, 210, c103.ink, 4.5),
                     geo13Txt(100, 78, 'A', 12.5, c103.ink), geo13Txt(260, 78, 'B', 12.5, c103.ink),
@@ -2375,7 +2375,7 @@ export const lessonGeo103: Lesson = {
                 {
                   caption: 'The no-last-point clash: if 9 were the last point, P2 extends the line beyond it anyway — the supposition cannot survive.',
                   svg: geo13Svg(520, 150, 'Number line with dots 0 to 9; the dot 9 is flagged as a would-be last point in red and an arrow extends beyond it labelled P2 extends, showing the contradiction.', [
-                    geo13Line(30, 84, 490, 84, c103.green, 2.5),
+                    geo13Line(30, 84, 490, 84, c103.green, 1.8),
                     geo13Dot(40, 84, c103.ink, 4), geo13Dot(85, 84, c103.ink, 4), geo13Dot(130, 84, c103.ink, 4),
                     geo13Dot(175, 84, c103.ink, 4), geo13Dot(220, 84, c103.ink, 4), geo13Dot(265, 84, c103.ink, 4),
                     geo13Dot(310, 84, c103.ink, 4), geo13Dot(355, 84, c103.ink, 4), geo13Dot(400, 84, c103.ink, 4),
@@ -2384,7 +2384,7 @@ export const lessonGeo103: Lesson = {
                     geo13Txt(220, 104, '4', 11.5, c103.tealInk), geo13Txt(310, 104, '6', 11.5, c103.tealInk),
                     geo13Txt(400, 104, '8', 11.5, c103.tealInk), geo13Txt(445, 110, '9', 11.5, c103.red, 'middle', '700'),
                     geo13Txt(445, 60, 'last point?', 12, c103.red, 'middle', '700'),
-                    geo13Arrow(452, 84, 498, 84, c103.orange, 2.5),
+                    geo13Arrow(452, 84, 498, 84, c103.orange, 1.8),
                     geo13Txt(420, 132, 'P2 extends beyond anyway', 12, c103.orange, 'middle', '700'),
                     geo13Txt(260, 40, 'a chain stalls — an unbounded line never does', 12, c103.tealInk, 'middle', '700'),
                   ]),
@@ -2571,14 +2571,14 @@ function geo14FourPointSvg(): string {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The four-point affine plane drawn as a parallelogram: four points A, B, C, D with the six lines through pairs, colour-coded by parallel class. Class A B with C D in green, class A C with B D in orange, class A D with B C in teal. The diagonals cross at a point of the drawing that is not a point of the model.">`,
     geo14Txt(390, 34, 'the four-point affine plane: 4 points, 6 lines, 3 parallel classes', 12.5, c104.ink, 'middle', '600'),
     // class {AB, CD} — green
-    geo14Seg(eAB.x1, eAB.y1, eAB.x2, eAB.y2, c104.struct, 3),
-    geo14Seg(eCD.x1, eCD.y1, eCD.x2, eCD.y2, c104.struct, 3),
+    geo14Seg(eAB.x1, eAB.y1, eAB.x2, eAB.y2, c104.struct, 2),
+    geo14Seg(eCD.x1, eCD.y1, eCD.x2, eCD.y2, c104.struct, 2),
     // class {AD, BC} — teal
-    geo14Seg(eAD.x1, eAD.y1, eAD.x2, eAD.y2, c104.teal, 3),
-    geo14Seg(eBC.x1, eBC.y1, eBC.x2, eBC.y2, c104.teal, 3),
+    geo14Seg(eAD.x1, eAD.y1, eAD.x2, eAD.y2, c104.teal, 2),
+    geo14Seg(eBC.x1, eBC.y1, eBC.x2, eBC.y2, c104.teal, 2),
     // class {AC, BD} — orange (the diagonals)
-    geo14Seg(eAC.x1, eAC.y1, eAC.x2, eAC.y2, c104.accent, 3),
-    geo14Seg(eBD.x1, eBD.y1, eBD.x2, eBD.y2, c104.accent, 3),
+    geo14Seg(eAC.x1, eAC.y1, eAC.x2, eAC.y2, c104.accent, 2),
+    geo14Seg(eBD.x1, eBD.y1, eBD.x2, eBD.y2, c104.accent, 2),
     // the crossing of the drawing: open dashed circle, NOT a model point
     `<circle cx="${cross.x}" cy="${cross.y}" r="6" fill="none" stroke="${c104.mist}" stroke-width="1.5" stroke-dasharray="3 2"/>`,
     geo14Txt(cross.x, 252, 'not a model point', 10, c104.tealInk),
@@ -2596,11 +2596,11 @@ function geo14FourPointSvg(): string {
     geo14Txt(660, 320, 'C', 13, c104.ink, 'middle', '700'),
     geo14Txt(222, 320, 'D', 13, c104.ink, 'middle', '700'),
     // legend
-    geo14Seg(80, 356, 106, 356, c104.struct, 4),
+    geo14Seg(80, 356, 106, 356, c104.struct, 1.8),
     geo14Txt(114, 360, 'class {AB, CD} - top and bottom', 10.5, c104.ink, 'start'),
-    geo14Seg(330, 356, 356, 356, c104.accent, 4),
+    geo14Seg(330, 356, 356, 356, c104.accent, 1.8),
     geo14Txt(364, 360, 'class {AC, BD} - the diagonals', 10.5, c104.ink, 'start'),
-    geo14Seg(560, 356, 586, 356, c104.teal, 4),
+    geo14Seg(560, 356, 586, 356, c104.teal, 1.8),
     geo14Txt(594, 360, 'class {AD, BC} - slanted sides', 10.5, c104.ink, 'start'),
     geo14Txt(390, 388, 'the diagonals cross at a point of the drawing that is not a point of the model', 10, c104.tealInk),
     `</svg>`,
@@ -2622,15 +2622,15 @@ function geo14FanoSvg(): string {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The Fano plane: a triangle with vertices A, B, C; D, E, F the midpoints of the sides; G the centre. Three sides, three medians and one circle through D, E, F give seven lines; every line carries three of the seven points.">`,
     geo14Txt(390, 26, 'the Fano plane: 7 points, 7 lines, 3 points on every line, 3 lines through every point', 12, c104.ink, 'middle', '600'),
     // sides (green): ABF, BCD, ACE
-    geo14Seg(A.x, A.y, B.x, B.y, c104.struct, 2.6),
-    geo14Seg(B.x, B.y, Cc.x, Cc.y, c104.struct, 2.6),
-    geo14Seg(A.x, A.y, Cc.x, Cc.y, c104.struct, 2.6),
+    geo14Seg(A.x, A.y, B.x, B.y, c104.struct, 1.8),
+    geo14Seg(B.x, B.y, Cc.x, Cc.y, c104.struct, 1.8),
+    geo14Seg(A.x, A.y, Cc.x, Cc.y, c104.struct, 1.8),
     // medians (orange): ADG, BEG, CFG
-    geo14Seg(A.x, A.y, D.x, D.y, c104.accent, 2.6),
-    geo14Seg(B.x, B.y, E.x, E.y, c104.accent, 2.6),
-    geo14Seg(Cc.x, Cc.y, F.x, F.y, c104.accent, 2.6),
+    geo14Seg(A.x, A.y, D.x, D.y, c104.accent, 1.8),
+    geo14Seg(B.x, B.y, E.x, E.y, c104.accent, 1.8),
+    geo14Seg(Cc.x, Cc.y, F.x, F.y, c104.accent, 1.8),
     // the circle (teal): DEF
-    `<circle cx="${circ.x.toFixed(1)}" cy="${circ.y.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${c104.teal}" stroke-width="2.5"/>`,
+    `<circle cx="${circ.x.toFixed(1)}" cy="${circ.y.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${c104.teal}" stroke-width="1.8"/>`,
     // line-name labels
     geo14Txt(186, 168, 'ABF', 10, c104.struct, 'end', '600'),
     geo14Txt(452, 350, 'BCD', 10, c104.struct, 'middle', '600'),
@@ -2651,11 +2651,11 @@ function geo14FanoSvg(): string {
     geo14Txt(226, 204, 'F', 12, c104.accent, 'end', '700'),
     geo14Txt(374, 264, 'G', 12, c104.warn, 'start', '700'),
     // legend
-    geo14Seg(120, 414, 146, 414, c104.struct, 4),
+    geo14Seg(120, 414, 146, 414, c104.struct, 1.8),
     geo14Txt(154, 418, 'sides: ABF, BCD, ACE', 10.5, c104.ink, 'start'),
-    geo14Seg(340, 414, 366, 414, c104.accent, 4),
+    geo14Seg(340, 414, 366, 414, c104.accent, 1.8),
     geo14Txt(374, 418, 'medians: ADG, BEG, CFG', 10.5, c104.ink, 'start'),
-    geo14Seg(580, 414, 606, 414, c104.teal, 4),
+    geo14Seg(580, 414, 606, 414, c104.teal, 1.8),
     geo14Txt(614, 418, 'circle: DEF', 10.5, c104.ink, 'start'),
     `</svg>`,
   ].join('')
@@ -2687,7 +2687,7 @@ function geo14GrowthSvg(): string {
   for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) out.push(geo14Seg(gen[i].x, gen[i].y, gen[j].x, gen[j].y, c104.teal, 1))
   for (const p of gen) out.push(geo14Dot(p.x, p.y, 4.5, c104.accent))
   out.push(geo14Txt(552, 234, '5 points, no three collinear: 10 lines', 10.5, c104.ink, 'middle', '600'))
-  out.push(geo14Seg(488, 300, 616, 300, c104.struct, 3))
+  out.push(geo14Seg(488, 300, 616, 300, c104.struct, 2))
   for (let k = 0; k < 5; k++) out.push(geo14Dot(500 + k * 26, 300, 4.5, c104.accent))
   out.push(geo14Txt(552, 330, '5 collinear points: 1 line', 10.5, c104.ink, 'middle', '600'))
   out.push(geo14Txt(552, 52, 'the two extremes at n = 5', 11, c104.ink, 'middle', '600'))
@@ -2708,13 +2708,13 @@ function geo14NonModelSvg(): string {
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three non-models. Panel one breaks axiom I point one: two different lines pass through the same two points P and Q. Panel two breaks axiom I point two: a line whose point-set is exactly one point R. Panel three breaks axiom I point three: a two-point world with no third point at all.">`,
     ...panel(20, 'I.1 broken', 'two different lines through the same two points'),
-    geo14Seg(80, 180, 210, 110, c104.struct, 2.2),
+    geo14Seg(80, 180, 210, 110, c104.struct, 1.8),
     `<path d="M 80 180 Q 145 232 210 110" fill="none" stroke="${c104.accent}" stroke-width="2"/>`,
     geo14Dot(80, 180, 6, c104.warn), geo14Dot(210, 110, 6, c104.warn),
     geo14Txt(66, 194, 'P', 12, c104.ink, 'middle', '700'),
     geo14Txt(224, 102, 'Q', 12, c104.ink, 'middle', '700'),
     ...panel(270, 'I.2 broken', 'a line whose point-set is exactly one point'),
-    geo14Seg(300, 160, 470, 160, c104.struct, 2.2),
+    geo14Seg(300, 160, 470, 160, c104.struct, 1.8),
     geo14Dot(385, 160, 6, c104.warn),
     geo14Txt(385, 184, 'R', 12, c104.ink, 'middle', '700'),
     ...panel(520, 'I.3 broken', 'a two-point world: no three points exist at all'),
@@ -2749,7 +2749,7 @@ function geo14Example1Svg(): string {
     if (i <= 2 && j <= 2) continue // the triple's pairs all ride the one bold line
     out.push(geo14Seg(pts[i].x, pts[i].y, pts[j].x, pts[j].y, c104.teal, 1))
   }
-  out.push(geo14Seg(ox - 24, oy, ox + 2 * s + 24, oy, c104.struct, 3.2))
+  out.push(geo14Seg(ox - 24, oy, ox + 2 * s + 24, oy, c104.struct, 2))
   for (let k = 0; k < 6; k++) out.push(geo14Dot(pts[k].x, pts[k].y, 4.5, c104.accent))
   const lbl = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6']
   const off: Array<[number, number, string]> = [[-12, 18, 'end'], [0, 18, 'middle'], [12, 18, 'start'], [-12, -8, 'end'], [0, -12, 'middle'], [12, -8, 'start']]
@@ -2776,7 +2776,7 @@ function geo14RecountSvg(): string {
     if (i <= 2 && j <= 2) continue
     out.push(geo14Seg(pts[i].x, pts[i].y, pts[j].x, pts[j].y, c104.teal, 1.1))
   }
-  out.push(geo14Seg(ox - 26, oy, ox + 2 * s + 26, oy, c104.struct, 3.4))
+  out.push(geo14Seg(ox - 26, oy, ox + 2 * s + 26, oy, c104.struct, 2))
   const lbl = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6']
   const off: Array<[number, number, string]> = [[-12, 20, 'end'], [0, 20, 'middle'], [12, 20, 'start'], [-12, -8, 'end'], [0, -12, 'middle'], [12, -8, 'start']]
   for (let k = 0; k < 6; k++) {
@@ -2850,7 +2850,7 @@ function geo14ClassesSvg(): string {
     ]
     for (const [u, v, nm] of segs) {
       const hi = which(nm[0], nm[1], p.cls)
-      out.push(geo14Seg(u.x, u.y, v.x, v.y, hi === 'hi' ? p.col : c104.mist, hi === 'hi' ? 3.4 : 1.2))
+      out.push(geo14Seg(u.x, u.y, v.x, v.y, hi === 'hi' ? p.col : c104.mist, hi === 'hi' ? 2 : 1.2))
     }
     for (const [pt, nm] of [[a, 'A'], [b, 'B'], [c, 'C'], [d, 'D']] as Array<[P14, string]>) {
       out.push(geo14Dot(pt.x, pt.y, 5, c104.ink))

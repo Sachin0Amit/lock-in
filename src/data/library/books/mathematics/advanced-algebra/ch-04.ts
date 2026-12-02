@@ -482,7 +482,7 @@ function fixedSumProductSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="385" y="336" font-size="10" text-anchor="middle" fill="#0f766e">one side of the 10-split</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="58" font-size="10.5" fill="#0f766e">AM–GM: x(10 − x) ≤ 25</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="74" font-size="10" fill="#0f766e">the peak rides the equal split</text>
-  <path d="M70,300 Q385,-220 700,300" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="M70,300 Q385,-220 700,300" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   ${census}
   <line x1="${px(2)}" y1="${py(16)}" x2="${px(8)}" y2="${py(16)}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="121" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">2</text>
@@ -875,15 +875,15 @@ function powerLadderSvg(): string {
   }
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The power-mean ladder of the tuple one, two, six. Two green rails; a teal baseline at zero; five rungs bottom to top: the harmonic rung r equals minus one reading nine fifths, one point eight; the geometric rung r equals zero reading twelve to the one third, about two point two eight nine, marked as the honest limit case; a dashed fractional rung r equals one half at about two point six two eight; the arithmetic rung r equals one reading exactly three; the quadratic rung r equals two reading the square root of forty one thirds, about three point six nine seven. The annotation says climb the order and the mean climbs; the rungs meet only at an all-equal tuple.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the power-mean ladder of (1, 2, 6) — the mean climbs as the order climbs</text>
-  <line x1="250" y1="60" x2="250" y2="314" stroke="#16a34a" stroke-width="2.5"/>
-  <line x1="470" y1="60" x2="470" y2="314" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="250" y1="60" x2="250" y2="314" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="470" y1="60" x2="470" y2="314" stroke="#16a34a" stroke-width="1.8"/>
   <line x1="240" y1="310" x2="480" y2="310" stroke="#0d9488" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="10.5" text-anchor="middle" fill="#0f766e">the order r runs up the rails; 55 px = one unit of mean</text>
-  ${rung(1.8, '#d97706', '', 2.4)}
-  ${rung(2.289, '#d97706', '', 2.4)}
+  ${rung(1.8, '#d97706', '', 1.8)}
+  ${rung(2.289, '#d97706', '', 1.8)}
   ${rung(2.628, '#65a30d', ' stroke-dasharray="8 5"', 1.8)}
-  ${rung(3, '#d97706', '', 2.4)}
-  ${rung(3.697, '#d97706', '', 2.4)}
+  ${rung(3, '#d97706', '', 1.8)}
+  ${rung(3.697, '#d97706', '', 1.8)}
   ${left(1.8, 'r = −1 · M = H')}
   ${left(2.289, 'r = 0 · M = G')}
   ${left(2.628, 'r = ½')}
@@ -1254,7 +1254,7 @@ function csDiscriminantSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="70" font-size="11.5" text-anchor="middle" fill="#65a30d">f(t) = 14t² + 64t + 77</text>
   <line x1="20" y1="${AX}" x2="340" y2="${AX}" stroke="#0d9488" stroke-width="2"/>
   ${tick(20)}
-  <path d="M20,155 Q180,465 340,75" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="M20,155 Q180,465 340,75" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <circle cx="162" cy="292" r="5.5" fill="#ea580c"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="282" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">vertex (−16/7, 27/7)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="336" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">D = −216 &lt; 0 — floats: strict, gap 54</text>
@@ -1262,7 +1262,7 @@ function csDiscriminantSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="70" font-size="11.5" text-anchor="middle" fill="#65a30d">f(t) = 14(t + 2)²</text>
   <line x1="380" y1="${AX}" x2="700" y2="${AX}" stroke="#0d9488" stroke-width="2"/>
   ${tick(380)}
-  <path d="M380,125 Q540,475 700,125" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="M380,125 Q540,475 700,125" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <circle cx="540" cy="${AX}" r="6" fill="#ea580c"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="262" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">touches at t₀ = −2</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="278" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">b = 2a — proportional</text>
@@ -1670,8 +1670,8 @@ function swapDiagramSvg(): string {
   <line x1="355" y1="40" x2="355" y2="300" stroke="#fcd34d" stroke-width="1.4"/>
   <line x1="30" y1="180" x2="330" y2="180" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="4 5"/>
   <line x1="410" y1="180" x2="710" y2="180" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="4 5"/>
-  <line x1="80" y1="250" x2="280" y2="110" stroke="#dc2626" stroke-width="2.5"/>
-  <line x1="80" y1="110" x2="280" y2="250" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="80" y1="250" x2="280" y2="110" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="80" y1="110" x2="280" y2="250" stroke="#dc2626" stroke-width="1.8"/>
   <circle cx="180" cy="180" r="6" fill="#fef3c7" stroke="#dc2626" stroke-width="2"/>
   ${node(80, 250, '2', '#fef3c7', 52, 255)}
   ${node(80, 110, '5', '#fef3c7', 52, 115)}
@@ -1679,8 +1679,8 @@ function swapDiagramSvg(): string {
   ${node(280, 250, '6', '#ffedd5', 308, 255)}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="290" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0d9488">the a-list (ascending)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="290" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0d9488">the b-values</text>
-  <line x1="440" y1="250" x2="640" y2="250" stroke="#16a34a" stroke-width="2.5"/>
-  <line x1="440" y1="110" x2="640" y2="110" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="440" y1="250" x2="640" y2="250" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="440" y1="110" x2="640" y2="110" stroke="#16a34a" stroke-width="1.8"/>
   ${node(440, 250, '2', '#fef3c7', 412, 255)}
   ${node(440, 110, '5', '#fef3c7', 412, 115)}
   ${node(640, 110, '10', '#ffedd5', 668, 115)}
@@ -2564,10 +2564,10 @@ function sameDirectionPlateSvg(): string {
   const panelA =
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="30" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">same direction (ab ≥ 0): the arms tile the direct gap — equality</text>` +
     axis(100) +
-    `<line x1="${X(0)}" y1="112" x2="${X(3)}" y2="112" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>` +
-    `<line x1="${X(3)}" y1="112" x2="${X(5)}" y2="112" stroke="#65a30d" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<line x1="${X(0)}" y1="112" x2="${X(3)}" y2="112" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<line x1="${X(3)}" y1="112" x2="${X(5)}" y2="112" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>` +
     ticks(100) +
-    `<line x1="${X(0)}" y1="80" x2="${X(5)}" y2="80" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<line x1="${X(0)}" y1="80" x2="${X(5)}" y2="80" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>` +
     `<line x1="${X(0)}" y1="74" x2="${X(0)}" y2="86" stroke="#ea580c" stroke-width="1.5"/>` +
     `<line x1="${X(5)}" y1="74" x2="${X(5)}" y2="86" stroke="#ea580c" stroke-width="1.5"/>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2.5)}" y="68" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">the direct gap |a + b| = 5</text>` +
@@ -2586,16 +2586,16 @@ function sameDirectionPlateSvg(): string {
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="192" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">opposite directions (ab &lt; 0): the arms retrace — the tax</text>` +
     `<rect x="${X(1)}" y="256" width="${60 * 2}" height="40" fill="#fef3c7"/>` +
     axis(250) +
-    `<line x1="${X(3)}" y1="264" x2="${X(1)}" y2="264" stroke="#65a30d" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<line x1="${X(3)}" y1="264" x2="${X(1)}" y2="264" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>` +
     `<polygon points="${X(1) - 7},264 ${X(1) + 5},258 ${X(1) + 5},270" fill="#65a30d"/>` +
-    `<line x1="${X(0)}" y1="292" x2="${X(3)}" y2="292" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<line x1="${X(0)}" y1="292" x2="${X(3)}" y2="292" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>` +
     ticks(250) +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a + b</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(3)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(-2)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">b</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2)}" y="287" font-size="10.5" font-weight="700" text-anchor="middle" fill="#65a30d">|b| = 2, walked backward</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(1.5)}" y="307" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">|a| = 3</text>` +
-    `<line x1="${X(0)}" y1="250" x2="${X(1)}" y2="250" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<line x1="${X(0)}" y1="250" x2="${X(1)}" y2="250" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(0.5)}" y="240" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">|a + b| = 1</text>` +
     dot(-2, 250, 6, '#ea580c') +
     dot(1, 250, 6, '#ea580c') +
@@ -2633,10 +2633,10 @@ function detourTaxSvg(): string {
   const panelA =
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="30" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">x between a and b (a = 1, b = 7, x = 4): the two arms tile the gap — equality</text>` +
     axis(100) +
-    `<line x1="${X(1)}" y1="112" x2="${X(4)}" y2="112" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>` +
-    `<line x1="${X(4)}" y1="112" x2="${X(7)}" y2="112" stroke="#65a30d" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<line x1="${X(1)}" y1="112" x2="${X(4)}" y2="112" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<line x1="${X(4)}" y1="112" x2="${X(7)}" y2="112" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>` +
     ticks(100) +
-    `<line x1="${X(1)}" y1="80" x2="${X(7)}" y2="80" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<line x1="${X(1)}" y1="80" x2="${X(7)}" y2="80" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>` +
     `<line x1="${X(1)}" y1="74" x2="${X(1)}" y2="86" stroke="#ea580c" stroke-width="1.5"/>` +
     `<line x1="${X(7)}" y1="74" x2="${X(7)}" y2="86" stroke="#ea580c" stroke-width="1.5"/>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(4)}" y="68" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">the direct gap |a − b| = 6</text>` +
@@ -2655,17 +2655,17 @@ function detourTaxSvg(): string {
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="192" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">x outside [a, b] (x = 9): the arms overshoot — the tax</text>` +
     `<rect x="${X(7)}" y="256" width="${55 * 2}" height="44" fill="#fef3c7"/>` +
     axis(250) +
-    `<line x1="${X(1)}" y1="264" x2="${X(9)}" y2="264" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<line x1="${X(1)}" y1="264" x2="${X(9)}" y2="264" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>` +
     ticks(250) +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(8)}" y="253" font-size="9.5" font-weight="700" text-anchor="middle" fill="#d97706">the overshoot</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(1)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(7)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">b</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(9)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">x</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(5)}" y="287" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">|x − a| = 8</text>` +
-    `<line x1="${X(7)}" y1="292" x2="${X(9)}" y2="292" stroke="#65a30d" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<line x1="${X(7)}" y1="292" x2="${X(9)}" y2="292" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>` +
     `<polygon points="${X(9) + 7},292 ${X(9) - 5},286 ${X(9) - 5},298" fill="#65a30d"/>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(8)}" y="307" font-size="10.5" font-weight="700" text-anchor="middle" fill="#65a30d">|x − b| = 2</text>` +
-    `<line x1="${X(1)}" y1="250" x2="${X(7)}" y2="250" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<line x1="${X(1)}" y1="250" x2="${X(7)}" y2="250" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(4)}" y="240" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">the direct gap |a − b| = 6</text>` +
     dot(1, 250, 6, '#ea580c') +
     dot(7, 250, 6, '#ea580c') +

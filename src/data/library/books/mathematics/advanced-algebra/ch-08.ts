@@ -93,7 +93,7 @@ function conjugateMirror81Svg(): string {
   <line x1="${OX}" y1="54" x2="${OX}" y2="306" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${OX} 54 l -5 10 h 10 z" fill="#16a34a"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 12}" y="52" font-size="11" font-weight="700" fill="#166534">Im</text>
-  <line x1="140" y1="${OY}" x2="664" y2="${OY}" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="140" y1="${OY}" x2="664" y2="${OY}" stroke="#0d9488" stroke-width="1.8"/>
   <path d="M 664 ${OY} l -10 -5 v 10 z" fill="#0d9488"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="${OY - 10}" font-size="11" font-weight="700" fill="#0f766e">Re</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="${OY + 44}" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">the real axis — the conjugate mirror</text>
@@ -142,7 +142,7 @@ function multiplicityLadder81Svg(): string {
   ${stack(340, 3)}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="246" y="156" font-size="12.5" font-weight="800" fill="#166534">×2</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="146" font-size="12.5" font-weight="800" fill="#166534">×3</text>
-  <line x1="60" y1="${lineY}" x2="580" y2="${lineY}" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="60" y1="${lineY}" x2="580" y2="${lineY}" stroke="#0d9488" stroke-width="1.8"/>
   <path d="M 580 ${lineY} l -10 -5 v 10 z" fill="#0d9488"/>
   ${[0, 1, 2, 3].map((k) => `<line x1="${100 + k * 120}" y1="${lineY - 6}" x2="${100 + k * 120}" y2="${lineY + 6}" stroke="#0f766e" stroke-width="1.8"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${100 + k * 120}" y="${lineY + 24}" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`).join('')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="${lineY + 46}" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">the root 1: twice</text>
@@ -185,7 +185,7 @@ function singleCrossing81Svg(): string {
   <path d="M ${px(0)} ${PY1} l -5 10 h 10 z" fill="#16a34a"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 10}" y="${PY1 + 10}" font-size="11" font-weight="700" fill="#166534">y</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="84" font-size="12" font-weight="800" fill="#166534">y = x³+x+1</text>
-  <path d="${path}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="${path}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <circle cx="${px(-1)}" cy="${py(-1)}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="238" y="235" font-size="10.5" font-weight="800" fill="#d97706">f(−1) = −1 &lt; 0</text>
   <circle cx="${px(0)}" cy="${py(1)}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
@@ -235,7 +235,7 @@ function rootHunt81Svg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(pxk(-3) + pxk(1)) / 2}" y="120" font-size="13" font-weight="800" fill="#16a34a" text-anchor="middle">+</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(pxk(1) + pxk(2)) / 2}" y="120" font-size="13" font-weight="800" fill="#dc2626" text-anchor="middle">−</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(pxk(2) + pxk(3)) / 2}" y="120" font-size="13" font-weight="800" fill="#16a34a" text-anchor="middle">+</text>
-  <line x1="60" y1="150" x2="664" y2="150" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="60" y1="150" x2="664" y2="150" stroke="#0d9488" stroke-width="1.8"/>
   <path d="M 664 150 l -10 -5 v 10 z" fill="#0d9488"/>
   ${ticks}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="232" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">sign flips: − → + at −3, + → − at 1, − → + at 2 — every flip is a crossing, and the three crossings ARE the roots</text>
@@ -1815,7 +1815,7 @@ function bombelli84Svg(): string {
   body += `<circle cx="${px(2)}" cy="${py(11)}" r="5.6" fill="#ea580c" stroke="#166534" stroke-width="1.2"/>`
   body += `<circle cx="${px(2)}" cy="${py(-11)}" r="5.6" fill="#ea580c" stroke="#166534" stroke-width="1.2"/>`
   // the sum x = 4 on the real axis, ringed
-  body += `<circle cx="${px(4)}" cy="${OY}" r="8.5" fill="none" stroke="#ea580c" stroke-width="2.5"/>`
+  body += `<circle cx="${px(4)}" cy="${OY}" r="8.5" fill="none" stroke="#ea580c" stroke-width="1.8"/>`
   body += `<circle cx="${px(4)}" cy="${OY}" r="3.4" fill="#ea580c"/>`
   // dashed conjugate bracket u,v -> sum
   body += `<line x1="${px(2)}" y1="${py(1)}" x2="${px(4) - 10}" y2="${OY - 6}" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 4"/>`
@@ -1903,7 +1903,7 @@ function casusPlane84Svg(): string {
     body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(u[0]) + 9}" y="${py(u[1]) + (above ? -7 : 13)}" font-size="10.5" font-weight="800" fill="#166534">${labels[0]}</text>`
     body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(v[0]) + 9}" y="${py(v[1]) + (above ? 15 : -7)}" font-size="10.5" font-weight="800" fill="#65a30d">${labels[1]}</text>`
     // the sum, ringed on the real axis
-    body += `<circle cx="${px(sum)}" cy="${OY}" r="8" fill="none" stroke="#ea580c" stroke-width="2.5"/>`
+    body += `<circle cx="${px(sum)}" cy="${OY}" r="8" fill="none" stroke="#ea580c" stroke-width="1.8"/>`
     body += `<circle cx="${px(sum)}" cy="${OY}" r="3.2" fill="#ea580c"/>`
   })
   body += tickLbls
@@ -2408,8 +2408,8 @@ function diminishedCubicSvg85(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor">the diminished cubic: the whole curve slides left by 2</text>
   <line x1="60" y1="190" x2="660" y2="190" stroke="#16a34a" stroke-width="1.8"/>
   <line x1="271" y1="40" x2="271" y2="290" stroke="#16a34a" stroke-width="1.8"/>
-  <polyline points="${pts(P, 0.4, 4.4)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <polyline points="${pts(Q, -2.05, 2.2)}" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <polyline points="${pts(P, 0.4, 4.4)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+  <polyline points="${pts(Q, -2.05, 2.2)}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="62" y="70" font-size="10.5" font-weight="700" fill="#0d9488">y = x³-x: the depressed cousin</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="38" font-size="10.5" font-weight="700" fill="#166534" text-anchor="end">y = x³-6x²+11x-6</text>
   ${chip(g1, 170, '#16a34a', '1')}${chip(g2, 170, '#16a34a', '2')}${chip(g3, 170, '#16a34a', '3')}
@@ -2504,8 +2504,8 @@ function shiftSolutionSvg85(): string {
   ${arrow(XP(2), 70, XP(4), 96, '#d97706')}
   ${arrow(XP(3), 70, XP(5), 96, '#d97706')}
   <line x1="60" y1="245" x2="640" y2="245" stroke="#16a34a" stroke-width="1.8"/>
-  <polyline points="${pts(P, 0.55, 4.15)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <polyline points="${pts(S, 2.55, 6.15)}" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <polyline points="${pts(P, 0.55, 4.15)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+  <polyline points="${pts(S, 2.55, 6.15)}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="158" font-size="10" font-weight="700" fill="#166534">y = P(x)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="635" y="132" font-size="10" font-weight="700" fill="#0d9488" text-anchor="end">y = P(x-2)</text>
   ${chip(XP(1), 234, '#16a34a', '1')}${chip(XP(2), 234, '#16a34a', '2')}${chip(XP(3), 234, '#16a34a', '3')}
@@ -2537,13 +2537,13 @@ function extraneousAuditSolutionSvg85(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="24" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor">the audit: one true root, one impostor</text>
   <line x1="60" y1="${y0.toFixed(1)}" x2="640" y2="${y0.toFixed(1)}" stroke="#16a34a" stroke-width="1.8"/>
   <line x1="${XP(0).toFixed(1)}" y1="56" x2="${XP(0).toFixed(1)}" y2="276" stroke="#16a34a" stroke-width="1.8"/>
-  <polyline points="${pts(SQ, -2, 3.2)}" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <polyline points="${pts(SQ, -2, 3.2)}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
   <polyline points="${pts((x) => x, -2.2, 2.9)}" fill="none" stroke="#d97706" stroke-width="2"/>
-  <polyline points="${pts(PARA, -1.75, 2.75)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <polyline points="${pts(PARA, -1.75, 2.75)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="108" font-size="9.5" font-weight="700" fill="#0d9488">y = √(x+2)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="102" font-size="9.5" font-weight="700" fill="#d97706">y = x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="62" font-size="9.5" font-weight="700" fill="#166534">y = x²-x-2</text>
-  <circle cx="${t2.toFixed(1)}" cy="${YP(2).toFixed(1)}" r="11" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <circle cx="${t2.toFixed(1)}" cy="${YP(2).toFixed(1)}" r="11" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="526" y="132" font-size="9.5" font-weight="800" fill="#166534">true root (2, 2)</text>
   <circle cx="${tm1.toFixed(1)}" cy="${y0.toFixed(1)}" r="8" fill="#dc2626"/>
   <text x="${tm1.toFixed(1)}" y="${(y0 + 3.4).toFixed(1)}" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">-1</text>

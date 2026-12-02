@@ -417,7 +417,7 @@ function horizontalProbeSvg(): string {
   <line x1="252" y1="50" x2="252" y2="260" stroke="#65a30d" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="176" text-anchor="end" font-size="12" fill="#0f766e">x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="58" font-size="12" fill="#0f766e">y</text>
-  <polyline points="132,250 162,199 192,170 222,156 252,150 282,144 312,130 342,101 372,50" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <polyline points="132,250 162,199 192,170 222,156 252,150 282,144 312,130 342,101 372,50" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <line x1="112" y1="110" x2="392" y2="110" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
   <circle cx="335" cy="110" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">one cut</text>
@@ -429,7 +429,7 @@ function horizontalProbeSvg(): string {
   <line x1="602" y1="50" x2="602" y2="258" stroke="#65a30d" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="748" y="274" text-anchor="end" font-size="12" fill="#0f766e">x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="58" font-size="12" fill="#0f766e">y</text>
-  <polyline points="452,47 482,113 512,165 542,201 572,223 602,231 632,223 662,201 692,165 722,113 752,47" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <polyline points="452,47 482,113 512,165 542,201 572,223 602,231 632,223 662,201 692,165 722,113 752,47" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <line x1="462" y1="113" x2="762" y2="113" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
   <circle cx="482" cy="113" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
   <circle cx="722" cy="113" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
@@ -1152,9 +1152,9 @@ function mirrorGraphSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(0) - 16}" y="${gy(0) + 16}" font-size="12" fill="#166534">O</text>
   <line x1="60" y1="${gy(-4.8)}" x2="680" y2="${gy(4.8)}" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="8 5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="${gy(4.9)}" font-size="12.5" font-weight="700" fill="#0f766e">y = x</text>
-  <line x1="${gx(-3.4)}" y1="${gy(2 * -3.4 + 1)}" x2="${gx(2.4)}" y2="${gy(2 * 2.4 + 1)}" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="${gx(-3.4)}" y1="${gy(2 * -3.4 + 1)}" x2="${gx(2.4)}" y2="${gy(2 * 2.4 + 1)}" stroke="#16a34a" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(2.05) + 10}" y="${gy(4.5)}" font-size="12.5" font-weight="700" fill="#166534">y = 2x + 1</text>
-  <line x1="${gx(-3.2)}" y1="${gy((-3.2 - 1) / 2)}" x2="${gx(5.4)}" y2="${gy((5.4 - 1) / 2)}" stroke="#d97706" stroke-width="2.5"/>
+  <line x1="${gx(-3.2)}" y1="${gy((-3.2 - 1) / 2)}" x2="${gx(5.4)}" y2="${gy((5.4 - 1) / 2)}" stroke="#d97706" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(3.4) + 6}" y="${gy(1.7)}" font-size="12.5" font-weight="700" fill="#d97706">y = (x−1)/2</text>
   <circle cx="${gx(2)}" cy="${gy(5)}" r="5" fill="#16a34a"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(2) + 10}" y="${gy(5) - 8}" font-size="12" font-weight="700" fill="#166534">(2, 5)</text>
@@ -1703,9 +1703,9 @@ function envelopeCurvesSvg(): string {
   </g>
   <line x1="186" y1="218" x2="624" y2="72" stroke="#0f766e" stroke-width="2"/>
   <polyline points="${parPts.join(' ')}" fill="none" stroke="#d97706" stroke-width="2"/>
-  <path d="M186 218 L300 180" stroke="#16a34a" stroke-width="2.5" fill="none"/>
-  <polyline points="${envPts.join(' ')}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <path d="M480 120 L624 72" stroke="#16a34a" stroke-width="2.5" fill="none"/>
+  <path d="M186 218 L300 180" stroke="#16a34a" stroke-width="1.8" fill="none"/>
+  <polyline points="${envPts.join(' ')}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+  <path d="M480 120 L624 72" stroke="#16a34a" stroke-width="1.8" fill="none"/>
   <circle cx="300" cy="180" r="3.6" fill="#16a34a"/>
   <circle cx="480" cy="120" r="3.6" fill="#16a34a"/>
   <circle cx="240" cy="200" r="3.2" fill="#dc2626"/>
@@ -2050,7 +2050,7 @@ function mirrorHalfTurnSvg(): string {
     <path d="M40 170H320 M180 60V286"/>
     <path d="M400 170H680 M540 60V286"/>
   </g>
-  <path d="M128 90 C128 132 152 162 180 162 C208 162 232 132 232 90" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+  <path d="M128 90 C128 132 152 162 180 162 C208 162 232 132 232 90" fill="none" stroke="#ea580c" stroke-width="1.8"/>
   <circle cx="212" cy="106" r="4" fill="#ea580c"/>
   <circle cx="148" cy="106" r="4" fill="#fef3c7" stroke="#ea580c" stroke-width="1.6"/>
   <path d="M212 106 L148 106" stroke="#d97706" stroke-width="1.1" stroke-dasharray="5 4"/>
@@ -2058,7 +2058,7 @@ function mirrorHalfTurnSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="183.0" y="76.0" font-size="11" fill="currentColor" opacity="0.85">same height</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="238" y="102" font-size="11.5" fill="currentColor">x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="102" font-size="11.5" fill="currentColor">−x</text>
-  <path d="M448 252 C480 240 510 210 540 170 C570 130 600 100 632 88" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+  <path d="M448 252 C480 240 510 210 540 170 C570 130 600 100 632 88" fill="none" stroke="#0f766e" stroke-width="1.8"/>
   <circle cx="576" cy="112" r="4" fill="#0f766e"/>
   <circle cx="504" cy="228" r="4" fill="#fef3c7" stroke="#0f766e" stroke-width="1.6"/>
   <path d="M576 112 L504 228" stroke="#0f766e" stroke-width="1.1" stroke-dasharray="5 4"/>
@@ -2081,9 +2081,9 @@ function extensionMirrorSvg(): string {
   <g stroke="currentColor" stroke-width="0.8" opacity="0.6">
     <path d="M60 170H660 M360 54V272"/>
   </g>
-  <path d="M360 150 L620 92" stroke="#16a34a" stroke-width="2.5"/>
-  <path d="M360 150 L100 92" stroke="#d97706" stroke-width="2.5"/>
-  <path d="M360 190 L100 248" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <path d="M360 150 L620 92" stroke="#16a34a" stroke-width="1.8"/>
+  <path d="M360 150 L100 92" stroke="#d97706" stroke-width="1.8"/>
+  <path d="M360 190 L100 248" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="7 4"/>
   <circle cx="620" cy="92" r="3.4" fill="#16a34a"/>
   <circle cx="100" cy="92" r="3.4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
   <circle cx="100" cy="248" r="3.4" fill="#fef3c7" stroke="#0f766e" stroke-width="1.6"/>
@@ -2345,7 +2345,7 @@ function shiftGrammarSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(3) + 4}" text-anchor="end">3</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(1) + 4}" text-anchor="end">1</text>
   </g>
-  <path d="M${px(-2)} ${py(4)} L${px(2)} ${py(0)} L${px(4.5)} ${py(2.5)}" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <path d="M${px(-2)} ${py(4)} L${px(2)} ${py(0)} L${px(4.5)} ${py(2.5)}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
   <path d="M${px(-1)} ${py(6)} L${px(2)} ${py(3)} L${px(4.5)} ${py(5.5)}" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="8 5"/>
   ${arrowUp}
   <circle cx="${px(2)}" cy="${py(0)}" r="3.4" fill="#0d9488"/>
@@ -2424,7 +2424,7 @@ function gifStaircaseSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 60}" y="${py(4) + 4}" text-anchor="end">4</text>
   </g>
   ${guide(-1, 3)}${guide(1, 3)}${guide(-r2, 2)}${guide(r2, 2)}${guide(-r3, 1)}${guide(r3, 1)}
-  <path d="M${px(-2)} ${OY} Q${OX} ${OY - 2 * UY * 4} ${px(2)} ${OY}" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <path d="M${px(-2)} ${OY} Q${OX} ${OY - 2 * UY * 4} ${px(2)} ${OY}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
   <circle cx="${OX}" cy="${py(4)}" r="3.6" fill="#16a34a"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 18}" y="${py(4) - 8}" font-size="10.5" fill="#16a34a">the lone 4-seat: [f(0)] = 4</text>
   ${rung(3, -1, 0, 'closed', 'open')}

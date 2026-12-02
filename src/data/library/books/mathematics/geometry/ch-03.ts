@@ -65,7 +65,7 @@ const geo31Txt = (
 
 const geo31Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c31.ink, w = 2.5, dash = '',
+  color = c31.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -74,7 +74,7 @@ const geo31Dot = (x: number, y: number, color = c31.ink, r = 4): string =>
 
 const geo31Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -97,7 +97,7 @@ const geo31Arrow = (
 /** quadratic curve with an arrowhead aligned to the end tangent */
 const geo31CurveArrow = (
   x1: number, y1: number, qx: number, qy: number, x2: number, y2: number,
-  color = c31.orange, w = 2.4, dash = '',
+  color = c31.orange, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - qy, x2 - qx) * 180) / Math.PI
   return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>` +
@@ -145,11 +145,11 @@ const geo31Corr = (aria: string): string => {
   parts.push(geo31Txt(320, 22, 'TWO WITNESS TRIANGLES, ONE ORDERED CORRESPONDENCE', 13, c31.ink, 'middle', '700'))
   // T1: A(0,0), B(6,0), C(0,8) at scale 24, base y = 340
   const A1: [number, number] = [85, 340], B1: [number, number] = [229, 340], C1: [number, number] = [85, 148]
-  parts.push(geo31Poly([A1, B1, C1], c31.green, 0.1, c31.green, 2.6))
+  parts.push(geo31Poly([A1, B1, C1], c31.green, 0.1, c31.green, 1.8))
   parts.push(geo31RA(85, 340, 1, 0, 0, -1))
   // T2: A'(0,0), B'(8,0), C'(0,6) at scale 24
   const A2: [number, number] = [415, 340], B2: [number, number] = [607, 340], C2: [number, number] = [415, 196]
-  parts.push(geo31Poly([A2, B2, C2], c31.orange, 0.08, c31.orange, 2.6))
+  parts.push(geo31Poly([A2, B2, C2], c31.orange, 0.08, c31.orange, 1.8))
   parts.push(geo31RA(415, 340, 1, 0, 0, -1))
   // side values
   parts.push(geo31Txt(157, 362, '6', 13, c31.amber))
@@ -159,9 +159,9 @@ const geo31Corr = (aria: string): string => {
   parts.push(geo31Txt(391, 272, '6', 13, c31.amber))
   parts.push(geo31Txt(531.8, 255.4, '10', 13, c31.amber))
   // correspondence arrows (labels are painted last, over the arrow heads)
-  parts.push(geo31CurveArrow(89, 352, 250, 424, 411, 352, c31.orange, 2.4))
-  parts.push(geo31CurveArrow(85, 140, 300, 36, 603, 330, c31.orange, 2.4))
-  parts.push(geo31Arrow(233, 336, 411, 200, c31.amber, 2.4))
+  parts.push(geo31CurveArrow(89, 352, 250, 424, 411, 352, c31.orange, 1.8))
+  parts.push(geo31CurveArrow(85, 140, 300, 36, 603, 330, c31.orange, 1.8))
+  parts.push(geo31Arrow(233, 336, 411, 200, c31.amber, 1.8))
   // vertex labels
   parts.push(geo31Txt(72, 358, 'A', 13, c31.ink))
   parts.push(geo31Txt(229, 362, 'B', 13, c31.ink))
@@ -227,11 +227,11 @@ const geo31RotArc = (aria: string): string => {
   parts.push(geo31Txt(588, 334, 'x', 13, c31.ink))
   parts.push(geo31Txt(310, 72, 'y', 13, c31.ink))
   // T1: A(0,0), B(6,0), C(0,8)
-  parts.push(geo31Poly([[ox, oy], [ox + 120, oy], [ox, oy - 160]], c31.green, 0.12, c31.green, 2.6))
+  parts.push(geo31Poly([[ox, oy], [ox + 120, oy], [ox, oy - 160]], c31.green, 0.12, c31.green, 1.8))
   // image: (0,0), (0,6), (-8,0)
-  parts.push(geo31Poly([[ox, oy], [ox, oy - 120], [ox - 160, oy]], c31.orange, 0.1, c31.orange, 2.6, '7 5'))
+  parts.push(geo31Poly([[ox, oy], [ox, oy - 120], [ox - 160, oy]], c31.orange, 0.1, c31.orange, 1.8, '7 5'))
   // quarter-turn arc from (6,0) to (0,6)
-  parts.push(geo31Arc(ox, oy, 120, 0, -Math.PI / 2, c31.orange, 2.5))
+  parts.push(geo31Arc(ox, oy, 120, 0, -Math.PI / 2, c31.orange, 1.8))
   parts.push(geo31Arc(ox, oy, 96, 0, -Math.PI / 2, c31.faint, 1.6, '4 4'))
   parts.push(geo31Head(ox, oy - 120, -90, c31.orange, 9))
   parts.push(geo31Txt(430, 232, '90\u00b0 turn', 13, c31.orange))
@@ -257,15 +257,15 @@ const geo31Mirror = (o: { aria: string; title: string }): string => {
   parts.push(geo31Txt(320, 22, o.title, 13, c31.ink, 'middle', '700'))
   const ox = 170, oy = 350, s = 20
   // mirror line y = x through the origin
-  parts.push(geo31Line(86, 434, 334, 186, c31.tealInk, 2.6))
+  parts.push(geo31Line(86, 434, 334, 186, c31.tealInk, 1.8))
   parts.push(geo31Txt(312, 180, 'y = x', 13, c31.tealInk, 'start', '700'))
   // T1: (0,0), (6,0), (0,8)
-  parts.push(geo31Poly([[ox, oy], [ox + 120, oy], [ox, oy - 160]], c31.green, 0.12, c31.green, 2.6))
+  parts.push(geo31Poly([[ox, oy], [ox + 120, oy], [ox, oy - 160]], c31.green, 0.12, c31.green, 1.8))
   // image: (0,0), (0,6), (8,0)
-  parts.push(geo31Poly([[ox, oy], [ox, oy - 120], [ox + 160, oy]], c31.orange, 0.1, c31.orange, 2.6, '7 5'))
+  parts.push(geo31Poly([[ox, oy], [ox, oy - 120], [ox + 160, oy]], c31.orange, 0.1, c31.orange, 1.8, '7 5'))
   // the two fold arrows (each perpendicular to the mirror, bisected by it)
-  parts.push(geo31Arrow(290, 350, 170, 230, c31.amber, 2.4))
-  parts.push(geo31Arrow(170, 190, 330, 350, c31.amber, 2.4))
+  parts.push(geo31Arrow(290, 350, 170, 230, c31.amber, 1.8))
+  parts.push(geo31Arrow(170, 190, 330, 350, c31.amber, 1.8))
   // labels
   parts.push(geo31Txt(158, 368, 'A', 13, c31.ink, 'end'))
   parts.push(geo31Txt(140, 388, 'A = A\u2032', 13, c31.orange, 'end'))
@@ -288,14 +288,14 @@ const geo31Tiles = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo31Txt(320, 22, 'TWO TILES, THREE MEASUREMENTS EACH', 13, c31.ink, 'middle', '700'))
   // tile P: right angle at (70,250); legs 30 (horizontal), 40 (vertical), scale 3.2
-  parts.push(geo31Poly([[70, 250], [166, 250], [70, 122]], c31.green, 0.1, c31.green, 2.6))
+  parts.push(geo31Poly([[70, 250], [166, 250], [70, 122]], c31.green, 0.1, c31.green, 1.8))
   parts.push(geo31RA(70, 250, 1, 0, 0, -1))
   parts.push(geo31Txt(118, 270, '30 cm', 13, c31.amber))
   parts.push(geo31Txt(52, 186, '40 cm', 13, c31.amber))
   parts.push(geo31Txt(140, 172, '50 cm', 13, c31.amber))
   parts.push(geo31Txt(150, 104, 'tile P', 13, c31.ink, 'middle', '700'))
   // tile Q: right angle at (390,250); legs 40 (horizontal), 30 (vertical)
-  parts.push(geo31Poly([[390, 250], [518, 250], [390, 154]], c31.orange, 0.08, c31.orange, 2.6))
+  parts.push(geo31Poly([[390, 250], [518, 250], [390, 154]], c31.orange, 0.08, c31.orange, 1.8))
   parts.push(geo31RA(390, 250, 1, 0, 0, -1))
   parts.push(geo31Txt(454, 270, '40 cm', 13, c31.amber))
   parts.push(geo31Txt(374, 200, '30 cm', 13, c31.amber))
@@ -318,8 +318,8 @@ const geo31WitnessGrid = (aria: string): string => {
   parts.push(geo31Grid(-2, 14, -2, 14, 2, ox, oy, s))
   parts.push(geo31Line(ox - s * 2 - 10, oy, ox + s * 14 + 10, oy, c31.ink, 2))
   parts.push(geo31Line(ox, oy + s * 2 + 10, ox, oy - s * 14 - 10, c31.ink, 2))
-  parts.push(geo31Poly([[X(0), Y(0)], [X(6), Y(0)], [X(0), Y(8)]], c31.green, 0.12, c31.green, 2.6))
-  parts.push(geo31Poly([[X(0), Y(0)], [X(8), Y(0)], [X(0), Y(6)]], c31.orange, 0.08, c31.orange, 2.6, '7 5'))
+  parts.push(geo31Poly([[X(0), Y(0)], [X(6), Y(0)], [X(0), Y(8)]], c31.green, 0.12, c31.green, 1.8))
+  parts.push(geo31Poly([[X(0), Y(0)], [X(8), Y(0)], [X(0), Y(6)]], c31.orange, 0.08, c31.orange, 1.8, '7 5'))
   parts.push(geo31RA(ox, oy, 1, 0, 0, -1))
   // side values: T1 (6, 8, 10) and T2 (8, 6, 10)
   parts.push(geo31Txt(260, 392, '6', 13, c31.amber))
@@ -358,8 +358,8 @@ const geo31Ex4Grid = (aria: string): string => {
   parts.push(geo31Grid(-2, 14, -2, 14, 2, ox, oy, s))
   parts.push(geo31Line(ox - s * 2 - 10, oy, ox + s * 14 + 10, oy, c31.ink, 2))
   parts.push(geo31Line(ox, oy + s * 2 + 10, ox, oy - s * 14 - 10, c31.ink, 2))
-  parts.push(geo31Poly([[X(0), Y(0)], [X(5), Y(0)], [X(0), Y(12)]], c31.green, 0.12, c31.green, 2.6))
-  parts.push(geo31Poly([[X(0), Y(0)], [X(12), Y(0)], [X(0), Y(5)]], c31.orange, 0.08, c31.orange, 2.6, '7 5'))
+  parts.push(geo31Poly([[X(0), Y(0)], [X(5), Y(0)], [X(0), Y(12)]], c31.green, 0.12, c31.green, 1.8))
+  parts.push(geo31Poly([[X(0), Y(0)], [X(12), Y(0)], [X(0), Y(5)]], c31.orange, 0.08, c31.orange, 1.8, '7 5'))
   parts.push(geo31RA(ox, oy, 1, 0, 0, -1))
   // side values: 5, 12, 13 and 12, 5, 13
   parts.push(geo31Txt(212, 396, '5', 13, c31.amber))
@@ -1216,7 +1216,7 @@ const geo32Txt = (
 
 const geo32Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c32.ink, w = 2.5, dash = '',
+  color = c32.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1231,7 +1231,7 @@ const geo32Rect = (
 
 const geo32Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1254,7 +1254,7 @@ const geo32Arrow = (
 /** quadratic curve with an arrowhead aligned to the end tangent */
 const geo32CurveArrow = (
   x1: number, y1: number, qx: number, qy: number, x2: number, y2: number,
-  color = c32.orange, w = 2.4, dash = '',
+  color = c32.orange, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - qy, x2 - qx) * 180) / Math.PI
   return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>` +
@@ -1295,16 +1295,16 @@ const geo32SSA = (o: { aria: string; title: string }): string => {
   const A1: [number, number] = [bx + off, by - h]
   const A2: [number, number] = [bx - off, by - h]
   parts.push(geo32Line(bx - 210, by, bx + 340, by, c32.ink, 2))
-  parts.push(geo32Poly([B, C, A1], c32.green, 0.1, c32.green, 2.6))
-  parts.push(geo32Poly([B, C, A2], c32.orange, 0.08, c32.orange, 2.6, '7 5'))
+  parts.push(geo32Poly([B, C, A1], c32.green, 0.1, c32.green, 1.8))
+  parts.push(geo32Poly([B, C, A2], c32.orange, 0.08, c32.orange, 1.8, '7 5'))
   parts.push(geo32Line(A1[0], A1[1], A1[0], by, c32.teal, 1.6, '4 4'))
   parts.push(geo32Line(A2[0], A2[1], A2[0], by, c32.teal, 1.6, '4 4'))
   parts.push(geo32RA(A1[0], by, 1, 0, 0, -1, 10, c32.tealInk))
   parts.push(geo32RA(A2[0], by, 1, 0, 0, -1, 10, c32.tealInk))
   parts.push(geo32Dot(A1[0], by, c32.tealInk, 3.5))
   parts.push(geo32Dot(A2[0], by, c32.tealInk, 3.5))
-  parts.push(geo32Arc(bx, by, 52, 0, -Math.PI / 6, c32.green, 2.4))
-  parts.push(geo32Arc(bx, by, 34, 0, (-5 * Math.PI) / 6, c32.red, 2.4))
+  parts.push(geo32Arc(bx, by, 52, 0, -Math.PI / 6, c32.green, 1.8))
+  parts.push(geo32Arc(bx, by, 34, 0, (-5 * Math.PI) / 6, c32.red, 1.8))
   parts.push(geo32Txt(318, 314, '30°', 12.5, c32.green))
   parts.push(geo32Txt(250, 292, '150°', 12.5, c32.red))
   parts.push(geo32Txt(360, 358, '10', 13, c32.amber))
@@ -1365,8 +1365,8 @@ const geo32Incl = (aria: string): string => {
   const P: [number, number] = [60, 300]
   const Q: [number, number] = [230, 300]
   const R: [number, number] = [60 + 150 * Math.cos((50 * Math.PI) / 180), 300 - 150 * Math.sin((50 * Math.PI) / 180)]
-  parts.push(geo32Poly([P, Q, R], c32.green, 0.1, c32.green, 2.6))
-  parts.push(geo32Arc(60, 300, 40, 0, (-50 * Math.PI) / 180, c32.amber, 2.4))
+  parts.push(geo32Poly([P, Q, R], c32.green, 0.1, c32.green, 1.8))
+  parts.push(geo32Arc(60, 300, 40, 0, (-50 * Math.PI) / 180, c32.amber, 1.8))
   parts.push(geo32Txt(110, 277, '50°', 12.5, c32.amber))
   parts.push(geo32Txt(145, 322, '5', 13, c32.amber))
   parts.push(geo32Txt(98, 246, '7', 13, c32.amber, 'end'))
@@ -1381,8 +1381,8 @@ const geo32Incl = (aria: string): string => {
   const P2: [number, number] = [380, 300]
   const Q2: [number, number] = [530, 300]
   const R2: [number, number] = [380 + 160 * Math.cos((40 * Math.PI) / 180), 300 - 160 * Math.sin((40 * Math.PI) / 180)]
-  parts.push(geo32Poly([P2, Q2, R2], c32.orange, 0.08, c32.orange, 2.6))
-  parts.push(geo32Arc(380, 300, 40, 0, (-40 * Math.PI) / 180, c32.red, 2.4))
+  parts.push(geo32Poly([P2, Q2, R2], c32.orange, 0.08, c32.orange, 1.8))
+  parts.push(geo32Arc(380, 300, 40, 0, (-40 * Math.PI) / 180, c32.red, 1.8))
   parts.push(geo32Txt(434, 282, '40°', 12.5, c32.red))
   parts.push(geo32Txt(455, 322, '5', 13, c32.amber))
   parts.push(geo32Txt(526, 252, '7', 13, c32.amber, 'start'))
@@ -1408,17 +1408,17 @@ const geo32Corr = (aria: string): string => {
   const C2: [number, number] = [380, 340]
   const B2: [number, number] = [580, 340]
   const D: [number, number] = [380 + 252 * Math.cos((55 * Math.PI) / 180), 340 - 252 * Math.sin((55 * Math.PI) / 180)]
-  parts.push(geo32Poly([B, C, A], c32.green, 0.1, c32.green, 2.6))
-  parts.push(geo32Poly([C2, B2, D], c32.orange, 0.08, c32.orange, 2.6, '7 5'))
-  parts.push(geo32Arc(100, 340, 34, 0, (-55 * Math.PI) / 180, c32.amber, 2.2))
-  parts.push(geo32Arc(300, 340, 30, Math.PI, (75 * Math.PI) / 6, c32.amber, 2.2))
-  parts.push(geo32Arc(380, 340, 34, 0, (-55 * Math.PI) / 180, c32.amber, 2.2))
-  parts.push(geo32Arc(580, 340, 30, Math.PI, (75 * Math.PI) / 6, c32.amber, 2.2))
+  parts.push(geo32Poly([B, C, A], c32.green, 0.1, c32.green, 1.8))
+  parts.push(geo32Poly([C2, B2, D], c32.orange, 0.08, c32.orange, 1.8, '7 5'))
+  parts.push(geo32Arc(100, 340, 34, 0, (-55 * Math.PI) / 180, c32.amber, 1.8))
+  parts.push(geo32Arc(300, 340, 30, Math.PI, (75 * Math.PI) / 6, c32.amber, 1.8))
+  parts.push(geo32Arc(380, 340, 34, 0, (-55 * Math.PI) / 180, c32.amber, 1.8))
+  parts.push(geo32Arc(580, 340, 30, Math.PI, (75 * Math.PI) / 6, c32.amber, 1.8))
   parts.push(geo32Txt(143, 320, '55°', 12, c32.amber))
   parts.push(geo32Txt(265, 316, '75°', 12, c32.amber))
   parts.push(geo32Txt(423, 320, '55°', 12, c32.amber))
   parts.push(geo32Txt(545, 316, '75°', 12, c32.amber))
-  parts.push(geo32CurveArrow(A[0] + 14, A[1] - 6, D[0] - 14, D[1] - 6, 384, 70, c32.orange, 2.4))
+  parts.push(geo32CurveArrow(A[0] + 14, A[1] - 6, D[0] - 14, D[1] - 6, 384, 70, c32.orange, 1.8))
   parts.push(geo32Txt(384, 62, 'A → D', 12.5, c32.orange))
   parts.push(geo32Txt(206, 148, 'AB', 12.5, c32.tealInk))
   parts.push(geo32Txt(454, 148, 'DC', 12.5, c32.tealInk))
@@ -1450,9 +1450,9 @@ const geo32Amb5 = (aria: string): string => {
   const B2: [number, number] = [ax + 9.632892 * s, ay]
   const A: [number, number] = [ax, ay]
   parts.push(geo32Line(ax - 50, ay, ax + 440, ay, c32.ink, 2))
-  parts.push(geo32Poly([A, B1, C], c32.green, 0.1, c32.green, 2.6))
-  parts.push(geo32Poly([A, B2, C], c32.orange, 0.08, c32.orange, 2.6, '7 5'))
-  parts.push(geo32Arc(ax, ay, 44, 0, -Math.PI / 6, c32.amber, 2.4))
+  parts.push(geo32Poly([A, B1, C], c32.green, 0.1, c32.green, 1.8))
+  parts.push(geo32Poly([A, B2, C], c32.orange, 0.08, c32.orange, 1.8, '7 5'))
+  parts.push(geo32Arc(ax, ay, 44, 0, -Math.PI / 6, c32.amber, 1.8))
   parts.push(geo32Txt(228, 346, '30°', 12.5, c32.amber))
   parts.push(geo32Txt(282, 282, 'b = 7', 12, c32.amber, 'end'))
   parts.push(geo32Txt(318, 300, 'a = 5', 12, c32.amber, 'end'))
@@ -1478,10 +1478,10 @@ const geo32Ident = (aria: string): string => {
   const B: [number, number] = [180, 340]
   const C: [number, number] = [420, 340]
   const A: [number, number] = [180 + 294.5 * Math.cos((60 * Math.PI) / 180), 340 - 294.5 * Math.sin((60 * Math.PI) / 180)]
-  parts.push(geo32Poly([B, C, A], c32.green, 0.1, c32.green, 2.6))
-  parts.push(geo32Arc(180, 340, 36, 0, (-60 * Math.PI) / 180, c32.green, 2.2))
-  parts.push(geo32Arc(420, 340, 36, Math.PI, (25 * Math.PI) / 18, c32.green, 2.2))
-  parts.push(geo32Arc(A[0], A[1], 30, (70 * Math.PI) / 180, (120 * Math.PI) / 180, c32.red, 2.2))
+  parts.push(geo32Poly([B, C, A], c32.green, 0.1, c32.green, 1.8))
+  parts.push(geo32Arc(180, 340, 36, 0, (-60 * Math.PI) / 180, c32.green, 1.8))
+  parts.push(geo32Arc(420, 340, 36, Math.PI, (25 * Math.PI) / 18, c32.green, 1.8))
+  parts.push(geo32Arc(A[0], A[1], 30, (70 * Math.PI) / 180, (120 * Math.PI) / 180, c32.red, 1.8))
   parts.push(geo32Txt(225, 314, '60°', 12, c32.green))
   parts.push(geo32Txt(377, 312, '70°', 12, c32.green))
   parts.push(geo32Txt(323, 130, '50°', 12, c32.red))
@@ -1507,10 +1507,10 @@ const geo32Repair = (aria: string): string => {
   const B: [number, number] = [205, 380]
   const C: [number, number] = [375, 380]
   const A: [number, number] = [290, 380 - 85 * Math.tan((70 * Math.PI) / 180)]
-  parts.push(geo32Poly([B, C, A], c32.green, 0.1, c32.green, 2.6))
-  parts.push(geo32Arc(205, 380, 30, 0, (-70 * Math.PI) / 180, c32.green, 2.2))
-  parts.push(geo32Arc(375, 380, 30, Math.PI, (25 * Math.PI) / 18, c32.green, 2.2))
-  parts.push(geo32Arc(A[0], A[1], 28, (70 * Math.PI) / 180, (110 * Math.PI) / 180, c32.red, 2.2))
+  parts.push(geo32Poly([B, C, A], c32.green, 0.1, c32.green, 1.8))
+  parts.push(geo32Arc(205, 380, 30, 0, (-70 * Math.PI) / 180, c32.green, 1.8))
+  parts.push(geo32Arc(375, 380, 30, Math.PI, (25 * Math.PI) / 18, c32.green, 1.8))
+  parts.push(geo32Arc(A[0], A[1], 28, (70 * Math.PI) / 180, (110 * Math.PI) / 180, c32.red, 1.8))
   parts.push(geo32Txt(243, 356, '70°', 12, c32.green))
   parts.push(geo32Txt(337, 356, '70°', 12, c32.green))
   parts.push(geo32Txt(290, 190, '40°', 12, c32.red))
@@ -1530,8 +1530,8 @@ const geo32Repair = (aria: string): string => {
 const geo32RHSpair = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo32Txt(320, 22, 'THE RHS PAIR: ONE LEG FORCED, BOTH TRIANGLES CLOSED', 13, c32.ink, 'middle', '700'))
-  parts.push(geo32Poly([[80, 320], [140, 320], [80, 176]], c32.green, 0.1, c32.green, 2.6))
-  parts.push(geo32Poly([[360, 320], [504, 320], [360, 260]], c32.orange, 0.08, c32.orange, 2.6))
+  parts.push(geo32Poly([[80, 320], [140, 320], [80, 176]], c32.green, 0.1, c32.green, 1.8))
+  parts.push(geo32Poly([[360, 320], [504, 320], [360, 260]], c32.orange, 0.08, c32.orange, 1.8))
   parts.push(geo32RA(80, 320, 1, 0, 0, -1, 14))
   parts.push(geo32RA(360, 320, 1, 0, 0, -1, 14))
   parts.push(geo32Txt(110, 340, '5', 13, c32.amber))
@@ -2332,7 +2332,7 @@ const geo33Txt = (
 
 const geo33Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c33.ink, w = 2.5, dash = '',
+  color = c33.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2384,7 +2384,7 @@ const geo33Tick = (x1: number, y1: number, x2: number, y2: number, color = c33.a
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2
   const L = Math.hypot(x2 - x1, y2 - y1)
   const nx = -(y2 - y1) / L, ny = (x2 - x1) / L
-  return geo33Line(mx - nx * s, my - ny * s, mx + nx * s, my + ny * s, color, 2.6)
+  return geo33Line(mx - nx * s, my - ny * s, mx + nx * s, my + ny * s, color, 1.8)
 }
 
 /** the right-angle square at vertex M between directions to P and Q */
@@ -2450,11 +2450,11 @@ const geo33Tri = (o: {
   const axisColor = o.truss ? c33.green : c33.teal
   const parts: string[] = []
   // base + legs
-  parts.push(geo33Line(B[0], B[1], C[0], C[1], baseColor, 2.6))
-  parts.push(geo33Line(A[0], A[1], B[0], B[1], legColor, o.truss ? 3.4 : 2.6))
-  parts.push(geo33Line(A[0], A[1], C[0], C[1], legColor, o.truss ? 3.4 : 2.6))
+  parts.push(geo33Line(B[0], B[1], C[0], C[1], baseColor, 1.8))
+  parts.push(geo33Line(A[0], A[1], B[0], B[1], legColor, o.truss ? 2 : 1.8))
+  parts.push(geo33Line(A[0], A[1], C[0], C[1], legColor, o.truss ? 2 : 1.8))
   // apex axis (median)
-  if (o.axis) parts.push(geo33Line(A[0], A[1], M[0], M[1], axisColor, 2.4, '7 5'))
+  if (o.axis) parts.push(geo33Line(A[0], A[1], M[0], M[1], axisColor, 1.8, '7 5'))
   // right-angle mark at M
   if (o.rightMark) parts.push(geo33Right(M, B, A, 13))
   // equal-side ticks on the legs
@@ -2481,7 +2481,7 @@ const geo33Tri = (o: {
   // angle arcs
   const angBA = Math.atan2(B[1] - A[1], B[0] - A[0]) // ray A->B (down-left, screen angle in (90,180)deg)
   const angCA = Math.atan2(C[1] - A[1], C[0] - A[0]) // ray A->C (down-right)
-  parts.push(geo33Arc(A[0], A[1], 26, angCA, angBA, c33.green, 2.4))
+  parts.push(geo33Arc(A[0], A[1], 26, angCA, angBA, c33.green, 1.8))
   if (o.apexLab) {
     const bis: [number, number] = [(Math.cos((angCA + angBA) / 2)), (Math.sin((angCA + angBA) / 2))]
     if (o.apexLabSide) {
@@ -2492,7 +2492,7 @@ const geo33Tri = (o: {
     }
   }
   if (o.halfApexLab) {
-    parts.push(geo33Arc(A[0], A[1], 40, angCA, (angCA + angBA) / 2, c33.orange, 2.2))
+    parts.push(geo33Arc(A[0], A[1], 40, angCA, (angCA + angBA) / 2, c33.orange, 1.8))
     if (o.halfApexAt) {
       parts.push(geo33Txt(o.halfApexAt[0], o.halfApexAt[1], o.halfApexLab, 11.5, c33.orange, o.halfApexAnchor ?? 'start'))
     } else {
@@ -2501,14 +2501,14 @@ const geo33Tri = (o: {
     }
   }
   const angAB = Math.atan2(A[1] - B[1], A[0] - B[0]) // ray B->A (up-right, negative screen angle)
-  parts.push(geo33Arc(B[0], B[1], 24, 0, angAB, c33.green, 2.4))
+  parts.push(geo33Arc(B[0], B[1], 24, 0, angAB, c33.green, 1.8))
   if (o.bAngLab) {
     const bis = angAB / 2
     const bx = B[0] + Math.cos(bis) * 48
     parts.push(geo33Txt(bx, B[1] + Math.sin(bis) * 48, o.bAngLab, 12.5, c33.green, bx < 70 ? 'start' : bx > W - 70 ? 'end' : 'middle'))
   }
   const angAC = Math.atan2(A[1] - C[1], A[0] - C[0]) // ray C->A (up-left)
-  parts.push(geo33Arc(C[0], C[1], 24, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 2.4))
+  parts.push(geo33Arc(C[0], C[1], 24, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 1.8))
   if (o.cAngLab) {
     if (o.cAngAt) {
       parts.push(geo33Txt(o.cAngAt[0], o.cAngAt[1], o.cAngLab, 12.5, c33.green))
@@ -2534,9 +2534,9 @@ const geo33Doubled = (): string => {
   const C: [number, number] = [385, yB]
   const A: [number, number] = [310, yB - 150]
   const parts: string[] = []
-  parts.push(geo33Line(B[0], B[1], C[0], C[1], c33.ink, 2.6))
-  parts.push(geo33Line(A[0], A[1], B[0], B[1], c33.ink, 2.6))
-  parts.push(geo33Line(A[0], A[1], C[0], C[1], c33.ink, 2.6))
+  parts.push(geo33Line(B[0], B[1], C[0], C[1], c33.ink, 1.8))
+  parts.push(geo33Line(A[0], A[1], B[0], B[1], c33.ink, 1.8))
+  parts.push(geo33Line(A[0], A[1], C[0], C[1], c33.ink, 1.8))
   parts.push(geo33Tick(A[0], A[1], B[0], B[1], c33.orange))
   parts.push(geo33Tick(A[0], A[1], C[0], C[1], c33.orange))
   parts.push(geo33Dot(A[0], A[1], c33.ink, 4.5) + geo33Dot(B[0], B[1], c33.ink, 4.5) + geo33Dot(C[0], C[1], c33.ink, 4.5))
@@ -2545,10 +2545,10 @@ const geo33Doubled = (): string => {
   parts.push(geo33Txt(C[0] + 18, C[1] + 22, 'C', 13.5, c33.ink))
   parts.push(geo33Txt(A[0], A[1] - 18, 'A', 13.5, c33.ink))
   // the swap arcs: B -> C (orange, shallow) and C -> B (amber, deeper, dashed)
-  parts.push(geo33Arc(310, yB + 34, 130, (160 * Math.PI) / 180, (20 * Math.PI) / 180, c33.orange, 2.6))
+  parts.push(geo33Arc(310, yB + 34, 130, (160 * Math.PI) / 180, (20 * Math.PI) / 180, c33.orange, 1.8))
   parts.push(geo33Head(310 + 130 * Math.cos((20 * Math.PI) / 180), yB + 34 + 130 * Math.sin((20 * Math.PI) / 180), -80, c33.orange, 9))
   parts.push(geo33Txt(310, yB + 76, 'B \u2192 C', 13, c33.orange))
-  parts.push(geo33Arc(310, yB + 90, 180, (150 * Math.PI) / 180, (30 * Math.PI) / 180, c33.amber, 2.4, '6 5'))
+  parts.push(geo33Arc(310, yB + 90, 180, (150 * Math.PI) / 180, (30 * Math.PI) / 180, c33.amber, 1.8, '6 5'))
   parts.push(geo33Head(310 + 180 * Math.cos((150 * Math.PI) / 180), yB + 90 + 180 * Math.sin((150 * Math.PI) / 180), 100, c33.amber, 9))
   parts.push(geo33Txt(310, yB + 118, 'C \u2192 B', 13, c33.amber))
   // the SAS data panel (narrowed so the apex A stays fully visible)
@@ -2594,10 +2594,10 @@ const geo33Equi = (o: {
   const A: [number, number] = [cx, yB - h]
   const M: [number, number] = [cx, yB]
   const parts: string[] = []
-  parts.push(geo33Line(B[0], B[1], C[0], C[1], c33.ink, 2.6))
-  parts.push(geo33Line(A[0], A[1], B[0], B[1], c33.ink, 2.6))
-  parts.push(geo33Line(A[0], A[1], C[0], C[1], c33.ink, 2.6))
-  parts.push(geo33Line(A[0], A[1], M[0], M[1], c33.teal, 2.4, '7 5'))
+  parts.push(geo33Line(B[0], B[1], C[0], C[1], c33.ink, 1.8))
+  parts.push(geo33Line(A[0], A[1], B[0], B[1], c33.ink, 1.8))
+  parts.push(geo33Line(A[0], A[1], C[0], C[1], c33.ink, 1.8))
+  parts.push(geo33Line(A[0], A[1], M[0], M[1], c33.teal, 1.8, '7 5'))
   parts.push(geo33Right(M, B, A, 13))
   parts.push(geo33Tick(A[0], A[1], B[0], B[1], c33.orange))
   parts.push(geo33Tick(A[0], A[1], C[0], C[1], c33.orange))
@@ -2610,15 +2610,15 @@ const geo33Equi = (o: {
   // angle labels: all 60, half-apex 30 at A
   const angBA = Math.atan2(B[1] - A[1], B[0] - A[0])
   const angCA = Math.atan2(C[1] - A[1], C[0] - A[0])
-  parts.push(geo33Arc(A[0], A[1], 26, angCA, angBA, c33.green, 2.4))
+  parts.push(geo33Arc(A[0], A[1], 26, angCA, angBA, c33.green, 1.8))
   parts.push(geo33Txt(A[0] - 42, A[1] + 56, '60\u00b0', 12.5, c33.green, 'end'))
-  parts.push(geo33Arc(A[0], A[1], 44, angCA, (angCA + angBA) / 2, c33.orange, 2.2))
+  parts.push(geo33Arc(A[0], A[1], 44, angCA, (angCA + angBA) / 2, c33.orange, 1.8))
   parts.push(geo33Txt(A[0] + 6, A[1] + 80, '30\u00b0', 11.5, c33.orange, 'start'))
   const angAB = Math.atan2(A[1] - B[1], A[0] - B[0])
-  parts.push(geo33Arc(B[0], B[1], 24, 0, angAB, c33.green, 2.4))
+  parts.push(geo33Arc(B[0], B[1], 24, 0, angAB, c33.green, 1.8))
   parts.push(geo33Txt(B[0] + Math.cos(angAB / 2) * 48, B[1] + Math.sin(angAB / 2) * 48, '60\u00b0', 12.5, c33.green))
   const angAC = Math.atan2(A[1] - C[1], A[0] - C[0])
-  parts.push(geo33Arc(C[0], C[1], 24, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 2.4))
+  parts.push(geo33Arc(C[0], C[1], 24, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 1.8))
   parts.push(geo33Txt(C[0] + Math.cos((Math.PI + (angAC < 0 ? angAC + 2 * Math.PI : angAC)) / 2) * 48, C[1] + Math.sin((Math.PI + (angAC < 0 ? angAC + 2 * Math.PI : angAC)) / 2) * 48, '60\u00b0', 12.5, c33.green))
   // side labels
   parts.push(geo33Txt((A[0] + B[0]) / 2 - 30, (A[1] + B[1]) / 2 - 8, o.sideLab ?? '1', 13, c33.mid, 'end'))
@@ -2653,9 +2653,9 @@ const geo33Sweep = (): string => {
     const B: [number, number] = [cx - hb, yB]
     const C: [number, number] = [cx + hb, yB]
     const A: [number, number] = [cx, yB - hh]
-    parts.push(geo33Line(B[0], B[1], C[0], C[1], c33.ink, 2.4))
-    parts.push(geo33Line(A[0], A[1], B[0], B[1], c33.ink, 2.4))
-    parts.push(geo33Line(A[0], A[1], C[0], C[1], c33.ink, 2.4))
+    parts.push(geo33Line(B[0], B[1], C[0], C[1], c33.ink, 1.8))
+    parts.push(geo33Line(A[0], A[1], B[0], B[1], c33.ink, 1.8))
+    parts.push(geo33Line(A[0], A[1], C[0], C[1], c33.ink, 1.8))
     parts.push(geo33Dot(A[0], A[1], c33.ink, 3.5) + geo33Dot(B[0], B[1], c33.ink, 3.5) + geo33Dot(C[0], C[1], c33.ink, 3.5))
     // apex label above, base-angle label near B
     parts.push(geo33Txt(cx, A[1] - 12, `2t = ${(2 * t).toFixed(t === 22.62 ? 2 : 0)}\u00b0`, 12, c33.green))
@@ -2678,23 +2678,23 @@ const geo33Walk = (o: { aria: string; bExpr: string; cExpr: string; note: string
   const C: [number, number] = [460, yB]
   const A: [number, number] = [320, yB - 190]
   const parts: string[] = []
-  parts.push(geo33Line(B[0], B[1], C[0], C[1], c33.ink, 2.6))
-  parts.push(geo33Line(A[0], A[1], B[0], B[1], c33.ink, 2.6))
-  parts.push(geo33Line(A[0], A[1], C[0], C[1], c33.ink, 2.6))
+  parts.push(geo33Line(B[0], B[1], C[0], C[1], c33.ink, 1.8))
+  parts.push(geo33Line(A[0], A[1], B[0], B[1], c33.ink, 1.8))
+  parts.push(geo33Line(A[0], A[1], C[0], C[1], c33.ink, 1.8))
   parts.push(geo33Dot(A[0], A[1], c33.ink, 4.5) + geo33Dot(B[0], B[1], c33.ink, 4.5) + geo33Dot(C[0], C[1], c33.ink, 4.5))
   parts.push(geo33Txt(A[0], A[1] - 16, 'A', 13.5, c33.ink))
   parts.push(geo33Txt(B[0] - 22, B[1] + 28, 'B', 13.5, c33.ink))
   parts.push(geo33Txt(C[0] + 30, C[1] + 38, 'C', 13.5, c33.ink))
   const angBA = Math.atan2(B[1] - A[1], B[0] - A[0])
   const angCA = Math.atan2(C[1] - A[1], C[0] - A[0])
-  parts.push(geo33Arc(A[0], A[1], 30, angCA, angBA, c33.orange, 3))
+  parts.push(geo33Arc(A[0], A[1], 30, angCA, angBA, c33.orange, 2))
   parts.push(geo33Txt(A[0], A[1] + 58, 'apex = 180\u00b0 \u2212 2\u00b7base', 12.5, c33.orange))
   const angAB = Math.atan2(A[1] - B[1], A[0] - B[0])
-  parts.push(geo33Arc(B[0], B[1], 30, 0, angAB, c33.green, 3))
+  parts.push(geo33Arc(B[0], B[1], 30, 0, angAB, c33.green, 2))
   parts.push(geo33Arc(B[0], B[1], 38, 0, angAB, c33.green, 2))
   parts.push(geo33Txt(B[0] + Math.cos(angAB / 2) * 74, B[1] + Math.sin(angAB / 2) * 74, o.bExpr, 13, c33.green))
   const angAC = Math.atan2(A[1] - C[1], A[0] - C[0])
-  parts.push(geo33Arc(C[0], C[1], 30, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 3))
+  parts.push(geo33Arc(C[0], C[1], 30, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 2))
   parts.push(geo33Arc(C[0], C[1], 38, Math.PI, angAC < 0 ? 2 * Math.PI + angAC : angAC, c33.green, 2))
   parts.push(geo33Txt(C[0] + Math.cos((Math.PI + angAC) / 2) * 74, C[1] + Math.sin((Math.PI + angAC) / 2) * 74, o.cExpr, 13, c33.green))
   parts.push(geo33Txt(320, 384, o.note, 12.5, c33.tealInk))
@@ -3668,7 +3668,7 @@ const geo34Txt = (
 
 const geo34Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c34.ink, w = 2.5, dash = '',
+  color = c34.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -3677,7 +3677,7 @@ const geo34Dot = (x: number, y: number, color = c34.ink, r = 4): string =>
 
 const geo34Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -3709,7 +3709,7 @@ const geo34Arrow = (
 }
 
 /** single tick mark across the middle of a segment (equal-length marker) */
-const geo34Tick = (x1: number, y1: number, x2: number, y2: number, color = c34.red, len = 13, w = 2.4): string => {
+const geo34Tick = (x1: number, y1: number, x2: number, y2: number, color = c34.red, len = 13, w = 1.8): string => {
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2
   const L = Math.hypot(x2 - x1, y2 - y1)
   const nx = -(y2 - y1) / L, ny = (x2 - x1) / L
@@ -3732,7 +3732,7 @@ const geo34Collapse = (aria: string): string => {
   // LEFT — the genuine witness: B(0,0), C(3,0), A(5.5, 4.330127) at scale s
   const B: [number, number] = [50, y0], C: [number, number] = [50 + 3 * s, y0]
   const A: [number, number] = [50 + 5.5 * s, y0 - 4.330127 * s]
-  parts.push(geo34Poly([B, C, A], c34.green, 0.12, c34.green, 2.6))
+  parts.push(geo34Poly([B, C, A], c34.green, 0.12, c34.green, 1.8))
   parts.push(geo34Dot(B[0], B[1], c34.ink, 4) + geo34Dot(C[0], C[1], c34.ink, 4) + geo34Dot(A[0], A[1], c34.ink, 4))
   parts.push(geo34Txt(B[0] - 13, y0 + 18, 'B', 13, c34.ink))
   parts.push(geo34Txt(C[0], y0 + 18, 'C', 13, c34.ink))
@@ -3749,7 +3749,7 @@ const geo34Collapse = (aria: string): string => {
   const a1 = Math.atan2(D[1] - C2[1], D[0] - C2[0])
   parts.push(geo34Arc(C2[0], C2[1], 5 * s, a0, a1, c34.red, 2, '6 5'))
   parts.push(geo34Poly([B2, C2, A2], c34.red, 0.05, c34.red, 1.6, '4 5'))
-  parts.push(geo34Line(B2[0], y0, D[0], y0, c34.red, 3))
+  parts.push(geo34Line(B2[0], y0, D[0], y0, c34.red, 2))
   parts.push(geo34Dot(B2[0], y0, c34.ink, 4) + geo34Dot(C2[0], y0, c34.ink, 4) + geo34Dot(D[0], y0, c34.red, 4.5))
   parts.push(geo34Txt(B2[0] - 13, y0 + 18, 'B', 13, c34.ink))
   parts.push(geo34Txt(C2[0], y0 + 18, 'C', 13, c34.ink))
@@ -3777,15 +3777,15 @@ const geo34Hinge = (aria: string): string => {
   const arm = (deg: number): [number, number] => [O[0] + R * Math.cos(rad(deg)), O[1] - R * Math.sin(rad(deg))]
   const T40 = arm(40), T60 = arm(60)
   // common lower arm + the two upper arms
-  parts.push(geo34Line(O[0], O[1], P1[0], P1[1], c34.green, 2.8))
-  parts.push(geo34Line(O[0], O[1], T40[0], T40[1], c34.amber, 2.6))
-  parts.push(geo34Line(O[0], O[1], T60[0], T60[1], c34.orange, 2.8))
+  parts.push(geo34Line(O[0], O[1], P1[0], P1[1], c34.green, 2))
+  parts.push(geo34Line(O[0], O[1], T40[0], T40[1], c34.amber, 1.8))
+  parts.push(geo34Line(O[0], O[1], T60[0], T60[1], c34.orange, 2))
   // third sides: 10 sin 20 (dashed amber) and 10 sin 30 (orange)
-  parts.push(geo34Line(T40[0], T40[1], P1[0], P1[1], c34.amber, 2.6, '7 5'))
-  parts.push(geo34Line(T60[0], T60[1], P1[0], P1[1], c34.orange, 3))
+  parts.push(geo34Line(T40[0], T40[1], P1[0], P1[1], c34.amber, 1.8, '7 5'))
+  parts.push(geo34Line(T60[0], T60[1], P1[0], P1[1], c34.orange, 2))
   // the two opening arcs at O
-  parts.push(geo34Arc(O[0], O[1], 48, 0, rad(-40), c34.amber, 2.4))
-  parts.push(geo34Arc(O[0], O[1], 68, 0, rad(-60), c34.orange, 2.6))
+  parts.push(geo34Arc(O[0], O[1], 48, 0, rad(-40), c34.amber, 1.8))
+  parts.push(geo34Arc(O[0], O[1], 68, 0, rad(-60), c34.orange, 1.8))
   // dots + vertex label
   parts.push(geo34Dot(O[0], O[1], c34.ink, 4.5) + geo34Dot(P1[0], P1[1], c34.ink, 4) + geo34Dot(T40[0], T40[1], c34.amber, 4) + geo34Dot(T60[0], T60[1], c34.orange, 4))
   parts.push(geo34Txt(O[0] - 14, O[1] + 6, 'O', 13, c34.ink))
@@ -3816,8 +3816,8 @@ const geo34Exterior = (aria: string): string => {
   const A: [number, number] = [70 + 5.5 * s, y0 - 4.330127 * s]
   const X: [number, number] = [C[0] + 150, y0] // the extension ray
   // triangle + extension
-  parts.push(geo34Poly([B, C, A], c34.green, 0.1, c34.green, 2.6))
-  parts.push(geo34Arrow(C[0], y0, X[0], y0, c34.teal, 2.4))
+  parts.push(geo34Poly([B, C, A], c34.green, 0.1, c34.green, 1.8))
+  parts.push(geo34Arrow(C[0], y0, X[0], y0, c34.teal, 1.8))
   parts.push(geo34Dot(B[0], y0, c34.ink, 4) + geo34Dot(C[0], y0, c34.ink, 4) + geo34Dot(A[0], A[1], c34.ink, 4))
   parts.push(geo34Txt(B[0] - 14, y0 + 18, 'B', 13, c34.ink))
   parts.push(geo34Txt(C[0], y0 + 18, 'C', 13, c34.ink))
@@ -3831,15 +3831,15 @@ const geo34Exterior = (aria: string): string => {
   parts.push(geo34Arc(C[0], C[1], 30, Math.PI, dCA + 2 * Math.PI, c34.mid, 2))
   parts.push(geo34Txt(163, 252, '120°', 12, c34.mid))
   // exterior angle at C = 60 (arc from ray C->A to the eastward extension)
-  parts.push(geo34Arc(C[0], C[1], 48, dCA + 2 * Math.PI, 2 * Math.PI, c34.orange, 3))
+  parts.push(geo34Arc(C[0], C[1], 48, dCA + 2 * Math.PI, 2 * Math.PI, c34.orange, 2))
   parts.push(geo34Txt(248, 270, '60°', 13.5, c34.orange))
   // remote interior angles: 21.79 at A, 38.21 at B
   const dAB = Math.atan2(B[1] - A[1], B[0] - A[0]) // ray A->B
   const dAC = Math.atan2(C[1] - A[1], C[0] - A[0]) // ray A->C
-  parts.push(geo34Arc(A[0], A[1], 42, dAC, dAB, c34.tealInk, 2.2))
+  parts.push(geo34Arc(A[0], A[1], 42, dAC, dAB, c34.tealInk, 1.8))
   parts.push(`<text x="284" y="170" font-family="${f34}" font-size="12" fill="${c34.tealInk}" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke">21.79°</text>`)
   const dBA = Math.atan2(A[1] - B[1], A[0] - B[0]) // ray B->A
-  parts.push(geo34Arc(B[0], B[1], 46, dBA, 0, c34.tealInk, 2.2))
+  parts.push(geo34Arc(B[0], B[1], 46, dBA, 0, c34.tealInk, 1.8))
   parts.push(`<text x="122" y="286" font-family="${f34}" font-size="12" fill="${c34.tealInk}" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke">38.21°</text>`)
   // the sum-vs-each annotation (the exam-gold distinction)
   parts.push(geo34Txt(486, 120, 'exterior at C = 60°', 12.5, c34.ink))
@@ -3862,9 +3862,9 @@ const geo34I20 = (aria: string): string => {
   const B: [number, number] = [50, y0], C: [number, number] = [50 + 3 * s, y0], D: [number, number] = [50 + 8 * s, y0]
   const A: [number, number] = [50 + 5.5 * s, y0 - 4.330127 * s]
   // the extended base + the two triangles
-  parts.push(geo34Line(B[0], y0, D[0], y0, c34.ink, 2.6))
-  parts.push(geo34Poly([B, C, A], c34.green, 0.12, c34.green, 2.6))
-  parts.push(geo34Poly([C, D, A], c34.panel, 0.55, c34.amber, 2.4, '7 5'))
+  parts.push(geo34Line(B[0], y0, D[0], y0, c34.ink, 1.8))
+  parts.push(geo34Poly([B, C, A], c34.green, 0.12, c34.green, 1.8))
+  parts.push(geo34Poly([C, D, A], c34.panel, 0.55, c34.amber, 1.8, '7 5'))
   parts.push(geo34Dot(B[0], y0, c34.ink, 4) + geo34Dot(C[0], y0, c34.ink, 4) + geo34Dot(D[0], y0, c34.red, 4.5) + geo34Dot(A[0], A[1], c34.ink, 4))
   parts.push(geo34Txt(B[0] - 14, y0 + 18, 'B', 13, c34.ink))
   parts.push(geo34Txt(C[0], y0 + 18, 'C', 13, c34.ink))
@@ -3880,14 +3880,14 @@ const geo34I20 = (aria: string): string => {
   parts.push(geo34Tick(C[0], y0, D[0], y0, c34.red))
   // angle marks: 60 at D, 60 (CAD) and 81.79 (BAD) and 21.79 (BAC) at A
   const dDA = Math.atan2(A[1] - D[1], A[0] - D[0])
-  parts.push(geo34Arc(D[0], D[1], 40, Math.PI, dDA + 2 * Math.PI, c34.amber, 2.4))
+  parts.push(geo34Arc(D[0], D[1], 40, Math.PI, dDA + 2 * Math.PI, c34.amber, 1.8))
   parts.push(geo34Txt(323.6, 272.2, '60°', 12.5, c34.amber))
   const dAB = Math.atan2(B[1] - A[1], B[0] - A[0])
   const dAC = Math.atan2(C[1] - A[1], C[0] - A[0])
   const dAD = Math.atan2(D[1] - A[1], D[0] - A[0])
-  parts.push(geo34Arc(A[0], A[1], 34, dAD, dAC, c34.amber, 2.4))
+  parts.push(geo34Arc(A[0], A[1], 34, dAD, dAC, c34.amber, 1.8))
   parts.push(geo34Txt(A[0], A[1] + 46, '60°', 12.5, c34.amber))
-  parts.push(geo34Arc(A[0], A[1], 66, dAD, dAB, c34.orange, 2.6))
+  parts.push(geo34Arc(A[0], A[1], 66, dAD, dAB, c34.orange, 1.8))
   parts.push(geo34Txt(A[0] + 6, A[1] + 111, '81.79°', 12.5, c34.orange))
   parts.push(geo34Arc(A[0], A[1], 88, dAC, dAB, c34.tealInk, 2))
   parts.push(geo34Txt(A[0] + 56, A[1] - 27, '21.79°', 12, c34.tealInk, 'start'))
@@ -3912,7 +3912,7 @@ const geo34SolCollapse = (aria: string): string => {
   const a1 = Math.atan2(D[1] - C[1], D[0] - C[0])
   parts.push(geo34Arc(C[0], C[1], 5 * s, a0, a1, c34.red, 2, '5 4'))
   parts.push(geo34Poly([B, C, A], c34.red, 0.06, c34.red, 1.6, '4 4'))
-  parts.push(geo34Line(B[0], y0, D[0], y0, c34.red, 2.8))
+  parts.push(geo34Line(B[0], y0, D[0], y0, c34.red, 2))
   parts.push(geo34Dot(B[0], y0, c34.ink, 3.5) + geo34Dot(C[0], y0, c34.ink, 3.5) + geo34Dot(D[0], y0, c34.red, 4))
   parts.push(geo34Txt(B[0] - 11, y0 + 16, 'B', 12, c34.ink))
   parts.push(geo34Txt(C[0], y0 + 16, 'C', 12, c34.ink))
@@ -3933,13 +3933,13 @@ const geo34SolHinge = (aria: string): string => {
   const P1: [number, number] = [O[0] + R, O[1]]
   const T40: [number, number] = [O[0] + R * Math.cos(rad(40)), O[1] - R * Math.sin(rad(40))]
   const T60: [number, number] = [O[0] + R * Math.cos(rad(60)), O[1] - R * Math.sin(rad(60))]
-  parts.push(geo34Line(O[0], O[1], P1[0], P1[1], c34.green, 2.4))
-  parts.push(geo34Line(O[0], O[1], T40[0], T40[1], c34.amber, 2.2))
-  parts.push(geo34Line(O[0], O[1], T60[0], T60[1], c34.orange, 2.4))
-  parts.push(geo34Line(T40[0], T40[1], P1[0], P1[1], c34.amber, 2.2, '6 4'))
-  parts.push(geo34Line(T60[0], T60[1], P1[0], P1[1], c34.orange, 2.6))
+  parts.push(geo34Line(O[0], O[1], P1[0], P1[1], c34.green, 1.8))
+  parts.push(geo34Line(O[0], O[1], T40[0], T40[1], c34.amber, 1.8))
+  parts.push(geo34Line(O[0], O[1], T60[0], T60[1], c34.orange, 1.8))
+  parts.push(geo34Line(T40[0], T40[1], P1[0], P1[1], c34.amber, 1.8, '6 4'))
+  parts.push(geo34Line(T60[0], T60[1], P1[0], P1[1], c34.orange, 1.8))
   parts.push(geo34Arc(O[0], O[1], 32, 0, rad(-40), c34.amber, 2))
-  parts.push(geo34Arc(O[0], O[1], 46, 0, rad(-60), c34.orange, 2.2))
+  parts.push(geo34Arc(O[0], O[1], 46, 0, rad(-60), c34.orange, 1.8))
   parts.push(geo34Dot(O[0], O[1], c34.ink, 3.5) + geo34Dot(P1[0], P1[1], c34.ink, 3.5) + geo34Dot(T40[0], T40[1], c34.amber, 3.5) + geo34Dot(T60[0], T60[1], c34.orange, 3.5))
   parts.push(geo34Txt(O[0] - 12, O[1] + 5, 'O', 12, c34.ink))
   parts.push(geo34Txt(137, 196, '5', 12, c34.mid))
@@ -3959,9 +3959,9 @@ const geo34SolDetour = (aria: string): string => {
   const s = 26
   const P: [number, number] = [50, 190], R: [number, number] = [50 + 3 * s, 190 - 4 * s], Q: [number, number] = [50 + 8 * s, 190 - 4 * s]
   // the broken path P -> R -> Q (refused length) and the straight segment
-  parts.push(geo34Arrow(P[0], P[1], R[0], R[1], c34.red, 2.2))
-  parts.push(geo34Arrow(R[0], R[1], Q[0], Q[1], c34.red, 2.2))
-  parts.push(geo34Line(P[0], P[1], Q[0], Q[1], c34.green, 3))
+  parts.push(geo34Arrow(P[0], P[1], R[0], R[1], c34.red, 1.8))
+  parts.push(geo34Arrow(R[0], R[1], Q[0], Q[1], c34.red, 1.8))
+  parts.push(geo34Line(P[0], P[1], Q[0], Q[1], c34.green, 2))
   parts.push(geo34Dot(P[0], P[1], c34.ink, 4) + geo34Dot(R[0], R[1], c34.red, 4) + geo34Dot(Q[0], Q[1], c34.ink, 4))
   parts.push(geo34Txt(P[0] - 14, P[1] + 5, 'P', 12.5, c34.ink))
   parts.push(geo34Txt(R[0], R[1] - 12, 'R', 12.5, c34.red))
@@ -4790,7 +4790,7 @@ const geo35Txt = (
 
 const geo35Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c35.ink, w = 2.5, dash = '',
+  color = c35.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -4832,10 +4832,10 @@ const geo35Ceva = (): string => {
   const W = 640, H = 470
   const { X, Y, P } = geo35Frame(-1.6, 13.6, -1.6, 10.4, 8, 8, W - 16, H - 66)
   const parts: string[] = []
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.5" stroke-linejoin="round"/>`)
-  parts.push(geo35Line(X(gA[0]), Y(gA[1]), X(gD[0]), Y(gD[1]), c35.green, 2.3))
-  parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gE[0]), Y(gE[1]), c35.tealInk, 2.3))
-  parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(gF[0]), Y(gF[1]), c35.amber, 2.3))
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="1.8" stroke-linejoin="round"/>`)
+  parts.push(geo35Line(X(gA[0]), Y(gA[1]), X(gD[0]), Y(gD[1]), c35.green, 1.8))
+  parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gE[0]), Y(gE[1]), c35.tealInk, 1.8))
+  parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(gF[0]), Y(gF[1]), c35.amber, 1.8))
   parts.push(geo35Dot(X(gD[0]), Y(gD[1]), c35.green, 4.5) + geo35Dot(X(gE[0]), Y(gE[1]), c35.tealInk, 4.5) + geo35Dot(X(gF[0]), Y(gF[1]), c35.amber, 4.5))
   parts.push(`<circle cx="${X(gO[0]).toFixed(1)}" cy="${Y(gO[1]).toFixed(1)}" r="9" fill="${c35.orange}" fill-opacity="0.22"/>`)
   parts.push(geo35Dot(X(gO[0]), Y(gO[1]), c35.orange, 5.5))
@@ -4861,9 +4861,9 @@ const geo35Menelaus = (): string => {
   const W = 880, H = 560
   const { X, Y, P } = geo35Frame(-4, 30, -10.8, 10.8, 10, 8, W - 20, H - 82)
   const parts: string[] = []
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.5" stroke-linejoin="round"/>`)
-  parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gDm[0]), Y(gDm[1]), c35.faint, 2.2, '7 5')) // BC extended beyond B
-  parts.push(geo35Line(X(-2.8), Y(-(-2.8) / 2 + 3), X(27), Y(-27 / 2 + 3), c35.orange, 2.6)) // the transversal
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="1.8" stroke-linejoin="round"/>`)
+  parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gDm[0]), Y(gDm[1]), c35.faint, 1.8, '7 5')) // BC extended beyond B
+  parts.push(geo35Line(X(-2.8), Y(-(-2.8) / 2 + 3), X(27), Y(-27 / 2 + 3), c35.orange, 1.8)) // the transversal
   parts.push(geo35Dot(X(gDm[0]), Y(gDm[1]), c35.red, 5))
   parts.push(geo35Dot(X(gEm[0]), Y(gEm[1]), c35.green, 4.5) + geo35Dot(X(gFm[0]), Y(gFm[1]), c35.green, 4.5))
   parts.push(geo35Txt(X(gA[0]) - 12, Y(gA[1]) + 18, 'A', 13.5, c35.ink))
@@ -4896,7 +4896,7 @@ const geo35Telescope = (): string => {
   parts.push(tri(gO, gE, gA, c35.tealInk))
   parts.push(tri(gO, gA, gF, c35.amber))
   parts.push(tri(gO, gF, gB, c35.orange))
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="none" stroke="${c35.ink}" stroke-width="2.5" stroke-linejoin="round"/>`)
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="none" stroke="${c35.ink}" stroke-width="1.8" stroke-linejoin="round"/>`)
   parts.push(geo35Line(X(gA[0]), Y(gA[1]), X(gD[0]), Y(gD[1]), c35.ink, 1.6))
   parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gE[0]), Y(gE[1]), c35.ink, 1.6))
   parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(gF[0]), Y(gF[1]), c35.ink, 1.6))
@@ -4947,7 +4947,7 @@ const geo35Duality = (): string => {
     const { X, Y, P } = geo35Frame(-2.5, 27.5, -10, 10, 458, 52, 424, 330)
     parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2" stroke-linejoin="round"/>`)
     parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gDm[0]), Y(gDm[1]), c35.faint, 1.8, '6 4'))
-    parts.push(geo35Line(X(-2), Y(4), X(26), Y(-10), c35.orange, 2.4))
+    parts.push(geo35Line(X(-2), Y(4), X(26), Y(-10), c35.orange, 1.8))
     parts.push(geo35Dot(X(gDm[0]), Y(gDm[1]), c35.red, 4.5))
     parts.push(geo35Dot(X(gEm[0]), Y(gEm[1]), c35.ink, 4) + geo35Dot(X(gFm[0]), Y(gFm[1]), c35.ink, 4))
     parts.push(geo35Txt(X(gA[0]) - 10, Y(gA[1]) + 15, 'A', 12, c35.ink))
@@ -4968,10 +4968,10 @@ const geo35Land = (): string => {
   const W = 640, H = 470
   const { X, Y, P } = geo35Frame(-1.6, 13.6, -1.6, 10.4, 8, 8, W - 16, H - 66)
   const parts: string[] = []
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.5" stroke-linejoin="round"/>`)
-  parts.push(geo35Line(X(gA[0]), Y(gA[1]), X(gD[0]), Y(gD[1]), c35.green, 2.3))
-  parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gE[0]), Y(gE[1]), c35.tealInk, 2.3))
-  parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(gF[0]), Y(gF[1]), c35.amber, 2.3))
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="1.8" stroke-linejoin="round"/>`)
+  parts.push(geo35Line(X(gA[0]), Y(gA[1]), X(gD[0]), Y(gD[1]), c35.green, 1.8))
+  parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gE[0]), Y(gE[1]), c35.tealInk, 1.8))
+  parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(gF[0]), Y(gF[1]), c35.amber, 1.8))
   parts.push(geo35Dot(X(gD[0]), Y(gD[1]), c35.green, 4.5) + geo35Dot(X(gE[0]), Y(gE[1]), c35.tealInk, 4.5) + geo35Dot(X(gF[0]), Y(gF[1]), c35.amber, 4.5))
   parts.push(`<circle cx="${X(gO[0]).toFixed(1)}" cy="${Y(gO[1]).toFixed(1)}" r="9" fill="${c35.orange}" fill-opacity="0.22"/>`)
   parts.push(geo35Dot(X(gO[0]), Y(gO[1]), c35.orange, 5.5))
@@ -4993,9 +4993,9 @@ const geo35Slope = (): string => {
   const W = 880, H = 560
   const { X, Y, P } = geo35Frame(-4, 30, -10.8, 10.8, 10, 8, W - 20, H - 82)
   const parts: string[] = []
-  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="2.5" stroke-linejoin="round"/>`)
-  parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gDm[0]), Y(gDm[1]), c35.faint, 2.2, '7 5'))
-  parts.push(geo35Line(X(-2.8), Y(4.4), X(27), Y(-10.5), c35.orange, 2.6))
+  parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.22" stroke="${c35.ink}" stroke-width="1.8" stroke-linejoin="round"/>`)
+  parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gDm[0]), Y(gDm[1]), c35.faint, 1.8, '7 5'))
+  parts.push(geo35Line(X(-2.8), Y(4.4), X(27), Y(-10.5), c35.orange, 1.8))
   parts.push(geo35Dot(X(gDm[0]), Y(gDm[1]), c35.red, 5))
   parts.push(geo35Dot(X(gEm[0]), Y(gEm[1]), c35.green, 4.5) + geo35Dot(X(gFm[0]), Y(gFm[1]), c35.green, 4.5))
   parts.push(geo35Txt(X(gA[0]) - 12, Y(gA[1]) + 18, 'A', 13.5, c35.ink))
@@ -5023,7 +5023,7 @@ const geo35Strip = (): string => {
   parts.push(`<rect x="${xt(0)}" y="96" width="${xt(1) - xt(0)}" height="88" fill="${c35.green}" fill-opacity="0.18"/>`)
   parts.push(`<rect x="70" y="96" width="${xt(0) - 70}" height="88" fill="${c35.red}" fill-opacity="0.14"/>`)
   parts.push(`<rect x="${xt(1)}" y="96" width="${830 - xt(1)}" height="88" fill="${c35.red}" fill-opacity="0.14"/>`)
-  parts.push(geo35Line(70, yLine, 830, yLine, c35.ink, 2.4))
+  parts.push(geo35Line(70, yLine, 830, yLine, c35.ink, 1.8))
   parts.push(geo35Txt((70 + xt(0)) / 2, 118, 'outside \u2192 NEGATIVE', 11.5, c35.red))
   parts.push(geo35Txt((xt(0) + xt(1)) / 2, 118, 'between \u2192 POSITIVE', 11.5, c35.green))
   parts.push(geo35Txt((xt(1) + 830) / 2, 118, 'outside \u2192 NEGATIVE', 11.5, c35.red))
@@ -5058,8 +5058,8 @@ const geo35Complement = (): string => {
   parts.push(`<polygon points="${P(gA)} ${P(gB)} ${P(gC)}" fill="${c35.panel}" fill-opacity="0.2" stroke="${c35.ink}" stroke-width="2" stroke-linejoin="round"/>`)
   parts.push(geo35Line(X(gB[0]), Y(gB[1]), X(gDm[0]), Y(gDm[1]), c35.faint, 1.8, '6 4')) // BC beyond B
   parts.push(geo35Line(X(gC[0]), Y(gC[1]), X(D2[0]), Y(D2[1]), c35.faint, 1.8, '6 4')) // BC beyond C
-  parts.push(geo35Line(X(-2), Y(4), X(26), Y(-10), c35.orange, 2.4)) // y = -x/2 + 3
-  parts.push(geo35Line(X(-13), Y(19), X(13), Y(-7), c35.tealInk, 2.4)) // y = -x + 6
+  parts.push(geo35Line(X(-2), Y(4), X(26), Y(-10), c35.orange, 1.8)) // y = -x/2 + 3
+  parts.push(geo35Line(X(-13), Y(19), X(13), Y(-7), c35.tealInk, 1.8)) // y = -x + 6
   parts.push(geo35Dot(X(gDm[0]), Y(gDm[1]), c35.orange, 4.5))
   parts.push(geo35Dot(X(gEm[0]), Y(gEm[1]), c35.orange, 4) + geo35Dot(X(gFm[0]), Y(gFm[1]), c35.ink, 5))
   parts.push(geo35Dot(X(D2[0]), Y(D2[1]), c35.tealInk, 4.5) + geo35Dot(X(E2[0]), Y(E2[1]), c35.tealInk, 4))
@@ -5943,7 +5943,7 @@ const geo36Txt = (
 
 const geo36Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c36.ink, w = 2.5, dash = '',
+  color = c36.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -5964,7 +5964,7 @@ const geo36RightAngle = (x: number, y: number, dir: 1 | -1, color = c36.teal): s
   `<path d="M ${x} ${y} L ${x + 12 * dir} ${y} L ${x + 12 * dir} ${y - 12}" fill="none" stroke="${color}" stroke-width="1.6"/>`
 
 /** a short vertical position tick on a horizontal line */
-const geo36Tick = (x: number, y: number, color: string, h = 12, w = 2.4): string =>
+const geo36Tick = (x: number, y: number, color: string, h = 12, w = 1.8): string =>
   geo36Line(x, y - h / 2, x, y + h / 2, color, w)
 
 /* ------------------------------------------------------------------ */
@@ -5981,11 +5981,11 @@ const geo36F1 = (): string => {
   const B = geo36W1(0, 0), C = geo36W1(14, 0), A = geo36W1(9, 12)
   const D = geo36W1(6, 0), F = geo36W1(9, 0)
   const parts: string[] = []
-  parts.push(geo36Line(60, 390, 470, 390, c36.ink, 2.5))
-  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 2.5))
-  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.ink, 2.5))
+  parts.push(geo36Line(60, 390, 470, 390, c36.ink, 1.8))
+  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 1.8))
+  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.ink, 1.8))
   parts.push(geo36Line(A[0], A[1], F[0], F[1], c36.teal, 2, '6 5'))
-  parts.push(geo36Line(A[0], A[1], D[0], D[1], c36.orange, 2.7))
+  parts.push(geo36Line(A[0], A[1], D[0], D[1], c36.orange, 2))
   parts.push(geo36RightAngle(F[0], F[1], 1))
   parts.push(geo36Dot(B[0], B[1], c36.ink, 4) + geo36Dot(C[0], C[1], c36.ink, 4) + geo36Dot(A[0], A[1], c36.ink, 4.5))
   parts.push(geo36Dot(D[0], D[1], c36.orange, 4.5) + geo36Dot(F[0], F[1], c36.teal, 4))
@@ -6013,12 +6013,12 @@ const geo36F2 = (): string => {
   const B = geo36W2(0, 0), C = geo36W2(14, 0), A = geo36W2(9, 12)
   const M = geo36W2(7, 0), T = geo36W2(7.5, 0), F = geo36W2(9, 0)
   const parts: string[] = []
-  parts.push(geo36Line(96, 390, 508, 390, c36.ink, 2.5))
-  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 2.4))
-  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.ink, 2.4))
-  parts.push(geo36Line(A[0], A[1], M[0], M[1], c36.orange, 2.6))
-  parts.push(geo36Line(A[0], A[1], T[0], T[1], c36.amber, 2.6))
-  parts.push(geo36Line(A[0], A[1], F[0], F[1], c36.teal, 2.6))
+  parts.push(geo36Line(96, 390, 508, 390, c36.ink, 1.8))
+  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 1.8))
+  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.ink, 1.8))
+  parts.push(geo36Line(A[0], A[1], M[0], M[1], c36.orange, 1.8))
+  parts.push(geo36Line(A[0], A[1], T[0], T[1], c36.amber, 1.8))
+  parts.push(geo36Line(A[0], A[1], F[0], F[1], c36.teal, 1.8))
   parts.push(geo36RightAngle(F[0], F[1], 1))
   parts.push(geo36Dot(M[0], M[1], c36.orange, 4.5) + geo36Dot(T[0], T[1], c36.amber, 4.5) + geo36Dot(F[0], F[1], c36.teal, 4.5))
   parts.push(geo36Dot(A[0], A[1], c36.ink, 4.5) + geo36Dot(B[0], B[1], c36.ink, 4) + geo36Dot(C[0], C[1], c36.ink, 4))
@@ -6032,11 +6032,11 @@ const geo36F2 = (): string => {
   parts.push(geo36Txt(414, 204, 'b = 13', 12.5, c36.ink, 'start'))
   parts.push(geo36Rect(30, 56, 236, 118, c36.panel, c36.green))
   parts.push(geo36Txt(148, 78, 'FROM VERTEX A', 12.5, c36.ink, 'middle', '700'))
-  parts.push(geo36Line(44, 98, 68, 98, c36.orange, 3))
+  parts.push(geo36Line(44, 98, 68, 98, c36.orange, 2))
   parts.push(geo36Txt(76, 102, 'median: 2\u221a37 \u2248 12.17', 11.5, c36.ink, 'start'))
-  parts.push(geo36Line(44, 122, 68, 122, c36.amber, 3))
+  parts.push(geo36Line(44, 122, 68, 122, c36.amber, 2))
   parts.push(geo36Txt(76, 126, 'bisector: \u221a146.25 \u2248 12.09', 11.5, c36.ink, 'start'))
-  parts.push(geo36Line(44, 146, 68, 146, c36.teal, 3))
+  parts.push(geo36Line(44, 146, 68, 146, c36.teal, 2))
   parts.push(geo36Txt(76, 150, 'altitude: 12 (exact)', 11.5, c36.ink, 'start'))
   parts.push(geo36Txt(330, 30, 'THE THREE-CEVIAN COMPARISON FROM VERTEX A', 13, c36.ink, 'middle', '700'))
   // the magnified foot strip: m in [5.5, 10.5] mapped to [150, 610]
@@ -6062,12 +6062,12 @@ const geo36F3 = (): string => {
   const M = geo36W1(7, 0), N = geo36W1(11.5, 6), P = geo36W1(4.5, 6)
   const G = geo36W1(23 / 3, 4)
   const parts: string[] = []
-  parts.push(geo36Line(B[0], B[1], C[0], C[1], c36.ink, 2.5))
-  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 2.5))
-  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.ink, 2.5))
-  parts.push(geo36Line(A[0], A[1], M[0], M[1], c36.green, 2.4))
-  parts.push(geo36Line(B[0], B[1], N[0], N[1], c36.green, 2.4))
-  parts.push(geo36Line(C[0], C[1], P[0], P[1], c36.green, 2.4))
+  parts.push(geo36Line(B[0], B[1], C[0], C[1], c36.ink, 1.8))
+  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 1.8))
+  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.ink, 1.8))
+  parts.push(geo36Line(A[0], A[1], M[0], M[1], c36.green, 1.8))
+  parts.push(geo36Line(B[0], B[1], N[0], N[1], c36.green, 1.8))
+  parts.push(geo36Line(C[0], C[1], P[0], P[1], c36.green, 1.8))
   parts.push(geo36Dot(A[0], A[1], c36.ink, 4.5) + geo36Dot(B[0], B[1], c36.ink, 4) + geo36Dot(C[0], C[1], c36.ink, 4))
   parts.push(geo36Dot(M[0], M[1], c36.green, 4) + geo36Dot(N[0], N[1], c36.green, 4) + geo36Dot(P[0], P[1], c36.green, 4))
   parts.push(geo36Dot(G[0], G[1], c36.orange, 5.5))
@@ -6096,13 +6096,13 @@ const geo36F4 = (): string => {
   const my = (v: number): number => 380 - (v - 130) * (320 / 105)
   const parts: string[] = []
   // axes
-  parts.push(geo36Line(90, 380, 640, 380, c36.ink, 2.2))
-  parts.push(geo36Line(mx(0), 380, mx(0), 52, c36.ink, 2.2))
+  parts.push(geo36Line(90, 380, 640, 380, c36.ink, 1.8))
+  parts.push(geo36Line(mx(0), 380, mx(0), 52, c36.ink, 1.8))
   for (let m = 0; m <= 14; m += 2) {
     parts.push(geo36Tick(mx(m), 380, c36.ink, 8, 1.8))
     parts.push(geo36Txt(mx(m), 398, String(m), 11, c36.mid))
   }
-  parts.push(geo36Tick(mx(9), 380, c36.teal, 10, 2.2))
+  parts.push(geo36Tick(mx(9), 380, c36.teal, 10, 1.8))
   parts.push(geo36Txt(mx(9), 398, '9', 11, c36.teal))
   for (const v of [140, 160, 180, 200, 220]) {
     parts.push(geo36Line(mx(0) - 6, my(v), mx(0), my(v), c36.mid, 1.4))
@@ -6113,7 +6113,7 @@ const geo36F4 = (): string => {
   // the parabola d² = 144 + (m − 9)²
   const pts: string[] = []
   for (let m = -0.5; m <= 14.5001; m += 0.5) pts.push(`${mx(m).toFixed(1)},${my(144 + (m - 9) ** 2).toFixed(1)}`)
-  parts.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c36.orange}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`)
+  parts.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c36.orange}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`)
   // twin-value line at d² = 169
   parts.push(geo36Line(mx(4), my(169), mx(14), my(169), c36.amber, 2, '7 5'))
   parts.push(geo36Txt(430, 250, 'd = 13 at m = 4 and at m = 14 (the side b)', 11.5, c36.amber))
@@ -6153,10 +6153,10 @@ const geo36S1 = (): string => {
   const D: [number, number] = [166, 378]
   const parts: string[] = []
   parts.push(`<polygon points="${A[0]},${A[1]} ${D[0]},${D[1]} ${C[0]},${C[1]}" fill="${c36.panel}" fill-opacity="0.5"/>`)
-  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 2.4))
-  parts.push(geo36Line(B[0], B[1], C[0], C[1], c36.ink, 2.4))
-  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.amber, 2.7))
-  parts.push(geo36Line(A[0], A[1], D[0], D[1], c36.orange, 2.7))
+  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 1.8))
+  parts.push(geo36Line(B[0], B[1], C[0], C[1], c36.ink, 1.8))
+  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.amber, 2))
+  parts.push(geo36Line(A[0], A[1], D[0], D[1], c36.orange, 2))
   parts.push(geo36Dot(A[0], A[1], c36.ink, 4.5) + geo36Dot(B[0], B[1], c36.ink, 4) + geo36Dot(C[0], C[1], c36.ink, 4))
   parts.push(geo36Dot(D[0], D[1], c36.orange, 4.5))
   parts.push(geo36Txt(A[0], A[1] - 16, 'A', 13.5, c36.ink))
@@ -6182,11 +6182,11 @@ const geo36S2 = (): string => {
   const M: [number, number] = [238, 390]
   const G: [number, number] = [254, 294]
   const parts: string[] = []
-  parts.push(geo36Line(B[0], B[1], C[0], C[1], c36.ink, 2.4))
-  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 2.4))
-  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.ink, 2.4))
-  parts.push(geo36Line(A[0], A[1], M[0], M[1], c36.green, 2.6))
-  parts.push(geo36Line(A[0], A[1], G[0], G[1], c36.orange, 3))
+  parts.push(geo36Line(B[0], B[1], C[0], C[1], c36.ink, 1.8))
+  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 1.8))
+  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.ink, 1.8))
+  parts.push(geo36Line(A[0], A[1], M[0], M[1], c36.green, 1.8))
+  parts.push(geo36Line(A[0], A[1], G[0], G[1], c36.orange, 2))
   parts.push(geo36Dot(A[0], A[1], c36.ink, 4.5) + geo36Dot(B[0], B[1], c36.ink, 4) + geo36Dot(C[0], C[1], c36.ink, 4))
   parts.push(geo36Dot(M[0], M[1], c36.green, 4) + geo36Dot(G[0], G[1], c36.orange, 5))
   parts.push(geo36Txt(A[0], A[1] - 14, 'A', 13.5, c36.ink))
@@ -6209,10 +6209,10 @@ const geo36S3 = (): string => {
   const B: [number, number] = [60, 380], C: [number, number] = [320, 380], A: [number, number] = [190, 68]
   const F: [number, number] = [190, 380]
   const parts: string[] = []
-  parts.push(geo36Line(B[0], B[1], C[0], C[1], c36.ink, 2.5))
-  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 2.5))
-  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.ink, 2.5))
-  parts.push(geo36Line(A[0], A[1], F[0], F[1], c36.green, 2.8))
+  parts.push(geo36Line(B[0], B[1], C[0], C[1], c36.ink, 1.8))
+  parts.push(geo36Line(B[0], B[1], A[0], A[1], c36.ink, 1.8))
+  parts.push(geo36Line(C[0], C[1], A[0], A[1], c36.ink, 1.8))
+  parts.push(geo36Line(A[0], A[1], F[0], F[1], c36.green, 2))
   parts.push(geo36RightAngle(F[0], F[1], 1))
   parts.push(geo36Dot(A[0], A[1], c36.ink, 4.5) + geo36Dot(B[0], B[1], c36.ink, 4) + geo36Dot(C[0], C[1], c36.ink, 4))
   parts.push(geo36Dot(F[0], F[1], c36.green, 4.5))
@@ -6244,11 +6244,11 @@ const geo36S4 = (): string => {
   const B: [number, number] = [90, 390], C: [number, number] = [222, 390], A: [number, number] = [90, 214]
   const T: [number, number] = [148.7, 390], M: [number, number] = [156, 390]
   const parts: string[] = []
-  parts.push(geo36Line(B[0], B[1], C[0], C[1], c36.ink, 2.4))
-  parts.push(geo36Line(A[0], A[1], C[0], C[1], c36.ink, 2.4))
-  parts.push(geo36Line(A[0], A[1], B[0], B[1], c36.teal, 2.8))
-  parts.push(geo36Line(A[0], A[1], T[0], T[1], c36.amber, 2.6))
-  parts.push(geo36Line(A[0], A[1], M[0], M[1], c36.orange, 2.6))
+  parts.push(geo36Line(B[0], B[1], C[0], C[1], c36.ink, 1.8))
+  parts.push(geo36Line(A[0], A[1], C[0], C[1], c36.ink, 1.8))
+  parts.push(geo36Line(A[0], A[1], B[0], B[1], c36.teal, 2))
+  parts.push(geo36Line(A[0], A[1], T[0], T[1], c36.amber, 1.8))
+  parts.push(geo36Line(A[0], A[1], M[0], M[1], c36.orange, 1.8))
   parts.push(geo36RightAngle(B[0], B[1], 1))
   parts.push(geo36Dot(A[0], A[1], c36.ink, 4.5) + geo36Dot(B[0], B[1], c36.teal, 4.5) + geo36Dot(C[0], C[1], c36.ink, 4))
   parts.push(geo36Dot(T[0], T[1], c36.amber, 4.5) + geo36Dot(M[0], M[1], c36.orange, 4.5))
@@ -6260,11 +6260,11 @@ const geo36S4 = (): string => {
   parts.push(geo36Txt(156, 436, 'a = 3', 12, c36.ink))
   parts.push(geo36Rect(250, 140, 292, 128, c36.panel, c36.green))
   parts.push(geo36Txt(396, 162, 'FROM VERTEX A', 12, c36.ink, 'middle', '700'))
-  parts.push(geo36Line(264, 184, 288, 184, c36.teal, 3))
+  parts.push(geo36Line(264, 184, 288, 184, c36.teal, 2))
   parts.push(geo36Txt(296, 188, 'altitude = 4 (to B)', 11.5, c36.ink, 'start'))
-  parts.push(geo36Line(264, 212, 288, 212, c36.amber, 3))
+  parts.push(geo36Line(264, 212, 288, 212, c36.amber, 2))
   parts.push(geo36Txt(296, 216, 'bisector = 4\u221a10/3 \u2248 4.22 (to T)', 11.5, c36.ink, 'start'))
-  parts.push(geo36Line(264, 240, 288, 240, c36.orange, 3))
+  parts.push(geo36Line(264, 240, 288, 240, c36.orange, 2))
   parts.push(geo36Txt(296, 244, 'median = \u221a73/2 \u2248 4.27 (to M)', 11.5, c36.ink, 'start'))
   parts.push(geo36Txt(280, 30, 'A RIGHT-ANGLE COMPARISON', 13, c36.ink, 'middle', '700'))
   // the magnified foot strip: m in [-0.3, 3.3] mapped to [80, 500]

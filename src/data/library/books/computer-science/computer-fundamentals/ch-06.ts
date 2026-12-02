@@ -172,7 +172,7 @@ const cf61TopoSvg = (): string => {
       const xs = Array.from({ length: 6 }, (_, i) => x0 + 26 + i * 24)
       xs.forEach((x) => s.push(`<line x1="${x}" y1="106" x2="${x}" y2="${cy}" stroke="${c61.ink}" stroke-width="1.6"/>`))
       xs.forEach((x) => s.push(`<rect x="${x - 6}" y="94" width="12" height="12" rx="2" fill="${c61.white}" stroke="${c61.ink}" stroke-width="1.8"/>`))
-      s.push(`<line x1="${bx0}" y1="${cy}" x2="${bx1}" y2="${cy}" stroke="${c61.conn}" stroke-width="2.5"/>`)
+      s.push(`<line x1="${bx0}" y1="${cy}" x2="${bx1}" y2="${cy}" stroke="${c61.conn}" stroke-width="1.8"/>`)
       s.push(`<circle cx="${bx0}" cy="${cy}" r="4" fill="${c61.accent}"/>`)
       s.push(`<circle cx="${bx1}" cy="${cy}" r="4" fill="${c61.accent}"/>`)
     } else {
@@ -391,7 +391,7 @@ const cf61FailSvg = (): string => {
   const mp = ptsAt(561, 138)
   for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) {
     const dead = i === 0 && j === 1
-    s.push(`<line x1="${mp[i][0]}" y1="${mp[i][1]}" x2="${mp[j][0]}" y2="${mp[j][1]}" stroke="${dead ? c61.warn : c61.conn}" stroke-width="${dead ? 2.2 : 1.1}"${dead ? ' stroke-dasharray="5 4"' : ''}/>`)
+    s.push(`<line x1="${mp[i][0]}" y1="${mp[i][1]}" x2="${mp[j][0]}" y2="${mp[j][1]}" stroke="${dead ? c61.warn : c61.conn}" stroke-width="${dead ? 1.8 : 1.1}"${dead ? ' stroke-dasharray="5 4"' : ''}/>`)
   }
   mp.forEach((p) => s.push(`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c61.white}" stroke="${c61.ink}" stroke-width="1.8"/>`))
   s.push(cf61T(561, 204, 9.5, c61.tealInk, 'middle', 'one link dies -> traffic reroutes'))
@@ -3107,7 +3107,7 @@ function cf6RTimelineSvg(): string {
   s += cf6RLine(xB, 100, xB, 112, cf6RC.ink, 2)
   s += cf6RT((xA + xB) / 2, 90, 'THE WHOLE SPAN: 1969 -> 1995 = 26 YEARS', 13, cf6RC.ink, 'middle', '700')
   /* the axis */
-  s += cf6RLine(70, Y, 900, Y, cf6RC.ink, 2.5)
+  s += cf6RLine(70, Y, 900, Y, cf6RC.ink, 1.8)
   /* gap labels on the arrows (adjacent beats) */
   const gapLabels: [number, number, string][] = [
     [x(1969.8), x(1983.0), '14 yrs'],
@@ -3257,7 +3257,7 @@ function cf6RTopoDrillSvg(): string {
     {
       name: 'BUS', formula: 'bus: 1 backbone', count: 'at n = 10: 1 link', note1: 'cheap, but the', note2: 'collisions are shared',
       draw: (cx: number, cy: number): string => {
-        let out = cf6RLine(cx - 46, cy, cx + 46, cy, cf6RC.teal, 3)
+        let out = cf6RLine(cx - 46, cy, cx + 46, cy, cf6RC.teal, 2)
         for (let i = 0; i < 6; i++) {
           const px = cx - 37 + i * 14.8
           const py = i % 2 === 0 ? cy - 22 : cy + 22

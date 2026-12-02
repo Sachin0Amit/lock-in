@@ -39,13 +39,13 @@ const fchem2ASvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fATxt = (x: number, y: number, s: string, size = 13, color = fcA.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fB2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fALine = (x1: number, y1: number, x2: number, y2: number, color = fcA.ink, w = 2.5, dash = ''): string =>
+const fALine = (x1: number, y1: number, x2: number, y2: number, color = fcA.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fACircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fAArrow = (x1: number, y1: number, x2: number, y2: number, color = fcA.ink, w = 2.5): string =>
+const fAArrow = (x1: number, y1: number, x2: number, y2: number, color = fcA.ink, w = 1.8): string =>
   fALine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -56,13 +56,13 @@ const fchem2BSvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fBTxt = (x: number, y: number, s: string, size = 13, color = fcB.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fC2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fBLine = (x1: number, y1: number, x2: number, y2: number, color = fcB.ink, w = 2.5, dash = ''): string =>
+const fBLine = (x1: number, y1: number, x2: number, y2: number, color = fcB.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fBBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fBCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fBArrow = (x1: number, y1: number, x2: number, y2: number, color = fcB.ink, w = 2.5): string =>
+const fBArrow = (x1: number, y1: number, x2: number, y2: number, color = fcB.ink, w = 1.8): string =>
   fBLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -73,13 +73,13 @@ const fchem2CSvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fCTxt = (x: number, y: number, s: string, size = 13, color = fcC.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fD2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fCLine = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 2.5, dash = ''): string =>
+const fCLine = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fCBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fCCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fCArrow = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 2.5): string =>
+const fCArrow = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 1.8): string =>
   fCLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -90,13 +90,13 @@ const fchem2DSvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fDTxt = (x: number, y: number, s: string, size = 13, color = fcD.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fE2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fDLine = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 2.5, dash = ''): string =>
+const fDLine = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fDBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fDCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fDArrow = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 2.5): string =>
+const fDArrow = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 1.8): string =>
   fDLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -107,13 +107,13 @@ const fchem2ESvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fETxt = (x: number, y: number, s: string, size = 13, color = fcE.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fF2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fELine = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 2.5, dash = ''): string =>
+const fELine = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fEBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fECircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fEArrow = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 2.5): string =>
+const fEArrow = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 1.8): string =>
   fELine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -124,13 +124,13 @@ const fchem2FSvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fFTxt = (x: number, y: number, s: string, size = 13, color = fcF.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fG2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fFLine = (x1: number, y1: number, x2: number, y2: number, color = fcF.ink, w = 2.5, dash = ''): string =>
+const fFLine = (x1: number, y1: number, x2: number, y2: number, color = fcF.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fFBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fFCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fFArrow = (x1: number, y1: number, x2: number, y2: number, color = fcF.ink, w = 2.5): string =>
+const fFArrow = (x1: number, y1: number, x2: number, y2: number, color = fcF.ink, w = 1.8): string =>
   fFLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -141,13 +141,13 @@ const fchemRSvg2 = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fRTxt = (x: number, y: number, s: string, size = 13, color = fcR.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fR2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fRLine = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 2.5, dash = ''): string =>
+const fRLine = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fRBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fRCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fRArrow = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 2.5): string =>
+const fRArrow = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 1.8): string =>
   fRLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonFchem201: Lesson = {
@@ -498,7 +498,7 @@ export const lessonFchem202: Lesson = {
     { kind: 'para', text: 'The patterns that emerged were called laws, and the word means something narrower here than it does in court. A law of chemical combination is a summary of thousands of weighings that never found a counterexample: whatever you combine, whatever the scale, whatever the source of the sample, the pattern holds. But each of these laws did more than summarise. Each one forced a move on the picture of matter — a step chemists would rather not have taken, because every step pointed toward invisible particles behaving with bookkeeping precision. The four laws of this lesson are best read as one story told in four squeezes, each tightening the case for the atom. The timeline below sets the five voices in order; keep it open as you read.' },
     { kind: 'figure', caption: 'The combination laws arrived as one story: Lavoisier\u2019s balances closed the mass ledger, Proust fixed the compound recipe, Dalton read whole atoms out of multiple ratios, Gay-Lussac heard volumes counting, and Avogadro told the century what a gas volume counts.', svg: fchem2BSvg(760, 300, 'Timeline of the combination laws from Lavoisier through Proust, Dalton and Gay-Lussac to Avogadro, with one claim box each', [
       fBTxt(380, 30, 'The combination laws on one timeline', 13, fcB.ink, 'middle', '700'),
-      fBArrow(40, 150, 724, 150, fcB.tealInk, 2.5),
+      fBArrow(40, 150, 724, 150, fcB.tealInk, 1.8),
       fBCircle(100, 150, 5, fcB.amber, fcB.ink, 1.5),
       fBCircle(230, 150, 5, fcB.amber, fcB.ink, 1.5),
       fBCircle(360, 150, 5, fcB.amber, fcB.ink, 1.5),
@@ -637,7 +637,7 @@ export const lessonFchem202: Lesson = {
       fBBox(280, 52, 90, 56, fcB.panel2, fcB.orange),
       fBTxt(325, 80, 'O2', 13, fcB.amber, 'middle', '700'),
       fBTxt(325, 97, '1 vol', 10, fcB.ink),
-      fBArrow(378, 80, 428, 80, fcB.ink, 2.5),
+      fBArrow(378, 80, 428, 80, fcB.ink, 1.8),
       fBBox(438, 52, 90, 56, fcB.white, fcB.tealInk),
       fBTxt(483, 80, 'steam', 13, fcB.tealInk, 'middle', '700'),
       fBTxt(483, 97, '1 vol', 10, fcB.ink),
@@ -661,7 +661,7 @@ export const lessonFchem202: Lesson = {
       fBBox(390, 182, 90, 56, fcB.panel, fcB.amber),
       fBTxt(435, 210, 'H2', 13, fcB.tealInk, 'middle', '700'),
       fBTxt(435, 227, '1 vol', 10, fcB.ink),
-      fBArrow(488, 210, 538, 210, fcB.ink, 2.5),
+      fBArrow(488, 210, 538, 210, fcB.ink, 1.8),
       fBBox(548, 182, 90, 56, fcB.white, fcB.tealInk),
       fBTxt(593, 210, 'ammonia', 12.5, fcB.tealInk, 'middle', '700'),
       fBTxt(593, 227, '1 vol', 10, fcB.ink),
@@ -749,7 +749,7 @@ export const lessonFchem202: Lesson = {
           answer: '92.6 g of mercury + 7.4 g of oxygen; 92.6 + 7.4 = 100.0 g on both sides — the closed ledger demonstrates the law of conservation of mass.',
           figures: [{ caption: 'The mercuric-oxide ledger drawn as a two-pan balance: 100.0 g of HgO taken on one pan levels against 92.6 g of mercury plus 7.4 g of oxygen on the other.', svg: fchem2BSvg(560, 220, 'Two-pan balance showing 100.0 g of HgO on one pan levelling 92.6 g of mercury plus 7.4 g of oxygen on the other', [
             fBTxt(280, 30, 'the ledger closes: 100.0 g in, 100.0 g out', 12.5, fcB.ink, 'middle', '700'),
-            fBLine(80, 72, 480, 72, fcB.ink, 3),
+            fBLine(80, 72, 480, 72, fcB.ink, 2),
             fBLine(280, 74, 262, 104, fcB.amber, 2),
             fBLine(280, 74, 298, 104, fcB.amber, 2),
             fBLine(262, 104, 298, 104, fcB.amber, 2),
@@ -793,7 +793,7 @@ export const lessonFchem202: Lesson = {
             fBCircle(268, 78, 11, fcB.panel, fcB.tealInk, 1.5),
             fBTxt(232, 82, 'O', 11, fcB.tealInk, 'middle', '700'),
             fBTxt(268, 82, 'O', 11, fcB.tealInk, 'middle', '700'),
-            fBArrow(300, 78, 348, 78, fcB.ink, 2.5),
+            fBArrow(300, 78, 348, 78, fcB.ink, 1.8),
             fBLine(394, 72, 407, 64, fcB.ink, 1.5),
             fBLine(394, 84, 407, 92, fcB.ink, 1.5),
             fBCircle(385, 78, 11, fcB.panel, fcB.tealInk, 1.5),
@@ -910,13 +910,13 @@ export const lessonFchem203: Lesson = {
       fCBox(470, 180, 136, 60, fcC.panel2, fcC.teal, 8),
       fCTxt(538, 204, 'VOLUME (L)', 13, fcC.teal, 'middle', '700'),
       fCTxt(538, 224, 'litres of gas at STP', 10, fcC.ink),
-      fCArrow(280, 310, 280, 246, fcC.ink, 2.5),
-      fCArrow(280, 174, 280, 110, fcC.ink, 2.5),
+      fCArrow(280, 310, 280, 246, fcC.ink, 1.8),
+      fCArrow(280, 174, 280, 110, fcC.ink, 1.8),
       fCTxt(266, 270, 'climb: ÷ M (g/mol)', 10.5, fcC.ink, 'end'),
       fCTxt(266, 290, 'descend: × M', 10.5, fcC.orange, 'end'),
       fCTxt(266, 134, 'climb: × 6.022e23', 10.5, fcC.tealInk, 'end'),
       fCTxt(266, 154, 'descend: ÷ 6.022e23', 10.5, fcC.ink, 'end'),
-      fCArrow(384, 210, 466, 210, fcC.teal, 2.5),
+      fCArrow(384, 210, 466, 210, fcC.teal, 1.8),
       fCTxt(425, 192, 'gas: × 22.4', 10.5, fcC.teal, 'middle'),
       fCTxt(425, 232, 'back: ÷ 22.4', 10.5, fcC.ink, 'middle'),
       fCTxt(280, 412, 'M = molar mass (g/mol) · the Avogadro constant is 6.022e23 per mol', 10.5, fcC.ink, 'middle'),
@@ -1212,9 +1212,9 @@ export const lessonFchem204: Lesson = {
       fDBox(205, 92, 165, 64, fcD.panel, fcD.tealInk),
       fDBox(394, 92, 165, 64, fcD.panel, fcD.amber),
       fDBox(583, 92, 165, 64, fcD.panel2, fcD.orange),
-      fDArrow(186, 124, 200, 124, fcD.orange, 3),
-      fDArrow(375, 124, 389, 124, fcD.orange, 3),
-      fDArrow(564, 124, 578, 124, fcD.orange, 3),
+      fDArrow(186, 124, 200, 124, fcD.orange, 2),
+      fDArrow(375, 124, 389, 124, fcD.orange, 2),
+      fDArrow(564, 124, 578, 124, fcD.orange, 2),
       fDTxt(98, 118, 'Balanced equation', 12, fcD.ink, 'middle', '700'),
       fDTxt(98, 140, 'CH4 + 2O2 → CO2 + 2H2O', 10, fcD.tealInk),
       fDTxt(287, 118, 'Read coefficients', 12, fcD.ink, 'middle', '700'),
@@ -1485,15 +1485,15 @@ export const lessonFchem204: Lesson = {
             fDBox(16, 40, 160, 56, fcD.white, fcD.tealInk),
             fDBox(200, 40, 160, 56, fcD.panel, fcD.tealInk),
             fDBox(384, 40, 160, 56, fcD.panel2, fcD.orange),
-            fDArrow(180, 68, 196, 68, fcD.orange, 3),
-            fDArrow(364, 68, 380, 68, fcD.orange, 3),
+            fDArrow(180, 68, 196, 68, fcD.orange, 2),
+            fDArrow(364, 68, 380, 68, fcD.orange, 2),
             fDTxt(96, 62, 'C3H8 on hand', 12, fcD.ink, 'middle', '700'),
             fDTxt(96, 82, '11.0 g = 0.25 mol', 10, fcD.tealInk),
             fDTxt(280, 62, 'ratio 1 : 5 : 3', 12, fcD.ink, 'middle', '700'),
             fDTxt(280, 82, 'O2 = 0.25 × 5 = 1.25 mol', 10, fcD.tealInk),
             fDTxt(464, 62, 'price the oxygen', 12, fcD.ink, 'middle', '700'),
             fDTxt(464, 82, '1.25 × 32.00 = 40.0 g', 10, fcD.orange),
-            fDArrow(280, 100, 280, 124, fcD.amber, 3),
+            fDArrow(280, 100, 280, 124, fcD.amber, 2),
             fDBox(180, 128, 280, 52, fcD.panel, fcD.amber, 10),
             fDTxt(320, 150, 'the CO2 leg rides 1 : 3', 10.5, fcD.amber, 'middle', '700'),
             fDTxt(320, 170, '0.25 × 3 = 0.75 mol = 33.0 g', 10, fcD.ink),
@@ -1655,24 +1655,24 @@ export const lessonFchem205: Lesson = {
     { kind: 'figure', caption: 'Molarity versus molality under warming: the solution side expands its litre so M drifts, while the solvent-side kilogram cannot move and m holds steady.', svg: fchem2ESvg(760, 300, 'Two beakers warmed side by side: the solution side shows its liquid level rising so molarity drifts down, while the molality side counts kilograms of solvent which cannot expand', [
       fETxt(145, 44, 'Molarity reads the volume', 12.5, fcE.orange, 'middle', '700'),
       fETxt(615, 44, 'Molality reads the mass', 12.5, fcE.tealInk, 'middle', '700'),
-      fEArrow(145, 56, 145, 78, fcE.red, 2.5),
-      fEArrow(615, 56, 615, 78, fcE.red, 2.5),
+      fEArrow(145, 56, 145, 78, fcE.red, 1.8),
+      fEArrow(615, 56, 615, 78, fcE.red, 1.8),
       fETxt(380, 70, 'warm both solutions', 11, fcE.red, 'middle', '700'),
-      fELine(70, 80, 70, 240, fcE.ink, 3),
-      fELine(220, 80, 220, 240, fcE.ink, 3),
-      fELine(70, 240, 220, 240, fcE.ink, 3),
+      fELine(70, 80, 70, 240, fcE.ink, 2),
+      fELine(220, 80, 220, 240, fcE.ink, 2),
+      fELine(70, 240, 220, 240, fcE.ink, 2),
       fEBox(73, 130, 144, 107, fcE.faint, fcE.tealInk, 4),
       fELine(73, 150, 217, 150, fcE.tealInk, 2, '6 4'),
-      fELine(73, 130, 217, 130, fcE.orange, 2.5),
+      fELine(73, 130, 217, 130, fcE.orange, 1.8),
       fETxt(228, 128, 'level rises:', 10, fcE.orange, 'start', '700'),
       fETxt(228, 144, 'volume grows,', 10, fcE.orange, 'start'),
       fETxt(228, 160, 'M drifts down', 10, fcE.orange, 'start'),
       fETxt(228, 180, 'old level (dashed)', 10, fcE.tealInk, 'start'),
-      fELine(540, 80, 540, 240, fcE.ink, 3),
-      fELine(690, 80, 690, 240, fcE.ink, 3),
-      fELine(540, 240, 690, 240, fcE.ink, 3),
+      fELine(540, 80, 540, 240, fcE.ink, 2),
+      fELine(690, 80, 690, 240, fcE.ink, 2),
+      fELine(540, 240, 690, 240, fcE.ink, 2),
       fEBox(543, 150, 144, 87, fcE.panel, fcE.amber, 4),
-      fELine(543, 150, 677, 150, fcE.tealInk, 2.5),
+      fELine(543, 150, 677, 150, fcE.tealInk, 1.8),
       fETxt(532, 128, 'level never', 10, fcE.tealInk, 'end', '700'),
       fETxt(532, 144, 'moves — mass', 10, fcE.tealInk, 'end'),
       fETxt(532, 160, 'cannot expand', 10, fcE.tealInk, 'end'),
@@ -1738,7 +1738,7 @@ export const lessonFchem205: Lesson = {
       fEBox(460, 64, 240, 180, fcE.panel, fcE.amber, 10),
       fECircle(500, 124, 8, fcE.amber), fECircle(540, 124, 8, fcE.amber), fECircle(580, 124, 8, fcE.amber), fECircle(620, 124, 8, fcE.amber), fECircle(660, 124, 8, fcE.amber),
       fECircle(500, 192, 8, fcE.amber), fECircle(540, 192, 8, fcE.amber), fECircle(580, 192, 8, fcE.amber), fECircle(620, 192, 8, fcE.amber), fECircle(660, 192, 8, fcE.amber),
-      fEArrow(220, 154, 450, 154, fcE.orange, 2.5),
+      fEArrow(220, 154, 450, 154, fcE.orange, 1.8),
       fETxt(335, 138, 'add 300 mL of water', 11, fcE.orange, 'middle', '700'),
       fETxt(155, 268, '100 mL of 1.0 M', 11, fcE.ink, 'middle', '700'),
       fETxt(155, 286, '0.100 mol inside', 10.5, fcE.ink),
@@ -1832,7 +1832,7 @@ export const lessonFchem205: Lesson = {
             fEBox(40, 46, 90, 66, fcE.amber, fcE.tealInk, 8),
             fECircle(65, 68, 7, fcE.panel, fcE.amber, 2), fECircle(105, 68, 7, fcE.panel, fcE.amber, 2),
             fECircle(65, 94, 7, fcE.panel, fcE.amber, 2), fECircle(105, 94, 7, fcE.panel, fcE.amber, 2),
-            fEArrow(140, 79, 340, 79, fcE.orange, 2.5),
+            fEArrow(140, 79, 340, 79, fcE.orange, 1.8),
             fETxt(240, 66, 'add water', 10.5, fcE.orange, 'middle', '700'),
             fEBox(350, 46, 180, 66, fcE.panel, fcE.amber, 8),
             fECircle(388, 68, 7, fcE.amber), fECircle(472, 68, 7, fcE.amber),
@@ -2295,7 +2295,7 @@ export const lessonFchem2R: Lesson = {
       fRTxt(718, 64, '2.6 BALANCE', 10.5, fcR.amber, 'middle', '700'),
       fRTxt(718, 82, '2 C2H6 + 7 O2 →', 9.5, fcR.ink),
       fRTxt(718, 98, '4 CO2 + 6 H2O', 9.5, fcR.ink),
-      fRArrow(390, 114, 390, 144, fcR.amber, 2.5),
+      fRArrow(390, 114, 390, 144, fcR.amber, 1.8),
       fRTxt(402, 132, 'the glucose walk threads every station below', 9.5, fcR.amber, 'start', '700'),
       fRBox(8, 154, 182, 80, fcR.panel, fcR.tealInk),
       fRBox(202, 154, 182, 80, fcR.white, fcR.tealInk),
@@ -2320,11 +2320,11 @@ export const lessonFchem2R: Lesson = {
       fRTxt(681, 192, 'n = 180.16 ÷ 30.03 = 6', 9.5, fcR.ink),
       fRTxt(681, 208, 'molecular C6H12O6', 10, fcR.ink, 'middle', '700'),
       fRTxt(681, 224, 'molar mass 180.16 g/mol', 9, fcR.ink),
-      fRLine(681, 234, 681, 262, fcR.amber, 2.5),
+      fRLine(681, 234, 681, 262, fcR.amber, 1.8),
       fRCircle(681, 262, 3, fcR.amber),
-      fRLine(681, 262, 99, 262, fcR.amber, 2.5),
+      fRLine(681, 262, 99, 262, fcR.amber, 1.8),
       fRCircle(99, 262, 3, fcR.amber),
-      fRArrow(99, 262, 99, 294, fcR.amber, 2.5),
+      fRArrow(99, 262, 99, 294, fcR.amber, 1.8),
       fRTxt(390, 256, 'the walk steps from the formula into the flame', 9.5, fcR.amber, 'middle', '700'),
       fRBox(8, 300, 182, 80, fcR.sep, fcR.amber),
       fRBox(202, 300, 182, 80, fcR.white, fcR.amber),

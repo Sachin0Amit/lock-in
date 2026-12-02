@@ -1094,7 +1094,7 @@ function cf42ClockHistorySvg(): string {
   const x05 = xOf(2005)
   const y05 = yOf(5e9)
   const x24 = xOf(2024)
-  s.push(`<polyline points="${cf42R(x71)},${cf42R(y71)} ${cf42R(x00)},${cf42R(y00)} ${cf42R(x05)},${cf42R(y05)} ${cf42R(x24)},${cf42R(y05)}" fill="none" stroke="${c42.accent}" stroke-width="2.5"/>`)
+  s.push(`<polyline points="${cf42R(x71)},${cf42R(y71)} ${cf42R(x00)},${cf42R(y00)} ${cf42R(x05)},${cf42R(y05)} ${cf42R(x24)},${cf42R(y05)}" fill="none" stroke="${c42.accent}" stroke-width="1.8"/>`)
   /* markers */
   const marks = [
     { x: x71, y: y71, col: c42.struct },
@@ -1195,7 +1195,7 @@ function cf42MooreLadderSvg(): string {
     const h = (Math.log10(b.val) - 3) * unit
     const top = base - h
     const x = x0 + i * stride
-    s.push(`<rect x="${x}" y="${cf42R(top)}" width="${barW}" height="${cf42R(h)}" rx="4" fill="${b.star ? c42.panelA : c42.white}" stroke="${b.star ? c42.accent : (i === 6 ? c42.teal : c42.struct)}" stroke-width="${b.star ? 3 : 2}"/>`)
+    s.push(`<rect x="${x}" y="${cf42R(top)}" width="${barW}" height="${cf42R(h)}" rx="4" fill="${b.star ? c42.panelA : c42.white}" stroke="${b.star ? c42.accent : (i === 6 ? c42.teal : c42.struct)}" stroke-width="${b.star ? 2 : 2}"/>`)
     s.push(cf42T(x + barW / 2, cf42R(top - 20), 9.5, b.star ? c42.accent : c42.ink, 'middle', b.lab, true))
     s.push(cf42T(x + barW / 2, cf42R(top - 7), 9, c42.tealInk, 'middle', b.tag))
     s.push(cf42T(x + barW / 2, base + 18, 10, i >= 5 ? c42.accent : c42.ink, 'middle', b.yr, true))
@@ -1329,7 +1329,7 @@ function cf42SolMooreStairsSvg(): string {
     const h = (Math.log10(st.val) - Math.log10(2300)) * unit + 6
     const top = base - h
     const x = x0 + i * stride
-    s.push(`<rect x="${x}" y="${cf42R(top)}" width="${barW}" height="${cf42R(h)}" rx="4" fill="${i === 5 ? c42.panelA : c42.white}" stroke="${i === 5 ? c42.accent : c42.struct}" stroke-width="${i === 5 ? 3 : 2}"/>`)
+    s.push(`<rect x="${x}" y="${cf42R(top)}" width="${barW}" height="${cf42R(h)}" rx="4" fill="${i === 5 ? c42.panelA : c42.white}" stroke="${i === 5 ? c42.accent : c42.struct}" stroke-width="${i === 5 ? 2 : 2}"/>`)
     s.push(cf42T(x + barW / 2, cf42R(top - 18), 9.5, i === 5 ? c42.accent : c42.ink, 'middle', st.lab, true))
     s.push(cf42T(x + barW / 2, cf42R(top - 6), 9, c42.tealInk, 'middle', st.tag))
     s.push(cf42T(x + barW / 2, base + 18, 10, c42.ink, 'middle', st.yr, true))
@@ -1367,8 +1367,8 @@ function cf42SolPocketSvg(): string {
   s.push(`<circle cx="345" cy="118" r="11" fill="${c42.white}" stroke="${c42.conn}" stroke-width="2"/>`)
   s.push(cf42T(345, 121, 9, c42.tealInk, 'middle', 'T', true))
   s.push(`<line x1="356" y1="118" x2="392" y2="118" stroke="${c42.ink}" stroke-width="2"/>`)
-  s.push(`<line x1="392" y1="106" x2="392" y2="130" stroke="${c42.ink}" stroke-width="2.5"/>`)
-  s.push(`<line x1="402" y1="106" x2="402" y2="130" stroke="${c42.ink}" stroke-width="2.5"/>`)
+  s.push(`<line x1="392" y1="106" x2="392" y2="130" stroke="${c42.ink}" stroke-width="1.8"/>`)
+  s.push(`<line x1="402" y1="106" x2="402" y2="130" stroke="${c42.ink}" stroke-width="1.8"/>`)
   s.push(`<line x1="402" y1="118" x2="425" y2="118" stroke="${c42.ink}" stroke-width="2"/>`)
   s.push(cf42T(402, 152, 9, c42.tealInk, 'middle', 'the capacitor holds the bit as charge'))
   s.push(cf42T(402, 170, 9, c42.tealInk, 'middle', 'charge leaks - it must be refreshed'))
@@ -2713,7 +2713,7 @@ function cf44BusStripSvg(): string {
   ]
   for (const g of segs) {
     for (const L of lines) {
-      s.push(`<line x1="${g.x0}" y1="${L.y}" x2="${g.x1}" y2="${L.y}" stroke="${L.col}" stroke-width="2.5"/>`)
+      s.push(`<line x1="${g.x0}" y1="${L.y}" x2="${g.x1}" y2="${L.y}" stroke="${L.col}" stroke-width="1.8"/>`)
       s.push(`<circle cx="${g.x0}" cy="${L.y}" r="3" fill="${L.col}"/>`)
       s.push(`<circle cx="${g.x1}" cy="${L.y}" r="3" fill="${L.col}"/>`)
     }
@@ -2767,7 +2767,7 @@ function cf44WidthBarsSvg(): string {
     const h = b.n * unit
     const top = base - h
     const x = x0 + i * stride
-    s.push(`<rect x="${x}" y="${top}" width="${barW}" height="${h}" rx="4" fill="${b.fill}" stroke="${b.stroke}" stroke-width="${b.n === 32 ? 2.5 : 2}"/>`)
+    s.push(`<rect x="${x}" y="${top}" width="${barW}" height="${h}" rx="4" fill="${b.fill}" stroke="${b.stroke}" stroke-width="${b.n === 32 ? 1.8 : 2}"/>`)
     s.push(cf44T(x + barW / 2, top - 22, 10.5, c44.ink, 'middle', b.exp, true))
     s.push(cf44T(x + barW / 2, top - 8, 9, c44.tealInk, 'middle', b.val))
     s.push(cf44T(x + barW / 2, base - 6, 10, i === 2 ? c44.accent : c44.ink, 'middle', `${b.n} lines`, true))
@@ -2925,7 +2925,7 @@ function cf44SolThreeBusSvg(): string {
     { y: 92, col: c44.conn, name: 'CONTROL - when and how' },
   ]
   for (const r of rows) {
-    s.push(`<line x1="110" y1="${r.y}" x2="350" y2="${r.y}" stroke="${r.col}" stroke-width="2.5"/>`)
+    s.push(`<line x1="110" y1="${r.y}" x2="350" y2="${r.y}" stroke="${r.col}" stroke-width="1.8"/>`)
     s.push(cf44T(230, r.y - 5, 9, r.col, 'middle', r.name, true))
   }
   const chips = [

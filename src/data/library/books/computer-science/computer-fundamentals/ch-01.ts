@@ -108,9 +108,9 @@ function vonNeumannSvg(): string {
     return s
   }
   let buses = ''
-  buses += busLine(BUS_X[0], '#16a34a', 2.4, true, 'address bus', '#166534')
-  buses += busLine(BUS_X[1], '#ea580c', 2.8, false, 'data bus', '#ea580c')
-  buses += busLine(BUS_X[2], '#d97706', 2.2, true, 'control bus', '#d97706')
+  buses += busLine(BUS_X[0], '#16a34a', 1.8, true, 'address bus', '#166534')
+  buses += busLine(BUS_X[1], '#ea580c', 2, false, 'data bus', '#ea580c')
+  buses += busLine(BUS_X[2], '#d97706', 1.8, true, 'control bus', '#d97706')
   return `<svg viewBox="0 0 720 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The von Neumann machine as a block diagram. A dashed green CPU boundary at the centre holds two boxes: the control unit above and the arithmetic and logic unit below. The input unit box sits on the left with an orange arrow labelled data in pointing into the CPU; the output unit box sits on the right with an orange arrow labelled results out from the CPU. Primary memory sits below, joined to the CPU by three vertical bus channels: the green address bus with a downward arrow, the orange data bus with arrows both ways, and the amber control bus with a downward arrow. The footer quotes von Neumann's First Draft of a Report on the EDVAC of 1945 naming the five parts: central arithmetic, central control, memory, input and output.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the von Neumann machine: five units joined by three buses</text>
   <rect x="${CPU_X0}" y="${CPU_Y0}" width="${CPU_X1 - CPU_X0}" height="${CPU_Y1 - CPU_Y0}" rx="10" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="7 4"/>
@@ -883,7 +883,7 @@ function generationsTimelineSvg(): string {
   <rect x="480" y="248" width="226" height="26" fill="#fef3c7" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="593" y="260" font-size="9.2" font-weight="700" fill="#dc2626" text-anchor="middle">the "fifth generation": AI / ULSI</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="271" font-size="9.2" font-weight="700" fill="#dc2626" text-anchor="middle">a label with fuzzy edges — not a crisp switch</text>
-  <line x1="50" y1="300" x2="705" y2="300" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="50" y1="300" x2="705" y2="300" stroke="#0d9488" stroke-width="1.8"/>
   <path d="M 705 300 l -10 -5 v 10 z" fill="#0d9488"/>
   ${ticks}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the ladder is a teaching census: band edges are conventions, and the "fifth" is a label with fuzzy edges</text>
@@ -2605,10 +2605,10 @@ function wholeMachineMapSvg(): string {
     const bx = tip[0] - ux * size, by = tip[1] - uy * size
     return `<path d="M ${tip[0]} ${tip[1]} L ${+(bx + px * size * 0.45).toFixed(1)} ${+(by + py * size * 0.45).toFixed(1)} L ${+(bx - px * size * 0.45).toFixed(1)} ${+(by - py * size * 0.45).toFixed(1)} Z" fill="${fill}"/>`
   }
-  const spine = `<line x1="${IN_X1}" y1="236" x2="${CP_X0 - 8}" y2="236" stroke="${ARROW}" stroke-width="2.5"/>` + tri([CP_X0, 236], [1, 0], ARROW)
-    + `<line x1="${CP_X1}" y1="236" x2="${OU_X0 - 8}" y2="236" stroke="${ARROW}" stroke-width="2.5"/>` + tri([OU_X0, 236], [1, 0], ARROW)
-    + `<path d="M ${OU_X1} ${OU_Y1 - 36} L ${chipS[0]} ${OU_Y1 - 36} L ${chipS[0]} ${chipS[1] - 12} M ${chipS[0]} ${chipS[1] + 12} L ${chipS[0]} 408 L ${PM_X1 + 8} 408" fill="none" stroke="${ARROW}" stroke-width="2.5"/>` + tri([PM_X1, 408], [-1, 0], ARROW)
-    + `<path d="M ${PM_X0} 408 L 24 408 L 24 250 L ${IN_X0 - 8} 250" fill="none" stroke="${ARROW}" stroke-width="2.5"/>` + tri([IN_X0, 250], [1, 0], ARROW)
+  const spine = `<line x1="${IN_X1}" y1="236" x2="${CP_X0 - 8}" y2="236" stroke="${ARROW}" stroke-width="1.8"/>` + tri([CP_X0, 236], [1, 0], ARROW)
+    + `<line x1="${CP_X1}" y1="236" x2="${OU_X0 - 8}" y2="236" stroke="${ARROW}" stroke-width="1.8"/>` + tri([OU_X0, 236], [1, 0], ARROW)
+    + `<path d="M ${OU_X1} ${OU_Y1 - 36} L ${chipS[0]} ${OU_Y1 - 36} L ${chipS[0]} ${chipS[1] - 12} M ${chipS[0]} ${chipS[1] + 12} L ${chipS[0]} 408 L ${PM_X1 + 8} 408" fill="none" stroke="${ARROW}" stroke-width="1.8"/>` + tri([PM_X1, 408], [-1, 0], ARROW)
+    + `<path d="M ${PM_X0} 408 L 24 408 L 24 250 L ${IN_X0 - 8} 250" fill="none" stroke="${ARROW}" stroke-width="1.8"/>` + tri([IN_X0, 250], [1, 0], ARROW)
   const chips = [
     { cx: chipI[0], cy: chipI[1], letter: 'I' },
     { cx: chipP[0], cy: chipP[1], letter: 'P' },
@@ -2745,7 +2745,7 @@ function chapterTimelineSvg(): string {
   ${stems}
   ${labels}
   ${dots}
-  <line x1="${AXIS_X0}" y1="${AX}" x2="${AXIS_X1}" y2="${AX}" stroke="${TEAL}" stroke-width="2.5"/>
+  <line x1="${AXIS_X0}" y1="${AX}" x2="${AXIS_X1}" y2="${AX}" stroke="${TEAL}" stroke-width="1.8"/>
   <path d="M ${AXIS_X1} ${AX} l -10 -5 v 10 z" fill="${TEAL}"/>
   ${decadeTicks}
   ${bands}

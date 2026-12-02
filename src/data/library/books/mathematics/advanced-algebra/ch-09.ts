@@ -323,8 +323,8 @@ function raceSvg(): string {
       const y3 = x * x * x
       if (y3 <= 16) d2 += `${d2 === '' ? 'M' : 'L'}${axPx(x).toFixed(1)},${ayPx(y3).toFixed(1)} `
     }
-    s += `<path d="${d1.trim()}" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>`
-    s += `<path d="${d2.trim()}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>`
+    s += `<path d="${d1.trim()}" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/>`
+    s += `<path d="${d2.trim()}" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>`
   }
   s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="302" font-size="10.5" fill="#16a34a">y = 2^x</text>`
   s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="392" y="262" font-size="10.5" fill="#d97706">y = x³</text>
@@ -362,8 +362,8 @@ function raceSvg(): string {
       d1 += `${i === 0 ? 'M' : 'L'}${bxPx(x).toFixed(1)},${byPx(Math.pow(2, x)).toFixed(1)} `
       d2 += `${i === 0 ? 'M' : 'L'}${bxPx(x).toFixed(1)},${byPx(x * x * x).toFixed(1)} `
     }
-    s += `<path d="${d1.trim()}" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>`
-    s += `<path d="${d2.trim()}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>`
+    s += `<path d="${d1.trim()}" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/>`
+    s += `<path d="${d2.trim()}" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>`
   }
   s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="470" font-size="10.5" text-anchor="end" fill="#16a34a">y = 2^x</text>`
   s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="545" font-size="10.5" text-anchor="end" fill="#d97706">y = x³</text>`
@@ -1020,9 +1020,9 @@ function mirrorFigure92Svg(): string {
   <line x1="${px(0)}" y1="${py(XM)}" x2="${px(0)}" y2="${py(8)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(0)} ${py(8)} l -5 12 h 10 z" fill="#16a34a"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 14}" y="${py(8) + 22}" font-size="11" font-weight="700" fill="#166534">y</text>
-  <path d="${pathOf(expPts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <line x1="${px(XM)}" y1="${py(XM)}" x2="${px(8)}" y2="${py(8)}" stroke="#0d9488" stroke-width="2.5"/>
+  <path d="${pathOf(expPts)}" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="${px(XM)}" y1="${py(XM)}" x2="${px(8)}" y2="${py(8)}" stroke="#0d9488" stroke-width="1.8"/>
   ${[-1, 0, 1, 2, 4, 8].map(tickX).join('')}
   ${[-2, -1, 1, 2, 4, 8].map(tickY).join('')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636" y="98" font-size="11" font-weight="700" fill="#0f766e">y = x</text>
@@ -1066,11 +1066,11 @@ function baseFamily92Svg(): string {
   const logB = (b: number, x: number) => Math.log(x) / Math.log(b)
 
   const family = [
-    { b: 2, color: '#16a34a', w: 3, dash: '', label: 'y = log₂ x' },
-    { b: 4, color: '#65a30d', w: 2.4, dash: '', label: 'y = log₄ x' },
-    { b: 10, color: '#0d9488', w: 2.4, dash: '', label: 'y = log₁₀ x' },
-    { b: 0.5, color: '#d97706', w: 2.6, dash: '', label: 'y = log½ x' },
-    { b: 0.25, color: '#ea580c', w: 2.4, dash: '8 5', label: 'y = log¼ x' },
+    { b: 2, color: '#16a34a', w: 2, dash: '', label: 'y = log₂ x' },
+    { b: 4, color: '#65a30d', w: 1.8, dash: '', label: 'y = log₄ x' },
+    { b: 10, color: '#0d9488', w: 1.8, dash: '', label: 'y = log₁₀ x' },
+    { b: 0.5, color: '#d97706', w: 1.8, dash: '', label: 'y = log½ x' },
+    { b: 0.25, color: '#ea580c', w: 1.8, dash: '8 5', label: 'y = log¼ x' },
   ]
   let curves = ''
   for (const c of family) {
@@ -1113,7 +1113,7 @@ function baseFamily92Svg(): string {
 
   return `<svg viewBox="0 0 720 444" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The base family of logarithm curves. Five curves share the vertical asymptote x equals 0 and all pass through the common point (1, 0): the steep green curve y equals log base 2 of x, the lime curve y equals log base 4 of x, the teal curve y equals log base 10 of x, the amber falling curve y equals log base one half of x, and the dashed orange falling curve y equals log base one quarter of x. A dashed amber marker line at x equals 8 crosses the five curves, and five labelled dots read off the engine-pinned values there: log base 2 of 8 equals 3, log base 4 of 8 equals 1.5, log base 10 of 8 equals 0.9031, log base one quarter of 8 equals minus 1.5, and log base one half of 8 equals minus 3. A legend box lists the five bases with colour swatches. The footer notes that the bigger base climbs less at the same argument, and that a base below one flips the sign.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the base family: five logarithm curves, one shared point (1, 0)</text>
-  <line x1="${PX0}" y1="40" x2="${PX0}" y2="390" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="${PX0}" y1="40" x2="${PX0}" y2="390" stroke="#16a34a" stroke-width="1.8"/>
   <line x1="${PX0}" y1="${py(0)}" x2="${PX1}" y2="${py(0)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${PX1} ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
   ${curves}
@@ -1222,8 +1222,8 @@ function rootCount92Svg(): string {
   <path d="M ${px(0)} ${py(5)} l -5 12 h 10 z" fill="#16a34a"/>
   ${[0, 2, 4, 8].map(tickX).join('')}
   ${[1, 2, 3, 4].map(tickY).join('')}
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="1.8"/>
   <circle cx="${px(5)}" cy="${py(3)}" r="6.5" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(5) + 8}" y="${py(3) - 23}" font-size="11" font-weight="800" fill="#ea580c">(5, 3) — the solution</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(4) - 116}" y="${py(4) - 9}" font-size="10.5" font-weight="700" fill="#d97706">y = 8 − x</text>
@@ -1270,7 +1270,7 @@ function solfigBandL3b92Svg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX0 - 8}" y="${f(py(2 / 3) + 4)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">y = 2/3</text>
   <line x1="${PX0 - 5}" y1="${f(py(1))}" x2="${PX0}" y2="${f(py(1))}" stroke="#0f766e" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX0 - 8}" y="${f(py(1) + 4)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">1</text>
-  <path d="${pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${f(p[0])} ${f(p[1])}`).join(' ')}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="${pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${f(p[0])} ${f(p[1])}`).join(' ')}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <circle cx="${px(Math.sqrt(10))}" cy="${f(py(0.5))}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(Math.sqrt(10))}" y="${f(py(0.5) - 10)}" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">3.1623</text>
   <circle cx="${px(Math.pow(10, 2 / 3))}" cy="${f(py(2 / 3))}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.4"/>
@@ -1317,8 +1317,8 @@ function solfigCrossL4a92Svg(): string {
   <path d="M ${px(8)} ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
   <line x1="${px(0)}" y1="${py(-0.5)}" x2="${px(0)}" y2="${py(4.5)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${px(0)} ${py(4.5)} l -5 12 h 10 z" fill="#16a34a"/>
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="1.8"/>
   ${[0, 2, 4, 8].map(tickX).join('')}
   ${[1, 2, 3, 4].map(tickY).join('')}
   <circle cx="${px(1)}" cy="${py(3)}" r="6.5" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>
@@ -1372,8 +1372,8 @@ function solfigCubicL4b92Svg(): string {
   <line x1="${PX0}" y1="${py(0)}" x2="650" y2="${py(0)}" stroke="#16a34a" stroke-width="2"/>
   <path d="M 650 ${py(0)} l -12 -5 v 10 z" fill="#16a34a"/>
   ${[1, 0.5, -0.5].map(tickY).join('')}
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <path d="${pathOf(cubPts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+  <path d="${pathOf(cubPts)}" fill="none" stroke="#d97706" stroke-width="1.8"/>
   <circle cx="${px(r)}" cy="${py(r ** 3)}" r="6.5" fill="#ea580c" stroke="#166534" stroke-width="1.4"/>
   <line x1="466" y1="70" x2="${px(r) + 7}" y2="${py(r ** 3) - 5}" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="4 3"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="66" font-size="10.5" font-weight="800" fill="#ea580c">(${r.toFixed(4)}, ${(r ** 3).toFixed(4)})</text>
@@ -2549,13 +2549,13 @@ function extraneousCourt94Svg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(-1) + px(2)) / 2)}" y="74" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the domain band (−1, 2)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(-1))}" y="74" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">x = −1</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(2))}" y="74" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">x = 2</text>
-  <line x1="${f(px(-1))}" y1="84" x2="${f(px(-1))}" y2="152" stroke="#0d9488" stroke-width="2.5"/>
-  <line x1="${f(px(2))}" y1="84" x2="${f(px(2))}" y2="152" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(px(-1))}" y1="84" x2="${f(px(-1))}" y2="152" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="${f(px(2))}" y1="84" x2="${f(px(2))}" y2="152" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="${f(px(XM))}" y1="${NL}" x2="${f(px(XMAX))}" y2="${NL}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(XMAX), NL, 1, 0, 11, '#16a34a')}
   ${ticks}
-  <line x1="${f(px(R1) - 8)}" y1="${NL - 8}" x2="${f(px(R1) + 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="2.5"/>
-  <line x1="${f(px(R1) + 8)}" y1="${NL - 8}" x2="${f(px(R1) - 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="${f(px(R1) - 8)}" y1="${NL - 8}" x2="${f(px(R1) + 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="${f(px(R1) + 8)}" y1="${NL - 8}" x2="${f(px(R1) - 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R1))}" y="${NL - 14}" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">x₁ = (−3 − √13)/2 ≈ −3.30</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R1))}" y="${NL + 38}" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">refused — x + 1 &lt; 0</text>
   <circle cx="${f(px(R2))}" cy="${NL}" r="6.5" fill="#16a34a" stroke="#166534" stroke-width="1.6"/>
@@ -2610,8 +2610,8 @@ function crossing94Svg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) + 10)}" y="${f(py(4.5) + 14)}" font-size="11" font-weight="700" fill="#166534">y</text>
   ${ticksX}
   ${ticksY}
-  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   ${gap(1, 3, Math.log2(3))}
   ${gap(3, 1, Math.log2(5))}
   <circle cx="${f(px(1))}" cy="${f(py(3))}" r="4.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
@@ -2671,7 +2671,7 @@ function wingsParabola94Svg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) - 8)}" y="${f(py(2) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">2</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) - 8)}" y="${f(py(0) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">0</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(0) - 8)}" y="${f(py(-6) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">−6</text>
-  <path d="${pathOf(pts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="${pathOf(pts)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <circle cx="${f(px(W1))}" cy="${f(py(2))}" r="6" fill="#ea580c" stroke="#166534" stroke-width="1.5"/>
   <circle cx="${f(px(W2))}" cy="${f(py(2))}" r="6" fill="#ea580c" stroke="#166534" stroke-width="1.5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(W1) + 10)}" y="${f(py(2) - 15)}" font-size="10" font-weight="700" fill="#ea580c">−0.766</text>
@@ -2700,8 +2700,8 @@ function directionDuel94Svg(): string {
   <rect x="${f(pxA(8))}" y="84" width="${f(pxA(16) - pxA(8))}" height="32" fill="#fef3c7"/>
   <line x1="${f(pxA(0))}" y1="${YA}" x2="${f(pxA(16))}" y2="${YA}" stroke="#16a34a" stroke-width="2"/>
   ${head94(pxA(16), YA, 1, 0, 10, '#16a34a')}
-  <line x1="${f(pxA(8))}" y1="84" x2="${f(pxA(8))}" y2="116" stroke="#0d9488" stroke-width="2.5"/>
-  <line x1="${f(pxA(8) + 8)}" y1="${YA}" x2="${f(pxA(15.2))}" y2="${YA}" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="${f(pxA(8))}" y1="84" x2="${f(pxA(8))}" y2="116" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="${f(pxA(8) + 8)}" y1="${YA}" x2="${f(pxA(15.2))}" y2="${YA}" stroke="#ea580c" stroke-width="1.8"/>
   ${head94(pxA(15.2), YA, 1, 0, 10, '#ea580c')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxA(11.6))}" y="92" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">x &gt; 8</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxA(0))}" y="${YA + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">0</text>
@@ -2711,9 +2711,9 @@ function directionDuel94Svg(): string {
   <rect x="${f(pxB(0))}" y="174" width="${f(pxB(0.25) - pxB(0))}" height="32" fill="#fef3c7"/>
   <line x1="${f(pxB(0))}" y1="${YB}" x2="${f(pxB(0.5))}" y2="${YB}" stroke="#16a34a" stroke-width="2"/>
   ${head94(pxB(0.5), YB, 1, 0, 10, '#16a34a')}
-  <line x1="${f(pxB(0))}" y1="174" x2="${f(pxB(0))}" y2="206" stroke="#0d9488" stroke-width="2.5"/>
-  <line x1="${f(pxB(0.25))}" y1="174" x2="${f(pxB(0.25))}" y2="206" stroke="#0d9488" stroke-width="2.5"/>
-  <line x1="${f(pxB(0.25) - 8)}" y1="${YB}" x2="${f(pxB(0.08))}" y2="${YB}" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="${f(pxB(0))}" y1="174" x2="${f(pxB(0))}" y2="206" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="${f(pxB(0.25))}" y1="174" x2="${f(pxB(0.25))}" y2="206" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="${f(pxB(0.25) - 8)}" y1="${YB}" x2="${f(pxB(0.08))}" y2="${YB}" stroke="#ea580c" stroke-width="1.8"/>
   ${head94(pxB(0.08), YB, -1, 0, 10, '#ea580c')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxB(0.125))}" y="182" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">0 &lt; x &lt; 0.25</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(pxB(0))}" y="${YB + 24}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">0</text>
@@ -2748,13 +2748,13 @@ function solCourtL3a94Svg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(-2) + px(3)) / 2)}" y="74" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">the domain band (−2, 3)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(-2))}" y="74" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">x = −2</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(3))}" y="74" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">x = 3</text>
-  <line x1="${f(px(-2))}" y1="84" x2="${f(px(-2))}" y2="148" stroke="#0d9488" stroke-width="2.5"/>
-  <line x1="${f(px(3))}" y1="84" x2="${f(px(3))}" y2="148" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${f(px(-2))}" y1="84" x2="${f(px(-2))}" y2="148" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="${f(px(3))}" y1="84" x2="${f(px(3))}" y2="148" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="${f(px(XM))}" y1="${NL}" x2="${f(px(XMAX))}" y2="${NL}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(XMAX), NL, 1, 0, 10, '#16a34a')}
   ${ticks}
-  <line x1="${f(px(R1) - 8)}" y1="${NL - 8}" x2="${f(px(R1) + 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="2.5"/>
-  <line x1="${f(px(R1) + 8)}" y1="${NL - 8}" x2="${f(px(R1) - 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="${f(px(R1) - 8)}" y1="${NL - 8}" x2="${f(px(R1) + 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="${f(px(R1) + 8)}" y1="${NL - 8}" x2="${f(px(R1) - 8)}" y2="${NL + 8}" stroke="#dc2626" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R1))}" y="${NL - 16}" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">x = (−5 − √21)/2 ≈ −4.79</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(R1))}" y="${NL + 38}" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">refused — x + 2 &lt; 0</text>
   <circle cx="${f(px(R2))}" cy="${NL}" r="6" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
@@ -2784,14 +2784,14 @@ function solBandL4c94Svg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">base 0.25 &lt; 1 flips the read to x − 1 &lt; (1/4)^(−2) = 16; the domain keeps x &gt; 1; 17 itself gives equality and is excluded</text>
   <rect x="${f(px(1))}" y="96" width="${f(px(17) - px(1))}" height="40" fill="#fef3c7"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(1) + px(17)) / 2)}" y="88" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">the answer band (1, 17)</text>
-  <line x1="${f(px(1))}" y1="84" x2="${f(px(1))}" y2="148" stroke="#0d9488" stroke-width="2.5"/>
-  <line x1="${f(px(17))}" y1="84" x2="${f(px(17))}" y2="148" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="${f(px(1))}" y1="84" x2="${f(px(1))}" y2="148" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="${f(px(17))}" y1="84" x2="${f(px(17))}" y2="148" stroke="#ea580c" stroke-width="1.8"/>
   <line x1="${f(px(XM))}" y1="${NL}" x2="${f(px(XMAX))}" y2="${NL}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(XMAX), NL, 1, 0, 10, '#16a34a')}
   ${ticks}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(5))}" y="106" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">x = 5: log₀.₂₅ 4 = −1 &gt; −2 ✓</text>
-  <line x1="${f(px(18) - 7)}" y1="${NL - 7}" x2="${f(px(18) + 7)}" y2="${NL + 7}" stroke="#dc2626" stroke-width="2.5"/>
-  <line x1="${f(px(18) + 7)}" y1="${NL - 7}" x2="${f(px(18) - 7)}" y2="${NL + 7}" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="${f(px(18) - 7)}" y1="${NL - 7}" x2="${f(px(18) + 7)}" y2="${NL + 7}" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="${f(px(18) + 7)}" y1="${NL - 7}" x2="${f(px(18) - 7)}" y2="${NL + 7}" stroke="#dc2626" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(18) - 12)}" y="${NL + 38}" font-size="9" font-weight="700" fill="#dc2626" text-anchor="end">x = 18 — outside</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(1))}" y="176" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">1 (domain wall)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(17))}" y="176" font-size="9" font-weight="700" fill="#d97706" text-anchor="middle">17 (strict wall)</text>
@@ -2831,8 +2831,8 @@ function solCrossL5a94Svg(): string {
   ${head94(px(5.6), py(0), 1, 0, 10, '#16a34a')}
   ${ticksX}
   ${ticksY}
-  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
-  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="${pathOf(linePts)}" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <path d="${pathOf(logPts)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <circle cx="${f(px(ROOT))}" cy="${f(py(5 - ROOT))}" r="6" fill="#ea580c" stroke="#166534" stroke-width="1.5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(px(ROOT) + 10)}" y="${f(py(5 - ROOT) - 4)}" font-size="9.5" font-weight="700" fill="#166534">x ≈ 3.0963</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612" y="134" font-size="9.5" font-weight="700" fill="#166534">y = log₃(x + 5)</text>
@@ -2865,13 +2865,13 @@ function solWingsL5b94Svg(): string {
   <line x1="${f(px(XM))}" y1="${NL}" x2="${f(px(XMAX))}" y2="${NL}" stroke="#16a34a" stroke-width="2"/>
   ${head94(px(XMAX), NL, 1, 0, 10, '#16a34a')}
   ${ticks}
-  <line x1="${f(px(-1))}" y1="88" x2="${f(px(-1))}" y2="172" stroke="#0d9488" stroke-width="2.5"/>
-  <line x1="${f(px(3))}" y1="88" x2="${f(px(3))}" y2="172" stroke="#0d9488" stroke-width="2.5"/>
-  <line x1="${f(px(SW1))}" y1="100" x2="${f(px(SW1))}" y2="160" stroke="#ea580c" stroke-width="2.5"/>
-  <line x1="${f(px(SW2))}" y1="100" x2="${f(px(SW2))}" y2="160" stroke="#ea580c" stroke-width="2.5"/>
-  <line x1="${f(px(SW1) - 6)}" y1="${NL}" x2="${f(px(XM) + 14)}" y2="${NL}" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="${f(px(-1))}" y1="88" x2="${f(px(-1))}" y2="172" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="${f(px(3))}" y1="88" x2="${f(px(3))}" y2="172" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="${f(px(SW1))}" y1="100" x2="${f(px(SW1))}" y2="160" stroke="#ea580c" stroke-width="1.8"/>
+  <line x1="${f(px(SW2))}" y1="100" x2="${f(px(SW2))}" y2="160" stroke="#ea580c" stroke-width="1.8"/>
+  <line x1="${f(px(SW1) - 6)}" y1="${NL}" x2="${f(px(XM) + 14)}" y2="${NL}" stroke="#ea580c" stroke-width="1.8"/>
   ${head94(px(XM) + 14, NL, -1, 0, 10, '#ea580c')}
-  <line x1="${f(px(SW2) + 6)}" y1="${NL}" x2="${f(px(XMAX) - 15)}" y2="${NL}" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="${f(px(SW2) + 6)}" y1="${NL}" x2="${f(px(XMAX) - 15)}" y2="${NL}" stroke="#ea580c" stroke-width="1.8"/>
   ${head94(px(XMAX) - 15, NL, 1, 0, 10, '#ea580c')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(XM) + px(SW1)) / 2)}" y="108" font-size="10" font-weight="700" fill="#ea580c" text-anchor="middle">x &lt; 1 − √6</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(SW2) + px(XMAX)) / 2)}" y="108" font-size="10" font-weight="700" fill="#ea580c" text-anchor="middle">x &gt; 1 + √6</text>
@@ -3531,7 +3531,7 @@ function logRulerL4bSvg(): string {
   }
   return `<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The log ruler for the digit count of two to the hundredth power. A teal ruler line runs from 0 to 40 on the scale of n times log ten of two, with decade ticks at 0, 10, 20, 30 and 40. An orange marker sits at 30.1030, labelled one hundred times 0.3010300 equals 30.1030. A boxed law reads digits equals the floor of 30.1030 plus one, which is 31, noting the floor is 30 so the count is 31. The footer checks the engine value: two to the hundredth power is 1267650600228229401496703205376 — count the digits, thirty-one, with a check mark.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="11.5" font-weight="700" text-anchor="middle" fill="currentColor">the log ruler: how many digits in 2¹⁰⁰?</text>
-  <line x1="${X0}" y1="${RUL_Y}" x2="${X1}" y2="${RUL_Y}" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="${X0}" y1="${RUL_Y}" x2="${X1}" y2="${RUL_Y}" stroke="#0d9488" stroke-width="1.8"/>
   ${ticks}
   <circle cx="${MARK.toFixed(1)}" cy="${RUL_Y}" r="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MARK.toFixed(1)}" y="${RUL_Y - 14}" font-size="10" font-weight="800" fill="#ea580c" text-anchor="middle">100 × 0.3010300 = 30.1030</text>
@@ -4145,7 +4145,7 @@ function compoundLadderSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="100" font-size="10" font-weight="700" fill="#0f766e">log A = log 25000 + 12 log 1.08</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="118" font-size="10" font-weight="700" fill="#0f766e">= 4.3979 + 0.4011 = 4.7990</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="136" font-size="10" font-weight="800" fill="#65a30d">antilog 4.7990 = 6.295 × 10⁴ = ₹62,950</text>
-  <path d="${path}" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="${path}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
   <circle cx="${px(0).toFixed(1)}" cy="${startY.toFixed(1)}" r="5.5" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 12}" y="${startY - 8}" font-size="10.5" font-weight="800" fill="#166534">₹25,000</text>
   <line x1="${px(7.4).toFixed(1)}" y1="${landingY.toFixed(1)}" x2="${PX1}" y2="${landingY.toFixed(1)}" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4"/>
@@ -4177,7 +4177,7 @@ function row47RouteSvg(): string {
   for (let c = 0; c <= 9; c++) {
     const x = X0 + c * cellW
     const hot = c === 2
-    rowCells += `<rect x="${x}" y="${rowY}" width="${cellW}" height="${cellH}" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 2.2 : 1.4}"/>` +
+    rowCells += `<rect x="${x}" y="${rowY}" width="${cellW}" height="${cellH}" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.4}"/>` +
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cellW / 2}" y="${rowY + 21}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${rowVals[c]}</text>` +
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cellW / 2}" y="${rowY - 6}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${c}</text>`
   }
@@ -4185,7 +4185,7 @@ function row47RouteSvg(): string {
   for (let d = 1; d <= 9; d++) {
     const x = X0 + (d - 1) * mdW
     const hot = d === 8
-    mdCells += `<rect x="${x}" y="${mdY}" width="${mdW}" height="${cellH}" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 2.2 : 1.4}"/>` +
+    mdCells += `<rect x="${x}" y="${mdY}" width="${mdW}" height="${cellH}" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.4}"/>` +
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + mdW / 2}" y="${mdY + 21}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${mdVals[d - 1]}</text>` +
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + mdW / 2}" y="${mdY - 6}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${d}</text>`
   }
@@ -4800,7 +4800,7 @@ function familyPortrait9RSvg(): string {
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The family portrait, reviewed: one subway line carrying six stations with two terminal constants. The line runs left to right through six station circles in teaching order: 9.1 the family, role one-one machine, witness 2 to the square root of 2 equals 2.6651; 9.2 the inverse, role undo, witness log base 2 root 2 of 128 equals 14 thirds; 9.3 the laws, role laws, witness the telescoping chain equals 2; 9.4 the equations, role craft, witness the court root minus 3 plus root 13 all over 2; 9.5 the series, role compute, witness e equals 2.7182818; 9.6 the tables, role apply, witness log 4728 equals 3.6747. The line's twin terminals are the two constants the chapter computed: ln 2 equals 0.6931472 at the left terminal, e equals 2.7182818 at the right terminal. The arrowhead beyond the right terminal points on: chapter 10 is the next stop.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the family portrait, reviewed: one line, six stations, two constants</text>
-  <line x1="${LINE_X0}" y1="${LINE_Y}" x2="${LINE_X1}" y2="${LINE_Y}" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="${LINE_X0}" y1="${LINE_Y}" x2="${LINE_X1}" y2="${LINE_Y}" stroke="#16a34a" stroke-width="1.8"/>
   <path d="M${LINE_X1 + 10},${LINE_Y} l-9,-4.5 v9 z" fill="#ea580c"/>
   ${st}
   <circle cx="${TERM_LX}" cy="${LINE_Y}" r="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2"/>
@@ -4945,8 +4945,8 @@ function uniquenessCross9RSvg(): string {
   <line x1="${AX}" y1="${PY0}" x2="${AX}" y2="${AY}" stroke="#16a34a" stroke-width="1.8"/>
   ${ticksX}
   ${ticksY}
-  <path d="${path}" fill="none" stroke="#0d9488" stroke-width="2.5"/>
-  <line x1="${px(0).toFixed(1)}" y1="${py(5).toFixed(1)}" x2="${px(5).toFixed(1)}" y2="${py(0).toFixed(1)}" stroke="#ea580c" stroke-width="2.5"/>
+  <path d="${path}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="${px(0).toFixed(1)}" y1="${py(5).toFixed(1)}" x2="${px(5).toFixed(1)}" y2="${py(0).toFixed(1)}" stroke="#ea580c" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="118" font-size="10" font-weight="700" text-anchor="start" fill="#0d9488">y = log₃(x + 5)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="54" font-size="10" font-weight="700" text-anchor="start" fill="#ea580c">y = 5 − x</text>
   <line x1="${px(RX).toFixed(1)}" y1="${py(RY) + 7}" x2="${px(RX).toFixed(1)}" y2="${AY}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3"/>

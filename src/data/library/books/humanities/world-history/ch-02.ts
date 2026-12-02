@@ -39,7 +39,7 @@ const wh2ASvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh2ATxt = (x: number, y: number, s: string, size = 13, color = c21.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh2ALine = (x1: number, y1: number, x2: number, y2: number, color = c21.ink, w = 2.5, dash = ''): string =>
+const wh2ALine = (x1: number, y1: number, x2: number, y2: number, color = c21.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh2ABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -72,7 +72,7 @@ const wh2AF1 = (): string => {
   ]
   for (const row of rows) {
     b.push(wh2ATxt(20, row.y + 4, row.river, 12.5, c21.ink, 'start'))
-    b.push(`<polyline points="150,${row.y} 220,${row.y - 6} 300,${row.y + 4} 380,${row.y - 4} 460,${row.y + 3} 560,${row.y - 2}" fill="none" stroke="${c21.teal}" stroke-width="2.5"/>`)
+    b.push(`<polyline points="150,${row.y} 220,${row.y - 6} 300,${row.y + 4} 380,${row.y - 4} 460,${row.y + 3} 560,${row.y - 2}" fill="none" stroke="${c21.teal}" stroke-width="1.8"/>`)
     for (const [x, top, sub, col] of row.cities) {
       b.push(wh2ADot(x, row.y, col, 5.5))
       b.push(wh2ATxt(x, row.y - 12, top, 12, col === c21.ink ? c21.ink : col))
@@ -90,7 +90,7 @@ const wh2AF1 = (): string => {
 const wh2AF2 = (): string => {
   const b: string[] = []
   const y = 170
-  b.push(wh2ALine(44, y, 600, y, c21.ink, 2.6))
+  b.push(wh2ALine(44, y, 600, y, c21.ink, 1.8))
   const marks: Array<[number, string, string, string]> = [
     [60, 'Jericho walls', 'c. 9000 BCE', c21.red],
     [250, 'Uruk largest + writing', 'c. 3200 BCE', c21.teal],
@@ -137,7 +137,7 @@ const wh2AF3 = (): string => {
   b.push(wh2ATxt(247, base - h1 + 10, 'lost: 7.8 m', 12, c21.red, 'start'))
   b.push(wh2ATxt(170, base + 22, 'as built, c. 2560 BCE', 12, c21.ink))
   b.push(wh2ATxt(390, base + 22, 'today', 12, c21.amber))
-  b.push(wh2ALine(80, base, 470, base, c21.ink, 2.4))
+  b.push(wh2ALine(80, base, 470, base, c21.ink, 1.8))
   b.push(wh2ABox(500, 120, 124, 116, c21.paper, c21.amber))
   b.push(wh2ATxt(562, 146, 'over 2 million', 12, c21.amber))
   b.push(wh2ATxt(562, 166, 'limestone', 12, c21.amber))
@@ -151,11 +151,11 @@ const wh2AF3 = (): string => {
 const wh2AF4 = (): string => {
   const b: string[] = []
   b.push(wh2ATxt(70, 52, 'Jericho\u2019s walls \u00b7 c. 9000 BCE', 12.5, c21.red, 'start'))
-  b.push(wh2ALine(70, 60, 400, 60, c21.red, 3))
+  b.push(wh2ALine(70, 60, 400, 60, c21.red, 2))
   b.push(wh2ATxt(70, 142, 'Uruk largest + writing \u00b7 c. 3200 BCE', 12.5, c21.tealInk, 'start'))
-  b.push(wh2ALine(70, 150, 400, 150, c21.teal, 3))
+  b.push(wh2ALine(70, 150, 400, 150, c21.teal, 2))
   b.push(wh2ATxt(70, 232, 'Hammurabi\u2019s code \u00b7 1754 BCE', 12.5, c21.green, 'start'))
-  b.push(wh2ALine(70, 240, 400, 240, c21.green, 3))
+  b.push(wh2ALine(70, 240, 400, 240, c21.green, 2))
   b.push(wh2AArrow(430, 62, 430, 148, c21.amber))
   b.push(wh2ATxt(445, 102, '5800', 13, c21.amber, 'start'))
   b.push(wh2ATxt(445, 122, '9000 \u2212 3200', 11.5, c21.amber, 'start'))
@@ -182,7 +182,7 @@ const wh2AF5 = (): string => {
   b.push(wh2ATxt(470, 124, '146.6 \u2212 138.8 = 7.8', 12.5, c21.tealInk))
   b.push(wh2ATxt(470, 146, '7.8 m of the crown', 11.5, c21.tealInk))
   b.push(wh2ATxt(470, 164, 'are gone', 11.5, c21.tealInk))
-  b.push(wh2ALine(80, base, 340, base, c21.ink, 2.4))
+  b.push(wh2ALine(80, base, 340, base, c21.ink, 1.8))
   b.push(wh2ATxt(145, base + 22, 'as built', 12, c21.ink))
   b.push(wh2ATxt(270, base + 22, 'today', 12, c21.amber))
   b.push(wh2ATxt(310, 324, 'The loss band is evidence: casing stripped from the crown.', 12.5, c21.amber))
@@ -464,7 +464,7 @@ const wh2BSvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh2BTxt = (x: number, y: number, s: string, size = 13, color = c22.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f22}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh2BLine = (x1: number, y1: number, x2: number, y2: number, color = c22.ink, w = 2.5, dash = ''): string =>
+const wh2BLine = (x1: number, y1: number, x2: number, y2: number, color = c22.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh2BBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -490,7 +490,7 @@ const wh2BF1 = (): string => {
   b.push(wh2BLine(349, 88, 349, 216, c22.orange, 1.8, '5 4'))
   b.push(wh2BTxt(349, 80, '1 BCE | 1 CE \u2014 no year 0', 11.5, c22.orange))
   // axis
-  b.push(wh2BLine(76, 210, 604, 210, c22.ink, 2.6))
+  b.push(wh2BLine(76, 210, 604, 210, c22.ink, 1.8))
   // Athens events above the axis
   b.push(wh2BDot(77, 210, c22.green, 5))
   b.push(wh2BLine(77, 204, 77, 124, c22.green, 1.6))
@@ -618,7 +618,7 @@ const wh2BF5 = (): string => {
   b.push(wh2BTxt(310, 40, 'The long slope: from Trajan\u2019s peak to the western fall', 12.5, c22.ink))
   b.push(wh2BDot(100, 80, c22.tealInk, 5))
   b.push(wh2BTxt(100, 64, 'peak, 117 CE', 11.5, c22.tealInk))
-  b.push(`<polyline points="100,80 200,90 300,105 400,130 460,150 540,170" fill="none" stroke="${c22.red}" stroke-width="2.5"/>`)
+  b.push(`<polyline points="100,80 200,90 300,105 400,130 460,150 540,170" fill="none" stroke="${c22.red}" stroke-width="1.8"/>`)
   b.push(wh2BDot(540, 170, c22.red, 5))
   b.push(wh2BTxt(503.7, 168.2, 'fall, 476 CE', 11.5, c22.red))
   b.push(wh2BTxt(470, 96, 'the east carries on as Byzantium', 11.5, c22.mid))
@@ -910,7 +910,7 @@ const wh2CSvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh2CTxt = (x: number, y: number, s: string, size = 13, color = c23.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f23}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh2CLine = (x1: number, y1: number, x2: number, y2: number, color = c23.ink, w = 2.5, dash = ''): string =>
+const wh2CLine = (x1: number, y1: number, x2: number, y2: number, color = c23.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh2CBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -936,7 +936,7 @@ const wh2CF1 = (): string => {
   b.push(wh2CTxt(141, 86, 'silk, paper west', 11.5, c23.tealInk))
   b.push(wh2CArrow(566, 96, 476, 96, c23.orange, 2))
   b.push(wh2CTxt(521, 86, 'horses, glass east', 11.5, c23.orange))
-  b.push(wh2CLine(70, 150, 596, 150, c23.ink, 3))
+  b.push(wh2CLine(70, 150, 596, 150, c23.ink, 2))
   const st: Array<[number, string, string, string]> = [
     [70, 'Chang\u2019an', 'east terminus', c23.red],
     [205, 'Dunhuang', 'oasis gate', c23.tealInk],
@@ -968,14 +968,14 @@ const wh2CF2 = (): string => {
   b.push(wh2CBox(450, 44, 180, 46, c23.green, c23.ink))
   b.push(wh2CTxt(540, 62, 'Persia, Rome,', 12.5, c23.white))
   b.push(wh2CTxt(540, 78, 'the west', 12.5, c23.white))
-  b.push(wh2CArrow(250, 106, 410, 106, c23.amber, 2.2))
+  b.push(wh2CArrow(250, 106, 410, 106, c23.amber, 1.8))
   b.push(wh2CBox(60, 116, 540, 40, c23.panel, c23.amber))
   b.push(wh2CTxt(330, 142, 'east to west: silk, paper, gunpowder (later)', 12.5, c23.ink))
-  b.push(wh2CArrow(410, 168, 250, 168, c23.orange, 2.2))
+  b.push(wh2CArrow(410, 168, 250, 168, c23.orange, 1.8))
   b.push(wh2CBox(60, 178, 540, 40, c23.panel2, c23.orange))
   b.push(wh2CTxt(330, 204, 'west to east: glass, wool, horses', 12.5, c23.ink))
-  b.push(wh2CArrow(250, 230, 340, 230, c23.tealInk, 2.2))
-  b.push(wh2CArrow(410, 230, 320, 230, c23.tealInk, 2.2))
+  b.push(wh2CArrow(250, 230, 340, 230, c23.tealInk, 1.8))
+  b.push(wh2CArrow(410, 230, 320, 230, c23.tealInk, 1.8))
   b.push(wh2CBox(60, 240, 540, 40, c23.sep, c23.mid))
   b.push(wh2CTxt(330, 266, 'both ways: religions, scripts, disease', 12.5, c23.ink))
   b.push(wh2CTxt(330, 306, 'Every wanted cargo pulled the unwanted along: disease rode the same corridors.', 12.5, c23.amber))
@@ -1043,7 +1043,7 @@ const wh2CF5 = (): string => {
   b.push(wh2CLine(80, 68, 80, 80, c23.amber, 2))
   b.push(wh2CLine(560, 68, 560, 80, c23.amber, 2))
   b.push(wh2CTxt(320, 52, '1582 years: 130 + 1453 \u2212 1', 13, c23.amber))
-  b.push(wh2CLine(60, 130, 600, 130, c23.ink, 2.6))
+  b.push(wh2CLine(60, 130, 600, 130, c23.ink, 1.8))
   b.push(wh2CDot(80, 130, c23.amber, 6))
   b.push(wh2CDot(560, 130, c23.orange, 6))
   b.push(wh2CLine(330, 116, 330, 144, c23.mid, 1.6, '4 4'))
@@ -1060,7 +1060,7 @@ const wh2CF5 = (): string => {
 const wh2CF6 = (): string => {
   const b: string[] = []
   b.push(wh2CTxt(330.0, 20.0, 'The 1200 starting line, re-drawn for the answer', 13, c23.ink))
-  b.push(wh2CLine(330, 44, 330, 262, c23.red, 2.4, '6 5'))
+  b.push(wh2CLine(330, 44, 330, 262, c23.red, 1.8, '6 5'))
   b.push(wh2CTxt(330, 38, '1200', 13, c23.red))
   const left: Array<[number, string]> = [
     [54, 'Song China \u2014 running (960 to 1279)'],

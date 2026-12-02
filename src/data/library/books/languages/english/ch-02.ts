@@ -448,7 +448,7 @@ const svgTwoTime = eng2BSvg(660, 340, 'The four aspect claims on one timeline: a
   /* continuous: a bar */
   eng2BBox(250, 280, 90, 16, c21b.faint, c21b.green, 6), eng2BT(295, 268, 'CONTINUOUS', 11, c21b.ink, 'middle', '700'), eng2BT(295, 130, 'the middle', 10.5, c21b.tealInk), eng2BT(295, 146, 'of it', 10.5, c21b.tealInk), eng2BLine(295, 154, 295, 276, c21b.sep, 1.5),
   /* perfect: two dots + link */
-  eng2BDot(450, 288, 7, c21b.orange), eng2BDot(560, 288, 7, c21b.orange), eng2BLine(450, 288, 560, 288, c21b.orange, 3),
+  eng2BDot(450, 288, 7, c21b.orange), eng2BDot(560, 288, 7, c21b.orange), eng2BLine(450, 288, 560, 288, c21b.orange, 2),
   eng2BT(505, 268, 'PERFECT', 11, c21b.ink, 'middle', '700'), eng2BT(505, 130, 'the two-time', 10.5, c21b.orange), eng2BT(505, 146, 'trick: before', 10.5, c21b.orange), eng2BT(505, 162, 'read from now', 10.5, c21b.orange),
   eng2BT(450, 318, 'BEFORE-POINT', 9.5, c21b.orange), eng2BT(560, 318, 'NOW-POINT', 9.5, c21b.orange),
   /* perfect continuous: two dots + clock */
@@ -645,7 +645,7 @@ const b22Ex: Block[] = [
             eng2BBox(10, 10, 640, 280, 'none', c21b.teal, 12),
             eng2BT(320, 42, 'TWO DOTS, TWO CLAIMS', 13.5, c21b.tealInk, 'middle', '700'),
             eng2BLine(50, 150, 590, 150, c21b.ink, 2),
-            eng2BDot(180, 150, 8, c21b.orange), eng2BDot(360, 150, 8, c21b.orange), eng2BLine(180, 150, 360, 150, c21b.orange, 4),
+            eng2BDot(180, 150, 8, c21b.orange), eng2BDot(360, 150, 8, c21b.orange), eng2BLine(180, 150, 360, 150, c21b.orange, 1.8),
             eng2BT(180, 176, 'BEFORE-POINT', 10, c21b.orange), eng2BT(360, 176, 'NOW-POINT', 10, c21b.orange),
             eng2BT(270, 118, 'HAS COOKED \u2014 connected', 11.5, c21b.orange, 'middle', '700'),
             eng2BDot(470, 150, 8, c21b.green), eng2BT(470, 176, 'a finished', 9.5, c21b.green), eng2BT(470, 190, 'past moment', 9.5, c21b.green),
@@ -727,7 +727,7 @@ const svgSwapDiagram = eng2CSvg(680, 340, 'The active to passive swap bench: the
   eng2CBox(390, 80, 180, 60, c21c.paper, c21c.green, 8), eng2CT(480, 106, 'OBJECT', 12, c21c.ink, 'middle', '700'), eng2CT(480, 126, 'the parcel', 12, c21c.tealInk),
   eng2CT(120, 200, 'ACTIVE \u2014 the doer owns the sentence', 10.5, c21c.ink),
   /* the promotion arrow */
-  eng2CLine(480, 148, 130, 218, c21c.orange, 2.5), eng2CT(575, 182, 'the object slides', 11, c21c.orange),
+  eng2CLine(480, 148, 130, 218, c21c.orange, 1.8), eng2CT(575, 182, 'the object slides', 11, c21c.orange),
   eng2CT(575, 199, 'into the subject\u2019s chair', 11, c21c.orange),
   /* passive bench */
   eng2CBox(40, 224, 180, 60, c21c.panel, c21c.orange, 8), eng2CT(130, 250, 'SUBJECT (was object)', 10.5, c21c.orange, 'middle', '700'), eng2CT(130, 270, 'the parcel', 12, c21c.orange),

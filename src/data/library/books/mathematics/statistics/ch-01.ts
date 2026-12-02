@@ -59,7 +59,7 @@ const stat1ATxt = (
 
 const stat1ALine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c11.ink, w = 2.4, dash = '',
+  color = c11.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r11(x1)}" y1="${r11(y1)}" x2="${r11(x2)}" y2="${r11(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -69,7 +69,7 @@ const stat1ADot = (x: number, y: number, color = c11.ink, r = 3.4): string =>
 const stat1ARing = (x: number, y: number, r: number, fill: string, stroke: string, w = 1.8): string =>
   `<circle cx="${r11(x)}" cy="${r11(y)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
 
-const stat1AEllipse = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, w = 2.4): string =>
+const stat1AEllipse = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, w = 1.8): string =>
   `<ellipse cx="${r11(cx)}" cy="${r11(cy)}" rx="${r11(rx)}" ry="${r11(ry)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
 
 const stat1ARect = (x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 2): string =>
@@ -89,7 +89,7 @@ const stat1AHead = (x: number, y: number, deg: number, color: string, s = 9): st
 
 const stat1AArrow = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c11.amber, w = 2.4, dash = '',
+  color = c11.amber, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return stat1ALine(x1, y1, x2, y2, color, w, dash) + stat1AHead(x2, y2, a, color, 8.5)
@@ -156,13 +156,13 @@ const stat1AF1 = (o: { aria: string }): string => {
   parts.push(stat1AField({ cx: 200, cy: 230, rx: 145, ry: 135, n: 60, color: c11.faint, r: 3.2, seed: 11, exclude: [{ l: 125, r: 275, t: 205, b: 258 }] }))
   parts.push(stat1ATxt(200, 224, 'all 800 students', 12.5, c11.ink, 'middle', '700'))
   parts.push(stat1ATxt(200, 248, '(the population)', 12, c11.tealInk))
-  parts.push(stat1AArrow(333, 175, 462, 175, c11.amber, 2.6))
+  parts.push(stat1AArrow(333, 175, 462, 175, c11.amber, 1.8))
   parts.push(stat1ATxt(400, 150, 'n = 40 sampled', 12.5, c11.amber, 'middle', '700'))
   for (let j = 0; j < 5; j++) for (let i = 0; i < 8; i++) parts.push(stat1ARing(470 + 24 * i, 190 + 24 * j, 4.6, c11.orange, c11.amber, 1.8))
   parts.push(stat1ATxt(554, 324, 'the sample: n = 40 heights (cm)', 12.5, c11.tealInk))
   parts.push(stat1ARing(98, 396, 4.5, c11.paper, c11.faint, 2))
   parts.push(stat1ATxt(130, 400, 'faint dots: 60 drawn dots stand for all 800 students', 12, c11.ink, 'start'))
-  parts.push(stat1ARing(98, 418, 4.8, c11.paper, c11.amber, 2.2))
+  parts.push(stat1ARing(98, 418, 4.8, c11.paper, c11.amber, 1.8))
   parts.push(stat1ATxt(130, 422, 'amber-ringed dots: the 40 sampled students, one dot each', 12, c11.ink, 'start'))
   parts.push(stat1ATxt(130, 444, 'sample fraction: 40 of 800 = 5% = 0.05', 12, c11.tealInk, 'start'))
   return stat1ASvg(W, H, o.aria, parts)
@@ -184,16 +184,16 @@ const stat1AF2 = (o: { aria: string }): string => {
   parts.push(stat1ARect(555, 185, 280, 80, c11.panel, c11.green))
   parts.push(stat1ATxt(695, 219, 'Quantitative (numerical)', 12.5, c11.ink, 'middle', '700'))
   parts.push(stat1ATxt(695, 241, 'the values carry amounts', 12, c11.tealInk))
-  parts.push(stat1ALine(450, 136, 230, 185, c11.amber, 2.4))
-  parts.push(stat1ALine(450, 136, 695, 185, c11.amber, 2.4))
-  parts.push(stat1ALine(230, 265, 230, 300, c11.amber, 2.4))
-  parts.push(stat1ALine(695, 265, 695, 300, c11.amber, 2.4))
-  parts.push(stat1ALine(125, 300, 350, 300, c11.amber, 2.4))
-  parts.push(stat1ALine(575, 300, 800, 300, c11.amber, 2.4))
-  parts.push(stat1ALine(125, 300, 125, 350, c11.amber, 2.4))
-  parts.push(stat1ALine(350, 300, 350, 350, c11.amber, 2.4))
-  parts.push(stat1ALine(575, 300, 575, 350, c11.amber, 2.4))
-  parts.push(stat1ALine(800, 300, 800, 350, c11.amber, 2.4))
+  parts.push(stat1ALine(450, 136, 230, 185, c11.amber, 1.8))
+  parts.push(stat1ALine(450, 136, 695, 185, c11.amber, 1.8))
+  parts.push(stat1ALine(230, 265, 230, 300, c11.amber, 1.8))
+  parts.push(stat1ALine(695, 265, 695, 300, c11.amber, 1.8))
+  parts.push(stat1ALine(125, 300, 350, 300, c11.amber, 1.8))
+  parts.push(stat1ALine(575, 300, 800, 300, c11.amber, 1.8))
+  parts.push(stat1ALine(125, 300, 125, 350, c11.amber, 1.8))
+  parts.push(stat1ALine(350, 300, 350, 350, c11.amber, 1.8))
+  parts.push(stat1ALine(575, 300, 575, 350, c11.amber, 1.8))
+  parts.push(stat1ALine(800, 300, 800, 350, c11.amber, 1.8))
   parts.push(stat1ARect(20, 350, 210, 130, c11.panel2, c11.amber))
   parts.push(stat1ATxt(125, 384, 'Nominal', 13, c11.ink, 'middle', '700'))
   parts.push(stat1ATxt(125, 406, 'categories, no order', 12, c11.ink))
@@ -260,11 +260,11 @@ const stat1AF4 = (o: { aria: string }): string => {
   parts.push(stat1ATxt(590, 126, 'the n = 40 drawn', 12.5, c11.ink))
   parts.push(stat1ATxt(590, 148, 'the sample mean x̄ = 164.5 cm', 12.5, c11.ink))
   parts.push(stat1ATxt(590, 170, 'computed — it varies', 12.5, c11.ink))
-  parts.push(stat1AArrow(312, 160, 448, 160, c11.orange, 3))
+  parts.push(stat1AArrow(312, 160, 448, 160, c11.orange, 2))
   parts.push(stat1ATxt(380, 132, 'draw 40', 12.5, c11.orange, 'middle', '700'))
-  parts.push(stat1ALine(170, 260, 170, 285, c11.amber, 2.2, '6 5'))
-  parts.push(stat1ALine(590, 260, 590, 285, c11.amber, 2.2, '6 5'))
-  parts.push(stat1AArrow(590, 285, 170, 285, c11.amber, 2.2, '6 5'))
+  parts.push(stat1ALine(170, 260, 170, 285, c11.amber, 1.8, '6 5'))
+  parts.push(stat1ALine(590, 260, 590, 285, c11.amber, 1.8, '6 5'))
+  parts.push(stat1AArrow(590, 285, 170, 285, c11.amber, 1.8, '6 5'))
   parts.push(stat1ATxt(380, 320, 'the statistic estimates the parameter', 12, c11.tealInk))
   return stat1ASvg(W, H, o.aria, parts)
 }
@@ -280,7 +280,7 @@ const stat1AS1 = (o: { aria: string }): string => {
   parts.push(stat1AField({ cx: 170, cy: 195, rx: 120, ry: 105, n: 30, color: c11.faint, r: 3.2, seed: 71, exclude: [{ l: 125, r: 215, t: 170, b: 220 }] }))
   parts.push(stat1ATxt(170, 188, 'all 500', 12.5, c11.ink, 'middle', '700'))
   parts.push(stat1ATxt(170, 210, 'households', 12, c11.tealInk))
-  parts.push(stat1AArrow(295, 175, 415, 175, c11.amber, 2.4))
+  parts.push(stat1AArrow(295, 175, 415, 175, c11.amber, 1.8))
   parts.push(stat1ATxt(370, 142, 'n = 25 sampled', 12.5, c11.amber, 'middle', '700'))
   for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) parts.push(stat1ADot(470 + 24 * i, 155 + 24 * j, c11.orange, 4.4))
   parts.push(stat1ATxt(518, 290, 'the sample: 25 households', 12.5, c11.tealInk))
@@ -299,11 +299,11 @@ const stat1AS2 = (o: { aria: string }): string => {
   parts.push(stat1ATxt(190, 104, 'Categorical', 13, c11.ink, 'middle', '700'))
   parts.push(stat1ARect(450, 70, 240, 60, c11.panel, c11.green))
   parts.push(stat1ATxt(570, 104, 'Quantitative', 13, c11.ink, 'middle', '700'))
-  parts.push(stat1ALine(190, 130, 190, 200, c11.amber, 2.4))
-  parts.push(stat1ALine(570, 130, 570, 165, c11.amber, 2.4))
-  parts.push(stat1ALine(455, 165, 665, 165, c11.amber, 2.4))
-  parts.push(stat1ALine(455, 165, 455, 200, c11.amber, 2.4))
-  parts.push(stat1ALine(665, 165, 665, 200, c11.amber, 2.4))
+  parts.push(stat1ALine(190, 130, 190, 200, c11.amber, 1.8))
+  parts.push(stat1ALine(570, 130, 570, 165, c11.amber, 1.8))
+  parts.push(stat1ALine(455, 165, 665, 165, c11.amber, 1.8))
+  parts.push(stat1ALine(455, 165, 455, 200, c11.amber, 1.8))
+  parts.push(stat1ALine(665, 165, 665, 200, c11.amber, 1.8))
   parts.push(stat1ARect(30, 200, 320, 104, c11.panel2, c11.amber))
   parts.push(stat1ATxt(190, 234, 'Nominal — names, no order', 12.5, c11.ink, 'middle', '700'))
   parts.push(stat1ATxt(190, 256, 'favourite subject', 12, c11.mid))
@@ -375,7 +375,7 @@ const stat1BTxt = (
 
 const stat1BLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c11.ink, w = 2.5, dash = '',
+  color = c11.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -398,7 +398,7 @@ const stat1BHead = (x: number, y: number, deg: number, color: string, s = 9): st
 }
 
 const stat1BArrow = (
-  x1: number, y1: number, x2: number, y2: number, color = c11.orange, w = 2.4, dash = '',
+  x1: number, y1: number, x2: number, y2: number, color = c11.orange, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return stat1BLine(x1, y1, x2, y2, color, w, dash) + stat1BHead(x2, y2, a, color, 8.5)
@@ -477,20 +477,20 @@ const stat1BFlowFig = (): string => {
   parts.push(stat1BTxt(40, 62, 'STEP 1 — the raw list, as collected (n = 40)', 12, c11.ink, 'start', '700'))
   row(S102_H_RAW.slice(0, 20), 84)
   row(S102_H_RAW.slice(20, 40), 106)
-  parts.push(stat1BArrow(340, 121, 340, 131, c11.orange, 2.4))
+  parts.push(stat1BArrow(340, 121, 340, 131, c11.orange, 1.8))
   // panel B — sorted
   parts.push(stat1BBar(24, 132, 632, 78, c11.panel, c11.green, 1.8, 0.55))
   parts.push(stat1BTxt(40, 152, 'STEP 2 — sorted: the rank order appears', 12, c11.ink, 'start', '700'))
   row(S102_H.slice(0, 20), 174)
   row(S102_H.slice(20, 40), 196)
-  parts.push(stat1BArrow(340, 211, 340, 221, c11.orange, 2.4))
+  parts.push(stat1BArrow(340, 211, 340, 221, c11.orange, 1.8))
   // panel C — the six classes
   parts.push(stat1BBar(24, 222, 632, 108, c11.panel2, c11.amber, 1.8, 0.5))
   parts.push(stat1BTxt(40, 242, 'STEP 3 — the six classes with their counts', 12, c11.ink, 'start', '700'))
   S102_CLASSES.forEach(([lo, hi], i) => {
     const x = 38 + 102 * i
     const hot = i === 3
-    parts.push(stat1BBar(x, 252, 94, 66, hot ? c11.panel2 : c11.paper, hot ? c11.orange : c11.green, hot ? 2.4 : 1.8))
+    parts.push(stat1BBar(x, 252, 94, 66, hot ? c11.panel2 : c11.paper, hot ? c11.orange : c11.green, hot ? 1.8 : 1.8))
     parts.push(stat1BTxt(x + 47, 268, `${lo}–${hi}`, 12, c11.ink, 'middle', '600'))
     parts.push(stat1BTxt(x + 47, 290, `f = ${S102_F[i]}`, 12.5, hot ? c11.orange : c11.ink, 'middle', '700'))
     parts.push(stat1BTxt(x + 47, 310, `cf = ${S102_CUM[i]}`, 11, c11.tealInk, 'middle', '500'))
@@ -520,12 +520,12 @@ const stat1BHistFig = (): string => {
     const h = 24 * S102_F[i]!
     const y = 378 - h
     const hot = i === 3 // the modal class 165–169
-    parts.push(stat1BBar(x, y, w, h, hot ? c11.panel2 : c11.panel, hot ? c11.orange : c11.green, hot ? 2.4 : 1.8))
+    parts.push(stat1BBar(x, y, w, h, hot ? c11.panel2 : c11.panel, hot ? c11.orange : c11.green, hot ? 1.8 : 1.8))
     parts.push(stat1BTxt(x + w / 2, y - 8, String(S102_F[i]), 12, hot ? c11.orange : c11.ink, 'middle', '700'))
   })
   // axes
-  parts.push(stat1BLine(64, 56, 64, 378, c11.ink, 2.2))
-  parts.push(stat1BLine(64, 378, 624, 378, c11.ink, 2.4))
+  parts.push(stat1BLine(64, 56, 64, 378, c11.ink, 1.8))
+  parts.push(stat1BLine(64, 378, 624, 378, c11.ink, 1.8))
   // boundary ticks + labels BELOW the axis line
   for (const v of [149.5, ...S102_BVALS]) {
     const x = stat1BX(v)
@@ -562,12 +562,12 @@ const stat1BPolyFig = (): string => {
   })
   // THE POLYGON — one polyline through the computed knots (147,0)..(182,0)
   const pts = S102_POLY.map(([v, f]) => `${r1(stat1BX(v))},${r1(stat1BFY(f))}`).join(' ')
-  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.orange}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.orange}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`)
   // knot dots: anchors red, class knots ink
   stat1BDotInto(parts, S102_POLY, true)
   // axes
-  parts.push(stat1BLine(64, 56, 64, 378, c11.ink, 2.2))
-  parts.push(stat1BLine(64, 378, 624, 378, c11.ink, 2.4))
+  parts.push(stat1BLine(64, 56, 64, 378, c11.ink, 1.8))
+  parts.push(stat1BLine(64, 378, 624, 378, c11.ink, 1.8))
   for (const v of [149.5, ...S102_BVALS]) {
     const x = stat1BX(v)
     parts.push(stat1BLine(x, 378, x, 385, c11.ink, 1.6))
@@ -608,18 +608,18 @@ const stat1BOgiveFig = (): string => {
   parts.push(stat1BTxt(58, 384, '0', 11, c11.mid, 'end', '500'))
   // THE OGIVE — one polyline through the computed knots (149.5,0)..(179.5,40)
   const pts = S102_KNOTS.map(([v, cf]) => `${r1(stat1BX(v))},${r1(stat1BCY(cf))}`).join(' ')
-  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`)
   // knot dots
   S102_KNOTS.forEach(([, cf], i) => {
     const isMed = i === 3 // (164.5, 20)
     parts.push(stat1BDot(stat1BX(S102_KNOTS[i]![0]), stat1BCY(cf), isMed ? c11.orange : c11.ink, isMed ? 5 : 3.8))
   })
   // the median read path: N/2 = 20 -> across -> down -> 164.5 (dashed, arrows)
-  parts.push(stat1BArrow(64, 220, 344, 220, c11.orange, 2.4, '7 5'))
-  parts.push(stat1BArrow(344, 220, 344, 380, c11.orange, 2.4, '7 5'))
+  parts.push(stat1BArrow(64, 220, 344, 220, c11.orange, 1.8, '7 5'))
+  parts.push(stat1BArrow(344, 220, 344, 380, c11.orange, 1.8, '7 5'))
   // axes
-  parts.push(stat1BLine(64, 56, 64, 380, c11.ink, 2.2))
-  parts.push(stat1BLine(64, 380, 624, 380, c11.ink, 2.4))
+  parts.push(stat1BLine(64, 56, 64, 380, c11.ink, 1.8))
+  parts.push(stat1BLine(64, 380, 624, 380, c11.ink, 1.8))
   for (const v of [149.5, ...S102_BVALS]) {
     const x = stat1BX(v)
     parts.push(stat1BLine(x, 380, x, 387, c11.ink, 1.6))
@@ -641,7 +641,7 @@ const stat1BDotPlotFig = (): string => {
   parts.push(stat1BTxt(340, 24, 'the dot plot: twenty-eight scores, every value kept', 13, c11.ink, 'middle', '700'))
   const sx = (s: number): number => 80 + 52 * s
   // the axis
-  parts.push(stat1BLine(168, 334, 616, 334, c11.ink, 2.4))
+  parts.push(stat1BLine(168, 334, 616, 334, c11.ink, 1.8))
   S102_SC_VALUES.forEach((s) => {
     parts.push(stat1BLine(sx(s), 334, sx(s), 340, c11.ink, 1.6))
     parts.push(stat1BTxt(sx(s), 356, String(s), 12, c11.ink, 'middle', '600'))
@@ -654,7 +654,7 @@ const stat1BDotPlotFig = (): string => {
     }
   })
   // the mean = median line at 6.5
-  parts.push(stat1BLine(sx(6.5), 76, sx(6.5), 330, c11.teal, 2.4, '7 5'))
+  parts.push(stat1BLine(sx(6.5), 76, sx(6.5), 330, c11.teal, 1.8, '7 5'))
   parts.push(stat1BTxt(sx(6.5), 66, 'mean = median = 6.5', 12, c11.tealInk, 'middle', '700'))
   parts.push(stat1BTxt(418, 232, 'twin peaks at 6 and 7', 11.5, c11.orange, 'middle', '700'))
   parts.push(stat1BTxt(392, 380, 'quiz score (each dot one student)', 12, c11.tealInk, 'middle', '500'))
@@ -681,11 +681,11 @@ const stat1BMiniHist = (): string => {
     const h = 20 * S102_EX3_F[i]!
     const y = 330 - h
     const hot = i === 2 // the modal class 5–6
-    parts.push(stat1BBar(x, y, w, h, hot ? c11.panel2 : c11.panel, hot ? c11.orange : c11.green, hot ? 2.4 : 1.8))
+    parts.push(stat1BBar(x, y, w, h, hot ? c11.panel2 : c11.panel, hot ? c11.orange : c11.green, hot ? 1.8 : 1.8))
     parts.push(stat1BTxt(x + w / 2, y - 8, String(S102_EX3_F[i]), 12, hot ? c11.orange : c11.ink, 'middle', '700'))
   })
-  parts.push(stat1BLine(90, 160, 90, 330, c11.ink, 2.2))
-  parts.push(stat1BLine(90, 330, 530, 330, c11.ink, 2.4))
+  parts.push(stat1BLine(90, 160, 90, 330, c11.ink, 1.8))
+  parts.push(stat1BLine(90, 330, 530, 330, c11.ink, 1.8))
   for (const [lo, hi] of S102_EX3_BOUNDS) {
     parts.push(stat1BLine(mx(hi!), 330, mx(hi!), 337, c11.ink, 1.6))
     parts.push(stat1BTxt(mx(hi!), 354, hi!.toFixed(1), 11, c11.tealInk, 'middle', '500'))
@@ -715,20 +715,20 @@ const stat1BOgiveRead = (): string => {
   parts.push(stat1BTxt(58, 334, '0', 11, c11.mid, 'end', '500'))
   // the curve (polyline first — before any arrowhead polygons)
   const pts = S102_KNOTS.map(([v, cf]) => `${r1(gx(v))},${r1(gy(cf))}`).join(' ')
-  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`)
   S102_KNOTS.forEach(([v, cf], i) => {
     const isMed = i === 3
     const isP80 = i === 4
     parts.push(stat1BDot(gx(v), gy(cf), isMed ? c11.orange : isP80 ? c11.teal : c11.ink, isMed || isP80 ? 4.5 : 3.5))
   })
   // the two read paths
-  parts.push(stat1BArrow(64, gy(20), gx(164.5), gy(20), c11.orange, 2.4, '7 5'))
-  parts.push(stat1BArrow(gx(164.5), gy(20), gx(164.5), 330, c11.orange, 2.4, '7 5'))
-  parts.push(stat1BArrow(64, gy(32), gx(169.5), gy(32), c11.teal, 2.2, '7 5'))
-  parts.push(stat1BArrow(gx(169.5), gy(32), gx(169.5), 330, c11.teal, 2.2, '7 5'))
+  parts.push(stat1BArrow(64, gy(20), gx(164.5), gy(20), c11.orange, 1.8, '7 5'))
+  parts.push(stat1BArrow(gx(164.5), gy(20), gx(164.5), 330, c11.orange, 1.8, '7 5'))
+  parts.push(stat1BArrow(64, gy(32), gx(169.5), gy(32), c11.teal, 1.8, '7 5'))
+  parts.push(stat1BArrow(gx(169.5), gy(32), gx(169.5), 330, c11.teal, 1.8, '7 5'))
   // axes
-  parts.push(stat1BLine(64, 56, 64, 330, c11.ink, 2.2))
-  parts.push(stat1BLine(64, 330, 584, 330, c11.ink, 2.4))
+  parts.push(stat1BLine(64, 56, 64, 330, c11.ink, 1.8))
+  parts.push(stat1BLine(64, 330, 584, 330, c11.ink, 1.8))
   for (const v of [149.5, ...S102_BVALS]) {
     parts.push(stat1BLine(gx(v), 330, gx(v), 337, c11.ink, 1.6))
     parts.push(stat1BTxt(gx(v), 350, v.toFixed(1), 11, c11.tealInk, 'middle', '500'))
@@ -778,16 +778,16 @@ const stat1BOgiveMedRead = (): string => {
   parts.push(stat1BTxt(58, 334, '0', 11, c11.mid, 'end', '500'))
   // the curve (polyline first — before any arrowhead polygons)
   const pts = S102_KNOTS.map(([v, cf]) => `${r1(gx(v))},${r1(gy(cf))}`).join(' ')
-  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`)
+  parts.push(`<polyline points="${pts}" fill="none" stroke="${c11.ink}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`)
   S102_KNOTS.forEach(([v, cf], i) => {
     parts.push(stat1BDot(gx(v), gy(cf), i === 3 ? c11.orange : c11.ink, i === 3 ? 4.5 : 3.5))
   })
   // the median read path: level, across, down
-  parts.push(stat1BArrow(64, gy(20), gx(164.5), gy(20), c11.orange, 2.4, '7 5'))
-  parts.push(stat1BArrow(gx(164.5), gy(20), gx(164.5), 330, c11.orange, 2.4, '7 5'))
+  parts.push(stat1BArrow(64, gy(20), gx(164.5), gy(20), c11.orange, 1.8, '7 5'))
+  parts.push(stat1BArrow(gx(164.5), gy(20), gx(164.5), 330, c11.orange, 1.8, '7 5'))
   // axes
-  parts.push(stat1BLine(64, 56, 64, 330, c11.ink, 2.2))
-  parts.push(stat1BLine(64, 330, 584, 330, c11.ink, 2.4))
+  parts.push(stat1BLine(64, 56, 64, 330, c11.ink, 1.8))
+  parts.push(stat1BLine(64, 330, 584, 330, c11.ink, 1.8))
   for (const v of [149.5, ...S102_BVALS]) {
     parts.push(stat1BLine(gx(v), 330, gx(v), 337, c11.ink, 1.6))
     parts.push(stat1BTxt(gx(v), 350, v.toFixed(1), 11, c11.tealInk, 'middle', '500'))
@@ -821,14 +821,14 @@ const stat1CTxt = (
 
 const stat1CLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c11.ink, w = 2.5, dash = '',
+  color = c11.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r11c(x1)}" y1="${r11c(y1)}" x2="${r11c(x2)}" y2="${r11c(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const stat1CDot = (x: number, y: number, color = c11.ink, r = 5, rim = 0): string =>
   `<circle cx="${r11c(x)}" cy="${r11c(y)}" r="${r}" fill="${color}"${rim ? ` stroke="${c11.white}" stroke-width="${rim}"` : ''}/>`
 
-const stat1CRing = (x: number, y: number, r: number, color = c11.orange, w = 3): string =>
+const stat1CRing = (x: number, y: number, r: number, color = c11.orange, w = 2): string =>
   `<circle cx="${r11c(x)}" cy="${r11c(y)}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"/>`
 
 const stat1CRect = (x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 2): string =>
@@ -844,7 +844,7 @@ const stat1CHead = (x: number, y: number, deg: number, color: string, s = 9): st
 }
 
 const stat1CArrow = (
-  x1: number, y1: number, x2: number, y2: number, color = c11.amber, w = 2.4,
+  x1: number, y1: number, x2: number, y2: number, color = c11.amber, w = 1.8,
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return stat1CLine(x1, y1, x2, y2, color, w) + stat1CHead(x2, y2, a, color, 8.5)
@@ -926,7 +926,7 @@ const stat1CTrio = (aria: string): string => {
     parts.push(axis(ay))
     const x = 90 + (55 - 40) * 16
     parts.push(stat1CDot(x, ay, c11.teal, 6, 1.5))
-    parts.push(stat1CRing(x, ay, 10.5, c11.orange, 3))
+    parts.push(stat1CRing(x, ay, 10.5, c11.orange, 2))
     parts.push(stat1CTxt(x, ay + 40, 'mean = median = 55', 11.5, c11.ink))
   }
   // panel 2 — INCOME: median 32.5, mean 114.85 (scale 0..900)
@@ -977,7 +977,7 @@ const stat1COutlier = (aria: string): string => {
     const xs = [8, 9, 9, 10, 10, 10, 11, 11, 12].map((v) => 90 + (v - 6) * 60)
     parts.push(stat1CStack(xs, ay, c11.mid, 5, 11))
     parts.push(stat1CDot(330, ay + 16, c11.teal, 6, 1.5))
-    parts.push(stat1CRing(330, ay + 16, 10.5, c11.orange, 3))
+    parts.push(stat1CRing(330, ay + 16, 10.5, c11.orange, 2))
     parts.push(stat1CTxt(330, ay + 44, 'mean = median = 10', 11.5, c11.ink))
   }
   // strip 2 — WITH the outlier 100, broken axis
@@ -1048,7 +1048,7 @@ const stat1CHist = (aria: string): string => {
     const h = f[i]! * 9.5
     const top = axisY - h
     const peak = i === 3
-    parts.push(stat1CRect(x, top, 80, h, peak ? c11.panel2 : c11.panel, peak ? c11.orange : c11.green, peak ? 2.5 : 2))
+    parts.push(stat1CRect(x, top, 80, h, peak ? c11.panel2 : c11.panel, peak ? c11.orange : c11.green, peak ? 1.8 : 2))
     parts.push(stat1CTxt(x + 40, top - 26, String(f[i]!), 11.5, c11.mid, 'middle', '700'))
     parts.push(stat1CTxt(x + 40, axisY + 38, cls[i]!, 11.5, c11.ink))
   }

@@ -188,7 +188,7 @@ function placeLaddersSvg(): string {
     const y = ladderY(v, 45)
     const isKinkTop = v === 360
     parts.push(
-      `<line x1="430" y1="${y.toFixed(1)}" x2="510" y2="${y.toFixed(1)}" stroke="${isKinkTop ? '#d97706' : '#0d9488'}" stroke-width="${isKinkTop ? 3 : 2.5}"/>`
+      `<line x1="430" y1="${y.toFixed(1)}" x2="510" y2="${y.toFixed(1)}" stroke="${isKinkTop ? '#d97706' : '#0d9488'}" stroke-width="${isKinkTop ? 2 : 1.8}"/>`
     )
     parts.push(
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="518" y="${(y + 4).toFixed(1)}" font-size="12.5" fill="${isKinkTop ? '#d97706' : '#0f766e'}" font-weight="${isKinkTop ? '700' : '400'}">${fmtNum(v)}${v === 1 ? ' day' : v === 360 ? ' (tun)' : ''}</text>`

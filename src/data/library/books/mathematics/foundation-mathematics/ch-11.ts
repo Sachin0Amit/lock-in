@@ -314,9 +314,9 @@ export const chapter11: Chapter = {
       // RIGHT edge heavy.
       for (let j = 0; j <= n; j++) {
         if (n === 1) {
-          out += `<line x1="${x0 + sq * j}" y1="${y0}" x2="${x0 + sq * j}" y2="${y1}" stroke="currentColor" stroke-width="2.5"/>`;
+          out += `<line x1="${x0 + sq * j}" y1="${y0}" x2="${x0 + sq * j}" y2="${y1}" stroke="currentColor" stroke-width="1.8"/>`;
         } else if (j === n) {
-          out += `<line x1="${x0 + sq * j}" y1="${y0}" x2="${x0 + sq * j}" y2="${y1}" stroke="currentColor" stroke-width="2.5"/>`;
+          out += `<line x1="${x0 + sq * j}" y1="${y0}" x2="${x0 + sq * j}" y2="${y1}" stroke="currentColor" stroke-width="1.8"/>`;
         } else {
           out += `<line x1="${x0 + sq * j}" y1="${y0}" x2="${x0 + sq * j}" y2="${y1}" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>`;
         }
@@ -325,10 +325,10 @@ export const chapter11: Chapter = {
       // the newest square's own top and bottom (whole span for the seed).
       [y0, y1].forEach((y) => {
         if (n === 1) {
-          out += `<line x1="${x0}" y1="${y}" x2="${x0 + sq}" y2="${y}" stroke="currentColor" stroke-width="2.5"/>`;
+          out += `<line x1="${x0}" y1="${y}" x2="${x0 + sq}" y2="${y}" stroke="currentColor" stroke-width="1.8"/>`;
         } else {
           out += `<line x1="${x0}" y1="${y}" x2="${newStart}" y2="${y}" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-          out += `<line x1="${newStart}" y1="${y}" x2="${x0 + sq * n}" y2="${y}" stroke="currentColor" stroke-width="2.5"/>`;
+          out += `<line x1="${newStart}" y1="${y}" x2="${x0 + sq * n}" y2="${y}" stroke="currentColor" stroke-width="1.8"/>`;
         }
       });
     });
@@ -721,13 +721,13 @@ export const chapter11: Chapter = {
       const x = x0 + sq * j;
       const isBought = j === n; // the fifth square's fresh right edge
       const isSeed = j === 0;
-      out += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + sq}" stroke="${isBought ? '#0d9488' : 'currentColor'}" stroke-width="${isSeed || isBought ? 3 : 1.2}"${isSeed || isBought ? '' : ' stroke-dasharray="4 3"'}/>`;
+      out += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + sq}" stroke="${isBought ? '#0d9488' : 'currentColor'}" stroke-width="${isSeed || isBought ? 2 : 1.2}"${isSeed || isBought ? '' : ' stroke-dasharray="4 3"'}/>`;
     }
     [y0, y0 + sq].forEach((y) => {
       for (let k = 1; k <= n; k++) {
         const x1 = x0 + sq * (k - 1), x2 = x0 + sq * k;
-        if (k === 1) out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="currentColor" stroke-width="2.5"/>`;
-        else if (k === n) out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#0d9488" stroke-width="2.5"/>`;
+        if (k === 1) out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="currentColor" stroke-width="1.8"/>`;
+        else if (k === n) out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#0d9488" stroke-width="1.8"/>`;
         else out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>`;
       }
     });
@@ -768,7 +768,7 @@ export const chapter11: Chapter = {
     vals.forEach((v, i) => {
       const px = x(v);
       const isGap = v === 17, isFirst = v === 2;
-      out += `<line x1="${px}" y1="${y - 8}" x2="${px}" y2="${y + 8}" stroke="${isGap ? '#0d9488' : 'currentColor'}" stroke-width="${isGap ? 3 : 2}"/>`;
+      out += `<line x1="${px}" y1="${y - 8}" x2="${px}" y2="${y + 8}" stroke="${isGap ? '#0d9488' : 'currentColor'}" stroke-width="${isGap ? 2 : 2}"/>`;
       out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="${y + 32}" font-size="13" font-weight="${isGap || isFirst ? '700' : '500'}" fill="${isGap ? '#0d9488' : 'currentColor'}" text-anchor="middle">${v}</text>`;
       void i;
     });
@@ -1204,14 +1204,14 @@ export const chapter11: Chapter = {
     let out = '';
     // verticals: seed left heavy; seams 176/232/288 dashed (borrowed); final right heavy.
     const seams = [176, 232, 288];
-    out += `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="currentColor" stroke-width="2.5"/>`;
+    out += `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="currentColor" stroke-width="1.8"/>`;
     for (const s of seams) out += `<line x1="${s}" y1="${y0}" x2="${s}" y2="${y1}" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-    out += `<line x1="344" y1="${y0}" x2="344" y2="${y1}" stroke="currentColor" stroke-width="2.5"/>`;
+    out += `<line x1="344" y1="${y0}" x2="344" y2="${y1}" stroke="currentColor" stroke-width="1.8"/>`;
     // horizontals: one heavy segment per square (each square buys its own top and bottom).
     [y0, y1].forEach((y) => {
       for (let i = 0; i < 4; i++) {
         const a = x0 + sq * i, b = x0 + sq * (i + 1);
-        out += `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="currentColor" stroke-width="2.5"/>`;
+        out += `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="currentColor" stroke-width="1.8"/>`;
       }
     });
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="148" y="62" font-size="12" fill="currentColor" text-anchor="middle">the seed: 4 sticks</text>`;
@@ -2249,7 +2249,7 @@ export const chapter11: Chapter = {
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="72" font-size="12" fill="#166534" font-weight="600" text-anchor="middle">each square adds 3 sticks — ${n} squares bring ${3 * n}</text>`;
     for (let k = 0; k <= n; k++) {
       const x = x0 + sq * k;
-      if (k === 0) out += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + sq}" stroke="#f59e0b" stroke-width="2.5"/>`;
+      if (k === 0) out += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + sq}" stroke="#f59e0b" stroke-width="1.8"/>`;
       else out += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + sq}" stroke="currentColor" stroke-width="2"/>`;
     }
     [y0, y0 + sq].forEach((y) => {

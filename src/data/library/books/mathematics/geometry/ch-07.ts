@@ -72,7 +72,7 @@ const geo71Txt = (
 
 const geo71Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c71.ink, w = 2.5, dash = '',
+  color = c71.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -81,7 +81,7 @@ const geo71Dot = (x: number, y: number, color = c71.ink, r = 4): string =>
 
 const geo71Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -108,7 +108,7 @@ const geo71Arc = (
   return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${big} ${ccw ? 0 : 1} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 }
 
-const geo71Circ = (cx: number, cy: number, r: number, color = c71.mid, w = 2.6, dash = ''): string =>
+const geo71Circ = (cx: number, cy: number, r: number, color = c71.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** filled sector: math angles m0..m1 in degrees, anticlockwise positive */
@@ -131,7 +131,7 @@ const geo71Tick = (x: number, y: number, ang: number, color: string, n = 1, half
   let s = ''
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * gap
-    s += geo71Line(x + ux * o - vx * half, y + uy * o - vy * half, x + ux * o + vx * half, y + uy * o + vy * half, color, 2.2)
+    s += geo71Line(x + ux * o - vx * half, y + uy * o - vy * half, x + ux * o + vx * half, y + uy * o + vy * half, color, 1.8)
   }
   return s
 }
@@ -154,21 +154,21 @@ const geo71Anatomy = (aria: string): string => {
   const E = pt(20), F = pt(80)
   const C = pt(-50), D = pt(-130)
   parts.push(geo71Txt(320, 24, 'THE CIRCLE CHARTER: EVERY WORD ON ONE FIGURE', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(cx, cy, r, c71.mid, 3))
+  parts.push(geo71Circ(cx, cy, r, c71.mid, 2))
   // major arc CD (dashed, over the top) and minor arc CD (thick teal, under the bottom)
   parts.push(geo71Arc(cx, cy, r, (50 * Math.PI) / 180, (-230 * Math.PI) / 180, c71.faint, 2, '5 5'))
-  parts.push(geo71Arc(cx, cy, r, (50 * Math.PI) / 180, (130 * Math.PI) / 180, c71.teal, 4))
+  parts.push(geo71Arc(cx, cy, r, (50 * Math.PI) / 180, (130 * Math.PI) / 180, c71.teal, 1.8))
   // the segment: chord CD + minor arc, shaded
   parts.push(`<path d="M ${C[0].toFixed(1)} ${C[1].toFixed(1)} A ${r} ${r} 0 0 0 ${D[0].toFixed(1)} ${D[1].toFixed(1)} Z" fill="${c71.panel}" fill-opacity="0.85"/>`)
   // the sector OEF, shaded
   parts.push(geo71Sector(cx, cy, r, 20, 80, c71.panel2, 0.9))
   // diameter AB, radius OT, chord CD
-  parts.push(geo71Line(A[0], A[1], B[0], B[1], c71.ink, 2.8))
-  parts.push(geo71Line(cx, cy, T[0], T[1], c71.amber, 2.6))
-  parts.push(geo71Line(D[0], D[1], C[0], C[1], c71.ink, 2.8))
+  parts.push(geo71Line(A[0], A[1], B[0], B[1], c71.ink, 2))
+  parts.push(geo71Line(cx, cy, T[0], T[1], c71.amber, 1.8))
+  parts.push(geo71Line(D[0], D[1], C[0], C[1], c71.ink, 2))
   // sector radii + central-angle mark
-  parts.push(geo71Line(cx, cy, E[0], E[1], c71.ink, 2.2))
-  parts.push(geo71Line(cx, cy, F[0], F[1], c71.ink, 2.2))
+  parts.push(geo71Line(cx, cy, E[0], E[1], c71.ink, 1.8))
+  parts.push(geo71Line(cx, cy, F[0], F[1], c71.ink, 1.8))
   parts.push(geo71Arc(cx, cy, 30, (20 * Math.PI) / 180, (80 * Math.PI) / 180, c71.red, 2))
   // dots
   parts.push(geo71Dot(cx, cy, c71.red, 4.5))
@@ -216,11 +216,11 @@ const geo71Witness = (aria: string): string => {
   for (let x = -6; x <= 6; x += 2) if (x !== 0) parts.push(geo71Txt(px(x), oy + 14, g71num(x), 11, c71.teal))
   for (let y = -4; y <= 4; y += 2) if (y !== 0) parts.push(geo71Txt(ox - 8, py(y) + 4, g71num(y), 11, c71.teal, 'end'))
   parts.push(geo71Txt(320, 22, 'THE 3–4–5 WITNESS: r = 5, CHORD AB = 8, OM = 3, OM ⊥ AB', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(px(0), py(0), 5 * u, c71.mid, 3))
+  parts.push(geo71Circ(px(0), py(0), 5 * u, c71.mid, 2))
   // shaded right triangle OMB
   parts.push(geo71Poly([[px(0), py(0)], [px(0), py(-3)], [px(4), py(-3)]], c71.panel, 0.65, c71.sep, 1.4))
-  parts.push(geo71Line(px(-4), py(-3), px(4), py(-3), c71.ink, 3))
-  parts.push(geo71Line(px(0), py(0), px(0), py(-3), c71.red, 2.6))
+  parts.push(geo71Line(px(-4), py(-3), px(4), py(-3), c71.ink, 2))
+  parts.push(geo71Line(px(0), py(0), px(0), py(-3), c71.red, 1.8))
   parts.push(geo71RA(px(0), py(-3), 0, -1, 1, 0, 13, c71.red))
   parts.push(geo71Dot(px(0), py(0), c71.red, 4.5))
   parts.push(geo71Dot(px(-4), py(-3), c71.ink, 4.5))
@@ -246,11 +246,11 @@ const geo71HL = (aria: string): string => {
   const O: [number, number] = [320, 190], A: [number, number] = [200, 280], B: [number, number] = [440, 280]
   const M: [number, number] = [320, 280]
   parts.push(geo71Txt(320, 22, 'THE HL PROOF: TWO RIGHT TRIANGLES, ONE SHARED SIDE', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(O[0], O[1], 150, c71.mid, 3))
+  parts.push(geo71Circ(O[0], O[1], 150, c71.mid, 2))
   parts.push(geo71Poly([O, M, A], c71.panel, 0.6, c71.sep, 1.4))
   parts.push(geo71Poly([O, M, B], c71.panel2, 0.6, c71.sep, 1.4))
-  parts.push(geo71Line(A[0], A[1], B[0], B[1], c71.ink, 2.8))
-  parts.push(geo71Line(O[0], O[1], M[0], M[1], c71.red, 2.6))
+  parts.push(geo71Line(A[0], A[1], B[0], B[1], c71.ink, 2))
+  parts.push(geo71Line(O[0], O[1], M[0], M[1], c71.red, 1.8))
   parts.push(geo71RA(M[0], M[1], 0, -1, -1, 0, 11, c71.red))
   parts.push(geo71RA(M[0], M[1], 0, -1, 1, 0, 11, c71.red))
   parts.push(geo71Tick(254, 239.5, 143.13, c71.green, 1))
@@ -286,11 +286,11 @@ const geo71Bisectors = (aria: string): string => {
   const bisDir: [number, number] = [0.6427, 0.7656]
   const chordAng = -40
   parts.push(geo71Txt(320, 22, 'TWO PERPENDICULAR BISECTORS, ONE MEETING POINT: THE CENTRE', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(cx, cy, r, c71.mid, 3))
-  parts.push(geo71Line(320, 88, 320, 382, c71.green, 2.2, '6 5'))
-  parts.push(geo71Line(M2[0] - 60 * bisDir[0], M2[1] - 60 * bisDir[1], M2[0] + 160 * bisDir[0], M2[1] + 160 * bisDir[1], c71.green, 2.2, '6 5'))
-  parts.push(geo71Line(A[0], A[1], B[0], B[1], c71.ink, 2.8))
-  parts.push(geo71Line(C[0], C[1], D[0], D[1], c71.ink, 2.8))
+  parts.push(geo71Circ(cx, cy, r, c71.mid, 2))
+  parts.push(geo71Line(320, 88, 320, 382, c71.green, 1.8, '6 5'))
+  parts.push(geo71Line(M2[0] - 60 * bisDir[0], M2[1] - 60 * bisDir[1], M2[0] + 160 * bisDir[0], M2[1] + 160 * bisDir[1], c71.green, 1.8, '6 5'))
+  parts.push(geo71Line(A[0], A[1], B[0], B[1], c71.ink, 2))
+  parts.push(geo71Line(C[0], C[1], D[0], D[1], c71.ink, 2))
   parts.push(geo71RA(M1[0], M1[1], 0, -1, 1, 0, 11, c71.red))
   parts.push(geo71RA(M2[0], M2[1], 0.7656, -0.6427, bisDir[0], bisDir[1], 11, c71.red))
   parts.push(geo71Tick(252, 305, 0, c71.orange, 2))
@@ -326,15 +326,15 @@ const geo71Equidist = (aria: string): string => {
   const R: [number, number] = [cx - 4 * u, cy - 3 * u], S: [number, number] = [cx + 4 * u, cy - 3 * u]
   const Mlow: [number, number] = [cx, cy + 4 * u], Mup: [number, number] = [cx, cy - 3 * u]
   parts.push(geo71Txt(320, 22, 'EQUAL CHORDS, EQUAL DISTANCES — THE r = 5 ENGINE', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(cx, cy, r, c71.mid, 3))
+  parts.push(geo71Circ(cx, cy, r, c71.mid, 2))
   parts.push(geo71Poly([[cx, cy], Mlow, P], c71.panel, 0.65, c71.sep, 1.4))
   parts.push(geo71Poly([[cx, cy], Mup, R], c71.panel2, 0.65, c71.sep, 1.4))
-  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2.8))
-  parts.push(geo71Line(R[0], R[1], S[0], S[1], c71.ink, 2.8))
-  parts.push(geo71Line(cx, cy, Mlow[0], Mlow[1], c71.red, 2.6))
-  parts.push(geo71Line(cx, cy, Mup[0], Mup[1], c71.red, 2.6))
-  parts.push(geo71Line(cx, cy, P[0], P[1], c71.amber, 2.2))
-  parts.push(geo71Line(cx, cy, R[0], R[1], c71.amber, 2.2))
+  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2))
+  parts.push(geo71Line(R[0], R[1], S[0], S[1], c71.ink, 2))
+  parts.push(geo71Line(cx, cy, Mlow[0], Mlow[1], c71.red, 1.8))
+  parts.push(geo71Line(cx, cy, Mup[0], Mup[1], c71.red, 1.8))
+  parts.push(geo71Line(cx, cy, P[0], P[1], c71.amber, 1.8))
+  parts.push(geo71Line(cx, cy, R[0], R[1], c71.amber, 1.8))
   parts.push(geo71RA(Mlow[0], Mlow[1], 0, -1, -1, 0, 12, c71.red))
   parts.push(geo71RA(Mup[0], Mup[1], 0, 1, -1, 0, 12, c71.red))
   parts.push(geo71Dot(cx, cy, c71.red, 4.5))
@@ -374,19 +374,19 @@ const geo71Central = (aria: string): string => {
   const P = ptm(-a1), Q = ptm(a1)
   const R = ptm(180 - a2), S = ptm(180 + a2)
   parts.push(geo71Txt(320, 22, 'EQUAL CHORDS, EQUAL CENTRAL ANGLES: 73.74° AND 106.26°', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(cx, cy, r, c71.mid, 3))
+  parts.push(geo71Circ(cx, cy, r, c71.mid, 2))
   parts.push(geo71Sector(cx, cy, r, -a1, a1, c71.panel, 0.5))
   parts.push(geo71Sector(cx, cy, r, 180 - a2, 180 + a2, c71.panel2, 0.5))
-  parts.push(geo71Arc(cx, cy, r, (a1 * Math.PI) / 180, (-a1 * Math.PI) / 180, c71.teal, 5))
-  parts.push(geo71Arc(cx, cy, r, ((180 + a2) * Math.PI) / 180, ((180 - a2) * Math.PI) / 180, c71.amber, 5))
+  parts.push(geo71Arc(cx, cy, r, (a1 * Math.PI) / 180, (-a1 * Math.PI) / 180, c71.teal, 1.8))
+  parts.push(geo71Arc(cx, cy, r, ((180 + a2) * Math.PI) / 180, ((180 - a2) * Math.PI) / 180, c71.amber, 1.8))
   parts.push(geo71Arc(cx, cy, 44, (a1 * Math.PI) / 180, (-a1 * Math.PI) / 180, c71.red, 2))
   parts.push(geo71Arc(cx, cy, 44, ((180 + a2) * Math.PI) / 180, ((180 - a2) * Math.PI) / 180, c71.red, 2))
-  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2.8))
-  parts.push(geo71Line(R[0], R[1], S[0], S[1], c71.ink, 2.8))
-  parts.push(geo71Line(cx, cy, P[0], P[1], c71.mid, 2.2))
-  parts.push(geo71Line(cx, cy, Q[0], Q[1], c71.mid, 2.2))
-  parts.push(geo71Line(cx, cy, R[0], R[1], c71.mid, 2.2))
-  parts.push(geo71Line(cx, cy, S[0], S[1], c71.mid, 2.2))
+  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2))
+  parts.push(geo71Line(R[0], R[1], S[0], S[1], c71.ink, 2))
+  parts.push(geo71Line(cx, cy, P[0], P[1], c71.mid, 1.8))
+  parts.push(geo71Line(cx, cy, Q[0], Q[1], c71.mid, 1.8))
+  parts.push(geo71Line(cx, cy, R[0], R[1], c71.mid, 1.8))
+  parts.push(geo71Line(cx, cy, S[0], S[1], c71.mid, 1.8))
   parts.push(geo71Dot(cx, cy, c71.red, 4.5))
   parts.push(geo71Dot(P[0], P[1], c71.ink, 4))
   parts.push(geo71Dot(Q[0], Q[1], c71.ink, 4))
@@ -413,12 +413,12 @@ const geo71ArcDial = (aria: string): string => {
   const E = ptm(54), F = ptm(126)
   const half = Math.PI * u
   parts.push(geo71Txt(320, 22, 'THE ARC DIAL: CENTRAL 72° AT r = 5 GIVES ARC 2π', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(cx, cy, r, c71.mid, 3))
+  parts.push(geo71Circ(cx, cy, r, c71.mid, 2))
   parts.push(geo71Sector(cx, cy, r, 54, 126, c71.panel2, 0.9))
-  parts.push(geo71Arc(cx, cy, r, (-54 * Math.PI) / 180, (-126 * Math.PI) / 180, c71.teal, 5))
+  parts.push(geo71Arc(cx, cy, r, (-54 * Math.PI) / 180, (-126 * Math.PI) / 180, c71.teal, 1.8))
   parts.push(geo71Arc(cx, cy, 40, (-54 * Math.PI) / 180, (-126 * Math.PI) / 180, c71.red, 2))
-  parts.push(geo71Line(cx, cy, E[0], E[1], c71.ink, 2.4))
-  parts.push(geo71Line(cx, cy, F[0], F[1], c71.ink, 2.4))
+  parts.push(geo71Line(cx, cy, E[0], E[1], c71.ink, 1.8))
+  parts.push(geo71Line(cx, cy, F[0], F[1], c71.ink, 1.8))
   parts.push(geo71Dot(cx, cy, c71.red, 4.5))
   parts.push(geo71Dot(E[0], E[1], c71.ink, 4))
   parts.push(geo71Dot(F[0], F[1], c71.ink, 4))
@@ -430,7 +430,7 @@ const geo71ArcDial = (aria: string): string => {
   parts.push(geo71Txt(244.7, 140.5, 'r = 5', 11.5, c71.ink))
   parts.push(geo71Txt(455, 50, 'arc EF = 2π ≈ 6.2831853', 11.5, c71.teal, 'start'))
   // the unrolled arc: a straight bar of the same length 2π·u
-  parts.push(geo71Line(cx - half, 428, cx + half, 428, c71.teal, 5))
+  parts.push(geo71Line(cx - half, 428, cx + half, 428, c71.teal, 1.8))
   parts.push(geo71Line(cx - half, 421, cx - half, 435, c71.ink, 2))
   parts.push(geo71Line(cx + half, 421, cx + half, 435, c71.ink, 2))
   parts.push(geo71Txt(320, 456, 'the same arc unrolled: length 2π ≈ 6.2831853', 12, c71.teal))
@@ -447,16 +447,16 @@ const geo71Concentric = (aria: string): string => {
   const P: [number, number] = [cx - half, cy + 5 * u], Q: [number, number] = [cx + half, cy + 5 * u]
   const R: [number, number] = [cx - half, cy + 9 * u], S: [number, number] = [cx + half, cy + 9 * u]
   parts.push(geo71Txt(320, 22, 'THE CONCENTRIC RE-READ: ONE CHORD LENGTH, TWO RADII', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(cx, cy, rOut, c71.ink, 3))
-  parts.push(geo71Circ(cx, cy, rIn, c71.mid, 2.6))
+  parts.push(geo71Circ(cx, cy, rOut, c71.ink, 2))
+  parts.push(geo71Circ(cx, cy, rIn, c71.mid, 1.8))
   parts.push(geo71Poly([[cx, cy], [cx, cy + 5 * u], P], c71.panel, 0.7, c71.sep, 1.4))
   parts.push(geo71Poly([[cx, cy], [cx, cy + 9 * u], R], c71.panel2, 0.55, c71.sep, 1.4))
-  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2.6))
-  parts.push(geo71Line(R[0], R[1], S[0], S[1], c71.mid, 2.6))
-  parts.push(geo71Line(cx, cy, cx, cy + 5 * u, c71.red, 2.4))
-  parts.push(geo71Line(cx, cy, cx, cy + 9 * u, c71.red, 2.4))
-  parts.push(geo71Line(cx, cy, P[0], P[1], c71.amber, 2.2))
-  parts.push(geo71Line(cx, cy, R[0], R[1], c71.amber, 2.2))
+  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 1.8))
+  parts.push(geo71Line(R[0], R[1], S[0], S[1], c71.mid, 1.8))
+  parts.push(geo71Line(cx, cy, cx, cy + 5 * u, c71.red, 1.8))
+  parts.push(geo71Line(cx, cy, cx, cy + 9 * u, c71.red, 1.8))
+  parts.push(geo71Line(cx, cy, P[0], P[1], c71.amber, 1.8))
+  parts.push(geo71Line(cx, cy, R[0], R[1], c71.amber, 1.8))
   parts.push(geo71RA(cx, cy + 5 * u, 0, -1, -1, 0, 11, c71.red))
   parts.push(geo71RA(cx, cy + 9 * u, 0, -1, -1, 0, 11, c71.red))
   parts.push(geo71Dot(cx, cy, c71.red, 4.5))
@@ -486,18 +486,18 @@ const geo71Sweep = (aria: string): string => {
   const parts: string[] = []
   const cx = 320, cy = 220, u = 34, r = 5 * u
   parts.push(geo71Txt(320, 22, 'THE DIAMETER SWEEP: THE CHORD GROWS TO 2r', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(cx, cy, r, c71.mid, 3))
+  parts.push(geo71Circ(cx, cy, r, c71.mid, 2))
   // chord at d = 4 (length 6)
-  parts.push(geo71Line(cx - 3 * u, cy + 4 * u, cx + 3 * u, cy + 4 * u, c71.ink, 2.6))
+  parts.push(geo71Line(cx - 3 * u, cy + 4 * u, cx + 3 * u, cy + 4 * u, c71.ink, 1.8))
   // chord at d = 3 (length 8)
-  parts.push(geo71Line(cx - 4 * u, cy + 3 * u, cx + 4 * u, cy + 3 * u, c71.mid, 2.6))
+  parts.push(geo71Line(cx - 4 * u, cy + 3 * u, cx + 4 * u, cy + 3 * u, c71.mid, 1.8))
   // the diameter (d = 0, length 10)
-  parts.push(geo71Line(cx - r, cy, cx + r, cy, c71.red, 3.2))
+  parts.push(geo71Line(cx - r, cy, cx + r, cy, c71.red, 2))
   parts.push(geo71Line(cx, cy, cx, cy + 3 * u, c71.amber, 2, '4 3'))
   parts.push(geo71Line(cx, cy, cx, cy + 4 * u, c71.amber, 2, '4 3'))
   parts.push(geo71RA(cx, cy + 3 * u, 0, -1, 1, 0, 10, c71.red))
   parts.push(geo71RA(cx, cy + 4 * u, 0, -1, -1, 0, 10, c71.red))
-  parts.push(geo71Arc(cx, cy, 60, (70 * Math.PI) / 180, (10 * Math.PI) / 180, c71.amber, 2.2))
+  parts.push(geo71Arc(cx, cy, 60, (70 * Math.PI) / 180, (10 * Math.PI) / 180, c71.amber, 1.8))
   parts.push(geo71Head(cx + 60 * Math.cos((10 * Math.PI) / 180), cy + 60 * Math.sin((10 * Math.PI) / 180), -80, c71.amber, 9))
   parts.push(geo71Dot(cx, cy, c71.red, 4.5))
   parts.push(geo71Txt(320, 204, 'O', 12.5, c71.red))
@@ -522,9 +522,9 @@ const geo71DrillMoves = (aria: string): string => {
   parts.push(geo71Txt(p2x, 60, 'MOVE 2 — HALVE THE CHORD', 11.5, c71.teal))
   parts.push(geo71Txt(530, 60, 'MOVE 3 — RUN THE MACHINE', 11.5, c71.teal))
   // panel 1: the diameter 34 as two equal radii, one drawn amber
-  parts.push(geo71Circ(p1x, cy, r, c71.mid, 2.6))
-  parts.push(geo71Line(p1x - r, cy, p1x, cy, c71.ink, 3))
-  parts.push(geo71Line(p1x, cy, p1x + r, cy, c71.amber, 3))
+  parts.push(geo71Circ(p1x, cy, r, c71.mid, 1.8))
+  parts.push(geo71Line(p1x - r, cy, p1x, cy, c71.ink, 2))
+  parts.push(geo71Line(p1x, cy, p1x + r, cy, c71.amber, 2))
   parts.push(geo71Tick(p1x - r / 2, cy, 90, c71.green, 1))
   parts.push(geo71Tick(p1x + r / 2, cy, 90, c71.green, 1))
   parts.push(geo71Dot(p1x, cy, c71.red, 4.5))
@@ -537,8 +537,8 @@ const geo71DrillMoves = (aria: string): string => {
   // panel 2: the chord 30 halved at its midpoint by the centre drop
   const chordY = cy + 8 * u
   const half = 15 * u
-  parts.push(geo71Circ(p2x, cy, r, c71.mid, 2.6))
-  parts.push(geo71Line(p2x - half, chordY, p2x + half, chordY, c71.ink, 2.8))
+  parts.push(geo71Circ(p2x, cy, r, c71.mid, 1.8))
+  parts.push(geo71Line(p2x - half, chordY, p2x + half, chordY, c71.ink, 2))
   parts.push(geo71Line(p2x, cy, p2x, chordY, c71.amber, 2, '4 3'))
   parts.push(geo71Tick(p2x - half / 2, chordY, 0, c71.orange, 2))
   parts.push(geo71Tick(p2x + half / 2, chordY, 0, c71.orange, 2))
@@ -555,9 +555,9 @@ const geo71DrillMoves = (aria: string): string => {
   // panel 3: the shaded 8-15-17 triangle, the machine run to its answer
   const O3: [number, number] = [472, 152], M3: [number, number] = [472, 211.2], P3: [number, number] = [583, 211.2]
   parts.push(geo71Poly([O3, M3, P3], c71.panel, 0.7, c71.sep, 1.4))
-  parts.push(geo71Line(O3[0], O3[1], P3[0], P3[1], c71.amber, 2.6))
-  parts.push(geo71Line(O3[0], O3[1], M3[0], M3[1], c71.red, 2.4))
-  parts.push(geo71Line(M3[0], M3[1], P3[0], P3[1], c71.ink, 2.4))
+  parts.push(geo71Line(O3[0], O3[1], P3[0], P3[1], c71.amber, 1.8))
+  parts.push(geo71Line(O3[0], O3[1], M3[0], M3[1], c71.red, 1.8))
+  parts.push(geo71Line(M3[0], M3[1], P3[0], P3[1], c71.ink, 1.8))
   parts.push(geo71RA(M3[0], M3[1], 0, -1, 1, 0, 11, c71.red))
   parts.push(geo71Dot(O3[0], O3[1], c71.red, 4.5))
   parts.push(geo71Dot(M3[0], M3[1], c71.red, 3.5))
@@ -581,11 +581,11 @@ const geo71SolDrill = (aria: string): string => {
   const cx = 320, cy = 215, u = 8.5, r = 17 * u, half = 15 * u, d = 8 * u
   const P: [number, number] = [cx - half, cy + d], Q: [number, number] = [cx + half, cy + d]
   parts.push(geo71Txt(320, 22, 'EXAM-STYLE DRILL SOLVED: DIAMETER 34, CHORD 30 → d = 8', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(cx, cy, r, c71.mid, 3))
+  parts.push(geo71Circ(cx, cy, r, c71.mid, 2))
   parts.push(geo71Poly([[cx, cy], [cx, cy + d], P], c71.panel, 0.7, c71.sep, 1.4))
-  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2.8))
-  parts.push(geo71Line(cx, cy, cx, cy + d, c71.red, 2.6))
-  parts.push(geo71Line(cx, cy, P[0], P[1], c71.amber, 2.2))
+  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2))
+  parts.push(geo71Line(cx, cy, cx, cy + d, c71.red, 1.8))
+  parts.push(geo71Line(cx, cy, P[0], P[1], c71.amber, 1.8))
   parts.push(geo71RA(cx, cy + d, 0, -1, -1, 0, 12, c71.red))
   parts.push(geo71Dot(cx, cy, c71.red, 4.5))
   parts.push(geo71Dot(P[0], P[1], c71.ink, 4))
@@ -611,11 +611,11 @@ const geo71SolChord6 = (aria: string): string => {
   const cx = 320, cy = 215, u = 36, r = 5 * u
   const P: [number, number] = [cx - 3 * u, cy + 4 * u], Q: [number, number] = [cx + 3 * u, cy + 4 * u]
   parts.push(geo71Txt(320, 22, 'CONSTRUCTION: CHORD 6 IN r = 5 → DISTANCE 4', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(cx, cy, r, c71.mid, 3))
+  parts.push(geo71Circ(cx, cy, r, c71.mid, 2))
   parts.push(geo71Poly([[cx, cy], [cx, cy + 4 * u], P], c71.panel, 0.7, c71.sep, 1.4))
-  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2.8))
-  parts.push(geo71Line(cx, cy, cx, cy + 4 * u, c71.red, 2.6))
-  parts.push(geo71Line(cx, cy, P[0], P[1], c71.amber, 2.2))
+  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2))
+  parts.push(geo71Line(cx, cy, cx, cy + 4 * u, c71.red, 1.8))
+  parts.push(geo71Line(cx, cy, P[0], P[1], c71.amber, 1.8))
   parts.push(geo71RA(cx, cy + 4 * u, 0, -1, -1, 0, 12, c71.red))
   parts.push(geo71Dot(cx, cy, c71.red, 4.5))
   parts.push(geo71Dot(P[0], P[1], c71.ink, 4))
@@ -640,11 +640,11 @@ const geo71SolMachine = (aria: string): string => {
   const cx = 320, cy = 200, u = 11, r = 13 * u, half = 12 * u, d = 5 * u
   const P: [number, number] = [cx - half, cy + d], Q: [number, number] = [cx + half, cy + d]
   parts.push(geo71Txt(320, 22, 'MACHINE CHECK: r = 13, d = 5 → c = 2√(169 − 25) = 24', 13, c71.ink, 'middle', '700'))
-  parts.push(geo71Circ(cx, cy, r, c71.mid, 3))
+  parts.push(geo71Circ(cx, cy, r, c71.mid, 2))
   parts.push(geo71Poly([[cx, cy], [cx, cy + d], P], c71.panel, 0.7, c71.sep, 1.4))
-  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2.8))
-  parts.push(geo71Line(cx, cy, cx, cy + d, c71.red, 2.6))
-  parts.push(geo71Line(cx, cy, P[0], P[1], c71.amber, 2.2))
+  parts.push(geo71Line(P[0], P[1], Q[0], Q[1], c71.ink, 2))
+  parts.push(geo71Line(cx, cy, cx, cy + d, c71.red, 1.8))
+  parts.push(geo71Line(cx, cy, P[0], P[1], c71.amber, 1.8))
   parts.push(geo71RA(cx, cy + d, 0, -1, -1, 0, 12, c71.red))
   parts.push(geo71Dot(cx, cy, c71.red, 4.5))
   parts.push(geo71Dot(P[0], P[1], c71.ink, 4))
@@ -1410,7 +1410,7 @@ const geo72Txt = (
 
 const geo72Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c72.ink, w = 2.5, dash = '',
+  color = c72.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1419,7 +1419,7 @@ const geo72Dot = (x: number, y: number, color = c72.ink, r = 4): string =>
 
 const geo72Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1446,7 +1446,7 @@ const geo72Arc = (
   return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${big} ${ccw ? 0 : 1} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 }
 
-const geo72Circ = (cx: number, cy: number, r: number, color = c72.mid, w = 2.6, dash = ''): string =>
+const geo72Circ = (cx: number, cy: number, r: number, color = c72.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** filled sector: math angles m0..m1 in degrees, anticlockwise positive */
@@ -1479,7 +1479,7 @@ const geo72Tick = (x: number, y: number, ang: number, color: string, n = 1, half
   let s = ''
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * gap
-    s += geo72Line(x + ux * o - vx * half, y + uy * o - vy * half, x + ux * o + vx * half, y + uy * o + vy * half, color, 2.2)
+    s += geo72Line(x + ux * o - vx * half, y + uy * o - vy * half, x + ux * o + vx * half, y + uy * o + vy * half, color, 1.8)
   }
   return s
 }
@@ -1501,16 +1501,16 @@ const geo72Stage = (aria: string): string => {
   // both sectors shaded: major (violet, where P lives) and minor (amber)
   parts.push(geo72Sector(cx, cy, R, 55, 305, c72.panel, 0.55))
   parts.push(geo72Sector(cx, cy, R, -55, 55, c72.panel2, 0.8))
-  parts.push(geo72Circ(cx, cy, R, c72.mid, 3))
+  parts.push(geo72Circ(cx, cy, R, c72.mid, 2))
   // the two arcs: major teal, minor amber
-  parts.push(geo72Arc(cx, cy, R, (55 * Math.PI) / 180, (305 * Math.PI) / 180, c72.teal, 3.5))
-  parts.push(geo72Arc(cx, cy, R, (55 * Math.PI) / 180, (-55 * Math.PI) / 180, c72.amber, 5))
+  parts.push(geo72Arc(cx, cy, R, (55 * Math.PI) / 180, (305 * Math.PI) / 180, c72.teal, 2))
+  parts.push(geo72Arc(cx, cy, R, (55 * Math.PI) / 180, (-55 * Math.PI) / 180, c72.amber, 1.8))
   // structure: radii, the chords from P, the chord AB itself
-  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 2.6))
-  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 2.6))
-  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 2.4))
-  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 2.4))
-  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 2.6))
+  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 1.8))
   // angle marks: 110° at O, 55° at P
   parts.push(geo72MArc(cx, cy, 36, -55, 55, c72.red, 2))
   parts.push(geo72MArc(P[0], P[1], 28, -27.5, 27.5, c72.red, 2))
@@ -1541,15 +1541,15 @@ const geo72Theorem9 = (aria: string): string => {
   const cx = 225, cy = 225, R = 135
   const A = geo72Pt(cx, cy, R, -55), B = geo72Pt(cx, cy, R, 55), P = geo72Pt(cx, cy, R, 180), X = geo72Pt(cx, cy, R, 0)
   parts.push(geo72Txt(320, 26, 'THEOREM 9, CASE I: THE AUXILIARY RADIUS OP', 13, c72.ink, 'middle', '700'))
-  parts.push(geo72Circ(cx, cy, R, c72.mid, 3))
-  parts.push(geo72Arc(cx, cy, R, (55 * Math.PI) / 180, (-55 * Math.PI) / 180, c72.amber, 4))
+  parts.push(geo72Circ(cx, cy, R, c72.mid, 2))
+  parts.push(geo72Arc(cx, cy, R, (55 * Math.PI) / 180, (-55 * Math.PI) / 180, c72.amber, 1.8))
   // the auxiliary line PX through O
-  parts.push(geo72Line(P[0], P[1], X[0], X[1], c72.amber, 2.4))
+  parts.push(geo72Line(P[0], P[1], X[0], X[1], c72.amber, 1.8))
   // structure
-  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 2.6))
-  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 2.6))
-  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 2.4))
-  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 2.4))
+  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 1.8))
   // angle marks at O: 2α below OX, 2β above OX
   parts.push(geo72MArc(cx, cy, 44, -55, 0, c72.red, 2))
   parts.push(geo72MArc(cx, cy, 30, 0, 55, c72.orange, 2))
@@ -1595,13 +1595,13 @@ const geo72Thales = (aria: string): string => {
   const P1 = geo72Pt(cx, cy, R, 140), P2 = geo72Pt(cx, cy, R, 90), P3 = geo72Pt(cx, cy, R, 40)
   parts.push(geo72Txt(320, 26, 'THE SEMICIRCLE FAMILY: EVERY POINT READS A RIGHT ANGLE', 13, c72.ink, 'middle', '700'))
   parts.push(geo72Sector(cx, cy, R, 0, 180, c72.panel, 0.5))
-  parts.push(geo72Circ(cx, cy, R, c72.mid, 3))
+  parts.push(geo72Circ(cx, cy, R, c72.mid, 2))
   // diameter
-  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.amber, 3))
+  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.amber, 2))
   // the six legs
   for (const P of [P1, P2, P3]) {
-    parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 2.2))
-    parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 2.2))
+    parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 1.8))
+    parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 1.8))
   }
   // right-angle marks at each Pi (unit vectors toward A and B)
   const uTo = (P: [number, number], Q: [number, number]): [number, number] => {
@@ -1638,11 +1638,11 @@ const geo72Converse = (aria: string): string => {
   const A: [number, number] = [140, 330], B: [number, number] = [260, 330], C: [number, number] = [260, 240]
   const M: [number, number] = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2]
   parts.push(geo72Txt(320, 26, 'THE CONVERSE: THE HYPOTENUSE IS THE DIAMETER', 13, c72.ink, 'middle', '700'))
-  parts.push(geo72Circ(M[0], M[1], 75, c72.mid, 2.6))
+  parts.push(geo72Circ(M[0], M[1], 75, c72.mid, 1.8))
   // triangle: legs ink, hypotenuse amber
-  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.ink, 2.6))
-  parts.push(geo72Line(B[0], B[1], C[0], C[1], c72.ink, 2.6))
-  parts.push(geo72Line(A[0], A[1], C[0], C[1], c72.amber, 3))
+  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(B[0], B[1], C[0], C[1], c72.ink, 1.8))
+  parts.push(geo72Line(A[0], A[1], C[0], C[1], c72.amber, 2))
   // right angle at B
   parts.push(geo72RA(B[0], B[1], -1, 0, 0, -1, 14, c72.ink))
   // auxiliary radii from M (thin: 1.8)
@@ -1678,20 +1678,20 @@ const geo72Slide = (aria: string): string => {
   parts.push(geo72Txt(320, 26, 'THE SAME-SEGMENT SLIDE: 55° AT EVERY POSITION', 13, c72.ink, 'middle', '700'))
   // the major segment shaded (where the sliding happens)
   parts.push(`<path d="M ${A[0].toFixed(1)} ${A[1].toFixed(1)} A ${R} ${R} 0 1 1 ${B[0].toFixed(1)} ${B[1].toFixed(1)} Z" fill="${c72.panel}" fill-opacity="0.5"/>`)
-  parts.push(geo72Circ(cx, cy, R, c72.mid, 3))
+  parts.push(geo72Circ(cx, cy, R, c72.mid, 2))
   // the faint radii carrying the 110°
   parts.push(geo72Line(cx, cy, A[0], A[1], c72.faint, 1.8))
   parts.push(geo72Line(cx, cy, B[0], B[1], c72.faint, 1.8))
   parts.push(geo72MArc(cx, cy, 30, -55, 55, c72.red, 2))
   // the chord
-  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 2.6))
+  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 1.8))
   // three readers, three colours
-  parts.push(geo72Line(P1[0], P1[1], A[0], A[1], c72.teal, 2.2))
-  parts.push(geo72Line(P1[0], P1[1], B[0], B[1], c72.teal, 2.2))
-  parts.push(geo72Line(P2[0], P2[1], A[0], A[1], c72.ink, 2.2))
-  parts.push(geo72Line(P2[0], P2[1], B[0], B[1], c72.ink, 2.2))
-  parts.push(geo72Line(P3[0], P3[1], A[0], A[1], c72.orange, 2.2))
-  parts.push(geo72Line(P3[0], P3[1], B[0], B[1], c72.orange, 2.2))
+  parts.push(geo72Line(P1[0], P1[1], A[0], A[1], c72.teal, 1.8))
+  parts.push(geo72Line(P1[0], P1[1], B[0], B[1], c72.teal, 1.8))
+  parts.push(geo72Line(P2[0], P2[1], A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(P2[0], P2[1], B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(P3[0], P3[1], A[0], A[1], c72.orange, 1.8))
+  parts.push(geo72Line(P3[0], P3[1], B[0], B[1], c72.orange, 1.8))
   // angle marks
   parts.push(geo72MArc(P1[0], P1[1], 22, 58.5, 88.5, c72.teal, 2))
   parts.push(geo72MArc(P2[0], P2[1], 22, -27.5, 27.5, c72.red, 2))
@@ -1730,18 +1730,18 @@ const geo72Opposite = (aria: string): string => {
   // minor segment amber, major segment violet
   parts.push(`<path d="M ${A[0].toFixed(1)} ${A[1].toFixed(1)} A ${R} ${R} 0 0 0 ${B[0].toFixed(1)} ${B[1].toFixed(1)} Z" fill="${c72.panel2}" fill-opacity="0.8"/>`)
   parts.push(`<path d="M ${A[0].toFixed(1)} ${A[1].toFixed(1)} A ${R} ${R} 0 1 1 ${B[0].toFixed(1)} ${B[1].toFixed(1)} Z" fill="${c72.panel}" fill-opacity="0.4"/>`)
-  parts.push(geo72Circ(cx, cy, R, c72.mid, 3))
+  parts.push(geo72Circ(cx, cy, R, c72.mid, 2))
   // radii + central mark
-  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 2.6))
-  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 2.6))
+  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 1.8))
   parts.push(geo72MArc(cx, cy, 36, -55, 55, c72.red, 2))
   // the chord
-  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 2.6))
+  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 1.8))
   // the two readers
-  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 2.4))
-  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 2.4))
-  parts.push(geo72Line(Q[0], Q[1], A[0], A[1], c72.orange, 2.4))
-  parts.push(geo72Line(Q[0], Q[1], B[0], B[1], c72.orange, 2.4))
+  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(Q[0], Q[1], A[0], A[1], c72.orange, 1.8))
+  parts.push(geo72Line(Q[0], Q[1], B[0], B[1], c72.orange, 1.8))
   parts.push(geo72MArc(P[0], P[1], 28, -27.5, 27.5, c72.red, 2))
   parts.push(geo72MArc(Q[0], Q[1], 30, 117.5, 242.5, c72.red, 2))
   // dots
@@ -1772,10 +1772,10 @@ const geo72Quad = (aria: string): string => {
   const A = geo72Pt(cx, cy, R, 90), B = geo72Pt(cx, cy, R, 50), C = geo72Pt(cx, cy, R, -70), D = geo72Pt(cx, cy, R, -90)
   parts.push(geo72Txt(320, 26, 'THE CYCLIC QUADRILATERAL: BOTH PAIRS SUPPLEMENTARY', 13, c72.ink, 'middle', '700'))
   // the shaded quadrilateral
-  parts.push(geo72Poly([A, B, C, D], c72.panel, 0.6, c72.ink, 2.6))
-  parts.push(geo72Circ(cx, cy, R, c72.mid, 3))
+  parts.push(geo72Poly([A, B, C, D], c72.panel, 0.6, c72.ink, 1.8))
+  parts.push(geo72Circ(cx, cy, R, c72.mid, 2))
   // DA is a diameter — amber
-  parts.push(geo72Line(D[0], D[1], A[0], A[1], c72.amber, 3))
+  parts.push(geo72Line(D[0], D[1], A[0], A[1], c72.amber, 2))
   // angle marks at the four vertices
   parts.push(geo72MArc(A[0], A[1], 26, 168, 262, c72.red, 2))
   parts.push(geo72MArc(B[0], B[1], 26, 218, 318, c72.red, 2))
@@ -1815,12 +1815,12 @@ const geo72Census = (aria: string): string => {
     const V = [0, 60, 120, 180, 240, 300].map((m) => geo72Pt(cx, cy, R, m))
     const P = V[3]
     parts.push(geo72Txt(170, 30, 'HEXAGON: 60° AT O → 30° ON THE ARC', 12.5, c72.ink, 'middle', '700'))
-    parts.push(geo72Poly(V, c72.panel, 0.4, c72.ink, 2.4))
-    parts.push(geo72Circ(cx, cy, R, c72.mid, 2.6))
-    parts.push(geo72Line(cx, cy, V[0][0], V[0][1], c72.ink, 2.2))
-    parts.push(geo72Line(cx, cy, V[1][0], V[1][1], c72.ink, 2.2))
-    parts.push(geo72Line(P[0], P[1], V[0][0], V[0][1], c72.amber, 2.2))
-    parts.push(geo72Line(P[0], P[1], V[1][0], V[1][1], c72.amber, 2.2))
+    parts.push(geo72Poly(V, c72.panel, 0.4, c72.ink, 1.8))
+    parts.push(geo72Circ(cx, cy, R, c72.mid, 1.8))
+    parts.push(geo72Line(cx, cy, V[0][0], V[0][1], c72.ink, 1.8))
+    parts.push(geo72Line(cx, cy, V[1][0], V[1][1], c72.ink, 1.8))
+    parts.push(geo72Line(P[0], P[1], V[0][0], V[0][1], c72.amber, 1.8))
+    parts.push(geo72Line(P[0], P[1], V[1][0], V[1][1], c72.amber, 1.8))
     parts.push(geo72MArc(cx, cy, 30, 0, 60, c72.red, 2))
     parts.push(geo72MArc(P[0], P[1], 26, 0, 30, c72.red, 2))
     parts.push(geo72Dot(cx, cy, c72.red, 4.5))
@@ -1838,12 +1838,12 @@ const geo72Census = (aria: string): string => {
     const cx = 470, cy = 190, R = 105
     const S = [45, 135, 225, 315].map((m) => geo72Pt(cx, cy, R, m))
     parts.push(geo72Txt(470, 30, 'SQUARE: 90° AT O → 45° ON THE ARC', 12.5, c72.ink, 'middle', '700'))
-    parts.push(geo72Poly(S, c72.panel2, 0.5, c72.ink, 2.4))
-    parts.push(geo72Circ(cx, cy, R, c72.mid, 2.6))
-    parts.push(geo72Line(cx, cy, S[0][0], S[0][1], c72.ink, 2.2))
-    parts.push(geo72Line(cx, cy, S[1][0], S[1][1], c72.ink, 2.2))
-    parts.push(geo72Line(S[2][0], S[2][1], S[0][0], S[0][1], c72.amber, 2.2))
-    parts.push(geo72Line(S[2][0], S[2][1], S[1][0], S[1][1], c72.ink, 2.2))
+    parts.push(geo72Poly(S, c72.panel2, 0.5, c72.ink, 1.8))
+    parts.push(geo72Circ(cx, cy, R, c72.mid, 1.8))
+    parts.push(geo72Line(cx, cy, S[0][0], S[0][1], c72.ink, 1.8))
+    parts.push(geo72Line(cx, cy, S[1][0], S[1][1], c72.ink, 1.8))
+    parts.push(geo72Line(S[2][0], S[2][1], S[0][0], S[0][1], c72.amber, 1.8))
+    parts.push(geo72Line(S[2][0], S[2][1], S[1][0], S[1][1], c72.ink, 1.8))
     parts.push(geo72MArc(cx, cy, 30, 45, 135, c72.red, 2))
     parts.push(geo72MArc(S[2][0], S[2][1], 26, 45, 90, c72.red, 2))
     parts.push(geo72Dot(cx, cy, c72.red, 4.5))
@@ -1868,13 +1868,13 @@ const geo72Dial = (aria: string): string => {
   const A = geo72Pt(cx, cy, R, -42), B = geo72Pt(cx, cy, R, 42), P = geo72Pt(cx, cy, R, 180)
   parts.push(geo72Txt(320, 26, 'THE ARC-HALF DIAL: 84° IN, 42° OUT', 13, c72.ink, 'middle', '700'))
   parts.push(geo72Sector(cx, cy, R, -42, 42, c72.panel2, 0.75))
-  parts.push(geo72Circ(cx, cy, R, c72.mid, 3))
-  parts.push(geo72Arc(cx, cy, R, (42 * Math.PI) / 180, (-42 * Math.PI) / 180, c72.amber, 5))
-  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 2.6))
-  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 2.6))
-  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 2.4))
-  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 2.4))
-  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 2.6))
+  parts.push(geo72Circ(cx, cy, R, c72.mid, 2))
+  parts.push(geo72Arc(cx, cy, R, (42 * Math.PI) / 180, (-42 * Math.PI) / 180, c72.amber, 1.8))
+  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 1.8))
   parts.push(geo72MArc(cx, cy, 38, -42, 42, c72.red, 2))
   parts.push(geo72MArc(P[0], P[1], 28, -21, 21, c72.red, 2))
   parts.push(geo72Dot(cx, cy, c72.red, 4.5))
@@ -1907,15 +1907,15 @@ const geo72SolBothWays = (aria: string): string => {
   parts.push(geo72Txt(320, 26, 'THE STAGE READ BOTH WAYS: 55° AND 125°', 13, c72.ink, 'middle', '700'))
   parts.push(geo72Sector(cx, cy, R, -55, 55, c72.panel2, 0.8))
   parts.push(geo72Sector(cx, cy, R, 55, 305, c72.panel, 0.5))
-  parts.push(geo72Circ(cx, cy, R, c72.mid, 3))
-  parts.push(geo72Arc(cx, cy, R, (-55 * Math.PI) / 180, (55 * Math.PI) / 180, c72.amber, 5))
-  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 2.6))
-  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 2.6))
-  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 2.6))
-  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 2.4))
-  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 2.4))
-  parts.push(geo72Line(Q[0], Q[1], A[0], A[1], c72.orange, 2.4))
-  parts.push(geo72Line(Q[0], Q[1], B[0], B[1], c72.orange, 2.4))
+  parts.push(geo72Circ(cx, cy, R, c72.mid, 2))
+  parts.push(geo72Arc(cx, cy, R, (-55 * Math.PI) / 180, (55 * Math.PI) / 180, c72.amber, 1.8))
+  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 1.8))
+  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(Q[0], Q[1], A[0], A[1], c72.orange, 1.8))
+  parts.push(geo72Line(Q[0], Q[1], B[0], B[1], c72.orange, 1.8))
   parts.push(geo72MArc(cx, cy, 36, -55, 55, c72.red, 2))
   parts.push(geo72MArc(P[0], P[1], 28, -27.5, 27.5, c72.red, 2))
   parts.push(geo72MArc(Q[0], Q[1], 30, 117.5, 242.5, c72.red, 2))
@@ -1949,15 +1949,15 @@ const geo72SolChase = (aria: string): string => {
   parts.push(geo72Txt(320, 26, 'THE 96° CHASE: ONE CENTRAL ANGLE, THREE READINGS', 13, c72.ink, 'middle', '700'))
   parts.push(geo72Sector(cx, cy, R, -48, 48, c72.panel2, 0.8))
   parts.push(geo72Sector(cx, cy, R, 48, 312, c72.panel, 0.5))
-  parts.push(geo72Circ(cx, cy, R, c72.mid, 3))
-  parts.push(geo72Arc(cx, cy, R, (-48 * Math.PI) / 180, (48 * Math.PI) / 180, c72.amber, 5))
-  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 2.6))
-  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 2.6))
-  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 2.6))
-  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 2.4))
-  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 2.4))
-  parts.push(geo72Line(Q[0], Q[1], A[0], A[1], c72.orange, 2.4))
-  parts.push(geo72Line(Q[0], Q[1], B[0], B[1], c72.orange, 2.4))
+  parts.push(geo72Circ(cx, cy, R, c72.mid, 2))
+  parts.push(geo72Arc(cx, cy, R, (-48 * Math.PI) / 180, (48 * Math.PI) / 180, c72.amber, 1.8))
+  parts.push(geo72Line(cx, cy, A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(cx, cy, B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 1.8))
+  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(Q[0], Q[1], A[0], A[1], c72.orange, 1.8))
+  parts.push(geo72Line(Q[0], Q[1], B[0], B[1], c72.orange, 1.8))
   parts.push(geo72MArc(cx, cy, 36, -48, 48, c72.red, 2))
   parts.push(geo72MArc(P[0], P[1], 28, -24, 24, c72.red, 2))
   parts.push(geo72MArc(Q[0], Q[1], 30, 114, 246, c72.red, 2))
@@ -1989,13 +1989,13 @@ const geo72SolLadder = (aria: string): string => {
   const wA = (W * 40) / 360, wB = (W * 120) / 360, wC = (W * 20) / 360, wD = (W * 180) / 360
   const x1 = x0 + wA, x2 = x1 + wB, x3 = x2 + wC, x4 = x3 + wD
   parts.push(geo72Txt(320, 24, 'THE FOURTH-ANGLE LADDER: ARCS INTO ANGLES', 13, c72.ink, 'middle', '700'))
-  parts.push(geo72Poly([[x0, yT], [x1, yT], [x1, yB], [x0, yB]], c72.panel, 0.9, c72.ink, 2.4))
-  parts.push(geo72Poly([[x1, yT], [x2, yT], [x2, yB], [x1, yB]], c72.panel2, 0.9, c72.ink, 2.4))
-  parts.push(geo72Poly([[x2, yT], [x3, yT], [x3, yB], [x2, yB]], c72.sep, 1, c72.ink, 2.4))
-  parts.push(geo72Poly([[x3, yT], [x4, yT], [x4, yB], [x3, yB]], c72.faint, 0.7, c72.ink, 2.4))
-  parts.push(geo72Line(x1, 64, x1, 96, c72.ink, 2.2))
-  parts.push(geo72Line(x2, 64, x2, 96, c72.ink, 2.2))
-  parts.push(geo72Line(x3, 64, x3, 96, c72.ink, 2.2))
+  parts.push(geo72Poly([[x0, yT], [x1, yT], [x1, yB], [x0, yB]], c72.panel, 0.9, c72.ink, 1.8))
+  parts.push(geo72Poly([[x1, yT], [x2, yT], [x2, yB], [x1, yB]], c72.panel2, 0.9, c72.ink, 1.8))
+  parts.push(geo72Poly([[x2, yT], [x3, yT], [x3, yB], [x2, yB]], c72.sep, 1, c72.ink, 1.8))
+  parts.push(geo72Poly([[x3, yT], [x4, yT], [x4, yB], [x3, yB]], c72.faint, 0.7, c72.ink, 1.8))
+  parts.push(geo72Line(x1, 64, x1, 96, c72.ink, 1.8))
+  parts.push(geo72Line(x2, 64, x2, 96, c72.ink, 1.8))
+  parts.push(geo72Line(x3, 64, x3, 96, c72.ink, 1.8))
   parts.push(geo72Txt(x0 + wA / 2, 48, 'AB 40°', 11.5, c72.ink))
   parts.push(geo72Txt(x1 + wB / 2, 48, 'BC 120°', 11.5, c72.ink))
   parts.push(geo72Txt(x2 + wC / 2, 48, 'CD 20°', 11.5, c72.ink))
@@ -2018,10 +2018,10 @@ const geo72SolCircum = (aria: string): string => {
   const B: [number, number] = [150, 330], C: [number, number] = [150 + 5 * u, 330], A: [number, number] = [150, 330 - 12 * u]
   const M: [number, number] = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2]
   parts.push(geo72Txt(320, 26, 'THE 5−12−13 TRIANGLE CARRIES ITS OWN CIRCLE', 13, c72.ink, 'middle', '700'))
-  parts.push(geo72Circ(M[0], M[1], 6.5 * u, c72.mid, 2.6))
-  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.ink, 2.6))
-  parts.push(geo72Line(B[0], B[1], C[0], C[1], c72.ink, 2.6))
-  parts.push(geo72Line(A[0], A[1], C[0], C[1], c72.amber, 3))
+  parts.push(geo72Circ(M[0], M[1], 6.5 * u, c72.mid, 1.8))
+  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(B[0], B[1], C[0], C[1], c72.ink, 1.8))
+  parts.push(geo72Line(A[0], A[1], C[0], C[1], c72.amber, 2))
   parts.push(geo72RA(B[0], B[1], 1, 0, 0, -1, 14, c72.ink))
   parts.push(geo72Line(M[0], M[1], A[0], A[1], c72.faint, 1.8))
   parts.push(geo72Line(M[0], M[1], B[0], B[1], c72.faint, 1.8))
@@ -2051,15 +2051,15 @@ const geo72SolBisector = (aria: string): string => {
   const A = geo72Pt(cx, cy, R, -55), B = geo72Pt(cx, cy, R, 55)
   const P = geo72Pt(cx, cy, R, 180), M = geo72Pt(cx, cy, R, 0)
   parts.push(geo72Txt(320, 26, 'THE BISECTOR LANDING: 27.5° + 27.5° = 55°', 13, c72.ink, 'middle', '700'))
-  parts.push(geo72Circ(cx, cy, R, c72.mid, 3))
-  parts.push(geo72Arc(cx, cy, R, 0, (55 * Math.PI) / 180, c72.amber, 4))
-  parts.push(geo72Arc(cx, cy, R, (-55 * Math.PI) / 180, 0, c72.amber, 4))
+  parts.push(geo72Circ(cx, cy, R, c72.mid, 2))
+  parts.push(geo72Arc(cx, cy, R, 0, (55 * Math.PI) / 180, c72.amber, 1.8))
+  parts.push(geo72Arc(cx, cy, R, (-55 * Math.PI) / 180, 0, c72.amber, 1.8))
   parts.push(geo72Line(cx, cy, A[0], A[1], c72.faint, 1.8))
   parts.push(geo72Line(cx, cy, B[0], B[1], c72.faint, 1.8))
-  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 2.6))
-  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 2.4))
-  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 2.4))
-  parts.push(geo72Line(P[0], P[1], M[0], M[1], c72.amber, 2.6))
+  parts.push(geo72Line(A[0], A[1], B[0], B[1], c72.green, 1.8))
+  parts.push(geo72Line(P[0], P[1], A[0], A[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], B[0], B[1], c72.ink, 1.8))
+  parts.push(geo72Line(P[0], P[1], M[0], M[1], c72.amber, 1.8))
   parts.push(geo72MArc(P[0], P[1], 32, -27.5, 0, c72.red, 2))
   parts.push(geo72MArc(P[0], P[1], 32, 0, 27.5, c72.orange, 2))
   parts.push(geo72MArc(M[0], M[1], 28, 117.5, 242.5, c72.red, 2))
@@ -2900,7 +2900,7 @@ const geo73Txt = (
 
 const geo73Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c73.ink, w = 2.5, dash = '',
+  color = c73.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2909,7 +2909,7 @@ const geo73Dot = (x: number, y: number, color = c73.ink, r = 4): string =>
 
 const geo73Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2936,7 +2936,7 @@ const geo73Arc = (
   return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${big} ${ccw ? 0 : 1} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 }
 
-const geo73Circ = (cx: number, cy: number, r: number, color = c73.mid, w = 2.6, dash = ''): string =>
+const geo73Circ = (cx: number, cy: number, r: number, color = c73.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** filled sector: math angles m0..m1 in degrees, anticlockwise positive */
@@ -2959,7 +2959,7 @@ const geo73Tick = (x: number, y: number, ang: number, color: string, n = 1, half
   let s = ''
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * gap
-    s += geo73Line(x + ux * o - vx * half, y + uy * o - vy * half, x + ux * o + vx * half, y + uy * o + vy * half, color, 2.2)
+    s += geo73Line(x + ux * o - vx * half, y + uy * o - vy * half, x + ux * o + vx * half, y + uy * o + vy * half, color, 1.8)
   }
   return s
 }
@@ -3022,7 +3022,7 @@ const geo73Fig1 = (aria: string): string => {
   const s1 = g73Secant(O, r, P, 215)
   const s2 = g73Secant(O, r, P, 232)
   parts.push(geo73Txt(260, 26, 'THE SECANT ROTATES: TWO CROSSINGS MERGE INTO ONE', 13.5, c73.ink, 'middle', '700'))
-  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 2.6))
+  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 1.8))
   // secant 1 (deep) and secant 2 (shallow), both through P
   {
     const rad = (215 * Math.PI) / 180
@@ -3039,7 +3039,7 @@ const geo73Fig1 = (aria: string): string => {
     parts.push(geo73Dot(s2.far[0], s2.far[1], c73.ink, 3.6))
   }
   // the tangent: from beyond P back through T and past it
-  parts.push(geo73Line(P[0] + 25 * dir[0], P[1] + 25 * dir[1], T[0] - 70 * dir[0], T[1] - 70 * dir[1], c73.amber, 3))
+  parts.push(geo73Line(P[0] + 25 * dir[0], P[1] + 25 * dir[1], T[0] - 70 * dir[0], T[1] - 70 * dir[1], c73.amber, 2))
   // the rotation arrow near P
   parts.push(geo73Arc(P[0], P[1], 42, (215 * Math.PI) / 180, (236 * Math.PI) / 180, c73.orange, 2))
   {
@@ -3070,10 +3070,10 @@ const geo73Fig2 = (aria: string): string => {
   const A: [number, number] = [300, 280]
   const Q: [number, number] = [300, 120]
   parts.push(geo73Txt(320, 26, 'THE CONTACT LAW: TANGENT ⊥ RADIUS', 13.5, c73.ink, 'middle', '700'))
-  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 2.6))
-  parts.push(geo73Line(300, 75, 300, 460, c73.amber, 3))
-  parts.push(geo73Line(O[0], O[1], A[0], A[1], c73.ink, 2.8))
-  parts.push(geo73Line(O[0], O[1], Q[0], Q[1], c73.red, 2.4, '7 5'))
+  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 1.8))
+  parts.push(geo73Line(300, 75, 300, 460, c73.amber, 2))
+  parts.push(geo73Line(O[0], O[1], A[0], A[1], c73.ink, 2))
+  parts.push(geo73Line(O[0], O[1], Q[0], Q[1], c73.red, 1.8, '7 5'))
   parts.push(geo73RA(300, 280, -1, 0, 0, -1, 15, c73.red))
   // the sweep: faint dots along the tangent, every one strictly outside
   for (const y of [95, 310, 340, 370, 400, 430]) parts.push(geo73Dot(300, y, c73.faint, 3))
@@ -3102,13 +3102,13 @@ const geo73Fig3 = (aria: string): string => {
   const A: [number, number] = [308, 71]
   const B: [number, number] = [308, 359]
   parts.push(geo73Txt(320, 26, 'THE KITE OAPB: TWO RIGHT TRIANGLES GLUED ALONG OP', 13.5, c73.ink, 'middle', '700'))
-  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 2.6))
+  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 1.8))
   parts.push(geo73Poly([O, A, P, B], c73.panel, 0.5, c73.sep, 1.4))
-  parts.push(geo73Line(O[0], O[1], P[0], P[1], c73.ink, 2.6))
-  parts.push(geo73Line(O[0], O[1], A[0], A[1], c73.green, 2.6))
-  parts.push(geo73Line(O[0], O[1], B[0], B[1], c73.green, 2.6))
-  parts.push(geo73Line(P[0], P[1], A[0], A[1], c73.amber, 2.8))
-  parts.push(geo73Line(P[0], P[1], B[0], B[1], c73.amber, 2.8))
+  parts.push(geo73Line(O[0], O[1], P[0], P[1], c73.ink, 1.8))
+  parts.push(geo73Line(O[0], O[1], A[0], A[1], c73.green, 1.8))
+  parts.push(geo73Line(O[0], O[1], B[0], B[1], c73.green, 1.8))
+  parts.push(geo73Line(P[0], P[1], A[0], A[1], c73.amber, 2))
+  parts.push(geo73Line(P[0], P[1], B[0], B[1], c73.amber, 2))
   parts.push(geo73RA(308, 71, -0.6, 0.8, 0.8, 0.6, 15, c73.red))
   parts.push(geo73RA(308, 359, -0.6, -0.8, 0.8, -0.6, 15, c73.red))
   // equal-tangent ticks (double) and equal-radius ticks (single)
@@ -3149,10 +3149,10 @@ const geo73Fig4 = (aria: string): string => {
   const P: [number, number] = [445, 300]
   const A: [number, number] = [269, 168]
   parts.push(geo73Txt(320, 26, 'THE 3–4–5 TANGENT TRIANGLE, SHADED INSIDE ITS CIRCLE', 13.5, c73.ink, 'middle', '700'))
-  parts.push(geo73Circ(O[0], O[1], 165, c73.mid, 2.6))
-  parts.push(geo73Poly([O, A, P], c73.panel, 0.65, c73.ink, 2.8))
+  parts.push(geo73Circ(O[0], O[1], 165, c73.mid, 1.8))
+  parts.push(geo73Poly([O, A, P], c73.panel, 0.65, c73.ink, 2))
   // the tangent line at A (through P), drawn a little beyond both ends
-  parts.push(geo73Line(225, 135, 493, 336, c73.amber, 2.6))
+  parts.push(geo73Line(225, 135, 493, 336, c73.amber, 1.8))
   parts.push(geo73RA(269, 168, -0.6, 0.8, 0.8, 0.6, 15, c73.red))
   parts.push(geo73Dot(O[0], O[1], c73.red, 4.5))
   parts.push(geo73Dot(P[0], P[1], c73.red, 4.5))
@@ -3179,7 +3179,7 @@ const geo73Fig5 = (aria: string): string => {
   parts.push(geo73Poly([[45, 42], [305, 42], [305, 232], [45, 232]], c73.paper, 0.9, c73.sep, 1.8))
   parts.push(geo73Poly([[335, 42], [595, 42], [595, 232], [335, 232]], c73.paper, 0.9, c73.sep, 1.8))
   // witness 1: O=(80,190), A=(170,190), P=(170,70) — legs 90, 120, hyp 150
-  parts.push(geo73Poly([[80, 190], [170, 190], [170, 70]], c73.panel2, 0.7, c73.ink, 2.4))
+  parts.push(geo73Poly([[80, 190], [170, 190], [170, 70]], c73.panel2, 0.7, c73.ink, 1.8))
   parts.push(geo73RA(170, 190, -1, 0, 0, -1, 13, c73.red))
   parts.push(geo73Txt(66, 186, 'O', 12.5, c73.ink, 'end'))
   parts.push(geo73Txt(178, 204, 'A', 12.5, c73.green, 'start'))
@@ -3189,7 +3189,7 @@ const geo73Fig5 = (aria: string): string => {
   parts.push(geo73Txt(111, 120, '5', 12.5, c73.ink, 'end'))
   parts.push(geo73Txt(175, 255, 'witness 1: r = 3, OP = 5 → PA = 4', 12, c73.ink))
   // witness 2: O=(380,190), A=(430,190), P=(430,70) — legs 50, 120, hyp 130
-  parts.push(geo73Poly([[380, 190], [430, 190], [430, 70]], c73.panel2, 0.7, c73.ink, 2.4))
+  parts.push(geo73Poly([[380, 190], [430, 190], [430, 70]], c73.panel2, 0.7, c73.ink, 1.8))
   parts.push(geo73RA(430, 190, -1, 0, 0, -1, 13, c73.red))
   parts.push(geo73Txt(366, 186, 'O', 12.5, c73.ink, 'end'))
   parts.push(geo73Txt(438, 204, 'A', 12.5, c73.green, 'start'))
@@ -3215,12 +3215,12 @@ const geo73Fig6 = (aria: string): string => {
     const P: [number, number] = [O[0] + d, O[1]]
     const A: [number, number] = [O[0] + r * Math.cos(half), O[1] - r * Math.sin(half)]
     const B: [number, number] = [O[0] + r * Math.cos(half), O[1] + r * Math.sin(half)]
-    parts.push(geo73Circ(O[0], O[1], r, c73.mid, 2.2))
+    parts.push(geo73Circ(O[0], O[1], r, c73.mid, 1.8))
     parts.push(geo73Line(O[0], O[1], A[0], A[1], c73.green, 1.8))
     parts.push(geo73Line(O[0], O[1], B[0], B[1], c73.green, 1.8))
     parts.push(geo73Line(O[0], O[1], P[0], P[1], c73.ink, 1.8, '5 4'))
-    parts.push(geo73Line(P[0], P[1], A[0], A[1], c73.amber, 2.4))
-    parts.push(geo73Line(P[0], P[1], B[0], B[1], c73.amber, 2.4))
+    parts.push(geo73Line(P[0], P[1], A[0], A[1], c73.amber, 1.8))
+    parts.push(geo73Line(P[0], P[1], B[0], B[1], c73.amber, 1.8))
     // central angle arc + label (below OP, between the radii)
     parts.push(geo73Arc(O[0], O[1], 22, -half, half, c73.red, 2))
     parts.push(geo73Txt(O[0] + 36, O[1] + 14, `${gam}°`, 12, c73.red))
@@ -3256,21 +3256,21 @@ const geo73Fig7 = (aria: string): string => {
   parts.push(geo73Txt(320, 26, 'THE ALTERNATE SEGMENT: BOTH ANGLES ARE 50°', 13.5, c73.ink, 'middle', '700'))
   // shade the alternate segment: chord AB + the arc through C
   parts.push(`<path d="M ${A[0].toFixed(1)} ${A[1].toFixed(1)} L ${B[0].toFixed(1)} ${B[1].toFixed(1)} A ${r} ${r} 0 1 0 ${A[0].toFixed(1)} ${A[1].toFixed(1)} Z" fill="${c73.panel}" fill-opacity="0.8"/>`)
-  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 2.6))
-  parts.push(geo73Line(A[0], A[1], B[0], B[1], c73.ink, 2.8))
-  parts.push(geo73Line(C[0], C[1], A[0], A[1], c73.teal, 2.2))
-  parts.push(geo73Line(C[0], C[1], B[0], B[1], c73.teal, 2.2))
-  parts.push(geo73Line(385, 110, 385, 380, c73.amber, 3))
+  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 1.8))
+  parts.push(geo73Line(A[0], A[1], B[0], B[1], c73.ink, 2))
+  parts.push(geo73Line(C[0], C[1], A[0], A[1], c73.teal, 1.8))
+  parts.push(geo73Line(C[0], C[1], B[0], B[1], c73.teal, 1.8))
+  parts.push(geo73Line(385, 110, 385, 380, c73.amber, 2))
   parts.push(geo73Line(O[0], O[1], A[0], A[1], c73.red, 2, '6 4'))
   parts.push(geo73Line(O[0], O[1], B[0], B[1], c73.red, 2, '6 4'))
   // central 100° at O
   parts.push(geo73Arc(O[0], O[1], 30, (-100 * Math.PI) / 180, 0, c73.red, 2))
   parts.push(geo73Txt(283, 201, '100°', 12.5, c73.red))
   // tangent-chord 50° at A (between the upward tangent and chord AB)
-  parts.push(geo73Arc(A[0], A[1], 36, (-140 * Math.PI) / 180, (-90 * Math.PI) / 180, c73.orange, 2.2))
+  parts.push(geo73Arc(A[0], A[1], 36, (-140 * Math.PI) / 180, (-90 * Math.PI) / 180, c73.orange, 1.8))
   parts.push(geo73Txt(363, 188, '50°', 12.5, c73.orange))
   // inscribed 50° at C
-  parts.push(geo73Arc(C[0], C[1], 30, (-77.5 * Math.PI) / 180, (-27.5 * Math.PI) / 180, c73.green, 2.2))
+  parts.push(geo73Arc(C[0], C[1], 30, (-77.5 * Math.PI) / 180, (-27.5 * Math.PI) / 180, c73.green, 1.8))
   parts.push(geo73Txt(222, 322, '50°', 12.5, c73.green))
   parts.push(geo73Dot(O[0], O[1], c73.red, 4.5))
   parts.push(geo73Dot(A[0], A[1], c73.ink, 4))
@@ -3297,12 +3297,12 @@ const geo73Fig8 = (aria: string): string => {
   const B = g73P(O[0], O[1], r, 100)
   const T = g73P(O[0], O[1], r, 180)
   parts.push(geo73Txt(320, 26, 'THE DIAMETER CONSTRUCTION: THALES TWICE, THEN SUBTRACT', 13.5, c73.ink, 'middle', '700'))
-  parts.push(geo73Poly([A, B, T], c73.panel2, 0.55, c73.ink, 2.6))
-  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 2.6))
-  parts.push(geo73Line(A[0], A[1], T[0], T[1], c73.ink, 2.8))
-  parts.push(geo73Line(A[0], A[1], B[0], B[1], c73.ink, 2.6))
-  parts.push(geo73Line(B[0], B[1], T[0], T[1], c73.teal, 2.4))
-  parts.push(geo73Line(385, 120, 385, 350, c73.amber, 3))
+  parts.push(geo73Poly([A, B, T], c73.panel2, 0.55, c73.ink, 1.8))
+  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 1.8))
+  parts.push(geo73Line(A[0], A[1], T[0], T[1], c73.ink, 2))
+  parts.push(geo73Line(A[0], A[1], B[0], B[1], c73.ink, 1.8))
+  parts.push(geo73Line(B[0], B[1], T[0], T[1], c73.teal, 1.8))
+  parts.push(geo73Line(385, 120, 385, 350, c73.amber, 2))
   parts.push(geo73RA(B[0], B[1], 0.766, 0.642, -0.644, 0.767, 14, c73.red))
   parts.push(geo73RA(A[0], A[1], -1, 0, 0, -1, 14, c73.amber))
   // ∠BAT = 40° at A (between chord AB and diameter AT)
@@ -3312,7 +3312,7 @@ const geo73Fig8 = (aria: string): string => {
   parts.push(geo73Arc(T[0], T[1], 26, (-50 * Math.PI) / 180, 0, c73.green, 2))
   parts.push(geo73Txt(161, 218, '50°', 11.5, c73.green))
   // tangent-chord 50° at A (between the upward tangent and chord AB)
-  parts.push(geo73Arc(A[0], A[1], 44, (-140 * Math.PI) / 180, (-90 * Math.PI) / 180, c73.orange, 2.2))
+  parts.push(geo73Arc(A[0], A[1], 44, (-140 * Math.PI) / 180, (-90 * Math.PI) / 180, c73.orange, 1.8))
   parts.push(geo73Txt(360, 182, '50°', 12.5, c73.orange))
   // the 90° at B
   parts.push(geo73Txt(234.9, 139.0, '90°', 11.5, c73.ink))
@@ -3347,17 +3347,17 @@ const geo73Fig9 = (aria: string): string => {
   // the true tangent at A: perpendicular to OA
   const uT: [number, number] = [Math.cos((280 * Math.PI) / 180), Math.sin((280 * Math.PI) / 180)]
   parts.push(geo73Txt(320, 26, 'THE CONVERSE: ONLY THE 60° LINE MISSES THE CIRCLE', 13.5, c73.ink, 'middle', '700'))
-  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 2.6))
-  parts.push(geo73Line(A[0], A[1], B[0], B[1], c73.ink, 2.6))
+  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 1.8))
+  parts.push(geo73Line(A[0], A[1], B[0], B[1], c73.ink, 1.8))
   parts.push(geo73Line(C[0], C[1], A[0], A[1], c73.teal, 2))
   parts.push(geo73Line(C[0], C[1], B[0], B[1], c73.teal, 2))
-  parts.push(geo73Line(A[0] - 20 * uF[0], A[1] - 20 * uF[1], D[0] + 55 * uF[0], D[1] + 55 * uF[1], c73.red, 2.2, '6 4'))
-  parts.push(geo73Line(A[0] - 25 * uT[0], A[1] - 25 * uT[1], A[0] + 150 * uT[0], A[1] + 150 * uT[1], c73.green, 3))
+  parts.push(geo73Line(A[0] - 20 * uF[0], A[1] - 20 * uF[1], D[0] + 55 * uF[0], D[1] + 55 * uF[1], c73.red, 1.8, '6 4'))
+  parts.push(geo73Line(A[0] - 25 * uT[0], A[1] - 25 * uT[1], A[0] + 150 * uT[0], A[1] + 150 * uT[1], c73.green, 2))
   // inscribed 60° at C (alternate segment angle)
   parts.push(geo73Arc(C[0], C[1], 26, (-65 * Math.PI) / 180, (-5 * Math.PI) / 180, c73.green, 2))
   parts.push(geo73Txt(150, 248, '60°', 12, c73.green))
   // true tangent-chord 60° at A
-  parts.push(geo73Arc(A[0], A[1], 40, (220 * Math.PI) / 180, (280 * Math.PI) / 180, c73.orange, 2.2))
+  parts.push(geo73Arc(A[0], A[1], 40, (220 * Math.PI) / 180, (280 * Math.PI) / 180, c73.orange, 1.8))
   parts.push(geo73Txt(329, 198, '60°', 12.5, c73.orange))
   // the wrong 40° on the false line
   parts.push(geo73Arc(A[0], A[1], 22, (220 * Math.PI) / 180, (260 * Math.PI) / 180, c73.red, 1.8))
@@ -3397,8 +3397,8 @@ const geo73Fig10 = (aria: string): string => {
   const V13 = g73X(P1, d1, P3, d3)
   const V23 = g73X(P2, d2, P3, d3)
   parts.push(geo73Txt(320, 26, 'A CIRCUMSCRIBED TRIANGLE: THREE EQUAL TANGENT PAIRS', 13.5, c73.ink, 'middle', '700'))
-  parts.push(geo73Poly([V12, V13, V23], c73.paper, 0.6, c73.ink, 3))
-  parts.push(geo73Circ(I[0], I[1], r, c73.mid, 2.6))
+  parts.push(geo73Poly([V12, V13, V23], c73.paper, 0.6, c73.ink, 2))
+  parts.push(geo73Circ(I[0], I[1], r, c73.mid, 1.8))
   for (const P of [P1, P2, P3]) {
     parts.push(geo73Line(I[0], I[1], P[0], P[1], c73.red, 1.8, '5 4'))
     parts.push(geo73Dot(P[0], P[1], c73.red, 4))
@@ -3449,8 +3449,8 @@ const geo73Sol1 = (aria: string): string => {
   const T1: [number, number] = [278, 395]
   const T2: [number, number] = [200, 317]
   parts.push(geo73Txt(310, 30, 'THE 9–12–15 CIRCUMSCRIBED SEAT (scale 26)', 12.5, c73.ink, 'middle', '700'))
-  parts.push(geo73Poly([C, A, B], c73.panel, 0.5, c73.ink, 3))
-  parts.push(geo73Circ(I[0], I[1], r, c73.mid, 2.4))
+  parts.push(geo73Poly([C, A, B], c73.panel, 0.5, c73.ink, 2))
+  parts.push(geo73Circ(I[0], I[1], r, c73.mid, 1.8))
   for (const P of [T1, T2, F]) {
     parts.push(geo73Line(I[0], I[1], P[0], P[1], c73.red, 1.8, '5 4'))
     parts.push(geo73Dot(P[0], P[1], c73.red, 4))
@@ -3486,13 +3486,13 @@ const geo73Sol2 = (aria: string): string => {
   const Ah: [number, number] = [285, 225 - (90 * Math.sqrt(3)) / 2]
   const Bh: [number, number] = [285, 225 + (90 * Math.sqrt(3)) / 2]
   parts.push(geo73Txt(320, 30, 'THE 120° KITE: r = 6 GIVES OP = 12 AND PA = 6√3', 12.5, c73.ink, 'middle', '700'))
-  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 2.4))
+  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 1.8))
   parts.push(geo73Poly([O, Ah, P, Bh], c73.panel, 0.5, c73.sep, 1.4))
-  parts.push(geo73Line(O[0], O[1], P[0], P[1], c73.ink, 2.4))
-  parts.push(geo73Line(O[0], O[1], Ah[0], Ah[1], c73.green, 2.4))
-  parts.push(geo73Line(O[0], O[1], Bh[0], Bh[1], c73.green, 2.4))
-  parts.push(geo73Line(P[0], P[1], Ah[0], Ah[1], c73.amber, 2.8))
-  parts.push(geo73Line(P[0], P[1], Bh[0], Bh[1], c73.amber, 2.8))
+  parts.push(geo73Line(O[0], O[1], P[0], P[1], c73.ink, 1.8))
+  parts.push(geo73Line(O[0], O[1], Ah[0], Ah[1], c73.green, 1.8))
+  parts.push(geo73Line(O[0], O[1], Bh[0], Bh[1], c73.green, 1.8))
+  parts.push(geo73Line(P[0], P[1], Ah[0], Ah[1], c73.amber, 2))
+  parts.push(geo73Line(P[0], P[1], Bh[0], Bh[1], c73.amber, 2))
   parts.push(geo73RA(Ah[0], Ah[1], -0.5, 0.866, 0.866, 0.5, 14, c73.red))
   parts.push(geo73RA(Bh[0], Bh[1], -0.5, -0.866, 0.866, -0.5, 14, c73.red))
   // 120° at O, 60° and 30° at P, 60° at O between OA and OP
@@ -3536,18 +3536,18 @@ const geo73Sol3 = (aria: string): string => {
   const C = g73P(O[0], O[1], r, 255)
   parts.push(geo73Txt(320, 30, 'THE ALTERNATE-SEGMENT CHASE AT 130°', 13, c73.ink, 'middle', '700'))
   parts.push(`<path d="M ${A[0].toFixed(1)} ${A[1].toFixed(1)} L ${B[0].toFixed(1)} ${B[1].toFixed(1)} A ${r} ${r} 0 1 0 ${A[0].toFixed(1)} ${A[1].toFixed(1)} Z" fill="${c73.panel}" fill-opacity="0.8"/>`)
-  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 2.6))
-  parts.push(geo73Line(A[0], A[1], B[0], B[1], c73.ink, 2.8))
-  parts.push(geo73Line(C[0], C[1], A[0], A[1], c73.teal, 2.2))
-  parts.push(geo73Line(C[0], C[1], B[0], B[1], c73.teal, 2.2))
-  parts.push(geo73Line(370, 110, 370, 385, c73.amber, 3))
+  parts.push(geo73Circ(O[0], O[1], r, c73.mid, 1.8))
+  parts.push(geo73Line(A[0], A[1], B[0], B[1], c73.ink, 2))
+  parts.push(geo73Line(C[0], C[1], A[0], A[1], c73.teal, 1.8))
+  parts.push(geo73Line(C[0], C[1], B[0], B[1], c73.teal, 1.8))
+  parts.push(geo73Line(370, 110, 370, 385, c73.amber, 2))
   parts.push(geo73Line(O[0], O[1], A[0], A[1], c73.red, 2, '6 4'))
   parts.push(geo73Line(O[0], O[1], B[0], B[1], c73.red, 2, '6 4'))
   parts.push(geo73Arc(O[0], O[1], 28, (-130 * Math.PI) / 180, 0, c73.red, 2))
   parts.push(geo73Txt(260.2, 208.6, '130°', 12.5, c73.red))
-  parts.push(geo73Arc(C[0], C[1], 26, (-102.5 * Math.PI) / 180, (-37.5 * Math.PI) / 180, c73.green, 2.2))
+  parts.push(geo73Arc(C[0], C[1], 26, (-102.5 * Math.PI) / 180, (-37.5 * Math.PI) / 180, c73.green, 1.8))
   parts.push(geo73Txt(233, 316, '65°', 12.5, c73.green))
-  parts.push(geo73Arc(A[0], A[1], 38, (-155 * Math.PI) / 180, (-90 * Math.PI) / 180, c73.orange, 2.2))
+  parts.push(geo73Arc(A[0], A[1], 38, (-155 * Math.PI) / 180, (-90 * Math.PI) / 180, c73.orange, 1.8))
   parts.push(geo73Txt(342, 196, '65°', 12.5, c73.orange))
   parts.push(geo73Dot(O[0], O[1], c73.red, 4.5))
   parts.push(geo73Dot(A[0], A[1], c73.ink, 4))
@@ -3580,8 +3580,8 @@ const geo73Sol4 = (aria: string): string => {
   const T1: [number, number] = [300, 390]
   const T2: [number, number] = [240, 330]
   parts.push(geo73Txt(300, 28, 'THE 8–15–17 CIRCUMSCRIBED SEAT (scale 20)', 12.5, c73.ink, 'middle', '700'))
-  parts.push(geo73Poly([C, A, B], c73.panel, 0.5, c73.ink, 3))
-  parts.push(geo73Circ(I[0], I[1], r, c73.mid, 2.2))
+  parts.push(geo73Poly([C, A, B], c73.panel, 0.5, c73.ink, 2))
+  parts.push(geo73Circ(I[0], I[1], r, c73.mid, 1.8))
   for (const P of [T1, T2, F]) {
     parts.push(geo73Line(I[0], I[1], P[0], P[1], c73.red, 1.8, '5 4'))
     parts.push(geo73Dot(P[0], P[1], c73.red, 4))
@@ -4500,7 +4500,7 @@ const geo74Txt = (
 
 const geo74Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c74.ink, w = 2.5, dash = '',
+  color = c74.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -4510,12 +4510,12 @@ const geo74Dot = (x: number, y: number, color = c74.ink, r = 4): string =>
 const geo74Ring = (x: number, y: number, color = c74.red, r = 7, w = 2): string =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"/>`
 
-const geo74Circ = (cx: number, cy: number, r: number, color = c74.mid, w = 2.5, dash = ''): string =>
+const geo74Circ = (cx: number, cy: number, r: number, color = c74.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo74Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -4598,8 +4598,8 @@ const geo74Witness = (aria: string): string => {
   parts.push(geo74Txt(320, 20, 'THE WITNESS: FOUR VERTICES ON ONE CIRCLE', 13, c74.ink, 'middle', '700'))
   parts.push(geo74ArcM(W.cx, W.cy, W.r, 230, 370, c74.green, 13, '', 0.3)) // arc DCB, read by ∠A
   parts.push(geo74ArcM(W.cx, W.cy, W.r, 10, 230, c74.amber, 13, '', 0.28)) // arc DAB, read by ∠C
-  parts.push(geo74Circ(W.cx, W.cy, W.r, c74.mid, 2.2))
-  parts.push(geo74Poly([A, B, C, D], c74.panel, 0.3, c74.ink, 2.6))
+  parts.push(geo74Circ(W.cx, W.cy, W.r, c74.mid, 1.8))
+  parts.push(geo74Poly([A, B, C, D], c74.panel, 0.3, c74.ink, 1.8))
   parts.push(geo74Dot(W.cx, W.cy, c74.red, 4.5))
   parts.push(geo74Txt(W.cx + 12, W.cy + 16, 'O', 12, c74.red, 'start'))
   parts.push(geo74Ang(A, B, D, c74.green, 18, '70°', 38))
@@ -4625,7 +4625,7 @@ const geo74ArcProof = (aria: string): string => {
   parts.push(geo74Txt(320, 20, 'WHY ∠A + ∠C = 180°: THE TWO ARCS SPLIT THE CIRCLE', 13, c74.ink, 'middle', '700'))
   parts.push(geo74ArcM(cx, cy, r, 230, 370, c74.green, 12, '', 0.32))
   parts.push(geo74ArcM(cx, cy, r, 10, 230, c74.amber, 12, '', 0.3))
-  parts.push(geo74Circ(cx, cy, r, c74.mid, 2.2))
+  parts.push(geo74Circ(cx, cy, r, c74.mid, 1.8))
   parts.push(geo74Line(A[0], A[1], B[0], B[1], c74.ink, 2))
   parts.push(geo74Line(A[0], A[1], D[0], D[1], c74.ink, 2))
   parts.push(geo74Line(C[0], C[1], B[0], B[1], c74.ink, 2))
@@ -4658,8 +4658,8 @@ const geo74Exterior = (aria: string): string => {
   const E: Pt = [A[0] + 0.45 * (A[0] - B[0]), A[1] + 0.45 * (A[1] - B[1])]
   parts.push(geo74Txt(320, 20, 'THE EXTERIOR ANGLE LAW: 110° OUT = 110° OPPOSITE', 13, c74.ink, 'middle', '700'))
   parts.push(geo74Circ(W.cx, W.cy, W.r, c74.faint, 2, '6 5'))
-  parts.push(geo74Poly([A, B, C, D], c74.panel, 0.3, c74.ink, 2.6))
-  parts.push(geo74Line(A[0], A[1], E[0], E[1], c74.orange, 2.4, '7 5'))
+  parts.push(geo74Poly([A, B, C, D], c74.panel, 0.3, c74.ink, 1.8))
+  parts.push(geo74Line(A[0], A[1], E[0], E[1], c74.orange, 1.8, '7 5'))
   parts.push(geo74Dot(E[0], E[1], c74.orange, 4.5))
   parts.push(geo74Txt(E[0] - 14, E[1] + 4, 'E', 12.5, c74.orange, 'end'))
   parts.push(geo74Txt(320, 52, 'BA extended to E', 11.5, c74.orange))
@@ -4688,11 +4688,11 @@ const geo74Converse = (aria: string): string => {
   const X3: Pt = [A[0] + 1.5 * dv[0], A[1] + 1.5 * dv[1]]
   const Y: Pt = [A[0] + 1.35 * dv[0], A[1] + 1.35 * dv[1]]
   parts.push(geo74Txt(320, 20, 'THE CONVERSE: ONE SUPPLEMENTARY PAIR FORCES D ONTO THE CIRCLE', 13, c74.ink, 'middle', '700'))
-  parts.push(geo74Circ(W.cx, W.cy, W.r, c74.mid, 2.2))
-  parts.push(geo74Poly([A, B, C], c74.panel, 0.35, c74.ink, 2.2))
+  parts.push(geo74Circ(W.cx, W.cy, W.r, c74.mid, 1.8))
+  parts.push(geo74Poly([A, B, C], c74.panel, 0.35, c74.ink, 1.8))
   parts.push(geo74Line(C[0], C[1], X1[0], X1[1], c74.faint, 1.2, '4 4'))
   parts.push(geo74Line(C[0], C[1], X3[0], X3[1], c74.faint, 1.2, '4 4'))
-  parts.push(geo74Arrow(A[0], A[1], Y[0], Y[1], c74.amber, 2.2))
+  parts.push(geo74Arrow(A[0], A[1], Y[0], Y[1], c74.amber, 1.8))
   parts.push(geo74Dot(X1[0], X1[1], c74.teal, 3.5))
   parts.push(geo74Dot(X3[0], X3[1], c74.teal, 3.5))
   parts.push(geo74Txt(X1[0] - 10, X1[1] - 8, 'X₁', 11, c74.teal, 'end'))
@@ -4719,8 +4719,8 @@ const geo74Rect = (aria: string): string => {
   const P: Pt[] = [[220, 130], [380, 130], [380, 250], [220, 250]]
   const O: Pt = [300, 190]
   parts.push(geo74Txt(320, 20, 'EVERY RECTANGLE IS CYCLIC: THE 3 × 4 ON ITS CIRCLE', 13, c74.ink, 'middle', '700'))
-  parts.push(geo74Circ(O[0], O[1], 100, c74.mid, 2.4))
-  parts.push(geo74Poly(P, c74.panel2, 0.5, c74.ink, 2.8))
+  parts.push(geo74Circ(O[0], O[1], 100, c74.mid, 1.8))
+  parts.push(geo74Poly(P, c74.panel2, 0.5, c74.ink, 2))
   parts.push(geo74Line(P[0][0], P[0][1], P[2][0], P[2][1], c74.amber, 2))
   parts.push(geo74Line(P[1][0], P[1][1], P[3][0], P[3][1], c74.amber, 2))
   parts.push(geo74Line(O[0], O[1], P[3][0], P[3][1], c74.teal, 2))
@@ -4752,7 +4752,7 @@ const geo74Trap = (aria: string): string => {
   const O: Pt = [320, 309.5]
   parts.push(geo74Txt(320, 20, 'EVERY ISOSCELES TRAPEZIUM IS CYCLIC TOO', 13, c74.ink, 'middle', '700'))
   parts.push(geo74Circ(O[0], O[1], 114.4, c74.mid, 2))
-  parts.push(geo74Poly([A, B, C, D], c74.panel, 0.35, c74.ink, 2.8))
+  parts.push(geo74Poly([A, B, C, D], c74.panel, 0.35, c74.ink, 2))
   parts.push(geo74Line(320, 195.1, 320, 423.9, c74.green, 1.8, '6 5'))
   parts.push(geo74Txt(330, 210, 'axis', 11, c74.green, 'start'))
   parts.push(geo74Ang(A, B, D, c74.green, 16, '63.4°', 34))
@@ -4779,8 +4779,8 @@ const geo74Rhombus = (aria: string): string => {
   const A: Pt = [140, 350], B: Pt = [260, 350]
   const C: Pt = [320, 350 - 60 * Math.sqrt(3)], D: Pt = [200, 350 - 60 * Math.sqrt(3)]
   parts.push(geo74Txt(320, 20, 'THE HONEST COUNTER-SIDE: A 60° RHOMBUS IS NOT CYCLIC', 13, c74.ink, 'middle', '700'))
-  parts.push(geo74Circ(D[0], D[1], 120, c74.mid, 2.2))
-  parts.push(geo74Poly([A, B, C, D], c74.panel2, 0.45, c74.ink, 2.8))
+  parts.push(geo74Circ(D[0], D[1], 120, c74.mid, 1.8))
+  parts.push(geo74Poly([A, B, C, D], c74.panel2, 0.45, c74.ink, 2))
   parts.push(geo74Dot(D[0], D[1], c74.red, 5))
   parts.push(geo74Txt(200, 222, 'D sits at the centre', 11.5, c74.red, 'middle', '700'))
   parts.push(geo74Txt(200, 236, 'distance 0 from it; R = 2', 11, c74.red))
@@ -4808,8 +4808,8 @@ const geo74Brahma = (aria: string): string => {
   parts.push(geo74Txt(320, 20, 'BRAHMAGUPTA WITNESS: THE 5, 6, 7, 8 CYCLIC QUAD', 13, c74.ink, 'middle', '700'))
   parts.push(`<polygon points="${[A, B, C].map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ')}" fill="${c74.panel}" fill-opacity="0.45"/>`)
   parts.push(`<polygon points="${[A, C, D].map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ')}" fill="${c74.panel2}" fill-opacity="0.45"/>`)
-  parts.push(geo74Poly([A, B, C, D], c74.panel, 0.0001, c74.ink, 2.8))
-  parts.push(geo74Line(A[0], A[1], C[0], C[1], c74.amber, 2.2))
+  parts.push(geo74Poly([A, B, C, D], c74.panel, 0.0001, c74.ink, 2))
+  parts.push(geo74Line(A[0], A[1], C[0], C[1], c74.amber, 1.8))
   parts.push(geo74Txt(276.7, 136, 'AC = e ≈ 8.8960', 11.5, c74.amber))
   parts.push(geo74Txt(196, 104, 'a = 5', 12, c74.ink, 'end', '700'))
   parts.push(geo74Txt(330, 100, 'b = 6', 12, c74.ink, 'start', '700'))
@@ -4836,8 +4836,8 @@ const geo74HeronDeg = (aria: string): string => {
   const A = p(130), B = p(230), C = p(290)
   const G1 = p(40), G2 = p(70), G3 = p(100)
   parts.push(geo74Txt(320, 20, 'THE HERON HANDSHAKE: D SLIDES ONTO A AND d → 0', 13, c74.ink, 'middle', '700'))
-  parts.push(geo74Circ(cx, cy, r, c74.mid, 2.2))
-  parts.push(geo74Poly([A, B, C], c74.panel, 0.45, c74.ink, 2.6))
+  parts.push(geo74Circ(cx, cy, r, c74.mid, 1.8))
+  parts.push(geo74Poly([A, B, C], c74.panel, 0.45, c74.ink, 1.8))
   parts.push(geo74Line(C[0], C[1], G1[0], G1[1], c74.faint, 1.4, '5 4'))
   parts.push(geo74Line(G1[0], G1[1], A[0], A[1], c74.faint, 1.4, '5 4'))
   parts.push(geo74Line(C[0], C[1], G2[0], G2[1], c74.faint, 1.4, '5 4'))
@@ -4870,8 +4870,8 @@ const geo74SolChase = (aria: string): string => {
   const E: Pt = [B[0] + 0.35 * (B[0] - A[0]), B[1] + 0.35 * (B[1] - A[1])]
   parts.push(geo74Txt(320, 20, 'THE 128° CHASE, SOLVED ON THE FIGURE', 13, c74.ink, 'middle', '700'))
   parts.push(geo74Circ(cx, cy, r, c74.faint, 2, '6 5'))
-  parts.push(geo74Poly([A, B, C, D], c74.panel, 0.35, c74.ink, 2.6))
-  parts.push(geo74Line(B[0], B[1], E[0], E[1], c74.orange, 2.4, '7 5'))
+  parts.push(geo74Poly([A, B, C, D], c74.panel, 0.35, c74.ink, 1.8))
+  parts.push(geo74Line(B[0], B[1], E[0], E[1], c74.orange, 1.8, '7 5'))
   parts.push(geo74Dot(E[0], E[1], c74.orange, 4))
   parts.push(geo74Txt(E[0] + 10, E[1] + 6, 'E', 12, c74.orange, 'start'))
   parts.push(geo74Ang(A, B, D, c74.teal, 15, '75°', 32))
@@ -4893,8 +4893,8 @@ const geo74SolRadius = (aria: string): string => {
   const P: Pt[] = [[232, 139], [368, 139], [368, 241], [232, 241]]
   const O: Pt = [300, 190]
   parts.push(geo74Txt(320, 20, 'THE 3 × 4 DRILL: THE DIAGONAL MACHINE', 13, c74.ink, 'middle', '700'))
-  parts.push(geo74Circ(O[0], O[1], 85, c74.mid, 2.2))
-  parts.push(geo74Poly(P, c74.panel2, 0.5, c74.ink, 2.6))
+  parts.push(geo74Circ(O[0], O[1], 85, c74.mid, 1.8))
+  parts.push(geo74Poly(P, c74.panel2, 0.5, c74.ink, 1.8))
   parts.push(geo74Line(P[0][0], P[0][1], P[2][0], P[2][1], c74.amber, 2))
   parts.push(geo74Line(P[1][0], P[1][1], P[3][0], P[3][1], c74.amber, 2))
   parts.push(geo74RA(P[0][0], P[0][1], 1, 0, 0, 1, 11, c74.red))
@@ -4930,7 +4930,7 @@ const geo74SolBrahma = (aria: string): string => {
   parts.push(geo74Txt(323, 114, '·', 14, c74.ink, 'middle', '700'))
   parts.push(geo74Txt(473, 114, '·', 14, c74.ink, 'middle', '700'))
   parts.push(geo74Txt(320, 176, '8 · 7 · 6 · 5 = 1680', 13, c74.ink, 'middle', '700'))
-  parts.push(geo74Arrow(320, 188, 320, 214, c74.amber, 2.2))
+  parts.push(geo74Arrow(320, 188, 320, 214, c74.amber, 1.8))
   parts.push(geo74Txt(320, 244, 'area = √1680 = 4√105 ≈ 40.9878031', 14, c74.orange, 'middle', '700'))
   parts.push(geo74Txt(320, 278, 'the four factors are (s − a), (s − b), (s − c), (s − d)', 11.5, c74.teal))
   return geo74Svg(640, 300, aria, parts)
@@ -5766,7 +5766,7 @@ const geo75Txt = (
 
 const geo75Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c75.ink, w = 2.5, dash = '',
+  color = c75.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -5775,7 +5775,7 @@ const geo75Dot = (x: number, y: number, color = c75.ink, r = 4): string =>
 
 const geo75Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -5793,7 +5793,7 @@ const geo75Arc = (
   return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${big} ${ccw ? 0 : 1} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 }
 
-const geo75Circ = (cx: number, cy: number, r: number, color = c75.mid, w = 2.6, dash = ''): string =>
+const geo75Circ = (cx: number, cy: number, r: number, color = c75.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo75Svg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -5815,11 +5815,11 @@ const geo75Fan = (aria: string): string => {
   const A2 = at(3.2124, phi2, -1), B2 = at(11.2066, phi2, -1)
   const T: [number, number] = [ox + 2.7 * u, oy - 3.6 * u]
   parts.push(geo75Txt(320, 20, 'ONE POINT, THREE SECANTS, ONE PRODUCT: PA · PB = 36', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(ox, oy, 153, c75.mid, 2.8))
-  parts.push(geo75Line(P[0], P[1], B0[0], B0[1], c75.orange, 3))
-  parts.push(geo75Line(P[0], P[1], B1[0], B1[1], c75.orange, 3))
-  parts.push(geo75Line(P[0], P[1], B2[0], B2[1], c75.orange, 3))
-  parts.push(geo75Line(P[0], P[1], T[0], T[1], c75.amber, 2.2, '7 5'))
+  parts.push(geo75Circ(ox, oy, 153, c75.mid, 2))
+  parts.push(geo75Line(P[0], P[1], B0[0], B0[1], c75.orange, 2))
+  parts.push(geo75Line(P[0], P[1], B1[0], B1[1], c75.orange, 2))
+  parts.push(geo75Line(P[0], P[1], B2[0], B2[1], c75.orange, 2))
+  parts.push(geo75Line(P[0], P[1], T[0], T[1], c75.amber, 1.8, '7 5'))
   parts.push(geo75Dot(T[0], T[1], c75.amber, 4))
   parts.push(geo75Dot(ox, oy, c75.red, 4))
   parts.push(geo75Dot(P[0], P[1], c75.red, 5))
@@ -5850,9 +5850,9 @@ const geo75Chords = (aria: string): string => {
   const D: [number, number] = [X[0] + 6 * u * v[0], X[1] + 6 * u * v[1]]
   const Oc: [number, number] = [X[0] + 0.5 * u, X[1] - 2.4399 * u], r = 4.2665 * u
   parts.push(geo75Txt(320, 20, 'TWO CHORDS, ONE CROSSING, ONE PRODUCT: 3 · 4 = 2 · 6 = 12', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(Oc[0], Oc[1], r, c75.mid, 2.8))
-  parts.push(geo75Line(A[0], A[1], B[0], B[1], c75.orange, 3))
-  parts.push(geo75Line(C[0], C[1], D[0], D[1], c75.orange, 3))
+  parts.push(geo75Circ(Oc[0], Oc[1], r, c75.mid, 2))
+  parts.push(geo75Line(A[0], A[1], B[0], B[1], c75.orange, 2))
+  parts.push(geo75Line(C[0], C[1], D[0], D[1], c75.orange, 2))
   parts.push(geo75Dot(Oc[0], Oc[1], c75.red, 3.5))
   parts.push(geo75Dot(X[0], X[1], c75.red, 5))
   for (const p of [A, B, C, D]) parts.push(geo75Dot(p[0], p[1], c75.ink, 4))
@@ -5885,13 +5885,13 @@ const geo75ChordProof = (aria: string): string => {
   const angDB = Math.atan2(B[1] - D[1], B[0] - D[0])
   const deg65 = (65 * Math.PI) / 180
   parts.push(geo75Txt(320, 20, 'THE AA ENGINE BEHIND THE CHORD PRODUCT', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(Oc[0], Oc[1], r, c75.mid, 2.8))
-  parts.push(geo75Line(A[0], A[1], B[0], B[1], c75.orange, 3))
-  parts.push(geo75Line(C[0], C[1], D[0], D[1], c75.orange, 3))
-  parts.push(geo75Arc(X[0], X[1], 26, angXC, Math.PI, c75.amber, 2.2))
-  parts.push(geo75Arc(X[0], X[1], 26, angXD, 2 * Math.PI, c75.amber, 2.2))
-  parts.push(geo75Arc(A[0], A[1], 24, 0, angAC, c75.green, 2.2))
-  parts.push(geo75Arc(D[0], D[1], 24, angDB, deg65, c75.green, 2.2))
+  parts.push(geo75Circ(Oc[0], Oc[1], r, c75.mid, 2))
+  parts.push(geo75Line(A[0], A[1], B[0], B[1], c75.orange, 2))
+  parts.push(geo75Line(C[0], C[1], D[0], D[1], c75.orange, 2))
+  parts.push(geo75Arc(X[0], X[1], 26, angXC, Math.PI, c75.amber, 1.8))
+  parts.push(geo75Arc(X[0], X[1], 26, angXD, 2 * Math.PI, c75.amber, 1.8))
+  parts.push(geo75Arc(A[0], A[1], 24, 0, angAC, c75.green, 1.8))
+  parts.push(geo75Arc(D[0], D[1], 24, angDB, deg65, c75.green, 1.8))
   parts.push(geo75Dot(X[0], X[1], c75.red, 5))
   for (const p of [A, B, C, D]) parts.push(geo75Dot(p[0], p[1], c75.ink, 4))
   parts.push(geo75Txt(320, 216, 'X', 12.5, c75.red, 'start'))
@@ -5916,9 +5916,9 @@ const geo75SignCensus = (aria: string): string => {
   const u = 26, oy = 190 // r = 130 px; O (170, 190); d = 3/5/13 → 78/130/338 px
   parts.push(geo75Txt(320, 20, 'THE SIGN CENSUS: d² − r² IN THE THREE ZONES', 13, c75.ink, 'middle', '700'))
   parts.push(`<circle cx="170" cy="${oy}" r="130" fill="${c75.panel}" fill-opacity="0.5"/>`)
-  parts.push(geo75Circ(170, oy, 130, c75.mid, 2.8))
+  parts.push(geo75Circ(170, oy, 130, c75.mid, 2))
   parts.push(geo75Line(170, oy, 560, oy, c75.teal, 2))
-  parts.push(geo75Line(508, oy, 220, 70, c75.amber, 2.2, '7 5'))
+  parts.push(geo75Line(508, oy, 220, 70, c75.amber, 1.8, '7 5'))
   parts.push(geo75Dot(170, oy, c75.red, 4.5))
   parts.push(geo75Dot(248, oy, c75.amber, 5))
   parts.push(geo75Dot(300, oy, c75.green, 5))
@@ -5941,10 +5941,10 @@ const geo75PerpChord = (aria: string): string => {
   const parts: string[] = []
   const u = 30, ox = 240, oy = 230 // r = 150; X at d = 3 → (330, 230); chord x = 330, y 110..350
   parts.push(geo75Txt(320, 20, 'THE BISECTED CHORD: TWO CHORDS THROUGH X, ONE POWER', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(ox, oy, 150, c75.mid, 2.8))
-  parts.push(geo75Line(90, oy, 390, oy, c75.orange, 3))
-  parts.push(geo75Line(330, 110, 330, 350, c75.orange, 3))
-  parts.push(geo75Line(ox, oy, 330, oy, c75.green, 3.5))
+  parts.push(geo75Circ(ox, oy, 150, c75.mid, 2))
+  parts.push(geo75Line(90, oy, 390, oy, c75.orange, 2))
+  parts.push(geo75Line(330, 110, 330, 350, c75.orange, 2))
+  parts.push(geo75Line(ox, oy, 330, oy, c75.green, 2))
   parts.push(geo75RA(330, oy, -1, 0, 0, -1, 12, c75.red))
   parts.push(geo75Dot(ox, oy, c75.red, 4.5))
   parts.push(geo75Dot(330, oy, c75.red, 5))
@@ -5975,9 +5975,9 @@ const geo75TanSec = (aria: string): string => {
   const A: [number, number] = [P[0] - 4 * u * Math.cos(phi), P[1] - 4 * u * Math.sin(phi)]
   const B: [number, number] = [P[0] - 9 * u * Math.cos(phi), P[1] - 9 * u * Math.sin(phi)]
   parts.push(geo75Txt(320, 20, 'THE TANGENT-SECANT THEOREM: PT² = PA · PB', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(ox, oy, 153, c75.mid, 2.8))
-  parts.push(geo75Line(P[0], P[1], B[0], B[1], c75.orange, 3))
-  parts.push(geo75Line(P[0], P[1], T[0], T[1], c75.amber, 4.5))
+  parts.push(geo75Circ(ox, oy, 153, c75.mid, 2))
+  parts.push(geo75Line(P[0], P[1], B[0], B[1], c75.orange, 2))
+  parts.push(geo75Line(P[0], P[1], T[0], T[1], c75.amber, 1.8))
   parts.push(geo75Line(ox, oy, T[0], T[1], c75.teal, 2))
   const ux = (ox - T[0]) / 153, uy = (oy - T[1]) / 153
   const vx = (P[0] - T[0]) / 204, vy = (P[1] - T[1]) / 204
@@ -6016,11 +6016,11 @@ const geo75Limit = (aria: string): string => {
   const B32 = pt(8.4708, d32), A32 = pt(4.25, d32)
   const arc0 = Math.PI, arc1 = Math.atan2(T[1] - P[1], T[0] - P[0])
   parts.push(geo75Txt(320, 20, 'THE LIMITING SECANT: B SLIDES INTO A', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(ox, oy, 135, c75.mid, 2.8))
-  parts.push(geo75Line(P[0], P[1], B0[0], B0[1], c75.orange, 2.4))
-  parts.push(geo75Line(P[0], P[1], B20[0], B20[1], c75.orange, 2.4))
-  parts.push(geo75Line(P[0], P[1], B32[0], B32[1], c75.orange, 2.4))
-  parts.push(geo75Line(P[0], P[1], T[0], T[1], c75.amber, 4.5))
+  parts.push(geo75Circ(ox, oy, 135, c75.mid, 2))
+  parts.push(geo75Line(P[0], P[1], B0[0], B0[1], c75.orange, 1.8))
+  parts.push(geo75Line(P[0], P[1], B20[0], B20[1], c75.orange, 1.8))
+  parts.push(geo75Line(P[0], P[1], B32[0], B32[1], c75.orange, 1.8))
+  parts.push(geo75Line(P[0], P[1], T[0], T[1], c75.amber, 1.8))
   parts.push(geo75Arc(P[0], P[1], 60, arc0, arc1, c75.amber, 2))
   parts.push(geo75Dot(ox, oy, c75.red, 4))
   parts.push(geo75Dot(P[0], P[1], c75.red, 5))
@@ -6047,7 +6047,7 @@ const geo75Mean = (aria: string): string => {
   const k = 30 // 30 px per unit
   parts.push(geo75Txt(320, 20, 'THE TANGENT IS THE GEOMETRIC-MEAN SECANT: √(4 · 9) = √36 = 6', 13, c75.ink, 'middle', '700'))
   parts.push(geo75Txt(560, 60, 'PA · PB = 36', 12, c75.teal, 'end'))
-  parts.push(geo75Line(170, 95, 560, 95, c75.orange, 3))
+  parts.push(geo75Line(170, 95, 560, 95, c75.orange, 2))
   parts.push(geo75Dot(560, 95, c75.red, 5))
   parts.push(geo75Dot(440, 95, c75.amber, 4.5))
   parts.push(geo75Dot(170, 95, c75.ink, 4))
@@ -6060,7 +6060,7 @@ const geo75Mean = (aria: string): string => {
   parts.push(geo75Line(440, 133, 560, 133, c75.faint, 1.2))
   parts.push(geo75Line(560, 127, 560, 139, c75.faint, 1.2))
   parts.push(geo75Txt(500, 155, 'PA = 4', 12, c75.teal, 'middle'))
-  parts.push(geo75Line(380, 215, 560, 215, c75.amber, 4.5))
+  parts.push(geo75Line(380, 215, 560, 215, c75.amber, 1.8))
   parts.push(geo75Dot(560, 215, c75.red, 5))
   parts.push(geo75Dot(380, 215, c75.amber, 5))
   parts.push(geo75Line(380, 235, 560, 235, c75.faint, 1.2))
@@ -6078,10 +6078,10 @@ const geo75Radical = (aria: string): string => {
   const parts: string[] = []
   const u = 25, oy = 190 // O1 (180,190) r 112.5; O2 (430,190) r 75; axis x = 319.06
   parts.push(geo75Txt(320, 20, 'THE RADICAL AXIS DOORSTEP: TWO CIRCLES, ONE EQUAL-POWER LINE', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(180, oy, 112.5, c75.mid, 2.8))
-  parts.push(geo75Circ(430, oy, 75, c75.mid, 2.8))
+  parts.push(geo75Circ(180, oy, 112.5, c75.mid, 2))
+  parts.push(geo75Circ(430, oy, 75, c75.mid, 2))
   parts.push(geo75Line(180, oy, 430, oy, c75.teal, 2))
-  parts.push(geo75Line(319.06, 50, 319.06, 330, c75.green, 2.4, '8 6'))
+  parts.push(geo75Line(319.06, 50, 319.06, 330, c75.green, 1.8, '8 6'))
   parts.push(geo75Dot(180, oy, c75.red, 4.5))
   parts.push(geo75Dot(430, oy, c75.red, 4.5))
   parts.push(geo75Dot(319.06, 250, c75.green, 4.5))
@@ -6105,9 +6105,9 @@ const geo75SolDistance = (aria: string): string => {
   const parts: string[] = []
   const u = 30, ox = 250, oy = 210 // r = 150; X (340, 210); chord x = 340, y 90..330
   parts.push(geo75Txt(320, 20, 'THE FIND-THE-DISTANCE DRILL: POWER −16, RADIUS 5 → d = 3', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(ox, oy, 150, c75.mid, 2.8))
-  parts.push(geo75Poly([[ox, oy], [340, oy], [340, 90]], c75.panel2, 0.45, c75.amber, 2.2))
-  parts.push(geo75Line(340, 90, 340, 330, c75.orange, 3))
+  parts.push(geo75Circ(ox, oy, 150, c75.mid, 2))
+  parts.push(geo75Poly([[ox, oy], [340, oy], [340, 90]], c75.panel2, 0.45, c75.amber, 1.8))
+  parts.push(geo75Line(340, 90, 340, 330, c75.orange, 2))
   parts.push(geo75RA(340, oy, -1, 0, 0, -1, 12, c75.red))
   parts.push(geo75Dot(ox, oy, c75.red, 4.5))
   parts.push(geo75Dot(340, oy, c75.red, 5))
@@ -6131,9 +6131,9 @@ const geo75SolTangent = (aria: string): string => {
   const P: [number, number] = [512, 220]
   const T: [number, number] = [ox + (25 / 13) * u, oy - (60 / 13) * u]
   parts.push(geo75Txt(320, 20, 'THE TANGENT-FROM-POWER DRILL: d = 13, r = 5 → PT = 12', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(ox, oy, 120, c75.mid, 2.8))
-  parts.push(geo75Poly([[ox, oy], P, T], c75.panel2, 0.45, c75.amber, 2.2))
-  parts.push(geo75Line(P[0], P[1], T[0], T[1], c75.amber, 4.5))
+  parts.push(geo75Circ(ox, oy, 120, c75.mid, 2))
+  parts.push(geo75Poly([[ox, oy], P, T], c75.panel2, 0.45, c75.amber, 1.8))
+  parts.push(geo75Line(P[0], P[1], T[0], T[1], c75.amber, 1.8))
   parts.push(geo75Line(ox, oy, T[0], T[1], c75.teal, 2))
   const ux = (ox - T[0]) / 120, uy = (oy - T[1]) / 120
   const vx = (P[0] - T[0]) / 288, vy = (P[1] - T[1]) / 288
@@ -6163,10 +6163,10 @@ const geo75SolSecant = (aria: string): string => {
   const A2: [number, number] = [P[0] - 4 * u * Math.cos(phi), P[1] - 4 * u * Math.sin(phi)]
   const B2: [number, number] = [P[0] - 9 * u * Math.cos(phi), P[1] - 9 * u * Math.sin(phi)]
   parts.push(geo75Txt(320, 20, 'THE 36-MACHINE DRILL: TWO SECANTS AND THE TANGENT', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(ox, oy, 160, c75.mid, 2.8))
-  parts.push(geo75Line(P[0], P[1], 25, oy, c75.orange, 3))
-  parts.push(geo75Line(P[0], P[1], B2[0], B2[1], c75.orange, 3))
-  parts.push(geo75Line(P[0], P[1], T[0], T[1], c75.amber, 2.6, '7 5'))
+  parts.push(geo75Circ(ox, oy, 160, c75.mid, 2))
+  parts.push(geo75Line(P[0], P[1], 25, oy, c75.orange, 2))
+  parts.push(geo75Line(P[0], P[1], B2[0], B2[1], c75.orange, 2))
+  parts.push(geo75Line(P[0], P[1], T[0], T[1], c75.amber, 1.8, '7 5'))
   parts.push(geo75Dot(ox, oy, c75.red, 4))
   parts.push(geo75Dot(P[0], P[1], c75.red, 5))
   parts.push(geo75Dot(T[0], T[1], c75.amber, 4))
@@ -6194,10 +6194,10 @@ const geo75SolChord13 = (aria: string): string => {
   const parts: string[] = []
   const u = 14, ox = 240, oy = 220 // r = 182; X (310, 220); chord x = 310, y 52..388
   parts.push(geo75Txt(320, 20, 'THE BOOKKEEPING DRILL: THE ⊥ CHORD AND THE DIAMETER AGREE', 13, c75.ink, 'middle', '700'))
-  parts.push(geo75Circ(ox, oy, 182, c75.mid, 2.8))
-  parts.push(geo75Line(58, oy, 422, oy, c75.orange, 3))
-  parts.push(geo75Line(310, 52, 310, 388, c75.orange, 3))
-  parts.push(geo75Line(ox, oy, 310, oy, c75.green, 3.5))
+  parts.push(geo75Circ(ox, oy, 182, c75.mid, 2))
+  parts.push(geo75Line(58, oy, 422, oy, c75.orange, 2))
+  parts.push(geo75Line(310, 52, 310, 388, c75.orange, 2))
+  parts.push(geo75Line(ox, oy, 310, oy, c75.green, 2))
   parts.push(geo75RA(310, oy, -1, 0, 0, -1, 11, c75.red))
   parts.push(geo75Dot(ox, oy, c75.red, 4))
   parts.push(geo75Dot(310, oy, c75.red, 5))
@@ -6983,7 +6983,7 @@ const geo76Txt = (
 
 const geo76Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c76.ink, w = 2.5, dash = '',
+  color = c76.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -6992,11 +6992,11 @@ const geo76Dot = (x: number, y: number, color = c76.ink, r = 4): string =>
 
 const geo76Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
-const geo76Circ = (cx: number, cy: number, r: number, color = c76.mid, w = 2.6, dash = ''): string =>
+const geo76Circ = (cx: number, cy: number, r: number, color = c76.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** right-angle mark (two legs through the corner) — carries data-seg for the clearance audit */
@@ -7033,7 +7033,7 @@ const geo76Tick = (x: number, y: number, ang: number, color: string, n = 1, half
   let s = ''
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * gap
-    s += geo76Line(x + ux * o - vx * half, y + uy * o - vy * half, x + ux * o + vx * half, y + uy * o + vy * half, color, 2.2)
+    s += geo76Line(x + ux * o - vx * half, y + uy * o - vy * half, x + ux * o + vx * half, y + uy * o + vy * half, color, 1.8)
   }
   return s
 }
@@ -7056,10 +7056,10 @@ const geo76Statement = (aria: string): string => {
   const cx = 320, cy = 245, R = 150
   const A = geo76Pt(cx, cy, R, -140), B = geo76Pt(cx, cy, R, -50), C = geo76Pt(cx, cy, R, 30), D = geo76Pt(cx, cy, R, 130)
   parts.push(geo76Txt(320, 22, 'THE STATEMENT: AC · BD = AB · CD + BC · DA (ABCD IN CYCLIC ORDER)', 13, c76.ink, 'middle', '700'))
-  parts.push(geo76Circ(cx, cy, R, c76.mid, 3))
-  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.35, c76.ink, 2.8))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 3.2))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 3.2))
+  parts.push(geo76Circ(cx, cy, R, c76.mid, 2))
+  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.35, c76.ink, 2))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink))
   parts.push(geo76Txt(190, 350, 'A', 12.5, c76.ink, 'end'))
   parts.push(geo76Txt(428, 376, 'B', 12.5, c76.ink, 'start'))
@@ -7082,10 +7082,10 @@ const geo76Square = (aria: string): string => {
   const parts: string[] = []
   const A: [number, number] = [150, 330], B: [number, number] = [300, 330], C: [number, number] = [300, 180], D: [number, number] = [150, 180]
   parts.push(geo76Txt(320, 22, 'THE UNIT SQUARE ON ITS CIRCLE: BOTH READINGS GIVE 2', 13, c76.ink, 'middle', '700'))
-  parts.push(geo76Circ(225, 255, 150 * Math.SQRT2 / 2, c76.mid, 2.6))
-  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.4, c76.ink, 3))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.6))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.6))
+  parts.push(geo76Circ(225, 255, 150 * Math.SQRT2 / 2, c76.mid, 1.8))
+  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.4, c76.ink, 2))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 1.8))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 1.8))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink))
   parts.push(geo76Txt(134, 348, 'A', 12.5, c76.ink, 'end'))
   parts.push(geo76Txt(316, 348, 'B', 12.5, c76.ink, 'start'))
@@ -7112,10 +7112,10 @@ const geo76Rect34 = (aria: string): string => {
   const parts: string[] = []
   const A: [number, number] = [140, 330], B: [number, number] = [310, 330], C: [number, number] = [310, 195], D: [number, number] = [140, 195]
   parts.push(geo76Txt(320, 22, 'THE 3×4 RECTANGLE: PTOLEMY DEGENERATES INTO PYTHAGORAS', 13, c76.ink, 'middle', '700'))
-  parts.push(geo76Circ(225, 262.5, 112.5, c76.mid, 2.6))
-  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.4, c76.ink, 3))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.6))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.6))
+  parts.push(geo76Circ(225, 262.5, 112.5, c76.mid, 1.8))
+  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.4, c76.ink, 2))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 1.8))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 1.8))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink))
   parts.push(geo76Txt(124, 346, 'A', 12.5, c76.ink, 'end'))
   parts.push(geo76Txt(326, 346, 'B', 12.5, c76.ink, 'start'))
@@ -7160,13 +7160,13 @@ const geo76Proof = (aria: string): string => {
   const t = ((B[0] - A[0]) * dy - (B[1] - A[1]) * dx) / den
   const E: [number, number] = [A[0] + t * (C[0] - A[0]), A[1] + t * (C[1] - A[1])]
   parts.push(geo76Txt(320, 22, 'THE PROOF: E ON AC WITH ∠ABE = ∠DBC — TWO SIMILAR PAIRS, ONE ADDITION', 13, c76.ink, 'middle', '700'))
-  parts.push(geo76Circ(cx, cy, R, c76.mid, 2.6))
-  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.22, c76.ink, 2.8))
-  parts.push(geo76Poly([A, B, E], c76.panel, 0.5, c76.amber, 2.4))
-  parts.push(geo76Poly([D, B, C], c76.panel2, 0.55, c76.amber, 2.4))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.6))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.6))
-  parts.push(geo76Line(B[0], B[1], E[0], E[1], c76.amber, 2.2, '6 4'))
+  parts.push(geo76Circ(cx, cy, R, c76.mid, 1.8))
+  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.22, c76.ink, 2))
+  parts.push(geo76Poly([A, B, E], c76.panel, 0.5, c76.amber, 1.8))
+  parts.push(geo76Poly([D, B, C], c76.panel2, 0.55, c76.amber, 1.8))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 1.8))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 1.8))
+  parts.push(geo76Line(B[0], B[1], E[0], E[1], c76.amber, 1.8, '6 4'))
   // angle marks: the constructed equal pair at B, the same-segment pairs at A and D
   parts.push(geo76AngMark(B, 26, aBD, aBC, c76.red))
   parts.push(geo76AngMark(B, 34, aBA, aBE, c76.red))
@@ -7201,11 +7201,11 @@ const geo76Pentagon = (aria: string): string => {
   const cx = 300, cy = 245, R = 90 / (2 * Math.sin((36 * Math.PI) / 180))
   const A = geo76Pt(cx, cy, R, 90), B = geo76Pt(cx, cy, R, 18), C = geo76Pt(cx, cy, R, -54), D = geo76Pt(cx, cy, R, -126), E = geo76Pt(cx, cy, R, 162)
   parts.push(geo76Txt(320, 22, 'THE REGULAR PENTAGON: PTOLEMY DERIVES THE GOLDEN RATIO', 13, c76.ink, 'middle', '700'))
-  parts.push(geo76Circ(cx, cy, R, c76.mid, 2.6))
-  parts.push(geo76Poly([A, B, C, D, E], c76.panel, 0.3, c76.ink, 2.8))
-  parts.push(geo76Poly([A, B, C, D], c76.panel2, 0.5, c76.amber, 2.4))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.6))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.6))
+  parts.push(geo76Circ(cx, cy, R, c76.mid, 1.8))
+  parts.push(geo76Poly([A, B, C, D, E], c76.panel, 0.3, c76.ink, 2))
+  parts.push(geo76Poly([A, B, C, D], c76.panel2, 0.5, c76.amber, 1.8))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 1.8))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 1.8))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink), geo76Dot(E[0], E[1], c76.ink))
   parts.push(geo76Txt(300, 156, 'A', 12.5, c76.ink, 'middle'))
   parts.push(geo76Txt(388, 218, 'B', 12.5, c76.ink, 'start'))
@@ -7239,9 +7239,9 @@ const geo76Golden = (aria: string): string => {
   const w = u * (1 + Math.sqrt(5)) / 2
   const xs = x0 + u // the square's right edge
   parts.push(geo76Txt(320, 22, 'THE GOLDEN-RECTANGLE HANDSHAKE: CUT THE SQUARE OFF', 13, c76.ink, 'middle', '700'))
-  parts.push(geo76Poly([[x0, y0], [xs, y0], [xs, y0 + u], [x0, y0 + u]], c76.panel, 0.5, c76.ink, 2.8))
-  parts.push(geo76Poly([[xs, y0], [x0 + w, y0], [x0 + w, y0 + u], [xs, y0 + u]], c76.panel2, 0.6, c76.orange, 2.8))
-  parts.push(geo76Line(xs, y0, xs, y0 + u, c76.amber, 2.6))
+  parts.push(geo76Poly([[x0, y0], [xs, y0], [xs, y0 + u], [x0, y0 + u]], c76.panel, 0.5, c76.ink, 2))
+  parts.push(geo76Poly([[xs, y0], [x0 + w, y0], [x0 + w, y0 + u], [xs, y0 + u]], c76.panel2, 0.6, c76.orange, 2))
+  parts.push(geo76Line(xs, y0, xs, y0 + u, c76.amber, 1.8))
   parts.push(geo76Txt(211.35, 176, 'φ', 12.5, c76.ink, 'middle'))
   parts.push(geo76Txt(165, 176, '1', 12, c76.teal, 'middle'))
   parts.push(geo76Txt(76, 269, '1', 12, c76.teal, 'end'))
@@ -7270,10 +7270,10 @@ const geo76Chord = (aria: string): string => {
   const hex = [0, 60, 120, 180, 240, 300].map((m) => geo76Pt(cx, cy, R, m))
   parts.push(geo76Txt(320, 22, 'THE CHORD ENGINE: c = 2R·sin(θ/2) — THE INSCRIBED HEXAGON SETS THE SCALE', 13, c76.ink, 'middle', '700'))
   parts.push(geo76Poly(hex, c76.sep, 0.25, c76.faint, 1.6))
-  parts.push(geo76Circ(cx, cy, R, c76.mid, 2.6))
-  parts.push(geo76Line(cx, cy, P0[0], P0[1], c76.teal, 2.2))
-  parts.push(geo76Line(cx, cy, P1[0], P1[1], c76.teal, 2.2))
-  parts.push(geo76Line(P0[0], P0[1], P1[0], P1[1], c76.amber, 3.2))
+  parts.push(geo76Circ(cx, cy, R, c76.mid, 1.8))
+  parts.push(geo76Line(cx, cy, P0[0], P0[1], c76.teal, 1.8))
+  parts.push(geo76Line(cx, cy, P1[0], P1[1], c76.teal, 1.8))
+  parts.push(geo76Line(P0[0], P0[1], P1[0], P1[1], c76.amber, 2))
   parts.push(geo76Line(cx, cy, M[0], M[1], c76.red, 1.8, '5 4'))
   parts.push(geo76Arc(cx, cy, 34, 0, (-60 * Math.PI) / 180, c76.red, 2))
   parts.push(geo76RA(M[0], M[1], -0.5, -0.866, 0.866, -0.5, 10, c76.red))
@@ -7303,10 +7303,10 @@ const geo76Sine = (aria: string): string => {
   const cx = 240, cy = 240, R = 150
   const A = geo76Pt(cx, cy, R, 0), B = geo76Pt(cx, cy, R, 30), C = geo76Pt(cx, cy, R, 90), D = geo76Pt(cx, cy, R, -60)
   parts.push(geo76Txt(520, 130, 'THE SINE-ADDITION ENGINE', 13, c76.ink, 'middle', '700'))
-  parts.push(geo76Circ(cx, cy, R, c76.mid, 2.6))
-  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.3, c76.ink, 2.6))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.8))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.8))
+  parts.push(geo76Circ(cx, cy, R, c76.mid, 1.8))
+  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.3, c76.ink, 1.8))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink))
   parts.push(geo76Txt(404, 228, 'A (0°)', 12, c76.ink, 'start'))
   parts.push(geo76Txt(383, 158, 'B (30°)', 12, c76.ink, 'start'))
@@ -7337,10 +7337,10 @@ const geo76Ineq = (aria: string): string => {
   const parts: string[] = []
   // left: the unit square on its circle (equality)
   const sA: [number, number] = [112.5, 197.5], sB: [number, number] = [187.5, 197.5], sC: [number, number] = [187.5, 272.5], sD: [number, number] = [112.5, 272.5]
-  parts.push(geo76Circ(150, 235, 75 * Math.SQRT2 / 2, c76.mid, 2.4))
-  parts.push(geo76Poly([sA, sB, sC, sD], c76.panel, 0.45, c76.ink, 2.6))
-  parts.push(geo76Line(sA[0], sA[1], sC[0], sC[1], c76.amber, 2.2))
-  parts.push(geo76Line(sB[0], sB[1], sD[0], sD[1], c76.orange, 2.2))
+  parts.push(geo76Circ(150, 235, 75 * Math.SQRT2 / 2, c76.mid, 1.8))
+  parts.push(geo76Poly([sA, sB, sC, sD], c76.panel, 0.45, c76.ink, 1.8))
+  parts.push(geo76Line(sA[0], sA[1], sC[0], sC[1], c76.amber, 1.8))
+  parts.push(geo76Line(sB[0], sB[1], sD[0], sD[1], c76.orange, 1.8))
   parts.push(geo76Txt(100, 290, 'A', 12, c76.ink, 'end'))
   parts.push(geo76Txt(200, 290, 'B', 12, c76.ink, 'start'))
   parts.push(geo76Txt(200, 184, 'C', 12, c76.ink, 'start'))
@@ -7355,9 +7355,9 @@ const geo76Ineq = (aria: string): string => {
   const rA: [number, number] = [395, 272.5], rB: [number, number] = [470, 272.5]
   const rC: [number, number] = [470 + 37.5, 272.5 - 75 * sin60], rD: [number, number] = [395 + 37.5, 272.5 - 75 * sin60]
   parts.push(geo76Circ(rD[0], rD[1], 75, c76.faint, 1.8, '5 5'))
-  parts.push(geo76Poly([rA, rB, rC, rD], c76.panel2, 0.5, c76.ink, 2.6))
-  parts.push(geo76Line(rA[0], rA[1], rC[0], rC[1], c76.amber, 2.2))
-  parts.push(geo76Line(rB[0], rB[1], rD[0], rD[1], c76.orange, 2.2))
+  parts.push(geo76Poly([rA, rB, rC, rD], c76.panel2, 0.5, c76.ink, 1.8))
+  parts.push(geo76Line(rA[0], rA[1], rC[0], rC[1], c76.amber, 1.8))
+  parts.push(geo76Line(rB[0], rB[1], rD[0], rD[1], c76.orange, 1.8))
   parts.push(geo76Dot(rD[0], rD[1], c76.red, 4))
   parts.push(geo76Txt(382, 288, 'A', 12, c76.ink, 'end'))
   parts.push(geo76Txt(476, 292, 'B', 12, c76.ink, 'start'))
@@ -7383,9 +7383,9 @@ const geo76Trapz = (aria: string): string => {
   const O: [number, number] = [(A[0] + B[0]) / 2, 330 - (3 * Math.sqrt(2) / 8) * u]
   parts.push(geo76Txt(320, 22, 'THE ISOSCELES-TRAPEZIUM REGISTER: PTOLEMY AS A ONE-STEP DIAGONAL MACHINE', 13, c76.ink, 'middle', '700'))
   parts.push(geo76Circ(O[0], O[1], Math.sqrt(9.28125) * u, c76.faint, 2))
-  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.4, c76.ink, 2.8))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.6))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.6))
+  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.4, c76.ink, 2))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 1.8))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 1.8))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink))
   parts.push(geo76Dot(O[0], O[1], c76.red, 4))
   parts.push(geo76Txt(152, 346, 'A', 12.5, c76.ink, 'end'))
@@ -7413,10 +7413,10 @@ const geo76Trapz = (aria: string): string => {
 const geo76SolRect = (aria: string): string => {
   const parts: string[] = []
   const A: [number, number] = [90, 240], B: [number, number] = [330, 240], C: [number, number] = [330, 140], D: [number, number] = [90, 140]
-  parts.push(geo76Circ(210, 190, 130, c76.mid, 2.2))
-  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.4, c76.ink, 2.6))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.4))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.4))
+  parts.push(geo76Circ(210, 190, 130, c76.mid, 1.8))
+  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.4, c76.ink, 1.8))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 1.8))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 1.8))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink))
   parts.push(geo76Txt(76, 256, 'A', 12, c76.ink, 'end'))
   parts.push(geo76Txt(344, 256, 'B', 12, c76.ink, 'start'))
@@ -7436,11 +7436,11 @@ const geo76SolPent = (aria: string): string => {
   const parts: string[] = []
   const cx = 230, cy = 180, R = 60 / (2 * Math.sin((36 * Math.PI) / 180))
   const A = geo76Pt(cx, cy, R, 90), B = geo76Pt(cx, cy, R, 18), C = geo76Pt(cx, cy, R, -54), D = geo76Pt(cx, cy, R, -126), E = geo76Pt(cx, cy, R, 162)
-  parts.push(geo76Circ(cx, cy, R, c76.mid, 2.2))
-  parts.push(geo76Poly([A, B, C, D, E], c76.panel, 0.3, c76.ink, 2.4))
-  parts.push(geo76Poly([A, B, C, D], c76.panel2, 0.5, c76.amber, 2.2))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.4))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.4))
+  parts.push(geo76Circ(cx, cy, R, c76.mid, 1.8))
+  parts.push(geo76Poly([A, B, C, D, E], c76.panel, 0.3, c76.ink, 1.8))
+  parts.push(geo76Poly([A, B, C, D], c76.panel2, 0.5, c76.amber, 1.8))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 1.8))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 1.8))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink), geo76Dot(E[0], E[1], c76.ink))
   parts.push(geo76Txt(230, 118, 'A', 12, c76.ink, 'middle'))
   parts.push(geo76Txt(290, 160, 'B', 12, c76.ink, 'start'))
@@ -7478,9 +7478,9 @@ const geo76SolChase = (aria: string): string => {
   const D: [number, number] = [F[0] - sideB * hF * (-uy), F[1] - sideB * hF * ux]
   const O: [number, number] = [A[0] + 3 * u, 290 - (17 * Math.sqrt(10) / 40) * u]
   parts.push(geo76Circ(O[0], O[1], Math.sqrt(10.80625) * u, c76.faint, 2))
-  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.35, c76.ink, 2.6))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.6))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.6))
+  parts.push(geo76Poly([A, B, C, D], c76.panel, 0.35, c76.ink, 1.8))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 1.8))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 1.8))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink))
   parts.push(geo76Txt(96, 306, 'A', 12, c76.ink, 'end'))
   parts.push(geo76Txt(340, 306, 'B', 12, c76.ink, 'start'))
@@ -7512,9 +7512,9 @@ const geo76SolFlex = (aria: string): string => {
   const Cp: [number, number] = [B[0], 260 - 3 * u], Dp: [number, number] = [A[0], 260 - 3 * u]
   parts.push(geo76Poly([A, B, Cp, Dp], c76.paper, 0.9, c76.faint, 1.8, '5 4'))
   parts.push(geo76Line(B[0], Cp[1], Cp[0], Cp[1], c76.faint, 1.8, '5 4'))
-  parts.push(geo76Poly([A, B, C, D], c76.panel2, 0.5, c76.ink, 2.6))
-  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 2.4))
-  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 2.4))
+  parts.push(geo76Poly([A, B, C, D], c76.panel2, 0.5, c76.ink, 1.8))
+  parts.push(geo76Line(A[0], A[1], C[0], C[1], c76.amber, 1.8))
+  parts.push(geo76Line(B[0], B[1], D[0], D[1], c76.orange, 1.8))
   parts.push(geo76Dot(A[0], A[1], c76.ink), geo76Dot(B[0], B[1], c76.ink), geo76Dot(C[0], C[1], c76.ink), geo76Dot(D[0], D[1], c76.ink))
   parts.push(geo76Txt(66, 276, 'A', 12, c76.ink, 'end'))
   parts.push(geo76Txt(212, 276, 'B', 12, c76.ink, 'start'))
@@ -8331,7 +8331,7 @@ const geo77Txt = (
 
 const geo77Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c77.ink, w = 2.2, dash = '',
+  color = c77.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -8340,7 +8340,7 @@ const geo77Dot = (x: number, y: number, color = c77.ink, r = 4): string =>
 
 const geo77Circle = (
   cx: number, cy: number, r: number,
-  color = c77.mid, w = 2.6, fill = c77.panel, fillOp = 0.5, dash = '',
+  color = c77.mid, w = 1.8, fill = c77.panel, fillOp = 0.5, dash = '',
 ): string =>
   `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" fill-opacity="${fillOp}" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -8349,7 +8349,7 @@ const geo77Svg = (w: number, h: number, label: string, body: string | string[]):
 
 /** arc on a circle (screen coords: 0 = east, positive angles run downward) */
 const geo77Arc = (
-  cx: number, cy: number, r: number, a0: number, a1: number, color: string, w = 2.4, dash = '',
+  cx: number, cy: number, r: number, a0: number, a1: number, color: string, w = 1.8, dash = '',
 ): string => {
   const x1 = cx + r * Math.cos(a0), y1 = cy + r * Math.sin(a0)
   const x2 = cx + r * Math.cos(a1), y2 = cy + r * Math.sin(a1)
@@ -8424,7 +8424,7 @@ const geo77Census = (aria: string): string => {
     const o1x = off + 30, o2x = off + 30 + p.d * u
     parts.push(geo77Txt(off + 84, 44, p.name, 11, c77.teal, 'middle', '700'))
     parts.push(geo77Line(off + 6, oy, off + 162, oy, c77.faint, 1.2, '2 5'))
-    parts.push(geo77Circle(o1x, oy, r1 * u, c77.mid, 2.2))
+    parts.push(geo77Circle(o1x, oy, r1 * u, c77.mid, 1.8))
     parts.push(geo77Circle(o2x, oy, r2 * u, c77.orange, 2))
     if (p.name === 'nested') parts.push(geo77Circle(o2x, oy, r2 * u, c77.orange, 2, c77.white, 0))
     const tang = geo77Tangents(r1, r2, p.d)
@@ -8454,11 +8454,11 @@ const geo77DirectFig = (aria: string): string => {
   parts.push(geo77Txt(320, 20, 'THE DIRECT COMMON TANGENTS — WITNESS r₁ = 3, r₂ = 1, d = 10', 13, c77.ink, 'middle', '700'))
   const dir = geo77Direct(3, 1, 10)
   const up = dir.find((t) => t.a[1] > 0)!
-  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 2.6))
-  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 2.4))
+  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 1.8))
+  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 1.8))
   parts.push(geo77Line(70, 260, 580, 260, c77.faint, 1.4))
-  parts.push(geo77Line(px77(up.a[0]) - 23.5, py77(up.a[1]) - 4.8, 550, 260, c77.green, 2.4))
-  parts.push(geo77Line(px77(up.a[0]) - 23.5, py77(-up.a[1]) + 4.8, 550, 260, c77.green, 2.4))
+  parts.push(geo77Line(px77(up.a[0]) - 23.5, py77(up.a[1]) - 4.8, 550, 260, c77.green, 1.8))
+  parts.push(geo77Line(px77(up.a[0]) - 23.5, py77(-up.a[1]) + 4.8, 550, 260, c77.green, 1.8))
   parts.push(geo77Line(92.4, 197.1, 439.2, 269.4, c77.teal, 1.8, '6 5'))
   parts.push(geo77Line(px77(0), py77(0), px77(0.4), py77(1.9596), c77.ink, 1.8))
   const fx = px77(0.4), fy = py77(1.9596)
@@ -8495,11 +8495,11 @@ const geo77TransverseFig = (aria: string): string => {
   parts.push(geo77Txt(320, 20, 'THE TRANSVERSE COMMON TANGENTS — WITNESS r₁ = 3, r₂ = 1, d = 10', 13, c77.ink, 'middle', '700'))
   const tra = geo77Transverse(3, 1, 10)
   const up = tra.find((t) => t.a[1] > 0)!
-  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 2.6))
-  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 2.4))
+  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 1.8))
+  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 1.8))
   parts.push(geo77Line(70, 260, 580, 260, c77.faint, 1.4))
-  parts.push(geo77Line(114, 167.9, 410, 297.1, c77.green, 2.4))
-  parts.push(geo77Line(114, 352.1, 410, 222.9, c77.green, 2.4))
+  parts.push(geo77Line(114, 167.9, 410, 297.1, c77.green, 1.8))
+  parts.push(geo77Line(114, 352.1, 410, 222.9, c77.green, 1.8))
   parts.push(geo77Line(129.7, 142, 422, 269.6, c77.teal, 1.8, '6 5'))
   parts.push(geo77Line(px77(0), py77(0), px77(1.6), py77(3.6661), c77.ink, 1.8))
   const fx = px77(1.6), fy = py77(3.6661)
@@ -8536,11 +8536,11 @@ const geo77External = (aria: string): string => {
   parts.push(geo77Txt(320, 20, 'THE EXTERNAL CENTRE OF SIMILITUDE — BOTH DIRECT TANGENTS PASS THROUGH E', 13, c77.ink, 'middle', '700'))
   const dir = geo77Direct(3, 1, 10)
   const up = dir.find((t) => t.a[1] > 0)!
-  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 2.6))
-  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 2.4))
+  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 1.8))
+  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 1.8))
   parts.push(geo77Line(70, 260, 600, 260, c77.faint, 1.4))
-  parts.push(geo77Line(px77(up.a[0]) - 23.5, py77(up.a[1]) - 4.8, 563.7, 262.8, c77.green, 2.4))
-  parts.push(geo77Line(px77(up.a[0]) - 23.5, py77(-up.a[1]) + 4.8, 563.7, 257.2, c77.green, 2.4))
+  parts.push(geo77Line(px77(up.a[0]) - 23.5, py77(up.a[1]) - 4.8, 563.7, 262.8, c77.green, 1.8))
+  parts.push(geo77Line(px77(up.a[0]) - 23.5, py77(-up.a[1]) + 4.8, 563.7, 257.2, c77.green, 1.8))
   parts.push(geo77Dot(px77(0), py77(0), c77.ink, 4.5))
   parts.push(geo77Dot(px77(10), py77(0), c77.ink, 4.5))
   parts.push(geo77Dot(550, 260, c77.red, 5.5))
@@ -8573,11 +8573,11 @@ const geo77Internal = (aria: string): string => {
   parts.push(geo77Txt(320, 20, 'THE INTERNAL CENTRE OF SIMILITUDE — BOTH TRANSVERSE TANGENTS PASS THROUGH I', 13, c77.ink, 'middle', '700'))
   const tra = geo77Transverse(3, 1, 10)
   const up = tra.find((t) => t.a[1] > 0)!
-  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 2.6))
-  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 2.4))
+  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 1.8))
+  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 1.8))
   parts.push(geo77Line(70, 260, 580, 260, c77.faint, 1.4))
-  parts.push(geo77Line(114, 167.9, 410, 297.1, c77.green, 2.4))
-  parts.push(geo77Line(114, 352.1, 410, 222.9, c77.green, 2.4))
+  parts.push(geo77Line(114, 167.9, 410, 297.1, c77.green, 1.8))
+  parts.push(geo77Line(114, 352.1, 410, 222.9, c77.green, 1.8))
   parts.push(geo77Dot(px77(0), py77(0), c77.ink, 4.5))
   parts.push(geo77Dot(px77(10), py77(0), c77.ink, 4.5))
   parts.push(geo77Dot(325, 260, c77.red, 5.5))
@@ -8610,8 +8610,8 @@ const geo77Homothety = (aria: string): string => {
   parts.push(geo77Txt(320, 20, 'THE HOMOTHETY AT E — SCALE r₂/r₁ = 1/3 MAPS CIRCLE 1 ONTO CIRCLE 2', 13, c77.ink, 'middle', '700'))
   const dir = geo77Direct(3, 1, 10)
   const up = dir.find((t) => t.a[1] > 0)!
-  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 2.6))
-  parts.push(geo77Circle(px77(10), py77(0), 30, c77.green, 3))
+  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 1.8))
+  parts.push(geo77Circle(px77(10), py77(0), 30, c77.green, 2))
   parts.push(geo77Line(550, 260, 98.4, 167.8, c77.amber, 1.8, '7 5'))
   parts.push(geo77Line(550, 260, 98.4, 352.2, c77.amber, 1.8, '7 5'))
   parts.push(geo77Dot(px77(0), py77(0), c77.ink, 4.5))
@@ -8644,8 +8644,8 @@ const geo77Anti = (aria: string): string => {
   parts.push(geo77Txt(320, 20, 'THE ANTI-HOMOTHETY AT I — SCALE −1/3, THE HALF-TURN FOLDED IN', 13, c77.ink, 'middle', '700'))
   const tra = geo77Transverse(3, 1, 10)
   const up = tra.find((t) => t.a[1] > 0)!
-  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 2.6))
-  parts.push(geo77Circle(px77(10), py77(0), 30, c77.green, 3))
+  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 1.8))
+  parts.push(geo77Circle(px77(10), py77(0), 30, c77.green, 2))
   parts.push(geo77Line(114, 167.9, 406.3, 295.5, c77.amber, 1.8, '7 5'))
   parts.push(geo77Line(114, 352.1, 406.3, 224.5, c77.amber, 1.8, '7 5'))
   parts.push(geo77Dot(px77(0), py77(0), c77.ink, 4.5))
@@ -8679,12 +8679,12 @@ const geo77Belt = (aria: string): string => {
   const dir = geo77Direct(3, 1, 10)
   const up = dir.find((t) => t.a[1] > 0)!
   const aDeg = 78.4630410
-  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 2.6))
-  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 2.4))
-  parts.push(geo77Line(px77(up.a[0]), py77(up.a[1]), px77(up.b[0]), py77(up.b[1]), c77.amber, 3))
-  parts.push(geo77Line(px77(up.a[0]), py77(-up.a[1]), px77(up.b[0]), py77(-up.b[1]), c77.amber, 3))
-  parts.push(geo77Arc(px77(10), py77(0), 30, (-aDeg * Math.PI) / 180, (aDeg * Math.PI) / 180, c77.amber, 3))
-  parts.push(geo77Arc(px77(0), py77(0), 90, (aDeg * Math.PI) / 180, ((360 - aDeg) * Math.PI) / 180, c77.amber, 3))
+  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 1.8))
+  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 1.8))
+  parts.push(geo77Line(px77(up.a[0]), py77(up.a[1]), px77(up.b[0]), py77(up.b[1]), c77.amber, 2))
+  parts.push(geo77Line(px77(up.a[0]), py77(-up.a[1]), px77(up.b[0]), py77(-up.b[1]), c77.amber, 2))
+  parts.push(geo77Arc(px77(10), py77(0), 30, (-aDeg * Math.PI) / 180, (aDeg * Math.PI) / 180, c77.amber, 2))
+  parts.push(geo77Arc(px77(0), py77(0), 90, (aDeg * Math.PI) / 180, ((360 - aDeg) * Math.PI) / 180, c77.amber, 2))
   parts.push(geo77Dot(px77(0), py77(0), c77.ink, 4.5))
   parts.push(geo77Dot(px77(10), py77(0), c77.ink, 4.5))
   parts.push(geo77Dot(px77(up.a[0]), py77(up.a[1]), c77.ink, 3.4))
@@ -8716,12 +8716,12 @@ const geo77TanFromE = (aria: string): string => {
   parts.push(geo77Txt(320, 20, 'TANGENT LENGTHS FROM E — THE 7.3 LAW ACROSS TWO CIRCLES', 13, c77.ink, 'middle', '700'))
   const dir = geo77Direct(3, 1, 10)
   const up = dir.find((t) => t.a[1] > 0)!
-  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 2.6))
-  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 2.4))
+  parts.push(geo77Circle(px77(0), py77(0), 90, c77.mid, 1.8))
+  parts.push(geo77Circle(px77(10), py77(0), 30, c77.orange, 1.8))
   parts.push(geo77Line(94.5, 167, 550, 260, c77.faint, 1.6))
   parts.push(geo77Line(94.5, 353, 550, 260, c77.faint, 1.6))
-  parts.push(geo77Line(550, 260, px77(up.a[0]), py77(up.a[1]), c77.green, 3.4))
-  parts.push(geo77Line(550, 260, px77(up.a[0]), py77(-up.a[1]), c77.green, 3.4))
+  parts.push(geo77Line(550, 260, px77(up.a[0]), py77(up.a[1]), c77.green, 2))
+  parts.push(geo77Line(550, 260, px77(up.a[0]), py77(-up.a[1]), c77.green, 2))
   parts.push(geo77Dot(px77(0), py77(0), c77.ink, 4.5))
   parts.push(geo77Dot(px77(10), py77(0), c77.ink, 4.5))
   parts.push(geo77Dot(550, 260, c77.red, 5.5))
@@ -8750,8 +8750,8 @@ const geo77SolCensus = (aria: string): string => {
   const parts: string[] = []
   const u = 20, o1x = 150, o2x = 330, oy = 150
   parts.push(geo77Txt(320, 20, 'DRILL — r₁ = 5, r₂ = 2, d = 9: FOUR COMMON TANGENTS', 13, c77.ink, 'middle', '700'))
-  parts.push(geo77Circle(o1x, oy, 100, c77.mid, 2.4))
-  parts.push(geo77Circle(o2x, oy, 40, c77.orange, 2.2))
+  parts.push(geo77Circle(o1x, oy, 100, c77.mid, 1.8))
+  parts.push(geo77Circle(o2x, oy, 40, c77.orange, 1.8))
   parts.push(geo77Line(30, oy, 470, oy, c77.faint, 1.3, '2 5'))
   const tang = geo77Tangents(5, 2, 9)
   for (const t of tang) {
@@ -8791,7 +8791,7 @@ const geo77SolDirect = (aria: string): string => {
   parts.push(geo77Circle(px77(0), oy, 90, c77.faint, 1.6, c77.paper, 0.6, '5 4'))
   parts.push(geo77Circle(px77(10), oy, 30, c77.faint, 1.6, c77.paper, 0.6, '5 4'))
   parts.push(geo77Line(70, oy, 580, oy, c77.faint, 1.4))
-  parts.push(geo77Line(px77(up.a[0]) - 23.5, oy - 88.2 - 4.8, 550, oy, c77.green, 2.2))
+  parts.push(geo77Line(px77(up.a[0]) - 23.5, oy - 88.2 - 4.8, 550, oy, c77.green, 1.8))
   parts.push(geo77Line(92.4, 177.1, 439.2, 249.4, c77.teal, 1.8, '6 5'))
   parts.push(geo77Line(px77(0), oy, px77(0.4), oy - 58.8, c77.ink, 1.8))
   const fx = px77(0.4), fy = oy - 58.8
@@ -8849,12 +8849,12 @@ const geo77SolBelt = (aria: string): string => {
   const dir = geo77Direct(3, 1, 10)
   const up = dir.find((t) => t.a[1] > 0)!
   const aDeg = 78.4630410
-  parts.push(geo77Circle(px77(0), oy, 90, c77.mid, 2.4))
-  parts.push(geo77Circle(px77(10), oy, 30, c77.orange, 2.2))
-  parts.push(geo77Line(px77(up.a[0]), oy - 88.2, px77(up.b[0]), oy - 29.4, c77.amber, 3))
-  parts.push(geo77Line(px77(up.a[0]), oy + 88.2, px77(up.b[0]), oy + 29.4, c77.amber, 3))
-  parts.push(geo77Arc(px77(10), oy, 30, (-aDeg * Math.PI) / 180, (aDeg * Math.PI) / 180, c77.amber, 3))
-  parts.push(geo77Arc(px77(0), oy, 90, (aDeg * Math.PI) / 180, ((360 - aDeg) * Math.PI) / 180, c77.amber, 3))
+  parts.push(geo77Circle(px77(0), oy, 90, c77.mid, 1.8))
+  parts.push(geo77Circle(px77(10), oy, 30, c77.orange, 1.8))
+  parts.push(geo77Line(px77(up.a[0]), oy - 88.2, px77(up.b[0]), oy - 29.4, c77.amber, 2))
+  parts.push(geo77Line(px77(up.a[0]), oy + 88.2, px77(up.b[0]), oy + 29.4, c77.amber, 2))
+  parts.push(geo77Arc(px77(10), oy, 30, (-aDeg * Math.PI) / 180, (aDeg * Math.PI) / 180, c77.amber, 2))
+  parts.push(geo77Arc(px77(0), oy, 90, (aDeg * Math.PI) / 180, ((360 - aDeg) * Math.PI) / 180, c77.amber, 2))
   parts.push(geo77Dot(px77(0), oy, c77.ink, 4))
   parts.push(geo77Dot(px77(10), oy, c77.ink, 4))
   parts.push(geo77Txt(262, 206, '√96 ≈ 9.7980', 11.5, c77.amber, 'middle', '700'))
@@ -9650,7 +9650,7 @@ const geo78Txt = (
 
 const geo78Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c78.ink, w = 2.5, dash = '',
+  color = c78.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -9659,7 +9659,7 @@ const geo78Dot = (x: number, y: number, color = c78.ink, r = 4): string =>
 
 const geo78Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -9683,7 +9683,7 @@ const geo78Arrow = (
   return geo78Line(x1, y1, x2, y2, color, w, dash) + geo78Head(x2, y2, a, color, 8)
 }
 
-const geo78Circ = (cx: number, cy: number, r: number, color = c78.mid, w = 2.6, dash = ''): string =>
+const geo78Circ = (cx: number, cy: number, r: number, color = c78.mid, w = 1.8, dash = ''): string =>
   `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** arc on a circle (screen coords: 0 = east, positive = downward on screen) */
@@ -9704,7 +9704,7 @@ const geo78Tick = (x: number, y: number, ang: number, color: string, n = 1, half
   let s = ''
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * gap
-    s += geo78Line(x + ux * o - uy * half, y + uy * o + ux * half, x + ux * o + uy * half, y + uy * o - ux * half, color, 2.2)
+    s += geo78Line(x + ux * o - uy * half, y + uy * o + ux * half, x + ux * o + uy * half, y + uy * o - ux * half, color, 1.8)
   }
   return s
 }
@@ -9726,7 +9726,7 @@ const geo78Grid = (): string => {
   return s
 }
 /** the witness triangle edges */
-const geo78Tri = (w = 3): string =>
+const geo78Tri = (w = 2): string =>
   geo78Poly([[wpx(0), wpy(0)], [wpx(6), wpy(0)], [wpx(2), wpy(4)]], c78.paper, 0.5, c78.mid, w)
 const A78: [number, number] = [wpx(0), wpy(0)], B78: [number, number] = [wpx(6), wpy(0)], C78: [number, number] = [wpx(2), wpy(4)]
 const H78: [number, number] = [wpx(2), wpy(2)], O78: [number, number] = [wpx(3), wpy(1)], G78: [number, number] = [wpx(8 / 3), wpy(4 / 3)], N78: [number, number] = [wpx(2.5), wpy(1.5)]
@@ -9779,8 +9779,8 @@ const geo78Altitudes = (aria: string): string => {
   parts.push(geo78Txt(320, 22, 'THE ALTITUDE MACHINE: TWO SLOPES, ONE INTERSECTION', 13, c78.ink, 'middle', '700'))
   parts.push(geo78Grid())
   parts.push(geo78Tri())
-  parts.push(geo78Line(B78[0], B78[1], wpx(1.2), wpy(2.4), c78.red, 2.2, '7 5'))
-  parts.push(geo78Line(C78[0], C78[1], wpx(2), wpy(0), c78.red, 2.2, '7 5'))
+  parts.push(geo78Line(B78[0], B78[1], wpx(1.2), wpy(2.4), c78.red, 1.8, '7 5'))
+  parts.push(geo78Line(C78[0], C78[1], wpx(2), wpy(0), c78.red, 1.8, '7 5'))
   parts.push(geo78Dot(wpx(1.2), wpy(2.4), c78.amber, 4))
   parts.push(geo78Dot(wpx(2), wpy(0), c78.amber, 4))
   parts.push(geo78Dot(H78[0], H78[1], c78.red, 5))
@@ -9812,8 +9812,8 @@ const geo78Circum = (aria: string): string => {
   parts.push(geo78Tri())
   // the circumcircle through A, B, C (top arc drawn; radius √10 × 62 = 196.1)
   parts.push(geo78Arc(O78[0], O78[1], Math.sqrt(10) * 62, 2.8198, 6.6042, c78.faint, 2))
-  parts.push(geo78Line(wpx(3), wpy(0), wpx(3), 120, c78.green, 2.2, '7 5'))
-  parts.push(geo78Line(wpx(0), wpy(3), wpx(5), wpy(0.5), c78.green, 2.2, '7 5'))
+  parts.push(geo78Line(wpx(3), wpy(0), wpx(3), 120, c78.green, 1.8, '7 5'))
+  parts.push(geo78Line(wpx(0), wpy(3), wpx(5), wpy(0.5), c78.green, 1.8, '7 5'))
   parts.push(geo78RA(wpx(3), wpy(0), 1, 0, 0, -1, 12, c78.green))
   parts.push(geo78RA(wpx(1), wpy(2), 0.4472, -0.8944, 0.8944, 0.4472, 12, c78.green))
   // the three radii
@@ -9845,10 +9845,10 @@ const geo78EulerLine = (aria: string): string => {
   parts.push(geo78Grid())
   parts.push(geo78Poly([A78, B78, C78], c78.paper, 0.4, c78.faint, 2))
   // the Euler line y = −x + 4, from (−0.6, 4.6) to (5, −1)
-  parts.push(geo78Line(wpx(-0.6), wpy(4.6), wpx(5), wpy(-1), c78.teal, 2.5))
+  parts.push(geo78Line(wpx(-0.6), wpy(4.6), wpx(5), wpy(-1), c78.teal, 1.8))
   // the two vectors and the ratio ticks
-  parts.push(geo78Arrow(O78[0], O78[1], G78[0], G78[1], c78.amber, 2.2))
-  parts.push(geo78Arrow(G78[0], G78[1], H78[0], H78[1], c78.red, 2.2))
+  parts.push(geo78Arrow(O78[0], O78[1], G78[0], G78[1], c78.amber, 1.8))
+  parts.push(geo78Arrow(G78[0], G78[1], H78[0], H78[1], c78.red, 1.8))
   parts.push(geo78Tick(241.7, 313.7, 135, c78.amber, 1, 5, 6))
   parts.push(geo78Tick(210.7, 282.7, 135, c78.red, 2, 5, 6))
   parts.push(geo78Dot(H78[0], H78[1], c78.red, 5))
@@ -9878,9 +9878,9 @@ const geo78Vector = (aria: string): string => {
   parts.push(geo78Txt(320, 22, 'THE VECTOR IDENTITY: H = 3G − 2O', 13, c78.ink, 'middle', '700'))
   for (let x = 0; x <= 8; x++) parts.push(geo78Line(px(x), py(0), px(x), py(4.5), c78.faint, 1.2))
   for (let y = 0; y <= 4; y++) parts.push(geo78Line(px(0), py(y), px(8.5), py(y), c78.faint, 1.2))
-  parts.push(geo78Arrow(px(0), py(0), px(3), py(1), c78.green, 2.4))
+  parts.push(geo78Arrow(px(0), py(0), px(3), py(1), c78.green, 1.8))
   parts.push(geo78Arrow(px(0), py(0), px(8), py(4), c78.amber, 2, '6 4'))
-  parts.push(geo78Arrow(px(0), py(0), px(2), py(2), c78.red, 2.4))
+  parts.push(geo78Arrow(px(0), py(0), px(2), py(2), c78.red, 1.8))
   parts.push(geo78Arrow(px(8), py(4), px(2), py(2), c78.red, 2, '6 4'))
   parts.push(geo78Dot(px(3), py(1), c78.green, 5))
   parts.push(geo78Dot(px(8 / 3), py(4 / 3), c78.amber, 5))
@@ -9963,9 +9963,9 @@ const geo78NPCircle = (aria: string): string => {
   parts.push(geo78Txt(320, 22, 'THE NINE-POINT CIRCLE: RADIUS R/2, CENTRE THE MIDPOINT OF OH', 13, c78.ink, 'middle', '700'))
   for (let x = 0; x <= 6; x++) parts.push(geo78Line(px(x), py(-2.2), px(x), py(4.2), c78.faint, 1.2))
   for (let y = -2; y <= 4; y++) parts.push(geo78Line(px(0), py(y), px(6), py(y), c78.faint, 1.2))
-  parts.push(geo78Poly([[px(0), py(0)], [px(6), py(0)], [px(2), py(4)]], c78.paper, 0.4, c78.mid, 2.5))
+  parts.push(geo78Poly([[px(0), py(0)], [px(6), py(0)], [px(2), py(4)]], c78.paper, 0.4, c78.mid, 1.8))
   parts.push(geo78Circ(px(3), py(1), Math.sqrt(10) * u, c78.faint, 2, '6 5'))
-  parts.push(geo78Circ(px(2.5), py(1.5), (Math.sqrt(10) / 2) * u, c78.green, 2.6))
+  parts.push(geo78Circ(px(2.5), py(1.5), (Math.sqrt(10) / 2) * u, c78.green, 1.8))
   parts.push(geo78Line(px(3), py(1), px(6), py(0), c78.orange, 2))
   parts.push(geo78Line(px(2.5), py(1.5), px(4), py(2), c78.green, 2))
   // the nine points
@@ -10004,9 +10004,9 @@ const geo78Homothety = (aria: string): string => {
   parts.push(geo78Txt(320, 22, 'THE HOMOTHETY PROOF: TWO SCALED COPIES, ONE CIRCLE', 13, c78.ink, 'middle', '700'))
   for (let x = 0; x <= 6; x++) parts.push(geo78Line(px(x), py(-2.2), px(x), py(4.2), c78.faint, 1.2))
   for (let y = -2; y <= 4; y++) parts.push(geo78Line(px(0), py(y), px(6), py(y), c78.faint, 1.2))
-  parts.push(geo78Poly([[px(0), py(0)], [px(6), py(0)], [px(2), py(4)]], c78.paper, 0.4, c78.mid, 2.5))
+  parts.push(geo78Poly([[px(0), py(0)], [px(6), py(0)], [px(2), py(4)]], c78.paper, 0.4, c78.mid, 1.8))
   parts.push(geo78Circ(px(3), py(1), Math.sqrt(10) * u, c78.faint, 2, '6 5'))
-  parts.push(geo78Circ(px(2.5), py(1.5), (Math.sqrt(10) / 2) * u, c78.green, 2.6))
+  parts.push(geo78Circ(px(2.5), py(1.5), (Math.sqrt(10) / 2) * u, c78.green, 1.8))
   // rays from H to the vertices, with the Euler midpoints as images
   parts.push(geo78Line(px(2), py(2), px(0), py(0), c78.red, 1.8, '5 4'))
   parts.push(geo78Line(px(2), py(2), px(6), py(0), c78.red, 1.8, '5 4'))
@@ -10136,8 +10136,8 @@ const geo78Feuerbach = (aria: string): string => {
     geo78Circ(px(-2.0645), py(3.3404), 3.3404 * u, c78.orange, 2, '6 5') +
     geo78Circ(px(3.5924), py(-5.8126), 5.8126 * u, c78.orange, 2, '6 5') +
     `</g>`)
-  parts.push(geo78Circ(px(2.4076), py(1.4880), 1.4880 * u, c78.amber, 2.2))
-  parts.push(geo78Circ(px(2.5), py(1.5), (Math.sqrt(10) / 2) * u, c78.green, 2.6))
+  parts.push(geo78Circ(px(2.4076), py(1.4880), 1.4880 * u, c78.amber, 1.8))
+  parts.push(geo78Circ(px(2.5), py(1.5), (Math.sqrt(10) / 2) * u, c78.green, 1.8))
   // tangency points
   parts.push(geo78Dot(px(0.932), py(1.296), c78.red, 3.5))
   parts.push(geo78Dot(px(3.8401), py(2.3391), c78.red, 3))
@@ -10162,7 +10162,7 @@ const geo78Feuerbach = (aria: string): string => {
   const zf = 8
   const nC: [number, number] = [550 + (2.5 - 0.932) * zf, 215 - (1.5 - 1.296) * zf]
   const iC: [number, number] = [550 + (2.4076 - 0.932) * zf, 215 - (1.488 - 1.296) * zf]
-  parts.push(geo78Circ(nC[0], nC[1], (Math.sqrt(10) / 2) * zf, c78.green, 2.2))
+  parts.push(geo78Circ(nC[0], nC[1], (Math.sqrt(10) / 2) * zf, c78.green, 1.8))
   parts.push(geo78Circ(iC[0], iC[1], 1.488 * zf, c78.amber, 2))
   parts.push(geo78Dot(550, 215, c78.red, 3.5))
   parts.push(geo78Txt(476, 184.8, 'nine-point', 11, c78.green, 'start'))
@@ -10185,11 +10185,11 @@ const geo78SolCentres = (aria: string): string => {
   parts.push(geo78Txt(320, 22, 'THE DRILL: FOUR CENTRES ON THE RIGHT TRIANGLE A(0,0), B(6,0), C(0,4)', 13, c78.ink, 'middle', '700'))
   for (let x = 0; x <= 6; x++) parts.push(geo78Line(px(x), py(-0.8), px(x), py(4.5), c78.faint, 1.2))
   for (let y = -0.5; y <= 4; y++) parts.push(geo78Line(px(0), py(y), px(6), py(y), c78.faint, 1.2))
-  parts.push(geo78Poly([[px(0), py(0)], [px(6), py(0)], [px(0), py(4)]], c78.paper, 0.5, c78.mid, 2.6))
+  parts.push(geo78Poly([[px(0), py(0)], [px(6), py(0)], [px(0), py(4)]], c78.paper, 0.5, c78.mid, 1.8))
   parts.push(geo78RA(px(0), py(0), 1, 0, 0, -1, 14, c78.ink))
   parts.push(geo78Line(px(0), py(0), px(3), py(2), c78.amber, 2, '7 5'))
   parts.push(geo78Line(px(0), py(0), px(24 / 13), py(36 / 13), c78.red, 2, '7 5'))
-  parts.push(geo78Circ(px(1.5), py(1), (Math.sqrt(13) / 2) * u, c78.green, 2.4))
+  parts.push(geo78Circ(px(1.5), py(1), (Math.sqrt(13) / 2) * u, c78.green, 1.8))
   parts.push(geo78Dot(px(3), py(0), c78.red, 4))
   parts.push(geo78Dot(px(0), py(2), c78.red, 4))
   parts.push(geo78Dot(px(24 / 13), py(36 / 13), c78.amber, 4))
@@ -10216,9 +10216,9 @@ const geo78SolEuler = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo78Txt(320, 22, 'THE RATIO CHASE ON THE WITNESS: FOUR DISTANCES, ONE LINE', 13, c78.ink, 'middle', '700'))
   parts.push(geo78Grid())
-  parts.push(geo78Line(wpx(-0.6), wpy(4.6), wpx(5), wpy(-1), c78.teal, 2.5))
-  parts.push(geo78Arrow(O78[0], O78[1], G78[0], G78[1], c78.amber, 2.2))
-  parts.push(geo78Arrow(G78[0], G78[1], H78[0], H78[1], c78.red, 2.2))
+  parts.push(geo78Line(wpx(-0.6), wpy(4.6), wpx(5), wpy(-1), c78.teal, 1.8))
+  parts.push(geo78Arrow(O78[0], O78[1], G78[0], G78[1], c78.amber, 1.8))
+  parts.push(geo78Arrow(G78[0], G78[1], H78[0], H78[1], c78.red, 1.8))
   parts.push(geo78Tick(241.7, 313.7, 135, c78.amber, 1, 5, 6))
   parts.push(geo78Tick(210.7, 282.7, 135, c78.red, 2, 5, 6))
   parts.push(geo78Dot(H78[0], H78[1], c78.red, 5))
@@ -10249,9 +10249,9 @@ const geo78SolSecond = (aria: string): string => {
   parts.push(geo78Txt(320, 22, 'THE SECOND TRIANGLE, FULLY SOLVED: A(0,0), B(4,0), C(1,3)', 13, c78.ink, 'middle', '700'))
   for (let x = 0; x <= 4; x++) parts.push(geo78Line(px(x), py(-0.8), px(x), py(3.5), c78.faint, 1.2))
   for (let y = -0.5; y <= 3; y++) parts.push(geo78Line(px(0), py(y), px(4.5), py(y), c78.faint, 1.2))
-  parts.push(geo78Poly([[px(0), py(0)], [px(4), py(0)], [px(1), py(3)]], c78.paper, 0.5, c78.mid, 2.5))
+  parts.push(geo78Poly([[px(0), py(0)], [px(4), py(0)], [px(1), py(3)]], c78.paper, 0.5, c78.mid, 1.8))
   parts.push(geo78Line(24, py(1), 398, py(1), c78.teal, 2, '7 5'))
-  parts.push(geo78Circ(px(1.5), py(1), (Math.sqrt(5) / 2) * u, c78.green, 2.4))
+  parts.push(geo78Circ(px(1.5), py(1), (Math.sqrt(5) / 2) * u, c78.green, 1.8))
   const S: Array<[number, number]> = [[2, 0], [2.5, 1.5], [0.5, 1.5]]
   const F: Array<[number, number]> = [[1, 0], [0.4, 1.2], [2, 2]]
   const E: Array<[number, number]> = [[0.5, 0.5], [2.5, 0.5], [1, 2]]

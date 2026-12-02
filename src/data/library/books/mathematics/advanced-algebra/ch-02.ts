@@ -233,7 +233,7 @@ function fenceAreaSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(32) + 4}" text-anchor="end">32</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(36) + 4}" text-anchor="end">36</text>
   </g>
-  <polyline points="${pts.join(' ')}" fill="none" stroke="#65a30d" stroke-width="2.5"/>
+  <polyline points="${pts.join(' ')}" fill="none" stroke="#65a30d" stroke-width="1.8"/>
   <path d="M${px(6)} ${OY}V${py(36)}" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.55" fill="none"/>
   <g fill="#65a30d">
     <circle cx="${px(6)}" cy="${py(36)}" r="4.6"/>
@@ -312,7 +312,7 @@ function pencilFixedPointSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="312" y="52" font-size="13" font-weight="700" fill="#d97706" text-anchor="start">wall k₁ = 1</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(3)}" y="52" font-size="13" font-weight="700" fill="#d97706" text-anchor="middle">wall k₂ = 3</text>
   ${dot(-1.7905, '#0d9488')}${dot(2.7905, '#0d9488')}${dot(2, '#d97706')}${dot(4, '#ea580c')}
-  <circle cx="${px(3)}" cy="${py(1)}" r="6.5" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="${px(3)}" cy="${py(1)}" r="6.5" fill="none" stroke="#dc2626" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="424" y="232" font-size="13" font-weight="700" fill="#dc2626">the fixed point (3, 1)</text>
   <g font-size="12" fill="#1c1917">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="252" fill="#0d9488" font-weight="700">m = 0: x² − x − 5 (doors −1.79, 2.79)</text>

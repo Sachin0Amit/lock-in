@@ -63,7 +63,7 @@ const geo41Txt = (
 
 const geo41Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c41.ink, w = 2.5, dash = '',
+  color = c41.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -72,13 +72,13 @@ const geo41Dot = (x: number, y: number, color = c41.ink, r = 4): string =>
 
 const geo41Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo41Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"/>`
 
@@ -131,7 +131,7 @@ const geo41Family = (aria: string): string => {
   const u = 14, base = 380
   const tri = (x: number, k: number, stroke: string, fill: string): void => {
     const A: [number, number] = [x, base], B: [number, number] = [x + 3 * u * k, base], C: [number, number] = [x, base - 4 * u * k]
-    parts.push(geo41Poly([A, B, C], fill, 0.12, stroke, 2.6))
+    parts.push(geo41Poly([A, B, C], fill, 0.12, stroke, 1.8))
     parts.push(geo41RA(x, base, 1, 0, 0, -1, 11, stroke))
     parts.push(geo41Txt(x + (1.5 * u * k), base + 18, String(3 * k), 12.5, c41.amber))
     parts.push(geo41Txt(x - 14, base - 2 * u * k, String(4 * k), 12.5, c41.amber, 'end'))
@@ -217,8 +217,8 @@ const geo41HexFail = (aria: string): string => {
   parts.push(geo41Line(340, 50, 340, 330, c41.faint, 1.2))
   // nested hexagons, center (160, 190)
   const cx = 160, cy = 190
-  parts.push(geo41Poly(geo41HexPts(cx, cy, 84), c41.white, 0, c41.orange, 2.6))
-  parts.push(geo41Poly(geo41HexPts(cx, cy, 42), c41.sep, 0.4, c41.tealInk, 2.4))
+  parts.push(geo41Poly(geo41HexPts(cx, cy, 84), c41.white, 0, c41.orange, 1.8))
+  parts.push(geo41Poly(geo41HexPts(cx, cy, 42), c41.sep, 0.4, c41.tealInk, 1.8))
   // 120° marks: small hexagon top vertex (160, 148); large hexagon bottom vertex (160, 274)
   const d2r = (d: number): number => (d * Math.PI) / 180
   parts.push(geo41Arc(cx, cy - 42, 15, d2r(30), d2r(150), c41.red, 2))
@@ -232,10 +232,10 @@ const geo41HexFail = (aria: string): string => {
   parts.push(geo41Txt(cx, 322, 'perimeter ×2, area ×4', 12.5, c41.orange, 'middle', '700'))
   // the rectangle counterexample
   parts.push(geo41Txt(492, 74, 'same angles, same area, NOT similar', 12.5, c41.tealInk))
-  parts.push(geo41Rect(402, 88, 180, 60, c41.panel, 0.7, c41.tealInk, 2.4))
+  parts.push(geo41Rect(402, 88, 180, 60, c41.panel, 0.7, c41.tealInk, 1.8))
   parts.push(geo41Txt(492, 126, '2×6', 13, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(492, 172, '2/6 = 1/3', 12.5, c41.amber))
-  parts.push(geo41Rect(432, 196, 120, 90, c41.panel2, 0.7, c41.orange, 2.4))
+  parts.push(geo41Rect(432, 196, 120, 90, c41.panel2, 0.7, c41.orange, 1.8))
   parts.push(geo41Txt(492, 248, '3×4', 13, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(492, 304, '3/4', 12.5, c41.amber))
   parts.push(geo41Txt(492, 330, 'no single k — NOT similar', 12.5, c41.red, 'middle', '700'))
@@ -250,14 +250,14 @@ const geo41Map = (aria: string): string => {
   parts.push(geo41Txt(320, 22, 'THE 1:50000 MAP: 6 cm STANDS FOR 3 km', 13, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(320, 46, '6 × 50000 = 300000 cm = 3000 m = 3 km', 12.5, c41.tealInk))
   // the map sheet
-  parts.push(geo41Rect(90, 70, 200, 120, c41.panel, 0.8, c41.ink, 2.4))
+  parts.push(geo41Rect(90, 70, 200, 120, c41.panel, 0.8, c41.ink, 1.8))
   parts.push(geo41Txt(190, 92, 'THE MAP', 12.5, c41.tealInk, 'middle', '700'))
-  parts.push(geo41Line(120, 130, 260, 130, c41.orange, 3))
+  parts.push(geo41Line(120, 130, 260, 130, c41.orange, 2))
   parts.push(geo41Dot(120, 130, c41.orange, 4.5))
   parts.push(geo41Dot(260, 130, c41.orange, 4.5))
   parts.push(geo41Txt(190, 154, '6 cm on the map', 12.5, c41.ink))
   // the scale arrow
-  parts.push(geo41Arrow(190, 200, 190, 236, c41.amber, 2.4))
+  parts.push(geo41Arrow(190, 200, 190, 236, c41.amber, 1.8))
   parts.push(geo41Txt(206, 222, 'scale 1 : 50000', 12.5, c41.amber, 'start'))
   // the ground bar
   parts.push(geo41Rect(60, 252, 520, 18, c41.sep, 1, c41.ink, 2))
@@ -275,7 +275,7 @@ const geo41Ladder = (aria: string): string => {
   parts.push(geo41Txt(320, 22, 'THE ENLARGEMENT LADDER: k = 1, THEN 2, THEN 3', 13, c41.ink, 'middle', '700'))
   const base = 210, u = 10
   const tri = (x: number, k: number, stroke: string, fill: string): void => {
-    parts.push(geo41Poly([[x, base], [x + 3 * u * k, base], [x, base - 4 * u * k]], fill, 0.14, stroke, 2.4))
+    parts.push(geo41Poly([[x, base], [x + 3 * u * k, base], [x, base - 4 * u * k]], fill, 0.14, stroke, 1.8))
     parts.push(geo41RA(x, base, 1, 0, 0, -1, 9, stroke))
     parts.push(geo41Txt(x + 1.5 * u * k, base + 18, String(3 * k), 11.5, c41.amber))
     parts.push(geo41Txt(x - 12, base - 2 * u * k, String(4 * k), 11.5, c41.amber, 'end'))
@@ -284,9 +284,9 @@ const geo41Ladder = (aria: string): string => {
   tri(80, 1, c41.tealInk, c41.panel)
   tri(250, 2, c41.green, c41.panel)
   tri(470, 3, c41.orange, c41.panel2)
-  parts.push(geo41Arrow(196, 120, 240, 120, c41.amber, 2.2))
+  parts.push(geo41Arrow(196, 120, 240, 120, c41.amber, 1.8))
   parts.push(geo41Txt(218, 110, 'k = 2', 12, c41.amber))
-  parts.push(geo41Arrow(326, 100, 456, 100, c41.amber, 2.2))
+  parts.push(geo41Arrow(326, 100, 456, 100, c41.amber, 1.8))
   parts.push(geo41Txt(391, 90, 'k = 3', 12, c41.amber))
   parts.push(geo41Txt(95, 240, 'P = 12, A = 6', 12, c41.ink))
   parts.push(geo41Txt(280, 240, 'P = 24, A = 24', 12, c41.ink))
@@ -303,15 +303,15 @@ const geo41MapArea = (aria: string): string => {
   parts.push(geo41Txt(320, 22, 'MAP AREA: 36 cm² → 9 km²', 13, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(320, 46, '1 km² = 10,000,000,000 cm²', 11.5, c41.tealInk))
   // map square 6 cm x 6 cm
-  parts.push(geo41Rect(110, 90, 72, 72, c41.panel, 0.8, c41.ink, 2.4))
+  parts.push(geo41Rect(110, 90, 72, 72, c41.panel, 0.8, c41.ink, 1.8))
   parts.push(geo41Txt(146, 132, '6 cm', 12, c41.ink))
   parts.push(geo41Txt(146, 184, '6 cm × 6 cm', 12.5, c41.ink))
   parts.push(geo41Txt(146, 204, 'area 36 cm²', 12.5, c41.tealInk))
   // the scale arrow
-  parts.push(geo41Arrow(212, 126, 330, 126, c41.orange, 2.6))
+  parts.push(geo41Arrow(212, 126, 330, 126, c41.orange, 1.8))
   parts.push(geo41Txt(271, 112, '× 50000²', 12.5, c41.orange))
   // ground square 3 km x 3 km
-  parts.push(geo41Rect(360, 60, 180, 180, c41.panel2, 0.8, c41.orange, 2.4))
+  parts.push(geo41Rect(360, 60, 180, 180, c41.panel2, 0.8, c41.orange, 1.8))
   parts.push(geo41Txt(450, 158, '3 km', 12, c41.ink))
   parts.push(geo41Txt(450, 264, '3 km × 3 km', 12.5, c41.ink))
   parts.push(geo41Txt(450, 286, 'area 9 km²', 12.5, c41.tealInk))
@@ -324,12 +324,12 @@ const geo41MapArea = (aria: string): string => {
 const geo41Photo = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo41Txt(320, 22, 'THE 4×6 ENLARGEMENT: k = 2, AREA ×4', 13, c41.ink, 'middle', '700'))
-  parts.push(geo41Rect(120, 120, 64, 96, c41.panel, 0.8, c41.tealInk, 2.4))
+  parts.push(geo41Rect(120, 120, 64, 96, c41.panel, 0.8, c41.tealInk, 1.8))
   parts.push(geo41Txt(152, 236, '4×6', 12.5, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(152, 256, 'area 24', 12.5, c41.tealInk))
-  parts.push(geo41Arrow(215, 168, 325, 168, c41.orange, 2.4))
+  parts.push(geo41Arrow(215, 168, 325, 168, c41.orange, 1.8))
   parts.push(geo41Txt(270, 156, 'k = 2', 12.5, c41.orange))
-  parts.push(geo41Rect(340, 60, 128, 192, c41.panel2, 0.8, c41.orange, 2.4))
+  parts.push(geo41Rect(340, 60, 128, 192, c41.panel2, 0.8, c41.orange, 1.8))
   parts.push(geo41Txt(404, 272, '8×12', 12.5, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(404, 292, 'area 96 = 4 × 24', 12.5, c41.tealInk))
   return geo41Svg(640, 310, aria, parts)
@@ -343,12 +343,12 @@ const geo41HexInv = (aria: string): string => {
   parts.push(geo41Txt(320, 22, 'HEXAGON ANGLES: 120° AT EVERY SIZE', 13, c41.ink, 'middle', '700'))
   const d2r = (d: number): number => (d * Math.PI) / 180
   // small hexagon, s = 4
-  parts.push(geo41Poly(geo41HexPts(180, 160, 32), c41.panel, 0.7, c41.tealInk, 2.4))
+  parts.push(geo41Poly(geo41HexPts(180, 160, 32), c41.panel, 0.7, c41.tealInk, 1.8))
   parts.push(geo41Arc(180, 128, 12, d2r(30), d2r(150), c41.red, 2))
   parts.push(geo41Txt(180.0, 153.0, '120°', 11.5, c41.red))
   parts.push(geo41Txt(180, 218, 's = 4', 12.5, c41.tealInk, 'middle', '700'))
   // large hexagon, s = 10
-  parts.push(geo41Poly(geo41HexPts(460, 160, 64), c41.panel2, 0.7, c41.orange, 2.4))
+  parts.push(geo41Poly(geo41HexPts(460, 160, 64), c41.panel2, 0.7, c41.orange, 1.8))
   parts.push(geo41Arc(460, 96, 20, d2r(30), d2r(150), c41.red, 2))
   parts.push(geo41Txt(460.0, 129.0, '120°', 11.5, c41.red))
   parts.push(geo41Txt(460, 250, 's = 10', 12.5, c41.orange, 'middle', '700'))
@@ -363,18 +363,18 @@ const geo41PhotoChain = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo41Txt(320, 22, 'THE CHAIN: 4×6 → 8×12 → 20×30', 13, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(320, 44, 'total k = 5: area 24 → 600', 12.5, c41.tealInk))
-  parts.push(geo41Rect(90, 150, 28, 42, c41.panel, 0.8, c41.tealInk, 2.2))
+  parts.push(geo41Rect(90, 150, 28, 42, c41.panel, 0.8, c41.tealInk, 1.8))
   parts.push(geo41Txt(104, 212, '4×6', 12, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(104, 230, 'area 24', 11.5, c41.tealInk))
-  parts.push(geo41Rect(250, 122, 56, 84, c41.panel, 0.8, c41.green, 2.2))
+  parts.push(geo41Rect(250, 122, 56, 84, c41.panel, 0.8, c41.green, 1.8))
   parts.push(geo41Txt(278, 226, '8×12', 12, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(278, 244, 'area 96', 11.5, c41.tealInk))
-  parts.push(geo41Rect(470, 60, 140, 210, c41.panel2, 0.8, c41.orange, 2.4))
+  parts.push(geo41Rect(470, 60, 140, 210, c41.panel2, 0.8, c41.orange, 1.8))
   parts.push(geo41Txt(540, 288, '20×30', 12.5, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(540, 306, 'area 600', 11.5, c41.tealInk))
-  parts.push(geo41Arrow(132, 170, 240, 170, c41.amber, 2.2))
+  parts.push(geo41Arrow(132, 170, 240, 170, c41.amber, 1.8))
   parts.push(geo41Txt(186, 158, 'k = 2', 12, c41.amber))
-  parts.push(geo41Arrow(322, 170, 460, 170, c41.amber, 2.2))
+  parts.push(geo41Arrow(322, 170, 460, 170, c41.amber, 1.8))
   parts.push(geo41Txt(391, 158, 'k = 2.5', 12, c41.amber))
   return geo41Svg(640, 316, aria, parts)
 }
@@ -386,11 +386,11 @@ const geo41RectPair = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo41Txt(320, 22, 'THE RECTANGLE AUDIT: 2×6 AGAINST 3×4', 13, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(320, 48, 'every angle is 90° in both — the ratio test still refuses', 12, c41.tealInk))
-  parts.push(geo41Rect(100, 78, 240, 80, c41.panel, 0.7, c41.tealInk, 2.4))
+  parts.push(geo41Rect(100, 78, 240, 80, c41.panel, 0.7, c41.tealInk, 1.8))
   parts.push(geo41Txt(220, 126, '2×6', 13, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(220, 184, '2/6 = 1/3', 12.5, c41.amber))
   parts.push(geo41Txt(220, 204, 'area 12', 11.5, c41.tealInk))
-  parts.push(geo41Rect(430, 78, 160, 120, c41.panel2, 0.7, c41.orange, 2.4))
+  parts.push(geo41Rect(430, 78, 160, 120, c41.panel2, 0.7, c41.orange, 1.8))
   parts.push(geo41Txt(510, 146, '3×4', 13, c41.ink, 'middle', '700'))
   parts.push(geo41Txt(510, 218, '3/4', 12.5, c41.amber))
   parts.push(geo41Txt(510, 238, 'area 12', 11.5, c41.tealInk))
@@ -1196,7 +1196,7 @@ const geo42Txt = (
 
 const geo42Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c42.ink, w = 2.5, dash = '',
+  color = c42.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1205,13 +1205,13 @@ const geo42Dot = (x: number, y: number, color = c42.ink, r = 4): string =>
 
 const geo42Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo42Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"/>`
 
@@ -1263,9 +1263,9 @@ const geo42Bpt = (aria: string): string => {
   parts.push(geo42Poly([B, D, E], c42.sep, 0.55, c42.tealInk, 1.8))
   parts.push(geo42Poly([C, D, E], c42.panel2, 0.65, c42.orange, 1.8))
   // the outer triangle
-  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2.8))
+  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2))
   // the parallel DE
-  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 3))
+  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 2))
   // right angle at A
   parts.push(geo42RA(A[0], A[1], 0, 1, 1, 0, 13))
   // parallel chevrons on DE and BC
@@ -1314,11 +1314,11 @@ const geo42Lemma = (aria: string): string => {
   const verts: Array<[number, number]> = [[200, yTop], [300, yTop], [390, yTop]]
   const cols = [c42.tealInk, c42.green, c42.orange]
   verts.forEach((v, i) => {
-    parts.push(geo42Poly([B, C, v], i === 2 ? c42.panel2 : c42.panel, i === 2 ? 0.5 : 0.35, cols[i], 2.2))
+    parts.push(geo42Poly([B, C, v], i === 2 ? c42.panel2 : c42.panel, i === 2 ? 0.5 : 0.35, cols[i], 1.8))
   })
   // the two parallels
   parts.push(geo42Line(96, yTop, 612, yTop, c42.amber, 2, '7 6'))
-  parts.push(geo42Line(B[0], B[1], C[0] + 40, C[1], c42.ink, 2.8))
+  parts.push(geo42Line(B[0], B[1], C[0] + 40, C[1], c42.ink, 2))
   // the fixed height indicator
   parts.push(geo42Line(300, yTop, 300, B[1], c42.red, 2, '4 5'))
   parts.push(geo42Txt(310, 205, 'h = 6', 12.5, c42.red))
@@ -1343,15 +1343,15 @@ const geo42Ladder = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo42Txt(320, 22, 'THE INTERCEPT LADDER: 3 RUNGS, 4 PARTS', 13, c42.ink, 'middle', '700'))
   const A: [number, number] = [320, 60], B: [number, number] = [140, 330], C: [number, number] = [500, 330]
-  parts.push(geo42Line(A[0], A[1], B[0], B[1], c42.ink, 2.8))
-  parts.push(geo42Line(A[0], A[1], C[0], C[1], c42.ink, 2.8))
-  parts.push(geo42Line(B[0], B[1], C[0], C[1], c42.ink, 2.8))
+  parts.push(geo42Line(A[0], A[1], B[0], B[1], c42.ink, 2))
+  parts.push(geo42Line(A[0], A[1], C[0], C[1], c42.ink, 2))
+  parts.push(geo42Line(B[0], B[1], C[0], C[1], c42.ink, 2))
   const on = (P: [number, number], Q: [number, number], t: number): [number, number] =>
     [P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]
   const fracs = [1 / 4, 2 / 4, 3 / 4]
   fracs.forEach((t, i) => {
     const D = on(A, B, t), E = on(A, C, t)
-    parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 2.6))
+    parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 1.8))
     parts.push(geo42Dot(D[0], D[1], c42.orange, 3.5))
     parts.push(geo42Dot(E[0], E[1], c42.orange, 3.5))
     parts.push(geo42Txt(D[0] - 12, D[1] + 4, `${i + 1}/4`, 11.5, c42.orange, 'end'))
@@ -1381,11 +1381,11 @@ const geo42Mid = (aria: string): string => {
   const D: [number, number] = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]
   const E: [number, number] = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2]
   const X: [number, number] = [2 * E[0] - D[0], 2 * E[1] - D[1]]
-  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2.8))
+  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2))
   // the construction: extend DE by its own length to X, join CX
-  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 3))
-  parts.push(geo42Line(E[0], E[1], X[0], X[1], c42.orange, 2.4, '7 6'))
-  parts.push(geo42Line(C[0], C[1], X[0], X[1], c42.tealInk, 2.2, '7 6'))
+  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 2))
+  parts.push(geo42Line(E[0], E[1], X[0], X[1], c42.orange, 1.8, '7 6'))
+  parts.push(geo42Line(C[0], C[1], X[0], X[1], c42.tealInk, 1.8, '7 6'))
   // DE = EX ticks
   parts.push(geo42Tick((D[0] + E[0]) / 2, (D[1] + E[1]) / 2, E[0] - D[0], E[1] - D[1], c42.orange, 9))
   parts.push(geo42Tick((E[0] + X[0]) / 2, (E[1] + X[1]) / 2, X[0] - E[0], X[1] - E[1], c42.orange, 9))
@@ -1415,8 +1415,8 @@ const geo42Numeric = (aria: string): string => {
   const on = (P: [number, number], Q: [number, number], t: number): [number, number] =>
     [P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]
   const D = on(A, B, 6 / 14), E = on(A, C, 9 / 21)
-  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2.8))
-  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 3))
+  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2))
+  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 2))
   parts.push(geo42Tick((D[0] + E[0]) / 2, (D[1] + E[1]) / 2 - 8, E[0] - D[0], E[1] - D[1], c42.orange))
   parts.push(geo42Tick((B[0] + C[0]) / 2, (B[1] + C[1]) / 2 - 8, C[0] - B[0], C[1] - B[1], c42.amber))
   for (const [p, n, dx, dy] of [
@@ -1448,25 +1448,25 @@ const geo42Converse = (aria: string): string => {
   const P = (x: number, y: number): [number, number] => [ox + x * px, oy - y * py]
   const [A, B, C, D] = [[0, 0], [7, 0], [5, 20], [3, 0]].map((p) => P(p[0], p[1]))
   const E = P(20 / 9, 80 / 9), Ep = P(15 / 7, 60 / 7)
-  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2.8))
+  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2))
   // DE extended well past E (solid orange): from D through E to the top
   const tTop = (oy - 50) / (oy - E[1])
   const Etop: [number, number] = [D[0] + tTop * (E[0] - D[0]), 50]
-  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 3))
-  parts.push(geo42Line(E[0], E[1], Etop[0], Etop[1], c42.orange, 2.4, '7 6'))
+  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 2))
+  parts.push(geo42Line(E[0], E[1], Etop[0], Etop[1], c42.orange, 1.8, '7 6'))
   // BC, and the TRUE parallel through D (dashed green) to the same height
-  parts.push(geo42Line(B[0], B[1], C[0], C[1], c42.ink, 2.8))
+  parts.push(geo42Line(B[0], B[1], C[0], C[1], c42.ink, 2))
   const Dpar: [number, number] = [D[0] + (C[0] - B[0]), D[1] + (C[1] - B[1])]
   const tP = (oy - 50) / (oy - Dpar[1])
   const Partop: [number, number] = [D[0] + tP * (Dpar[0] - D[0]), 50]
-  parts.push(geo42Line(D[0], D[1], Partop[0], Partop[1], c42.green, 2.4, '7 6'))
+  parts.push(geo42Line(D[0], D[1], Partop[0], Partop[1], c42.green, 1.8, '7 6'))
   // the gap arrow near the top between the DE-line and the BC-line
   const gapDE: [number, number] = [D[0] + ((oy - 66) / (oy - E[1])) * (Etop[0] - D[0]) / tTop * tTop, 66]
   const yLine = 66
   const xDE = D[0] + ((oy - yLine) / (oy - Etop[1])) * (Etop[0] - D[0])
   const xBC = B[0] + ((oy - yLine) / (oy - C[1])) * (C[0] - B[0])
   void gapDE
-  parts.push(geo42Arrow(xDE + 6, yLine, xBC - 6, yLine, c42.red, 2.2))
+  parts.push(geo42Arrow(xDE + 6, yLine, xBC - 6, yLine, c42.red, 1.8))
   parts.push(geo42Txt((xDE + xBC) / 2, yLine - 8, 'the lines diverge', 11.5, c42.red))
   // vertices
   for (const [p, n, dx, dy, col] of [
@@ -1509,9 +1509,9 @@ const geo42MidCalc = (aria: string): string => {
   const D: [number, number] = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]
   const E: [number, number] = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2]
   const F: [number, number] = [(B[0] + C[0]) / 2, (B[1] + C[1]) / 2]
-  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2.8))
-  parts.push(geo42Poly([D, E, F], c42.panel, 0.7, c42.orange, 2.4))
-  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 3))
+  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2))
+  parts.push(geo42Poly([D, E, F], c42.panel, 0.7, c42.orange, 1.8))
+  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 2))
   for (const [p, n, dx, dy] of [
     [A, 'A', 0, -12], [B, 'B', -12, 12], [C, 'C', 12, 12],
     [D, 'D', -14, 0], [E, 'E', 14, 0], [F, 'F', 0, 14],
@@ -1537,12 +1537,12 @@ const geo42Intercept = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo42Txt(320, 22, 'ONE SET OF PARALLELS, TWO RAILS', 13, c42.ink, 'middle', '700'))
   const ys = [80, 150, 220, 290]
-  ys.forEach((y) => parts.push(geo42Line(90, y, 560, y, c42.green, 2.2)))
+  ys.forEach((y) => parts.push(geo42Line(90, y, 560, y, c42.green, 1.8)))
   // transversal 1: (140,50) -> (200,320); transversal 2: (420,50) -> (330,320)
   const cross1 = ys.map((y) => [140 + ((y - 50) / 270) * 60, y] as [number, number])
   const cross2 = ys.map((y) => [420 + ((y - 50) / 270) * (-90), y] as [number, number])
-  parts.push(geo42Line(140, 50, 200, 320, c42.ink, 2.6))
-  parts.push(geo42Line(420, 50, 330, 320, c42.ink, 2.6))
+  parts.push(geo42Line(140, 50, 200, 320, c42.ink, 1.8))
+  parts.push(geo42Line(420, 50, 330, 320, c42.ink, 1.8))
   cross1.forEach((p) => parts.push(geo42Dot(p[0], p[1], c42.orange, 3.5)))
   cross2.forEach((p) => parts.push(geo42Dot(p[0], p[1], c42.orange, 3.5)))
   // gap labels (code-checked equal within each rail)
@@ -1568,9 +1568,9 @@ const geo42Refute = (aria: string): string => {
   const on = (P: [number, number], Q: [number, number], t: number): [number, number] =>
     [P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]
   const D = on(A, B, 3 / 7), E = on(A, C, 4 / 9)
-  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2.8))
-  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.red, 3))
-  parts.push(geo42Line(B[0], B[1], C[0], C[1], c42.green, 3))
+  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2))
+  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.red, 2))
+  parts.push(geo42Line(B[0], B[1], C[0], C[1], c42.green, 2))
   for (const [p, n, dx, dy, col] of [
     [A, 'A', 0, -12, c42.ink], [B, 'B', -12, 12, c42.ink], [C, 'C', 12, 12, c42.ink],
     [D, 'D', -14, 0, c42.red], [E, 'E', 14, 0, c42.red],
@@ -1595,9 +1595,9 @@ const geo42TwoPar = (aria: string): string => {
   const on = (P: [number, number], Q: [number, number], t: number): [number, number] =>
     [P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]
   const D = on(A, B, 2 / 5), E = on(A, C, 2 / 5), F = on(A, B, 4 / 5), G = on(A, C, 4 / 5)
-  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2.8))
-  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 3))
-  parts.push(geo42Line(F[0], F[1], G[0], G[1], c42.tealInk, 3))
+  parts.push(geo42Poly([A, B, C], c42.white, 0, c42.ink, 2))
+  parts.push(geo42Line(D[0], D[1], E[0], E[1], c42.orange, 2))
+  parts.push(geo42Line(F[0], F[1], G[0], G[1], c42.tealInk, 2))
   parts.push(geo42Rect(D[0], D[1], E[0] - D[0], F[1] - D[1], c42.panel, 0.4, c42.faint, 1.4))
   for (const [p, n, dx, dy, col] of [
     [A, 'A', 0, -12, c42.ink], [B, 'B', -12, 12, c42.ink], [C, 'C', 12, 12, c42.ink],
@@ -2486,7 +2486,7 @@ const geo43Txt = (
 
 const geo43Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c43.ink, w = 2.5, dash = '',
+  color = c43.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2495,13 +2495,13 @@ const geo43Dot = (x: number, y: number, color = c43.ink, r = 4): string =>
 
 const geo43Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo43Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"/>`
 
@@ -2566,14 +2566,14 @@ const geo43AAProof = (aria: string): string => {
   const D: [number, number] = [294, 350]
   const E: [number, number] = [90 + 0.6 * 6.1283555 * 34, 350 - 0.6 * 5.1423009 * 34]
   // big triangle ABC
-  parts.push(geo43Poly([A, B, C], c43.green, 0.08, c43.green, 2.8))
+  parts.push(geo43Poly([A, B, C], c43.green, 0.08, c43.green, 2))
   // copy ADE
-  parts.push(geo43Poly([A, D, E], c43.orange, 0.16, c43.orange, 2.4))
+  parts.push(geo43Poly([A, D, E], c43.orange, 0.16, c43.orange, 1.8))
   // the forced parallel DE (dash echo) and BC
-  parts.push(geo43Line(D[0], D[1], E[0], E[1], c43.orange, 2.4, '6 5'))
+  parts.push(geo43Line(D[0], D[1], E[0], E[1], c43.orange, 1.8, '6 5'))
   parts.push(geo43Txt(253, 316, 'DE \u2225 BC', 12.5, c43.orange))
   // angle at A: 40 deg shared
-  parts.push(geo43Arc(A[0], A[1], 52, 0, -40 * Math.PI / 180, c43.amber, 2.2))
+  parts.push(geo43Arc(A[0], A[1], 52, 0, -40 * Math.PI / 180, c43.amber, 1.8))
   parts.push(geo43Txt(158, 328, '40\u00b0', 12.5, c43.amber))
   // angle copies at B and D
   parts.push(geo43Arc(D[0], D[1], 34, Math.PI, Math.PI + 0.75, c43.tealInk, 1.8))
@@ -2615,8 +2615,8 @@ const geo43SASPair = (aria: string): string => {
   const P: [number, number] = [100, 300]
   const Q: [number, number] = [280, 300]
   const R: [number, number] = [100 + 4 * 30 * Math.cos(Math.PI / 3), 300 - 4 * 30 * Math.sin(Math.PI / 3)]
-  parts.push(geo43Poly([P, Q, R], c43.green, 0.1, c43.green, 2.6))
-  parts.push(geo43Arc(P[0], P[1], 40, 0, -Math.PI / 3, c43.amber, 2.2))
+  parts.push(geo43Poly([P, Q, R], c43.green, 0.1, c43.green, 1.8))
+  parts.push(geo43Arc(P[0], P[1], 40, 0, -Math.PI / 3, c43.amber, 1.8))
   parts.push(geo43Txt(146, 284, '60\u00b0', 12.5, c43.amber))
   parts.push(geo43Tick(P[0], P[1], R[0], R[1], 1, c43.orange))
   parts.push(geo43Tick(P[0], P[1], Q[0], Q[1], 2, c43.tealInk))
@@ -2630,8 +2630,8 @@ const geo43SASPair = (aria: string): string => {
   const P2: [number, number] = [370, 320]
   const Q2: [number, number] = [604, 320]
   const R2: [number, number] = [370 + 6 * 26 * Math.cos(Math.PI / 3), 320 - 6 * 26 * Math.sin(Math.PI / 3)]
-  parts.push(geo43Poly([P2, Q2, R2], c43.orange, 0.09, c43.orange, 2.6))
-  parts.push(geo43Arc(P2[0], P2[1], 46, 0, -Math.PI / 3, c43.amber, 2.2))
+  parts.push(geo43Poly([P2, Q2, R2], c43.orange, 0.09, c43.orange, 1.8))
+  parts.push(geo43Arc(P2[0], P2[1], 46, 0, -Math.PI / 3, c43.amber, 1.8))
   parts.push(geo43Txt(424, 302, '60\u00b0', 12.5, c43.amber))
   parts.push(geo43Tick(P2[0], P2[1], R2[0], R2[1], 1, c43.orange))
   parts.push(geo43Tick(P2[0], P2[1], Q2[0], Q2[1], 2, c43.tealInk))
@@ -2642,7 +2642,7 @@ const geo43SASPair = (aria: string): string => {
   parts.push(geo43Txt(612, 344, 'Q\u2032', 13, c43.ink))
   parts.push(geo43Txt(428, 178, 'R\u2032', 13, c43.ink))
   // the k bridge
-  parts.push(geo43Arrow(300, 260, 356, 260, c43.amber, 2.2))
+  parts.push(geo43Arrow(300, 260, 356, 260, c43.amber, 1.8))
   parts.push(geo43Txt(328, 246, 'k = 3/2', 12.5, c43.amber))
   parts.push(geo43Txt(328, 278, 'small \u2192 big', 11.5, c43.mid))
   // verdict strip
@@ -2662,7 +2662,7 @@ const geo43SSSCensus = (aria: string): string => {
   const O1: [number, number] = [120, 240]
   const B1: [number, number] = [280, 240]
   const C1: [number, number] = [120, 120]
-  parts.push(geo43Poly([O1, B1, C1], c43.green, 0.1, c43.green, 2.6))
+  parts.push(geo43Poly([O1, B1, C1], c43.green, 0.1, c43.green, 1.8))
   parts.push(geo43RA(O1[0], O1[1], 1, 0, 0, -1, 12, c43.green))
   parts.push(geo43Txt(88, 186, '6', 13, c43.ink))
   parts.push(geo43Txt(200, 262, '8', 13, c43.ink))
@@ -2674,7 +2674,7 @@ const geo43SSSCensus = (aria: string): string => {
   const O2: [number, number] = [390, 276]
   const B2: [number, number] = [630, 276]
   const C2: [number, number] = [390, 96]
-  parts.push(geo43Poly([O2, B2, C2], c43.orange, 0.09, c43.orange, 2.6))
+  parts.push(geo43Poly([O2, B2, C2], c43.orange, 0.09, c43.orange, 1.8))
   parts.push(geo43RA(O2[0], O2[1], 1, 0, 0, -1, 12, c43.orange))
   parts.push(geo43Txt(358.7, 183.1, '9', 13, c43.ink))
   parts.push(geo43Txt(510, 298, '12', 13, c43.ink))
@@ -2718,13 +2718,13 @@ const geo43SSAFail = (aria: string): string => {
   // ground ray
   parts.push(geo43Line(A[0] - 20, A[1], 600, A[1], c43.faint, 1.4))
   // the two triangles
-  parts.push(geo43Poly([A, B1, C], c43.green, 0.12, c43.green, 2.6))
-  parts.push(geo43Poly([A, B2, C], c43.white, 0.0, c43.orange, 2.4, '7 5'))
+  parts.push(geo43Poly([A, B1, C], c43.green, 0.12, c43.green, 1.8))
+  parts.push(geo43Poly([A, B2, C], c43.white, 0.0, c43.orange, 1.8, '7 5'))
   // the circle of radius a = 5 about C, through both B points
   parts.push(geo43Arc(C[0], C[1], 5 * u, Math.PI / 2 - 0.92, Math.PI / 2 + 0.62, c43.red, 1.6, '5 4'))
   parts.push(geo43Txt(C[0] + 96, C[1] + 66, 'radius a = 5', 11.5, c43.red))
   // angle at A
-  parts.push(geo43Arc(A[0], A[1], 44, 0, -Math.PI / 6, c43.amber, 2.2))
+  parts.push(geo43Arc(A[0], A[1], 44, 0, -Math.PI / 6, c43.amber, 1.8))
   parts.push(geo43Txt(134, 312, '30\u00b0', 12.5, c43.amber))
   // side labels
   parts.push(geo43Txt(140, 240, 'b = 7', 12.5, c43.ink))
@@ -2764,20 +2764,20 @@ const geo43Shadow = (aria: string): string => {
   parts.push(geo43Arrow(300, 60, 360, 105, c43.orange, 1.8))
   parts.push(geo43Txt(286, 52, 'sun rays \u2225', 12, c43.orange))
   // stick at x = 130, height 1.5 m at 22 px/m
-  parts.push(geo43Line(130, g, 130, g - 33, c43.green, 4))
+  parts.push(geo43Line(130, g, 130, g - 33, c43.green, 1.8))
   parts.push(geo43RA(130, g, 1, 0, 0, -1, 10, c43.green))
   parts.push(geo43Txt(112, 282, '1.5 m', 12, c43.green))
   // stick shadow 2 m
-  parts.push(geo43Line(130, g, 174, g, c43.amber, 4))
+  parts.push(geo43Line(130, g, 174, g, c43.amber, 1.8))
   parts.push(geo43Txt(152, 330, '2 m', 12, c43.amber))
   // ray from stick top to shadow tip
   parts.push(geo43Line(130, g - 33, 174, g, c43.orange, 1.8, '6 5'))
   // tree at x = 330, height 9 m = 198 px
-  parts.push(geo43Line(330, g, 330, g - 198, c43.green, 5))
+  parts.push(geo43Line(330, g, 330, g - 198, c43.green, 1.8))
   parts.push(geo43RA(330, g, 1, 0, 0, -1, 10, c43.green))
   parts.push(geo43Txt(310, 200, 'h = 9 m', 12.5, c43.green))
   // tree shadow 12 m = 264 px
-  parts.push(geo43Line(330, g, 594, g, c43.amber, 5))
+  parts.push(geo43Line(330, g, 594, g, c43.amber, 1.8))
   parts.push(geo43Txt(462, 330, '12 m', 12.5, c43.amber))
   // ray from treetop to shadow tip
   parts.push(geo43Line(330, g - 198, 594, g, c43.orange, 1.8, '6 5'))
@@ -2799,7 +2799,7 @@ const geo43Ladder = (aria: string): string => {
   const P: [number, number] = [86, 250]
   const Q: [number, number] = [206, 250]
   const R: [number, number] = [86 + 80 * Math.cos(Math.PI / 3), 250 - 80 * Math.sin(Math.PI / 3)]
-  parts.push(geo43Poly([P, Q, R], c43.green, 0.1, c43.green, 2.4))
+  parts.push(geo43Poly([P, Q, R], c43.green, 0.1, c43.green, 1.8))
   parts.push(geo43Arc(P[0], P[1], 30, 0, -Math.PI / 3, c43.amber, 2))
   parts.push(geo43Txt(120, 238, '60\u00b0', 11.5, c43.amber))
   parts.push(geo43Txt(70, 200, '4', 12.5, c43.ink))
@@ -2808,13 +2808,13 @@ const geo43Ladder = (aria: string): string => {
   const P2: [number, number] = [306, 250]
   const Q2: [number, number] = [486, 250]
   const R2: [number, number] = [306 + 120 * Math.cos(Math.PI / 3), 250 - 120 * Math.sin(Math.PI / 3)]
-  parts.push(geo43Poly([P2, Q2, R2], c43.orange, 0.09, c43.orange, 2.4))
+  parts.push(geo43Poly([P2, Q2, R2], c43.orange, 0.09, c43.orange, 1.8))
   parts.push(geo43Arc(P2[0], P2[1], 36, 0, -Math.PI / 3, c43.amber, 2))
   parts.push(geo43Txt(346, 236, '60\u00b0', 11.5, c43.amber))
   parts.push(geo43Txt(288, 186, '6', 12.5, c43.ink))
   parts.push(geo43Txt(396, 270, '9', 12.5, c43.ink))
   parts.push(geo43Txt(442, 180, '\u221a63', 12, c43.tealInk))
-  parts.push(geo43Arrow(228, 214, 292, 214, c43.amber, 2.2))
+  parts.push(geo43Arrow(228, 214, 292, 214, c43.amber, 1.8))
   parts.push(geo43Txt(260, 200, 'k = 3/2', 12, c43.amber))
   // the ladder panel
   parts.push(geo43Rect(96, 288, 448, 118, c43.panel, 0.85, c43.tealInk, 2))
@@ -2834,7 +2834,7 @@ const geo43SSSCheck = (aria: string): string => {
   const O1: [number, number] = [110, 210]
   const B1: [number, number] = [230, 210]
   const C1: [number, number] = [110, 132]
-  parts.push(geo43Poly([O1, B1, C1], c43.green, 0.1, c43.green, 2.4))
+  parts.push(geo43Poly([O1, B1, C1], c43.green, 0.1, c43.green, 1.8))
   parts.push(geo43RA(O1[0], O1[1], 1, 0, 0, -1, 10, c43.green))
   parts.push(geo43Txt(88, 174, '6', 12.5, c43.ink))
   parts.push(geo43Txt(170, 230, '8', 12.5, c43.ink))
@@ -2842,7 +2842,7 @@ const geo43SSSCheck = (aria: string): string => {
   const O2: [number, number] = [430, 218]
   const B2: [number, number] = [610, 218]
   const C2: [number, number] = [430, 101]
-  parts.push(geo43Poly([O2, B2, C2], c43.orange, 0.09, c43.orange, 2.4))
+  parts.push(geo43Poly([O2, B2, C2], c43.orange, 0.09, c43.orange, 1.8))
   parts.push(geo43RA(O2[0], O2[1], 1, 0, 0, -1, 10, c43.orange))
   parts.push(geo43Txt(408, 162, '9', 12.5, c43.ink))
   parts.push(geo43Txt(520, 238, '12', 12.5, c43.ink))
@@ -2875,18 +2875,18 @@ const geo43Workshop = (aria: string): string => {
   const m = 14 // px per metre
   parts.push(geo43Line(30, g, 612, g, c43.ink, 2))
   // pole at x = 110
-  parts.push(geo43Line(110, g, 110, g - 2.4 * m, c43.green, 4))
+  parts.push(geo43Line(110, g, 110, g - 2.4 * m, c43.green, 1.8))
   parts.push(geo43RA(110, g, 1, 0, 0, -1, 9, c43.green))
   parts.push(geo43Txt(88, g - 18, '2.4 m', 12, c43.green))
-  parts.push(geo43Line(110, g, 110 + 3.2 * m, g, c43.amber, 4))
+  parts.push(geo43Line(110, g, 110 + 3.2 * m, g, c43.amber, 1.8))
   parts.push(geo43Txt(132, g + 18, '3.2 m', 12, c43.amber))
   parts.push(geo43Line(110, g - 2.4 * m, 110 + 3.2 * m, g, c43.orange, 1.6, '5 4'))
   // building at x = 250, height 18 m
-  parts.push(geo43Rect(250, g - 18 * m, 64, 18 * m, c43.panel, 0.5, c43.green, 2.4))
+  parts.push(geo43Rect(250, g - 18 * m, 64, 18 * m, c43.panel, 0.5, c43.green, 1.8))
   parts.push(geo43RA(250, g, 1, 0, 0, -1, 9, c43.green))
   parts.push(geo43Txt(282, 36, 'h = 18 m', 12.5, c43.green))
   // building shadow 24 m
-  parts.push(geo43Line(314, g, 314 + 24 * m - 64, g, c43.amber, 4))
+  parts.push(geo43Line(314, g, 314 + 24 * m - 64, g, c43.amber, 1.8))
   parts.push(geo43Txt(450, g + 18, '24 m', 12.5, c43.amber))
   // ray from building top to shadow tip
   parts.push(geo43Line(250, g - 18 * m, 314 + 24 * m - 64, g, c43.orange, 1.6, '5 4'))
@@ -2944,10 +2944,10 @@ const geo43AANumeric = (aria: string): string => {
   const C: [number, number] = [90 + 9 * 30 * Math.cos(50 * Math.PI / 180), 330 - 9 * 30 * Math.sin(50 * Math.PI / 180)]
   const D: [number, number] = [210, 330]
   const E: [number, number] = [A[0] + 0.4 * (C[0] - A[0]), A[1] + 0.4 * (C[1] - A[1])]
-  parts.push(geo43Poly([A, B, C], c43.green, 0.08, c43.green, 2.6))
-  parts.push(geo43Poly([A, D, E], c43.orange, 0.16, c43.orange, 2.2))
-  parts.push(geo43Line(D[0], D[1], E[0], E[1], c43.orange, 2.2, '6 5'))
-  parts.push(geo43Arc(A[0], A[1], 46, 0, -50 * Math.PI / 180, c43.amber, 2.2))
+  parts.push(geo43Poly([A, B, C], c43.green, 0.08, c43.green, 1.8))
+  parts.push(geo43Poly([A, D, E], c43.orange, 0.16, c43.orange, 1.8))
+  parts.push(geo43Line(D[0], D[1], E[0], E[1], c43.orange, 1.8, '6 5'))
+  parts.push(geo43Arc(A[0], A[1], 46, 0, -50 * Math.PI / 180, c43.amber, 1.8))
   parts.push(geo43Txt(150, 306, '50\u00b0', 12.5, c43.amber))
   parts.push(geo43Txt(76, 348, 'A', 13, c43.ink))
   parts.push(geo43Txt(396, 348, 'B', 13, c43.ink))
@@ -3721,7 +3721,7 @@ const geo44Txt = (
 
 const geo44Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c44.ink, w = 2.5, dash = '',
+  color = c44.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -3730,13 +3730,13 @@ const geo44Dot = (x: number, y: number, color = c44.ink, r = 4): string =>
 
 const geo44Poly = (
   pts: Array<[number, number]>, fill: string, fillOp: number,
-  stroke: string, w = 2.6, dash = '',
+  stroke: string, w = 1.8, dash = '',
 ): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo44Rect = (
   x: number, y: number, w: number, h: number,
-  fill: string, fillOp: number, stroke: string, sw = 2.4,
+  fill: string, fillOp: number, stroke: string, sw = 1.8,
 ): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"/>`
 
@@ -3783,16 +3783,16 @@ const geo44Rebuild = (aria: string): string => {
   parts.push(geo44Txt(320, 22, 'REBUILD FROM THE SPLIT: HYP 10, SEGMENTS 6.4 AND 3.6', 13, c44.ink, 'middle', '700'))
   // the hypotenuse bar: 10 units at 30 px, split at 6.4
   const x0 = 100, y0 = 220
-  parts.push(geo44Rect(x0, y0 - 9, 192, 18, c44.panel, 0.8, c44.tealInk, 2.2))
-  parts.push(geo44Rect(x0 + 192, y0 - 9, 108, 18, c44.panel2, 0.9, c44.orange, 2.2))
+  parts.push(geo44Rect(x0, y0 - 9, 192, 18, c44.panel, 0.8, c44.tealInk, 1.8))
+  parts.push(geo44Rect(x0 + 192, y0 - 9, 108, 18, c44.panel2, 0.9, c44.orange, 1.8))
   parts.push(geo44Dot(x0 + 192, y0, c44.ink, 4))
   parts.push(geo44Txt(196, 248, '6.4', 12.5, c44.tealInk, 'middle', '700'))
   parts.push(geo44Txt(346, 248, '3.6', 12.5, c44.orange, 'middle', '700'))
   parts.push(geo44Txt(250, 276, 'hypotenuse c = 10', 12.5, c44.ink, 'middle', '700'))
   // the two rebuilt legs, as geometric means
-  parts.push(geo44Arrow(196, 208, 196, 158, c44.amber, 2.2))
+  parts.push(geo44Arrow(196, 208, 196, 158, c44.amber, 1.8))
   parts.push(geo44Txt(196, 142, '√(10 × 6.4) = 8', 12.5, c44.tealInk, 'middle', '700'))
-  parts.push(geo44Arrow(346, 208, 346, 158, c44.amber, 2.2))
+  parts.push(geo44Arrow(346, 208, 346, 158, c44.amber, 1.8))
   parts.push(geo44Txt(346, 142, '√(10 × 3.6) = 6', 12.5, c44.orange, 'middle', '700'))
   parts.push(geo44Txt(320, 96, 'each leg: the geometric mean of the hyp and its segment', 12, c44.tealInk))
   parts.push(geo44Txt(320, 300, 'the 6−8−10 rebuilt from its own split', 12.5, c44.green, 'middle', '700'))
@@ -3808,8 +3808,8 @@ const geo44Split = (aria: string): string => {
   // the big triangle: right angle at C, legs 3 (CB) and 4 (CA), unit 52 px
   const C: [number, number] = [120, 340], B: [number, number] = [276, 340], A: [number, number] = [120, 132]
   const H: [number, number] = [219.8, 265.1] // foot of the altitude (computed: 1.92, 1.44 units from C)
-  parts.push(geo44Poly([A, B, C], c44.panel, 0.35, c44.green, 2.8))
-  parts.push(geo44Line(C[0], C[1], H[0], H[1], c44.amber, 2.2, '6 5'))
+  parts.push(geo44Poly([A, B, C], c44.panel, 0.35, c44.green, 2))
+  parts.push(geo44Line(C[0], C[1], H[0], H[1], c44.amber, 1.8, '6 5'))
   parts.push(geo44RA(C[0], C[1], 1, 0, 0, -1, 12, c44.ink))
   parts.push(geo44RA(H[0], H[1], 0.6, 0.8, -0.8, 0.6, 10, c44.ink))
   parts.push(geo44RA(H[0], H[1], -0.6, -0.8, 0.8, -0.6, 10, c44.ink))
@@ -3858,10 +3858,10 @@ const geo44Mean = (aria: string): string => {
   const Mx = 200 // foot: 1.8 units from A
   const T: [number, number] = [200, 130] // C, the right-angle vertex (2.4 units up)
   parts.push(geo44Arc(235, y0, 125, Math.PI, 2 * Math.PI, c44.faint, 1.8, '5 4'))
-  parts.push(geo44Line(Ax, y0, Bx, y0, c44.green, 2.8))
-  parts.push(geo44Line(Mx, y0, T[0], T[1], c44.amber, 2.4))
-  parts.push(geo44Line(Ax, y0, T[0], T[1], c44.green, 2.4))
-  parts.push(geo44Line(Bx, y0, T[0], T[1], c44.green, 2.4))
+  parts.push(geo44Line(Ax, y0, Bx, y0, c44.green, 2))
+  parts.push(geo44Line(Mx, y0, T[0], T[1], c44.amber, 1.8))
+  parts.push(geo44Line(Ax, y0, T[0], T[1], c44.green, 1.8))
+  parts.push(geo44Line(Bx, y0, T[0], T[1], c44.green, 1.8))
   parts.push(geo44RA(T[0], T[1], -0.6, 0.8, 0.8, 0.6, 12, c44.ink))
   parts.push(geo44RA(Mx, y0, -1, 0, 0, -1, 9, c44.ink))
   parts.push(geo44RA(Mx, y0, 1, 0, 0, -1, 9, c44.ink))
@@ -3902,16 +3902,16 @@ const geo44Squares = (aria: string): string => {
   // triangle: right angle at C, legs 3 (CB, 45 px/unit) and 4 (CA)
   const C: [number, number] = [255, 350], B: [number, number] = [390, 350], A: [number, number] = [255, 170]
   // square on CB (area 9): below the base
-  parts.push(geo44Rect(255, 350, 135, 135, c44.panel, 0.7, c44.tealInk, 2.2))
+  parts.push(geo44Rect(255, 350, 135, 135, c44.panel, 0.7, c44.tealInk, 1.8))
   parts.push(geo44Txt(322, 425, '9', 14, c44.tealInk, 'middle', '700'))
   // square on CA (area 16): to the left
-  parts.push(geo44Rect(75, 170, 180, 180, c44.panel, 0.7, c44.tealInk, 2.2))
+  parts.push(geo44Rect(75, 170, 180, 180, c44.panel, 0.7, c44.tealInk, 1.8))
   parts.push(geo44Txt(165, 265, '16', 14, c44.tealInk, 'middle', '700'))
   // square on AB (area 25): outward, up-right
-  parts.push(geo44Poly([[255, 170], [390, 350], [570, 215], [435, 35]], c44.panel2, 0.8, c44.orange, 2.4))
+  parts.push(geo44Poly([[255, 170], [390, 350], [570, 215], [435, 35]], c44.panel2, 0.8, c44.orange, 1.8))
   parts.push(geo44Txt(413, 193, '25', 14, c44.orange, 'middle', '700'))
   // the triangle itself on top
-  parts.push(geo44Poly([A, B, C], c44.white, 0.9, c44.green, 2.8))
+  parts.push(geo44Poly([A, B, C], c44.white, 0.9, c44.green, 2))
   parts.push(geo44RA(C[0], C[1], 1, 0, 0, -1, 12, c44.ink))
   parts.push(geo44Txt(322, 344, '3', 12.5, c44.amber))
   parts.push(geo44Txt(243, 265, '4', 12.5, c44.amber, 'end'))
@@ -3969,22 +3969,22 @@ const geo44Ladder = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo44Txt(320, 22, 'THE PROOF LADDER: leg² = hyp × segment, THEN ADD', 13, c44.ink, 'middle', '700'))
   // rung 1: the leg 3
-  parts.push(geo44Rect(90, 60, 110, 44, c44.panel, 0.8, c44.tealInk, 2.2))
+  parts.push(geo44Rect(90, 60, 110, 44, c44.panel, 0.8, c44.tealInk, 1.8))
   parts.push(geo44Txt(145, 88, '3² = 9', 13, c44.tealInk, 'middle', '700'))
-  parts.push(geo44Arrow(208, 82, 258, 82, c44.amber, 2.2))
+  parts.push(geo44Arrow(208, 82, 258, 82, c44.amber, 1.8))
   parts.push(geo44Txt(268, 87, '5 × 1.8 = 9', 12.5, c44.ink, 'start'))
   // rung 2: the leg 4
-  parts.push(geo44Rect(90, 136, 110, 44, c44.panel, 0.8, c44.tealInk, 2.2))
+  parts.push(geo44Rect(90, 136, 110, 44, c44.panel, 0.8, c44.tealInk, 1.8))
   parts.push(geo44Txt(145, 164, '4² = 16', 13, c44.tealInk, 'middle', '700'))
-  parts.push(geo44Arrow(208, 158, 258, 158, c44.amber, 2.2))
+  parts.push(geo44Arrow(208, 158, 258, 158, c44.amber, 1.8))
   parts.push(geo44Txt(268, 163, '5 × 3.2 = 16', 12.5, c44.ink, 'start'))
   parts.push(geo44Txt(64, 128, '+', 14, c44.ink, 'middle', '700'))
   parts.push(geo44Line(70, 118, 220, 118, c44.sep, 1.6))
   parts.push(geo44Line(70, 186, 220, 186, c44.sep, 1.6))
   // rung 3: the sum
-  parts.push(geo44Rect(90, 222, 110, 44, c44.panel2, 0.9, c44.orange, 2.4))
+  parts.push(geo44Rect(90, 222, 110, 44, c44.panel2, 0.9, c44.orange, 1.8))
   parts.push(geo44Txt(145, 250, '9 + 16', 13, c44.orange, 'middle', '700'))
-  parts.push(geo44Arrow(208, 244, 258, 244, c44.amber, 2.2))
+  parts.push(geo44Arrow(208, 244, 258, 244, c44.amber, 1.8))
   parts.push(geo44Txt(268, 249, '5 × (1.8 + 3.2) = 5 × 5 = 25', 12.5, c44.ink, 'start'))
   parts.push(geo44Txt(320, 306, 'a² + b² = c(p + q) = c²', 13.5, c44.green, 'middle', '700'))
   return geo44Svg(640, 330, aria, parts)
@@ -3997,22 +3997,22 @@ const geo44Shadow = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo44Txt(340, 22, 'THE TREE SHADOW: 1.5 m STICK, 2 m SHADOW, 12 m TREE SHADOW', 13, c44.ink, 'middle', '700'))
   // ground
-  parts.push(geo44Line(50, 270, 660, 270, c44.green, 2.6))
+  parts.push(geo44Line(50, 270, 660, 270, c44.green, 1.8))
   // the sun rays (parallel — the AA licence)
   parts.push(geo44Line(62, 171, 194, 270, c44.orange, 1.8, '7 5'))
   parts.push(geo44Line(282, 6, 634, 270, c44.orange, 1.8, '7 5'))
   parts.push(geo44Txt(96, 156, 'the sun\u2019s parallel rays', 11.5, c44.orange, 'start'))
   // the stick: 1.5 m at 22 px/m
-  parts.push(geo44Line(150, 270, 150, 237, c44.ink, 3))
+  parts.push(geo44Line(150, 270, 150, 237, c44.ink, 2))
   parts.push(geo44RA(150, 270, 1, 0, 0, -1, 9, c44.ink))
   parts.push(geo44Txt(138, 252, '1.5 m', 12, c44.ink, 'end'))
-  parts.push(geo44Line(150, 262, 194, 262, c44.amber, 3.4))
+  parts.push(geo44Line(150, 262, 194, 262, c44.amber, 2))
   parts.push(geo44Txt(140, 268, '2 m', 11.5, c44.amber, 'end'))
   // the tree: 9 m
-  parts.push(geo44Line(370, 270, 370, 72, c44.green, 4))
+  parts.push(geo44Line(370, 270, 370, 72, c44.green, 1.8))
   parts.push(geo44RA(370, 270, 1, 0, 0, -1, 9, c44.ink))
   parts.push(geo44Txt(358, 170, 'h = 9 m', 12.5, c44.green, 'end', '700'))
-  parts.push(geo44Line(370, 262, 634, 262, c44.amber, 3.4))
+  parts.push(geo44Line(370, 262, 634, 262, c44.amber, 2))
   parts.push(geo44Txt(500, 254, '12 m', 11.5, c44.amber))
   parts.push(geo44Txt(340, 310, 'AA (Lesson 4.3) licenses it; k = 6 on the shadows; height = 1.5 × 6 = 9 m', 12.5, c44.tealInk))
   return geo44Svg(680, 330, aria, parts)
@@ -4026,7 +4026,7 @@ const geo44Converse = (aria: string): string => {
   parts.push(geo44Txt(320, 22, 'CONVERSE CHECKS: 8, 15, 17 FIRES — 4, 5, 7 REFUSES', 13, c44.ink, 'middle', '700'))
   // LEFT: the 8-15-17 (right at C, unit 7 px)
   const C1: [number, number] = [150, 240], B1: [number, number] = [206, 240], A1: [number, number] = [150, 135]
-  parts.push(geo44Poly([A1, B1, C1], c44.panel, 0.5, c44.green, 2.6))
+  parts.push(geo44Poly([A1, B1, C1], c44.panel, 0.5, c44.green, 1.8))
   parts.push(geo44RA(C1[0], C1[1], 1, 0, 0, -1, 11, c44.ink))
   parts.push(geo44Txt(178, 262, '8² = 64', 12, c44.tealInk))
   parts.push(geo44Txt(136, 192, '15² = 225', 12, c44.tealInk, 'end'))
@@ -4035,8 +4035,8 @@ const geo44Converse = (aria: string): string => {
   parts.push(geo44Txt(180, 318, '8, 15, 17 — the corner is square', 11.5, c44.ink))
   // RIGHT: the 4-5-7 (bulging corner at C, unit 14 px)
   const C2: [number, number] = [430, 240], B2: [number, number] = [486, 240], A2: [number, number] = [416, 171.4]
-  parts.push(geo44Poly([A2, B2, C2], c44.panel2, 0.7, c44.red, 2.6))
-  parts.push(geo44Arc(C2[0], C2[1], 22, d2r(-78.5), d2r(0), c44.red, 2.2))
+  parts.push(geo44Poly([A2, B2, C2], c44.panel2, 0.7, c44.red, 1.8))
+  parts.push(geo44Arc(C2[0], C2[1], 22, d2r(-78.5), d2r(0), c44.red, 1.8))
   parts.push(geo44Txt(462, 218, '≈ 101.5°', 11.5, c44.red, 'start', '700'))
   parts.push(geo44Txt(458, 262, '4² = 16', 12, c44.tealInk))
   parts.push(geo44Txt(404, 206, '5² = 25', 12, c44.tealInk, 'end'))
@@ -4053,7 +4053,7 @@ const geo44Specials = (aria: string): string => {
   const parts: string[] = []
   parts.push(geo44Txt(320, 22, 'THE SPECIAL FAMILIES: 45−45−90 AND 30−60−90', 13, c44.ink, 'middle', '700'))
   // LEFT: 45-45-90, legs 1 (90 px)
-  parts.push(geo44Poly([[150, 240], [240, 240], [150, 150]], c44.panel, 0.6, c44.tealInk, 2.6))
+  parts.push(geo44Poly([[150, 240], [240, 240], [150, 150]], c44.panel, 0.6, c44.tealInk, 1.8))
   parts.push(geo44RA(150, 240, 1, 0, 0, -1, 11, c44.ink))
   parts.push(geo44Arc(150, 150, 16, d2r(45), d2r(90), c44.red, 2))
   parts.push(geo44Arc(240, 240, 16, d2r(180), d2r(225), c44.red, 2))
@@ -4065,7 +4065,7 @@ const geo44Specials = (aria: string): string => {
   parts.push(geo44Txt(195, 288, '1 : 1 : √2', 12.5, c44.tealInk, 'middle', '700'))
   parts.push(geo44Txt(195, 308, '√2 ≈ 1.4142136', 12, c44.ink))
   // RIGHT: 30-60-90, short leg 1 (90 px), long leg √3 (155.9 px)
-  parts.push(geo44Poly([[430, 240], [520, 240], [430, 84.1]], c44.panel2, 0.7, c44.orange, 2.6))
+  parts.push(geo44Poly([[430, 240], [520, 240], [430, 84.1]], c44.panel2, 0.7, c44.orange, 1.8))
   parts.push(geo44RA(430, 240, 1, 0, 0, -1, 11, c44.ink))
   parts.push(geo44Arc(430, 84.1, 18, d2r(90), d2r(120), c44.red, 2))
   parts.push(geo44Arc(520, 240, 18, d2r(150), d2r(180), c44.red, 2))

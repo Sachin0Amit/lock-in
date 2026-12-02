@@ -38,13 +38,13 @@ const fchem3ASvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fA3Txt = (x: number, y: number, s: string, size = 13, color = fcA.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fB3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fA3Line = (x1: number, y1: number, x2: number, y2: number, color = fcA.ink, w = 2.5, dash = ''): string =>
+const fA3Line = (x1: number, y1: number, x2: number, y2: number, color = fcA.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fA3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fA3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fA3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcA.ink, w = 2.5): string =>
+const fA3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcA.ink, w = 1.8): string =>
   fA3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -55,13 +55,13 @@ const fchem3BSvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fB3Txt = (x: number, y: number, s: string, size = 13, color = fcB.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fC3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fB3Line = (x1: number, y1: number, x2: number, y2: number, color = fcB.ink, w = 2.5, dash = ''): string =>
+const fB3Line = (x1: number, y1: number, x2: number, y2: number, color = fcB.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fB3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fB3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fB3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcB.ink, w = 2.5): string =>
+const fB3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcB.ink, w = 1.8): string =>
   fB3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -72,13 +72,13 @@ const fchem3CSvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fC3Txt = (x: number, y: number, s: string, size = 13, color = fcC.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fD3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fC3Line = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 2.5, dash = ''): string =>
+const fC3Line = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fC3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fC3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fC3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 2.5): string =>
+const fC3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 1.8): string =>
   fC3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 const fC3Ell = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, rot = 0): string =>
   `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="2"${rot ? ` transform="rotate(${rot} ${cx} ${cy})"` : ''}/>`
@@ -136,22 +136,22 @@ const fillMapSvg = fchem3CSvg(760, 330, 'The n plus l filling map: subshell boxe
   fC3Txt(410, 268, '4s · 2', 12.5, fcC.ink, 'middle', '700'),
   fC3Box(480, 185, 60, 42, fcC.panel2, fcC.orange),
   fC3Txt(510, 210, '3d · 10', 12.5, fcC.ink, 'middle', '700'),
-  fC3Arrow(140, 100, 180, 127, fcC.orange, 2.2),
+  fC3Arrow(140, 100, 180, 127, fcC.orange, 1.8),
   fC3Circle(160, 113, 9, fcC.white, fcC.orange, 2),
   fC3Txt(160, 117, '1', 10, fcC.orange, 'middle', '700'),
-  fC3Arrow(240, 148, 280, 148, fcC.orange, 2.2),
+  fC3Arrow(240, 148, 280, 148, fcC.orange, 1.8),
   fC3Circle(260, 148, 9, fcC.white, fcC.orange, 2),
   fC3Txt(260, 152, '2', 10, fcC.orange, 'middle', '700'),
-  fC3Arrow(310, 169, 310, 185, fcC.orange, 2.2),
+  fC3Arrow(310, 169, 310, 185, fcC.orange, 1.8),
   fC3Circle(310, 177, 9, fcC.white, fcC.orange, 2),
   fC3Txt(310, 181, '3', 10, fcC.orange, 'middle', '700'),
-  fC3Arrow(340, 206, 380, 206, fcC.orange, 2.2),
+  fC3Arrow(340, 206, 380, 206, fcC.orange, 1.8),
   fC3Circle(360, 206, 9, fcC.white, fcC.orange, 2),
   fC3Txt(360, 210, '4', 10, fcC.orange, 'middle', '700'),
-  fC3Arrow(410, 227, 410, 243, fcC.orange, 2.2),
+  fC3Arrow(410, 227, 410, 243, fcC.orange, 1.8),
   fC3Circle(410, 235, 9, fcC.white, fcC.orange, 2),
   fC3Txt(410, 239, '5', 10, fcC.orange, 'middle', '700'),
-  fC3Arrow(440, 258, 488, 232, fcC.orange, 2.2),
+  fC3Arrow(440, 258, 488, 232, fcC.orange, 1.8),
   fC3Circle(464, 245, 9, fcC.white, fcC.orange, 2),
   fC3Txt(464, 249, '6', 10, fcC.orange, 'middle', '700'),
   fC3Txt(410, 315, 'Ties in the sum — 2p and 3s both give n + l = 3 — go to the lower n: 2p fills before 3s', 11, fcC.ink),
@@ -203,15 +203,15 @@ const crWalkSvg = fchem3CSvg(680, 210, 'Chromium census walk: argon core box of 
   fC3Txt(130, 77, 'argon core', 10.5, fcC.mid),
   fC3Txt(130, 95, '1s2 2s2 2p6 3s2 3p6', 12, fcC.ink, 'middle', '700'),
   fC3Txt(130, 112, 'census 18', 9.5, fcC.ink),
-  fC3Arrow(230, 87, 280, 87, fcC.orange, 2.2),
+  fC3Arrow(230, 87, 280, 87, fcC.orange, 1.8),
   fC3Box(280, 55, 90, 64, fcC.white, fcC.amber),
   fC3Txt(325, 92, '4s1', 13, fcC.ink, 'middle', '700'),
   fC3Txt(325, 110, 'census 19', 9.5, fcC.ink),
-  fC3Arrow(370, 87, 420, 87, fcC.orange, 2.2),
+  fC3Arrow(370, 87, 420, 87, fcC.orange, 1.8),
   fC3Box(420, 55, 100, 64, fcC.panel2, fcC.orange),
   fC3Txt(470, 92, '3d5', 13, fcC.ink, 'middle', '700'),
   fC3Txt(470, 110, 'census 24', 9.5, fcC.ink),
-  fC3Arrow(520, 87, 560, 87, fcC.orange, 2.2),
+  fC3Arrow(520, 87, 560, 87, fcC.orange, 1.8),
   fC3Box(560, 55, 100, 64, fcC.white, fcC.green),
   fC3Txt(610, 92, '24', 15, fcC.green, 'middle', '700'),
   fC3Txt(610, 110, 'matches Z', 9.5, fcC.ink),
@@ -227,13 +227,13 @@ const fchem3DSvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fD3Txt = (x: number, y: number, s: string, size = 13, color = fcD.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fE3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fD3Line = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 2.5, dash = ''): string =>
+const fD3Line = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fD3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fD3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fD3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 2.5): string =>
+const fD3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 1.8): string =>
   fD3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 /* body SVG (i): the hydrogen isotope census panel */
@@ -285,10 +285,10 @@ const figD_Seesaw = fchem3DSvg(660, 330, 'The chloride weighted average drawn as
   fD3Box(456, 64, 96, 44, fcD.panel2, fcD.orange),
   fD3Txt(504, 82, 'Cl-37', 13, fcD.ink, 'middle', '700'),
   fD3Txt(504, 100, '25%', 12, fcD.orange, 'middle', '700'),
-  fD3Line(90, 112, 570, 112, fcD.ink, 3),
-  fD3Line(270, 114, 248, 154, fcD.ink, 2.5),
-  fD3Line(270, 114, 292, 154, fcD.ink, 2.5),
-  fD3Line(248, 154, 292, 154, fcD.ink, 2.5),
+  fD3Line(90, 112, 570, 112, fcD.ink, 2),
+  fD3Line(270, 114, 248, 154, fcD.ink, 1.8),
+  fD3Line(270, 114, 292, 154, fcD.ink, 1.8),
+  fD3Line(248, 154, 292, 154, fcD.ink, 1.8),
   fD3Line(90, 212, 570, 212, fcD.ink, 2),
   fD3Line(90, 206, 90, 218, fcD.ink, 2),
   fD3Line(210, 206, 210, 218, fcD.ink, 2),
@@ -300,7 +300,7 @@ const figD_Seesaw = fchem3DSvg(660, 330, 'The chloride weighted average drawn as
   fD3Txt(330, 234, '36', 12, fcD.ink),
   fD3Txt(450, 234, '37', 12, fcD.ink),
   fD3Txt(570, 234, '38', 12, fcD.ink),
-  fD3Arrow(270, 158, 270, 204, fcD.orange, 2.5),
+  fD3Arrow(270, 158, 270, 204, fcD.orange, 1.8),
   fD3Txt(282, 172, 'school ladder lands at 35.5', 12, fcD.orange, 'start', '700'),
   fD3Circle(264, 212, 4, fcD.teal),
   fD3Line(264, 220, 264, 252, fcD.teal, 2, '5 4'),
@@ -332,12 +332,12 @@ const figD_GoldLadder = fchem3DSvg(560, 310, 'The census ladder for gold: mass n
   fD3Box(120, 48, 320, 58, fcD.panel, fcD.amber),
   fD3Txt(280, 72, 'A = 197', 14, fcD.ink, 'middle', '700'),
   fD3Txt(280, 92, 'mass number — protons + neutrons', 11, fcD.tealInk),
-  fD3Arrow(280, 106, 280, 138, fcD.ink, 2.5),
+  fD3Arrow(280, 106, 280, 138, fcD.ink, 1.8),
   fD3Txt(294, 126, 'subtract the protons', 11.5, fcD.orange, 'start', '600'),
   fD3Box(120, 138, 320, 58, fcD.panel2, fcD.orange),
   fD3Txt(280, 162, 'Z = 79', 14, fcD.ink, 'middle', '700'),
   fD3Txt(280, 182, 'the protons', 11, fcD.tealInk),
-  fD3Arrow(280, 196, 280, 228, fcD.ink, 2.5),
+  fD3Arrow(280, 196, 280, 228, fcD.ink, 1.8),
   fD3Txt(294, 216, 'whatever remains is the neutrons', 11.5, fcD.orange, 'start', '600'),
   fD3Box(120, 228, 320, 62, fcD.white, fcD.teal),
   fD3Txt(280, 254, 'N = 197 − 79 = 118', 14, fcD.tealInk, 'middle', '700'),
@@ -366,13 +366,13 @@ const fchem3ESvg = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fE3Txt = (x: number, y: number, s: string, size = 13, color = fcE.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fF3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fE3Line = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 2.5, dash = ''): string =>
+const fE3Line = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fE3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fE3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fE3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 2.5): string =>
+const fE3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 1.8): string =>
   fE3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -382,13 +382,13 @@ const fchemRSvg3 = (w: number, h: number, label: string, body: string | string[]
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fR3Txt = (x: number, y: number, s: string, size = 13, color = fcR.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fR3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fR3Line = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 2.5, dash = ''): string =>
+const fR3Line = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fR3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fR3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fR3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 2.5): string =>
+const fR3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 1.8): string =>
   fR3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonFchem301: Lesson = {
@@ -432,7 +432,7 @@ export const lessonFchem301: Lesson = {
       fA3Line(318, 200, 318, 218, fcA.ink, 1.5),
       fA3Txt(318, 232, 'anode (+)', 11, fcA.amber),
       fA3Txt(308, 172, 'anode slit', 10, fcA.ink, 'end'),
-      fA3Line(186, 150, 428, 150, fcA.red, 2.5),
+      fA3Line(186, 150, 428, 150, fcA.red, 1.8),
       fA3Circle(230, 150, 2.2, fcA.red),
       fA3Circle(270, 150, 2.2, fcA.red),
       fA3Circle(300, 150, 2.2, fcA.red),
@@ -441,8 +441,8 @@ export const lessonFchem301: Lesson = {
       fA3Txt(495, 106, 'positive plate (+)', 11, fcA.amber),
       fA3Box(430, 188, 130, 10, fcA.tealInk, 'none', 2),
       fA3Txt(495, 226, 'negative plate (−)', 11, fcA.tealInk),
-      fA3Line(430, 150, 540, 138, fcA.red, 2.5),
-      fA3Arrow(540, 138, 658, 124, fcA.red, 2.5),
+      fA3Line(430, 150, 540, 138, fcA.red, 1.8),
+      fA3Arrow(540, 138, 658, 124, fcA.red, 1.8),
       fA3Txt(560, 160, 'bends toward the + plate', 10.5, fcA.red),
       fA3Box(660, 104, 14, 96, fcA.sep, fcA.amber, 4),
       fA3Circle(667, 124, 4, fcA.red),
@@ -486,7 +486,7 @@ export const lessonFchem301: Lesson = {
       fA3Box(40, 138, 80, 44, fcA.panel2, fcA.orange, 6),
       fA3Txt(80, 158, 'alpha', 11, fcA.orange),
       fA3Txt(80, 174, 'source', 11, fcA.orange),
-      fA3Arrow(122, 160, 414, 160, fcA.orange, 2.5),
+      fA3Arrow(122, 160, 414, 160, fcA.orange, 1.8),
       fA3Circle(180, 160, 2.5, fcA.orange),
       fA3Circle(240, 160, 2.5, fcA.orange),
       fA3Circle(300, 160, 2.5, fcA.orange),
@@ -496,11 +496,11 @@ export const lessonFchem301: Lesson = {
       fA3Circle(424, 160, 5, fcA.red),
       fA3Line(430, 166, 468, 196, fcA.red, 1.5, '3 2'),
       fA3Txt(472, 200, 'nucleus: all the + charge, tiny and heavy', 10.5, fcA.red, 'start'),
-      fA3Arrow(429, 160, 700, 160, fcA.green, 2.5),
+      fA3Arrow(429, 160, 700, 160, fcA.green, 1.8),
       fA3Txt(566, 152, 'most pass straight through', 11, fcA.green),
-      fA3Arrow(429, 152, 668, 88, fcA.teal, 2.5),
+      fA3Arrow(429, 152, 668, 88, fcA.teal, 1.8),
       fA3Txt(590, 74, 'a few bend by small angles', 11, fcA.tealInk),
-      fA3Arrow(420, 150, 330, 92, fcA.red, 2.5),
+      fA3Arrow(420, 150, 330, 92, fcA.red, 1.8),
       fA3Txt(298, 76, 'rarely, one rebounds', 11, fcA.red),
       fA3Txt(380, 262, 'the pudding prediction: every alpha should slide through with barely a nudge', 11, fcA.ink),
       fA3Txt(380, 288, 'what the foil delivered: only a tiny, heavy, positive core could turn an alpha around', 11.5, fcA.amber),
@@ -735,9 +735,9 @@ export const lessonFchem302: Lesson = {
       fB3Txt(112, 82, 'Hγ 434.0 nm', 11, fcB.amber, 'start', '700'),
       fB3Txt(261, 82, 'Hβ 486.1 nm', 11, fcB.tealInk, 'middle', '700'),
       fB3Txt(636, 82, 'Hα 656.3 nm', 11, fcB.red, 'middle', '700'),
-      fB3Line(94, 92, 94, 165, fcB.mid, 4),
-      fB3Line(147, 92, 147, 165, fcB.amber, 5),
-      fB3Line(261, 92, 261, 165, fcB.tealInk, 6),
+      fB3Line(94, 92, 94, 165, fcB.mid, 1.8),
+      fB3Line(147, 92, 147, 165, fcB.amber, 1.8),
+      fB3Line(261, 92, 261, 165, fcB.tealInk, 1.8),
       fB3Line(636, 92, 636, 165, fcB.red, 8),
       fB3Line(94, 165, 94, 186, fcB.sep, 1.5, '3 3'),
       fB3Line(147, 165, 147, 186, fcB.sep, 1.5, '3 3'),
@@ -807,18 +807,18 @@ export const lessonFchem302: Lesson = {
       fB3Txt(350, 24, 'THE BOHR ENERGY LADDER FOR HYDROGEN', 13, fcB.ink, 'middle', '700'),
       fB3Txt(695, 32, 'E = 0: free electron', 10.5, fcB.mid, 'end'),
       fB3Line(130, 40, 560, 40, fcB.mid, 1.5, '6 4'),
-      fB3Line(130, 380, 430, 380, fcB.red, 3),
-      fB3Line(130, 125, 430, 125, fcB.amber, 3),
-      fB3Line(130, 78, 430, 78, fcB.tealInk, 3),
-      fB3Line(130, 61, 430, 61, fcB.mid, 3),
+      fB3Line(130, 380, 430, 380, fcB.red, 2),
+      fB3Line(130, 125, 430, 125, fcB.amber, 2),
+      fB3Line(130, 78, 430, 78, fcB.tealInk, 2),
+      fB3Line(130, 61, 430, 61, fcB.mid, 2),
       fB3Txt(440, 65, 'n = 4    E4 = −0.85 eV', 12, fcB.ink, 'start'),
       fB3Txt(440, 82, 'n = 3    E3 = −1.511 eV', 12, fcB.ink, 'start'),
       fB3Txt(440, 129, 'n = 2    E2 = −3.4 eV', 12, fcB.ink, 'start'),
       fB3Txt(440, 384, 'n = 1    E1 = −13.6 eV', 12, fcB.ink, 'start'),
-      fB3Arrow(100, 372, 100, 52, fcB.orange, 2.5),
+      fB3Arrow(100, 372, 100, 52, fcB.orange, 1.8),
       fB3Txt(14, 200, 'ionization', 10.5, fcB.orange, 'start'),
       fB3Txt(14, 215, '13.6 eV', 10.5, fcB.orange, 'start'),
-      fB3Arrow(380, 82, 380, 121, fcB.red, 2.5),
+      fB3Arrow(380, 82, 380, 121, fcB.red, 1.8),
       fB3Txt(370, 96, 'Hα: n = 3 → 2', 11.5, fcB.red, 'end'),
       fB3Txt(370, 112, 'ΔE = 1.889 eV', 11.5, fcB.red, 'end'),
       fB3Txt(350, 415, 'The gaps shrink as n grows — the 2 → 1 jump (10.2 eV) is the deepest cut.', 11, fcB.ink),
@@ -833,7 +833,7 @@ export const lessonFchem302: Lesson = {
       fB3Circle(350, 205, 68, 'none', fcB.tealInk, 2),
       fB3Circle(350, 205, 17, 'none', fcB.amber, 2),
       fB3Circle(350, 205, 6, fcB.red),
-      fB3Arrow(246, 101, 299, 154, fcB.red, 2.5),
+      fB3Arrow(246, 101, 299, 154, fcB.red, 1.8),
       fB3Txt(150, 75, 'jump 3 → 2', 11, fcB.red, 'middle'),
       fB3Circle(510, 90, 4, fcB.mid),
       fB3Txt(522, 94, 'n = 3', 11.5, fcB.mid, 'start'),
@@ -1602,9 +1602,9 @@ export const lessonFchem305: Lesson = {
       fE3Txt(440, 28, 'THE SAME GROUND STATE, DRAWN TWICE', 13, fcE.ink, 'middle', '700'),
       fE3Txt(440, 48, 'the orbit habit on the left; the probability cloud quantum mechanics actually allows on the right', 10.5, fcE.tealInk),
       fE3Box(30, 62, 370, 300, fcE.paper, fcE.sep),
-      fE3Circle(215, 205, 116, 'none', fcE.ink, 2.5),
-      fE3Circle(215, 205, 76, 'none', fcE.mid, 2.5),
-      fE3Circle(215, 205, 36, 'none', fcE.sep, 2.5),
+      fE3Circle(215, 205, 116, 'none', fcE.ink, 1.8),
+      fE3Circle(215, 205, 76, 'none', fcE.mid, 1.8),
+      fE3Circle(215, 205, 36, 'none', fcE.sep, 1.8),
       fE3Circle(215, 205, 9, fcE.amber),
       fE3Circle(251, 205, 6, fcE.orange),
       `<rect x="105" y="67" width="220" height="17" fill="${fcE.paper}" stroke="none"/>`,
@@ -1619,7 +1619,7 @@ export const lessonFchem305: Lesson = {
       fE3Circle(655, 205, 8, fcE.orange),
       fE3Txt(655, 108, 'ψ² — probability density', 11, fcE.orange, 'middle', '700'),
       fE3Txt(655, 344, 'the 1s orbital: a cloud of odds, densest at the centre', 10, fcE.tealInk),
-      fE3Arrow(408, 205, 482, 205, fcE.red, 2.5),
+      fE3Arrow(408, 205, 482, 205, fcE.red, 1.8),
       fE3Txt(445, 188, 'orbits retire', 9, fcE.red, 'middle', '700'),
       fE3Txt(445, 228, 'orbitals inherit', 9, fcE.red, 'middle', '700'),
       fE3Txt(440, 374, 'the label n = 1 survives; the drawn circle around it does not', 10.5, fcE.tealInk, 'middle', '700'),
@@ -1833,10 +1833,10 @@ export const lessonFchem3R: Lesson = {
       fR3Txt(718, 112, 'Neutron', 13, fcR.ink, 'middle', '700'),
       fR3Txt(718, 130, 'isotope masses close', 10, fcR.mid, 'middle', '400'),
       fR3Txt(718, 148, 'the ledger at last', 10, fcR.mid, 'middle', '400'),
-      fR3Arrow(148, 260, 166, 232, fcR.ink, 2.5),
-      fR3Arrow(308, 224, 326, 196, fcR.ink, 2.5),
-      fR3Arrow(468, 188, 486, 160, fcR.ink, 2.5),
-      fR3Arrow(628, 152, 646, 124, fcR.ink, 2.5),
+      fR3Arrow(148, 260, 166, 232, fcR.ink, 1.8),
+      fR3Arrow(308, 224, 326, 196, fcR.ink, 1.8),
+      fR3Arrow(468, 188, 486, 160, fcR.ink, 1.8),
+      fR3Arrow(628, 152, 646, 124, fcR.ink, 1.8),
       fR3Txt(400, 332, 'each rung is installed by experiment, not by opinion', 10, fcR.mid, 'middle', '400'),
     ]) },
     { kind: 'table', caption: 'The ladder census at a glance.', head: ['Year', 'Rung', 'Evidence', 'Pinned number'], rows: [
@@ -1862,19 +1862,19 @@ export const lessonFchem3R: Lesson = {
     { kind: 'figure', caption: "The Bohr level census strip: four pinned levels, the Hα jump of 1.889 eV landing at 656 nm, and the 13.6 eV ionization climb.", svg: fchemRSvg3(800, 340, 'Bohr level census strip: levels at −13.6, −3.40, −1.511 and −0.85 eV, the Hα jump of 1.889 eV at 656 nm, and the 13.6 eV ionization arrow to the free-electron line', [
       fR3Line(130, 40, 640, 40, fcR.amber, 2, '6 4'),
       fR3Txt(646, 44, 'free electron, 0 eV', 11, fcR.amber, 'start', '600'),
-      fR3Line(130, 56, 640, 56, fcR.mid, 2.5),
+      fR3Line(130, 56, 640, 56, fcR.mid, 1.8),
       fR3Txt(122, 60, 'n = 4, −0.85 eV', 11, fcR.ink, 'end', '600'),
-      fR3Line(130, 69, 640, 69, fcR.mid, 2.5),
+      fR3Line(130, 69, 640, 69, fcR.mid, 1.8),
       fR3Txt(122, 73, 'n = 3, −1.511 eV', 11, fcR.ink, 'end', '600'),
-      fR3Line(130, 105, 640, 105, fcR.mid, 2.5),
+      fR3Line(130, 105, 640, 105, fcR.mid, 1.8),
       fR3Txt(122, 109, 'n = 2, −3.40 eV', 11, fcR.ink, 'end', '600'),
-      fR3Line(130, 300, 640, 300, fcR.red, 2.5),
+      fR3Line(130, 300, 640, 300, fcR.red, 1.8),
       fR3Txt(122, 304, 'n = 1, −13.6 eV', 11, fcR.ink, 'end', '600'),
-      fR3Arrow(560, 69, 560, 105, fcR.red, 3),
+      fR3Arrow(560, 69, 560, 105, fcR.red, 2),
       fR3Txt(652, 73, 'Hα: 3 → 2', 12, fcR.red, 'start', '700'),
       fR3Txt(652, 90, '1.889 eV', 12, fcR.red, 'start', '600'),
       fR3Txt(652, 107, '656 nm light', 12, fcR.red, 'start', '600'),
-      fR3Arrow(200, 300, 200, 30, fcR.orange, 2.5),
+      fR3Arrow(200, 300, 200, 30, fcR.orange, 1.8),
       fR3Txt(214, 28, 'ionization: 13.6 eV = 2.18 × 10^−18 J', 11, fcR.orange, 'start', '700'),
       fR3Txt(400, 326, 'radii: 52.9 / 211.6 / 476.1 pm for n = 1, 2, 3 — speed at n = 1: 2.18 × 10^6 m/s', 11, fcR.mid, 'middle', '400'),
     ]) },
@@ -2043,7 +2043,7 @@ export const lessonFchem3R: Lesson = {
               caption: 'The photon-fence map for the worked question: three photon energies measured against the 2.00 eV fence — two clear it, one falls short.',
               svg: fchemRSvg3(800, 300, 'Photon-fence map: bars at 3.10, 2.48 and 1.77 eV for 400, 500 and 700 nm photons against a horizontal 2.00 eV fence line, the first two clearing it with kinetic energies 1.10 and 0.48 eV, the third falling 0.23 eV short', [
                 fR3Box(8, 8, 784, 284, fcR.paper, fcR.sep, 10),
-                fR3Line(40, 240, 760, 240, fcR.amber, 3),
+                fR3Line(40, 240, 760, 240, fcR.amber, 2),
                 fR3Txt(60, 258, 'fence: W0 = 2.00 eV (threshold 620 nm)', 13, fcR.amber, 'start'),
                 fR3Box(80, 90, 70, 150, fcR.panel2, fcR.green, 6),
                 fR3Txt(115, 80, '400 nm', 14, fcR.ink, 'middle'),

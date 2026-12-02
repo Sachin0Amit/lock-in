@@ -61,14 +61,14 @@ const geo21Txt = (
 
 const geo21Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c21.ink, w = 2.5, dash = '',
+  color = c21.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo21Dot = (x: number, y: number, color = c21.ink, r = 4): string =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
 
-const geo21Circ = (cx: number, cy: number, r: number, color = c21.teal, w = 2.5): string =>
+const geo21Circ = (cx: number, cy: number, r: number, color = c21.teal, w = 1.8): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"/>`
 
 const geo21Rect = (
@@ -222,8 +222,8 @@ export const lessonGeo201: Lesson = {
         const ox = 450, oy = 300, R = 210
         const p = (r: number, deg: number): [number, number] => [ox + r * Math.cos((deg * Math.PI) / 180), oy + r * Math.sin((deg * Math.PI) / 180)]
         const parts: string[] = [geo21Txt(450, 26, 'THE PROTRACTOR HAS TWO SCALES — READ FROM THE ZERO YOU CHOSE', 13, c21.ink, 'middle', '700')]
-        parts.push(geo21Line(ox - 235, oy, ox + 235, oy, c21.green, 2.5))
-        parts.push(geo21Arc(ox, oy, R, 0, -180, c21.green, 2.5))
+        parts.push(geo21Line(ox - 235, oy, ox + 235, oy, c21.green, 1.8))
+        parts.push(geo21Arc(ox, oy, R, 0, -180, c21.green, 1.8))
         for (let d = 0; d <= 180; d += 10) {
           const major = d % 30 === 0
           const [xa, ya] = p(R, -d)
@@ -242,7 +242,7 @@ export const lessonGeo201: Lesson = {
           parts.push(geo21Txt(x, y + dy, String(180 - d), 11.5, c21.mid))
         }
         const [rx, ry] = p(R, -50)
-        parts.push(geo21Line(ox, oy, rx, ry, c21.orange, 3))
+        parts.push(geo21Line(ox, oy, rx, ry, c21.orange, 2))
         parts.push(geo21Dot(ox, oy, c21.ink, 4.5))
         parts.push(geo21Txt(ox, oy + 26, 'centre', 12, c21.tealInk))
         parts.push(geo21Arc(ox, oy, 62, 0, -50, c21.orange, 2))
@@ -307,12 +307,12 @@ export const lessonGeo201: Lesson = {
           const cy = 118
           const R = 56
           const end = (deg: number): [number, number] => [cx + R * Math.cos((deg * Math.PI) / 180), cy + R * Math.sin((deg * Math.PI) / 180)]
-          parts.push(geo21Line(cx, cy, cx + R, cy, c21.green, 2.5))
+          parts.push(geo21Line(cx, cy, cx + R, cy, c21.green, 1.8))
           if (c.m === 360) {
             parts.push(geo21ArcArrow(cx, cy, 26, 0, -348, c21.orange, 2))
           } else {
             const [ex, ey] = end(-c.m)
-            parts.push(geo21Line(cx, cy, ex, ey, c21.green, 2.5))
+            parts.push(geo21Line(cx, cy, ex, ey, c21.green, 1.8))
           }
           if (c.m === 90) {
             parts.push(`<path d="M ${cx + 16} ${cy} L ${cx + 16} ${cy - 16} L ${cx} ${cy - 16}" fill="none" stroke="${c21.amber}" stroke-width="2"/>`)
@@ -484,10 +484,10 @@ export const lessonGeo201: Lesson = {
         const parts: string[] = [geo21Txt(450, 26, 'TWO STRAIGHT LINES CROSSING — THE X', 13, c21.ink, 'middle', '700')]
         const [ax, ay] = [120, oy]
         const [bx, by] = [780, oy]
-        parts.push(geo21Line(ax, ay, bx, by, c21.green, 3))
+        parts.push(geo21Line(ax, ay, bx, by, c21.green, 2))
         const [cx2, cy2] = pt(175, 62)
         const [dx2, dy2] = pt(175, 242)
-        parts.push(geo21Line(cx2, cy2, dx2, dy2, c21.green, 3))
+        parts.push(geo21Line(cx2, cy2, dx2, dy2, c21.green, 2))
         parts.push(geo21Dot(ox, oy, c21.ink, 4.5))
         parts.push(geo21Txt(114, 231, 'A', 13, c21.ink))
         parts.push(geo21Txt(772, 231, 'B', 13, c21.ink))
@@ -671,13 +671,13 @@ export const lessonGeo201: Lesson = {
         const ox = 450, oy = 250
         const pt = (r: number, mathDeg: number): [number, number] => [ox + r * Math.cos((mathDeg * Math.PI) / 180), oy - r * Math.sin((mathDeg * Math.PI) / 180)]
         const parts: string[] = [geo21Txt(450, 26, 'BISECTORS OF A LINEAR PAIR ARE PERPENDICULAR', 13, c21.ink, 'middle', '700')]
-        parts.push(geo21Line(140, oy, 760, oy, c21.green, 3))
+        parts.push(geo21Line(140, oy, 760, oy, c21.green, 2))
         const [cxx, cyy] = pt(185, 62)
-        parts.push(geo21Line(ox, oy, cxx, cyy, c21.green, 3))
+        parts.push(geo21Line(ox, oy, cxx, cyy, c21.green, 2))
         const [b1x, b1y] = pt(150, 121)
         const [b2x, b2y] = pt(150, 31)
-        parts.push(geo21Line(ox, oy, b1x, b1y, c21.orange, 2.5))
-        parts.push(geo21Line(ox, oy, b2x, b2y, c21.orange, 2.5))
+        parts.push(geo21Line(ox, oy, b1x, b1y, c21.orange, 1.8))
+        parts.push(geo21Line(ox, oy, b2x, b2y, c21.orange, 1.8))
         parts.push(geo21Dot(ox, oy, c21.ink, 4.5))
         parts.push(geo21Txt(132, 236, 'A', 13, c21.ink))
         parts.push(geo21Txt(748, 236, 'B', 13, c21.ink))
@@ -1023,7 +1023,7 @@ export const lessonGeo201: Lesson = {
                       const a = -90 + k * 30
                       const [x1, y1] = pt(R - 8, a)
                       const [x2, y2] = pt(R, a)
-                      parts.push(geo21Line(x1, y1, x2, y2, k % 3 === 0 ? c21.green : c21.teal, k % 3 === 0 ? 2.5 : 1.5))
+                      parts.push(geo21Line(x1, y1, x2, y2, k % 3 === 0 ? c21.green : c21.teal, k % 3 === 0 ? 1.8 : 1.5))
                     }
                     const num = (svgDeg: number, s: string): void => {
                       const [x, y] = pt(R - 26, svgDeg)
@@ -1035,12 +1035,12 @@ export const lessonGeo201: Lesson = {
                     num(180, '9')
                     const [mx, my] = pt(105, 150)
                     const [hx, hy] = pt(70, 20)
-                    parts.push(geo21Line(cx, cy, mx, my, c21.orange, 3.5))
-                    parts.push(geo21Line(cx, cy, hx, hy, c21.red, 4.5))
+                    parts.push(geo21Line(cx, cy, mx, my, c21.orange, 2))
+                    parts.push(geo21Line(cx, cy, hx, hy, c21.red, 1.8))
                     parts.push(geo21Dot(cx, cy, c21.ink, 5))
                     parts.push(geo21Txt(84.0, 275.0, 'minute hand', 11, c21.orange, 'end', '700'))
                     parts.push(geo21Txt(256, 214, 'hour hand', 11, c21.red, 'start', '700'))
-                    parts.push(geo21Arc(cx, cy, 45, 150, 20, c21.amber, 2.5))
+                    parts.push(geo21Arc(cx, cy, 45, 150, 20, c21.amber, 1.8))
                     const [lx, ly] = pt(64, 85)
                     parts.push(geo21Txt(lx, ly, '130°', 13.5, c21.amber, 'middle', '700'))
                     return geo21Svg(360, 340, 'A clock face at three forty: the orange minute hand points to the eight position at two hundred forty degrees and the red hour hand has drifted past the three to one hundred ten degrees; the marked angle between the hands is one hundred thirty degrees.', parts)
@@ -1093,13 +1093,13 @@ export const lessonGeo201: Lesson = {
                     const ox = 350, oy = 240
                     const pt = (r: number, mathDeg: number): [number, number] => [ox + r * Math.cos((mathDeg * Math.PI) / 180), oy - r * Math.sin((mathDeg * Math.PI) / 180)]
                     const parts: string[] = [geo21Txt(ox, 24, 'BISECTORS OF THE 124.5° / 55.5° PAIR', 13, c21.ink, 'middle', '700')]
-                    parts.push(geo21Line(80, oy, 620, oy, c21.green, 3))
+                    parts.push(geo21Line(80, oy, 620, oy, c21.green, 2))
                     const [cxx, cyy] = pt(170, 55.5)
-                    parts.push(geo21Line(ox, oy, cxx, cyy, c21.green, 3))
+                    parts.push(geo21Line(ox, oy, cxx, cyy, c21.green, 2))
                     const [b1x, b1y] = pt(140, 117.75)
                     const [b2x, b2y] = pt(140, 27.75)
-                    parts.push(geo21Line(ox, oy, b1x, b1y, c21.orange, 2.5))
-                    parts.push(geo21Line(ox, oy, b2x, b2y, c21.orange, 2.5))
+                    parts.push(geo21Line(ox, oy, b1x, b1y, c21.orange, 1.8))
+                    parts.push(geo21Line(ox, oy, b2x, b2y, c21.orange, 1.8))
                     parts.push(geo21Dot(ox, oy, c21.ink, 4.5))
                     parts.push(geo21Txt(72, 226, 'A', 13, c21.ink))
                     parts.push(geo21Txt(628, 226, 'B', 13, c21.ink))
@@ -1162,16 +1162,16 @@ export const lessonGeo201: Lesson = {
                     const ox = 350, oy = 235
                     const pt = (r: number, mathDeg: number): [number, number] => [ox + r * Math.cos((mathDeg * Math.PI) / 180), oy - r * Math.sin((mathDeg * Math.PI) / 180)]
                     const parts: string[] = [geo21Txt(ox, 24, 'THE TWO BISECTOR LINES AT A CROSSING', 13, c21.ink, 'middle', '700')]
-                    parts.push(geo21Line(90, oy, 610, oy, c21.green, 3))
+                    parts.push(geo21Line(90, oy, 610, oy, c21.green, 2))
                     const [cxx, cyy] = pt(165, 62)
                     const [dxx, dyy] = pt(165, 242)
-                    parts.push(geo21Line(cxx, cyy, dxx, dyy, c21.green, 3))
+                    parts.push(geo21Line(cxx, cyy, dxx, dyy, c21.green, 2))
                     const [l1x, l1y] = pt(150, 121)
                     const [l2x, l2y] = pt(150, 301)
                     const [m1x, m1y] = pt(150, 31)
                     const [m2x, m2y] = pt(150, 211)
-                    parts.push(geo21Line(l1x, l1y, l2x, l2y, c21.orange, 2.5))
-                    parts.push(geo21Line(m1x, m1y, m2x, m2y, c21.red, 2.5))
+                    parts.push(geo21Line(l1x, l1y, l2x, l2y, c21.orange, 1.8))
+                    parts.push(geo21Line(m1x, m1y, m2x, m2y, c21.red, 1.8))
                     parts.push(geo21Dot(ox, oy, c21.ink, 4.5))
                     parts.push(geo21Txt(78, 221, 'A', 13, c21.ink))
                     parts.push(geo21Txt(622, 221, 'B', 13, c21.ink))
@@ -1263,12 +1263,12 @@ const geo22Txt = (
 
 const geo22Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c22.ink, w = 2.5, dash = '',
+  color = c22.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo22Circ = (
-  cx: number, cy: number, r: number, color = c22.ink, w = 2.5, fill = 'none',
+  cx: number, cy: number, r: number, color = c22.ink, w = 1.8, fill = 'none',
 ): string =>
   `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`
 
@@ -1382,12 +1382,12 @@ const geo22bTxt = (
 
 const geo22bLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c22b.ink, w = 2.5, dash = '',
+  color = c22b.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${geo22bR1(x1)}" y1="${geo22bR1(y1)}" x2="${geo22bR1(x2)}" y2="${geo22bR1(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo22bCirc = (
-  cx: number, cy: number, r: number, color = c22b.ink, w = 2.5, fill = 'none',
+  cx: number, cy: number, r: number, color = c22b.ink, w = 1.8, fill = 'none',
 ): string =>
   `<circle cx="${geo22bR1(cx)}" cy="${geo22bR1(cy)}" r="${geo22bR1(r)}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`
 
@@ -1552,9 +1552,9 @@ export const lessonGeo202: Lesson = {
       caption: 'The fifth postulate as a picture. Lines m (upper) and n (lower) are cut by the transversal t at P and Q. On the LEFT of t the same-side interior angles are shaded: a4 = 65° and a5 = 105°, summing to 170° — under 180°, so the fifth postulate sends the lines to their meeting point M on that side, where they cross at the deficit angle 180° − 170° = 10°. On the right, a3 = 115° and a6 = 75° sum to 190° — over 180°, so that side is certified meeting-free. The two sums are locked at 360° by the linear-pair law just derived.',
       svg: geo22Svg(900, 340, 'Two non-parallel lines m and n cut by a transversal t; the left same-side interior angles a4 equals 65 degrees and a5 equals 105 degrees are shaded and sum to 170 degrees; the lines meet at M on the left at an angle of 10 degrees; the right side angles a3 equals 115 and a6 equals 75 sum to 190 degrees.', [
         geo22Txt(450, 22, 'THE FIFTH POSTULATE AS ARITHMETIC: LEFT 170, RIGHT 190', 13, c22.ink, 'middle', '700'),
-        geo22Line(12, 177.5, 880, 55.5, c22.ink, 3),
-        geo22Line(12, 165.6, 880, 196, c22.ink, 3),
-        geo22Line(485.4, 330, 575.8, 34, c22.teal, 3),
+        geo22Line(12, 177.5, 880, 55.5, c22.ink, 2),
+        geo22Line(12, 165.6, 880, 196, c22.ink, 2),
+        geo22Line(485.4, 330, 575.8, 34, c22.teal, 2),
         geo22Wedge(555.3, 101.2, 46, 107, 172, c22.panel),
         geo22Wedge(530.1, 183.7, 44, 182, 287, c22.panel),
         geo22Arc(555.3, 101.2, 26, 352, 107, c22.amber, 1.8),
@@ -1691,8 +1691,8 @@ export const lessonGeo202: Lesson = {
       caption: 'Playfair’s axiom as a picture. The given line ℓ runs along the bottom; P sits above it. The bold green line m is the unique parallel through P — the double-perpendicular construction, with PF ⊥ ℓ at the foot F and PF ⊥ m at P, so both same-side interior sums along the transversal PF read 90° + 90° = 180°. Every red line through P is a tilt: each drains one side-sum below 180°, and the fifth postulate convicts it — the orange dots on ℓ are its verdicts, the meeting points. The greyed dashed line is the hyperbolic tease: it tilts, and Euclid’s fifth says it must therefore meet ℓ far beyond the window — but on the hyperbolic plane of chapter 11, tilted lines through P can miss ℓ forever.',
       svg: geo22Svg(900, 320, 'Playfair axiom picture: a horizontal line l at the bottom, point P above it, a bold green parallel m through P, a perpendicular PF with right-angle marks, four red tilted lines through P each meeting l at an orange dot, and one greyed dashed line through P that exits the window without meeting l.', [
         geo22Txt(450, 24, 'PLAYFAIR’S AXIOM: EXACTLY ONE PARALLEL THROUGH P', 13, c22.ink, 'middle', '700'),
-        geo22Line(30, 260, 870, 260, c22.ink, 3),
-        geo22Line(30, 80, 870, 80, c22.green, 4.5),
+        geo22Line(30, 260, 870, 260, c22.ink, 2),
+        geo22Line(30, 80, 870, 80, c22.green, 1.8),
         geo22Line(450, 80, 450, 260, c22.amber, 2),
         geo22RA(450, 80, 'down'),
         geo22RA(450, 260, 'up'),
@@ -1796,8 +1796,8 @@ export const lessonGeo202: Lesson = {
       svg: geo22Svg(900, 330, 'Left panel: two horizontal parallels m and n with four equal perpendicular connectors labeled d, each marked with right angles and the same tick. Right panel: a circle with a horizontal equator diameter and two dashed latitude chords at equal gaps above and below, labeled equal gaps, with a note that latitude chords are not straight lines of the sphere.', [
         geo22Txt(450, 22, 'DISTANCE BETWEEN PARALLELS — THE EUCLIDEAN STRIP AND THE COUNTER-PICTURE', 13, c22.ink, 'middle', '700'),
         geo22Rect(20, 44, 416, 240, c22.panel, c22.green),
-        geo22Line(40, 100, 416, 100, c22.green, 3),
-        geo22Line(40, 228, 416, 228, c22.green, 3),
+        geo22Line(40, 100, 416, 100, c22.green, 2),
+        geo22Line(40, 228, 416, 228, c22.green, 2),
         geo22Txt(408, 92, 'm', 12, c22.ink),
         geo22Txt(408, 244, 'n', 12, c22.ink),
         geo22Txt(228, 66, 'the Euclidean strip', 12.5, c22.ink, 'middle', '700'),
@@ -1822,10 +1822,10 @@ export const lessonGeo202: Lesson = {
         geo22Txt(228, 272, 'all four perpendiculars have the same length d', 12, c22.ink),
         geo22Rect(464, 44, 416, 240, c22.panel2, c22.orange),
         geo22Txt(671.5, 58.5, 'the sphere’s latitudes', 12.5, c22.ink, 'middle', '700'),
-        geo22Circ(672, 164, 82, c22.ink, 3),
-        geo22Line(590, 164, 754, 164, c22.green, 3),
-        geo22Line(595.7, 134, 748.3, 134, c22.amber, 2.2, '6,6'),
-        geo22Line(595.7, 194, 748.3, 194, c22.amber, 2.2, '6,6'),
+        geo22Circ(672, 164, 82, c22.ink, 2),
+        geo22Line(590, 164, 754, 164, c22.green, 2),
+        geo22Line(595.7, 134, 748.3, 134, c22.amber, 1.8, '6,6'),
+        geo22Line(595.7, 194, 748.3, 194, c22.amber, 1.8, '6,6'),
         geo22Line(620, 134, 620, 164, c22.teal, 2),
         geo22Line(620, 164, 620, 194, c22.teal, 2),
         geo22Txt(672, 156, 'equator', 11.5, c22.green),
@@ -1999,13 +1999,13 @@ export const lessonGeo202: Lesson = {
                   // tinted conviction triangle ABM
                   parts.push(`<polygon points="${geo22bR1(M[0])},${geo22bR1(M[1])} ${A[0]},${A[1]} ${B[0]},${B[1]}" fill="${c22b.panel}" stroke="none"/>`)
                   // line n through A and M, line m through B and M, both extended past the meeting
-                  parts.push(geo22bLine(A[0] - 0.18 * LA * ca, A[1] - 0.18 * LA * sa, M[0] + 0.14 * LA * ca, M[1] + 0.14 * LA * sa, c22b.green, 3))
-                  parts.push(geo22bLine(B[0] - 0.18 * LB * cb, B[1] - 0.18 * LB * sb, M[0] + 0.14 * LB * cb, M[1] + 0.14 * LB * sb, c22b.green, 3))
+                  parts.push(geo22bLine(A[0] - 0.18 * LA * ca, A[1] - 0.18 * LA * sa, M[0] + 0.14 * LA * ca, M[1] + 0.14 * LA * sa, c22b.green, 2))
+                  parts.push(geo22bLine(B[0] - 0.18 * LB * cb, B[1] - 0.18 * LB * sb, M[0] + 0.14 * LB * cb, M[1] + 0.14 * LB * sb, c22b.green, 2))
                   // the transversal t
-                  parts.push(geo22bLine(620, 55, 620, 255, c22b.ink, 2.6))
+                  parts.push(geo22bLine(620, 55, 620, 255, c22b.ink, 1.8))
                   // angle arcs: 47° at A, 121° at B, 12° at M
-                  parts.push(geo22bArc(A[0], A[1], 34, 90, angA, c22b.amber, 2.2))
-                  parts.push(geo22bArc(B[0], B[1], 34, angB, 270, c22b.teal, 2.2))
+                  parts.push(geo22bArc(A[0], A[1], 34, 90, angA, c22b.amber, 1.8))
+                  parts.push(geo22bArc(B[0], B[1], 34, angB, 270, c22b.teal, 1.8))
                   parts.push(geo22bArc(M[0], M[1], 26, angA + 180, angB + 180, c22b.red, 2))
                   // labels at computed bisectors
                   const bis = (cx: number, cy: number, a1: number, a2: number, r: number): [number, number] => {
@@ -2174,7 +2174,7 @@ export const lessonGeo202: Lesson = {
                 svg: (() => {
                   const parts: string[] = []
                   const y = 150
-                  parts.push(geo22bLine(55, y, 715, y, c22b.green, 3))
+                  parts.push(geo22bLine(55, y, 715, y, c22b.green, 2))
                   const rungs: Array<[number, string, string]> = [
                     [90, 'Proclus', '450'],
                     [240, 'Saccheri', '1733'],
@@ -2258,8 +2258,8 @@ export const lessonGeo202: Lesson = {
                   parts.push(geo22bTxt(380, 60, 'SPHERICAL', 13.5, c22b.ink, 'middle', '700'))
                   parts.push(geo22bTxt(635, 60, 'HYPERBOLIC', 13.5, c22b.ink, 'middle', '700'))
                   // panel 1: the unique parallel via the double perpendicular + two convicted tilts
-                  parts.push(geo22bLine(30, 232, 220, 232, c22b.green, 3))
-                  parts.push(geo22bLine(30, 128, 220, 128, c22b.tealInk, 3.2))
+                  parts.push(geo22bLine(30, 232, 220, 232, c22b.green, 2))
+                  parts.push(geo22bLine(30, 128, 220, 128, c22b.tealInk, 2))
                   parts.push(geo22bLine(125, 128, 125, 232, c22b.amber, 1.8, '5,5'))
                   parts.push(geo22bLine(125, 128, 42, 232, c22b.red, 1.6, '4,4'))
                   parts.push(geo22bLine(125, 128, 208, 232, c22b.red, 1.6, '4,4'))
@@ -2277,7 +2277,7 @@ export const lessonGeo202: Lesson = {
                   parts.push(geo22bTxt(125, 108, 'unique parallel', 11.5, c22b.tealInk))
                   parts.push(geo22bTxt(125, 258, 'tilts meet ℓ', 11, c22b.red))
                   // panel 2: two great circles through the poles — 2 antipodal meeting points
-                  parts.push(geo22bCirc(380, 168, 78, c22b.green, 2.6))
+                  parts.push(geo22bCirc(380, 168, 78, c22b.green, 1.8))
                   parts.push(`<ellipse cx="380" cy="168" rx="26" ry="78" fill="none" stroke="${c22b.teal}" stroke-width="2"/>`)
                   parts.push(`<ellipse cx="380" cy="168" rx="58" ry="78" fill="none" stroke="${c22b.orange}" stroke-width="2"/>`)
                   parts.push(geo22bDot(380, 90, c22b.red, 4.5))
@@ -2285,7 +2285,7 @@ export const lessonGeo202: Lesson = {
                   parts.push(geo22bTxt(380, 78, '2 antipodal points', 11, c22b.red))
                   parts.push(geo22bTxt(380, 272, 'two great circles', 11, c22b.teal))
                   // panel 3: the fan of parallels between two dashed limiting parallels
-                  parts.push(geo22bLine(540, 240, 730, 240, c22b.green, 3))
+                  parts.push(geo22bLine(540, 240, 730, 240, c22b.green, 2))
                   parts.push(`<path d="M 540 116 Q 590 124 635 128 Q 688 148 734 230" fill="none" stroke="${c22b.amber}" stroke-width="2" stroke-dasharray="6,5"/>`)
                   parts.push(`<path d="M 730 116 Q 680 124 635 128 Q 582 148 536 230" fill="none" stroke="${c22b.amber}" stroke-width="2" stroke-dasharray="6,5"/>`)
                   parts.push(`<path d="M 552 196 Q 594 126 635 128 Q 676 126 718 196" fill="none" stroke="${c22b.teal}" stroke-width="2"/>`)
@@ -2361,7 +2361,7 @@ const geo23Txt = (
 
 const geo23Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c23.ink, w = 2.5, dash = '',
+  color = c23.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -2454,9 +2454,9 @@ const geo23Census = (o: {
   ]
   const parts: string[] = []
   if (o.band) parts.push(`<rect x="36" y="${yM}" width="568" height="${yN - yM}" fill="${c23.panel}" fill-opacity="0.28"/>`)
-  parts.push(geo23Line(30, yM, 610, yM, c23.ink, 2.5))
-  parts.push(geo23Line(30, yN, 610, yN, c23.ink, 2.5))
-  parts.push(geo23Line(T1[0], T1[1], T2[0], T2[1], c23.tealInk, 2.5))
+  parts.push(geo23Line(30, yM, 610, yM, c23.ink, 1.8))
+  parts.push(geo23Line(30, yN, 610, yN, c23.ink, 1.8))
+  parts.push(geo23Line(T1[0], T1[1], T2[0], T2[1], c23.tealInk, 1.8))
   parts.push(geo23Txt(596, yM - 10, 'm', 13.5, c23.ink))
   parts.push(geo23Txt(596, yN - 10, 'n', 13.5, c23.ink))
   parts.push(geo23Txt(476, 34, 't', 13.5, c23.tealInk, 'start'))
@@ -2466,7 +2466,7 @@ const geo23Census = (o: {
   for (let i = 0; i < 8; i++) {
     const [cx, cy] = V[i]
     const [a0, a1] = spans[qd[i]]
-    parts.push(geo23Arc(cx, cy, 22, a0, a1, hl.has(i) ? (o.hlColor ?? c23.orange) : c23.teal, hl.has(i) ? 3 : 2))
+    parts.push(geo23Arc(cx, cy, 22, a0, a1, hl.has(i) ? (o.hlColor ?? c23.orange) : c23.teal, hl.has(i) ? 2 : 2))
     if (hl.has(i)) parts.push(geo23Arc(cx, cy, 28.5, a0, a1, o.hlColor ?? c23.orange, 2))
   }
   parts.push(geo23Txt(P[0] + 13, P[1] + 16, 'P', 13, c23.ink))
@@ -2515,16 +2515,16 @@ const geo23Mini = (x0: number, y0: number, hi: number[], color: string, title: s
     [phiU, -Math.PI], [0, phiU], [0, phiD], [phiD, Math.PI],
   ]
   const parts: string[] = []
-  parts.push(geo23Line(x0 + 20, yM, x0 + 400, yM, c23.ink, 2.2))
-  parts.push(geo23Line(x0 + 20, yN, x0 + 400, yN, c23.ink, 2.2))
-  parts.push(geo23Line(T1[0], T1[1], T2[0], T2[1], c23.tealInk, 2.2))
+  parts.push(geo23Line(x0 + 20, yM, x0 + 400, yM, c23.ink, 1.8))
+  parts.push(geo23Line(x0 + 20, yN, x0 + 400, yN, c23.ink, 1.8))
+  parts.push(geo23Line(T1[0], T1[1], T2[0], T2[1], c23.tealInk, 1.8))
   parts.push(geo23Dot(P[0], P[1], c23.ink, 3.5) + geo23Dot(Q[0], Q[1], c23.ink, 3.5))
   const hset = new Set(hi)
   for (let i = 0; i < 8; i++) {
     const [cx, cy] = V[i]
     const [a0, a1] = spans[qd[i]]
     if (hset.has(i)) {
-      parts.push(geo23Arc(cx, cy, 25, a0, a1, color, 3))
+      parts.push(geo23Arc(cx, cy, 25, a0, a1, color, 2))
       parts.push(geo23Arc(cx, cy, 32, a0, a1, color, 2))
     } else {
       parts.push(geo23Arc(cx, cy, 20, a0, a1, c23.faint, 1.6))
@@ -2563,11 +2563,11 @@ const geo23Zigzag = (o: {
   const phi2 = Math.atan2(d2[1], d2[0]) // t2 up-ray angle
   const bis = (a0: number, a1: number): [number, number] => [Math.cos((a0 + a1) / 2), Math.sin((a0 + a1) / 2)]
   const parts: string[] = []
-  parts.push(geo23Line(50, y1, 560, y1, c23.ink, 2.4))
-  parts.push(geo23Line(50, y2, 560, y2, c23.ink, 2.4))
-  parts.push(geo23Line(50, y3, 560, y3, c23.ink, 2.4))
-  parts.push(geo23Line(A[0], A[1], A2[0], A2[1], c23.tealInk, 2.4))
-  parts.push(geo23Line(C2[0], C2[1], C[0], C[1], c23.tealInk, 2.4))
+  parts.push(geo23Line(50, y1, 560, y1, c23.ink, 1.8))
+  parts.push(geo23Line(50, y2, 560, y2, c23.ink, 1.8))
+  parts.push(geo23Line(50, y3, 560, y3, c23.ink, 1.8))
+  parts.push(geo23Line(A[0], A[1], A2[0], A2[1], c23.tealInk, 1.8))
+  parts.push(geo23Line(C2[0], C2[1], C[0], C[1], c23.tealInk, 1.8))
   parts.push(geo23Txt(572, 60, 'm1', 13, c23.ink))
   parts.push(geo23Txt(572, 170, 'm2', 13, c23.ink))
   parts.push(geo23Txt(572, 280, 'm3', 13, c23.ink))
@@ -2576,13 +2576,13 @@ const geo23Zigzag = (o: {
   parts.push(geo23Txt(B[0] + 12, B[1] + 18, 'B', 13, c23.ink))
   parts.push(geo23Txt(C[0] + 2, C[1] - 16, 'C', 12.5, c23.ink))
   // outer angle arcs
-  parts.push(geo23Arc(A[0], A[1], 24, phi1, -Math.PI, c23.green, 2.5))
-  parts.push(geo23Arc(C[0], C[1], 24, 0, phi2, c23.green, 2.5))
+  parts.push(geo23Arc(A[0], A[1], 24, phi1, -Math.PI, c23.green, 1.8))
+  parts.push(geo23Arc(C[0], C[1], 24, 0, phi2, c23.green, 1.8))
   const pa = bis(phi1, -Math.PI), pb = bis(0, phi2), px = bis(phi1, phi2)
   parts.push(geo23Txt(A[0] + pa[0] * 46, A[1] + pa[1] * 46, o.aLab, 12.5, c23.green))
   parts.push(geo23Txt(C[0] + pb[0] * 46, C[1] + pb[1] * 46, o.bLab, 12.5, c23.green))
   // the x arc at B between the two up-rays
-  parts.push(geo23Arc(B[0], B[1], 38, phi1, phi2, c23.orange, 3))
+  parts.push(geo23Arc(B[0], B[1], 38, phi1, phi2, c23.orange, 2))
   parts.push(geo23Txt(B[0] + px[0] * 58, B[1] + px[1] * 58, o.xLab, 13.5, c23.orange))
   if (o.transport) {
     parts.push(geo23Arc(B[0], B[1], 52, phi1, -Math.PI, c23.amber, 2, '5 4'))
@@ -2864,13 +2864,13 @@ export const lessonGeo203: Lesson = {
         geo23Rect(610, 156, 230, 64, c23.panel2, c23.amber),
         geo23Txt(725, 182, 'vertical at Q: a7 = a5', 12.5, c23.ink),
         geo23Txt(725, 204, 'then a1 = a5 (route 1)', 12, c23.mid),
-        geo23Arrow(155, 224, 330, 306, c23.orange, 2.4),
-        geo23Arrow(440, 224, 440, 306, c23.orange, 2.4),
-        geo23Arrow(725, 224, 550, 306, c23.orange, 2.4),
+        geo23Arrow(155, 224, 330, 306, c23.orange, 1.8),
+        geo23Arrow(440, 224, 440, 306, c23.orange, 1.8),
+        geo23Arrow(725, 224, 550, 306, c23.orange, 1.8),
         geo23Rect(230, 312, 420, 66, c23.panel2, c23.orange),
         geo23Txt(440, 338, 'a3 = a5 \u2014 alternate interior equality', 13.5, c23.orange, 'middle', '700'),
         geo23Txt(440, 360, 'the Z-pattern certificate', 12, c23.mid),
-        geo23Arrow(440, 382, 440, 420, c23.green, 2.4),
+        geo23Arrow(440, 382, 440, 420, c23.green, 1.8),
         geo23Rect(230, 424, 420, 72, c23.panel, c23.green),
         geo23Txt(440, 446, 'Euclid I.27 \u2014 no fifth postulate: m \u2225 n', 13, c23.ink, 'middle', '700'),
         geo23Txt(440, 484, 'all three routes: converse direction only', 11.5, c23.tealInk),
@@ -2897,12 +2897,12 @@ export const lessonGeo203: Lesson = {
       caption: 'The position group at one vertex. The four positions UL, UR, LR, LL (occupied by a1, a2, a3, a4 at P) carry exactly three pairings, drawn as the three colours of the complete graph on four nodes: vertically opposite (green, EQUAL), linear across the transversal (amber, SUM 180), linear across the line (orange, SUM 180). Each pairing is an involution, and the composition of any two is the third \u2014 the Klein four-group V4. The same table governs a5..a8 at Q.',
       svg: geo23Svg(560, 452, 'A square of four labelled nodes UL, UR, LR, LL joined by six coloured edges: two green diagonals for vertical equality, a amber top and bottom edge for linear across the transversal, and two orange side edges for linear across the line, with a legend underneath.', [
         geo23Txt(280, 26, 'THE POSITION GROUP \u2014 THREE PAIRINGS, ONE SQUARE', 13, c23.ink, 'middle', '700'),
-        geo23Line(170, 120, 390, 120, c23.amber, 3),
-        geo23Line(170, 320, 390, 320, c23.amber, 3),
-        geo23Line(170, 120, 170, 320, c23.orange, 3),
-        geo23Line(390, 120, 390, 320, c23.orange, 3),
-        geo23Line(170, 120, 390, 320, c23.green, 3),
-        geo23Line(390, 120, 170, 320, c23.green, 3),
+        geo23Line(170, 120, 390, 120, c23.amber, 2),
+        geo23Line(170, 320, 390, 320, c23.amber, 2),
+        geo23Line(170, 120, 170, 320, c23.orange, 2),
+        geo23Line(390, 120, 390, 320, c23.orange, 2),
+        geo23Line(170, 120, 390, 320, c23.green, 2),
+        geo23Line(390, 120, 170, 320, c23.green, 2),
         geo23Txt(280, 106, 'across t: a1 + a2 = 180\u00b0', 11.5, c23.amber),
         geo23Txt(280, 342, 'across t: a4 + a3 = 180\u00b0', 11.5, c23.amber),
         geo23Txt(126, 224, 'across m:', 11.5, c23.orange),
@@ -3438,12 +3438,12 @@ const geo24Txt = (
 
 const geo24Line = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c24.ink, w = 2.5, dash = '',
+  color = c24.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const geo24Circle = (
-  cx: number, cy: number, r: number, color = c24.ink, w = 2.5, fill = 'none',
+  cx: number, cy: number, r: number, color = c24.ink, w = 1.8, fill = 'none',
 ): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`
 
@@ -3525,10 +3525,10 @@ const geo24RegPoly = (cx: number, cy: number, n: number, R: number, rot = -90): 
     return [cx + R * Math.cos(a), cy + R * Math.sin(a)]
   })
 
-const geo24Poly = (pts: PT[], color = c24.green, w = 2.5, dash = '', fill = 'none'): string =>
+const geo24Poly = (pts: PT[], color = c24.green, w = 1.8, dash = '', fill = 'none'): string =>
   `<polygon points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
-const geo24PathPts = (pts: PT[], color = c24.green, w = 2.5, dash = '', fill = 'none'): string =>
+const geo24PathPts = (pts: PT[], color = c24.green, w = 1.8, dash = '', fill = 'none'): string =>
   `<path d="M ${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L ')}${fill !== 'none' ? ' Z' : ''}" fill="${fill}" stroke="${color}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 /** orthographic sphere projection, tilt 18° — world (x east, y toward viewer, z up) */
@@ -3553,7 +3553,7 @@ const geo24OctantSphere = (withArea: boolean): string => {
   const tau = (18 * Math.PI) / 180
   const parts: string[] = []
   // sphere + axis
-  parts.push(geo24Circle(geo24SPX, geo24SPY, geo24SPR, c24.green, 3))
+  parts.push(geo24Circle(geo24SPX, geo24SPY, geo24SPR, c24.green, 2))
   const N = geo24SphPt(45, 90), S = geo24SphPt(45, -90)
   parts.push(geo24Line(N[0], N[1], S[0], S[1], c24.faint, 1.6, '5,6'))
   // equator: front (t 0..180) solid, back dashed
@@ -3561,13 +3561,13 @@ const geo24OctantSphere = (withArea: boolean): string => {
   for (let t = 0; t <= 180; t += 4) front.push(geo24EqPt(t))
   for (let t = 180; t <= 360; t += 4) back.push(geo24EqPt(t))
   parts.push(geo24PathPts(back, c24.teal, 1.6, '5,6'))
-  parts.push(geo24PathPts(front, c24.teal, 2.4))
+  parts.push(geo24PathPts(front, c24.teal, 1.8))
   // octant region: N -> meridian 135 down to E2 -> equator 135..45 -> meridian 45 up to N
   const region: PT[] = []
   for (let s = 90; s >= 0; s -= 4) region.push(geo24SphPt(135, s))
   for (let t = 135; t >= 45; t -= 4) region.push(geo24EqPt(t))
   for (let s = 0; s <= 90; s += 4) region.push(geo24SphPt(45, s))
-  parts.push(geo24PathPts(region, c24.orange, 2.6, '', c24.panel))
+  parts.push(geo24PathPts(region, c24.orange, 1.8, '', c24.panel))
   // meridians 45 and 135: solid above the visibility horizon, dashed below
   for (const lam of [45, 135]) {
     const a = Math.sin((lam * Math.PI) / 180) * Math.cos(tau)
@@ -3576,7 +3576,7 @@ const geo24OctantSphere = (withArea: boolean): string => {
     const vis: PT[] = [], hid: PT[] = []
     for (let s = 90; s >= -90; s -= 4) (s >= sStar ? vis : hid).push(geo24SphPt(lam, s))
     parts.push(geo24PathPts(hid, c24.amber, 1.6, '5,6'))
-    parts.push(geo24PathPts(vis, c24.amber, 2.6))
+    parts.push(geo24PathPts(vis, c24.amber, 1.8))
   }
   const E1 = geo24EqPt(45), E2 = geo24EqPt(135)
   // right-angle markers (small computed squares along the tangent directions)
@@ -3586,7 +3586,7 @@ const geo24OctantSphere = (withArea: boolean): string => {
     const p1: PT = [V[0] + k * u[0], V[1] + k * u[1]]
     const p2: PT = [V[0] + k * (u[0] + v[0]), V[1] + k * (u[1] + v[1])]
     const p3: PT = [V[0] + k * v[0], V[1] + k * v[1]]
-    return geo24PathPts([p1, p2, p3], c24.red, 2.2)
+    return geo24PathPts([p1, p2, p3], c24.red, 1.8)
   }
   // at N: tangents toward E1 (meridian 45) and E2 (meridian 135)
   const mTan = (lam: number): PT => {
@@ -3717,27 +3717,27 @@ export const lessonGeo204: Lesson = {
         const L: PT = [90, 250], R: PT = [670, 250]
         const parts: string[] = []
         // the parallel pair, marked with chevrons
-        parts.push(geo24Line(L[0], L[1], R[0], R[1], c24.ink, 3))
-        parts.push(geo24Line(B[0], B[1], C[0], C[1], c24.ink, 3))
+        parts.push(geo24Line(L[0], L[1], R[0], R[1], c24.ink, 2))
+        parts.push(geo24Line(B[0], B[1], C[0], C[1], c24.ink, 2))
         for (const x of [600, 620]) {
-          parts.push(geo24Line(x, 243, x + 10, 250, c24.amber, 2.2))
-          parts.push(geo24Line(x, 257, x + 10, 250, c24.amber, 2.2))
-          parts.push(geo24Line(x, 463, x + 10, 470, c24.amber, 2.2))
-          parts.push(geo24Line(x, 477, x + 10, 470, c24.amber, 2.2))
+          parts.push(geo24Line(x, 243, x + 10, 250, c24.amber, 1.8))
+          parts.push(geo24Line(x, 257, x + 10, 250, c24.amber, 1.8))
+          parts.push(geo24Line(x, 463, x + 10, 470, c24.amber, 1.8))
+          parts.push(geo24Line(x, 477, x + 10, 470, c24.amber, 1.8))
         }
         parts.push(geo24Txt(70, 240, 'ℓ', 14, c24.tealInk, 'middle', '700'))
         // the triangle
-        parts.push(geo24Poly([A, B, C], c24.green, 3, '', c24.paper))
+        parts.push(geo24Poly([A, B, C], c24.green, 2, '', c24.paper))
         // straight-angle brace (computed semicircle below A, radius 96)
-        parts.push(geo24AngleArc(A, R, L, 96, c24.orange, 2.2, '', '', false, 0))
+        parts.push(geo24AngleArc(A, R, L, 96, c24.orange, 1.8, '', '', false, 0))
         parts.push(geo24Txt(A[0], A[1] + 128, '180°', 13, c24.orange, 'middle', '700'))
         // carried angles at A (radius 58) + the triangle's own angle a (radius 40)
-        parts.push(geo24AngleArc(A, L, B, 58, c24.amber, 2.6, 'b', c24.amber))
-        parts.push(geo24AngleArc(A, B, C, 40, c24.green, 2.6, 'a', c24.green))
-        parts.push(geo24AngleArc(A, C, R, 58, c24.teal, 2.6, 'c', c24.teal))
+        parts.push(geo24AngleArc(A, L, B, 58, c24.amber, 1.8, 'b', c24.amber))
+        parts.push(geo24AngleArc(A, B, C, 40, c24.green, 1.8, 'a', c24.green))
+        parts.push(geo24AngleArc(A, C, R, 58, c24.teal, 1.8, 'c', c24.teal))
         // the original base angles at B and C (matching colours)
-        parts.push(geo24AngleArc(B, C, A, 42, c24.amber, 2.6, 'b', c24.amber))
-        parts.push(geo24AngleArc(C, A, B, 42, c24.teal, 2.6, 'c', c24.teal))
+        parts.push(geo24AngleArc(B, C, A, 42, c24.amber, 1.8, 'b', c24.amber))
+        parts.push(geo24AngleArc(C, A, B, 42, c24.teal, 1.8, 'c', c24.teal))
         // vertices
         parts.push(geo24Dot(A[0], A[1], c24.ink), geo24Dot(B[0], B[1], c24.ink), geo24Dot(C[0], C[1], c24.ink))
         parts.push(geo24Txt(A[0], A[1] - 14, 'A', 13.5, c24.ink, 'middle', '700'))
@@ -3812,13 +3812,13 @@ export const lessonGeo204: Lesson = {
         const A: PT = geo24Apex(B, C, 61, 72)
         const D: PT = [640, 400]
         const parts: string[] = []
-        parts.push(geo24Line(B[0], B[1], D[0], D[1], c24.ink, 3))
+        parts.push(geo24Line(B[0], B[1], D[0], D[1], c24.ink, 2))
         parts.push(geo24Head(D[0], D[1], 0, c24.ink, 9))
-        parts.push(geo24Poly([A, B, C], c24.green, 3, '', c24.paper))
-        parts.push(geo24AngleArc(C, A, D, 54, c24.orange, 3, '108°', c24.orange))
-        parts.push(geo24AngleArc(C, B, A, 36, c24.green, 2.6, '72°', c24.green))
-        parts.push(geo24AngleArc(B, C, A, 42, c24.amber, 2.6, '61°', c24.amber))
-        parts.push(geo24AngleArc(A, B, C, 40, c24.teal, 2.6, '47°', c24.teal))
+        parts.push(geo24Poly([A, B, C], c24.green, 2, '', c24.paper))
+        parts.push(geo24AngleArc(C, A, D, 54, c24.orange, 2, '108°', c24.orange))
+        parts.push(geo24AngleArc(C, B, A, 36, c24.green, 1.8, '72°', c24.green))
+        parts.push(geo24AngleArc(B, C, A, 42, c24.amber, 1.8, '61°', c24.amber))
+        parts.push(geo24AngleArc(A, B, C, 40, c24.teal, 1.8, '47°', c24.teal))
         parts.push(geo24Dot(A[0], A[1]), geo24Dot(B[0], B[1]), geo24Dot(C[0], C[1]), geo24Dot(D[0], D[1]))
         parts.push(geo24Txt(A[0], A[1] - 14, 'A', 13.5, c24.ink, 'middle', '700'))
         parts.push(geo24Txt(B[0] - 16, B[1] + 24, 'B', 13.5, c24.ink, 'middle', '700'))
@@ -3827,9 +3827,9 @@ export const lessonGeo204: Lesson = {
         // remote-sum brace: drop lines from A and B, bracket, ledger
         parts.push(geo24Line(A[0], A[1] + 10, A[0], 452, c24.teal, 1.6, '5,6'))
         parts.push(geo24Line(B[0], B[1] + 10, B[0], 452, c24.teal, 1.6, '5,6'))
-        parts.push(geo24Line(B[0], 452, A[0], 452, c24.amber, 2.2))
-        parts.push(geo24Line(B[0], 446, B[0], 458, c24.amber, 2.2))
-        parts.push(geo24Line(A[0], 446, A[0], 458, c24.amber, 2.2))
+        parts.push(geo24Line(B[0], 452, A[0], 452, c24.amber, 1.8))
+        parts.push(geo24Line(B[0], 446, B[0], 458, c24.amber, 1.8))
+        parts.push(geo24Line(A[0], 446, A[0], 458, c24.amber, 1.8))
         parts.push(geo24Txt((A[0] + B[0]) / 2, 476, 'remote interiors: 47° + 61° = 108°', 13, c24.amber, 'middle', '700'))
         parts.push(geo24Txt(560, 452, '72° + 108° = 180°', 12.5, c24.tealInk, 'middle', '700'))
         return geo24Svg(760, 500, 'Triangle ABC with side BC extended past C to D; the exterior angle 108 degrees at C equals the sum of the remote interior angles 47 and 61, bracketed below; the linear pair 72 plus 108 equals 180.', parts)
@@ -3932,9 +3932,9 @@ export const lessonGeo204: Lesson = {
         parts.push(geo24Poly([A, B, C], c24.green, 1.4, '', c24.panel))
         parts.push(geo24Poly([A, C, D], c24.green, 1.4, '', c24.panel2))
         parts.push(geo24Poly([A, D, E], c24.green, 1.4, '', c24.paper))
-        parts.push(geo24Poly(V, c24.green, 3))
-        parts.push(geo24Line(A[0], A[1], C[0], C[1], c24.amber, 2.4))
-        parts.push(geo24Line(A[0], A[1], D[0], D[1], c24.amber, 2.4))
+        parts.push(geo24Poly(V, c24.green, 2))
+        parts.push(geo24Line(A[0], A[1], C[0], C[1], c24.amber, 1.8))
+        parts.push(geo24Line(A[0], A[1], D[0], D[1], c24.amber, 1.8))
         // 180 labels at the three centroids
         const cen = (p: PT[]): PT => [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length]
         const g1 = cen([A, B, C]), g2 = cen([A, C, D]), g3 = cen([A, D, E])
@@ -3947,7 +3947,7 @@ export const lessonGeo204: Lesson = {
           const ux = Vi[0] - Vp[0], uy = Vi[1] - Vp[1]
           const ul = Math.hypot(ux, uy)
           const Pext: PT = [Vi[0] + (34 * ux) / ul, Vi[1] + (34 * uy) / ul]
-          parts.push(geo24AngleArc(Vi, Pext, Vn, 24, c24.orange, 2.2, '', '', true, 12))
+          parts.push(geo24AngleArc(Vi, Pext, Vn, 24, c24.orange, 1.8, '', '', true, 12))
         }
         parts.push(geo24Txt(V[0][0], V[0][1] - 46, '72°', 12, c24.orange, 'middle', '700'))
         parts.push(geo24Txt(V[2][0] + 42, V[2][1] + 16, '72°', 12, c24.orange, 'middle', '700'))
@@ -4242,10 +4242,10 @@ export const lessonGeo204: Lesson = {
                     const B: PT = [160, 380], C: PT = [400, 380]
                     const A: PT = geo24Apex(B, C, 60, 80)
                     const parts: string[] = []
-                    parts.push(geo24Poly([A, B, C], c24.green, 3, '', c24.paper))
-                    parts.push(geo24AngleArc(B, C, A, 46, c24.amber, 2.6, '60°', c24.amber))
-                    parts.push(geo24AngleArc(C, B, A, 46, c24.teal, 2.6, '80°', c24.teal))
-                    parts.push(geo24AngleArc(A, B, C, 44, c24.green, 2.6, '40°', c24.green))
+                    parts.push(geo24Poly([A, B, C], c24.green, 2, '', c24.paper))
+                    parts.push(geo24AngleArc(B, C, A, 46, c24.amber, 1.8, '60°', c24.amber))
+                    parts.push(geo24AngleArc(C, B, A, 46, c24.teal, 1.8, '80°', c24.teal))
+                    parts.push(geo24AngleArc(A, B, C, 44, c24.green, 1.8, '40°', c24.green))
                     parts.push(geo24Dot(A[0], A[1]), geo24Dot(B[0], B[1]), geo24Dot(C[0], C[1]))
                     parts.push(geo24Txt(A[0], A[1] - 14, 'A', 13, c24.ink, 'middle', '700'))
                     parts.push(geo24Txt(B[0] - 16, B[1] + 22, 'B', 13, c24.ink, 'middle', '700'))
@@ -4320,11 +4320,11 @@ export const lessonGeo204: Lesson = {
                     }
                     const parts: string[] = []
                     parts.push(geo24Circle(cx, cy, R, c24.faint, 1.6))
-                    parts.push(geo24Poly(V, c24.green, 3, '', c24.paper))
+                    parts.push(geo24Poly(V, c24.green, 2, '', c24.paper))
                     for (let i = 0; i < 5; i++) {
                       const Vi = V[i], Vp = V[(i + 4) % 5], Vn = V[(i + 1) % 5]
                       const lbl = i === 0 ? '80°' : '115°'
-                      parts.push(geo24AngleArc(Vi, Vp, Vn, i === 0 ? 42 : 34, i === 0 ? c24.orange : c24.amber, 2.4, lbl, i === 0 ? c24.orange : c24.amber, false, 14))
+                      parts.push(geo24AngleArc(Vi, Vp, Vn, i === 0 ? 42 : 34, i === 0 ? c24.orange : c24.amber, 1.8, lbl, i === 0 ? c24.orange : c24.amber, false, 14))
                       parts.push(geo24Dot(Vi[0], Vi[1], c24.ink, 4))
                     }
                     parts.push(geo24Txt(cx, 486, 'four angles 115° + one angle 80° = 540°', 13, c24.ink, 'middle', '700'))
@@ -4368,14 +4368,14 @@ export const lessonGeo204: Lesson = {
                     const cx = 300, cy = 280, R = 150
                     const V = geo24RegPoly(cx, cy, 12, R, -90)
                     const parts: string[] = []
-                    parts.push(geo24Poly(V, c24.green, 3, '', c24.paper))
+                    parts.push(geo24Poly(V, c24.green, 2, '', c24.paper))
                     // extend the side V11->V0 beyond V0 and mark the 30-degree exterior turn
                     const V0 = V[0], V11 = V[11], V1 = V[1]
                     const ux = V0[0] - V11[0], uy = V0[1] - V11[1]
                     const ul = Math.hypot(ux, uy)
                     const Pext: PT = [V0[0] + (60 * ux) / ul, V0[1] + (60 * uy) / ul]
-                    parts.push(geo24Line(V0[0], V0[1], Pext[0], Pext[1], c24.orange, 2.2))
-                    parts.push(geo24AngleArc(V0, Pext, V1, 40, c24.orange, 2.4, '30°', c24.orange))
+                    parts.push(geo24Line(V0[0], V0[1], Pext[0], Pext[1], c24.orange, 1.8))
+                    parts.push(geo24AngleArc(V0, Pext, V1, 40, c24.orange, 1.8, '30°', c24.orange))
                     // walk-around ring: dashed circular arrow
                     parts.push(`<path d="M ${cx + 205} ${cy} A 205 205 0 1 1 ${cx - 205} ${cy - 0.01}" fill="none" stroke="${c24.amber}" stroke-width="2" stroke-dasharray="8,7"/>`)
                     parts.push(geo24Head(cx - 205, cy, 180, c24.amber, 9))

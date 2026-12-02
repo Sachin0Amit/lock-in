@@ -50,7 +50,7 @@ const wh4ASvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh4ATxt = (x: number, y: number, s: string, size = 13, color = c41.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f41}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh4ALine = (x1: number, y1: number, x2: number, y2: number, color = c41.ink, w = 2.5, dash = ''): string =>
+const wh4ALine = (x1: number, y1: number, x2: number, y2: number, color = c41.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh4ABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -98,7 +98,7 @@ const wh4AF1 = (): string => {
   arcSeg(330, 418, c41.amber, r)
   const tang = (deg1: number, deg2: number, color: string): void => {
     const a1 = (deg1 * Math.PI) / 180, a2 = (deg2 * Math.PI) / 180
-    b.push(wh4AArrow(cx + r * Math.sin(a1), cy - r * Math.cos(a1), cx + r * Math.sin(a2), cy - r * Math.cos(a2), color, 3))
+    b.push(wh4AArrow(cx + r * Math.sin(a1), cy - r * Math.cos(a1), cx + r * Math.sin(a2), cy - r * Math.cos(a2), color, 2))
   }
   tang(238, 246, c41.teal)
   tang(418, 426, c41.amber)
@@ -126,7 +126,7 @@ const wh4AF2 = (): string => {
   b.push(wh4ATxt(320, 26, 'The Swahili coast and its city-states', 14.5, c41.ink))
   b.push(wh4ARect(24, 44, 320, 300, c41.panel2))
   b.push(wh4ARect(344, 44, 272, 300, c41.faint))
-  b.push(wh4ALine(344, 44, 344, 344, c41.ink, 3))
+  b.push(wh4ALine(344, 44, 344, 344, c41.ink, 2))
   b.push(wh4ATxt(516, 336, 'Indian Ocean', 12.5, c41.tealInk))
   b.push(wh4ALine(420, 226, 560, 226, c41.teal, 1.6, '6 6'))
   b.push(wh4ALine(430, 240, 550, 240, c41.teal, 1.6, '6 6'))
@@ -145,7 +145,7 @@ const wh4AF2 = (): string => {
   b.push(wh4ABox(60, 268, 224, 56, c41.panel, c41.amber))
   b.push(wh4ATxt(172, 290, 'Great Zimbabwe', 13, c41.ink))
   b.push(wh4ATxt(172, 312, 'gold, c. 1100 to 1450', 12, c41.amber))
-  b.push(wh4AArrow(284, 300, 334, 300, c41.amber, 2.4))
+  b.push(wh4AArrow(284, 300, 334, 300, c41.amber, 1.8))
   b.push(wh4ATxt(304, 284, 'gold road', 11, c41.amber))
   b.push(wh4ALine(24, 368, 616, 368, c41.sep, 1.6))
   b.push(wh4ATxt(320, 390, 'Swahili: a trading language of the shore; Islam arrived by sea', 12.5, c41.amber))
@@ -155,8 +155,8 @@ const wh4AF2 = (): string => {
 const wh4AF3 = (): string => {
   const b: string[] = []
   b.push(wh4ATxt(320, 26, 'The port chain from Africa to China', 14.5, c41.ink))
-  b.push(wh4AArrow(40, 200, 600, 200, c41.teal, 3))
-  b.push(wh4AArrow(600, 222, 40, 222, c41.amber, 3))
+  b.push(wh4AArrow(40, 200, 600, 200, c41.teal, 2))
+  b.push(wh4AArrow(600, 222, 40, 222, c41.amber, 2))
   b.push(wh4ATxt(320, 156, 'SW monsoon: sail east', 11.5, c41.teal))
   b.push(wh4ATxt(240, 300, 'NE monsoon: sail home', 11.5, c41.amber))
   b.push(wh4ABox(40, 170, 128, 84, c41.panel, c41.mid))
@@ -213,15 +213,15 @@ const wh4AF5 = (): string => {
   const b: string[] = []
   b.push(wh4ATxt(310, 24, 'The monsoon round-trip timeline', 13.5, c41.ink))
   b.push(wh4ALine(40, 130, 580, 130, c41.sep, 2))
-  b.push(wh4AArrow(40, 130, 220, 130, c41.teal, 3))
+  b.push(wh4AArrow(40, 130, 220, 130, c41.teal, 2))
   b.push(wh4ABox(40, 92, 180, 36, c41.panel, c41.teal, 4))
   b.push(wh4ATxt(130, 106, 'sail east: SW monsoon', 11.5, c41.ink))
   b.push(wh4ATxt(130, 122, 'Jun to Sep = 4 months', 11.5, c41.teal))
-  b.push(wh4ALine(220, 130, 400, 130, c41.ink, 2.5, '5 5'))
+  b.push(wh4ALine(220, 130, 400, 130, c41.ink, 1.8, '5 5'))
   b.push(wh4ABox(220, 92, 180, 36, c41.panel2, c41.orange, 4))
   b.push(wh4ATxt(310, 106, 'winter at the destination', 11.5, c41.ink))
   b.push(wh4ATxt(310, 122, 'wait for the reversal', 11.5, c41.orange))
-  b.push(wh4AArrow(400, 130, 580, 130, c41.amber, 3))
+  b.push(wh4AArrow(400, 130, 580, 130, c41.amber, 2))
   b.push(wh4ABox(400, 92, 180, 36, c41.panel, c41.amber, 4))
   b.push(wh4ATxt(490, 106, 'sail home: NE monsoon', 11.5, c41.ink))
   b.push(wh4ATxt(490, 122, 'Dec to Mar = 4 months', 11.5, c41.amber))
@@ -256,8 +256,8 @@ const wh4AF7 = (): string => {
   b.push(`<polygon points="30,64 240,64 240,110 160,140 30,180" fill="${c41.panel2}" stroke="${c41.orange}" stroke-width="1.6"/>`)
   b.push(`<polygon points="590,64 380,64 380,110 460,140 590,180" fill="${c41.panel2}" stroke="${c41.orange}" stroke-width="1.6"/>`)
   b.push(wh4ATxt(310, 92, 'to China', 11, c41.teal))
-  b.push(wh4AArrow(216, 120, 400, 120, c41.teal, 2.6))
-  b.push(wh4AArrow(404, 132, 216, 132, c41.amber, 2.6))
+  b.push(wh4AArrow(216, 120, 400, 120, c41.teal, 1.8))
+  b.push(wh4AArrow(404, 132, 216, 132, c41.amber, 1.8))
   b.push(wh4ATxt(310, 164, 'the strait \u2014 the throat of the chain', 11.5, c41.tealInk))
   b.push(wh4ALine(310, 148, 310, 190, c41.ink, 1.6))
   b.push(wh4ABox(230, 190, 160, 56, c41.amber, c41.ink))
@@ -508,7 +508,7 @@ const wh4BSvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh4BTxt = (x: number, y: number, s: string, size = 13, color = c42.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f42}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh4BLine = (x1: number, y1: number, x2: number, y2: number, color = c42.ink, w = 2.5, dash = ''): string =>
+const wh4BLine = (x1: number, y1: number, x2: number, y2: number, color = c42.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh4BBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -540,7 +540,7 @@ const wh4BF1 = (): string => {
   b.push(wh4BTxt(270, 190, 'short haul: 1,200 lb = 544 kg', 12.5, c42.white))
   b.push(wh4BLine(206, 148, 206, 166, c42.sep, 1.4, '5 5'))
   b.push(wh4BLine(460, 206, 460, 224, c42.sep, 1.4, '5 5'))
-  b.push(wh4BLine(80, 224, 460, 224, c42.ink, 2.4))
+  b.push(wh4BLine(80, 224, 460, 224, c42.ink, 1.8))
   b.push(wh4BLine(80, 224, 80, 230, c42.ink, 1.4))
   b.push(wh4BLine(206, 224, 206, 230, c42.ink, 1.4))
   b.push(wh4BLine(460, 224, 460, 230, c42.ink, 1.4))
@@ -561,7 +561,7 @@ const wh4BF2 = (): string => {
   b.push(wh4BTxt(160, 220, 'the deep Sahara', 12, c42.amber))
   b.push(wh4BTxt(160, 238, 'no wells, no wind, no exit', 12, c42.amber))
   b.push(wh4BRect(20, 250, 600, 66, c42.faint, c42.tealInk, 2))
-  b.push(`<polyline points="60,300 200,292 320,300 440,294 560,302" fill="none" stroke="${c42.teal}" stroke-width="2.5" stroke-linecap="round"/>`)
+  b.push(`<polyline points="60,300 200,292 320,300 440,294 560,302" fill="none" stroke="${c42.teal}" stroke-width="1.8" stroke-linecap="round"/>`)
   b.push(wh4BTxt(560, 322, 'the Niger', 11, c42.teal, 'end'))
   b.push(wh4BDot(280, 94, c42.ink, 5))
   b.push(wh4BTxt(280, 84, 'Sijilmasa — the northern gate', 12, c42.ink))
@@ -571,17 +571,17 @@ const wh4BF2 = (): string => {
   b.push(wh4BTxt(200, 324, 'Walata', 11.5, c42.ink))
   b.push(wh4BDot(420, 292, c42.amber, 5))
   b.push(wh4BTxt(420, 316, 'Timbuktu', 12.5, c42.ink))
-  b.push(wh4BArrow(284, 100, 396, 172, c42.amber, 2.4))
+  b.push(wh4BArrow(284, 100, 396, 172, c42.amber, 1.8))
   b.push(wh4BTxt(300, 140, 'leg 1', 11.5, c42.orange, 'start'))
-  b.push(wh4BArrow(392, 186, 188, 294, c42.amber, 2.4))
+  b.push(wh4BArrow(392, 186, 188, 294, c42.amber, 1.8))
   b.push(wh4BTxt(300, 264, 'leg 2', 11.5, c42.orange, 'middle'))
-  b.push(wh4BArrow(406, 186, 420, 286, c42.orange, 2.4))
+  b.push(wh4BArrow(406, 186, 420, 286, c42.orange, 1.8))
   b.push(wh4BTxt(446, 240, 'leg 3', 11.5, c42.orange, 'middle'))
   b.push(wh4BTxt(250, 286, 'the Sahel — the green southern shore', 12, c42.tealInk))
   b.push(wh4BBox(452, 70, 168, 58, c42.paper, c42.ink))
-  b.push(wh4BArrow(460, 84, 460, 104, c42.tealInk, 2.2))
+  b.push(wh4BArrow(460, 84, 460, 104, c42.tealInk, 1.8))
   b.push(wh4BTxt(468, 98, 'salt south', 11.5, c42.tealInk, 'start'))
-  b.push(wh4BArrow(460, 122, 460, 102, c42.amber, 2.2))
+  b.push(wh4BArrow(460, 122, 460, 102, c42.amber, 1.8))
   b.push(wh4BTxt(468, 118, 'gold north', 11.5, c42.amber, 'start'))
   b.push(wh4BTxt(536, 148, 'Islam rides along', 11, c42.tealInk, 'middle'))
   b.push(wh4BLine(280, 350, 420, 350, c42.ink, 2))
@@ -600,9 +600,9 @@ const wh4BF3 = (): string => {
   b.push(wh4BBox(340, 26, 250, 56, c42.paper, c42.amber))
   b.push(wh4BTxt(465, 48, 'The south: the Sahel and Mali', 12, c42.amber))
   b.push(wh4BTxt(465, 66, 'sends gold and ivory north', 11.5, c42.ink))
-  b.push(wh4BArrow(220, 86, 258, 134, c42.tealInk, 2.4))
+  b.push(wh4BArrow(220, 86, 258, 134, c42.tealInk, 1.8))
   b.push(wh4BTxt(212, 112, 'salt south', 11.5, c42.tealInk, 'end'))
-  b.push(wh4BArrow(420, 134, 458, 86, c42.amber, 2.4))
+  b.push(wh4BArrow(420, 134, 458, 86, c42.amber, 1.8))
   b.push(wh4BTxt(428, 112, 'gold north', 11.5, c42.amber, 'start'))
   b.push(`<circle cx="320" cy="196" r="66" fill="${c42.panel}" stroke="${c42.ink}" stroke-width="2"/>`)
   b.push(wh4BTxt(320, 190, 'the exchange', 12.5, c42.ink))
@@ -641,7 +641,7 @@ const wh4BF4 = (): string => {
   b.push(wh4BTxt(510, 92, 'Musa enthroned, gold nugget', 11, c42.ink))
   b.push(wh4BTxt(510, 108, '51 years after the hajj', 11, c42.tealInk))
   b.push(wh4BLine(510, 116, fx(1375), 206, c42.tealInk, 1.4))
-  b.push(wh4BLine(60, 210, 590, 210, c42.ink, 2.4))
+  b.push(wh4BLine(60, 210, 590, 210, c42.ink, 1.8))
   b.push(wh4BLine(fx(1324), 210, fx(1324), 216, c42.ink, 1.6))
   b.push(wh4BLine(fx(1375), 210, fx(1375), 216, c42.ink, 1.6))
   b.push(wh4BTxt(fx(1324), 232, '1324', 12.5, c42.ink))
@@ -680,7 +680,7 @@ const wh4BF6 = (): string => {
   b.push(wh4BDot(x(0), 150, c42.red, 5))
   b.push(wh4BTxt(150, 132, 'Musa’s gifts, 1324', 11.5, c42.red, 'start'))
   b.push(wh4BLine(150, 136, x(0) + 6, 148, c42.red, 1.2))
-  b.push(wh4BLine(70, 150, 570, 150, c42.ink, 2.4))
+  b.push(wh4BLine(70, 150, 570, 150, c42.ink, 1.8))
   for (const t of [0, 5, 10, 12, 14]) {
     b.push(wh4BLine(x(t), 150, x(t), 156, c42.ink, 1.4))
     b.push(wh4BTxt(x(t), 172, String(t), 11.5, c42.ink))
@@ -966,7 +966,7 @@ const wh4CSvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh4CTxt = (x: number, y: number, s: string, size = 13, color = c43.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f43}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh4CLine = (x1: number, y1: number, x2: number, y2: number, color = c43.ink, w = 2.5, dash = ''): string =>
+const wh4CLine = (x1: number, y1: number, x2: number, y2: number, color = c43.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh4CBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -1002,7 +1002,7 @@ const wh4CF1 = (): string => {
     b.push(wh4CTxt(x + 55, 118, names[i], 12, c43.ink, 'middle', '700'))
     b.push(wh4CTxt(x + 55, 140, subs[i], 11, c43.tealInk))
   })
-  for (let i = 0; i < 4; i++) b.push(wh4CArrow(bx[i] + 112, 125, bx[i + 1] - 2, 125, c43.amber, 2.4))
+  for (let i = 0; i < 4; i++) b.push(wh4CArrow(bx[i] + 112, 125, bx[i + 1] - 2, 125, c43.amber, 1.8))
   b.push(wh4CTxt(370, 190, 'goods pass link to link — through-travel the Mongol peace made possible', 12, c43.ink))
   b.push(wh4CTxt(370, 214, 'Caffa: the western terminus of the Asian roads, founded by Genoa in 1266', 11.5, c43.tealInk))
   return wh4CSvg(740, 232, 'The route chain diagram under the Pax Mongolica: Venice and Genoa, Constantinople, the Genoese Black Sea port of Caffa founded in 1266, the steppe and oasis relays of Central Asia, and China with the khan’s post roads, joined by amber arrows as one corridor', b)
@@ -1024,7 +1024,7 @@ const wh4CF2 = (): string => {
   b.push(wh4CTxt(553, 198, '29 years · 120,000 km', 11.5, c43.tealInk, 'middle', '700'))
   b.push(wh4CTxt(457, 168, 'Ibn Battuta: out 1325, home c. 1354', 11.5, c43.ink, 'start'))
   b.push(wh4CTxt(650, 232, 'the Rihla, dictated in Fez', 11, c43.tealInk, 'end'))
-  b.push(wh4CLine(80, 246, 700, 246, c43.ink, 3))
+  b.push(wh4CLine(80, 246, 700, 246, c43.ink, 2))
   const ticks: Array<[number, string]> = [[90, '1270'], [223, '1290'], [357, '1310'], [490, '1330'], [623, '1350']]
   ticks.forEach((t) => {
     b.push(wh4CLine(t[0], 240, t[0], 252, c43.ink, 2))
@@ -1054,7 +1054,7 @@ const wh4CF3 = (): string => {
     ['printing', 'rides the paper road', 310, c43.red],
   ] as Array<[string, string, number, string]>
   tips.forEach((t) => {
-    b.push(wh4CArrow(195, 225, 552, t[2] + 28, t[3], 2.2))
+    b.push(wh4CArrow(195, 225, 552, t[2] + 28, t[3], 1.8))
     b.push(wh4CBox(560, t[2], 170, 56, c43.white, t[3]))
     b.push(wh4CTxt(645, t[2] + 24, t[0], 12.5, t[3], 'middle', '700'))
     b.push(wh4CTxt(645, t[2] + 44, t[1], 11, c43.ink))
@@ -1069,7 +1069,7 @@ const wh4CF4 = (): string => {
   b.push(wh4CBox(170, 12, 400, 44, c43.panel, c43.ink))
   b.push(wh4CTxt(370, 30, 'The plague cascade, 1266 to 1353', 13, c43.ink, 'middle', '700'))
   b.push(wh4CTxt(370, 48, 'the network carried its own price', 11.5, c43.tealInk))
-  b.push(wh4CLine(50, 160, 730, 160, c43.ink, 3))
+  b.push(wh4CLine(50, 160, 730, 160, c43.ink, 2))
   const st = [
     [70, '1266', 'founded by Genoa', true, c43.orange],
     [150, '1343', 'first siege', false, c43.ink],
@@ -1104,15 +1104,15 @@ const wh4CF4 = (): string => {
 const wh4CF5 = (): string => {
   const b: string[] = []
   b.push(wh4CTxt(380, 30, 'The Marco Polo journey ladder', 13, c43.ink, 'middle', '700'))
-  b.push(wh4CLine(100, 90, 500, 90, c43.orange, 2.2))
-  b.push(wh4CLine(100, 84, 100, 96, c43.orange, 2.2))
-  b.push(wh4CLine(500, 84, 500, 96, c43.orange, 2.2))
+  b.push(wh4CLine(100, 90, 500, 90, c43.orange, 1.8))
+  b.push(wh4CLine(100, 84, 100, 96, c43.orange, 1.8))
+  b.push(wh4CLine(500, 84, 500, 96, c43.orange, 1.8))
   b.push(wh4CTxt(300, 78, '24 years — the journey', 12.5, c43.orange, 'middle', '700'))
-  b.push(wh4CLine(500, 118, 620, 118, c43.red, 2.2))
-  b.push(wh4CLine(500, 112, 500, 124, c43.red, 2.2))
-  b.push(wh4CLine(620, 112, 620, 124, c43.red, 2.2))
+  b.push(wh4CLine(500, 118, 620, 118, c43.red, 1.8))
+  b.push(wh4CLine(500, 112, 500, 124, c43.red, 1.8))
+  b.push(wh4CLine(620, 112, 620, 124, c43.red, 1.8))
   b.push(wh4CTxt(560, 108, '3 years', 11.5, c43.red, 'middle', '700'))
-  b.push(wh4CLine(80, 180, 680, 180, c43.ink, 3))
+  b.push(wh4CLine(80, 180, 680, 180, c43.ink, 2))
   b.push(wh4CDot(100, 180, c43.orange, 6))
   b.push(wh4CDot(500, 180, c43.green, 6))
   b.push(wh4CDot(620, 180, c43.red, 6))
@@ -1408,7 +1408,7 @@ const wh4DSvg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const wh4DTxt = (x: number, y: number, s: string, size = 13, color = c44.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f44}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const wh4DLine = (x1: number, y1: number, x2: number, y2: number, color = c44.ink, w = 2.5, dash = ''): string =>
+const wh4DLine = (x1: number, y1: number, x2: number, y2: number, color = c44.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const wh4DBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
@@ -1550,7 +1550,7 @@ const wh4DF5 = (): string => {
   b.push(wh4DBox(230, 14, 280, 44, c44.panel, c44.ink))
   b.push(wh4DTxt(370, 42, 'Zheng He\u2019s window', 13.5, c44.ink))
   b.push(wh4DTxt(370, 120, '28 years, seven voyages', 13, c44.tealInk, 'middle', '700'))
-  b.push(wh4DLine(90, 150, 650, 150, c44.ink, 2.5))
+  b.push(wh4DLine(90, 150, 650, 150, c44.ink, 1.8))
   for (let i = 0; i < 7; i++) b.push(wh4DDot(90 + (i * 560) / 6, 150, c44.amber, 5.5))
   b.push(wh4DTxt(90, 178, '1405', 12, c44.ink))
   b.push(wh4DTxt(650, 178, '1433', 12, c44.ink))

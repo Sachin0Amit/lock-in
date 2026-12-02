@@ -1447,7 +1447,7 @@ function vacantPlacesSvg(): string {
   <rect x="${bx(i)}" y="92" width="120" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx(i) + 60}" y="118" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">place ${b}</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx(i) + 60}" y="142" font-size="12" font-weight="700" text-anchor="middle" fill="#65a30d">${counts[i]} ways</text>
-  <line x1="${bx(i) + 60}" y1="196" x2="${bx(i) + 60}" y2="160" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow)"/>`).join('')
+  <line x1="${bx(i) + 60}" y1="196" x2="${bx(i) + 60}" y2="160" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrow)"/>`).join('')
   const poolEls = [8, 7, 6, 5].map((p, i) => `
   <rect x="${bx(i) + 12}" y="216" width="96" height="13" rx="6" fill="#d97706" opacity="${0.35 + 0.16 * i}"/>`).join('')
   const dots = [8, 7, 6, 5].map((p, i) => {
@@ -1512,7 +1512,7 @@ function dictionaryPageSvg(): string {
     const y = 88 + i * 34
     const hot = w === 'CAB'
     return `
-  <rect x="150" y="${y - 4}" width="270" height="28" rx="6" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#fcd34d'}" stroke-width="${hot ? 2.2 : 1.2}"/>
+  <rect x="150" y="${y - 4}" width="270" height="28" rx="6" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#fcd34d'}" stroke-width="${hot ? 1.8 : 1.2}"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="176" y="${y + 16}" font-size="13" font-weight="${hot ? 700 : 400}" fill="${hot ? '#ea580c' : '#166534'}">${w}</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="${y + 16}" font-size="12" font-weight="700" text-anchor="middle" fill="${hot ? '#ea580c' : '#0f766e'}">${i + 1}</text>`
   }).join('')
@@ -3107,7 +3107,7 @@ function barsGapsSvg(): string {
   // 2nd and 3rd objects), matching the pinned shares (2, 1, 4)
   const dot = (x: number, y: number): string => `<circle cx="${x}" cy="${y}" r="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
   const bar = (x: number, y: number): string => `<rect x="${x - 4}" y="${y - 16}" width="8" height="32" rx="2" fill="#ea580c"/>`
-  const tick = (x: number, y: number, hot: boolean): string => `<line x1="${x}" y1="${y - 9}" x2="${x}" y2="${y + 9}" stroke="${hot ? '#ea580c' : '#5eead4'}" stroke-width="${hot ? 3.4 : 1.4}"/>`
+  const tick = (x: number, y: number, hot: boolean): string => `<line x1="${x}" y1="${y - 9}" x2="${x}" y2="${y + 9}" stroke="${hot ? '#ea580c' : '#5eead4'}" stroke-width="${hot ? 2 : 1.4}"/>`
   const seats = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((s) => {
     const hot = s === 2 || s === 6
     return `<rect x="${80 + (s - 1) * 62 + 21}" y="128" width="20" height="14" rx="3" fill="${hot ? '#ea580c' : '#ffedd5'}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${80 + (s - 1) * 62 + 31}" y="139" font-size="9.5" text-anchor="middle" fill="${hot ? '#ffffff' : '#166534'}" font-weight="700">${s}</text>`

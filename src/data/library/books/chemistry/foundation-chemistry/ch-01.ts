@@ -34,13 +34,13 @@ const fchem1Svg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fATxt = (x: number, y: number, s: string, size = 13, color = fc1.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fA}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fALine = (x1: number, y1: number, x2: number, y2: number, color = fc1.ink, w = 2.5, dash = ''): string =>
+const fALine = (x1: number, y1: number, x2: number, y2: number, color = fc1.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fACircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fAArrow = (x1: number, y1: number, x2: number, y2: number, color = fc1.ink, w = 2.5): string =>
+const fAArrow = (x1: number, y1: number, x2: number, y2: number, color = fc1.ink, w = 1.8): string =>
   fALine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -51,13 +51,13 @@ const fchem2Svg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fBTxt = (x: number, y: number, s: string, size = 13, color = fc2.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fB}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fBLine = (x1: number, y1: number, x2: number, y2: number, color = fc2.ink, w = 2.5, dash = ''): string =>
+const fBLine = (x1: number, y1: number, x2: number, y2: number, color = fc2.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fBBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fBCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fBArrow = (x1: number, y1: number, x2: number, y2: number, color = fc2.ink, w = 2.5): string =>
+const fBArrow = (x1: number, y1: number, x2: number, y2: number, color = fc2.ink, w = 1.8): string =>
   fBLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -68,13 +68,13 @@ const fchem3Svg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fCTxt = (x: number, y: number, s: string, size = 13, color = fc3.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fC}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fCLine = (x1: number, y1: number, x2: number, y2: number, color = fc3.ink, w = 2.5, dash = ''): string =>
+const fCLine = (x1: number, y1: number, x2: number, y2: number, color = fc3.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fCBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fCCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fCArrow = (x1: number, y1: number, x2: number, y2: number, color = fc3.ink, w = 2.5): string =>
+const fCArrow = (x1: number, y1: number, x2: number, y2: number, color = fc3.ink, w = 1.8): string =>
   fCLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -85,15 +85,15 @@ const fchem4Svg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fDTxt = (x: number, y: number, s: string, size = 13, color = fc4.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fD}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fDLine = (x1: number, y1: number, x2: number, y2: number, color = fc4.ink, w = 2.5, dash = ''): string =>
+const fDLine = (x1: number, y1: number, x2: number, y2: number, color = fc4.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fDBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fDCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fDArrow = (x1: number, y1: number, x2: number, y2: number, color = fc4.ink, w = 2.5): string =>
+const fDArrow = (x1: number, y1: number, x2: number, y2: number, color = fc4.ink, w = 1.8): string =>
   fDLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
-const fDPolyline = (pts: Array<[number, number]>, color: string, w = 2.5): string =>
+const fDPolyline = (pts: Array<[number, number]>, color: string, w = 1.8): string =>
   `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
 
 
@@ -104,13 +104,13 @@ const fchem5Svg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fETxt = (x: number, y: number, s: string, size = 13, color = fc5.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fE}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fELine = (x1: number, y1: number, x2: number, y2: number, color = fc5.ink, w = 2.5, dash = ''): string =>
+const fELine = (x1: number, y1: number, x2: number, y2: number, color = fc5.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fEBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fECircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fEArrow = (x1: number, y1: number, x2: number, y2: number, color = fc5.ink, w = 2.5): string =>
+const fEArrow = (x1: number, y1: number, x2: number, y2: number, color = fc5.ink, w = 1.8): string =>
   fELine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 
@@ -121,13 +121,13 @@ const fchemRSvg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fRTxt = (x: number, y: number, s: string, size = 13, color = fcR.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fR}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fRLine = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 2.5, dash = ''): string =>
+const fRLine = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fRBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fRCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fRArrow = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 2.5): string =>
+const fRArrow = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 1.8): string =>
   fRLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonFchem101: Lesson = {
@@ -266,12 +266,12 @@ export const lessonFchem101: Lesson = {
       fATxt(135, 72, 'SOLID', 14, fc1.tealInk, 'middle', '700'),
       fATxt(380, 252, 'LIQUID', 14, fc1.amber, 'middle', '700'),
       fATxt(625, 72, 'GAS', 14, fc1.tealInk, 'middle', '700'),
-      fAArrow(215, 62, 298, 218, fc1.orange, 2.5),
-      fAArrow(302, 232, 219, 76, fc1.teal, 2.5),
-      fAArrow(462, 236, 546, 100, fc1.orange, 2.5),
-      fAArrow(540, 88, 458, 222, fc1.teal, 2.5),
-      fAArrow(216, 40, 544, 40, fc1.amber, 2.5),
-      fAArrow(544, 104, 216, 104, fc1.teal, 2.5),
+      fAArrow(215, 62, 298, 218, fc1.orange, 1.8),
+      fAArrow(302, 232, 219, 76, fc1.teal, 1.8),
+      fAArrow(462, 236, 546, 100, fc1.orange, 1.8),
+      fAArrow(540, 88, 458, 222, fc1.teal, 1.8),
+      fAArrow(216, 40, 544, 40, fc1.amber, 1.8),
+      fAArrow(544, 104, 216, 104, fc1.teal, 1.8),
       fATxt(196, 130, 'melting', 11.5, fc1.orange, 'start', '700'),
       fATxt(196, 152, 'freezing', 11, fc1.teal, 'start'),
       fATxt(566, 176, 'boiling', 11.5, fc1.orange, 'end', '700'),
@@ -361,7 +361,7 @@ export const lessonFchem101: Lesson = {
             'Hence mercury fails only the −45°C end (frozen solid), while water fails both ends of the range outright; the right instrument needs a liquid spanning wider — an alcohol thermometer in practice.'],
           answer: 'Mercury is frozen below −38.8°C (fails −45°C); water freezes at 0°C and so fails both ends',
           figures: [{ caption: 'The liquid windows of mercury (−38.8 to 356.7°C) and water (0 to 100°C) laid on the required −45 to 48°C range — mercury misses one end, water misses both.', svg: fchem1Svg(560, 190, 'Temperature axis from minus 50 to 360 degrees showing mercury window and water window against the required range', [
-            fALine(40, 130, 520, 130, fc1.ink, 2.5),
+            fALine(40, 130, 520, 130, fc1.ink, 1.8),
             fATxt(40, 152, '−45', 10.5, fc1.amber), fATxt(150, 152, '48', 10.5, fc1.amber),
             fATxt(40, 122, '−38.8', 10, fc1.teal), fATxt(500, 122, '356.7', 10, fc1.teal),
             fABox(58, 60, 440, 22, fc1.panel, fc1.tealInk, 4),
@@ -428,9 +428,9 @@ export const lessonFchem102: Lesson = {
       fBCircle(345, 98, 3.5, fc2.teal), fBCircle(385, 128, 3.5, fc2.teal), fBCircle(415, 105, 3.5, fc2.teal),
       fBCircle(460, 128, 3.5, fc2.orange), fBCircle(495, 100, 3.5, fc2.orange), fBCircle(530, 125, 3.5, fc2.orange),
       fBCircle(565, 98, 3.5, fc2.orange), fBCircle(600, 126, 3.5, fc2.orange), fBCircle(635, 102, 3.5, fc2.orange),
-      fBArrow(140, 112, 230, 112, fc2.tealInk, 2.5),
-      fBArrow(590, 112, 510, 112, fc2.orange, 2.5),
-      fBCircle(438, 112, 13, fc2.white, fc2.ink, 2.5),
+      fBArrow(140, 112, 230, 112, fc2.tealInk, 1.8),
+      fBArrow(590, 112, 510, 112, fc2.orange, 1.8),
+      fBCircle(438, 112, 13, fc2.white, fc2.ink, 1.8),
       fBTxt(70, 158, '0 cm', 9.5, fc2.ink),
       fBTxt(690, 158, '100 cm', 9.5, fc2.ink),
       fBLine(70, 164, 70, 176, fc2.tealInk, 2), fBLine(438, 164, 438, 176, fc2.tealInk, 2),
@@ -471,11 +471,11 @@ export const lessonFchem102: Lesson = {
       fBTxt(200, 196, 'one big grain', 10.5, fc2.ink),
       fBTxt(200, 236, 'many unseen molecules strike unevenly', 10.5, fc2.ink),
       fBCircle(420, 130, 5, fc2.orange),
-      fBLine(420, 130, 450, 90, fc2.teal, 2.5), fBLine(450, 90, 478, 175, fc2.teal, 2.5),
-      fBLine(478, 175, 505, 85, fc2.teal, 2.5), fBLine(505, 85, 535, 190, fc2.teal, 2.5),
-      fBLine(535, 190, 565, 100, fc2.teal, 2.5), fBLine(565, 100, 595, 195, fc2.teal, 2.5),
-      fBLine(595, 195, 625, 88, fc2.teal, 2.5), fBLine(625, 88, 655, 175, fc2.teal, 2.5),
-      fBLine(655, 175, 685, 95, fc2.teal, 2.5), fBLine(685, 95, 710, 160, fc2.teal, 2.5),
+      fBLine(420, 130, 450, 90, fc2.teal, 1.8), fBLine(450, 90, 478, 175, fc2.teal, 1.8),
+      fBLine(478, 175, 505, 85, fc2.teal, 1.8), fBLine(505, 85, 535, 190, fc2.teal, 1.8),
+      fBLine(535, 190, 565, 100, fc2.teal, 1.8), fBLine(565, 100, 595, 195, fc2.teal, 1.8),
+      fBLine(595, 195, 625, 88, fc2.teal, 1.8), fBLine(625, 88, 655, 175, fc2.teal, 1.8),
+      fBLine(655, 175, 685, 95, fc2.teal, 1.8), fBLine(685, 95, 710, 160, fc2.teal, 1.8),
       fBLine(420, 215, 710, 215, fc2.sep, 1.5),
       fBLine(420, 211, 420, 219, fc2.ink, 1.5), fBLine(477, 211, 477, 219, fc2.ink, 1.5),
       fBLine(534, 211, 534, 219, fc2.ink, 1.5), fBLine(591, 211, 591, 219, fc2.ink, 1.5),
@@ -492,10 +492,10 @@ export const lessonFchem102: Lesson = {
     { kind: 'figure', caption: 'One mole of water in both wardrobes: an 18 mL liquid drop against the 22,400 mL sphere of steam it becomes at STP — drawn to scale by volume, an expansion of ×1244.', svg: fchem2Svg(760, 320, 'A small liquid drop beside a much larger gas sphere, with an arrow marked expansion times 1244 connecting them', [
       fBTxt(380, 40, 'one mole of water: the same particles, liquid and gas', 12, fc2.ink),
       fBCircle(150, 160, 9, fc2.teal, fc2.tealInk, 2),
-      fBArrow(175, 160, 400, 160, fc2.amber, 3),
+      fBArrow(175, 160, 400, 160, fc2.amber, 2),
       fBTxt(287, 140, 'expansion ×1244', 13, fc2.amber, 'middle', '700'),
       fBTxt(287, 182, 'same particles, more space', 10.5, fc2.ink),
-      fBCircle(520, 160, 97, fc2.panel, fc2.orange, 3),
+      fBCircle(520, 160, 97, fc2.panel, fc2.orange, 2),
       fBTxt(150, 200, '18 mL as liquid', 11.5, fc2.tealInk),
       fBTxt(150, 218, 'one mole of water', 10.5, fc2.ink),
       fBTxt(520, 158, '22,400 mL', 15, fc2.orange, 'middle', '700'),
@@ -536,8 +536,8 @@ export const lessonFchem102: Lesson = {
     { kind: 'para', text: 'Why do three states exist at all, and why does one substance slide among them? The kinetic answer is a tug-of-war. On one side of the rope: intermolecular attraction, pulling every particle toward every neighbour, trying to lock the sample into the most crowded arrangement it can manage. On the other side: thermal motion, shaking each particle, trying to tear it free of the crowd. Heat the sample and motion gains strength; cool it and attraction regains the advantage. Nothing else is needed to explain the whole state-change vocabulary of the previous lesson — every named change is simply one side of the rope winning, at a price the next figure will measure.' },
     { kind: 'para', text: 'Run the rope through water\u2019s familiar script. Ice is attraction\u2019s victory: the lattice holds, each particle merely vibrating about its site. Warm the ice toward 0°C and the vibration grows violent enough that the lattice cannot keep its geometry — the sites dissolve, the particles slide, and the solid melts to a liquid. Keep heating the liquid and, at 100°C, motion wins outright: particles tear completely free of their neighbours, fly off as steam, and the liquid boils. Run the film backwards and attraction reconquers the same territory step by step: steam condenses to water, water freezes to ice. Even the sublimation shortcut is the same war fought without a pause at the liquid state — solid carbon dioxide, dry ice, sublimes straight to vapour at −78.5°C, smoking as it goes.' },
     { kind: 'figure', caption: 'The heating curve of ice to steam: temperature rises while each state warms, then holds flat at 0°C while 334 kJ/kg melts the ice and at 100°C while 2257 kJ/kg boils the water — the boiling plateau drawn 6.8 times longer, honestly.', svg: fchem2Svg(760, 378, 'A heating curve with temperature on the vertical axis and energy added on the horizontal axis, showing two flat plateaus at 0 and 100 degrees Celsius between rising segments', [
-      fBArrow(90, 310, 90, 40, fc2.ink, 2.5),
-      fBArrow(90, 310, 735, 310, fc2.ink, 2.5),
+      fBArrow(90, 310, 90, 40, fc2.ink, 1.8),
+      fBArrow(90, 310, 735, 310, fc2.ink, 1.8),
       fBTxt(95, 32, 'temperature (°C)', 11, fc2.ink, 'start'),
       fBTxt(410, 336, 'energy added, per kilogram of water', 11, fc2.ink),
       fBLine(84, 300, 90, 300, fc2.ink, 1.5), fBLine(84, 263, 90, 263, fc2.ink, 1.5), fBLine(84, 78, 90, 78, fc2.ink, 1.5),
@@ -546,11 +546,11 @@ export const lessonFchem102: Lesson = {
       fBTxt(80, 82, '100', 9.5, fc2.ink, 'end'),
       fBLine(90, 263, 180, 263, fc2.sep, 1.5, '5 5'),
       fBLine(90, 78, 355, 78, fc2.sep, 1.5, '5 5'),
-      fBLine(100, 300, 180, 263, fc2.tealInk, 3),
-      fBLine(180, 263, 225, 263, fc2.orange, 4),
-      fBLine(225, 263, 355, 78, fc2.tealInk, 3),
-      fBLine(355, 78, 661, 78, fc2.red, 4),
-      fBLine(661, 78, 730, 52, fc2.tealInk, 3),
+      fBLine(100, 300, 180, 263, fc2.tealInk, 2),
+      fBLine(180, 263, 225, 263, fc2.orange, 1.8),
+      fBLine(225, 263, 355, 78, fc2.tealInk, 2),
+      fBLine(355, 78, 661, 78, fc2.red, 1.8),
+      fBLine(661, 78, 730, 52, fc2.tealInk, 2),
       fBTxt(118, 252, 'ice warming', 10.5, fc2.tealInk, 'start'),
       fBTxt(186, 288, 'melting: T holds at 0°C (334 kJ/kg)', 10.5, fc2.orange, 'start', '700'),
       fBTxt(310, 186, 'water warming', 10.5, fc2.tealInk, 'start'),
@@ -649,9 +649,9 @@ export const lessonFchem102: Lesson = {
             fBTxt(569, 54, 'HCl end', 10.5, fc2.amber),
             fBTxt(371, 34, 'white ring of NH4Cl', 10.5, fc2.ink),
             fBLine(371, 40, 371, 79, fc2.ink, 1.5, '4 4'),
-            fBArrow(110, 94, 180, 94, fc2.tealInk, 2.5),
-            fBArrow(530, 94, 460, 94, fc2.orange, 2.5),
-            fBCircle(371, 94, 11, fc2.white, fc2.ink, 2.5),
+            fBArrow(110, 94, 180, 94, fc2.tealInk, 1.8),
+            fBArrow(530, 94, 460, 94, fc2.orange, 1.8),
+            fBCircle(371, 94, 11, fc2.white, fc2.ink, 1.8),
             fBLine(50, 132, 50, 144, fc2.tealInk, 2), fBLine(371, 132, 371, 144, fc2.tealInk, 2),
             fBLine(50, 138, 371, 138, fc2.tealInk, 2),
             fBLine(371, 132, 371, 144, fc2.orange, 2), fBLine(590, 132, 590, 144, fc2.orange, 2),
@@ -752,7 +752,7 @@ export const lessonFchem103: Lesson = {
       fCTxt(274, 174, 'no H2 with acid', 10.5, fc3.ink),
       fCTxt(195, 204, 'two samples, two property sets', 10.5, fc3.tealInk),
       fCTxt(400, 130, 'heat', 11, fc3.orange, 'middle', '700'),
-      fCArrow(366, 144, 434, 144, fc3.orange, 3),
+      fCArrow(366, 144, 434, 144, fc3.orange, 2),
       fCBox(468, 80, 234, 58, fc3.ink, fc3.ink, 6),
       fCTxt(585, 104, 'iron sulphide FeS', 11.5, fc3.white),
       fCTxt(585, 122, 'one black solid', 10, fc3.faint),
@@ -779,20 +779,20 @@ export const lessonFchem103: Lesson = {
       fCTxt(458, 56, 'TRUE SOLUTION', 12, fc3.tealInk, 'middle', '700'),
       fCTxt(458, 72, 'particles too small to scatter light — the beam passes clean', 10.5, fc3.ink),
       fCBox(48, 81, 56, 18, fc3.panel2, fc3.amber, 4),
-      fCLine(104, 90, 690, 90, fc3.orange, 2.5),
+      fCLine(104, 90, 690, 90, fc3.orange, 1.8),
       fCTxt(208, 94, 'under 1 nm', 11, fc3.tealInk, 'end', '700'),
       fCBox(216, 146, 484, 70, fc3.panel, fc3.amber, 8),
       fCTxt(458, 166, 'COLLOID', 12, fc3.amber, 'middle', '700'),
       fCTxt(458, 182, 'particles big enough to scatter the beam — the Tyndall glow', 10.5, fc3.ink),
       fCBox(48, 191, 56, 18, fc3.panel2, fc3.amber, 4),
-      fCLine(104, 200, 690, 200, fc3.orange, 2.5),
+      fCLine(104, 200, 690, 200, fc3.orange, 1.8),
       fCCircle(200, 197, 3.5, fc3.sep), fCCircle(300, 203, 4, fc3.sep), fCCircle(400, 197, 3.5, fc3.sep), fCCircle(500, 203, 4, fc3.sep), fCCircle(600, 197, 3.5, fc3.sep),
       fCTxt(208, 204, '1–1000 nm', 11, fc3.amber, 'end', '700'),
       fCBox(216, 256, 484, 70, fc3.panel2, fc3.orange, 8),
       fCTxt(458, 276, 'SUSPENSION', 12, fc3.orange, 'middle', '700'),
       fCTxt(458, 292, 'scatters the beam, then settles on standing — muddy, opaque', 10.5, fc3.ink),
       fCBox(48, 301, 56, 18, fc3.panel2, fc3.amber, 4),
-      fCLine(104, 310, 690, 310, fc3.orange, 2.5),
+      fCLine(104, 310, 690, 310, fc3.orange, 1.8),
       fCCircle(250, 307, 4, fc3.sep), fCCircle(380, 313, 4, fc3.sep), fCCircle(520, 307, 4, fc3.sep),
       fCCircle(300, 320, 3, fc3.ink), fCCircle(360, 322, 3, fc3.ink), fCCircle(420, 320, 3, fc3.ink), fCCircle(480, 322, 3, fc3.ink), fCCircle(540, 320, 3, fc3.ink),
       fCTxt(208, 314, 'over 1000 nm', 11, fc3.orange, 'end', '700'),
@@ -1112,8 +1112,8 @@ export const lessonFchem104: Lesson = {
       fDTxt(560, 400, '80', 10, fc4.ink),
       fDTxt(680, 400, '100', 10, fc4.ink),
       fDTxt(385, 418, 'temperature (°C)', 11, fc4.tealInk),
-      fDPolyline([[80, 362], [200, 337], [320, 293], [440, 230], [560, 150], [680, 45]], fc4.orange, 3),
-      fDPolyline([[80, 331], [200, 331], [680, 327]], fc4.teal, 3),
+      fDPolyline([[80, 362], [200, 337], [320, 293], [440, 230], [560, 150], [680, 45]], fc4.orange, 2),
+      fDPolyline([[80, 331], [200, 331], [680, 327]], fc4.teal, 2),
       fDCircle(80, 362, 4, fc4.orange), fDCircle(200, 337, 4, fc4.orange), fDCircle(320, 293, 4, fc4.orange), fDCircle(440, 230, 4, fc4.orange), fDCircle(560, 150, 4, fc4.orange), fDCircle(680, 45, 4, fc4.orange),
       fDCircle(80, 331, 4, fc4.teal), fDCircle(200, 331, 4, fc4.teal), fDCircle(680, 327, 4, fc4.teal),
       fDTxt(600, 90, 'KNO3 — steep,', 12, fc4.orange, 'start', '700'),
@@ -1187,11 +1187,11 @@ export const lessonFchem104: Lesson = {
     { kind: 'para', text: 'The race is scored with the retention factor, Rf, and the pinned witnesses show how. On a strip where the solvent front climbs 6.0 cm, pigment A lands 4.2 cm up and pigment B lands 2.7 cm up: A\u2019s Rf is 4.2 \u00f7 6.0 = 0.70 and B\u2019s is 2.7 \u00f7 6.0 = 0.45. Both numbers are pure ratios with no units, and each pigment repeats its value every time the same strip, solvent and temperature are used — which is what makes Rf an identity tag, not a one-off measurement. The figure draws the strip to scale so the ratio is visible, not just computable.' },
     { kind: 'figure', caption: 'The chromatography strip to scale: the solvent front at 6.0 cm, pigment A at 4.2 cm (Rf 0.70) and pigment B at 2.7 cm (Rf 0.45).', svg: fchem4Svg(760, 420, 'Chromatography strip with solvent front at 6 centimetres, pigment A at 4.2 centimetres and pigment B at 2.7 centimetres with a centimetre ruler', [
       fDBox(330, 60, 56, 300, fc4.paper, fc4.ink, 3),
-      fDLine(330, 360, 386, 360, fc4.tealInk, 3),
+      fDLine(330, 360, 386, 360, fc4.tealInk, 2),
       fDBox(200, 380, 160, 30, fc4.panel, fc4.tealInk, 4),
       fDTxt(358, 385, 'pencil baseline', 9.5, fc4.ink),
       fDTxt(280, 399, 'solvent (mobile phase)', 10.5, fc4.tealInk, 'middle', '700'),
-      fDLine(330, 48, 386, 48, fc4.orange, 2.5),
+      fDLine(330, 48, 386, 48, fc4.orange, 1.8),
       fDTxt(410, 44, 'solvent front — 6.0 cm', 11, fc4.orange, 'start', '700'),
       fDTxt(410, 60, 'stops climbing here', 9.5, fc4.ink, 'start'),
       fDCircle(358, 142, 9, fc4.amber),
@@ -1261,11 +1261,11 @@ export const lessonFchem104: Lesson = {
         { q: 'On a chromatography strip a dye spot climbs 3.15 cm while the solvent front climbs 5.0 cm. Compute the Rf, and state its units.', solution: ['Split the definition: Rf = substance distance ÷ solvent-front distance.', 'Take the numbers: 3.15 ÷ 5.0.', 'Now, compute: 3.15 ÷ 5.0 = 0.63.', 'Check the units: both distances are lengths, and the ratio of two lengths is unitless.', 'Hence Rf = 0.63 with NO units — a pure ratio that repeats under fixed conditions.'], answer: 'Rf = 0.63, unitless', figures: [
           { caption: 'The computed strip to scale: spot at 3.15 cm against a 5.0 cm solvent front, ruler in centimetres.', svg: fchem4Svg(700, 400, 'Chromatography strip diagram with the dye spot at 3.15 centimetres and the solvent front at 5.0 centimetres', [
             fDBox(300, 80, 50, 260, fc4.paper, fc4.ink, 3),
-            fDLine(300, 340, 350, 340, fc4.tealInk, 3),
+            fDLine(300, 340, 350, 340, fc4.tealInk, 2),
             fDBox(180, 360, 140, 28, fc4.panel, fc4.tealInk, 4),
             fDTxt(325, 362, 'pencil baseline', 9.5, fc4.ink),
             fDTxt(250, 378, 'solvent', 10.5, fc4.tealInk, 'middle', '700'),
-            fDLine(300, 65, 350, 65, fc4.orange, 2.5),
+            fDLine(300, 65, 350, 65, fc4.orange, 1.8),
             fDTxt(374, 62, 'solvent front — 5.0 cm', 11, fc4.orange, 'start', '700'),
             fDCircle(325, 173, 9, fc4.amber),
             fDTxt(374, 168, 'spot — 3.15 cm up', 11, fc4.amber, 'start', '700'),
@@ -1290,8 +1290,8 @@ export const lessonFchem104: Lesson = {
             fDTxt(64, 30, 'g per 100 g water', 10, fc4.tealInk, 'start'),
             fDTxt(60, 318, '0', 9.5, fc4.ink), fDTxt(240, 318, '50', 9.5, fc4.ink), fDTxt(420, 318, '100', 9.5, fc4.ink),
             fDTxt(240, 336, 'temperature (°C)', 10.5, fc4.tealInk),
-            fDPolyline([[60, 286], [132, 267], [204, 234], [276, 186], [348, 124], [420, 44]], fc4.orange, 3),
-            fDPolyline([[60, 263], [132, 263], [420, 259]], fc4.teal, 3),
+            fDPolyline([[60, 286], [132, 267], [204, 234], [276, 186], [348, 124], [420, 44]], fc4.orange, 2),
+            fDPolyline([[60, 263], [132, 263], [420, 259]], fc4.teal, 2),
             fDCircle(60, 286, 3.5, fc4.orange), fDCircle(132, 267, 3.5, fc4.orange), fDCircle(204, 234, 3.5, fc4.orange), fDCircle(276, 186, 3.5, fc4.orange), fDCircle(348, 124, 3.5, fc4.orange), fDCircle(420, 44, 3.5, fc4.orange),
             fDCircle(60, 263, 3.5, fc4.teal), fDCircle(132, 263, 3.5, fc4.teal), fDCircle(420, 259, 3.5, fc4.teal),
             fDTxt(330, 30, 'KNO3: 18.5× — cooling works', 11, fc4.orange, 'middle', '700'),
@@ -1306,16 +1306,16 @@ export const lessonFchem104: Lesson = {
             fDLine(280, 130, 370, 130, fc4.faint, 1, '5 4'), fDLine(280, 190, 370, 190, fc4.faint, 1, '5 4'), fDLine(280, 250, 370, 250, fc4.faint, 1, '5 4'), fDLine(280, 310, 370, 310, fc4.faint, 1, '5 4'),
             fDTxt(325, 45, 'FRACTIONATING TOWER', 11, fc4.tealInk, 'middle', '700'),
             fDTxt(325, 58, '(stations marked, not to scale)', 9, fc4.ink, 'middle'),
-            fDLine(370, 92, 430, 92, fc4.orange, 2.5),
+            fDLine(370, 92, 430, 92, fc4.orange, 1.8),
             fDCircle(430, 92, 6, fc4.orange),
             fDTxt(444, 88, 'NITROGEN — top draw', 11, fc4.orange, 'start', '700'),
             fDTxt(444, 104, 'bp −195.8 °C, boils first', 10, fc4.orange, 'start'),
-            fDLine(370, 218, 430, 218, fc4.amber, 2.5),
+            fDLine(370, 218, 430, 218, fc4.amber, 1.8),
             fDCircle(430, 218, 6, fc4.amber),
             fDTxt(444, 214, 'OXYGEN — lower draw', 11, fc4.amber, 'start', '700'),
             fDTxt(444, 230, 'bp −183 °C, 12.8 °C higher', 10, fc4.amber, 'start'),
-            fDLine(280, 340, 280, 392, fc4.tealInk, 2.5),
-            fDArrow(280, 392, 280, 392, fc4.tealInk, 2.5),
+            fDLine(280, 340, 280, 392, fc4.tealInk, 1.8),
+            fDArrow(280, 392, 280, 392, fc4.tealInk, 1.8),
             fDBox(230, 384, 100, 30, fc4.panel, fc4.tealInk, 5),
             fDTxt(280, 403, 'LIQUEFIED AIR IN', 10, fc4.tealInk, 'middle', '700'),
             fDTxt(160, 150, 'top is coldest', 10, fc4.ink, 'end'),
@@ -1366,10 +1366,10 @@ export const lessonFchem105: Lesson = {
     { kind: 'figure', caption: 'The conservation balance for burning magnesium: 24.305 g of magnesium join 15.999 g of oxygen to give exactly 40.304 g of magnesium oxide, with the by-mass ledger set beneath the pans.', svg: fchem5Svg(760, 300, 'Conservation balance with magnesium 24.305 grams and oxygen 15.999 grams on the left pan balancing magnesium oxide 40.304 grams on the right pan, and a by-mass ledger beneath', [
       fETxt(380, 40, 'the conservation balance for burning magnesium', 14, fc5.ink, 'middle', '700'),
       fETxt(380, 62, 'nothing gained, nothing lost — mass in equals mass out', 11, fc5.amber, 'middle', '700'),
-      fELine(140, 84, 620, 84, fc5.ink, 3),
-      fELine(380, 84, 366, 108, fc5.ink, 2.5),
-      fELine(380, 84, 394, 108, fc5.ink, 2.5),
-      fELine(366, 108, 394, 108, fc5.ink, 2.5),
+      fELine(140, 84, 620, 84, fc5.ink, 2),
+      fELine(380, 84, 366, 108, fc5.ink, 1.8),
+      fELine(380, 84, 394, 108, fc5.ink, 1.8),
+      fELine(366, 108, 394, 108, fc5.ink, 1.8),
       fELine(140, 84, 140, 126, fc5.ink, 2),
       fEBox(70, 126, 140, 26, fc5.panel, fc5.amber, 6),
       fETxt(140, 143, 'Mg 24.305 g', 11, fc5.ink, 'middle', '700'),
@@ -1405,7 +1405,7 @@ export const lessonFchem105: Lesson = {
       fEBox(568, 120, 40, 40, fc5.panel, fc5.tealInk, 4),
       fELine(588, 160, 588, 200, fc5.tealInk, 2, '4 4'),
       fETxt(588, 110, '122.4 °C', 10.5, fc5.tealInk, 'middle', '700'),
-      fELine(50, 200, 730, 200, fc5.ink, 2.5),
+      fELine(50, 200, 730, 200, fc5.ink, 1.8),
       fELine(60, 196, 60, 204, fc5.ink, 2),
       fELine(225, 196, 225, 204, fc5.ink, 2),
       fELine(390, 196, 390, 204, fc5.ink, 2),
@@ -1509,13 +1509,13 @@ export const lessonFchem105: Lesson = {
       fETxt(380, 36, 'physical or chemical? the two-question flow', 14, fc5.ink, 'middle', '700'),
       fEBox(280, 52, 200, 40, fc5.panel, fc5.tealInk, 8),
       fETxt(380, 76, 'an observed change', 12, fc5.ink, 'middle', '700'),
-      fEArrow(380, 92, 380, 118, fc5.ink, 2.5),
+      fEArrow(380, 92, 380, 118, fc5.ink, 1.8),
       fEBox(260, 120, 240, 54, fc5.panel2, fc5.amber, 8),
       fETxt(380, 142, 'is the substance', 11.5, fc5.ink, 'middle', '700'),
       fETxt(380, 160, 'the same afterwards?', 11.5, fc5.ink, 'middle', '700'),
-      fEArrow(260, 147, 160, 210, fc5.tealInk, 2.5),
+      fEArrow(260, 147, 160, 210, fc5.tealInk, 1.8),
       fETxt(190, 178, 'yes', 11, fc5.tealInk, 'middle', '700'),
-      fEArrow(500, 147, 610, 210, fc5.orange, 2.5),
+      fEArrow(500, 147, 610, 210, fc5.orange, 1.8),
       fETxt(560, 178, 'no', 11, fc5.orange, 'middle', '700'),
       fEBox(40, 212, 240, 66, fc5.panel, fc5.tealInk, 8),
       fETxt(160, 236, 'PHYSICAL change', 12.5, fc5.tealInk, 'middle', '700'),
@@ -1580,7 +1580,7 @@ export const lessonFchem105: Lesson = {
           answer: '6.08 g Mg + 4.00 g O → 10.08 g MgO; Mg : O = 1.52 : 1, matching the pinned witness',
           figures: [{ caption: 'The ledger balance at half the witness scale: 6.08 g of magnesium plus 4.00 g of oxygen close against 10.08 g of magnesium oxide.', svg: fchem5Svg(600, 190, 'Miniature conservation balance: 6.08 grams of magnesium plus 4.00 grams of oxygen on the left pan balance 10.08 grams of magnesium oxide on the right', [
             fETxt(300, 28, 'the ledger balance for the exercise', 12, fc5.ink, 'middle', '700'),
-            fELine(120, 60, 480, 60, fc5.ink, 2.5),
+            fELine(120, 60, 480, 60, fc5.ink, 1.8),
             fELine(300, 60, 286, 84, fc5.ink, 2),
             fELine(300, 60, 314, 84, fc5.ink, 2),
             fELine(286, 84, 314, 84, fc5.ink, 2),
@@ -1615,7 +1615,7 @@ export const lessonFchem105: Lesson = {
             fETxt(441, 58, 'sample A: 121.9–122.3 °C', 10.5, fc5.tealInk, 'middle', '700'),
             fEBox(100, 70, 333, 34, fc5.panel2, fc5.orange, 4),
             fEBox(425, 70, 33, 34, fc5.panel, fc5.tealInk, 4),
-            fELine(40, 140, 560, 140, fc5.ink, 2.5),
+            fELine(40, 140, 560, 140, fc5.ink, 1.8),
             fELine(100, 136, 100, 144, fc5.ink, 2),
             fELine(267, 136, 267, 144, fc5.ink, 2),
             fELine(433, 136, 433, 144, fc5.ink, 2),

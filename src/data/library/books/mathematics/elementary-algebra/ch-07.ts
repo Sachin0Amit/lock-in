@@ -156,16 +156,16 @@ function solutionShapesSvg(): string {
   parts.push('<circle cx="510" cy="104" r="5.5" fill="#ea580c"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="94" font-size="9.5" fill="#ea580c" text-anchor="middle">only 4 itself</text>')
   // row 2: x < 4 — open dot at 510, ray left
-  parts.push('<line x1="180" y1="158" x2="504" y2="158" stroke="#16a34a" stroke-width="2.5"/>')
+  parts.push('<line x1="180" y1="158" x2="504" y2="158" stroke="#16a34a" stroke-width="1.8"/>')
   parts.push('<circle cx="510" cy="158" r="5" fill="#fffdf5" stroke="#ea580c" stroke-width="2"/>')
   // row 3: x ≤ 4 — filled dot at 510, ray left
-  parts.push('<line x1="180" y1="212" x2="506" y2="212" stroke="#16a34a" stroke-width="2.5"/>')
+  parts.push('<line x1="180" y1="212" x2="506" y2="212" stroke="#16a34a" stroke-width="1.8"/>')
   parts.push('<circle cx="510" cy="212" r="5.5" fill="#ea580c"/>')
   // row 4: x > 4 — open dot at 510, ray right
-  parts.push('<line x1="516" y1="266" x2="662" y2="266" stroke="#16a34a" stroke-width="2.5"/>')
+  parts.push('<line x1="516" y1="266" x2="662" y2="266" stroke="#16a34a" stroke-width="1.8"/>')
   parts.push('<circle cx="510" cy="266" r="5" fill="#fffdf5" stroke="#ea580c" stroke-width="2"/>')
   // row 5: x ≥ 4 — filled dot at 510, ray right
-  parts.push('<line x1="514" y1="320" x2="662" y2="320" stroke="#16a34a" stroke-width="2.5"/>')
+  parts.push('<line x1="514" y1="320" x2="662" y2="320" stroke="#16a34a" stroke-width="1.8"/>')
   parts.push('<circle cx="510" cy="320" r="5.5" fill="#ea580c"/>')
   // caption band
   parts.push('<rect x="30" y="348" width="660" height="24" rx="6" fill="none" stroke="#16a34a" stroke-width="1"/>')
@@ -361,9 +361,9 @@ function andOrPanelsSvg(): string {
   parts.push('<rect x="370" y="84" width="320" height="180" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="106" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">OR — either gate opens</text>')
   parts.push('<line x1="395" y1="200" x2="665" y2="200" stroke="#d97706" stroke-width="1.4"/>')
-  parts.push('<line x1="395" y1="200" x2="443" y2="200" stroke="#ea580c" stroke-width="2.5"/>')
+  parts.push('<line x1="395" y1="200" x2="443" y2="200" stroke="#ea580c" stroke-width="1.8"/>')
   parts.push('<circle cx="450" cy="200" r="5.5" fill="#fffdf5" stroke="#ea580c" stroke-width="1.6"/>')
-  parts.push('<line x1="609" y1="200" x2="665" y2="200" stroke="#ea580c" stroke-width="2.5"/>')
+  parts.push('<line x1="609" y1="200" x2="665" y2="200" stroke="#ea580c" stroke-width="1.8"/>')
   parts.push('<circle cx="602" cy="200" r="5.5" fill="#fffdf5" stroke="#ea580c" stroke-width="1.6"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="181" font-size="10" fill="#166534" text-anchor="middle">−3</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="602" y="181" font-size="10" fill="#166534" text-anchor="middle">5</text>')

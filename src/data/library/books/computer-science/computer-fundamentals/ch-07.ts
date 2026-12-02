@@ -127,7 +127,7 @@ const cf71TreeSvg = (): string => {
   s.push(cf71T(W / 2, 42, 9.5, c71.tealInk, 'middle', '6 folders + 5 files = 11 nodes, 10 edges'))
   s.push(cf71T(744, 42, 9.5, c71.tealInk, 'end', 'amber = folder, white = file'))
   for (const e of edges) {
-    s.push(`<line x1="${e[0]}" y1="${e[1]}" x2="${e[2]}" y2="${e[3]}" stroke="${e[4] ? c71.accent : c71.conn}" stroke-width="${e[4] ? 2.5 : 1.8}"/>`)
+    s.push(`<line x1="${e[0]}" y1="${e[1]}" x2="${e[2]}" y2="${e[3]}" stroke="${e[4] ? c71.accent : c71.conn}" stroke-width="${e[4] ? 1.8 : 1.8}"/>`)
   }
   for (const n of nodes) {
     const [cx, cy, w, label, isFolder] = n

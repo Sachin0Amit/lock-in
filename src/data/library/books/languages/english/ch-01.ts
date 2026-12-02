@@ -238,18 +238,18 @@ const svgPlacement = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 1
 ].join('')}</svg>`
 const svgHoursSpan = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" role="img" aria-label="The two guideline-hour spans compared: A1 to B1 and B2 to C2">${[
   T(60, 40, 'A1', 13, c11.ink),
-  Arow(80, 36, 190, 36, c11.amber, 3),
+  Arow(80, 36, 190, 36, c11.amber, 2),
   T(135, 24, '280 h', 12, c11.ink),
   T(210, 40, 'A2', 13, c11.ink),
-  Arow(230, 36, 330, 36, c11.amber, 3),
+  Arow(230, 36, 330, 36, c11.amber, 2),
   T(280, 24, '185 h', 12, c11.ink),
   T(350, 40, 'B1', 13, c11.ink),
   T(420, 70, 'span 1: 95 to 375 = 280 hours across three steps', 12, c11.tealInk, 'start'),
   T(60, 120, 'B2', 13, c11.ink),
-  Arow(80, 116, 300, 116, c11.orange, 3),
+  Arow(80, 116, 300, 116, c11.orange, 2),
   T(190, 104, '550 h', 12, c11.ink),
   T(320, 120, 'C1', 13, c11.ink),
-  Arow(340, 116, 460, 116, c11.orange, 3),
+  Arow(340, 116, 460, 116, c11.orange, 2),
   T(400, 104, '350 h', 12, c11.ink),
   T(480, 120, 'C2', 13, c11.ink),
   T(420, 150, 'span 2: 550 to 1,100 = 550 hours across two steps', 12, c11.tealInk, 'start'),
@@ -665,7 +665,7 @@ const selfTestTreeSvg = (): string => {
     parts.push(eng1BTxt(88, y + 23, r[1], 11.5, c11b.ink, 'start'))
     parts.push(eng1BTxt(88, y + 43, r[2], 11.5, c11b.mid, 'start'))
   })
-  parts.push(eng1BArrow(440, 24, 440, 380, c11b.teal, 2.5))
+  parts.push(eng1BArrow(440, 24, 440, 380, c11b.teal, 1.8))
   parts.push(eng1BBox(470, 40, 150, 64, c11b.paper, c11b.teal, 8))
   parts.push(eng1BTxt(545, 62, 'THE SCAN', 12, c11b.tealInk, 'middle', '700'))
   parts.push(eng1BTxt(545, 80, 'read the rows', 11, c11b.ink))

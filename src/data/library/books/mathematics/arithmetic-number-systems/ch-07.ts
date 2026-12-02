@@ -330,7 +330,7 @@ export const chapter07: Chapter = {
   <line x1="128" y1="231.0" x2="190" y2="231.0" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>
   <line x1="198" y1="225.0" x2="210" y2="237.0" stroke="#dc2626" stroke-width="2"/>
   <line x1="198" y1="237.0" x2="210" y2="225.0" stroke="#dc2626" stroke-width="2"/>
-  <line x1="274.0" y1="217" x2="274.0" y2="245" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="274.0" y1="217" x2="274.0" y2="245" stroke="#dc2626" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="274.0" y="262" font-size="11.5" text-anchor="middle" fill="#dc2626">not an object</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="338" y="235.5" font-size="12.5" fill="#dc2626" opacity="0.9">refused: b = 0</text>
 </svg>`,

@@ -40,18 +40,18 @@ const pf1Svg = (w: number, h: number, label: string, body: string | string[]): s
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf1Txt = (x: number, y: number, s: string, size = 13, color = c1.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f1}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf1Line = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 2.5, dash = ''): string =>
+const pf1Line = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf1Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pf1Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf1Arrow = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 2.5): string =>
+const pf1Arrow = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 1.8): string =>
   pf1Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 // F1 — the length ladder: log10(m) of each rung, mapped onto y = 580 -> 30 across the span 61.4 decades
 const rung = (y: number, label: string, val: string, fill: string): string[] => [
-  pf1Line(150, y, 430, y, c1.sep, 3),
+  pf1Line(150, y, 430, y, c1.sep, 2),
   pf1Box(150, y - 17, 280, 34, fill, c1.tealInk, 6),
   pf1Txt(172, y + 5, label, 13.5, c1.ink, 'start'),
   pf1Txt(424, y + 5, val, 12.5, c1.tealInk, 'end'),
@@ -208,7 +208,7 @@ export const lessonPf101: Lesson = {
       ] },
       { level: 'L3', questions: [
         { q: 'A satellite orbits at 400 km altitude. Place it on the length ladder relative to Earth\u2019s radius.', solution: ['Convert: 400 km $= 4 \\times 10^{5}\\ \\text{m}$.', 'Earth\u2019s mean radius is $6.37 \\times 10^{6}\\ \\text{m}$.', 'Check the ratio: $\\frac{6.37 \\times 10^{6}}{4 \\times 10^{5}} = 15.9$, so the orbit sits less than one order of magnitude above the surface.', 'Hence the satellite is only about 1.2 decades above the human scale and just under one decade below Earth\u2019s radius.'], answer: 'Just under one order of magnitude below Earth\u2019s radius ($\\approx 15.9\\times$ smaller)', figures: [{ caption: 'The satellite placed on the length ladder: two decades of context around the 400 km orbit', svg: pf1Svg(520, 200, 'Satellite orbit versus Earth radius on the length ladder', [
-        pf1Line(40, 150, 480, 150, c1.sep, 3),
+        pf1Line(40, 150, 480, 150, c1.sep, 2),
         pf1Box(120, 132, 120, 36, c1.paper, c1.tealInk, 6),
         pf1Txt(180, 155, 'human 1.7 m', 12, c1.ink, 'middle'),
         pf1Box(270, 132, 120, 36, c1.panel2, c1.amber, 6),
@@ -229,7 +229,7 @@ export const lessonPf101: Lesson = {
       ] },
       { level: 'L5', questions: [
         { q: 'Show that the mass ladder spans about 83 orders of magnitude.', solution: ['Ceiling: ordinary matter in the observable universe, about $10^{53}\\ \\text{kg}$.', 'Floor: the electron, $9.109 \\times 10^{-31}\\ \\text{kg}$.', 'Take the ratio: $\\frac{10^{53}}{9.109 \\times 10^{-31}} = 1.098 \\times 10^{83}$.', 'Hence $\\log_{10}(1.098 \\times 10^{83}) = 83.04$, about 83 orders.'], answer: 'About 83 orders of magnitude ($1.098 \\times 10^{83}$)', figures: [{ caption: 'The mass-ladder span audit: floor, ceiling and the 83-decade gap', svg: pf1Svg(520, 180, 'Mass ladder span from electron to universe matter', [
-        pf1Line(60, 130, 460, 130, c1.sep, 3),
+        pf1Line(60, 130, 460, 130, c1.sep, 2),
         pf1Circle(80, 130, 10, c1.teal),
         pf1Txt(80, 158, 'electron 9.109e-31 kg', 11, c1.ink, 'middle'),
         pf1Circle(440, 130, 10, c1.amber),
@@ -261,11 +261,11 @@ const pf2Svg = (w: number, h: number, label: string, body: string | string[]): s
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf2Txt = (x: number, y: number, s: string, size = 13, color = c2.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf2Line = (x1: number, y1: number, x2: number, y2: number, color = c2.ink, w = 2.5, dash = ''): string =>
+const pf2Line = (x1: number, y1: number, x2: number, y2: number, color = c2.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf2Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
-const pf2Arrow = (x1: number, y1: number, x2: number, y2: number, color = c2.ink, w = 2.5): string =>
+const pf2Arrow = (x1: number, y1: number, x2: number, y2: number, color = c2.ink, w = 1.8): string =>
   pf2Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 const constBox = (y: number, sym: string, val: string, unit: string, fill: string): string[] => [
@@ -273,7 +273,7 @@ const constBox = (y: number, sym: string, val: string, unit: string, fill: strin
   pf2Txt(48, y + 5, sym, 14, c2.ink, 'start', '700'),
   pf2Txt(196, y + 5, val, 12.5, c2.tealInk, 'end'),
   pf2Txt(216, y + 5, unit, 11.5, c2.ink, 'start'),
-  pf2Arrow(334, y, 408, y, c2.mid, 2.5),
+  pf2Arrow(334, y, 408, y, c2.mid, 1.8),
   pf2Box(412, y - 20, 238, 40, c2.paper, c2.amber, 6),
   pf2Txt(531, y + 5, unit.replace(/^-/, ''), 15, c2.amber, 'middle', '700'),
 ]
@@ -379,7 +379,7 @@ export const lessonPf102: Lesson = {
     { kind: 'callout', tone: 'warn', title: 'The kilogram trap', text: 'The kilogram is the only base unit whose name already contains a prefix: kilo-gram. The base unit is still the kilogram, and $1\\ \\text{kg} = 1000\\ \\text{g}$ — the gram is a prefixed unit, not the base. The safest route is always through grams: convert to grams, then to kilograms, and the factors write themselves. Converting masses therefore needs one extra step of care: $1\\ \\text{mg} = 10^{-6}\\ \\text{kg}$, not $10^{-3}$. Write the chain through grams and the trap never fires.' },
     { kind: 'figure', caption: 'The prefix ladder as a walk: six decades from quecto to quetta with the 2022 additions tagged.', svg: pf2Svg(640, 360, 'The SI prefix ladder from quecto 10^-30 to quetta 10^30', [
       pf2Txt(320, 26, 'The Prefix Ladder: sixty named decades', 15, c2.tealInk, 'middle', '700'),
-      pf2Line(320, 60, 320, 320, c2.sep, 4),
+      pf2Line(320, 60, 320, 320, c2.sep, 1.8),
       pf2Txt(335, 78, 'Q quetta  1e30', 13.5, c2.amber, 'start', '700'),
       pf2Txt(335, 108, 'R ronna   1e27  (CGPM 2022)', 13, c2.ink, 'start'),
       pf2Txt(335, 138, 'Y yotta   1e24', 13, c2.ink, 'start'),
@@ -444,12 +444,12 @@ export const lessonPf102: Lesson = {
       ] },
       { level: 'L5', questions: [
         { q: 'Light travels 1 m in 3.335641e-9 s. How far does light travel in 1 microsecond?', solution: ['Distance = speed x time: $299{,}792{,}458 \\times 10^{-6}\\ \\text{m}$.', 'Check: $299{,}792{,}458 \\times 0.000001 = 299.792458$.', 'Hence about $299.79\\ \\text{m}$ — light crosses three football fields in a microsecond.'], answer: '299.792458 m', figures: [{ caption: 'Light in a microsecond: the 299.792458 m journey on a school-scale map', svg: pf2Svg(520, 190, 'Light travels 299.792458 m in one microsecond', [
-        pf2Line(40, 140, 480, 140, c2.sep, 3),
+        pf2Line(40, 140, 480, 140, c2.sep, 2),
         pf2Box(40, 118, 120, 44, c2.paper, c2.tealInk, 6),
         pf2Txt(100, 145, 'start 0 m', 12, c2.ink, 'middle'),
         pf2Box(360, 118, 120, 44, c2.panel2, c2.amber, 6),
         pf2Txt(420, 145, '299.792458 m', 11.5, c2.amber, 'middle'),
-        pf2Arrow(160, 140, 360, 140, c2.mid, 2.5),
+        pf2Arrow(160, 140, 360, 140, c2.mid, 1.8),
         pf2Txt(260, 128, '1 microsecond of flight', 11.5, c2.tealInk, 'middle'),
         pf2Txt(260, 170, 'three football fields per microsecond', 11, c2.ink, 'middle'),
       ]) }] },
@@ -489,13 +489,13 @@ const pf3Svg = (w: number, h: number, label: string, body: string | string[]): s
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf3Txt = (x: number, y: number, s: string, size = 13, color = c3.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf3Line = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 2.5, dash = ''): string =>
+const pf3Line = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pf3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf3Arrow = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 2.5): string =>
+const pf3Arrow = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 1.8): string =>
   pf3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonPf103: Lesson = {
@@ -577,7 +577,7 @@ export const lessonPf103: Lesson = {
     { kind: 'figure', caption: 'The distance ladder beyond the solar system: four rungs on a logarithmic axis, with the parsec bridging the gap between the Sun\u2019s neighborhood and the light-year.', svg: pf3Svg(680, 340, 'Distance ladder from Earth-Moon to the Milky Way with the parsec bridge', [
       pf3Txt(340, 26, 'The Astronomical Distance Ladder', 16, c3.tealInk, 'middle', '700'),
       pf3Txt(340, 46, 'each rung about 3.5 to 4 decades above the last', 11.5, c3.ink, 'middle'),
-      pf3Line(60, 300, 640, 300, c3.sep, 3),
+      pf3Line(60, 300, 640, 300, c3.sep, 2),
       pf3Box(48, 170, 130, 44, c3.paper, c3.tealInk, 7),
       pf3Txt(113, 188, 'Earth to Moon', 12.5, c3.ink, 'middle', '700'),
       pf3Txt(113, 205, '3.844e8 m', 12, c3.tealInk, 'middle'),
@@ -590,11 +590,11 @@ export const lessonPf103: Lesson = {
       pf3Box(560, 170, 110, 44, c3.panel, c3.tealInk, 7),
       pf3Txt(615, 188, 'Milky Way', 12.5, c3.ink, 'middle', '700'),
       pf3Txt(615, 205, '9.4607e20 m', 12, c3.tealInk, 'middle'),
-      pf3Arrow(178, 192, 212, 192, c3.mid, 2.5),
+      pf3Arrow(178, 192, 212, 192, c3.mid, 1.8),
       pf3Txt(195, 180, 'x 3.9e2', 10.5, c3.ink, 'middle'),
-      pf3Arrow(342, 192, 408, 192, c3.mid, 2.5),
+      pf3Arrow(342, 192, 408, 192, c3.mid, 1.8),
       pf3Txt(375, 180, 'x 6.3e4', 10.5, c3.ink, 'middle'),
-      pf3Arrow(538, 192, 560, 192, c3.mid, 2.5),
+      pf3Arrow(538, 192, 560, 192, c3.mid, 1.8),
       pf3Txt(549, 180, 'x 1e5', 10.5, c3.ink, 'middle'),
       pf3Box(432, 92, 200, 40, c3.panel2, c3.amber, 7),
       pf3Txt(532, 108, 'parsec bridge', 12, c3.amber, 'middle', '700'),
@@ -615,7 +615,7 @@ export const lessonPf103: Lesson = {
     { kind: 'figure', caption: 'Eratosthenes\u2019 measurement: parallel noon rays, an overhead Sun at Syene, and a 7.2-degree shadow angle at Alexandria that divides the full circle fifty times.', svg: pf3Svg(640, 400, 'Eratosthenes geometry with parallel sun rays and the 7.2 degree shadow angle', [
       pf3Txt(320, 26, 'Two Cities, One Noon, One Angle', 16, c3.tealInk, 'middle', '700'),
       '<defs><clipPath id="pf3erato"><rect x="0" y="0" width="640" height="400"/></clipPath></defs>',
-      '<g clip-path="url(#pf3erato)">' + pf3Circle(320, 1080, 810, c3.paper, c3.tealInk, 2.5) + pf3Line(240, 262, 320, 560, c3.mid, 2, '6 5') + pf3Line(470, 244, 320, 560, c3.mid, 2, '6 5') + '</g>',
+      '<g clip-path="url(#pf3erato)">' + pf3Circle(320, 1080, 810, c3.paper, c3.tealInk, 1.8) + pf3Line(240, 262, 320, 560, c3.mid, 2, '6 5') + pf3Line(470, 244, 320, 560, c3.mid, 2, '6 5') + '</g>',
       pf3Line(240, 271, 240, 60, c3.amber, 2),
       pf3Line(470, 253, 470, 60, c3.amber, 2),
       pf3Arrow(240, 120, 240, 262, c3.amber, 2),
@@ -623,7 +623,7 @@ export const lessonPf103: Lesson = {
       pf3Txt(238, 106, 'parallel noon rays', 11.5, c3.amber, 'middle'),
       pf3Box(230, 200, 20, 62, c3.panel2, c3.amber, 3),
       pf3Txt(240, 196, 'pillar', 10.5, c3.amber, 'middle'),
-      pf3Line(240, 262, 204, 262, c3.ink, 3),
+      pf3Line(240, 262, 204, 262, c3.ink, 2),
       pf3Txt(212, 280, 'shadow', 10.5, c3.ink, 'middle'),
       pf3Box(455, 236, 30, 18, c3.panel, c3.tealInk, 3),
       pf3Txt(470, 232, 'the well, Sun overhead', 10.5, c3.tealInk, 'middle'),
@@ -632,7 +632,7 @@ export const lessonPf103: Lesson = {
       pf3Txt(450, 368, 'Earth\u2019s centre (off-map)', 10.5, c3.mid, 'start'),
       pf3Txt(196, 262, '7.2 deg', 12, c3.orange, 'middle', '700'),
       pf3Txt(320, 340, 'central angle between the cities = 7.2 deg = 360/50', 11.5, c3.orange, 'middle'),
-      pf3Arrow(262, 300, 448, 300, c3.tealInk, 2.5),
+      pf3Arrow(262, 300, 448, 300, c3.tealInk, 1.8),
       pf3Txt(355, 292, '5000 stadia apart', 11.5, c3.tealInk, 'middle'),
       pf3Txt(320, 384, '50 arcs of 7.2 deg close the circle: circumference = 50 x 5000 = 250,000 stadia', 11.5, c3.tealInk, 'middle'),
     ]) },
@@ -707,7 +707,7 @@ export const lessonPf103: Lesson = {
           pf3Box(200, 60, 120, 44, c3.paper, c3.tealInk, 7),
           pf3Txt(260, 78, 'second factor', 11, c3.ink, 'middle', '700'),
           pf3Txt(260, 95, '5 x 10^-4', 12, c3.tealInk, 'middle'),
-          pf3Arrow(140, 82, 200, 82, c3.mid, 2.5),
+          pf3Arrow(140, 82, 200, 82, c3.mid, 1.8),
           pf3Txt(170, 70, 'multiply', 10, c3.mid, 'middle'),
           pf3Box(340, 60, 160, 44, c3.panel, c3.tealInk, 7),
           pf3Txt(420, 78, 'mantissas: 6 x 5 = 30', 10.5, c3.ink, 'middle'),
@@ -718,7 +718,7 @@ export const lessonPf103: Lesson = {
       ] },
       { level: 'L6', questions: [
         { q: 'Both the 157.5 m and the 185 m stadion versions of Eratosthenes are quoted. Recompute both shortfalls and argue which stadion his sources more plausibly used.', solution: ['157.5 m version: $250{,}000 \\times 157.5 = 39{,}375\\ \\text{km}$; shortfall $\\frac{40{,}075 - 39{,}375}{40{,}075} = 1.75\\%$.', '185 m version: $250{,}000 \\times 185 = 46{,}250\\ \\text{km}$; overshoot $\\frac{46{,}250 - 40{,}075}{40{,}075} = 15.4\\%$.', 'Now, the caravan pace and the bematists\u2019 stride are the chain\u2019s weakest links, and a 1.7 percent miss needs no luck while a 15.4 percent miss needs a systematic error elsewhere.', 'Hence the 157.5 m stadion is the more plausible reconstruction — though honesty keeps both on the table, since the stadion\u2019s true value is not independently pinned.'], answer: '1.7 percent short versus 15.4 percent over; the 157.5 m stadion fits better', figures: [{ caption: 'The Eratosthenes ratio map: two stadion reconstructions against the modern circumference', svg: pf3Svg(540, 190, 'Eratosthenes ratio map comparing the two stadion reconstructions', [
-          pf3Line(60, 150, 500, 150, c3.sep, 3),
+          pf3Line(60, 150, 500, 150, c3.sep, 2),
           pf3Box(90, 118, 110, 30, c3.panel, c3.tealInk, 6),
           pf3Txt(145, 138, '157.5 m stadion', 10.5, c3.ink, 'middle'),
           pf3Box(240, 118, 110, 30, c3.paper, c3.tealInk, 6),
@@ -748,13 +748,13 @@ const pf4Svg = (w: number, h: number, label: string, body: string | string[]): s
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf4Txt = (x: number, y: number, s: string, size = 13, color = c4.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f4}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf4Line = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 2.5, dash = ''): string =>
+const pf4Line = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf4Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pf4Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf4Arrow = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 2.5): string =>
+const pf4Arrow = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 1.8): string =>
   pf4Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonPf104: Lesson = {
@@ -790,11 +790,11 @@ export const lessonPf104: Lesson = {
     { kind: 'para', text: 'One worked height shows the tool at work. Stand 30 m from a tree and sight its top: the elevation angle from the ground line to the sight line is $36.87^{\\circ}$ — the 3-4-5 angle. The tree, the sight line and the ground form a right triangle whose adjacent side is the 30 m you paced and whose opposite side is the height you want. The tangent ratio hands it over: $\\tan 36.87^{\\circ} = 0.75 = \\frac{h}{30}$, so $h = 30 \\times 0.75 = 22.5\\ \\text{m}$. Three quantities entered — an angle, a distance, a ratio — and an unclimbable height came out, exactly.' },
     { kind: 'figure', caption: 'The 3-4-5 indirect-height triangle: a 30 m pace and a 36.87-degree sight angle return a 22.5 m tree, with the 0.75 ratio doing the work.', svg: pf4Svg(620, 380, 'Indirect height measurement with the 3-4-5 right triangle', [
       pf4Txt(310, 26, 'One Angle, One Pace, One Height', 16, c4.tealInk, 'middle', '700'),
-      pf4Line(80, 320, 480, 320, c4.ink, 3),
-      pf4Line(480, 320, 480, 95, c4.green, 5),
+      pf4Line(80, 320, 480, 320, c4.ink, 2),
+      pf4Line(480, 320, 480, 95, c4.green, 1.8),
       pf4Circle(478, 88, 9, c4.mid),
       pf4Txt(500, 100, 'treetop', 11.5, c4.green, 'start'),
-      pf4Line(80, 320, 480, 95, c4.amber, 2.5),
+      pf4Line(80, 320, 480, 95, c4.amber, 1.8),
       pf4Txt(300, 190, 'sight line (hypotenuse 37.5 m)', 12, c4.amber, 'middle'),
       pf4Txt(280, 342, 'ground: 30 m paced from the observer', 12, c4.ink, 'middle'),
       pf4Txt(497, 210, 'tree 22.5 m', 12, c4.green, 'start', '700'),
@@ -848,7 +848,7 @@ pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
       pf4Line(60, 250, 60, 70, c4.ink, 2),
       pf4Txt(180, 274, 't (s)', 11.5, c4.ink, 'middle'),
       pf4Txt(46, 160, 'x (m)', 11.5, c4.ink, 'middle'),
-      pf4Line(60, 250, 300, 90, c4.teal, 3),
+      pf4Line(60, 250, 300, 90, c4.teal, 2),
       pf4Circle(120, 210, 4, c4.teal), pf4Circle(180, 170, 4, c4.teal), pf4Circle(240, 130, 4, c4.teal),
       pf4Line(180, 170, 240, 170, c4.mid, 2, '5 4'),
       pf4Line(240, 170, 240, 130, c4.mid, 2, '5 4'),
@@ -859,13 +859,13 @@ pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
       pf4Line(380, 250, 380, 70, c4.ink, 2),
       pf4Txt(510, 274, 't (s)', 11.5, c4.ink, 'middle'),
       pf4Txt(366, 160, 'x (m)', 11.5, c4.ink, 'middle'),
-      pf4Line(380, 250, 460, 250, c4.orange, 3.5),
-      pf4Line(460, 250, 480, 226, c4.orange, 3.5),
-      pf4Line(480, 226, 500, 178, c4.orange, 3.5),
-      pf4Line(500, 178, 520, 106, c4.orange, 3.5),
+      pf4Line(380, 250, 460, 250, c4.orange, 2),
+      pf4Line(460, 250, 480, 226, c4.orange, 2),
+      pf4Line(480, 226, 500, 178, c4.orange, 2),
+      pf4Line(500, 178, 520, 106, c4.orange, 2),
       pf4Line(380, 250, 530, 178, c4.mid, 2, '6 4'),
       pf4Txt(445, 205, 'secant 0-2 s: avg 6 m/s', 10, c4.mid, 'middle'),
-      pf4Line(452, 176, 585, 65, c4.amber, 2.5),
+      pf4Line(452, 176, 585, 65, c4.amber, 1.8),
       pf4Circle(480, 122, 4.5, c4.amber),
       pf4Txt(565, 100, 'tangent at 2 s: 12 m/s', 10, c4.amber, 'middle'),
       pf4Txt(510, 300, 'the tangent steepens as the curve bends', 11, c4.tealInk, 'middle'),
@@ -953,16 +953,16 @@ pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
       ] },
       { level: 'L5', questions: [
         { q: 'Show the full similar-triangle scaling from the 3-4-5 anchor to the 8 m flagpole problem, with a diagram.', solution: ['Split: the anchor triangle is 3-4-5 with $\\tan\\theta = \\frac{3}{4} = 0.75$.', 'Take: the flagpole triangle has adjacent 8 m, so the scale factor is $\\frac{8}{4} = 2$.', 'Now, every side doubles: opposite $3 \\times 2 = 6\\ \\text{m}$, hypotenuse $5 \\times 2 = 10\\ \\text{m}$.', 'Hence the ratio survived the scaling untouched — $\\tan\\theta = 0.75$ still — and the height fell out as 6 m.'], answer: 'Scale factor 2: the 6-8-10 triangle, height 6 m, ratio 0.75 unchanged', figures: [{ caption: 'The similar-triangle scaling map: one anchor angle, two baselines, one unchanged ratio', svg: pf4Svg(520, 200, 'Similar triangles scaling map from the 3-4-5 anchor to the flagpole triangle', [
-          pf4Line(60, 150, 200, 150, c4.ink, 2.5),
-          pf4Line(200, 150, 200, 100, c4.green, 4),
+          pf4Line(60, 150, 200, 150, c4.ink, 1.8),
+          pf4Line(200, 150, 200, 100, c4.green, 1.8),
           pf4Line(60, 150, 200, 100, c4.amber, 2),
           pf4Txt(130, 168, '3-4-5 anchor', 11, c4.ink, 'middle'),
           pf4Txt(240, 122, 'tan = 3/4 = 0.75', 11.5, c4.orange, 'middle', '700'),
           pf4Arrow(215, 138, 265, 138, c4.mid, 2),
           pf4Txt(240, 108, 'scale x2', 10, c4.mid, 'middle'),
-          pf4Line(265, 170, 465, 170, c4.ink, 2.5),
-          pf4Line(465, 170, 465, 70, c4.green, 4.5),
-          pf4Line(265, 170, 465, 70, c4.amber, 2.5),
+          pf4Line(265, 170, 465, 170, c4.ink, 1.8),
+          pf4Line(465, 170, 465, 70, c4.green, 1.8),
+          pf4Line(265, 170, 465, 70, c4.amber, 1.8),
           pf4Txt(365, 188, '6-8-10 flagpole triangle', 11, c4.ink, 'middle'),
           pf4Txt(482, 120, '6 m', 11.5, c4.green, 'start', '700'),
           pf4Txt(365, 60, 'tan still 0.75', 11.5, c4.tealInk, 'middle', '700'),
@@ -973,13 +973,13 @@ pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
         { q: 'On x = 3t\u00b2, argue from the pinned numbers why the tangent at 2 s is the better representative of the motion at that instant than the 0-to-2 secant.', solution: ['Split: the secant averages a whole interval; the tangent speaks for one instant.', 'Take: the interval\\u2019s average is $\\frac{12 - 0}{2} = 6\\ \\text{m/s}$, blending the slow start with the fast finish.', 'Now, at the 2 s mark itself the curve\\u2019s steepness is $6t = 12\\ \\text{m/s}$ \\u2014 twice the interval average.', 'Check: the average of 0-to-1 and 1-to-2 secants (3 and 9) is 6, confirming the blend.', 'Hence the tangent is the motion\u2019s truth AT the point; the secant is the interval\\u2019s bookkeeping \\u2014 12 versus 6, both honest, different questions.'], answer: 'The tangent carries the instant (12 m/s); the secant averages the interval (6 m/s)', figures: [{ caption: 'Secant versus tangent on x = 3t\u00b2: the interval average and the instant truth, 6 against 12', svg: pf4Svg(520, 210, 'Secant versus tangent mini graph on the 3t-squared curve', [
           pf4Line(60, 160, 480, 160, c4.ink, 2),
           pf4Line(60, 160, 60, 40, c4.ink, 2),
-          pf4Line(60, 160, 140, 160, c4.orange, 3),
-          pf4Line(140, 160, 175, 128, c4.orange, 3),
-          pf4Line(175, 128, 210, 64, c4.orange, 3),
+          pf4Line(60, 160, 140, 160, c4.orange, 2),
+          pf4Line(140, 160, 175, 128, c4.orange, 2),
+          pf4Line(175, 128, 210, 64, c4.orange, 2),
           pf4Txt(270, 145, 'x = 3t\u00b2', 12, c4.orange, 'middle', '700'),
           pf4Line(60, 160, 230, 112, c4.mid, 2, '6 4'),
           pf4Txt(205, 176, 'secant: avg 6 m/s', 10.5, c4.mid, 'middle'),
-          pf4Line(158, 128, 305, 40, c4.amber, 2.5),
+          pf4Line(158, 128, 305, 40, c4.amber, 1.8),
           pf4Circle(210, 64, 4.5, c4.amber),
           pf4Txt(330, 55, 'tangent: 12 m/s at 2 s', 10.5, c4.amber, 'middle'),
           pf4Txt(270, 195, 'both slopes honest \\u2014 different questions', 10.5, c4.tealInk, 'middle'),
@@ -1002,13 +1002,13 @@ const pf05Svg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf05Txt = (x: number, y: number, s: string, size = 13, color = c05.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f05}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf05Line = (x1: number, y1: number, x2: number, y2: number, color = c05.ink, w = 2.5, dash = ''): string =>
+const pf05Line = (x1: number, y1: number, x2: number, y2: number, color = c05.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf05Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pf05Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf05Arrow = (x1: number, y1: number, x2: number, y2: number, color = c05.ink, w = 2.5): string =>
+const pf05Arrow = (x1: number, y1: number, x2: number, y2: number, color = c05.ink, w = 1.8): string =>
   pf05Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonPf105: Lesson = {
@@ -1069,10 +1069,10 @@ export const lessonPf105: Lesson = {
       pf05Box(50, 118, 110, 44, c05.paper, c05.tealInk, 7),
       pf05Txt(105, 136, 'Claim', 13, c05.ink, 'middle', '700'),
       pf05Txt(105, 152, 'T as sqrt L', 10, c05.tealInk, 'middle'),
-      pf05Arrow(378, 76, 498, 112, c05.mid, 2.5),
-      pf05Arrow(548, 166, 515, 230, c05.mid, 2.5),
-      pf05Arrow(410, 258, 230, 258, c05.mid, 2.5),
-      pf05Arrow(162, 232, 112, 168, c05.mid, 2.5),
+      pf05Arrow(378, 76, 498, 112, c05.mid, 1.8),
+      pf05Arrow(548, 166, 515, 230, c05.mid, 1.8),
+      pf05Arrow(410, 258, 230, 258, c05.mid, 1.8),
+      pf05Arrow(162, 232, 112, 168, c05.mid, 1.8),
       pf05Line(108, 114, 262, 68, c05.amber, 2, '5 4'),
       pf05Circle(262, 68, 3.5, c05.amber),
       pf05Txt(185, 82, 'Test', 11, c05.amber, 'middle', '700'),
@@ -1099,7 +1099,7 @@ export const lessonPf105: Lesson = {
     { kind: 'figure', caption: 'Left: the inquiry\u2019s two pendulums on strings of honest 4:1 ratio — the 1.0 m string swinging with period 2.006 s, the 0.25 m string with 1.003 s. Right: both readings on a T-versus-L graph, with the square-root curve passing through the two points.', svg: pf05Svg(680, 340, 'Two pendulums of length 1.0 metre and 0.25 metre with periods 2.006 and 1.003 seconds, beside a T-versus-L scatter with the square-root curve through both data points', [
       pf05Txt(340, 24, 'The Pendulum Pair and Its Graph', 15, c05.tealInk, 'middle', '700'),
       pf05Txt(150, 56, 'one stopwatch, two strings', 11, c05.ink, 'middle'),
-      pf05Line(55, 78, 245, 78, c05.sep, 4),
+      pf05Line(55, 78, 245, 78, c05.sep, 1.8),
       pf05Circle(110, 78, 3, c05.ink),
       pf05Circle(200, 78, 3, c05.ink),
       pf05Line(110, 78, 110, 258, c05.ink, 1.8),
@@ -1133,18 +1133,18 @@ export const lessonPf105: Lesson = {
       pf05Line(603, 96, 603, 272, c05.sep, 1.5, '3 4'),
       pf05Line(428, 184, 472, 184, c05.sep, 1.5, '3 4'),
       pf05Line(472, 184, 472, 272, c05.sep, 1.5, '3 4'),
-      pf05Line(428, 272, 446, 217, c05.mid, 2.5),
-      pf05Line(446, 217, 463, 194, c05.mid, 2.5),
-      pf05Line(463, 194, 481, 176, c05.mid, 2.5),
-      pf05Line(481, 176, 498, 161, c05.mid, 2.5),
-      pf05Line(498, 161, 516, 148, c05.mid, 2.5),
-      pf05Line(516, 148, 533, 136, c05.mid, 2.5),
-      pf05Line(533, 136, 551, 125, c05.mid, 2.5),
-      pf05Line(551, 125, 568, 115, c05.mid, 2.5),
-      pf05Line(568, 115, 586, 106, c05.mid, 2.5),
-      pf05Line(586, 106, 603, 96, c05.mid, 2.5),
-      pf05Line(603, 96, 620, 88, c05.mid, 2.5),
-      pf05Line(620, 88, 638, 80, c05.mid, 2.5),
+      pf05Line(428, 272, 446, 217, c05.mid, 1.8),
+      pf05Line(446, 217, 463, 194, c05.mid, 1.8),
+      pf05Line(463, 194, 481, 176, c05.mid, 1.8),
+      pf05Line(481, 176, 498, 161, c05.mid, 1.8),
+      pf05Line(498, 161, 516, 148, c05.mid, 1.8),
+      pf05Line(516, 148, 533, 136, c05.mid, 1.8),
+      pf05Line(533, 136, 551, 125, c05.mid, 1.8),
+      pf05Line(551, 125, 568, 115, c05.mid, 1.8),
+      pf05Line(568, 115, 586, 106, c05.mid, 1.8),
+      pf05Line(586, 106, 603, 96, c05.mid, 1.8),
+      pf05Line(603, 96, 620, 88, c05.mid, 1.8),
+      pf05Line(620, 88, 638, 80, c05.mid, 1.8),
       pf05Circle(603, 96, 5.5, c05.amber, c05.paper, 1.5),
       pf05Circle(472, 184, 5.5, c05.amber, c05.paper, 1.5),
       pf05Txt(596, 82, 'T = 2.006 s', 10.5, c05.amber, 'end', '700'),
@@ -1208,7 +1208,7 @@ export const lessonPf105: Lesson = {
           pf05Txt(415, 66, 'pendulum 2', 11, c05.ink, 'middle', '700'),
           pf05Txt(415, 82, 'L = 1.0 m', 11.5, c05.tealInk, 'middle'),
           pf05Txt(415, 98, 'T = 2.006 s', 11.5, c05.tealInk, 'middle'),
-          pf05Arrow(185, 77, 335, 77, c05.mid, 2.5),
+          pf05Arrow(185, 77, 335, 77, c05.mid, 1.8),
           pf05Txt(260, 64, 'length x 4', 10.5, c05.ink, 'middle'),
           pf05Txt(260, 94, 'period x 2', 10.5, c05.amber, 'middle', '700'),
           pf05Box(105, 120, 310, 42, c05.panel2, c05.amber, 7),
@@ -1223,13 +1223,13 @@ export const lessonPf105: Lesson = {
           pf05Txt(260, 24, 'One Reading, One Range', 13, c05.tealInk, 'middle', '700'),
           pf05Txt(260, 44, 'the stopwatch reads 2.0 s', 11.5, c05.ink, 'middle', '700'),
           pf05Box(160, 52, 200, 40, c05.panel, c05.amber, 4),
-          pf05Line(260, 52, 260, 92, c05.amber, 2.5),
+          pf05Line(260, 52, 260, 92, c05.amber, 1.8),
           pf05Circle(266, 72, 6, c05.green, c05.paper, 1.5),
           pf05Txt(280, 76, 'true 2.006 s', 11, c05.green, 'start', '700'),
           pf05Txt(152, 76, '\u00b1 0.1 s', 11, c05.amber, 'end', '700'),
           pf05Line(160, 92, 160, 104, c05.amber, 1.5, '3 3'),
           pf05Line(360, 92, 360, 104, c05.amber, 1.5, '3 3'),
-          pf05Line(50, 110, 470, 110, c05.sep, 3),
+          pf05Line(50, 110, 470, 110, c05.sep, 2),
           pf05Line(60, 104, 60, 116, c05.ink, 2),
           pf05Line(160, 104, 160, 116, c05.ink, 2),
           pf05Line(260, 104, 260, 116, c05.ink, 2),
@@ -1272,13 +1272,13 @@ const pfRSvg = (w: number, h: number, label: string, body: string | string[]): s
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pfRTxt = (x: number, y: number, s: string, size = 13, color = cR.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fR}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pfRLine = (x1: number, y1: number, x2: number, y2: number, color = cR.ink, w = 2.5, dash = ''): string =>
+const pfRLine = (x1: number, y1: number, x2: number, y2: number, color = cR.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pfRBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pfRCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pfRArrow = (x1: number, y1: number, x2: number, y2: number, color = cR.ink, w = 2.5): string =>
+const pfRArrow = (x1: number, y1: number, x2: number, y2: number, color = cR.ink, w = 1.8): string =>
   pfRLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 // F1 — the unit map: five lesson boxes converge on 1.R; one dashed arrow opens chapter 2
@@ -1314,7 +1314,7 @@ const unitMapSvg = pfRSvg(720, 360, 'Chapter 1 unit map: five lessons converge o
   pfRBox(250, 222, 220, 58, cR.panel2, cR.amber, 8),
   pfRTxt(360, 246, '1.R Unit Review', 14, cR.amber, 'middle', '700'),
   pfRTxt(360, 266, 'five lessons, one spine', 11, cR.ink, 'middle'),
-  pfRLine(360, 280, 360, 306, cR.amber, 2.5, '6 4'),
+  pfRLine(360, 280, 360, 306, cR.amber, 1.8, '6 4'),
   pfRCircle(360, 306, 3.5, cR.amber),
   pfRBox(230, 310, 260, 42, cR.white, cR.mid, 8),
   pfRTxt(360, 326, 'CHAPTER 2', 10, cR.mid, 'middle', '700'),
@@ -1351,7 +1351,7 @@ const prefixHopSvg = pfRSvg(520, 190, 'Prefix hop conversion map: 45 nanometres 
 const ladderSpanSvg = pfRSvg(520, 190, 'Length ladder floor and ceiling rungs sixty-one decades apart', [
   pfRTxt(260, 24, 'Counting the length ladder', 13, cR.tealInk, 'middle', '700'),
   pfRTxt(260, 46, '4.4e26 / 1.616e-35 = 2.72e61 -> log10 = 61.4', 11.5, cR.amber, 'middle'),
-  pfRLine(50, 140, 470, 140, cR.sep, 3),
+  pfRLine(50, 140, 470, 140, cR.sep, 2),
   pfRCircle(90, 140, 10, cR.teal),
   pfRTxt(90, 166, 'Planck 1.616e-35 m', 11, cR.ink, 'middle'),
   pfRCircle(430, 140, 10, cR.amber),

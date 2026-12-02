@@ -146,7 +146,7 @@ function cf31PowersSvg(): string {
     const bx = x0 + n * stride
     const h = (n + 1) * unit
     const isMile = milestones.includes(n)
-    s.push(`<rect x="${bx}" y="${base - h}" width="${barW}" height="${h}" rx="3" fill="${isMile ? c31.panelA : c31.white}" stroke="${isMile ? c31.accent : c31.struct}" stroke-width="${isMile ? 2.5 : 2}"/>`)
+    s.push(`<rect x="${bx}" y="${base - h}" width="${barW}" height="${h}" rx="3" fill="${isMile ? c31.panelA : c31.white}" stroke="${isMile ? c31.accent : c31.struct}" stroke-width="${isMile ? 1.8 : 2}"/>`)
     s.push(cf31T(bx + barW / 2, base - h - 6, 9.5, c31.tealInk, 'middle', `2^${n}`))
   }
   s.push(`<line x1="${x0}" y1="${base}" x2="${x0 + 20 * stride + barW}" y2="${base}" stroke="${c31.ink}" stroke-width="2"/>`)
@@ -1037,7 +1037,7 @@ function cf32AlphabetsLadderSvg(): string {
     r.digits.split('').forEach((d, k) => {
       const cx = cellsX0 + k * (cellW + gap)
       const isLetter = d >= 'A'
-      s.push(`<rect x="${cx}" y="${rowTop}" width="${cellW}" height="${cellH}" rx="6" fill="${isLetter ? '#ffedd5' : '#ffffff'}" stroke="${isLetter ? '#ea580c' : '#16a34a'}" stroke-width="${isLetter ? 2.5 : 2}"/>`)
+      s.push(`<rect x="${cx}" y="${rowTop}" width="${cellW}" height="${cellH}" rx="6" fill="${isLetter ? '#ffedd5' : '#ffffff'}" stroke="${isLetter ? '#ea580c' : '#16a34a'}" stroke-width="${isLetter ? 1.8 : 2}"/>`)
       s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${rowTop + cellH / 2 + 5}" text-anchor="middle" font-size="14" font-weight="${isLetter ? 'bold' : 'normal'}" fill="#166534">${d}</text>`)
     })
   })
@@ -1098,7 +1098,7 @@ function cf32WitnessSvg(): string {
     r.digits.forEach((d, k) => {
       const cx = cellsX0 + k * (cellW + gap)
       const isLetter = d >= 'A'
-      s.push(`<rect x="${cx}" y="${rowTop}" width="${cellW}" height="${cellH}" rx="7" fill="${isLetter ? '#ffedd5' : '#ffffff'}" stroke="${isLetter ? '#ea580c' : '#16a34a'}" stroke-width="${isLetter ? 2.5 : 2}"/>`)
+      s.push(`<rect x="${cx}" y="${rowTop}" width="${cellW}" height="${cellH}" rx="7" fill="${isLetter ? '#ffedd5' : '#ffffff'}" stroke="${isLetter ? '#ea580c' : '#16a34a'}" stroke-width="${isLetter ? 1.8 : 2}"/>`)
       s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${rowTop + cellH / 2 + 5.5}" text-anchor="middle" font-size="16" font-weight="${isLetter ? 'bold' : 'normal'}" fill="#166534">${d}</text>`)
       s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${rowTop + cellH + 14}" text-anchor="middle" font-size="10.5" fill="#0f766e">${r.weights[k]}</text>`)
     })
@@ -2344,8 +2344,8 @@ function cf33PlacematSvg(): string {
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A sketch of a diner placemat from September 1992 carrying the four UTF-8 class rows: 0xxxxxxx for one byte ASCII unchanged, 110xxxxx followed by 10xxxxxx for two bytes, 1110xxxx with two continuation bytes for three bytes, and 11110xxx with three continuation bytes for four bytes. Two coffee-cup rings stain the corner. The note says Ken Thompson and Rob Pike sketched these rows in a New Jersey diner, the FSS-UTF proposal followed within days, and no placemat survives.">`)
   s.push(`<rect x="${matX}" y="${matY}" width="${matW}" height="${matH}" rx="14" fill="${c33.paper}" stroke="${c33.ink}" stroke-width="2"/>`)
   s.push(`<rect x="${matX + 7}" y="${matY + 7}" width="${matW - 14}" height="${matH - 14}" rx="10" fill="none" stroke="${c33.ink}" stroke-width="1.4"/>`)
-  s.push(`<circle cx="${ringCx}" cy="${ringCy}" r="${ringR}" fill="none" stroke="${c33.faint}" stroke-width="2.5"/>`)
-  s.push(`<circle cx="${ringCx - 14}" cy="${ringCy + 12}" r="15" fill="none" stroke="${c33.faint}" stroke-width="2.5"/>`)
+  s.push(`<circle cx="${ringCx}" cy="${ringCy}" r="${ringR}" fill="none" stroke="${c33.faint}" stroke-width="1.8"/>`)
+  s.push(`<circle cx="${ringCx - 14}" cy="${ringCy + 12}" r="15" fill="none" stroke="${c33.faint}" stroke-width="1.8"/>`)
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${titleY}" font-size="12" text-anchor="middle" letter-spacing="2" font-weight="bold" fill="${c33.teal}">A DINER PLACEMAT, SEPTEMBER 1992</text>`)
   rows.forEach((r, ri) => {
     const y = rowY0 + ri * rowStep
@@ -2441,7 +2441,7 @@ function cf33AddSixSvg(): string {
       r.cells.forEach((cell, k) => {
         const cx = k === 0 ? c1 : c2
         const stroke = r.kind === 'bad' && k === 1 ? c33.warn : r.kind === 'good' ? c33.struct : c33.tealInk
-        const sw = r.kind === 'bad' && k === 1 ? 2.6 : 2
+        const sw = r.kind === 'bad' && k === 1 ? 1.8 : 2
         s.push(`<rect x="${cx}" y="${y}" width="${cellW}" height="${cellH}" rx="6" fill="${r.kind === 'good' ? c33.panelA : c33.white}" stroke="${stroke}" stroke-width="${sw}"/>`)
         s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + cellW / 2}" y="${y + 22}" font-size="13" text-anchor="middle" font-weight="${r.kind === 'good' ? 'bold' : 'normal'}" fill="${c33.ink}">${cell}</text>`)
       })
@@ -2534,7 +2534,7 @@ function cf33BitFlipSvg(): string {
     bits.forEach((b, k) => {
       const bx = x0 + k * stride
       const hot = k === 1
-      s.push(`<rect x="${bx}" y="${y}" width="${bitW}" height="${bitH}" rx="7" fill="${hot ? c33.panelA : c33.white}" stroke="${hot ? c33.accent : c33.struct}" stroke-width="${hot ? 2.6 : 2}"/>`)
+      s.push(`<rect x="${bx}" y="${y}" width="${bitW}" height="${bitH}" rx="7" fill="${hot ? c33.panelA : c33.white}" stroke="${hot ? c33.accent : c33.struct}" stroke-width="${hot ? 1.8 : 2}"/>`)
       s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + bitW / 2}" y="${y + 24}" font-size="16" text-anchor="middle" font-weight="${hot ? 'bold' : 'normal'}" fill="${c33.ink}">${b}</text>`)
     })
   }
@@ -6356,7 +6356,7 @@ function cf37F1WeightGridSvg(): string {
     const isLive = bits[i] === '1'
     if (isLive) live.push(w)
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${weightY}" text-anchor="middle" font-size="10.5" fill="${C37.tealInk}">${w}</text>`)
-    s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="8" fill="${isLive ? C37.panelA : C37.white}" stroke="${isLive ? C37.accent : C37.struct}" stroke-width="${isLive ? 2.5 : 2}"/>`)
+    s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="8" fill="${isLive ? C37.panelA : C37.white}" stroke="${isLive ? C37.accent : C37.struct}" stroke-width="${isLive ? 1.8 : 2}"/>`)
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${cellY + ch / 2 + 7}" text-anchor="middle" font-size="20" font-weight="${isLive ? 'bold' : 'normal'}" fill="${C37.ink}">${bits[i]}</text>`)
   }
   for (let i = 0; i < n; i++) {
@@ -6496,7 +6496,7 @@ function cf37F4MirrorSvg(): string {
     H,
     'The mirror diagram. A central circle holds the number 45, where both roads meet. On the left, lesson 3.6, the division ladder: six rows divide 45 by 2, then 22, 11, 5, 2 and 1 by 2, each with a small chip recording the remainder 1, 0, 1, 1, 0, 1; an arrow points downward and a note says the chips collected bottom to top spell 101101. On the right, lesson 3.7, the weight sum: six rows read the bits 1, 0, 1, 1, 0, 1, keeping the weights 32, 8, 4 and 1 in chips; an arrow points upward to the strip 32 + 8 + 4 + 1, which meets the same 45. A closing line states one theorem, two directions.',
   )
-  s.push(`<circle cx="380" cy="90" r="34" fill="${C37.paper}" stroke="${C37.struct}" stroke-width="2.5"/>`)
+  s.push(`<circle cx="380" cy="90" r="34" fill="${C37.paper}" stroke="${C37.struct}" stroke-width="1.8"/>`)
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="98" text-anchor="middle" font-size="24" font-weight="bold" fill="${C37.ink}">45</text>`)
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="142" text-anchor="middle" font-size="9" fill="${C37.teal}">both roads meet at the same number</text>`)
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="40" text-anchor="middle" font-size="12" font-weight="bold" fill="${C37.teal}">lesson 3.6 — the division ladder</text>`)
@@ -6619,7 +6619,7 @@ function cf37SFWeightGrid85Svg(): string {
     const isLive = bits[i] === '1'
     if (isLive) live.push(w)
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="48" text-anchor="middle" font-size="9.5" fill="${C37.tealInk}">${w}</text>`)
-    s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="7" fill="${isLive ? C37.panelA : C37.white}" stroke="${isLive ? C37.accent : C37.struct}" stroke-width="${isLive ? 2.5 : 2}"/>`)
+    s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="7" fill="${isLive ? C37.panelA : C37.white}" stroke="${isLive ? C37.accent : C37.struct}" stroke-width="${isLive ? 1.8 : 2}"/>`)
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${cellY + ch / 2 + 6}" text-anchor="middle" font-size="16" font-weight="${isLive ? 'bold' : 'normal'}" fill="${C37.ink}">${bits[i]}</text>`)
     if (isLive) s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="122" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${C37.accent}">+${w}</text>`)
   }
@@ -6792,7 +6792,7 @@ function cf37SFPoint01Svg(): string {
   fracs.forEach((f, j) => {
     const x = x0 + 84 + j * pitch
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="48" text-anchor="middle" font-size="10" fill="${C37.tealInk}">${f.w}</text>`)
-    s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="8" fill="${f.live ? C37.panelA : C37.white}" stroke="${f.live ? C37.accent : C37.struct}" stroke-width="${f.live ? 2.5 : 2}"/>`)
+    s.push(`<rect x="${x}" y="${cellY}" width="${cw}" height="${ch}" rx="8" fill="${f.live ? C37.panelA : C37.white}" stroke="${f.live ? C37.accent : C37.struct}" stroke-width="${f.live ? 1.8 : 2}"/>`)
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="${cellY + ch / 2 + 7}" text-anchor="middle" font-size="18" font-weight="${f.live ? 'bold' : 'normal'}" fill="${C37.ink}">${f.d}</text>`)
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="122" text-anchor="middle" font-size="10" font-weight="${f.live ? 'bold' : 'normal'}" fill="${f.live ? C37.accent : C37.mid}">${f.live ? f.w : '-'}</text>`)
   })
@@ -8527,7 +8527,7 @@ function cf3RPipelineSvg(): string {
     s.push(cf3RBox(x, railY, nodeW, nodeH, i % 2 === 0 ? c3R.white : c3R.paper, c3R.struct))
     s.push(cf3RTxt(cx, railY + 20, 12.5, c3R.ink, nd.top, 'bold'))
     s.push(cf3RTxt(cx, railY + 36, 9.5, c3R.tealInk, nd.sub))
-    if (i < 4) s.push(cf3RArrow(x + nodeW + 2, railMid, x + nodeW + gap - 2, railMid, c3R.mid, 2.2))
+    if (i < 4) s.push(cf3RArrow(x + nodeW + 2, railMid, x + nodeW + gap - 2, railMid, c3R.mid, 1.8))
     // the lesson chip directly beneath its artifact
     s.push(cf3RBox(x, chipY, nodeW, chipH, c3R.panelA, c3R.accent, 8))
     s.push(cf3RTxt(cx, chipY + 14, 9.5, c3R.ink, chips[i].n, 'bold'))
@@ -8654,7 +8654,7 @@ function cf3RRateSvg(): string {
     s.push(cf3RTxt(x + boxW / 2, boxY + 58, 11.5, c3R.accent, b.l3, 'bold'))
     if (i < 2) {
       const midY = boxY + boxH / 2
-      arrowParts.push(cf3RArrow(x + boxW + 3, midY, x + boxW + gap - 3, midY, c3R.conn, 2.4))
+      arrowParts.push(cf3RArrow(x + boxW + 3, midY, x + boxW + gap - 3, midY, c3R.conn, 1.8))
       arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY - 10, 10.5, c3R.conn, i === 0 ? '\u00d7 8' : '\u00f7 128,000', 'bold'))
       arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY + 18, 9, c3R.tealInk, i === 0 ? 'bits per byte' : 'the MP3 rate'))
     }
@@ -8759,7 +8759,7 @@ function cf3RLadderSvg(): string {
       s.push(cf3RArrow(ax, by + rowH + 1, ax, by + rowH + gap - 1, c3R.mid, 1.8))
     }
   })
-  s.push(cf3RArrow(readX, lastCy, readX, firstCy - 6, c3R.conn, 2.4))
+  s.push(cf3RArrow(readX, lastCy, readX, firstCy - 6, c3R.conn, 1.8))
   const midY = (firstCy + lastCy) / 2
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${labelX}" y="${midY}" transform="rotate(-90 ${labelX} ${midY})" text-anchor="middle" font-size="9.5" fill="${c3R.tealInk}">read bottom-up</text>`)
   s.push(cf3RBox(ansX, topY, ansW, 56, c3R.panelB, c3R.mid, 12))
@@ -8886,7 +8886,7 @@ function cf3RCensusSvg(): string {
     s.push(cf3RTxt(x + boxW / 2, boxY + 61, 11.5, c3R.accent, b.l3, 'bold'))
     if (i < 2) {
       const midY = boxY + boxH / 2
-      arrowParts.push(cf3RArrow(x + boxW + 3, midY, x + boxW + gap - 3, midY, c3R.conn, 2.4))
+      arrowParts.push(cf3RArrow(x + boxW + 3, midY, x + boxW + gap - 3, midY, c3R.conn, 1.8))
       arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY - 10, 10.5, c3R.conn, i === 0 ? '\u00d7 90' : '\u00f7 2^20', 'bold'))
       arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY + 18, 9, c3R.tealInk, i === 0 ? 'the clip length' : 'one MiB'))
     }

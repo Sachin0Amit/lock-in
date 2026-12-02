@@ -67,14 +67,14 @@ const mech3ATxt = (
 
 const mech3ALine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c31.ink, w = 2.5, dash = '',
+  color = c31.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r31(x1)}" y1="${r31(y1)}" x2="${r31(x2)}" y2="${r31(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const mech3ADot = (x: number, y: number, color = c31.ink, r = 4): string =>
   `<circle cx="${r31(x)}" cy="${r31(y)}" r="${r}" fill="${color}"/>`
 
-const mech3ACircle = (x: number, y: number, r: number, fill: string, stroke: string, w = 2.4): string =>
+const mech3ACircle = (x: number, y: number, r: number, fill: string, stroke: string, w = 1.8): string =>
   `<circle cx="${r31(x)}" cy="${r31(y)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
 
 const mech3AHead = (x: number, y: number, deg: number, color: string, s = 9): string => {
@@ -87,7 +87,7 @@ const mech3AHead = (x: number, y: number, deg: number, color: string, s = 9): st
 }
 
 const mech3AArrow = (
-  x1: number, y1: number, x2: number, y2: number, color = c31.amber, w = 2.4, dash = '',
+  x1: number, y1: number, x2: number, y2: number, color = c31.amber, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return mech3ALine(x1, y1, x2, y2, color, w, dash) + mech3AHead(x2, y2, a, color, 8.5)
@@ -128,9 +128,9 @@ const mech3ATri = (o: {
   const parts: string[] = []
   parts.push(mech3ATxt(330, 34, o.title, 13, c31.ink, 'middle', '700'))
   // the three members, strokes in T/C colours
-  parts.push(mech3ALine(Ax, Ay, Bx, Ay, o.memAB[1], 4))
-  parts.push(mech3ALine(Ax, Ay, Cx, Cy, o.memAC[1], 4))
-  parts.push(mech3ALine(Bx, Ay, Cx, Cy, o.memBC[1], 4))
+  parts.push(mech3ALine(Ax, Ay, Bx, Ay, o.memAB[1], 1.8))
+  parts.push(mech3ALine(Ax, Ay, Cx, Cy, o.memAC[1], 1.8))
+  parts.push(mech3ALine(Bx, Ay, Cx, Cy, o.memBC[1], 1.8))
   // member labels: outward normal offsets (end-anchored left, start-anchored right)
   const G = [(Ax + Bx + Cx) / 3, (Ay + Ay + Cy) / 3]
   const outward = (px: number, py: number, dx: number, dy: number): [number, number] => {
@@ -158,27 +158,27 @@ const mech3ATri = (o: {
   parts.push(mech3ATxt(Cx - 18, Cy + 8, `C (${C[0]}, ${C[1]})`, 12, c31.ink, 'end'))
   // the loads at C
   if (o.apexV !== undefined) {
-    parts.push(mech3AArrow(Cx, Cy - 48, Cx, Cy - 6, c31.orange, 3))
+    parts.push(mech3AArrow(Cx, Cy - 48, Cx, Cy - 6, c31.orange, 2))
     parts.push(mech3ATxt(Cx + 14, Cy - 26, `${o.apexV} N`, 12.5, c31.orange, 'start'))
   }
   if (o.apexH !== undefined) {
-    parts.push(mech3AArrow(Cx + 8, Cy - 4, Cx + 82, Cy - 4, c31.orange, 3))
+    parts.push(mech3AArrow(Cx + 8, Cy - 4, Cx + 82, Cy - 4, c31.orange, 2))
     parts.push(mech3ATxt(Cx + 90, Cy, `${o.apexH} N`, 12.5, c31.orange, 'start'))
   }
   // supports + reactions
   parts.push(`<polygon points="${Ax},${Ay + 6} ${Ax - 10},${Ay + 20} ${Ax + 10},${Ay + 20}" fill="${c31.panel2}" stroke="${c31.green}" stroke-width="2"/>`)
-  parts.push(mech3ACircle(Bx, Ay + 14, 7, c31.panel2, c31.green, 2.4))
+  parts.push(mech3ACircle(Bx, Ay + 14, 7, c31.panel2, c31.green, 1.8))
   if (o.rAy !== undefined && o.rAy !== 0) {
-    if (o.rAy > 0) parts.push(mech3AArrow(Ax, 398, Ax, 356, c31.green, 3))
-    else parts.push(mech3AArrow(Ax, 356, Ax, 398, c31.green, 3))
+    if (o.rAy > 0) parts.push(mech3AArrow(Ax, 398, Ax, 356, c31.green, 2))
+    else parts.push(mech3AArrow(Ax, 356, Ax, 398, c31.green, 2))
     parts.push(mech3ATxt(Ax - 14, 392, `R_A = ${Math.abs(o.rAy)} N`, 12, c31.green, 'end', '700'))
   }
   if (o.rAx !== undefined && o.rAx !== 0) {
-    parts.push(mech3AArrow(Ax - 16, Ay, Ax - 86, Ay, c31.green, 3))
+    parts.push(mech3AArrow(Ax - 16, Ay, Ax - 86, Ay, c31.green, 2))
     parts.push(mech3ATxt(Ax - 92, Ay + 4, `${Math.abs(o.rAx)} N`, 12, c31.green, 'end', '700'))
   }
   if (o.rBy !== undefined && o.rBy !== 0) {
-    parts.push(mech3AArrow(Bx, 398, Bx, 360, c31.green, 3))
+    parts.push(mech3AArrow(Bx, 398, Bx, 360, c31.green, 2))
     parts.push(mech3ATxt(Bx + 14, 392, `R_B = ${o.rBy} N`, 12, c31.green, 'start', '700'))
   }
   parts.push(mech3ATxt(330, 426, o.foot, 12.5, c31.tealInk))
@@ -213,12 +213,12 @@ const mech3AKing = (o: {
   const parts: string[] = []
   parts.push(mech3ATxt(330, 30, o.title, 13, c31.ink, 'middle', '700'))
   // members: chord in tension green, rafters in compression red, the post per case
-  parts.push(mech3ALine(A[0], A[1], B[0], B[1], c31.green, 4))
-  parts.push(mech3ALine(B[0], B[1], C[0], C[1], c31.green, 4))
-  parts.push(mech3ALine(A[0], A[1], D[0], D[1], c31.red, 4))
-  parts.push(mech3ALine(C[0], C[1], D[0], D[1], c31.red, 4))
+  parts.push(mech3ALine(A[0], A[1], B[0], B[1], c31.green, 1.8))
+  parts.push(mech3ALine(B[0], B[1], C[0], C[1], c31.green, 1.8))
+  parts.push(mech3ALine(A[0], A[1], D[0], D[1], c31.red, 1.8))
+  parts.push(mech3ALine(C[0], C[1], D[0], D[1], c31.red, 1.8))
   if (o.bdDash) parts.push(mech3ALine(B[0], B[1], D[0], D[1], c31.panel, 10))
-  parts.push(mech3ALine(B[0], B[1], D[0], D[1], o.bdColor, o.bdDash ? 3.5 : 4, o.bdDash ? '7 5' : ''))
+  parts.push(mech3ALine(B[0], B[1], D[0], D[1], o.bdColor, o.bdDash ? 2 : 2.4, o.bdDash ? '7 5' : ''))
   // member labels
   parts.push(mech3ATxt(232, 206, o.memAD, 12.5, c31.ink, 'end'))
   parts.push(mech3ATxt(448, 206, o.memCD, 12.5, c31.ink, 'start'))
@@ -236,18 +236,18 @@ const mech3AKing = (o: {
   parts.push(mech3ADot(D[0], D[1], c31.ink, 5))
   parts.push(mech3ATxt(D[0] - 12, D[1] - 6, 'D (3, 4)', 12, c31.ink, 'end'))
   // the loads
-  parts.push(mech3AArrow(D[0], 50, D[0], 90, c31.orange, 3))
+  parts.push(mech3AArrow(D[0], 50, D[0], 90, c31.orange, 2))
   parts.push(mech3ATxt(D[0] + 12, 72, `${o.apexV} N`, 12.5, c31.orange, 'start'))
   if (o.midV !== undefined) {
-    parts.push(mech3AArrow(B[0], 262, B[0], 318, c31.orange, 3))
+    parts.push(mech3AArrow(B[0], 262, B[0], 318, c31.orange, 2))
     parts.push(mech3ATxt(B[0] - 12, 280, `${o.midV} N`, 12.5, c31.orange, 'end'))
   }
   // supports + reactions
-  parts.push(mech3AArrow(A[0], 398, A[0], 356, c31.green, 3))
+  parts.push(mech3AArrow(A[0], 398, A[0], 356, c31.green, 2))
   parts.push(mech3ATxt(A[0] - 14, 392, o.rA, 12, c31.green, 'end', '700'))
   parts.push(`<polygon points="${A[0]},${A[1] + 6} ${A[0] - 10},${A[1] + 20} ${A[0] + 10},${A[1] + 20}" fill="${c31.panel2}" stroke="${c31.green}" stroke-width="2"/>`)
-  parts.push(mech3ACircle(C[0], 344, 7, c31.panel2, c31.green, 2.4))
-  parts.push(mech3AArrow(C[0], 398, C[0], 360, c31.green, 3))
+  parts.push(mech3ACircle(C[0], 344, 7, c31.panel2, c31.green, 1.8))
+  parts.push(mech3AArrow(C[0], 398, C[0], 360, c31.green, 2))
   parts.push(mech3ATxt(C[0] + 14, 392, o.rC, 12, c31.green, 'start', '700'))
   parts.push(mech3ATxt(330, 426, o.foot, 12.5, c31.tealInk))
   return mech3ASvg(W, H, o.aria, parts)
@@ -275,11 +275,11 @@ const mech3AOrder = (o: { aria: string }): string => {
   const B: [number, number] = [478, 330]
   const C: [number, number] = [586, 330]
   const D: [number, number] = [478, 186]
-  parts.push(mech3ALine(A[0], A[1], B[0], B[1], c31.ink, 3.5))
-  parts.push(mech3ALine(B[0], B[1], C[0], C[1], c31.ink, 3.5))
-  parts.push(mech3ALine(A[0], A[1], D[0], D[1], c31.ink, 3.5))
-  parts.push(mech3ALine(B[0], B[1], D[0], D[1], c31.ink, 3.5))
-  parts.push(mech3ALine(C[0], C[1], D[0], D[1], c31.ink, 3.5))
+  parts.push(mech3ALine(A[0], A[1], B[0], B[1], c31.ink, 2))
+  parts.push(mech3ALine(B[0], B[1], C[0], C[1], c31.ink, 2))
+  parts.push(mech3ALine(A[0], A[1], D[0], D[1], c31.ink, 2))
+  parts.push(mech3ALine(B[0], B[1], D[0], D[1], c31.ink, 2))
+  parts.push(mech3ALine(C[0], C[1], D[0], D[1], c31.ink, 2))
   parts.push(mech3ADot(A[0], A[1], c31.ink, 4.5))
   parts.push(mech3ADot(B[0], B[1], c31.ink, 4.5))
   parts.push(mech3ADot(C[0], C[1], c31.ink, 4.5))
@@ -289,7 +289,7 @@ const mech3AOrder = (o: { aria: string }): string => {
   parts.push(mech3ATxt(598, 318, 'C', 12.5, c31.ink, 'start'))
   parts.push(mech3ATxt(490, 178, 'D', 12.5, c31.ink, 'start'))
   const badge = (bx: number, by: number, n: string): void => {
-    parts.push(mech3ACircle(bx, by, 11, c31.panel2, c31.orange, 2.6))
+    parts.push(mech3ACircle(bx, by, 11, c31.panel2, c31.orange, 1.8))
     parts.push(mech3ATxt(bx, by + 4.5, n, 12, c31.ink, 'middle', '700'))
   }
   badge(350, 352, '1')
@@ -314,8 +314,8 @@ const mech3ARules = (o: { aria: string }): string => {
   parts.push(mech3ATxt(175, 114, 'two non-collinear members,', 12, c31.ink))
   parts.push(mech3ATxt(175, 138, 'no load at the joint', 12, c31.ink))
   parts.push(mech3ADot(175, 262, c31.ink, 5))
-  parts.push(mech3ALine(175, 262, 115, 212, c31.red, 3.5, '7 5'))
-  parts.push(mech3ALine(175, 262, 235, 212, c31.red, 3.5, '7 5'))
+  parts.push(mech3ALine(175, 262, 115, 212, c31.red, 2, '7 5'))
+  parts.push(mech3ALine(175, 262, 235, 212, c31.red, 2, '7 5'))
   parts.push(mech3ATxt(103, 224, 'F = 0', 12, c31.red, 'end', '700'))
   parts.push(mech3ATxt(247, 224, 'F = 0', 12, c31.red, 'start', '700'))
   parts.push(mech3ATxt(175, 290, 'the unloaded joint', 12, c31.tealInk))
@@ -326,8 +326,8 @@ const mech3ARules = (o: { aria: string }): string => {
   parts.push(mech3ATxt(485, 114, 'three members, two collinear,', 12, c31.ink))
   parts.push(mech3ATxt(485, 138, 'no load at the joint', 12, c31.ink))
   parts.push(mech3ADot(485, 262, c31.ink, 5))
-  parts.push(mech3ALine(405, 262, 565, 262, c31.green, 3.5))
-  parts.push(mech3ALine(485, 262, 485, 202, c31.red, 3.5, '7 5'))
+  parts.push(mech3ALine(405, 262, 565, 262, c31.green, 2))
+  parts.push(mech3ALine(485, 262, 485, 202, c31.red, 2, '7 5'))
   parts.push(mech3ATxt(505, 214, 'the third: F = 0', 12, c31.red, 'start', '700'))
   parts.push(mech3ATxt(485, 290, 'the collinear pair', 12, c31.tealInk))
   parts.push(mech3ATxt(485, 330, '→ the third member is zero', 12.5, c31.red, 'middle', '700'))
@@ -343,11 +343,11 @@ const mech3AJointFBD = (o: { aria: string }): string => {
   const parts: string[] = []
   parts.push(mech3ATxt(330, 34, 'one joint, two members, one load — the FBD that solves in one line', 13, c31.ink, 'middle', '700'))
   const J: [number, number] = [330, 210]
-  parts.push(mech3AArrow(J[0], J[1], 452, 210, c31.green, 3))
+  parts.push(mech3AArrow(J[0], J[1], 452, 210, c31.green, 2))
   parts.push(mech3ATxt(391, 186, 'F = 300 N (T)', 12.5, c31.ink))
-  parts.push(mech3AArrow(J[0], J[1], 330, 110, c31.green, 3))
+  parts.push(mech3AArrow(J[0], J[1], 330, 110, c31.green, 2))
   parts.push(mech3ATxt(344, 150, 'F = 400 N (T)', 12.5, c31.ink, 'start'))
-  parts.push(mech3AArrow(J[0], J[1], 226, 342, c31.orange, 3))
+  parts.push(mech3AArrow(J[0], J[1], 226, 342, c31.orange, 2))
   parts.push(mech3ATxt(220, 330, '500 N', 12.5, c31.orange, 'end'))
   parts.push(mech3ADot(J[0], J[1], c31.ink, 5))
   parts.push(mech3ATxt(344, 238, 'the joint', 12, c31.tealInk, 'start'))
@@ -365,9 +365,9 @@ const mech3AZeroB = (o: { aria: string }): string => {
   const parts: string[] = []
   parts.push(mech3ATxt(330, 34, 'joint B of the king post — the zero-force read', 13, c31.ink, 'middle', '700'))
   const B: [number, number] = [330, 230]
-  parts.push(mech3ALine(180, 230, 330, 230, c31.green, 3.5))
-  parts.push(mech3ALine(330, 230, 480, 230, c31.green, 3.5))
-  parts.push(mech3ALine(330, 230, 330, 120, c31.red, 3.5, '7 5'))
+  parts.push(mech3ALine(180, 230, 330, 230, c31.green, 2))
+  parts.push(mech3ALine(330, 230, 480, 230, c31.green, 2))
+  parts.push(mech3ALine(330, 230, 330, 120, c31.red, 2, '7 5'))
   parts.push(mech3ADot(B[0], B[1], c31.ink, 5))
   parts.push(mech3ATxt(255, 206, 'AB: 450 N (T)', 12.5, c31.ink))
   parts.push(mech3ATxt(405, 206, 'BC: 450 N (T)', 12.5, c31.ink))
@@ -1107,7 +1107,7 @@ const mech3BTxt = (
 
 const mech3BLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c31.ink, w = 2.5, dash = '',
+  color = c31.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1124,7 +1124,7 @@ const mech3BHead = (x: number, y: number, deg: number, color: string, s = 9): st
 }
 
 const mech3BArrow = (
-  x1: number, y1: number, x2: number, y2: number, color = c31.amber, w = 2.6, dash = '',
+  x1: number, y1: number, x2: number, y2: number, color = c31.amber, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return mech3BLine(x1, y1, x2, y2, color, w, dash) + mech3BHead(x2, y2, a, color, 9.5)
@@ -1146,7 +1146,7 @@ const mech3BPin = (x: number, y: number): string => {
   const hatch = [0, 1, 2].map((i) => mech3BLine(x - 12 + i * 12, b, x - 17 + i * 12, b + 7, c31.amber, 1.6)).join('')
   return (
     `<polygon points="${x - 12},${b} ${x + 12},${b} ${x},${y}" fill="${c31.panel2}" stroke="${c31.ink}" stroke-width="2"/>` +
-    mech3BLine(x - 18, b, x + 18, b, c31.ink, 2.2) +
+    mech3BLine(x - 18, b, x + 18, b, c31.ink, 1.8) +
     hatch
   )
 }
@@ -1160,7 +1160,7 @@ const mech3BRoller = (x: number, y: number): string => {
     `<polygon points="${x - 12},${b} ${x + 12},${b} ${x},${y}" fill="${c31.panel2}" stroke="${c31.ink}" stroke-width="2"/>` +
     `<circle cx="${x - 6}" cy="${b + 4}" r="3.6" fill="${c31.paper}" stroke="${c31.ink}" stroke-width="1.6"/>` +
     `<circle cx="${x + 6}" cy="${b + 4}" r="3.6" fill="${c31.paper}" stroke="${c31.ink}" stroke-width="1.6"/>` +
-    mech3BLine(x - 18, g, x + 18, g, c31.ink, 2.2) +
+    mech3BLine(x - 18, g, x + 18, g, c31.ink, 1.8) +
     hatch
   )
 }
@@ -1190,7 +1190,7 @@ const M3B: Array<[string, string, number, number]> = [
   ['F', 'D', -1250, 2250],
 ]
 
-const mech3BMembers = (forces: number[], w = 3.4): string[] =>
+const mech3BMembers = (forces: number[], w = 2): string[] =>
   M3B.map(([a, b], i) => {
     const [x1, y1] = px3B(a)
     const [x2, y2] = px3B(b)
@@ -1222,7 +1222,7 @@ const mech3BJoints = (labels: Lbl, tint?: Set<string>): string[] => {
 const mech3BLoadDown = (j: string, label: string, side: 'right' | 'left' = 'right', len = 50): string[] => {
   const [x, y] = px3B(j)
   return [
-    mech3BArrow(x, y, x, y + len, c31.orange, 2.6),
+    mech3BArrow(x, y, x, y + len, c31.orange, 1.8),
     mech3BTxt(x + (side === 'right' ? 14 : -14), y + len - 8, label, 12.5, c31.orange, side === 'right' ? 'start' : 'end'),
   ]
 }
@@ -1230,15 +1230,15 @@ const mech3BLoadDown = (j: string, label: string, side: 'right' | 'left' = 'righ
 const mech3BReactUp = (j: string, label: string, side: 'right' | 'left' = 'right', len = 60): string[] => {
   const [x, y] = px3B(j)
   return [
-    mech3BArrow(x, y, x, y - len, c31.amber, 2.8),
+    mech3BArrow(x, y, x, y - len, c31.amber, 2),
     mech3BTxt(x + (side === 'right' ? 14 : -18), y - len + 16, label, 12.5, c31.amber, side === 'right' ? 'start' : 'end'),
   ]
 }
 /* the T/C colour legend */
 const mech3BLegend = (y: number): string[] => [
-  mech3BLine(64, y, 96, y, c31.green, 3.4),
+  mech3BLine(64, y, 96, y, c31.green, 2),
   mech3BTxt(104, y + 4, 'tension (T)', 12, c31.tealInk, 'start'),
-  mech3BLine(204, y, 236, y, c31.red, 3.4),
+  mech3BLine(204, y, 236, y, c31.red, 2),
   mech3BTxt(244, y + 4, 'compression (C) — from the full joints census', 12, c31.tealInk, 'start'),
 ]
 /* the nine-force census panel */
@@ -1287,15 +1287,15 @@ const mech3BSectionFig = (o: { aria: string }): string => {
   parts.push(...mech3BReactUp('D', '1000 N', 'right'))
   // the section: a straight dashed line at x = 300 crosses exactly EF, BF and BC
   const cx = 300
-  parts.push(mech3BLine(cx, 28, cx, 364, c31.tealInk, 2.4, '8 6'))
+  parts.push(mech3BLine(cx, 28, cx, 364, c31.tealInk, 1.8, '8 6'))
   parts.push(mech3BTxt(cx, 20, 'the section', 12.5, c31.tealInk, 'middle', '700'))
   // the three cut forces on the kept left body, drawn along the cut members, away from the body
-  parts.push(mech3BArrow(cx + 4, 72, cx + 68, 72, c31.orange, 2.6))
+  parts.push(mech3BArrow(cx + 4, 72, cx + 68, 72, c31.orange, 1.8))
   parts.push(mech3BTxt(352, 56, 'EF 600 C', 12.5, c31.orange, 'middle', '700'))
-  parts.push(mech3BArrow(cx + 4, 296, cx + 68, 296, c31.orange, 2.6))
+  parts.push(mech3BArrow(cx + 4, 296, cx + 68, 296, c31.orange, 1.8))
   parts.push(mech3BTxt(350, 282, 'BC 750 T', 12.5, c31.orange, 'middle', '700'))
   const by = 296 - (cx - 232) / 0.75 // BF at x = cx
-  parts.push(mech3BArrow(cx + 4, by - 5, cx + 4 + 0.6 * 44, by - 5 - 0.8 * 44, c31.orange, 2.6))
+  parts.push(mech3BArrow(cx + 4, by - 5, cx + 4 + 0.6 * 44, by - 5 - 0.8 * 44, c31.orange, 1.8))
   parts.push(mech3BTxt(380, 182, 'BF 250 C', 12.5, c31.orange, 'middle', '700'))
   // moment centres B and F
   parts.push(mech3BRing(...px3B('B')), mech3BRing(...px3B('F')))
@@ -1351,7 +1351,7 @@ const mech3BOverhangFig = (o: { aria: string }): string => {
   parts.push(...mech3BJoints(LBL_OVER))
   // the hold-down: the pin reaction points DOWN
   const [ax, ay] = px3B('A')
-  parts.push(mech3BArrow(ax, ay + 26, ax, ay + 70, c31.red, 3))
+  parts.push(mech3BArrow(ax, ay + 26, ax, ay + 70, c31.red, 2))
   parts.push(mech3BTxt(ax + 14, ay + 64, 'R_A = −900 N (hold-down)', 12.5, c31.red, 'start', '700'))
   parts.push(...mech3BReactUp('C', 'R_C = 2700 N', 'right'))
   parts.push(...mech3BLoadDown('D', '1800 N'))
@@ -1407,7 +1407,7 @@ const mech3BRulesFig = (o: { aria: string }): string => {
   type Pt = { x: number; y: number }
   const drawMini = (x0: number, y0: number): Record<string, Pt> => {
     const p: Record<string, Pt> = { a: { x: x0, y: y0 }, b: { x: x0 + 68, y: y0 }, c: { x: x0 + 136, y: y0 }, d: { x: x0 + 68, y: y0 - 36 } }
-    const seg = (i: string, j: string): string => mech3BLine(p[i]!.x, p[i]!.y, p[j]!.x, p[j]!.y, c31.green, 2.6)
+    const seg = (i: string, j: string): string => mech3BLine(p[i]!.x, p[i]!.y, p[j]!.x, p[j]!.y, c31.green, 1.8)
     parts.push(seg('a', 'b'), seg('b', 'c'), seg('a', 'd'), seg('d', 'c'), seg('d', 'b'))
     for (const q of Object.values(p)) parts.push(mech3BNode(q.x, q.y, c31.paper, 3.6))
     return p
@@ -1423,8 +1423,8 @@ const mech3BRulesFig = (o: { aria: string }): string => {
   parts.push(mech3BTxt(400, 200, '4 cuts — need the ringed point', 11, c31.red, 'middle', '700'))
   // mini FBD for rule 3: a body with two arrows pulling away
   parts.push(`<polygon points="600,236 660,216 722,236 700,266 622,266" fill="${c31.panel2}" stroke="${c31.ink}" stroke-width="2"/>`)
-  parts.push(mech3BArrow(722, 236, 760, 222, c31.orange, 2.6))
-  parts.push(mech3BArrow(700, 266, 724, 288, c31.orange, 2.6))
+  parts.push(mech3BArrow(722, 236, 760, 222, c31.orange, 1.8))
+  parts.push(mech3BArrow(700, 266, 724, 288, c31.orange, 1.8))
   parts.push(mech3BTxt(612, 200, 'kept body', 12, c31.ink, 'start', '700'))
   parts.push(mech3BTxt(760, 300, 'away', 12, c31.orange, 'middle', '700'))
   return mech3BSvg(800, H, o.aria, parts)
@@ -1449,26 +1449,26 @@ const mech3BLeftBody = (o: { aria: string; rA: string; rAdown?: boolean; ef: str
   const A: [number, number] = [120, 260]
   const B: [number, number] = [288, 260]
   const E: [number, number] = [288, 36]
-  parts.push(mech3BLine(...A, ...E, c31.green, 3.4))
-  parts.push(mech3BLine(...E, ...B, c31.green, 3.4))
-  parts.push(mech3BLine(...A, ...B, c31.green, 3.4))
+  parts.push(mech3BLine(...A, ...E, c31.green, 2))
+  parts.push(mech3BLine(...E, ...B, c31.green, 2))
+  parts.push(mech3BLine(...A, ...B, c31.green, 2))
   // cut forces pulling away from the body
-  parts.push(mech3BArrow(288, 36, 360, 36, c31.orange, 2.8))
+  parts.push(mech3BArrow(288, 36, 360, 36, c31.orange, 2))
   parts.push(mech3BTxt(374, 40, o.ef, 12.5, c31.orange, 'start', '700'))
-  parts.push(mech3BArrow(288, 260, 360, 260, c31.orange, 2.8))
+  parts.push(mech3BArrow(288, 260, 360, 260, c31.orange, 2))
   parts.push(mech3BTxt(374, 264, o.bc, 12.5, c31.orange, 'start', '700'))
-  parts.push(mech3BArrow(288, 260, 288 + 0.6 * 62, 260 - 0.8 * 62, c31.orange, 2.8))
+  parts.push(mech3BArrow(288, 260, 288 + 0.6 * 62, 260 - 0.8 * 62, c31.orange, 2))
   parts.push(mech3BTxt(360, 172, o.bf, 12.5, c31.orange, 'start', '700'))
   // reaction at A
   if (o.rAdown) {
-    parts.push(mech3BArrow(120, 260, 120, 322, c31.red, 3))
+    parts.push(mech3BArrow(120, 260, 120, 322, c31.red, 2))
     parts.push(mech3BTxt(134, 316, o.rA, 12.5, c31.red, 'start', '700'))
   } else {
-    parts.push(mech3BArrow(120, 260, 120, 196, c31.amber, 3))
+    parts.push(mech3BArrow(120, 260, 120, 196, c31.amber, 2))
     parts.push(mech3BTxt(106, 212, o.rA, 12.5, c31.amber, 'end', '700'))
   }
   if (!o.rAdown) {
-    parts.push(mech3BArrow(288, 260, 288, 310, c31.orange, 2.6))
+    parts.push(mech3BArrow(288, 260, 288, 310, c31.orange, 1.8))
     parts.push(mech3BTxt(302, 304, o.loadLabel ?? '600 N', 12.5, c31.orange, 'start'))
   }
   parts.push(mech3BNode(...A), mech3BNode(...B), mech3BNode(...E))
@@ -1534,7 +1534,7 @@ const mech3BInfluence = (o: { aria: string }): string => {
   parts.push(mech3BTxt(40, y0 + 4, '0', 12, c31.ink, 'end'))
   const stem = (x: number, v: number, top: string, val: string): void => {
     const len = (Math.abs(v) / 0.5) * 100
-    parts.push(mech3BLine(x, y0, x, y0 + len, c31.orange, 5))
+    parts.push(mech3BLine(x, y0, x, y0 + len, c31.orange, 1.8))
     parts.push(mech3BTxt(x, y0 - 10, top, 12.5, c31.ink, 'middle', '700'))
     parts.push(mech3BTxt(x, y0 + len + 18, val, 12.5, c31.orange, 'middle', '700'))
   }
@@ -2309,14 +2309,14 @@ const mech3CTxt = (
 
 const mech3CLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c31.ink, w = 2.5, dash = '',
+  color = c31.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
 const mech3CDot = (x: number, y: number, color = c31.ink, r = 4): string =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
 
-const mech3CCircle = (x: number, y: number, r: number, fill: string, stroke: string, w = 2.4): string =>
+const mech3CCircle = (x: number, y: number, r: number, fill: string, stroke: string, w = 1.8): string =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
 
 const mech3CHead = (x: number, y: number, deg: number, color: string, s = 9): string => {
@@ -2329,14 +2329,14 @@ const mech3CHead = (x: number, y: number, deg: number, color: string, s = 9): st
 }
 
 const mech3CArrow = (
-  x1: number, y1: number, x2: number, y2: number, color = c31.amber, w = 2.4, dash = '',
+  x1: number, y1: number, x2: number, y2: number, color = c31.amber, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return mech3CLine(x1, y1, x2, y2, color, w, dash) + mech3CHead(x2, y2, a, color, 8.5)
 }
 
 /** arrow from (x1,y1) by a WORLD force (fx, fy) scaled by k px/N (screen y is flipped) */
-const mech3FForce = (x: number, y: number, fx: number, fy: number, k: number, color = c31.orange, w = 2.6): string =>
+const mech3FForce = (x: number, y: number, fx: number, fy: number, k: number, color = c31.orange, w = 1.8): string =>
   mech3CArrow(x, y, x + fx * k, y - fy * k, color, w)
 
 const mech3CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -2356,17 +2356,17 @@ const mech3CArc = (
 const mech3CMoment = (cx: number, cy: number, r: number, a0: number, a1: number, color = c31.red): string => {
   const hx = cx + r * Math.cos(a1), hy = cy + r * Math.sin(a1)
   const tangent = (a1 * 180) / Math.PI + (a1 < a0 ? 90 : -90)
-  return mech3CArc(cx, cy, r, a0, a1, color, 2.4) + mech3CHead(hx, hy, tangent, color, 8.5)
+  return mech3CArc(cx, cy, r, a0, a1, color, 1.8) + mech3CHead(hx, hy, tangent, color, 8.5)
 }
 
 /** pin support: a filled circle on a small triangle, hatch below */
 const mech3CPin = (x: number, y: number, size = 14): string =>
   `<polygon points="${x},${y} ${x - size},${y + size * 1.3} ${x + size},${y + size * 1.3}" fill="${c31.panel}" stroke="${c31.green}" stroke-width="2"/>` +
-  mech3CCircle(x, y, 5.5, c31.white, c31.ink, 2.4)
+  mech3CCircle(x, y, 5.5, c31.white, c31.ink, 1.8)
 
 /** a hatched wall on the left of x (hatch strokes drawn to the left) */
 const mech3CWall = (x: number, y0: number, y1: number, step = 28): string => {
-  const parts = [mech3CLine(x, y0, x, y1, c31.ink, 3)]
+  const parts = [mech3CLine(x, y0, x, y1, c31.ink, 2)]
   for (let y = y0; y <= y1; y += step) parts.push(mech3CLine(x, y, x - 12, y + 10, c31.teal, 1.6))
   return parts.join('')
 }
@@ -2382,21 +2382,21 @@ const mech3CFrame = (o: { aria: string }): string => {
   const py = (y: number): number => Ay - y * k
   const parts: string[] = []
   // ground with light hatch (kept above y = 352 so the labels below stay clear)
-  parts.push(mech3CLine(60, Ay, 640, Ay, c31.ink, 2.5))
+  parts.push(mech3CLine(60, Ay, 640, Ay, c31.ink, 1.8))
   for (let x = 80; x <= 630; x += 50) parts.push(mech3CLine(x, Ay + 2, x - 7, Ay + 11, c31.teal, 1.6))
   // the two halves (rigid corners at the knees)
-  parts.push(mech3CLine(px(0), py(0), px(0), py(4), c31.green, 5))
-  parts.push(mech3CLine(px(0), py(4), px(3), py(4), c31.green, 5))
-  parts.push(mech3CLine(px(3), py(4), px(6), py(4), c31.teal, 5))
-  parts.push(mech3CLine(px(6), py(4), px(6), py(0), c31.teal, 5))
+  parts.push(mech3CLine(px(0), py(0), px(0), py(4), c31.green, 1.8))
+  parts.push(mech3CLine(px(0), py(4), px(3), py(4), c31.green, 1.8))
+  parts.push(mech3CLine(px(3), py(4), px(6), py(4), c31.teal, 1.8))
+  parts.push(mech3CLine(px(6), py(4), px(6), py(0), c31.teal, 1.8))
   parts.push(mech3CDot(px(0), py(4), c31.green, 5))
   parts.push(mech3CDot(px(6), py(4), c31.teal, 5))
   // supports: pins at A and B, crown hinge at C
   parts.push(mech3CPin(px(0), py(0)))
   parts.push(mech3CPin(px(6), py(0)))
-  parts.push(mech3CCircle(px(3), py(4), 7, c31.white, c31.red, 2.6))
+  parts.push(mech3CCircle(px(3), py(4), 7, c31.white, c31.red, 1.8))
   // the 900 N load at C along +x (drawn on the beam, from the hinge toward B)
-  parts.push(mech3CArrow(px(3) + 8, py(4), px(3) + 98, py(4), c31.orange, 3))
+  parts.push(mech3CArrow(px(3) + 8, py(4), px(3) + 98, py(4), c31.orange, 2))
   parts.push(mech3CTxt(px(3) + 53, py(4) - 26, '900 N', 13, c31.orange))
   // reactions: A = (−450, −600), B = (−450, 600) at 0.1 px/N
   parts.push(mech3FForce(px(0), py(0), -450, -600, 0.1))
@@ -2424,14 +2424,14 @@ const mech3CHalf = (o: { aria: string }): string => {
   const py = (y: number): number => Ay - y * k
   const parts: string[] = []
   // the left half (bent member) and the cut at (0, 2)
-  parts.push(mech3CLine(px(0), py(0), px(0), py(4), c31.green, 5))
-  parts.push(mech3CLine(px(0), py(4), px(3), py(4), c31.green, 5))
+  parts.push(mech3CLine(px(0), py(0), px(0), py(4), c31.green, 1.8))
+  parts.push(mech3CLine(px(0), py(4), px(3), py(4), c31.green, 1.8))
   parts.push(mech3CDot(px(0), py(4), c31.green, 5))
-  parts.push(mech3CLine(px(0) - 14, py(2), px(0) + 14, py(2), c31.red, 2.6, '6 4'))
+  parts.push(mech3CLine(px(0) - 14, py(2), px(0) + 14, py(2), c31.red, 1.8, '6 4'))
   // the pin force at A and the hinge force at C
-  parts.push(mech3CCircle(px(0), py(0), 5.5, c31.white, c31.ink, 2.4))
+  parts.push(mech3CCircle(px(0), py(0), 5.5, c31.white, c31.ink, 1.8))
   parts.push(mech3FForce(px(0), py(0), -450, -600, 0.1))
-  parts.push(mech3CCircle(px(3), py(4), 6, c31.white, c31.red, 2.4))
+  parts.push(mech3CCircle(px(3), py(4), 6, c31.white, c31.red, 1.8))
   parts.push(mech3FForce(px(3), py(4), 450, 600, 0.1))
   // the internal action on the LOWER piece at the cut: force (450, 600) + couple 900 N·m CCW
   parts.push(mech3FForce(px(0), py(2), 450, 600, 0.1, c31.amber))
@@ -2461,17 +2461,17 @@ const mech3CPulley = (o: { aria: string }): string => {
   const parts: string[] = []
   parts.push(mech3CWall(Bx, 140, 350))
   // members
-  parts.push(mech3CLine(px(0), py(0.6), px(0.8), py(0.6), c31.green, 5))
-  parts.push(mech3CLine(px(0), py(0), px(0.8), py(0.6), c31.teal, 5))
-  parts.push(mech3CCircle(px(0), py(0.6), 6, c31.white, c31.ink, 2.4))
-  parts.push(mech3CCircle(px(0), py(0), 6, c31.white, c31.ink, 2.4))
+  parts.push(mech3CLine(px(0), py(0.6), px(0.8), py(0.6), c31.green, 1.8))
+  parts.push(mech3CLine(px(0), py(0), px(0.8), py(0.6), c31.teal, 1.8))
+  parts.push(mech3CCircle(px(0), py(0.6), 6, c31.white, c31.ink, 1.8))
+  parts.push(mech3CCircle(px(0), py(0), 6, c31.white, c31.ink, 1.8))
   // pulley + rope (one side down from the right tangent, one side +x from the top)
-  parts.push(mech3CCircle(px(0.8), py(0.6), 22, c31.paper, c31.tealInk, 3))
+  parts.push(mech3CCircle(px(0.8), py(0.6), 22, c31.paper, c31.tealInk, 2))
   parts.push(mech3CDot(px(0.8), py(0.6), c31.ink, 4))
-  parts.push(mech3CArrow(px(0.8) + 22, py(0.6), px(0.8) + 22, py(0.6) + 104, c31.red, 2.6))
-  parts.push(mech3CArrow(px(0.8), py(0.6) - 22, px(0.8) + 112, py(0.6) - 22, c31.red, 2.6))
+  parts.push(mech3CArrow(px(0.8) + 22, py(0.6), px(0.8) + 22, py(0.6) + 104, c31.red, 1.8))
+  parts.push(mech3CArrow(px(0.8), py(0.6) - 22, px(0.8) + 112, py(0.6) - 22, c31.red, 1.8))
   // the rope resultant on the pin (600, −600)
-  parts.push(mech3FForce(px(0.8), py(0.6), 600, -600, 0.08, c31.orange, 3))
+  parts.push(mech3FForce(px(0.8), py(0.6), 600, -600, 0.08, c31.orange, 2))
   // labels
   parts.push(mech3CTxt(px(0) - 14, py(0.6) + 4, 'A', 13, c31.ink, 'end'))
   parts.push(mech3CTxt(px(0) - 14, py(0) + 4, 'B', 13, c31.ink, 'end'))
@@ -2482,9 +2482,9 @@ const mech3CPulley = (o: { aria: string }): string => {
   parts.push(mech3CTxt(px(0.8) + 134, 146, '600 N', 12.5, c31.red, 'start'))
   parts.push(mech3CTxt(px(0.8) + 72, 228, '600√2 = 848.528137 N at 45°', 12.5, c31.orange, 'start'))
   parts.push(mech3CTxt(60, 110, 'A = (−1400, 0) N', 12.5, c31.orange, 'start'))
-  parts.push(mech3FForce(px(0), py(0.6), -1400, 0, 0.04, c31.orange, 2.6))
+  parts.push(mech3FForce(px(0), py(0.6), -1400, 0, 0.04, c31.orange, 1.8))
   parts.push(mech3CTxt(px(0) + 40, 352, 'B = (800, 600) N', 12.5, c31.orange, 'start'))
-  parts.push(mech3FForce(px(0), py(0), 800, 600, 0.06, c31.orange, 2.6))
+  parts.push(mech3FForce(px(0), py(0), 800, 600, 0.06, c31.orange, 1.8))
   parts.push(mech3CTxt(px(0) - 34, 134, '0.6 m', 12, c31.amber, 'end'))
   parts.push(mech3CTxt(200, 198, '0.8 m', 12, c31.amber))
   return mech3CSvg(W, H, o.aria, parts)
@@ -2503,17 +2503,17 @@ const mech3CBent = (o: { aria: string }): string => {
   const parts: string[] = []
   parts.push(mech3CWall(110, 140, 350))
   // the bent member B -> A -> C
-  parts.push(mech3CLine(px(0), py(0), px(0), py(0.6), c31.green, 5))
-  parts.push(mech3CLine(px(0), py(0.6), px(0.8), py(0.6), c31.green, 5))
-  parts.push(mech3CCircle(px(0), py(0.6), 6, c31.white, c31.ink, 2.4))
-  parts.push(mech3CCircle(px(0), py(0), 7, c31.panel, c31.ink, 2.4))
+  parts.push(mech3CLine(px(0), py(0), px(0), py(0.6), c31.green, 1.8))
+  parts.push(mech3CLine(px(0), py(0.6), px(0.8), py(0.6), c31.green, 1.8))
+  parts.push(mech3CCircle(px(0), py(0.6), 6, c31.white, c31.ink, 1.8))
+  parts.push(mech3CCircle(px(0), py(0), 7, c31.panel, c31.ink, 1.8))
   // the same load (600, −600) at C
-  parts.push(mech3FForce(px(0.8), py(0.6), 600, -600, 0.08, c31.red, 3))
+  parts.push(mech3FForce(px(0.8), py(0.6), 600, -600, 0.08, c31.red, 2))
   parts.push(mech3CTxt(px(0.8) + 72, 230, 'the same load: (600, −600) N', 12.5, c31.red, 'start'))
   // reactions
-  parts.push(mech3FForce(px(0), py(0.6), -1400, 600, 0.04, c31.orange, 2.6))
+  parts.push(mech3FForce(px(0), py(0.6), -1400, 600, 0.04, c31.orange, 1.8))
   parts.push(mech3CTxt(60, 110, 'A = (−1400, 600) N', 12.5, c31.orange, 'start'))
-  parts.push(mech3FForce(px(0), py(0), 800, 0, 0.06, c31.orange, 2.6))
+  parts.push(mech3FForce(px(0), py(0), 800, 0, 0.06, c31.orange, 1.8))
   parts.push(mech3CTxt(px(0) + 58, 356, 'B = (800, 0) N', 12.5, c31.orange, 'start'))
   // the design couple at the corner A
   parts.push(mech3CMoment(px(0), py(0.6), 34, -2.4, 0.5))
@@ -2538,13 +2538,13 @@ const mech3CMachines = (o: { aria: string }): string => {
   const Cx = 180, Cy = 220, u = [0.908, -0.42]
   const H1 = [Cx - 120 * u[0]!, Cy - 120 * u[1]!], J1 = [Cx + 24 * u[0]!, Cy + 24 * u[1]!]
   const H2 = [Cx - 120 * u[0]!, Cy + 120 * u[1]!], J2 = [Cx + 24 * u[0]!, Cy - 24 * u[1]!]
-  parts.push(mech3CLine(H1[0]!, H1[1]!, J1[0]!, J1[1]!, c31.green, 4))
-  parts.push(mech3CLine(H2[0]!, H2[1]!, J2[0]!, J2[1]!, c31.teal, 4))
-  parts.push(mech3CCircle(Cx, Cy, 5.5, c31.white, c31.ink, 2.4))
-  parts.push(mech3CArrow(H1[0]!, H1[1]!, H1[0]!, H1[1]! - 38, c31.orange, 2.6))
-  parts.push(mech3CArrow(H2[0]!, H2[1]!, H2[0]!, H2[1]! + 38, c31.orange, 2.6))
-  parts.push(mech3CArrow(J1[0]! + 2, J1[1]!, J1[0]! + 2, J1[1]! + 9, c31.red, 2.2))
-  parts.push(mech3CArrow(J2[0]! + 2, J2[1]!, J2[0]! + 2, J2[1]! - 9, c31.red, 2.2))
+  parts.push(mech3CLine(H1[0]!, H1[1]!, J1[0]!, J1[1]!, c31.green, 1.8))
+  parts.push(mech3CLine(H2[0]!, H2[1]!, J2[0]!, J2[1]!, c31.teal, 1.8))
+  parts.push(mech3CCircle(Cx, Cy, 5.5, c31.white, c31.ink, 1.8))
+  parts.push(mech3CArrow(H1[0]!, H1[1]!, H1[0]!, H1[1]! - 38, c31.orange, 1.8))
+  parts.push(mech3CArrow(H2[0]!, H2[1]!, H2[0]!, H2[1]! + 38, c31.orange, 1.8))
+  parts.push(mech3CArrow(J1[0]! + 2, J1[1]!, J1[0]! + 2, J1[1]! + 9, c31.red, 1.8))
+  parts.push(mech3CArrow(J2[0]! + 2, J2[1]!, J2[0]! + 2, J2[1]! - 9, c31.red, 1.8))
   parts.push(mech3CTxt(H1[0]! - 32, H1[1]! - 16, '50 N', 12.5, c31.orange, 'end'))
   parts.push(mech3CTxt(H2[0]! - 32, H2[1]! + 16, '50 N', 12.5, c31.orange, 'end'))
   parts.push(mech3CTxt(J1[0]! + 32, Cy + 6, 'Q = 250 N', 12.5, c31.red, 'start'))
@@ -2556,21 +2556,21 @@ const mech3CMachines = (o: { aria: string }): string => {
   const Ax = 400, Ay = 320, k = 240
   const px = (x: number): number => Ax + x * k
   const py = (y: number): number => Ay - y * k
-  parts.push(mech3CLine(px(0) - 22, py(0) + 14, px(0) + 22, py(0) + 14, c31.ink, 2.5))
+  parts.push(mech3CLine(px(0) - 22, py(0) + 14, px(0) + 22, py(0) + 14, c31.ink, 1.8))
   parts.push(mech3CPin(px(0), py(0)))
-  parts.push(mech3CLine(px(0), py(0), px(0.3), py(0.4), c31.green, 5))
-  parts.push(mech3CLine(px(0.3), py(0.4), px(0.7), py(0.1), c31.teal, 4))
-  parts.push(mech3CCircle(px(0.3), py(0.4), 5.5, c31.white, c31.ink, 2.4))
+  parts.push(mech3CLine(px(0), py(0), px(0.3), py(0.4), c31.green, 1.8))
+  parts.push(mech3CLine(px(0.3), py(0.4), px(0.7), py(0.1), c31.teal, 1.8))
+  parts.push(mech3CCircle(px(0.3), py(0.4), 5.5, c31.white, c31.ink, 1.8))
   // P at B along (0.8, −0.6) world
-  parts.push(mech3FForce(px(0.3), py(0.4), 80, -60, 0.7, c31.orange, 2.8))
+  parts.push(mech3FForce(px(0.3), py(0.4), 80, -60, 0.7, c31.orange, 2))
   parts.push(mech3CTxt(px(0.7) + 14, 244, 'P = 100 N', 12.5, c31.orange, 'start'))
   parts.push(mech3CTxt(px(0.3) + 24, 204, 'F_link = 100 N', 12.5, c31.tealInk, 'start'))
   // slider block + guides
   parts.push(`<rect x="${px(0.7) - 14}" y="${py(0.1) - 12}" width="28" height="24" fill="${c31.panel}" stroke="${c31.ink}" stroke-width="2"/>`)
-  parts.push(mech3CLine(px(0.125), py(0.1) - 22, 660, py(0.1) - 22, c31.ink, 2.5))
-  parts.push(mech3CLine(px(0.125), py(0.1) + 22, 660, py(0.1) + 22, c31.ink, 2.5))
-  parts.push(mech3CArrow(px(0.7) + 14, py(0.1), px(0.7) + 72, py(0.1), c31.orange, 2.8))
-  parts.push(mech3CArrow(px(0.7) - 28, py(0.1) + 22, px(0.7) - 28, py(0.1) + 2, c31.green, 2.6))
+  parts.push(mech3CLine(px(0.125), py(0.1) - 22, 660, py(0.1) - 22, c31.ink, 1.8))
+  parts.push(mech3CLine(px(0.125), py(0.1) + 22, 660, py(0.1) + 22, c31.ink, 1.8))
+  parts.push(mech3CArrow(px(0.7) + 14, py(0.1), px(0.7) + 72, py(0.1), c31.orange, 2))
+  parts.push(mech3CArrow(px(0.7) - 28, py(0.1) + 22, px(0.7) - 28, py(0.1) + 2, c31.green, 1.8))
   parts.push(mech3CTxt(px(0.7) + 22, 352, 'Q = 80 N', 12.5, c31.orange, 'start'))
   parts.push(mech3CTxt(px(0.7) - 116, 352, 'N = 60 N', 12.5, c31.green, 'start'))
   parts.push(mech3CTxt(px(0) - 16, py(0) + 20, 'A', 13, c31.ink, 'end'))
@@ -2592,17 +2592,17 @@ const mech3CSolFrameHalf = (o: { aria: string; load: number; cx: number; cy: num
   const py = (y: number): number => By - y * k
   const kk = 180 / o.load
   const parts: string[] = []
-  parts.push(mech3CLine(px(6) - 40, By, px(6) + 40, By, c31.ink, 2.5))
-  parts.push(mech3CLine(px(6), py(0), px(6), py(4), c31.teal, 5))
-  parts.push(mech3CLine(px(6), py(4), px(3), py(4), c31.teal, 5))
+  parts.push(mech3CLine(px(6) - 40, By, px(6) + 40, By, c31.ink, 1.8))
+  parts.push(mech3CLine(px(6), py(0), px(6), py(4), c31.teal, 1.8))
+  parts.push(mech3CLine(px(6), py(4), px(3), py(4), c31.teal, 1.8))
   parts.push(mech3CDot(px(6), py(4), c31.teal, 5))
   parts.push(mech3CPin(px(6), py(0)))
-  parts.push(mech3CCircle(px(3), py(4), 6, c31.white, c31.red, 2.4))
-  parts.push(mech3CArrow(px(3) + 8, py(4), px(3) + 8 + 120 * (o.load / 1200), py(4), c31.orange, 3))
+  parts.push(mech3CCircle(px(3), py(4), 6, c31.white, c31.red, 1.8))
+  parts.push(mech3CArrow(px(3) + 8, py(4), px(3) + 8 + 120 * (o.load / 1200), py(4), c31.orange, 2))
   parts.push(mech3CTxt(px(3) + 68, py(4) - 28, `${o.load} N`, 13, c31.orange))
   // hinge force on the right half = (−cx, −cy); reaction B = (bx, by)
-  parts.push(mech3FForce(px(3), py(4), -o.cx, -o.cy, kk, c31.red, 2.8))
-  parts.push(mech3FForce(px(6), py(0), o.bx, o.by, kk, c31.orange, 2.8))
+  parts.push(mech3FForce(px(3), py(4), -o.cx, -o.cy, kk, c31.red, 2))
+  parts.push(mech3FForce(px(6), py(0), o.bx, o.by, kk, c31.orange, 2))
   parts.push(mech3CTxt(40, 240, `C on this half: (−${o.cx}, −${o.cy}) N`, 12.5, c31.red, 'start'))
   parts.push(mech3CTxt(300, 340, `B = (${o.bx < 0 ? '−' : ''}${Math.abs(o.bx)}, ${o.by}) N`, 12.5, c31.orange, 'start'))
   parts.push(mech3CTxt(110, 340, 'ΣM_B: 3·800 + 4·600 − 3600 = 0', 12.5, c31.tealInk, 'start'))
@@ -2619,9 +2619,9 @@ const mech3CSolJoint = (o: { aria: string }): string => {
   const Cx = 240, Cy = 170
   const parts: string[] = []
   parts.push(mech3CDot(Cx, Cy, c31.ink, 5))
-  parts.push(mech3CArrow(Cx, Cy, Cx - 130, Cy, c31.green, 3))
-  parts.push(mech3CArrow(Cx, Cy, Cx + 72, Cy - 54, c31.teal, 3))
-  parts.push(mech3CArrow(Cx, Cy, Cx + 70, Cy + 70, c31.red, 3))
+  parts.push(mech3CArrow(Cx, Cy, Cx - 130, Cy, c31.green, 2))
+  parts.push(mech3CArrow(Cx, Cy, Cx + 72, Cy - 54, c31.teal, 2))
+  parts.push(mech3CArrow(Cx, Cy, Cx + 70, Cy + 70, c31.red, 2))
   parts.push(mech3CTxt(170, 138, 'tie AC: 1400 N', 12.5, c31.green, 'end'))
   parts.push(mech3CTxt(336, 100, 'strut BC: (800, 600) N', 12.5, c31.tealInk, 'start'))
   parts.push(mech3CTxt(334, 256, 'rope: (1000, −1000) N', 12.5, c31.red, 'start'))
@@ -2640,11 +2640,11 @@ const mech3CSolLever = (o: { aria: string; hand: number; jawArm: number }): stri
   const Q = (o.hand * 0.1) / o.jawArm
   const CyForce = Q - o.hand
   const parts: string[] = []
-  parts.push(mech3CLine(Hx, Hy, Jx, Hy, c31.green, 5))
-  parts.push(mech3CCircle(Cx, Hy, 5.5, c31.white, c31.ink, 2.4))
-  parts.push(mech3CArrow(Hx, Hy, Hx, Hy + 48, c31.orange, 2.8))
-  parts.push(mech3CArrow(Jx, Hy, Jx, Hy - 38, c31.red, 2.8))
-  parts.push(mech3CArrow(Cx, Hy, Cx, Hy + 40, c31.teal, 2.6))
+  parts.push(mech3CLine(Hx, Hy, Jx, Hy, c31.green, 1.8))
+  parts.push(mech3CCircle(Cx, Hy, 5.5, c31.white, c31.ink, 1.8))
+  parts.push(mech3CArrow(Hx, Hy, Hx, Hy + 48, c31.orange, 2))
+  parts.push(mech3CArrow(Jx, Hy, Jx, Hy - 38, c31.red, 2))
+  parts.push(mech3CArrow(Cx, Hy, Cx, Hy + 40, c31.teal, 1.8))
   parts.push(mech3CTxt(Hx - 30, Hy + 34, `${o.hand} N`, 12.5, c31.orange, 'end'))
   parts.push(mech3CTxt(Jx + 30, Hy - 32, `Q = ${Q} N`, 12.5, c31.red, 'start'))
   parts.push(mech3CTxt(Cx, Hy + 76, `pin C: ${CyForce} N`, 12.5, c31.tealInk))

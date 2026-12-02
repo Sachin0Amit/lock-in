@@ -90,7 +90,7 @@ const cell1ATxt = (
 
 const cell1ALine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c11.ink, w = 2.4, dash = '',
+  color = c11.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r1A(x1)}" y1="${r1A(y1)}" x2="${r1A(x2)}" y2="${r1A(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -100,7 +100,7 @@ const cell1ADot = (x: number, y: number, color = c11.ink, r = 3.4): string =>
 const cell1ARing = (x: number, y: number, r: number, fill: string, stroke: string, w = 1.8): string =>
   `<circle cx="${r1A(x)}" cy="${r1A(y)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
 
-const cell1AEllipse = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, w = 2.4): string =>
+const cell1AEllipse = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, w = 1.8): string =>
   `<ellipse cx="${r1A(cx)}" cy="${r1A(cy)}" rx="${r1A(rx)}" ry="${r1A(ry)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
 
 const cell1ARect = (x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 2): string =>
@@ -123,7 +123,7 @@ const cell1AHead = (x: number, y: number, deg: number, color: string, s = 9): st
 
 const cell1AArrow = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c11.amber, w = 2.4, dash = '',
+  color = c11.amber, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return cell1ALine(x1, y1, x2, y2, color, w, dash) + cell1AHead(x2, y2, a, color, 8.5)
@@ -152,7 +152,7 @@ const cell1AFig1 = (o: { aria: string }): string => {
   parts.push(cell1ATxt(256, 168, 'zooming in: what Hooke actually saw', 12, c11.tealInk, 'middle', '700'))
   for (let i = 0; i < 6; i++) {
     const bx = 62 + i * 66
-    parts.push(cell1ABlock(bx, 182, 56, 56, c11.white, c11.green, 3))
+    parts.push(cell1ABlock(bx, 182, 56, 56, c11.white, c11.green, 2))
     parts.push(cell1ABlock(bx + 12, 194, 32, 32, c11.paper, c11.sep, 1.4))
   }
   parts.push(cell1AArrow(150, 252, 118, 286, c11.amber, 1.8))
@@ -163,11 +163,11 @@ const cell1AFig1 = (o: { aria: string }): string => {
   parts.push(cell1ARect(520, 72, 420, 84, c11.panel, c11.amber, 2))
   parts.push(cell1ATxt(730, 100, 'STEP 1 · LENGTH', 12, c11.ink, 'middle', '700'))
   parts.push(cell1ATxt(730, 128, '60 × 18 = 1,080 cells to the inch', 14.5, c11.orange, 'middle', '700'))
-  parts.push(cell1AArrow(730, 158, 730, 176, c11.amber, 2.4))
+  parts.push(cell1AArrow(730, 158, 730, 176, c11.amber, 1.8))
   parts.push(cell1ARect(520, 178, 420, 84, c11.panel, c11.amber, 2))
   parts.push(cell1ATxt(730, 206, 'STEP 2 · AREA', 12, c11.ink, 'middle', '700'))
   parts.push(cell1ATxt(730, 234, '1,080² = 1,166,400 to the square inch', 14.5, c11.orange, 'middle', '700'))
-  parts.push(cell1AArrow(730, 264, 730, 282, c11.amber, 2.4))
+  parts.push(cell1AArrow(730, 264, 730, 282, c11.amber, 1.8))
   parts.push(cell1ARect(520, 284, 420, 84, c11.panel, c11.amber, 2))
   parts.push(cell1ATxt(730, 312, 'STEP 3 · VOLUME', 12, c11.ink, 'middle', '700'))
   parts.push(cell1ATxt(730, 340, '1,080³ = 1,259,712,000 to the cubic inch', 14.5, c11.orange, 'middle', '700'))
@@ -197,10 +197,10 @@ const cell1AFig2 = (o: { aria: string }): string => {
   const xY = (yr: number): number => 90 + (yr - 1660) * 4.05
   parts.push(cell1ATxt(490, 28, 'the doctrine\u2019s arc on one axis: from a cork register to a general law', 13, c11.ink, 'middle', '700'))
   /* axis */
-  parts.push(cell1ALine(70, 200, 920, 200, c11.ink, 2.6))
+  parts.push(cell1ALine(70, 200, 920, 200, c11.ink, 1.8))
   parts.push(cell1AHead(934, 200, 0, c11.ink, 10))
   /* 1665 Hooke — above */
-  parts.push(cell1ARing(xY(1665), 200, 7, c11.orange, c11.amber, 2.2))
+  parts.push(cell1ARing(xY(1665), 200, 7, c11.orange, c11.amber, 1.8))
   parts.push(cell1ALine(xY(1665), 120, xY(1665), 191, c11.amber, 1.6, '3 3'))
   parts.push(cell1ATxt(xY(1665), 92, '1665 · Hooke', 12.5, c11.ink, 'middle', '700'))
   parts.push(cell1ATxt(xY(1665), 112, 'cork — \u201ccell\u201d coined', 12, c11.tealInk))
@@ -212,22 +212,22 @@ const cell1AFig2 = (o: { aria: string }): string => {
   parts.push(cell1ATxt((xY(1674) + xY(1723)) / 2, 270, '≈190 letters: the animalcules,', 12, c11.tealInk))
   parts.push(cell1ATxt((xY(1674) + xY(1723)) / 2, 288, 'then the plaque bacteria (1683)', 12, c11.tealInk))
   /* 1838 Schleiden — above */
-  parts.push(cell1ARing(xY(1838), 200, 7, c11.orange, c11.amber, 2.2))
+  parts.push(cell1ARing(xY(1838), 200, 7, c11.orange, c11.amber, 1.8))
   parts.push(cell1ALine(xY(1838), 172, xY(1838), 191, c11.amber, 1.6, '3 3'))
   parts.push(cell1ATxt(xY(1838) - 78, 148, '1838 · Schleiden', 12.5, c11.ink, 'middle', '700'))
   parts.push(cell1ATxt(xY(1838) - 78, 168, 'plants: all plant tissue is cells', 12, c11.tealInk))
   /* 1839 Schwann — below */
-  parts.push(cell1ARing(xY(1839), 200, 7, c11.orange, c11.amber, 2.2))
+  parts.push(cell1ARing(xY(1839), 200, 7, c11.orange, c11.amber, 1.8))
   parts.push(cell1ALine(xY(1839), 207, xY(1839) - 14, 244, c11.amber, 1.6, '3 3'))
   parts.push(cell1ATxt(xY(1839) - 86, 262, '1839 · Schwann', 12.5, c11.ink, 'middle', '700'))
   parts.push(cell1ATxt(xY(1839) - 86, 282, 'animals: the same law', 12, c11.tealInk))
   /* 1852 Remak — above, higher row */
-  parts.push(cell1ARing(xY(1852), 200, 7, c11.green, c11.amber, 2.2))
+  parts.push(cell1ARing(xY(1852), 200, 7, c11.green, c11.amber, 1.8))
   parts.push(cell1ALine(xY(1852), 92, xY(1852), 191, c11.amber, 1.6, '3 3'))
   parts.push(cell1ATxt(xY(1852) - 62, 58, '1852 · Remak', 12.5, c11.ink, 'middle', '700'))
   parts.push(cell1ATxt(xY(1852) - 62, 78, 'cells arise by division', 12, c11.tealInk))
   /* 1855 Virchow — below, right */
-  parts.push(cell1ARing(xY(1855), 200, 7, c11.green, c11.amber, 2.2))
+  parts.push(cell1ARing(xY(1855), 200, 7, c11.green, c11.amber, 1.8))
   parts.push(cell1ALine(xY(1855), 207, xY(1855) + 20, 244, c11.amber, 1.6, '3 3'))
   parts.push(cell1ATxt(924, 262, '1855 · Virchow', 12.5, c11.ink, 'end', '700'))
   parts.push(cell1ATxt(924, 282, 'omnis cellula e cellula', 12, c11.tealInk, 'end'))
@@ -250,12 +250,12 @@ const cell1AFig3 = (o: { aria: string }): string => {
   parts.push(cell1ATxt(490, 28, 'Pasteur\u2019s swan neck duel, 1859–1861: same broth, same air — one bend decides', 13, c11.ink, 'middle', '700'))
   /* left panel: intact neck */
   parts.push(cell1ARect(60, 56, 400, 334, c11.panel, c11.green, 2))
-  parts.push(cell1AEllipse(260, 258, 70, 62, c11.white, c11.green, 2.6))
+  parts.push(cell1AEllipse(260, 258, 70, 62, c11.white, c11.green, 1.8))
   parts.push(cell1AEllipse(260, 284, 52, 20, c11.faint, c11.teal, 1.8))
   parts.push(cell1ATxt(260, 288, 'broth: clear', 10.5, c11.tealInk, 'middle', '700'))
   /* the swan bend: outer tube then inner highlight */
   parts.push(cell1APath('M 252 200 L 252 130 Q 252 96 286 96 L 318 96 Q 346 96 346 124 L 346 156', c11.green, 9))
-  parts.push(cell1APath('M 252 200 L 252 130 Q 252 96 286 96 L 318 96 Q 346 96 346 124 L 346 156', c11.white, 4))
+  parts.push(cell1APath('M 252 200 L 252 130 Q 252 96 286 96 L 318 96 Q 346 96 346 124 L 346 156', c11.white, 1.8))
   /* dust trapped at the bend */
   parts.push(cell1ADot(262, 118, c11.amber, 2.6))
   parts.push(cell1ADot(276, 103, c11.amber, 2.6))
@@ -266,7 +266,7 @@ const cell1AFig3 = (o: { aria: string }): string => {
   parts.push(cell1AArrow(270, 62, 262, 90, c11.orange, 2))
   parts.push(cell1AArrow(334, 62, 341, 88, c11.orange, 2))
   parts.push(cell1ATxt(300, 50, 'dust + microbes settle', 11.5, c11.orange, 'middle', '700'))
-  parts.push(cell1AArrow(430, 108, 356, 122, c11.amber, 2.2, '5 4'))
+  parts.push(cell1AArrow(430, 108, 356, 122, c11.amber, 1.8, '5 4'))
   parts.push(cell1ATxt(424, 94, 'air passes freely', 11.5, c11.amber, 'middle'))
   parts.push(cell1ATxt(260, 342, 'NECK INTACT', 13, c11.green, 'middle', '700'))
   parts.push(cell1ATxt(260, 360, 'air in, dust caught at the bend —', 12, c11.ink))
@@ -277,7 +277,7 @@ const cell1AFig3 = (o: { aria: string }): string => {
   parts.push(cell1ATxt(490, 244, 'one bend', 12, c11.orange, 'middle', '700'))
   /* right panel: broken neck */
   parts.push(cell1ARect(520, 56, 400, 334, c11.panel2, c11.red, 2))
-  parts.push(cell1AEllipse(720, 258, 70, 62, c11.white, c11.red, 2.6))
+  parts.push(cell1AEllipse(720, 258, 70, 62, c11.white, c11.red, 1.8))
   parts.push(cell1AEllipse(720, 284, 52, 20, c11.panel, c11.orange, 1.8))
   for (let i = 0; i < 9; i++) {
     const a = (i * 47) % 360
@@ -287,11 +287,11 @@ const cell1AFig3 = (o: { aria: string }): string => {
   parts.push(cell1ATxt(703.7, 264.6, 'broth: cloudy', 10.5, c11.orange, 'middle', '700'))
   /* broken stub of neck */
   parts.push(cell1APath('M 712 200 L 712 128', c11.green, 9))
-  parts.push(cell1APath('M 712 200 L 712 128', c11.white, 4))
-  parts.push(cell1ALine(700, 130, 724, 126, c11.red, 3))
+  parts.push(cell1APath('M 712 200 L 712 128', c11.white, 1.8))
+  parts.push(cell1ALine(700, 130, 724, 126, c11.red, 2))
   parts.push(cell1ATxt(748, 118, 'snapped off', 11.5, c11.red, 'start', '700'))
   /* dust falling straight in */
-  parts.push(cell1AArrow(712, 62, 712, 116, c11.orange, 2.4))
+  parts.push(cell1AArrow(712, 62, 712, 116, c11.orange, 1.8))
   parts.push(cell1ADot(709, 150, c11.amber, 2.6))
   parts.push(cell1ADot(715, 172, c11.amber, 2.6))
   parts.push(cell1ADot(710, 190, c11.amber, 2.6))
@@ -329,7 +329,7 @@ const cell1AFig4 = (o: { aria: string }): string => {
   parts.push(cell1ARect(xS(0.2), 196, xS(1000000) - xS(0.2), 16, c11.panel2, c11.amber, 1.8))
   parts.push(cell1ATxt(xS(0.2) + 10, 208, 'BIO TEM — 0.2 nm and up (the electron beam)', 11.5, c11.ink, 'start', '700'))
   /* the axis */
-  parts.push(cell1ALine(100, 292, 930, 292, c11.ink, 2.4))
+  parts.push(cell1ALine(100, 292, 930, 292, c11.ink, 1.8))
   parts.push(cell1AHead(942, 292, 0, c11.ink, 9))
   const ticks: Array<[number, string]> = [
     [0.1, '0.1 nm'], [1, '1 nm'], [10, '10 nm'], [100, '100 nm'],
@@ -341,7 +341,7 @@ const cell1AFig4 = (o: { aria: string }): string => {
   }
   /* objects below the axis: dotted drop lines, then staggered rows */
   parts.push(cell1ALine(xS(100), 300, xS(100), 344, c11.amber, 1.4, '2 3'))
-  parts.push(cell1ARing(xS(100), 350, 6, c11.orange, c11.red, 2.2))
+  parts.push(cell1ARing(xS(100), 350, 6, c11.orange, c11.red, 1.8))
   parts.push(cell1ATxt(xS(100) - 12, 354, 'mycoplasma 0.1 µm — 100 nm, smallest cell (TEM only)', 11.5, c11.ink, 'end', '700'))
   parts.push(cell1ALine(xS(500), 300, xS(500), 366, c11.amber, 1.4, '2 3'))
   parts.push(cell1ALine(xS(5000), 300, xS(5000), 366, c11.amber, 1.4, '2 3'))
@@ -352,7 +352,7 @@ const cell1AFig4 = (o: { aria: string }): string => {
   parts.push(cell1ARect(xS(10000), 414, xS(95000) - xS(10000), 12, c11.panel, c11.green, 1.8))
   parts.push(cell1ATxt((xS(10000) + xS(95000)) / 2, 444, 'eukaryotic cells 10–100 µm (LM comfortable)', 11.5, c11.ink, 'middle'))
   parts.push(cell1ALine(800, 426, 800, 450, c11.amber, 1.4, '2 3'))
-  parts.push(cell1ARect(794, 452, 12, 12, c11.orange, c11.red, 2.2))
+  parts.push(cell1ARect(794, 452, 12, 12, c11.orange, c11.red, 1.8))
   parts.push(cell1ATxt(786, 462, 'egg ~100 µm — the eye\u2019s exact limit (0.1 mm)', 11.5, c11.tealInk, 'end', '700'))
   parts.push(cell1ATxt(384, 96, 'finer and finer — every band below swallows every band above', 11.5, c11.teal, 'end', '700'))
   return cell1ASvg(W, H, o.aria, parts)
@@ -391,8 +391,8 @@ const cell1AS2 = (o: { aria: string }): string => {
   const W = 780, H = 330
   const parts: string[] = []
   const jar = (x: number): void => {
-    parts.push(cell1ABlock(x, 130, 110, 140, c11.white, c11.ink, 2.2))
-    parts.push(cell1ABlock(x + 30, 112, 50, 18, c11.white, c11.ink, 2.2))
+    parts.push(cell1ABlock(x, 130, 110, 140, c11.white, c11.ink, 1.8))
+    parts.push(cell1ABlock(x + 30, 112, 50, 18, c11.white, c11.ink, 1.8))
     parts.push(cell1AEllipse(x + 55, 246, 42, 14, c11.panel, c11.amber, 1.8))
     parts.push(cell1ATxt(x + 55, 250, 'meat', 10, c11.ink, 'middle', '700'))
   }
@@ -508,7 +508,7 @@ const cell1BTxt = (
 
 const cell1BLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c12.ink, w = 2.4, dash = '',
+  color = c12.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r1B(x1)}" y1="${r1B(y1)}" x2="${r1B(x2)}" y2="${r1B(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -538,7 +538,7 @@ const cell1BHead = (x: number, y: number, deg: number, color: string, s = 9): st
 
 const cell1BArrow = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c12.amber, w = 2.4, dash = '',
+  color = c12.amber, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return cell1BLine(x1, y1, x2, y2, color, w, dash) + cell1BHead(x2, y2, a, color, 8.5)
@@ -553,28 +553,28 @@ const cell1BSvg = (w: number, h: number, label: string, body: string | string[])
 const cell1BFig1 = (): string => {
   const parts: string[] = []
   /* light path, bottom to top (amber rays) */
-  parts.push(cell1BLine(455, 540, 430, 398, c12.amber, 2.2))
-  parts.push(cell1BLine(525, 540, 550, 398, c12.amber, 2.2))
-  parts.push(cell1BLine(490, 540, 490, 400, c12.amber, 2.2))
-  parts.push(cell1BLine(430, 392, 484, 424, c12.amber, 2.2))
-  parts.push(cell1BLine(550, 392, 496, 424, c12.amber, 2.2))
-  parts.push(cell1BLine(490, 422, 434, 338, c12.amber, 2.2))
-  parts.push(cell1BLine(490, 422, 546, 338, c12.amber, 2.2))
-  parts.push(cell1BLine(434, 334, 466, 164, c12.amber, 2.2))
-  parts.push(cell1BLine(546, 334, 514, 164, c12.amber, 2.2))
-  parts.push(cell1BLine(466, 160, 482, 88, c12.amber, 2.2))
-  parts.push(cell1BLine(514, 160, 498, 88, c12.amber, 2.2))
-  parts.push(cell1BArrow(490, 78, 490, 38, c12.orange, 2.6))
+  parts.push(cell1BLine(455, 540, 430, 398, c12.amber, 1.8))
+  parts.push(cell1BLine(525, 540, 550, 398, c12.amber, 1.8))
+  parts.push(cell1BLine(490, 540, 490, 400, c12.amber, 1.8))
+  parts.push(cell1BLine(430, 392, 484, 424, c12.amber, 1.8))
+  parts.push(cell1BLine(550, 392, 496, 424, c12.amber, 1.8))
+  parts.push(cell1BLine(490, 422, 434, 338, c12.amber, 1.8))
+  parts.push(cell1BLine(490, 422, 546, 338, c12.amber, 1.8))
+  parts.push(cell1BLine(434, 334, 466, 164, c12.amber, 1.8))
+  parts.push(cell1BLine(546, 334, 514, 164, c12.amber, 1.8))
+  parts.push(cell1BLine(466, 160, 482, 88, c12.amber, 1.8))
+  parts.push(cell1BLine(514, 160, 498, 88, c12.amber, 1.8))
+  parts.push(cell1BArrow(490, 78, 490, 38, c12.orange, 1.8))
   parts.push(cell1BTxt(503, 44, 'to the eye', 11.5, c12.orange, 'start', '700'))
   /* eyepiece */
-  parts.push(cell1BRect(455, 80, 70, 78, c12.white, c12.ink, 2.4))
-  parts.push(cell1BLine(467, 104, 513, 104, c12.teal, 2.2))
-  parts.push(cell1BLine(472, 138, 508, 138, c12.teal, 2.2))
+  parts.push(cell1BRect(455, 80, 70, 78, c12.white, c12.ink, 1.8))
+  parts.push(cell1BLine(467, 104, 513, 104, c12.teal, 1.8))
+  parts.push(cell1BLine(472, 138, 508, 138, c12.teal, 1.8))
   parts.push(cell1BTxt(545, 96, 'eyepiece — 10× magnification', 12, c12.ink, 'start', '700'))
   parts.push(cell1BTxt(545, 116, 'the lens you look through', 11, c12.tealInk, 'start', '600'))
   /* body tube */
-  parts.push(cell1BLine(462, 162, 462, 298, c12.amber, 2.2))
-  parts.push(cell1BLine(518, 162, 518, 298, c12.amber, 2.2))
+  parts.push(cell1BLine(462, 162, 462, 298, c12.amber, 1.8))
+  parts.push(cell1BLine(518, 162, 518, 298, c12.amber, 1.8))
   parts.push(cell1BTxt(430, 232, 'body tube', 12, c12.ink, 'end', '700'))
   /* nosepiece + objective */
   parts.push(cell1BRect(452, 300, 76, 26, c12.panel, c12.orange, 2))
@@ -589,7 +589,7 @@ const cell1BFig1 = (): string => {
   /* condenser */
   parts.push(cell1BTxt(398, 396, 'condenser — focuses the light cone', 12, c12.tealInk, 'end', '700'))
   /* illuminator */
-  parts.push(cell1BRect(420, 540, 140, 50, c12.panel2, c12.amber, 2.2))
+  parts.push(cell1BRect(420, 540, 140, 50, c12.panel2, c12.amber, 1.8))
   parts.push(cell1BTxt(490, 570, 'illuminator', 12.5, c12.ink, 'middle', '700'))
   parts.push(cell1BTxt(490, 624, 'light path: illuminator → condenser → specimen → objective → eyepiece', 11.5, c12.tealInk, 'middle', '600'))
   return cell1BSvg(980, 640, 'Compound microscope anatomy: illuminator, condenser, stage with specimen, objective turret, body tube and eyepiece, with the amber ray path climbing the optical axis', parts)
@@ -619,7 +619,7 @@ const cell1BFig2 = (): string => {
   parts.push(cell1BTxt(300, 272, 'point B', 11.5, c12.ink, 'middle', '700'))
   parts.push(cell1BLine(120, 400, 400, 400, c12.ink, 1.8))
   parts.push(cell1BLine(120, 400, 120, 340, c12.ink, 1.8))
-  parts.push(cell1BPath('M 130 395 C 170 395 185 350 210 350 C 235 350 243 384 255 384 C 267 384 275 350 300 350 C 325 350 340 395 380 395', c12.teal, 2.4))
+  parts.push(cell1BPath('M 130 395 C 170 395 185 350 210 350 C 235 350 243 384 255 384 C 267 384 275 350 300 350 C 325 350 340 395 380 395', c12.teal, 1.8))
   parts.push(cell1BTxt(260, 430, 'two peaks — the eye reads two objects', 11.5, c12.ink, 'middle', '600'))
   /* right panel: merged */
   parts.push(cell1BTxt(688, 56, 'merged — the discs overlap into one blob', 12.5, c12.red, 'middle', '700'))
@@ -631,7 +631,7 @@ const cell1BFig2 = (): string => {
   parts.push(cell1BTxt(688, 272, 'the two points print as one', 11.5, c12.red, 'middle', '700'))
   parts.push(cell1BLine(600, 400, 776, 400, c12.ink, 1.8))
   parts.push(cell1BLine(600, 400, 600, 340, c12.ink, 1.8))
-  parts.push(cell1BPath('M 610 395 C 650 395 652 352 688 352 C 724 352 726 395 766 395', c12.teal, 2.4))
+  parts.push(cell1BPath('M 610 395 C 650 395 652 352 688 352 C 724 352 726 395 766 395', c12.teal, 1.8))
   parts.push(cell1BTxt(688, 430, 'one peak — one object perceived', 11.5, c12.ink, 'middle', '600'))
   parts.push(cell1BTxt(490, 462, 'Rayleigh: two points are just resolved when one peak sits on the first ring of the other', 11.5, c12.tealInk, 'middle', '600'))
   return cell1BSvg(980, 470, 'Two Airy disc pairs: a resolved pair with two separated peaks and a dip, and a merged pair whose intensity profile shows a single hump', parts)
@@ -646,14 +646,14 @@ const cell1BFig3 = (): string => {
   parts.push(cell1BTxt(480, 72, 'the cone of light the lens can still catch grows with the refractive index n', 11.5, c12.teal, 'middle', '600'))
   /* left: dry objective in air */
   parts.push(cell1BPath('M 240 380 L 168 144 L 312 144 Z', c12.green, 2, '', c12.panel))
-  parts.push(cell1BRect(150, 120, 180, 24, c12.white, c12.green, 2.4))
+  parts.push(cell1BRect(150, 120, 180, 24, c12.white, c12.green, 1.8))
   parts.push(cell1BDot(240, 380, c12.orange, 5))
   parts.push(cell1BPath('M 268 348 Q 262 332 252 324', c12.amber, 1.6))
   parts.push(cell1BTxt(276, 352, 'θ', 13, c12.amber, 'start', '700'))
   parts.push(cell1BTxt(240, 430, 'air, n = 1.00 — narrow cone, NA up to about 0.95', 12, c12.ink, 'middle', '700'))
   /* right: oil immersion objective */
   parts.push(cell1BPath('M 720 380 L 510 144 L 930 144 Z', c12.orange, 2, '', c12.panel2))
-  parts.push(cell1BRect(500, 120, 440, 24, c12.white, c12.orange, 2.4))
+  parts.push(cell1BRect(500, 120, 440, 24, c12.white, c12.orange, 1.8))
   parts.push(cell1BDot(720, 380, c12.orange, 5))
   parts.push(cell1BPath('M 762 344 Q 752 322 736 308', c12.amber, 1.6))
   parts.push(cell1BTxt(770, 350, 'θ', 13, c12.amber, 'start', '700'))
@@ -691,7 +691,7 @@ const cell1BFig4 = (): string => {
   parts.push(cell1BTxt(168, 328, 'super-resolution — 20 to 100 nm', 12, c12.ink, 'start', '700'))
   parts.push(cell1BTxt(540, 372, '20 to 100× finer', 11.5, c12.orange, 'middle', '700'))
   /* row 4: TEM */
-  parts.push(cell1BBlock(150, 410, x(-0.699) - 150, 26, c12.white, c12.red, 2.4))
+  parts.push(cell1BBlock(150, 410, x(-0.699) - 150, 26, c12.white, c12.red, 1.8))
   parts.push(cell1BTxt(212, 428, 'transmission electron microscope — 0.2 nm', 12, c12.ink, 'start', '700'))
   parts.push(cell1BTxt(490, 466, 'LM → TEM = 200 ÷ 0.2 = 1,000× · eye → TEM = 100,000 ÷ 0.2 = 500,000×', 12, c12.tealInk, 'middle', '700'))
   return cell1BSvg(980, 480, 'Resolution ladder of four horizontal bars on a log scale: naked eye at 0.1 millimetres, light microscope at 200 nanometres, super-resolution at 20 to 100 nanometres, and transmission electron microscope at 0.2 nanometres', parts)
@@ -727,9 +727,9 @@ const cell1BSol1 = (): string => {
 const cell1BSol2 = (): string => {
   const parts: string[] = []
   parts.push(cell1BTxt(380, 48, 'NA = n sin θ, drawn as a right triangle', 13.5, c12.ink, 'middle', '700'))
-  parts.push(cell1BLine(260, 350, 260, 130, c12.orange, 2.6)) // vertical leg: NA
-  parts.push(cell1BLine(260, 350, 620, 350, c12.ink, 2.6)) // base
-  parts.push(cell1BLine(260, 130, 620, 350, c12.green, 2.6)) // hypotenuse: n
+  parts.push(cell1BLine(260, 350, 260, 130, c12.orange, 1.8)) // vertical leg: NA
+  parts.push(cell1BLine(260, 350, 620, 350, c12.ink, 1.8)) // base
+  parts.push(cell1BLine(260, 130, 620, 350, c12.green, 1.8)) // hypotenuse: n
   parts.push(cell1BTxt(248, 240, 'NA = n sin θ', 12.5, c12.orange, 'end', '700'))
   parts.push(cell1BTxt(470, 222, 'hypotenuse = n (1.00 air · 1.33 water · 1.515 oil)', 12, c12.tealInk, 'start', '700'))
   parts.push(cell1BPath('M 580 350 Q 585 331 586 329', c12.amber, 1.8))
@@ -817,7 +817,7 @@ const cell1CTxt = (
 
 const cell1CLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c1c.ink, w = 2.4, dash = '',
+  color = c1c.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r1c(x1)}" y1="${r1c(y1)}" x2="${r1c(x2)}" y2="${r1c(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -830,7 +830,7 @@ const cell1CPit = (x: number, y: number, r = 4.5): string =>
 const cell1CRing = (x: number, y: number, r: number, fill: string, stroke: string, w = 1.8): string =>
   `<circle cx="${r1c(x)}" cy="${r1c(y)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
 
-const cell1CEllipse = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, w = 2.4): string =>
+const cell1CEllipse = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, w = 1.8): string =>
   `<ellipse cx="${r1c(cx)}" cy="${r1c(cy)}" rx="${r1c(rx)}" ry="${r1c(ry)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
 
 const cell1CRect = (x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 2, rx = 0): string =>
@@ -847,7 +847,7 @@ const cell1CHead = (x: number, y: number, deg: number, color: string, s = 9): st
 
 const cell1CArrow = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c1c.amber, w = 2.4, dash = '',
+  color = c1c.amber, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return cell1CLine(x1, y1, x2, y2, color, w, dash) + cell1CHead(x2, y2, a, color, 8.5)
@@ -877,20 +877,20 @@ const cell1CFig1 = (o: { aria: string }): string => {
   const ax = 280 // column axis
   p.push(cell1CTxt(360, 30, 'the TEM column: the stack a beam falls through', 13, c1c.ink, 'middle', '700'))
   // vacuum column outline
-  p.push(cell1CRect(200, 66, 160, 584, c1c.panel, c1c.green, 2.5, 16))
+  p.push(cell1CRect(200, 66, 160, 584, c1c.panel, c1c.green, 1.8, 16))
   // electron gun: filament V + anode
-  p.push(cell1CLine(268, 92, ax, 116, c1c.ink, 2.6))
-  p.push(cell1CLine(292, 92, ax, 116, c1c.ink, 2.6))
+  p.push(cell1CLine(268, 92, ax, 116, c1c.ink, 1.8))
+  p.push(cell1CLine(292, 92, ax, 116, c1c.ink, 1.8))
   p.push(cell1CRect(256, 130, 48, 9, c1c.teal, c1c.tealInk, 2, 2))
   // the beam
-  p.push(cell1CLine(ax, 118, ax, 556, c1c.orange, 2.6))
+  p.push(cell1CLine(ax, 118, ax, 556, c1c.orange, 1.8))
   p.push(cell1CDown(ax, 268))
   p.push(cell1CDown(ax, 416))
   p.push(cell1CDown(ax, 512))
   // condenser lens
   p.push(cell1CLens(ax, 214))
   // specimen grid
-  p.push(cell1CRect(236, 298, 88, 13, c1c.sep, c1c.amber, 2.2))
+  p.push(cell1CRect(236, 298, 88, 13, c1c.sep, c1c.amber, 1.8))
   p.push(cell1CLine(260, 298, 260, 311, c1c.amber, 1.6))
   p.push(cell1CLine(280, 298, 280, 311, c1c.amber, 1.6))
   p.push(cell1CLine(300, 298, 300, 311, c1c.amber, 1.6))
@@ -900,7 +900,7 @@ const cell1CFig1 = (o: { aria: string }): string => {
   p.push(cell1CLens(ax, 462, 36))
   p.push(cell1CLens(ax, 500, 36))
   // fluorescent screen / camera
-  p.push(cell1CRect(232, 556, 96, 26, c1c.paper, c1c.ink, 2.4, 4))
+  p.push(cell1CRect(232, 556, 96, 26, c1c.paper, c1c.ink, 1.8, 4))
   p.push(cell1CEllipse(ax, 569, 18, 8, c1c.sep, c1c.amber, 1.8))
   // labels (right rail)
   p.push(cell1CTxt(392, 98, 'electron gun — the filament boils off electrons', 12, c1c.ink, 'start'))
@@ -924,26 +924,26 @@ const cell1CFig2 = (o: { aria: string }): string => {
   const p: string[] = []
   p.push(cell1CTxt(450, 28, 'two geometries: the beam through, the beam off', 13, c1c.ink, 'middle', '700'))
   // panel A — TEM
-  p.push(cell1CRect(30, 56, 400, 334, c1c.panel, c1c.green, 2.4, 12))
+  p.push(cell1CRect(30, 56, 400, 334, c1c.panel, c1c.green, 1.8, 12))
   p.push(cell1CTxt(230, 90, 'TEM — THE BEAM THROUGH', 13, c1c.ink, 'middle', '700'))
   p.push(cell1CTxt(230, 112, 'transmission: the beam crosses the specimen', 12, c1c.tealInk, 'middle'))
-  p.push(cell1CArrow(230, 136, 230, 206, c1c.orange, 2.6))
+  p.push(cell1CArrow(230, 136, 230, 206, c1c.orange, 1.8))
   p.push(cell1CTxt(244, 178, 'electron beam', 12, c1c.orange, 'start', '700'))
-  p.push(cell1CRect(120, 208, 220, 20, c1c.sep, c1c.amber, 2.2))
+  p.push(cell1CRect(120, 208, 220, 20, c1c.sep, c1c.amber, 1.8))
   p.push(cell1CTxt(230, 252, 'thin section: 50–100 nm', 12, c1c.ink, 'middle', '700'))
-  p.push(cell1CArrow(230, 232, 230, 300, c1c.teal, 2.4))
+  p.push(cell1CArrow(230, 232, 230, 300, c1c.teal, 1.8))
   p.push(cell1CTxt(244, 274, 'transmitted electrons', 12, c1c.tealInk, 'start'))
-  p.push(cell1CRect(150, 308, 160, 18, c1c.paper, c1c.ink, 2.2, 3))
+  p.push(cell1CRect(150, 308, 160, 18, c1c.paper, c1c.ink, 1.8, 3))
   p.push(cell1CTxt(230, 352, 'the 2-D projection image forms beneath', 12, c1c.ink, 'middle'))
   p.push(cell1CTxt(230, 378, 'interior detail: the ultrastructure', 12.5, c1c.orange, 'middle', '700'))
   // panel B — SEM
-  p.push(cell1CRect(470, 56, 400, 334, c1c.panel2, c1c.amber, 2.4, 12))
+  p.push(cell1CRect(470, 56, 400, 334, c1c.panel2, c1c.amber, 1.8, 12))
   p.push(cell1CTxt(670, 90, 'SEM — THE BEAM OFF', 13, c1c.ink, 'middle', '700'))
   p.push(cell1CTxt(670, 112, 'scanning: the beam rasters the surface', 12, c1c.tealInk, 'middle'))
-  p.push(cell1CArrow(670, 136, 670, 236, c1c.orange, 2.6))
+  p.push(cell1CArrow(670, 136, 670, 236, c1c.orange, 1.8))
   p.push(cell1CTxt(708.5, 185.7, 'beam, rastered line by line', 12, c1c.orange, 'start', '700'))
-  p.push(cell1CRect(560, 240, 220, 92, c1c.sep, c1c.amber, 2.4))
-  p.push(cell1CLine(560, 240, 780, 240, c1c.amber, 2.8))
+  p.push(cell1CRect(560, 240, 220, 92, c1c.sep, c1c.amber, 1.8))
+  p.push(cell1CLine(560, 240, 780, 240, c1c.amber, 2))
   p.push(cell1CDot(670, 240, c1c.red, 5.5))
   // secondary electrons flying off up-right
   p.push(cell1CArrow(674, 236, 700, 178, c1c.teal, 2))
@@ -980,12 +980,12 @@ const cell1CFig3 = (o: { aria: string }): string => {
     const x = bx[i]!
     const fill = i % 2 === 0 ? c1c.panel : c1c.panel2
     const stroke = i % 2 === 0 ? c1c.green : c1c.amber
-    p.push(cell1CRect(x, 76, 160, 140, fill, stroke, 2.2, 10))
+    p.push(cell1CRect(x, 76, 160, 140, fill, stroke, 1.8, 10))
     p.push(cell1CRing(x + 28, 104, 15, c1c.orange, c1c.amber, 2))
     p.push(cell1CTxt(x + 28, 109, String(i + 1), 13, c1c.white, 'middle', '700'))
     p.push(cell1CTxt(x + 80, 108, titles[i]!, 13, c1c.ink, 'middle', '700'))
     for (let k = 0; k < 3; k++) p.push(cell1CTxt(x + 80, 138 + 22 * k, lines[i]![k]!, 11.5, c1c.tealInk, 'middle'))
-    if (i < 4) p.push(cell1CArrow(x + 162, 146, x + 180, 146, c1c.orange, 2.6))
+    if (i < 4) p.push(cell1CArrow(x + 162, 146, x + 180, 146, c1c.orange, 1.8))
   }
   p.push(cell1CTxt(470, 252, 'every station can add an artifact — the cryo-EM route keeps the specimen frozen instead', 12.5, c1c.orange, 'middle', '700'))
   p.push(cell1CTxt(470, 278, 'fixed → dehydrated → embedded → cut → mounted: chemically dead, but stable under the vacuum', 12, c1c.tealInk, 'middle'))
@@ -1001,7 +1001,7 @@ const cell1CFig4 = (o: { aria: string }): string => {
   const gx = (logv: number): number => 90 + (3 - logv) * 180
   p.push(cell1CTxt(450, 28, 'the resolution register: where each craft lands on the log ruler', 13, c1c.ink, 'middle', '700'))
   // axis
-  p.push(cell1CLine(90, 250, 830, 250, c1c.ink, 2.6))
+  p.push(cell1CLine(90, 250, 830, 250, c1c.ink, 1.8))
   for (const t of [[3, '1000'], [2, '100'], [1, '10'], [0, '1'], [-1, '0.1']] as Array<[number, string]>) {
     p.push(cell1CLine(gx(t[0]), 250, gx(t[0]), 258, c1c.ink, 1.8))
     p.push(cell1CTxt(gx(t[0]), 276, t[1], 12, c1c.ink, 'middle', '600'))
@@ -1017,12 +1017,12 @@ const cell1CFig4 = (o: { aria: string }): string => {
   p.push(cell1CTxt((sx0 + sx1) / 2, 180, 'SEM: 1–10 nm on coated surfaces', 12, c1c.ink, 'middle', '700'))
   // cryo-EM marker: 0.25 nm
   const cx0 = gx(Math.log10(0.25))
-  p.push(cell1CLine(cx0, 168, cx0, 250, c1c.teal, 3))
+  p.push(cell1CLine(cx0, 168, cx0, 250, c1c.teal, 2))
   p.push(cell1CTxt(cx0, 138, 'cryo-EM map: 0.25 nm', 12, c1c.tealInk, 'middle', '700'))
   p.push(cell1CTxt(cx0, 156, '= 2.5 Å, apoferritin, near-atomic', 11.5, c1c.tealInk, 'middle'))
   // TEM marker: 0.2 nm
   const tx0 = gx(Math.log10(0.2))
-  p.push(cell1CLine(tx0, 170, tx0, 250, c1c.green, 3))
+  p.push(cell1CLine(tx0, 170, tx0, 250, c1c.green, 2))
   p.push(cell1CLine(tx0, 250, tx0, 316, c1c.green, 2, '6 5'))
   p.push(cell1CTxt(tx0, 336, 'bio TEM: 0.2 nm (= 2 Å)', 12, c1c.green, 'middle', '700'))
   p.push(cell1CTxt(tx0, 354, 'the working resolution of stained sections', 11.5, c1c.tealInk, 'middle'))
@@ -1055,7 +1055,7 @@ const cell1CS1 = (o: { aria: string }): string => {
     p.push(cell1CTxt(400, 117 + 36 * i, r[1], 12, c1c.ink, 'middle', '700'))
   })
   // axis
-  p.push(cell1CLine(80, 218, 800, 218, c1c.ink, 2.4))
+  p.push(cell1CLine(80, 218, 800, 218, c1c.ink, 1.8))
   const ticks: Array<[number, string]> = [[1000, '1000'], [100, '100'], [10, '10'], [1, '1'], [0.1, '0.1'], [0.01, '0.01'], [0.001, '0.001']]
   for (const t of ticks) {
     p.push(cell1CLine(gx(t[0]), 218, gx(t[0]), 225, c1c.ink, 1.6))
@@ -1074,10 +1074,10 @@ const cell1CS2 = (o: { aria: string }): string => {
   const p: string[] = []
   p.push(cell1CTxt(440, 26, 'how many 75-nm sections make one 15-µm cell?', 13, c1c.ink, 'middle', '700'))
   // the cell column
-  p.push(cell1CRect(80, 58, 90, 240, c1c.panel, c1c.green, 2.2))
+  p.push(cell1CRect(80, 58, 90, 240, c1c.panel, c1c.green, 1.8))
   p.push(cell1CTxt(125, 48, 'one cell: 15 µm = 15,000 nm tall', 12, c1c.ink, 'middle', '700'))
   for (let k = 1; k <= 9; k++) p.push(cell1CLine(80, 58 + 24 * k, 170, 58 + 24 * k, c1c.amber, 1.4, '5 4'))
-  p.push(cell1CArrow(176, 178, 262, 178, c1c.orange, 2.6))
+  p.push(cell1CArrow(176, 178, 262, 178, c1c.orange, 1.8))
   p.push(cell1CTxt(219, 164, 'slice at 75 nm', 12, c1c.orange, 'middle', '700'))
   // exploded stack of five slices
   for (let i = 0; i < 5; i++) p.push(cell1CRect(300, 58 + 46 * i, 140, 30, c1c.panel2, c1c.amber, 2))
@@ -1107,17 +1107,17 @@ const cell1CS3 = (o: { aria: string }): string => {
   const p: string[] = []
   p.push(cell1CTxt(450, 26, 'freeze-fracture: the membrane cracks between its two leaflets', 13, c1c.ink, 'middle', '700'))
   // lifted upper half (P-face underside showing particles)
-  p.push(cell1CRect(140, 60, 620, 70, c1c.panel, c1c.green, 2.4))
+  p.push(cell1CRect(140, 60, 620, 70, c1c.panel, c1c.green, 1.8))
   const pxs = [180, 225, 270, 315, 360, 405, 450, 495, 540, 585, 630, 675, 720]
   for (const x of pxs) p.push(cell1CDot(x, 116, c1c.orange, 4.5))
   p.push(cell1CTxt(450, 50, 'P-face: the inner leaflet\u2019s half — intramembrane particles (integral proteins)', 12, c1c.tealInk, 'middle', '700'))
   // fracture arrows
-  p.push(cell1CArrow(300, 236, 300, 148, c1c.orange, 2.6))
-  p.push(cell1CArrow(600, 148, 600, 236, c1c.orange, 2.6))
+  p.push(cell1CArrow(300, 236, 300, 148, c1c.orange, 1.8))
+  p.push(cell1CArrow(600, 148, 600, 236, c1c.orange, 1.8))
   p.push(cell1CTxt(450, 196, 'the fracture plane', 12.5, c1c.orange, 'middle', '700'))
   p.push(cell1CTxt(450, 218, 'runs between the leaflets, through the fat of the bilayer', 12, c1c.tealInk, 'middle'))
   // lower half (E-face showing complementary pits)
-  p.push(cell1CRect(140, 260, 620, 70, c1c.panel2, c1c.amber, 2.4))
+  p.push(cell1CRect(140, 260, 620, 70, c1c.panel2, c1c.amber, 1.8))
   for (const x of pxs) p.push(cell1CPit(x, 272, 4.5))
   p.push(cell1CTxt(450, 352, 'E-face: the outer leaflet\u2019s half — pits where particles were torn away', 12, c1c.tealInk, 'middle', '700'))
   p.push(cell1CTxt(450, 396, 'freeze first (vitrify), then crack, then shadow with platinum: the faces are read as a replica', 12, c1c.tealInk, 'middle'))
@@ -1133,7 +1133,7 @@ const cell1CS4 = (o: { aria: string }): string => {
   const gx = (nm: number): number => 100 + nm * 1400
   p.push(cell1CTxt(440, 26, 'one Ångström is a tenth of a nanometre', 13, c1c.ink, 'middle', '700'))
   // axis
-  p.push(cell1CLine(100, 170, 800, 170, c1c.ink, 2.6))
+  p.push(cell1CLine(100, 170, 800, 170, c1c.ink, 1.8))
   const ticks: Array<[number, string]> = [[0.1, '0.1 = 1 Å'], [0.2, '0.2 = 2 Å'], [0.3, '0.3 = 3 Å'], [0.4, '0.4 = 4 Å'], [0.5, '0.5 = 5 Å']]
   for (const t of ticks) {
     p.push(cell1CLine(gx(t[0]), 170, gx(t[0]), 178, c1c.ink, 1.6))
@@ -1143,11 +1143,11 @@ const cell1CS4 = (o: { aria: string }): string => {
   // markers
   p.push(cell1CLine(gx(0.0037), 120, gx(0.0037), 170, c1c.amber, 2, '4 4'))
   p.push(cell1CTxt(gx(0.0037) + 4, 106, 'wave: 0.0037 nm', 12, c1c.amber, 'start', '700'))
-  p.push(cell1CLine(gx(0.15), 120, gx(0.15), 170, c1c.teal, 2.6))
+  p.push(cell1CLine(gx(0.15), 120, gx(0.15), 170, c1c.teal, 1.8))
   p.push(cell1CTxt(gx(0.15), 106, 'C–C bond ≈ 0.15 nm (1.5 Å)', 12, c1c.tealInk, 'middle'))
-  p.push(cell1CLine(gx(0.2), 110, gx(0.2), 170, c1c.green, 2.6))
+  p.push(cell1CLine(gx(0.2), 110, gx(0.2), 170, c1c.green, 1.8))
   p.push(cell1CTxt(gx(0.2) + 40, 84, 'bio TEM: 0.2 nm = 2 Å', 12, c1c.green, 'middle', '700'))
-  p.push(cell1CLine(gx(0.25), 104, gx(0.25), 170, c1c.orange, 2.6))
+  p.push(cell1CLine(gx(0.25), 104, gx(0.25), 170, c1c.orange, 1.8))
   p.push(cell1CTxt(gx(0.25), 64, 'apoferritin cryo-EM map: 0.25 nm = 2.5 Å', 12, c1c.orange, 'middle', '700'))
   p.push(cell1CTxt(440, 254, 'read the band: the bond sits near 1.5 Å; the TEM sees 2 Å and the cryo map 2.5 Å — atomic neighbourhoods', 12, c1c.tealInk, 'middle'))
   return cell1CSvg(W, H, o.aria, p)
@@ -1224,7 +1224,7 @@ const cell1DTxt = (
 
 const cell1DLine = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c1d.ink, w = 2.4, dash = '',
+  color = c1d.ink, w = 1.8, dash = '',
 ): string =>
   `<line x1="${r1d(x1)}" y1="${r1d(y1)}" x2="${r1d(x2)}" y2="${r1d(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
@@ -1234,7 +1234,7 @@ const cell1DDot = (x: number, y: number, color = c1d.ink, r = 3.4): string =>
 const cell1DRing = (x: number, y: number, r: number, fill: string, stroke: string, w = 2): string =>
   `<circle cx="${r1d(x)}" cy="${r1d(y)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
 
-const cell1DEllipse = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, w = 2.2): string =>
+const cell1DEllipse = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, w = 1.8): string =>
   `<ellipse cx="${r1d(cx)}" cy="${r1d(cy)}" rx="${r1d(rx)}" ry="${r1d(ry)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
 
 const cell1DRrect = (x: number, y: number, w: number, h: number, rx: number, fill: string, stroke: string, sw = 2): string =>
@@ -1254,7 +1254,7 @@ const cell1DHead = (x: number, y: number, deg: number, color: string, s = 9): st
 
 const cell1DArrow = (
   x1: number, y1: number, x2: number, y2: number,
-  color = c1d.amber, w = 2.6, dash = '',
+  color = c1d.amber, w = 1.8, dash = '',
 ): string => {
   const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
   return cell1DLine(x1, y1, x2, y2, color, w, dash) + cell1DHead(x2, y2, a, color, 9)
@@ -1263,7 +1263,7 @@ const cell1DArrow = (
 /* a centrifuge tube: straight walls, hemispherical bottom */
 const cell1DTube = (
   x: number, y: number, w: number, h: number,
-  fill = c1d.white, stroke = c1d.green, sw = 2.4,
+  fill = c1d.white, stroke = c1d.green, sw = 1.8,
 ): string => {
   const r = w / 2
   return `<path d="M ${r1d(x)} ${r1d(y)} L ${r1d(x)} ${r1d(y + h - r)} A ${r1d(r)} ${r1d(r)} 0 0 0 ${r1d(x + w)} ${r1d(y + h - r)} L ${r1d(x + w)} ${r1d(y)} Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`
@@ -1299,12 +1299,12 @@ const cell1DFig1 = (o: { aria: string }): string => {
   const p: string[] = []
   p.push(cell1DTxt(450, 32, 'three registers of breakage — the organelles must survive as working packages', 13.5, c1d.ink, 'middle', '700'))
   /* panel A — Potter–Elvehjem */
-  p.push(cell1DRrect(30, 56, 270, 330, 16, c1d.panel, c1d.green, 2.2))
+  p.push(cell1DRrect(30, 56, 270, 330, 16, c1d.panel, c1d.green, 1.8))
   p.push(cell1DTxt(165, 88, 'POTTER–ELVEHJEM', 13, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(165, 110, 'Teflon pestle, motor-driven', 12, c1d.tealInk))
-  p.push(cell1DTube(118, 150, 62, 160, c1d.white, c1d.green, 2.4))
-  p.push(cell1DLine(148, 118, 148, 268, c1d.amber, 5)) // pestle rod
-  p.push(cell1DRrect(132, 268, 33, 42, 10, c1d.sep, c1d.amber, 2.2)) // Teflon tip
+  p.push(cell1DTube(118, 150, 62, 160, c1d.white, c1d.green, 1.8))
+  p.push(cell1DLine(148, 118, 148, 268, c1d.amber, 1.8)) // pestle rod
+  p.push(cell1DRrect(132, 268, 33, 42, 10, c1d.sep, c1d.amber, 1.8)) // Teflon tip
   p.push(cell1DLine(180, 150, 180, 300, c1d.faint, 1.6, '4 4'))
   p.push(cell1DTxt(209, 236, 'tight, controlled', 11, c1d.tealInk, 'start'))
   p.push(cell1DTxt(209, 254, 'clearance — gentle', 11, c1d.tealInk, 'start'))
@@ -1312,22 +1312,22 @@ const cell1DFig1 = (o: { aria: string }): string => {
   p.push(cell1DTxt(165, 358, 'soft animal tissue,', 12, c1d.ink))
   p.push(cell1DTxt(165, 376, 'organelles intact', 12, c1d.green, 'middle', '700'))
   /* panel B — Dounce */
-  p.push(cell1DRrect(315, 56, 270, 330, 16, c1d.panel2, c1d.amber, 2.2))
+  p.push(cell1DRrect(315, 56, 270, 330, 16, c1d.panel2, c1d.amber, 1.8))
   p.push(cell1DTxt(450, 88, 'DOUNCE', 13, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(454.9, 106.5, 'glass pestle, hand-operated', 12, c1d.tealInk))
-  p.push(cell1DTube(412, 150, 62, 160, c1d.white, c1d.amber, 2.4))
-  p.push(cell1DLine(442, 112, 442, 250, c1d.tealInk, 5))
+  p.push(cell1DTube(412, 150, 62, 160, c1d.white, c1d.amber, 1.8))
+  p.push(cell1DLine(442, 112, 442, 250, c1d.tealInk, 1.8))
   p.push(cell1DRcellTip())
   p.push(cell1DTxt(450, 358, 'small samples, single cells —', 12, c1d.ink))
   p.push(cell1DTxt(450, 376, 'the gentlest register', 12, c1d.green, 'middle', '700'))
   /* panel C — kitchen blender */
-  p.push(cell1DRrect(600, 56, 270, 330, 16, c1d.panel, c1d.red, 2.2))
+  p.push(cell1DRrect(600, 56, 270, 330, 16, c1d.panel, c1d.red, 1.8))
   p.push(cell1DTxt(735, 88, 'KITCHEN BLENDER', 13, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(735, 110, 'spinning blades, high shear', 12, c1d.tealInk))
-  p.push(cell1DRrect(680, 150, 110, 150, 10, c1d.white, c1d.red, 2.4))
-  p.push(cell1DEllipse(735, 258, 34, 10, c1d.paper, c1d.red, 2.2))
-  p.push(cell1DLine(709, 250, 761, 266, c1d.red, 3.2))
-  p.push(cell1DLine(713, 266, 757, 250, c1d.red, 3.2))
+  p.push(cell1DRrect(680, 150, 110, 150, 10, c1d.white, c1d.red, 1.8))
+  p.push(cell1DEllipse(735, 258, 34, 10, c1d.paper, c1d.red, 1.8))
+  p.push(cell1DLine(709, 250, 761, 266, c1d.red, 2))
+  p.push(cell1DLine(713, 266, 757, 250, c1d.red, 2))
   p.push(cell1DTxt(735, 358, 'tough tissue only —', 12, c1d.ink))
   p.push(cell1DTxt(735, 376, 'harsher: some organelles break', 12, c1d.red, 'middle', '700'))
   /* medium strip */
@@ -1351,7 +1351,7 @@ const cell1DFig2 = (o: { aria: string }): string => {
   const ys = [64, 226, 388, 550, 712]
   const tb = (i: number) => ys[i]! + th // bottom of tube i
   /* tube 0 — homogenate, mixed dots */
-  p.push(cell1DTube(tx, ys[0]!, tw, th, c1d.paper, c1d.green, 2.6))
+  p.push(cell1DTube(tx, ys[0]!, tw, th, c1d.paper, c1d.green, 1.8))
   const hm: Array<[number, number, string, number]> = [
     [172, 86, c1d.tealInk, 6], [196, 104, c1d.tealInk, 6], [162, 122, c1d.tealInk, 5],
     [186, 132, c1d.orange, 4.4], [204, 142, c1d.orange, 4.4], [168, 146, c1d.orange, 4.2],
@@ -1361,33 +1361,33 @@ const cell1DFig2 = (o: { aria: string }): string => {
   p.push(cell1DTxt(300, ys[0]! + 26, 'HOMOGENATE', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(300, ys[0]! + 48, 'every organelle, mixed — 0.25 M sucrose · pH 7.4 · 0–4 °C', 12, c1d.tealInk, 'start'))
   /* spin 1 */
-  p.push(cell1DArrow(tx + tw / 2, tb(0) + 10, tx + tw / 2, ys[1]! - 10, c1d.amber, 3))
+  p.push(cell1DArrow(tx + tw / 2, tb(0) + 10, tx + tw / 2, ys[1]! - 10, c1d.amber, 2))
   p.push(cell1DTxt(252, (tb(0) + ys[1]!) / 2 + 5, 'spin 1 — 1,000 g · 10 min', 13, c1d.orange, 'start', '700'))
   /* tube 1 — nuclei pellet */
-  p.push(cell1DTube(tx, ys[1]!, tw, th, c1d.paper, c1d.green, 2.6))
+  p.push(cell1DTube(tx, ys[1]!, tw, th, c1d.paper, c1d.green, 1.8))
   p.push(cell1DPellet(tx + 8, tb(1) - 4, tw - 16, 18, c1d.tealInk, c1d.ink))
   p.push(cell1DTxt(300, ys[1]! + 26, 'P1 — NUCLEI + WHOLE-CELL DEBRIS', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(300, ys[1]! + 48, 'largest and heaviest: they fall first — above them, S1', 12, c1d.tealInk, 'start'))
   /* spin 2 */
-  p.push(cell1DArrow(tx + tw / 2, tb(1) + 10, tx + tw / 2, ys[2]! - 10, c1d.amber, 3))
+  p.push(cell1DArrow(tx + tw / 2, tb(1) + 10, tx + tw / 2, ys[2]! - 10, c1d.amber, 2))
   p.push(cell1DTxt(252, (tb(1) + ys[2]!) / 2 + 5, 'spin 2 — 20,000 g · 20 min (on S1)', 13, c1d.orange, 'start', '700'))
   /* tube 2 — large granules */
-  p.push(cell1DTube(tx, ys[2]!, tw, th, c1d.paper, c1d.green, 2.6))
+  p.push(cell1DTube(tx, ys[2]!, tw, th, c1d.paper, c1d.green, 1.8))
   p.push(cell1DPellet(tx + 8, tb(2) - 4, tw - 16, 26, c1d.orange, c1d.amber))
   p.push(cell1DTxt(300, ys[2]! + 26, 'P2 — MITOCHONDRIA + LYSOSOMES + PEROXISOMES', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(300, ys[2]! + 48, 'the large-granule fraction — above them, S2', 12, c1d.tealInk, 'start'))
   /* spin 3 */
-  p.push(cell1DArrow(tx + tw / 2, tb(2) + 10, tx + tw / 2, ys[3]! - 10, c1d.amber, 3))
+  p.push(cell1DArrow(tx + tw / 2, tb(2) + 10, tx + tw / 2, ys[3]! - 10, c1d.amber, 2))
   p.push(cell1DTxt(252, (tb(2) + ys[3]!) / 2 + 5, 'spin 3 — 80,000 g · 60 min (on S2)', 13, c1d.orange, 'start', '700'))
   /* tube 3 — microsomes */
-  p.push(cell1DTube(tx, ys[3]!, tw, th, c1d.paper, c1d.green, 2.6))
+  p.push(cell1DTube(tx, ys[3]!, tw, th, c1d.paper, c1d.green, 1.8))
   p.push(cell1DPellet(tx + 8, tb(3) - 4, tw - 16, 16, c1d.sep, c1d.amber))
   p.push(cell1DTxt(300, ys[3]! + 26, 'P3 — MICROSOMES', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(300, ys[3]! + 48, 'ER fragments + small vesicles — above them, S3', 12, c1d.tealInk, 'start'))
   /* final tube */
-  p.push(cell1DArrow(tx + tw / 2, tb(3) + 10, tx + tw / 2, ys[4]! - 10, c1d.green, 3))
+  p.push(cell1DArrow(tx + tw / 2, tb(3) + 10, tx + tw / 2, ys[4]! - 10, c1d.green, 2))
   p.push(cell1DTxt(252, (tb(3) + ys[4]!) / 2 + 5, 'decant — no more spins', 13, c1d.green, 'start', '700'))
-  p.push(cell1DTube(tx, ys[4]!, tw, th, c1d.white, c1d.green, 2.6))
+  p.push(cell1DTube(tx, ys[4]!, tw, th, c1d.white, c1d.green, 1.8))
   p.push(cell1DDot(tx + 24, ys[4]! + 40, c1d.mid, 2.4))
   p.push(cell1DDot(tx + 44, ys[4]! + 56, c1d.mid, 2.4))
   p.push(cell1DDot(tx + 34, ys[4]! + 72, c1d.mid, 2.4))
@@ -1408,25 +1408,25 @@ const cell1DFig3 = (o: { aria: string }): string => {
   const cx = 240, cy = 300
   p.push(cell1DTxt(400, 32, 'the rotor geometry — why published protocols quote g, never RPM', 13.5, c1d.ink, 'middle', '700'))
   /* rotor ring + hub */
-  p.push(cell1DRing(cx, cy, 170, c1d.paper, c1d.sep, 3))
-  p.push(cell1DRing(cx, cy, 44, c1d.panel, c1d.green, 2.4))
+  p.push(cell1DRing(cx, cy, 170, c1d.paper, c1d.sep, 2))
+  p.push(cell1DRing(cx, cy, 44, c1d.panel, c1d.green, 1.8))
   /* arms + pockets */
   p.push(cell1DLine(cx, cy, cx + 170, cy, c1d.amber, 8))
   p.push(cell1DLine(cx, cy, cx - 170, cy, c1d.amber, 8))
-  p.push(cell1DRing(cx - 170, cy, 24, c1d.white, c1d.green, 2.4))
-  p.push(cell1DRing(cx + 170, cy, 24, c1d.white, c1d.green, 2.4))
-  p.push(cell1DRing(cx + 170, cy, 12, c1d.panel2, c1d.orange, 2.2))
-  p.push(cell1DRing(cx - 170, cy, 12, c1d.panel2, c1d.orange, 2.2))
+  p.push(cell1DRing(cx - 170, cy, 24, c1d.white, c1d.green, 1.8))
+  p.push(cell1DRing(cx + 170, cy, 24, c1d.white, c1d.green, 1.8))
+  p.push(cell1DRing(cx + 170, cy, 12, c1d.panel2, c1d.orange, 1.8))
+  p.push(cell1DRing(cx - 170, cy, 12, c1d.panel2, c1d.orange, 1.8))
   /* radius annotation */
   p.push(cell1DLine(cx, cy, cx + 170, cy, c1d.tealInk, 2, '6 5'))
   p.push(cell1DTxt(cx + 92, cy - 14, 'r = 8 cm', 13, c1d.tealInk, 'middle', '700'))
   /* rotation arc */
-  p.push(`<path d="M ${cx - 66} ${cy - 26} A 72 72 0 0 1 ${cx + 64} ${cy - 28}" fill="none" stroke="${c1d.orange}" stroke-width="2.5"/>`)
+  p.push(`<path d="M ${cx - 66} ${cy - 26} A 72 72 0 0 1 ${cx + 64} ${cy - 28}" fill="none" stroke="${c1d.orange}" stroke-width="1.8"/>`)
   p.push(cell1DHead(cx + 64, cy - 28, 12, c1d.orange, 10))
   p.push(cell1DTxt(cx, cy - 96, '15,000 RPM', 13.5, c1d.orange, 'middle', '700'))
   p.push(cell1DTxt(cx, cy + 8, 'rotor', 12, c1d.tealInk, 'middle', '700'))
   /* annotation panel */
-  p.push(cell1DRrect(470, 84, 300, 440, 16, c1d.panel2, c1d.amber, 2.2))
+  p.push(cell1DRrect(470, 84, 300, 440, 16, c1d.panel2, c1d.amber, 1.8))
   p.push(cell1DTxt(620, 116, 'THE ROTOR ARITHMETIC', 13, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(620, 150, 'RCF = 1.118 × 10⁻⁵ × r(cm) × RPM²', 12.5, c1d.ink, 'middle', '700'))
   p.push(cell1DLine(500, 168, 740, 168, c1d.sep, 1.6))
@@ -1457,7 +1457,7 @@ const cell1DFig4 = (o: { aria: string }): string => {
   p.push(cell1DTxt(215, 64, 'RATE-ZONAL — bands by SIZE', 13, c1d.orange, 'middle', '700'))
   const lx = 160, lw = 110, ly = 96, lh = 330
   p.push(cell1DStrata(lx, ly + 26, lw, ly + lh - 50, [c1d.faint, c1d.panel, c1d.panel, c1d.panel2, c1d.panel2, c1d.sep]))
-  p.push(cell1DTube(lx, ly, lw, lh, 'none', c1d.green, 2.8))
+  p.push(cell1DTube(lx, ly, lw, lh, 'none', c1d.green, 2))
   p.push(cell1DBar(lx + 6, ly + 6, lw - 12, 20, c1d.sep, c1d.amber, 2))
   p.push(cell1DTxt(lx + lw / 2, ly + 21, 'sample layer', 11, c1d.ink, 'middle', '700'))
   p.push(cell1DEllipse(lx + lw / 2, ly + 88, 36, 11, c1d.teal, c1d.tealInk, 1.8))
@@ -1479,7 +1479,7 @@ const cell1DFig4 = (o: { aria: string }): string => {
   p.push(cell1DTxt(655, 64, 'ISOPYCNIC — bands by DENSITY', 13, c1d.orange, 'middle', '700'))
   const rx2 = 600, rw = 110, ry = 96, rh = 330
   p.push(cell1DStrata(rx2, ry, rw, ry + rh - 50, [c1d.faint, c1d.panel, c1d.panel, c1d.panel2, c1d.panel2, c1d.sep]))
-  p.push(cell1DTube(rx2, ry, rw, rh, 'none', c1d.green, 2.8))
+  p.push(cell1DTube(rx2, ry, rw, rh, 'none', c1d.green, 2))
   p.push(cell1DEllipse(rx2 + rw / 2, ry + 118, 36, 12, c1d.teal, c1d.tealInk, 1.8))
   p.push(cell1DEllipse(rx2 + rw / 2, ry + 232, 36, 12, c1d.red, c1d.amber, 1.8))
   p.push(cell1DTxt(558, ry + 122, 'lighter particle', 12, c1d.tealInk, 'end', '700'))
@@ -1508,52 +1508,52 @@ const cell1DFig5 = (o: { aria: string }): string => {
     if (i % 2 === 1) p.push(`<rect x="30" y="${rowY[i]! - 44}" width="840" height="88" rx="14" fill="${c1d.panel}" fill-opacity="0.35"/>`)
   }
   /* row 0 — nucleus */
-  p.push(cell1DRing(92, rowY[0]!, 30, c1d.panel, c1d.green, 2.4))
+  p.push(cell1DRing(92, rowY[0]!, 30, c1d.panel, c1d.green, 1.8))
   p.push(cell1DRing(92, rowY[0]!, 10, c1d.sep, c1d.amber, 2))
-  p.push(cell1DLine(134, rowY[0]!, 236, rowY[0]!, c1d.amber, 2.2))
+  p.push(cell1DLine(134, rowY[0]!, 236, rowY[0]!, c1d.amber, 1.8))
   p.push(cell1DTxt(252, rowY[0]! - 6, 'NUCLEI', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(252, rowY[0]! + 18, 'DNA polymerase — plus DNA itself: a chemical read, not a visual one', 12, c1d.tealInk, 'start'))
   /* row 1 — mitochondrion */
-  p.push(cell1DEllipse(92, rowY[1]!, 40, 21, c1d.panel2, c1d.amber, 2.4))
+  p.push(cell1DEllipse(92, rowY[1]!, 40, 21, c1d.panel2, c1d.amber, 1.8))
   p.push(cell1DLine(64, rowY[1]!, 78, rowY[1]! - 9, c1d.tealInk, 2))
   p.push(cell1DLine(78, rowY[1]! - 9, 92, rowY[1]! + 9, c1d.tealInk, 2))
   p.push(cell1DLine(92, rowY[1]! + 9, 106, rowY[1]! - 9, c1d.tealInk, 2))
   p.push(cell1DLine(106, rowY[1]! - 9, 120, rowY[1]! + 7, c1d.tealInk, 2))
-  p.push(cell1DLine(134, rowY[1]!, 236, rowY[1]!, c1d.amber, 2.2))
+  p.push(cell1DLine(134, rowY[1]!, 236, rowY[1]!, c1d.amber, 1.8))
   p.push(cell1DTxt(252, rowY[1]! - 6, 'MITOCHONDRIA', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(252, rowY[1]! + 18, 'cytochrome c oxidase · succinate dehydrogenase — the inner-membrane duo', 12, c1d.tealInk, 'start'))
   /* row 2 — lysosome */
-  p.push(cell1DRing(92, rowY[2]!, 27, c1d.panel, c1d.red, 2.4))
+  p.push(cell1DRing(92, rowY[2]!, 27, c1d.panel, c1d.red, 1.8))
   p.push(cell1DDot(80, rowY[2]! - 6, c1d.red, 2.6))
   p.push(cell1DDot(96, rowY[2]! - 10, c1d.red, 2.6))
   p.push(cell1DDot(102, rowY[2]! + 6, c1d.red, 2.6))
   p.push(cell1DDot(84, rowY[2]! + 10, c1d.red, 2.6))
-  p.push(cell1DLine(134, rowY[2]!, 236, rowY[2]!, c1d.amber, 2.2))
+  p.push(cell1DLine(134, rowY[2]!, 236, rowY[2]!, c1d.amber, 1.8))
   p.push(cell1DTxt(252, rowY[2]! - 6, 'LYSOSOMES', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(252, rowY[2]! + 18, 'acid phosphatase — an optimum near pH 5, and a latency behind its membrane', 12, c1d.tealInk, 'start'))
   /* row 3 — peroxisome */
-  p.push(cell1DRing(92, rowY[3]!, 27, c1d.panel, c1d.tealInk, 2.4))
+  p.push(cell1DRing(92, rowY[3]!, 27, c1d.panel, c1d.tealInk, 1.8))
   p.push(`<polygon points="92,${rowY[3]! - 12} 104,${rowY[3]!} 92,${rowY[3]! + 12} 80,${rowY[3]!}" fill="${c1d.sep}" stroke="${c1d.amber}" stroke-width="2"/>`)
-  p.push(cell1DLine(134, rowY[3]!, 236, rowY[3]!, c1d.amber, 2.2))
+  p.push(cell1DLine(134, rowY[3]!, 236, rowY[3]!, c1d.amber, 1.8))
   p.push(cell1DTxt(252, rowY[3]! - 6, 'PEROXISOMES', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(252, rowY[3]! + 18, 'catalase — the H₂O₂-disposing enzyme, co-pelleted with mitochondria', 12, c1d.tealInk, 'start'))
   /* row 4 — ER */
-  p.push(cell1DLine(46, rowY[4]! - 16, 138, rowY[4]! - 16, c1d.teal, 3.2))
-  p.push(cell1DLine(46, rowY[4]!, 138, rowY[4]!, c1d.teal, 3.2))
-  p.push(cell1DLine(46, rowY[4]! + 16, 138, rowY[4]! + 16, c1d.teal, 3.2))
+  p.push(cell1DLine(46, rowY[4]! - 16, 138, rowY[4]! - 16, c1d.teal, 2))
+  p.push(cell1DLine(46, rowY[4]!, 138, rowY[4]!, c1d.teal, 2))
+  p.push(cell1DLine(46, rowY[4]! + 16, 138, rowY[4]! + 16, c1d.teal, 2))
   p.push(cell1DDot(58, rowY[4]! - 16, c1d.amber, 3))
   p.push(cell1DDot(88, rowY[4]!, c1d.amber, 3))
   p.push(cell1DDot(118, rowY[4]! + 16, c1d.amber, 3))
-  p.push(cell1DLine(150, rowY[4]!, 236, rowY[4]!, c1d.amber, 2.2))
+  p.push(cell1DLine(150, rowY[4]!, 236, rowY[4]!, c1d.amber, 1.8))
   p.push(cell1DTxt(252, rowY[4]! - 6, 'ER MICROSOMES', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(252, rowY[4]! + 18, 'glucose-6-phosphatase (rough + smooth) · NADPH–cytochrome P450 reductase enriched in smooth', 12, c1d.tealInk, 'start'))
   /* row 5 — plasma membrane */
-  p.push(cell1DLine(48, rowY[5]! - 9, 136, rowY[5]! - 9, c1d.ink, 3))
-  p.push(cell1DLine(48, rowY[5]! + 9, 136, rowY[5]! + 9, c1d.ink, 3))
+  p.push(cell1DLine(48, rowY[5]! - 9, 136, rowY[5]! - 9, c1d.ink, 2))
+  p.push(cell1DLine(48, rowY[5]! + 9, 136, rowY[5]! + 9, c1d.ink, 2))
   p.push(cell1DEllipse(70, rowY[5]!, 9, 14, c1d.faint, c1d.tealInk, 1.8))
   p.push(cell1DEllipse(100, rowY[5]!, 9, 14, c1d.faint, c1d.tealInk, 1.8))
   p.push(cell1DEllipse(126, rowY[5]!, 9, 14, c1d.faint, c1d.tealInk, 1.8))
-  p.push(cell1DLine(150, rowY[5]!, 236, rowY[5]!, c1d.amber, 2.2))
+  p.push(cell1DLine(150, rowY[5]!, 236, rowY[5]!, c1d.amber, 1.8))
   p.push(cell1DTxt(252, rowY[5]! - 6, 'PLASMA MEMBRANE', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(252, rowY[5]! + 18, 'Na⁺/K⁺-ATPase · 5′-nucleotidase — the pump and the ecto-enzyme', 12, c1d.tealInk, 'start'))
   /* row 6 — cytosol */
@@ -1563,7 +1563,7 @@ const cell1DFig5 = (o: { aria: string }): string => {
   p.push(cell1DDot(74, rowY[6]! + 8, c1d.mid, 3.4))
   p.push(cell1DDot(104, rowY[6]! + 14, c1d.mid, 3.4))
   p.push(cell1DDot(126, rowY[6]! + 12, c1d.mid, 3.4))
-  p.push(cell1DLine(148, rowY[6]!, 236, rowY[6]!, c1d.amber, 2.2))
+  p.push(cell1DLine(148, rowY[6]!, 236, rowY[6]!, c1d.amber, 1.8))
   p.push(cell1DTxt(252, rowY[6]! - 6, 'CYTOSOL', 13, c1d.ink, 'start', '700'))
   p.push(cell1DTxt(252, rowY[6]! + 18, 'lactate dehydrogenase — the soluble glycolytic workhorse', 12, c1d.tealInk, 'start'))
   /* footer */
@@ -1579,13 +1579,13 @@ const cell1DSol1 = (o: { aria: string }): string => {
   const p: string[] = []
   const base = 350
   p.push(cell1DTxt(360, 32, 'same rotor (r = 8 cm), double the speed — four times the force', 13, c1d.ink, 'middle', '700'))
-  p.push(cell1DLine(80, base, 660, base, c1d.ink, 2.4))
+  p.push(cell1DLine(80, base, 660, base, c1d.ink, 1.8))
   /* bar 1: 20,124 g → 65 px */
-  p.push(cell1DBar(180, base - 65, 96, 65, c1d.panel2, c1d.amber, 2.2))
+  p.push(cell1DBar(180, base - 65, 96, 65, c1d.panel2, c1d.amber, 1.8))
   p.push(cell1DTxt(228, base - 74, '20,124 g', 13, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(228, base + 24, '15,000 RPM', 12.5, c1d.ink, 'middle', '700'))
   /* bar 2: 80,496 g → 260 px */
-  p.push(cell1DBar(430, base - 260, 96, 260, c1d.orange, c1d.amber, 2.2))
+  p.push(cell1DBar(430, base - 260, 96, 260, c1d.orange, c1d.amber, 1.8))
   p.push(cell1DTxt(478, base - 270, '80,496 g', 13, c1d.orange, 'middle', '700'))
   p.push(cell1DTxt(478, base + 24, '30,000 RPM', 12.5, c1d.ink, 'middle', '700'))
   /* bracket */
@@ -1606,21 +1606,21 @@ const cell1DSol2 = (o: { aria: string }): string => {
   p.push(cell1DTxt(380, 32, 'purity rises as bulk falls — the fold and the yield are different ratios', 13, c1d.ink, 'middle', '700'))
   /* left panel — specific activity */
   p.push(cell1DTxt(200, 62, 'SPECIFIC ACTIVITY (U per mg protein)', 12.5, c1d.ink, 'middle', '700'))
-  p.push(cell1DLine(80, 330, 330, 330, c1d.ink, 2.4))
-  p.push(cell1DBar(110, 330 - 50, 70, 50, c1d.panel2, c1d.amber, 2.2))
+  p.push(cell1DLine(80, 330, 330, 330, c1d.ink, 1.8))
+  p.push(cell1DBar(110, 330 - 50, 70, 50, c1d.panel2, c1d.amber, 1.8))
   p.push(cell1DTxt(145, 330 - 58, '15', 12.5, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(145, 352, 'crude', 12, c1d.ink, 'middle'))
-  p.push(cell1DBar(230, 330 - 240, 70, 240, c1d.orange, c1d.amber, 2.2))
+  p.push(cell1DBar(230, 330 - 240, 70, 240, c1d.orange, c1d.amber, 1.8))
   p.push(cell1DTxt(265, 330 - 250, '180', 12.5, c1d.orange, 'middle', '700'))
   p.push(cell1DTxt(265, 352, 'purified', 12, c1d.ink, 'middle'))
   p.push(cell1DTxt(200, 384, 'fold = 180 / 15 = 12× purification', 12.5, c1d.tealInk, 'middle', '700'))
   /* right panel — total units */
   p.push(cell1DTxt(560, 62, 'TOTAL UNITS OF ENZYME', 12.5, c1d.ink, 'middle', '700'))
-  p.push(cell1DLine(440, 330, 690, 330, c1d.ink, 2.4))
-  p.push(cell1DBar(470, 330 - 240, 70, 240, c1d.panel, c1d.amber, 2.2))
+  p.push(cell1DLine(440, 330, 690, 330, c1d.ink, 1.8))
+  p.push(cell1DBar(470, 330 - 240, 70, 240, c1d.panel, c1d.amber, 1.8))
   p.push(cell1DTxt(505, 330 - 250, '1,800 U', 12.5, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(505, 352, 'crude', 12, c1d.ink, 'middle'))
-  p.push(cell1DBar(590, 330 - 72, 70, 72, c1d.sep, c1d.amber, 2.2))
+  p.push(cell1DBar(590, 330 - 72, 70, 72, c1d.sep, c1d.amber, 1.8))
   p.push(cell1DTxt(625, 330 - 82, '540 U', 12.5, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(625, 352, 'purified', 12, c1d.ink, 'middle'))
   p.push(cell1DTxt(560, 384, 'yield = 540 / 1,800 = 30% kept', 12.5, c1d.tealInk, 'middle', '700'))
@@ -1636,24 +1636,24 @@ const cell1DSol3 = (o: { aria: string }): string => {
   const p: string[] = []
   const base = 330
   p.push(cell1DTxt(390, 32, 'the latency assay — gentle against harsh handling of the same homogenate', 13, c1d.ink, 'middle', '700'))
-  p.push(cell1DLine(90, base, 700, base, c1d.ink, 2.4))
+  p.push(cell1DLine(90, base, 700, base, c1d.ink, 1.8))
   /* gentle branch */
-  p.push(cell1DRrect(110, 84, 240, 60, 12, c1d.panel, c1d.green, 2.2))
+  p.push(cell1DRrect(110, 84, 240, 60, 12, c1d.panel, c1d.green, 1.8))
   p.push(cell1DTxt(230, 110, 'GENTLE: Potter–Elvehjem,', 12, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(230, 130, '0–4 °C, slow passes', 12, c1d.ink, 'middle'))
-  p.push(cell1DArrow(230, 144, 230, base - 66, c1d.amber, 2.4))
-  p.push(cell1DBar(180, base - 60, 100, 60, c1d.teal, c1d.tealInk, 2.2))
+  p.push(cell1DArrow(230, 144, 230, base - 66, c1d.amber, 1.8))
+  p.push(cell1DBar(180, base - 60, 100, 60, c1d.teal, c1d.tealInk, 1.8))
   p.push(cell1DTxt(230, base - 70, '4 U/mg', 12.5, c1d.tealInk, 'middle', '700'))
   p.push(cell1DTxt(230, base + 24, 'assay at once', 12, c1d.ink, 'middle'))
   /* harsh branch */
   /* the 240-tall bar (the honest 4:1 ratio) re-enters its label box, so
      bar + value are painted first; box + labels sit over them (halo-safe) */
-  p.push(cell1DBar(500, base - 240, 110, 240, c1d.orange, c1d.amber, 2.2))
+  p.push(cell1DBar(500, base - 240, 110, 240, c1d.orange, c1d.amber, 1.8))
   p.push(cell1DTxt(555, base - 252, '16 U/mg', 12.5, c1d.orange, 'middle', '700'))
-  p.push(cell1DRrect(430, 84, 250, 60, 12, c1d.panel2, c1d.red, 2.2))
+  p.push(cell1DRrect(430, 84, 250, 60, 12, c1d.panel2, c1d.red, 1.8))
   p.push(cell1DTxt(555, 110, 'HARSH: freeze–thaw,', 12, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(555, 130, 'detergent, blade', 12, c1d.ink, 'middle'))
-  p.push(cell1DArrow(555, 144, 555, base - 246, c1d.amber, 2.4))
+  p.push(cell1DArrow(555, 144, 555, base - 246, c1d.amber, 1.8))
   p.push(cell1DTxt(555, base + 24, 'assay after breakage', 12, c1d.ink, 'middle'))
   /* ratio annotation */
   p.push(cell1DLine(340, base - 240, 340, base - 60, c1d.tealInk, 2))
@@ -1674,7 +1674,7 @@ const cell1DSol4 = (o: { aria: string }): string => {
   p.push(cell1DTxt(370, 32, 'isopycnic CsCl — each DNA species parks at its own buoyant density', 13, c1d.ink, 'middle', '700'))
   const tx = 200, tw = 130, ty = 80, th = 330
   p.push(cell1DStrata(tx, ty + 4, tw, ty + th - 60, [c1d.faint, c1d.panel, c1d.panel, c1d.panel2, c1d.panel2, c1d.sep]))
-  p.push(cell1DTube(tx, ty, tw, th, 'none', c1d.green, 2.8))
+  p.push(cell1DTube(tx, ty, tw, th, 'none', c1d.green, 2))
   const bands: Array<[number, string, string]> = [
     [ty + 66, c1d.teal, 'light'],
     [ty + 132, c1d.mid, 'hybrid'],
