@@ -3208,5 +3208,19 @@
     "seats": "2.1 eng-parts-of-speech-census key [3,0,2,1,2] 4+3 figs + raster; 2.2 eng-twelve-tenses-built [1,2,0,3,1] 4+4 + raster; 2.3 eng-voice-and-agreement-traps [0,3,1,2,0] 4+3 + raster",
     "gates": "verify-english-ch02 91/91; tsc 0 lane; lint 0 err; pack 342 written (+3); routes 200 x3; KaTeX 0 err; e2e 9 mode-runs PASS (2 mobile raster 0/1 = probe timing, re-probed naturalWidth 390); VLM sweep 3 real geometry defects fixed at source + re-audit (2.1 10/10, 2.2 10/10, 2.3 10/10 with the documented cream-card dark false-positive on 4 crops)",
     "images": "amendment-14 rasters: 4 AI-generated scenes (market/kitchen/parcel/desk), NO-WATERMARK gate 4/4 (parcel regenerated once), provenance in SOURCE_LOG LANG RUN 3 block"
+  },
+  "chemistryRun6": {
+    "date": "2026-12-02",
+    "fire": "05:35 IST (job 557871)",
+    "summary": "The mid-run-recycle run: riders 1-2 paid green (ch.3 e2e 306 PASS/0 FAIL; 150-crop joint VLM sweep, 1 real defect fixed+verified), ch.4 opened (step-(a) trim, pins 35/35, harnesses green, 3/5 seats landed: 402 6,169w / 404 6,641w / 4R 5,175w) — then a sandbox recycle restored the pre-pull snapshot and lost ALL unpushed work. Rebuilt bank-first: term fix + trim + pin engine + harnesses + briefs re-banked and pushed f0135e5. Ch.4 seats re-ride RUN 7 debt-first.",
+    "shipped": [],
+    "deferred": [
+      "ch.3 e2e battery re-run",
+      "joint VLM sweep re-run",
+      "five ch.4 seats (401/403 never landed; 402/404/4R re-land)",
+      "five ch.4 rasters + gate",
+      "ch-04.ts assembly + full battery"
+    ],
+    "books": null
   }
 }
