@@ -882,7 +882,7 @@ function fn102Ex3CycleSvg(): string {
   const edge = [
     { from: 0, to: 1, lab: 'f', labA: 55 },
     { from: 1, to: 2, lab: 'f²', labA: 240 },
-    { from: 2, to: 0, lab: 'f³ = id', labA: 122 },
+    { from: 2, to: 0, lab: 'f³ = id', labA: 110 },
   ]
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The order-3 machine 1 over (1 minus x): the witness 2 orbits 2 to −1 to 1/2 and back to 2 in three steps.">`,
@@ -2667,7 +2667,7 @@ function rv10R3CycleSvg(): string {
   const edge = [
     { from: 0, to: 1, lab: 'f', labA: 55 },
     { from: 1, to: 2, lab: 'f²', labA: 240 },
-    { from: 2, to: 0, lab: 'f³ = id', labA: 122 },
+    { from: 2, to: 0, lab: 'f³ = id', labA: 110 },
   ]
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The order-3 machine 1 over (1 minus x) at the fresh witness 3: the orbit 3 to −1/2 to 2/3 and back to 3.">`,
