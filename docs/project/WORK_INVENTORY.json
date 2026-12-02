@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-02 07:29:00 (Asia/Kolkata)",
+  "generated": "2026-12-02 10:00:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -655,8 +655,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6129,
-                "readMins": 31,
+                "words": 6500,
+                "readMins": 33,
                 "concepts": [
                   "Primes have exactly two factors",
                   "Composites have three or more",
@@ -683,6 +683,7 @@
                 ],
                 "blockCounts": {
                   "para": 18,
+                  "image": 1,
                   "heading": 6,
                   "callout": 5,
                   "terms": 1,
@@ -912,7 +913,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 28546
+            "words": 28917
           },
           {
             "number": 4,
@@ -62731,13 +62732,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 555,
-      "totalLines": 333119,
+      "totalLines": 333405,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 292179,
+        "src/data/library (content model + books)": 292465,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -103215,6 +103216,38 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "60cad7f94874357a89ecbf687405eddd2fad5097",
+      "short": "60cad7f",
+      "date": "2026-12-02 01:59",
+      "message": "CHEMISTRY RUN 6: WORK_INVENTORY regenerated",
+      "filesChanged": 1,
+      "insertions": 307,
+      "deletions": 10,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 307,
+          "del": 10
+        }
+      ]
+    },
+    {
+      "sha": "5d22f69bde9ab0f7ed975498ca6e7d78e5f3e316",
+      "short": "5d22f69",
+      "date": "2026-12-02 01:59",
+      "message": "CHEMISTRY RUN 6 push record: f0135e5..60cad7f synced (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -103224,7 +103257,7 @@
     "chaptersWritten": 78,
     "chaptersInProgress": 1,
     "lessonsWritten": 353,
-    "wordsAuthored": 2511340,
+    "wordsAuthored": 2511711,
     "termsDefined": 3236,
     "quizItems": 1765,
     "exerciseQuestions": 4739,
@@ -103234,7 +103267,7 @@
       "heading": 2452,
       "list": 394,
       "terms": 425,
-      "image": 37,
+      "image": 38,
       "equation": 615,
       "figure": 1144,
       "derivation": 770,

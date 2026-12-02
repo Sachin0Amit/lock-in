@@ -928,6 +928,13 @@ export const chapter03: Chapter = {
           text: 'A mosaic maker has two trays of square tiles. The first holds $48$ tiles: they can be pushed into five different perfect rectangles — $1 \\times 48$ (a strip), $2 \\times 24$, $3 \\times 16$, $4 \\times 12$, and a tidy $6 \\times 8$. Those five rectangles are exactly the five factor pairs Lesson 3.1 walked out, producing $48$\'s ten factors. The second tray holds $47$ tiles, and here the maker hits a wall: every arrangement except the bare line $1 \\times 47$ leaves ragged leftovers. The screens of Lesson 3.1 explain the refusal — $47$ is odd, its digit sum is $11$ (not divisible by $3$), it does not end in $0$ or $5$ — and the factor walk stops there because the next candidate, $7$, already overshoots: $7 \\times 7 = 49 > 47$. Some numbers simply refuse to be built. This lesson is about them.',
         },
         {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-3-2-tiles-trays.webp',
+          alt: 'A paper-cut layered collage of two trays of square paper tiles side by side on a cream table: the left tray completely packed with a neat aligned grid of amber, orange and teal tiles with no gaps; the right tray holding only one loose row of tiles along its top edge, the rest of its surface empty cream paper.',
+          caption:
+            'The mosaic maker\'s two trays, drawn as a paper-cut collage. The left tray packs into one perfect rectangle, edge to edge, no gaps — the way a composite\'s tiles always yield, like the $48$-tile tray\'s tidy $6 \\times 8$. The right tray refuses every arrangement except the bare line along its rim — the $47$-tile tray, the stubbornness that opens this lesson and that the sieve will soon harvest at scale. The picture carries no numbers: which numbers pack and which refuse is exactly what the definitions below pin down.',
+        },
+        {
           kind: 'para',
           text: 'The refusers are the **primes**, and they are not a curiosity — they are the load-bearing beams of multiplication. Lesson 3.1 ended with a promise: to factor numbers **all the way down, into parts that no longer factor**. The primes are those bottom parts. The plan of this lesson: pin down the definition and its famous edge cases (why $1$ belongs to neither family — and why that exclusion is not pedantry but the foundation of everything that follows); run the ancient sieve that harvests all primes below $100$; derive the square-root licence that makes testing one number cheap; push numbers all the way down to their prime atoms and meet the theorem that says every road lands on the same atoms; and cash the whole enterprise in with a formula that counts a number\'s divisors straight off its atoms.',
         },
@@ -1124,8 +1131,8 @@ export const chapter03: Chapter = {
       <text x="570" y="238">first cut: 4 × 15</text>
     </g>
     <g stroke="#ea580c" stroke-width="1.4" opacity="0.6" fill="none" stroke-dasharray="5 4">
-      <path d="M190 252 C 190 292, 320 300, 366 316"/>
-      <path d="M570 252 C 570 292, 440 300, 394 316"/>
+      <path d="M190 252 C 190 284, 320 292, 366 302"/>
+      <path d="M570 252 C 570 284, 440 292, 394 302"/>
     </g>
     <g text-anchor="middle" font-weight="700" fill="#ea580c" font-size="16">
       <text x="380" y="340">2 · 2 · 3 · 5</text>
@@ -1373,6 +1380,65 @@ export const chapter03: Chapter = {
                     '$12$: $\{1, 2, 3, 4, 6, 12\}$ (six) — all **composite**.',
                     'The treaty in action: one factor, exactly two, or three or more.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The two-factor treaty at work: 1 sits outside (one factor), 2, 3, 5, 7, 11 sit on the prime shelf (exactly two factors), and 4, 6, 8, 9, 10, 12 on the composite shelf (three or more) — the factor counts are the deciding vote.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three shelves sorting the numbers 1 to 12: 1 alone on the neither shelf, 2 3 5 7 11 on the prime shelf, 4 6 8 9 10 12 on the composite shelf, each composite with its factor count">
+  <g font-size="13" fill="currentColor">
+    <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700">The two-factor treaty sorts 1 … 12 into three shelves</text>
+    <rect x="20" y="44" width="150" height="210" rx="10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.45"/>
+    <text x="95" y="68" text-anchor="middle" font-weight="700">neither</text>
+    <text x="95" y="85" text-anchor="middle" font-size="11" opacity="0.7">(one factor)</text>
+    <rect x="67" y="110" width="56" height="56" rx="8" fill="currentColor" opacity="0.06"/>
+    <rect x="67" y="110" width="56" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.55"/>
+    <text x="95" y="144" text-anchor="middle" font-size="17" font-weight="700">1</text>
+    <text x="95" y="185" text-anchor="middle" font-size="11" opacity="0.75">1 factor</text>
+    <rect x="190" y="44" width="240" height="210" rx="10" fill="#dcfce7" opacity="0.35"/>
+    <rect x="190" y="44" width="240" height="210" rx="10" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="310" y="68" text-anchor="middle" font-weight="700" fill="#166534">prime</text>
+    <text x="310" y="85" text-anchor="middle" font-size="11" opacity="0.7">(exactly two factors)</text>
+    <g fill="#dcfce7" stroke="#16a34a" stroke-width="1.2">
+      <rect x="202" y="100" width="56" height="56" rx="8"/>
+      <rect x="282" y="100" width="56" height="56" rx="8"/>
+      <rect x="362" y="100" width="56" height="56" rx="8"/>
+      <rect x="242" y="176" width="56" height="56" rx="8"/>
+      <rect x="322" y="176" width="56" height="56" rx="8"/>
+    </g>
+    <g fill="#166534" font-weight="700" font-size="17" text-anchor="middle">
+      <text x="230" y="134">2</text>
+      <text x="310" y="134">3</text>
+      <text x="390" y="134">5</text>
+      <text x="270" y="210">7</text>
+      <text x="350" y="210">11</text>
+    </g>
+    <rect x="450" y="44" width="290" height="210" rx="10" fill="#fef3c7" opacity="0.4"/>
+    <rect x="450" y="44" width="290" height="210" rx="10" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="595" y="68" text-anchor="middle" font-weight="700" fill="#b45309">composite</text>
+    <text x="595" y="85" text-anchor="middle" font-size="11" opacity="0.7">(three or more factors)</text>
+    <g fill="#ffffff" stroke="#f59e0b" stroke-width="1.2">
+      <rect x="487" y="100" width="56" height="56" rx="8"/>
+      <rect x="567" y="100" width="56" height="56" rx="8"/>
+      <rect x="647" y="100" width="56" height="56" rx="8"/>
+      <rect x="487" y="176" width="56" height="56" rx="8"/>
+      <rect x="567" y="176" width="56" height="56" rx="8"/>
+      <rect x="647" y="176" width="56" height="56" rx="8"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="17" font-weight="700" fill="currentColor">
+        <text x="515" y="126">4</text><text x="595" y="126">6</text><text x="675" y="126">8</text>
+        <text x="515" y="202">9</text><text x="595" y="202">10</text><text x="675" y="202">12</text>
+      </g>
+      <g font-size="10" fill="#b45309">
+        <text x="515" y="142">3 factors</text><text x="595" y="142">4 factors</text><text x="675" y="142">4 factors</text>
+        <text x="515" y="218">3 factors</text><text x="595" y="218">4 factors</text><text x="675" y="218">6 factors</text>
+      </g>
+    </g>
+    <text x="380" y="282" text-anchor="middle" font-size="12" opacity="0.7">one factor · exactly two · three or more — every number from 2 upward lands on a shelf</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Explain why 2 is the only even prime, and why 9 is the smallest odd composite.',
@@ -1402,6 +1468,56 @@ export const chapter03: Chapter = {
                     'The survivors each need the licence: $\\sqrt{47} < 7$, so $23, 29, 31, 37, 41, 43, 47$ need no test beyond $2, 3, 5$ — odd, digit sums $5, 11, 4, 10, 5, 7, 11$ (none divisible by $3$), and no tail of $0$ or $5$.',
                     'Seven primes, each certified, none guessed.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The 20–50 stretch of the sieve, mirroring the solution\'s own lists: evens retired by 2, then 21, 27, 33, 39 by 3, then 25, 35, 45 by 5 (45 = 5 × 9), and 49 = 7 × 7 by 7 — the seven green survivors are 23, 29, 31, 37, 41, 43, 47.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grid of the numbers 20 to 50 with each composite struck through and labelled with the sieve worker that retired it: multiples of 2 amber, of 3 teal, of 5 orange, of 7 red; the survivors 23 29 31 37 41 43 47 are green">
+  <g font-size="13" fill="currentColor">
+    <text x="380" y="22" text-anchor="middle" font-size="14" font-weight="700">The sieve sweeps 20 … 50: one stroke per worker — the survivors are prime</text>
+    <rect x="53" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="83" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">20</text><line x1="63" y1="57" x2="103" y2="57" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="83" y="80" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="119" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.1"/><text x="149" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">21</text><line x1="129" y1="57" x2="169" y2="57" stroke="#0f766e" stroke-width="1.8" opacity="0.85"/><text x="149" y="80" text-anchor="middle" font-size="10" fill="#0f766e">&#215;3</text>
+    <rect x="185" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="215" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">22</text><line x1="195" y1="57" x2="235" y2="57" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="215" y="80" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="251" y="36" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text x="281" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">23</text><text x="281" y="80" text-anchor="middle" font-size="10" fill="#166534">prime</text>
+    <rect x="317" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="347" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">24</text><line x1="327" y1="57" x2="367" y2="57" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="347" y="80" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="383" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#ea580c" stroke-width="1.1"/><text x="413" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">25</text><line x1="393" y1="57" x2="433" y2="57" stroke="#ea580c" stroke-width="1.8" opacity="0.85"/><text x="413" y="80" text-anchor="middle" font-size="10" fill="#ea580c">&#215;5</text>
+    <rect x="449" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="479" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">26</text><line x1="459" y1="57" x2="499" y2="57" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="479" y="80" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="515" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.1"/><text x="545" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">27</text><line x1="525" y1="57" x2="565" y2="57" stroke="#0f766e" stroke-width="1.8" opacity="0.85"/><text x="545" y="80" text-anchor="middle" font-size="10" fill="#0f766e">&#215;3</text>
+    <rect x="581" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="611" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">28</text><line x1="591" y1="57" x2="631" y2="57" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="611" y="80" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="647" y="36" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text x="677" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">29</text><text x="677" y="80" text-anchor="middle" font-size="10" fill="#166534">prime</text>
+    <rect x="53" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="83" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">30</text><line x1="63" y1="119" x2="103" y2="119" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="83" y="142" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="119" y="98" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text x="149" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">31</text><text x="149" y="142" text-anchor="middle" font-size="10" fill="#166534">prime</text>
+    <rect x="185" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="215" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">32</text><line x1="195" y1="119" x2="235" y2="119" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="215" y="142" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="251" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.1"/><text x="281" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">33</text><line x1="261" y1="119" x2="301" y2="119" stroke="#0f766e" stroke-width="1.8" opacity="0.85"/><text x="281" y="142" text-anchor="middle" font-size="10" fill="#0f766e">&#215;3</text>
+    <rect x="317" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="347" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">34</text><line x1="327" y1="119" x2="367" y2="119" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="347" y="142" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="383" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.1"/><text x="413" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">35</text><line x1="393" y1="119" x2="433" y2="119" stroke="#0f766e" stroke-width="1.8" opacity="0.85"/><text x="413" y="142" text-anchor="middle" font-size="10" fill="#0f766e">&#215;3</text>
+    <rect x="449" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="479" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">36</text><line x1="459" y1="119" x2="499" y2="119" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="479" y="142" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="515" y="98" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text x="545" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">37</text><text x="545" y="142" text-anchor="middle" font-size="10" fill="#166534">prime</text>
+    <rect x="581" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="611" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">38</text><line x1="591" y1="119" x2="631" y2="119" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="611" y="142" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="647" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.1"/><text x="677" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">39</text><line x1="657" y1="119" x2="697" y2="119" stroke="#0f766e" stroke-width="1.8" opacity="0.85"/><text x="677" y="142" text-anchor="middle" font-size="10" fill="#0f766e">&#215;3</text>
+    <rect x="53" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="83" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">40</text><line x1="63" y1="181" x2="103" y2="181" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="83" y="204" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="119" y="160" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text x="149" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">41</text><text x="149" y="204" text-anchor="middle" font-size="10" fill="#166534">prime</text>
+    <rect x="185" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="215" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">42</text><line x1="195" y1="181" x2="235" y2="181" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="215" y="204" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="251" y="160" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text x="281" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">43</text><text x="281" y="204" text-anchor="middle" font-size="10" fill="#166534">prime</text>
+    <rect x="317" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="347" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">44</text><line x1="327" y1="181" x2="367" y2="181" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="347" y="204" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="383" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#ea580c" stroke-width="1.1"/><text x="413" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">45</text><line x1="393" y1="181" x2="433" y2="181" stroke="#ea580c" stroke-width="1.8" opacity="0.85"/><text x="413" y="204" text-anchor="middle" font-size="10" fill="#ea580c">&#215;5</text>
+    <rect x="449" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="479" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">46</text><line x1="459" y1="181" x2="499" y2="181" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="479" y="204" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="515" y="160" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text x="545" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">47</text><text x="545" y="204" text-anchor="middle" font-size="10" fill="#166534">prime</text>
+    <rect x="581" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="611" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">48</text><line x1="591" y1="181" x2="631" y2="181" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="611" y="204" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="647" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#dc2626" stroke-width="1.1"/><text x="677" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">49</text><line x1="657" y1="181" x2="697" y2="181" stroke="#dc2626" stroke-width="1.8" opacity="0.85"/><text x="677" y="204" text-anchor="middle" font-size="10" fill="#dc2626">&#215;7</text>
+    <rect x="53" y="222" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text x="83" y="249" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">50</text><line x1="63" y1="243" x2="103" y2="243" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text x="83" y="266" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <g font-size="11">
+      <rect x="140" y="228" width="12" height="12" rx="3" fill="#fef3c7" stroke="#f59e0b"/><text x="158" y="238" fill="currentColor" opacity="0.8">retired by 2</text>
+      <rect x="248" y="228" width="12" height="12" rx="3" fill="#fef3c7" stroke="#0f766e"/><text x="266" y="238" fill="currentColor" opacity="0.8">by 3</text>
+      <rect x="326" y="228" width="12" height="12" rx="3" fill="#fef3c7" stroke="#ea580c"/><text x="344" y="238" fill="currentColor" opacity="0.8">by 5</text>
+      <rect x="404" y="228" width="12" height="12" rx="3" fill="#fef3c7" stroke="#dc2626"/><text x="422" y="238" fill="currentColor" opacity="0.8">by 7</text>
+      <rect x="482" y="228" width="12" height="12" rx="3" fill="#dcfce7" stroke="#16a34a"/><text x="500" y="238" fill="currentColor" opacity="0.8">survivor = prime (7 of them)</text>
+    </g>
+    <text x="380" y="286" text-anchor="middle" font-size="12" opacity="0.75">45 wears both badges (3 × 15 = 5 × 9); the solution retires it with the fives — every survivor needs only the screens 2, 3, 5, since √47 &lt; 7</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Is 221 prime? Use the square-root licence, and name the trap this number sets.',
@@ -1417,6 +1533,49 @@ export const chapter03: Chapter = {
                     'The licence is what forces testing $13$ — and $13$ is exactly where the factor hides.',
                     '(Its partner $17$ sits above $\\sqrt{221}$: the pair straddles the root, as the licence promises.)',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The six licensed screens for 221: five misses (odd, digit sum 5, tail 1, remainder 4 by 7, alternating sum −1 by 11) and the catch at the last candidate — 13 × 17 = 221, with 17 above √221 ≈ 14.87 exactly as the licence promises.',
+                      svg: `<svg viewBox="0 0 760 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six screening rows for 221: the primes 2 3 5 7 11 all miss with their reasons, and 13 hits with 13 times 17 equals 221">
+  <g font-size="13" fill="currentColor">
+    <text x="380" y="22" text-anchor="middle" font-size="14" font-weight="700">Testing 221 under the square-root licence: five misses, then the catch at 13</text>
+    <rect x="30" y="40" width="700" height="42" rx="8" fill="#ffedd5" opacity="0.35"/>
+    <circle cx="68" cy="61" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="68" y="66" text-anchor="middle" font-size="14" font-weight="700">2</text>
+    <text x="100" y="66" font-size="13">odd — no even factor possible</text>
+    <text x="712" y="66" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">miss</text>
+    <rect x="30" y="90" width="700" height="42" rx="8" fill="#ffedd5" opacity="0.35"/>
+    <circle cx="68" cy="111" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="68" y="116" text-anchor="middle" font-size="14" font-weight="700">3</text>
+    <text x="100" y="116" font-size="13">digit sum 2 + 2 + 1 = 5, not a multiple of 3</text>
+    <text x="712" y="116" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">miss</text>
+    <rect x="30" y="140" width="700" height="42" rx="8" fill="#ffedd5" opacity="0.35"/>
+    <circle cx="68" cy="161" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="68" y="166" text-anchor="middle" font-size="14" font-weight="700">5</text>
+    <text x="100" y="166" font-size="13">tail digit 1 — no factor 5</text>
+    <text x="712" y="166" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">miss</text>
+    <rect x="30" y="190" width="700" height="42" rx="8" fill="#ffedd5" opacity="0.35"/>
+    <circle cx="68" cy="211" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="68" y="216" text-anchor="middle" font-size="14" font-weight="700">7</text>
+    <text x="100" y="216" font-size="13">221 = 7 × 31 + 4, remainder 4</text>
+    <text x="712" y="216" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">miss</text>
+    <rect x="30" y="240" width="700" height="42" rx="8" fill="#ffedd5" opacity="0.35"/>
+    <circle cx="68" cy="261" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="68" y="266" text-anchor="middle" font-size="14" font-weight="700">11</text>
+    <text x="100" y="266" font-size="13">alternating sum 1 − 2 + 2 − 2 = −1</text>
+    <text x="712" y="266" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">miss</text>
+    <rect x="30" y="290" width="700" height="42" rx="8" fill="#dcfce7" opacity="0.55"/>
+    <rect x="30" y="290" width="700" height="42" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+    <circle cx="68" cy="311" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="68" y="316" text-anchor="middle" font-size="14" font-weight="700">13</text>
+    <text x="100" y="316" font-size="13">221 = 13 × 17 — the factor hides at the last candidate</text>
+    <text x="712" y="316" text-anchor="end" font-size="12" font-weight="700" fill="#166534">HIT</text>
+    <text x="380" y="354" text-anchor="middle" font-size="12" opacity="0.75">14&#178; = 196 &lt; 221 &lt; 225 = 15&#178;: the licence stops the search at 14 — and the caught pair 13 × 17 straddles √221 ≈ 14.87</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1431,6 +1590,57 @@ export const chapter03: Chapter = {
                     'Shared atoms: one $2$, one $3$, one $7$ — the product $2 \\times 3 \\times 7 = 42$, and indeed $42$ divides both ($84 = 2 \\times 42$, $126 = 3 \\times 42$).',
                     'It is the **greatest common factor** of the two numbers — the object Lesson 3.3 builds formally.',
                     'Notice the rule that will emerge there: shared primes, taken at the **smaller** exponent ($2^1$ not $2^2$, $3^1$ not $3^2$).',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The two factorisations side by side: 84 = 2² × 3 × 7 and 126 = 2 × 3² × 7 — the shared atoms (one 2, one 3, one 7, each at the smaller exponent) ringed in teal, building 2 × 3 × 7 = 42, the greatest common factor.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels showing 84 as 2 squared times 3 times 7 and 126 as 2 times 3 squared times 7, with the shared atoms ringed and the shared product 42 below">
+  <g font-size="13" fill="currentColor">
+    <text x="380" y="22" text-anchor="middle" font-size="14" font-weight="700">Two roads to the atoms — the ringed ones are shared, at the smaller exponent</text>
+    <rect x="30" y="40" width="330" height="190" rx="10" fill="#ffedd5" opacity="0.35"/>
+    <rect x="400" y="40" width="330" height="190" rx="10" fill="#ffedd5" opacity="0.35"/>
+    <text x="195" y="76" text-anchor="middle" font-size="20" font-weight="700">84</text>
+    <text x="195" y="100" text-anchor="middle" font-size="14">84 = 2&#178; × 3 × 7</text>
+    <rect x="47" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
+    <text x="75" y="158" text-anchor="middle" font-size="16" font-weight="700">2</text>
+    <circle cx="75" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+
+    <rect x="127" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
+    <text x="155" y="158" text-anchor="middle" font-size="16" font-weight="700">2</text>
+
+    <rect x="207" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
+    <text x="235" y="158" text-anchor="middle" font-size="16" font-weight="700">3</text>
+    <circle cx="235" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+
+    <rect x="287" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
+    <text x="315" y="158" text-anchor="middle" font-size="16" font-weight="700">7</text>
+    <circle cx="315" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+    <text x="195" y="208" text-anchor="middle" font-size="11" opacity="0.75">rings: 2&#185;, 3&#185;, 7&#185; — the smaller exponents</text>
+    <text x="565" y="76" text-anchor="middle" font-size="20" font-weight="700">126</text>
+    <text x="565" y="100" text-anchor="middle" font-size="14">126 = 2 × 3&#178; × 7</text>
+    <rect x="417" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
+    <text x="445" y="158" text-anchor="middle" font-size="16" font-weight="700">2</text>
+    <circle cx="445" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+
+    <rect x="497" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
+    <text x="525" y="158" text-anchor="middle" font-size="16" font-weight="700">3</text>
+    <circle cx="525" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+
+    <rect x="577" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
+    <text x="605" y="158" text-anchor="middle" font-size="16" font-weight="700">3</text>
+
+    <rect x="657" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
+    <text x="685" y="158" text-anchor="middle" font-size="16" font-weight="700">7</text>
+    <circle cx="685" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+    <text x="565" y="208" text-anchor="middle" font-size="11" opacity="0.75">rings: 2&#185;, 3&#185;, 7&#185; — the smaller exponents</text>
+    <path d="M195 240 C 195 252, 320 246, 366 258" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.8"/>
+    <path d="M565 240 C 565 252, 440 246, 394 258" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.8"/>
+    <text x="380" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">shared atoms: 2 × 3 × 7 = 42 — the greatest common factor</text>
+    <text x="380" y="308" text-anchor="middle" font-size="13" opacity="0.8">84 = 2 × 42 and 126 = 3 × 42, and 42 is the largest number that divides both</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
               ],
@@ -1459,6 +1669,36 @@ export const chapter03: Chapter = {
                     'Two roads, one count.',
                     '(Cross-check from Chapter 3.1: $2{,}401 = 49^2$, and a square\'s factor count is odd — five is odd, as it must be.)',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        '2,401 is a prime power: one staircase, one atom — 1, 7, 49, 343, 2,401 are 7⁰ … 7⁴, each step multiplying by 7, so no tree is needed and the five levels themselves are the five divisors ((4 + 1) = 5).',
+                      svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Staircase of five blocks labelled 7 to the powers 0 through 4 with values 1, 7, 49, 343 and 2401, connected by an arrow labelled multiply by 7 at every step">
+  <g font-size="13" fill="currentColor">
+    <text x="320" y="22" text-anchor="middle" font-size="14" font-weight="700">2,401 = 7&#8308;: one atom at every level — no tree, five divisors</text>
+    <text x="320" y="56" text-anchor="middle" font-size="13" fill="#0f766e">the five levels are the five divisors: (4 + 1) = 5 — and a square&#39;s divisor count is odd</text>
+    <g>
+      <rect x="40" y="80" width="100" height="150" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+      <rect x="155" y="80" width="100" height="150" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+      <rect x="270" y="80" width="100" height="150" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+      <rect x="385" y="80" width="100" height="150" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+      <rect x="500" y="80" width="100" height="150" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="16" font-weight="700">
+        <text x="90" y="118">7&#8300;</text><text x="205" y="118">7&#185;</text><text x="320" y="118">7&#178;</text><text x="435" y="118">7&#179;</text><text x="550" y="118">7&#8308;</text>
+      </g>
+      <g font-size="15">
+        <text x="90" y="150">1</text><text x="205" y="150">7</text><text x="320" y="150">49</text><text x="435" y="150">343</text><text x="550" y="150">2,401</text>
+      </g>
+    </g>
+    <line x1="40" y1="260" x2="596" y2="260" stroke="#16a34a" stroke-width="1.5"/>
+    <polygon points="604,260 592,255 592,265" fill="#16a34a"/>
+    <text x="320" y="286" text-anchor="middle" font-size="12" fill="#166534">multiply by 7 at every step</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1474,6 +1714,52 @@ export const chapter03: Chapter = {
                     'for $b = 1$ — $3, 6, 12, 24, 48, 96$.',
                     'Twelve in all, matching the prediction, and every one visibly of the form $2^a \\times 3^b$.',
                     'The formula predicted the count from the factorisation alone — that is what "master key" means.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The twelve divisors of 96 as the atom grid: every cell is one 2-power (columns 2⁰ … 2⁵) times one 3-factor (rows 3⁰ and 3¹) — (5 + 1)(1 + 1) = 12, predicted before a single divisor was listed.',
+                      svg: `<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grid of the twelve divisors of 96: six columns headed 2 to the powers 0 to 5 holding 1 2 4 8 16 32, and a second row multiplied by 3 holding 3 6 12 24 48 96, with the count formula 5 plus 1 times 1 plus 1 equals 12 below">
+  <g font-size="13" fill="currentColor">
+    <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700">The divisors of 96 as the atom grid: 2-powers across, 3-factors down</text>
+    <rect x="30" y="48" width="96" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+    <text x="78" y="72" text-anchor="middle" font-size="13" opacity="0.6">&#215;</text>
+    <g fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2">
+      <rect x="134" y="48" width="86" height="36" rx="8"/><rect x="222" y="48" width="86" height="36" rx="8"/>
+      <rect x="310" y="48" width="86" height="36" rx="8"/><rect x="398" y="48" width="86" height="36" rx="8"/>
+      <rect x="486" y="48" width="86" height="36" rx="8"/><rect x="574" y="48" width="86" height="36" rx="8"/>
+    </g>
+    <g text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">
+      <text x="177" y="72">2&#8300;</text><text x="265" y="72">2&#185;</text><text x="353" y="72">2&#178;</text>
+      <text x="441" y="72">2&#179;</text><text x="529" y="72">2&#8308;</text><text x="617" y="72">2&#8309;</text>
+    </g>
+    <rect x="30" y="96" width="96" height="56" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+    <rect x="30" y="164" width="96" height="56" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+    <text x="78" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ea580c">3&#8300;</text>
+    <text x="78" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#ea580c">3&#185;</text>
+    <g fill="#ffffff" stroke="currentColor" stroke-width="1" opacity="0.9">
+      <rect x="134" y="96" width="86" height="56" rx="8" opacity="1" stroke-opacity="0.35"/><rect x="222" y="96" width="86" height="56" rx="8" opacity="1" stroke-opacity="0.35"/>
+      <rect x="310" y="96" width="86" height="56" rx="8" opacity="1" stroke-opacity="0.35"/><rect x="398" y="96" width="86" height="56" rx="8" opacity="1" stroke-opacity="0.35"/>
+      <rect x="486" y="96" width="86" height="56" rx="8" opacity="1" stroke-opacity="0.35"/><rect x="574" y="96" width="86" height="56" rx="8" opacity="1" stroke-opacity="0.35"/>
+    </g>
+    <g text-anchor="middle" font-size="15" font-weight="700">
+      <text x="177" y="130">1</text><text x="265" y="130">2</text><text x="353" y="130">4</text>
+      <text x="441" y="130">8</text><text x="529" y="130">16</text><text x="617" y="130">32</text>
+    </g>
+    <g fill="#ffedd5" fill-opacity="0.5" stroke="#ea580c" stroke-width="1.1">
+      <rect x="134" y="164" width="86" height="56" rx="8"/><rect x="222" y="164" width="86" height="56" rx="8"/>
+      <rect x="310" y="164" width="86" height="56" rx="8"/><rect x="398" y="164" width="86" height="56" rx="8"/>
+      <rect x="486" y="164" width="86" height="56" rx="8"/><rect x="574" y="164" width="86" height="56" rx="8"/>
+    </g>
+    <g text-anchor="middle" font-size="15" font-weight="700">
+      <text x="177" y="198">3</text><text x="265" y="198">6</text><text x="353" y="198">12</text>
+      <text x="441" y="198">24</text><text x="529" y="198">48</text><text x="617" y="198">96</text>
+    </g>
+    <text x="340" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">(5 + 1)(1 + 1) = 12 divisors</text>
+    <text x="340" y="274" text-anchor="middle" font-size="12" opacity="0.75">each cell = one 2-power × one 3-factor — the count is predicted before any listing</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
                 {
