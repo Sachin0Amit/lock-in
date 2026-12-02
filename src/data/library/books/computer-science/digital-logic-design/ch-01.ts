@@ -44,11 +44,11 @@ function cf11LadderSvg(): string {
   const bars = rows.map(([p, v], i) => {
     const y = top + i * rowH
     const w = 30 + i * 28
-    return `<rect x="${left}" y="${y + 5}" width="${Math.min(w, barW)}" height="20" rx="3" fill="#0d9488" fill-opacity="0.16" stroke="#0d9488" stroke-opacity="0.55"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${left - 10}" y="${y + 19}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">${p}</text>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${left + Math.min(w, barW) + 8}" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">${v}</text>`
+    return `<rect x="${left}" y="${y + 5}" width="${Math.min(w, barW)}" height="20" rx="3" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-opacity="0.55"/>` +
+      `<text x="${left - 10}" y="${y + 19}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">${p}</text>` +
+      `<text x="${left + Math.min(w, barW) + 8}" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">${v}</text>`
   }).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${top + rows.length * rowH + 14}" role="img" aria-label="The 2 to the n ladder: state counts double with each added wire, from 2 at one wire to 65,536 at sixteen">${bars}</svg>`
+  return `<svg viewBox="0 0 ${W} ${top + rows.length * rowH + 14}" role="img" aria-label="The 2 to the n ladder: state counts double with each added wire, from 2 at one wire to 65,536 at sixteen">${bars}</svg>`
 }
 
 function cf11MarginsSvg(): string {
@@ -56,21 +56,21 @@ function cf11MarginsSvg(): string {
   // left: two levels on a 5V swing; right: ten levels
   const two = [0, 1].map(i => {
     const y = 60 + i * 100
-    return `<rect x="50" y="${y - 12}" width="200" height="24" rx="4" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="${y + 5}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">level ${i}</text>`
+    return `<rect x="50" y="${y - 12}" width="200" height="24" rx="4" fill="#059669" fill-opacity="0.18" stroke="#059669"/>` +
+      `<text x="150" y="${y + 5}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">level ${i}</text>`
   }).join('')
   const ten = Array.from({ length: 10 }, (_, i) => {
     const y = 52 + i * 16
     return `<rect x="330" y="${y - 6}" width="180" height="9" rx="2" fill="#d97706" fill-opacity="0.2" stroke="#d97706" stroke-opacity="0.8"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="524" y="${y + 1}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#0f766e">${(5 - i * 0.5).toFixed(1)}</text>`
+      `<text x="524" y="${y + 1}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b">${(5 - i * 0.5).toFixed(1)}</text>`
   }).join('')
   const marg2 = `<line x1="40" y1="98" x2="40" y2="160" stroke="#dc2626" stroke-width="1.5"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="34" y="132" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626" transform="rotate(-90 34 132)">2.5 V spacing</text>`
+    `<text x="34" y="132" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc262b" transform="rotate(-90 34 132)">2.5 V spacing</text>`
   const marg10 = `<line x1="322" y1="58" x2="322" y2="196" stroke="#dc2626" stroke-width="1.5"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="316" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626" transform="rotate(-90 316 128)">0.5 V spacing</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A 5 volt swing split into two levels gives 2.5 volt spacing; split into ten levels gives only 0.5 volt spacing">` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">2 levels</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">10 levels</text>` +
+    `<text x="316" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc262b" transform="rotate(-90 316 128)">0.5 V spacing</text>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A 5 volt swing split into two levels gives 2.5 volt spacing; split into ten levels gives only 0.5 volt spacing">` +
+    `<text x="150" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">2 levels</text>` +
+    `<text x="420" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">10 levels</text>` +
     two + ten + marg2 + marg10 + `</svg>`
 }
 
@@ -113,11 +113,11 @@ export const blocks11a: Block[] = [
 /* ------------------------------------------------------------------ */
 
 function cf12LadderSvg(): string {
-  const ink = '#166534'
-  const muted = '#0f766e'
-  const accent = '#0d9488'
-  const accent2 = '#d97706'
-  const success = '#16a34a'
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const success = '#059669'
   // The pinned ladder: (dividend, quotient, remainder) per rung.
   const rows: { n: number; q: number; bit: number }[] = [
     { n: 183, q: 91, bit: 1 },
@@ -131,14 +131,14 @@ function cf12LadderSvg(): string {
   ]
   const p: string[] = []
   p.push(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 432" role="img" aria-label="Division ladder converting decimal 183 to binary 10110111: eight rows each dividing by 2, the remainder column pinned on the right and read bottom to top" font-family="ui-sans-serif, system-ui, sans-serif">'
+    '<svg viewBox="0 0 680 432" role="img" aria-label="Division ladder converting decimal 183 to binary 10110111: eight rows each dividing by 2, the remainder column pinned on the right and read bottom to top" font-family="ui-sans-serif, system-ui, sans-serif">'
   )
   p.push(
     `<defs><marker id="cf12a-arm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="${muted}"/></marker>` +
       `<marker id="cf12a-ara" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="${accent2}"/></marker></defs>`
   )
   p.push(
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="28" y="30" font-size="14" font-weight="600" fill="${ink}">(183)₁₀ ÷ 2, one rung per row — the quotient feeds the next rung</text>`
+    `<text x="28" y="30" font-size="14" font-weight="600" fill="${ink}">(183)₁₀ ÷ 2, one rung per row — the quotient feeds the next rung</text>`
   )
   // connectors first, so the boxes paint over the arrow tails
   for (let i = 0; i < rows.length - 1; i++) {
@@ -156,41 +156,41 @@ function cf12LadderSvg(): string {
       `<rect x="${x}" y="${y}" width="56" height="26" rx="6" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.4"/>`
     )
     p.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 28}" y="${y + 17}" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}">${r.n}</text>`
+      `<text x="${x + 28}" y="${y + 17}" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}">${r.n}</text>`
     )
     p.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 66}" y="${y + 17}" font-size="13"><tspan fill="${muted}">÷ 2 = </tspan><tspan fill="${ink}" font-weight="600">${r.q}</tspan></text>`
+      `<text x="${x + 66}" y="${y + 17}" font-size="13"><tspan fill="${muted}">÷ 2 = </tspan><tspan fill="${ink}" font-weight="600">${r.q}</tspan></text>`
     )
     p.push(
       `<rect x="480" y="${y}" width="32" height="26" rx="6" fill="${accent2}" fill-opacity="0.15" stroke="${accent2}" stroke-width="1.4"/>`
     )
     p.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="496" y="${y + 17}" text-anchor="middle" font-size="13" font-weight="700" fill="${accent2}">${r.bit}</text>`
+      `<text x="496" y="${y + 17}" text-anchor="middle" font-size="13" font-weight="700" fill="${accent2}">${r.bit}</text>`
     )
   }
-  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="496" y="48" text-anchor="middle" font-size="12" fill="${muted}">remainders</text>`)
+  p.push(`<text x="496" y="48" text-anchor="middle" font-size="12" fill="${muted}">remainders</text>`)
   p.push(`<line x1="536" y1="346" x2="536" y2="60" stroke="${accent2}" stroke-width="1.6" marker-end="url(#cf12a-ara)"/>`)
-  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="548" y="70" font-size="12" fill="${muted}">LSB</text>`)
-  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="548" y="344" font-size="12" fill="${muted}">MSB</text>`)
+  p.push(`<text x="548" y="70" font-size="12" fill="${muted}">LSB</text>`)
+  p.push(`<text x="548" y="344" font-size="12" fill="${muted}">MSB</text>`)
   p.push(
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="556" y="202" text-anchor="middle" font-size="12" fill="${accent2}" transform="rotate(-90 556 202)">read upward</text>`
+    `<text x="556" y="202" text-anchor="middle" font-size="12" fill="${accent2}" transform="rotate(-90 556 202)">read upward</text>`
   )
   p.push(
     `<rect x="28" y="372" width="620" height="36" rx="8" fill="${success}" fill-opacity="0.1" stroke="${success}" stroke-width="1.4"/>`
   )
   p.push(
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="338" y="394" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}">Read the remainder column bottom to top: 1 0 1 1 0 1 1 1 → (10110111)₂</text>`
+    `<text x="338" y="394" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}">Read the remainder column bottom to top: 1 0 1 1 0 1 1 1 → (10110111)₂</text>`
   )
   p.push('</svg>')
   return p.join('')
 }
 
 function cf12FracLadderSvg(): string {
-  const ink = '#166534'
-  const muted = '#0f766e'
-  const accent = '#0d9488'
-  const accent2 = '#d97706'
-  const success = '#16a34a'
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const success = '#059669'
   // The 0.625 multiplication ladder: fraction, product, integer bit.
   const rows: { f: string; prod: string; take: number }[] = [
     { f: '0.625', prod: '1.25', take: 1 },
@@ -199,14 +199,14 @@ function cf12FracLadderSvg(): string {
   ]
   const p: string[] = []
   p.push(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img" aria-label="Multiplication ladder converting decimal 0.625 to binary 0.101: multiply the fraction by 2 each row, take the integer part as the next bit, stop when the fraction reaches zero" font-family="ui-sans-serif, system-ui, sans-serif">'
+    '<svg viewBox="0 0 680 276" role="img" aria-label="Multiplication ladder converting decimal 0.625 to binary 0.101: multiply the fraction by 2 each row, take the integer part as the next bit, stop when the fraction reaches zero" font-family="ui-sans-serif, system-ui, sans-serif">'
   )
   p.push(
     `<defs><marker id="cf12f-arm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="${muted}"/></marker>` +
       `<marker id="cf12f-ara" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="${accent2}"/></marker></defs>`
   )
   p.push(
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="28" y="30" font-size="14" font-weight="600" fill="${ink}">(0.625)₁₀ × 2, one rung per row — the integer part falls out as the next bit</text>`
+    `<text x="28" y="30" font-size="14" font-weight="600" fill="${ink}">(0.625)₁₀ × 2, one rung per row — the integer part falls out as the next bit</text>`
   )
   // connectors: fraction box i feeds fraction box i+1, then the stop terminal
   for (let i = 0; i < rows.length - 1; i++) {
@@ -227,32 +227,32 @@ function cf12FracLadderSvg(): string {
       `<rect x="${x}" y="${y}" width="72" height="28" rx="6" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.4"/>`
     )
     p.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 36}" y="${y + 18}" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}">${r.f}</text>`
+      `<text x="${x + 36}" y="${y + 18}" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}">${r.f}</text>`
     )
     p.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 82}" y="${y + 18}" font-size="13"><tspan fill="${muted}">× 2 = </tspan><tspan fill="${ink}" font-weight="600">${r.prod}</tspan><tspan fill="${accent2}"> → take ${r.take}</tspan></text>`
+      `<text x="${x + 82}" y="${y + 18}" font-size="13"><tspan fill="${muted}">× 2 = </tspan><tspan fill="${ink}" font-weight="600">${r.prod}</tspan><tspan fill="${accent2}"> → take ${r.take}</tspan></text>`
     )
     p.push(
       `<rect x="480" y="${y + 1}" width="32" height="26" rx="6" fill="${accent2}" fill-opacity="0.15" stroke="${accent2}" stroke-width="1.4"/>`
     )
     p.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="496" y="${y + 18}" text-anchor="middle" font-size="13" font-weight="700" fill="${accent2}">${r.take}</text>`
+      `<text x="496" y="${y + 18}" text-anchor="middle" font-size="13" font-weight="700" fill="${accent2}">${r.take}</text>`
     )
   }
   p.push(
     `<rect x="130" y="182" width="88" height="28" rx="6" fill="none" stroke="${muted}" stroke-width="1.3" stroke-dasharray="4 3"/>`
   )
-  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="174" y="200" text-anchor="middle" font-size="12" fill="${muted}">0.00 — stop</text>`)
-  p.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="496" y="46" text-anchor="middle" font-size="12" fill="${muted}">integer bit</text>`)
+  p.push(`<text x="174" y="200" text-anchor="middle" font-size="12" fill="${muted}">0.00 — stop</text>`)
+  p.push(`<text x="496" y="46" text-anchor="middle" font-size="12" fill="${muted}">integer bit</text>`)
   p.push(`<line x1="536" y1="60" x2="536" y2="172" stroke="${accent2}" stroke-width="1.6" marker-end="url(#cf12f-ara)"/>`)
   p.push(
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="556" y="116" text-anchor="middle" font-size="12" fill="${accent2}" transform="rotate(90 556 116)">read downward</text>`
+    `<text x="556" y="116" text-anchor="middle" font-size="12" fill="${accent2}" transform="rotate(90 556 116)">read downward</text>`
   )
   p.push(
     `<rect x="28" y="222" width="620" height="36" rx="8" fill="${success}" fill-opacity="0.1" stroke="${success}" stroke-width="1.4"/>`
   )
   p.push(
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="338" y="244" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}">The fraction hits 0 — exact: read the bits top to bottom, 1 0 1 → (0.101)₂</text>`
+    `<text x="338" y="244" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}">The fraction hits 0 — exact: read the bits top to bottom, 1 0 1 → (0.101)₂</text>`
   )
   p.push('</svg>')
   return p.join('')
@@ -465,26 +465,26 @@ export const blocks12a: Block[] = [
 /* 8340 - 4520 (carry) and 4520 - 8340 (no carry).                  */
 /* ================================================================ */
 function cf13FlowSvg(): string {
-  const ink = '#166534'
-  const muted = '#0f766e'
-  const accent = '#0d9488'
-  const accent2 = '#d97706'
-  const ok = '#16a34a'
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const ok = '#059669'
   const bad = '#dc2626'
   const F = 'ui-sans-serif, system-ui, sans-serif'
   const s: string[] = []
   s.push(`<svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg" font-family="${F}" role="img" aria-label="Decision diagram for subtraction with the r's complement. Start: form the sum of M and the r's complement of N. Decision: does the sum produce an end carry 1? Case A, end carry: discard the carry, the remaining digits are the answer and it is positive. Pinned run: 8340 minus 4520 becomes 8340 plus 5480 = 13820, discard the 1, answer 3820, check 8340 minus 3820 = 4520. Case B, no carry: the sum is the complement of the true answer, complement it and negate. Pinned run: 4520 minus 8340 becomes 4520 plus 1660 = 6180, then 10000 minus 6180 = 3820, attach the minus, answer minus 3820. Footer: the end carry settles the sign.">`)
   /* start box */
   s.push(`<rect x="280" y="16" width="240" height="46" rx="9" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.5"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="35" font-size="12" fill="${ink}" text-anchor="middle" font-weight="bold">Form the sum</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="53" font-size="13.5" fill="${accent}" text-anchor="middle" font-weight="bold">M + (r&#8319; &#8722; N)</text>`)
+  s.push(`<text x="400" y="35" font-size="12" fill="${ink}" text-anchor="middle" font-weight="bold">Form the sum</text>`)
+  s.push(`<text x="400" y="53" font-size="13.5" fill="${accent}" text-anchor="middle" font-weight="bold">M + (r&#8319; &#8722; N)</text>`)
   /* arrow into the decision */
   s.push(`<line x1="400" y1="62" x2="400" y2="80" stroke="${muted}" stroke-width="1.5"/>`)
   s.push(`<polygon points="395,78 405,78 400,88" fill="${muted}"/>`)
   /* decision diamond */
   s.push(`<polygon points="400,90 520,132 400,174 280,132" fill="${accent2}" fill-opacity="0.1" stroke="${accent2}" stroke-width="1.5"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="127" font-size="12" fill="${ink}" text-anchor="middle">Does the sum produce</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="143" font-size="12" fill="${ink}" text-anchor="middle">an end carry 1?</text>`)
+  s.push(`<text x="400" y="127" font-size="12" fill="${ink}" text-anchor="middle">Does the sum produce</text>`)
+  s.push(`<text x="400" y="143" font-size="12" fill="${ink}" text-anchor="middle">an end carry 1?</text>`)
   /* split: spine from the diamond's bottom tip to both case columns */
   s.push(`<line x1="400" y1="174" x2="400" y2="190" stroke="${muted}" stroke-width="1.5"/>`)
   s.push(`<line x1="180" y1="190" x2="620" y2="190" stroke="${muted}" stroke-width="1.5"/>`)
@@ -492,32 +492,32 @@ function cf13FlowSvg(): string {
   s.push(`<polygon points="175,197 185,197 180,205" fill="${muted}"/>`)
   s.push(`<line x1="620" y1="190" x2="620" y2="197" stroke="${muted}" stroke-width="1.5"/>`)
   s.push(`<polygon points="615,197 625,197 620,205" fill="${muted}"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="183" font-size="11" fill="${muted}" text-anchor="middle">Yes — an end carry 1 appears</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="183" font-size="11" fill="${muted}" text-anchor="middle">No — no end carry</text>`)
+  s.push(`<text x="180" y="183" font-size="11" fill="${muted}" text-anchor="middle">Yes — an end carry 1 appears</text>`)
+  s.push(`<text x="620" y="183" font-size="11" fill="${muted}" text-anchor="middle">No — no end carry</text>`)
   /* Case A — end carry (success) */
   s.push(`<rect x="40" y="206" width="280" height="192" rx="9" fill="${ok}" fill-opacity="0.1" stroke="${ok}" stroke-width="1.5"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="230" font-size="12" fill="${ok}" text-anchor="middle" font-weight="bold">CASE A — END CARRY</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="252" font-size="11.5" fill="${ink}" text-anchor="middle">Discard the end carry 1;</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="268" font-size="11.5" fill="${ink}" text-anchor="middle">the remaining digits are the</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="284" font-size="11.5" fill="${ink}" text-anchor="middle">answer — and it is positive.</text>`)
+  s.push(`<text x="180" y="230" font-size="12" fill="${ok}" text-anchor="middle" font-weight="bold">CASE A — END CARRY</text>`)
+  s.push(`<text x="180" y="252" font-size="11.5" fill="${ink}" text-anchor="middle">Discard the end carry 1;</text>`)
+  s.push(`<text x="180" y="268" font-size="11.5" fill="${ink}" text-anchor="middle">the remaining digits are the</text>`)
+  s.push(`<text x="180" y="284" font-size="11.5" fill="${ink}" text-anchor="middle">answer — and it is positive.</text>`)
   s.push(`<line x1="60" y1="300" x2="300" y2="300" stroke="${ok}" stroke-opacity="0.35" stroke-width="1"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="322" font-size="12.5" fill="${ink}" text-anchor="middle" font-weight="bold">8340 − 4520</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="340" font-size="11.5" fill="${muted}" text-anchor="middle">8340 + 5480 = 13820</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="358" font-size="11.5" fill="${ok}" text-anchor="middle">discard the 1 → 3820</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="378" font-size="11" fill="${muted}" text-anchor="middle">check: 8340 − 3820 = 4520</text>`)
+  s.push(`<text x="180" y="322" font-size="12.5" fill="${ink}" text-anchor="middle" font-weight="bold">8340 − 4520</text>`)
+  s.push(`<text x="180" y="340" font-size="11.5" fill="${muted}" text-anchor="middle">8340 + 5480 = 13820</text>`)
+  s.push(`<text x="180" y="358" font-size="11.5" fill="${ok}" text-anchor="middle">discard the 1 → 3820</text>`)
+  s.push(`<text x="180" y="378" font-size="11" fill="${muted}" text-anchor="middle">check: 8340 − 3820 = 4520</text>`)
   /* Case B — no carry (danger) */
   s.push(`<rect x="480" y="206" width="280" height="192" rx="9" fill="${bad}" fill-opacity="0.1" stroke="${bad}" stroke-width="1.5"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="230" font-size="12" fill="${bad}" text-anchor="middle" font-weight="bold">CASE B — NO CARRY</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="252" font-size="11.5" fill="${ink}" text-anchor="middle">The sum is the complement</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="268" font-size="11.5" fill="${ink}" text-anchor="middle">of the true answer:</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="284" font-size="11.5" fill="${ink}" text-anchor="middle">complement it — and negate.</text>`)
+  s.push(`<text x="620" y="230" font-size="12" fill="${bad}" text-anchor="middle" font-weight="bold">CASE B — NO CARRY</text>`)
+  s.push(`<text x="620" y="252" font-size="11.5" fill="${ink}" text-anchor="middle">The sum is the complement</text>`)
+  s.push(`<text x="620" y="268" font-size="11.5" fill="${ink}" text-anchor="middle">of the true answer:</text>`)
+  s.push(`<text x="620" y="284" font-size="11.5" fill="${ink}" text-anchor="middle">complement it — and negate.</text>`)
   s.push(`<line x1="500" y1="300" x2="740" y2="300" stroke="${bad}" stroke-opacity="0.35" stroke-width="1"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="322" font-size="12.5" fill="${ink}" text-anchor="middle" font-weight="bold">4520 − 8340</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="340" font-size="11.5" fill="${muted}" text-anchor="middle">4520 + 1660 = 6180</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="358" font-size="11.5" fill="${bad}" text-anchor="middle">10000 − 6180 = 3820</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="378" font-size="11.5" fill="${bad}" text-anchor="middle" font-weight="bold">attach the minus: −3820</text>`)
+  s.push(`<text x="620" y="322" font-size="12.5" fill="${ink}" text-anchor="middle" font-weight="bold">4520 − 8340</text>`)
+  s.push(`<text x="620" y="340" font-size="11.5" fill="${muted}" text-anchor="middle">4520 + 1660 = 6180</text>`)
+  s.push(`<text x="620" y="358" font-size="11.5" fill="${bad}" text-anchor="middle">10000 − 6180 = 3820</text>`)
+  s.push(`<text x="620" y="378" font-size="11.5" fill="${bad}" text-anchor="middle" font-weight="bold">attach the minus: −3820</text>`)
   /* footer */
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="422" font-size="11.5" fill="${muted}" text-anchor="middle">The end carry settles the sign: carry out → discard it, answer positive; no carry → complement the sum, answer negative.</text>`)
+  s.push(`<text x="400" y="422" font-size="11.5" fill="${muted}" text-anchor="middle">The end carry settles the sign: carry out → discard it, answer positive; no carry → complement the sum, answer negative.</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -636,28 +636,28 @@ function cf14FieldMapSvg(): string {
   const y0 = 46
   const groups = [
     { from: 0, to: 0, color: '#dc2626', name: 'sign', sub: '(1 bit)' },
-    { from: 1, to: 8, color: '#0d9488', name: 'exponent', sub: '(8 bits, bias 127)' },
-    { from: 9, to: 31, color: '#16a34a', name: 'fraction', sub: '(23 bits, hidden leading 1)' },
+    { from: 1, to: 8, color: '#2563eb', name: 'exponent', sub: '(8 bits, bias 127)' },
+    { from: 9, to: 31, color: '#059669', name: 'fraction', sub: '(23 bits, hidden leading 1)' },
   ]
   const parts: string[] = []
   parts.push(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 258" role="img" aria-label="IEEE 754 single field map: sign 0, exponent 01111100 (124), fraction 01000000000000000000000, hex 0x3E200000, value 0.15625">'
+    '<svg viewBox="0 0 700 258" role="img" aria-label="IEEE 754 single field map: sign 0, exponent 01111100 (124), fraction 01000000000000000000000, hex 0x3E200000, value 0.15625">'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">IEEE 754 single: 32 bits = 1 sign + 8 exponent + 23 fraction</text>'
+    '<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">IEEE 754 single: 32 bits = 1 sign + 8 exponent + 23 fraction</text>'
   )
   for (const g of groups) {
     const gx = x0 + g.from * cellW
     const gw = (g.to - g.from + 1) * cellW
     const cx = gx + gw / 2
     parts.push(`<rect x="${gx}" y="${y0}" width="${gw}" height="${cellH}" fill="${g.color}" fill-opacity="0.14"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="${g.color}">${g.name}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="110" text-anchor="middle" font-size="11" fill="#0f766e">${g.sub}</text>`)
+    parts.push(`<text x="${cx}" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="${g.color}">${g.name}</text>`)
+    parts.push(`<text x="${cx}" y="110" text-anchor="middle" font-size="11" fill="#64748b">${g.sub}</text>`)
   }
   for (let i = 0; i < 32; i++) {
     const x = x0 + i * cellW
-    parts.push(`<rect x="${x}" y="${y0}" width="${cellW}" height="${cellH}" fill="none" stroke="#166534" stroke-opacity="0.35"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 10}" y="${y0 + 22}" text-anchor="middle" font-size="13" fill="#166534">${bits[i]}</text>`)
+    parts.push(`<rect x="${x}" y="${y0}" width="${cellW}" height="${cellH}" fill="none" stroke="#1e293b" stroke-opacity="0.35"/>`)
+    parts.push(`<text x="${x + 10}" y="${y0 + 22}" text-anchor="middle" font-size="13" fill="#1e293b">${bits[i]}</text>`)
   }
   const posLabels: [number, string][] = [
     [0, '31'],
@@ -667,7 +667,7 @@ function cf14FieldMapSvg(): string {
     [31, '0'],
   ]
   for (const [i, t] of posLabels) {
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + i * cellW + 10}" y="94" text-anchor="middle" font-size="10" fill="#0f766e">${t}</text>`)
+    parts.push(`<text x="${x0 + i * cellW + 10}" y="94" text-anchor="middle" font-size="10" fill="#64748b">${t}</text>`)
   }
   const nibY = 124
   const nibH = 40
@@ -675,22 +675,22 @@ function cf14FieldMapSvg(): string {
     const nx = x0 + j * 80
     const nib = bits.slice(j * 4, j * 4 + 4)
     const hex = parseInt(nib, 16).toString(16).toUpperCase()
-    parts.push(`<rect x="${nx}" y="${nibY}" width="80" height="${nibH}" fill="#0d9488" fill-opacity="0.06" stroke="#0d9488" stroke-opacity="0.45"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nx + 40}" y="${nibY + 14}" text-anchor="middle" font-size="10" fill="#0f766e">${nib}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nx + 40}" y="${nibY + 32}" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d9488">${hex}</text>`)
+    parts.push(`<rect x="${nx}" y="${nibY}" width="80" height="${nibH}" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-opacity="0.45"/>`)
+    parts.push(`<text x="${nx + 40}" y="${nibY + 14}" text-anchor="middle" font-size="10" fill="#64748b">${nib}</text>`)
+    parts.push(`<text x="${nx + 40}" y="${nibY + 32}" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">${hex}</text>`)
   }
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d9488">→ hex 0x3E200000</text>')
+  parts.push('<text x="350" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">→ hex 0x3E200000</text>')
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="206" text-anchor="middle" font-size="12" fill="#0f766e">value 0.15625 = 1.01 × 2^(-3) · exponent field 124 = 127 + (-3) · fraction 01 then 21 zeros</text>'
+    '<text x="350" y="206" text-anchor="middle" font-size="12" fill="#64748b">value 0.15625 = 1.01 × 2^(-3) · exponent field 124 = 127 + (-3) · fraction 01 then 21 zeros</text>'
   )
   const chips = [
     { x: 30, w: 130, color: '#dc2626', label: 's = 0 · positive' },
-    { x: 172, w: 300, color: '#0d9488', label: 'e = 01111100 = 124 = 127 + (-3)' },
-    { x: 484, w: 186, color: '#16a34a', label: 'f = 01 then 21 zeros' },
+    { x: 172, w: 300, color: '#2563eb', label: 'e = 01111100 = 124 = 127 + (-3)' },
+    { x: 484, w: 186, color: '#059669', label: 'f = 01 then 21 zeros' },
   ]
   for (const c of chips) {
     parts.push(`<rect x="${c.x}" y="218" width="${c.w}" height="26" rx="6" fill="${c.color}" fill-opacity="0.08" stroke="${c.color}" stroke-opacity="0.5"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c.x + c.w / 2}" y="235" text-anchor="middle" font-size="12" fill="${c.color}">${c.label}</text>`)
+    parts.push(`<text x="${c.x + c.w / 2}" y="235" text-anchor="middle" font-size="12" fill="${c.color}">${c.label}</text>`)
   }
   parts.push('</svg>')
   return parts.join('')
@@ -705,19 +705,19 @@ function cf14PipelineSvg(): string {
   const rows = [
     {
       tag: 'DECIMAL',
-      color: '#d97706',
+      color: '#7c3aed',
       main: '-110.75',
       sub: 'witness 2 — the sign rides separately; convert only the magnitude 110.75',
     },
     {
       tag: 'BINARY',
-      color: '#0d9488',
+      color: '#2563eb',
       main: '1101110.11',
       sub: '110 = 1101110 (64+32+8+4+2) and 0.75 = 0.11, so 110.75 = 1101110.11',
     },
     {
       tag: 'NORMALIZE',
-      color: '#16a34a',
+      color: '#059669',
       main: '1.10111011 × 2^6',
       sub: 'slide the point 6 places left: exactly one 1 stays in front of it',
     },
@@ -729,17 +729,17 @@ function cf14PipelineSvg(): string {
     },
     {
       tag: 'HEX',
-      color: '#166534',
+      color: '#1e293b',
       main: '0xC2DD8000',
       sub: 'bits 11000010110111011000000000000000 → 1100 0010 1101 1101 1000 0000 0000 0000',
     },
   ]
   const parts: string[] = []
   parts.push(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 338" role="img" aria-label="Encoding pipeline for -110.75: decimal, binary 1101110.11, normalize to 1.10111011 times 2^6, fields s=1 e=10000101 f=10111011 plus zeros, hex 0xC2DD8000">'
+    '<svg viewBox="0 0 700 338" role="img" aria-label="Encoding pipeline for -110.75: decimal, binary 1101110.11, normalize to 1.10111011 times 2^6, fields s=1 e=10000101 f=10111011 plus zeros, hex 0xC2DD8000">'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">Encoding -110.75 into an IEEE 754 single: five stations to 0xC2DD8000</text>'
+    '<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Encoding -110.75 into an IEEE 754 single: five stations to 0xC2DD8000</text>'
   )
   const rx = 24
   const rw = 652
@@ -749,13 +749,13 @@ function cf14PipelineSvg(): string {
     const y = ys[k]
     parts.push(`<rect x="${rx}" y="${y}" width="${rw}" height="${rh}" rx="8" fill="${r.color}" fill-opacity="0.06" stroke="${r.color}" stroke-opacity="0.35"/>`)
     parts.push(`<rect x="${rx + 12}" y="${y + 11}" width="96" height="22" rx="6" fill="${r.color}" fill-opacity="0.14"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rx + 60}" y="${y + 26}" text-anchor="middle" font-size="11" font-weight="bold" fill="${r.color}">${r.tag}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rx + 124}" y="${y + 19}" font-size="13" font-weight="bold" fill="#166534">${r.main}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rx + 124}" y="${y + 35}" font-size="11" fill="#0f766e">${r.sub}</text>`)
+    parts.push(`<text x="${rx + 60}" y="${y + 26}" text-anchor="middle" font-size="11" font-weight="bold" fill="${r.color}">${r.tag}</text>`)
+    parts.push(`<text x="${rx + 124}" y="${y + 19}" font-size="13" font-weight="bold" fill="#1e293b">${r.main}</text>`)
+    parts.push(`<text x="${rx + 124}" y="${y + 35}" font-size="11" fill="#64748b">${r.sub}</text>`)
     if (k < rows.length - 1) {
       const y1 = y + rh
-      parts.push(`<line x1="350" y1="${y1 + 3}" x2="350" y2="${y1 + 9}" stroke="#0f766e" stroke-width="1.5"/>`)
-      parts.push(`<polygon points="346,${y1 + 9} 354,${y1 + 9} 350,${y1 + 15}" fill="#0f766e"/>`)
+      parts.push(`<line x1="350" y1="${y1 + 3}" x2="350" y2="${y1 + 9}" stroke="#64748b" stroke-width="1.5"/>`)
+      parts.push(`<polygon points="346,${y1 + 9} 354,${y1 + 9} 350,${y1 + 15}" fill="#64748b"/>`)
     }
   })
   parts.push('</svg>')
@@ -909,61 +909,61 @@ function cf15ParityWalkSvg(): string {
   const cw = 44
   const parts: string[] = []
   parts.push(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" role="img" aria-label="Parity generate and check on byte 0x4f = 01001111: five ones, odd, so the even-parity bit is 1; the nine-bit word 1 01001111 carries six ones; the receiver XOR-folds all nine bits and gets 0 when the word is clean, 1 when one bit flipped anywhere">'
+    '<svg viewBox="0 0 700 330" role="img" aria-label="Parity generate and check on byte 0x4f = 01001111: five ones, odd, so the even-parity bit is 1; the nine-bit word 1 01001111 carries six ones; the receiver XOR-folds all nine bits and gets 0 when the word is clean, 1 when one bit flipped anywhere">'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">Parity on byte 0x4f = 01001111 — generate, then check</text>'
+    '<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Parity on byte 0x4f = 01001111 — generate, then check</text>'
   )
   // ---- GENERATE panel ----
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="46" font-size="12" font-weight="bold" fill="#0d9488">GENERATE — the sender folds the byte</text>'
+    '<text x="60" y="46" font-size="12" font-weight="bold" fill="#2563eb">GENERATE — the sender folds the byte</text>'
   )
   const genRoles = ['p', 'b7', 'b6', 'b5', 'b4', 'b3', 'b2', 'b1', 'b0']
   for (let i = 0; i < 9; i++) {
     const x = x0 + i * cw
     if (i === 0) {
       parts.push(
-        `<rect x="${x}" y="56" width="${cw}" height="36" fill="#0d9488" fill-opacity="0.08" stroke="#0d9488" stroke-opacity="0.7" stroke-dasharray="4 3"/>`
+        `<rect x="${x}" y="56" width="${cw}" height="36" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-opacity="0.7" stroke-dasharray="4 3"/>`
       )
-      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 22}" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d9488">?</text>`)
+      parts.push(`<text x="${x + 22}" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">?</text>`)
     } else {
       const b = dataBits[i - 1]
       const one = b === '1'
       parts.push(
-        `<rect x="${x}" y="56" width="${cw}" height="36" fill="#0d9488" fill-opacity="${one ? 0.18 : 0}" stroke="#166534" stroke-opacity="0.35"/>`
+        `<rect x="${x}" y="56" width="${cw}" height="36" fill="#2563eb" fill-opacity="${one ? 0.18 : 0}" stroke="#1e293b" stroke-opacity="0.35"/>`
       )
-      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 22}" y="79" text-anchor="middle" font-size="13" fill="#166534">${b}</text>`)
+      parts.push(`<text x="${x + 22}" y="79" text-anchor="middle" font-size="13" fill="#1e293b">${b}</text>`)
     }
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 22}" y="112" text-anchor="middle" font-size="10" fill="#0f766e">${genRoles[i]}</text>`)
+    parts.push(`<text x="${x + 22}" y="112" text-anchor="middle" font-size="10" fill="#64748b">${genRoles[i]}</text>`)
   }
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="136" font-size="12" fill="#0f766e">count the ones: 5 — odd → the XOR fold returns 1</text>'
+    '<text x="60" y="136" font-size="12" fill="#64748b">count the ones: 5 — odd → the XOR fold returns 1</text>'
   )
   parts.push(
-    '<rect x="500" y="56" width="180" height="30" rx="6" fill="#0d9488" fill-opacity="0.08" stroke="#0d9488" stroke-opacity="0.5"/>'
+    '<rect x="500" y="56" width="180" height="30" rx="6" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-opacity="0.5"/>'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">even parity → p = 1</text>'
+    '<text x="590" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">even parity → p = 1</text>'
   )
   parts.push(
-    '<rect x="500" y="96" width="180" height="30" rx="6" fill="#166534" fill-opacity="0.06" stroke="#166534" stroke-opacity="0.4"/>'
+    '<rect x="500" y="96" width="180" height="30" rx="6" fill="#1e293b" fill-opacity="0.06" stroke="#1e293b" stroke-opacity="0.4"/>'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">word sent: 1 01001111</text>'
+    '<text x="590" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">word sent: 1 01001111</text>'
   )
   // ---- CHECK panel ----
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="170" font-size="12" font-weight="bold" fill="#d97706">CHECK — the receiver folds all 9 arrived bits</text>'
+    '<text x="60" y="170" font-size="12" font-weight="bold" fill="#7c3aed">CHECK — the receiver folds all 9 arrived bits</text>'
   )
   for (let i = 0; i < 9; i++) {
     const x = x0 + i * cw
     const b = received[i]
     const one = b === '1'
     parts.push(
-      `<rect x="${x}" y="180" width="${cw}" height="36" fill="#0d9488" fill-opacity="${one ? 0.18 : 0}" stroke="#166534" stroke-opacity="0.35"/>`
+      `<rect x="${x}" y="180" width="${cw}" height="36" fill="#2563eb" fill-opacity="${one ? 0.18 : 0}" stroke="#1e293b" stroke-opacity="0.35"/>`
     )
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 22}" y="203" text-anchor="middle" font-size="13" fill="#166534">${b}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 22}" y="234" text-anchor="middle" font-size="10" fill="#0f766e">${genRoles[i]}</text>`)
+    parts.push(`<text x="${x + 22}" y="203" text-anchor="middle" font-size="13" fill="#1e293b">${b}</text>`)
+    parts.push(`<text x="${x + 22}" y="234" text-anchor="middle" font-size="10" fill="#64748b">${genRoles[i]}</text>`)
   }
   // running XOR fold under each received bit: 1,1,0,0,0,1,0,1,0
   const fold = [1, 1, 0, 0, 0, 1, 0, 1, 0]
@@ -971,28 +971,28 @@ function cf15ParityWalkSvg(): string {
     const cx = x0 + i * cw + 22
     const last = i === 8
     parts.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${last ? 258 : 254}" text-anchor="middle" font-size="${last ? 14 : 12}" ${
-        last ? 'font-weight="bold" fill="#16a34a"' : 'fill="#0f766e"'
+      `<text x="${cx}" y="${last ? 258 : 254}" text-anchor="middle" font-size="${last ? 14 : 12}" ${
+        last ? 'font-weight="bold" fill="#059669"' : 'fill="#64748b"'
       }>${fold[i]}</text>`
     )
   }
   parts.push(
-    '<circle cx="434" cy="253" r="11" fill="none" stroke="#16a34a" stroke-opacity="0.7"/>'
+    '<circle cx="434" cy="253" r="11" fill="none" stroke="#059669" stroke-opacity="0.7"/>'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="280" text-anchor="middle" font-size="12" fill="#0f766e">final fold = 0 — the agreed rule holds; one flip anywhere would turn it to 1</text>'
+    '<text x="350" y="280" text-anchor="middle" font-size="12" fill="#64748b">final fold = 0 — the agreed rule holds; one flip anywhere would turn it to 1</text>'
   )
   parts.push(
-    '<rect x="60" y="292" width="280" height="30" rx="6" fill="#16a34a" fill-opacity="0.08" stroke="#16a34a" stroke-opacity="0.55"/>'
+    '<rect x="60" y="292" width="280" height="30" rx="6" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-opacity="0.55"/>'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="311" text-anchor="middle" font-size="12" font-weight="bold" fill="#16a34a">check = 0 → clean, accept the word</text>'
+    '<text x="200" y="311" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">check = 0 → clean, accept the word</text>'
   )
   parts.push(
     '<rect x="360" y="292" width="290" height="30" rx="6" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-opacity="0.55"/>'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="311" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">check = 1 → alarm: one flip somewhere</text>'
+    '<text x="505" y="311" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">check = 1 → alarm: one flip somewhere</text>'
   )
   parts.push('</svg>')
   return parts.join('')
@@ -1009,62 +1009,62 @@ function cf15CapabilityLadderSvg(): string {
     {
       d: 3,
       chips: [
-        { t: 'corrects 1 flip', x: 144, w: 170, c: '#16a34a' },
+        { t: 'corrects 1 flip', x: 144, w: 170, c: '#059669' },
         { t: 'detects 2 flips', x: 324, w: 170, c: '#d97706' },
       ],
     },
     {
       d: 4,
       chips: [
-        { t: 'corrects 1 flip', x: 144, w: 170, c: '#16a34a' },
+        { t: 'corrects 1 flip', x: 144, w: 170, c: '#059669' },
         { t: 'detects 2 flips', x: 324, w: 170, c: '#d97706' },
-        { t: 'SEC-DED', x: 504, w: 140, c: '#0d9488' },
+        { t: 'SEC-DED', x: 504, w: 140, c: '#2563eb' },
       ],
     },
-    { d: 5, chips: [{ t: 'corrects 2 flips', x: 144, w: 190, c: '#16a34a' }] },
+    { d: 5, chips: [{ t: 'corrects 2 flips', x: 144, w: 190, c: '#059669' }] },
   ]
   const parts: string[] = []
   parts.push(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 318" role="img" aria-label="Capability ladder by minimum Hamming distance: d = 2 detects one flip; d = 3 corrects one flip and detects two; d = 4 is SEC-DED, correcting one and detecting two; d = 5 corrects two; governed by the laws detect t errors needs d at least t+1 and correct t errors needs d at least 2t+1">'
+    '<svg viewBox="0 0 700 318" role="img" aria-label="Capability ladder by minimum Hamming distance: d = 2 detects one flip; d = 3 corrects one flip and detects two; d = 4 is SEC-DED, correcting one and detecting two; d = 5 corrects two; governed by the laws detect t errors needs d at least t+1 and correct t errors needs d at least 2t+1">'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">What a minimum distance d buys — the capability ladder</text>'
+    '<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">What a minimum distance d buys — the capability ladder</text>'
   )
   parts.push(
-    '<rect x="60" y="34" width="290" height="26" rx="6" fill="#0d9488" fill-opacity="0.08" stroke="#0d9488" stroke-opacity="0.5"/>'
+    '<rect x="60" y="34" width="290" height="26" rx="6" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-opacity="0.5"/>'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="51" text-anchor="middle" font-size="12" fill="#0d9488">detect t errors needs d ≥ t + 1</text>'
+    '<text x="205" y="51" text-anchor="middle" font-size="12" fill="#2563eb">detect t errors needs d ≥ t + 1</text>'
   )
   parts.push(
-    '<rect x="370" y="34" width="270" height="26" rx="6" fill="#d97706" fill-opacity="0.08" stroke="#d97706" stroke-opacity="0.5"/>'
+    '<rect x="370" y="34" width="270" height="26" rx="6" fill="#7c3aed" fill-opacity="0.08" stroke="#7c3aed" stroke-opacity="0.5"/>'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="51" text-anchor="middle" font-size="12" fill="#d97706">correct t errors needs d ≥ 2t + 1</text>'
+    '<text x="505" y="51" text-anchor="middle" font-size="12" fill="#7c3aed">correct t errors needs d ≥ 2t + 1</text>'
   )
   for (let i = 0; i < rows.length; i++) {
     const rowY = 78 + i * 54
     const r = rows[i]
     parts.push(
-      `<rect x="60" y="${rowY}" width="64" height="36" rx="8" fill="#d97706" fill-opacity="0.10" stroke="#d97706" stroke-opacity="0.6"/>`
+      `<rect x="60" y="${rowY}" width="64" height="36" rx="8" fill="#7c3aed" fill-opacity="0.10" stroke="#7c3aed" stroke-opacity="0.6"/>`
     )
     parts.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="${rowY + 23}" text-anchor="middle" font-size="14" font-weight="bold" fill="#d97706">d = ${r.d}</text>`
+      `<text x="92" y="${rowY + 23}" text-anchor="middle" font-size="14" font-weight="bold" fill="#7c3aed">d = ${r.d}</text>`
     )
     parts.push(
-      `<line x1="124" y1="${rowY + 18}" x2="138" y2="${rowY + 18}" stroke="#0f766e" stroke-width="1.5"/>`
+      `<line x1="124" y1="${rowY + 18}" x2="138" y2="${rowY + 18}" stroke="#64748b" stroke-width="1.5"/>`
     )
     for (const chip of r.chips) {
       parts.push(
         `<rect x="${chip.x}" y="${rowY + 3}" width="${chip.w}" height="30" rx="6" fill="${chip.c}" fill-opacity="0.10" stroke="${chip.c}" stroke-opacity="0.55"/>`
       )
       parts.push(
-        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chip.x + chip.w / 2}" y="${rowY + 22}" text-anchor="middle" font-size="12" font-weight="bold" fill="${chip.c}">${chip.t}</text>`
+        `<text x="${chip.x + chip.w / 2}" y="${rowY + 22}" text-anchor="middle" font-size="12" font-weight="bold" fill="${chip.c}">${chip.t}</text>`
       )
     }
   }
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="300" text-anchor="middle" font-size="12" fill="#0f766e">SEC-DED = single error correction, double error detection — the pinned job of d = 4</text>'
+    '<text x="350" y="300" text-anchor="middle" font-size="12" fill="#64748b">SEC-DED = single error correction, double error detection — the pinned job of d = 4</text>'
   )
   parts.push('</svg>')
   return parts.join('')
@@ -1093,68 +1093,68 @@ function cf15HammingMapSvg(): string {
   ]
   const parts: string[] = []
   parts.push(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 318" role="img" aria-label="Hamming 7,4 bit-position map: parity bits at positions 1, 2 and 4, data bits at positions 3, 5, 6 and 7; each position carries its binary name from 001 to 111; coverage rows show P1 covering positions 1, 3, 5, 7, P2 covering 2, 3, 6, 7 and P4 covering 4, 5, 6, 7, so each parity bit is the XOR of the data bits in its cover set">'
+    '<svg viewBox="0 0 700 318" role="img" aria-label="Hamming 7,4 bit-position map: parity bits at positions 1, 2 and 4, data bits at positions 3, 5, 6 and 7; each position carries its binary name from 001 to 111; coverage rows show P1 covering positions 1, 3, 5, 7, P2 covering 2, 3, 6, 7 and P4 covering 4, 5, 6, 7, so each parity bit is the XOR of the data bits in its cover set">'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">Hamming(7,4) bit-position map — parity at 1, 2, 4; data at 3, 5, 6, 7</text>'
+    '<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Hamming(7,4) bit-position map — parity at 1, 2, 4; data at 3, 5, 6, 7</text>'
   )
   // legend
   parts.push(
-    '<rect x="620" y="36" width="12" height="12" fill="#0d9488" fill-opacity="0.14" stroke="#0d9488" stroke-opacity="0.6"/>'
+    '<rect x="620" y="36" width="12" height="12" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-opacity="0.6"/>'
   )
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="638" y="46" font-size="11" fill="#0f766e">parity</text>')
+  parts.push('<text x="638" y="46" font-size="11" fill="#64748b">parity</text>')
   parts.push(
-    '<rect x="620" y="56" width="12" height="12" fill="#16a34a" fill-opacity="0.14" stroke="#16a34a" stroke-opacity="0.6"/>'
+    '<rect x="620" y="56" width="12" height="12" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-opacity="0.6"/>'
   )
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="638" y="66" font-size="11" fill="#0f766e">data</text>')
+  parts.push('<text x="638" y="66" font-size="11" fill="#64748b">data</text>')
   // position cells
   for (let i = 0; i < 7; i++) {
     const x = 100 + i * 72
     const c = cells[i]
-    const color = c.type === 'p' ? '#0d9488' : '#16a34a'
+    const color = c.type === 'p' ? '#2563eb' : '#059669'
     parts.push(
       `<rect x="${x}" y="48" width="64" height="48" fill="${color}" fill-opacity="0.12" stroke="${color}" stroke-opacity="0.55"/>`
     )
     parts.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 32}" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">${c.n}</text>`
+      `<text x="${x + 32}" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">${c.n}</text>`
     )
     parts.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 32}" y="87" text-anchor="middle" font-size="11" font-weight="bold" fill="${color}">${c.role}</text>`
+      `<text x="${x + 32}" y="87" text-anchor="middle" font-size="11" font-weight="bold" fill="${color}">${c.role}</text>`
     )
     const bin = c.n.toString(2).padStart(3, '0')
     parts.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 32}" y="116" text-anchor="middle" font-size="11" fill="#0f766e">${bin}</text>`
+      `<text x="${x + 32}" y="116" text-anchor="middle" font-size="11" fill="#64748b">${bin}</text>`
     )
   }
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="134" text-anchor="middle" font-size="12" fill="#0f766e">each position carries its own binary name (position 5 is 101) — the receiver will read a flip\u2019s location directly from that name</text>'
+    '<text x="350" y="134" text-anchor="middle" font-size="12" fill="#64748b">each position carries its own binary name (position 5 is 101) — the receiver will read a flip\u2019s location directly from that name</text>'
   )
   // coverage matrix
   for (let r = 0; r < covers.length; r++) {
     const rowY = 166 + r * 40
     const cov = covers[r]
     parts.push(
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="${rowY + 16}" font-size="12" font-weight="bold" fill="#0d9488">${cov.label}</text>`
+      `<text x="30" y="${rowY + 16}" font-size="12" font-weight="bold" fill="#2563eb">${cov.label}</text>`
     )
     for (let i = 0; i < 7; i++) {
       const sqX = 100 + i * 72 + 18
       const covered = cov.idx.includes(i)
       parts.push(
         covered
-          ? `<rect x="${sqX}" y="${rowY}" width="28" height="24" fill="#0d9488" fill-opacity="0.22" stroke="#0d9488" stroke-opacity="0.6"/>`
-          : `<rect x="${sqX}" y="${rowY}" width="28" height="24" fill="none" stroke="#0f766e" stroke-opacity="0.3"/>`
+          ? `<rect x="${sqX}" y="${rowY}" width="28" height="24" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-opacity="0.6"/>`
+          : `<rect x="${sqX}" y="${rowY}" width="28" height="24" fill="none" stroke="#64748b" stroke-opacity="0.3"/>`
       )
     }
   }
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="296" text-anchor="middle" font-size="13" fill="#166534">P1 = d1 ⊕ d2 ⊕ d4&#160;&#160;&#160;&#160;P2 = d1 ⊕ d3 ⊕ d4&#160;&#160;&#160;&#160;P4 = d2 ⊕ d3 ⊕ d4</text>'
+    '<text x="350" y="296" text-anchor="middle" font-size="13" fill="#1e293b">P1 = d1 ⊕ d2 ⊕ d4&#160;&#160;&#160;&#160;P2 = d1 ⊕ d3 ⊕ d4&#160;&#160;&#160;&#160;P4 = d2 ⊕ d3 ⊕ d4</text>'
   )
   parts.push('</svg>')
   return parts.join('')
 }
 
 function cf15SyndromeSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', danger = '#dc2626', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', danger = '#dc2626', success = '#059669'
   const p: string[] = []
   const word = ['1', '0', '0', '0', '0', '0', '0']
   const roles = ['p1', 'p2', 'd3', 'p4', 'd5', 'd6', 'd7']
@@ -1163,28 +1163,28 @@ function cf15SyndromeSvg(): string {
     const isGuilty = i === 0
     p.push('<rect x="' + x + '" y="52" width="44" height="44" rx="5" fill="' + (isGuilty ? danger : accent) + '" opacity="' + (isGuilty ? 0.16 : 0.10) + '"/>')
     p.push('<rect x="' + x + '" y="52" width="44" height="44" rx="5" fill="none" stroke="' + (isGuilty ? danger : accent) + '" stroke-width="' + (isGuilty ? 1.8 : 1.2) + '"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 22) + '" y="80" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + word[i] + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 22) + '" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + (i + 1) + ' &#183; ' + roles[i] + '</text>')
+    p.push('<text x="' + (x + 22) + '" y="80" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + word[i] + '</text>')
+    p.push('<text x="' + (x + 22) + '" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + (i + 1) + ' &#183; ' + roles[i] + '</text>')
   }
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="128" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">Received 1000000 &#8212; three parity votes over the cover sets:</text>')
+  p.push('<text x="20" y="128" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">Received 1000000 &#8212; three parity votes over the cover sets:</text>')
   const votes = [
     { y: 156, s: 's1 = xor of positions 1, 3, 5, 7 = 1, 0, 0, 0', v: '1' },
     { y: 182, s: 's2 = xor of positions 2, 3, 6, 7 = 0, 0, 0, 0', v: '0' },
     { y: 208, s: 's4 = xor of positions 4, 5, 6, 7 = 0, 0, 0, 0', v: '0' },
   ]
   for (const vote of votes) {
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">' + vote.s + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + accent + '" text-anchor="end" font-weight="600">' + vote.v + '</text>')
+    p.push('<text x="36" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">' + vote.s + '</text>')
+    p.push('<text x="470" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + accent + '" text-anchor="end" font-weight="600">' + vote.v + '</text>')
   }
   p.push('<line x1="20" y1="230" x2="480" y2="230" stroke="' + muted + '" stroke-width="0.6"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="254" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">syndrome = s4 s2 s1 = 001 = 1 &#8212; only circle 1 broke, and 001 is exactly position 1</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">flip position 1: 1000000 &#8594; 0000000</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="304" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">corrected 0000000 &#8212; data positions 3, 5, 6, 7 read 0000</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 326" role="img" aria-label="A syndrome walk on received word 1000000: the parity votes read 1 0 0, the syndrome is position 1, flipping it restores codeword 0000000 with data 0000">' + p.join('') + '</svg>'
+  p.push('<text x="20" y="254" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">syndrome = s4 s2 s1 = 001 = 1 &#8212; only circle 1 broke, and 001 is exactly position 1</text>')
+  p.push('<text x="20" y="280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">flip position 1: 1000000 &#8594; 0000000</text>')
+  p.push('<text x="20" y="304" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">corrected 0000000 &#8212; data positions 3, 5, 6, 7 read 0000</text>')
+  return '<svg viewBox="0 0 500 326" role="img" aria-label="A syndrome walk on received word 1000000: the parity votes read 1 0 0, the syndrome is position 1, flipping it restores codeword 0000000 with data 0000">' + p.join('') + '</svg>'
 }
 
 function cf15CodewordGridSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
   const words = [
     { bits: '0000000', w: 0 },
     { bits: '1101001', w: 105 },
@@ -1199,19 +1199,19 @@ function cf15CodewordGridSvg(): string {
       const one = words[r].bits[i] === '1'
       p.push('<rect x="' + x + '" y="' + y + '" width="40" height="36" rx="4" fill="' + (one ? accent : muted) + '" opacity="' + (one ? 0.16 : 0.07) + '"/>')
       p.push('<rect x="' + x + '" y="' + y + '" width="40" height="36" rx="4" fill="none" stroke="' + (one ? accent : muted) + '" stroke-width="1"/>')
-      p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 20) + '" y="' + (y + 24) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + ink + '" text-anchor="middle">' + words[r].bits[i] + '</text>')
+      p.push('<text x="' + (x + 20) + '" y="' + (y + 24) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + ink + '" text-anchor="middle">' + words[r].bits[i] + '</text>')
     }
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="' + (y + 24) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">data ' + ['0000', '0001', '1011', '1111'][r] + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="' + (y + 24) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="end">= ' + words[r].w + '</text>')
+    p.push('<text x="20" y="' + (y + 24) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">data ' + ['0000', '0001', '1011', '1111'][r] + '</text>')
+    p.push('<text x="450" y="' + (y + 24) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="end">= ' + words[r].w + '</text>')
   }
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="270" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">pairwise distances: 0000000 to 1101001 = 4, to 0110011 = 4, to 1111111 = 7</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="292" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '">1101001 to 0110011 = 3, 1101001 to 1111111 = 3, 0110011 to 1111111 = 3</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">the closest pairs sit at distance 3 &#8212; the census minimum, exactly as pinned</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 336" role="img" aria-label="The four pinned Hamming 7-4 codewords drawn as bit grids with weights 0, 105, 51 and 127, and all six pairwise distances showing the minimum distance three">' + p.join('') + '</svg>'
+  p.push('<text x="20" y="270" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">pairwise distances: 0000000 to 1101001 = 4, to 0110011 = 4, to 1111111 = 7</text>')
+  p.push('<text x="20" y="292" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '">1101001 to 0110011 = 3, 1101001 to 1111111 = 3, 0110011 to 1111111 = 3</text>')
+  p.push('<text x="20" y="316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">the closest pairs sit at distance 3 &#8212; the census minimum, exactly as pinned</text>')
+  return '<svg viewBox="0 0 496 336" role="img" aria-label="The four pinned Hamming 7-4 codewords drawn as bit grids with weights 0, 105, 51 and 127, and all six pairwise distances showing the minimum distance three">' + p.join('') + '</svg>'
 }
 
 function cf15SpherePackSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', success = '#16a34a', warn = '#d97706'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669', warn = '#d97706'
   const rows = [
     { n: '4', p: 3, pool: 8, demand: 5 },
     { n: '7', p: 3, pool: 8, demand: 8 },
@@ -1229,20 +1229,20 @@ function cf15SpherePackSvg(): string {
     p.push('<rect x="' + gx + '" y="' + (base - ph) + '" width="26" height="' + ph + '" rx="3" fill="none" stroke="' + accent + '" stroke-width="1.2"/>')
     p.push('<rect x="' + (gx + 32) + '" y="' + (base - dh) + '" width="26" height="' + dh + '" rx="3" fill="' + success + '" opacity="0.16"/>')
     p.push('<rect x="' + (gx + 32) + '" y="' + (base - dh) + '" width="26" height="' + dh + '" rx="3" fill="none" stroke="' + success + '" stroke-width="1.2"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (gx + 13) + '" y="' + (base - ph - 8) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + accent + '" text-anchor="middle">' + r.pool + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (gx + 45) + '" y="' + (base - dh - 8) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" text-anchor="middle">' + r.demand + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (gx + 29) + '" y="' + (base + 20) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">n=' + r.n + '</text>')
+    p.push('<text x="' + (gx + 13) + '" y="' + (base - ph - 8) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + accent + '" text-anchor="middle">' + r.pool + '</text>')
+    p.push('<text x="' + (gx + 45) + '" y="' + (base - dh - 8) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" text-anchor="middle">' + r.demand + '</text>')
+    p.push('<text x="' + (gx + 29) + '" y="' + (base + 20) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">n=' + r.n + '</text>')
     const wasted = r.pool - r.demand
     const wcolor = wasted === 0 ? success : warn
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (gx + 29) + '" y="' + (base + 38) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + wcolor + '" text-anchor="middle">idle ' + wasted + '</text>')
+    p.push('<text x="' + (gx + 29) + '" y="' + (base + 38) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + wcolor + '" text-anchor="middle">idle ' + wasted + '</text>')
   }
   p.push('<line x1="40" y1="' + base + '" x2="500" y2="' + base + '" stroke="' + muted + '" stroke-width="1"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="36" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">syndrome pool 2^p versus demand n+1</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + accent + '">blue = pool of distinct syndromes</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="76" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '">green = no-error class + n one-bit classes</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="326" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">the bars meet exactly at n = 7 and n = 15 &#8212; the perfect Hamming lengths; every other</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="346" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + warn + '">padded row carries idle syndromes (3, 7, 3) &#8212; the sphere-packing tax</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 360" role="img" aria-label="Bar chart comparing the syndrome pool two to the p with demand n plus one for n equals 4 7 8 12 and 15, meeting exactly at 7 and 15">' + p.join('') + '</svg>'
+  p.push('<text x="40" y="36" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">syndrome pool 2^p versus demand n+1</text>')
+  p.push('<text x="40" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + accent + '">blue = pool of distinct syndromes</text>')
+  p.push('<text x="40" y="76" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '">green = no-error class + n one-bit classes</text>')
+  p.push('<text x="40" y="316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">the bars meet exactly at n = 7 and n = 15 &#8212; the perfect Hamming lengths; every other</text>')
+  p.push('<text x="40" y="336" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + warn + '">padded row carries idle syndromes (3, 7, 3) &#8212; the sphere-packing tax</text>')
+  return '<svg viewBox="0 0 540 360" role="img" aria-label="Bar chart comparing the syndrome pool two to the p with demand n plus one for n equals 4 7 8 12 and 15, meeting exactly at 7 and 15">' + p.join('') + '</svg>'
 }
 
 export const blocks15a: Block[] = [
@@ -1327,36 +1327,36 @@ export const blocks15a: Block[] = [
 
 
 function cf16BcdTableSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', danger = '#dc2626'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', danger = '#dc2626'
   const rows: string[] = []
   const digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
   const codes = ['0000', '0001', '0010', '0011', '0100', '0101', '0110', '0111', '1000', '1001']
   for (let i = 0; i < 10; i++) {
     const y = 84 + i * 28
     if (i % 2 === 0) rows.push('<rect x="24" y="' + (y - 15) + '" width="196" height="28" fill="' + accent + '" opacity="0.08"/>')
-    rows.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">' + digits[i] + '</text>')
-    rows.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="end">' + codes[i] + '</text>')
+    rows.push('<text x="40" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">' + digits[i] + '</text>')
+    rows.push('<text x="150" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="end">' + codes[i] + '</text>')
   }
   rows.push('<line x1="24" y1="70" x2="220" y2="70" stroke="' + muted + '" stroke-width="1"/>')
-  rows.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">digit</text>')
-  rows.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '" text-anchor="end">8421 code</text>')
+  rows.push('<text x="40" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">digit</text>')
+  rows.push('<text x="220" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '" text-anchor="end">8421 code</text>')
   rows.push('<rect x="248" y="55" width="212" height="199" fill="' + danger + '" opacity="0.10"/>')
   rows.push('<line x1="248" y1="70" x2="460" y2="70" stroke="' + muted + '" stroke-width="1"/>')
-  rows.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="264" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">pattern</text>')
-  rows.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '" text-anchor="end">six orphans</text>')
+  rows.push('<text x="264" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">pattern</text>')
+  rows.push('<text x="460" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '" text-anchor="end">six orphans</text>')
   const orphans = ['1010', '1011', '1100', '1101', '1110', '1111']
   for (let j = 0; j < 6; j++) {
     const y = 112 + j * 28
-    rows.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="264" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + danger + '">' + orphans[j] + '</text>')
-    rows.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '" text-anchor="end">no digit</text>')
+    rows.push('<text x="264" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + danger + '">' + orphans[j] + '</text>')
+    rows.push('<text x="440" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '" text-anchor="end">no digit</text>')
   }
-  rows.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="360" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">The 8421 map: ten legal cells, one per decimal digit.</text>')
-  rows.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="380" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">16 four-bit states exist; 10 are used; 1010&#8211;1111 name nothing.</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 396" role="img" aria-label="The BCD 8421 code table with the six invalid patterns 1010 through 1111 shaded as orphans">' + rows.join('') + '</svg>'
+  rows.push('<text x="24" y="372" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">The 8421 map: ten legal cells, one per decimal digit.</text>')
+  rows.push('<text x="24" y="392" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">16 four-bit states exist; 10 are used; 1010&#8211;1111 name nothing.</text>')
+  return '<svg viewBox="0 0 484 412" role="img" aria-label="The BCD 8421 code table with the six invalid patterns 1010 through 1111 shaded as orphans">' + rows.join('') + '</svg>'
 }
 
 function cf16GrayWheelSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', accent2 = '#d97706', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
   const cx = 240, cy = 214, r = 140
   const gray = ['0000', '0001', '0011', '0010', '0110', '0111', '0101', '0100', '1100', '1101', '1111', '1110', '1010', '1011', '1001', '1000']
   const parts: string[] = []
@@ -1368,63 +1368,64 @@ function cf16GrayWheelSvg(): string {
     const fill = quad === 0 ? accent : quad === 1 ? accent2 : quad === 2 ? accent : accent2
     parts.push('<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="21" fill="' + fill + '" opacity="0.12"/>')
     parts.push('<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="21" fill="none" stroke="' + fill + '" stroke-width="1.4" opacity="0.8"/>')
-    parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + nx.toFixed(1) + '" y="' + (ny - 3).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + ink + '" text-anchor="middle">' + gray[k] + '</text>')
-    parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + nx.toFixed(1) + '" y="' + (ny + 10).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + k + '</text>')
-    const lx = cx + (r + 48) * Math.cos(ang), ly = cy + (r + 48) * Math.sin(ang)
-    parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + k + ': ' + gray[k] + '</text>')
+    parts.push('<text x="' + nx.toFixed(1) + '" y="' + (ny - 3).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + ink + '" text-anchor="middle">' + gray[k] + '</text>')
+    parts.push('<text x="' + nx.toFixed(1) + '" y="' + (ny + 10).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + k + '</text>')
+    const lx = cx + (r + 46) * Math.cos(ang), ly = cy + (r + 46) * Math.sin(ang)
+    parts.push('<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + k + ': ' + gray[k] + '</text>')
   }
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + cx + '" y="' + (cy - 26) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle" font-weight="600">one-bit steps</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + cx + '" y="' + (cy - 6) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '" text-anchor="middle">each arrow flips exactly one bit</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + cx + '" y="' + (cy + 12) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" text-anchor="middle">the wrap 1000 to 0000 also flips one</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + cx + '" y="' + (cy + 30) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent2 + '" text-anchor="middle">binary 0111 to 1000 flips four &#8212; no such promise</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420" role="img" aria-label="The four-bit Gray code drawn as a wheel of sixteen codes where every adjacent pair, including the wrap, differs in exactly one bit">' + parts.join('') + '</svg>'
+  parts.push('<text x="' + cx + '" y="' + (cy - 16) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle" font-weight="600">one-bit steps</text>')
+  parts.push('<text x="' + cx + '" y="' + (cy + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '" text-anchor="middle">each arrow flips exactly one bit</text>')
+  parts.push('<text x="' + cx + '" y="' + (cy + 22) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" text-anchor="middle">the wrap 1000 to 0000 also flips one</text>')
+  parts.push('<text x="' + cx + '" y="' + (cy + 40) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent2 + '" text-anchor="middle">binary 0111 to 1000 flips four bits</text>')
+  parts.push('<text x="' + cx + '" y="' + (cy + 58) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent2 + '" text-anchor="middle">&#8212; no such promise for binary</text>')
+  return '<svg viewBox="0 0 500 436" role="img" aria-label="The four-bit Gray code drawn as a wheel of sixteen codes where every adjacent pair, including the wrap, differs in exactly one bit">' + parts.join('') + '</svg>'
 }
 
 function cf16CodeRegisterSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
   const letters = ['C', 'O', 'D', 'E']
   const hexes = ['0x43', '0x4F', '0x44', '0x45']
   const bins = ['01000011', '01001111', '01000100', '01000101']
   const parts: string[] = []
   for (let i = 0; i < 4; i++) {
     const x = 44 + i * 104
-    parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 48) + '" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="' + accent + '" text-anchor="middle" font-weight="600">&#39;' + letters[i] + '&#39;</text>')
+    parts.push('<text x="' + (x + 48) + '" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="' + accent + '" text-anchor="middle" font-weight="600">&#39;' + letters[i] + '&#39;</text>')
     parts.push('<rect x="' + x + '" y="80" width="96" height="64" rx="6" fill="' + accent + '" opacity="0.10"/>')
     parts.push('<rect x="' + x + '" y="80" width="96" height="64" rx="6" fill="none" stroke="' + accent + '" stroke-width="1.4"/>')
-    parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 48) + '" y="108" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + ink + '" text-anchor="middle">' + hexes[i] + '</text>')
-    parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 48) + '" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + bins[i] + '</text>')
+    parts.push('<text x="' + (x + 48) + '" y="108" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + ink + '" text-anchor="middle">' + hexes[i] + '</text>')
+    parts.push('<text x="' + (x + 48) + '" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + bins[i] + '</text>')
     const hi = 3 - i
-    parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 48) + '" y="164" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">bits ' + (hi * 8 + 7) + '..' + hi * 8 + '</text>')
+    parts.push('<text x="' + (x + 48) + '" y="164" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">bits ' + (hi * 8 + 7) + '..' + hi * 8 + '</text>')
   }
   parts.push('<line x1="44" y1="190" x2="460" y2="190" stroke="' + muted + '" stroke-width="1" stroke-dasharray="4 4"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="216" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle" font-weight="600">packed word = 0x434F4445</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="240" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" text-anchor="middle">four characters, one 32-bit register &#8212; each byte unpacks to its ASCII code</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="262" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '" text-anchor="middle">the leftmost byte is the most significant &#8212; byte 3 holds the C</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 290" role="img" aria-label="A 32-bit register holding the four ASCII characters C O D E packed as the word 0x434F4445 with each byte shown in hex and binary">' + parts.join('') + '</svg>'
+  parts.push('<text x="240" y="216" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle" font-weight="600">packed word = 0x434F4445</text>')
+  parts.push('<text x="240" y="240" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" text-anchor="middle">four characters, one 32-bit register &#8212; each byte unpacks to its ASCII code</text>')
+  parts.push('<text x="240" y="262" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '" text-anchor="middle">the leftmost byte is the most significant &#8212; byte 3 holds the C</text>')
+  return '<svg viewBox="0 0 504 290" role="img" aria-label="A 32-bit register holding the four ASCII characters C O D E packed as the word 0x434F4445 with each byte shown in hex and binary">' + parts.join('') + '</svg>'
 }
 
 function cf16BcdAdderSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', danger = '#dc2626', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', danger = '#dc2626', success = '#059669'
   const p: string[] = []
   const rows: { y: number; label: string; value: string; color: string }[] = [
     { y: 56, label: 'digits', value: '7 + 8 = 15 decimal', color: muted },
     { y: 92, label: 'raw sum', value: '0111 + 1000 = 1111', color: ink },
-    { y: 128, label: 'verdict', value: '1111 is 15 &#8212; inside the orphan band 1010&#8211;1111', color: danger },
+    { y: 128, label: 'verdict', value: '1111 is 15 — inside the orphan band 1010–1111', color: danger },
     { y: 164, label: 'repair', value: '1111 + 0110 = 1 0101', color: accent },
-    { y: 200, label: 'carry pops', value: 'carry 1 leaves the nibble &#8212; it is the tens decade', color: accent },
+    { y: 200, label: 'carry pops', value: 'carry 1 leaves the nibble — it is the tens decade', color: accent },
     { y: 236, label: 'read back', value: '0001 0101 = decades 1 and 5 = 15', color: success },
   ]
   for (const r of rows) {
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="' + (r.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">' + r.label + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="' + (r.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + r.color + '" font-weight="600">' + r.value + '</text>')
+    p.push('<text x="36" y="' + (r.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">' + r.label + '</text>')
+    p.push('<text x="140" y="' + (r.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + r.color + '" font-weight="600">' + r.value + '</text>')
     p.push('<line x1="24" y1="' + (r.y + 16) + '" x2="476" y2="' + (r.y + 16) + '" stroke="' + muted + '" stroke-width="0.5" opacity="0.35"/>')
   }
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="272" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">One test (nibble greater than 1001, or carry out) and one repair (plus 0110) &#8212; the whole law.</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 292" role="img" aria-label="The BCD plus-six correction walk for seven plus eight: raw binary sum 1111 is invalid, adding 0110 produces carry one and nibble 0101, reading back decimal fifteen">' + p.join('') + '</svg>'
+  p.push('<text x="24" y="272" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">One test (nibble greater than 1001, or carry out) and one repair (plus 0110) &#8212; the whole law.</text>')
+  return '<svg viewBox="0 0 500 292" role="img" aria-label="The BCD plus-six correction walk for seven plus eight: raw binary sum 1111 is invalid, adding 0110 produces carry one and nibble 0101, reading back decimal fifteen">' + p.join('') + '</svg>'
 }
 
 function cf16GrayConvertSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
   const g = ['1', '0', '1', '1', '0', '1', '0', '0']
   const b = ['1', '1', '0', '1', '1', '0', '0', '0']
   const weights = [128, 64, 32, 16, 8, 4, 2, 1]
@@ -1432,35 +1433,35 @@ function cf16GrayConvertSvg(): string {
   for (let k = 0; k < 8; k++) {
     const x = 64 + k * 46
     p.push('<rect x="' + x + '" y="56" width="40" height="40" rx="4" fill="' + accent + '" opacity="0.10"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 20) + '" y="82" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + g[k] + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 20) + '" y="48" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">g' + (7 - k) + '</text>')
+    p.push('<text x="' + (x + 20) + '" y="82" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + g[k] + '</text>')
+    p.push('<text x="' + (x + 20) + '" y="48" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">g' + (7 - k) + '</text>')
     p.push('<rect x="' + x + '" y="140" width="40" height="40" rx="4" fill="' + success + '" opacity="0.10"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 20) + '" y="166" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + b[k] + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 20) + '" y="132" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">b' + (7 - k) + '</text>')
+    p.push('<text x="' + (x + 20) + '" y="166" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + b[k] + '</text>')
+    p.push('<text x="' + (x + 20) + '" y="132" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">b' + (7 - k) + '</text>')
     if (k === 0) {
-      p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 20) + '" y="110" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + accent + '" text-anchor="middle">copy</text>')
+      p.push('<text x="' + (x + 20) + '" y="122" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + accent + '" text-anchor="middle">copy</text>')
     } else {
-      p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 20) + '" y="110" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + accent + '" text-anchor="middle">xor</text>')
+      p.push('<text x="' + (x + 20) + '" y="122" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + accent + '" text-anchor="middle">xor</text>')
       p.push('<line x1="' + (x - 26) + '" y1="118" x2="' + (x - 6) + '" y2="118" stroke="' + accent + '" stroke-width="1"/>')
     }
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 20) + '" y="204" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + weights[k] + '</text>')
+    p.push('<text x="' + (x + 20) + '" y="204" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + weights[k] + '</text>')
   }
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">Gray 10110100 to binary, scanning from the MSB</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="238" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">b(7) copies g(7) = 1; every later bit xors the binary bit above it with the gray bit over it.</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="258" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + success + '" font-weight="600">binary 11011000 = 128+64+16+8 = 216</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 280" role="img" aria-label="Converting the Gray code 10110100 to binary 11011000 value 216 by copying the top bit and xoring downward">' + p.join('') + '</svg>'
+  p.push('<text x="24" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">Gray 10110100 to binary, scanning from the MSB</text>')
+  p.push('<text x="24" y="238" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">b(7) copies g(7) = 1; every later bit xors the binary bit above it with the gray bit over it.</text>')
+  p.push('<text x="24" y="258" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + success + '" font-weight="600">binary 11011000 = 128+64+16+8 = 216</text>')
+  return '<svg viewBox="0 0 460 280" role="img" aria-label="Converting the Gray code 10110100 to binary 11011000 value 216 by copying the top bit and xoring downward">' + p.join('') + '</svg>'
 }
 
 function cf16Utf8Svg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', accent2 = '#d97706', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
   const p: string[] = []
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="40" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">A = U+0041 &#8212; one byte</text>')
+  p.push('<text x="24" y="40" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">A = U+0041 &#8212; one byte</text>')
   p.push('<rect x="24" y="56" width="120" height="46" rx="5" fill="' + accent + '" opacity="0.10"/>')
   p.push('<rect x="24" y="56" width="120" height="46" rx="5" fill="none" stroke="' + accent + '" stroke-width="1.3"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="76" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle">0x41</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="94" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">01000001</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">1 byte &#8212; ASCII lives intact inside UTF-8</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="150" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">U+0905 (the Devanagari letter read &#39;a&#39;) &#8212; three bytes</text>')
+  p.push('<text x="84" y="76" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle">0x41</text>')
+  p.push('<text x="84" y="94" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">01000001</text>')
+  p.push('<text x="160" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">1 byte &#8212; ASCII lives intact inside UTF-8</text>')
+  p.push('<text x="24" y="150" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">U+0905 (the Devanagari letter read &#39;a&#39;) &#8212; three bytes</text>')
   const bx = [24, 152, 280]
   const bh = ['0xE0', '0xA4', '0x85']
   const bb = ['11100000', '10100100', '10000101']
@@ -1468,22 +1469,22 @@ function cf16Utf8Svg(): string {
   for (let i = 0; i < 3; i++) {
     p.push('<rect x="' + bx[i] + '" y="166" width="120" height="46" rx="5" fill="' + accent2 + '" opacity="0.10"/>')
     p.push('<rect x="' + bx[i] + '" y="166" width="120" height="46" rx="5" fill="none" stroke="' + accent2 + '" stroke-width="1.3"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (bx[i] + 60) + '" y="186" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle">' + bh[i] + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (bx[i] + 60) + '" y="204" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + bb[i] + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (bx[i] + 60) + '" y="230" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + accent2 + '" text-anchor="middle">' + bl[i] + '</text>')
+    p.push('<text x="' + (bx[i] + 60) + '" y="186" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle">' + bh[i] + '</text>')
+    p.push('<text x="' + (bx[i] + 60) + '" y="204" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + bb[i] + '</text>')
+    p.push('<text x="' + (bx[i] + 60) + '" y="230" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + accent2 + '" text-anchor="middle">' + bl[i] + '</text>')
     if (i < 2) p.push('<line x1="' + (bx[i] + 122) + '" y1="189" x2="' + (bx[i] + 128) + '" y2="189" stroke="' + muted + '" stroke-width="1"/>')
   }
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="262" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">payload of U+0905 = 0000 100100 000101, dropped into the x-slots of the 1110xxxx 10xxxxxx 10xxxxxx shape</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="282" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">bytes e0 a4 85 &#8212; the pinned sequence</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 300" role="img" aria-label="UTF-8 encoding of the letter A as one byte 0x41 compared with the Devanagari letter U+0905 encoded as three bytes e0 a4 85">' + p.join('') + '</svg>'
+  p.push('<text x="24" y="262" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">payload of U+0905 = 0000 100100 000101, dropped into the x-slots of the 1110xxxx 10xxxxxx 10xxxxxx shape</text>')
+  p.push('<text x="24" y="282" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">bytes e0 a4 85 &#8212; the pinned sequence</text>')
+  return '<svg viewBox="0 0 500 300" role="img" aria-label="UTF-8 encoding of the letter A as one byte 0x41 compared with the Devanagari letter U+0905 encoded as three bytes e0 a4 85">' + p.join('') + '</svg>'
 }
 
 export const blocks16a: Block[] = [
   { kind: 'heading', text: 'Codes Beyond Counting' },
-  { kind: 'para', text: 'Seats 1.2 through 1.4 treated binary as an arithmetic machine: positional weights, division ladders, complements, exponent fields. This seat shifts the question. A **code** is an agreed mapping between bit patterns and meanings, and the same eight bits that meant the number 181 in seat 1.3 can mean a decimal digit pair, a letter of the alphabet, a pitch in a musical alphabet, or simply "no error detected here." The pattern is the medium; the interpretation is the code. Nothing about the bits changes when the meaning does &#8212; which is exactly why one storage register can serve arithmetic in the morning and text in the afternoon.' },
-  { kind: 'para', text: 'Codes divide into two families by how they earn their meaning. A **weighted code** assigns each bit position a numeric weight and lets the pattern&#39;s value be the sum: the 8421 map reads 1001 as $8 + 1 = 9$ because the weights are 8, 4, 2, 1. A **non-weighted code** carries no such arithmetic: excess-3 adds a constant bias to every cell, and the Gray code of section 5 promises only that neighbors differ in one bit &#8212; you cannot add Gray codewords and expect sense. Both families appear everywhere in the shelf&#39;s hardware chapters, so the distinction is worth fixing now.' },
-  { kind: 'callout', tone: 'definition', title: 'What a code is', text: 'A code is a mapping from bit patterns to meanings, fixed by convention rather than by arithmetic necessity. A weighted code lets position weights do the reading (8421 BCD); a non-weighted code substitutes a rule (a bias, a neighbor promise, a table). The n-bit census &#8212; $2^n$ possible patterns &#8212; governs every code: use fewer states than you own and the leftovers become either a hazard or a tool.' },
-  { kind: 'para', text: 'The census idea does the bookkeeping for every code in this seat. Four bits offer 16 states; a decimal digit needs 10; a letter alphabet needs 26 plus case and punctuation. Wherever demanded states fall short of the census, the unclaimed patterns are **invalid words** &#8212; patterns the code promises never to emit. Seat 1.5 made exactly this move in reverse: a Hamming codeword set of 16 out of 128 patterns turned the invalid words into *diagnostic information* &#8212; any pattern outside the 16 names the error. BCD will spend its orphans as a hazard to be caught; the Hamming code spends them as a detector. Same census arithmetic, opposite polarity.' },
+  { kind: 'para', text: 'Seats 1.2 through 1.4 treated binary as an arithmetic machine: positional weights, division ladders, complements, exponent fields. This seat shifts the question. A **code** is an agreed mapping between bit patterns and meanings, and the same eight bits that meant the number 181 in seat 1.3 can mean a decimal digit pair, a letter of the alphabet, a pitch in a musical alphabet, or simply "no error detected here." The pattern is the medium; the interpretation is the code. Nothing about the bits changes when the meaning does — which is exactly why one storage register can serve arithmetic in the morning and text in the afternoon.' },
+  { kind: 'para', text: 'Codes divide into two families by how they earn their meaning. A **weighted code** assigns each bit position a numeric weight and lets the pattern’s value be the sum: the 8421 map reads 1001 as $8 + 1 = 9$ because the weights are 8, 4, 2, 1. A **non-weighted code** carries no such arithmetic: excess-3 adds a constant bias to every cell, and the Gray code of section 5 promises only that neighbors differ in one bit — you cannot add Gray codewords and expect sense. Both families appear everywhere in the shelf’s hardware chapters, so the distinction is worth fixing now.' },
+  { kind: 'callout', tone: 'definition', title: 'What a code is', text: 'A code is a mapping from bit patterns to meanings, fixed by convention rather than by arithmetic necessity. A weighted code lets position weights do the reading (8421 BCD); a non-weighted code substitutes a rule (a bias, a neighbor promise, a table). The n-bit census — $2^n$ possible patterns — governs every code: use fewer states than you own and the leftovers become either a hazard or a tool.' },
+  { kind: 'para', text: 'The census idea does the bookkeeping for every code in this seat. Four bits offer 16 states; a decimal digit needs 10; a letter alphabet needs 26 plus case and punctuation. Wherever demanded states fall short of the census, the unclaimed patterns are **invalid words** — patterns the code promises never to emit. Seat 1.5 made exactly this move in reverse: a Hamming codeword set of 16 out of 128 patterns turned the invalid words into *diagnostic information* — any pattern outside the 16 names the error. BCD will spend its orphans as a hazard to be caught; the Hamming code spends them as a detector. Same census arithmetic, opposite polarity.' },
   { kind: 'terms', items: [
     { term: 'code', def: 'an agreed mapping from bit patterns to meanings; the mapping, not the bits, carries the information' },
     { term: 'weighted code', def: 'a code whose reading rule is a sum of position weights, as in 8421' },
@@ -1492,7 +1493,7 @@ export const blocks16a: Block[] = [
     { term: 'register', def: 'a named group of flip-flops holding one word; the medium every later chapter computes through' },
   ] },
   { kind: 'heading', text: 'BCD: Binary-Coded Decimal' },
-  { kind: 'para', text: 'Binary-coded decimal is the most direct weighted code imaginable: keep the decimal system, replace each digit&#39;s pencil symbol with a 4-bit cell, and let each cell carry the plain 8421 weights. Digit zero becomes 0000, one becomes 0001, and so on up to nine at 1001 &#8212; the ordinary binary spellings of 0 through 9, no surprises. The table below is the whole code; everything else in BCD is bookkeeping around it.' },
+  { kind: 'para', text: 'Binary-coded decimal is the most direct weighted code imaginable: keep the decimal system, replace each digit’s pencil symbol with a 4-bit cell, and let each cell carry the plain 8421 weights. Digit zero becomes 0000, one becomes 0001, and so on up to nine at 1001 — the ordinary binary spellings of 0 through 9, no surprises. The table below is the whole code; everything else in BCD is bookkeeping around it.' },
   { kind: 'table', caption: 'The BCD 8421 map: ten legal 4-bit cells, one per decimal digit.', head: ['digit', 'code', 'digit', 'code'], rows: [
     ['0', '0000', '5', '0101'],
     ['1', '0001', '6', '0110'],
@@ -1500,18 +1501,18 @@ export const blocks16a: Block[] = [
     ['3', '0011', '8', '1000'],
     ['4', '0100', '9', '1001'],
   ] },
-  { kind: 'para', text: 'Encoding a multi-digit number is digit-by-digit, with no carries between cells. The pinned witness: $279$ encodes as 0010 0111 1001 &#8212; a 2, a 7, and a 9 standing side by side in their own 4-bit rooms. Compare that with the pure binary of seat 1.2, which packs the same value into 9 bits as $(100010111)_2$. BCD spent 12 bits, binary 9: the difference is the price of legibility, paid again on every number. A calculator that must show you decimal digits has no use for a 9-bit blob it would have to re-divide; it wants the decades pre-separated, even at 33 percent extra width.' },
-  { kind: 'para', text: 'Now the census catches up with the design. Four bits own 16 patterns; the code uses 10. The six leftovers &#8212; 1010, 1011, 1100, 1101, 1110, 1111 &#8212; name no decimal digit and BCD promises never to emit them. They are not garbage to be ignored: any arithmetic circuit fed by BCD operands can *produce* them, and section 3 turns precisely that failure mode into the +6 correction law. The orphans are also the reason a nibble-wide debug display treats 1010 through 1111 as an alarm rather than a letter &#8212; in pure hex those patterns would simply be A through F.' },
-  { kind: 'figure', caption: 'The 8421 map beside its shadow: the six orphan patterns 1010&#8211;1111 that four bits own but BCD never emits.', svg: cf16BcdTableSvg() },
-  { kind: 'para', text: 'Why does a code with dead weight survive into the SSD era? Because money is decimal and seat 1.4 proved binary fractions lie. One tenth has no terminating binary spelling &#8212; $(0.1)_{10}$ repeats 0011 forever and rounds, which is exactly the 0.1 + 0.2 residue. A BCD digit holds 0 through 9 exactly, so cents and paise store without rounding at all. Seven-segment displays, pocket calculators, metering hardware and financial kernels all keep BCD for the same reason: the code speaks decimal natively, and decimal is what the customer reads.' },
+  { kind: 'para', text: 'Encoding a multi-digit number is digit-by-digit, with no carries between cells. The pinned witness: $279$ encodes as 0010 0111 1001 — a 2, a 7, and a 9 standing side by side in their own 4-bit rooms. Compare that with the pure binary of seat 1.2, which packs the same value into 9 bits as $(100010111)_2$. BCD spent 12 bits, binary 9: the difference is the price of legibility, paid again on every number. A calculator that must show you decimal digits has no use for a 9-bit blob it would have to re-divide; it wants the decades pre-separated, even at 33 percent extra width.' },
+  { kind: 'para', text: 'Now the census catches up with the design. Four bits own 16 patterns; the code uses 10. The six leftovers — 1010, 1011, 1100, 1101, 1110, 1111 — name no decimal digit and BCD promises never to emit them. They are not garbage to be ignored: any arithmetic circuit fed by BCD operands can *produce* them, and section 3 turns precisely that failure mode into the +6 correction law. The orphans are also the reason a nibble-wide debug display treats 1010 through 1111 as an alarm rather than a letter — in pure hex those patterns would simply be A through F.' },
+  { kind: 'figure', caption: 'The 8421 map beside its shadow: the six orphan patterns 1010–1111 that four bits own but BCD never emits.', svg: cf16BcdTableSvg() },
+  { kind: 'para', text: 'Why does a code with dead weight survive into the SSD era? Because money is decimal and seat 1.4 proved binary fractions lie. One tenth has no terminating binary spelling — $(0.1)_{10}$ repeats 0011 forever and rounds, which is exactly the 0.1 + 0.2 residue. A BCD digit holds 0 through 9 exactly, so cents and paise store without rounding at all. Seven-segment displays, pocket calculators, metering hardware and financial kernels all keep BCD for the same reason: the code speaks decimal natively, and decimal is what the customer reads.' },
   { kind: 'example',
     title: 'Illustration 1. Encode 279 and 725 in BCD, then audit the width',
     steps: [
-      'Take 279 digit by digit: $2$ &#8594; 0010, $7$ &#8594; 0111, $9$ &#8594; 1001; the code is 0010 0111 1001 &#8212; the pinned witness, 12 bits wide.',
-      'Now 725: $7$ &#8594; 0111, $2$ &#8594; 0010, $5$ &#8594; 0101; the code is 0111 0010 0101, again 12 bits.',
+      'Take 279 digit by digit: $2$ → 0010, $7$ → 0111, $9$ → 1001; the code is 0010 0111 1001 — the pinned witness, 12 bits wide.',
+      'Now 725: $7$ → 0111, $2$ → 0010, $5$ → 0101; the code is 0111 0010 0101, again 12 bits.',
       'So, audit against pure binary: seat 1.2 pins $(279)_{10} = (100010111)_2$ at 9 bits and $(725)_{10} = (1011010101)_2$ at 10 bits.',
-      'Now, price the difference: three decimal digits cost 12 BCD bits versus 9&#8211;10 binary bits &#8212; roughly 20 to 33 percent extra storage for the decimal legibility.',
-      'Check: each BCD cell must sit in 0000&#8211;1001; both codes pass, no orphan patterns present. Hence the encodings are legal BCD and the width audit is honest.',
+      'Now, price the difference: three decimal digits cost 12 BCD bits versus 9–10 binary bits — roughly 20 to 33 percent extra storage for the decimal legibility.',
+      'Check: each BCD cell must sit in 0000–1001; both codes pass, no orphan patterns present. Hence the encodings are legal BCD and the width audit is honest.',
     ],
     answer: '279 = 0010 0111 1001 and 725 = 0111 0010 0101 in BCD; 12 bits each against 9 and 10 bits in pure binary.' },
 ]
@@ -1535,10 +1536,10 @@ export const blocks16a: Block[] = [
 /* Noise margins drawn as the vertical gap guarantee-to-requirement. */
 /* ================================================================ */
 function cf17VoltageLandscapeSvg(): string {
-  const ink = '#166534'
-  const muted = '#0f766e'
-  const accent = '#0d9488'
-  const ok = '#16a34a'
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const ok = '#059669'
   const bad = '#dc2626'
   const F = 'ui-sans-serif, system-ui, sans-serif'
   const Y0 = 356          // y of 0 V
@@ -1557,14 +1558,14 @@ function cf17VoltageLandscapeSvg(): string {
   s.push(`<line x1="90" y1="${y(5)}" x2="90" y2="${y(0)}" stroke="${muted}" stroke-width="1.5"/>`)
   for (let v = 0; v <= 5; v++) {
     s.push(`<line x1="84" y1="${y(v)}" x2="90" y2="${y(v)}" stroke="${muted}" stroke-width="1"/>`)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="${y(v) + 4}" font-size="12" fill="${muted}" text-anchor="end">${v}</text>`)
+    s.push(`<text x="80" y="${y(v) + 4}" font-size="12" fill="${muted}" text-anchor="end">${v}</text>`)
   }
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="374" font-size="12" fill="${muted}" text-anchor="middle">volts (V)</text>`)
+  s.push(`<text x="85" y="374" font-size="12" fill="${muted}" text-anchor="middle">volts (V)</text>`)
 
   /* title + track titles */
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="20" font-size="14" fill="${ink}" text-anchor="middle" font-weight="bold">The voltage landscape: both families on one 0&#8211;5 V axis</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="38" font-size="13" fill="${ink}" text-anchor="middle" font-weight="bold">TTL 74xx</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="475" y="38" font-size="13" fill="${ink}" text-anchor="middle" font-weight="bold">CMOS CD4000</text>`)
+  s.push(`<text x="330" y="20" font-size="14" fill="${ink}" text-anchor="middle" font-weight="bold">The voltage landscape: both families on one 0&#8211;5 V axis</text>`)
+  s.push(`<text x="195" y="38" font-size="13" fill="${ink}" text-anchor="middle" font-weight="bold">TTL 74xx</text>`)
+  s.push(`<text x="475" y="38" font-size="13" fill="${ink}" text-anchor="middle" font-weight="bold">CMOS CD4000</text>`)
 
   /* one track per family: zones, boundary lines, labels, NM arrows */
   const track = (
@@ -1583,9 +1584,9 @@ function cf17VoltageLandscapeSvg(): string {
     s.push(`<line x1="${tx}" y1="${y(vol)}" x2="${tx + TW}" y2="${y(vol)}" stroke="${bad}" stroke-width="2"/>`)
     s.push(`<line x1="${tx}" y1="${y(voh)}" x2="${tx + TW}" y2="${y(voh)}" stroke="${ok}" stroke-width="2"/>`)
     /* in-zone captions */
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + TW / 2}" y="${(y(vih) + y(5)) / 2 + 24}" font-size="12" fill="${muted}" text-anchor="middle">${hiZone}</text>`)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + TW / 2}" y="${y(0) - 9}" font-size="12" fill="${muted}" text-anchor="middle">${loZone}</text>`)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + TW / 2}" y="${(y(vil) + y(vih)) / 2 + 4}" font-size="12" fill="${muted}" text-anchor="middle">no guarantee</text>`)
+    s.push(`<text x="${tx + TW / 2}" y="${(y(vih) + y(5)) / 2 + 24}" font-size="12" fill="${muted}" text-anchor="middle">${hiZone}</text>`)
+    s.push(`<text x="${tx + TW / 2}" y="${y(0) - 9}" font-size="12" fill="${muted}" text-anchor="middle">${loZone}</text>`)
+    s.push(`<text x="${tx + TW / 2}" y="${(y(vil) + y(vih)) / 2 + 4}" font-size="12" fill="${muted}" text-anchor="middle">no guarantee</text>`)
     /* noise-margin double arrows between guarantee and requirement */
     const vArrow = (ax: number, yTop: number, yBot: number) => {
       s.push(`<line x1="${ax}" y1="${yTop + 3}" x2="${ax}" y2="${yBot - 3}" stroke="${accent}" stroke-width="1.5"/>`)
@@ -1593,34 +1594,34 @@ function cf17VoltageLandscapeSvg(): string {
       s.push(`<polygon points="${ax},${yBot} ${ax - 3.5},${yBot - 5} ${ax + 3.5},${yBot - 5}" fill="${accent}"/>`)
     }
     vArrow(tx + 8, y(voh) + 3, y(vih) - 3)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + 16}" y="${(y(voh) + y(vih)) / 2 + 4}" font-size="12" fill="${accent}">${nmHiLabel}</text>`)
+    s.push(`<text x="${tx + 16}" y="${(y(voh) + y(vih)) / 2 + 4}" font-size="12" fill="${accent}">${nmHiLabel}</text>`)
     vArrow(tx + 8, y(vil) + 3, y(vol) - 3)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + 16}" y="${(y(vil) + y(vol)) / 2 + 4}" font-size="12" fill="${accent}">${nmLoLabel}</text>`)
+    s.push(`<text x="${tx + 16}" y="${(y(vil) + y(vol)) / 2 + 4}" font-size="12" fill="${accent}">${nmLoLabel}</text>`)
   }
 
-  track(120, 0.8, 2.0, 0.4, 2.4, 'NM_L 0.4 V', 'NM_H 0.4 V', 'input HIGH: 2.0&#8211;5 V', 'input LOW: 0&#8211;0.8 V')
-  track(400, 1.5, 3.5, 0.05, 4.95, 'NM_L 1.45 V', 'NM_H 1.45 V', 'input HIGH: 3.5&#8211;5 V', 'input LOW: 0&#8211;1.5 V')
+  track(120, 0.8, 2.0, 0.4, 2.4, 'NM_L 0.4 V', 'NM_H 0.4 V', 'input HIGH: 2.0–5 V', 'input LOW: 0–0.8 V')
+  track(400, 1.5, 3.5, 0.05, 4.95, 'NM_L 1.45 V', 'NM_H 1.45 V', 'input HIGH: 3.5–5 V', 'input LOW: 0–1.5 V')
 
   /* right-hand value labels for TTL */
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="${y(2.4) + 4}" font-size="12" fill="${ok}">VOH 2.4 V</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="${y(2.0) + 4}" font-size="12" fill="${muted}">VIH 2.0 V</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="${y(0.8) + 4}" font-size="12" fill="${muted}">VIL 0.8 V</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="${y(0.4) + 4}" font-size="12" fill="${bad}">VOL 0.4 V</text>`)
+  s.push(`<text x="276" y="${y(2.4) + 4}" font-size="12" fill="${ok}">VOH 2.4 V</text>`)
+  s.push(`<text x="276" y="${y(2.0) + 4}" font-size="12" fill="${muted}">VIH 2.0 V</text>`)
+  s.push(`<text x="276" y="${y(0.8) + 4}" font-size="12" fill="${muted}">VIL 0.8 V</text>`)
+  s.push(`<text x="276" y="${y(0.4) + 4}" font-size="12" fill="${bad}">VOL 0.4 V</text>`)
   /* right-hand value labels for CMOS */
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="556" y="${y(4.95) + 4}" font-size="12" fill="${ok}">VOH 4.95 V</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="556" y="${y(3.5) + 4}" font-size="12" fill="${muted}">VIH 3.5 V</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="556" y="${y(1.5) + 4}" font-size="12" fill="${muted}">VIL 1.5 V</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="556" y="${y(0.05) + 4}" font-size="12" fill="${bad}">VOL 0.05 V</text>`)
+  s.push(`<text x="556" y="${y(4.95) + 4}" font-size="12" fill="${ok}">VOH 4.95 V</text>`)
+  s.push(`<text x="556" y="${y(3.5) + 4}" font-size="12" fill="${muted}">VIH 3.5 V</text>`)
+  s.push(`<text x="556" y="${y(1.5) + 4}" font-size="12" fill="${muted}">VIL 1.5 V</text>`)
+  s.push(`<text x="556" y="${y(0.05) + 4}" font-size="12" fill="${bad}">VOL 0.05 V</text>`)
 
   /* legend */
   s.push(`<rect x="130" y="373" width="12" height="12" fill="${bad}" fill-opacity="0.12" stroke="${bad}" stroke-opacity="0.5"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="148" y="383" font-size="12" fill="${muted}">input LOW zone</text>`)
+  s.push(`<text x="148" y="383" font-size="12" fill="${muted}">input LOW zone</text>`)
   s.push(`<rect x="255" y="373" width="12" height="12" fill="${muted}" fill-opacity="0.10" stroke="${muted}" stroke-opacity="0.5"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="273" y="383" font-size="12" fill="${muted}">indeterminate zone</text>`)
+  s.push(`<text x="273" y="383" font-size="12" fill="${muted}">indeterminate zone</text>`)
   s.push(`<rect x="405" y="373" width="12" height="12" fill="${ok}" fill-opacity="0.12" stroke="${ok}" stroke-opacity="0.5"/>`)
+  s.push(`<text x="423" y="383" font-size="12" fill="${muted}">input HIGH zone</text>`)
   s.push(`<line x1="520" y1="379" x2="540" y2="379" stroke="${ok}" stroke-width="2"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="423" y="383" font-size="12" fill="${muted}">input HIGH zone</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546" y="383" font-size="12" fill="${muted}">output guarantee</text>`)
+  s.push(`<text x="546" y="383" font-size="12" fill="${muted}">output guarantee</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1631,13 +1632,13 @@ function cf17VoltageLandscapeSvg(): string {
 /* plus the NOT strip (1 -> 0, 0 -> 1). Inputs run 00, 01, 10, 11.  */
 /* ================================================================ */
 function cf17TruthTableSvg(): string {
-  const ink = '#166534'
-  const muted = '#0f766e'
-  const accent = '#0d9488'
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
   const F = 'ui-sans-serif, system-ui, sans-serif'
   const s: string[] = []
   s.push(`<svg viewBox="0 0 672 436" xmlns="http://www.w3.org/2000/svg" font-family="${F}" role="img" aria-label="Six two-input gates, each drawn with its symbol beside a four-row truth table, plus a NOT strip. Inputs run in the standard order 00, 01, 10, 11. AND outputs 0001; OR outputs 0111; NAND outputs 1110; NOR outputs 1000; XOR outputs 0110; XNOR outputs 1001. The NOT strip maps its single input 1 to 0 and 0 to 1.">`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="336" y="26" font-size="14" fill="${ink}" text-anchor="middle" font-weight="bold">Six gates and a NOT &#8212; symbols with their pinned output rows</text>`)
+  s.push(`<text x="336" y="26" font-size="14" fill="${ink}" text-anchor="middle" font-weight="bold">Six gates and a NOT &#8212; symbols with their pinned output rows</text>`)
 
   const gates = [
     { name: 'AND', type: 'and', bubble: false, row: '0001' },
@@ -1660,7 +1661,7 @@ function cf17TruthTableSvg(): string {
     const sy2 = ym + 11
     /* panel card */
     s.push(`<rect x="${px}" y="${py}" width="200" height="158" rx="8" fill="none" stroke="${ink}" stroke-opacity="0.12"/>`)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 100}" y="${py + 16}" font-size="13" fill="${ink}" text-anchor="middle" font-weight="bold">${g.name}</text>`)
+    s.push(`<text x="${px + 100}" y="${py + 16}" font-size="13" fill="${ink}" text-anchor="middle" font-weight="bold">${g.name}</text>`)
     /* gate body */
     if (g.type === 'and') {
       s.push(`<path d="M ${px + 24} ${y1} L ${px + 50} ${y1} A 22 22 0 0 1 ${px + 50} ${y2} L ${px + 24} ${y2} Z" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.5"/>`)
@@ -1674,46 +1675,46 @@ function cf17TruthTableSvg(): string {
     const stubEnd = g.type === 'and' ? px + 24 : g.type === 'or' ? px + 36 : px + 26
     s.push(`<line x1="${px + 16}" y1="${sy1}" x2="${stubEnd}" y2="${sy1}" stroke="${ink}" stroke-width="1.5"/>`)
     s.push(`<line x1="${px + 16}" y1="${sy2}" x2="${stubEnd}" y2="${sy2}" stroke="${ink}" stroke-width="1.5"/>`)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 12}" y="${sy1 + 4}" font-size="12" fill="${ink}" text-anchor="end">A</text>`)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 12}" y="${sy2 + 4}" font-size="12" fill="${ink}" text-anchor="end">B</text>`)
+    s.push(`<text x="${px + 12}" y="${sy1 + 4}" font-size="12" fill="${ink}" text-anchor="end">A</text>`)
+    s.push(`<text x="${px + 12}" y="${sy2 + 4}" font-size="12" fill="${ink}" text-anchor="end">B</text>`)
     /* output wire, optional bubble, Y label */
     if (g.bubble) {
       s.push(`<circle cx="${px + 77}" cy="${ym}" r="5" fill="none" stroke="${accent}" stroke-width="1.5"/>`)
       s.push(`<line x1="${px + 82}" y1="${ym}" x2="${px + 94}" y2="${ym}" stroke="${ink}" stroke-width="1.5"/>`)
-      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 100}" y="${ym + 4}" font-size="12" fill="${ink}">Y</text>`)
+      s.push(`<text x="${px + 100}" y="${ym + 4}" font-size="12" fill="${ink}">Y</text>`)
     } else {
       s.push(`<line x1="${px + 72}" y1="${ym}" x2="${px + 86}" y2="${ym}" stroke="${ink}" stroke-width="1.5"/>`)
-      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 92}" y="${ym + 4}" font-size="12" fill="${ink}">Y</text>`)
+      s.push(`<text x="${px + 92}" y="${ym + 4}" font-size="12" fill="${ink}">Y</text>`)
     }
     /* mini truth table: inputs 00, 01, 10, 11 -> pinned output digit */
     const tx = px + 112
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + 6}" y="${py + 42}" font-size="12" fill="${muted}" text-anchor="middle">A</text>`)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + 26}" y="${py + 42}" font-size="12" fill="${muted}" text-anchor="middle">B</text>`)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + 56}" y="${py + 42}" font-size="12" fill="${accent}" text-anchor="middle" font-weight="bold">Y</text>`)
+    s.push(`<text x="${tx + 6}" y="${py + 42}" font-size="12" fill="${muted}" text-anchor="middle">A</text>`)
+    s.push(`<text x="${tx + 26}" y="${py + 42}" font-size="12" fill="${muted}" text-anchor="middle">B</text>`)
+    s.push(`<text x="${tx + 56}" y="${py + 42}" font-size="12" fill="${accent}" text-anchor="middle" font-weight="bold">Y</text>`)
     s.push(`<line x1="${tx}" y1="${py + 50}" x2="${tx + 66}" y2="${py + 50}" stroke="${muted}" stroke-opacity="0.5" stroke-width="1"/>`)
     s.push(`<line x1="${tx + 42}" y1="${py + 34}" x2="${tx + 42}" y2="${py + 130}" stroke="${muted}" stroke-opacity="0.5" stroke-width="1"/>`)
     for (let k = 0; k < 4; k++) {
       const ry = py + 66 + 18 * k
       const av = (k >> 1) & 1
       const bv = k & 1
-      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + 6}" y="${ry}" font-size="12" fill="${ink}" text-anchor="middle">${av}</text>`)
-      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + 26}" y="${ry}" font-size="12" fill="${ink}" text-anchor="middle">${bv}</text>`)
-      s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx + 56}" y="${ry}" font-size="12.5" fill="${accent}" text-anchor="middle" font-weight="bold">${g.row[k]}</text>`)
+      s.push(`<text x="${tx + 6}" y="${ry}" font-size="12" fill="${ink}" text-anchor="middle">${av}</text>`)
+      s.push(`<text x="${tx + 26}" y="${ry}" font-size="12" fill="${ink}" text-anchor="middle">${bv}</text>`)
+      s.push(`<text x="${tx + 56}" y="${ry}" font-size="12.5" fill="${accent}" text-anchor="middle" font-weight="bold">${g.row[k]}</text>`)
     }
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 100}" y="${py + 146}" font-size="12" text-anchor="middle"><tspan fill="${muted}">output row </tspan><tspan fill="${accent}" font-weight="bold">${g.row}</tspan></text>`)
+    s.push(`<text x="${px + 100}" y="${py + 146}" font-size="12" text-anchor="middle"><tspan fill="${muted}">output row </tspan><tspan fill="${accent}" font-weight="bold">${g.row}</tspan></text>`)
   })
 
   /* NOT strip */
   s.push(`<rect x="16" y="398" width="648" height="30" rx="8" fill="${accent}" fill-opacity="0.05" stroke="${ink}" stroke-opacity="0.12"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="26" y="418" font-size="13" fill="${ink}" font-weight="bold">NOT</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="66" y="417" font-size="12" fill="${ink}" text-anchor="middle">A</text>`)
+  s.push(`<text x="26" y="418" font-size="13" fill="${ink}" font-weight="bold">NOT</text>`)
+  s.push(`<text x="66" y="417" font-size="12" fill="${ink}" text-anchor="middle">A</text>`)
   s.push(`<line x1="72" y1="413" x2="88" y2="413" stroke="${ink}" stroke-width="1.5"/>`)
   s.push(`<path d="M 88 403 L 88 423 L 110 413 Z" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.5"/>`)
   s.push(`<circle cx="115" cy="413" r="4.5" fill="none" stroke="${accent}" stroke-width="1.5"/>`)
   s.push(`<line x1="119.5" y1="413" x2="132" y2="413" stroke="${ink}" stroke-width="1.5"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="136" y="417" font-size="12" fill="${ink}">Y</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156" y="417" font-size="12.5" fill="${ink}">1 &#8594; 0, 0 &#8594; 1</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="417" font-size="12" fill="${muted}" text-anchor="end">the third elementary operation &#8212; one input, one output</text>`)
+  s.push(`<text x="136" y="417" font-size="12" fill="${ink}">Y</text>`)
+  s.push(`<text x="156" y="417" font-size="12.5" fill="${ink}">1 &#8594; 0, 0 &#8594; 1</text>`)
+  s.push(`<text x="652" y="417" font-size="12" fill="${muted}" text-anchor="end">the third elementary operation &#8212; one input, one output</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1724,36 +1725,36 @@ function cf17TruthTableSvg(): string {
 /* staircase ending at 96 ns.                                       */
 /* ================================================================ */
 function cf17ClockChainSvg(): string {
-  const ink = '#166534'
-  const muted = '#0f766e'
-  const accent = '#0d9488'
-  const accent2 = '#d97706'
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
   const F = 'ui-sans-serif, system-ui, sans-serif'
   const s: string[] = []
   s.push(`<svg viewBox="0 0 660 420" xmlns="http://www.w3.org/2000/svg" font-family="${F}" role="img" aria-label="Top: a 1 MHz clock waveform, high and low levels alternating with period T of 1 microsecond, that is 1000 nanoseconds. Bottom: a chain of 12 gates, each adding 8 nanoseconds of propagation delay, with a cumulative-delay staircase rising one 8-nanosecond step per gate to 96 nanoseconds after the twelfth gate. One 1 microsecond period budgets 1000 divided by 8, which is 125 gate delays; the 12-gate path spends 96 nanoseconds of that budget.">`)
 
   /* title */
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="22" font-size="14" fill="${ink}" text-anchor="middle" font-weight="bold">One clock, one chain: 1 MHz sets the beat; 12 gates &#215; 8 ns = 96 ns</text>`)
+  s.push(`<text x="330" y="22" font-size="14" fill="${ink}" text-anchor="middle" font-weight="bold">One clock, one chain: 1 MHz sets the beat; 12 gates &#215; 8 ns = 96 ns</text>`)
 
   /* --- top panel: the 1 MHz clock --- */
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="56" font-size="12.5" fill="${ink}" font-weight="bold">clock waveform @ 1 MHz</text>`)
+  s.push(`<text x="80" y="56" font-size="12.5" fill="${ink}" font-weight="bold">clock waveform @ 1 MHz</text>`)
   for (const gx of [217.5, 355, 492.5]) {
     s.push(`<line x1="${gx}" y1="64" x2="${gx}" y2="108" stroke="${muted}" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3"/>`)
   }
   s.push(`<path d="M 80 72 H 217.5 V 102 H 355 V 72 H 492.5 V 102 H 630" fill="none" stroke="${accent}" stroke-width="2"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="76" font-size="12" fill="${muted}" text-anchor="end">HIGH</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="106" font-size="12" fill="${muted}" text-anchor="end">LOW</text>`)
+  s.push(`<text x="76" y="76" font-size="12" fill="${muted}" text-anchor="end">HIGH</text>`)
+  s.push(`<text x="76" y="106" font-size="12" fill="${muted}" text-anchor="end">LOW</text>`)
   /* period brace with double arrowheads */
   s.push(`<line x1="80" y1="116" x2="355" y2="116" stroke="${accent}" stroke-width="1.5"/>`)
   s.push(`<polygon points="80,116 85,112.5 85,119.5" fill="${accent}"/>`)
   s.push(`<polygon points="355,116 350,112.5 350,119.5" fill="${accent}"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="217.5" y="132" font-size="12.5" fill="${accent}" text-anchor="middle">T = 1 &#181;s = 1000 ns</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="150" font-size="12" fill="${muted}" text-anchor="middle">0 ns</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="355" y="150" font-size="12" fill="${muted}" text-anchor="middle">1000 ns</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="150" font-size="12" fill="${muted}" text-anchor="middle">2000 ns</text>`)
+  s.push(`<text x="217.5" y="132" font-size="12.5" fill="${accent}" text-anchor="middle">T = 1 &#181;s = 1000 ns</text>`)
+  s.push(`<text x="80" y="150" font-size="12" fill="${muted}" text-anchor="middle">0 ns</text>`)
+  s.push(`<text x="355" y="150" font-size="12" fill="${muted}" text-anchor="middle">1000 ns</text>`)
+  s.push(`<text x="630" y="150" font-size="12" fill="${muted}" text-anchor="middle">2000 ns</text>`)
 
   /* --- bottom panel: the 12-gate chain --- */
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="176" font-size="12.5" fill="${ink}" font-weight="bold">a 12-gate chain &#8212; each gate adds 8 ns of propagation delay</text>`)
+  s.push(`<text x="80" y="176" font-size="12.5" fill="${ink}" font-weight="bold">a 12-gate chain &#8212; each gate adds 8 ns of propagation delay</text>`)
   for (let i = 0; i < 12; i++) {
     const bx = 80 + 41 * i
     s.push(`<rect x="${bx}" y="184" width="30" height="30" rx="3" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.2"/>`)
@@ -1761,10 +1762,10 @@ function cf17ClockChainSvg(): string {
   }
   s.push(`<line x1="64" y1="199" x2="80" y2="199" stroke="${accent}" stroke-width="1.5"/>`)
   s.push(`<polygon points="80,199 75,196.5 75,201.5" fill="${accent}"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="203" font-size="12" fill="${muted}" text-anchor="end">in</text>`)
+  s.push(`<text x="60" y="203" font-size="12" fill="${muted}" text-anchor="end">in</text>`)
   s.push(`<line x1="561" y1="199" x2="575" y2="199" stroke="${accent}" stroke-width="1.5"/>`)
   s.push(`<polygon points="575,199 570,196.5 570,201.5" fill="${accent}"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="579" y="203" font-size="12" fill="${muted}">out</text>`)
+  s.push(`<text x="579" y="203" font-size="12" fill="${muted}">out</text>`)
 
   /* cumulative-delay staircase: 12 steps of 8 ns, x = 80 + 5.125*t, y = 330 - 0.7292*d */
   let d = `M 80 330`
@@ -1776,17 +1777,17 @@ function cf17ClockChainSvg(): string {
   s.push(`<path d="${d}" fill="none" stroke="${accent2}" stroke-width="2"/>`)
   s.push(`<circle cx="572" cy="260" r="3" fill="${accent2}"/>`)
   s.push(`<line x1="572" y1="260" x2="628" y2="260" stroke="${accent2}" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 3"/>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="628" y="254" font-size="12.5" fill="${accent2}" text-anchor="end" font-weight="bold">96 ns after 12 gates</text>`)
+  s.push(`<text x="628" y="254" font-size="12.5" fill="${accent2}" text-anchor="end" font-weight="bold">96 ns after 12 gates</text>`)
 
   /* delay axis */
   s.push(`<line x1="80" y1="330" x2="630" y2="330" stroke="${muted}" stroke-width="1.5"/>`)
   for (const t of [0, 24, 48, 72, 96]) {
     const ax = 80 + (t / 96) * 492
     s.push(`<line x1="${ax}" y1="330" x2="${ax}" y2="335" stroke="${muted}" stroke-width="1"/>`)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ax}" y="349" font-size="12" fill="${muted}" text-anchor="middle">${t === 96 ? '96 ns' : t}</text>`)
+    s.push(`<text x="${ax}" y="349" font-size="12" fill="${muted}" text-anchor="middle">${t === 96 ? '96 ns' : t}</text>`)
   }
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="355" y="367" font-size="12" fill="${muted}" text-anchor="middle">cumulative delay along the chain (ns)</text>`)
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="400" font-size="12" fill="${muted}" text-anchor="middle">One 1 &#181;s period budgets 1000 ns &#247; 8 ns = 125 gate delays; the 12-gate path spends 96 ns of them.</text>`)
+  s.push(`<text x="355" y="367" font-size="12" fill="${muted}" text-anchor="middle">cumulative delay along the chain (ns)</text>`)
+  s.push(`<text x="330" y="400" font-size="12" fill="${muted}" text-anchor="middle">One 1 &#181;s period budgets 1000 ns &#247; 8 ns = 125 gate delays; the 12-gate path spends 96 ns of them.</text>`)
   s.push('</svg>')
   return s.join('')
 }
@@ -1795,7 +1796,7 @@ function cf17ClockChainSvg(): string {
 /* BLOCKS — spec sections 1-2 (first third of the lesson)           */
 /* ================================================================ */
 function cf17NoiseMarginSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
   const p: string[] = []
   const panels = [
     { x: 30, name: 'TTL 74xx', voh: 2.4, vih: 2.0, vil: 0.8, vol: 0.4, nmh: '0.4 V', nml: '0.4 V' },
@@ -1803,11 +1804,11 @@ function cf17NoiseMarginSvg(): string {
   ]
   const yv = (v: number) => 56 + (5 - v) * 30
   for (const pan of panels) {
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (pan.x + 100) + '" y="40" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle" font-weight="600">' + pan.name + '</text>')
+    p.push('<text x="' + (pan.x + 100) + '" y="40" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle" font-weight="600">' + pan.name + '</text>')
     p.push('<line x1="' + pan.x + '" y1="' + yv(5) + '" x2="' + (pan.x + 200) + '" y2="' + yv(5) + '" stroke="' + muted + '" stroke-width="0.8"/>')
     p.push('<line x1="' + pan.x + '" y1="' + yv(0) + '" x2="' + (pan.x + 200) + '" y2="' + yv(0) + '" stroke="' + muted + '" stroke-width="1"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (pan.x + 206) + '" y="' + (yv(5) - 8) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '">5 V</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (pan.x + 206) + '" y="' + (yv(0) + 14) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '">0</text>')
+    p.push('<text x="' + (pan.x + 206) + '" y="' + (yv(5) + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '">5 V</text>')
+    p.push('<text x="' + (pan.x + 206) + '" y="' + (yv(0) + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '">0</text>')
     const lv = [
       { v: pan.voh, c: accent, t: 'VOHmin ' + pan.voh },
       { v: pan.vih, c: ink, t: 'VIHmin ' + pan.vih },
@@ -1816,24 +1817,25 @@ function cf17NoiseMarginSvg(): string {
     ]
     for (const l of lv) {
       p.push('<line x1="' + pan.x + '" y1="' + yv(l.v) + '" x2="' + (pan.x + 200) + '" y2="' + yv(l.v) + '" stroke="' + l.c + '" stroke-width="1.4"/>')
-      p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + pan.x + '" y="' + (yv(l.v) - 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + ink + '">' + l.t + '</text>')
+      const rightSide = l.c === ink
+      p.push('<text x="' + (rightSide ? pan.x + 200 : pan.x) + '" y="' + (yv(l.v) - 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + ink + '"' + (rightSide ? ' text-anchor="end"' : '') + '>' + l.t + '</text>')
     }
     p.push('<line x1="' + (pan.x + 212) + '" y1="' + yv(pan.voh) + '" x2="' + (pan.x + 212) + '" y2="' + yv(pan.vih) + '" stroke="' + success + '" stroke-width="1.6"/>')
     p.push('<line x1="' + (pan.x + 207) + '" y1="' + yv(pan.voh) + '" x2="' + (pan.x + 217) + '" y2="' + yv(pan.voh) + '" stroke="' + success + '" stroke-width="1.6"/>')
     p.push('<line x1="' + (pan.x + 207) + '" y1="' + yv(pan.vih) + '" x2="' + (pan.x + 217) + '" y2="' + yv(pan.vih) + '" stroke="' + success + '" stroke-width="1.6"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (pan.x + 224) + '" y="' + ((yv(pan.voh) + yv(pan.vih)) / 2 + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" font-weight="600">' + pan.nmh + '</text>')
+    p.push('<text x="' + (pan.x + 224) + '" y="' + ((yv(pan.voh) + yv(pan.vih)) / 2 + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" font-weight="600">' + pan.nmh + '</text>')
     p.push('<line x1="' + (pan.x + 212) + '" y1="' + yv(pan.vil) + '" x2="' + (pan.x + 212) + '" y2="' + yv(pan.vol) + '" stroke="' + success + '" stroke-width="1.6"/>')
     p.push('<line x1="' + (pan.x + 207) + '" y1="' + yv(pan.vil) + '" x2="' + (pan.x + 217) + '" y2="' + yv(pan.vil) + '" stroke="' + success + '" stroke-width="1.6"/>')
     p.push('<line x1="' + (pan.x + 207) + '" y1="' + yv(pan.vol) + '" x2="' + (pan.x + 217) + '" y2="' + yv(pan.vol) + '" stroke="' + success + '" stroke-width="1.6"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (pan.x + 224) + '" y="' + ((yv(pan.vil) + yv(pan.vol)) / 2 + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" font-weight="600">' + pan.nml + '</text>')
+    p.push('<text x="' + (pan.x + 224) + '" y="' + ((yv(pan.vil) + yv(pan.vol)) / 2 + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" font-weight="600">' + pan.nml + '</text>')
   }
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="238" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">each margin is the gap between a driver&#39;s guaranteed output and the load&#39;s required input:</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="258" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">NM_H = VOHmin - VIHmin and NM_L = VILmax - VOLmax, priced on the same 0-5 V scale</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 280" role="img" aria-label="Two noise-margin panels: TTL at 2.4 2.0 0.8 and 0.4 volts giving 0.4 volt margins, CMOS at 4.95 3.5 1.5 and 0.05 volts giving 1.45 volt margins">' + p.join('') + '</svg>'
+  p.push('<text x="30" y="238" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">each margin: a driver&#39;s guaranteed output minus the load&#39;s required input,</text>')
+  p.push('<text x="30" y="258" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">NM_H = VOHmin - VIHmin and NM_L = VILmax - VOLmax, priced on the same 0-5 V scale</text>')
+  return '<svg viewBox="0 0 600 280" role="img" aria-label="Two noise-margin panels: TTL at 2.4 2.0 0.8 and 0.4 volts giving 0.4 volt margins, CMOS at 4.95 3.5 1.5 and 0.05 volts giving 1.45 volt margins">' + p.join('') + '</svg>'
 }
 
 function cf17CounterWrapSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
   const p: string[] = []
   const x0 = 46, x1 = 490, y = 96
   p.push('<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="' + muted + '" stroke-width="1.4"/>')
@@ -1847,44 +1849,44 @@ function cf17CounterWrapSvg(): string {
   for (const tick of ticks) {
     const x = x0 + (tick.v / 65536) * (x1 - x0)
     p.push('<line x1="' + x + '" y1="' + (y - 7) + '" x2="' + x + '" y2="' + (y + 7) + '" stroke="' + ink + '" stroke-width="1.3"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + x + '" y="' + (y - 14) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + ink + '" text-anchor="middle">' + tick.t + '</text>')
+    p.push('<text x="' + x + '" y="' + (y - 14) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + ink + '" text-anchor="middle">' + tick.t + '</text>')
   }
   p.push('<path d="M ' + (x1 - 4) + ' ' + (y + 16) + ' C ' + (x1 - 60) + ' ' + (y + 52) + ', ' + (x0 + 60) + ' ' + (y + 52) + ', ' + (x0 + 4) + ' ' + (y + 16) + '" fill="none" stroke="' + accent + '" stroke-width="1.4"/>')
   p.push('<path d="M ' + (x0 + 4) + ' ' + (y + 16) + ' l 10 2 l -6 8 z" fill="' + accent + '"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + ((x0 + x1) / 2) + '" y="' + (y + 72) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" text-anchor="middle">on the 65,536th tick the count rolls back to 0 &#8212; the wrap</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="200" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">fed at 1 MHz, one tick costs 1 us:</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="222" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">65,536 counts x 1 us = 65,536 us = 0.065536 s = 65.536 ms per sweep</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="248" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">the same 2^16 census seat 1.1 priced as 65,536 &#8212; now wearing a clock</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 270" role="img" aria-label="The 2 to the 16 counter wrap timeline: 65536 counts of one microsecond each sweep 65.536 milliseconds before rolling over to zero">' + p.join('') + '</svg>'
+  p.push('<text x="' + ((x0 + x1) / 2) + '" y="' + (y + 72) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" text-anchor="middle">on the 65,536th tick the count rolls back to 0 &#8212; the wrap</text>')
+  p.push('<text x="46" y="200" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">fed at 1 MHz, one tick costs 1 us:</text>')
+  p.push('<text x="46" y="222" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">65,536 counts x 1 us = 65,536 us = 0.065536 s = 65.536 ms per sweep</text>')
+  p.push('<text x="46" y="248" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">the same 2^16 census seat 1.1 priced as 65,536 &#8212; now wearing a clock</text>')
+  return '<svg viewBox="0 0 540 270" role="img" aria-label="The 2 to the 16 counter wrap timeline: 65536 counts of one microsecond each sweep 65.536 milliseconds before rolling over to zero">' + p.join('') + '</svg>'
 }
 
 function cf17InterfaceSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', danger = '#dc2626', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', danger = '#dc2626', success = '#059669'
   const p: string[] = []
   p.push('<rect x="24" y="40" width="150" height="66" rx="6" fill="' + accent + '" opacity="0.10"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="99" y="66" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">TTL driver</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="99" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">VOL 0.4 / VOH 2.4</text>')
+  p.push('<text x="99" y="66" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">TTL driver</text>')
+  p.push('<text x="99" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">VOL 0.4 / VOH 2.4</text>')
   p.push('<rect x="360" y="40" width="150" height="66" rx="6" fill="' + accent + '" opacity="0.10"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="435" y="66" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">CMOS load</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="435" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">VIL 1.5 / VIH 3.5</text>')
+  p.push('<text x="435" y="66" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">CMOS load</text>')
+  p.push('<text x="435" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">VIL 1.5 / VIH 3.5</text>')
   p.push('<line x1="174" y1="62" x2="360" y2="62" stroke="' + success + '" stroke-width="1.6"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="267" y="52" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" text-anchor="middle" font-weight="600">LOW: 0.4 &lt; 1.5 &#8212; passes</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="267" y="76" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + muted + '" text-anchor="middle">margin 1.5 - 0.4 = 1.1 V</text>')
+  p.push('<text x="267" y="52" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '" text-anchor="middle" font-weight="600">LOW: 0.4 &lt; 1.5 &#8212; passes</text>')
+  p.push('<text x="267" y="76" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + muted + '" text-anchor="middle">margin 1.5 - 0.4 = 1.1 V</text>')
   p.push('<line x1="174" y1="94" x2="360" y2="94" stroke="' + danger + '" stroke-width="1.6" stroke-dasharray="6 4"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="267" y="106" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + danger + '" text-anchor="middle" font-weight="600">HIGH: 2.4 &lt; 3.5 &#8212; fails by 1.1 V</text>')
+  p.push('<text x="267" y="106" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + danger + '" text-anchor="middle" font-weight="600">HIGH: 2.4 &lt; 3.5 &#8212; fails by 1.1 V</text>')
   p.push('<rect x="30" y="140" width="140" height="58" rx="6" fill="' + success + '" opacity="0.10"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="163" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">the fix: pull-up</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="182" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">resistor to +5 V</text>')
+  p.push('<text x="100" y="163" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '" text-anchor="middle">the fix: pull-up</text>')
+  p.push('<text x="100" y="182" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">resistor to +5 V</text>')
   p.push('<line x1="170" y1="169" x2="240" y2="169" stroke="' + accent + '" stroke-width="1.6"/>')
   p.push('<rect x="240" y="160" width="14" height="18" fill="none" stroke="' + ink + '" stroke-width="1.6"/>')
   p.push('<line x1="254" y1="169" x2="286" y2="169" stroke="' + accent + '" stroke-width="1.6"/>')
   p.push('<line x1="286" y1="169" x2="286" y2="128" stroke="' + ink + '" stroke-width="1.6"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="124" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + ink + '">+5 V</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="173" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '">the resistor lifts the high level toward 5 V</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="191" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '">clearing the 3.5 V threshold</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="232" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">the reverse trip (CMOS driving TTL) passes on margins but pays in sourcing current,</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="252" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">which caps the fan-out below the datasheet&#39;s 50 &#8212; mixed-family design is priced design</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 270" role="img" aria-label="TTL to CMOS interfacing: the low level passes with a 1.1 volt margin, the high level fails by 1.1 volts, and a pull-up resistor to plus 5 volts repairs it">' + p.join('') + '</svg>'
+  p.push('<text x="292" y="124" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + ink + '">+5 V</text>')
+  p.push('<text x="330" y="173" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '">the resistor lifts the high level toward 5 V</text>')
+  p.push('<text x="330" y="191" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '">clearing the 3.5 V threshold</text>')
+  p.push('<text x="24" y="232" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">the reverse trip (CMOS driving TTL) passes on margins but pays in sourcing current,</text>')
+  p.push('<text x="24" y="252" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">which caps the fan-out below the datasheet&#39;s 50 &#8212; mixed-family design is priced design</text>')
+  return '<svg viewBox="0 0 540 270" role="img" aria-label="TTL to CMOS interfacing: the low level passes with a 1.1 volt margin, the high level fails by 1.1 volts, and a pull-up resistor to plus 5 volts repairs it">' + p.join('') + '</svg>'
 }
 
 export const blocks17a: Block[] = [
@@ -1932,7 +1934,7 @@ export const blocks17a: Block[] = [
 
 
 function cf1RConceptMapSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', accent2 = '#d97706', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
   const p: string[] = []
   const row1 = [
     { n: '1.1', t: 'The Digital Idea', r: 'pricing' },
@@ -1953,9 +1955,9 @@ function cf1RConceptMapSvg(): string {
     for (const [y, box] of [[y1, row1[i]], [y2, row2[i]]] as [number, { n: string; t: string; r: string }][]) {
       p.push('<rect x="' + x + '" y="' + y + '" width="108" height="62" rx="7" fill="' + stroke + '" opacity="0.09"/>')
       p.push('<rect x="' + x + '" y="' + y + '" width="108" height="62" rx="7" fill="none" stroke="' + stroke + '" stroke-width="1.3"/>')
-      p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 54) + '" y="' + (y + 20) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + (isGate ? accent2 : accent) + '" text-anchor="middle" font-weight="600">' + box.n + '</text>')
-      p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 54) + '" y="' + (y + 37) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + ink + '" text-anchor="middle">' + box.t + '</text>')
-      p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 54) + '" y="' + (y + 52) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + box.r + '</text>')
+      p.push('<text x="' + (x + 54) + '" y="' + (y + 20) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + (isGate ? accent2 : accent) + '" text-anchor="middle" font-weight="600">' + box.n + '</text>')
+      p.push('<text x="' + (x + 54) + '" y="' + (y + 37) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="' + ink + '" text-anchor="middle">' + box.t + '</text>')
+      p.push('<text x="' + (x + 54) + '" y="' + (y + 52) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + box.r + '</text>')
     }
     if (i < 3) {
       p.push('<line x1="' + (x + 108) + '" y1="87" x2="' + (x + 122) + '" y2="87" stroke="' + accent + '" stroke-width="1.2"/>')
@@ -1965,18 +1967,19 @@ function cf1RConceptMapSvg(): string {
   p.push('<line x1="444" y1="118" x2="444" y2="208" stroke="' + accent + '" stroke-width="1.2"/>')
   p.push('<line x1="80" y1="118" x2="80" y2="140" stroke="' + accent + '" stroke-width="1.2"/>')
   p.push('<line x1="80" y1="140" x2="444" y2="140" stroke="' + accent + '" stroke-width="1.2" opacity="0.6"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262" y="152" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">the unit&#39;s spine, in teaching order</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="26" y="302" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">Each seat feeds the next: pricing sets the stage for spelling, spelling for negatives, negatives for</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="26" y="320" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">fractions &#8212; then protection, labeling and physics close the unit before the algebra of chapter 2.</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 336" role="img" aria-label="A concept map of unit one: seven seats from the digital idea through conversions, complements, floating point, error protection, codes and electronics, gating into chapter 2 Boolean algebra">' + p.join('') + '</svg>'
+  p.push('<text x="262" y="152" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">the unit&#39;s spine, in teaching order</text>')
+  p.push('<text x="26" y="302" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">Each seat feeds the next: pricing sets the stage for spelling, spelling for</text>')
+  p.push('<text x="26" y="320" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">negatives, negatives for fractions &#8212; then protection, labeling and physics close</text>')
+  p.push('<text x="26" y="338" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">the unit before the algebra of chapter 2.</text>')
+  return '<svg viewBox="0 0 540 356" role="img" aria-label="A concept map of unit one: seven seats from the digital idea through conversions, complements, floating point, error protection, codes and electronics, gating into chapter 2 Boolean algebra">' + p.join('') + '</svg>'
 }
 
 function cf1RSkillLadderSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
   const skills = [
     'Price two levels against ten: noise margins, the 2^n ladder, ADC steps',
-    'Convert across bases 2, 8, 10, 16 &#8212; and verify by the check-back',
-    'Subtract by adding r&#39;s complements; read signed bytes honestly',
+    'Convert across bases 2, 8, 10, 16 — and verify by the check-back',
+    'Subtract by adding r’s complements; read signed bytes honestly',
     'Encode and decode IEEE 754 singles by hand, bias included',
     'Compute parity and Hamming distances; decode by the syndrome',
     'Speak BCD, excess-3 and Gray; apply the +6 correction law',
@@ -1988,39 +1991,39 @@ function cf1RSkillLadderSvg(): string {
     const y = 46 + i * 38
     p.push('<circle cx="40" cy="' + y + '" r="14" fill="' + accent + '" opacity="0.12"/>')
     p.push('<circle cx="40" cy="' + y + '" r="14" fill="none" stroke="' + accent + '" stroke-width="1.2"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" text-anchor="middle" font-weight="600">' + (i + 1) + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="66" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">' + skills[i] + '</text>')
+    p.push('<text x="40" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" text-anchor="middle" font-weight="600">' + (i + 1) + '</text>')
+    p.push('<text x="66" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">' + skills[i] + '</text>')
     if (i < 7) p.push('<line x1="40" y1="' + (y + 15) + '" x2="40" y2="' + (y + 23) + '" stroke="' + muted + '" stroke-width="1" stroke-dasharray="2 3"/>')
   }
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">Eight skills to carry into chapter 2 &#8212; each rung is exercised in the self-test below</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350" role="img" aria-label="The unit one skill ladder: eight flagship skills from pricing two levels through reading a logic family datasheet">' + p.join('') + '</svg>'
+  p.push('<text x="40" y="24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">Eight skills for chapter 2 &#8212; each rung is exercised in the self-test below</text>')
+  return '<svg viewBox="0 0 540 350" role="img" aria-label="The unit one skill ladder: eight flagship skills from pricing two levels through reading a logic family datasheet">' + p.join('') + '</svg>'
 }
 
 function cf1RConvertSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
   const ladder = [
     [725, 362, 1], [362, 181, 0], [181, 90, 1], [90, 45, 0], [45, 22, 1],
     [22, 11, 0], [11, 5, 1], [5, 2, 1], [2, 1, 0], [1, 0, 1],
   ]
   const p: string[] = []
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="36" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">The division ladder: 725 to binary, read the remainders upward</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '">n</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '">n div 2</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '">bit</text>')
+  p.push('<text x="30" y="36" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">The division ladder: 725 to binary, read the remainders upward</text>')
+  p.push('<text x="60" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '">n</text>')
+  p.push('<text x="170" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '">n div 2</text>')
+  p.push('<text x="300" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '">bit</text>')
   for (let i = 0; i < 10; i++) {
     const y = 86 + i * 22
     if (i % 2 === 0) p.push('<rect x="40" y="' + (y - 14) + '" width="330" height="20" fill="' + accent + '" opacity="0.07"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="' + y + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">' + ladder[i][0] + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="' + y + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">' + ladder[i][1] + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="' + y + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" font-weight="600">' + ladder[i][2] + '</text>')
+    p.push('<text x="60" y="' + y + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">' + ladder[i][0] + '</text>')
+    p.push('<text x="170" y="' + y + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">' + ladder[i][1] + '</text>')
+    p.push('<text x="300" y="' + y + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" font-weight="600">' + ladder[i][2] + '</text>')
   }
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="326" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">The ladder stops when the quotient reaches 0 &#8212; ten divisions for 725.</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="346" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + success + '" font-weight="600">read upward: 1011010101 &#8212; the pinned conversion, verified</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 370" role="img" aria-label="The division-by-two ladder converting 725 to binary 1011010101 with all ten divisions shown">' + p.join('') + '</svg>'
+  p.push('<text x="30" y="326" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">The ladder stops when the quotient reaches 0 &#8212; ten divisions for 725.</text>')
+  p.push('<text x="30" y="346" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + success + '" font-weight="600">read upward: 1011010101 &#8212; the pinned conversion, verified</text>')
+  return '<svg viewBox="0 0 480 370" role="img" aria-label="The division-by-two ladder converting 725 to binary 1011010101 with all ten divisions shown">' + p.join('') + '</svg>'
 }
 
 function cf1RHammingSvg(): string {
-  const ink = '#166534', muted = '#0f766e', accent = '#0d9488', danger = '#dc2626', success = '#16a34a'
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', danger = '#dc2626', success = '#059669'
   const p: string[] = []
   const word = ['1', '1', '1', '1', '0', '0', '1']
   const roles = ['p1', 'p2', 'd3', 'p4', 'd5', 'd6', 'd7']
@@ -2029,42 +2032,42 @@ function cf1RHammingSvg(): string {
     const isFlipped = i === 2
     p.push('<rect x="' + x + '" y="52" width="44" height="44" rx="5" fill="' + (isFlipped ? danger : accent) + '" opacity="' + (isFlipped ? 0.16 : 0.10) + '"/>')
     p.push('<rect x="' + x + '" y="52" width="44" height="44" rx="5" fill="none" stroke="' + (isFlipped ? danger : accent) + '" stroke-width="' + (isFlipped ? 1.8 : 1.2) + '"/>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 22) + '" y="80" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + word[i] + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="' + (x + 22) + '" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + (i + 1) + ' &#183; ' + roles[i] + '</text>')
+    p.push('<text x="' + (x + 22) + '" y="80" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="' + ink + '" text-anchor="middle">' + word[i] + '</text>')
+    p.push('<text x="' + (x + 22) + '" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + muted + '" text-anchor="middle">' + (i + 1) + ' &#183; ' + roles[i] + '</text>')
   }
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">Received 1111001 &#8212; parity votes, with the cover sets from seat 1.5:</text>')
+  p.push('<text x="24" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">Received 1111001 &#8212; parity votes, with the cover sets from seat 1.5:</text>')
   const votes = [
     { y: 158, s: 's1 = xor of positions 1, 3, 5, 7 = 1, 1, 0, 1', v: '1' },
     { y: 184, s: 's2 = xor of positions 2, 3, 6, 7 = 1, 1, 0, 1', v: '1' },
     { y: 210, s: 's4 = xor of positions 4, 5, 6, 7 = 1, 0, 0, 1', v: '0' },
   ]
   for (const vote of votes) {
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">' + vote.s + '</text>')
-    p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + accent + '" text-anchor="end" font-weight="600">' + vote.v + '</text>')
+    p.push('<text x="40" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">' + vote.s + '</text>')
+    p.push('<text x="440" y="' + (vote.y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="' + accent + '" text-anchor="end" font-weight="600">' + vote.v + '</text>')
   }
   p.push('<line x1="24" y1="232" x2="470" y2="232" stroke="' + muted + '" stroke-width="0.6"/>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="256" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">syndrome = s4 s2 s1 = 011 = 3 &#8212; position 3 is guilty, exactly as the pins promise</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="282" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">flip position 3: 1111001 &#8594; 1101001</text>')
-  p.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="306" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">codeword restored &#8212; data positions 3, 5, 6, 7 read 0001</text>')
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 330" role="img" aria-label="A syndrome walk on received word 1111001: the three parity votes read 1 1 0, the syndrome is position 3, flipping it restores codeword 1101001 with data 0001">' + p.join('') + '</svg>'
+  p.push('<text x="24" y="256" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">syndrome = s4 s2 s1 = 011 = 3 &#8212; position 3 is guilty, exactly as the pins promise</text>')
+  p.push('<text x="24" y="282" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">flip position 3: 1111001 &#8594; 1101001</text>')
+  p.push('<text x="24" y="306" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" font-weight="600">codeword restored &#8212; data positions 3, 5, 6, 7 read 0001</text>')
+  return '<svg viewBox="0 0 494 330" role="img" aria-label="A syndrome walk on received word 1111001: the three parity votes read 1 1 0, the syndrome is position 3, flipping it restores codeword 1101001 with data 0001">' + p.join('') + '</svg>'
 }
 
 export const blocks1Ra: Block[] = [
   { kind: 'heading', text: 'What Unit 1 Built' },
-  { kind: 'para', text: 'Seven seats, one argument. Seat 1.1 opened with the founding trade: two distinguishable levels price better than ten, because spacing beats noise &#8212; the margin arithmetic put a factor of about 13,000 between the misread probabilities. Seat 1.2 taught the spelling rules that make the levels usable: division ladders, multiplication ladders, and the octal/hex grouping craft that compresses binary without lying about it. Seat 1.3 signed the numbers &#8212; complements turned subtraction into addition, and the two&#39;s-complement byte earned its asymmetric range from TMin $-128$ to TMax $127$. Seat 1.4 fractured the integers into fractions and put the IEEE 754 fields on the table, bias and all.' },
-  { kind: 'para', text: 'The last three seats turned representation into infrastructure. Seat 1.5 built the protection layer: parity as a one-bit sentinel, Hamming distance as geometry, and the (7,4) code whose syndrome *names* the guilty bit. Seat 1.6 taught labeling: BCD&#39;s ten legal cells and six orphans, the +6 correction law, excess-3&#39;s wire-trick complement, the Gray wheel&#39;s one-bit promise, ASCII and UTF-8, and the register that holds it all. Seat 1.7 grounded the abstractions in silicon: datasheet voltages, noise margins, the six truth tables, clock periods, gate-chain delays, fan-out and the million-to-one power gap that crowned CMOS. The map below is the unit in one frame; keep it within reach as you audit yourself.' },
-  { kind: 'figure', caption: 'Unit 1 as a concept map: seven seats in teaching order, each feeding the next, gating into chapter 2&#39;s Boolean algebra.', svg: cf1RConceptMapSvg() },
-  { kind: 'para', text: 'The order is not decoration &#8212; each seat borrows from its predecessors. The Hamming codewords of 1.5 are XOR sums, the operation 1.3 used for complements and 1.6 will use again for Gray conversion. The IEEE 754 fields of 1.4 are a register layout, the exact object 1.6 formalizes. The ADC step of 1.7 (19.531 mV for the 8-bit converter) is seat 1.1&#39;s census arithmetic wearing a datasheet. When you review, review the *connections*: the exam asks for skills, but understanding lives in the seams.' },
+  { kind: 'para', text: 'Seven seats, one argument. Seat 1.1 opened with the founding trade: two distinguishable levels price better than ten, because spacing beats noise — the margin arithmetic put a factor of about 13,000 between the misread probabilities. Seat 1.2 taught the spelling rules that make the levels usable: division ladders, multiplication ladders, and the octal/hex grouping craft that compresses binary without lying about it. Seat 1.3 signed the numbers — complements turned subtraction into addition, and the two’s-complement byte earned its asymmetric range from TMin $-128$ to TMax $127$. Seat 1.4 fractured the integers into fractions and put the IEEE 754 fields on the table, bias and all.' },
+  { kind: 'para', text: 'The last three seats turned representation into infrastructure. Seat 1.5 built the protection layer: parity as a one-bit sentinel, Hamming distance as geometry, and the (7,4) code whose syndrome *names* the guilty bit. Seat 1.6 taught labeling: BCD’s ten legal cells and six orphans, the +6 correction law, excess-3’s wire-trick complement, the Gray wheel’s one-bit promise, ASCII and UTF-8, and the register that holds it all. Seat 1.7 grounded the abstractions in silicon: datasheet voltages, noise margins, the six truth tables, clock periods, gate-chain delays, fan-out and the million-to-one power gap that crowned CMOS. The map below is the unit in one frame; keep it within reach as you audit yourself.' },
+  { kind: 'figure', caption: 'Unit 1 as a concept map: seven seats in teaching order, each feeding the next, gating into chapter 2’s Boolean algebra.', svg: cf1RConceptMapSvg() },
+  { kind: 'para', text: 'The order is not decoration — each seat borrows from its predecessors. The Hamming codewords of 1.5 are XOR sums, the operation 1.3 used for complements and 1.6 will use again for Gray conversion. The IEEE 754 fields of 1.4 are a register layout, the exact object 1.6 formalizes. The ADC step of 1.7 (19.531 mV for the 8-bit converter) is seat 1.1’s census arithmetic wearing a datasheet. When you review, review the *connections*: the exam asks for skills, but understanding lives in the seams.' },
   { kind: 'heading', text: 'The Number Ladder, Recalled' },
-  { kind: 'para', text: 'Start the audit where the unit started: spelling. The pinned round trip $(183)_{10} = (10110111)_2 = (267)_8 = (\\text{B}7)_{16}$ still carries the whole craft in one line &#8212; division ladder down to binary, grouping in threes up to octal, regrouping in fours to hex, and the check-back that re-multiplies to 183 at every stage. The companion witness $(\\text{F2E9})_{16} = 62{,}185$ exercises positional reading in base 16, and the fraction $(0.4)_{10}$ with its repeating $(0.01100110\\ldots)_2$ reminds you that not every decimal lands cleanly &#8212; a seed that sprouted into seat 1.4&#39;s rounding behavior.' },
-  { kind: 'para', text: 'The ladder&#39;s rules bear restating because they are the two most-used skills in the shelf: the integer ladder divides by the target base and reads remainders upward, stopping when the quotient reaches zero; the fraction ladder multiplies by the base and reads integer parts downward, stopping at exactness or at a repeating cycle. Octal and hex are not conversions at all but regroupings &#8212; 3 bits and 4 bits respectively &#8212; which is why $(1101001011110101)_2$ becomes $(151365)_8$ and $(\\text{D2F5})_{16}$ without passing through decimal at all.' },
-  { kind: 'para', text: 'One conversion from this unit deserves the title of craft exam: Gray-to-binary, because it is a *loop* rather than a ladder. The Gray word 10110100 decodes by carrying each recovered binary bit into the next XOR: copy the top bit, then walk down xoring &#8212; the walk lands on binary 11011000, which is $128 + 64 + 16 + 8 = 216$, and the reverse direction returns 10110100. The census checked all sixteen 4-bit values round-trip clean; the exam skill is doing one 8-bit walk by hand without losing your place.' },
+  { kind: 'para', text: 'Start the audit where the unit started: spelling. The pinned round trip $(183)_{10} = (10110111)_2 = (267)_8 = (\\text{B}7)_{16}$ still carries the whole craft in one line — division ladder down to binary, grouping in threes up to octal, regrouping in fours to hex, and the check-back that re-multiplies to 183 at every stage. The companion witness $(\\text{F2E9})_{16} = 62{,}185$ exercises positional reading in base 16, and the fraction $(0.4)_{10}$ with its repeating $(0.01100110\\ldots)_2$ reminds you that not every decimal lands cleanly — a seed that sprouted into seat 1.4’s rounding behavior.' },
+  { kind: 'para', text: 'The ladder’s rules bear restating because they are the two most-used skills in the shelf: the integer ladder divides by the target base and reads remainders upward, stopping when the quotient reaches zero; the fraction ladder multiplies by the base and reads integer parts downward, stopping at exactness or at a repeating cycle. Octal and hex are not conversions at all but regroupings — 3 bits and 4 bits respectively — which is why $(1101001011110101)_2$ becomes $(151365)_8$ and $(\\text{D2F5})_{16}$ without passing through decimal at all.' },
+  { kind: 'para', text: 'One conversion from this unit deserves the title of craft exam: Gray-to-binary, because it is a *loop* rather than a ladder. The Gray word 10110100 decodes by carrying each recovered binary bit into the next XOR: copy the top bit, then walk down xoring — the walk lands on binary 11011000, which is $128 + 64 + 16 + 8 = 216$, and the reverse direction returns 10110100. The census checked all sixteen 4-bit values round-trip clean; the exam skill is doing one 8-bit walk by hand without losing your place.' },
   { kind: 'example',
     title: 'Illustration 1. Re-run the division ladder on 725 and verify',
     steps: [
-      'Take 725 and divide by 2 repeatedly, keeping each remainder: 725 &#8594; 362 r 1, 362 &#8594; 181 r 0, 181 &#8594; 90 r 1, 90 &#8594; 45 r 0.',
-      'Now, continue: 45 &#8594; 22 r 1, 22 &#8594; 11 r 0, 11 &#8594; 5 r 1, 5 &#8594; 2 r 1, 2 &#8594; 1 r 0, 1 &#8594; 0 r 1 &#8212; the quotient reached 0, so the ladder stops.',
-      'So, read the remainders upward: 1 0 1 1 0 1 0 1 0 1, giving $(1011010101)_2$ &#8212; ten bits, the pinned spelling.',
+      'Take 725 and divide by 2 repeatedly, keeping each remainder: 725 → 362 r 1, 362 → 181 r 0, 181 → 90 r 1, 90 → 45 r 0.',
+      'Now, continue: 45 → 22 r 1, 22 → 11 r 0, 11 → 5 r 1, 5 → 2 r 1, 2 → 1 r 0, 1 → 0 r 1 — the quotient reached 0, so the ladder stops.',
+      'So, read the remainders upward: 1 0 1 1 0 1 0 1 0 1, giving $(1011010101)_2$ — ten bits, the pinned spelling.',
       'Now, verify by the check-back: $512 + 128 + 64 + 16 + 4 + 1 = 725$. Every weight with a 1 under it sums to the original.',
       'Hence the craft holds: $(725)_{10} = (1011010101)_2$, and its grouping $(1011010101)_2 \\to$ $(1325)_8$ and $(2\\text{D}5)_{16}$ follows by threes and fours.',
     ],
@@ -2101,46 +2104,46 @@ function cf11AdcSvg(): string {
   const yTicks = [0, 64, 128, 192, 255]
 
   const xTickMarks = xTicks
-    .map((v) => `<line x1="${f(X(v))}" y1="355" x2="${f(X(v))}" y2="361" stroke="#166534" stroke-width="1"/>`)
+    .map((v) => `<line x1="${f(X(v))}" y1="355" x2="${f(X(v))}" y2="361" stroke="#1e293b" stroke-width="1"/>`)
     .join('')
   const xTickLabels = xTicks
-    .map((v) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f(X(v))}" y="373" text-anchor="middle" font-size="12" fill="#0f766e">${v}</text>`)
+    .map((v) => `<text x="${f(X(v))}" y="373" text-anchor="middle" font-size="12" fill="#64748b">${v}</text>`)
     .join('')
   const yTickMarks = yTicks
-    .map((c) => `<line x1="74" y1="${f(Y(c))}" x2="80" y2="${f(Y(c))}" stroke="#166534" stroke-width="1"/>`)
+    .map((c) => `<line x1="74" y1="${f(Y(c))}" x2="80" y2="${f(Y(c))}" stroke="#1e293b" stroke-width="1"/>`)
     .join('')
   const yTickLabels = yTicks
-    .map((c) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="${f(Y(c) + 4)}" text-anchor="end" font-size="12" fill="#0f766e">${c}</text>`)
+    .map((c) => `<text x="70" y="${f(Y(c) + 4)}" text-anchor="end" font-size="12" fill="#64748b">${c}</text>`)
     .join('')
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 415" role="img" aria-label="ADC staircase: 256 output codes over a 5 volt input range, one code per 19.531 millivolts, with the mid-scale 127 to 128 transition magnified" font-family="ui-sans-serif, system-ui, sans-serif">
-  <line x1="76" y1="355" x2="622" y2="355" stroke="#166534" stroke-width="1.5"/>
-  <polygon points="630,355 620,350.5 620,359.5" fill="#166534"/>
-  <line x1="80" y1="352" x2="80" y2="64" stroke="#166534" stroke-width="1.5"/>
-  <polygon points="80,56 75.5,66 84.5,66" fill="#166534"/>
+  return `<svg viewBox="0 0 660 415" role="img" aria-label="ADC staircase: 256 output codes over a 5 volt input range, one code per 19.531 millivolts, with the mid-scale 127 to 128 transition magnified" font-family="ui-sans-serif, system-ui, sans-serif">
+  <line x1="76" y1="355" x2="622" y2="355" stroke="#1e293b" stroke-width="1.5"/>
+  <polygon points="630,355 620,350.5 620,359.5" fill="#1e293b"/>
+  <line x1="80" y1="352" x2="80" y2="64" stroke="#1e293b" stroke-width="1.5"/>
+  <polygon points="80,56 75.5,66 84.5,66" fill="#1e293b"/>
   ${xTickMarks}${yTickMarks}
   ${xTickLabels}${yTickLabels}
-  <path d="${d}" fill="none" stroke="#0d9488" stroke-width="2" stroke-linejoin="round"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="394" text-anchor="middle" font-size="13" fill="#0f766e">input voltage (V)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="205" text-anchor="middle" font-size="13" fill="#0f766e" transform="rotate(-90 30 205)">output code</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="614" y="320" text-anchor="end" font-size="13" fill="#166534">256 codes × 19.531 mV ≈ 5 V</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="614" y="338" text-anchor="end" font-size="12" fill="#0f766e">code 255 ends at 5.000 V</text>
-  <line x1="320.5" y1="206" x2="95" y2="190" stroke="#0f766e" stroke-width="1" stroke-dasharray="4 3"/>
-  <line x1="330.5" y1="206" x2="305" y2="190" stroke="#0f766e" stroke-width="1" stroke-dasharray="4 3"/>
-  <rect x="320.5" y="206" width="10" height="13.5" fill="#d97706" fill-opacity="0.15" stroke="#d97706" stroke-width="1" stroke-dasharray="3 2"/>
-  <circle cx="325.5" cy="213.3" r="4.5" fill="#d97706" fill-opacity="0.25" stroke="#d97706" stroke-width="1.5"/>
-  <line x1="328" y1="219.5" x2="333" y2="226" stroke="#d97706" stroke-width="1" stroke-dasharray="3 2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="334" y="231" font-size="13" fill="#166534">2.500 V → code 128</text>
-  <rect x="95" y="75" width="210" height="115" rx="6" fill="none" stroke="#0f766e" stroke-width="1"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="92" text-anchor="middle" font-size="12" fill="#0f766e">near mid-scale</text>
-  <line x1="125" y1="170" x2="125" y2="100" stroke="#166534" stroke-width="1"/>
-  <line x1="120" y1="170" x2="300" y2="170" stroke="#166534" stroke-width="1"/>
-  <path d="M 128 158 H 137.5 V 136 H 213 V 114 H 298" fill="none" stroke="#0d9488" stroke-width="2" stroke-linejoin="round"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="121" y="140" text-anchor="end" font-size="12" fill="#0f766e">127</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="121" y="118" text-anchor="end" font-size="12" fill="#0f766e">128</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="213" y="166" text-anchor="middle" font-size="12" fill="#166534">2.500 V</text>
-  <line x1="213" y1="170" x2="213" y2="173" stroke="#166534" stroke-width="1"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="184" text-anchor="middle" font-size="12" fill="#166534">1 step = 19.531 mV</text>
+  <path d="${d}" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+  <text x="352" y="394" text-anchor="middle" font-size="13" fill="#64748b">input voltage (V)</text>
+  <text x="30" y="205" text-anchor="middle" font-size="13" fill="#64748b" transform="rotate(-90 30 205)">output code</text>
+  <text x="614" y="320" text-anchor="end" font-size="13" fill="#1e293b">256 codes × 19.531 mV ≈ 5 V</text>
+  <text x="614" y="338" text-anchor="end" font-size="12" fill="#64748b">code 255 ends at 5.000 V</text>
+  <line x1="320.5" y1="206" x2="95" y2="190" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="330.5" y1="206" x2="305" y2="190" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="320.5" y="206" width="10" height="13.5" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3 2"/>
+  <circle cx="325.5" cy="213.3" r="4.5" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
+  <line x1="328" y1="219.5" x2="333" y2="226" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="334" y="231" font-size="13" fill="#1e293b">2.500 V → code 128</text>
+  <rect x="95" y="75" width="210" height="115" rx="6" fill="none" stroke="#64748b" stroke-width="1"/>
+  <text x="200" y="92" text-anchor="middle" font-size="12" fill="#64748b">near mid-scale</text>
+  <line x1="125" y1="170" x2="125" y2="100" stroke="#1e293b" stroke-width="1"/>
+  <line x1="120" y1="170" x2="300" y2="170" stroke="#1e293b" stroke-width="1"/>
+  <path d="M 128 158 H 137.5 V 136 H 213 V 114 H 298" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+  <text x="121" y="140" text-anchor="end" font-size="12" fill="#64748b">127</text>
+  <text x="121" y="118" text-anchor="end" font-size="12" fill="#64748b">128</text>
+  <text x="213" y="166" text-anchor="middle" font-size="12" fill="#1e293b">2.500 V</text>
+  <line x1="213" y1="170" x2="213" y2="173" stroke="#1e293b" stroke-width="1"/>
+  <text x="200" y="184" text-anchor="middle" font-size="12" fill="#1e293b">1 step = 19.531 mV</text>
 </svg>`
 }
 
@@ -2246,33 +2249,33 @@ function cf12GroupingSvg(): string {
   const cell = 34, x0 = 60, y0 = 30
   const cells = bits.map((b, i) => {
     const x = x0 + i * cell
-    return `<rect x="${x}" y="${y0}" width="30" height="28" rx="3" fill="#0d9488" fill-opacity="0.12" stroke="#0d9488" stroke-opacity="0.7"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 15}" y="${y0 + 19}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#166534">${b}</text>`
+    return `<rect x="${x}" y="${y0}" width="30" height="28" rx="3" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-opacity="0.7"/>` +
+      `<text x="${x + 15}" y="${y0 + 19}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#1e293b">${b}</text>`
   }).join('')
   // octal triples: 1 101 001 011 110 101  (grouped from the right)
   const octGroups = [['1', 0, 1], ['101', 1, 3], ['001', 4, 3], ['011', 7, 3], ['110', 10, 3], ['101', 13, 3]] as [string, number, number][]
   const oct = octGroups.map(([g, s]) => {
     const x = x0 + s * cell, w = (g === '1' ? 1 : 3) * cell - 4
-    return `<rect x="${x}" y="${y0 + 62}" width="${w}" height="26" rx="3" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-opacity="0.7"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y0 + 80}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">${g}</text>`
+    return `<rect x="${x}" y="${y0 + 62}" width="${w}" height="26" rx="3" fill="#7c3aed" fill-opacity="0.12" stroke="#7c3aed" stroke-opacity="0.7"/>` +
+      `<text x="${x + w / 2}" y="${y0 + 80}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">${g}</text>`
   }).join('')
   const octLabels = ['1', '5', '1', '3', '6', '5'].map((d, i) => {
     const g = octGroups[i], x = x0 + g[1] * cell + ((g[2] * cell - 4) / 2)
-    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y0 + 100}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#d97706">${d}</text>`
+    return `<text x="${x}" y="${y0 + 106}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#7c3aed">${d}</text>`
   }).join('')
   // hex quads: 1101 0010 1111 0101 -> D 2 F 5
   const hexGroups = [[0, 4], [4, 4], [8, 4], [12, 4]]
   const hexbits = ['1101', '0010', '1111', '0101'], hexdig = ['D', '2', 'F', '5']
   const hex = hexGroups.map(([s, w], i) => {
     const x = x0 + s * cell
-    return `<rect x="${x}" y="${y0 + 122}" width="${w * cell - 4}" height="26" rx="3" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-opacity="0.7"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + (w * cell - 4) / 2}" y="${y0 + 140}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">${hexbits[i]}</text>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + (w * cell - 4) / 2}" y="${y0 + 166}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#16a34a">${hexdig[i]}</text>`
+    return `<rect x="${x}" y="${y0 + 122}" width="${w * cell - 4}" height="26" rx="3" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-opacity="0.7"/>` +
+      `<text x="${x + (w * cell - 4) / 2}" y="${y0 + 140}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">${hexbits[i]}</text>` +
+      `<text x="${x + (w * cell - 4) / 2}" y="${y0 + 166}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#059669">${hexdig[i]}</text>`
   }).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="One 16-bit word split into octal triples reading 151365 and hex quads reading D2F5">` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="${y0 - 8}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#0f766e">the word, bit by bit</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="${y0 + 58}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#0f766e">groups of 3 -> octal</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="${y0 + 118}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#0f766e">groups of 4 -> hex</text>` +
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="One 16-bit word split into octal triples reading 151365 and hex quads reading D2F5">` +
+    `<text x="${x0}" y="${y0 - 8}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">the word, bit by bit</text>` +
+    `<text x="${x0}" y="${y0 + 58}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">groups of 3 -> octal</text>` +
+    `<text x="${x0}" y="${y0 + 118}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">groups of 4 -> hex</text>` +
     cells + oct + octLabels + hex + `</svg>`
 }
 
@@ -2347,7 +2350,7 @@ export const blocks12b: Block[] = [
 function cf13InvertAdd1Svg(): string {
   const W = 620, H = 150
   const rows = [
-    ['the byte +6', '00000110', '#0d9488'],
+    ['the byte +6', '00000110', '#2563eb'],
     ['invert every bit (1\'s complement)', '11111001', '#d97706'],
     ['add exactly 1 (2\'s complement)', '11111010  =  0xFA', '#dc2626'],
   ] as [string, string, string][]
@@ -2355,32 +2358,32 @@ function cf13InvertAdd1Svg(): string {
   const bars = rows.map(([label, bits, color], i) => {
     const y = top + i * rowH
     const cells = bits.split('').slice(0, 8).map((b, j) =>
-      `<rect x="${210 + j * 26}" y="${y - 12}" width="22" height="24" rx="3" fill="${color}" fill-opacity="0.13" stroke="${color}" stroke-opacity="0.8"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${221 + j * 26}" y="${y + 5}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">${b}</text>`
+      `<rect x="${250 + j * 26}" y="${y - 12}" width="22" height="24" rx="3" fill="${color}" fill-opacity="0.13" stroke="${color}" stroke-opacity="0.8"/>` +
+      `<text x="${261 + j * 26}" y="${y + 5}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">${b}</text>`
     ).join('')
-    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="${y + 5}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#0f766e">${label}</text>` + cells +
-      (bits.length > 8 ? `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${210 + 8 * 26 + 8}" y="${y + 5}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="${color}">${bits.slice(9)}</text>` : '')
+    return `<text x="240" y="${y + 5}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b">${label}</text>` + cells +
+      (bits.length > 8 ? `<text x="${466}" y="${y + 5}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="${color}">${bits.slice(9)}</text>` : '')
   }).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Invert and add one: 00000110 becomes 11111001 then 11111010, the two's complement byte for minus six">` + bars + `</svg>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Invert and add one: 00000110 becomes 11111001 then 11111010, the two's complement byte for minus six">` + bars + `</svg>`
 }
 
 function cf13NumLineSvg(): string {
   const W = 620, H = 130
   const y = 70
-  const axis = `<line x1="40" y1="${y}" x2="580" y2="${y}" stroke="#166534" stroke-width="1.5"/>`
+  const axis = `<line x1="40" y1="${y}" x2="580" y2="${y}" stroke="#1e293b" stroke-width="1.5"/>`
   const marks: [string, string, string][] = [
-    ['0x80', '-128', '#dc2626'], ['0x81', '-127', '#0f766e'], ['', '', ''], ['0xFF', '-1', '#0f766e'],
-    ['0x00', '0', '#166534'], ['0x01', '1', '#0f766e'], ['', '', ''], ['0x7E', '126', '#0f766e'], ['0x7F', '+127', '#16a34a'],
+    ['0x80', '-128', '#dc2626'], ['0x81', '-127', '#64748b'], ['', '', ''], ['0xFF', '-1', '#64748b'],
+    ['0x00', '0', '#1e293b'], ['0x01', '1', '#64748b'], ['', '', ''], ['0x7E', '126', '#64748b'], ['0x7F', '+127', '#059669'],
   ]
   const ticks = marks.filter(m => m[0]).map(([hx, val, color], i) => {
     const x = 50 + i * 62
     return `<line x1="${x}" y1="${y - 8}" x2="${x}" y2="${y + 8}" stroke="${color}" stroke-width="1.5"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#0f766e">${hx}</text>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 24}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="${color}">${val}</text>`
+      `<text x="${x}" y="${y - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b">${hx}</text>` +
+      `<text x="${x}" y="${y + 24}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="${color}">${val}</text>`
   }).join('')
-  const tmin = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="50" y="${y - 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626">TMin = -2^7</text>`
-  const tmax = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="508" y="${y - 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#16a34a">TMax = 2^7 - 1</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The 8-bit signed number line from minus 128 at 0x80 to plus 127 at 0x7F, asymmetric around zero">` + axis + ticks + tmin + tmax + `</svg>`
+  const tmin = `<text x="50" y="${y - 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626">TMin = -2^7</text>`
+  const tmax = `<text x="508" y="${y - 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#059669">TMax = 2^7 - 1</text>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The 8-bit signed number line from minus 128 at 0x80 to plus 127 at 0x7F, asymmetric around zero">` + axis + ticks + tmin + tmax + `</svg>`
 }
 
 export const blocks13b: Block[] = [
@@ -2457,20 +2460,20 @@ export const blocks13b: Block[] = [
 function cf14UlpSvg(): string {
   const W = 620, H = 170
   const y = 95
-  const axis = `<line x1="60" y1="${y}" x2="560" y2="${y}" stroke="#166534" stroke-width="1.5"/>`
+  const axis = `<line x1="60" y1="${y}" x2="560" y2="${y}" stroke="#1e293b" stroke-width="1.5"/>`
   // two adjacent doubles near 0.3
   const p1 = 260, p2 = 380
   const tick = (x: number, label: string, sub: string, color: string) =>
     `<line x1="${x}" y1="${y - 10}" x2="${x}" y2="${y + 10}" stroke="${color}" stroke-width="2"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 28}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="${color}">${label}</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y - 16}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#0f766e">${sub}</text>`
+    `<text x="${x}" y="${y + 28}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="${color}">${label}</text>` +
+    `<text x="${x}" y="${y - 16}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b">${sub}</text>`
   const ulp = `<line x1="${p1}" y1="${y}" x2="${p2}" y2="${y}" stroke="#dc2626" stroke-width="3" stroke-opacity="0.5"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(p1 + p2) / 2}" y="${y + 46}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626">one ulp apart (…33 vs …34)</text>`
+    `<text x="${(p1 + p2) / 2}" y="${y + 46}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626">one ulp apart (…33 vs …34)</text>`
   const sumMark = `<circle cx="${p2}" cy="${y}" r="5" fill="#d97706"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${p2}" y="${y - 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706">0.1 + 0.2 lands here</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Near 0.3 the double spacing is one ulp: 0.3 is hex 3FD3333333333333 and 0.1 plus 0.2 lands one ulp away at 3FD3333333333334">` +
-    axis + tick(160, '0.29…', 'lower doubles', '#0f766e') +
-    tick(p1, '0.3', '0x3FD3333333333333', '#16a34a') +
+    `<text x="${p2}" y="${y - 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706">0.1 + 0.2 lands here</text>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Near 0.3 the double spacing is one ulp: 0.3 is hex 3FD3333333333333 and 0.1 plus 0.2 lands one ulp away at 3FD3333333333334">` +
+    axis + tick(160, '0.29…', 'lower doubles', '#64748b') +
+    tick(p1, '0.3', '0x3FD3333333333333', '#059669') +
     tick(p2, '0.30000000000000004', '0x3FD3333333333334', '#d97706') +
     ulp + sumMark + `</svg>`
 }
@@ -2823,10 +2826,10 @@ export const blocks1Rb: Block[] = [
  * decision boundaries and the pinned 5:1 margin ratio marked.
  */
 function cf11ExMarginSvg(): string {
-  const ink = '#166534'
-  const muted = '#0f766e'
-  const accent = '#0d9488'
-  const accent2 = '#d97706'
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
   const warn = '#d97706'
   const font = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   // 5.000 V swing mapped onto y = 70..330  ->  y(v) = 330 - 52*v
@@ -2845,38 +2848,38 @@ function cf11ExMarginSvg(): string {
   const levels10 = [0.25, 0.75, 1.25, 1.75, 2.25, 2.75, 3.25, 3.75, 4.25, 4.75]
   const bounds10 = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5]
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-label="Two levels spaced 2.500 volts apart versus ten levels spaced 0.500 volts apart on the same 5.000 volt swing, decision boundaries dashed, margin ratio 5 to 1" ${font}>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="24" font-size="14" font-weight="700" fill="${ink}">Two levels</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="42" font-size="12" fill="${muted}">spacing = 5.000 V &#247; 2 = 2.500 V</text>
+  return `<svg viewBox="0 0 760 380" role="img" aria-label="Two levels spaced 2.500 volts apart versus ten levels spaced 0.500 volts apart on the same 5.000 volt swing, decision boundaries dashed, margin ratio 5 to 1" ${font}>
+  <text x="48" y="24" font-size="14" font-weight="700" fill="${ink}">Two levels</text>
+  <text x="48" y="42" font-size="12" fill="${muted}">spacing = 5.000 V &#247; 2 = 2.500 V</text>
   <polygon points="110,62 105,72 115,72" fill="${ink}" />
   <line x1="110" y1="72" x2="110" y2="330" stroke="${ink}" stroke-width="1.5" />
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="122" y="74" font-size="11" fill="${muted}">5.000 V</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="122" y="334" font-size="11" fill="${muted}">0 V</text>
+  <text x="122" y="74" font-size="11" fill="${muted}">5.000 V</text>
+  <text x="122" y="334" font-size="11" fill="${muted}">0 V</text>
   <line x1="88" y1="${y(2.5)}" x2="160" y2="${y(2.5)}" stroke="${muted}" stroke-width="1" stroke-dasharray="4 3" />
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="166" y="204" font-size="11" fill="${muted}">decision boundary</text>
+  <text x="166" y="204" font-size="11" fill="${muted}">decision boundary</text>
   ${barL(3.75)}${barL(1.25)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="138" y="${y(3.75) + 4}" font-size="12" fill="${ink}">high = 3.75 V</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="138" y="${y(1.25) + 4}" font-size="12" fill="${ink}">low = 1.25 V</text>
+  <text x="138" y="${y(3.75) + 4}" font-size="12" fill="${ink}">high = 3.75 V</text>
+  <text x="138" y="${y(1.25) + 4}" font-size="12" fill="${ink}">low = 1.25 V</text>
   <line x1="72" y1="140" x2="72" y2="260" stroke="${warn}" stroke-width="2" />
   <polygon points="72,134 67,144 77,144" fill="${warn}" />
   <polygon points="72,266 67,256 77,256" fill="${warn}" />
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="204" font-size="12" font-weight="700" fill="${warn}" text-anchor="end">2.500 V</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="408" y="24" font-size="14" font-weight="700" fill="${ink}">Ten levels</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="408" y="42" font-size="12" fill="${muted}">spacing = 5.000 V &#247; 10 = 0.500 V</text>
+  <text x="64" y="204" font-size="12" font-weight="700" fill="${warn}" text-anchor="end">2.500 V</text>
+  <text x="408" y="24" font-size="14" font-weight="700" fill="${ink}">Ten levels</text>
+  <text x="408" y="42" font-size="12" fill="${muted}">spacing = 5.000 V &#247; 10 = 0.500 V</text>
   <polygon points="470,62 465,72 475,72" fill="${ink}" />
   <line x1="470" y1="72" x2="470" y2="330" stroke="${ink}" stroke-width="1.5" />
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="74" font-size="11" fill="${muted}">5.000 V</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="334" font-size="11" fill="${muted}">0 V</text>
+  <text x="484" y="74" font-size="11" fill="${muted}">5.000 V</text>
+  <text x="484" y="334" font-size="11" fill="${muted}">0 V</text>
   ${bounds10.map(bndR).join('')}
   ${levels10.map(barR).join('')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="89" font-size="11" fill="${muted}" text-anchor="end">4.75 V</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="321" font-size="11" fill="${muted}" text-anchor="end">0.25 V</text>
+  <text x="444" y="89" font-size="11" fill="${muted}" text-anchor="end">4.75 V</text>
+  <text x="444" y="321" font-size="11" fill="${muted}" text-anchor="end">0.25 V</text>
   <line x1="534" y1="218" x2="534" y2="234" stroke="${warn}" stroke-width="2" />
   <polygon points="534,212 529,222 539,222" fill="${warn}" />
   <polygon points="534,240 529,230 539,230" fill="${warn}" />
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546" y="229" font-size="12" font-weight="700" fill="${warn}">0.500 V</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="300" font-size="11" fill="${muted}">decision boundaries</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="368" font-size="13" font-weight="700" fill="${ink}" text-anchor="middle">margin ratio 5 : 1</text>
+  <text x="546" y="229" font-size="12" font-weight="700" fill="${warn}">0.500 V</text>
+  <text x="530" y="300" font-size="11" fill="${muted}">decision boundaries</text>
+  <text x="380" y="368" font-size="13" font-weight="700" fill="${ink}" text-anchor="middle">margin ratio 5 : 1</text>
 </svg>`
 }
 
@@ -2887,9 +2890,9 @@ function cf11ExMarginSvg(): string {
  * 5.000 V / 256 levels = 19.531 mV.
  */
 function cf11ExAdcSvg(): string {
-  const ink = '#166534'
-  const muted = '#0f766e'
-  const accent = '#0d9488'
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
   const warn = '#d97706'
   const font = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   // left bar: 5.000 V mapped onto y = 330..72  ->  y(v) = 330 - 51.6*v
@@ -2899,29 +2902,29 @@ function cf11ExAdcSvg(): string {
   const band = (x: number) =>
     `<line x1="${x}" y1="66" x2="${x}" y2="334" stroke="${muted}" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />`
   const tread = (x: number, yy: number, label: string) =>
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${yy}" font-size="12" fill="${ink}" text-anchor="middle">${label}</text>`
+    `<text x="${x}" y="${yy}" font-size="12" fill="${ink}" text-anchor="middle">${label}</text>`
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-label="Zoom on the 8-bit ADC staircase over a 5.000 volt swing: 256 codes, adjacent codes one band apart, band width 5.000 volts divided by 256 levels equals 19.531 millivolts" ${font}>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" font-weight="700" fill="${ink}">Zoom: the 8-bit staircase</text>
+  return `<svg viewBox="0 0 760 380" role="img" aria-label="Zoom on the 8-bit ADC staircase over a 5.000 volt swing: 256 codes, adjacent codes one band apart, band width 5.000 volts divided by 256 levels equals 19.531 millivolts" ${font}>
+  <text x="380" y="24" font-size="13" font-weight="700" fill="${ink}">Zoom: the 8-bit staircase</text>
   <rect x="100" y="72" width="44" height="258" fill="${accent}" opacity="0.12" stroke="${accent}" stroke-width="1.5" />
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="76" font-size="11" fill="${ink}" text-anchor="end">code 255</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="334" font-size="11" fill="${ink}" text-anchor="end">code 0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="76" font-size="11" fill="${muted}">5.000 V</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="334" font-size="11" fill="${muted}">0 V</text>
+  <text x="94" y="76" font-size="11" fill="${ink}" text-anchor="end">code 255</text>
+  <text x="94" y="334" font-size="11" fill="${ink}" text-anchor="end">code 0</text>
+  <text x="152" y="76" font-size="11" fill="${muted}">5.000 V</text>
+  <text x="152" y="334" font-size="11" fill="${muted}">0 V</text>
   <rect x="96" y="${zoomY - 6}" width="52" height="12" fill="${warn}" opacity="0.3" stroke="${warn}" stroke-width="1" />
   <line x1="148" y1="${zoomY}" x2="372" y2="66" stroke="${muted}" stroke-width="1" stroke-dasharray="3 3" opacity="0.6" />
   <line x1="148" y1="${zoomY}" x2="372" y2="334" stroke="${muted}" stroke-width="1" stroke-dasharray="3 3" opacity="0.6" />
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="238" y="190" font-size="11" fill="${muted}">zoom</text>
+  <text x="238" y="190" font-size="11" fill="${muted}">zoom</text>
   <path d="${stair} V 330 H 380 Z" fill="${accent}" opacity="0.08" />
-  <path d="${stair}" fill="none" stroke="${accent}" stroke-width="2" />
+  <path d="${stair}" fill="none" stroke="${accent}" stroke-width="2.5" />
   ${band(460)}${band(560)}${band(660)}
   <line x1="462" y1="84" x2="558" y2="84" stroke="${warn}" stroke-width="2" />
   <polygon points="460,84 470,79 470,89" fill="${warn}" />
   <polygon points="560,84 550,79 550,89" fill="${warn}" />
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="76" font-size="13" font-weight="700" fill="${warn}" text-anchor="middle">19.531 mV</text>
+  <text x="510" y="76" font-size="13" font-weight="700" fill="${warn}" text-anchor="middle">19.531 mV</text>
   ${tread(420, 292, 'code 99')}${tread(510, 212, 'code 100')}${tread(610, 132, 'code 101')}${tread(675, 52, 'code 102')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="350" font-size="11" fill="${muted}" text-anchor="middle">input voltage (zoomed)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="368" font-size="13" font-weight="700" fill="${ink}" text-anchor="middle">5.000 V &#247; 256 levels = 19.531 mV per step</text>
+  <text x="535" y="350" font-size="11" fill="${muted}" text-anchor="middle">input voltage (zoomed)</text>
+  <text x="390" y="368" font-size="13" font-weight="700" fill="${ink}" text-anchor="middle">5.000 V &#247; 256 levels = 19.531 mV per step</text>
 </svg>`
 }
 
@@ -3097,6 +3100,52 @@ export const blocks11c: Block[] = [
       },
     ],
   },
+
+  // -------------------------------------------------------------------------
+  // House-bar top-up (task 2-a probe): enrichment appended after the quiz and
+  // exercises blocks, per the part-dld12-c.ts canonical precedent. Pure
+  // append — no existing block touched. PIN LAW: every number below is in
+  // pins-dld1.txt (seats 1.1 and 1.7 sections) or a one-step derivation.
+  // -------------------------------------------------------------------------
+  { kind: 'heading', text: 'The Honest Ledger: Margins, Wire Bills, and the Bridge Ahead' },
+  {
+    kind: 'para',
+    text: "Every margin this lesson has quoted deserves one final honesty pass, because the $2.500$ V slot is an idealization twice over: it assumes a driver that swings the full $5$ V rail to rail and a decision boundary that sits exactly midway. Real hardware speaks instead in datasheet guarantees, and seat 1.7 will table them properly — their shape is worth previewing now. A TTL driver, in the datasheet-typical numbers pinned for seat 1.7, guarantees its low output never rises above $0.400$ V and its high output never falls below $2.400$ V, while a TTL receiver promises to read anything below $0.800$ V as low and anything above $2.000$ V as high. The guaranteed margins are therefore $0.800 - 0.400 = 0.400$ V on the low side and $2.400 - 2.000 = 0.400$ V on the high side — far slimmer than the idealized slot, because real swing is spent reaching the rails and driving loads, not only on separation. The Gaussian sketch of Section 2 ($\\sigma = 0.30$ V, misreads made roughly $13{,}092\\times$ rarer per boundary) stays a sketch: an illustration of why spacing matters, never a claim about any real gate."
+  },
+  {
+    kind: 'para',
+    text: "The same honesty sharpens the comparison between logic families. Seat 1.7's CMOS row, for the CD4000 family at its $5$ V numbers, guarantees a low output no higher than $0.05$ V and a high output no lower than $4.95$ V, against receiver thresholds of $1.5$ V and $3.5$ V — so its margins run $1.5 - 0.05 = 1.45$ V and $4.95 - 3.5 = 1.45$ V, on both sides at once. Two consequences follow without any new modelling. Even that generous $1.45$ V is only a little over half the idealized $2.500$ V slot ($1.45/2.500 \\approx 0.58$) — the honest answer to anyone who expected the whole slot to arrive as usable margin. Yet $1.45$ V is nearly three times the *entire* ten-level spacing — $1.45/0.500 = 2.9$ — so one CMOS family's guard band alone is wider than the whole territory a decimal-symbol wire would own. The two-level choice survives contact with real datasheets; that is what separates an argument from a slogan."
+  },
+  {
+    kind: 'para',
+    text: "The wire bill earns the same scrutiny, because $\\log_2 10 = 3.321928$ bits per decimal digit is a cost that can never be paid exactly. Wires come whole: three decimal digits carry $9.9658$ bits of information, so binary must round up to 10 wires, and $2^{10} = 1{,}024$ covers the $1{,}000$ values those digits need with exactly $1{,}024 - 1{,}000 = 24$ codes to spare. The instinctive reading — that those 24 spare codes are waste — gets the economics backwards: they are the margin budget wearing counting-space clothes — the slack that keeps every wire a clean two-level signal instead of a crowded ten-band one. The fractional-cost story repeats wherever symbols meet wires: the 26 letters of the alphabet carry $\\log_2 26 = 4.700440$ bits each, so text spends 5 bits per letter ($2^5 = 32 \\ge 26$) and keeps 6 codes in reserve. Fractional costs always round up, and the rounding is not an inefficiency to apologize for but the visible price of certainty."
+  },
+  {
+    kind: 'para',
+    text: "The resolution ladder of Section 4 is likewise a price list, and it explains why converters come in widths rather than in one best width. Each rung costs one bit and pays one halving: 4 bits buy 16 levels at $312.500$ mV apiece, 8 bits buy 256 at $19.531$ mV, 12 bits buy $4{,}096$ at $1.221$ mV, and 16 bits buy $65{,}536$ at $76.3\\ \\mu\\text{V}$. The eight-to-twelve-bit step is the everyday bargain — sixteen times finer reporting ($4{,}096/256 = 16$) for four more bits of converter. Above that rung the returns flatten while the costs do not: a 16-bit converter promising $76.3\\ \\mu\\text{V}$ treads must keep its entire analogue front end quieter than its smallest step, or the finest bits merely digitize noise. The ledger stays honest in both directions: resolution guarantees fineness, never accuracy, and round-to-nearest still errs by up to half a step — about $9.77$ mV on the 8-bit rung — a fee paid on every sample."
+  },
+  {
+    kind: 'para',
+    text: "That is where the bridge ahead lands. Seat 1.7 — *Digital Electronics: Analog and Digital Circuits* — turns this lesson's sketch into engineering law: it tables the TTL and CMOS margin rows previewed above, builds the gates that make two-level decisions at speed, and even keeps this lesson's converter on its books, carrying forward the same tie-back of an 8-bit ADC resolving $19.531$ mV over $5$ V. Chapter 2 builds Boolean algebra on the two levels, and beyond the chapter the Computer Organization shelf takes over: registers, datapaths, and the stored-program machine are all downstream consumers of the reliability purchased here. Every program in every later book is stored as bits because storing bits is cheap and reading them back is trustworthy — and that trust was bought in this lesson, with spacing, wires, and honest margins."
+  },
+  {
+    kind: 'example',
+    title: 'Illustration 4. Audit the margin ledger on the datasheet rows seat 1.7 will table.',
+    steps: [
+      "Take the TTL rows pinned for seat 1.7: $\\text{V}_{OL}\\le 0.400$ V, $\\text{V}_{OH}\\ge 2.400$ V, $\\text{V}_{IL}\\le 0.800$ V, $\\text{V}_{IH}\\ge 2.000$ V on a $5$ V family.",
+      "So, the low-side margin is $0.800 - 0.400 = 0.400$ V and the high-side margin is $2.400 - 2.000 = 0.400$ V: the driver-guarantee gaps, not the idealized $2.500$ V slot, are what real noise must eat through.",
+      "Now, the CMOS rows at the same swing: $\\text{V}_{OL}\\le 0.05$ V, $\\text{V}_{OH}\\ge 4.95$ V, $\\text{V}_{IL}\\le 1.5$ V, $\\text{V}_{IH}\\ge 3.5$ V, giving $1.5 - 0.05 = 1.45$ V and $4.95 - 3.5 = 1.45$ V of margin on both sides at once.",
+      "Check the ratios against the lesson's fixed yardsticks: $1.45/0.500 = 2.9$, so the CMOS guard band alone is nearly three times the entire ten-level spacing, while $1.45/2.500 \\approx 0.58$ shows even CMOS realizes barely half the idealized $2.500$ V slot.",
+      "Hence the honest ledger: real margins are slimmer than sketches and family-dependent, yet every real row still prices certainty in the same currency — spacing — which is why the two-level design wins on datasheets, not only in the drawing.",
+    ],
+    answer: "TTL margins $0.400$ V on both sides; CMOS margins $1.45$ V on both sides; the CMOS guard band alone is about $2.9\\times$ the ten-level $0.500$ V spacing.",
+  },
+  {
+    kind: 'callout',
+    tone: 'insight',
+    title: 'Slack is the product',
+    text: "Collect the ledger in one breath. Binary keeps 24 spare codes where 10 bits cover three decimal digits; a letter code keeps 6; a converter charges up to half a step of error on every sample; a TTL gate keeps $0.400$ V of guard band and a CMOS gate $1.45$ V. These are the same purchase priced in different currencies — counting space, silicon, error, and volts — and the product is identical in every currency: room for the world to be imperfect without the readout changing. Seat 1.7 prices that room in silicon and speed; the Computer Organization shelf spends it as trust. Hold on to the habit this section modelled: whenever a number in a table looks generous, ask what it is a margin *for*."
+  },
 ]
 
 
@@ -3114,30 +3163,30 @@ function cf12ExDivLadderSvg(): string {
   const rowH = 22, top = 18
   const bars = rows.map(([n, q, r], i) => {
     const y = top + i * rowH
-    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="98" y="${y + 15}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#166534">${n} ÷ 2 = ${q}</text>` +
-      `<circle cx="110" cy="${y + 11}" r="8" fill="${r ? '#16a34a' : '#f5f5f4'}" stroke="${r ? '#16a34a' : '#5eead4'}"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="${y + 15}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="${r ? '#ffffff' : '#0f766e'}">${r}</text>`
+    return `<text x="70" y="${y + 15}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">${n} ÷ 2 = ${q}</text>` +
+      `<circle cx="110" cy="${y + 11}" r="8" fill="${r ? '#059669' : '#e2e8f0'}" stroke="${r ? '#059669' : '#94a3b8'}"/>` +
+      `<text x="110" y="${y + 15}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="${r ? '#ffffff' : '#334155'}">${r}</text>`
   }).join('')
-  const arrow = `<line x1="140" y1="${top + 4}" x2="140" y2="${top + rows.length * rowH - 6}" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ar)"/>` +
-    `<defs><marker id="ar" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#0d9488"/></marker></defs>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="${top + rows.length * rowH / 2}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#0d9488">read remainders upward -> 1011010101</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Division ladder for 725: ten halvings with remainders 1,0,1,0,1,0,1,1,0,1 read upward giving binary 1011010101">${bars}${arrow}</svg>`
+  const arrow = `<line x1="140" y1="${top + rows.length * rowH - 6}" x2="140" y2="${top + 4}" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar)"/>` +
+    `<defs><marker id="ar" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#2563eb"/></marker></defs>` +
+    `<text x="152" y="${top + rows.length * rowH / 2}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#2563eb">read remainders upward -> 1011010101</text>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Division ladder for 725: ten halvings with remainders 1,0,1,0,1,0,1,1,0,1 read upward giving binary 1011010101">${bars}${arrow}</svg>`
 }
 
 function cf12ExGroupingSvg(): string {
-  const W = 596, H = 150
+  const W = 560, H = 150
   const groups = ['110', '100', '010', '111', '101'] // 12-bit word 110100010111101? -> use 110 100 010 111 101 = (110100010111101)2
   const digits = ['6', '4', '2', '7', '5']
   const x0 = 40, cw = 96, y = 40
   const g = groups.map((b, i) => {
     const x = x0 + i * cw
-    return `<rect x="${x}" y="${y}" width="88" height="30" rx="4" fill="#0d9488" fill-opacity="0.12" stroke="#0d9488" stroke-opacity="0.7"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 44}" y="${y + 20}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#166534">${b}</text>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 44}" y="${y + 52}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#16a34a">${digits[i]}</text>`
+    return `<rect x="${x}" y="${y}" width="88" height="30" rx="4" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-opacity="0.7"/>` +
+      `<text x="${x + 44}" y="${y + 20}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#1e293b">${b}</text>` +
+      `<text x="${x + 44}" y="${y + 52}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#059669">${digits[i]}</text>`
   }).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A 12-bit word grouped into five octal triples reading 64275">` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="${y - 10}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#0f766e">(110100010111101)2 -> groups of three from the right</text>` +
-    g + `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + 5 * cw - 8}" y="${y + 80}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">= (64275)8</text></svg>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A 12-bit word grouped into five octal triples reading 64275">` +
+    `<text x="${x0}" y="${y - 10}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">(110100010111101)2 -> groups of three from the right</text>` +
+    g + `<text x="520" y="${y + 80}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">= (64275)8</text></svg>`
 }
 
 function cf12ExBase5Svg(): string {
@@ -3146,13 +3195,13 @@ function cf12ExBase5Svg(): string {
   const rowH = 26, top = 26
   const bars = rows.map(([n, q, r], i) => {
     const y = top + i * rowH
-    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="${y + 16}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">${n} ÷ 5 = ${q}</text>` +
-      `<rect x="136" y="${y + 2}" width="26" height="20" rx="3" fill="#d97706" fill-opacity="0.15" stroke="#d97706"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="${y + 17}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">${r}</text>`
+    return `<text x="120" y="${y + 16}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">${n} ÷ 5 = ${q}</text>` +
+      `<rect x="136" y="${y + 2}" width="26" height="20" rx="3" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed"/>` +
+      `<text x="149" y="${y + 17}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">${r}</text>`
   }).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Divide by 5 ladder for 73 giving remainders 3,4,2 read upward as 243 in base five">${bars}` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="${top + 24}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#d97706">read upward: (243)5</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="${top - 8}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#0f766e">(73)10 -> base 5</text></svg>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Divide by 5 ladder for 73 giving remainders 3,4,2 read upward as 243 in base five">${bars}` +
+    `<text x="180" y="${top + 24}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#7c3aed">read upward: (243)5</text>` +
+    `<text x="120" y="${top - 8}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">(73)10 -> base 5</text></svg>`
 }
 
 export const blocks12c: Block[] = [
@@ -3254,23 +3303,23 @@ export const blocks12c: Block[] = [
 // Representation'.
 
 function cf13ExFlowSvg(): string {
-  const W = 620, H = 252
+  const W = 620, H = 240
   const box = (x: number, y: number, w: number, h: number, label: string, color: string) =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${color}" fill-opacity="0.1" stroke="${color}"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#166534">${label}</text>`
+    `<text x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">${label}</text>`
   const arr = (x1: number, y1: number, x2: number, y2: number) =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0f766e" stroke-width="1.5" marker-end="url(#ar13)"/>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Flow of subtraction by two's complement: compute complement of subtrahend, add, then branch on the end carry">` +
-    `<defs><marker id="ar13" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#0f766e"/></marker></defs>` +
-    box(180, 16, 260, 34, 'to compute M - N on n bits', '#0d9488') +
-    box(120, 70, 380, 34, 'add M + (2^n - N)  (one adder, no subtractor)', '#d97706') +
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar13)"/>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Flow of subtraction by two's complement: compute complement of subtrahend, add, then branch on the end carry">` +
+    `<defs><marker id="ar13" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#64748b"/></marker></defs>` +
+    box(180, 16, 260, 34, 'to compute M - N on n bits', '#2563eb') +
+    box(120, 70, 380, 34, 'add M + (2^n - N)  (one adder, no subtractor)', '#7c3aed') +
     box(60, 130, 220, 40, 'end carry 1?', '#d97706') +
     arr(310, 50, 310, 66) + arr(240, 104, 170, 126) + arr(300, 104, 420, 150) +
-    box(40, 186, 260, 40, 'YES: discard carry -> M - N', '#16a34a') +
+    box(40, 186, 260, 40, 'YES: discard carry -> M - N', '#059669') +
     box(330, 186, 260, 40, 'NO: register holds -(N - M)', '#dc2626') +
     arr(170, 170, 170, 182) + arr(460, 150, 460, 182) +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="240" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#16a34a">84+189=273 -> 17</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="240" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626">67+172=239 -> -17</text>` +
+    `<text x="170" y="206" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#059669">84+189=273 -> 17</text>` +
+    `<text x="460" y="206" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626">67+172=239 -> -17</text>` +
     `</svg>`
 }
 
@@ -3282,33 +3331,33 @@ function cf13ExWeightSvg(): string {
   const cells = bits.map((b, i) => {
     const x = x0 + i * cw
     const on = b === '1'
-    return `<rect x="${x}" y="${y}" width="52" height="30" rx="4" fill="${on ? (i === 0 ? '#dc2626' : '#0d9488') : '#5eead4'}" fill-opacity="${on ? 0.16 : 0.08}" stroke="${on ? (i === 0 ? '#dc2626' : '#0d9488') : '#5eead4'}"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 26}" y="${y + 20}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#166534">${b}</text>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 26}" y="${y - 8}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="${on ? (i === 0 ? '#dc2626' : '#0d9488') : '#5eead4'}">${weights[i]}</text>`
+    return `<rect x="${x}" y="${y}" width="52" height="30" rx="4" fill="${on ? (i === 0 ? '#dc2626' : '#2563eb') : '#94a3b8'}" fill-opacity="${on ? 0.16 : 0.08}" stroke="${on ? (i === 0 ? '#dc2626' : '#2563eb') : '#94a3b8'}"/>` +
+      `<text x="${x + 26}" y="${y + 20}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#1e293b">${b}</text>` +
+      `<text x="${x + 26}" y="${y - 8}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="${on ? (i === 0 ? '#dc2626' : '#2563eb') : '#94a3b8'}">${weights[i]}</text>`
   }).join('')
-  const sum = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0}" y="${y + 62}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">signed value = -128 (sign bit) + 64 + 16 + 8 + 2 = -128 + 90 = -38</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weighted sum of the signed byte 11011010: minus 128 plus 64, 16, 8 and 2 equals minus 38">` + cells + sum + `</svg>`
+  const sum = `<text x="${x0}" y="${y + 62}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">signed value = -128 (sign bit) + 64 + 16 + 8 + 2 = -128 + 90 = -38</text>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weighted sum of the signed byte 11011010: minus 128 plus 64, 16, 8 and 2 equals minus 38">` + cells + sum + `</svg>`
 }
 
 function cf13ExOverflowMapSvg(): string {
   const W = 620, H = 170
   const box = (x: number, y: number, w: number, h: number, label: string, color: string, sub = '') =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${color}" fill-opacity="0.1" stroke="${color}"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 18}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#166534">${label}</text>` +
-    (sub ? `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#0f766e">${sub}</text>` : '')
+    `<text x="${x + w / 2}" y="${y + 18}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">${label}</text>` +
+    (sub ? `<text x="${x + w / 2}" y="${y + 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b">${sub}</text>` : '')
   const arr = (x1: number, y1: number, x2: number, y2: number, label = '') =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0f766e" stroke-width="1.5" marker-end="url(#ar13o)"/>` +
-    (label ? `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1 + x2) / 2}" y="${y1 - 4}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#0f766e">${label}</text>` : '')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Overflow trap map: adding 64 and 64 gives byte 0x80 which the signed machine reads as minus 128">` +
-    `<defs><marker id="ar13o" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#0f766e"/></marker></defs>` +
-    box(30, 30, 150, 40, '64 = 0x40', '#0d9488') + box(230, 30, 150, 40, '+ 64 = 0x40', '#0d9488') +
-    box(440, 30, 150, 40, 'true sum: 128', '#166534') +
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar13o)"/>` +
+    (label ? `<text x="${(x1 + x2) / 2}" y="${y1 - 4}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b">${label}</text>` : '')
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Overflow trap map: adding 64 and 64 gives byte 0x80 which the signed machine reads as minus 128">` +
+    `<defs><marker id="ar13o" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#64748b"/></marker></defs>` +
+    box(30, 30, 150, 40, '64 = 0x40', '#2563eb') + box(230, 30, 150, 40, '+ 64 = 0x40', '#2563eb') +
+    box(440, 30, 150, 40, 'true sum: 128', '#1e293b') +
     arr(180, 50, 226, 50) + arr(380, 50, 436, 50) +
     box(200, 100, 220, 46, 'byte register: 0x80', '#d97706', 'fits - but lies') +
     arr(470, 70, 400, 96) +
     box(30, 100, 140, 46, 'signed read: -128', '#dc2626') +
     arr(196, 123, 174, 123) +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="162" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626">pos + pos = neg: the overflow signature</text>` +
+    `<text x="330" y="162" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626">pos + pos = neg: the overflow signature</text>` +
     `</svg>`
 }
 
@@ -3392,6 +3441,39 @@ export const blocks13c: Block[] = [
       ], answer: 'signed -4, unsigned 65,532' },
     ] },
   ] },
+
+  // -------------------------------------------------------------------------
+  // House-bar top-up (task 2-a2): enrichment appended after the quiz and
+  // exercises blocks, per the part-dld12-c.ts canonical precedent and the
+  // part-dld11-c.ts top-up. Pure append - no existing block touched.
+  // PIN LAW: every number below is in pins-dld1.txt (seat 1.3, plus the
+  // seat 1.2 / 1.6 lines named in prose) or one honest step from it.
+  // -------------------------------------------------------------------------
+  { kind: 'heading', text: 'One Zero, Two Flags: The Corners Read Aloud' },
+  { kind: 'para', text: 'The sharpest disagreement among the three encodings sits not on the negatives but at zero, and reading it honestly settles the design question this lesson has been circling. Sign-magnitude spends two patterns on zero - $(00000000)_2$ and $(10000000)_2$ both mean nothing - and one\'s complement follows with $(00000000)_2$ and $(11111111)_2$; two\'s complement owns exactly one zero, $(00000000)_2$. A single zero is not a tidiness prize but saved hardware: a test against zero becomes one gate check for "all bits clear", with no normalization step to scrub a negative zero first. The recipe even guarantees the agreement, since negating zero - invert $(00000000)_2$ to $(11111111)_2$, add $1$ - produces $(1\\,00000000)_2$, the end carry falls off, and $(00000000)_2$ stands again. And the pattern the double-zero designs wasted is exactly the pattern two\'s complement spends on $\\text{TMin} = -128 = \\text{0x80}$: the range widens by one at the bottom precisely because zero stopped paying rent twice. That is the honest elegance argument - not that two\'s complement looks nicer, but that it is the only one of the three with one zero, one negation rule, and no special cases in the adder.' },
+  { kind: 'para', text: 'Read the corners aloud once, slowly, because every later seat will handle them by reflex. On 8 bits: $\\text{TMin} = -128$ at $\\text{0x80}$, $\\text{TMax} = 127$ at $\\text{0x7F}$, $\\text{UMax} = 255$ at $\\text{0xFF}$, with $256$ patterns in the frame - all pinned. Two one-step relations tie the corners together: $|\\text{TMin}| = \\text{TMax} + 1$, since $128 = 127 + 1$, and $\\text{UMax} = 2\\,\\text{TMax} + 1$, since $255 = 2 \\times 127 + 1$. The corners also misbehave in character. Add $1$ to $\\text{TMax}$: $127 + 1 = 128$, and the byte holding the low eight bits of $128$ is $\\text{0x80}$ - the machine wraps from the top corner to the bottom one, pos + pos = neg, so the overflow flag fires while the carry stays clear. Negate $\\text{TMin}$: invert $(10000000)_2$ to $(01111111)_2$, add $1$, and the byte returns to $(10000000)_2$ - minus negated minus 128 is minus 128, the one signed value whose negation has nowhere to land.' },
+  { kind: 'para', text: 'The wider widths repeat the same sentence with bigger numbers, and saying them aloud is the drill. Sixteen bits: $\\text{TMin} = -32{,}768$, $\\text{TMax} = 32{,}767$, $\\text{UMax} = 65{,}535$, $65{,}536$ patterns - the frame seat 1.1 first met as $2^{16}$. Thirty-two bits: $\\text{TMin} = -2{,}147{,}483{,}648$, $\\text{TMax} = 2{,}147{,}483{,}647$, $\\text{UMax} = 4{,}294{,}967{,}295$, $4{,}294{,}967{,}296$ patterns. What stays invariant while the numbers grow is the point: one zero at the center, one pattern of asymmetry, a wrap at each corner. The width-planning section already leaned on these fences once - the 16-bit audio contract touches $\\text{TMax} = 32{,}767$ exactly and leaves one pattern of room below zero, and the paise ledger measured its headroom against $\\text{TMax}_{32} = 2{,}147{,}483{,}647$. Corners are not decoration; they are the fence every contract is checked against.' },
+  { kind: 'para', text: 'The overflow signature earns a second pass too, because it is a test you can run mechanically over every pinned addition in this lesson and get the right verdict each time. The rule: overflow happens exactly when two operands of the same sign produce a result of the other sign - mixed-sign sums sit between their operands and can never leave the range. Run it on the four pinned 8-bit additions. $64 + 64$: two positives, byte $\\text{0x80}$ reads $-128$, a negative - the signature fires. $-128 + -128$: two negatives, byte $\\text{0x00}$ reads $0$, positive - the signature fires. $100 + 27 = 127$: two positives, byte $(01111111)_2$ reads $+127$, positive - the signature stays silent even though the sum sits exactly on $\\text{TMax}$; and $-100 + -27 = -127$: two negatives, byte $(10000001)_2$ reads negative - silent again. Four additions, one mechanical test, four correct verdicts: the signature is a checklist, not an intuition.' },
+  { kind: 'para', text: 'On the Computer Organization doorstep the whole lesson compresses into one sentence in the spirit of Bryant and O\'Hallaron: the machine computes bits, and signedness is a reading, not a wire. An assembly-level adder runs the same addition whether its operands were declared signed or unsigned - every byte pattern is simultaneously a two\'s-complement value and an unsigned value, and the register never announces which is meant. The flag pair from the overflow section is what sorts the readings: the **carry flag** answers the unsigned question - did the frame overflow upward past $\\text{UMax}$? - while the **overflow flag** answers the signed question - did same-sign operands produce an other-sign result? A single addition can set one, both, or neither, as $255 + 1$ shows: the unsigned reading wraps with a carry while the signed reading $-1 + 1 = 0$ is a quiet zero, on identical bits. The Illustration below reads one addition twice, exactly as an assembly programmer must.' },
+  { kind: 'example', title: 'Illustration 7. Read one addition two ways: $\\text{0xFF} + \\text{0x01} = \\text{0x00}$.', steps: [
+    'Take the bits: $(11111111)_2 + (00000001)_2 = (1\\,00000000)_2$ - nine bits, an end carry $1$, and the byte register keeps $(00000000)_2$.',
+    'So, the unsigned reading: $255 + 1 = 256$, one past $\\text{UMax} = 255$; the frame wraps to $256 - 256 = 0$, and the carry flag fires.',
+    'Now, the signed reading: $(11111111)_2$ is $-1$ ($\\text{0xFF}$, pinned), so the sum is $-1 + 1 = 0$ exactly - mixed-sign addition cannot overflow, and the overflow flag stays silent.',
+    'Check that the machine did both at once: one adder, one set of bits $(00000000)_2$, one carry out - the flags merely answer the two contracts\' separate questions.',
+    'Hence every pattern is signed and unsigned simultaneously: the addition was one event, the readings were two, and the contract picks.',
+  ], answer: 'unsigned: $255 + 1$ wraps to $0$ with carry; signed: $-1 + 1 = 0$ with no overflow - the same bits $(00000000)_2$.' },
+
+  { kind: 'heading', text: 'Second Looks and the Bridge to the Code Seats' },
+  { kind: 'para', text: 'Sign extension earns one more look, because its honest subtlety is the contract, not the mechanics. The mechanics are one move - copy the sign bit into every new position - and the pins show it at two scales: $-5$ widens from $(1011)_2$ to $(11111011)_2$, and $-1$ widens from $(11111111)_2 = \\text{0xFF}$ to sixteen ones, $\\text{0xFFFF} = 65{,}535$ - the all-ones word seat 1.6 meets again in its register when it wants $-1$ in sixteen bits. The subtlety is that extension preserves *value*, while seat 1.6\'s register transfer copies *patterns* between registers of the same width, and the two agree only when the widths match or the value is non-negative. Take seat 1.6\'s register byte $(10110101)_2$: read unsigned it is $181$, and widening it unsigned just pads zeros - $(0000000010110101)_2$, still $181$. Read signed it is $-(256 - 181) = -75$, and widening it signed pads ones - $(1111111110110101)_2$, still $-75$. Same starting byte, two widenings, two different sixteen-bit results, both honest - and the contract, as always, decides.' },
+  { kind: 'example', title: 'Illustration 8. A second subtraction variant, the tie: compute $84 - 84$ by two\'s complement and watch the unique zero arrive.', steps: [
+    'Take the complement: $2^8 - 84 = 172 = (10101100)_2$ - the same complement byte the no-carry case of $67 - 84$ used.',
+    'So, add instead of subtracting: $84 + 172 = 256 = 2^8$ - the sum exactly fills the frame and one more, and an end carry $1$ rises.',
+    'Now, obey the case rule: a carry means discard - the byte reads $(00000000)_2$, zero, signed positive, with no re-complement step needed.',
+    'Check the one-zero guarantee: negating the result - invert, add $1$, discard the carry - returns $(00000000)_2$, so no negative zero lurks for a comparator to trip over.',
+    'Hence the tie is the cleanest subtraction of all: one complement, one carry, one zero - and the discarded $2^8$ is exactly the $+2^n$ the method secretly added.',
+  ], answer: '$84 - 84 = 0$ via $84 + 172 = 256$, end carry discarded.' },
+  { kind: 'para', text: 'One bridge leads out of this lesson and into seat 1.6\'s territory, and it is worth crossing slowly because it shows complement thinking surviving outside pure binary arithmetic. Seat 1.6 will table **BCD** (binary-coded decimal), which spends four bits per decimal digit - $(0000)_2$ through $(1001)_2$ for $0$ through $9$, with the six patterns $(1010)_2$ to $(1111)_2$ left invalid - and an old companion called **excess-3**, formed by adding $(0011)_2$ to each BCD group. The pinned census makes the relationship visible on the digits of $279$: BCD spells 0010 0111 1001, excess-3 spells 0101 1010 1100, and indeed $0010 + 0011 = 0101$, $0111 + 0011 = 1010$, $1001 + 0011 = 1100$ - group by group, one addition per digit. Now the payoff, which is this lesson\'s 9\'s complement in disguise: invert every bit of the excess-3 code for $2$, $(0101)_2 \\to (1010)_2$, and the result is the excess-3 code for $7$; invert the code for $9$, $(1100)_2 \\to (0011)_2$, and the result is the code for $0$. Since $9 - 2 = 7$ and $9 - 9 = 0$, bitwise inversion computes the 9\'s complement digit-wise - the diminished radix complement of this lesson\'s opening, running as one gate per bit with no subtraction anywhere.' },
+  { kind: 'callout', tone: 'insight', title: 'The complement idea outlives the binary frame', text: 'Carry the bridge in one breath: the radix complement completed a number to the next power of the base; the diminished complement did it digit-wise with no borrows; excess-3 builds the digit-wise move into the code itself, so a 9\'s complement becomes a bitwise NOT. Early decimal-arithmetic machines chose excess-3 for exactly that reason - subtraction hardware without a subtractor, this lesson\'s economy wearing a decimal costume. Seat 1.6 will table BCD, excess-3, Gray, and ASCII side by side, and when it does, read the code table the way this lesson taught you to read a complement: ask what each encoding makes cheap. That habit - representations are designs, and designs have prices - is the through-line this chapter has been paying off since the division ladder.' },
 ]
 
 
@@ -3400,40 +3482,40 @@ export const blocks13c: Block[] = [
 // Fraction and the Exponent'.
 
 function cf14ExEncodeSvg(): string {
-  const W = 720, H = 150
+  const W = 620, H = 150
   const groups: [string, string, string, string][] = [
-    ['s', '0', '#0d9488', 'sign'],
-    ['e (8 bits)', '01111111', '#d97706', '127 = 2^7 + 0 -> value 1.0 = 1.f x 2^0'],
-    ['f (23 bits)', '00000000000000000000000', '#16a34a', 'all zero: fraction = 1.0 exactly'],
+    ['s', '0', '#2563eb', 'sign'],
+    ['e (8 bits)', '01111111', '#7c3aed', '127 = 2^7 + 0 -> value 1.0 = 1.f x 2^0'],
+    ['f (23 bits)', '00000000000000000000000', '#059669', 'all zero: fraction = 1.0 exactly'],
   ]
   const y0 = 30, rh = 36
   const rows = groups.map(([label, bits, color, note], i) => {
     const y = y0 + i * rh
     const cells = bits.split('').map((b, j) =>
       `<rect x="${110 + j * 19}" y="${y}" width="16" height="24" rx="2" fill="${color}" fill-opacity="0.13" stroke="${color}" stroke-opacity="0.8"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${118 + j * 19}" y="${y + 17}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#166534">${b}</text>`
+      `<text x="${118 + j * 19}" y="${y + 17}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">${b}</text>`
     ).join('')
-    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="${y + 17}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#0f766e">${label}</text>` + cells +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${110 + bits.length * 19 + 10}" y="${y + 17}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#0f766e">${note}</text>`
+    return `<text x="100" y="${y + 17}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b">${label}</text>` + cells +
+      `<text x="${110 + bits.length * 19 + 10}" y="${y + 17}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b">${note}</text>`
   }).join('')
-  const hexline = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="${y0 + 3 * rh + 4}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#166534">packed: 0x3F800000 = 1.0 exactly</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The encoding of 1.0: sign 0, exponent 01111111, fraction all zeros, hex 3F800000">` + rows + hexline + `</svg>`
+  const hexline = `<text x="110" y="${y0 + 3 * rh + 4}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e293b">packed: 0x3F800000 = 1.0 exactly</text>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The encoding of 1.0: sign 0, exponent 01111111, fraction all zeros, hex 3F800000">` + rows + hexline + `</svg>`
 }
 
 function cf14ExEpsilonSvg(): string {
   const W = 620, H = 160
   const y = 80
-  const axis = `<line x1="80" y1="${y}" x2="540" y2="${y}" stroke="#166534" stroke-width="1.5"/>`
+  const axis = `<line x1="80" y1="${y}" x2="540" y2="${y}" stroke="#1e293b" stroke-width="1.5"/>`
   const x1 = 120, x2 = 420, x3 = 480
   const mark = (x: number, label: string, color: string, dy = 0) =>
     `<line x1="${x}" y1="${y - 10 + dy}" x2="${x}" y2="${y + 10 + dy}" stroke="${color}" stroke-width="2"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 26 + dy}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="${color}">${label}</text>`
+    `<text x="${x}" y="${y + 26 + dy}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="${color}">${label}</text>`
   const gap = `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#d97706" stroke-width="3" stroke-opacity="0.45"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1 + x2) / 2}" y="${y - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706">one ulp = 2^-23 = 1.1920929e-07 (near 1.0)</text>`
-  const lost = `<circle cx="${x3}" cy="${y}" r="5" fill="#5eead4"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x3}" y="${y - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#0f766e">1.0 + eps/2 -> rounds to 1.0</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Machine epsilon near 1.0: 1.0 plus one epsilon is representable, 1.0 plus half epsilon rounds back to 1.0">` +
-    axis + mark(x1, '1.0', '#16a34a') + mark(x2, '1.0 + eps', '#0d9488') + gap + lost + `</svg>`
+    `<text x="${(x1 + x2) / 2}" y="${y - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706">one ulp = 2^-23 = 1.1920929e-07 (near 1.0)</text>`
+  const lost = `<circle cx="${x3}" cy="${y}" r="5" fill="#94a3b8"/>` +
+    `<text x="${x3}" y="${y - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b">1.0 + eps/2 -> rounds to 1.0</text>`
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Machine epsilon near 1.0: 1.0 plus one epsilon is representable, 1.0 plus half epsilon rounds back to 1.0">` +
+    axis + mark(x1, '1.0', '#059669') + mark(x2, '1.0 + eps', '#2563eb') + gap + lost + `</svg>`
 }
 
 export const blocks14c: Block[] = [
@@ -3507,6 +3589,81 @@ export const blocks14c: Block[] = [
       ], answer: 'residue of order 1e-14; test against a tolerance' },
     ] },
   ] },
+
+  // -------------------------------------------------------------------------
+  // House-bar top-up (task 2-b1): enrichment appended after the quiz and
+  // exercises blocks, per the part-dld11-c.ts canonical precedent. Pure
+  // append — no existing block touched. PIN LAW: every number below is in
+  // pins-dld1.txt (seat 1.4 block, plus the seat 1.2 and seat 1.6 cross-
+  // references it cites) or a one-step derivation from those pins, stated
+  // in prose. No figures, no SVG, no new quiz/exercise items, no markdown.
+  // -------------------------------------------------------------------------
+
+  { kind: 'heading', text: 'The Residue Under the Microscope: 0.1 + 0.2 Digit by Digit' },
+  {
+    kind: 'para',
+    text: 'The witness deserves a digit-by-digit reading, because every digit of its hex tells one piece of the story. Start from the seed pinned in seat 1.2: $(0.1)_{10} = (0.000110011\\ldots)_2$, period 0011, never terminating. Normalizing slides the point four places left, so the significand is $1.100110011\\ldots_2 \\times 2^{-4}$ and the repeating group turns from 0011 into 1001 — the hex digit 9, repeating forever. The stored double $\\text{0x3FB999999999999A}$ shows exactly that: its leading three hex digits $\\text{3FB}$ pack sign $0$ and exponent field $(01111111011)_2 = 1019 = 1023 + (-4)$ — the bias arithmetic read aloud, matching the four-place slide — and its fraction field is thirteen nibbles: twelve 9s and a final A. The A is the rounding made visible. Fifty-two fraction bits hold thirteen whole periods of the four-bit cycle, so the dropped tail is exactly $0.6$ of an ulp — the ulp (unit in the last place) being the spacing between adjacent representable values at a given magnitude — and $0.6$ exceeds half, so round-to-nearest adds one to the last bit: $1001 + 1 = 1010$, hex $9 + 1 = A$. The stored 0.1 errs upward, on purpose.',
+  },
+  {
+    kind: 'para',
+    text: 'Now $0.2$\'s word, $\\text{0x3FC999999999999A}$, and the pattern repeats with one field moved. The pinned seed $(0.2)_{10} = (0.001100110011\\ldots)_2$ normalizes to the same significand, $1.100110011\\ldots_2$, one octave up — one factor of two in the exponent: exponent field $1020 = 1023 + (-3)$, fraction field identical — twelve 9s and an A. Doubling a floating-point number is therefore a pure exponent-field move: $\\text{0x3FB}\\ldots$ becomes $\\text{0x3FC}\\ldots$ with the fraction untouched — the anchor ladder\'s delta reflex, exercised in the exponent field this time instead of the fraction. One consequence is worth saying plainly: the two stored witnesses differ by exactly one octave, so the stored 0.2 is bit-exactly twice the stored 0.1, and it carries exactly twice the upward error into the bargain.',
+  },
+  {
+    kind: 'para',
+    text: 'The adder does its three-step work — align the exponents, add the significands, round once — and the sum reads $\\text{0x3FD3333333333334}$: exponent field $1021 = 1023 + (-2)$, one octave above its taller operand, and a fraction field of thirteen nibbles that are almost all 3s. Those 3s are the pinned seed sprouting again: $0.3 = 1.0011001100\\ldots_2 \\times 2^{-2}$, and $0011_2$ is the hex digit 3 repeating. The decisive detail hides in the exact arithmetic. The exact sum of the two stored doubles is not near the middle of the two neighbouring doubles — it is exactly the middle: precisely halfway between $\\text{0x3FD3333333333333}$ and $\\text{0x3FD3333333333334}$, half an ulp from each. Illustration 7\'s taxonomy names this case a tie, and the tie rule breaks it to the even last bit: $\\ldots 0011$ ends in $1$ (odd), $\\ldots 0100$ ends in $0$ (even), so the sum stores $\\ldots 34$. Meanwhile $0.3$ itself, rounded from an infinite expansion whose dropped tail is only $0.2$ of an ulp — below half, nearest wins outright — truncates to $\\ldots 33$. Two roundings, opposite fates, one nibble apart.',
+  },
+  {
+    kind: 'para',
+    text: 'The pinned residue now reads honestly. The pin says $0.1 + 0.2 - 0.3 = 0.00000000000000006$, and the ulp vocabulary says what that string is: at $0.3$\'s magnitude the double\'s spacing between adjacent values is $2^{-2} \\times 2^{-52} = 2^{-54} \\approx 5.55 \\times 10^{-17}$, and printed to one significant digit that is $0.00000000000000006$. The residue is one ulp exactly — the distance the tie rule stepped the sum away from the double nearest $0.3$. Nothing was lost in the addition and nothing is broken in the arithmetic: the exact sum of two finite stored values landed on a midpoint, an evenness rule chose a side, and the printed residue is that choice wearing decimal clothes.',
+  },
+  {
+    kind: 'para',
+    text: 'This is seat 1.2\'s check-back honesty, upgraded to a currency. The conversion ladder there came with checks attached: the pinned reading $(0.4)_{10} = (0.011001100110)_2$ repeating was accepted only because the remainder after twelve places came back $2/5$, proving the pattern instead of trusting it. The ulp makes that discipline quantitative. Round-to-nearest bounds every stored value\'s error at half an ulp, so the question "how wrong can this be?" always has an answer in ulps at any magnitude — at $0.3$\'s octave, half of $2^{-54}$. Accumulation is where the answers start to matter: a thousand stored 0.1s summed in doubles carry a residue of order $10^{-14}$, never zero, which is why the honest comparison tests the difference against a stated tolerance rather than testing for equality. Seat 1.2 priced honesty in remainders; this seat prices it in ulps — the same habit, a finer ruler.',
+  },
+  {
+    kind: 'example',
+    title: 'Illustration 8. Prove the 0.1 + 0.2 sum is a perfect tie, then let evenness break it.',
+    steps: [
+      'Take the two stored words bit-exact: $\\text{0x3FB999999999999A}$ with exponent field $1019 = 1023 + (-4)$, and $\\text{0x3FC999999999999A}$ with field $1020 = 1023 + (-3)$ — the second is the first doubled: same fraction, one octave up.',
+      'Now, the exact sum: adding the significands at the common octave $E = -2$ (field 1021) produces a value needing one bit more than the fraction holds, and the excess is exactly half an ulp — the sum sits precisely midway between $\\text{0x3FD3333333333333}$ and $\\text{0x3FD3333333333334}$.',
+      'So, classify with Illustration 7\'s reflex: a perfect tie, neither neighbour nearer — the tie rule must decide.',
+      'Check the last bits: $\\text{0x3FD3333333333333}$ ends $\\ldots 0011$ (odd); $\\text{0x3FD3333333333334}$ ends $\\ldots 0100$ (even); ties-to-even stores $\\text{0x3FD3333333333334}$ — the pinned sum word.',
+      'Hence the residue: $\\ldots 34$ minus $\\ldots 33$ is one ulp, $2^{-54} \\approx 5.55 \\times 10^{-17}$ at this octave, and the pinned $0.1 + 0.2 - 0.3 = 0.00000000000000006$ is that ulp printed in decimal — the most famous float in computing is the tie case wearing hex.',
+    ],
+    answer: 'the exact sum is the exact midpoint; ties-to-even stores 0x3FD3333333333334 (even last bit), one ulp above 0x3FD3333333333333',
+  },
+
+  { kind: 'heading', text: 'The Granularity Ruler, the Ceilings, and the Graceful Floor' },
+  {
+    kind: 'para',
+    text: 'Machine epsilon earns its keep as a granularity ruler once it is read at every scale, not only at $1.0$. The pinned values — $\\varepsilon_{\\text{single}} = 2^{-23} \\approx 1.1920929 \\times 10^{-7}$ and $\\varepsilon_{\\text{double}} = 2^{-52} \\approx 2.2204460492503131 \\times 10^{-16}$ — are the tick spacings — the ulp — at magnitude $1.0$, and the exponent field stretches or shrinks the ruler octave by octave: at a magnitude in $[2^{E}, 2^{E+1})$ the double\'s tick is $2^{E} \\times 2^{-52}$. At $0.3$\'s octave, $E = -2$, that is $2^{-54}$ — the residue\'s own size, recovered from the ruler in one step. At each doubling of magnitude the absolute tick doubles too. What stays constant is the relative step — roughly $2^{-52}$ of wherever you are — and that constancy is precisely what epsilon prices: about sixteen honest relative digits for a double, about seven for a single, everywhere on the range.',
+  },
+  {
+    kind: 'para',
+    text: 'Run the ruler upward and it collides with the integers — the exactness ceiling mechanism in one sentence. The tick exceeds $1$ exactly when the octave reaches the significand width: a single at $E = 24$ ticks by $2^{24} \\times 2^{-23} = 2$, a double at $E = 53$ ticks by $2^{53} \\times 2^{-52} = 2$. Below those octaves every integer lands on the grid; above them, consecutive integers need more precision than the fraction holds. Hence the pinned facts: the single represents every integer up to $2^{24} = 16{,}777{,}216$ and stores $16{,}777{,}217$ as $16{,}777{,}216$; the double represents every integer up to $2^{53} = 9{,}007{,}199{,}254{,}740{,}992$ — and $2^{53}$ itself is $1.0 \\times 2^{53}$, one significant bit with a zero fraction — while $2^{53} + 1$ is the first integer it cannot hold. The seat\'s witnesses never met these cliffs: $-110.75$ needed only eight fraction bits by its pinned normalization, and its integer part sits far below $2^{24}$ — inside every ceiling at once, which is why both witnesses encode exactly.',
+  },
+  {
+    kind: 'para',
+    text: 'Run the ruler downward and it meets the other edge: the exponent field cannot go below its reserved $0$, so the tick cannot shrink forever. There the format drops the implicit leading 1 and lets the fraction itself be the significand — the subnormals of the edges section — trading precision for reach. The pinned floor values: smallest normal $2^{-126} = 1.1754944 \\times 10^{-38}$, smallest subnormal $2^{-149} = 1.4012985 \\times 10^{-45}$, and one step connects them: $2^{-149} = 2^{-126} \\times 2^{-23}$, the normal floor scaled by the fraction\'s own width. At the floor the ruler stops: adjacent subnormals differ by exactly $2^{-149}$, the finest division the format can ever take. That is the graceful floor — the format fades toward zero, its steps shrinking until the floor freezes them, instead of cliff-dropping from the normal range to nothing, and equality keeps its meaning: two values differ by zero only when they are identical.',
+  },
+  {
+    kind: 'para',
+    text: 'The bias arithmetic deserves one final read-aloud across every pinned exponent the seat carries, because seven read-alouds make the reflex permanent. Singles first: $1.0$ stores field $127 = 127 + 0$ (bits $001111111\\ldots$, hex $\\text{0x3F800000}$); $0.15625$ stores $124 = 127 + (-3)$, the pinned $\\text{0x7C}$; $-110.75$ stores $133 = 127 + 6$. The decode drill runs it backwards: $\\text{0x3E100000}$ opens with field $(01111100)_2 = 124$, so $E = -3$, and its fraction $001$ rebuilds $1.125 \\times 2^{-3} = 0.140625$ — the pinned decode, rebuilt from fields. Doubles repeat the craft with bias 1023: the stored $0.1$ reads field $1019 = 1023 + (-4)$, the stored $0.2$ reads $1020 = 1023 + (-3)$, and both the sum and the stored $0.3$ read $1021 = 1023 + (-2)$. Field minus bias is the true exponent, seven for seven — and the field ladder $124 \\to 127 \\to 133$ climbs exactly as the true exponent climbs $-3 \\to 0 \\to 6$.',
+  },
+  {
+    kind: 'para',
+    text: 'The field layout is also a preview of a shelf this course has not reached yet, because packing unequal fields into one word is the Computer Organization book\'s native craft. Seat 1.6 will pack four ASCII bytes into one 32-bit register, spelling $\\text{CODE} = \\text{0x434F4445}$, each byte read by place value at its own width: $\\text{0x43} = 67$ (the character C), $\\text{0x4F} = 79$ (O), $\\text{0x44} = 68$ (D), $\\text{0x45} = 69$ (E) — all pinned. IEEE 754 is the same craft with unequal widths: one sign bit, eight exponent bits, twenty-three fraction bits in a single — eleven and fifty-two in a double — each field with an agreed position, weight, and reading rule, the fraction\'s places running $2^{-1}$ down to $2^{-23}$. And the packed word travels as an uninterpreted pattern: seat 1.6\'s register copy — $10110101 = 181$ moved to a second register bit for bit — is exactly how a floating-point unit hands a packed value along without decoding it. Instruction encodings on that shelf generalize the trick — opcode, register numbers, immediates, all packed fields in one word — and fields-before-values, this seat\'s reading habit, is the shelf\'s first tool.',
+  },
+  {
+    kind: 'para',
+    text: 'So the format makes three confessions in exchange for its reach, and the lesson has now audited all three. Every stored value errs by at most half an ulp — the residue proved the bound is real money, a full ulp spent by a tie rule. The ulps outgrow the integers at named ceilings, $2^{24}$ for a single and $2^{53}$ for a double, and counting past them is integer work. And the ulps freeze rather than vanish at the subnormal floor $2^{-149}$, where the format fades out gracefully. None of the three is a bug; each is the priced consequence of packing an infinite number line into thirty-two or sixty-four bits of fields. Carry the vocabulary forward — ulp, epsilon, ceiling, floor, bias — into seat 1.5\'s codes and seat 1.6\'s registers, where patterns keep their meanings only when the fields are read honestly.',
+  },
+  {
+    kind: 'callout',
+    tone: 'insight',
+    title: 'The ruler, the ceiling, the floor',
+    text: 'Collect the granularity story in one breath. Machine epsilon is the tick at $1.0$: $2^{-23} \\approx 1.1920929 \\times 10^{-7}$ for a single, $2^{-52} \\approx 2.2204460492503131 \\times 10^{-16}$ for a double — and each octave of magnitude doubles the absolute tick while the relative tick stays put. The tick outgrows the integers at $2^{24} = 16{,}777{,}216$ (single) and $2^{53} = 9{,}007{,}199{,}254{,}740{,}992$ (double) — the exactness ceilings. At the bottom the tick freezes at $2^{-149} = 1.4012985 \\times 10^{-45}$ — the graceful floor, where subnormals fade instead of cliff-dropping. In between, every stored value errs by at most half a tick, which is why $0.1 + 0.2 - 0.3 = 0.00000000000000006$ is one tick, not a mystery. The whole apparatus is a packed register — fields, widths, weights — and reading fields before values is the habit the Computer Organization shelf will spend for years.',
+  },
 ]
 
 
@@ -3610,6 +3767,33 @@ export const blocks15c: Block[] = [
       ], answer: 'raw $0.006979$ falls to $2.093 \\times 10^{-5}$ - roughly $333\\times$' },
     ] },
   ] },
+
+  // -------------------------------------------------------------------------
+  // House-bar top-up (task 2-b2): enrichment appended after the quiz and
+  // exercises blocks, per the part-dld11-c.ts canonical precedent. Pure
+  // append - no existing block touched. PIN LAW: every number below is in
+  // pins-dld1.txt (SEAT 1.5 block; SEAT 1.6 only for the ASCII tie) or a
+  // one-step derivation stated in prose. No figure blocks, no SVG builders,
+  // no quiz/exercise items touched.
+  // -------------------------------------------------------------------------
+  { kind: 'heading', text: 'The XOR Identity: One Fold, Three Jobs' },
+  { kind: 'para', text: 'The whole parity apparatus of Section 2 compresses into one identity. Chain every bit of a word through exclusive-OR - the operation worth naming the **XOR fold** - and the result is $1$ exactly when the word holds an odd number of ones, $0$ when it holds an even number. Generating even parity is therefore a single fold: the parity bit *is* the XOR of the data bits. Read the pinned table through that lens and every entry repeats one computation: $10100011$ folds to $0$ (four ones, even-parity bit $0$), $01001111$ folds to $1$ (five ones, parity bit $1$), $00001000$ folds to $1$ (one one, parity bit $1$), $11111111$ folds to $0$ (eight ones, parity bit $0$), and $00110101$ folds to $0$ (four ones, parity bit $0$). Five pinned rows, one operation.' },
+  { kind: 'para', text: 'The check half is the identical fold, which is why parity costs almost nothing in hardware. If the sender appends the even-parity bit $p$ equal to the data fold, the nine-bit word folds to $p \\oplus p = 0$ by construction, and a single flip anywhere toggles exactly one input of the chain, turning the result to $1$: alarm. Odd parity is the same story with the endpoint moved - the sender appends the complement, the clean word folds to $1$, and anything else sounds off. Generate and check are one circuit seen from two sides; the receiver never builds anything the sender did not already use.' },
+  { kind: 'para', text: 'The ruler of Section 4 turns out to be the same operation pointed across two words instead of down one. The **weight** of a bit string is its count of ones, and the identity $d(x,\\ y) = \\text{weight}(x \\oplus y)$ reads the Hamming distance between two words as the weight of their bitwise XOR - ones appear in exactly the columns where the words disagree. The pinned measurements confirm it in one step: $10100011 \\oplus 00100011 = 10000000$, whose weight is the pinned $d = 1$, and $1100 \\oplus 0110 = 1010$, whose weight is the pinned $d = 2$. Sentinel and ruler are one circuit: fold one word and you hold its parity; fold two and you hold their distance.' },
+  { kind: 'para', text: 'Read through that identity, the two distance laws become statements about how many ones a codeword-to-codeword XOR may hold. Detection ($d \\ge t + 1$) says no such XOR carries $t$ or fewer ones; correction ($d \\ge 2t + 1$) says the halfway point of every such XOR is still guarded ground. The pinned capability ladder is then just the identity counted: at $d = 1$ - exactly the situation of the pinned pair $10100011$, $00100011$ - one flip turns a legal word into another legal word and nothing can be flagged; at $d = 2$ one flip is caught while two cancel; at $d = 3$ one flip is correctable and two detectable; at $d = 4$ the SEC-DED grade corrects singles and still flags doubles; at $d = 5$ two flips come correctable. One fold, and the ladder it climbs.' },
+
+  { kind: 'heading', text: 'The Bill Settled: Overhead, Repair, and the Next Rung' },
+  { kind: 'para', text: 'Section 7\'s price list rewards a second reading with the overhead computed per row. The bound $k \\le n - \\log_2(n+1)$ charges $\\log_2(n+1)$, rounded up, for parity and lets the remainder ride as data, so the **data fraction** is the honest price tag: the pinned $n = 7$ row carries $4$ data bits of $7$, a data fraction of $4/7 \\approx 0.571$, and the pinned $n = 15$ row carries $11$ of $15$, or $11/15 \\approx 0.733$. Width buys efficiency: from $n = 7$ to $n = 15$ the check bill grows from three bits to four while the payload grows from $4$ bits to $11$ - nearly three times ($11/4 = 2.75$). The padded rows price the rounding: $n = 8$ spends half its word on checks ($4$ parity for $4$ data), $n = 12$ spends $4$ for $8$, and $n = 4$ is the list\'s worst bargain, three check bits guarding one data bit.' },
+  { kind: 'para', text: 'Section 8\'s reliability arithmetic is the same ledger in probability currency, and it is worth restating as what each check bit buys. At BER $p = 10^{-3}$ an unguarded 7-bit word fails with probability $0.006979$ - about one word in 143 - while under Hamming(7,4) the safe class $P(\\le 1\\ \\text{wrong}) = 0.999979$ is repaired outright and only the residual $2.093 \\times 10^{-5}$ slips through: roughly $333\\times$ fewer wrong words, bought with three check bits per seven. That exchange rate - structure traded against failure probability at a computable price - is the idea\'s passport. The fold is cheap, the geometry is principled, and the bill can be calculated before the first bit is sent.' },
+  { kind: 'para', text: 'One more decoding pass earns its space because it exercises a flip class Illustration 2 never touched: a position watched by all three circles at once. Position 7 sits under covers 1, 2, and 4 - its index $111_2$ shares a 1 with every parity position - so a flip there breaks every check simultaneously, and the syndrome should come out all ones. The walkthrough below flips the last bit of the pinned codeword for data $1011$ and lets the law name the damage.' },
+  { kind: 'example', title: 'Illustration 3. Walk a second pinned codeword through the syndrome with every circle broken.', steps: [
+    'Take the pinned codeword $0110011$ (data $1011$, $= 51$) and let noise flip position 7, the bit under all three covers: the received word reads $0110010$.',
+    'So, recompute the circles: $s_1 = 0 \\oplus 1 \\oplus 0 \\oplus 0 = 1$; $s_2 = 1 \\oplus 1 \\oplus 1 \\oplus 0 = 1$; $s_4 = 0 \\oplus 0 \\oplus 1 \\oplus 0 = 1$ (covers 1,3,5,7; 2,3,6,7; 4,5,6,7).',
+    'Now, the read-off is $4s_4 + 2s_2 + s_1 = 111_2 = 7$ - every circle broken at once, yet the syndrome still names the one flipped position, as the law promises.',
+    'Check the address: flipping position 7 restores $0110011$, the pinned codeword, all three circles even again.',
+    'Hence the delivered data, read at positions 3, 5, 6, 7, is $1011$ - three XORs and one flip, no matter how many circles an error breaks.',
+  ], answer: 'syndrome $111_2 = 7$; corrected $0110011$; data $1011$ ($= 51$)' },
+  { kind: 'para', text: 'From here the idea leaves the chapter on two shelves, each inheriting the ledger habits above. The **storage** shelf - Computer Organization - upgrades the guard to SEC-DED: real ECC memory protects wide words with distance-4 check bits, so single flips are repaired invisibly and doubles are flagged, exactly the $d = 4$ grade the ladder named. Plain parity remains the cheapest guard underneath - the one-fold check of this seat, applied to the character codes seat 1.6 catalogues: $\'C\' = 1000011$ holds three ones, so its even-parity eighth bit is $1$. The **networks** shelf changes the trade instead: a link can afford to retransmit, so detection beats correction on overhead, and the scheme of choice is the **CRC** (Cyclic Redundancy Check) - the next rung past parity on the detection ladder, the same job done with a stronger fold. Its arithmetic belongs to the Networks book; what this seat supplies is the vocabulary it will spend: codewords, minimum distance, and a priced residual.' },
 ]
 
 
@@ -3745,6 +3929,30 @@ export const blocks16c: Block[] = [
       ], answer: 'R = 181; both registers hold 181 after the copy; -1 = 1111111111111111' },
     ] },
   ] },
+
+  // --- Top-up enrichment (retry pass): appended after quiz/exercises per the
+  // part-dld11-c / part-dld12-c precedent. Pure addition; no existing block touched.
+
+  { kind: 'heading', text: 'The Census Audited: Category Errors and Complements by Wire' },
+  { kind: 'para', text: 'The six orphan patterns deserve one final reading, because they sharpen what a code is into a single edge. As pure binary, 1010 through 1111 are simply ten through fifteen - legal, weighable values that seat 1.2 prices in any base. As BCD digits they name nothing: the 8421 map stops at 1001, so a circuit that emits one has not made an arithmetic slip but a **category error** - it has offered a pattern the code\'s contract excludes. Seen this way, the +6 correction of section 3 is category-error repair in flight: the raw sum 1111 of $7 + 8$ is a fine binary fifteen and an illegal BCD digit, and adding 0110 walks it into two legal decades, 0001 0101. Ten states are decimal, six are not, and the boundary between them is the whole census.' },
+  { kind: 'para', text: 'Excess-3\'s complement trick also reads differently once it is run on the lesson\'s own word. The pinned encoding sends $279$ to $0101\\ 1010\\ 1100$; invert every bit and the word becomes $1010\\ 0101\\ 0011$. Read that back through the same $+3$ offset - $1010$ is $10 - 3 = 7$, $0101$ is $5 - 3 = 2$, $0011$ is $3 - 3 = 0$ - and the inverted word spells $720$, exactly the 9\'s complement of 279. Twelve inverters did what seat 1.3\'s decimal machinery would have priced as a subtract-from-all-nines pass through the adder. That is the self-complementing property made concrete: not a table curiosity but a wiring decision that deletes an operation.' },
+  { kind: 'para', text: 'The Gray wheel\'s single-step promise is likewise a boundary story, and the pinned census tells it precisely. Between sector 7 and sector 8 the codewords are 0100 and 1100: only the top bit differs, so a detector straddling that edge can flicker only between 7 and 8 - one count of ambiguity, no third value possible. The wrap from 15 back to 0 keeps the promise: 1000 and 0000 differ in that same top bit alone. On a binary wheel the straddle of 0111 to 1000 pairs four flipping bits, and a lagging track can combine the old low three bits 111 with the new top bit 1 and read 1111 - fifteen - where the truth was seven or eight. Bounded error against unbounded error is why shaft encoders still pay for Gray disks.' },
+  { kind: 'example',
+    title: 'Illustration 4. Invert the excess-3 word of 279 and read the 9\'s complement for free',
+    steps: [
+      'Take the pinned encoding: $279$ in excess-3 is $0101\\ 1010\\ 1100$ - nibbles for $2 + 3 = 5$, $7 + 3 = 10$, $9 + 3 = 12$.',
+      'So, invert every bit: $0101 \\to 1010$, $1010 \\to 0101$, $1100 \\to 0011$ - the word $1010\\ 0101\\ 0011$, built from twelve inverters and no adder.',
+      'Now, read each nibble back through the same offset: $10 - 3 = 7$, $5 - 3 = 2$, $3 - 3 = 0$ - digits $7, 2, 0$, so the word codes $720$.',
+      'Check the meaning: $999 - 279 = 720$ - the 9\'s complement, formed here in one wire delay instead of seat 1.3\'s subtract-from-all-nines pass through the adder.',
+      'Hence inversion *is* the 9\'s complement in excess-3: the self-complementing property, witnessed on the lesson\'s own encoding rather than asserted from a table.',
+    ],
+    answer: '0101 1010 1100 inverted = 1010 0101 0011 = excess-3 of 720 = the 9\'s complement of 279' },
+
+  { kind: 'heading', text: 'The Copy, the Pack, and the Wire Ahead' },
+  { kind: 'para', text: 'It is worth saying with precision what the transfer $R2 \\leftarrow R$ copies, because the vagueness hides the point. It copies the **pattern**: all eight bits of $10110101$ arrive together in R2 in one atomic event, and afterward both registers hold $181$ - the pinned semantics. It does not copy a *meaning*, because no meaning is stored in the register: 181 is the unsigned reading, and the transfer neither knows nor cares which reading anyone plans to apply. Read the copied word as two BCD nibbles and the high nibble 1011 is one of the six orphans - a category error caught by the same census that guards section 2, while the transfer itself stands untouched by the verdict. Pattern moves; interpretation stays behind with the reader. That separation is the register-transfer vocabulary the Computer Organization book writes its first sentences in.' },
+  { kind: 'para', text: 'Packing earns the same precision. The 32-bit word $\\text{0x434F4445}$ is not a value anyone sums; it is four byte-slots in a fixed order - C at bits 31-24 ($\\text{0x43} = 67$), O at 23-16 ($\\text{0x4F} = 79$), D at 15-8 ($\\text{0x44} = 68$), E at 7-0 ($\\text{0x45} = 69$) - and slicing it back into bytes spells the word again. UTF-8 makes the slots variable-width by rule: \'A\' rides one byte ($\\text{41}$), while the Devanagari letter अ (U+0905) spends three ($\\text{e0}\\ \\text{a4}\\ \\text{85}$), its lead byte announcing the width before the payload begins. A register file holding text therefore packs characters end to end - one byte each for the 95 printable ASCII codes, three for wide code points - and the unpacking rule is pure position: read the lead byte\'s shape, then count what follows.' },
+  { kind: 'para', text: 'Every copy and pack in this seat is, physically, an event on wires, and seat 1.7 opens the machinery that makes such events lawful. A register\'s flip-flops hold $10110101$ as eight pairs of voltage levels; the logic families of the next seat guarantee those levels with noise margins of $0.4$ V per side for TTL and $1.45$ V for CMOS, so the pattern survives the trip from R to R2 intact - seat 1.5\'s fear of the flipped bit, answered in volts. The transfer happens on a clock tick: a $1\\,\\text{MHz}$ tick is $1\\,\\mu\\text{s}$, a $2\\,\\text{MHz}$ micro-cycle is $500\\,\\text{ns}$, and a 12-gate path at $8\\,\\text{ns}$ per gate spends $96\\,\\text{ns}$ of that budget - all numbers waiting one seat ahead, pinned and priced. The codes of this lesson are the *what*; the electronics of the next one is the *how*.' },
+  { kind: 'callout', tone: 'insight', title: 'One ledger for the seat', text: 'Three habits leave this seat. Audit codes by census, never by arithmetic: 16 states for 10 digits means 1010-1111 are category errors, and a raw BCD sum of 1111 is the trigger for the +6 repair, not a verdict to ignore. Trust the boundary that moves one bit: Gray\'s single-step ordering bounds any encoder misread to one count, and $g_i = b_{i+1} \\oplus b_i$ converts both ways with nothing lost. Say what a transfer copies: the pattern, all bits at once, source intact - $R2 \\leftarrow R$ leaves both registers at $181$, and $\\text{0x434F4445}$ unpacks byte by byte to C, O, D, E. Everything else in the seat is bookkeeping around those three.' },
 ]
 
 
@@ -3927,13 +4135,43 @@ export const blocks17c: Block[] = [
       ],
     },
   ] },
+
+  // --- Top-up enrichment (retry pass): appended after quiz/exercises per the
+  // part-dld11-c / part-dld12-c precedent. Pure addition; no existing block touched.
+
+  { kind: 'heading', text: 'The Unit Recounted: Subtraction, Rows, and Nanoseconds' },
+  { kind: 'para', text: 'Run the unit\'s central computation once more, this time aloud, because the skill is a subtraction you can say in one breath. Read the TTL rows: a receiver reads LOW up to $\\text{VIL}_{\\max} = 0.8$ V and the driver\'s worst LOW is $\\text{VOL}_{\\max} = 0.4$ V, so $\\text{NM}_L = 0.8 - 0.4 = 0.4$ V; the driver guarantees $\\text{VOH}_{\\min} = 2.4$ V and the receiver demands $\\text{VIH}_{\\min} = 2.0$ V, so $\\text{NM}_H = 2.4 - 2.0 = 0.4$ V. Now the CMOS rows, same sentence: $1.5 - 0.05 = 1.45$ V low and $4.95 - 3.5 = 1.45$ V high. Four numbers per family, two subtractions, one verdict — and the verdict is comparative, since $1.45$ V is roughly $3.6 \\times$ TTL\'s $0.4$ V. Every margin question on every datasheet this shelf will ever show you is that sentence with different fill-ins.' },
+  { kind: 'para', text: 'The six output rows are the unit\'s vocabulary, and they repay recitation as words rather than another drawing. AND is $0001$ — one only when both inputs are one; OR is $0111$ — one when at least one speaks; NAND $1110$ and NOR $1000$ are those answers with every cell flipped, which is what makes each of them universal, able to build any circuit from copies of itself. XOR $0110$ says "different" and XNOR $1001$ says "equal" — the detectors behind seat 1.5\'s parity bit and every comparison the Computer Organization book will run. Sixteen two-input tables exist in principle ($2^4$ output cells, each freely 0 or 1); these six earned names because they are the comparisons designers actually say aloud, and the inventory below is the whole stock.' },
+  { kind: 'list', items: [
+    'AND — 0001: one only when both inputs are one',
+    'OR — 0111: one when at least one input is one',
+    'NAND — 1110: the AND row inverted; universal on its own',
+    'NOR — 1000: the OR row inverted; universal on its own',
+    'XOR — 0110: one when the inputs differ',
+    'XNOR — 1001: one when the inputs agree',
+    'NOT — $1 \\to 0$, $0 \\to 1$: the one-input flip every inverting gate contains',
+  ] },
+  { kind: 'para', text: 'Timing prices the same way — by saying the arithmetic out loud. A chain of 12 gates at $8\\,\\text{ns}$ apiece holds a signal back $12 \\times 8\\,\\text{ns} = 96\\,\\text{ns}$: twelve additions, one budget, and the clock period must clear it. The $2\\,\\text{MHz}$ micro-cycle allots $500\\,\\text{ns}$ per beat, so the chain settles inside one beat with room to spare; and a $2^{16}$ counter fed from a $1\\,\\text{MHz}$ clock advances once per $1\\,\\mu\\text{s}$, sweeping its $65{,}536$ states in $65.536\\,\\text{ms}$. Three computations, three sentences — and the timing chapters of the Computer Organization shelf are foreshadowed exactly: every datapath action will be priced like the chain, and every timer built like the counter.' },
+  { kind: 'example', title: 'Illustration 4. Say the margins aloud, then spend them on the family comparison.', steps: [
+    'Take the TTL rows: $\\text{VIL}_{\\max} = 0.8$ V, $\\text{VOL}_{\\max} = 0.4$ V, $\\text{VOH}_{\\min} = 2.4$ V, $\\text{VIH}_{\\min} = 2.0$ V.',
+    'So, aloud: the low margin is $0.8 - 0.4 = 0.4$ V and the high margin is $2.4 - 2.0 = 0.4$ V — the driver\'s worst minus the receiver\'s strictest, on both levels.',
+    'Now, the CMOS rows in the same breath: $1.5 - 0.05 = 1.45$ V and $4.95 - 3.5 = 1.45$ V.',
+    'Check the spend: $1.45 / 0.4 \\approx 3.6$ on margins, fan-out $50$ against $10$, static power $10\\,\\text{nW}$ against $10\\,\\text{mW}$ — a million-to-one.',
+    'Hence four datasheet numbers per family price both safety (margins) and capacity (fan-out, power): the whole family trade in one spoken breath.',
+  ], answer: 'TTL margins 0.4 V on both levels; CMOS 1.45 V on both; CMOS wins margins about 3.6x, fan-out 50 vs 10, static power a million-to-one.' },
+
+  { kind: 'heading', text: 'Interfacing Again, the Shadow Again, the Shelf Ahead' },
+  { kind: 'para', text: 'The interfacing audit compresses to the same spoken arithmetic, taken in two directions. TTL driving CMOS: the low level passes, $0.4$ V against a $1.5$ V ceiling with $1.5 - 0.4 = 1.1$ V to spare; the high level fails, $2.4$ V against a $3.5$ V demand — $1.1$ V short, inside the indeterminate band — and one pull-up resistor to $+5$ V repairs exactly the failing level. CMOS driving TTL: both voltage margins pass wide, $0.8 - 0.05 = 0.75$ V low and $4.95 - 2.0 = 2.95$ V high, and the limit is current, since TTL inputs draw what a small CMOS output stage cannot source indefinitely. Each direction fails precisely where the other passed — voltage one way, current the other. A designer who can say those two sentences aloud has already audited the interface.' },
+  { kind: 'para', text: 'The honest boundary stays honest under repetition. The 8-bit converter of seat 1.1 still resolves a 5 V swing in $2^8 = 256$ steps of $19.531$ mV, so quantization keeps an analog residue at the digital world\'s own front door, whatever the datasheet promises. Rise time still climbs real edges through the indeterminate band; ground bounce still lifts shared grounds while many outputs switch at once; metastability still waits in the flip-flop\'s setup/hold window — the one failure no margin excludes, only renders improbable. The unit\'s entire method — $0.4$ V or $1.45$ V of margin, clock periods that clear the critical path — is engineering *around* the physics, never the physics repealed. Naming the shadow each time a margin is priced is what keeps the pricing honest.' },
+  { kind: 'para', text: 'What carries forward is a habit: price time in periods and capacity in states. $T = 1/f$ turned $1\\,\\text{kHz}$ into $1\\,\\text{ms}$ and $1\\,\\text{MHz}$ into $1\\,\\mu\\text{s}$; the same reciprocal turns any Computer Organization clock into a beat budget, and the $65.536\\,\\text{ms}$ sweep of the $2^{16}$ counter at $1\\,\\text{MHz}$ is the seed of every timer, watchdog, and baud-rate divider that shelf builds. Seat 1.6\'s register transfers ride exactly these ticks; chapter 2 turns the six rows into axioms and proves NAND and NOR universal; the datapath assembles from there. The vocabulary inventory, the spoken subtractions, and the priced chains are the kit you carry through the door.' },
+  { kind: 'callout', tone: 'exam', title: 'The exam pattern, spoken', text: 'Four sentences answer most of what this unit asks. The margin is the driver\'s worst minus the receiver\'s strictest: $0.4$ V and $0.4$ V for TTL, $1.45$ V and $1.45$ V for CMOS. The chain costs its stages added: $12 \\times 8\\,\\text{ns} = 96\\,\\text{ns}$, cleared by the $500\\,\\text{ns}$ beat of a $2\\,\\text{MHz}$ clock. The family trade is read by ratio: fan-out $50$ against $10$, static power $10\\,\\text{nW}$ against $10\\,\\text{mW}$. The interface fails where the subtraction says it fails: TTL\'s $2.4$ V falls $1.1$ V short of CMOS\'s $3.5$ V until a pull-up lifts it. Say them in order and move on.' },
 ]
 
 
 export const blocks1Rc: Block[] = [
   { kind: 'heading', text: 'The Electronics Floor, Recalled' },
-  { kind: 'para', text: 'The unit closed by grounding every abstraction in voltages you can measure. Seat 1.7&#39;s datasheet arithmetic is two lines: TTL guarantees its input low below 0.8 V and its output low above no more than 0.4 V, so the low noise margin is $0.8 - 0.4 = 0.4$ V; the high side prices the same, $2.4 - 2.0 = 0.4$ V. CMOS at 10 percent rails swings far wider: $1.5 - 0.05 = 1.45$ V low and $4.95 - 3.5 = 1.45$ V high &#8212; three and a half times the margin, which is the quantitative reason CMOS shrugs at the noise TTL sweats over.' },
-  { kind: 'para', text: 'The gate layer sits on those margins, and its entire content is six pinned rows: AND answers 0001, OR 0111, NAND 1110, NOR 1000, XOR 0110, XNOR 1001 across inputs 00, 01, 10, 11 &#8212; with NOT turning 1 into 0 and 0 into 1. Timing layered on top: a 1 kHz clock ticks every 1 ms and 1 MHz every 1 us; twelve gates at 8 ns each chain into 96 ns, comfortably inside the 500 ns micro-cycle a 2 MHz clock allots; and a $2^{16}$ counter fed at 1 MHz wraps every 0.065536 s &#8212; 65.536 ms, the same $2^{16}$ census seat 1.1 pinned as 65,536.' },
+  { kind: 'para', text: 'The unit closed by grounding every abstraction in voltages you can measure. Seat 1.7’s datasheet arithmetic is two lines: TTL guarantees its input low below 0.8 V and its output low above no more than 0.4 V, so the low noise margin is $0.8 - 0.4 = 0.4$ V; the high side prices the same, $2.4 - 2.0 = 0.4$ V. CMOS at 10 percent rails swings far wider: $1.5 - 0.05 = 1.45$ V low and $4.95 - 3.5 = 1.45$ V high — three and a half times the margin, which is the quantitative reason CMOS shrugs at the noise TTL sweats over.' },
+  { kind: 'para', text: 'The gate layer sits on those margins, and its entire content is six pinned rows: AND answers 0001, OR 0111, NAND 1110, NOR 1000, XOR 0110, XNOR 1001 across inputs 00, 01, 10, 11 — with NOT turning 1 into 0 and 0 into 1. Timing layered on top: a 1 kHz clock ticks every 1 ms and 1 MHz every 1 us; twelve gates at 8 ns each chain into 96 ns, comfortably inside the 500 ns micro-cycle a 2 MHz clock allots; and a $2^{16}$ counter fed at 1 MHz wraps every 0.065536 s — 65.536 ms, the same $2^{16}$ census seat 1.1 pinned as 65,536.' },
   { kind: 'table', caption: 'The family scoreboard, recalled: margins, drive, power and the timing witnesses.', head: ['property', 'TTL 74xx', 'CMOS CD4000 / 74HC'], rows: [
     ['noise margins', 'NM_L 0.4 V, NM_H 0.4 V', 'NM_L 1.45 V, NM_H 1.45 V'],
     ['fan-out (same family)', '10 inputs', '50 inputs'],
@@ -3941,92 +4179,143 @@ export const blocks1Rc: Block[] = [
     ['gate-chain witness', '12 gates at 8 ns = 96 ns', 'same chain, inside the 500 ns micro-cycle'],
     ['counter witness', '2^16 at 1 MHz wraps 65.536 ms', 'identical arithmetic'],
   ] },
-  { kind: 'para', text: 'Interfacing closed the loop with a warning worth keeping: TTL&#39;s $V_{OH}$ of 2.4 V cannot satisfy CMOS&#39;s $V_{IH}$ of 3.5 V &#8212; a 1.1 V deficit that a pull-up resistor repairs &#8212; while the reverse direction passes on margins but pays in sourcing current, which caps fan-out below the datasheet&#39;s 50. And the analog shadow keeps its claim: the 8-bit converter&#39;s 19.531 mV step, rise times, ground bounce and the flip-flop&#39;s forbidden window are all seats 1.1 and 1.7 agreeing that the clean two-level world is a *managed* approximation, priced and defended, not granted.' },
+  { kind: 'para', text: 'Interfacing closed the loop with a warning worth keeping: TTL’s $V_{OH}$ of 2.4 V cannot satisfy CMOS’s $V_{IH}$ of 3.5 V — a 1.1 V deficit that a pull-up resistor repairs — while the reverse direction passes on margins but pays in sourcing current, which caps fan-out below the datasheet’s 50. And the analog shadow keeps its claim: the 8-bit converter’s 19.531 mV step, rise times, ground bounce and the flip-flop’s forbidden window are all seats 1.1 and 1.7 agreeing that the clean two-level world is a *managed* approximation, priced and defended, not granted.' },
   { kind: 'heading', text: 'The Self-Test and the Bridge' },
-  { kind: 'para', text: 'The honest audit is a checklist, not a feeling. Each item below is a skill the unit taught and the exercises beneath will exercise; pass every one cold &#8212; no notes, no peeking at the seats &#8212; and unit 1 is genuinely yours.' },
+  { kind: 'para', text: 'The honest audit is a checklist, not a feeling. Each item below is a skill the unit taught and the exercises beneath will exercise; pass every one cold — no notes, no peeking at the seats — and unit 1 is genuinely yours.' },
   { kind: 'list', marker: 'decimal', items: [
     'State the two-level trade and compute a noise margin or an ADC step from the census.',
     'Run both conversion ladders and verify by the check-back; regroup binary into octal and hex.',
-    'Form r&#39;s complements in any base, subtract by adding, and detect overflow by its signature.',
+    'Form r’s complements in any base, subtract by adding, and detect overflow by its signature.',
     'Encode and decode an IEEE 754 single by hand, naming sign, biased exponent and fraction.',
     'Compute parity, measure a Hamming distance, and decode a (7,4) word by its syndrome.',
     'Encode and add in BCD with the +6 law; convert binary to Gray and back.',
     'Pack characters into a register and explain what a transfer copies.',
     'Read a logic-family datasheet: margins, fan-out, power, a gate-chain delay, a counter wrap.',
   ] },
-  { kind: 'para', text: 'The bridge ahead is short and strong. Chapter 2, **Boolean Algebra and Logic Gates**, takes the six truth tables of seat 1.7 and does something remarkable: it turns them into an algebra. AND becomes multiplication on the set {0, 1}, XOR becomes addition mod 2, NAND and NOR become universal actors from which every other gate is built, and identities like absorption and De Morgan&#39;s laws let a circuit be *simplified on paper* before a single transistor is priced. Unit 1 gave you the spelling; chapter 2 gives you the grammar.' },
+  { kind: 'para', text: 'The bridge ahead is short and strong. Chapter 2, **Boolean Algebra and Logic Gates**, takes the six truth tables of seat 1.7 and does something remarkable: it turns them into an algebra. AND becomes multiplication on the set {0, 1}, XOR becomes addition mod 2, NAND and NOR become universal actors from which every other gate is built, and identities like absorption and De Morgan’s laws let a circuit be *simplified on paper* before a single transistor is priced. Unit 1 gave you the spelling; chapter 2 gives you the grammar.' },
   { kind: 'example',
     title: 'Illustration 3. The gate rows are algebra in disguise',
     steps: [
-      'Take the AND row 0001 from the pins: it is exactly the multiplication table of {0, 1} &#8212; $0 \\cdot 0 = 0$, $0 \\cdot 1 = 0$, $1 \\cdot 1 = 1$.',
-      'Now, read XOR&#39;s row 0110 as addition modulo 2: $0 \\oplus 0 = 0$, $0 \\oplus 1 = 1$, $1 \\oplus 0 = 1$, $1 \\oplus 1 = 0$ &#8212; the same XOR seat 1.5 used for parity and seat 1.6 for Gray conversion.',
+      'Take the AND row 0001 from the pins: it is exactly the multiplication table of {0, 1} — $0 \\cdot 0 = 0$, $0 \\cdot 1 = 0$, $1 \\cdot 1 = 1$.',
+      'Now, read XOR’s row 0110 as addition modulo 2: $0 \\oplus 0 = 0$, $0 \\oplus 1 = 1$, $1 \\oplus 0 = 1$, $1 \\oplus 1 = 0$ — the same XOR seat 1.5 used for parity and seat 1.6 for Gray conversion.',
       'So, the connection: one operation table served arithmetic (parity, Gray), and chapter 2 will serve simplification (theorems over the same table).',
-      'Now, check the universality claim is plausible: NAND&#39;s row 1110 is AND&#39;s row 0001 inverted &#8212; so NOT exists already, and NOT + NAND can compose AND and OR.',
+      'Now, check the universality claim is plausible: NAND’s row 1110 is AND’s row 0001 inverted — so NOT exists already, and NOT + NAND can compose AND and OR.',
       'Hence the bridge holds: the algebra of chapter 2 is not new hardware, it is new *license* over the rows you already know.',
     ],
-    answer: 'AND = multiply on {0,1}, XOR = add mod 2, NAND = inverted AND &#8212; chapter 2&#39;s algebra operates on seat 1.7&#39;s pinned rows.' },
+    answer: 'AND = multiply on {0,1}, XOR = add mod 2, NAND = inverted AND — chapter 2’s algebra operates on seat 1.7’s pinned rows.' },
   { kind: 'quiz', title: 'Check yourself', items: [
-    { q: 'Re-running the division ladder on $(725)_{10}$, which stopping rule and resulting width are correct?', options: ['stop when the remainder is 0; 10 bits', 'stop after exactly 10 divisions; 10 bits', 'stop when the remainder repeats; 12 bits', 'stop when the quotient reaches 0; 10 bits', 'stop when the quotient is odd; 9 bits'], answer: 3, explain: 'The integer ladder divides while the quotient is nonzero; the last division $1 \\div 2$ leaves quotient 0 and remainder 1, and the upward read gives $(1011010101)_2$ &#8212; 10 bits because $2^9 = 512 \\le 725 < 2^{10}$. (a) is the classic slip: a remainder of 0 can appear mid-ladder and is never the stop signal; (b) counts a coincidence &#8212; ten divisions happen to occur here, but the rule is the zero quotient, and "exactly 10" fails for 183 (8 divisions); (c) belongs to the fraction ladder, where repetition is the honest outcome; (e) reads a property nothing in the ladder tracks.' },
-    { q: 'Sign-extending $-5$ from 4 bits $(1011)_2$ to 8 bits gives:', options: ['$(00001011)_2$', '$(10001011)_2$', '$(11110101)_2$', 'it cannot be extended', '$(11111011)_2$'], answer: 4, explain: 'Two&#39;s-complement extension copies the sign bit into every new cell: 1011 &#8594; 11111011, which still reads $-5$ (the byte weighs $-128 + 64 + 32 + 16 + 8 + 2 + 1 = -5$) &#8212; so (e) is right. (a) is zero-extension, which flips the value to $+11$; (b) keeps the old sign cell but zero-fills the rest, reading $-117$ &#8212; neither the rule nor the value; (c) inverts the extended bits, reading $-11$; (d) is false &#8212; two&#39;s complement is exactly the encoding where extension is always defined, as seat 1.3&#39;s pinned witness $(1011) \\to (11111011)$ shows.' },
-    { q: 'The one-ulp witness, recalled bit-exact: what does $0.1 + 0.2$ store as a double?', options: ['exactly 0.3', '0x3FD3333333333334 &#8212; one ulp above 0.3', "0x3FD3333333333333 &#8212; identical to 0.3's encoding", 'NaN from the rounding', '0x3FC999999999999A &#8212; the sum collapsed toward 0.2'], answer: 1, explain: 'The rounded sum lands at 0x3FD3333333333334 while 0.3 itself encodes as 0x3FD3333333333333 &#8212; adjacent doubles, which is why the printed residue $0.1 + 0.2 - 0.3$ is $6 \\times 10^{-17}$, not zero &#8212; so (b) is right. (a) is the equality myth seat 1.4 dismantled; (c) would make the residue exactly zero &#8212; also a myth; (d) is impossible &#8212; nothing here is not-a-number; (e) is 0.2&#39;s own encoding, a pattern the sum never visits.' },
-    { q: 'A received Hamming(7,4) word reads 1111001, and the syndrome walk computes $s_1 = 1$, $s_2 = 1$, $s_4 = 0$. What is the corrected codeword and its data?', options: ['1101001 with data 0001', '1111111 with data 1111', '0110011 with data 1011', '1111001 &#8212; no error, syndrome zero', '1100001 with data 0001'], answer: 0, explain: 'The syndrome $s_4 s_2 s_1 = 011_2 = 3$ names position 3; flipping it turns 1111001 into 1101001 &#8212; the pinned codeword for data 0001 &#8212; and data positions 3, 5, 6, 7 read 0001. (b) and (c) are the codewords of 1111 and 1011, different data entirely; (d) misreads a nonzero syndrome as clean &#8212; syndrome zero is the no-error verdict, and 011 is not zero; (e) flips the wrong cell (position 5), leaving the syndrome nonzero.' },
-    { q: 'A 12-gate chain runs at 8 ns per gate inside a micro-cycle clocked at 2 MHz. What is the honest verdict?', options: ['96 ns exceeds the micro-cycle &#8212; the chain fails', '96 ns fills the period with no headroom', '96 ns fits &#8212; under 20 percent of the 500 ns period', 'the chain actually needs 960 ns', 'the timing cannot be priced from the pins'], answer: 2, explain: 'Twelve gates at 8 ns chain to $12 \\times 8 = 96$ ns; a 2 MHz clock allots $1/2{,}000{,}000 = 500$ ns per micro-cycle; $96 < 500$ with roughly 80 percent headroom. (a) inverts the comparison; (b) would need 96 = 500, absurd; (d) multiplies by ten &#8212; that is ten chains, not one; (e) is false &#8212; both numbers are pinned, 96 ns and 500 ns, and their quotient is the whole verdict.' },
+    { q: 'Re-running the division ladder on $(725)_{10}$, which stopping rule and resulting width are correct?', options: ['stop when the remainder is 0; 10 bits', 'stop after exactly 10 divisions; 10 bits', 'stop when the remainder repeats; 12 bits', 'stop when the quotient reaches 0; 10 bits', 'stop when the quotient is odd; 9 bits'], answer: 3, explain: 'The integer ladder divides while the quotient is nonzero; the last division $1 \\div 2$ leaves quotient 0 and remainder 1, and the upward read gives $(1011010101)_2$ — 10 bits because $2^9 = 512 \\le 725 < 2^{10}$. (a) is the classic slip: a remainder of 0 can appear mid-ladder and is never the stop signal; (b) counts a coincidence — ten divisions happen to occur here, but the rule is the zero quotient, and "exactly 10" fails for 183 (8 divisions); (c) belongs to the fraction ladder, where repetition is the honest outcome; (e) reads a property nothing in the ladder tracks.' },
+    { q: 'Sign-extending $-5$ from 4 bits $(1011)_2$ to 8 bits gives:', options: ['$(00001011)_2$', '$(10001011)_2$', '$(11110101)_2$', 'it cannot be extended', '$(11111011)_2$'], answer: 4, explain: 'Two’s-complement extension copies the sign bit into every new cell: 1011 → 11111011, which still reads $-5$ (the byte weighs $-128 + 64 + 32 + 16 + 8 + 2 + 1 = -5$) — so (e) is right. (a) is zero-extension, which flips the value to $+11$; (b) keeps the old sign cell but zero-fills the rest, reading $-117$ — neither the rule nor the value; (c) inverts the extended bits, reading $-11$; (d) is false — two’s complement is exactly the encoding where extension is always defined, as seat 1.3’s pinned witness $(1011) \\to (11111011)$ shows.' },
+    { q: 'The one-ulp witness, recalled bit-exact: what does $0.1 + 0.2$ store as a double?', options: ['exactly 0.3', '0x3FD3333333333334 — one ulp above 0.3', "0x3FD3333333333333 — identical to 0.3's encoding", 'NaN from the rounding', '0x3FC999999999999A — the sum collapsed toward 0.2'], answer: 1, explain: 'The rounded sum lands at 0x3FD3333333333334 while 0.3 itself encodes as 0x3FD3333333333333 — adjacent doubles, which is why the printed residue $0.1 + 0.2 - 0.3$ is $6 \\times 10^{-17}$, not zero — so (b) is right. (a) is the equality myth seat 1.4 dismantled; (c) would make the residue exactly zero — also a myth; (d) is impossible — nothing here is not-a-number; (e) is 0.2’s own encoding, a pattern the sum never visits.' },
+    { q: 'A received Hamming(7,4) word reads 1111001, and the syndrome walk computes $s_1 = 1$, $s_2 = 1$, $s_4 = 0$. What is the corrected codeword and its data?', options: ['1101001 with data 0001', '1111111 with data 1111', '0110011 with data 1011', '1111001 — no error, syndrome zero', '1100001 with data 0001'], answer: 0, explain: 'The syndrome $s_4 s_2 s_1 = 011_2 = 3$ names position 3; flipping it turns 1111001 into 1101001 — the pinned codeword for data 0001 — and data positions 3, 5, 6, 7 read 0001. (b) and (c) are the codewords of 1111 and 1011, different data entirely; (d) misreads a nonzero syndrome as clean — syndrome zero is the no-error verdict, and 011 is not zero; (e) flips the wrong cell (position 5), leaving the syndrome nonzero.' },
+    { q: 'A 12-gate chain runs at 8 ns per gate inside a micro-cycle clocked at 2 MHz. What is the honest verdict?', options: ['96 ns exceeds the micro-cycle — the chain fails', '96 ns fills the period with no headroom', '96 ns fits — under 20 percent of the 500 ns period', 'the chain actually needs 960 ns', 'the timing cannot be priced from the pins'], answer: 2, explain: 'Twelve gates at 8 ns chain to $12 \\times 8 = 96$ ns; a 2 MHz clock allots $1/2{,}000{,}000 = 500$ ns per micro-cycle; $96 < 500$ with roughly 80 percent headroom. (a) inverts the comparison; (b) would need 96 = 500, absurd; (d) multiplies by ten — that is ten chains, not one; (e) is false — both numbers are pinned, 96 ns and 500 ns, and their quotient is the whole verdict.' },
   ] },
   { kind: 'exercises', title: 'Exercises', sets: [
     { level: 'L1', questions: [
       { q: 'Compute the even-parity and odd-parity bits for the byte 0x35 = 00110101.', solution: [
-        'Take the byte 00110101 and count its ones: positions with 1 are $b_5, b_3, b_2, b_0$ &#8212; four ones, the pinned count.',
-        'So, even parity makes the total even: $4$ is already even, so the even-parity bit is 0 (total 4, even &#8212; the pinned verdict).',
-        'Now, odd parity makes the total odd: $4 + 1 = 5$, so the odd-parity bit is 1 (total 5, odd &#8212; pinned).',
-        'Check: the two bits must always differ &#8212; 0 and 1 here, as the pins show for every byte with an even one-count.',
+        'Take the byte 00110101 and count its ones: positions with 1 are $b_5, b_3, b_2, b_0$ — four ones, the pinned count.',
+        'So, even parity makes the total even: $4$ is already even, so the even-parity bit is 0 (total 4, even — the pinned verdict).',
+        'Now, odd parity makes the total odd: $4 + 1 = 5$, so the odd-parity bit is 1 (total 5, odd — pinned).',
+        'Check: the two bits must always differ — 0 and 1 here, as the pins show for every byte with an even one-count.',
         'Hence 0x35 ships as 0 00110101 under even parity and 1 00110101 under odd parity.',
       ], answer: 'even-parity bit 0, odd-parity bit 1' },
       { q: 'Add the digits 8 and 9 in BCD and apply the correction law.', solution: [
         'Take the pinned digit codes: $8 \\to 1000$ and $9 \\to 1001$.',
-        'So, the raw binary add: $1000 + 1001 = 1\\,0001$ &#8212; a carry leaves the nibble, trigger B of the +6 law.',
+        'So, the raw binary add: $1000 + 1001 = 1\\,0001$ — a carry leaves the nibble, trigger B of the +6 law.',
         'Now, repair: nibble $0001 + 0110 = 0111$; the carry 1 stands for the tens decade.',
-        'Now, read back: decades 1 and 7 spell $17$ &#8212; exactly $8 + 9$, the pinned witness.',
-        'Check: the repaired nibble 0111 is legal (0000&#8211;1001), and the decimal reading matches the binary sum $17$. Hence the law closed the gap.',
+        'Now, read back: decades 1 and 7 spell $17$ — exactly $8 + 9$, the pinned witness.',
+        'Check: the repaired nibble 0111 is legal (0000–1001), and the decimal reading matches the binary sum $17$. Hence the law closed the gap.',
       ], answer: '1000+1001 = 1 0001, +0110 gives 0001 0111 = 17' },
     ] },
     { level: 'L2', questions: [
-      { q: 'Using 10&#39;s complement arithmetic on four digits, compute $4520 - 8340$ and state the sign of the result.', solution: [
-        'Take the subtrahend&#39;s 10&#39;s complement: $10^4 - 8340 = 1660$.',
-        'So, add: $4520 + 1660 = 6180$ &#8212; no end carry appears.',
+      { q: 'Using 10’s complement arithmetic on four digits, compute $4520 - 8340$ and state the sign of the result.', solution: [
+        'Take the subtrahend’s 10’s complement: $10^4 - 8340 = 1660$.',
+        'So, add: $4520 + 1660 = 6180$ — no end carry appears.',
         'Now, read the verdict: no carry means the true result is negative; its magnitude is $10^4 - 6180 = 3820$.',
-        'Now, check the sign against ordinary arithmetic: $4520 - 8340 = -3820$ &#8212; the pinned witness, negative as diagnosed.',
+        'Now, check the sign against ordinary arithmetic: $4520 - 8340 = -3820$ — the pinned witness, negative as diagnosed.',
         'Hence $4520 - 8340 = -(3820)$, and the complement machine reported it by refusing the carry.',
-      ], answer: '-3820 (no end carry &#8594; negative result)' },
+      ], answer: '-3820 (no end carry → negative result)' },
       { q: 'Encode $-110.75$ as an IEEE 754 single by hand, field by field.', solution: [
-        'Take the magnitude into binary: $110.75 = 1101110.11_2$ &#8212; the pinned expansion.',
-        'So, normalize: $1101110.11 = 1.10111011 \\times 2^6$ &#8212; the binary point walks six places left.',
+        'Take the magnitude into binary: $110.75 = 1101110.11_2$ — the pinned expansion.',
+        'So, normalize: $1101110.11 = 1.10111011 \\times 2^6$ — the binary point walks six places left.',
         'Now, the sign bit: negative, so $s = 1$.',
-        'Now, the exponent field: $6 + 127 = 133 = 10000101_2$ &#8212; the bias 127 doing its pinned work.',
-        'Now, the fraction: the mantissa after the leading 1 is 10111011, padded to 23 bits &#8212; 10111011000000000000000.',
-        'Check: assemble $1\\,10000101\\,10111011000000000000000$; regrouping in fours gives 1100 0010 1101 1101 1000... = 0xC2DD8000 &#8212; the pinned hex.',
+        'Now, the exponent field: $6 + 127 = 133 = 10000101_2$ — the bias 127 doing its pinned work.',
+        'Now, the fraction: the mantissa after the leading 1 is 10111011, padded to 23 bits — 10111011000000000000000.',
+        'Check: assemble $1\\,10000101\\,10111011000000000000000$; regrouping in fours gives 1100 0010 1101 1101 1000... = 0xC2DD8000 — the pinned hex.',
         'Hence $-110.75$ stores as 0xC2DD8000, every field accounted for.',
       ], answer: '0xC2DD8000 (sign 1, exponent field 133, fraction 10111011000...0)' },
     ] },
     { level: 'L3', questions: [
       { q: 'A Hamming(7,4) receiver takes the word 1111001. Decode it: find the syndrome, correct the word, and read the data.', figures: [{ caption: 'The syndrome walk: parity votes 1, 1, 0 name position 3; the flip restores 1101001 with data 0001.', svg: cf1RHammingSvg() }], solution: [
-        'Take the received word into its positions: $p_1 = 1, p_2 = 1, d_3 = 1, p_4 = 1, d_5 = 0, d_6 = 0, d_7 = 1$ &#8212; note $d_3$ arrived as 1, but no legal codeword for data 0001 looks like this.',
+        'Take the received word into its positions: $p_1 = 1, p_2 = 1, d_3 = 1, p_4 = 1, d_5 = 0, d_6 = 0, d_7 = 1$ — note $d_3$ arrived as 1, but no legal codeword for data 0001 looks like this.',
         'So, vote the parity circles: $s_1 = 1 \\oplus 1 \\oplus 0 \\oplus 1 = 1$ (positions 1, 3, 5, 7); $s_2 = 1 \\oplus 1 \\oplus 0 \\oplus 1 = 1$ (positions 2, 3, 6, 7); $s_4 = 1 \\oplus 0 \\oplus 0 \\oplus 1 = 0$ (positions 4, 5, 6, 7).',
-        'Now, read the syndrome: $s_4 s_2 s_1 = 011_2 = 3$ &#8212; position 3 is guilty, and the pins promise the syndrome equals the position.',
-        'Now, correct: flip position 3 &#8212; $1111001 \\to 1101001$, the pinned codeword for data 0001.',
-        'Check: re-vote on 1101001 gives $s_1 = s_2 = s_4 = 0$ &#8212; clean; and the word sits in the pinned set (0000&#8594;0000000, 0001&#8594;1101001, 1011&#8594;0110011, 1111&#8594;1111111).',
+        'Now, read the syndrome: $s_4 s_2 s_1 = 011_2 = 3$ — position 3 is guilty, and the pins promise the syndrome equals the position.',
+        'Now, correct: flip position 3 — $1111001 \\to 1101001$, the pinned codeword for data 0001.',
+        'Check: re-vote on 1101001 gives $s_1 = s_2 = s_4 = 0$ — clean; and the word sits in the pinned set (0000→0000000, 0001→1101001, 1011→0110011, 1111→1111111).',
         'Hence the corrected codeword is 1101001 and the delivered data is 0001.',
       ], answer: 'syndrome 3; corrected word 1101001; data 0001' },
       { q: 'Run the full division ladder on $(725)_{10}$: produce the binary, verify by the check-back, then regroup to octal and hex.', figures: [{ caption: 'The ten-step ladder for 725: each row divides by 2, the bit column reads upward to 1011010101.', svg: cf1RConvertSvg() }], solution: [
         'Take 725 down the ladder: $725 \\to 362$ r 1, $362 \\to 181$ r 0, $181 \\to 90$ r 1, $90 \\to 45$ r 0, $45 \\to 22$ r 1, $22 \\to 11$ r 0, $11 \\to 5$ r 1, $5 \\to 2$ r 1, $2 \\to 1$ r 0, $1 \\to 0$ r 1.',
-        'So, read upward: $(1011010101)_2$ &#8212; ten bits, the pinned spelling.',
-        'Now, the check-back: weights under ones are $512 + 128 + 64 + 16 + 4 + 1 = 725$ &#8212; exact.',
-        'Now, regroup by threes from the right: 1 011 010 101 &#8594; $(1325)_8$, the pinned octal.',
-        'Now, regroup by fours: 1011 0101 01 &#8594; padded 10 1101 0101 &#8594; $(2\\text{D}5)_{16}$, the pinned hex.',
-        'Check: $(2\\text{D}5)_{16} = 2 \\cdot 256 + 13 \\cdot 16 + 5 = 512 + 208 + 5 = 725$ &#8212; all four spellings agree.',
+        'So, read upward: $(1011010101)_2$ — ten bits, the pinned spelling.',
+        'Now, the check-back: weights under ones are $512 + 128 + 64 + 16 + 4 + 1 = 725$ — exact.',
+        'Now, regroup by threes from the right: 1 011 010 101 → $(1325)_8$, the pinned octal.',
+        'Now, regroup by fours: 1011 0101 01 → padded 10 1101 0101 → $(2\\text{D}5)_{16}$, the pinned hex.',
+        'Check: $(2\\text{D}5)_{16} = 2 \\cdot 256 + 13 \\cdot 16 + 5 = 512 + 208 + 5 = 725$ — all four spellings agree.',
         'Hence $(725)_{10} = (1011010101)_2 = (1325)_8 = (2\\text{D}5)_{16}$, the full pinned round trip.',
       ], answer: '725 = 1011010101 in binary = (1325)8 = (2D5)16, check-back verified' },
     ] },
   ] },
+
+  // -------------------------------------------------------------------------
+  // House-bar top-up (task 2-d): review-shaped enrichment appended after the
+  // quiz and exercises blocks, per the part-dld12-c.ts canonical precedent
+  // (enrichment lives INSIDE the blocks array, after quiz/exercises: heading
+  // + paras + example + callout). Pure append — no existing block touched.
+  // PIN LAW: every number below is pinned in pins-dld1.txt or derived from it
+  // in one step, stated in prose. No figures, no new SVG builders, no new
+  // quiz/exercises items, no markdown.
+  // -------------------------------------------------------------------------
+  { kind: 'heading', text: 'The Pinned Witnesses, Re-read as One Story' },
+  { kind: 'para', text: 'Every seat left evidence behind, and the evidence is the fastest road back through the unit. This section re-reads the seven pinned witnesses in order, and for each it separates two things a review must never blur: what the seat *proved* — arithmetic checked against the pins, reproducible on paper — and what it merely *named*, an honest signpost toward work the unit deferred. The distinction is itself a review skill: an examiner asks what you can reproduce, a scholar asks what you only repeat, and the paragraphs below answer both questions for each seat in turn.' },
+  { kind: 'para', text: 'Seat 1.1 *proved* its pricing arithmetic outright. Two levels over a 5 V swing own 2.500 V of spacing against 0.500 V for ten levels — the 5:1 margin ratio — and under the illustrative Gaussian model with $\\sigma = 0.3$ V, the per-boundary misread probabilities were $3.091 \\times 10^{-5}$ against $4.047 \\times 10^{-1}$, a factor near $13{,}092$. The census priced wire bills the same honest way: 8 wires at two states carry 256 combinations, while 8 ten-level wires would carry 100,000,000 states to guard. What the seat only *named* was noise itself — the $\\sigma = 0.3$ V bell was declared for illustration, never measured on a real gate — and the ADC ladder (8 bits over 5 V, steps of 19.531 mV) priced resolution without measuring a converter. Seat 1.7 later paid that measurement debt in datasheet currency.' },
+  { kind: 'para', text: 'Seat 1.2 *proved* the spellings. The round trip $(183)_{10} = (10110111)_2 = (267)_8 = (\\text{B}7)_{16}$, the ten-bit ladder for 725, and the positional reading $(\\text{F2E9})_{16} = 62{,}185$ are all reproducible on demand, and the fraction ladder landed exactly where exactness was available: $(0.625)_{10} = (0.101)_2$ and $(101.101)_2 = 45/8$. It *proved* inexactness where exactness fails, too — $(0.4)_{10}$ walked twelve places and still left remainder $2/5$, a witness that some decimals never terminate in binary. What it only *named* was the boundary of that honesty: binary is exact for fractions whose denominators are powers of two — the pinned $(0.\\text{B}7)_{16} = 183/256$ sits exactly on that line — and approximate everywhere else. Naming the boundary was enough for unit 1; pricing what approximation *costs* became seat 1.4’s job.' },
+  { kind: 'para', text: 'Seat 1.3 *proved* that subtraction is addition wearing a complement. The witnesses run clean: $84 - 67$ became $84 + 189 = 273$ with the end carry discarded, leaving 17; $67 - 84$ became $67 + 172 = 239$ with no carry, read honestly as $-(256 - 239) = -17$; and the decimal machine agreed, $8340 + 5480 = 13{,}820$ discarding its carry to 3,820. It *proved* the cage as well: at width 8 the two’s-complement census holds $-128$ to $127$ — 256 patterns — with $-128$ living in exactly one encoding, 0x80, and the overflow signature demonstrated on demand ($64 + 64 = 0x80$, positive plus positive reading negative). What it only *named* was the machine that would run this arithmetic: the method was proved on paper bytes, the silicon adder that discards the carry belongs to later chapters, and the general overflow *theorem* behind the signature stayed a pattern of witnesses.' },
+  { kind: 'para', text: 'Seat 1.4 *proved* the packing craft on witnesses you can still rebuild. The small fraction normalizes to $1.01_2 \\times 2^{-3}$ and stores with exponent field 124 as 0x3E200000; the large one to $-1.10111011_2 \\times 2^{6}$ with field 133 as 0xC2DD8000; and the reverse drill unpacked 0x3E100000 back to 0.140625. It *proved* the format’s honesty the hard way — 0.1 and 0.2 each round upward, their sum lands on 0x3FD3333333333334 while 0.3 sits at 0x3FD3333333333333, one ulp apart, and the residue $0.1 + 0.2 - 0.3$ prints 0.00000000000000006. It *proved* the grain: epsilon is $2^{-23} \\approx 1.1920929 \\times 10^{-7}$ in a single, $2^{24} = 16{,}777{,}216$ is the last exact integer a single holds (16,777,217 rounds back down), and $2^{53}$ is where doubles give out. What it only *named* was the reserved territory — exponent fields 0 and 255, home to subnormals, infinities and NaN — pointed at, then bypassed.' },
+  { kind: 'para', text: 'Seat 1.5 *proved* protection at three depths. Parity: five pinned bytes drilled the count-the-ones reflex, 0x4F among them — 5 ones, so the even-parity bit is 1. Distance: the laws $d \\geq t + 1$ to detect and $d \\geq 2t + 1$ to correct were checked against a full census in which Hamming(7,4) holds 16 codewords of 128 at minimum distance 3, and the syndrome law — error at position 1 reads syndrome 1, position 3 reads 3, position 6 reads 6 — turned correction into a lookup. Economics: at BER $p = 10^{-3}$, the raw 7-bit word error of 0.006979 collapsed to $2.093 \\times 10^{-5}$, because the code repairs the at-most-one-wrong class it was built for (probability 0.999979). What it only *named* was everything past one-bit correction: distance 4’s SEC-DED and distance 5’s double correction appear in the census as capabilities without codes, and the CRC that Networks actually ships was named as the next shelf’s work.' },
+  { kind: 'para', text: 'Seat 1.6 *proved* labeling and its arithmetic. BCD: ten digits occupy sixteen 4-bit states, the six words 1010 through 1111 are orphans, and addition respects the decimal boundary only under the $+0110$ law — $7 + 8$ runs $0111 + 1000 = 1111$, invalid, then repairs to $1\\,0101$, read as 15; the carry case $8 + 9 = 17$ confirms the rule. Gray: all sixteen 4-bit values round-tripped clean in the census, and the 8-bit craft walk took 10110100 to binary 11011000, which is 216. Registers: ’CODE’ packs to 0x434F4445, and the pinned transfer copies value 181 from register R to R2, byte for byte, with no interpretation anywhere in the machinery. What it only *named* was storage beyond the single transfer — register files, memory hierarchies, and the Unicode territory past ASCII’s 128 codes, where the pinned witness U+0905 already costs three bytes (e0a485).' },
+  { kind: 'para', text: 'Seat 1.7 *proved* the floor in datasheet arithmetic. TTL’s four guarantees ($V_{IL}$ at 0.8 V, $V_{IH}$ at 2.0 V, $V_{OL}$ at 0.4 V, $V_{OH}$ at 2.4 V) yield noise margins of 0.4 V on both sides; CMOS’s yield 1.45 V on both sides — and the interfacing warning followed in one subtraction, TTL’s 2.4 V output falling 1.1 V short of CMOS’s 3.5 V input requirement. It *proved* timing by the same method: twelve gates at 8 ns chain to 96 ns inside the 500 ns micro-cycle of a 2 MHz clock, and a $2^{16}$ counter fed at 1 MHz wraps every 65.536 ms — seat 1.1’s census of 65,536 wearing a stopwatch. It *proved* the family choice with fan-out 10 against 50 and roughly 10 mW against 10 nW per gate. What it only *named* was the physics underneath: why transistors permit any threshold at all, and how rise times, ground bounce and the flip-flop’s forbidden window erode the clean fiction at speed — the datasheet reports guarantees; deriving them is the analog shelf’s job, and the unit ends exactly where that job begins.' },
+  { kind: 'heading', text: 'The Skills Inventory' },
+  { kind: 'para', text: 'A review earns its keep when it converts memory into inventory. The table below lists the unit’s eight flagship skills — the same rungs the ladder figure climbed in section 4 — and for each names the seat that taught it, one pinned witness that certifies it, and the downstream shelf that will assume it without re-teaching it. Read the last column as a promise about the future: nothing here is busywork, because every row is a prerequisite that a later course is counting on.' },
+  { kind: 'table', caption: 'The unit’s eight flagship skills, inventoried: the seat that taught each, one pinned witness that certifies it, and the shelf that assumes it without re-teaching it.', head: ['skill', 'seat', 'pinned witness', 'the shelf it feeds'], rows: [
+    ['price two levels against ten', '1.1', '5:1 spacing ratio; about 13,092x fewer misreads (model)', 'Computer Organization — every bus and register rides two-level signals'],
+    ['convert between bases and check back', '1.2', '(183)10 = (10110111)2 = (267)8 = (B7)16', 'Computer Organization — hex dumps and memory spellings'],
+    ['negate by complement, read signed bytes', '1.3', '180 → two’s complement 76 = (01001100)2; -128 = 0x80', 'Computer Organization — signed arithmetic; Cryptography — arithmetic mod 2^w'],
+    ['pack and unpack IEEE 754 words', '1.4', '0.15625 = 0x3E200000; 0.1+0.2 one ulp above 0.3', 'Computer Organization — the floating-point unit’s fields'],
+    ['complete a parity promise', '1.5', '0x4F: 5 ones → even-parity bit 1', 'Networks — serial links ship parity bits'],
+    ['decode a wounded word by syndrome', '1.5', 'error at position 3 → syndrome 3; 0001 → 1101001', 'Networks — error control; Computer Organization — ECC memory'],
+    ['label in codes, hold in registers', '1.6', '’CODE’ packed = 0x434F4445; BCD 7+8 needs +0110', 'Computer Organization — register transfers; Gray — encoders and counters'],
+    ['read a logic family’s datasheet', '1.7', 'NM 0.4 V (TTL) vs 1.45 V (CMOS); 96 ns chain', 'digital electronics; chapter 2 — the tables become an algebra'],
+  ] },
+  { kind: 'para', text: 'Two habits make the inventory stick. First, audit by witness rather than by feeling: for each row, reproduce the pinned number on paper before believing you own the skill — the complement of 180, the parity of 0x4F, the pack of CODE. Second, read the last column forward: the shelves do not re-teach any of this, they *spend* it — Computer Organization assumes you can read a hex dump and a signed byte, Networks assumes parity and distance already mean something to you, and Cryptography inherits the arithmetic of numbers that wrap. A row you cannot reproduce is not a memory lapse; it is a debt the later courses will collect with interest.' },
+  { kind: 'heading', text: 'The Cross-Seat Map' },
+  { kind: 'para', text: 'Follow the spelling chain first, because it is the unit’s longest seam. Seat 1.2’s census — $2^8 = 256$ patterns in a byte — is not just counting; seat 1.3 turns the same number into a *law*, the two’s complement of $N$ being $2^w - N$, and the pinned witness reads perfectly through it: $256 - 180 = 76$, the same byte the invert-and-add-one walk produces as $(01001100)_2$. Seat 1.4 then borrows the weights again for fractions: normalizing $0.15625$ to $1.01_2 \\times 2^{-3}$ is the point-moving craft of $(101.101)_2 = 45/8$ run in reverse, with the exponent field recording how far the point walked and the bias 127 translating the walk into a stored field. One skill — positional weighting — serves all three seats; what changes is only where the binary point is allowed to sit.' },
+  { kind: 'para', text: 'Follow the infrastructure chain second. Seat 1.1 priced the levels that make bits trustworthy; seat 1.6 put the bits in labeled places — a register holds 10110101 and reads as 181, and a transfer to R2 copies the same 181 bit for bit; seat 1.7 then drove those places with timed gates, twelve of them chaining to 96 ns inside a 500 ns micro-cycle. The counter witness closes the loop with the unit’s opening number: a $2^{16}$ counter fed at 1 MHz wraps every 65.536 ms, which is seat 1.1’s census value 65,536 ticking in real time. Even the character codes ride this chain: ASCII’s C, O, D and E pack into 0x434F4445, four bytes sitting in register cells whose voltages stay inside margins a datasheet guarantees.' },
+  { kind: 'para', text: 'Follow the protection chain third, and read it as one price list. Parity is the $d = 2$ purchase — one bit detects one flip — and the pinned pair $d(10100011, 00100011) = 1$ is exactly the wound word parity catches, since the wounded spelling carries 3 ones against the agreed even count. Hamming(7,4) is the $d = 3$ purchase: three parity bits wrapped around four data bits buy correction of one error per word, with the syndrome naming the guilty position outright. The economics priced what the purchases are *for*: at BER $p = 10^{-3}$ an unprotected 7-bit word is wrong with probability 0.006979, while after correction only the two-or-more-wrong class survives at $2.093 \\times 10^{-5}$. Detect cheap, correct dear, and let the distance laws set the bill — the arc from one sentinel bit to the sphere-packing bound $k \\leq n - \\log_2(n+1)$ is a single argument about spacing, which is seat 1.1’s idea wearing error-control clothes.' },
+  { kind: 'para', text: 'Run the three chains together and the unit compresses to two moves. The census move counts possibilities — $2^8$ byte patterns, $2^{16}$ counter states, 16 codewords in 128 — and every later number is that counting wearing a costume: ranges, field widths, wrap periods, code books. The spacing move separates what must never be confused — voltage levels, codewords at distance $d$, doubles a single ulp apart — and every guarantee the unit issued is that separation priced. Count, then space: those are the verbs, and the seven seats are their conjugations.' },
+  { kind: 'heading', text: 'The Honest Edges: What Unit 1 Did NOT Claim' },
+  { kind: 'para', text: 'The first honest edge is the one holding everything up: unit 1 never *proved* that two clean levels exist. Seat 1.1’s $13{,}092$-to-1 story is arithmetic inside a chosen model — the Gaussian sketch with $\\sigma = 0.3$ V was declared, not measured — and seat 1.7’s TTL and CMOS rows are *guarantees* a manufacturer prints, not laws derived from device physics. What lies beneath — why a transistor’s curves permit a $V_{OH}$ of 2.4 V at all, and how rise times, ground bounce and the flip-flop’s forbidden window erode the fiction at speed — was named as the analog shadow and deliberately left there. The claim the unit actually made is narrower and stronger: the two-level readout is a *managed* approximation, priced with margins and defended by datasheets, good enough to build everything else on. That is honesty by specification, not proof by physics — and knowing which kind of warrant you hold is itself a unit-one skill.' },
+  { kind: 'para', text: 'The second edge sits in error control. Seat 1.5 climbed Hamming(7,4) to its top — census, syndrome law, BER arithmetic — but the shelf above was named, not climbed: the CRC that guards real network frames was invoked only as a detector working at a fraction of the overhead, no polynomial was ever processed, and no distance-4 SEC-DED or distance-5 double-correcting code was constructed even though the census certifies their capabilities. The unit’s protection claim is therefore exactly this: at distance 3, with three parity bits on four data bits, you can correct one flip and *prove* it. Everything stronger is a signpost, and the honest reader says so out loud.' },
+  { kind: 'para', text: 'The third edge is reservation by footnote. Floating point bypassed exponent fields 0 and 255 — subnormals, infinities, NaN — after naming them; codes and registers demonstrated one BCD addition, one Gray walk, one packed word and one transfer, then left register files, memory hierarchies and the wider Unicode territory (where the pinned witness U+0905 already costs three bytes, e0a485) to the shelves that own them. In each case the witnesses were chosen to be complete at their own scale: every claim made about 0.15625, about codeword 1101001, or about the byte 181 was verified outright. The scale was kept small on purpose — small enough to audit every number honestly — and the signposts keep the map honest about what lies outside it.' },
+  { kind: 'para', text: 'The last edge is a door, not a wall. Unit 1 tabled the six truth rows — AND 0001, XOR 0110, NAND 1110 and their siblings — and Illustration 3 glimpsed that the rows are algebra in disguise, but it simplified nothing: no theorems, no identities, no minimization, no claim about how few gates a function truly needs. That is precisely chapter 2’s territory, **Boolean Algebra and Logic Gates**, where AND becomes multiplication on {0, 1}, XOR becomes addition mod 2, and identities like De Morgan’s turn circuit sketches into smaller circuits. Unit 1 named the grammar’s alphabet; the next chapter writes sentences with it. Arriving at that door carrying all eight skills of the inventory is what ’completion’ honestly means — a foundation is measured by what stands on it.' },
+  { kind: 'example', title: 'Illustration 4. Walk one pinned byte through three seats’ machinery: converted, complemented, parity-checked.', steps: [
+    'Take the pinned byte 0xA3 — seat 1.5’s spelling witness — and hand it first to seat 1.2’s machinery: as hexadecimal it unpacks to $(10100011)_2$, and by weights it reads $128 + 32 + 2 + 1 = 163$.',
+    'So, the conversion output: $(\\text{A}3)_{16} = (10100011)_2 = (163)_{10}$ — one byte, three spellings, the check-back confirming the weights.',
+    'Now, seat 1.3’s machinery. Invert every bit: $(10100011)_2 \\to (01011100)_2 = 92$, and check it by the complement law, $255 - 163 = 92$; add one for the two’s complement, $(01011101)_2 = 93$, and check again, $256 - 163 = 93$. Reading the original byte as signed uses the same arithmetic: $163 - 256 = -93$.',
+    'Now, seat 1.5’s machinery. The pinned count: $(10100011)_2$ carries 4 ones, so its even-parity bit is 0 and its odd-parity bit is 1. The complemented bytes change the count — $(01011100)_2$ still carries 4 ones, even, but the two’s-complement byte $(01011101)_2$ carries 5, the same count as 0x4F — so its even-parity bit is 1: parity must be recomputed on the byte that actually ships.',
+    'Check the error story on the same byte: flip its top bit and the word becomes $(00100011)_2$ — seat 1.5’s pinned distance witness $d(10100011, 00100011) = 1$ — and the wounded spelling carries 3 ones, odd, so even parity raises the alarm while Hamming(7,4) would go further and name the guilty position.',
+    'Hence one byte runs the whole unit: 163 spelled three ways, 93 complemented (and $-93$ signed), parity 0 promised and detectably broken at distance 1 — one machine, three seats, every number derived from the pins in one step.',
+  ], answer: '0xA3 = (10100011)2 = (163)10; one’s complement (01011100)2 = 92, two’s complement (01011101)2 = 93; even-parity bit 0 on 4 ones, wounded word 00100011 detected at distance 1 (3 ones, odd).' },
+  { kind: 'callout', tone: 'insight', title: 'The review’s one-sentence unit', text: 'If the unit had to survive in one sentence, it would be this: count what a wire can say, space what must never be confused, and spend the surplus on trust. The census gives $2^8 = 256$ byte patterns, $2^{16} = 65{,}536$ counter states, 16 codewords in 128; the spacing gives 2.500 V slots, 1.45 V CMOS margins, distance 3 between codewords, doubles one ulp apart; the spending gives parity bits, syndromes, $+0110$ corrections and pull-up resistors. Chapter 2 adds grammar to this vocabulary — and every proof there is still conducted over the same two values, 0 and 1, that seat 1.1 chose and the seven seats made trustworthy.' },
 ]
 
 

@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3222,5 +3222,27 @@
       "ch-04.ts assembly + full battery"
     ],
     "books": null
+  },
+  "csRun18": {
+    "date": "2026-12-03",
+    "fire": "scheduled 01:05 IST Thu-night fire (job 555199) - CS RUN 18, the DEBT-FIRST rider fire (both RUN 17 riders closed clean)",
+    "book": "digital-logic-design",
+    "chapter": "1 Binary Systems - already COMPLETE; no new lessons (rider fire per the v9.1 debt-first law)",
+    "cadence": "rider run: house-bar top-up rider + the RUN 17-deferred VLM figure sweep, in that order, then the run-end push; ch.2 NOT opened (the riders plus a merge-reconcile plus a book-wide entity defect consumed the budget - honest deferral per the 35-minute law)",
+    "seatsShipped": [],
+    "topUp": {
+      "law": "7,000-word COMMON_SPEC house bar on all eight seats",
+      "before": "6,130/7,025/5,770/5,474/6,102/6,258/6,140/4,713 (seats 1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.R)",
+      "after": "7,229/7,025/7,309/7,402/7,213/7,305/7,144/7,628",
+      "method": "swarm of 7 enrichment chunks (one writer per seat part file, the part-dld12-c.ts append-after-exercises precedent): agent seats 11/13/14/15/16/17/1R each appended further-reading sections (heading+paras+example+callout+table) continuing the seat's Illustration numbering; PIN LAW kept (pinned values or one-step derivations only); zero edits to existing blocks, quiz keys untouched",
+      "measure": "engine countLessonWords via scripts/count-dld-seats.ts"
+    },
+    "riders": {
+      "vlmSweep": "CLOSED - the RUN 17 deferral discharged: scripts/sweep_vlm_cs18.sh, fresh agent-browser session, 8 lessons, 8 figure crops each (light) + 2 dark re-crops, z-ai vision audit per lesson. First pass: 1.1/1.4/1.5 clean, 6 real defects in 1.2 (division-ladder arrow pointed down against its caption; octal '= (64275)8' past the viewBox), 1.3 (invert-add1 labels clipped at left), 1.6 x2 (8421 annotations sat on table rows 7/8 with digit 9 clipped; Gray-wheel rim labels grazed node circles), 1.7 (NM '1.45 V' labels + caption past the 540 viewBox), 1.R x2 (concept-map caption past the right edge; skills-ladder heading clipped). All fixed at source in the part files, re-assembled, re-audited to PASS; second-pass residuals (Gray-wheel purple line over rim nodes, NM VOHmin/VIHmin 12px label stack) also fixed; final 4-crop audit OVERALL PASS",
+      "entityDefect": "NEW book-wide defect class found and fixed: the RichText renderer escapes '&' in text fields, so HTML numeric entities in para/caption/solution strings displayed LITERALLY (22 on the L16 page alone, book-wide). scripts/fix_dld_entities.py converted 210 text-field entities to real Unicode across the 24 DLD part files (SVG-string entities untouched - they render correctly); captions/prose now render en/em dashes, arrows and apostrophes honestly",
+      "staleDbNote": "first re-audit ran against the packed db (pack v3) and showed stale figures - repacked (pack v4) before judging fixes; lesson pages serve from the pack, so every part-file edit requires npm run lib:pack before re-audit"
+    },
+    "gates": "verify-cs-book2-ch01 89/89 (twice: after top-up, after figure fixes); tsc 0 DLD errors; eslint 0 errors; lib:pack verify PASS + pack check PASS (269 books / 353 written / 2,522,620 words, pack v4)",
+    "quizKeys": "unchanged - no new quiz/exercise items (pin law: enrichment prose only)"
   }
 }

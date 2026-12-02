@@ -24,9 +24,9 @@ function cf16BcdTableSvg(): string {
     rows.push('<text x="264" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + danger + '">' + orphans[j] + '</text>')
     rows.push('<text x="440" y="' + (y + 5) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '" text-anchor="end">no digit</text>')
   }
-  rows.push('<text x="24" y="286" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">The 8421 map: ten legal cells, one per decimal digit.</text>')
-  rows.push('<text x="24" y="306" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">16 four-bit states exist; 10 are used; 1010&#8211;1111 name nothing.</text>')
-  return '<svg viewBox="0 0 484 330" role="img" aria-label="The BCD 8421 code table with the six invalid patterns 1010 through 1111 shaded as orphans">' + rows.join('') + '</svg>'
+  rows.push('<text x="24" y="372" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '">The 8421 map: ten legal cells, one per decimal digit.</text>')
+  rows.push('<text x="24" y="392" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + danger + '">16 four-bit states exist; 10 are used; 1010&#8211;1111 name nothing.</text>')
+  return '<svg viewBox="0 0 484 412" role="img" aria-label="The BCD 8421 code table with the six invalid patterns 1010 through 1111 shaded as orphans">' + rows.join('') + '</svg>'
 }
 
 function cf16GrayWheelSvg(): string {
@@ -44,14 +44,15 @@ function cf16GrayWheelSvg(): string {
     parts.push('<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="21" fill="none" stroke="' + fill + '" stroke-width="1.4" opacity="0.8"/>')
     parts.push('<text x="' + nx.toFixed(1) + '" y="' + (ny - 3).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + ink + '" text-anchor="middle">' + gray[k] + '</text>')
     parts.push('<text x="' + nx.toFixed(1) + '" y="' + (ny + 10).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + k + '</text>')
-    const lx = cx + (r + 26) * Math.cos(ang), ly = cy + (r + 26) * Math.sin(ang)
+    const lx = cx + (r + 46) * Math.cos(ang), ly = cy + (r + 46) * Math.sin(ang)
     parts.push('<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + muted + '" text-anchor="middle">' + k + ': ' + gray[k] + '</text>')
   }
   parts.push('<text x="' + cx + '" y="' + (cy - 16) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" text-anchor="middle" font-weight="600">one-bit steps</text>')
   parts.push('<text x="' + cx + '" y="' + (cy + 4) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + muted + '" text-anchor="middle">each arrow flips exactly one bit</text>')
   parts.push('<text x="' + cx + '" y="' + (cy + 22) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '" text-anchor="middle">the wrap 1000 to 0000 also flips one</text>')
-  parts.push('<text x="' + cx + '" y="' + (cy + 40) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent2 + '" text-anchor="middle">binary 0111 to 1000 flips four &#8212; no such promise</text>')
-  return '<svg viewBox="0 0 500 400" role="img" aria-label="The four-bit Gray code drawn as a wheel of sixteen codes where every adjacent pair, including the wrap, differs in exactly one bit">' + parts.join('') + '</svg>'
+  parts.push('<text x="' + cx + '" y="' + (cy + 40) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent2 + '" text-anchor="middle">binary 0111 to 1000 flips four bits</text>')
+  parts.push('<text x="' + cx + '" y="' + (cy + 58) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent2 + '" text-anchor="middle">&#8212; no such promise for binary</text>')
+  return '<svg viewBox="0 0 500 436" role="img" aria-label="The four-bit Gray code drawn as a wheel of sixteen codes where every adjacent pair, including the wrap, differs in exactly one bit">' + parts.join('') + '</svg>'
 }
 
 function cf16CodeRegisterSvg(): string {
@@ -83,9 +84,9 @@ function cf16BcdAdderSvg(): string {
   const rows: { y: number; label: string; value: string; color: string }[] = [
     { y: 56, label: 'digits', value: '7 + 8 = 15 decimal', color: muted },
     { y: 92, label: 'raw sum', value: '0111 + 1000 = 1111', color: ink },
-    { y: 128, label: 'verdict', value: '1111 is 15 &#8212; inside the orphan band 1010&#8211;1111', color: danger },
+    { y: 128, label: 'verdict', value: '1111 is 15 — inside the orphan band 1010–1111', color: danger },
     { y: 164, label: 'repair', value: '1111 + 0110 = 1 0101', color: accent },
-    { y: 200, label: 'carry pops', value: 'carry 1 leaves the nibble &#8212; it is the tens decade', color: accent },
+    { y: 200, label: 'carry pops', value: 'carry 1 leaves the nibble — it is the tens decade', color: accent },
     { y: 236, label: 'read back', value: '0001 0101 = decades 1 and 5 = 15', color: success },
   ]
   for (const r of rows) {
@@ -154,10 +155,10 @@ function cf16Utf8Svg(): string {
 
 export const blocks16a: Block[] = [
   { kind: 'heading', text: 'Codes Beyond Counting' },
-  { kind: 'para', text: 'Seats 1.2 through 1.4 treated binary as an arithmetic machine: positional weights, division ladders, complements, exponent fields. This seat shifts the question. A **code** is an agreed mapping between bit patterns and meanings, and the same eight bits that meant the number 181 in seat 1.3 can mean a decimal digit pair, a letter of the alphabet, a pitch in a musical alphabet, or simply "no error detected here." The pattern is the medium; the interpretation is the code. Nothing about the bits changes when the meaning does &#8212; which is exactly why one storage register can serve arithmetic in the morning and text in the afternoon.' },
-  { kind: 'para', text: 'Codes divide into two families by how they earn their meaning. A **weighted code** assigns each bit position a numeric weight and lets the pattern&#39;s value be the sum: the 8421 map reads 1001 as $8 + 1 = 9$ because the weights are 8, 4, 2, 1. A **non-weighted code** carries no such arithmetic: excess-3 adds a constant bias to every cell, and the Gray code of section 5 promises only that neighbors differ in one bit &#8212; you cannot add Gray codewords and expect sense. Both families appear everywhere in the shelf&#39;s hardware chapters, so the distinction is worth fixing now.' },
-  { kind: 'callout', tone: 'definition', title: 'What a code is', text: 'A code is a mapping from bit patterns to meanings, fixed by convention rather than by arithmetic necessity. A weighted code lets position weights do the reading (8421 BCD); a non-weighted code substitutes a rule (a bias, a neighbor promise, a table). The n-bit census &#8212; $2^n$ possible patterns &#8212; governs every code: use fewer states than you own and the leftovers become either a hazard or a tool.' },
-  { kind: 'para', text: 'The census idea does the bookkeeping for every code in this seat. Four bits offer 16 states; a decimal digit needs 10; a letter alphabet needs 26 plus case and punctuation. Wherever demanded states fall short of the census, the unclaimed patterns are **invalid words** &#8212; patterns the code promises never to emit. Seat 1.5 made exactly this move in reverse: a Hamming codeword set of 16 out of 128 patterns turned the invalid words into *diagnostic information* &#8212; any pattern outside the 16 names the error. BCD will spend its orphans as a hazard to be caught; the Hamming code spends them as a detector. Same census arithmetic, opposite polarity.' },
+  { kind: 'para', text: 'Seats 1.2 through 1.4 treated binary as an arithmetic machine: positional weights, division ladders, complements, exponent fields. This seat shifts the question. A **code** is an agreed mapping between bit patterns and meanings, and the same eight bits that meant the number 181 in seat 1.3 can mean a decimal digit pair, a letter of the alphabet, a pitch in a musical alphabet, or simply "no error detected here." The pattern is the medium; the interpretation is the code. Nothing about the bits changes when the meaning does — which is exactly why one storage register can serve arithmetic in the morning and text in the afternoon.' },
+  { kind: 'para', text: 'Codes divide into two families by how they earn their meaning. A **weighted code** assigns each bit position a numeric weight and lets the pattern’s value be the sum: the 8421 map reads 1001 as $8 + 1 = 9$ because the weights are 8, 4, 2, 1. A **non-weighted code** carries no such arithmetic: excess-3 adds a constant bias to every cell, and the Gray code of section 5 promises only that neighbors differ in one bit — you cannot add Gray codewords and expect sense. Both families appear everywhere in the shelf’s hardware chapters, so the distinction is worth fixing now.' },
+  { kind: 'callout', tone: 'definition', title: 'What a code is', text: 'A code is a mapping from bit patterns to meanings, fixed by convention rather than by arithmetic necessity. A weighted code lets position weights do the reading (8421 BCD); a non-weighted code substitutes a rule (a bias, a neighbor promise, a table). The n-bit census — $2^n$ possible patterns — governs every code: use fewer states than you own and the leftovers become either a hazard or a tool.' },
+  { kind: 'para', text: 'The census idea does the bookkeeping for every code in this seat. Four bits offer 16 states; a decimal digit needs 10; a letter alphabet needs 26 plus case and punctuation. Wherever demanded states fall short of the census, the unclaimed patterns are **invalid words** — patterns the code promises never to emit. Seat 1.5 made exactly this move in reverse: a Hamming codeword set of 16 out of 128 patterns turned the invalid words into *diagnostic information* — any pattern outside the 16 names the error. BCD will spend its orphans as a hazard to be caught; the Hamming code spends them as a detector. Same census arithmetic, opposite polarity.' },
   { kind: 'terms', items: [
     { term: 'code', def: 'an agreed mapping from bit patterns to meanings; the mapping, not the bits, carries the information' },
     { term: 'weighted code', def: 'a code whose reading rule is a sum of position weights, as in 8421' },
@@ -166,7 +167,7 @@ export const blocks16a: Block[] = [
     { term: 'register', def: 'a named group of flip-flops holding one word; the medium every later chapter computes through' },
   ] },
   { kind: 'heading', text: 'BCD: Binary-Coded Decimal' },
-  { kind: 'para', text: 'Binary-coded decimal is the most direct weighted code imaginable: keep the decimal system, replace each digit&#39;s pencil symbol with a 4-bit cell, and let each cell carry the plain 8421 weights. Digit zero becomes 0000, one becomes 0001, and so on up to nine at 1001 &#8212; the ordinary binary spellings of 0 through 9, no surprises. The table below is the whole code; everything else in BCD is bookkeeping around it.' },
+  { kind: 'para', text: 'Binary-coded decimal is the most direct weighted code imaginable: keep the decimal system, replace each digit’s pencil symbol with a 4-bit cell, and let each cell carry the plain 8421 weights. Digit zero becomes 0000, one becomes 0001, and so on up to nine at 1001 — the ordinary binary spellings of 0 through 9, no surprises. The table below is the whole code; everything else in BCD is bookkeeping around it.' },
   { kind: 'table', caption: 'The BCD 8421 map: ten legal 4-bit cells, one per decimal digit.', head: ['digit', 'code', 'digit', 'code'], rows: [
     ['0', '0000', '5', '0101'],
     ['1', '0001', '6', '0110'],
@@ -174,18 +175,18 @@ export const blocks16a: Block[] = [
     ['3', '0011', '8', '1000'],
     ['4', '0100', '9', '1001'],
   ] },
-  { kind: 'para', text: 'Encoding a multi-digit number is digit-by-digit, with no carries between cells. The pinned witness: $279$ encodes as 0010 0111 1001 &#8212; a 2, a 7, and a 9 standing side by side in their own 4-bit rooms. Compare that with the pure binary of seat 1.2, which packs the same value into 9 bits as $(100010111)_2$. BCD spent 12 bits, binary 9: the difference is the price of legibility, paid again on every number. A calculator that must show you decimal digits has no use for a 9-bit blob it would have to re-divide; it wants the decades pre-separated, even at 33 percent extra width.' },
-  { kind: 'para', text: 'Now the census catches up with the design. Four bits own 16 patterns; the code uses 10. The six leftovers &#8212; 1010, 1011, 1100, 1101, 1110, 1111 &#8212; name no decimal digit and BCD promises never to emit them. They are not garbage to be ignored: any arithmetic circuit fed by BCD operands can *produce* them, and section 3 turns precisely that failure mode into the +6 correction law. The orphans are also the reason a nibble-wide debug display treats 1010 through 1111 as an alarm rather than a letter &#8212; in pure hex those patterns would simply be A through F.' },
-  { kind: 'figure', caption: 'The 8421 map beside its shadow: the six orphan patterns 1010&#8211;1111 that four bits own but BCD never emits.', svg: cf16BcdTableSvg() },
-  { kind: 'para', text: 'Why does a code with dead weight survive into the SSD era? Because money is decimal and seat 1.4 proved binary fractions lie. One tenth has no terminating binary spelling &#8212; $(0.1)_{10}$ repeats 0011 forever and rounds, which is exactly the 0.1 + 0.2 residue. A BCD digit holds 0 through 9 exactly, so cents and paise store without rounding at all. Seven-segment displays, pocket calculators, metering hardware and financial kernels all keep BCD for the same reason: the code speaks decimal natively, and decimal is what the customer reads.' },
+  { kind: 'para', text: 'Encoding a multi-digit number is digit-by-digit, with no carries between cells. The pinned witness: $279$ encodes as 0010 0111 1001 — a 2, a 7, and a 9 standing side by side in their own 4-bit rooms. Compare that with the pure binary of seat 1.2, which packs the same value into 9 bits as $(100010111)_2$. BCD spent 12 bits, binary 9: the difference is the price of legibility, paid again on every number. A calculator that must show you decimal digits has no use for a 9-bit blob it would have to re-divide; it wants the decades pre-separated, even at 33 percent extra width.' },
+  { kind: 'para', text: 'Now the census catches up with the design. Four bits own 16 patterns; the code uses 10. The six leftovers — 1010, 1011, 1100, 1101, 1110, 1111 — name no decimal digit and BCD promises never to emit them. They are not garbage to be ignored: any arithmetic circuit fed by BCD operands can *produce* them, and section 3 turns precisely that failure mode into the +6 correction law. The orphans are also the reason a nibble-wide debug display treats 1010 through 1111 as an alarm rather than a letter — in pure hex those patterns would simply be A through F.' },
+  { kind: 'figure', caption: 'The 8421 map beside its shadow: the six orphan patterns 1010–1111 that four bits own but BCD never emits.', svg: cf16BcdTableSvg() },
+  { kind: 'para', text: 'Why does a code with dead weight survive into the SSD era? Because money is decimal and seat 1.4 proved binary fractions lie. One tenth has no terminating binary spelling — $(0.1)_{10}$ repeats 0011 forever and rounds, which is exactly the 0.1 + 0.2 residue. A BCD digit holds 0 through 9 exactly, so cents and paise store without rounding at all. Seven-segment displays, pocket calculators, metering hardware and financial kernels all keep BCD for the same reason: the code speaks decimal natively, and decimal is what the customer reads.' },
   { kind: 'example',
     title: 'Illustration 1. Encode 279 and 725 in BCD, then audit the width',
     steps: [
-      'Take 279 digit by digit: $2$ &#8594; 0010, $7$ &#8594; 0111, $9$ &#8594; 1001; the code is 0010 0111 1001 &#8212; the pinned witness, 12 bits wide.',
-      'Now 725: $7$ &#8594; 0111, $2$ &#8594; 0010, $5$ &#8594; 0101; the code is 0111 0010 0101, again 12 bits.',
+      'Take 279 digit by digit: $2$ → 0010, $7$ → 0111, $9$ → 1001; the code is 0010 0111 1001 — the pinned witness, 12 bits wide.',
+      'Now 725: $7$ → 0111, $2$ → 0010, $5$ → 0101; the code is 0111 0010 0101, again 12 bits.',
       'So, audit against pure binary: seat 1.2 pins $(279)_{10} = (100010111)_2$ at 9 bits and $(725)_{10} = (1011010101)_2$ at 10 bits.',
-      'Now, price the difference: three decimal digits cost 12 BCD bits versus 9&#8211;10 binary bits &#8212; roughly 20 to 33 percent extra storage for the decimal legibility.',
-      'Check: each BCD cell must sit in 0000&#8211;1001; both codes pass, no orphan patterns present. Hence the encodings are legal BCD and the width audit is honest.',
+      'Now, price the difference: three decimal digits cost 12 BCD bits versus 9–10 binary bits — roughly 20 to 33 percent extra storage for the decimal legibility.',
+      'Check: each BCD cell must sit in 0000–1001; both codes pass, no orphan patterns present. Hence the encodings are legal BCD and the width audit is honest.',
     ],
     answer: '279 = 0010 0111 1001 and 725 = 0111 0010 0101 in BCD; 12 bits each against 9 and 10 bits in pure binary.' },
 ]
