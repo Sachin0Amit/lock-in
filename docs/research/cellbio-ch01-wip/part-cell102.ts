@@ -37,7 +37,7 @@ const c12 = {
 const f12 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 /* ------------------------------------------------------------------ */
-/* cell1B SVG helpers (plain text only inside <text> — no $, no TeX;   */
+/* cell1B SVG helpers (plain text only inside <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"> — no $, no TeX;   */
 /* ranges use en dash, minus would be U+2212, strokes >= 1.2)          */
 /* ------------------------------------------------------------------ */
 const r1B = (v: number): number => Math.round(v * 10) / 10
@@ -46,7 +46,7 @@ const cell1BTxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c12.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1B(x)}" y="${r1B(y)}" font-family="${f12}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1B(x)}" y="${r1B(y)}" font-family="${f12}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const cell1BLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -139,8 +139,8 @@ const cell1BFig1 = (): string => {
 
 /* ellipse used only by F1 (condenser + objective lenses) */
 function cell1BEll(): string {
-  const a = `<ellipse cx="490" cy="392" rx="64" ry="12" fill="${'#ffffff'}" stroke="${'#0d9488'}" stroke-width="2.4"/>`
-  const b = `<ellipse cx="490" cy="340" rx="60" ry="13" fill="${'#ffffff'}" stroke="${'#ea580c'}" stroke-width="2.4"/>`
+  const a = `<ellipse cx="490" cy="392" rx="64" ry="12" fill="${'#ffffff'}" stroke="${'#0d9488'}" stroke-width="2"/>`
+  const b = `<ellipse cx="490" cy="340" rx="60" ry="13" fill="${'#ffffff'}" stroke="${'#ea580c'}" stroke-width="2"/>`
   return a + b
 }
 

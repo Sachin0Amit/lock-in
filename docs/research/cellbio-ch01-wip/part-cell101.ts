@@ -39,7 +39,7 @@ const f11 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 /* ------------------------------------------------------------------ */
 /* cell1A SVG helpers (plain text only — no $, no ASCII hyphen in      */
-/* <text> content: ranges use en dash, minus would be U+2212)          */
+/* <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"> content: ranges use en dash, minus would be U+2212)          */
 /* ------------------------------------------------------------------ */
 const r1A = (v: number): number => Math.round(v * 10) / 10
 
@@ -47,7 +47,7 @@ const cell1ATxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c11.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${r1A(x)}" y="${r1A(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r1A(x)}" y="${r1A(y)}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const cell1ALine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -367,7 +367,7 @@ const cell1AS2 = (o: { aria: string }): string => {
   parts.push(cell1ATxt(125, 66, 'flies walk straight in', 11.5, c11.orange, 'middle', '700'))
   parts.push(cell1ADot(100, 238, c11.red, 2.4))
   parts.push(cell1ADot(112, 234, c11.red, 2.4))
-  parts.push(cell1ADot(124, 238, c11.red, 2.4))
+  parts.push(cell1ADot(124, 232, c11.red, 2.4))
   parts.push(cell1ATxt(125, 296, 'OPEN', 12.5, c11.ink, 'middle', '700'))
   parts.push(cell1ATxt(125, 314, 'maggots appear', 12, c11.red, 'middle', '700'))
   /* jar 2: sealed */
