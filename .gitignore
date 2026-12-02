@@ -1123,3 +1123,6 @@ server.log
 !/scripts/e2e-geo-105.page.js
 !/scripts/sweep_vlm_geo141.sh
 !/scripts/audit_vlm_geo141.sh
+
+# CHEMISTRY RUN 6 (2026-12-02, rebuilt after mid-run recycle): ch.4 harness generator + joint-sweep scripts + e2e battery (regen list in pointer)
+!/scripts/gen_fchem4_harnesses.py

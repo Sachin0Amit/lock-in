@@ -12,8 +12,14 @@ import { chapter3 } from './ch-03'
  * at First Pass' COMPLETE (6 written lessons — the RUN 5 six-seat swarm close; its
  * plannedLessons were trimmed AT THE CHAPTER OPEN to the honest five-title spine with the
  * THIRTEEN Drive-TOC leak lines trimmed, and the five real titles folded as the written
- * lessons 3.1-3.5 + 3.R);
- * chapters 4-10 planned (their plannedLessons blocks intact — 7 of them; their own
+ * lessons 3.1-3.5 + 3.R); ch.4 'The Periodic Table at First Pass' OPENED by the RUN 6
+ * step-(a) trim (2026-12-02): the honest four-title spine kept — The Map's History /
+ * Groups and Periods / The First Trends / The Family Census — with 'Variation of IE
+ * Across the Periods and Down the Group' folded into 'The First Trends' and the HSS
+ * leak 'Population Issues - Gender and Special Groups' + the biochem leak 'Hydrophilic
+ * And Hydrophobic Groups, Micelle And Bilayer Formation' trimmed (the unit review seat
+ * rides the chapter plan as 4.R);
+ * chapters 5-10 planned (their plannedLessons blocks intact; their own
  * Drive-TOC leaks ride their own step-(a) trims at their chapter opens). Lesson ids use the
  * `fchem-` prefix (verified unused across all existing lesson ids).
  *
@@ -41,9 +47,6 @@ const chapters: Chapter[] = [
       'Groups and Periods',
       'The First Trends',
       'The Family Census',
-      'Variation of IE Across the Periods and Down the Group',
-      'Population Issues - Gender and Special Groups',
-      'Hydrophilic And Hydrophobic Groups, Micelle And Bilayer Formation',
     ],
   },
   {
