@@ -1281,13 +1281,13 @@ const geo42Bpt = (aria: string): string => {
   parts.push(geo42Txt(D[0] - 13, D[1] + 4, 'D', 13, c42.orange, 'middle', '700'))
   parts.push(geo42Txt(E[0] + 4, E[1] - 10, 'E', 13, c42.orange, 'middle', '700'))
   // the witness values on the rails
-  parts.push(geo42Txt(D[0] + 12, (A[1] + D[1]) / 2 + 4, 'AD = 6', 12.5, c42.tealInk, 'start'))
+  parts.push(geo42Txt(D[0] + 12, A[1] + 30, 'AD = 6', 12.5, c42.tealInk, 'start'))
   parts.push(geo42Txt(D[0] + 12, (D[1] + B[1]) / 2 + 4, 'DB = 8', 12.5, c42.tealInk, 'start'))
   parts.push(geo42Txt((A[0] + E[0]) / 2, A[1] - 8, 'AE = 9', 12.5, c42.tealInk))
   parts.push(geo42Txt((E[0] + C[0]) / 2, C[1] - 8, 'EC = 12', 12.5, c42.tealInk))
   // the shaded-area verdict
-  parts.push(geo42Txt(200, 240, '[BDE] = [CDE]', 12.5, c42.red, 'middle', '700'))
-  parts.push(geo42Txt(200, 258, 'both = 36', 12.5, c42.red))
+  parts.push(geo42Txt(216, 240, '[BDE] = [CDE]', 12.5, c42.red, 'middle', '700'))
+  parts.push(geo42Txt(216, 258, 'both = 36', 12.5, c42.red))
   // the ratio panel
   const panel: Array<[number, string]> = [
     [108, 'THE WITNESS VALUES'],

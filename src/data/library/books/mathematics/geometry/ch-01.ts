@@ -166,7 +166,7 @@ function geo11IncidenceSvg(): string {
     geo11Txt(660, 58, 'plane π', 12.5, c101.ink, 'start', '600'),
     // the line, lying in the plane
     `<line x1="300" y1="190" x2="620" y2="120" stroke="${c101.teal}" stroke-width="1.8"/>`,
-    geo11Txt(628, 112, 'line l', 13, c101.tealInk, 'start', '600'),
+    geo11Txt(600, 138, 'line l', 13, c101.tealInk, 'start', '600'),
     // point P on the line; point Q off it
     geo11Dot(460, 155, 6.5, c101.accent),
     geo11Txt(474, 132, 'point P', 12.5, c101.ink, 'start', '600'),
@@ -871,7 +871,7 @@ export const lessonGeo102: Lesson = {
         geo12Dot(450, 118, c102.purple, 3.5),
         geo12Line(450, 118, 477.6, 94.9, c102.purple, 2),
         geo12Dot(477.6, 94.9, c102.ink, 3.5),
-        geo12Txt(440, 132, 'A', 12, c102.ink), geo12Txt(486, 90, 'B', 12, c102.ink),
+        geo12Txt(440, 132, 'A', 12, c102.ink), geo12Txt(488, 86, 'B', 12, c102.ink),
         geo12Txt(450, 198, 'any centre, any radius', 10.5, c102.slate, 'middle', '500'),
         // P4 panel
         geo12Rect(546, 8, 168, 204, c102.paper, c102.green),
@@ -1790,7 +1790,7 @@ export const lessonGeo103: Lesson = {
         geo13Line(410, 96, 492, 96, c103.red, 2, '6,6'),
         geo13Txt(451, 86, 'not equivalent', 11, c103.red, 'middle', '700'),
         geo13Line(410, 228, 492, 228, c103.red, 2, '6,6'),
-        geo13Txt(451, 218, 'not equivalent', 11, c103.red, 'middle', '700'),
+        geo13Txt(451, 244, 'not equivalent', 11, c103.red, 'middle', '700'),
       ]),
     },
     {
@@ -2295,8 +2295,8 @@ export const lessonGeo103: Lesson = {
                     geo13Rect(234, 174, 110, 32, c103.panel2, c103.orange, 4),
                     geo13Txt(114, 196, 'F', 12.5, c103.tealInk), geo13Txt(194, 196, 'F', 12.5, c103.tealInk),
                     geo13Txt(289, 196, 'T', 12.5, c103.orange, 'middle', '700'),
-                    geo13Txt(367.5, 127.8, 'vacuous', 12, c103.orange, 'middle', '700'),
-                    geo13Txt(367.5, 158.6, 'vacuous', 12, c103.orange, 'middle', '700'),
+                    geo13Txt(372, 127.8, 'vacuous', 12, c103.orange, 'middle', '700'),
+                    geo13Txt(372, 158.6, 'vacuous', 12, c103.orange, 'middle', '700'),
                     geo13Txt(44, 128, '(T,F)', 11.5, c103.red, 'end', '700'),
                   ]),
                 },
