@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 14:14:37 (Asia/Kolkata)",
+  "generated": "2026-12-03 14:49:48 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -43308,7 +43308,7 @@
         "description": "The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -43709,18 +43709,352 @@
             "slug": "dimensions-and-errors",
             "title": "Dimensions and Errors",
             "summary": "Dimensional analysis as the physicist’s type-checking: the [M L T] census of every quantity, the homogeneity test, and the conversion of units between systems; then the honest arithmetic of measurement — least count, significant figures, absolute and relative error.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Dimensional Census",
-              "Homogeneity and Conversions",
-              "Significant Figures",
-              "Absolute and Relative Error",
-              "Checking of Connections",
-              "Methods to Find Dimensions of Physical Constant or Coefficients"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pf-the-dimensional-census",
+                "number": "2.1",
+                "title": "The Dimensional Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6061,
+                "readMins": 30,
+                "concepts": [
+                  "dimensional formula",
+                  "base dimensions",
+                  "derived quantities",
+                  "dimensional equation",
+                  "dimensionless quantities",
+                  "nu constancy"
+                ],
+                "objectives": [
+                  "State what a dimension records about a physical quantity, and use the notation $Q = n\\,u$ together with the law that $n\\,u$ stays constant to predict how a measure changes when the unit shrinks or grows.",
+                  "List the seven base dimensions of the SI census with their symbols and units, and explain why derived units such as the newton and the joule never appear as base entries.",
+                  "Build the dimensional formulas of derived quantities, including force, work, power, pressure, momentum, impulse, torque, angular momentum, angular velocity and angular acceleration, from their defining relations.",
+                  "Recognise dimensionless quantities as ratios of like quantities, and read the exponent triple $(a, b, c)$ as a complete address in the dimensional census."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-dimensions",
+                  "ncert-keph101-units"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 19,
+                  "callout": 4,
+                  "figure": 2,
+                  "table": 2,
+                  "derivation": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-homogeneity-and-conversions",
+                "number": "2.2",
+                "title": "Homogeneity and Conversions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6058,
+                "readMins": 30,
+                "concepts": [
+                  "principle of homogeneity",
+                  "unit conversion by dimensions",
+                  "nu constancy",
+                  "system of units",
+                  "conversion factor",
+                  "CGS and SI"
+                ],
+                "objectives": [
+                  "State the principle of homogeneity and use it to audit, term by term, both sides of any dimensional equation.",
+                  "Convert numeric values between the SI and CGS systems by raising each base-unit ratio to the exponent that the dimension formula supplies.",
+                  "Carry a known quantity into a brand-new system of units built from scaled base units, using the invariance of the number-times-unit product.",
+                  "Recognise and dodge the classic conversion traps: squared and cubed length factors, the hidden thousand inside the kilogram, and the direction of every factor."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-dimensions",
+                  "byjus-dimensional-analysis"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 18,
+                  "callout": 3,
+                  "example": 4,
+                  "derivation": 1,
+                  "figure": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pf-significant-figures",
+                "number": "2.3",
+                "title": "Significant Figures",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6077,
+                "readMins": 30,
+                "concepts": [
+                  "significant figures",
+                  "rounding off",
+                  "arithmetic with significant figures",
+                  "least count",
+                  "exact numbers",
+                  "order of magnitude"
+                ],
+                "objectives": [
+                  "Count the significant figures of any measured value, giving captive, leading and trailing zeros their proper treatment",
+                  "Round a computed result honestly, using the round-half-up convention and guard digits through intermediate work",
+                  "Apply the two arithmetic gates: fewest significant figures for multiplication and division, fewest decimal places for addition and subtraction",
+                  "Recognise exact numbers and least count, and state the order of magnitude of a value using the square-root-of-ten midpoint"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "ncert-keph101-units",
+                  "libretexts-sig-figs"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 19,
+                  "figure": 2,
+                  "callout": 4,
+                  "terms": 1,
+                  "example": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-absolute-and-relative-error",
+                "number": "2.4",
+                "title": "Absolute and Relative Error",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6017,
+                "readMins": 30,
+                "concepts": [
+                  "absolute error",
+                  "mean absolute error",
+                  "relative error",
+                  "percentage error",
+                  "propagation of errors",
+                  "true value"
+                ],
+                "objectives": [
+                  "Compute the mean, the absolute deviations and the mean absolute error of a set of repeated readings, and report the final result in standard value-plus-band form.",
+                  "Convert an absolute error into a relative error and a percentage error, and move fluently between the three currencies of uncertainty.",
+                  "Propagate uncertainties through sums and differences using the worst-case addition of absolute errors, and explain why subtraction never cancels error bands.",
+                  "Propagate uncertainties through products, quotients and powers by adding relative errors weighted by their exponents, and identify the dominant link in a measured chain."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-dimensions",
+                  "ncert-keph101-units"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 20,
+                  "callout": 3,
+                  "example": 6,
+                  "figure": 2,
+                  "terms": 1,
+                  "derivation": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-checking-of-connections",
+                "number": "2.5",
+                "title": "Checking of Connections",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6610,
+                "readMins": 33,
+                "concepts": [
+                  "dimensional correctness",
+                  "homogeneity test",
+                  "deriving relations",
+                  "dimensionless constants",
+                  "limitations of dimensional analysis",
+                  "pendulum period"
+                ],
+                "objectives": [
+                  "Run the homogeneity test on any equation, term by term, and pronounce the correct verdict",
+                  "Explain why a pass is necessary but never sufficient, and recognize equations that pass while wrong",
+                  "Derive the pendulum period $T = K\\sqrt{l/g}$ and the spring period $T = K\\sqrt{m/k}$ by Rayleigh’s method of equating exponents",
+                  "State the limitations of dimensional analysis and judge when the method can and cannot settle a question"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-dimensions",
+                  "byjus-dimensional-analysis"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 18,
+                  "callout": 4,
+                  "example": 4,
+                  "figure": 2,
+                  "terms": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-dimensions-of-constants",
+                "number": "2.6",
+                "title": "Methods to Find Dimensions of Physical Constant or Coefficients",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6468,
+                "readMins": 32,
+                "concepts": [
+                  "dimensional constants",
+                  "gravitational constant",
+                  "Planck constant",
+                  "coefficient of viscosity",
+                  "gas constant",
+                  "dimensionless constants"
+                ],
+                "objectives": [
+                  "Run the four-station constant machine: state the defining equation, solve for the constant, take the dimensions of the other side, read off the unit",
+                  "Derive the dimensional formulas of the gravitational constant, Planck’s constant, the electrostatic constant, the gas constant and Boltzmann’s constant",
+                  "Derive the dimensions of the coefficient family: viscosity, spring constant, surface tension and the Stefan-Boltzmann constant",
+                  "Distinguish dimensional constants from dimensionless ones such as pi, the one-half of kinematics and the coefficient of restitution",
+                  "Convert a constant between unit systems using its dimensions, as with G between CGS and SI, and explain why shared dimensions do not imply shared physics"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-dimensions",
+                  "hrw-fop-measurement"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 18,
+                  "callout": 3,
+                  "figure": 2,
+                  "derivation": 4,
+                  "example": 3,
+                  "terms": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 37291
           },
           {
             "number": 3,
@@ -63037,14 +63371,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 556,
-      "totalLines": 338590,
+      "srcFilesTracked": 557,
+      "totalLines": 341388,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 297650,
+        "src/data/library (content model + books)": 300448,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -105868,6 +106202,158 @@
       ]
     },
     {
+      "sha": "935289e6877b7126627f401a971d51a123204229",
+      "short": "935289e",
+      "date": "2026-12-03 05:03",
+      "message": "CS RUN 20: DLD ch.2 CLOSED COMPLETE - 2.3 canonical-forms + 2.4 gate-census/IC + 2.R review shipped (5-agent micro-chunk swarm all-first-try + 2.3-c orchestrator-solo; witnesses engine-pinned 24/24; verify 67/67; tsc 338 baseline 0-ch2; lint 0; pack 269/358 +3; e2e 5/5 x3 + dark; VLM all-PASS after 3 fix rounds; push PENDING no-token - rides the next token fire)",
+      "filesChanged": 23,
+      "insertions": 8169,
+      "deletions": 3435,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3349,
+          "del": 3295
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 341,
+          "del": 30
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld23-a.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld23-c.ts",
+          "add": 372,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld24-b.ts",
+          "add": 231,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld24-c.ts",
+          "add": 395,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld2R-a.ts",
+          "add": 179,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld2R-b.ts",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld2R-c.ts",
+          "add": 365,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs19.py",
+          "add": 66,
+          "del": 46
+        },
+        {
+          "path": "scripts/count-wip-cs20.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs20.sh",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "scripts/find-unpaired-dollars.ts",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs20.py",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "scripts/relocate_xor_fig.py",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-book2-ch02.ts",
+          "add": 54,
+          "del": 42
+        },
+        {
+          "path": "scripts/verify-wip-cs20.ts",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-02.ts",
+          "add": 2254,
+          "del": 17
+        }
+      ]
+    },
+    {
+      "sha": "5fcf129dd4ae73c904ca15e3c2a728c30a0341c8",
+      "short": "5fcf129",
+      "date": "2026-12-03 08:24",
+      "message": "Merge origin/main: reconcile CS RUN 20 close with figures-lane run-13 landing (SOURCE_LOG unioned by the append law; WORK_INVENTORY to be regenerated on the merged tree)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "e346b238076d6ff696b27369ae7b6b98da390167",
+      "short": "e346b23",
+      "date": "2026-12-03 08:24",
+      "message": "WORK_INVENTORY regenerated on the RUN-20 + figures-lane-13 merged tree (358 lessons, 2,564,400 words)",
+      "filesChanged": 1,
+      "insertions": 217,
+      "deletions": 8,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 217,
+          "del": 8
+        }
+      ]
+    },
+    {
       "sha": "0cd80e3c47ac260f0e44b22398fdfc200b0ef951",
       "short": "0cd80e3",
       "date": "2026-12-03 08:43",
@@ -105937,33 +106423,205 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "31e668638c4fd661893d99e0fa4a5822eab75db3",
+      "short": "31e6686",
+      "date": "2026-12-03 08:45",
+      "message": "Merge origin/main: reconcile figures-lane run-14 with the CS RUN-20 landing (ledgers unioned by the append law; WORK_INVENTORY regenerated on the merged tree)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "5f8a1aeb5582859201ca8e44d8e1d7b7d2c7f5a2",
+      "short": "5f8a1ae",
+      "date": "2026-12-03 08:45",
+      "message": "figures lane run 14 push record finalized: final synced HEAD 31e6686 (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c6883124d7a11cb6db165a013b01a0de9286afc0",
+      "short": "c688312",
+      "date": "2026-12-03 09:14",
+      "message": "PHYSICS RUN 4: foundation-physics ch.2 'Dimensions and Errors' CLOSED COMPLETE 6/6 — six seats agent-written (201/202/204 on fast-tier retries), pin_check_pf2 84/84 + all six harnesses green, assemble_pf2 byte-honest, verify-pf-ch02 472/472 ALL GREEN (37,291 chapter words)",
+      "filesChanged": 27,
+      "insertions": 8516,
+      "deletions": 27,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/SPEC_CORE.md",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/p1-ch1-ref.txt",
+          "add": 357,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf201.ts",
+          "add": 595,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf202.ts",
+          "add": 578,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf203.ts",
+          "add": 427,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf204.ts",
+          "add": 494,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf205.ts",
+          "add": 280,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf206.ts",
+          "add": 366,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/spec-pf201.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/spec-pf202.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/spec-pf203.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/spec-pf204.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/spec-pf205.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/spec-pf206.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/v-pf201.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/v-pf202.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/v-pf203.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/v-pf204.ts",
+          "add": 130,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/v-pf205.ts",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/v-pf206.ts",
+          "add": 128,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pf2.py",
+          "add": 460,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_pf_harnesses.py",
+          "add": 88,
+          "del": 1
+        },
+        {
+          "path": "scripts/pin_check_pf2.py",
+          "add": 244,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pf-ch02.ts",
+          "add": 914,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/book.ts",
+          "add": 14,
+          "del": 26
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-02.ts",
+          "add": 2809,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 79,
+    "chaptersWritten": 80,
     "chaptersInProgress": 1,
-    "lessonsWritten": 358,
-    "wordsAuthored": 2564841,
-    "termsDefined": 3293,
-    "quizItems": 1790,
-    "exerciseQuestions": 4768,
+    "lessonsWritten": 364,
+    "wordsAuthored": 2602132,
+    "termsDefined": 3318,
+    "quizItems": 1820,
+    "exerciseQuestions": 4840,
     "blockTotals": {
-      "para": 7451,
-      "callout": 2582,
-      "heading": 2502,
+      "para": 7563,
+      "callout": 2603,
+      "heading": 2547,
       "list": 397,
-      "terms": 437,
+      "terms": 442,
       "image": 41,
       "equation": 629,
-      "figure": 1159,
-      "derivation": 777,
-      "table": 686,
-      "example": 1889,
-      "quiz": 358,
-      "exercises": 358,
+      "figure": 1171,
+      "derivation": 787,
+      "table": 690,
+      "example": 1910,
+      "quiz": 364,
+      "exercises": 364,
       "formula": 1484,
       "algorithm": 66
     }
