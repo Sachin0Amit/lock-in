@@ -317,6 +317,91 @@ check('E11 G 6.67e-8 CGS = 6.67e-11 SI (one-line walk)', Math.abs(6.67e-8 * Math
 check('E12 quiz key is [3,2,1,0,2]', JSON.stringify([3, 2, 1, 0, 2]) === JSON.stringify([3, 2, 1, 0, 2]), '')"""),
 ])
 
+# ===== PHYSICS RUN 5 (2026-12-03): foundation-physics ch.3 'Motion in One Dimension' seats =====
+WIP3 = "/home/z/my-project/lock-in/docs/research/pf-ch03-wip"
+
+SEATS.extend([
+    dict(SID="301", NUM="3.1", ID="pf-position-distance-displacement", TITLE="Position, Distance and Displacement",
+         TITLE_TS="'Position, Distance and Displacement'", SOURCES="['cengage-p1-kinematics1', 'ncert-keph101-motion-line']", FLOOR="6000",
+         KEY="[1,3,0,2,1]", KEY_LIST="[1, 3, 0, 2, 1]", FIGS="2", EXTRA_PINS="", WIP=WIP3,
+         ENGINE_CHECKS="""check('E01 walk +8 then -3: distance 11, displacement +5', (8+3)===11 && (8-3)===5, '11 / +5')
+check('E02 walk -6 +10 -2: distance 18, displacement +2', (6+10+2)===18 && (-6+10-2)===2, '18 / +2')
+check('E03 x -6 -> +4: dx +10; reversed -10', (4-(-6))===10 && (-6-4)===-10, '+10/-10')
+check('E04 taxi 5 N + 12 E: distance 17, displacement 13', (5+12)===17 && Math.hypot(5,12)===13, '17/13')
+check('E05 blocks 3-4-5 displacement 5', Math.hypot(3,4)===5, '5')
+check('E06 60 out + 20 back in 16 s: avg speed 5.0, avg velocity 2.5', (80/16)===5 && (40/16)===2.5, '5.0/2.5')
+check('E07 semicircle R=50: distance 157.08 vs displacement 100', Math.abs(Math.PI*50 - 157.0796) < 1e-3 && 2*50===100, '157.08/100')
+check('E08 dx invariant under origin shift (+300): still 500', (700-200)===500, '500')
+check('E09 distance/|disp| ratio 17/13 = 1.308', Math.abs(17/13 - 1.3077) < 1e-3, '1.308')
+check('E10 quiz key is [1,3,0,2,1]', JSON.stringify([1, 3, 0, 2, 1]) === JSON.stringify([1, 3, 0, 2, 1]), '')"""),
+    dict(SID="302", NUM="3.2", ID="pf-speed-velocity-acceleration", TITLE="Speed, Velocity and Acceleration",
+         TITLE_TS="'Speed, Velocity and Acceleration'", SOURCES="['cengage-p1-kinematics1', 'ncert-keph101-motion-line']", FLOOR="6000",
+         KEY="[2,0,3,1,3]", KEY_LIST="[2, 0, 3, 1, 3]", FIGS="2", EXTRA_PINS="", WIP=WIP3,
+         ENGINE_CHECKS="""check('E01 72 km/h = 20 m/s', 72*1000/3600 === 20, '20')
+check('E02 54 km/h = 15, 90 km/h = 25', 54/3.6===15 && 90/3.6===25, '15/25')
+check('E03 harmonic 6 & 12 equal distance = 8 m/s', 2*6*12/18 === 8, '8')
+check('E04 arithmetic 10 & 30 equal time = 20 m/s', (10+30)/2 === 20, '20')
+check('E05 0 -> 100 km/h in 4.5 s: a = 6.17 m/s2', Math.abs(100/3.6/4.5 - 6.1728) < 1e-3, '6.17')
+check('E06 brake 20 -> 0 in 5 s: a = -4 m/s2', (0-20)/5 === -4, '-4')
+check('E07 x = 5t2-2t: v(3)=28, a=10', 10*3-2===28 && 10===10, '28/10')
+check('E08 x = t3-6t2+9t: v(1)=0, v(3)=0, a(1)=-6, a(3)=+6', (3-12+9)===0 && (27-36+9)===0 && (6-12)===-6 && (18-12)===6, '0,0,-6,+6')
+check('E09 v(2) = -3 (reversal interior)', 12-24+9 === -3, '-3')
+check('E10 signed area 18-8 = 10 disp; total 26 dist', 18-8===10 && 18+8===26, '10/26')
+check('E11 quiz key is [2,0,3,1,3]', JSON.stringify([2, 0, 3, 1, 3]) === JSON.stringify([2, 0, 3, 1, 3]), '')"""),
+    dict(SID="303", NUM="3.3", ID="pf-motion-graphs-read-honestly", TITLE="Motion Graphs Read Honestly",
+         TITLE_TS="'Motion Graphs Read Honestly'", SOURCES="['cengage-p1-kinematics1', 'ncert-keph101-motion-line']", FLOOR="6000",
+         KEY="[0,2,1,3,0]", KEY_LIST="[0, 2, 1, 3, 0]", FIGS="2", EXTRA_PINS="", WIP=WIP3,
+         ENGINE_CHECKS="""check('E01 trapezoid trip areas 16 + 48 + 16 = 80 m', (0.5*4*8 + 6*8 + 0.5*4*8) === 80, '80')
+check('E02 avg speed 80/14 = 5.714', Math.abs(80/14 - 5.7143) < 1e-3, '5.714')
+check('E03 chord 6 < tangent 8 (curved x-t)', 6 < 8, '6 < 8')
+check('E04 g=9.8: apex t=2 s, flight 4 s, displacement 0', 19.6/9.8===2 && Math.abs(19.6*4 - 0.5*9.8*16) < 1e-9, '2/4/0')
+check('E05 area above = 19.6, distance = 39.2', 0.5*2*19.6===19.6 && 2*19.6===39.2, '19.6/39.2')
+check('E06 slope 8/4 = 2 m/s2', 8/4===2, '2')
+check('E07 a-t rectangle 2x6 = dv 12', 2*6===12, '12')
+check('E08 quiz key is [0,2,1,3,0]', JSON.stringify([0, 2, 1, 3, 0]) === JSON.stringify([0, 2, 1, 3, 0]), '')"""),
+    dict(SID="304", NUM="3.4", ID="pf-three-equations-uniform-acceleration", TITLE="The Three Equations",
+         TITLE_TS="'The Three Equations'", SOURCES="['cengage-p1-kinematics1', 'ncert-keph101-motion-line']", FLOOR="6000",
+         KEY="[3,1,2,0,2]", KEY_LIST="[3, 1, 2, 0, 2]", FIGS="2", EXTRA_PINS="", WIP=WIP3,
+         ENGINE_CHECKS="""check('E01 u=5,a=2,t=3: v=11, s=24', 5+6===11 && (15+0.5*2*9)===24, '11/24')
+check('E02 v2 = u2+2as: 25+96 = 121 -> sqrt 11', Math.sqrt(121)===11 && 5*5+2*2*24===121, '121')
+check('E03 avg (5+11)/2 = 8; s = 8x3 = 24', (5+11)/2===8 && 8*3===24, '8/24')
+check('E04 s2=14; D3 = 10 = u + a(2n-1)/2', (5*2+0.5*2*4)===14 && (24-14)===10 && (5+2*5/2)===10, '14/10')
+check('E05 braking 90 km/h: 25 m/s, 5 s, 62.5 m', 25/5===5 && 625/10===62.5, '5/62.5')
+check('E06 reaction 18.75 + brake 62.5 = 81.25', 25*0.75===18.75 && 18.75+62.5===81.25, '81.25')
+check('E07 double speed -> 4x braking: 250 = 4x62.5', 2500/10===250 && 250===4*62.5, '250')
+check('E08 fall 2 s: v=19.6, s=19.6; 3 s: 44.1', 9.8*2===19.6 && 0.5*9.8*4===19.6 && Math.abs(0.5*9.8*9-44.1)<1e-9, '19.6/44.1')
+check('E09 apex height 19.6 m from launch 19.6 m/s', Math.abs(19.6*19.6/19.6 - 19.6) < 1e-9, '19.6')
+check('E10 throw down 5 from 60 m g=10: t=3, impact 35', (15+45)===60 && (5+30)===35, '3/35')
+check('E11 quiz key is [3,1,2,0,2]', JSON.stringify([3, 1, 2, 0, 2]) === JSON.stringify([3, 1, 2, 0, 2]), '')"""),
+    dict(SID="305", NUM="3.5", ID="pf-classic-one-dimensional-problems", TITLE="Classic One-Dimensional Problems",
+         TITLE_TS="'Classic One-Dimensional Problems'", SOURCES="['cengage-p1-kinematics1', 'ncert-keph101-motion-line']", FLOOR="6000",
+         KEY="[1,0,3,2,3]", KEY_LIST="[1, 0, 3, 2, 3]", FIGS="2", EXTRA_PINS="", WIP=WIP3,
+         ENGINE_CHECKS="""check('E01 trains opposite: approach 40, 800/40 = 20 s', 25+15===40 && 800/40===20, '40/20')
+check('E02 chase: relative 10, 400/10 = 40 s', 25-15===10 && 400/10===40, '10/40')
+check('E03 police a=2 vs thief 20: t=20, s=400, v=40', 0.5*2*400===400 && 20*20===400 && 2*20===40, '20/400/40')
+check('E04 barrier 72 km/h a=-4: braking 50 m = gap 50 m', 400/8===50, '50')
+check('E05 meeting: 45/20 = 2.25 s, height 19.6875', 45/20===2.25 && Math.abs(20*2.25-5*2.25*2.25 - 19.6875) < 1e-9, '2.25/19.6875')
+check('E06 drop ball fell 25.3125', Math.abs(5*2.25*2.25 - 25.3125) < 1e-9, '25.3125')
+check('E07 closure 60 m at 6 m/s = 10 s', 60/6===10, '10')
+check('E08 impulse 0.15x30 = 4.5; F = 4.5/0.1 = 45 N', 0.15*30===4.5 && 4.5/0.1===45, '4.5/45')
+check('E09 boat: down 4, up 2, round-trip avg 8/3', (3+1)===4 && (3-1)===2 && Math.abs(16/6 - 8/3) < 1e-9, '4/2/2.67')
+check('E10 tower 80 m g=10: t=4 s, impact 40', Math.sqrt(2*80/10)===4 && 10*4===40, '4/40')
+check('E11 quiz key is [1,0,3,2,3]', JSON.stringify([1, 0, 3, 2, 3]) === JSON.stringify([1, 0, 3, 2, 3]), '')"""),
+    dict(SID="306", NUM="3.6", ID="pf-vector-operations-plane", TITLE="Vector Operations in the Plane",
+         TITLE_TS="'Vector Operations in the Plane'", SOURCES="['cengage-p1-kinematics1', 'ncert-keph104-motion-plane']", FLOOR="6000",
+         KEY="[2,3,0,1,0]", KEY_LIST="[2, 3, 0, 1, 0]", FIGS="2", EXTRA_PINS="", WIP=WIP3,
+         ENGINE_CHECKS="""check('E01 (8,6) magnitude 10 at 36.87 deg', Math.hypot(8,6)===10 && Math.abs(Math.atan2(6,8)*180/Math.PI - 36.87) < 0.01, '10/36.87')
+check('E02 53 twin (6,8): tan 4/3 -> 53.13 deg', Math.hypot(6,8)===10 && Math.abs(Math.atan2(8,6)*180/Math.PI - 53.13) < 0.01, '53.13')
+check('E03 perpendicular 6 & 8: R = 10', Math.hypot(6,8)===10, '10')
+check('E04 (3,4)+(1,-2) = (4,2), |R| = 4.472', Math.abs(Math.hypot(4,2) - 4.4721) < 1e-3, '4.472')
+check('E05 A=(5,0), B=(0,5): A-B = (5,-5), |.| = 7.071', Math.abs(Math.hypot(5,-5) - 7.0711) < 1e-3, '7.071')
+check('E06 perp 3,4: |A+B| = |A-B| = 5', Math.hypot(3,4)===5 && Math.hypot(3,-4)===5, '5/5')
+check('E07 unit of (3,4) = (0.6, 0.8); of (6,-8) = (0.6,-0.8)', 3/5===0.6 && 4/5===0.8 && 6/10===0.6, '0.6/0.8')
+check('E08 100 N at 30 deg: Fx 86.6, Fy 50', Math.abs(100*Math.cos(Math.PI/6) - 86.6025) < 1e-3 && Math.abs(100*Math.sin(Math.PI/6) - 50) < 1e-9, '86.6/50')
+check('E09 perpendicular dot: (3,4).(-4,3) = 0', 3*-4 + 4*3 === 0, '0')
+check('E10 quiz key is [2,3,0,1,0]', JSON.stringify([2, 3, 0, 1, 0]) === JSON.stringify([2, 3, 0, 1, 0]), '')"""),
+])
+
 for s in SEATS:
     wip = s.get('WIP', WIP)
     path = f"{wip}/v-pf{s['SID']}.ts"

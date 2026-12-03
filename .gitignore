@@ -1080,6 +1080,21 @@ server.log
 
 # physics run 3 (foundation-physics ch.1): harness generator + assembler + chapter verifier
 !/scripts/gen_pf_harnesses.py
+
+# physics run 5 (foundation-physics ch.3): pin register + assembler + chapter verifier + rider scripts
+!/scripts/pin_check_pf3.py
+!/scripts/assemble_pf3.py
+!/scripts/verify-pf-ch03.ts
+!/scripts/gen-pf2-e2e.py
+!/scripts/e2e-pf2.sh
+!/scripts/e2e-pf-21.page.js
+!/scripts/e2e-pf-22.page.js
+!/scripts/e2e-pf-23.page.js
+!/scripts/e2e-pf-24.page.js
+!/scripts/e2e-pf-25.page.js
+!/scripts/e2e-pf-26.page.js
+!/scripts/sweep_vlm_pf2.sh
+!/scripts/vlm_adjudicate_pf2.py
 !/scripts/assemble_pf1.py
 !/scripts/verify-pf-ch01.ts
 
