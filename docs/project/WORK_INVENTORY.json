@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 06:26:40 (Asia/Kolkata)",
+  "generated": "2026-12-03 10:32:50 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -23609,7 +23609,7 @@
         "description": "The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don’t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -24107,12 +24107,9 @@
             "slug": "boolean-algebra-and-logic-gates",
             "title": "Boolean Algebra and Logic Gates",
             "summary": "Switching algebra from the axioms (Huntington’s postulates priced on example circuits), the basic theorems and the duality craft, Boolean functions and their truth tables, canonical and standard forms (minterms and maxterms — the exact vocabulary the Minimization chapter weaponizes), the gate census from AND/OR/NOT to XOR, and the IC families’ real-world behaviour.",
-            "status": "in-progress",
-            "lessonsWritten": 2,
-            "plannedLessons": [
-              "Canonical and Standard Forms",
-              "The Gate Census and the IC Families"
-            ],
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
             "lessons": [
               {
                 "id": "dld-boolean-algebra-axioms",
@@ -24234,9 +24231,193 @@
                 },
                 "exerciseQuestions": 6,
                 "termsDefined": 10
+              },
+              {
+                "id": "dld-canonical-standard-forms",
+                "number": "2.3",
+                "title": "Canonical and Standard Forms",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8121,
+                "readMins": 41,
+                "concepts": [
+                  "minterm",
+                  "maxterm",
+                  "the m_i = M_i’ bridge",
+                  "canonical SOP Σ",
+                  "canonical POS Π",
+                  "conversion between canonical forms",
+                  "standard (reduced) forms",
+                  "the expansion law",
+                  "two-level implementation preview",
+                  "gate-input cost"
+                ],
+                "objectives": [
+                  "build the minterm/maxterm census for three variables",
+                  "read canonical forms straight off a truth table",
+                  "convert Σ-Π and expand standard forms to canonical",
+                  "price a form in literals and gate inputs"
+                ],
+                "prerequisites": [
+                  "dld-boolean-theorems-duality"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch2",
+                  "cs-dld-nptel-ds"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 30,
+                  "callout": 8,
+                  "example": 4,
+                  "figure": 3,
+                  "terms": 2,
+                  "table": 3,
+                  "equation": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 3,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "dld-gate-census-ic-families",
+                "number": "2.4",
+                "title": "The Gate Census and the IC Families",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8026,
+                "readMins": 40,
+                "concepts": [
+                  "the 16 two-variable functions census",
+                  "the gate family AND/OR/NOT/buffer/NAND/NOR/XOR/XNOR",
+                  "NAND universality",
+                  "NOR universality",
+                  "the 4-NAND XOR",
+                  "XOR identities and parity",
+                  "positive vs negative logic",
+                  "TTL/ECL/CMOS IC families",
+                  "series designations"
+                ],
+                "objectives": [
+                  "census the 16 two-variable functions and name the 8 binary operators",
+                  "verify NAND and NOR universality by construction",
+                  "use the XOR identities and the parity extension",
+                  "read the IC families’ typical values honestly"
+                ],
+                "prerequisites": [
+                  "dld-canonical-standard-forms"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch2",
+                  "cs-dld-nptel-ds"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 26,
+                  "figure": 3,
+                  "table": 7,
+                  "callout": 9,
+                  "terms": 4,
+                  "example": 3,
+                  "equation": 2,
+                  "derivation": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 1,
+                  "historical": 2,
+                  "exam": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 1,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 5,
+                "termsDefined": 17
+              },
+              {
+                "id": "dld-unit-2-completion-review",
+                "number": "2.R",
+                "title": "Unit 2 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8583,
+                "readMins": 43,
+                "concepts": [
+                  "the unit arc",
+                  "cross-seat connections",
+                  "review drills on the pinned witnesses",
+                  "whole-unit self-test",
+                  "the bridge to minimization"
+                ],
+                "objectives": [
+                  "recompute the flagship identities, forms and gate constructions cold",
+                  "name the connection each seat feeds the next",
+                  "pass a whole-unit self-test"
+                ],
+                "prerequisites": [
+                  "dld-boolean-algebra-axioms",
+                  "dld-boolean-theorems-duality",
+                  "dld-canonical-standard-forms",
+                  "dld-gate-census-ic-families"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch2",
+                  "cs-dld-nptel-ds"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 29,
+                  "figure": 2,
+                  "derivation": 1,
+                  "callout": 5,
+                  "example": 4,
+                  "terms": 1,
+                  "equation": 2,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 5
               }
             ],
-            "words": 16147
+            "words": 40877
           },
           {
             "number": 3,
@@ -62855,13 +63036,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 556,
-      "totalLines": 335937,
+      "totalLines": 338174,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 294997,
+        "src/data/library (content model + books)": 297234,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -105310,6 +105491,110 @@
       ]
     },
     {
+      "sha": "71b2eeab2f7836ebed611070c48241fca4251217",
+      "short": "71b2eea",
+      "date": "2026-12-02 22:46",
+      "message": "figures lane run 12: fm-lowest-common-multiple enriched — Pass A body bus SVG clean (DOM 0 + VLM light/dark, no fixes); Pass B flat-vector bus-depot raster added first-attempt (5/5 VLM, slot 0, webp q88); Pass C 7 new SVGs (body Venn-union 96/720 union 1,440 + solutions L1Q2 number line / L2Q1 larger-power panel / L3Q1 ladder / L4Q2 laps of 288 / L5Q2 deficiency panel / L6Q1 pair-hunt grid) all values code-verified 46 checks; 2 VLM fixes (unit slip, ladder badge loop) + 1 zoom disproof; gates: tsc 0 FM, lint 0, pack v6 verify PASS, route 200, KaTeX 262/0, DOM 0 x8 expanded, e2e-fm-34 ALL PASS 1280+390; ledgers + pointer -> 3.5 styleCursor 1",
+      "filesChanged": 9,
+      "insertions": 1334,
+      "deletions": 182,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 15,
+          "del": 8
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 27,
+          "del": 27
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 800,
+          "del": 66
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-3-4-bus-depot.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
+          "add": 463,
+          "del": 81
+        }
+      ]
+    },
+    {
+      "sha": "4238eccb4fee2a9c7530eacfff716bc2fce77ed2",
+      "short": "4238ecc",
+      "date": "2026-12-02 22:47",
+      "message": "figures lane run 12 push record: 9be6459..71b2eea synced (ls-remote verified), pointer at fm-hcf-lcm-and-how-they-relate",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1f1c5f600eabd15b71eecb28d0c981a6ea6f6e50",
+      "short": "1f1c5f6",
+      "date": "2026-12-02 22:47",
+      "message": "figures lane run 12 push record finalized: final synced HEAD 4238ecc (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "7bbc626ea7560dc9b69ad5d5c0fbdf7e8856aa0d",
+      "short": "7bbc626",
+      "date": "2026-12-02 22:47",
+      "message": "figures lane run 12: run closed, final synced HEAD recorded",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
       "sha": "4af25e2b6b4a1831ee4a5437c75db3d915192544",
       "short": "4af25e2",
       "date": "2026-12-02 22:06",
@@ -105481,33 +105766,59 @@
           "del": 79
         }
       ]
+    },
+    {
+      "sha": "260a0ffa19944b40b5d09b89672a884a4732a6d6",
+      "short": "260a0ff",
+      "date": "2026-12-03 00:56",
+      "message": "Merge origin/main: reconcile RUN 19 staged close with figures-lane run-12 landing (FIRST-SHIPPED-STANDS; SOURCE_LOG unioned by the append law, WORK_INVENTORY regenerated on the merged tree)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "77ee4faf082ac26e19ec2b4297a2951d84d985f8",
+      "short": "77ee4fa",
+      "date": "2026-12-03 00:57",
+      "message": "CS RUN 19 push record: 7bbc626..260a0ff synced (ls-remote verified) after FIRST-SHIPPED-STANDS reconcile with figures-lane run-12",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 78,
-    "chaptersInProgress": 2,
-    "lessonsWritten": 355,
-    "wordsAuthored": 2539193,
-    "termsDefined": 3263,
-    "quizItems": 1775,
-    "exerciseQuestions": 4751,
+    "chaptersWritten": 79,
+    "chaptersInProgress": 1,
+    "lessonsWritten": 358,
+    "wordsAuthored": 2563923,
+    "termsDefined": 3293,
+    "quizItems": 1790,
+    "exerciseQuestions": 4768,
     "blockTotals": {
-      "para": 7366,
-      "callout": 2560,
-      "heading": 2480,
-      "list": 396,
-      "terms": 430,
+      "para": 7451,
+      "callout": 2582,
+      "heading": 2502,
+      "list": 397,
+      "terms": 437,
       "image": 39,
-      "equation": 623,
-      "figure": 1151,
-      "derivation": 773,
-      "table": 675,
-      "example": 1878,
-      "quiz": 355,
-      "exercises": 355,
+      "equation": 629,
+      "figure": 1159,
+      "derivation": 777,
+      "table": 686,
+      "example": 1889,
+      "quiz": 358,
+      "exercises": 358,
       "formula": 1484,
       "algorithm": 66
     }

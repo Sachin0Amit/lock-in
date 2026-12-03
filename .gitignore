@@ -1126,3 +1126,11 @@ server.log
 
 # CHEMISTRY RUN 6 (2026-12-02, rebuilt after mid-run recycle): ch.4 harness generator + joint-sweep scripts + e2e battery (regen list in pointer)
 !/scripts/gen_fchem4_harnesses.py
+
+# CS RUN 20 (2026-12-03): DLD ch.2 close tooling - fresh-witness engine + word counter + unpaired-dollar scan + figure relocation + e2e battery + ledger writer
+!/scripts/verify-wip-cs20.ts
+!/scripts/count-wip-cs20.ts
+!/scripts/find-unpaired-dollars.ts
+!/scripts/relocate_xor_fig.py
+!/scripts/e2e-cs20.sh
+!/scripts/ledger_cs20.py
