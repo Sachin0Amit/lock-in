@@ -105,10 +105,10 @@ const geo112B1 = (title: string, desc: string): string => {
   })
   parts.push(geo112Rect(40, 232, 240, 40, c112.panel2, 0.95, c112.red, 2))
   parts.push(geo112Txt(160, 248, 'SILENT MOVE — betweenness:', 10.5, c112.red, 'middle', '700'))
-  parts.push(geo112Txt(160, 262, 'a line entering a triangle leaves a side; never stated', 10, c112.ink, 'middle'))
+  parts.push(geo112Txt(160, 262, 'a line entering a triangle leaves a side', 10, c112.ink, 'middle'))
   parts.push(geo112Rect(40, 280, 240, 40, c112.panel2, 0.95, c112.red, 2))
   parts.push(geo112Txt(160, 296, 'SILENT MOVE — superposition:', 10.5, c112.red, 'middle', '700'))
-  parts.push(geo112Txt(160, 310, 'slide a figure, coincide it (common notion 4); never licensed', 10, c112.ink, 'middle'))
+  parts.push(geo112Txt(160, 310, 'slide a figure, coincide it — never licensed', 10, c112.ink, 'middle'))
   parts.push(geo112Txt(160, 340, 'and the definitions define nothing:', 10.5, c112.teal, 'middle'))
   parts.push(geo112Txt(160, 354, '“a point is that which has no part”', 10.5, c112.teal, 'middle', '700'))
   // arrows from the two silent moves to their patching groups
@@ -131,8 +131,8 @@ const geo112B1 = (title: string, desc: string): string => {
     parts.push(geo112Txt(480, y + 18.5, label, 10.5, String(col), 'middle', '700'))
   })
   parts.push(geo112Txt(360, 232, 'each group patches a silent move', 10, c112.teal, 'start'))
-  parts.push(geo112Txt(480, 258, 'census: 7 + 5 + 1 + 6 + 1 = 20 numbered axioms', 11.5, c112.amber, 'middle', '700'))
-  parts.push(geo112Txt(480, 276, '+ the completeness remark (added via the French translation)', 10, c112.ink, 'middle'))
+  parts.push(geo112Txt(480, 258, 'census: 7 + 5 + 1 + 6 + 1 = 20 axioms', 11.5, c112.amber, 'middle', '700'))
+  parts.push(geo112Txt(480, 276, '+ the completeness remark (French, 1900)', 10, c112.ink, 'middle'))
   parts.push(geo112Line(60, 372, 580, 372, c112.sep, 1.6))
   parts.push(geo112Txt(320, 392, 'the rulebook’s job: nothing gets used that is not either proved or postulated', 12, c112.ink))
   return geo112Svg(640, 412, title, desc, parts)
@@ -157,7 +157,7 @@ const geo112B2 = (title: string, desc: string): string => {
   parts.push(geo112Txt(px + 2, py - 12, 'P', 12, c112.orange, 'start', '700'))
   parts.push(geo112Txt(bx + 8, by - 6, 'B', 12, c112.ink, 'middle', '700'))
   parts.push(geo112Txt(330, 118, 'line a', 11.5, c112.mid, 'end', '700'))
-  parts.push(geo112Txt(190, 292, 'P lies BETWEEN A and B (order axiom II.3: exactly one does)', 10.5, c112.orange))
+  parts.push(geo112Txt(190, 292, 'P lies BETWEEN A and B (order axiom II.3)', 10.5, c112.orange))
   // right scene: congruence as a relation, not a motion
   parts.push(geo112Txt(470, 50, 'congruent', 12, c112.teal, 'middle', '700'))
   const sx = 60, sy = 96 // segment offsets (dx, dy) = (130, −60), reused verbatim
@@ -252,8 +252,9 @@ const geo112B4 = (title: string, desc: string): string => {
   parts.push(geo112Txt(320, 356, `line ℓ: its meeting with LINE BC sits at s = ${sBC.toFixed(4)} > 1 — beyond C, so side BC is untouched`, 11, c112.orange))
   parts.push(geo112Txt(320, 374, 'line ℓ′: the exit lands ON side BC, at the midpoint Q′ — the axiom’s other allowed door', 11, c112.teal))
   parts.push(geo112Line(60, 388, 580, 388, c112.sep, 1.6))
-  parts.push(geo112Txt(320, 406, 'Euclid stepped across triangle interiors a hundred times; Pasch (1882) named the rule; Hilbert postulated it as II.5', 11.5, c112.ink))
-  return geo112Svg(640, 426, title, desc, parts)
+  parts.push(geo112Txt(320, 404, 'Euclid stepped across triangle interiors a hundred times', 11.5, c112.ink))
+  parts.push(geo112Txt(320, 421, 'Pasch (1882) named the rule; Hilbert postulated it as II.5', 11.5, c112.ink))
+  return geo112Svg(640, 436, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -299,7 +300,8 @@ const geo112B5 = (title: string, desc: string): string => {
   // included angles at A and A′
   parts.push(geo112Arc(A[0], A[1], 34, -Math.PI / 2, 0, c112.red, 2.4))
   parts.push(geo112Arc(A2[0], A2[1], 34, (-115 * Math.PI) / 180, (-25 * Math.PI) / 180, c112.red, 2.4))
-  parts.push(geo112Txt(140, 262, '∠A ≅ ∠A′ (IV.4 lays it off, IV.6 reads the consequences)', 10.5, c112.red, 'middle'))
+  parts.push(geo112Txt(140, 256, '∠A ≅ ∠A′ (IV.4 lays it off,', 10.5, c112.red, 'middle'))
+  parts.push(geo112Txt(140, 271, 'IV.6 reads the consequences)', 10.5, c112.red, 'middle'))
   parts.push(geo112Line(60, 362, 580, 362, c112.sep, 1.6))
   parts.push(geo112Txt(320, 382, 'IV.2 and IV.5 say congruence transfers; IV.3 adds segments; IV.6 is SAS without the slide', 11.5, c112.ink))
   return geo112Svg(640, 402, title, desc, parts)
@@ -347,7 +349,7 @@ const geo112B6 = (title: string, desc: string): string => {
   parts.push(geo112Txt(475, 302, '7 + 5 + 1 + 6 + 1 = 20; deny the 1 and the world', 11, c112.ink, 'middle'))
   parts.push(geo112Txt(475, 318, 'changes — that denial is Lesson 11.3’s door', 11, c112.ink, 'middle'))
   parts.push(geo112Line(50, 336, 590, 336, c112.sep, 1.6))
-  parts.push(geo112Txt(320, 358, 'Euclid’s own fifth postulate is the only one-member group — a fact exams quiz and 11.3 exploits', 11.5, c112.ink))
+  parts.push(geo112Txt(320, 358, 'the only one-member group: Euclid’s own fifth — exams quiz it, 11.3 denies it', 11.5, c112.ink))
   return geo112Svg(640, 378, title, desc, parts)
 }
 
@@ -378,11 +380,11 @@ const geo112B7 = (title: string, desc: string): string => {
   parts.push(geo112Dot(x0, y0, c112.ink, 4.5))
   parts.push(geo112Txt(x0, y0 + 24, 'O', 11.5, c112.ink, 'middle', '700'))
   parts.push(geo112Txt(x0 + 7 * k, y0 + 46, '7·s = 7 < 7.3 — short', 11, c112.amber, 'middle', '700'))
-  parts.push(geo112Txt(x0 + 8 * k, y0 + 64, '8·s = 8 > 7.3 — past', 11, c112.green, 'middle', '700'))
+  parts.push(geo112Txt(x0 + 8 * k - 26, y0 + 64, '8·s = 8 > 7.3 — past', 11, c112.green, 'middle', '700'))
   // witnesses table
   parts.push(geo112Line(50, 300, 590, 300, c112.sep, 1.6))
-  parts.push(geo112Txt(320, 322, 'minimal n with n·s > B:  s = 1, B = 7.3 → n = 8   ·   s = 0.5, B = 7.3 → n = 15 (7.5 > 7.3)   ·   s = 2, B = 7.3 → n = 4 (8 > 7.3)', 11.5, c112.amber, 'middle', '700'))
-  parts.push(geo112Txt(320, 340, 'no bound is safe, no step size too small — that is the whole of axiom V in the 1902 edition', 11.5, c112.ink))
+  parts.push(geo112Txt(320, 322, 'minimal n with n·s > B: s = 1 → 8 · s = 0.5 → 15 · s = 2 → 4 (always B = 7.3)', 11.5, c112.amber, 'middle', '700'))
+  parts.push(geo112Txt(320, 340, 'no bound is safe, no step too small — the whole of axiom V, 1902 edition', 11.5, c112.ink))
   parts.push(geo112Txt(320, 358, 'completeness (V.2, from the French translation of 1900) adds the no-holes clause — see Section 5', 10.5, c112.teal))
   return geo112Svg(640, 378, title, desc, parts)
 }
@@ -416,9 +418,164 @@ const geo112B8 = (title: string, desc: string): string => {
   parts.push(geo112Txt(320, 290, 'deleted from later editions: an axiom that follows from its siblings is not needed as an axiom', 10.5, c112.orange, 'middle'))
   parts.push(geo112Line(50, 318, 590, 318, c112.sep, 1.6))
   parts.push(geo112Txt(320, 340, 'consistency: ONE model satisfying ALL groups (ℝ²; or Ω for groups I–IV + Archimedes)', 11.5, c112.green, 'middle', '700'))
-  parts.push(geo112Txt(320, 358, 'independence: ONE model satisfying all BUT one (Ω misses π, so completeness is not provable; 11.3 tours deny-the-fifth)', 11, c112.ink))
-  parts.push(geo112Txt(320, 376, 'stated here, toured in 11.3 — the door is one axiom away', 10.5, c112.teal))
-  return geo112Svg(640, 396, title, desc, parts)
+  parts.push(geo112Txt(320, 358, 'independence: ONE model satisfying all BUT one', 11, c112.ink))
+  parts.push(geo112Txt(320, 374, '(Ω misses π: completeness unprovable; 11.3 tours deny-the-fifth)', 11, c112.ink))
+  parts.push(geo112Txt(320, 392, 'stated here, toured in 11.3 — the door is one axiom away', 10.5, c112.teal))
+  return geo112Svg(640, 404, title, desc, parts)
+}
+
+/* ------------------------------------------------------------------ */
+/* BODY FIGURE B9 — the rulebook at a glance: all five groups with     */
+/* their axioms as the 1902 edition numbers them (I.1–I.7, II.1–II.5,  */
+/* III, IV.1–IV.6, V), one chip per axiom — the whole shelf visible    */
+/* at once                                                             */
+/* ------------------------------------------------------------------ */
+const geo112B9 = (title: string, desc: string): string => {
+  const parts: string[] = []
+  parts.push(geo112Txt(320, 22, 'THE RULEBOOK AT A GLANCE — FIVE GROUPS, TWENTY NUMBERED AXIOMS', 13, c112.ink, 'middle', '700'))
+  const cols: Array<[string, string, number, string, string[]]> = [
+    ['GROUP I', 'incidence', 88, c112.teal, ['I.1', 'I.2', 'I.3', 'I.4', 'I.5', 'I.6', 'I.7']],
+    ['GROUP II', 'betweenness', 204, c112.green, ['II.1', 'II.2', 'II.3', 'II.4', 'II.5']],
+    ['GROUP III', 'Euclid’s own fifth', 320, c112.amber, ['III']],
+    ['GROUP IV', 'congruence', 436, c112.orange, ['IV.1', 'IV.2', 'IV.3', 'IV.4', 'IV.5', 'IV.6']],
+    ['GROUP V', 'Archimedes’ axiom', 552, c112.red, ['V']],
+  ]
+  cols.forEach(([hd, sub, cx, col, chips]) => {
+    parts.push(geo112Rect(cx - 52, 44, 104, 46, c112.panel, 0.75, String(col), 2.2))
+    parts.push(geo112Txt(cx, 62, hd, 12, String(col), 'middle', '700'))
+    parts.push(geo112Txt(cx, 78, sub, 9.5, c112.ink, 'middle'))
+    chips.forEach((chip, k) => {
+      const y = 100 + k * 23
+      parts.push(geo112Rect(cx - 22, y, 44, 18, c112.paper, 0.95, String(col), 1.6))
+      parts.push(geo112Txt(cx, y + 13, chip, 10, String(col), 'middle', '700'))
+    })
+    parts.push(geo112Txt(cx, 278, `${chips.length} axiom${chips.length === 1 ? '' : 's'}`, 10.5, String(col), 'middle', '700'))
+  })
+  parts.push(geo112Line(50, 300, 590, 300, c112.sep, 1.6))
+  parts.push(geo112Txt(320, 322, '7 + 5 + 1 + 6 + 1 = 20 numbered axioms — the 1902 Townsend listing', 11.5, c112.amber, 'middle', '700'))
+  parts.push(geo112Txt(320, 342, 'modern regrouping 8 + 4 + 6 + 1 + 2 = 21 — one rulebook, two honest bookkeepings', 11, c112.ink))
+  parts.push(geo112Txt(320, 362, 'each group licenses a move the Elements made silently — the patch map of Section 4', 11, c112.ink))
+  parts.push(geo112Txt(320, 384, 'group III holds one axiom — Euclid’s own fifth; deny it and 11.3 opens the door', 11, c112.teal))
+  return geo112Svg(640, 408, title, desc, parts)
+}
+
+/* ------------------------------------------------------------------ */
+/* SOLUTION FIGURE S1 — the L3 exercise’s Pasch witness, doors         */
+/* computed fresh: A(80,360) B(560,360) C(320,120); entry P(248,360)   */
+/* is genuine betweenness; the vertical line exits AC at t = 168/240   */
+/* = 0.7, Q = (248, 192); its meeting with LINE BC sits at parameter   */
+/* s = 312/240 = 1.3 — the point (248, 48), above C, so that door is   */
+/* shut                                                                */
+/* ------------------------------------------------------------------ */
+const geo112S1 = (title: string, desc: string): string => {
+  const parts: string[] = []
+  const A: [number, number] = [80, 360]
+  const B: [number, number] = [560, 360]
+  const C: [number, number] = [320, 120]
+  parts.push(geo112Txt(320, 22, 'SOLVED: WITNESS TRIANGLE — ONE ENTRY, ONE FORCED EXIT', 13, c112.ink, 'middle', '700'))
+  parts.push(geo112Poly([A, B, C], c112.panel, 0.45, c112.mid, 3))
+  // the LINE BC extension beyond C, dashed, ending at the shut door (248, 48)
+  parts.push(geo112Line(C[0], C[1], 248, 48, c112.red, 2, '5 4'))
+  parts.push(`<circle cx="248" cy="48" r="4.5" fill="${c112.white}" stroke="${c112.red}" stroke-width="2"/>`)
+  // the entering line: vertical at x = 248, through P down to Q and past
+  parts.push(geo112Line(248, 366, 248, 44, c112.orange, 3))
+  parts.push(geo112Head(248, 44, -90, c112.orange))
+  parts.push(geo112Dot(A[0], A[1], c112.ink, 4.5), geo112Dot(B[0], B[1], c112.ink, 4.5), geo112Dot(C[0], C[1], c112.ink, 4.5))
+  parts.push(geo112Dot(248, 360, c112.orange, 5), geo112Dot(248, 192, c112.orange, 5))
+  parts.push(geo112Txt(66, 378, 'A', 12, c112.ink, 'middle', '700'))
+  parts.push(geo112Txt(572, 378, 'B', 12, c112.ink, 'middle', '700'))
+  parts.push(geo112Txt(320, 108, 'C', 12, c112.ink, 'middle', '700'))
+  parts.push(geo112Txt(238, 352, 'P (248, 360) enters AB', 10.5, c112.orange, 'end', '700'))
+  parts.push(geo112Txt(262, 214, 'Q exits AC at t = 0.7', 10.5, c112.orange, 'start', '700'))
+  parts.push(geo112Txt(266, 60, 'LINE BC crossing at s = 1.3 — beyond C: door shut', 10, c112.red, 'start'))
+  parts.push(geo112Txt(150, 240, 'side AC', 10, c112.teal, 'middle'))
+  parts.push(geo112Txt(470, 240, 'side BC', 10, c112.teal, 'middle'))
+  parts.push(geo112Txt(430, 378, 'side AB', 10, c112.teal, 'middle'))
+  parts.push(geo112Line(60, 386, 580, 386, c112.sep, 1.6))
+  parts.push(geo112Txt(320, 404, 'entry 80 &lt; 248 &lt; 560 · exit Q (248, 192) at t = 0.7 · BC door shut: s = 1.3 > 1', 11, c112.amber, 'middle', '700'))
+  parts.push(geo112Txt(320, 422, 'Pasch II.5 forced the exit — computed, not sketched', 11, c112.ink))
+  return geo112Svg(640, 434, title, desc, parts)
+}
+
+/* ------------------------------------------------------------------ */
+/* SOLUTION FIGURE S2 — the L5 exercise’s Pasch witness with the       */
+/* doors reversed: A(60,320) B(540,320) C(300,60); entry P(420,320);   */
+/* the AC door is shut (t = 360/240 = 1.5, beyond C) and the exit      */
+/* lands ON side BC at its midpoint Q(420, 190), s = 120/240 = 0.5     */
+/* ------------------------------------------------------------------ */
+const geo112S2 = (title: string, desc: string): string => {
+  const parts: string[] = []
+  const A: [number, number] = [60, 320]
+  const B: [number, number] = [540, 320]
+  const C: [number, number] = [300, 60]
+  parts.push(geo112Txt(320, 22, 'SOLVED: DOORS REVERSED — THE OTHER EXIT IS CHOSEN', 13, c112.ink, 'middle', '700'))
+  parts.push(geo112Poly([A, B, C], c112.panel, 0.45, c112.mid, 3))
+  // the LINE AC extension beyond C, dashed, to the shut door
+  parts.push(geo112Line(C[0], C[1], 324, 34, c112.red, 2, '5 4'))
+  parts.push(`<circle cx="324" cy="34" r="4.5" fill="${c112.white}" stroke="${c112.red}" stroke-width="2"/>`)
+  parts.push(geo112Txt(334, 40, 't = 1.5', 10, c112.red, 'start', '700'))
+  // the entering line: vertical at x = 420, solid to the exit on BC
+  parts.push(geo112Line(420, 326, 420, 184, c112.orange, 3))
+  parts.push(geo112Head(420, 184, -90, c112.orange))
+  parts.push(geo112Dot(A[0], A[1], c112.ink, 4.5), geo112Dot(B[0], B[1], c112.ink, 4.5), geo112Dot(C[0], C[1], c112.ink, 4.5))
+  parts.push(geo112Dot(420, 320, c112.orange, 5), geo112Dot(420, 190, c112.teal, 5))
+  parts.push(geo112Txt(408, 344, 'P enters AB', 10.5, c112.orange, 'end', '700'))
+  parts.push(geo112Txt(430, 186, 'Q exits BC', 10.5, c112.teal, 'start', '700'))
+  parts.push(geo112Txt(430, 202, 'at the midpoint (420, 190)', 10.5, c112.teal, 'start'))
+  parts.push(geo112Txt(150, 190, 'side AC', 10, c112.teal, 'middle'))
+  parts.push(geo112Txt(330, 150, 'side BC', 10, c112.teal, 'middle'))
+  parts.push(geo112Line(60, 356, 580, 356, c112.sep, 1.6))
+  parts.push(geo112Txt(320, 376, 'witness: A(60, 320) B(540, 320) C(300, 60) — entry 60 &lt; 420 &lt; 540, doors reversed', 11, c112.amber, 'middle', '700'))
+  parts.push(geo112Txt(320, 394, 'AC door shut: t = 1.5 > 1, beyond C · the exit lands ON side BC at s = 0.5 — the midpoint', 11, c112.ink))
+  parts.push(geo112Txt(320, 412, 'II.5 kept its promise: one entry, one exit — here through the other door', 11, c112.teal))
+  return geo112Svg(640, 426, title, desc, parts)
+}
+
+/* ------------------------------------------------------------------ */
+/* SOLUTION FIGURE S3 — the L4 exercise’s congruence transport: the    */
+/* 120-160-200 right triangle laid off at A′ with a −30° turn. Legs    */
+/* exactly 120 and 160 (rotation preserves what IV.1 and IV.4 lay      */
+/* off); the right angle is carried by construction; IV.6 reads the    */
+/* hypotenuse B′C′ = 200                                               */
+/* ------------------------------------------------------------------ */
+const geo112S3 = (title: string, desc: string): string => {
+  const parts: string[] = []
+  const A: [number, number] = [80, 300]
+  const B: [number, number] = [200, 300]
+  const C: [number, number] = [80, 140]
+  const A2: [number, number] = [400, 290]
+  const B2: [number, number] = [A2[0] + 120 * Math.cos(-Math.PI / 6), A2[1] + 120 * Math.sin(-Math.PI / 6)]
+  const C2: [number, number] = [A2[0] + 160 * Math.cos((-120 * Math.PI) / 180), A2[1] + 160 * Math.sin((-120 * Math.PI) / 180)]
+  parts.push(geo112Txt(320, 22, 'SOLVED: LAYING OFF A CONGRUENT COPY WITH IV.1 AND IV.4 — NO SLIDING', 13, c112.ink, 'middle', '700'))
+  parts.push(geo112Poly([A, B, C], c112.panel, 0.6, c112.mid, 3))
+  parts.push(`<path d="M 80 286 L 94 286 L 94 300" fill="none" stroke="${c112.red}" stroke-width="2"/>`)
+  parts.push(geo112Poly([A2, B2, C2], c112.panel, 0.6, c112.teal, 3))
+  // rotated right-angle square at A2: 14 px along each leg direction
+  const u: [number, number] = [(B2[0] - A2[0]) / 120, (B2[1] - A2[1]) / 120]
+  const v: [number, number] = [(C2[0] - A2[0]) / 160, (C2[1] - A2[1]) / 160]
+  const m = 14
+  const p1: [number, number] = [A2[0] + m * u[0], A2[1] + m * u[1]]
+  const p12: [number, number] = [A2[0] + m * u[0] + m * v[0], A2[1] + m * u[1] + m * v[1]]
+  const p2: [number, number] = [A2[0] + m * v[0], A2[1] + m * v[1]]
+  parts.push(`<path d="M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} L ${p12[0].toFixed(1)} ${p12[1].toFixed(1)} L ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" fill="none" stroke="${c112.red}" stroke-width="2"/>`)
+  parts.push(geo112Dot(A[0], A[1], c112.ink, 4), geo112Dot(B[0], B[1], c112.ink, 4), geo112Dot(C[0], C[1], c112.ink, 4))
+  parts.push(geo112Dot(A2[0], A2[1], c112.ink, 4), geo112Dot(B2[0], B2[1], c112.ink, 4), geo112Dot(C2[0], C2[1], c112.ink, 4))
+  parts.push(geo112Txt(66, 316, 'A', 12, c112.ink, 'middle', '700'))
+  parts.push(geo112Txt(210, 316, 'B', 12, c112.ink, 'middle', '700'))
+  parts.push(geo112Txt(66, 134, 'C', 12, c112.ink, 'middle', '700'))
+  parts.push(geo112Txt(140, 320, 'AB = 120', 11, c112.mid, 'middle'))
+  parts.push(geo112Txt(72, 222, 'AC = 160', 11, c112.mid, 'end'))
+  parts.push(geo112Txt(396, 310, 'A′', 12, c112.ink, 'middle', '700'))
+  parts.push(geo112Txt(518, 224, 'B′', 12, c112.ink, 'middle', '700'))
+  parts.push(geo112Txt(304, 142, 'C′', 12, c112.ink, 'middle', '700'))
+  parts.push(geo112Txt(452, 246, 'A′B′ = 120', 11, c112.teal, 'middle'))
+  parts.push(geo112Txt(330, 216, 'A′C′ = 160', 11, c112.teal, 'end'))
+  parts.push(geo112Txt(470, 176, 'B′C′ = 200', 11, c112.amber, 'middle', '700'))
+  parts.push(geo112Line(60, 352, 580, 352, c112.sep, 1.6))
+  parts.push(geo112Txt(320, 372, 'IV.1 lays A′B′ = 120 at −30° (cos 30° = 0.8660254); IV.4 lays the right angle', 11, c112.teal))
+  parts.push(geo112Txt(320, 390, 'the legs alone decide nothing about the third side — IV.6 (SAS) reads B′C′ = 200', 11, c112.amber, 'middle', '700'))
+  parts.push(geo112Txt(320, 408, 'no motion anywhere — the ghost slide behind Euclid I.4 is retired', 11, c112.ink))
+  return geo112Svg(640, 420, title, desc, parts)
 }
 
 export const lessonGeo112: Lesson = {
@@ -447,7 +604,7 @@ export const lessonGeo112: Lesson = {
     },
     {
       kind: 'para',
-      text: 'None of that made the Elements wrong, and none of it is a fair charge against Euclid the geometer: he was proving theorems, not auditing his own logic. But it does mean the Elements is not a complete rulebook. A rulebook must list every move the game allows, and the Elements uses at least three kinds of move it never legislates: the definitions that define nothing, the betweenness relations the diagrams supply for free, and the superposition arguments that treat motion as innocent. In 1899, David Hilbert — whose work on the axioms of geometry MacTutor ranks as the greatest influence in the area after Euclid himself — published the Grundlagen der Geometrie (The Foundations of Geometry) and closed the gap: a list of axioms in five groups, enough in principle to justify every one of those silent moves without looking at a single picture.',
+      text: 'None of that made the Elements wrong, and none of it is a fair charge against Euclid the geometer: he was proving theorems, not auditing his own logic. But it does mean the Elements is not a complete rulebook. A rulebook must list every move the game allows, and the Elements uses at least three kinds of move it never legislates: the definitions that define nothing, the betweenness relations the diagrams supply for free, and the superposition arguments that treat motion as innocent. In 1899, David Hilbert — whose work on geometry had, in MacTutor’s words, the greatest influence in that area after Euclid — published the Grundlagen der Geometrie (The Foundations of Geometry) and closed the gap: a list of axioms in five groups, enough in principle to justify every one of those silent moves without looking at a single picture.',
     },
     {
       kind: 'callout',
@@ -551,7 +708,7 @@ export const lessonGeo112: Lesson = {
         {
           label: 'Reconcile the modern regrouping',
           formula: '\\text{I: } 7 + 1 = 8, \\quad \\text{II: } 5 - 1 = 4 \\; \\Rightarrow \\; 8 + 4 + 6 + 1 + 2 = 21',
-          explanation: 'Modern editions split the old I.3 into two incidence axioms (8 total) and delete the old II.4 — E. H. Moore proved in 1902 that the four-point arrangement follows from II.1–II.3 with II.5 — promoting Pasch from II.5 to II.4 (4 total). The incidence gain cancels the order loss: 7 + 5 = 12 = 8 + 4, and with the completeness axiom the modern census is 8 + 4 + 6 + 1 + 2 = 21.',
+          explanation: 'Modern editions split the old I.7 — three existence clauses on one axiom — into two incidence axioms (modern I.3 and I.8; 8 total) and delete the old II.4 — E. H. Moore proved in 1902 that the four-point arrangement follows from II.1–II.3 with II.5 — promoting Pasch from II.5 to II.4 (4 total). The incidence gain cancels the order loss: 7 + 5 = 12 = 8 + 4, and with the completeness axiom the modern census is 8 + 4 + 6 + 1 + 2 = 21.',
         },
         {
           label: 'Name the group-order swap',
@@ -565,6 +722,15 @@ export const lessonGeo112: Lesson = {
       kind: 'figure',
       caption: 'The census drawn to scale: each bar is exactly 26 pixels per axiom, so the drawn widths are the counts — incidence 7, order 5, parallels 1, congruence 6, continuity 1, exactly as the 1902 translation lists them. The sum line carries the census identity, the completeness addendum, the modern regrouping 8 + 4 + 6 + 1 + 2 = 21, and the footnote of the rulebook’s own history: one axiom deleted by Moore’s proof in 1902 and Pasch’s axiom renumbered from II.5 to II.4.',
       svg: geo112B3('The five axiom groups as bars drawn to scale at 26 pixels per axiom, totalling 20 numbered axioms', 'Bar chart of the five groups: incidence 7, order 5, parallels 1, congruence 6, continuity 1, each bar 26 pixels per axiom with the group’s one-line job beside it. Below the bars, the sum 7+5+1+6+1 = 20, the completeness remark making 21, the modern regrouping 8+4+6+1+2 = 21, and the note on Moore’s 1902 deletion and the Pasch renumbering.'),
+    },
+    {
+      kind: 'para',
+      text: 'A census is easier to trust when the whole shelf is visible at once, so the figure below lays the rulebook out flat: one column per group, one chip per numbered axiom, exactly as the 1902 edition numbers them — I.1 through I.7 in the incidence column, II.1 through II.5 in the order column, the single axiom III standing alone in the parallels column, IV.1 through IV.6 in the congruence column, and the lone Archimedean V closing the continuity column. Twenty chips in all, and the eye checks what the prose asserts: the parallels group really is the one-member group; the order group really does carry five numbered statements, one of which (Pasch’s plane axiom, II.5 in this register) is the licence the Elements never owned; and the congruence group really does need six axioms to replace one silent slide. The figure is a picture of the census, not a proof of anything — which is precisely the role the rulebook grants pictures. When an examiner asks how many axioms sit in group IV, the honest answer cites the register (six in 1902, six today) and the habit of counting chips, not memories, is the habit this lesson drills.',
+    },
+    {
+      kind: 'figure',
+      caption: 'The rulebook at a glance: five columns, one chip per numbered axiom, exactly the 1902 Townsend listing — I.1–I.7 (incidence), II.1–II.5 (order), III (parallels, the one-member group), IV.1–IV.6 (congruence), V (continuity, Archimedes). The count line under each column is the number of chips above it, and the bottom band carries the census arithmetic both ways: 7 + 5 + 1 + 6 + 1 = 20 in the 1902 register, the modern regrouping 8 + 4 + 6 + 1 + 2 = 21 with the completeness remark counted — one rulebook, two honest bookkeepings. Reading the shelf is the exam habit: count the chips, name the edition.',
+      svg: geo112B9('The rulebook at a glance: the five axiom groups as columns of chips, one chip per numbered axiom of the 1902 edition, totalling twenty', 'Five columns headed GROUP I to GROUP V with sub-labels incidence, betweenness, Euclid’s own fifth, congruence and Archimedes’ axiom. Under each head, stacked chips carry the axiom numbers as the 1902 edition prints them: I.1 to I.7, II.1 to II.5, III, IV.1 to IV.6, and V. Each column shows its axiom count, and the bottom band states the census 7+5+1+6+1 = 20, the modern regrouping 8+4+6+1+2 = 21, and that denying the single axiom of group III is the next lesson’s door.'),
     },
     {
       kind: 'callout',
@@ -641,9 +807,15 @@ export const lessonGeo112: Lesson = {
       svg: geo112B5('Superposition replaced by the congruence axioms: two congruent triangles, the old proof’s silent slide drawn as a ghost, and the IV-group arrows that replace it', 'Left: triangle ABC. Right: the congruent copy A’B’C’ rotated 25 degrees, same side lengths. A dashed ghost triangle shows where the copy would land if slid onto the first — the silent move the Elements never licensed. Amber and orange arrows connect the congruent pairs, and red arcs mark the included angles. The caption lists axioms IV.1, IV.4 and IV.6 as the replacements.'),
     },
 
-    /* -------------------------------------------------------------- */
-    /* 5. what the rulebook buys                                        */
-    /* -------------------------------------------------------------- */
+    {
+      kind: 'para',
+      text: 'One patch remains, and it is the quietest: continuity. Every other patch replaces a move Euclid performed in full view — naming a line, stepping across an interior, sliding a triangle. The continuity patch replaces something Euclid never stated because he never had to: the belief that the line is LONG ENOUGH — that measuring sticks can be laid off unit by unit until they pass any bound, and that a length cut out of the line behaves when a proof needs it. The Elements measures lengths constantly and postulates nothing about measurement; the rulebook closes the gap with Archimedes’ axiom, group V in the 1902 census: given any two segments, enough copies of the smaller climb past the larger. The figure below walks the axiom on the drawn number line with the unit step s = 1 against the bound B = 7.3: seven steps land short at 7, the eighth lands at 8, past the bound — and the same walk re-run with a half-unit step needs fifteen steps, with a two-unit step only four. No bound is safe, no step size too small. That is the licence behind every measured length in every proof you have ever written, granted a name one hundred and twenty-odd years after Euclid’s measurers assumed it.',
+    },
+    {
+      kind: 'figure',
+      caption: 'The Archimedean ladder, true to scale: unit steps of size s = 1 climb the drawn number line from O against the bound B = 7.3 (the red dashed line sits at x = 70 + 7.3·64 = 537.2). The seventh rung lands at 7 — short; the eighth lands at 8 — past. Re-run with s = 0.5 the same climb needs 15 steps (7.5 > 7.3); with s = 2 it needs 4 (8 > 7.3). The minimal-step pattern is floor(B/s) + 1 in all three cases, and the figure’s witnesses are the ones the exercises re-derive. Axiom V grants this for EVERY bound and EVERY step size — the licence the Elements used silently whenever it measured.',
+      svg: geo112B7('The Archimedean ladder: unit steps climbing a number line past the bound 7.3, the eighth rung passing where the seventh fell short', 'A number line from O with eight chained semicircle rungs, each one unit wide at 64 pixels per unit. A red dashed vertical line marks the bound B = 7.3 at 537.2 pixels; the seventh rung at 7 falls short of it, the eighth at 8 passes it and is drawn green. Below, the witness line lists the minimal step counts for step sizes 1, 0.5 and 2 against the same bound: 8, 15 and 4, each equal to floor(B/s) + 1, with the note that no bound is safe and no step too small.'),
+    },
     { kind: 'heading', text: 'What the rulebook buys: consistency, independence, the end of self-evidence' },
     {
       kind: 'para',
@@ -651,7 +823,7 @@ export const lessonGeo112: Lesson = {
     },
     {
       kind: 'equation',
-      latex: '\\Omega = \\{\\, x : x \\text{ arises from } 1 \\text{ by } +,\\, -,\\, \\times,\\, \\div,\\, \\sqrt{\\cdot} \\text{ finitely often} \\,\\\\}, \\quad \\text{points } (x, y) \\in \\Omega^{2} \\tag{11.4}',
+      latex: '\\Omega = \\{\\, x : x \\text{ arises from } 1 \\text{ by } +,\\, -,\\, \\times,\\, \\div,\\, \\sqrt{\\cdot} \\text{ finitely often} \\}, \\quad \\text{points } (x, y) \\in \\Omega^{2} \\tag{11.4}',
       note: 'the arithmetic model of the 1902 translation’s §9 — Hilbert’s consistency witness. It satisfies groups I–IV and Archimedes’ axiom; because it is built with square roots alone it is countable and extendable (π is missing), which is precisely why the completeness axiom cannot be proved from the rest.',
     },
     {
@@ -773,6 +945,336 @@ export const lessonGeo112: Lesson = {
       tone: 'exam',
       title: 'The three rulebook questions, with their traps',
       text: '(1) Which group does it belong to? — “a line entering a triangle is forced to exit a side” is group II (order), Pasch’s plane axiom: II.5 in the 1902 census, II.4 in the modern one. The trap: answering “group III” because some modern handout numbers order as III — group CONTENT is stable, group NUMBERS are edition-dependent, so name the register. (2) Which gap does it patch? — “superposition” (slide-and-coincide behind Euclid I.4) is patched by the congruence group IV (1902) via IV.1, IV.4 and IV.6; “the fifth postulate” patches nothing — it IS group III’s one axiom. The trap: matching superposition to parallels because both involve motion language; superposition belongs to congruence, always. (3) Census arithmetic: 1902 → 7 + 5 + 1 + 6 + 1 = 20 numbered (+ completeness = 21); modern → 8 + 4 + 6 + 1 + 2 = 21. The trap: quoting 20 or 21 without naming the edition — the number is only as correct as its census is honest. And the recurring meta-trap: treating “it is an axiom, not a theorem” as a weakness; in this chapter, naming the axiom that licenses a move IS the full-credit answer.',
+    },
+
+    /* -------------------------------------------------------------- */
+    /* quiz (key [1,2,0,4,3] — PINNED, exact 12043)                     */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'quiz',
+      title: 'Self-check quiz — the rulebook in five questions',
+      items: [
+        {
+          q: 'A line enters a triangle through one side, crossing no vertex. Under the 1902 census, which group and axiom force its exit — and what is the trap in the answer?',
+          options: [
+            'Group I — axiom I.7, the three existence clauses',
+            'Group II — Pasch’s plane axiom: II.5 in the 1902 census, II.4 after Moore’s 1902 deletion',
+            'Group III — the parallel axiom, by uniqueness of the exit door',
+            'Group IV — axiom IV.6, the SAS axiom, which reads the exit off',
+            'Group V — Archimedes’s axiom, whose steps climb past the bound',
+          ],
+          answer: 1,
+          explain: 'The statement governs BETWEEN — so the relation it belongs to is order, group II: Pasch’s plane axiom, II.5 in the 1902 Townsend census and II.4 in the modern register after E. H. Moore’s 1902 deletion of the old four-point II.4 forced a renumbering. Option (a) reads the wrong relation: group I is incidence — who lies on what — and its I.7 is the split existence axiom. Option (c) is the classic trap: group III is parallels, and nothing about exits follows from parallel uniqueness. Option (d) reaches for the wrong machinery: IV.6 compares triangles without motion; it cannot force a line’s exit. Option (e) is the continuity group — length and limits, not betweenness. The meta-trap this lesson prices: group NUMBERS move between editions while group CONTENT never does, so the full-credit answer names the register — II.5 in 1902, II.4 today.',
+        },
+        {
+          q: '“How many axioms does Hilbert’s rulebook hold?” What is the honest answer, and what must it cite?',
+          options: [
+            '20 — the only count; the completeness remark is not an axiom',
+            '21 in every register — no edition flag is needed',
+            '20 numbered in the 1902 census (7 + 5 + 1 + 6 + 1), 21 counting the completeness remark that arrived through the French translation — state the edition first',
+            '19 — the compact plane-only shorthand often quoted in courses',
+            '25 — the six primitives plus the twenty numbered axioms',
+          ],
+          answer: 2,
+          explain: 'The census is edition-dependent bookkeeping, and the honest answer carries its register. In the 1902 Townsend edition the groups run 7 + 5 + 1 + 6 + 1 = 20 numbered axioms, with the axiom of completeness present as a remark (added by Hilbert in the French translation of 1900; German text from the 1903 second edition) — 21 counting it. The modern regrouping runs 8 + 4 + 6 + 1 + 2 = 21, the ledger being 20 + 1 (the incidence split) − 1 (Moore’s deletion) + 1 (completeness), with the cancellation 7 + 5 = 12 = 8 + 4 keeping the first two groups’ total fixed. Option (a) drops the remark without a flag; option (b) skips the register — the number is only as correct as its census is honest; option (d) is the compact plane-only shorthand, a different split again; option (e) confuses the six PRIMITIVES (point, line, plane, lies on, between, congruent) with axioms — primitives are not axioms and never enter the census.',
+        },
+        {
+          q: 'Which of these is NOT one of the six primitives of the rulebook?',
+          options: [
+            'parallel — definable from lies on and between, so it is not counted as a primitive',
+            'between — one of the three undefined relations',
+            'congruent — one of the three undefined relations',
+            'plane — one of the three undefined terms',
+            'lies on — the workhorse of the incidence group',
+          ],
+          answer: 0,
+          explain: 'The modern register counts exactly six primitives: three undefined terms — point, line, plane — and three undefined relations — lies on, between, congruent. PARALLEL is deliberately absent: it is definable from lies on and between, so Hilbert’s group III legislates it as one axiom rather than promoting it to a primitive — which is also why the parallels group can be a one-member group. Options (b), (c) and (d) ARE primitives: between and congruent are two of the three relations, plane is one of the three terms. Option (e) is the incidence group’s workhorse relation. Continuity is not a primitive either — it is a property the last group of axioms forces onto the line. And the honest one-liner the exam wants: none of the six is DEFINED — the axioms are their only job description, which is what implicit definition means.',
+        },
+        {
+          q: 'What exactly does the arithmetic model Ω certify in this lesson — and what does it honestly refuse to certify?',
+          options: [
+            'That all five groups hold in Ω, completeness included',
+            'That the parallel axiom can be proved from the other groups',
+            'That Euclid’s I.4 superposition was valid all along',
+            'That Ω is uncountable, like the real line',
+            'That groups I–IV with Archimedes hold together (consistency) while π’s absence from Ω shows completeness cannot be proved from them (independence)',
+          ],
+          answer: 4,
+          explain: 'Ω is built from 1 by finitely many applications of +, −, ×, ÷ and square roots — (√2)² = 2 checks the closure. One model where groups I–IV with Archimedes all hold proves consistency: a contradiction derivable from the axioms would hold in EVERY model, and here is a world where they hold together. The countability structure is finite-depth: Ω₀ = {1}, Ω₁ = {0, 1, 2}, Ω₂ nine values — a countable union of finite sets, and every element is algebraic (√2 is a root of x² − 2). π is transcendental, so π ∉ Ω: the completeness axiom fails in Ω while the other axioms succeed, which is precisely the model-method proof that completeness is independent. Option (a) overclaims — Ω does NOT satisfy completeness. Option (b) reverses the method: models prove independence, never derivability. Option (c) confuses a consistency exhibit with a validity verdict on Euclid’s slide. Option (d) is false — Ω is countable by construction. The meta-honesty: Ω’s own consistency rests on arithmetic, stated and flagged, not dodged.',
+        },
+        {
+          q: 'What became of the 1899 four-point ordering axiom II.4?',
+          options: [
+            'Hilbert renumbered it V.2 in the 1903 second edition',
+            'It split into the two modern incidence axioms I.3 and I.8',
+            'Nothing — it survives unrenumbered in modern editions',
+            'E. H. Moore proved in 1902 that it follows from II.1–II.3 with II.5 — later editions deleted it, and Pasch’s axiom moved up to II.4',
+            'Pasch himself retracted it when he named the plane axiom in 1882',
+          ],
+          answer: 3,
+          explain: 'Moore’s 1902 proof shows the four-point arrangement of the old II.4 is derivable from the linear order axioms II.1–II.3 together with the plane axiom II.5 — so the axiom did no work, and later editions deleted it, promoting Pasch from II.5 to II.4 in the renumbered group. Option (a) misplaces it: V.2 is the completeness axiom’s seat in the German text from 1903. Option (b) describes the OTHER bookkeeping change — the split of old I.7 into I.3 and I.8, which touched incidence, not order. Option (c) is false: the deletion is one of this lesson’s pinned facts. Option (d) confuses the 1882 naming of the plane axiom (Pasch’s own book) with the 1902 deletion. The ledger records both changes honestly: 20 + 1 − 1 + 1 = 21, with the cancellation 7 + 5 = 12 = 8 + 4 — an axiom provable from its siblings is not needed as an axiom.',
+        },
+      ],
+    },
+
+    /* -------------------------------------------------------------- */
+    /* exercises — 15 on the L1..L6 ladder                              */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'para',
+      text: 'The exercises climb the same ladder the lesson walked: census first, then the two doors of Pasch computed on fresh witnesses, then the congruence transport laid off without a slide, and finally the arithmetic model and the rulebook’s three purchases. Every witness below is computed, never sketched — the numbers in the solutions are the same ones the figures draw, and each answer carries its edition flag where a flag is due. Work them with the rulebook open: the full-credit sentence cites the group, the relation, and the register.',
+    },
+    {
+      kind: 'callout',
+      tone: 'theorem',
+      title: 'Three sentences worth memorising verbatim',
+      text: '(1) Pasch’s dichotomy: a line in the plane of a triangle, passing through none of its vertices, that meets one side must also meet one of the other two — II.5 in the 1902 census, II.4 in the modern register. (2) The congruence transport: a segment can be laid off from a given point of a given line, on a given side of it, in one and only one way (IV.1), and in every figure an angle can be laid off in one and only one way (IV.4) — with IV.6 reading the SAS consequences. (3) The Archimedean ladder: given any two segments, enough copies of the smaller climb past the larger — minimal n = floor(B/s) + 1; no bound is safe, no step too small. Each sentence names its register; exams quote them and expect them quoted back.',
+    },
+    {
+      kind: 'exercises',
+      title: 'Exercises — Census, Doors, Transports',
+      sets: [
+        { level: 'L1', questions: [
+          {
+            q: 'Read the census off the 1902 listing — I, 1–7; II, 1–5; III; IV, 1–6; V — and give the total number of numbered axioms, showing the addition.',
+            solution: [
+              'Step 1 — the listing is the census: group I carries I.1 through I.7 (seven), group II carries II.1 through II.5 (five), group III is a single axiom, group IV carries IV.1 through IV.6 (six), and group V is Archimedes’ axiom (one).',
+              'Step 2 — add the group counts: 7 + 5 = 12; 12 + 1 = 13; 13 + 6 = 19; 19 + 1 = 20.',
+              'Step 3 — flag the register: this is the 1902 Townsend census. The completeness remark (French translation, 1900) would make 21, and the modern regrouping re-counts to 8 + 4 + 6 + 1 + 2 = 21 — but neither touches this question’s register.',
+              'Hence 7 + 5 + 1 + 6 + 1 = 20 numbered axioms in the 1902 census.',
+            ],
+            answer: '20 numbered axioms (7 + 5 + 1 + 6 + 1), in the 1902 Townsend register.',
+          },
+          {
+            q: 'Name the six primitives of the rulebook — the three undefined terms and the three undefined relations — and state in one sentence what defines them.',
+            solution: [
+              'Step 1 — the undefined terms: point, line, plane.',
+              'Step 2 — the undefined relations: lies on, between, congruent.',
+              'Step 3 — the one sentence: nothing defines them — the axioms are their only job description, which is exactly what implicit definition means.',
+              'Hence the six primitives are point, line, plane, lies on, between, congruent — defined implicitly by the axiom list itself.',
+            ],
+            answer: 'point, line, plane; lies on, between, congruent — implicitly defined by the axioms.',
+          },
+          {
+            q: 'Match each silent move of the Elements to the group that patches it: (a) lines stepping across triangle interiors; (b) sliding one triangle onto another; (c) measuring a length with unit steps.',
+            solution: [
+              'Step 1 — (a) is betweenness used silently: patched by group II, the order group — Pasch’s plane axiom, II.5 in 1902 and II.4 today.',
+              'Step 2 — (b) is superposition used silently: patched by group IV, the congruence group — IV.1 and IV.4 lay segments and angles off, and IV.6 reads the SAS consequences.',
+              'Step 3 — (c) is measurement used without a theory of the line: patched by group V, the continuity group — Archimedes’ axiom lets unit steps climb past any bound.',
+              'Hence the matches: interiors → II (order), slides → IV (congruence), measurement → V (continuity).',
+            ],
+            answer: '(a) group II (order); (b) group IV (congruence); (c) group V (continuity).',
+          },
+        ] },
+        { level: 'L2', questions: [
+          {
+            q: 'On the Archimedean ladder with step size s = 2 against the bound B = 7.3, find the minimal number of steps that climbs past the bound, and state the general pattern.',
+            solution: [
+              'Step 1 — walk the ladder: 2, 4, 6 land short of 7.3; the fourth step lands at 8 > 7.3 — so the minimal n is 4.',
+              'Step 2 — the pattern: minimal n = floor(B/s) + 1 — here floor(7.3/2) = 3, so n = 3 + 1 = 4, exactly the walk’s verdict.',
+              'Step 3 — cross-check the pattern on the sibling witnesses: s = 1 gives floor(7.3) + 1 = 8 and s = 0.5 gives floor(14.6) + 1 = 15 — the same law in all three cases.',
+              'Hence n = 4 for s = 2, B = 7.3; the pattern minimal n = floor(B/s) + 1 holds for every bound and every step size.',
+            ],
+            answer: 'n = 4; the pattern is n = floor(B/s) + 1 (witnesses 8, 15, 4 for s = 1, 0.5, 2 at B = 7.3).',
+          },
+          {
+            q: 'In the drawn witness triangle with A(100, 320) and C(300, 90), a vertical line enters at x = 210. Find the parameter t at which it meets side AC and the exit point, and verify the exit lies inside the side.',
+            solution: [
+              'Step 1 — write AC as A + t(C − A): the x-coordinate runs 100 + 200t; setting 100 + 200t = 210 gives t = 110/200 = 0.55.',
+              'Step 2 — the y-coordinate: 320 − 230·0.55 = 320 − 126.5 = 193.5 — the exit is Q(210, 193.5).',
+              'Step 3 — the inside-test: 0 < 0.55 < 1, so Q lies strictly between A and C — a genuine exit through the side, not through a vertex.',
+              'Hence t = 0.55 and Q(210, 193.5), inside side AC.',
+            ],
+            answer: 't = 0.55; Q = (210, 193.5); 0 < t < 1, so the exit is inside the side.',
+          },
+          {
+            q: 'Reconcile the three bookkeepings of one rulebook — 20 numbered axioms in 1902, 21 counting the completeness remark, and the modern 8 + 4 + 6 + 1 + 2 = 21 — with the ledger and the cancellation.',
+            solution: [
+              'Step 1 — the ledger: 20 + 1 (the split of old I.7 into two incidence axioms) − 1 (Moore’s 1902 deletion of the four-point II.4) + 1 (the completeness remark) = 21.',
+              'Step 2 — the cancellation: the split gains one incidence axiom and the deletion loses one order axiom, so 7 + 5 = 12 = 8 + 4 — the first two groups’ total never moves.',
+              'Step 3 — the third and fourth groups swap seats between editions (parallels and congruence) but keep their counts 1 and 6; the modern continuity group holds 2 — Archimedes plus the completeness axiom.',
+              'Hence 20 + 1 − 1 + 1 = 21 and 8 + 4 + 6 + 1 + 2 = 21 — one rulebook, honest bookkeepings that must cite their edition.',
+            ],
+            answer: 'ledger 20 + 1 − 1 + 1 = 21; cancellation 7 + 5 = 12 = 8 + 4; modern census 8 + 4 + 6 + 1 + 2 = 21.',
+          },
+        ] },
+        { level: 'L3', questions: [
+          {
+            q: 'The exercise witness triangle has A(80, 360), B(560, 360), C(320, 120), and a vertical line enters side AB at P(248, 360). Verify the entry is genuine betweenness, find the exit through side AC with its parameter t, and check the LINE BC door — which door opens?',
+            solution: [
+              'Step 1 — entry: 80 < 248 < 560 on side AB — genuine betweenness (order axioms II.1–II.3 territory), not a vertex.',
+              'Step 2 — the AC door: AC runs A + t(C − A) with x = 80 + 240t; 80 + 240t = 248 gives t = 168/240 = 0.7, and y = 360 − 240·0.7 = 192 — the exit Q(248, 192), strictly inside the side since 0 < 0.7 < 1.',
+              'Step 3 — the BC door: on LINE BC, written B + s(C − B), the x-coordinate hits 248 at s = 312/240 = 1.3 > 1 — the crossing sits at (248, 48), above C and outside the side: that door is shut.',
+              'Hence the forced exit is through AC at Q(248, 192), t = 0.7; the BC door is shut (s = 1.3 > 1) — Pasch’s II.5, computed.',
+            ],
+            answer: 'entry 80 < 248 < 560; exit Q(248, 192) at t = 0.7 on AC; BC door shut (s = 1.3 > 1, crossing at (248, 48)).',
+            figures: [
+              {
+                caption: 'Solved on the figure: the exercise witness drawn true to scale — the orange line enters AB at P(248, 360), exits AC at Q(248, 192) with t = 168/240 = 0.7, and the dashed LINE BC extension meets it at (248, 48), above C: the shut door at s = 312/240 = 1.3, drawn as an open circle with the door-shut note.',
+                svg: geo112S1('Pasch solved true to scale: the orange line enters side AB at P, exits side AC at Q with t = 0.7, and the dashed side-BC extension passes the crossing point beyond C', 'The witness triangle A, B, C with the entering vertical line through P and Q, the shut door marked at the crossing beyond C with an open circle, and the computed entry, exit and shut-door census in the caption band'),
+              },
+            ],
+          },
+          {
+            q: 'Of any three points on a line, exactly one lies between the other two (axiom II.3). For the collinear triple A(80, 360), P(248, 360), B(560, 360), decide which point lies between, verify the other two betweenness statements fail, and say why exactly-one is the honest strength of the axiom.',
+            solution: [
+              'Step 1 — the x-coordinates order the triple: 80 < 248 < 560, so P(248, 360) lies between A and B on the line y = 360.',
+              'Step 2 — check the other two: A between P and B would need 248 < 80 < 560 — false; B between A and P would need 80 < 560 < 248 — false. Exactly one of the three statements holds, as II.3 grants.',
+              'Step 3 — why the axiom is needed: Euclid read such facts off diagrams; the rulebook grants them by II.3 so that proofs never depend on the drawing — and the same x-ordering check works on any drawn witness.',
+              'Hence P lies between A and B — and II.3 guarantees it is the ONLY betweenness among the three pairs.',
+            ],
+            answer: 'P(248, 360) lies between A and B; the other two statements fail; II.3 grants exactly-one — no diagram needed.',
+          },
+          {
+            q: 'Write out the enumerated axiom labels of the 1902 census group by group — I.1 to what, II.1 to what, what stands alone, IV.1 to what — count each group, and name the group and label of Pasch’s plane axiom in BOTH registers.',
+            solution: [
+              'Step 1 — incidence: I.1, I.2, I.3, I.4, I.5, I.6, I.7 — seven labels.',
+              'Step 2 — order: II.1, II.2, II.3, II.4, II.5 — five labels; parallels: the single axiom III; congruence: IV.1 through IV.6 — six labels.',
+              'Step 3 — Pasch’s seat: group II in both registers — II.5 in the 1902 census, II.4 after Moore’s 1902 deletion removed the old four-point II.4 and the group renumbered.',
+              'Hence 7 + 5 + 1 + 6 (+ 1 for Archimedes’ V) = 20 numbered axioms; Pasch is II.5 (1902) and II.4 (modern).',
+            ],
+            answer: 'I.1–I.7 (7), II.1–II.5 (5), III (1), IV.1–IV.6 (6), V (1); Pasch: II.5 in 1902, II.4 today.',
+          },
+        ] },
+        { level: 'L4', questions: [
+          {
+            q: 'Lay off a copy of the right triangle with legs AB = 120 and AC = 160 (right angle at A) at a new point A′, turning the first leg by −30°. Use IV.1 and IV.4 to build the copy, and find the hypotenuse of the copy without measuring it.',
+            solution: [
+              'Step 1 — IV.1 lays the segment: from A′, on the turned line, lay off A′B′ = 120 in one and only one way — the −30° turn is free, since IV.1 fixes length and side, not direction.',
+              'Step 2 — IV.4 lays the angle: at A′ lay off the included right angle on the other side of A′B′; then IV.1 again gives A′C′ = 160. cos 30° = 0.8660254 would fix the copy’s coordinates if a figure were drawn — but nothing is slid.',
+              'Step 3 — the third side: the legs alone decide nothing about it — IV.6 (the SAS axiom) reads the hypotenuse off the laid-off parts: 120² + 160² = 14400 + 25600 = 40000 = 200², so B′C′ = 200, congruent to BC.',
+              'Hence the copy carries legs 120 and 160 with the right angle laid off by IV.4, and IV.6 returns B′C′ = 200 — the transport complete with no motion anywhere.',
+            ],
+            answer: 'A′B′ = 120 and A′C′ = 160 laid off by IV.1/IV.4 at −30°; B′C′ = 200 by IV.6 (120² + 160² = 40000 = 200²).',
+            figures: [
+              {
+                caption: 'Solved on the figure: the original 120-160-200 right triangle beside the copy laid off at A′ with the −30° turn — the legs are exactly 120 and 160 (rotation preserves what IV.1 and IV.4 lay off), the rotated right-angle square marks the carried included angle, and the IV.6 verdict B′C′ = 200 is labelled on the copy’s hypotenuse.',
+                svg: geo112S3('Congruence transport solved: laying off a segment by compass arcs and reading the circle-line meeting as a quadratic', 'The transport construction with the compass arcs at the two endpoints, the transported segment marked, and the circle meeting the line at the constructed point'),
+              },
+            ],
+          },
+          {
+            q: 'E. H. Moore (1902) proved the 1899 four-point ordering axiom II.4 redundant. State what follows from what, explain why a redundant axiom is deleted rather than kept, and give the ledger line that records the deletion.',
+            solution: [
+              'Step 1 — what follows from what: the four-point arrangement of the old II.4 is derivable from the linear order axioms II.1–II.3 together with the plane axiom II.5.',
+              'Step 2 — why delete: an axiom that can be PROVED from its siblings does no work — keeping it would let proofs cite it without ever needing it; later editions delete it and renumber Pasch from II.5 to II.4.',
+              'Step 3 — the ledger: 20 + 1 (the incidence split) − 1 (Moore’s deletion) + 1 (the completeness remark) = 21, with the cancellation 7 + 5 = 12 = 8 + 4 keeping the first two groups’ total fixed.',
+              'Hence the deletion is the model-method run in reverse: one proof, one axiom retired — the ledger records 20 + 1 − 1 + 1 = 21.',
+            ],
+            answer: 'II.4 follows from II.1–II.3 with II.5; proved axioms are deleted; ledger 20 + 1 − 1 + 1 = 21.',
+          },
+          {
+            q: 'The modern incidence group holds 8 axioms where the 1902 edition held 7. Explain the split that adds one — why old I.7 became I.3 and I.8 — and show the cancellation that keeps the census arithmetic honest.',
+            solution: [
+              'Step 1 — old I.7 packed three existence clauses into one axiom: that at least one point exists, that at least one line exists, and that enough points lie on lines and in planes for incidence to bite.',
+              'Step 2 — modern editions split it: I.3 and I.8 carry the existence clauses separately, so the incidence count runs 7 + 1 = 8.',
+              'Step 3 — the cancellation: the split’s +1 in group I cancels Moore’s −1 in group II — 7 + 5 = 12 = 8 + 4 — so the census moves from 20 (+ 1) to 8 + 4 + 6 + 1 + 2 = 21 with no axiom smuggled in or out.',
+              'Hence 7 + 1 = 8 in group I, the cancellation 7 + 5 = 12 = 8 + 4, and the modern total 8 + 4 + 6 + 1 + 2 = 21.',
+            ],
+            answer: 'old I.7 split into I.3 + I.8 (7 + 1 = 8); cancellation 7 + 5 = 12 = 8 + 4; modern census 8 + 4 + 6 + 1 + 2 = 21.',
+          },
+        ] },
+        { level: 'L5', questions: [
+          {
+            q: 'The doors-reversed witness: triangle A(60, 320), B(540, 320), C(300, 60), entry P(420, 320). Both doors must be checked: find the AC parameter t and the BC parameter s, decide which door opens, and give the exit point.',
+            solution: [
+              'Step 1 — entry: 60 < 420 < 540 on side AB — genuine betweenness, no vertex touched.',
+              'Step 2 — the AC door: on LINE AC, A + t(C − A) with x = 60 + 240t; 60 + 240t = 420 gives t = 360/240 = 1.5 > 1 — the crossing lies beyond C, so the AC door is shut.',
+              'Step 3 — the BC door: on LINE BC, B + s(C − B) with x = 540 − 240s; 540 − 240s = 420 gives s = 120/240 = 0.5, strictly inside — and y = 320 − 260·0.5 = 190.',
+              'Hence the exit lands ON side BC at the midpoint Q(420, 190), s = 0.5, while the AC door stays shut at t = 1.5 — the axiom’s other allowed ending.',
+            ],
+            answer: 't = 1.5 (AC door shut); s = 0.5 — exit Q(420, 190), the midpoint of BC.',
+            figures: [
+              {
+                caption: 'Solved on the figure: the doors-reversed witness — the orange line enters AB at P(420, 320) and exits ON side BC at its midpoint Q(420, 190) (s = 120/240 = 0.5), while the dashed LINE AC extension beyond C carries the shut door: t = 360/240 = 1.5, marked with the open circle and the door-shut note.',
+                svg: geo112S2('Pasch with the doors reversed: the AC door shut at t = 1.5 beyond C and the exit landing on side BC at its midpoint', 'The triangle A, B, C with the entering line through P on AB, the shut AC door beyond C, and the forced exit Q on BC drawn true to scale'),
+              },
+            ],
+          },
+          {
+            q: 'The arithmetic model Ω: verify that (√2)² = 2, decide whether (1, 1) and (√2, √2) lie on the line x − y = 0 and whether (1, 2) does, and explain why Ω is countable — then say what all this certifies and what it cannot.',
+            solution: [
+              'Step 1 — closure: √2 is one application of the root operation to 2, and squaring returns (√2)² = 2 exactly — Ω is closed under the operations that built it.',
+              'Step 2 — incidence is algebra: 1 − 1 = 0, so (1, 1) lies on x − y = 0; √2 − √2 = 0, so (√2, √2) lies on it too; 1 − 2 = −1 ≠ 0, so (1, 2) does not — no picture consulted.',
+              'Step 3 — countability: build Ω in depths — Ω₀ = {1}; Ω₁ = {0, 1, 2} (one operation each); Ω₂ holds nine values. Each depth is finite and every element has a finite construction depth, so Ω is a countable union of finite sets.',
+              'Step 4 — the verdict: one model where groups I–IV with Archimedes hold proves consistency — a contradiction derivable from the axioms would hold in every model, and here is a world where they all hold. Every element of Ω is algebraic (√2 is a root of x² − 2), π is transcendental and absent — so Ω cannot satisfy the completeness axiom, which is exactly the independence proof of that axiom.',
+              'Hence Ω certifies consistency for groups I–IV with Archimedes and independence for completeness — and its own consistency is honestly flagged to arithmetic, not dodged.',
+            ],
+            answer: '(√2)² = 2; (1, 1) and (√2, √2) on x − y = 0, (1, 2) off it; Ω countable (Ω₀ = {1}, Ω₁ = {0, 1, 2}, Ω₂ nine values); consistency for I–IV + Archimedes, independence for completeness (π absent).',
+          },
+        ] },
+        { level: 'L6', questions: [
+          {
+            q: 'Essay with computations. The rulebook’s three purchases in this lesson are consistency, independence, and the death of the self-evident ideal. State what each purchase costs and what certifies it, run the Archimedean ladder for s = 1, 0.5 and 2 against B = 7.3 as the continuity exhibit, and close with the honest flag this lesson leaves for Lesson 11.3.',
+            solution: [
+              'Step 1 — consistency, certified by ONE model: the arithmetic model Ω, built from 1 by +, −, ×, ÷ and square roots, satisfies groups I–IV with Archimedes at once — so no contradiction is derivable from them, because a contradiction would hold in every model and here is one world where the axioms all hold.',
+              'Step 2 — independence, certified by ONE model per axiom: Ω misses π (every element is algebraic; π is transcendental), so the completeness axiom cannot be proved from its siblings; and a deny-the-fifth plane — every group intact except the unique-parallel axiom III — shows the parallel axiom is independent too. Moore’s 1902 deletion of the four-point II.4 is the same method run in reverse: one proof retires one axiom.',
+              'Step 3 — the continuity exhibit, computed: with B = 7.3, the minimal step counts are 8 for s = 1 (7 < 7.3 < 8), 15 for s = 0.5 (7.0 ≤ 7.3 < 7.5), and 4 for s = 2 (6 ≤ 7.3 < 8) — each equal to floor(B/s) + 1. No bound is safe and no step size too small: that is the licence group V grants, and it is postulated, not proved.',
+              'Step 4 — the death of self-evidence: an axiom now needs two credentials — consistency with its siblings and independence from them — and neither is self-evidence. Hilbert kept the fifth postulate without finding it obvious, added the completeness axiom that nobody intuits, and left the primitives without meanings beyond the axioms. Self-evidence was psychology; the two credentials are mathematics.',
+              'Step 5 — the honest flag: this lesson NAMES the deny-the-fifth worlds and stops — the model tour (many parallels, no parallels, and what survives each denial) is Lesson 11.3’s business, one axiom away.',
+              'Hence consistency by one model, independence by one model per axiom, self-evidence retired for the two credentials — with the ladder witnesses 8, 15, 4 as group V’s computed exhibit.',
+            ],
+            answer: 'consistency: Ω satisfies I–IV + Archimedes; independence: Ω misses π (completeness), deny-the-fifth planes (III); ladder n = floor(B/s) + 1 → 8, 15, 4 at B = 7.3; self-evidence replaced by the two credentials; 11.3 tours the denied axiom.',
+          },
+        ] },
+      ],
+    },
+
+    /* -------------------------------------------------------------- */
+    /* formula cards + terms + closing                                  */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'formula',
+      name: 'The census equation (1902 register)',
+      latex: '7_{\\mathrm{I}} + 5_{\\mathrm{II}} + 1_{\\mathrm{III}} + 6_{\\mathrm{IV}} + 1_{\\mathrm{V}} = 20',
+      note: 'Equation (11.3), read off the Townsend edition’s own listing — I, 1–7; II, 1–5; III; IV, 1–6; V. Adding the completeness remark (French translation, 1900) gives 21; the modern regrouping gives 8 + 4 + 6 + 1 + 2 = 21. State the edition whenever the census is quoted — the number is only as correct as its register is honest.',
+    },
+    {
+      kind: 'formula',
+      name: 'The edition ledger',
+      latex: '20 + 1 - 1 + 1 = 21, \\qquad 7 + 5 = 12 = 8 + 4',
+      note: 'the split (old I.7 into modern I.3 and I.8) adds one incidence axiom; Moore’s 1902 proof deletes the four-point II.4 and renumbers Pasch to II.4; the completeness remark adds one. The cancellation 7 + 5 = 12 = 8 + 4 shows the first two groups’ total never moves — no axiom smuggled in or out.',
+    },
+    {
+      kind: 'formula',
+      name: 'Pasch’s dichotomy',
+      latex: '\\ell \\text{ meets side } AB \\Rightarrow \\ell \\text{ meets } AC \\text{ or } BC',
+      note: 'the plane order axiom (II.5 in 1902, II.4 today): one entry, one forced exit, no third ending, no vertex slide. The two doors are computed, never sketched — the lesson’s witnesses: exit at t = 0.55 with the BC door shut at s = 1.4090909; exit at t = 0.7 with s = 1.3; doors reversed with t = 1.5 shut and s = 0.5 open at the midpoint.',
+    },
+    {
+      kind: 'formula',
+      name: 'The two doors, parameterised',
+      latex: 'Q = A + t\\,(C - A), \\; 0 < t < 1 \\text{ (door open)}; \\qquad s > 1 \\text{ (door shut)}',
+      note: 'write each side as a parameter walk from its first endpoint; a parameter strictly between 0 and 1 is an exit through the side, a parameter past 1 marks the door shut. The body witness: entry P(210, 320) between A and B, exit Q(210, 193.5) at t = 0.55, the BC door shut at s = 1.4090909 — and the fresh exercise witnesses: t = 0.7 with s = 1.3, and t = 1.5 shut with s = 0.5 open.',
+    },
+    {
+      kind: 'formula',
+      name: 'The Archimedean ladder (group V)',
+      latex: 'n_{\\min} = \\lfloor B/s \\rfloor + 1',
+      note: 'the minimal number of steps of size s that climbs past any bound B: at B = 7.3 the ladder yields n = 8 for s = 1 (7 < 7.3 < 8), n = 15 for s = 0.5 (7.0 ≤ 7.3 < 7.5) and n = 4 for s = 2 (6 ≤ 7.3 < 8). No bound is safe, no step too small — the licence behind every measured length, and the exhibit the L6 essay re-derives.',
+    },
+    {
+      kind: 'formula',
+      name: 'The arithmetic model Ω (the consistency witness)',
+      latex: '(\\sqrt{2})^{2} = 2, \\qquad ux + vy + w = 0',
+      note: 'Equation (11.4)’s model in its cheapest checks: Ω is closed under the operations that built it (squaring √2 returns 2); incidence is school algebra — (1, 1) and (√2, √2) lie on x − y = 0, (1, 2) does not — and the finite-depth enumeration (Ω₀ = {1}, Ω₁ = {0, 1, 2}, Ω₂ nine values) makes Ω countable with every element algebraic. Hence: consistency for groups I–IV with Archimedes, independence for completeness (π absent), and the honest flag that Ω’s own consistency rests on arithmetic.',
+    },
+    {
+      kind: 'terms',
+      items: [
+        { term: 'axiom group', def: 'The rulebook’s filing system: five families of axioms, each governing one primitive relation and patching one class of silent moves. The 1902 Townsend census runs 7 + 5 + 1 + 6 + 1 = 20 numbered axioms — incidence 7, order 5, parallels 1, congruence 6, continuity 1 — and the modern regrouping runs 8 + 4 + 6 + 1 + 2 = 21 with the completeness remark counted. Group numbers move between editions; the groups’ contents never do.' },
+        { term: 'primitive (undefined term)', def: 'A word the theory never defines: point, line and plane in the modern register, with the relations lies on, between and congruent beside them. Hilbert’s lecture report — tables, chairs and beer mugs — states the doctrine: whatever satisfies the axioms plays the primitive’s role, so nothing mystical hides in the words, and no property beyond the axioms is available to proofs.' },
+        { term: 'implicit definition', def: 'The honest meaning of definition by axiom list: the axioms pin down everything the theory will ever say about a primitive, so the axiom list itself is the primitive’s only definition — a job description rather than a dictionary entry. A move that works in pictures but appears in neither the axioms nor the theorems is a hole, and the history after 1899 is the history of finding holes and choosing to patch or to excise.' },
+        { term: 'betweenness', def: 'The order relation on a line, governed by group II: of any three points on a line, exactly one lies between the other two (II.3). The relation Euclid used a hundred times without stating it; the rulebook grants it with five axioms in 1902 (four after Moore’s deletion renumbered the group). Its plane extension is Pasch’s axiom — the licence for every line that crosses a triangle interior.' },
+        { term: 'Pasch’s axiom (II.5, later II.4)', def: 'The plane order axiom: a line in the plane of a triangle, passing through none of its vertices, that meets one side of the triangle must also meet one of the other two sides. Named by Moritz Pasch in 1882, postulated as II.5 in the 1902 census, renumbered II.4 after Moore’s 1902 deletion. No third ending exists and no vertex slide is permitted — the exit is forced, and both doors can be checked by computation (the lesson’s witnesses: t = 0.55 with the BC door shut at s = 1.4090909; t = 0.7 with s = 1.3; doors reversed, t = 1.5 shut and s = 0.5 open).' },
+        { term: 'laying off (IV.1, IV.4)', def: 'The legal replacement for carrying a length or an angle: axiom IV.1 lays a segment off from a given point of a given line, on a given side of it, in one and only one way; IV.4 does the same for an angle in every figure. Together with the transfer and addition axioms IV.2, IV.3 and IV.5 they replace the Elements’ silent superposition — the slide behind Euclid I.4 — with six stated axioms and no motion anywhere; IV.6 reads the SAS consequences off the laid-off parts.' },
+        { term: 'Archimedean axiom (V)', def: 'The continuity axiom of the 1902 census: given any two segments, some finite number of copies of the smaller, laid end to end, climbs past the larger. The minimal copy count is floor(B/s) + 1 — at B = 7.3 the ladder gives 8 steps for s = 1, 15 for s = 0.5, 4 for s = 2. No bound is safe and no step size too small: the licence behind every measured length, postulated rather than proved.' },
+        { term: 'axiom of completeness (the seal)', def: 'The twenty-first axiom: absent from the 1899 first edition, added by Hilbert in the French translation of 1900, in the German text from the 1903 second edition as V.2 (the line-completeness form in later revisions). The 1902 translation carries it as a remark after group V and states that the book will make no use of it — a seal, not a working axiom. Its independence is exhibited by the arithmetic model Ω: countable, algebraic, π missing — completeness fails there while the other axioms succeed.' },
+      ],
+    },
+    {
+      kind: 'para',
+      text: 'The chapter’s middle lesson, drawn one last time. Euclid built a cathedral and never audited the scaffolding: definitions that defined nothing, betweenness read off diagrams, superposition licensed by a common notion, measurement assumed. Hilbert’s 1899 rulebook replaced the scaffolding with a named structure — six primitives defined implicitly by five groups of axioms, twenty numbered in the 1902 translation (7 + 5 + 1 + 6 + 1 = 20), twenty-one counting the completeness seal and in the modern regrouping (8 + 4 + 6 + 1 + 2 = 21) — and the audit bought the three things a rulebook can buy: consistency, certified by one model where all the groups hold; independence, certified by one model per denied axiom; and the retirement of self-evidence for the two credentials an axiom actually needs. Proved here: nothing — that is the point of this lesson, stated plainly. Postulated here: twenty numbered axioms, each licensing exactly the move the Elements made silently, from the line that must exit a triangle to the measuring stick that climbs past any bound. And the door the rulebook unlocks stands one axiom away: deny the one-member group III and watch an honest geometry grow on the other side — Lesson 11.3’s tour through the non-Euclidean door, next.',
     },
 
     /* -- APPEND TAIL (sections land above this line) -- */
