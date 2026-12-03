@@ -9,8 +9,16 @@
  *    six highlighter colours PLUS an undo button that erases whatever the
  *    selection itself has highlighted (owner directive 2026-11-11: “where
  *    you choose the colour, there also undo the selected highlight”)
- *  - click an existing highlight → recolour it, attach/edit a private note,
- *    copy the quote, or erase it
+ *  - TRIPLE-TAP-AND-DRAG anywhere in the reading pane → a translucent box
+ *    highlight over anything — prose, an SVG figure, a raster image, a
+ *    table (owner directive 2026-12-04: “triple tap and drag … translucent
+ *    box … anywhere on book … on svg or img … integrate it with highlighter
+ *    as it is double tap and drag”). The same six-colour palette commits it;
+ *    the box lands in the same panel with the same notes and persistence.
+ *    Geometry, not text — the complement to the double-tap-and-drag text
+ *    highlighter, covering everything text selection cannot reach.
+ *  - click an existing highlight (mark or box) → recolour it, attach/edit a
+ *    private note, copy the quote (text only), or erase it
  *  - the footer "Highlights" panel lists every highlight of the lesson with
  *    jump-to, note editing, delete, copy-all and clear-all
  *  - everything persists on the device (localStorage), like bookmarks
@@ -20,7 +28,8 @@
  * solutions opening/closing) — marks inside content that is currently
  * unmounted simply re-appear next time it opens.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   Check,
   Copy,
@@ -28,6 +37,7 @@ import {
   Highlighter,
   LocateFixed,
   Pencil,
+  SquareDashed,
   Trash2,
   X,
 } from 'lucide-react'
@@ -38,7 +48,10 @@ import {
   HIGHLIGHT_COLORS,
   lessonHighlights,
   useHighlightStore,
+  type BoxHighlight,
   type Highlight,
+  type HighlightColor,
+  type TextHighlight,
 } from './highlight-store'
 import {
   flashMark,
@@ -59,6 +72,69 @@ export function ColorDot({ color, size = 14 }: { color: string; size?: number })
       style={{ width: size, height: size }}
     />
   )
+}
+
+/* ------------------------------------------------------------------ */
+/* Box highlights — triple-tap-and-drag geometry (owner 2026-12-04)    */
+/* ------------------------------------------------------------------ */
+
+const isBox = (h: Highlight): h is BoxHighlight => h.kind === 'box'
+const isText = (h: Highlight): h is TextHighlight => h.kind === 'text'
+
+/** the pane's direct block children — the box overlay layer excluded, so
+ *  block indices stay stable whether or not the overlay is mounted */
+function paneBlocks(root: HTMLElement): HTMLElement[] {
+  return Array.from(root.children).filter(
+    (k): k is HTMLElement => k instanceof HTMLElement && !k.classList.contains('hl-box-layer'),
+  )
+}
+
+/** the direct pane child under a client point (nearest-by-rect fallback for
+ *  points in margin gaps) — the anchor of a box highlight */
+function blockAt(
+  root: HTMLElement,
+  clientX: number,
+  clientY: number,
+): { el: HTMLElement; index: number } | null {
+  const kids = paneBlocks(root)
+  const deep = document.elementFromPoint(clientX, clientY)
+  if (deep && root.contains(deep)) {
+    let el: HTMLElement | null = deep instanceof HTMLElement ? deep : deep.parentElement
+    while (el && el !== root && el.parentElement !== root) el = el.parentElement
+    if (el && el !== root) {
+      const index = kids.indexOf(el)
+      if (index >= 0) return { el, index }
+    }
+  }
+  let best: { el: HTMLElement; index: number; d: number } | null = null
+  for (let i = 0; i < kids.length; i++) {
+    const r = kids[i].getBoundingClientRect()
+    if (!r.width && !r.height) continue
+    const dx = clientX < r.left ? r.left - clientX : clientX > r.right ? clientX - r.right : 0
+    const dy = clientY < r.top ? r.top - clientY : clientY > r.bottom ? clientY - r.bottom : 0
+    const d = Math.hypot(dx, dy)
+    if (!best || d < best.d) best = { el: kids[i], index: i, d }
+  }
+  return best ? { el: best.el, index: best.index } : null
+}
+
+/** a human label for what a box was drawn over — captured once at draw time
+ *  and kept in the store, so the panel can always describe the box */
+function blockLabel(el: HTMLElement): string {
+  if (el.tagName === 'FIGURE') {
+    const cap = el.querySelector('figcaption')
+    const head = (cap?.querySelector('.font-semibold, strong, b')?.textContent ?? '').trim()
+    if (/^(Figure|Table|Illustration) \d+/.test(head)) return head
+    const t = (cap?.textContent ?? '').trim().replace(/\s+/g, ' ')
+    if (t) return `Image — ${t.slice(0, 42)}`
+    return 'Image'
+  }
+  if (/^H[1-6]$/.test(el.tagName)) {
+    const t = (el.textContent ?? '').trim().replace(/\s+/g, ' ')
+    return t ? `§ ${t.slice(0, 44)}` : 'Section'
+  }
+  const t = (el.textContent ?? '').trim().replace(/\s+/g, ' ')
+  return t ? `“${t.slice(0, 46)}…”` : 'Box'
 }
 
 /* ------------------------------------------------------------------ */
@@ -101,9 +177,43 @@ export function HighlighterLayer({
   const popoverRef = useRef<HTMLDivElement>(null)
   const paintingRef = useRef(false)
 
-  /* paint whenever this lesson's highlights change (and on mount) */
+  /* ---- box highlights (owner directive 2026-12-04) ---- */
+  /** the pane element, once mounted — the portal target for the overlay */
+  const [host, setHost] = useState<HTMLElement | null>(null)
+  /** the live drag preview, in pane-relative pixels */
+  const [draft, setDraft] = useState<{ l: number; t: number; w: number; h: number } | null>(null)
+  /** the just-drawn box awaiting a colour choice */
+  const [boxPalette, setBoxPalette] = useState<{
+    x: number
+    y: number
+    below: boolean
+    geom: Pick<BoxHighlight, 'block' | 'x' | 'y' | 'w' | 'h'>
+    label: string
+  } | null>(null)
+  /** id → pane-relative pixel geometry of every committed box */
+  const [boxPos, setBoxPos] = useState<
+    Record<string, { left: number; top: number; width: number; height: number }>
+  >({})
+  /** bumped by the resize/mutation observers to re-sync box geometry */
+  const [layoutTick, setLayoutTick] = useState(0)
+  /** the last three taps on the pane — the triple-tap detector's memory */
+  const tapsRef = useRef<{ t: number; x: number; y: number }[]>([])
+  /** armed by a triple tap: {start point, drawing?, pointerId} */
+  const armRef = useRef<{ x: number; y: number; drawing: boolean; pointerId: number } | null>(null)
+
+  const boxes = useMemo(() => list.filter(isBox), [list])
+
+  /* the overlay portals into the pane itself (absolute inset-0), so boxes
+   * scroll with the content and never fight the page flow */
   useEffect(() => {
-    paintAll(rootRef.current, list)
+    setHost(rootRef.current)
+  }, [rootRef])
+
+  /* paint whenever this lesson's highlights change (and on mount) —
+   * text highlights only; boxes are geometric overlays, painted by the
+   * portal layer below */
+  useEffect(() => {
+    paintAll(rootRef.current, list.filter(isText))
   }, [list, lessonId, rootRef])
 
   /* repaint after DOM mutations inside the reading pane (quiz answers,
@@ -119,7 +229,7 @@ export function HighlighterLayer({
         const el = rootRef.current
         if (!el) return
         paintingRef.current = true
-        paintAll(el, list)
+        paintAll(el, list.filter(isText))
         window.setTimeout(() => {
           paintingRef.current = false
         }, 50)
@@ -132,10 +242,201 @@ export function HighlighterLayer({
     }
   }, [list, rootRef])
 
+  /* ---- box geometry: pane-relative pixels re-synced from each box's
+   * anchor block on every reflow (font scale, viewport, quiz toggles) —
+   * our own overlay's mutations are filtered out */
+  const recomputeBoxes = useCallback(() => {
+    const root = rootRef.current
+    if (!root) return
+    const rootRect = root.getBoundingClientRect()
+    const kids = paneBlocks(root)
+    const next: Record<string, { left: number; top: number; width: number; height: number }> = {}
+    for (const b of boxes) {
+      const el = kids[b.block]
+      if (!el) continue // block gone (content edited) — box dormant, kept in store
+      const r = el.getBoundingClientRect()
+      if (r.width < 1 || r.height < 1) continue
+      next[b.id] = {
+        left: r.left - rootRect.left + r.width * b.x,
+        top: r.top - rootRect.top + r.height * b.y,
+        width: r.width * b.w,
+        height: r.height * b.h,
+      }
+    }
+    setBoxPos(next)
+  }, [boxes, rootRef])
+
+  useLayoutEffect(() => {
+    recomputeBoxes()
+  }, [recomputeBoxes, layoutTick])
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root || typeof MutationObserver !== 'function') return
+    let timer: number | undefined
+    const bump = () => setLayoutTick((t) => t + 1)
+    const mo = new MutationObserver((muts) => {
+      const ours = muts.every(
+        (m) =>
+          m.target instanceof Element &&
+          (m.target.classList.contains('hl-box-layer') ||
+            m.target.closest('.hl-box-layer') !== null),
+      )
+      if (ours) return
+      window.clearTimeout(timer)
+      timer = window.setTimeout(bump, 150)
+    })
+    mo.observe(root, { childList: true, subtree: true, attributes: true })
+    window.addEventListener('resize', bump)
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(bump) : null
+    ro?.observe(root)
+    return () => {
+      mo.disconnect()
+      window.clearTimeout(timer)
+      window.removeEventListener('resize', bump)
+      ro?.disconnect()
+    }
+  }, [rootRef])
+
+  /* ---- the triple-tap-and-drag detector (owner directive 2026-12-04).
+   * Three taps within 450 ms gaps and a 60 px radius arm the gesture; a
+   * drag ≥ 8 px then draws the translucent box. The double-tap-and-drag
+   * text-selection flow (the existing highlighter) is never intercepted:
+   * nothing is prevented until the drag actually starts, and a triple tap
+   * without a drag changes nothing. */
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const TAP_MS = 450
+    const TAP_R = 60
+    const DRAG_MIN = 8
+
+    const onPointerDown = (e: PointerEvent) => {
+      setBoxPalette((p) => (p ? null : p))
+      if (armRef.current) return // second finger while armed — ignored
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      const now = performance.now()
+      const taps = tapsRef.current
+      taps.push({ t: now, x: e.clientX, y: e.clientY })
+      if (taps.length < 3) return
+      const [a, b, c] = taps.slice(-3)
+      const triple =
+        c.t - b.t <= TAP_MS && b.t - a.t <= TAP_MS && Math.hypot(c.x - a.x, c.y - a.y) <= TAP_R
+      tapsRef.current = triple ? [] : taps.slice(-2)
+      if (!triple) return
+      armRef.current = { x: e.clientX, y: e.clientY, drawing: false, pointerId: e.pointerId }
+      try {
+        root.setPointerCapture(e.pointerId)
+      } catch {
+        /* capture is best-effort — the move/up listeners still work */
+      }
+    }
+
+    const onPointerMove = (e: PointerEvent) => {
+      const arm = armRef.current
+      if (!arm || e.pointerId !== arm.pointerId) return
+      if (!arm.drawing) {
+        if (Math.hypot(e.clientX - arm.x, e.clientY - arm.y) < DRAG_MIN) return
+        arm.drawing = true
+        /* the drag is real: retire any native selection (a desktop triple
+         * click selects the paragraph) and freeze selection while drawing */
+        window.getSelection()?.removeAllRanges()
+        root.classList.add('hl-box-drawing')
+        setToolbar(null)
+      }
+      if (e.cancelable) e.preventDefault()
+      const rect = root.getBoundingClientRect()
+      const clamp0 = (v: number, max: number) => Math.max(0, Math.min(v, max))
+      const sx = clamp0(Math.min(arm.x, e.clientX) - rect.left, rect.width)
+      const sy = clamp0(Math.min(arm.y, e.clientY) - rect.top, rect.height)
+      const ex = clamp0(Math.max(arm.x, e.clientX) - rect.left, rect.width)
+      const ey = clamp0(Math.max(arm.y, e.clientY) - rect.top, rect.height)
+      setDraft({ l: sx, t: sy, w: ex - sx, h: ey - sy })
+    }
+
+    /* pointer events cannot stop touch scrolling — a non-passive touchmove
+     * listener does, only while the box drag is live */
+    const onTouchMove = (e: TouchEvent) => {
+      if (armRef.current?.drawing && e.cancelable) e.preventDefault()
+    }
+
+    const onPointerUp = (e: PointerEvent) => {
+      const arm = armRef.current
+      if (!arm || e.pointerId !== arm.pointerId) return
+      armRef.current = null
+      root.classList.remove('hl-box-drawing')
+      try {
+        root.releasePointerCapture(e.pointerId)
+      } catch {
+        /* already released */
+      }
+      if (!arm.drawing) {
+        setDraft(null) // triple tap without a drag — nothing happens
+        return
+      }
+      setDraft(null)
+      const rect = root.getBoundingClientRect()
+      const clamp0 = (v: number, max: number) => Math.max(0, Math.min(v, max))
+      const x1 = clamp0(Math.min(arm.x, e.clientX) - rect.left, rect.width)
+      const y1 = clamp0(Math.min(arm.y, e.clientY) - rect.top, rect.height)
+      const x2 = clamp0(Math.max(arm.x, e.clientX) - rect.left, rect.width)
+      const y2 = clamp0(Math.max(arm.y, e.clientY) - rect.top, rect.height)
+      const w = x2 - x1
+      const h = y2 - y1
+      if (w < 12 || h < 12) return // a flick, not a box — nothing committed
+      const hit = blockAt(root, arm.x, arm.y) ?? blockAt(root, e.clientX, e.clientY)
+      if (!hit) return
+      const br = hit.el.getBoundingClientRect()
+      const boxTopClient = rect.top + y1
+      setBoxPalette({
+        x: Math.min(Math.max(rect.left + x1 + w / 2, 120), window.innerWidth - 120),
+        y: boxTopClient,
+        below: boxTopClient < 72,
+        geom: {
+          block: hit.index,
+          x: (rect.left + x1 - br.left) / Math.max(1, br.width),
+          y: (rect.top + y1 - br.top) / Math.max(1, br.height),
+          w: w / Math.max(1, br.width),
+          h: h / Math.max(1, br.height),
+        },
+        label: blockLabel(hit.el),
+      })
+    }
+
+    const onPointerCancel = (e: PointerEvent) => {
+      const arm = armRef.current
+      if (!arm || e.pointerId !== arm.pointerId) return
+      armRef.current = null
+      root.classList.remove('hl-box-drawing')
+      setDraft(null)
+    }
+
+    root.addEventListener('pointerdown', onPointerDown)
+    root.addEventListener('pointermove', onPointerMove)
+    root.addEventListener('pointerup', onPointerUp)
+    root.addEventListener('pointercancel', onPointerCancel)
+    root.addEventListener('touchmove', onTouchMove, { passive: false })
+    return () => {
+      root.removeEventListener('pointerdown', onPointerDown)
+      root.removeEventListener('pointermove', onPointerMove)
+      root.removeEventListener('pointerup', onPointerUp)
+      root.removeEventListener('pointercancel', onPointerCancel)
+      root.removeEventListener('touchmove', onTouchMove)
+      root.classList.remove('hl-box-drawing')
+    }
+  }, [rootRef])
+
   /* selection toolbar — follows the live selection inside the pane */
   useEffect(() => {
     if (typeof document === 'undefined') return
     const onSelectionChange = () => {
+      /* while a box is being drawn there is nothing to select — any stray
+       * native selection (desktop triple-click residue) is dissolved */
+      if (armRef.current?.drawing) {
+        window.getSelection()?.removeAllRanges()
+        setToolbar(null)
+        return
+      }
       const sel = window.getSelection()
       if (!sel || sel.isCollapsed) {
         setToolbar(null)
@@ -148,9 +449,11 @@ export function HighlighterLayer({
       }
       /* which of this lesson's highlights does the selection touch? read the
        * store via getState() so the freshest highlights are always used
-       * (range intersection on the same host, partial overlaps included) */
+       * (range intersection on the same host, partial overlaps included —
+       * text highlights only; boxes are geometric, never selection-touched) */
       const now = lessonHighlights(useHighlightStore.getState(), lessonId)
       const overlapping = Object.values(now)
+        .filter(isText)
         .filter((h) => h.host === anchor.host && h.start < anchor.end && h.end > anchor.start)
         .map((h) => h.id)
       const rect = sel.getRangeAt(0).getBoundingClientRect()
@@ -191,16 +494,24 @@ export function HighlighterLayer({
     return () => root.removeEventListener('click', onClick)
   }, [rootRef, lessonId])
 
-  /* close popover: outside pointerdown, Escape, scroll, resize */
+  /* close popover: outside pointerdown, Escape, scroll, resize — but a
+   * scroll only closes it when the page actually MOVED: scroll events fire
+   * asynchronously, so a scroll that was already in flight when the popover
+   * opened (its stale event arriving milliseconds later) must not eat the
+   * fresh popover */
   useEffect(() => {
     if (!popover) return
+    const y0 = window.scrollY
     const onPointerDown = (e: PointerEvent) => {
       if (popoverRef.current && !popoverRef.current.contains(e.target as Node)) setPopover(null)
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setPopover(null)
     }
-    const onClose = () => setPopover(null)
+    const onClose = () => {
+      if (Math.abs(window.scrollY - y0) < 0.5) return
+      setPopover(null)
+    }
     document.addEventListener('pointerdown', onPointerDown, true)
     document.addEventListener('keydown', onKey)
     window.addEventListener('scroll', onClose, { passive: true, capture: true })
@@ -213,10 +524,17 @@ export function HighlighterLayer({
     }
   }, [popover])
 
-  /* close the floating toolbar on scroll/resize (stale coordinates) */
+  /* close the floating toolbar on scroll/resize (stale coordinates) — a
+   * scroll closes it only when the page actually moved (see the popover
+   * note: scroll events fire async and a stale in-flight one must not eat
+   * the fresh toolbar) */
   useEffect(() => {
     if (!toolbar) return
-    const onClose = () => setToolbar(null)
+    const y0 = window.scrollY
+    const onClose = () => {
+      if (Math.abs(window.scrollY - y0) < 0.5) return
+      setToolbar(null)
+    }
     window.addEventListener('scroll', onClose, { passive: true, capture: true })
     window.addEventListener('resize', onClose)
     return () => {
@@ -225,10 +543,30 @@ export function HighlighterLayer({
     }
   }, [toolbar])
 
+  /* close the box-draft palette on scroll/resize too (stale coordinates) —
+   * same position-aware guard: the gesture's own scrollIntoView fires its
+   * scroll event asynchronously, often milliseconds AFTER the palette
+   * mounts, and must not close the palette the reader just earned */
+  useEffect(() => {
+    if (!boxPalette) return
+    const y0 = window.scrollY
+    const onClose = () => {
+      if (Math.abs(window.scrollY - y0) < 0.5) return
+      setBoxPalette(null)
+    }
+    window.addEventListener('scroll', onClose, { passive: true, capture: true })
+    window.addEventListener('resize', onClose)
+    return () => {
+      window.removeEventListener('scroll', onClose, { capture: true })
+      window.removeEventListener('resize', onClose)
+    }
+  }, [boxPalette])
+
   const applyColor = useCallback(
     (color: string) => {
       if (!toolbar) return
       add({
+        kind: 'text',
         lessonId,
         host: toolbar.anchor.host,
         start: toolbar.anchor.start,
@@ -241,6 +579,17 @@ export function HighlighterLayer({
       setToolbar(null)
     },
     [add, lessonId, toolbar],
+  )
+
+  /* commit the just-drawn box in the chosen colour — the box-draft
+   * palette's counterpart of applyColor (owner directive 2026-12-04) */
+  const applyBoxColor = useCallback(
+    (color: HighlightColor) => {
+      if (!boxPalette) return
+      add({ kind: 'box', lessonId, color, label: boxPalette.label, ...boxPalette.geom })
+      setBoxPalette(null)
+    },
+    [add, lessonId, boxPalette],
   )
 
   /* undo — erase every highlight the current selection sits on, straight
@@ -257,6 +606,101 @@ export function HighlighterLayer({
 
   return (
     <>
+      {/* box highlights — a translucent overlay INSIDE the reading pane:
+       *  the live drag preview + every committed box (click one → popover) */}
+      {host &&
+        createPortal(
+          <div className="hl-box-layer">
+            {draft && (
+              <div
+                className="hl-box-draft"
+                style={{ left: draft.l, top: draft.t, width: draft.w, height: draft.h }}
+              />
+            )}
+            {boxes.map((b) => {
+              const p = boxPos[b.id]
+              if (!p) return null
+              return (
+                <div
+                  key={b.id}
+                  className={`hl-box hl-${b.color}`}
+                  data-hl-box-id={b.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Box highlight: ${b.label}`}
+                  title={`${b.label} — click to recolour, note or erase`}
+                  style={{ left: p.left, top: p.top, width: p.width, height: p.height }}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    const sel = window.getSelection()
+                    if (sel && !sel.isCollapsed) return // user is selecting
+                    const r = e.currentTarget.getBoundingClientRect()
+                    setBoxPalette(null)
+                    setPopover({
+                      id: b.id,
+                      x: Math.min(Math.max(r.left + r.width / 2, 180), window.innerWidth - 180),
+                      y: r.top,
+                      below: r.top < 220,
+                    })
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return
+                    e.preventDefault()
+                    const r = e.currentTarget.getBoundingClientRect()
+                    setPopover({
+                      id: b.id,
+                      x: Math.min(Math.max(r.left + r.width / 2, 180), window.innerWidth - 180),
+                      y: r.top,
+                      below: r.top < 220,
+                    })
+                  }}
+                />
+              )
+            })}
+          </div>,
+          host,
+        )}
+
+      {/* box-draft palette — the same six colours + a discard button, shown
+       *  at the freshly drawn box until a colour commits it */}
+      {boxPalette && (
+        <div
+          className="hl-floating"
+          role="toolbar"
+          aria-label="Box highlighter colours"
+          style={{
+            left: boxPalette.x,
+            top: boxPalette.below ? boxPalette.y + 14 : undefined,
+            bottom: boxPalette.below ? undefined : `calc(100vh - ${boxPalette.y - 10}px)`,
+            transform: 'translateX(-50%)',
+          }}
+          onMouseDown={(e) => e.preventDefault()}
+        >
+          {HIGHLIGHT_COLORS.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              title={`${c.label} box highlighter`}
+              aria-label={`Highlight this area in ${c.label}`}
+              className="hl-swatch-btn"
+              onClick={() => applyBoxColor(c.id)}
+            >
+              <span className={`hl-swatch hl-${c.id}`} />
+            </button>
+          ))}
+          <span className="hl-toolbar-sep" aria-hidden />
+          <button
+            type="button"
+            className="hl-undo-btn"
+            title="Discard this box"
+            aria-label="Discard this box"
+            onClick={() => setBoxPalette(null)}
+          >
+            <X className="h-3.5 w-3.5" aria-hidden />
+          </button>
+        </div>
+      )}
+
       {/* selection palette — six colours + undo for the selected highlight */}
       {toolbar && (
         <div
@@ -302,7 +746,7 @@ export function HighlighterLayer({
         </div>
       )}
 
-      {/* existing-highlight popover: recolour / note / copy / erase */}
+      {/* existing-highlight popover: recolour / note / copy (text) / erase */}
       {popover && hl && (
         <div
           ref={popoverRef}
@@ -315,8 +759,14 @@ export function HighlighterLayer({
           }}
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Highlighter
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              {hl.kind === 'box' ? (
+                <>
+                  <SquareDashed className="h-3.5 w-3.5" aria-hidden /> Box highlight
+                </>
+              ) : (
+                'Highlighter'
+              )}
             </p>
             <button
               type="button"
@@ -328,7 +778,13 @@ export function HighlighterLayer({
             </button>
           </div>
           <p className="mt-1.5 max-w-[280px] text-xs leading-5 text-foreground/85 line-clamp-2">
-            &ldquo;{hl.text}&rdquo;
+            {hl.kind === 'box' ? (
+              <>
+                Box over <span className="font-medium">{hl.label}</span>
+              </>
+            ) : (
+              <>&ldquo;{hl.text}&rdquo;</>
+            )}
           </p>
           <div className="mt-2.5 flex items-center gap-1.5">
             {HIGHLIGHT_COLORS.map((c) => (
@@ -356,13 +812,15 @@ export function HighlighterLayer({
             }}
           />
           <div className="mt-2 flex items-center gap-1.5 border-t pt-2">
-            <button
-              type="button"
-              className="hl-chipbtn"
-              onClick={() => void navigator.clipboard?.writeText(hl.text).catch(() => undefined)}
-            >
-              <Copy className="h-3.5 w-3.5" aria-hidden /> Copy quote
-            </button>
+            {hl.kind === 'text' && (
+              <button
+                type="button"
+                className="hl-chipbtn"
+                onClick={() => void navigator.clipboard?.writeText(hl.text).catch(() => undefined)}
+              >
+                <Copy className="h-3.5 w-3.5" aria-hidden /> Copy quote
+              </button>
+            )}
             <button
               type="button"
               className="hl-chipbtn hl-danger"
@@ -434,7 +892,11 @@ function NoteEditor({
 /* Highlights panel — the lesson footer list                           */
 /* ------------------------------------------------------------------ */
 
-const hostOrder = (h: Highlight): [number, string, number] => {
+/** unified panel order: text highlights by their host's block order,
+ * box highlights by their anchor block (they interleave in reading
+ * order, one list for both kinds — owner directive 2026-12-04) */
+const orderKey = (h: Highlight): [number, string, number] => {
+  if (h.kind === 'box') return [h.block, '', h.y]
   const m = /^(\d+)/.exec(h.host)
   return [m ? Number(m[1]) : 9999, h.host, h.start]
 }
@@ -468,23 +930,39 @@ export function HighlightsPanel({
   }, [copied])
 
   const sorted = useMemo(() => [...list].sort((a, b) => {
-    const [ai, ah, as] = hostOrder(a)
-    const [bi, bh, bs] = hostOrder(b)
+    const [ai, ah, as] = orderKey(a)
+    const [bi, bh, bs] = orderKey(b)
     return ai - bi || ah.localeCompare(bh) || as - bs
   }), [list])
 
   const copyAll = async () => {
     if (!sorted.length) return
     const text = sorted
-      .map((h) => `${h.text}${h.note ? `\n    note: ${h.note}` : ''}`)
+      .map((h) =>
+        h.kind === 'box'
+          ? `[box highlight — ${h.label}]${h.note ? `\n    note: ${h.note}` : ''}`
+          : `${h.text}${h.note ? `\n    note: ${h.note}` : ''}`,
+      )
       .join('\n\n')
     await navigator.clipboard?.writeText(text).catch(() => undefined)
     setCopied(true)
   }
 
-  const jump = (id: string) => {
-    const ok = flashMark(rootRef.current, id)
-    if (!ok) setRowFlash(id) // mark inside collapsed content — flash the row
+  const jump = (h: Highlight) => {
+    if (h.kind === 'box') {
+      const el = rootRef.current?.querySelector(`[data-hl-box-id="${h.id}"]`)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        el.classList.add('hl-box-flash')
+        window.setTimeout(() => el.classList.remove('hl-box-flash'), 2600)
+        return
+      }
+      setRowFlash(h.id) // box dormant (content edited) — flash the row
+      window.setTimeout(() => setRowFlash(null), 2600)
+      return
+    }
+    const ok = flashMark(rootRef.current, h.id)
+    if (!ok) setRowFlash(h.id) // mark inside collapsed content — flash the row
     window.setTimeout(() => setRowFlash(null), 2600)
   }
 
@@ -492,8 +970,9 @@ export function HighlightsPanel({
     return (
       <p className="flex items-center gap-2 rounded-lg border border-dashed px-4 py-2.5 text-xs text-muted-foreground">
         <Highlighter className="h-3.5 w-3.5 shrink-0" aria-hidden />
-        Select any text while reading and a highlighter palette appears — six colours, private
-        notes, all saved on this device.
+        Select text (double-tap and drag) to highlight it — or triple-tap and drag to lay a
+        translucent box over anything: paragraphs, figures, images. Six colours, private notes,
+        all saved on this device.
       </p>
     )
   }
@@ -552,12 +1031,23 @@ export function HighlightsPanel({
                   aria-label="Jump to this highlight"
                   title="Jump to this highlight"
                   className="mt-0.5 shrink-0 rounded p-1 transition-colors hover:bg-accent"
-                  onClick={() => jump(h.id)}
+                  onClick={() => jump(h)}
                 >
                   <ColorDot color={h.color} />
                 </button>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs leading-5 text-foreground/85 line-clamp-2">{h.text}</p>
+                  <p className="text-xs leading-5 text-foreground/85 line-clamp-2">
+                    {h.kind === 'box' ? (
+                      <>
+                        <span className="mr-1 inline-flex items-center gap-1 rounded border px-1 py-px text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                          <SquareDashed className="h-3 w-3" aria-hidden /> Box
+                        </span>
+                        {h.label}
+                      </>
+                    ) : (
+                      h.text
+                    )}
+                  </p>
                   {h.note && (
                     <p className="mt-0.5 text-xs italic leading-5 text-muted-foreground">
                       {h.note}
@@ -567,7 +1057,7 @@ export function HighlightsPanel({
                     <button
                       type="button"
                       className="hl-chipbtn"
-                      onClick={() => jump(h.id)}
+                      onClick={() => jump(h)}
                       title="Jump to this highlight"
                     >
                       <LocateFixed className="h-3.5 w-3.5" aria-hidden /> Jump

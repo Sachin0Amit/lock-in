@@ -501,6 +501,88 @@ mark.hl-flash {
 }
 
 /* ------------------------------------------------------------------ */
+/* BOX HIGHLIGHTS (owner directive 2026-12-04) — triple-tap-and-drag   */
+/* a translucent rectangle over anything: prose, SVG figures, raster   */
+/* images, tables. Geometry, not text — the complement to the classic  */
+/* double-tap-and-drag text highlighter.                               */
+/* ------------------------------------------------------------------ */
+
+/* the reading pane hosts the box overlay: pane-relative absolute boxes */
+.lesson-body {
+  position: relative;
+}
+
+/* the overlay: one absolute layer spanning the whole lesson body; boxes
+ * themselves are interactive, the layer is not */
+.hl-box-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* a committed box highlight — translucent ink over whatever was framed */
+.hl-box {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 4px;
+  border: 1px solid oklch(0 0 0 / 0.16);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+}
+.hl-box:hover {
+  box-shadow: 0 0 0 2px oklch(0 0 0 / 0.25), 0 2px 10px oklch(0 0 0 / 0.12);
+}
+.dark .hl-box {
+  border-color: oklch(1 0 0 / 0.22);
+}
+.dark .hl-box:hover {
+  box-shadow: 0 0 0 2px oklch(1 0 0 / 0.3), 0 2px 10px oklch(0 0 0 / 0.4);
+}
+
+.hl-box.hl-yellow { background: oklch(0.87 0.16 92 / 0.42); }
+.hl-box.hl-green  { background: oklch(0.87 0.18 145 / 0.38); }
+.hl-box.hl-blue   { background: oklch(0.82 0.15 250 / 0.32); }
+.hl-box.hl-pink   { background: oklch(0.82 0.18 350 / 0.35); }
+.hl-box.hl-purple { background: oklch(0.78 0.17 295 / 0.36); }
+.hl-box.hl-orange { background: oklch(0.82 0.16 55 / 0.38); }
+
+.dark .hl-box.hl-yellow { background: oklch(0.87 0.16 92 / 0.26); }
+.dark .hl-box.hl-green  { background: oklch(0.87 0.18 145 / 0.22); }
+.dark .hl-box.hl-blue   { background: oklch(0.82 0.15 250 / 0.24); }
+.dark .hl-box.hl-pink   { background: oklch(0.82 0.18 350 / 0.24); }
+.dark .hl-box.hl-purple { background: oklch(0.78 0.17 295 / 0.26); }
+.dark .hl-box.hl-orange { background: oklch(0.82 0.16 55 / 0.26); }
+
+/* the live drag preview while the reader is still drawing the box */
+.hl-box-draft {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 4px;
+  border: 1.5px dashed oklch(0.62 0.15 60 / 0.9);
+  background: oklch(0.87 0.16 92 / 0.30);
+  box-sizing: border-box;
+  z-index: 6;
+}
+.dark .hl-box-draft {
+  border-color: oklch(0.78 0.15 60 / 0.9);
+  background: oklch(0.87 0.16 92 / 0.22);
+}
+
+/* the panel's jump-to pulse — same rhythm as the text-mark flash */
+.hl-box.hl-box-flash {
+  animation: hl-flash-kf 1.2s ease-out 2;
+}
+
+/* while a box is being drawn: no text selection fighting the drag */
+.lesson-body.hl-box-drawing,
+.lesson-body.hl-box-drawing * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* ------------------------------------------------------------------ */
 /* FX-02 "Graph it" (owner-approved 2026-11-11) — plot affordance on   */
 /* display equations + the inline grapher. The grapher keeps the       */
 /* figure-block paper aesthetic (fixed light palette) so the canvas    */

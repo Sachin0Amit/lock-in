@@ -253,7 +253,10 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
           {/* Reading pane — font size driven by persisted scale; every prose
               string inside renders as a highlight anchor host, so the
               multi-colour highlighter can paint any text a reader selects
-              (owner directive 2026-11-11) */}
+              (owner directive 2026-11-11); the pane also hosts the box
+              highlighter's translucent overlay — triple-tap-and-drag lays a
+              rectangle over anything, prose/figures/images alike (owner
+              directive 2026-12-04) */}
           <div
             ref={bodyRef}
             className="lesson-body font-reading"

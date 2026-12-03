@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 18:24:17 (Asia/Kolkata)",
+  "generated": "2026-12-03 22:39:37 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -63437,17 +63437,21 @@
     ],
     "codebase": {
       "srcFilesTracked": 558,
-      "totalLines": 342137,
+      "totalLines": 342780,
       "byArea": {
-        "src/app (routes, pages)": 2453,
+        "src/app (routes, pages)": 2535,
         "other": 16612,
-        "src/components/library (reader platform)": 5880,
+        "src/components/library (reader platform)": 6438,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 301197,
+        "src/data/library (content model + books)": 301200,
         "src/hooks": 214,
         "src/lib": 10336
       },
       "libraryComponents": [
+        {
+          "file": "highlight-layer.tsx",
+          "lines": 1089
+        },
         {
           "file": "blocks.tsx",
           "lines": 976
@@ -63457,16 +63461,12 @@
           "lines": 745
         },
         {
-          "file": "highlight-layer.tsx",
-          "lines": 599
-        },
-        {
           "file": "book-view.tsx",
           "lines": 498
         },
         {
           "file": "lesson-view.tsx",
-          "lines": 450
+          "lines": 453
         },
         {
           "file": "graph-it.tsx",
@@ -63493,12 +63493,12 @@
           "lines": 226
         },
         {
-          "file": "glossary-view.tsx",
-          "lines": 156
+          "file": "highlight-store.ts",
+          "lines": 213
         },
         {
-          "file": "highlight-store.ts",
-          "lines": 148
+          "file": "glossary-view.tsx",
+          "lines": 156
         },
         {
           "file": "progress-store.ts",
@@ -107055,6 +107055,790 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "104db3f1aa3a292098f1cb6920c32d73b430182a",
+      "short": "104db3f",
+      "date": "2026-12-03 12:35",
+      "message": "SUPERSCRIPT NOTATION PASS (owner directive 2026-12-03): retire every visible caret power library-wide — 1,567 Unicode-superscript conversions + 111 hand-fixes (KaTeX wraps, rewords, runtime supDigits helpers) across the live registry and WIP part mirrors; bare-LaTeX raw-TeX leaks repaired; part-dld32-c apostrophe parse errors fixed; RUN_PROTOCOL amendment 15 + BOOK_FORMAT house rule recorded; gates: verify-pf-ch02 472/472 (PT deep compares green), cs-book2 67/67+27/27, book2/book3/book4/eng-mech/cf1 at-or-above pre-existing baselines (stash-verified), tsc 283-error baseline unchanged, eslint 0 errors, lib:pack 269/365/2,608,931 PASS; stale pins book3-ch03/book4-ch01 updated to follow content",
+      "filesChanged": 112,
+      "insertions": 2165,
+      "deletions": 1151,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/BOOK_FORMAT.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 5,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 177,
+          "del": 108
+        },
+        {
+          "path": "docs/research/cf-ch03-wip/part-cf31.ts",
+          "add": 14,
+          "del": 13
+        },
+        {
+          "path": "docs/research/cf-ch03-wip/part-cf32.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "docs/research/cf-ch03-wip/part-cf36.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/cf-ch03-wip/part-cf37.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/cf-ch03-wip/part-cf38.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/cf-ch03-wip/part-cf3R.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "docs/research/cf-ch04-wip/part-cf42.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "docs/research/cf-ch04-wip/part-cf43.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/cf-ch04-wip/part-cf44.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "docs/research/cf-ch04-wip/part-cf4R.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/part-cf62.ts",
+          "add": 24,
+          "del": 24
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/part-cf6R.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/part-cf73.ts",
+          "add": 32,
+          "del": 32
+        },
+        {
+          "path": "docs/research/cf-ch07-wip/part-cf7R.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/part-cf81.ts",
+          "add": 18,
+          "del": 18
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/part-cf83.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/cf-ch08-wip/part-cf8R.ts",
+          "add": 17,
+          "del": 16
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld11-a.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld12-c.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld13-b.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld13-c.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld14-a.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld14-b.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld14-c.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld15-a.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld15-c.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld17-a.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld17-c.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld1R-a.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld1R-b.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld1R-c.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld21-c.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld2R-a.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld31-b.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld32-c.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem204.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem301.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem3R.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "docs/research/geo-ch04-wip/part-geo404.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/part-geo801.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/geo-ch08-wip/part-geo804.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/part-geo103.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/geo-ch11-wip/part-geo113.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf102.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf103.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf201.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf202.ts",
+          "add": 45,
+          "del": 45
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf204.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf205.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/wh-ch01-wip/part-wh102.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "scripts/audit_latex_mangle.py",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_dld32c_iterative.py",
+          "add": 43,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_dld32c_quotes.py",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "scripts/superscript_handfix.py",
+          "add": 382,
+          "del": 0
+        },
+        {
+          "path": "scripts/superscript_notation_fix.py",
+          "add": 384,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book3-ch03.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book4-ch01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-02.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-03.ts",
+          "add": 18,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/chemistry/inorganic-chemistry/book.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-01.ts",
+          "add": 5,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-03.ts",
+          "add": 42,
+          "del": 41
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-04.ts",
+          "add": 45,
+          "del": 45
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-06.ts",
+          "add": 31,
+          "del": 31
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-07.ts",
+          "add": 38,
+          "del": 38
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-08.ts",
+          "add": 41,
+          "del": 40
+        },
+        {
+          "path": "src/data/library/books/computer-science/cryptography/book.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
+          "add": 42,
+          "del": 42
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-02.ts",
+          "add": 17,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-03.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/theory-of-computation/book.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-01.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-01.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-03.ts",
+          "add": 25,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-04.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-05.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-06.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-07.ts",
+          "add": 35,
+          "del": 35
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-08.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-09.ts",
+          "add": 45,
+          "del": 45
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-10.ts",
+          "add": 43,
+          "del": 43
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-01.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-03.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-04.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-05.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-07.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-08.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-09.ts",
+          "add": 18,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-10.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/mathematics/complex-analysis/book.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/differential-calculus/book.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-02.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-03.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-12.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-05.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-08.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-09.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/mathematical-methods-for-engineering/book.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-01.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-02.ts",
+          "add": 64,
+          "del": 64
+        }
+      ]
+    },
+    {
+      "sha": "31411ef7975b957d6a0f04322029056e349299b8",
+      "short": "31411ef",
+      "date": "2026-12-03 12:35",
+      "message": "SUPERSCRIPT NOTATION PASS push record: PENDING per the push-failure law (no token in this manual session; work committed as 104db3f, remote still 4427100; next token-carrying fire pushes all unpushed commits)",
+      "filesChanged": 2,
+      "insertions": 8,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "69b52008775f9f3f0333a759798245d6a1eb70e7",
+      "short": "69b5200",
+      "date": "2026-12-03 12:54",
+      "message": "CHEMISTRY RUN 7: RUN 6 rider debt PAID IN FULL — ch.3 e2e battery rebuilt green 306/0 (gen-fchem3-e2e.py: six probes + driver, keys verified vs shipped census, KaTeX floors 83/179/15/52/124/80, raster scroll-into-view fix, svgAll key); joint 192-crop VLM sweep ch.2+ch.3 light+dark 178 PASS/14 FAIL=7 classes -> 4 real defects fixed at source + vision-verified live (221-f0 SI-map connector miswiring rewired + missing kilogram->g/mol connector; 223-f2/335-f1/335-f2 white-halo smear class: halo now conditional in all ch.1/ch.2/ch.3 text-helper families) + 3 non-defects adjudicated (2 overflow-x-auto tables by-design, 1 sticky-header capture artifact); provenance replay re-applied per a36e7c5 (13 shipped lesson blocks transplanted into wip parts + helper default widths synced): verify-book-fchem3 110/110 ALL GREEN, verify-book-fchem2 125/127 (E1-E7 green, Z02d/Z10e pre-existing trim-stale census); pre-existing verify-book-fchem1 88/95 logged debt-first; ch.4 NOT opened — 35-minute law held, five runway-ready seats + five rasters ride RUN 8 whole; pointer -> RUN 8 = ch.1 part replay + fchem2 Z-census refresh, then ch.4 whole; no token",
+      "filesChanged": 31,
+      "insertions": 988,
+      "deletions": 128,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 72,
+          "del": 3
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem201.ts",
+          "add": 4,
+          "del": 3
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem202.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem203.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem204.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem205.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem206.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem2R.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem301.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem302.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem303.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem304.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem305.ts",
+          "add": 12,
+          "del": 11
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem3R.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "scripts/e2e-fchem-31.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-32.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-33.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-34.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-35.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-3R.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem3.sh",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-fchem3-e2e.py",
+          "add": 189,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_fchem23.sh",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm_adjudicate_fchem23.py",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-02.ts",
+          "add": 10,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-03.ts",
+          "add": 6,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "d31cc847c11111d5a0806a9b34e687d4170b6a41",
+      "short": "d31cc84",
+      "date": "2026-12-03 12:55",
+      "message": "CHEMISTRY RUN 7 push record: 4427100..69b5200 synced (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c1b5413e6ad61c9a0e0691d6690f348fe0ac68bd",
+      "short": "c1b5413",
+      "date": "2026-12-03 16:43",
+      "message": "MERGE remote main d31cc84 (CHEMISTRY RUN 7) into local unpushed SUPERSCRIPT PASS 104db3f — diverged-lines reconciliation: WORKLOG unioned both blocks, WORK_INVENTORY kept remote (regen follows), part-fchem3R resolved to chemistry stroke 1.8 + superscript text byte-honest vs shipped ch-03.ts:1877-1879",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
