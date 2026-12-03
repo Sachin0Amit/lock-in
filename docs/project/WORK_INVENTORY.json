@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-04 00:08:17 (Asia/Kolkata)",
+  "generated": "2026-12-04 03:36:54 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -63780,13 +63780,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 559,
-      "totalLines": 346200,
+      "totalLines": 346204,
       "byArea": {
         "src/app (routes, pages)": 2535,
         "other": 16612,
         "src/components/library (reader platform)": 6438,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 304620,
+        "src/data/library (content model + books)": 304624,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -108692,6 +108692,99 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "fcfd4ae32d62f3747a504ea7e364ecbc1f0d0f00",
+      "short": "fcfd4ae",
+      "date": "2026-12-03 18:38",
+      "message": "WORK_INVENTORY regenerated on the merged tree (559 src files / 346,200 lines; the CS x physics reconcile)",
+      "filesChanged": 1,
+      "insertions": 959,
+      "deletions": 119,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 959,
+          "del": 119
+        }
+      ]
+    },
+    {
+      "sha": "d7bfc791406818fcc3f61d20c3b3e114a5596e82",
+      "short": "d7bfc79",
+      "date": "2026-12-03 20:31",
+      "message": "ch.11 strays VALIDATED: part-geo113 114/0 ALL GREEN (13,782 words, quiz 34102, 15 exercises L1-L6, 6 formula cards, 8 terms, 3 solution SVGs; ev-helper array-type bug fixed, 4 clip sites cleared, ln(7/3) witness round-fixed 0.8472979, graph-witness chk rewritten on the exact arctan(3/5) chain) + part-geo111 117/0 ALL GREEN (14,538 words, quiz 40213, 15 exercises, 6 formula cards, 8 terms, 4 solution SVGs)",
+      "filesChanged": 9,
+      "insertions": 1699,
+      "deletions": 121,
+      "files": [
+        {
+          "path": "docs/research/geo-ch10-wip/part-geo102.ts",
+          "add": 8,
+          "del": 6
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/part-geo103.ts",
+          "add": 11,
+          "del": 8
+        },
+        {
+          "path": "docs/research/geo-ch10-wip/part-geo105.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/geo-ch11-wip/part-geo111.ts",
+          "add": 404,
+          "del": 23
+        },
+        {
+          "path": "docs/research/geo-ch11-wip/part-geo113.ts",
+          "add": 583,
+          "del": 58
+        },
+        {
+          "path": "docs/research/geo-ch11-wip/v-geo111.ts",
+          "add": 268,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch11-wip/v-geo113.ts",
+          "add": 395,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
+          "add": 26,
+          "del": 22
+        }
+      ]
+    },
+    {
+      "sha": "162c21d7b09be36a87219ac5ccab3946e0217d0e",
+      "short": "162c21d",
+      "date": "2026-12-03 22:05",
+      "message": "ch.11 stray geo112 VALIDATED: v-geo112 120/0 ALL GREEN — quiz 12043, 15 exercises L1-L6 with step solutions, 3 solution SVGs (S-helper signatures fixed to (title,desc) with honest titles/descs), 8 body figures, 5 formula cards, terms, callouts 6+, tags 11.3/11.4 in the house doubled-backslash byte form (String.raw TAB-corruption class removed), clip law green, word floors green; verifier tag/ladder needles aligned to the exact byte form (geo105 precedent, same strength)",
+      "filesChanged": 2,
+      "insertions": 893,
+      "deletions": 21,
+      "files": [
+        {
+          "path": "docs/research/geo-ch11-wip/part-geo112.ts",
+          "add": 523,
+          "del": 21
+        },
+        {
+          "path": "docs/research/geo-ch11-wip/v-geo112.ts",
+          "add": 370,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
