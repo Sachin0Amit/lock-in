@@ -1181,3 +1181,6 @@ server.log
 !/scripts/fix_dld32c_quotes.py
 !/scripts/fix_dld32c_iterative.py
 !/scripts/e2e-box-highlight.sh
+!/scripts/gen_geo8_audit_page.ts
+!/scripts/gen_geo9_audit_page.ts
+!/scripts/gen_geo10_audit_page.ts

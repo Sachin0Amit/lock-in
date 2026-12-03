@@ -195,7 +195,7 @@ const geo104Arch = (title: string, desc: string): string => {
   parts.push(geo104Line(cx, 228, cx + 78 * Math.cos(ra), 228 + 78 * Math.sin(ra), c104.ink, 2))
   parts.push(geo104Dot(cx, 228, c104.red, 4))
   parts.push(geo104Txt(388, 180, 'R = 3', 12, c104.ink, 'start'))
-  parts.push(geo104Txt(406, 236, 'h = 6 = 2R', 12, c104.teal, 'start'))
+  parts.push(geo104Txt(406, 248, 'h = 6 = 2R', 12, c104.teal, 'start'))
   parts.push(geo104Txt(30, 176, 'V sphere = 36π ≈ 113.0973355', 12, c104.ink, 'start'))
   parts.push(geo104Txt(30, 200, 'V cyl = 54π ≈ 169.6460033', 12, c104.ink, 'start'))
   parts.push(geo104Txt(30, 224, '3 × 36π = 2 × 54π — 2 : 3 EXACT', 12, c104.green, 'start', '700'))

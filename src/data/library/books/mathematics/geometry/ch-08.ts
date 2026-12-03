@@ -199,10 +199,10 @@ const geo81Equi = (aria: string): string => {
   // dots + labels
   parts.push(geo81Dot(A[0], A[1], c81.red, 4.5), geo81Dot(B[0], B[1], c81.red, 4.5), geo81Dot(C[0], C[1], c81.red, 4.5), geo81Dot(M[0], M[1], c81.amber, 3.5))
   parts.push(geo81Txt(A[0] - 14, A[1] + 16, 'A', 12.5, c81.ink), geo81Txt(B[0] + 14, B[1] + 16, 'B', 12.5, c81.ink), geo81Txt(C[0], C[1] - 12, 'C', 12.5, c81.ink), geo81Txt(M[0] + 6, M[1] + 16, 'M', 12, c81.amber, 'start'))
-  parts.push(geo81Txt(px(3), py(0) + 30, 'base AB = 6', 11.5, c81.ink))
-  parts.push(geo81Txt(px(1.1), py(2.1), 'arc r = 6, centre A', 11, c81.mid, 'middle'))
-  parts.push(geo81Txt(px(5.1), py(2.1), 'arc r = 6, centre B', 11, c81.mid, 'middle'))
-  parts.push(geo81Txt(C[0] + 14, (C[1] + M[1]) / 2 - 6, 'height = 3√3 ≈ 5.1961524', 11.5, c81.amber, 'start'))
+  parts.push(geo81Txt(px(2), py(0) + 30, 'base AB = 6', 11.5, c81.ink))
+  parts.push(geo81Txt(150, 52, 'arc r = 6, centre A', 11, c81.mid, 'middle'))
+  parts.push(geo81Txt(490, 52, 'arc r = 6, centre B', 11, c81.mid, 'middle'))
+  parts.push(geo81Txt(M[0] + 22, M[1] + 26, 'height = 3√3 ≈ 5.1961524', 11.5, c81.amber, 'start'))
   parts.push(geo81Txt(320, 396, 'CA = CB = AB = 6 — SSS seals the triangle', 12, c81.teal))
   return geo81Svg(640, 414, aria, parts)
 }
@@ -257,7 +257,7 @@ const geo81Walk = (aria: string): string => {
     parts.push(geo81Txt(cx + 186 * Math.cos(am), cy + 186 * Math.sin(am) + 4, String(k + 1), 11.5, c81.orange))
   }
   // side = r label
-  parts.push(geo81Txt((hex[2][0] + hex[3][0]) / 2 - 34, (hex[2][1] + hex[3][1]) / 2 + 18, 'side = r', 11.5, c81.teal))
+  parts.push(geo81Txt(470, 385, 'side = r', 11.5, c81.teal, 'start'))
   parts.push(geo81Dot(cx, cy, c81.red, 4.5))
   hex.forEach((p) => parts.push(geo81Dot(p[0], p[1], c81.ink, 4)))
   parts.push(geo81Txt(cx + 12, cy + 16, 'O', 12, c81.red, 'start'))
@@ -291,9 +291,9 @@ const geo81Ninety = (aria: string): string => {
   parts.push(geo81Arc(P[0], P[1], 85, 0, (-60 * Math.PI) / 180, c81.mid, 1.8))
   parts.push(geo81Arc(P[0], P[1], 55, 0, (-30 * Math.PI) / 180, c81.teal, 2))
   parts.push(geo81Arc(P[0], P[1], 110, (-60 * Math.PI) / 180, (-90 * Math.PI) / 180, c81.amber, 1.8))
-  parts.push(geo81Txt(ray(30, 118)[0] + 16, ray(30, 118)[1] + 4, '60°', 12, c81.mid))
-  parts.push(geo81Txt(ray(14, 74)[0] + 12, ray(14, 74)[1] + 6, '30°', 11.5, c81.teal))
-  parts.push(geo81Txt(ray(75, 132)[0] + 22, ray(75, 132)[1], '30°', 11.5, c81.amber))
+  parts.push(geo81Txt(244, 311, '60°', 12, c81.mid))
+  parts.push(geo81Txt(165, 322, '30°', 11.5, c81.teal))
+  parts.push(geo81Txt(156, 211, '30°', 11.5, c81.amber))
   parts.push(geo81Txt(ray(45, 148)[0] + 20, ray(45, 148)[1] + 4, '90°', 12.5, c81.amber, 'start'))
   // points
   parts.push(geo81Dot(P[0], P[1], c81.red, 4.5), geo81Dot(Q[0], Q[1], c81.ink, 4), geo81Dot(R[0], R[1], c81.ink, 4))
@@ -401,7 +401,9 @@ const geo81Fermat = (aria: string): string => {
     const n = 12 + i, x = 92 + 56 * i, y = 252
     const yes = YES.has(n)
     parts.push(`<circle cx="${x}" cy="${y}" r="23" fill="${yes ? c81.green : c81.red}" fill-opacity="${yes ? 0.22 : 0.14}" stroke="${yes ? c81.green : c81.red}" stroke-width="2"/>`)
+    if (n === 17) parts.push(`<circle cx="${x}" cy="${y}" r="29" fill="none" stroke="${c81.amber}" stroke-width="2" stroke-dasharray="6 4"/>`)
     parts.push(geo81Txt(x, y + 4, String(n), 12.5, yes ? c81.green : c81.red))
+    if (n === 17) parts.push(geo81Txt(x, y - 40, 'Gauss 1796', 11, c81.amber))
   }
   parts.push(`<rect x="150" y="316" width="14" height="14" fill="${c81.green}" fill-opacity="0.35" stroke="${c81.green}" stroke-width="1.6"/>`)
   parts.push(geo81Txt(172, 327, 'YES — n = 2ᵃ × distinct Fermat primes', 11.5, c81.green, 'start'))
@@ -431,7 +433,7 @@ const geo81Seventeen = (aria: string): string => {
   parts.push(geo81Line(cx, cy, pts[0][0], pts[0][1], c81.ink, 2))
   parts.push(geo81Line(cx, cy, pts[1][0], pts[1][1], c81.ink, 2))
   parts.push(geo81Arc(cx, cy, 52, ((-90) * Math.PI) / 180, ((-90 + 360 / 17) * Math.PI) / 180, c81.red, 1.8))
-  parts.push(geo81Txt(398, 196, '360/17 = 21.1764706°', 11.5, c81.red))
+  parts.push(geo81Txt(475, 280, '360/17 = 21.1764706°', 11.5, c81.red, 'end'))
   parts.push(geo81Dot(cx, cy, c81.red, 4.5))
   parts.push(geo81Txt(320, 436, '17 − 1 = 16 = 2⁴ : a degree 8 equation for cos(360/17),', 12, c81.teal))
   parts.push(geo81Txt(320, 454, 'solved by four nested square roots — Gauss 1796, age 19', 12, c81.teal))
