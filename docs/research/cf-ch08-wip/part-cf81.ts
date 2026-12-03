@@ -70,11 +70,11 @@ const cf81LadderSvg = (): string => {
   const s: string[] = []
   const YEAR = 365.25 * 86400 /* 31,557,600 s */
   const rungs = [
-    { name: '4-digit PIN', sub: 'space 10^4 - rate 10/s', secs: 500, time: '8.3 minutes', col: c81.conn },
-    { name: '8-char full-mix', sub: 'space 62^8 - rate 10^9/s', secs: 109170, time: '30.3 hours', col: c81.accent },
-    { name: '8-char full-mix', sub: 'space 62^8 - rate 10^12/s', secs: 109, time: '109 seconds', col: c81.accent },
-    { name: '16 lowercase', sub: 'space 26^16 - rate 10^12/s', secs: 691 * YEAR, time: '691 years', col: c81.teal },
-    { name: '16 full-mix', sub: 'space 62^16 - rate 10^12/s', secs: 755e6 * YEAR, time: '755 million years', col: c81.struct },
+    { name: '4-digit PIN', sub: 'space 10⁴ - rate 10/s', secs: 500, time: '8.3 minutes', col: c81.conn },
+    { name: '8-char full-mix', sub: 'space 62⁸ - rate 10⁹/s', secs: 109170, time: '30.3 hours', col: c81.accent },
+    { name: '8-char full-mix', sub: 'space 62⁸ - rate 10¹²/s', secs: 109, time: '109 seconds', col: c81.accent },
+    { name: '16 lowercase', sub: 'space 26¹⁶ - rate 10¹²/s', secs: 691 * YEAR, time: '691 years', col: c81.teal },
+    { name: '16 full-mix', sub: 'space 62¹⁶ - rate 10¹²/s', secs: 755e6 * YEAR, time: '755 million years', col: c81.struct },
   ]
   const logs = rungs.map((r) => Math.log10(r.secs))
   const minLog = Math.min(...logs)
@@ -95,7 +95,7 @@ const cf81LadderSvg = (): string => {
     s.push(`<rect x="${barX}" y="${rowTop}" width="${bw.toFixed(1)}" height="30" rx="4" fill="${c81.panelB}" stroke="${r.col}" stroke-width="2.5"/>`)
     s.push(cf81T(barX + bw + 10, rowTop + 20, 10, c81.ink, 'start', r.time, true))
   }
-  s.push(cf81T(360, 185, 9, c81.accent, 'start', 'faster rig: 10^9 to 10^12 per second'))
+  s.push(cf81T(360, 185, 9, c81.accent, 'start', 'faster rig: 10⁹ to 10¹² per second'))
   s.push(cf81T(barX, 312, 9, c81.tealInk, 'start', 'log10 of expected seconds - each rung labelled with its space and rate'))
   s.push(`<rect x="16" y="324" width="${W - 32}" height="34" rx="8" fill="${c81.panelB}" stroke="${c81.conn}" stroke-width="2"/>`)
   s.push(cf81T(W / 2, 345, 9.5, c81.ink, 'middle', 'the year = 31,557,600 seconds (365.25 days) - the ladder is illustrative, honestly labelled', true))
@@ -297,7 +297,7 @@ const cf81GridSvg = (): string => {
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f81}" role="img" aria-label="The entropy-versus-time grid: two computed cells. A ten-lowercase password carries 47.00 bits over a space of 1.41 times ten to the 14, falling in 70.6 seconds at a trillion guesses per second; a twelve-character full-mix carries 71.45 bits over 3.23 times ten to the 21, holding out 51.1 years.">`)
   s.push(cf81T(W / 2, 24, 12, c81.teal, 'middle', 'THE ENTROPY-VERSUS-TIME GRID - TWO FRESH CELLS', true))
-  s.push(cf81T(W / 2, 42, 9.5, c81.tealInk, 'middle', 'E = L x log2 N first, then the ladder arithmetic at 10^12 guesses per second'))
+  s.push(cf81T(W / 2, 42, 9.5, c81.tealInk, 'middle', 'E = L x log2 N first, then the ladder arithmetic at 10¹² guesses per second'))
   /* the grid: computed column edges */
   const x0 = 24
   const gw = 712
@@ -306,8 +306,8 @@ const cf81GridSvg = (): string => {
   for (const f of fr) colX.push(colX[colX.length - 1] + f * gw)
   const head = ['password', 'E in bits', 'space', 'rate', 'expected time']
   const rows = [
-    ['10 lowercase', '47.00', '1.41 x 10^14', '10^12/s', '70.6 seconds'],
-    ['12 full-mix', '71.45', '3.23 x 10^21', '10^12/s', '51.1 years'],
+    ['10 lowercase', '47.00', '1.41 x 10¹⁴', '10¹²/s', '70.6 seconds'],
+    ['12 full-mix', '71.45', '3.23 x 10²¹', '10¹²/s', '51.1 years'],
   ]
   s.push(`<rect x="${x0}" y="64" width="${gw}" height="28" rx="4" fill="${c81.tealInk}"/>`)
   for (let c = 0; c < 5; c++) s.push(cf81T((colX[c] + colX[c + 1]) / 2, 82, 9.5, c81.white, 'middle', head[c], true))
@@ -318,8 +318,8 @@ const cf81GridSvg = (): string => {
   /* the worked arithmetic strip */
   s.push(`<rect x="${x0}" y="176" width="${gw}" height="76" rx="8" fill="${c81.panelB}" stroke="${c81.conn}" stroke-width="2"/>`)
   s.push(cf81T(40, 198, 9.5, c81.ink, 'start', 'expected seconds = space / 2 / rate', true))
-  s.push(cf81T(40, 218, 9, c81.tealInk, 'start', '26^10 / 2 / 10^12 = 70.6 s  (26^10 = 141,167,095,653,376)'))
-  s.push(cf81T(40, 238, 9, c81.tealInk, 'start', '62^12 / 2 / 10^12 = 1.61 x 10^9 s = 51.1 years'))
+  s.push(cf81T(40, 218, 9, c81.tealInk, 'start', '26¹⁰ / 2 / 10¹² = 70.6 s  (26¹⁰ = 141,167,095,653,376)'))
+  s.push(cf81T(40, 238, 9, c81.tealInk, 'start', '62¹² / 2 / 10¹² = 1.61 x 10⁹ s = 51.1 years'))
   s.push(cf81T(W / 2, 276, 9.5, c81.tealInk, 'middle', 'rates illustrative; expected = half the search space; year = 31,557,600 s'))
   s.push('</svg>')
   return s.join('')
@@ -623,12 +623,12 @@ export const lesson81: Lesson = {
     ], result: 'Hence the 8-character full-mix rung reads 109,170 seconds - 30.3 hours - at the slow rig, and 109 seconds at the fast one: the password did not change, the hardware did.' },
     { kind: 'table', caption: 'The attack-time ladder in full, every cell from equation (2). Note the two PIN rows: online-style rates, throttled by the very machine being attacked - and note how the 8-character row moves a thousandfold when the rate does.', head: ['Rung', 'Space', 'Rate', 'Expected time'], rows: [
       ['4-digit PIN', '10,000', '10/s (online-style)', '500 s = 8.3 minutes'],
-      ['4-digit PIN, fast rig', '10,000', '10^4/s', '0.5 s'],
-      ['6-digit PIN', '1,000,000', '10^4/s', '50 s'],
-      ['8-char full-mix', '218,340,105,584,896', '10^9/s', '109,170 s = 30.3 hours'],
-      ['8-char full-mix, fast rig', '218,340,105,584,896', '10^12/s', '109 seconds'],
-      ['16 lowercase', 'about 4.36 x 10^22', '10^12/s', '691 years'],
-      ['16 full-mix', 'about 4.77 x 10^28', '10^12/s', '755 million years'],
+      ['4-digit PIN, fast rig', '10,000', '10⁴/s', '0.5 s'],
+      ['6-digit PIN', '1,000,000', '10⁴/s', '50 s'],
+      ['8-char full-mix', '218,340,105,584,896', '10⁹/s', '109,170 s = 30.3 hours'],
+      ['8-char full-mix, fast rig', '218,340,105,584,896', '10¹²/s', '109 seconds'],
+      ['16 lowercase', 'about 4.36 x 10²²', '10¹²/s', '691 years'],
+      ['16 full-mix', 'about 4.77 x 10²⁸', '10¹²/s', '755 million years'],
     ] },
     { kind: 'example', title: 'Illustration 5. Place two PINs on the ladder: a 4-digit PIN at 10 guesses per second, then the same PIN against a faster rig at 10,000 guesses per second.', steps: [
       'Take the 4-digit space: $10^4 = 10{,}000$ codes, so the expected run is half of it, 5,000 guesses.',
@@ -648,7 +648,7 @@ export const lesson81: Lesson = {
     { kind: 'callout', tone: 'warn', title: 'Caution - the ladder is a model, and attackers know it', text: 'Real crackers do not walk the space evenly. They run dictionaries, mutated wordlists, and patterns harvested from previous breaches, so a human-chosen 16-character password can fall far faster than its 691 years - entropy prices a uniformly random string, and habit prices the human. This is exactly why NIST SP 800-63B asks for length AND screening against lists of known-breached passwords, and why the password manager, which draws uniformly at random, is the honest way to collect the bits the formula promises.' },
     { kind: 'formula', name: 'The entropy law', latex: 'E = L \\log_2 N', note: 'Length times the base-2 log of the alphabet: the brute-force price of a uniformly random password, in bits.' },
     { kind: 'formula', name: 'Expected attack time', latex: 'T_{\\text{expected}} = \\frac{N^L}{2r}', note: 'Half the space over the guess rate; the honest year is 31,557,600 seconds of 365.25 days.' },
-    { kind: 'formula', name: 'The one-year bar', latex: 'E \\ge \\log_2\\!\\left(2r \\times 31{,}557{,}600\\right)', note: 'The entropy that expects to survive a full year at rate r; at 10^12 per second this is 65.77 bits, about 66.' },
+    { kind: 'formula', name: 'The one-year bar', latex: 'E \\ge \\log_2\\!\\left(2r \\times 31{,}557{,}600\\right)', note: 'The entropy that expects to survive a full year at rate r; at 10¹² per second this is 65.77 bits, about 66.' },
     { kind: 'para', text: 'One more reading of the ladder, and it is the most important one. Every rung priced a uniformly random string; every real password is chosen by a person, and people are the weak alphabet. The honest conclusion is not that 75 bits makes you safe - it is that no single ring ever makes you safe. The password is one ring. The next section adds a second, made of a completely different material: not more bits in your head, but a factor the phisher cannot type.' },
 
     // ================================================================

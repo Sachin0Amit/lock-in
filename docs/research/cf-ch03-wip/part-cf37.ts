@@ -692,7 +692,7 @@ export const lesson37: Lesson = {
     { kind: 'heading', text: 'Method One: the Weight Sum' },
     { kind: 'para', text: 'Method 1 is the definition with its sleeves rolled up. Write the numeral. Above each digit write that digit’s weight, counting from the right: $1$, $2$, $4$, $8$, $16$, $32$, $64$, $128$, doubling leftward as far as the numeral reaches. Then add the weights that sit under $1$-bits, and stop — the total is the decimal value. There is no carrying and no borrowing, because a sum of *distinct* powers of two can never collide: each weight is larger than all the smaller ones put together, so every partial total is just another bit pattern wearing decimal clothes. That observation is worth its own box later; first, the method at work.' },
     { kind: 'algorithm', title: 'The weight-sum method, line by line', lines: [
-      { code: 'write the numeral; number the places from the RIGHT, starting at 0', note: 'the rightmost bit is place 0 — its weight is 2^0 = 1' },
+      { code: 'write the numeral; number the places from the RIGHT, starting at 0', note: 'the rightmost bit is place 0 — its weight is 2⁰ = 1' },
       { code: 'above each bit write its weight 2^place', note: 'doubling right to left: 1, 2, 4, 8, 16, 32, ...' },
       { code: 'keep the weights under 1-bits; drop the rest', note: 'a 0-bit contributes nothing and is simply not added' },
       { code: 'add the kept weights', note: 'the total is the decimal value of the numeral' },
@@ -972,7 +972,7 @@ export const lesson37: Lesson = {
         q: 'How many 1-bits does the witness 11111101010 (base 2) carry?',
         options: ['7', '9', '6', '8'],
         answer: 3,
-        explain: 'Count the ones: six in the leading run, then the 1 sitting on the 8-weight, then the 1 sitting on the 2-weight — eight in all. The option 7 drops one of the sparse ones; 9 counts a 0-bit as live, adding one that is not there; 6 counts only the leading run and ignores the two stragglers. Hence the popcount is 8, which is also why the value must be at least 2^8 - 1 = 255 — and 2026 clears that wall.',
+        explain: 'Count the ones: six in the leading run, then the 1 sitting on the 8-weight, then the 1 sitting on the 2-weight — eight in all. The option 7 drops one of the sparse ones; 9 counts a 0-bit as live, adding one that is not there; 6 counts only the leading run and ignores the two stragglers. Hence the popcount is 8, which is also why the value must be at least 2⁸ - 1 = 255 — and 2026 clears that wall.',
       },
     ] },
 

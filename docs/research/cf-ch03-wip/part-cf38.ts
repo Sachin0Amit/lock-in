@@ -542,7 +542,7 @@ export const lesson38: Lesson = {
     'binary addition and the carry rule 1 + 1 = 10',
     'binary subtraction and the borrow chain',
     'multiplication as shifts and adds',
-    'the shift-double law: x 2^k appends k zeros',
+    'the shift-double law: x 2ᵏ appends k zeros',
     'two-valued logic on two-state switches (Boole to Shannon)',
   ],
   objectives: [
@@ -789,7 +789,7 @@ export const lesson38: Lesson = {
       { term: 'two’s complement', def: 'the fixed-width convention that reassigns the patterns of a register so that some name negative values — eight columns name -128 through +127 — letting one adder serve both addition and subtraction; the theory belongs to Digital Logic Design.' },
     ] },
     { kind: 'formula', name: 'Positional value', latex: 'V = \\sum_{i=0}^{m} d_i\\, b^i', note: 'one machine, many alphabets: read each digit, multiply by its place, add.' },
-    { kind: 'formula', name: 'Largest n-digit numeral in base b', latex: 'b^n - 1', note: 'all-nines in decimal, all-ones in binary: 999 = 10^3 - 1, and 111 in base 2 = 2^3 - 1 = 7.' },
+    { kind: 'formula', name: 'Largest n-digit numeral in base b', latex: 'b^n - 1', note: 'all-nines in decimal, all-ones in binary: 999 = 10³ - 1, and 111 in base 2 = 2³ - 1 = 7.' },
     { kind: 'formula', name: 'The shift-double law', latex: '(N \\text{ shifted left by } k) = N \\cdot 2^k', note: 'appending k zeros multiplies by 2 to the k: 1101 is 13, so 11010 is 26 and 110100 is 52.' },
     { kind: 'formula', name: 'The digit trade', latex: '\\text{bits per decimal digit} = \\log_2 10 \\approx 3.32', note: 'about three and a third: a million wears 7 digits or 20 bits; a billion wears 10 or 30.' },
 

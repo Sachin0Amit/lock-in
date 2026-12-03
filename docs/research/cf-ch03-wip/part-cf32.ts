@@ -475,14 +475,14 @@ function cf32HexCountLadderSvg(): string {
   const M = 16
   const pairs = [2, 4, 6]
   const labels = ['2 hex digits', '4 hex digits', '6 hex digits']
-  const insides = ['16 x 16 = 256 values - one byte', '16^4 = 65,536 values - sixteen bits', '16^6 = 16,777,216 values - the 24-bit colour census']
+  const insides = ['16 x 16 = 256 values - one byte', '16⁴ = 65,536 values - sixteen bits', '16⁶ = 16,777,216 values - the 24-bit colour census']
   const pxPerDigit = 90
   const barX0 = 110
   const barH = 28
   const stride = 50
   const y0 = 54
   const s: string[] = []
-  s.push(`<svg viewBox="0 0 ${W} 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The hex census ladder of naming power. Three horizontal bars whose lengths show the hex-digit counts: 2 hex digits name 16 x 16 = 256 values, one byte; 4 hex digits name 16^4 = 65,536 values, sixteen bits; 6 hex digits name 16^6 = 16,777,216 values, the 24-bit colour census. A note says every pair of hex digits is exactly one byte, and bar length shows the digit count, not the value.">`)
+  s.push(`<svg viewBox="0 0 ${W} 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The hex census ladder of naming power. Three horizontal bars whose lengths show the hex-digit counts: 2 hex digits name 16 x 16 = 256 values, one byte; 4 hex digits name 16⁴ = 65,536 values, sixteen bits; 6 hex digits name 16⁶ = 16,777,216 values, the 24-bit colour census. A note says every pair of hex digits is exactly one byte, and bar length shows the digit count, not the value.">`)
   s.push(`<text x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">the hex census ladder - naming power in digit pairs</text>`)
   pairs.forEach((p, i) => {
     const by = y0 + i * stride
@@ -490,7 +490,7 @@ function cf32HexCountLadderSvg(): string {
     s.push(`<rect x="${barX0}" y="${by}" width="${p * pxPerDigit}" height="${barH}" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
     s.push(`<text x="${barX0 + 10}" y="${by + 18}" font-size="10" fill="#166534">${insides[i]}</text>`)
   })
-  s.push(`<text x="${M}" y="218" font-size="10" fill="#166534">every pair of hex digits is exactly one byte - 16^2 = 2^8 = 256</text>`)
+  s.push(`<text x="${M}" y="218" font-size="10" fill="#166534">every pair of hex digits is exactly one byte - 16² = 2⁸ = 256</text>`)
   s.push(`<text x="${M}" y="236" font-size="9.5" fill="#0f766e">bar length shows the digit count, not the value</text>`)
   s.push('</svg>')
   return s.join('')
@@ -508,9 +508,9 @@ function cf32ByteProofStripSvg(): string {
   const xs = [16, 152, 288, 424]
   const y = 58
   const chips = [
-    { l1: '16 = 2^4', l2: 'one hex digit', l3: '= 4 bits' },
+    { l1: '16 = 2⁴', l2: 'one hex digit', l3: '= 4 bits' },
     { l1: 'two hex digits', l2: '4 + 4 = 8 bits', l3: '= one byte' },
-    { l1: '16^2 = (2^4)^2', l2: '= 2^8', l3: '= 256' },
+    { l1: '16² = (2⁴)²', l2: '= 2⁸', l3: '= 256' },
     { l1: 'the byte census', l2: '256 values', l3: '0 through 255' },
   ]
   const s: string[] = []
@@ -968,7 +968,7 @@ export const lesson32: Lesson = {
               'Count the values: $16^2 = 256$ on the hex side and $2^8 = 256$ on the bit side \u2014 the same census, because $(2^4)^2 = 2^8$.',
               'Hence one byte is exactly two hex digits \u2014 $2D_{16}$ for this byte \u2014 because $16^2 = 2^8 = 256$. (The strip figure draws the mapping.)',
             ],
-            answer: 'One byte = 8 bits = exactly 2 hex digits (here 2D); the two digits span 16 x 16 = 256 = 2^8 values.',
+            answer: 'One byte = 8 bits = exactly 2 hex digits (here 2D); the two digits span 16 x 16 = 256 = 2⁸ values.',
             figures: [
               { caption: 'The byte-to-hex mapping strip: the eight bits 0010 1101 split into two blocks of four that translate to 2 and D \u2014 and 16 x 16 = 256 values span the whole byte, from 00 to FF.', svg: cf32ByteHexStripSvg() },
             ],
@@ -1071,9 +1071,9 @@ export const lesson32: Lesson = {
               'Now, octal: one octal digit spans $2^3 = 8$ values, that is, exactly 3 bits, but 8 bits divided by 3 leaves a remainder of 2 \u2014 so an 8-bit pattern regrouped in threes must borrow a leading zero.',
               'Hence one byte is exactly two hex digits spanning $16^2 = 2^8 = 256$ values, while octal fits bytes poorly because 8 is a multiple of 4 but not of 3. (The proof strip draws the chain.)',
             ],
-            answer: 'One byte = 8 bits = exactly 2 hex digits; 16^2 = 2^8 = 256 values; octal needs a borrowed zero because 8 is not a multiple of 3.',
+            answer: 'One byte = 8 bits = exactly 2 hex digits; 16² = 2⁸ = 256 values; octal needs a borrowed zero because 8 is not a multiple of 3.',
             figures: [
-              { caption: 'The byte-law proof strip: 16 = 2^4 makes one hex digit 4 bits; two digits make 8 bits, one byte; 16^2 = 2^8 = 256 values, 0 through 255.', svg: cf32ByteProofStripSvg() },
+              { caption: 'The byte-law proof strip: 16 = 2⁴ makes one hex digit 4 bits; two digits make 8 bits, one byte; 16² = 2⁸ = 256 values, 0 through 255.', svg: cf32ByteProofStripSvg() },
             ],
           },
           {
@@ -1086,7 +1086,7 @@ export const lesson32: Lesson = {
               'Compare: $999{,}999 \\le 1{,}048{,}575$ \u2014 so yes, every six-digit decimal number fits inside five hex digits, with room to spare.',
               'Hence 5 hex digits name $1{,}048{,}576$ values with largest $FFFFF_{16} = 1{,}048{,}575$, and $999{,}999$ fits inside.',
             ],
-            answer: 'Five hex digits name 16^5 = 1,048,576 values; largest FFFFF = 1,048,575; 999,999 fits inside.',
+            answer: 'Five hex digits name 16⁵ = 1,048,576 values; largest FFFFF = 1,048,575; 999,999 fits inside.',
           },
           {
             q: 'Exam-style (an original item in the examination idiom, not a real past-paper question). For each of the values 8, 15 and 16, give the binary, octal and hexadecimal dresses; then name the smallest value whose hex dress is a letter, and give the letter.',

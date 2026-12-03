@@ -324,9 +324,9 @@ function cf17CounterWrapSvg(): string {
   const ticks = [
     { v: 0, t: '0' },
     { v: 16384, t: '16,384' },
-    { v: 32768, t: '32,768 = 2^15' },
+    { v: 32768, t: '32,768 = 2¹⁵' },
     { v: 49152, t: '49,152' },
-    { v: 65536, t: '65,536 = 2^16' },
+    { v: 65536, t: '65,536 = 2¹⁶' },
   ]
   for (const tick of ticks) {
     const x = x0 + (tick.v / 65536) * (x1 - x0)
@@ -338,7 +338,7 @@ function cf17CounterWrapSvg(): string {
   p.push('<text x="' + ((x0 + x1) / 2) + '" y="' + (y + 72) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" text-anchor="middle">on the 65,536th tick the count rolls back to 0 &#8212; the wrap</text>')
   p.push('<text x="46" y="200" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">fed at 1 MHz, one tick costs 1 us:</text>')
   p.push('<text x="46" y="222" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">65,536 counts x 1 us = 65,536 us = 0.065536 s = 65.536 ms per sweep</text>')
-  p.push('<text x="46" y="248" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">the same 2^16 census seat 1.1 priced as 65,536 &#8212; now wearing a clock</text>')
+  p.push('<text x="46" y="248" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">the same 2¹⁶ census seat 1.1 priced as 65,536 &#8212; now wearing a clock</text>')
   return '<svg viewBox="0 0 540 270" role="img" aria-label="The 2 to the 16 counter wrap timeline: 65536 counts of one microsecond each sweep 65.536 milliseconds before rolling over to zero">' + p.join('') + '</svg>'
 }
 

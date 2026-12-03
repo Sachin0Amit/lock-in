@@ -609,7 +609,7 @@ export const lesson43: Lesson = {
       ['IBM 350 disk (in the 305 RAMAC)', '1956', '50 spinning platters, about a ton', '3,750,000 bytes (5,000,000 x 6-bit characters)', 'slower than today’s platters - and the ton was part of the price'],
       ['Consumer HDD', 'today', 'spinning platters + travelling head', 'terabytes (hedged)', '10 ms seek'],
       ['Consumer SSD', 'today', 'flash, no moving parts', 'terabytes (hedged)', '150 μs random read'],
-      ['The DRAM warehouse', 'today', '1T1C cells, 64 ms refresh', '8 GiB class = 2^33 bytes', '100 ns'],
+      ['The DRAM warehouse', 'today', '1T1C cells, 64 ms refresh', '8 GiB class = 2³³ bytes', '100 ns'],
     ] },
     { kind: 'para', text: 'Flash storage — the SSD, the shelf’s newest cloth — closes the history with the honest direction of travel. It has NO moving parts: nothing spins, nothing travels, and its random read of 150 μs is 1,500 × the RAM wait but only 1/66.6667 of the platter’s seek. On the human ladder, flash moved one shelf of patience — from about 7.6 months to about three and a half days for one ask. One honest line on today’s sizes, hedged the way 3.1 taught: a terabyte is $10^{12}$ bytes in SI counting, and $1\\,\\text{TiB} = 2^{40} = 1{,}099{,}511{,}627{,}776$ bytes in binary counting — consumer SSDs and HDDs reach terabytes, RAM reaches tens of GiB, and the RATIOS of the census, not the absolute sizes, are what this chapter carries.' },
     { kind: 'example', title: 'Illustration 8. The first disk store, counted: the IBM 350’s cargo and its platter arithmetic.', steps: [

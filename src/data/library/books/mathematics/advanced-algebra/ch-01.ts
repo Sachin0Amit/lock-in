@@ -159,7 +159,7 @@ const lesson11: Lesson = {
   objectives: [
     'treat a relation as a concrete object — a chosen subset of the cartesian product — and display it as a roster, a set-builder rule or an arrow diagram',
     'read the domain, range and codomain off any of the three displays, with the containment law Range ⊆ Codomain proved by inspection',
-    'count relations with the 2^(pq) law and functions with the n^m law, and keep the two counts apart',
+    'count relations with the $2^{pq}$ law and functions with the $n^m$ law, and keep the two counts apart',
     'classify relations as empty, universal, trivial, identity, reflexive, symmetric, transitive — and prove an equivalence by checking all three properties',
     'read equivalence classes as the packaging an equivalence imposes, and verify that the classes partition the set',
     'state the two extra demands (totality and single-valuedness) that promote a relation into a function, and judge rosters against them',
@@ -279,7 +279,7 @@ const lesson11: Lesson = {
     ] },
     { kind: 'callout', tone: 'warn', title: 'The vertical probe was this definition in disguise', text: 'AL 11.3’s vertical-line test said a curve is a machine when no vertical line cuts it twice. A vertical line at $x = c$ gathers all pairs with first entry $c$; “cut at most once” IS single-valuedness. The probe said nothing about totality because AL’s curves were declared on their natural domains — the domain law was doing the quiet half.' },
     { kind: 'para', text: 'Counting the promotions sharpens the distinction. A function from $A$ to $B$ must commit every input to exactly one target — each of the $m = n(A)$ inputs independently chooses one of the $n = n(B)$ targets, so the choices chain by the FM counting principle:' },
-    { kind: 'equation', latex: '\\text{number of functions } A \\to B = n^{\\,m} \\quad (n(B) = n,\\ n(A) = m)', note: 'each input picks one target: n × n × … × n, m times — compare 2^{pq} relations, of which only n^m are functions' },
+    { kind: 'equation', latex: '\\text{number of functions } A \\to B = n^{\\,m} \\quad (n(B) = n,\\ n(A) = m)', note: 'each input picks one target: n × n × … × n, m times — compare $2^{pq}$ relations, of which only $n^m$ are functions' },
     { kind: 'para', text: 'For example, from a 2-element set to a 3-element set: $2^{6} = 64$ relations exist, but only $3^2 = 9$ of them are functions — 55 relations waste an input or double-commit one. The two counts answer different questions and must never be swapped under exam pressure.' },
     { kind: 'example', title: 'Is R = {(ab, a + b): a, b ∈ ℕ} a function from ℕ to ℕ?', steps: [
       'Test single-valuedness on a first entry with two factorisations: 12 splits as $1 \\cdot 12$, $2 \\cdot 6$ and $3 \\cdot 4$.',
@@ -291,7 +291,7 @@ const lesson11: Lesson = {
 
     { kind: 'heading', text: 'What This Lesson Banked' },
     { kind: 'para', text: 'The machine is now an object: a chosen subset of $A \\times B$, displayed as a roster, a rule or arrows, profiled by domain, range and codomain, counted by $2^{pq}$, twinned by the inverse, classified by the type census, and promoted to a function by the two demands of totality and single-valuedness. One question is now askable that AL could never quite ask: among the $n^m$ legal machines, WHICH ONES DESERVE PRAISE? The next lesson answers with two independent verdicts — does the machine waste inputs, and does it cover its codomain.' },
-    { kind: 'callout', tone: 'exam', title: 'Where this is examined', text: 'The JEE Main syllabus unit 1 names this ground verbatim — “relations and types of relations” up to equivalence — and NCERT Class 12 chapter 1 opens with exactly the census this lesson ran (empty, universal, reflexive, symmetric, transitive, equivalence). Expect roster reads, 2^{pq} and n^m counts, property-proof questions that demand a one-witness counterexample, and “is this roster a function?” verdicts across JEE Main/Advanced, CUET and the state CETs; the EXAM_REGISTRY maps the shelf’s coverage of each.' },
+    { kind: 'callout', tone: 'exam', title: 'Where this is examined', text: 'The JEE Main syllabus unit 1 names this ground verbatim — “relations and types of relations” up to equivalence — and NCERT Class 12 chapter 1 opens with exactly the census this lesson ran (empty, universal, reflexive, symmetric, transitive, equivalence). Expect roster reads, $2^{pq}$ and $n^m$ counts, property-proof questions that demand a one-witness counterexample, and “is this roster a function?” verdicts across JEE Main/Advanced, CUET and the state CETs; the EXAM_REGISTRY maps the shelf’s coverage of each.' },
     { kind: 'callout', tone: 'historical', title: 'The pairs are older than the machines', text: 'Ordered pairs entered mathematics with Descartes’ coordinates (1637) — a point IS a pairing of numbers — but the definition of a function as an arbitrary set of ordered pairs is Dirichlet’s (1837): before him, a “function” had to be built from a formula. Dirichlet’s freed definition — any total, single-valued pairing, however unruly — is exactly the one promoted above, and it is why this book can say “the machine is the list” without lying.' },
 
     { kind: 'quiz', title: 'Check yourself', items: [
@@ -364,7 +364,7 @@ const lesson11: Lesson = {
           'The product law: $n(A \\times B) = n(A) \\cdot n(B)$, so $36 = 9 \\cdot n(B)$ and $n(B) = 4$.',
           'The relation count rides the product’s size: $2^{36}$ subsets of the 36 pairings.',
           'Hence $n(B) = 4$ with $2^{36} = 68719476736$ relations from A to B.',
-        ], answer: 'n(B) = 4; 2^36 = 68719476736 relations.' },
+        ], answer: 'n(B) = 4; 2³⁶ = 68719476736 relations.' },
         { q: 'Exam-style (multiple correct): for a relation R from A to B with inverse R⁻¹, which statements are true?', solution: [
           '(a) $\\mathrm{Dom}(R^{-1}) = \\mathrm{Rng}(R)$ — TRUE, the swap law proved in the lesson.',
           '(b) $(R^{-1})^{-1} = R$ — TRUE: flipping every pair twice restores the original roster.',
@@ -411,7 +411,7 @@ const lesson11: Lesson = {
 /** 1.2 — the horizontal probe: one-one vs many-one twin graphs */
 function horizontalProbeSvg(): string {
   return `<svg viewBox="0 0 863 307" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two graphs: a one-one curve cut once by every horizontal probe, and a many-one curve cut twice by the probe y equals 5">
-  <!-- left panel: y = x^3 + x + 1 -->
+  <!-- left panel: y = x³ + x + 1 -->
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="257" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">y = x³ + x + 1 — every probe cuts once</text>
   <line x1="102" y1="160" x2="402" y2="160" stroke="#65a30d" stroke-width="1.4"/>
   <line x1="252" y1="50" x2="252" y2="260" stroke="#65a30d" stroke-width="1.4"/>
@@ -423,7 +423,7 @@ function horizontalProbeSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">one cut</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="106" font-size="12" fill="#ea580c">probe y = 5</text>
 
-  <!-- right panel: y = x^2 + 1 -->
+  <!-- right panel: y = x² + 1 -->
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="607" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">y = x² + 1 — the probe cuts twice</text>
   <line x1="452" y1="258" x2="752" y2="258" stroke="#65a30d" stroke-width="1.4"/>
   <line x1="602" y1="50" x2="602" y2="258" stroke="#65a30d" stroke-width="1.4"/>
@@ -604,11 +604,11 @@ const lesson12: Lesson = {
       { label: 'Read the failure case', formula: 'm > n \\;\\Longrightarrow\\; {}^nP_m = 0', explanation: 'the pool empties before the inputs run out: the chain hits a zero factor — the counting version of the pigeonhole verdict.' },
     ], result: 'One-one functions from an m-set into an n-set number ⁿPₘ = n(n−1)⋯(n−m+1) when m ≤ n, and none exist when m > n. Headline instances: from a 3-set into a 5-set, ⁵P₃ = 5·4·3 = 60; from a 4-set into a 7-set, ⁷P₄ = 7·6·5·4 = 840.' },
     { kind: 'derivation', title: 'Counting the onto functions: inclusion–exclusion on the empty boxes', statement: 'How many functions from an m-element set A onto an n-element set B hit every target?', steps: [
-      { label: 'Start from all machines', formula: '\\#\\{A \\to B\\} = n^m', explanation: 'each input freely picks any target — the n^m count of lesson 1.1, onto or not.' },
+      { label: 'Start from all machines', formula: '\\#\\{A \\to B\\} = n^m', explanation: 'each input freely picks any target — the nᵐ count of lesson 1.1, onto or not.' },
       { label: 'Ban the misses', formula: '\\text{onto} = n^m - (\\text{machines missing } \\geq 1 \\text{ target})', explanation: 'an onto machine misses nothing — subtract the machines that leave at least one box empty.' },
       { label: 'Inclusion–exclusion repairs the over-subtraction', formula: '\\sum_{k=0}^{n} (-1)^k\\, {}^nC_k\\, (n-k)^m', explanation: 'machines missing a GIVEN k targets number $(n-k)^m$ (the inputs crowd into the rest); the alternating sum adds back the double-counted, subtracts the triple-counted…' },
       { label: 'Price the headline case (m = 5, n = 3)', formula: '3^5 - {}^3C_1 \\cdot 2^5 + {}^3C_2 \\cdot 1^5 = 243 - 96 + 3 = 150', explanation: '243 machines total; subtract $3 \\cdot 32 = 96$ crowding into a chosen pair of targets; add back the 3 doubly-missed counts. Net: 150 onto.' },
-    ], result: 'Onto functions from an m-set onto an n-set number Σ(−1)^k ⁿCₖ(n−k)^m when n ≤ m — and none exist when n > m (pigeonhole again). The companion census: of the 3⁵ = 243 machines from a 5-set to a 3-set, exactly 150 are onto, so 93 are into. Bijections between equal m = n sets: n! of them (seat every input on a distinct target — the same chain with the last factor 1).' },
+    ], result: 'Onto functions from an m-set onto an n-set number Σ(−1)ᵏ ⁿCₖ(n−k)ᵐ when n ≤ m — and none exist when n > m (pigeonhole again). The companion census: of the 3⁵ = 243 machines from a 5-set to a 3-set, exactly 150 are onto, so 93 are into. Bijections between equal m = n sets: n! of them (seat every input on a distinct target — the same chain with the last factor 1).' },
     { kind: 'equation', latex: '3^5 - {}^3C_1 \\cdot 2^5 + {}^3C_2 \\cdot 1^5 = 243 - 96 + 3 = 150', note: 'the headline surjection census, displayed: of the 243 machines from a 5-set to a 3-set, exactly 150 leave no target unhit — the count every examination asks for' },
     { kind: 'callout', tone: 'warn', title: 'Read the direction twice', text: 'The twin counting questions are twins, not one question: from a 3-set into a 5-set there are ⁵P₃ = 60 one-one machines and ZERO onto machines; from a 5-set into a 3-set there are ZERO one-one machines and 150 onto ones. Examinations print the pair in both orders precisely because the swap is the trap — the verifier of this chapter brute-forces every case m, n ≤ 5 to keep the book honest.' },
 
@@ -1078,7 +1078,7 @@ const lesson13: Lesson = {
     { kind: 'formula', name: 'The composite, symbolically', latex: '(g \\circ f)(x) = g\\bigl(f(x)\\bigr), \\qquad \\mathrm{Dom}(g \\circ f) = \\{x \\in \\mathrm{Dom}(f) : f(x) \\in \\mathrm{Dom}(g)\\}', note: 'the inner machine acts first; the honest domain keeps the inputs the second station accepts' },
     { kind: 'formula', name: 'Composition is associative', latex: '(h \\circ g) \\circ f = h \\circ (g \\circ f)', note: 'the relay is unambiguous — parentheses move, order does not; f∘I = I∘f = f for the matching identity' },
     { kind: 'formula', name: 'The verdict-inheritance laws', latex: 'f, g \\text{ one-one} \\Rightarrow g \\circ f \\text{ one-one} \\quad\\quad f, g \\text{ onto} \\Rightarrow g \\circ f \\text{ onto} \\quad\\quad g \\circ f \\text{ one-one} \\Rightarrow f \\text{ one-one} \\quad\\quad g \\circ f \\text{ onto} \\Rightarrow g \\text{ onto}', note: 'forward from both stations; backward only to the nearest machine — the two converses are traps' },
-    { kind: 'formula', name: 'Counting the wirings', latex: '\\#\\{(f, g)\\} = b^a \\cdot c^b \\qquad \\#\\{\\text{distinct } g \\circ f\\} \\leq c^a', note: 'pairs multiply (f: b^a choices, g: c^b); the composites they funnel into are machines A → C' },
+    { kind: 'formula', name: 'Counting the wirings', latex: '\\#\\{(f, g)\\} = b^a \\cdot c^b \\qquad \\#\\{\\text{distinct } g \\circ f\\} \\leq c^a', note: 'pairs multiply (f: bᵃ choices, g: cᵇ); the composites they funnel into are machines A → C' },
   ],
 }
 
@@ -1261,7 +1261,7 @@ const lesson14: Lesson = {
       { label: 'Set up the candidate', formula: 'h = f^{-1} \\circ g^{-1} : C \\to A', explanation: 'the claim is that h — undo g, then undo f — is the undo of the composite g∘f: A → B → C.' },
       { label: 'Compose on the left', formula: 'h \\circ (g \\circ f) = f^{-1} \\circ (g^{-1} \\circ g) \\circ f = f^{-1} \\circ I_B \\circ f = f^{-1} \\circ f = I_A', explanation: 'associativity (lesson 1.3) lets the middle pair meet first — and g⁻¹∘g is exactly the identity by the definition of the undo.' },
       { label: 'Compose on the right', formula: '(g \\circ f) \\circ h = g \\circ (f \\circ f^{-1}) \\circ g^{-1} = g \\circ I_B \\circ g^{-1} = g \\circ g^{-1} = I_C', explanation: 'the same trick from the other end. Both identity laws hold, so by the two-sided characterization h is THE undo.' },
-    ], result: '(g \\circ f)^{-1} = f^{-1} \\circ g^{-1} — the order of the undo is the REVERSE of the order of the making.' },
+    ], result: '$(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}$ — the order of the undo is the REVERSE of the order of the making.' },
     { kind: 'figure', caption: 'The mirror made concrete with our own pair: f(x) = 2x + 1 (green line) and its undo f⁻¹(x) = (x − 1)/2 (amber line) are reflections of each other across the dashed mirror y = x. The marked partners show why: (2, 5) sits on f because f(2) = 5, and (5, 2) sits on the undo because f⁻¹(5) = 2 — the same two numbers, swapped, on opposite sides of the mirror. Slopes flip and intercepts trade: 2 and +1 become 1/2 and −1/2.', svg: mirrorGraphSvg() },
     { kind: 'callout', tone: 'insight', title: 'The inverse function is the inverse relation, grown up', text: 'Lesson 1.1 defined $R^{-1}$ for ANY relation by swapping the pairs — no conditions asked. This lesson adds one demand: the swapped pairs must themselves pass the function test (total + single-valued). For a bijective $f$, both tests pass — one-one stops the swapped relation from becoming many-one, onto stops it from falling short. So: $f^{-1}$ EXISTS exactly when the inverse RELATION $R^{-1}$ of $f$’s pair-set is itself a function. The two chapters of this book’s first chapter snap together here.' },
     { kind: 'example', title: 'Verify the shoes-and-socks law on the reals: f(x) = 2x, g(x) = x + 1. Find (g∘f)⁻¹ and f⁻¹∘g⁻¹ and compare', steps: [
@@ -2895,7 +2895,7 @@ const lesson18: Lesson = {
       'Hence, $\\sin(\\cos x)$ rides $2\\pi$; $\\cos(\\cos x)$ rides $\\pi$; the swap sum rides $\\pi/2$ — the even outer halves, the half-shift swaps.',
     ] },
     { kind: 'para', text: 'The inverse-trig family earns its own row, because the hall asks it every year. $\\sin^{-1}(\\sin x)$ — the machine $\\sin^{-1}$ fed the values of $\\sin x$ — rides $2\\pi$: the full lap of the inner returns the inner values exactly, so the outputs match seat for seat. The half-candidate $\\pi$ FAILS, and the seat is instructive: at $x = \\pi/2$, $\\sin^{-1}(\\sin(\\pi/2 + \\pi)) = \\sin^{-1}(-1) = -\\pi/2$ against $\\sin^{-1}(1) = \\pi/2$ — the fold the inverse applies outside $[-\\pi/2, \\pi/2]$ breaks the half-symmetry. The family census: $\\sin^{-1}(\\sin x)$, $\\cos^{-1}(\\cos x)$, $\\sec^{-1}(\\sec x)$, $\\mathrm{cosec}^{-1}(\\mathrm{cosec}\\ x)$ all ride $2\\pi$; $\\tan^{-1}(\\tan x)$ and $\\cot^{-1}(\\cot x)$ ride $\\pi$. And the stretch law still applies inside the relay: $\\sin^{-1}(\\sin 3x)$ rides $2\\pi/3$.' },
-    { kind: 'example', title: 'The collapse census: sin^4 x + cos^4 x is a single wave of window π/2', steps: [
+    { kind: 'example', title: 'The collapse census: sin⁴ x + cos⁴ x is a single wave of window π/2', steps: [
       'A combination may COLLAPSE before the census runs. Expand the square of the fundamental identity: $(\\sin^2 x + \\cos^2 x)^2 = 1 = \\sin^4 x + \\cos^4 x + 2\\sin^2 x \\cos^2 x$.',
       'So $\\sin^4 x + \\cos^4 x = 1 - 2\\sin^2 x\\cos^2 x$. The cross term is a wave: $2\\sin^2 x\\cos^2 x = \\tfrac{1}{2}\\sin^2 2x = \\tfrac{1}{2} \\cdot \\tfrac{1 - \\cos 4x}{2} = \\tfrac{1 - \\cos 4x}{4}$.',
       'Hence the collapse: $\\sin^4 x + \\cos^4 x = \\tfrac{3}{4} + \\tfrac{\\cos 4x}{4}$ — a constant plus ONE wave riding $2\\pi/4 = \\pi/2$. The verifier checked the identity on a 241-seat grid before this prose existed.',
@@ -3054,7 +3054,7 @@ const lesson18: Lesson = {
     ] },
 
     { kind: 'formula', name: 'The periodic law', latex: 'f(x + T) = f(x)\\ \\ \\forall x \\qquad (T > 0), \\qquad T_0 = \\text{the least such } T', note: 'the law must hold at every seat; the census always reports the principal period' },
-    { kind: 'formula', name: 'The elementary census', latex: 'T(\\sin x) = T(\\cos x) = 2\\pi,\\quad T(\\tan x) = \\pi,\\quad T(\\{x\\}) = 1,\\quad T(|\\sin x|) = \\pi', note: 'even powers ride π, odd powers 2π; tan^n x rides π for every n; constants have no fixed period' },
+    { kind: 'formula', name: 'The elementary census', latex: 'T(\\sin x) = T(\\cos x) = 2\\pi,\\quad T(\\tan x) = \\pi,\\quad T(\\{x\\}) = 1,\\quad T(|\\sin x|) = \\pi', note: 'even powers ride π, odd powers 2π; tanⁿ x rides π for every n; constants have no fixed period' },
     { kind: 'formula', name: 'The transformation laws', latex: 'T\\big(a f(x)\\big) = T\\big(f(x) \\pm b\\big) = T\\big(f(x \\pm b)\\big) = T, \\qquad T\\big(f(ax + b) + c\\big) = \\frac{T}{|a|}', note: 'outer edits never move the window; the inside constant DIVIDES it — bigger inside constant, oftener repeat' },
     { kind: 'formula', name: 'The relay law', latex: 'T(g \\circ f) \\ \\text{divides}\\ T(f) \\quad \\text{(equality unless the outer machine glues)}', note: 'composites inherit the inner window; an even outer machine can halve it — sin(cos x) rides 2π, cos(cos x) rides π' },
     { kind: 'formula', name: 'The L.C.M. rule', latex: 'p = \\tfrac{m}{n},\\ q = \\tfrac{r}{s} \\Rightarrow T_{\\text{comb}} = \\tfrac{\\operatorname{L.C.M.}(m,\\ r)}{\\operatorname{H.C.F.}(n,\\ s)} \\ \\text{(then the smaller-}k\\ \\text{check)}', note: 'for sums, differences, products and quotients alike — and the shrinkage trap: |sin x| + |cos x| rides π/2, not π' },
@@ -3154,7 +3154,7 @@ const lessonReview: Lesson = {
     'the arc of the chapter: the machine became an object — first a set of pairs, then a classified, wired, catalogued, tested, edited and measured object',
     'the three standing verdicts: one-one (does it waste inputs), onto (does it cover the codomain), periodic (does it repeat)',
     'bijective = one-one + onto = invertible — the promise the inverse lesson cashed',
-    'the counting census: 2^pq relations, n^m functions, the injection and surjection counts on small sets',
+    'the counting census: 2ᵖq relations, nᵐ functions, the injection and surjection counts on small sets',
     'the grammar of the chapter in one line: relation → function → verdicts → composition → inverse → zoo → parity → transformations → window',
   ],
   objectives: [
@@ -3215,7 +3215,7 @@ const lessonReview: Lesson = {
 
     { kind: 'heading', text: 'The Laws Worth Recalling' },
     { kind: 'para', text: 'The chapter’s must-recall shelf, in the order the later chapters will reach for them — every card is one law a verifier checked before it printed.' },
-    { kind: 'formula', name: 'The two function demands', latex: 'f \\text{ total: } \\forall a \\in A\\ \\exists b: (a, b) \\in f; \\qquad f \\text{ single-valued: } (a,b), (a,b\') \\in f \\Rightarrow b = b\'', note: 'the function is the total and single-valued relation — the n^m count follows by the chain of choices' },
+    { kind: 'formula', name: 'The two function demands', latex: 'f \\text{ total: } \\forall a \\in A\\ \\exists b: (a, b) \\in f; \\qquad f \\text{ single-valued: } (a,b), (a,b\') \\in f \\Rightarrow b = b\'', note: 'the function is the total and single-valued relation — the nᵐ count follows by the chain of choices' },
     { kind: 'formula', name: 'The verdict laws', latex: '\\text{one-one} \\iff f(x_1) = f(x_2) \\Rightarrow x_1 = x_2; \\qquad \\text{onto} \\iff \\mathrm{ran}(f) = \\mathrm{cod}(f); \\qquad \\text{bijective} \\iff \\text{one-one} \\wedge \\text{onto}', note: 'waste and cover are independent — all four cells of the 1.2 verdict table occur; bijective = invertible' },
     { kind: 'formula', name: 'The inverse swap', latex: 'f^{-1}: B \\to A, \\quad f^{-1} \\circ f = I_A, \\quad f \\circ f^{-1} = I_B, \\qquad (g \\circ f)^{-1} = f^{-1} \\circ g^{-1}', note: 'domain and range trade places; the composite inverts inside-out — 1.4’s two laws' },
     { kind: 'formula', name: 'The GIF pair law', latex: '[x] + \\{x\\} = x, \\qquad \\{x\\} = x - [x] \\in [0, 1), \\qquad \\{x + n\\} = \\{x\\}', note: 'the staircase and the sawtooth rebuild the line — the fractional part rides window 1' },

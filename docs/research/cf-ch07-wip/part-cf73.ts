@@ -66,8 +66,8 @@ const cf73LadderSvg = (): string => {
   const W = 760
   const H = 310
   const s: string[] = []
-  const binRungs = ['1 KiB = 1,024 B = 2^10', '1 MiB = 1,048,576 B = 2^20', '1 GiB = 1,073,741,824 B = 2^30', '1 TiB = 1,099,511,627,776 B = 2^40']
-  const decRungs = ['1 kB = 1,000 B = 10^3', '1 MB = 1,000,000 B = 10^6', '1 GB = 1,000,000,000 B = 10^9', '1 TB = 1,000,000,000,000 B = 10^12']
+  const binRungs = ['1 KiB = 1,024 B = 2¹⁰', '1 MiB = 1,048,576 B = 2²⁰', '1 GiB = 1,073,741,824 B = 2³⁰', '1 TiB = 1,099,511,627,776 B = 2⁴⁰']
+  const decRungs = ['1 kB = 1,000 B = 10³', '1 MB = 1,000,000 B = 10⁶', '1 GB = 1,000,000,000 B = 10⁹', '1 TB = 1,000,000,000,000 B = 10¹²']
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f73}" role="img" aria-label="The storage ladder climbed twice: two panels side by side. The left panel shows the binary family software reports, whose rungs multiply by 1,024 - one kibibyte equals 1,024 bytes, one mebibyte equals 1,048,576 bytes, one gibibyte equals 1,073,741,824 bytes, one tebibyte equals 1,099,511,627,776 bytes. The right panel shows the decimal family drive makers print, whose rungs multiply by 1,000. A witness strip joins them: a drive sold as 1 terabyte holds 10 to the 12 bytes, which the operating system reports as 931.32 gibibytes, a gap of 92.68 gibibytes, and the gap ladder grows 2.34, 4.63, 6.87 and 9.05 percent up the rungs. Nobody stole anything - two number systems.">`)
   s.push(cf73T(W / 2, 24, 12, c73.teal, 'middle', 'THE STORAGE LADDER, CLIMBED TWICE - 1024 VS 1000', true))
   s.push(cf73T(W / 2, 42, 9.5, c73.tealInk, 'middle', 'software counts in binary thousands; drive labels count in decimal thousands - one honest division joins them below'))
@@ -93,7 +93,7 @@ const cf73LadderSvg = (): string => {
   })
   /* the witness strip */
   s.push(`<rect x="20" y="234" width="720" height="64" rx="8" fill="${c73.panelB}" stroke="${c73.conn}" stroke-width="2"/>`)
-  s.push(cf73T(W / 2, 252, 10, c73.ink, 'middle', 'THE WITNESS: a drive sold as 1 TB holds 10^12 B = 931.32 GiB - the gap is 1,024 - 931.32 = 92.68 GiB', true))
+  s.push(cf73T(W / 2, 252, 10, c73.ink, 'middle', 'THE WITNESS: a drive sold as 1 TB holds 10¹² B = 931.32 GiB - the gap is 1,024 - 931.32 = 92.68 GiB', true))
   s.push(cf73T(W / 2, 268, 9.5, c73.tealInk, 'middle', 'the gap ladder grows with the rung: kB 2.34% | MB 4.63% | GB 6.87% | TB 9.05%'))
   s.push(cf73T(W / 2, 284, 9.5, c73.tealInk, 'middle', 'nobody stole anything - two number systems, one honest division'))
   s.push('</svg>')
@@ -251,8 +251,8 @@ const cf73Audit500Svg = (): string => {
   const H = 240
   const s: string[] = []
   const boxes = [
-    { x: 40, t: 'SOLD AS', n: '500 GB', d1: 'decimal label:', d2: '5 x 10^11 bytes', col: c73.accent },
-    { x: 275, t: 'OS REPORTS', n: '465.66 GiB', d1: 'binary units:', d2: '5 x 10^11 / 2^30', col: c73.ink },
+    { x: 40, t: 'SOLD AS', n: '500 GB', d1: 'decimal label:', d2: '5 x 10¹¹ bytes', col: c73.accent },
+    { x: 275, t: 'OS REPORTS', n: '465.66 GiB', d1: 'binary units:', d2: '5 x 10¹¹ / 2³⁰', col: c73.ink },
     { x: 510, t: 'THE SHORTFALL', n: '34.34 GiB', d1: 'against 500 GiB:', d2: '500 - 465.66', col: c73.warn },
   ]
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f73}" role="img" aria-label="The 500 gigabyte marketing audit: three boxes. The drive is sold as 500 GB, a decimal label meaning 5 times 10 to the 11 bytes. The operating system reports 465.66 gibibytes, dividing those bytes by 2 to the 30. The shortfall against 500 gibibytes is 34.34 gibibytes. The law: reported gibibytes equal label bytes divided by 2 to the 30.">`)
@@ -268,8 +268,8 @@ const cf73Audit500Svg = (): string => {
   s.push(`<polygon points="252,90 252,102 264,96" fill="${c73.conn}"/>`)
   s.push(`<polygon points="487,90 487,102 499,96" fill="${c73.conn}"/>`)
   s.push(`<rect x="16" y="164" width="728" height="48" rx="8" fill="${c73.panelB}" stroke="${c73.conn}" stroke-width="2"/>`)
-  s.push(cf73T(380, 182, 10, c73.ink, 'middle', 'the law: reported GiB = label bytes / 2^30 = 5 x 10^11 / 1,073,741,824 = 465.66', true))
-  s.push(cf73T(380, 198, 9.5, c73.tealInk, 'middle', 'and the same honest division at 1 TB: 10^12 / 2^30 = 931.32 GiB, gap 92.68 GiB'))
+  s.push(cf73T(380, 182, 10, c73.ink, 'middle', 'the law: reported GiB = label bytes / 2³⁰ = 5 x 10¹¹ / 1,073,741,824 = 465.66', true))
+  s.push(cf73T(380, 198, 9.5, c73.tealInk, 'middle', 'and the same honest division at 1 TB: 10¹² / 2³⁰ = 931.32 GiB, gap 92.68 GiB'))
   s.push('</svg>')
   return s.join('')
 }
@@ -357,7 +357,7 @@ const cf73ConvertSvg = (): string => {
   s.push(`<polygon points="525,82 525,94 536,88" fill="${c73.conn}"/>`)
   s.push(cf73T(502, 78, 9, c73.accent, 'middle', '/ 1,024'))
   s.push(`<rect x="40" y="140" width="680" height="44" rx="8" fill="${c73.white}" stroke="${c73.mid}" stroke-width="2"/>`)
-  s.push(cf73T(380, 158, 9.5, c73.ink, 'middle', 'the decimal reading of the same digits: 4,194,304 kB = 4,194,304 / 10^6 = 4.19 GB'))
+  s.push(cf73T(380, 158, 9.5, c73.ink, 'middle', 'the decimal reading of the same digits: 4,194,304 kB = 4,194,304 / 10⁶ = 4.19 GB'))
   s.push(cf73T(380, 174, 9.5, c73.tealInk, 'middle', 'both ladders are honest - name the one you climbed'))
   s.push(`<rect x="40" y="196" width="680" height="36" rx="8" fill="${c73.panelB}" stroke="${c73.conn}" stroke-width="2"/>`)
   s.push(cf73T(380, 218, 9.5, c73.ink, 'middle', 'the ledger: 4 x 1,024 x 1,024 = 4,194,304 - every rung multiplies by 1,024', true))
@@ -373,8 +373,8 @@ const cf73Audit2TbSvg = (): string => {
   const H = 240
   const s: string[] = []
   const boxes = [
-    { x: 40, t: 'SOLD AS', n: '2 TB', d1: 'decimal label:', d2: '2 x 10^12 bytes', col: c73.accent },
-    { x: 275, t: 'OS REPORTS', n: '1,862.65 GiB', d1: 'binary units:', d2: '2 x 10^12 / 2^30', col: c73.ink },
+    { x: 40, t: 'SOLD AS', n: '2 TB', d1: 'decimal label:', d2: '2 x 10¹² bytes', col: c73.accent },
+    { x: 275, t: 'OS REPORTS', n: '1,862.65 GiB', d1: 'binary units:', d2: '2 x 10¹² / 2³⁰', col: c73.ink },
     { x: 510, t: 'THE SHORTFALL', n: '185.35 GiB', d1: 'against 2,048 GiB:', d2: '2,048 - 1,862.65', col: c73.warn },
   ]
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f73}" role="img" aria-label="The 2 terabyte marketing audit: three boxes. The drive is sold as 2 TB, meaning 2 times 10 to the 12 bytes. The operating system reports 1,862.65 gibibytes. The shortfall against 2,048 gibibytes is 185.35 gibibytes. The gap ladder grows with the rung: 2.34 percent at kilobytes, 4.63 at megabytes, 6.87 at gigabytes, 9.05 at terabytes.">`)
@@ -390,7 +390,7 @@ const cf73Audit2TbSvg = (): string => {
   s.push(`<polygon points="252,90 252,102 264,96" fill="${c73.conn}"/>`)
   s.push(`<polygon points="487,90 487,102 499,96" fill="${c73.conn}"/>`)
   s.push(`<rect x="16" y="164" width="728" height="48" rx="8" fill="${c73.panelB}" stroke="${c73.conn}" stroke-width="2"/>`)
-  s.push(cf73T(380, 182, 10, c73.ink, 'middle', 'the law again: reported GiB = label bytes / 2^30 - 2 x 10^12 / 1,073,741,824 = 1,862.65', true))
+  s.push(cf73T(380, 182, 10, c73.ink, 'middle', 'the law again: reported GiB = label bytes / 2³⁰ - 2 x 10¹² / 1,073,741,824 = 1,862.65', true))
   s.push(cf73T(380, 198, 9.5, c73.tealInk, 'middle', 'and the gap ladder grows with the rung: kB 2.34%, MB 4.63%, GB 6.87%, TB 9.05%'))
   s.push('</svg>')
   return s.join('')
@@ -467,11 +467,11 @@ export const lesson73: Lesson = {
     { kind: 'callout', tone: 'definition', title: 'Definition - the binary storage units', text: 'In the binary ladder, **1 KiB (one kibibyte) is said to be** $2^{10} = 1{,}024$ bytes, and each rung above is $1{,}024$ times the one below: $1$ MiB (mebibyte) $= 1{,}048{,}576$ B, $1$ GiB (gibibyte) $= 1{,}073{,}741{,}824$ B, $1$ TiB (tebibyte) $= 1{,}099{,}511{,}627{,}776$ B. Symbolically: $1$ KiB $= 2^{10}$ B, $1$ MiB $= 2^{20}$ B, $1$ GiB $= 2^{30}$ B, $1$ TiB $= 2^{40}$ B - every rung an exact power of two, every climb a factor of $1{,}024$.' },
     { kind: 'para', text: 'For example, walk the binary ladder the way an examination wants you to, one honest rung at a time:' },
     { kind: 'list', marker: 'roman', items: [
-      '(i) 1 KiB = 1,024 B - the first rung, 2^10;',
-      '(ii) 1 MiB = 1,024 KiB = 1,024 x 1,024 = 1,048,576 B - 2^20;',
-      '(iii) 1 GiB = 1,024 MiB = 1,073,741,824 B - 2^30;',
-      '(iv) 1 TiB = 1,024 GiB = 1,099,511,627,776 B - 2^40;',
-      '(v) and one rung beyond the exam: 1 PB (petabyte) = 1,024 TiB = 2^50 = 1,125,899,906,842,624 B.',
+      '(i) 1 KiB = 1,024 B - the first rung, 2¹⁰;',
+      '(ii) 1 MiB = 1,024 KiB = 1,024 x 1,024 = 1,048,576 B - 2²⁰;',
+      '(iii) 1 GiB = 1,024 MiB = 1,073,741,824 B - 2³⁰;',
+      '(iv) 1 TiB = 1,024 GiB = 1,099,511,627,776 B - 2⁴⁰;',
+      '(v) and one rung beyond the exam: 1 PB (petabyte) = 1,024 TiB = 2⁵⁰ = 1,125,899,906,842,624 B.',
     ] },
     { kind: 'table', caption: 'The binary ladder in full, the rungs your software reports. Learn the powers of two and the comma-formatted byte counts; both are exam currency.', head: ['Unit', 'Name', 'In bytes', 'As a power of 2', 'The climb'], rows: [
       ['1 KiB', 'kibibyte', '1,024', '$2^{10}$', 'x 1,024 up'],
@@ -519,7 +519,7 @@ export const lesson73: Lesson = {
       { label: 'Divide bytes by the rung', formula: '\\frac{10^{12}}{2^{30}} = 931.32\\ \\text{GiB}', explanation: 'One honest division converts the label to the software\'s units: 931.32 GiB, to two decimal places.' },
       { label: 'Price the gap', formula: '1{,}024 - 931.32 = 92.68\\ \\text{GiB}', explanation: 'Had the drive held a full binary tebibyte it would show 1,024 GiB; the shortfall against that expectation is 92.68 GiB.' },
     ], result: 'Hence a drive sold as 1 TB holds $10^{12}/2^{30} = 931.32$ GiB, and the gap against a full tebibyte is $1{,}024 - 931.32 = 92.68$ GiB - nobody stole anything; two number systems met at a checkout.' },
-    { kind: 'equation', latex: '1\\ \\text{TB} = \\frac{10^{12}}{2^{30}}\\ \\text{GiB} = 931.32\\ \\text{GiB};\\quad \\text{gap} = 1{,}024 - 931.32 = 92.68\\ \\text{GiB} \\tag{3}', note: 'The marketing witness: divide the decimal label\'s bytes by the binary rung. The same law prices any drive: a 500 GB label shows 5 x 10^11 / 2^30 = 465.66 GiB.' },
+    { kind: 'equation', latex: '1\\ \\text{TB} = \\frac{10^{12}}{2^{30}}\\ \\text{GiB} = 931.32\\ \\text{GiB};\\quad \\text{gap} = 1{,}024 - 931.32 = 92.68\\ \\text{GiB} \\tag{3}', note: 'The marketing witness: divide the decimal label\'s bytes by the binary rung. The same law prices any drive: a 500 GB label shows 5 x 10¹¹ / 2³⁰ = 465.66 GiB.' },
     { kind: 'para', text: 'The gap is not a flat number - it is a percentage that **grows with the rung**, because each decimal step multiplies by 1,000 while each binary step multiplies by 1,024, and the 2.4 percent head start compounds at every climb. At the kilobyte rung the two ladders differ by only 2.34 percent - 1,000 against 1,024 bytes, easy to forgive. At the megabyte rung it is 4.63 percent; at the gigabyte rung, 6.87 percent; at the terabyte rung, 9.05 percent - which is exactly why a modern terabyte drive "loses" more, proportionally, than the old 40 MB drive your parents argued about. The ladder of gaps is worth one slow look, because it explains a decade of forum anger in four numbers.' },
     { kind: 'table', caption: 'The gap ladder: how far the binary rung sits above the decimal one, rung by rung. The percentage is the shortfall of the decimal unit against the binary one, and it compounds upward.', head: ['Rung', 'Binary unit', 'Decimal unit', 'The gap'], rows: [
       ['kilo', '$2^{10} = 1{,}024$ B', '$10^{3} = 1{,}000$ B', '2.34%'],
@@ -628,12 +628,12 @@ export const lesson73: Lesson = {
       'And, the verdict: the full-mix password edges it by only 1.26 bits - one doubling - despite four capitals-and-digits\' worth of effort.',
       'Hence back the 16-lowercase over the 8-full-mix without hesitation, and call the 20-versus-16 contest a practical tie - length is the lever that moves the number.',
     ] },
-    { kind: 'para', text: 'To feel the scale these bits describe, price the search spaces directly. A 4-digit bank PIN draws from $N = 10$ with $L = 4$: the space is $10^4 = 10{,}000$ secrets, small enough to exhaust by hand on a bad afternoon. An 8-character full-mix password has $62^8 = 218{,}340{,}105{,}584{,}896$ secrets - about 2.18 x 10^14, which is 21.8 billion PIN-spaces deep. Length compounds the drama: $26^{16}$ is about 4.36 x 10^22 secrets, and $62^{16}$ about 4.77 x 10^28. The table is the entropy ladder again, seen from the attacker\'s side.' },
+    { kind: 'para', text: 'To feel the scale these bits describe, price the search spaces directly. A 4-digit bank PIN draws from $N = 10$ with $L = 4$: the space is $10^4 = 10{,}000$ secrets, small enough to exhaust by hand on a bad afternoon. An 8-character full-mix password has $62^8 = 218{,}340{,}105{,}584{,}896$ secrets - about 2.18 x 10¹⁴, which is 21.8 billion PIN-spaces deep. Length compounds the drama: $26^{16}$ is about 4.36 x 10²² secrets, and $62^{16}$ about 4.77 x 10²⁸. The table is the entropy ladder again, seen from the attacker\'s side.' },
     { kind: 'table', caption: 'The search spaces behind the entropy rows. Each row is the alphabet raised to the length - the honest haystack an attacker must sift.', head: ['Secret', 'Space', 'In full, or by magnitude'], rows: [
       ['4-digit PIN', '$10^{4}$', '10,000'],
-      ['8-char full mix', '$62^{8}$', '218,340,105,584,896 = about 2.18 x 10^14'],
-      ['16-char lowercase', '$26^{16}$', 'about 4.36 x 10^22'],
-      ['16-char full mix', '$62^{16}$', 'about 4.77 x 10^28'],
+      ['8-char full mix', '$62^{8}$', '218,340,105,584,896 = about 2.18 x 10¹⁴'],
+      ['16-char lowercase', '$26^{16}$', 'about 4.36 x 10²²'],
+      ['16-char full mix', '$62^{16}$', 'about 4.77 x 10²⁸'],
     ] },
     { kind: 'para', text: 'Scale those spaces into time and the drama completes without a single new number: a guessing rate that walks through the PIN space before tea still needs a thousand-fold longer for the six-letter password, and the sixteen-character spaces - lowercase or mixed - hold out for spans no patient attacker budgets. This is why the entropy table, not the folklore, is the honest guide to choosing secrets: the folklore decorates; the table counts.' },
     { kind: 'callout', tone: 'insight', title: 'Note - what NIST SP 800-63B actually says', text: 'The modern guidance, NIST\'s Special Publication 800-63B on digital identity, is calmer than the password folklore you grew up with - and worth stating honestly. User-chosen passwords must be at least **8** characters, and systems should **allow at least 64**, so that passphrases - long, memorable strings of ordinary words - work; forced composition rules ("one capital, one digit, one symbol") and scheduled rotation without a breach are to be dropped, because they push users into predictable patterns and trivial re-spellings. Add the habits the standard encourages: no reuse across sites, screening against known-breached passwords, and a second factor. The full text of password mathematics rides the **Cryptography** book; the habit-level guidance is this paragraph.' },
@@ -712,11 +712,11 @@ export const lesson73: Lesson = {
       { term: '3-2-1 rule', def: 'the backup baseline: at least 3 copies of important data (1 original + 2 backups) on at least 2 different kinds of media with at least 1 copy offsite.' },
       { term: 'offsite', def: 'stored away from the room the other copies share - beyond the reach of fire, theft and ransomware; the clause that saves the year.' },
       { term: 'storage unit', def: 'a named quantity of bytes: the binary family (KiB, MiB, GiB, TiB - rungs x 1,024) or the decimal family (kB, MB, GB, TB - rungs x 1,000).' },
-      { term: 'kibibyte', def: 'the binary kilo: 1 KiB = 2^10 = 1,024 bytes; the IEC 1998 name that frees kB to mean exactly 1,000.' },
-      { term: 'mebibyte', def: 'the binary mega: 1 MiB = 2^20 = 1,048,576 bytes.' },
-      { term: 'gibibyte', def: 'the binary giga: 1 GiB = 2^30 = 1,073,741,824 bytes - the unit your operating system actually reports.' },
-      { term: 'tebibyte', def: 'the binary tera: 1 TiB = 2^40 = 1,099,511,627,776 bytes.' },
-      { term: 'gigabyte', def: 'in the decimal ladder, 1 GB = 10^9 = 1,000,000,000 bytes, the drive-label reading; in older books, the binary 2^30 reading - read the context.' },
+      { term: 'kibibyte', def: 'the binary kilo: 1 KiB = 2¹⁰ = 1,024 bytes; the IEC 1998 name that frees kB to mean exactly 1,000.' },
+      { term: 'mebibyte', def: 'the binary mega: 1 MiB = 2²⁰ = 1,048,576 bytes.' },
+      { term: 'gibibyte', def: 'the binary giga: 1 GiB = 2³⁰ = 1,073,741,824 bytes - the unit your operating system actually reports.' },
+      { term: 'tebibyte', def: 'the binary tera: 1 TiB = 2⁴⁰ = 1,099,511,627,776 bytes.' },
+      { term: 'gigabyte', def: 'in the decimal ladder, 1 GB = 10⁹ = 1,000,000,000 bytes, the drive-label reading; in older books, the binary 2³⁰ reading - read the context.' },
       { term: 'entropy', def: 'the guessing work of a password in bits: E = L x log2(N) for length L over an alphabet of N symbols; every bit doubles the search.' },
       { term: 'passphrase', def: 'a long, memorable string of ordinary words - the length-first answer to the entropy law, which NIST\'s 64-character allowance exists to permit.' },
       { term: 'two-factor authentication', def: 'login that demands something you know plus something you have, so a stolen password alone no longer opens the door; also called multi-factor authentication (MFA).' },
@@ -741,7 +741,7 @@ export const lesson73: Lesson = {
       { q: 'A drive is sold as 1 TB. In binary units, what does the operating system report (to two decimal places)?',
         options: ['1,000.00 GiB', '1,024.00 GiB', '931.32 GiB', '92.68 GiB'],
         answer: 2,
-        explain: 'The honest conversion divides the label\'s bytes by the binary rung: 10^12 / 2^30 = 931.32 GiB, so Option C is right. Option A fails because it relabels the decimal trillion in binary clothes without dividing - 1,000 belongs to the kB family, not the GiB count. Option B fails because 1,024.00 GiB is a full tebibyte, and the drive holds 10^12 bytes, not 2^40 of them. Option D fails because 92.68 GiB is the SIZE OF THE GAP - the shortfall against a tebibyte - not the capacity itself.' },
+        explain: 'The honest conversion divides the label\'s bytes by the binary rung: 10¹² / 2³⁰ = 931.32 GiB, so Option C is right. Option A fails because it relabels the decimal trillion in binary clothes without dividing - 1,000 belongs to the kB family, not the GiB count. Option B fails because 1,024.00 GiB is a full tebibyte, and the drive holds 10¹² bytes, not 2⁴⁰ of them. Option D fails because 92.68 GiB is the SIZE OF THE GAP - the shortfall against a tebibyte - not the capacity itself.' },
       { q: 'In the 3-2-1 backup rule, what exactly does the 1 require?',
         options: ['One password protecting every backup', 'One scan of the backups each month', 'One copy of the data in total', 'One copy kept offsite, away from the others'],
         answer: 3,
@@ -757,7 +757,7 @@ export const lesson73: Lesson = {
       { q: 'In the binary ladder, 1 MiB equals how many bytes?',
         options: ['1,000,000', '1,048,576', '1,024', '1,073,741,824', '1,099,511,627,776'],
         answer: 1,
-        explain: 'One mebibyte is the second binary rung: 1 MiB = 2^20 = 1,048,576 bytes - Option B. Option A fails because 1,000,000 is the decimal megabyte of drive-label country. Option C fails because 1,024 is a kibibyte, one rung below. Option D fails because 1,073,741,824 is a gibibyte, 2^30, one rung above. Option E fails because 1,099,511,627,776 is a tebibyte, 2^40, two rungs above - the ladder climbs by 1,024 a step, and the mebibyte is the second step.' },
+        explain: 'One mebibyte is the second binary rung: 1 MiB = 2²⁰ = 1,048,576 bytes - Option B. Option A fails because 1,000,000 is the decimal megabyte of drive-label country. Option C fails because 1,024 is a kibibyte, one rung below. Option D fails because 1,073,741,824 is a gibibyte, 2³⁰, one rung above. Option E fails because 1,099,511,627,776 is a tebibyte, 2⁴⁰, two rungs above - the ladder climbs by 1,024 a step, and the mebibyte is the second step.' },
     ] },
 
     // ================================================================
@@ -824,7 +824,7 @@ export const lesson73: Lesson = {
               'Hence the OS reports 465.66 GiB and the shortfall is 34.34 GiB - the honest division, not theft.',
             ],
             answer: '465.66 GiB reported; shortfall 34.34 GiB',
-            figures: [{ caption: 'The 500 GB marketing audit: the decimal label means 5 x 10^11 bytes; dividing by 2^30 gives the 465.66 GiB the OS reports; the shortfall against 500 GiB is 34.34 GiB.', svg: cf73Audit500Svg() }] },
+            figures: [{ caption: 'The 500 GB marketing audit: the decimal label means 5 x 10¹¹ bytes; dividing by 2³⁰ gives the 465.66 GiB the OS reports; the shortfall against 500 GiB is 34.34 GiB.', svg: cf73Audit500Svg() }] },
           { q: 'Compute the entropy, to two decimal places, of (a) a 10-character lowercase password; (b) a 20-character full-mix password (a-z, A-Z, 0-9).',
             solution: [
               'Take the law $E = L \\times \\log_2 N$ and the two logarithms: $\\log_2 26 = 4.7004$, $\\log_2 62 = 5.9542$.',
@@ -861,9 +861,9 @@ export const lesson73: Lesson = {
               'Now, (b) the full mix: $62^{8} = 218{,}340{,}105{,}584{,}896$ secrets.',
               'And, (c) six lowercase letters: $26^{6} = 308{,}915{,}776$ secrets - twenty-one million PIN-spaces, yet far beneath the mix.',
               'Then, (d) the ratio: $218{,}340{,}105{,}584{,}896 / 10{,}000 \\approx 2.18 \\times 10^{10}$.',
-              'Hence the PIN offers 10,000 secrets, the 6-letter lowercase password 308,915,776, and the full-mix password 218,340,105,584,896 - about 2.18 x 10^10 times harder than the PIN to exhaust.',
+              'Hence the PIN offers 10,000 secrets, the 6-letter lowercase password 308,915,776, and the full-mix password 218,340,105,584,896 - about 2.18 x 10¹⁰ times harder than the PIN to exhaust.',
             ],
-            answer: '10,000; 218,340,105,584,896; 308,915,776; about 2.18 x 10^10 times harder' },
+            answer: '10,000; 218,340,105,584,896; 308,915,776; about 2.18 x 10¹⁰ times harder' },
         ],
       },
       {
@@ -878,7 +878,7 @@ export const lesson73: Lesson = {
               'Hence the 2 TB drive reports 1,862.65 GiB, short by 185.35 GiB against 2,048 GiB - the gap ladder at work.',
             ],
             answer: '1,862.65 GiB reported; shortfall 185.35 GiB',
-            figures: [{ caption: 'The 2 TB marketing audit: 2 x 10^12 bytes divide by 2^30 to 1,862.65 GiB, a shortfall of 185.35 GiB against 2,048 - and the gap ladder 2.34, 4.63, 6.87, 9.05 percent climbing beneath it.', svg: cf73Audit2TbSvg() }] },
+            figures: [{ caption: 'The 2 TB marketing audit: 2 x 10¹² bytes divide by 2³⁰ to 1,862.65 GiB, a shortfall of 185.35 GiB against 2,048 - and the gap ladder 2.34, 4.63, 6.87, 9.05 percent climbing beneath it.', svg: cf73Audit2TbSvg() }] },
           { q: 'Exam-style: Rank these four passwords by entropy, showing each value to two decimal places: 8 full-mix characters, 12 lowercase letters, 12 full-mix characters, 16 lowercase letters. State the headline the ranking demonstrates.',
             solution: [
               'Take each to the law with $\\log_2 26 = 4.7004$ and $\\log_2 62 = 5.9542$.',

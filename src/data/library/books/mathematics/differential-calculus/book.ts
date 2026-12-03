@@ -29,7 +29,7 @@ import type { Book, Chapter } from '../../../types'
  *   'Calculus' module — 10 chapter PDFs, TOCs vision-extracted this pass.
  *   Chapters 2–6 map to this book: Limits (incl. the sandwich rule,
  *   indeterminate forms, expansion methods, trigonometric/exponential/
- *   logarithmic limits, the 1^∞ form and L'Hospital's rule);
+ *   logarithmic limits, the 1-to-the-∞ form and L'Hospital's rule);
  *   Differentiation (incl. implicit, parametric, logarithmic
  *   differentiation, differentiation of determinants and functional
  *   relations); Continuity and Differentiability (incl. discontinuity
@@ -65,7 +65,7 @@ const chapters: Chapter[] = [
     slug: 'the-idea-of-the-limit',
     title: 'The Idea of the Limit',
     summary:
-      'The infinite tail Advanced Algebra met informally becomes an instrument: neighbourhoods, the limiting value, one-sided limits and existence; the algebra of limits and direct substitution; the sandwich rule; indeterminate forms and the rationalization craft; limits at infinity; the standard formulas; expansion methods; trigonometric, exponential and logarithmic limits; the 1^∞ form; and L\u2019Hospital\u2019s rule — used with its conditions stated, its full justification deferred to Real Analysis as an honest note.',
+      'The infinite tail Advanced Algebra met informally becomes an instrument: neighbourhoods, the limiting value, one-sided limits and existence; the algebra of limits and direct substitution; the sandwich rule; indeterminate forms and the rationalization craft; limits at infinity; the standard formulas; expansion methods; trigonometric, exponential and logarithmic limits; the 1-to-the-∞ form; and L\u2019Hospital\u2019s rule — used with its conditions stated, its full justification deferred to Real Analysis as an honest note.',
     status: 'planned',
     lessons: [],
     plannedLessons: [

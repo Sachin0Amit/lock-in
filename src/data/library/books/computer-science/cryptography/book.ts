@@ -94,7 +94,7 @@ const chapters: Chapter[] = [
     slug: 'hashes-and-macs',
     title: 'Hashes and MACs',
     summary:
-      'The integrity engines: the hash contract (one-way, collision-resistant — the avalanche discipline), Merkle-Damlård\u2019s construction and the SHA family census, the birthday attack\u2019s arithmetic derived (the 2^(n/2) surprise), MACs as keyed integrity (HMAC traced), and the collision world\u2019s honest history (the broken-family census).',
+      'The integrity engines: the hash contract (one-way, collision-resistant — the avalanche discipline), Merkle-Damlård\u2019s construction and the SHA family census, the birthday attack\u2019s arithmetic derived (the square-root surprise), MACs as keyed integrity (HMAC traced), and the collision world\u2019s honest history (the broken-family census).',
     status: 'planned',
     lessons: [],
     plannedLessons: [

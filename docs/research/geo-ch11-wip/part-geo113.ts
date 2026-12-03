@@ -606,7 +606,7 @@ export const lessonGeo113: Lesson = {
         {
           label: 'Take the hyperbolic cosine of the origin lane',
           formula: '\\cosh d = \\tfrac{e^{d}+e^{-d}}{2} = \\tfrac{1+\\rho^{2}}{1-\\rho^{2}} = 1 + \\tfrac{2\\rho^{2}}{1-\\rho^{2}}',
-          explanation: 'With d = ln((1+ρ)/(1−ρ)) we have e^d = (1+ρ)/(1−ρ) and e^−d = (1−ρ)/(1+ρ); their average is ((1+ρ)² + (1−ρ)²)/(1−ρ²) = (2 + 2ρ²)/(1−ρ²) = (1+ρ²)/(1−ρ²) = 1 + 2ρ²/(1−ρ²). The origin lane is exactly the full machine with |z| = 0 — a genuine special case of the formula, not a separate rule.',
+          explanation: 'With d = ln((1+ρ)/(1−ρ)) we have eᵈ = (1+ρ)/(1−ρ) and e⁻ᵈ = (1−ρ)/(1+ρ); their average is ((1+ρ)² + (1−ρ)²)/(1−ρ²) = (2 + 2ρ²)/(1−ρ²) = (1+ρ²)/(1−ρ²) = 1 + 2ρ²/(1−ρ²). The origin lane is exactly the full machine with |z| = 0 — a genuine special case of the formula, not a separate rule.',
         },
         {
           label: 'Pin witness 1: the pair (O, 0.5)',

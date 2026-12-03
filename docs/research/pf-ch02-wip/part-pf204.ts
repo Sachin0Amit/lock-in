@@ -461,7 +461,7 @@ export const lessonPf204: Lesson = {
                   caption: 'Error tree for the g-chain: the length link gives 1% and the squared period link gives 2 x 0.5%, totalling 2%.',
                   svg: pf2DSvg(520, 210, 'Error tree for the pendulum g formula with a length link of 1 percent and a squared period link of 2 x 0.5 percent totalling 2 percent', [
                     pf2DBox(130, 12, 260, 36, cD.panel, cD.orange),
-                    pf2DTxt(260, 35, 'g = 4 pi^2 l / T^2', 13, cD.ink),
+                    pf2DTxt(260, 35, 'g = 4 pi² l / T²', 13, cD.ink),
                     pf2DBox(40, 82, 130, 34, cD.faint, cD.tealInk),
                     pf2DTxt(105, 104, 'l: 1%', 13, cD.tealInk),
                     pf2DBox(310, 82, 170, 34, cD.panel2, cD.amber),

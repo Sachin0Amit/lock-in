@@ -382,8 +382,8 @@ function cf36OdometerSvg(): string {
   s.push(cf36Txt(x2 + w2 + 30, row2Y + 60, 10.5, C.tealInk, 'too big for eight wheels', 'normal', 'start'))
   // the summary strip
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${C.paper}" stroke="${C.faint}" stroke-width="2"/>`)
-  s.push(cf36Txt(W / 2, stripY + 27, 12, C.ink, 'largest 8-bit value: 2^8 - 1 = 255 = 11111111'))
-  s.push(cf36Txt(W / 2, stripY + 50, 10, C.tealInk, 'and 256 = 2^8 needs NINE bits - the odometer rolls over exactly as 999 + 1 rolls a three-digit odometer to 1000'))
+  s.push(cf36Txt(W / 2, stripY + 27, 12, C.ink, 'largest 8-bit value: 2⁸ - 1 = 255 = 11111111'))
+  s.push(cf36Txt(W / 2, stripY + 50, 10, C.tealInk, 'and 256 = 2⁸ needs NINE bits - the odometer rolls over exactly as 999 + 1 rolls a three-digit odometer to 1000'))
   s.push('</g>')
   s.push('</svg>')
   return s.join('')
@@ -963,12 +963,12 @@ export const lesson36: Lesson = {
       { term: 'positional (powers) method', def: 'Conversion by filling place values: subtract the largest power of two that fits, mark that place with a 1, and repeat with the remainder; places that do not fit earn a 0. The marks read from the largest place down.' },
       { term: 'bit length', def: 'The number of bits a whole number occupies in binary — the count of ladder rungs, or one more than the exponent of the leading power of two.' },
       { term: 'byte', def: 'A group of 8 bits; the addressable unit of main memory. Its range is 0 to 255, and 256 is the first value that spills out.' },
-      { term: 'all-ones ceiling', def: 'The largest value that fits in n bits, namely 2^n - 1 — the reading with every wheel at 1, one click short of the roll-over into a new place.' },
+      { term: 'all-ones ceiling', def: 'The largest value that fits in n bits, namely 2ⁿ - 1 — the reading with every wheel at 1, one click short of the roll-over into a new place.' },
       { term: 'fraction ladder', def: 'The repeated-doubling procedure for converting a decimal fraction to binary: multiply by 2, record the integer part, continue with the fraction part; the bits read down, in their order of production.' },
       { term: 'terminating binary fraction', def: 'A fraction whose binary expansion ends — exactly those fractions whose lowest-terms denominator is a power of 2.' },
       { term: 'repeating binary fraction', def: 'A fraction whose fraction ladder never empties: the bits settle into a block that repeats forever, written with an overbar, as 0.1 = 0.0001100110011… with the block 0011 repeating.' },
     ] },
-    { kind: 'formula', name: 'The largest n-bit value', latex: '\\text{largest in } n \\text{ bits} \\;=\\; 2^n - 1', note: 'Eight bits top out at 255; sixteen at 65,535. The first value that does not fit is 2^n, which needs one more bit.' },
+    { kind: 'formula', name: 'The largest n-bit value', latex: '\\text{largest in } n \\text{ bits} \\;=\\; 2^n - 1', note: 'Eight bits top out at 255; sixteen at 65,535. The first value that does not fit is 2ⁿ, which needs one more bit.' },
     { kind: 'formula', name: 'Bits a whole number needs', latex: '\\text{bits}(n) \\;=\\; \\lfloor \\log_2 n \\rfloor + 1', note: '45 needs 6, 100 needs 7, 256 needs 9, 2026 needs 11 — the count of ladder rungs.' },
     { kind: 'formula', name: 'The division-ladder split', latex: 'n = 2q + r, \\qquad r \\in \\{0, 1\\}', note: 'Every rung of the whole-number ladder: the remainder r is the next bit, least significant first; the quotient q is the next dividend.' },
     { kind: 'formula', name: 'The fraction-ladder split', latex: '2f = b + f^{\\prime}, \\qquad b \\in \\{0, 1\\}', note: 'Every rung of the fraction ladder: the integer part b is the next bit after the point, most significant first; the leftover fraction is the next input.' },

@@ -1849,7 +1849,7 @@ function sectionQ(): void {
       'L.C.M',
       'non-periodic',
       'cos(\\cos x)',
-      'sin^4 x + cos^4 x',
+      'sin⁴ x + cos⁴ x',
       'x + \\sin x',
       'sawtooth',
       'window',

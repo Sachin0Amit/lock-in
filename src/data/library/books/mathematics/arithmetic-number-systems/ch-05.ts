@@ -1564,7 +1564,7 @@ export const chapter05: Chapter = {
         },
         {
           kind: 'table',
-          caption: 'The unit-digit census: d^k mod 10 for every digit and k = 1 … 8. Three regimes appear — digits that never move (0, 1, 5, 6), digits that flip between two values (4, 9), and digits that run around a four-cycle (2, 3, 7, 8).',
+          caption: 'The unit-digit census: dᵏ mod 10 for every digit and k = 1 … 8. Three regimes appear — digits that never move (0, 1, 5, 6), digits that flip between two values (4, 9), and digits that run around a four-cycle (2, 3, 7, 8).',
           head: ['d', 'd¹', 'd²', 'd³', 'd⁴', 'd⁵', 'd⁶', 'd⁷', 'd⁸', 'the cycle', 'length'],
           rows: [
             ['0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '1'],
@@ -1586,7 +1586,7 @@ export const chapter05: Chapter = {
         {
           kind: 'figure',
           caption:
-            'The unit-digit cycles as wheels: the digits 2, 3, 7 and 8 each run a four-cycle (read clockwise); 4 and 6 trade places on a two-cycle, as do 9 and 1; and 0, 1, 5, 6 sit still — every power keeps its own unit digit. The exponent reduction rule reads a position on the wheel: d^n lands where n steps around from d lands.',
+            'The unit-digit cycles as wheels: the digits 2, 3, 7 and 8 each run a four-cycle (read clockwise); 4 and 6 trade places on a two-cycle, as do 9 and 1; and 0, 1, 5, 6 sit still — every power keeps its own unit digit. The exponent reduction rule reads a position on the wheel: dⁿ lands where n steps around from d lands.',
           svg: `<svg viewBox="0 0 660 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four circular arrows showing the four-cycles of the digits 2, 3, 7 and 8, plus two double arrows for the two-cycles of 4 and 9">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="30" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.85">the unit-digit cycles — four 4-cycles, two 2-cycles, four fixed points</text>
   <g fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.75">
@@ -1680,7 +1680,7 @@ export const chapter05: Chapter = {
         {
           kind: 'table',
           caption: 'Every census row, explained by the two-column pinning: a unit digit is fixed by its pair (residue mod 2, residue mod 5), powers never move the mod-2 column, and the mod-5 column walks the wheels of Lesson 5.1’s mod-5 multiplication table — powers of 2 run 2, 4, 3, 1 (mod 5); powers of 3 run 3, 4, 2, 1; powers of 4 alternate 4, 1. Combine the parity with the mod-5 position and the census falls out row by row.',
-          head: ['digit d', 'd mod 2', 'd mod 5', 'the mod-5 wheel (d^k mod 5)', 'pinned unit digits = the census'],
+          head: ['digit d', 'd mod 2', 'd mod 5', 'the mod-5 wheel (dᵏ mod 5)', 'pinned unit digits = the census'],
           rows: [
             ['0', '0', '0', '0 forever', '0, 0, 0, …'],
             ['2', '0', '2', '2, 4, 3, 1', 'even ∧ ≡ 2, 4, 3, 1 → 2, 4, 8, 6'],
@@ -2127,7 +2127,7 @@ export const chapter05: Chapter = {
                   }],
                 },
                 {
-                  q: 'Find the unit digit of 7^7^7 (a power tower — read right-associatively as 7 to the power 7 to the 7).',
+                  q: 'Find the unit digit of 7⁷⁷ (a power tower — read right-associatively as 7 to the power 7 to the 7).',
                   solution: [
                     'Split the tower: $7^{7^7}$ means $7^{(7^7)}$ — the inner exponent is $7^7 = 823{,}543$.',
                     'Now, reduce the inner exponent modulo the 7-wheel length: $L = 4$, and $823{,}543 = 4 \\cdot 205{,}885 + 3$, so $823{,}543 \\equiv 3 \\pmod 4$.',
@@ -2135,7 +2135,7 @@ export const chapter05: Chapter = {
                     'Take the check: $7^7 = 823{,}543$ (ends in 3 ✓ — position 3 on its own wheel), and $7^{823{,}543}$ ends in 3 as well — the power tower resolved through two reductions, neither touching the astronomical outer number.',
                     'Hence the unit digit is **3** — a tower of three sevens, resolved by reducing the inner exponent modulo 4 and reading the wheel.',
                   ],
-                  answer: '3 — 7^7 = 823543, 823543 ≡ 3 (mod 4), position 3 on the 7-wheel',
+                  answer: '3 — 7⁷ = 823543, 823543 ≡ 3 (mod 4), position 3 on the 7-wheel',
                 },
               ],
             },
@@ -2151,7 +2151,7 @@ export const chapter05: Chapter = {
                     'Take the reading: $d^{j-i} \\equiv 1 \\pmod{10}$ — a positive power of $d$ (with exponent at most 10) ending in 1, found without computing a single cycle.',
                     'Hence the restart: multiplying that power by $d$ regenerates the walk from its origin, so the unit digits are purely periodic — the census’s cycles, derived rather than observed. (That the return always happens within 4 steps — not 10 — is a sharper fact, and it needs Fermat’s little theorem: Lesson 5.4.)',
                   ],
-                  answer: 'pigeonhole gives d^i ≡ d^j (mod 10); coprime cancellation gives d^(j−i) ≡ 1 — a power ending in 1 exists for every d coprime to 10',
+                  answer: 'pigeonhole gives dⁱ ≡ dʲ (mod 10); coprime cancellation gives dʲ⁻ⁱ ≡ 1 — a power ending in 1 exists for every d coprime to 10',
                 },
               ],
             },
@@ -2196,7 +2196,7 @@ export const chapter05: Chapter = {
         'Inverses modulo m and the coprime criterion',
         'The Chinese remainder theorem (coprime moduli)',
         'Sunzi’s problem and the ladder method',
-        'Fermat’s little theorem a^(p−1) ≡ 1 (mod p)',
+        'Fermat’s little theorem aᵖ⁻¹ ≡ 1 (mod p)',
         'Exponent reduction modulo a prime',
       ],
       objectives: [
@@ -2777,7 +2777,7 @@ export const chapter05: Chapter = {
                     'Take the cancellation: $\\gcd(24, 5) = 1$, so cancel — $a^4 \\equiv 1 \\pmod 5$. Verified: $2^4 = 16 \\equiv 1$, $3^4 = 81 \\equiv 1$, $4^4 = 256 \\equiv 1 \\pmod 5$.',
                     'Hence the general shape: for prime $p$, the multiples $a, 2a, \\dots, (p-1)a$ are pairwise non-congruent (a repeat $ka \\equiv la$ would cancel to $k \\equiv l$, impossible for distinct $k, l < p$ — coprime cancellation again) and nonzero, so they permute $1, \\dots, p-1$; multiplying gives $(p-1)!\\, a^{p-1} \\equiv (p-1)! \\pmod p$, and cancelling $(p-1)!$ (coprime to $p$) leaves $a^{p-1} \\equiv 1 \\pmod p$ — the full proof, one paragraph, entirely on machinery this chapter built.',
                   ],
-                  answer: 'the multiples a, 2a, …, (p−1)a permute 1, …, p−1; multiply and cancel (p−1)!: a^(p−1) ≡ 1 (mod p)',
+                  answer: 'the multiples a, 2a, …, (p−1)a permute 1, …, p−1; multiply and cancel (p−1)!: aᵖ⁻¹ ≡ 1 (mod p)',
                 },
               ],
             },
@@ -2805,7 +2805,7 @@ export const chapter05: Chapter = {
           kind: 'formula',
           name: 'Fermat’s little theorem',
           latex: 'p \\text{ prime}, \\; p \\nmid a \\;\\Rightarrow\\; a^{p-1} \\equiv 1 \\pmod p \\quad (\\text{equivalently } a^p \\equiv a \\text{ for all } a)',
-          note: 'Fermat’s letter of 18 October 1640 to Frénicle; Euler’s first published proof 1736. The exponent-reduction licence: 2¹⁰⁰ = 2^(12·8+4) ≡ 2⁴ ≡ 3 (mod 13); and the reason Lesson 5.3’s unit-digit cycles divide 4.',
+          note: 'Fermat’s letter of 18 October 1640 to Frénicle; Euler’s first published proof 1736. The exponent-reduction licence: $2^{100} = 2^{12\cdot 8+4} \equiv 2^{4} \equiv 3 \pmod{13}$; and the reason Lesson 5.3’s unit-digit cycles divide 4.',
         },
       ],
     },

@@ -205,17 +205,17 @@ export const lessonPf201: Lesson = {
       caption: 'The classic census of mechanics, assembled from the base dimensions M, L and T.',
       head: ['Quantity', 'Dimensional formula'],
       rows: [
-        ['Area', '[M^0 L^2 T^0]'],
-        ['Volume', '[M^0 L^3 T^0]'],
-        ['Density', '[M^1 L^-3 T^0]'],
-        ['Velocity', '[M^0 L^1 T^-1]'],
-        ['Acceleration', '[M^0 L^1 T^-2]'],
-        ['Momentum', '[M^1 L^1 T^-1]'],
-        ['Force', '[M^1 L^1 T^-2]'],
-        ['Work', '[M^1 L^2 T^-2]'],
-        ['Power', '[M^1 L^2 T^-3]'],
-        ['Pressure', '[M^1 L^-1 T^-2]'],
-        ['Frequency', '[M^0 L^0 T^-1]']
+        ['Area', '[M⁰ L² T⁰]'],
+        ['Volume', '[M⁰ L³ T⁰]'],
+        ['Density', '[M¹ L⁻³ T⁰]'],
+        ['Velocity', '[M⁰ L¹ T⁻¹]'],
+        ['Acceleration', '[M⁰ L¹ T⁻²]'],
+        ['Momentum', '[M¹ L¹ T⁻¹]'],
+        ['Force', '[M¹ L¹ T⁻²]'],
+        ['Work', '[M¹ L² T⁻²]'],
+        ['Power', '[M¹ L² T⁻³]'],
+        ['Pressure', '[M¹ L⁻¹ T⁻²]'],
+        ['Frequency', '[M⁰ L⁰ T⁻¹]']
       ]
     },
     { kind: 'heading', text: 'The Angular Family' },
@@ -347,7 +347,7 @@ export const lessonPf201: Lesson = {
         },
         {
           q: "The dimensional formula of pressure is:",
-          options: ['[M L^-1 T^-1]', '[M L^2 T^-2]', '[M L^-1 T^-2]', '[M L T^-2]'],
+          options: ['[M L⁻¹ T⁻¹]', '[M L² T⁻²]', '[M L⁻¹ T⁻²]', '[M L T⁻²]'],
           answer: 2,
           explain: "Pressure is force divided by area, so divide the force formula $[M\\,L\\,T^{-2}]$ by $[L^{2}]$ and collect the exponents to get $[M\\,L^{-1}\\,T^{-2}]$; this is the same census address that energy density occupies, since energy per unit volume collapses to identical powers."
         },
@@ -695,7 +695,7 @@ export const lessonPf202: Lesson = {
     },
     {
       kind: 'example',
-      title: 'Auditing s = ut + (1/2)at^2',
+      title: 'Auditing s = ut + (1/2)at²',
       steps: [
         'Audit the first term of the right-hand side. Velocity is length per time and time is time, so $[u t] = [L T^{-1}][T] = [L]$: the single power of $T$ in the second factor cancels the negative power sitting inside the first.',
         'Audit the second term. Acceleration contributes $[L T^{-2}]$ and squared time contributes $[T^{2}]$, so $[\\frac{1}{2} a t^{2}] = [1] \\times [L T^{-2}] \\times [T^{2}] = [L]$. The fraction one half is a pure number and never disturbs the audit.',
@@ -791,7 +791,7 @@ export const lessonPf202: Lesson = {
       svg: pf2BSvg(640, 360, 'The conversion machine', [
         pf2BTxt(320, 36, 'The conversion machine', 17, cB.ink, 'middle', '700'),
         pf2BTxt(320, 58, 'newton to dyne, one base dimension at a time', 11, cB.tealInk),
-        pf2BTxt(320, 84, 'n2 = n1 x (M1/M2)^a x (L1/L2)^b x (T1/T2)^c', 11, cB.ink),
+        pf2BTxt(320, 84, 'n2 = n1 x (M1/M2)ᵃ x (L1/L2)ᵇ x (T1/T2)ᶜ', 11, cB.ink),
         pf2BTxt(62, 140, 'INPUT', 9, cB.amber),
         pf2BTxt(188, 140, 'MASS STATION', 9, cB.amber),
         pf2BTxt(316, 140, 'LENGTH STATION', 9, cB.amber),
@@ -801,16 +801,16 @@ export const lessonPf202: Lesson = {
         pf2BTxt(62, 180, 'n1 = 1 N', 13, cB.ink, 'middle', '700'),
         pf2BTxt(62, 202, 'in SI units', 9, cB.tealInk),
         pf2BBox(136, 152, 104, 68, cB.paper, cB.teal),
-        pf2BTxt(188, 176, '(M1/M2)^a', 11, cB.ink),
-        pf2BTxt(188, 202, '= 10^3', 15, cB.tealInk, 'middle', '700'),
+        pf2BTxt(188, 176, '(M1/M2)ᵃ', 11, cB.ink),
+        pf2BTxt(188, 202, '= 10³', 15, cB.tealInk, 'middle', '700'),
         pf2BBox(264, 152, 104, 68, cB.paper, cB.teal),
-        pf2BTxt(316, 176, '(L1/L2)^b', 11, cB.ink),
-        pf2BTxt(316, 202, '= 10^2', 15, cB.tealInk, 'middle', '700'),
+        pf2BTxt(316, 176, '(L1/L2)ᵇ', 11, cB.ink),
+        pf2BTxt(316, 202, '= 10²', 15, cB.tealInk, 'middle', '700'),
         pf2BBox(392, 152, 104, 68, cB.paper, cB.teal),
-        pf2BTxt(444, 176, '(T1/T2)^c', 11, cB.ink),
+        pf2BTxt(444, 176, '(T1/T2)ᶜ', 11, cB.ink),
         pf2BTxt(444, 202, '= 1', 15, cB.tealInk, 'middle', '700'),
         pf2BBox(520, 152, 104, 68, cB.panel2, cB.orange),
-        pf2BTxt(572, 180, 'n2 = 10^5', 13, cB.orange, 'middle', '700'),
+        pf2BTxt(572, 180, 'n2 = 10⁵', 13, cB.orange, 'middle', '700'),
         pf2BTxt(572, 202, 'dyne', 11, cB.ink),
         pf2BArrow(110, 186, 130, 186, cB.ink, 2),
         pf2BArrow(242, 186, 262, 186, cB.ink, 2),
@@ -823,19 +823,19 @@ export const lessonPf202: Lesson = {
         pf2BCircle(444, 244, 9, cB.panel2, cB.amber, 2),
         pf2BCircle(572, 244, 9, cB.panel2, cB.amber, 2),
         pf2BTxt(320, 300, 'the force itself never changes: only its numeric clothing does', 12, cB.tealInk),
-        pf2BTxt(320, 330, 'exponents from [F] = [M L T^-2]: a = 1, b = 1, c = -2', 11, cB.ink)
+        pf2BTxt(320, 330, 'exponents from [F] = [M L T⁻²]: a = 1, b = 1, c = -2', 11, cB.ink)
       ])
     },
     {
       kind: 'table',
-      caption: 'Classic conversions between SI and CGS. Each factor multiplies the SI numeric value to produce the CGS numeric value; divide by the same factor to travel the other way. Mind the density row: one g/cm^3 equals 1000 kg/m^3, so SI density numbers run a thousand times larger than their CGS counterparts.',
+      caption: 'Classic conversions between SI and CGS. Each factor multiplies the SI numeric value to produce the CGS numeric value; divide by the same factor to travel the other way. Mind the density row: one g/cm³ equals 1000 kg/m³, so SI density numbers run a thousand times larger than their CGS counterparts.',
       head: ['Quantity', 'Dimension formula', 'SI unit', 'CGS unit', 'Factor, SI to CGS'],
       rows: [
-        ['Force', '[M L T^-2]', 'newton', 'dyne', '10^5'],
-        ['Energy', '[M L^2 T^-2]', 'joule', 'erg', '10^7'],
-        ['Density', '[M L^-3]', 'kg/m^3', 'g/cm^3', '10^-3 (1 g/cm^3 = 1000 kg/m^3)'],
-        ['Acceleration', '[L T^-2]', 'm/s^2', 'cm/s^2', '10^2'],
-        ["Young's modulus", '[M L^-1 T^-2]', 'N/m^2', 'dyne/cm^2', '10']
+        ['Force', '[M L T⁻²]', 'newton', 'dyne', '10⁵'],
+        ['Energy', '[M L² T⁻²]', 'joule', 'erg', '10⁷'],
+        ['Density', '[M L⁻³]', 'kg/m³', 'g/cm³', '10⁻³ (1 g/cm³ = 1000 kg/m³)'],
+        ['Acceleration', '[L T⁻²]', 'm/s²', 'cm/s²', '10²'],
+        ["Young's modulus", '[M L⁻¹ T⁻²]', 'N/m²', 'dyne/cm²', '10']
       ]
     },
     { kind: 'heading', text: 'A New System of Units' },
@@ -886,10 +886,10 @@ export const lessonPf202: Lesson = {
     },
     {
       kind: 'figure',
-      caption: 'The homogeneity gate: every term of s = ut + (1/2)at^2 wears the same [L] badge.',
+      caption: 'The homogeneity gate: every term of s = ut + (1/2)at² wears the same [L] badge.',
       svg: pf2BSvg(620, 300, 'The homogeneity gate', [
         pf2BTxt(310, 30, 'The homogeneity gate', 16, cB.ink, 'middle', '700'),
-        pf2BTxt(310, 54, 's = ut + (1/2)at^2', 13, cB.tealInk),
+        pf2BTxt(310, 54, 's = ut + (1/2)at²', 13, cB.tealInk),
         pf2BTxt(68, 128, 'LHS', 9, cB.tealInk),
         pf2BTxt(180, 128, 'RHS TERM', 9, cB.tealInk),
         pf2BTxt(303, 128, 'RHS TERM', 9, cB.tealInk),
@@ -902,7 +902,7 @@ export const lessonPf202: Lesson = {
         pf2BBox(158, 178, 44, 22, cB.panel, cB.sep, 11),
         pf2BTxt(180, 194, '[L]', 12, cB.amber, 'middle', '700'),
         pf2BBox(248, 138, 110, 76, cB.paper, cB.teal),
-        pf2BTxt(303, 164, '(1/2)at^2', 13, cB.ink, 'middle', '700'),
+        pf2BTxt(303, 164, '(1/2)at²', 13, cB.ink, 'middle', '700'),
         pf2BBox(281, 178, 44, 22, cB.panel, cB.sep, 11),
         pf2BTxt(303, 194, '[L]', 12, cB.amber, 'middle', '700'),
         pf2BArrow(112, 176, 132, 176, cB.ink, 2),
@@ -940,32 +940,32 @@ export const lessonPf202: Lesson = {
         },
         {
           q: 'Using the master conversion formula, one newton equals how many dyne?',
-          options: ['10^3 dyne', '10^5 dyne', '10^7 dyne', '10^2 dyne'],
+          options: ['10³ dyne', '10⁵ dyne', '10⁷ dyne', '10² dyne'],
           answer: 1,
-          explain: 'Force has the dimension [M L T^-2], so the mass ratio contributes 10^3 and the length ratio contributes 10^2, while the shared second contributes nothing at all; the factors multiply to 10^5, giving a hundred thousand dyne per newton.'
+          explain: 'Force has the dimension [M L T⁻²], so the mass ratio contributes 10³ and the length ratio contributes 10², while the shared second contributes nothing at all; the factors multiply to 10⁵, giving a hundred thousand dyne per newton.'
         },
         {
-          q: 'The gravitational constant G has the CGS value 6.67 x 10^-8. What is its value in SI units?',
-          options: ['6.67 x 10^-11', '6.67 x 10^-5', '6.67 x 10^-8', '6.67 x 10^-14'],
+          q: 'The gravitational constant G has the CGS value 6.67 x 10⁻⁸. What is its value in SI units?',
+          options: ['6.67 x 10⁻¹¹', '6.67 x 10⁻⁵', '6.67 x 10⁻⁸', '6.67 x 10⁻¹⁴'],
           answer: 0,
-          explain: 'With [G] = [M^-1 L^3 T^-2], the mass factor is (10^-3)^-1 = 10^3 and the length factor is (10^-2)^3 = 10^-6; applied to the CGS value these give 6.67 x 10^-8 x 10^3 x 10^-6, which lands on 6.67 x 10^-11 in SI units.'
+          explain: 'With [G] = [M⁻¹ L³ T⁻²], the mass factor is (10⁻³)⁻¹ = 10³ and the length factor is (10⁻²)³ = 10⁻⁶; applied to the CGS value these give 6.67 x 10⁻⁸ x 10³ x 10⁻⁶, which lands on 6.67 x 10⁻¹¹ in SI units.'
         },
         {
           q: 'One square centimetre is equal to how many square metres?',
-          options: ['10^-2 m^2', '10^-3 m^2', '10^-4 m^2', '10^-6 m^2'],
+          options: ['10⁻² m²', '10⁻³ m²', '10⁻⁴ m²', '10⁻⁶ m²'],
           answer: 2,
-          explain: 'The linear factor between centimetre and metre is 10^-2, and area squares it because both length and width shrink: one square centimetre is therefore 10^-4 square metres, and answering 10^-2 forgets that exponents land on conversion factors.'
+          explain: 'The linear factor between centimetre and metre is 10⁻², and area squares it because both length and width shrink: one square centimetre is therefore 10⁻⁴ square metres, and answering 10⁻² forgets that exponents land on conversion factors.'
         },
         {
           q: 'In a system whose mass unit is alpha kg, whose length unit is beta m and whose time unit is gamma s, one calorie, worth 4.2 J in SI, carries which numeric value?',
           options: [
-            '4.2 alpha^-1 beta^-2 gamma^2',
-            '4.2 alpha beta^2 gamma^-2',
-            '4.2 alpha^-1 beta^-2 gamma^-2',
-            '4.2 alpha^-2 beta^-1 gamma^2'
+            '4.2 alpha⁻¹ beta⁻² gamma²',
+            '4.2 alpha beta² gamma⁻²',
+            '4.2 alpha⁻¹ beta⁻² gamma⁻²',
+            '4.2 alpha⁻² beta⁻¹ gamma²'
           ],
           answer: 0,
-          explain: 'Energy carries [M L^2 T^-2], so the master formula gives n2 = n1 (M1/M2)^1 (L1/L2)^2 (T1/T2)^-2 = 4.2 alpha^-1 beta^-2 gamma^2; the negative time exponent is exactly what puts gamma squared on top of the fraction.'
+          explain: 'Energy carries [M L² T⁻²], so the master formula gives n2 = n1 (M1/M2)¹ (L1/L2)² (T1/T2)⁻² = 4.2 alpha⁻¹ beta⁻² gamma²; the negative time exponent is exactly what puts gamma squared on top of the fraction.'
         }
       ]
     },
@@ -1018,7 +1018,7 @@ export const lessonPf202: Lesson = {
               answer: 'One joule equals $n_2 = 10^{7}$ erg: the erg is the smaller unit, so it takes ten million of them to match a single joule.'
             },
             {
-              q: 'The density of water is 1 g/cm^3 in CGS units. Convert this value into SI units using the dimensional method.',
+              q: 'The density of water is 1 g/cm³ in CGS units. Convert this value into SI units using the dimensional method.',
               solution: [
                 'Write the dimension formula: density carries $[\\rho] = [M L^{-3}]$, so the machine runs with $a = 1$ and $b = -3$, and time plays no part in the conversion.',
                 'Fix the systems: system one is CGS and system two is SI, so $\\frac{M_1}{M_2} = 10^{-3}$ because a gram is a thousandth of a kilogram, and $\\frac{L_1}{L_2} = 10^{-2}$ because a centimetre is a hundredth of a metre.',
@@ -1027,7 +1027,7 @@ export const lessonPf202: Lesson = {
                 'Notice the direction: although both individual ratios are smaller than one, the cubed length ratio pushes the number up, because its exponent is negative.',
                 'Sanity check against the table in this lesson: the density row lists the factor ten to the minus three for the SI-to-CGS direction, which is exactly the reciprocal of the factor used here.'
               ],
-              answer: 'Water has the SI density $n_2 = 10^{3}$, that is, 1000 kg/m^3, a thousand times the CGS number.'
+              answer: 'Water has the SI density $n_2 = 10^{3}$, that is, 1000 kg/m³, a thousand times the CGS number.'
             }
           ]
         },
@@ -1035,7 +1035,7 @@ export const lessonPf202: Lesson = {
           level: 'L3',
           questions: [
             {
-              q: "Young's modulus of steel is 2 x 10^11 N/m^2. Convert this value into dyne/cm^2, the corresponding CGS unit.",
+              q: "Young's modulus of steel is 2 x 10¹¹ N/m². Convert this value into dyne/cm², the corresponding CGS unit.",
               solution: [
                 "Write the dimension formula: Young's modulus has the same dimension as pressure, $[Y] = [M L^{-1} T^{-2}]$, so the machine runs with $a = 1$, $b = -1$ and $c = -2$.",
                 'Fix the systems: system one is SI and system two is CGS, so $\\frac{M_1}{M_2} = 10^{3}$, $\\frac{L_1}{L_2} = 10^{2}$ and the time ratio is one.',
@@ -1044,10 +1044,10 @@ export const lessonPf202: Lesson = {
                 'See the competition at work: the mass entry tries to grow the number by three orders while the inverted length entry shaves off two, leaving a net factor of ten.',
                 'Every quantity with this dimension formula converts across the same two systems with the same factor of ten, which is why the table lists it once for all of them.'
               ],
-              answer: "Young's modulus of steel is $n_2 = 2 \\times 10^{12}$ dyne/cm^2; the conversion factor from N/m^2 to dyne/cm^2 is ten."
+              answer: "Young's modulus of steel is $n_2 = 2 \\times 10^{12}$ dyne/cm²; the conversion factor from N/m² to dyne/cm² is ten."
             },
             {
-              q: 'A force is quoted in a CGS textbook as 10^5 dyne. Use the dimensional method to express the same force in newtons.',
+              q: 'A force is quoted in a CGS textbook as 10⁵ dyne. Use the dimensional method to express the same force in newtons.',
               solution: [
                 'Write the dimension formula: force carries $[F] = [M L T^{-2}]$, so the machine needs the exponents $a = 1$, $b = 1$ and $c = -2$.',
                 'Fix the systems: system one is CGS and system two is SI, so $\\frac{M_1}{M_2} = 10^{-3}$ and $\\frac{L_1}{L_2} = 10^{-2}$, with the time ratio equal to one because the second is shared.',
@@ -1059,22 +1059,22 @@ export const lessonPf202: Lesson = {
               answer: 'The force is $n_2 = 1$ newton: ten to the five dyne and one newton are the same force wearing two different numeric coats.',
               figures: [
                 {
-                  caption: 'The dyne ladder: climbing down from 10^5 dyne to 1 N by stripping 10^3 at the mass step and 10^2 at the length step.',
+                  caption: 'The dyne ladder: climbing down from 10⁵ dyne to 1 N by stripping 10³ at the mass step and 10² at the length step.',
                   svg: pf2BSvg(520, 190, 'The dyne ladder', [
                     pf2BTxt(260, 24, 'The dyne ladder', 14, cB.ink, 'middle', '700'),
-                    pf2BTxt(260, 44, 'CGS to SI: strip 10^3 at the mass step, 10^2 at the length step', 10, cB.tealInk),
+                    pf2BTxt(260, 44, 'CGS to SI: strip 10³ at the mass step, 10² at the length step', 10, cB.tealInk),
                     pf2BTxt(67, 62, 'CGS VALUE', 9, cB.amber),
                     pf2BTxt(192, 62, 'MASS STEP', 9, cB.amber),
                     pf2BTxt(310, 62, 'LENGTH STEP', 9, cB.amber),
                     pf2BTxt(438, 62, 'SI VALUE', 9, cB.amber),
                     pf2BBox(14, 72, 106, 62, cB.panel, cB.amber),
-                    pf2BTxt(67, 96, '10^5 dyne', 13, cB.ink, 'middle', '700'),
+                    pf2BTxt(67, 96, '10⁵ dyne', 13, cB.ink, 'middle', '700'),
                     pf2BTxt(67, 120, 'start', 10, cB.tealInk),
                     pf2BBox(146, 72, 92, 62, cB.paper, cB.teal),
-                    pf2BTxt(192, 96, '/ 10^3', 14, cB.tealInk, 'middle', '700'),
+                    pf2BTxt(192, 96, '/ 10³', 14, cB.tealInk, 'middle', '700'),
                     pf2BTxt(192, 120, 'grams to kg', 10, cB.ink),
                     pf2BBox(264, 72, 92, 62, cB.paper, cB.teal),
-                    pf2BTxt(310, 96, '/ 10^2', 14, cB.tealInk, 'middle', '700'),
+                    pf2BTxt(310, 96, '/ 10²', 14, cB.tealInk, 'middle', '700'),
                     pf2BTxt(310, 120, 'cm to m', 10, cB.ink),
                     pf2BBox(382, 72, 112, 62, cB.panel2, cB.orange),
                     pf2BTxt(438, 96, '1 N', 14, cB.orange, 'middle', '700'),
@@ -1082,7 +1082,7 @@ export const lessonPf202: Lesson = {
                     pf2BArrow(122, 103, 142, 103, cB.ink, 2),
                     pf2BArrow(240, 103, 260, 103, cB.ink, 2),
                     pf2BArrow(358, 103, 378, 103, cB.ink, 2),
-                    pf2BTxt(260, 164, 'the second is shared, so time contributes nothing: 10^5 x 10^-3 x 10^-2 = 1', 10, cB.tealInk)
+                    pf2BTxt(260, 164, 'the second is shared, so time contributes nothing: 10⁵ x 10⁻³ x 10⁻² = 1', 10, cB.tealInk)
                   ])
                 }
               ]
@@ -1105,7 +1105,7 @@ export const lessonPf202: Lesson = {
               answer: 'One square metre is $n_2 = 10^{4}$ square centimetres: ten thousand of the little squares fit inside the big one.',
               figures: [
                 {
-                  caption: 'Tiling one square metre: ten drawn rows of ten tiles, each tile worth one hundred square centimetres, so the full count of little squares comes to 10^4 cm^2.',
+                  caption: 'Tiling one square metre: ten drawn rows of ten tiles, each tile worth one hundred square centimetres, so the full count of little squares comes to 10⁴ cm².',
                   svg: pf2BSvg(520, 190, 'One square metre tiled with square centimetres', [
                     pf2BTxt(260, 22, 'Tiling one square metre', 13, cB.ink, 'middle', '700'),
                     pf2BBox(30, 34, 130, 130, cB.paper, cB.ink, 0),
@@ -1132,8 +1132,8 @@ export const lessonPf202: Lesson = {
                     pf2BTxt(95, 178, 'one side = 1 m = 100 cm', 10, cB.tealInk),
                     pf2BTxt(205, 62, 'side of the square: 100 cm', 12, cB.ink, 'start'),
                     pf2BTxt(205, 88, 'drawn tiles: 10 rows x 10 columns', 12, cB.ink, 'start'),
-                    pf2BTxt(205, 114, 'each drawn tile: 100 cm^2', 12, cB.ink, 'start'),
-                    pf2BTxt(205, 140, 'total: 100 tiles x 100 cm^2 = 10^4 cm^2', 12, cB.green, 'start', '700')
+                    pf2BTxt(205, 114, 'each drawn tile: 100 cm²', 12, cB.ink, 'start'),
+                    pf2BTxt(205, 140, 'total: 100 tiles x 100 cm² = 10⁴ cm²', 12, cB.green, 'start', '700')
                   ])
                 }
               ]
@@ -1197,7 +1197,7 @@ export const lessonPf202: Lesson = {
               answer: 'Both sides carry $[L T^{-1}]$, so the escape-speed relation is dimensionally homogeneous and passes the gate.'
             },
             {
-              q: 'A student converting G from CGS to SI reports the value 6.67 x 10^-5, explaining that only the mass factor (10^-3)^-1 = 10^3 was applied to the CGS value 6.67 x 10^-8. Diagnose the slip and give the correct SI value.',
+              q: 'A student converting G from CGS to SI reports the value 6.67 x 10⁻⁵, explaining that only the mass factor (10⁻³)⁻¹ = 10³ was applied to the CGS value 6.67 x 10⁻⁸. Diagnose the slip and give the correct SI value.',
               solution: [
                 'Reconstruct what the machine demands: the dimension $[G] = [M^{-1} L^{3} T^{-2}]$ calls for two factors, one from the mass ratio and one from the length ratio, and the student supplied only the first.',
                 'Check the step that was done properly: the mass ratio is $\\frac{M_1}{M_2} = 10^{-3}$ going from CGS to SI, and with $a = -1$ it indeed contributes $\\left(10^{-3}\\right)^{-1} = 10^{3}$.',
@@ -2111,7 +2111,7 @@ export const lessonPf204: Lesson = {
                   caption: 'Error tree for the g-chain: the length link gives 1% and the squared period link gives 2 x 0.5%, totalling 2%.',
                   svg: pf2DSvg(520, 210, 'Error tree for the pendulum g formula with a length link of 1 percent and a squared period link of 2 x 0.5 percent totalling 2 percent', [
                     pf2DBox(130, 12, 260, 36, cD.panel, cD.orange),
-                    pf2DTxt(260, 35, 'g = 4 pi^2 l / T^2', 13, cD.ink),
+                    pf2DTxt(260, 35, 'g = 4 pi² l / T²', 13, cD.ink),
                     pf2DBox(40, 82, 130, 34, cD.faint, cD.tealInk),
                     pf2DTxt(105, 104, 'l: 1%', 13, cD.tealInk),
                     pf2DBox(310, 82, 170, 34, cD.panel2, cD.amber),
@@ -2270,14 +2270,14 @@ export const lessonPf205: Lesson = {
       { label: 'Equate the time powers', formula: 'T: \\quad -2z = 1 \\implies z = -\\tfrac{1}{2}', explanation: 'Gravity must sit in the denominator: stronger gravity makes quicker swings, and the badge forces the square root: the exponent $-\\frac{1}{2}$ is gravity sitting under a root in the denominator, written in the gate’s own language.' },
       { label: 'Equate the length powers and assemble', formula: 'L: \\quad y + z = 0 \\implies y = \\tfrac{1}{2}, \\qquad T = K\\sqrt{\\frac{l}{g}}', explanation: 'With $z = -\\frac{1}{2}$, the length balance forces $y = \\frac{1}{2}$, and the period takes its final shape — proportional to the square root of the length. The ladder is complete: three rungs of equating, one rung of assembling.' },
     ], result: 'The exponents are $x = 0$, $y = \\frac{1}{2}$, $z = -\\frac{1}{2}$, so $T = K\\sqrt{l/g}$ — the period depends on length and gravity only, and the mass of the bob never enters — the three exponents that every pendulum clock ever built silently comments on.' },
-    { kind: 'figure', caption: 'Rayleigh’s ladder for the pendulum: the assumed form $T = K\\, m^{x} l^{y} g^{z}$ forces $x = 0$, $y = \\frac{1}{2}$, $z = -\\frac{1}{2}$, giving $T = K\\sqrt{l/g}$ and $T = 2.006\\ \\text{s}$ for a one-metre pendulum.', svg: pf2ESvg(620, 400, 'Pendulum derivation ladder: from T = K m^x l^y g^z through the exponent equations to T = K sqrt(l/g) and 2.006 seconds', [
+    { kind: 'figure', caption: 'Rayleigh’s ladder for the pendulum: the assumed form $T = K\\, m^{x} l^{y} g^{z}$ forces $x = 0$, $y = \\frac{1}{2}$, $z = -\\frac{1}{2}$, giving $T = K\\sqrt{l/g}$ and $T = 2.006\\ \\text{s}$ for a one-metre pendulum.', svg: pf2ESvg(620, 400, 'Pendulum derivation ladder: from T = K mˣ lʸ gᶻ through the exponent equations to T = K sqrt(l/g) and 2.006 seconds', [
       pf2ETxt(250, 26, 'The Pendulum Ladder', 16.5, cE.tealInk, 'middle', '700'),
       pf2ETxt(250, 46, 'Rayleigh’s method: assume, then equate exponents', 11, cE.ink, 'middle'),
       pf2ELine(88, 58, 88, 386, cE.sep, 4),
       pf2ELine(412, 58, 412, 386, cE.sep, 4),
       // rung 1 — the assumption
       pf2EBox(104, 60, 292, 34, cE.paper, cE.tealInk, 6),
-      pf2ETxt(250, 82, 'T = K m^x l^y g^z', 13.5, cE.ink, 'middle', '700'),
+      pf2ETxt(250, 82, 'T = K mˣ lʸ gᶻ', 13.5, cE.ink, 'middle', '700'),
       pf2EArrow(250, 96, 250, 112, cE.mid, 2.5),
       // rung 2 — the badge equation
       pf2EBox(104, 114, 292, 34, cE.panel, cE.tealInk, 6),
@@ -2394,12 +2394,12 @@ export const lessonPf205: Lesson = {
         { q: 'Which is admissible in a physical equation: $\\sin(\\omega t)$ or $\\sin(\\omega)$? Give the reason in terms of badges.', solution: ['Take the badge of angular velocity: $[\\omega] = [T^{-1}]$.', 'Check the product $\\omega t$: $[T^{-1}][T]$ is dimensionless — the sine receives a pure number. Admissible.', 'Now, check $\\omega$ alone: it wears $[T^{-1}]$, and a function argument must be dimensionless.', 'So, $\\sin(\\omega)$ is suspicious — a time is missing from the connection.', 'Hence only $\\sin(\\omega t)$ may stand; the argument rule is a gate inside the gate, catching the error before any physics is done.'], answer: '$\\sin(\\omega t)$ only — its argument is dimensionless' },
       ] },
       { level: 'L5', questions: [
-        { q: 'Derive the period of a mass $m$ on a spring of constant $k$ (with $[k] = [M T^{-2}]$) by Rayleigh’s method, presenting the exponent balance.', solution: ['Assume the general form $T = K\\, m^{x} k^{y}$ with a dimensionless $K$.', 'Badge both sides: $[T] = [M^{0}L^{0}T^{1}]$ and $[m^{x}k^{y}] = [M^{x+y}T^{-2y}]$.', 'Equate the mass powers: $x + y = 0$.', 'Now, equate the time powers: $-2y = 1$, so $y = -\\frac{1}{2}$ and then $x = \\frac{1}{2}$ — the table below lays out the balance.', 'Hence $T = K\\, m^{1/2}k^{-1/2} = K\\sqrt{m/k}$ — the two rungs of the table pinned both exponents between them.'], answer: '$x = \\frac{1}{2}$ and $y = -\\frac{1}{2}$, so $T = K\\sqrt{m/k}$', figures: [{ caption: 'Exponent-balance table for the spring derivation: the mass row forces $x + y = 0$, the time row forces $-2y = 1$, and together they pin $x = \\frac{1}{2}$ and $y = -\\frac{1}{2}$.', svg: pf2ESvg(560, 190, 'Exponent balance table for the spring derivation T = K m^x k^y', [
-          pf2ETxt(280, 24, 'Exponent balance: T = K m^x k^y', 13, cE.tealInk, 'middle', '700'),
+        { q: 'Derive the period of a mass $m$ on a spring of constant $k$ (with $[k] = [M T^{-2}]$) by Rayleigh’s method, presenting the exponent balance.', solution: ['Assume the general form $T = K\\, m^{x} k^{y}$ with a dimensionless $K$.', 'Badge both sides: $[T] = [M^{0}L^{0}T^{1}]$ and $[m^{x}k^{y}] = [M^{x+y}T^{-2y}]$.', 'Equate the mass powers: $x + y = 0$.', 'Now, equate the time powers: $-2y = 1$, so $y = -\\frac{1}{2}$ and then $x = \\frac{1}{2}$ — the table below lays out the balance.', 'Hence $T = K\\, m^{1/2}k^{-1/2} = K\\sqrt{m/k}$ — the two rungs of the table pinned both exponents between them.'], answer: '$x = \\frac{1}{2}$ and $y = -\\frac{1}{2}$, so $T = K\\sqrt{m/k}$', figures: [{ caption: 'Exponent-balance table for the spring derivation: the mass row forces $x + y = 0$, the time row forces $-2y = 1$, and together they pin $x = \\frac{1}{2}$ and $y = -\\frac{1}{2}$.', svg: pf2ESvg(560, 190, 'Exponent balance table for the spring derivation T = K mˣ kʸ', [
+          pf2ETxt(280, 24, 'Exponent balance: T = K mˣ kʸ', 13, cE.tealInk, 'middle', '700'),
           pf2EBox(40, 40, 480, 26, cE.panel, cE.amber, 4),
           pf2ETxt(105, 58, 'power', 11, cE.amber, 'middle', '700'),
-          pf2ETxt(225, 58, 'from m^x', 11, cE.amber, 'middle', '700'),
-          pf2ETxt(335, 58, 'from k^y', 11, cE.amber, 'middle', '700'),
+          pf2ETxt(225, 58, 'from mˣ', 11, cE.amber, 'middle', '700'),
+          pf2ETxt(335, 58, 'from kʸ', 11, cE.amber, 'middle', '700'),
           pf2ETxt(455, 58, 'balance', 11, cE.amber, 'middle', '700'),
           pf2EBox(40, 68, 480, 34, cE.paper, cE.sep, 4),
           pf2ETxt(105, 90, 'M', 12, cE.ink, 'middle', '700'),

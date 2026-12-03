@@ -11,7 +11,7 @@ function dld2RMegaSvg(): string {
   const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
   const seats = [
-    { x: 11, tag: 'SEAT 2.1', title: 'The Axioms', kw: ['postulates P1-P6', 'NOT·AND·OR order', '2^(2^n) census'] },
+    { x: 11, tag: 'SEAT 2.1', title: 'The Axioms', kw: ['postulates P1-P6', 'NOT·AND·OR order', 'double-exponential census'] },
     { x: 147, tag: 'SEAT 2.2', title: 'The Theorems', kw: ['ladder T1-T6', 'duality mirror', 'De Morgan T5'] },
     { x: 283, tag: 'SEAT 2.3', title: 'The Forms', kw: ['minterms m_i', 'maxterms M_i', 'Sigma/Pi lists'] },
     { x: 419, tag: 'SEAT 2.4', title: 'The Gates', kw: ['16 functions', 'NAND/NOR logic', 'TTL ECL CMOS'] },
@@ -53,7 +53,7 @@ function dld2RMegaSvg(): string {
   p.push(`<text x="340" y="243" font-size="12" font-weight="600" fill="${accent2}" text-anchor="middle" ${halo}>De Morgan rides the bubbles</text>`)
   p.push(`<text x="14" y="268" font-size="12" fill="${muted}" ${halo}>Solid arrows carry each seat's gift to the next; the dashed arc is the unit's deepest shortcut:</text>`)
   p.push(`<text x="14" y="285" font-size="12" fill="${muted}" ${halo}>T5's (xy)' = x' + y' is the engine inside every NAND bubble — and the K-maps of chapter 3 eat the Sigma-lists.</text>`)
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-label="The Unit 2 mega-map: four seat boxes left to right — 2.1 The Axioms with postulates P1-P6, NOT-AND-OR order and the 2^(2^n) census; 2.2 The Theorems with ladder T1-T6, the duality mirror and De Morgan T5; 2.3 The Forms with minterms m_i, maxterms M_i and Sigma/Pi lists; 2.4 The Gates with the 16 functions, NAND/NOR logic and the TTL ECL CMOS families — with arrows labeled postulates prove the theorem ladder, De Morgan ties m_i to M_i', Sigma-lists price the gate networks, and K-maps eat Sigma-lists into a dashed Chapter 3 Minimization box, plus a dashed arc from seat 2.2 to seat 2.4 labeled De Morgan rides the bubbles." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-label="The Unit 2 mega-map: four seat boxes left to right — 2.1 The Axioms with postulates P1-P6, NOT-AND-OR order and the double-exponential census; 2.2 The Theorems with ladder T1-T6, the duality mirror and De Morgan T5; 2.3 The Forms with minterms m_i, maxterms M_i and Sigma/Pi lists; 2.4 The Gates with the 16 functions, NAND/NOR logic and the TTL ECL CMOS families — with arrows labeled postulates prove the theorem ladder, De Morgan ties m_i to M_i', Sigma-lists price the gate networks, and K-maps eat Sigma-lists into a dashed Chapter 3 Minimization box, plus a dashed arc from seat 2.2 to seat 2.4 labeled De Morgan rides the bubbles." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
 }
 
 export const blocks2Ra: Block[] = [

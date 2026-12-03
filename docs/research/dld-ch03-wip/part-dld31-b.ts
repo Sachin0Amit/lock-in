@@ -108,7 +108,7 @@ export const blocks31b: Block[] = [
     title: 'Reading a Karnaugh map (the three-variable procedure)',
     lines: [
       { code: 'place: mark a 1 in each cell of Sigma-list, 0 elsewhere', note: 'the map is the truth table folded' },
-      { code: 'grow: for every 1, find the maximal rectangle of 1s containing it', note: 'rectangles of 2^k cells only; wraparound counts' },
+      { code: 'grow: for every 1, find the maximal rectangle of 1s containing it', note: 'rectangles of 2ᵏ cells only; wraparound counts' },
       { code: 'list: collect the distinct maximal rectangles — the prime implicants', note: 'each is a candidate product term' },
       { code: 'mark: for each 1, count the prime implicants that cover it', note: 'a count of 1 means: private property' },
       { code: 'ship: take every prime implicant that owns a private 1 (essential)', note: 'these terms are forced' },

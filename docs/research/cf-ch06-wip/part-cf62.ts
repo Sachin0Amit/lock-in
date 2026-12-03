@@ -253,7 +253,7 @@ function cf62AnatomySvg(): string {
   s.push(`<line x1="90" y1="146" x2="90" y2="150" stroke="${c62.struct}" stroke-width="1.6"/>`)
   s.push(`<line x1="470" y1="146" x2="470" y2="150" stroke="${c62.struct}" stroke-width="1.6"/>`)
   s.push(cf62T(280, 166, 10, c62.ink, 'middle', '4 octets x 8 bits = 32 bits', true))
-  s.push(cf62T(280, 186, 9.5, c62.tealInk, 'middle', 'space: 2^32 = 4,294,967,296 - just under 4.3 billion, and not enough'))
+  s.push(cf62T(280, 186, 9.5, c62.tealInk, 'middle', 'space: 2³² = 4,294,967,296 - just under 4.3 billion, and not enough'))
   /* IPv6 panel */
   s.push(cf62T(380, 216, 11, c62.ink, 'middle', 'IPv6 - 128 bits in eight colon-separated hex groups', true))
   const v6vals = ['2001', 'CDBA', '0000', '0000', '0000', '0000', '3257', '9652']
@@ -270,9 +270,9 @@ function cf62AnatomySvg(): string {
   s.push(`<line x1="60" y1="292" x2="60" y2="296" stroke="${c62.teal}" stroke-width="1.6"/>`)
   s.push(`<line x1="656" y1="292" x2="656" y2="296" stroke="${c62.teal}" stroke-width="1.6"/>`)
   s.push(cf62T(358, 312, 10, c62.ink, 'middle', '8 groups x 16 bits = 128 bits', true))
-  s.push(cf62T(358, 332, 9.5, c62.tealInk, 'middle', 'space: 2^128 ~ 3.4 x 10^38 - enough to number every device many times over'))
+  s.push(cf62T(358, 332, 9.5, c62.tealInk, 'middle', 'space: 2¹²⁸ ~ 3.4 x 10³⁸ - enough to number every device many times over'))
   s.push(`<rect x="16" y="348" width="${W - 32}" height="34" rx="8" fill="${c62.panelB}" stroke="${c62.conn}" stroke-width="2"/>`)
-  s.push(cf62T(W / 2, 369, 9.5, c62.ink, 'middle', 'the census grew from 2^32 = 4,294,967,296 to 2^128 ~ 3.4 x 10^38 - a ratio of 2^96 ~ 7.9 x 10^28 to one'))
+  s.push(cf62T(W / 2, 369, 9.5, c62.ink, 'middle', 'the census grew from 2³² = 4,294,967,296 to 2¹²⁸ ~ 3.4 x 10³⁸ - a ratio of 2⁹⁶ ~ 7.9 x 10²⁸ to one'))
   s.push('</svg>')
   return s.join('')
 }
@@ -337,16 +337,16 @@ function cf62SolSpaceSvg(): string {
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f62}" role="img" aria-label="The address-space comparison, drawn honestly: a short amber bar for IPv4 labelled 2 to the 32 equals 4,294,967,296 addresses, and a full-width teal bar for IPv6 labelled 2 to the 128, about 3.4 times 10 to the 38. A note above the bottom bar admits that to true scale the IPv6 bar would be 2 to the 96, about 7.9 times 10 to the 28, times longer than the IPv4 bar - no page could hold it. The bottom bar prints the ratio again: 2 to the 128 divided by 2 to the 32 equals 2 to the 96.">`)
   s.push(cf62T(W / 2, 22, 11, c62.teal, 'middle', 'THE ADDRESS-SPACE COMPARISON - HONEST SCALE', true))
-  s.push(cf62T(60, 66, 10.5, c62.ink, 'start', 'IPv4: 2^32', true))
+  s.push(cf62T(60, 66, 10.5, c62.ink, 'start', 'IPv4: 2³²', true))
   s.push(`<rect x="170" y="52" width="80" height="20" rx="3" fill="${c62.conn}"/>`)
   s.push(cf62T(260, 66, 9.5, c62.tealInk, 'start', '4,294,967,296 addresses - just under 4.3 billion'))
   s.push(cf62T(170, 88, 9, c62.tealInk, 'start', '32 bits of census'))
-  s.push(cf62T(60, 108, 10.5, c62.ink, 'start', 'IPv6: 2^128', true))
+  s.push(cf62T(60, 108, 10.5, c62.ink, 'start', 'IPv6: 2¹²⁸', true))
   s.push(`<rect x="170" y="94" width="570" height="20" rx="3" fill="${c62.teal}"/>`)
-  s.push(cf62T(455, 108, 9.5, c62.white, 'middle', '2^128 ~ 3.4 x 10^38 addresses', true))
-  s.push(cf62T(W / 2, 140, 9.5, c62.tealInk, 'middle', 'to true scale the IPv6 bar would be 2^96 ~ 7.9 x 10^28 times longer than the IPv4 bar - no page could hold it'))
+  s.push(cf62T(455, 108, 9.5, c62.white, 'middle', '2¹²⁸ ~ 3.4 x 10³⁸ addresses', true))
+  s.push(cf62T(W / 2, 140, 9.5, c62.tealInk, 'middle', 'to true scale the IPv6 bar would be 2⁹⁶ ~ 7.9 x 10²⁸ times longer than the IPv4 bar - no page could hold it'))
   s.push(`<rect x="16" y="160" width="${W - 32}" height="30" rx="8" fill="${c62.panelB}" stroke="${c62.conn}" stroke-width="2"/>`)
-  s.push(cf62T(W / 2, 179, 9.5, c62.ink, 'middle', 'the ratio: 2^128 / 2^32 = 2^96 ~ 7.9 x 10^28 IPv6 addresses for every IPv4 address'))
+  s.push(cf62T(W / 2, 179, 9.5, c62.ink, 'middle', 'the ratio: 2¹²⁸ / 2³² = 2⁹⁶ ~ 7.9 x 10²⁸ IPv6 addresses for every IPv4 address'))
   s.push('</svg>')
   return s.join('')
 }
@@ -581,7 +581,7 @@ export const lesson62: Lesson = {
     { kind: 'heading', text: 'IP Addresses: The House Numbers of the Internet' },
     { kind: 'para', text: 'A treaty needs addresses. If every member network is a city, the treaty\'s first clause must be a street-numbering scheme that works in all of them at once - because a packet leaving your laptop in one city must carry a destination that a router in another city can read without asking questions. That scheme is the IP address, and the simplest way to hold it is the house-address analogy: the network part of the address is the street, saying WHICH network the destination lives on; the host part is the house number, saying WHICH machine on that street it is. Routers between networks read mostly the street; the final router on the destination street reads the house number.' },
     { kind: 'callout', tone: 'definition', title: 'Definition — IP address', text: '**An IP address** is said to be the number that identifies a network connection on the Internet, written so that part of it names the network and part names the host on that network. Symbolically: address = (network part, host part), and the boundary between the two is what the routers of the world agree it is for that address. Version 4 of the scheme writes 32 bits; version 6 writes 128.' },
-    { kind: 'figure', caption: 'The two address anatomies side by side. IPv4: the example 192.168.0.178 as four dot-separated octets, each 8 bits and each running 0 to 255 - a bracket sums them to 4 x 8 = 32 bits, and the space line prints the census 2^32 = 4,294,967,296, just under 4.3 billion and not enough. IPv6: the example 2001:CDBA:0000:0000:0000:0000:3257:9652 as eight colon-separated hex groups of 16 bits - 8 x 16 = 128 bits, with a space of 2^128, about 3.4 x 10^38. The bottom bar prints the ratio of the two spaces: 2^96, about 7.9 x 10^28 to one.', svg: cf62AnatomySvg() },
+    { kind: 'figure', caption: 'The two address anatomies side by side. IPv4: the example 192.168.0.178 as four dot-separated octets, each 8 bits and each running 0 to 255 - a bracket sums them to 4 x 8 = 32 bits, and the space line prints the census 2³² = 4,294,967,296, just under 4.3 billion and not enough. IPv6: the example 2001:CDBA:0000:0000:0000:0000:3257:9652 as eight colon-separated hex groups of 16 bits - 8 x 16 = 128 bits, with a space of 2¹²⁸, about 3.4 x 10³⁸. The bottom bar prints the ratio of the two spaces: 2⁹⁶, about 7.9 x 10²⁸ to one.', svg: cf62AnatomySvg() },
     { kind: 'para', text: 'Take IPv4 apart slowly, because every examination board in this subject has asked for it. The 32 bits are written as FOUR numbers - octets, from the Latin for eight - separated by dots: 192.168.0.178 is the worked example this lesson carries. Each octet holds 8 of the bits, and 8 bits can make $2^{8} = 256$ different values, so every octet runs from 0 to 255 - never 256, never more. Four octets of eight bits give 4 x 8 = 32 bits in all, and three dots do the separating. That is the whole written form; read it as four small numbers and you can check any IPv4 address for legality in your head.' },
     { kind: 'equation', latex: 'N_{\\text{IPv4}} = 2^{32} = 4{,}294{,}967{,}296 \\approx 4.3 \\times 10^{9} \\tag{1}', note: 'The IPv4 census: a 32-bit address offers two choices per bit, so the count of distinct addresses is $2^{32}$ - four billion, two hundred ninety-four million, nine hundred sixty-seven thousand, two hundred ninety-six: just under 4.3 billion.' },
     { kind: 'example', title: 'Illustration 3. The octet run on the worked example 192.168.0.178: verify the form, the ranges and the bit count.', steps: [
@@ -597,7 +597,7 @@ export const lesson62: Lesson = {
       'So, expand the power: $2^{32} = 4{,}294{,}967{,}296$ addresses - four billion two hundred ninety-four million nine hundred sixty-seven thousand two hundred ninety-six.',
       'Now, set it against the round figure: $4.3 \\times 10^{9} = 4{,}300{,}000{,}000$, and the space falls short by 4,300,000,000 - 4,294,967,296 = 5,032,704.',
       'Hence the IPv4 space is 4,294,967,296 addresses - just under 4.3 billion, and not enough for the world\'s devices.',
-    ], answer: 'Hence 2^32 = 4,294,967,296 addresses, just under 4.3 billion - short by 5,032,704, and not enough' },
+    ], answer: 'Hence 2³² = 4,294,967,296 addresses, just under 4.3 billion - short by 5,032,704, and not enough' },
     { kind: 'para', text: 'IPv6 widens the street. The address grows to 128 bits, written as EIGHT groups of four hexadecimal digits separated by colons; the worked example is 2001:CDBA:0000:0000:0000:0000:3257:9652. Each group carries 16 bits (four hex digits, since one hex digit is exactly 4 bits), so the count is 8 x 16 = 128 bits, and the whole address is 32 hex digits joined by seven colons. Hexadecimal - base 16, digits 0-9 and A-F - is used because it maps cleanly onto bits: every four bits become exactly one digit, never a fraction left over.' },
     { kind: 'equation', latex: 'N_{\\text{IPv6}} = 2^{128} \\approx 3.4 \\times 10^{38} \\tag{2}', note: 'The IPv6 census: 128 bits give $2^{128}$ addresses - about 3.4 times ten to the 38, a number so far beyond need that the familiar shortage problem dissolves.' },
     { kind: 'example', title: 'Illustration 5. The IPv6 anatomy run on 2001:CDBA:0000:0000:0000:0000:3257:9652: verify the groups, the digits and the width.', steps: [
@@ -616,8 +616,8 @@ export const lesson62: Lesson = {
     ], result: 'Hence IPv4 offers $2^{32} = 4{,}294{,}967{,}296$ addresses, IPv6 offers $2^{128} \\approx 3.4 \\times 10^{38}$, and the second space is $2^{96} \\approx 7.9 \\times 10^{28}$ times the first.' },
     { kind: 'terms', items: [
       { term: 'IP address', def: 'the number identifying a network connection on the Internet: a network part (the street) and a host part (the house number), written in IPv4 as 32 bits or IPv6 as 128.' },
-      { term: 'IPv4', def: 'version 4 of the IP address: 32 bits as four dot-separated octets of 8 bits, each octet 0 to 255 - a census of 2^32 = 4,294,967,296, just under 4.3 billion.' },
-      { term: 'IPv6', def: 'version 6 of the IP address: 128 bits as eight colon-separated groups of four hex digits, 16 bits a group - a census of 2^128, about 3.4 x 10^38 addresses.' },
+      { term: 'IPv4', def: 'version 4 of the IP address: 32 bits as four dot-separated octets of 8 bits, each octet 0 to 255 - a census of 2³² = 4,294,967,296, just under 4.3 billion.' },
+      { term: 'IPv6', def: 'version 6 of the IP address: 128 bits as eight colon-separated groups of four hex digits, 16 bits a group - a census of 2¹²⁸, about 3.4 x 10³⁸ addresses.' },
     ] },
 
     { kind: 'heading', text: 'MAC versus IP: Two Addresses, Two Jobs' },
@@ -628,8 +628,8 @@ export const lesson62: Lesson = {
       'So, in hexadecimal each 4 bits make one digit: 48/4 = 12 hex digits, written as six pairs such as 00:1A:2B:3C:4D:5E.',
       'Now, size each half: 24 bits give $2^{24} = 16{,}777{,}216$ possible maker codes, and equally many serials under each maker.',
       'Check the boundary in the example: the first three pairs - 00:1A:2B - are the OUI half; the last three - 3C:4D:5E - are the serial half.',
-      'Hence a MAC address is 48 bits = 24 + 24, twelve hex digits in six pairs, with 2^24 = 16,777,216 values available to each half.',
-    ], answer: 'Hence 48 bits split 24 + 24 into OUI and serial - 12 hex digits in six pairs, 2^24 = 16,777,216 values per half' },
+      'Hence a MAC address is 48 bits = 24 + 24, twelve hex digits in six pairs, with 2²⁴ = 16,777,216 values available to each half.',
+    ], answer: 'Hence 48 bits split 24 + 24 into OUI and serial - 12 hex digits in six pairs, 2²⁴ = 16,777,216 values per half' },
     { kind: 'table', caption: 'MAC against IP: the two addresses side by side. Learn the last row best - it is the one examinations set as a trap.', head: ['The question', 'The MAC address', 'The IP address'], rows: [
       ['How wide?', '48 bits', '32 bits (IPv4) or 128 (IPv6)'],
       ['How written?', '12 hex digits in six pairs', 'four dotted octets, or eight hex groups'],
@@ -735,7 +735,7 @@ export const lesson62: Lesson = {
     { kind: 'para', text: 'Climb down the ladder once more and take the whole view. The Internet defined as an agreement - a network of networks - and walked as the six-rung tier ladder from your device to the backbone. TCP/IP met as the treaty every member speaks, born honestly: the \'lo\' message of 29 October 1969, the flag day of 1 January 1983, DNS in November 1983, ERNET in 1986, the Web proposed in March 1989, first seen on 6 August 1991 at info.cern.ch, freed in April 1993, and India\'s public gate opened by VSNL on 15 August 1995 - with the gaps 14, 3, 9, 26, 2, 2 and 2 years all closed by addition. The addresses met in three widths - IPv4\'s 32 bits and census of 4,294,967,296, just under 4.3 billion and not enough; IPv6\'s 128 bits and $2^{128}$; the MAC\'s 48 bits split 24 + 24. DNS walked its eight steps among four server kinds, thirteen roots A to M, one port 53. Routers received, analysed and transmitted; four hops at 25 ms cost 100 ms one-way. Client asked, server answered. And the patience ledger closed the lesson: 60 MB at 9.6 kbit/s was 50,000 s - 13.9 hours - at 20.80 rupees the hour.' },
     { kind: 'callout', tone: 'exam', title: 'Exam corner — how this lesson is asked', text: 'The census of this lesson is examination staple food, asked here in our own exam-style wording - never quoted from any real paper. Banking and SSC computer-awareness papers ask the short truths: what the Internet is (a network of networks); what an ISP is; what TCP/IP stands for; the IPv4 length (32 bits, four octets); the IPv6 length (128 bits); what DNS does and its port (53); what a router does; and the one-date questions - ARPANET 1969, TCP/IP from 1 January 1983, the Web from 1989-91. UGC NET\'s syllabus unit on the world wide web names URL and domain name service directly: expect a DNS resolution walk and a name-versus-number question. CUET-style papers love the classification ask - difference between Internet and Web - which this lesson arms you for in one line: the Web is a service riding on the Internet. Cambridge 9618 and A-level-style asks go further on IP addresses and DNS: compute the address census, explain resolution step by step, and justify why IPv6 was needed - drill Illustrations 4 and 5 until the powers of two fall out by themselves. The gap arithmetic (14, 3, 9, 26, 2, 2, 2) and the patience ledger (50,000 s, 13.9 hours, 20.80 rupees) are our own drill, in the spirit of the numerical asks those boards favour.' },
     { kind: 'formula', name: 'The IPv4 census', latex: '2^{32} = 4{,}294{,}967{,}296', note: 'four octets of 8 bits: just under 4.3 billion addresses - not enough, and short of 4.3 billion by 5,032,704.' },
-    { kind: 'formula', name: 'The IPv6 census', latex: '2^{128} \\approx 3.4 \\times 10^{38}', note: 'eight hex groups of 16 bits: 2^96 ~ 7.9 x 10^28 times the IPv4 space.' },
+    { kind: 'formula', name: 'The IPv6 census', latex: '2^{128} \\approx 3.4 \\times 10^{38}', note: 'eight hex groups of 16 bits: 2⁹⁶ ~ 7.9 x 10²⁸ times the IPv4 space.' },
     { kind: 'formula', name: 'One-way hop delay', latex: 'D = h \\times d', note: 'h hops at d ms each: 4 hops x 25 ms = 100 ms one-way, and the round trip is 200 ms.' },
     { kind: 'formula', name: 'Transfer time', latex: 'T = \\frac{8S}{r}', note: 'S bytes at r bits per second: 60 MB at 9,600 bps = 50,000 s = 13.9 hours.' },
     { kind: 'formula', name: 'Price per hour', latex: '\\frac{5200}{250} = 20.80', note: 'the VSNL GIAS tariff of 1995: rupees per hour online; 100 hours cost 2,080 rupees.' },
@@ -880,13 +880,13 @@ export const lesson62: Lesson = {
           },
           {
             q: 'A MAC address is 48 bits split as 24 + 24. Say what each half holds, why the whole is 12 hex digits, and how many values each half can take.',
-            answer: 'Hence the first 24 bits are the maker OUI and the last 24 the serial; 48/4 = 12 hex digits; and 2^24 = 16,777,216 values per half',
+            answer: 'Hence the first 24 bits are the maker OUI and the last 24 the serial; 48/4 = 12 hex digits; and 2²⁴ = 16,777,216 values per half',
             solution: [
               'Take the split from the definition: 48 bits = 24 + 24.',
               'So, the first 24 bits are the OUI - the maker\'s code; the last 24 bits are the serial the maker assigns.',
               'Now, the hex count: one hex digit is exactly 4 bits, so 48/4 = 12 hex digits, written as six pairs.',
-              'Size each half: 24 bits give 2^24 = 16,777,216 possible values - as many maker codes, and as many serials under each maker.',
-              'Hence the first 24 bits are the maker OUI and the last 24 the serial; 48/4 = 12 hex digits; and 2^24 = 16,777,216 values per half.',
+              'Size each half: 24 bits give 2²⁴ = 16,777,216 possible values - as many maker codes, and as many serials under each maker.',
+              'Hence the first 24 bits are the maker OUI and the last 24 the serial; 48/4 = 12 hex digits; and 2²⁴ = 16,777,216 values per half.',
             ]
           },
           {
@@ -933,16 +933,16 @@ export const lesson62: Lesson = {
         questions: [
           {
             q: 'EXAM-STYLE. Compute the IPv4 address space, the IPv6 address space, and the ratio of the second to the first; state, with the arithmetic, why 4,294,967,296 addresses were not enough.',
-            answer: 'Hence 2^32 = 4,294,967,296, just under 4.3 billion; 2^128 ~ 3.4 x 10^38; the ratio is 2^96 ~ 7.9 x 10^28 - and the IPv4 census fell short of the world\'s devices',
+            answer: 'Hence 2³² = 4,294,967,296, just under 4.3 billion; 2¹²⁸ ~ 3.4 x 10³⁸; the ratio is 2⁹⁶ ~ 7.9 x 10²⁸ - and the IPv4 census fell short of the world\'s devices',
             solution: [
               'Take the two widths: 32 bits for IPv4, 128 for IPv6.',
-              'So, the IPv4 census: 2^32 = 4,294,967,296 - just under 4.3 billion, short of that round figure by 5,032,704.',
-              'Now, the IPv6 census: 2^128, which is about 3.4 x 10^38 - a thirty-nine-digit count.',
-              'Take the ratio by subtracting exponents: 2^128 / 2^32 = 2^96, and 2^96 ~ 7.9 x 10^28 IPv6 addresses per IPv4 one.',
+              'So, the IPv4 census: 2³² = 4,294,967,296 - just under 4.3 billion, short of that round figure by 5,032,704.',
+              'Now, the IPv6 census: 2¹²⁸, which is about 3.4 x 10³⁸ - a thirty-nine-digit count.',
+              'Take the ratio by subtracting exponents: 2¹²⁸ / 2³² = 2⁹⁶, and 2⁹⁶ ~ 7.9 x 10²⁸ IPv6 addresses per IPv4 one.',
               'So, why IPv4 failed: the world\'s people - each now owning several connected devices - outnumber a 4.3-billion census several times over; the shortage was arithmetic, not management.',
-              'Hence 2^32 = 4,294,967,296, just under 4.3 billion; 2^128 ~ 3.4 x 10^38; the ratio is 2^96 ~ 7.9 x 10^28 - and the IPv4 census fell short of the world\'s devices.',
+              'Hence 2³² = 4,294,967,296, just under 4.3 billion; 2¹²⁸ ~ 3.4 x 10³⁸; the ratio is 2⁹⁶ ~ 7.9 x 10²⁸ - and the IPv4 census fell short of the world\'s devices.',
             ],
-            figures: [{ caption: 'The address-space comparison at honest scale: the IPv4 bar against the IPv6 bar, with the 2^96 ratio spelled out.', svg: cf62SolSpaceSvg() }],
+            figures: [{ caption: 'The address-space comparison at honest scale: the IPv4 bar against the IPv6 bar, with the 2⁹⁶ ratio spelled out.', svg: cf62SolSpaceSvg() }],
           },
           {
             q: 'EXAM-STYLE. The patience ledger of 1995: at the GIAS speed of 9.6 kbit/s, how long did a 60 MB file take to download? And what did an hour online cost under the 5,200-rupee, 250-hour tariff?',

@@ -136,8 +136,9 @@ function cf31PowersSvg(): string {
   const barW = 21
   const base = 400
   const unit = 16
+  const supDigits = (v: number | string): string => String(v).replace(/[0-9]/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)])
   const milestones = [0, 4, 8, 12, 16, 20]
-  const values = ['2^0=1', '2^4=16', '2^8=256', '2^12=4,096', '2^16=65,536', '2^20=1,048,576']
+  const values = ['2⁰=1', '2⁴=16', '2⁸=256', '2¹²=4,096', '2¹⁶=65,536', '2²⁰=1,048,576']
   const H = base + 98
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f31}" role="img" aria-label="The powers ladder: twenty-one bars, one for each power of two from 2 to the 0 through 2 to the 20. The bar heights step up evenly, one unit per rung, because each rung is exactly double the one below - an even staircase is the signature of the exponential. Milestone rungs are highlighted: 2 to the 0 is 1, 2 to the 4 is 16, 2 to the 8 is 256, 2 to the 12 is 4,096, 2 to the 16 is 65,536, and 2 to the 20 is 1,048,576. An annotation at the top rung notes that twenty bits name 1,048,576 patterns, just over a million, which is why twenty yes-or-no questions sort a million possibilities.">`)
@@ -147,7 +148,7 @@ function cf31PowersSvg(): string {
     const h = (n + 1) * unit
     const isMile = milestones.includes(n)
     s.push(`<rect x="${bx}" y="${base - h}" width="${barW}" height="${h}" rx="3" fill="${isMile ? c31.panelA : c31.white}" stroke="${isMile ? c31.accent : c31.struct}" stroke-width="${isMile ? 1.8 : 2}"/>`)
-    s.push(cf31T(bx + barW / 2, base - h - 6, 9.5, c31.tealInk, 'middle', `2^${n}`))
+    s.push(cf31T(bx + barW / 2, base - h - 6, 9.5, c31.tealInk, 'middle', `2${supDigits(n)}`))
   }
   s.push(`<line x1="${x0}" y1="${base}" x2="${x0 + 20 * stride + barW}" y2="${base}" stroke="${c31.ink}" stroke-width="2"/>`)
   milestones.forEach((n, i) => {
@@ -341,7 +342,7 @@ function cf31SolByteSvg(): string {
   s.push(`<line x1="${x0}" y1="146" x2="${x0}" y2="139" stroke="${c31.ink}" stroke-width="1.5"/>`)
   s.push(`<line x1="${x0 + span}" y1="146" x2="${x0 + span}" y2="139" stroke="${c31.ink}" stroke-width="1.5"/>`)
   s.push(cf31T(W / 2, 166, 10, c31.ink, 'middle', 'all eight cells set: 128+64+32+16+8+4+2+1 = 255, the largest byte', true))
-  s.push(cf31T(W / 2, 186, 9.5, c31.tealInk, 'middle', 'the census: 2^8 = 256 patterns, naming 0 through 255'))
+  s.push(cf31T(W / 2, 186, 9.5, c31.tealInk, 'middle', 'the census: 2⁸ = 256 patterns, naming 0 through 255'))
   s.push('</svg>')
   return s.join('')
 }
@@ -423,9 +424,9 @@ function cf31SolBracketSvg(): string {
   const ax1 = 640
   const ay = 110
   const marks = [
-    { x: 200, name: '2^19', val: '524,288', hot: false },
+    { x: 200, name: '2¹⁹', val: '524,288', hot: false },
     { x: 380, name: 'a million', val: '1,000,000', hot: true },
-    { x: 560, name: '2^20', val: '1,048,576', hot: false },
+    { x: 560, name: '2²⁰', val: '1,048,576', hot: false },
   ]
   const H = 196
   const s: string[] = []
@@ -439,8 +440,8 @@ function cf31SolBracketSvg(): string {
     s.push(cf31T(m.x, 94, 10, c31.ink, 'middle', m.name, true))
     s.push(cf31T(m.x, 136, 9.5, c31.tealInk, 'middle', m.val))
   })
-  s.push(cf31T(W / 2, 166, 10, c31.ink, 'middle', '2^19 = 524,288 &lt; 1,000,000 &lt;= 2^20 = 1,048,576', true))
-  s.push(cf31T(W / 2, 186, 9.5, c31.tealInk, 'middle', 'twenty answers carry 20 bits, and 20 bits name exactly 2^20 patterns'))
+  s.push(cf31T(W / 2, 166, 10, c31.ink, 'middle', '2¹⁹ = 524,288 &lt; 1,000,000 &lt;= 2²⁰ = 1,048,576', true))
+  s.push(cf31T(W / 2, 186, 9.5, c31.tealInk, 'middle', 'twenty answers carry 20 bits, and 20 bits name exactly 2²⁰ patterns'))
   s.push('</svg>')
   return s.join('')
 }
@@ -455,7 +456,7 @@ export const lesson31: Lesson = {
   concepts: [
     'the two-symbol alphabet and the noise margin',
     'the bit as the unit of information',
-    'the powers-of-two census 2^0 to 2^20',
+    'the powers-of-two census 2⁰ to 2²⁰',
     'the byte: eight bits, 256 patterns',
     'counting in binary - a first taste',
     'SI decimal versus IEC binary prefixes',
@@ -577,7 +578,7 @@ export const lesson31: Lesson = {
     ], result: 'So $n$ bits name exactly $2^n$ patterns, largest wearer $2^n - 1$ — a law with no exceptions, from one bit to a memory chip.' },
     { kind: 'equation', latex: 'N = 2^n \\tag{2}', note: 'The census law: n independent two-way cells name two-to-the-n patterns. Read it aloud whenever you meet a bit width — the width tells you the census without further work.' },
     { kind: 'para', text: 'Here is the census itself, every rung from $2^0$ to $2^{20}$, with the landmarks this course will keep meeting. Do not memorise it as a list; read it as a staircase where every step doubles, and let your eye learn the SHAPES — the round thousands at the powers of ten never quite coincide with the powers of two, which is the seed of the honest ladder late in this lesson.' },
-    { kind: 'table', caption: 'The powers census from 2^0 to 2^20 — the multiplication table of the machine.', head: ['n', '2 to the n', 'value', 'landmark'], rows: [
+    { kind: 'table', caption: 'The powers census from 2⁰ to 2²⁰ — the multiplication table of the machine.', head: ['n', '2 to the n', 'value', 'landmark'], rows: [
       ['0', '$2^{0}$', '1', 'the empty purse - every wheel shows 0'],
       ['1', '$2^{1}$', '2', 'one bit: the readings 0 and 1'],
       ['2', '$2^{2}$', '4', 'two flips name four outcomes'],
@@ -600,7 +601,7 @@ export const lesson31: Lesson = {
       ['19', '$2^{19}$', '524,288', 'just under a million'],
       ['20', '$2^{20}$', '1,048,576', 'one MiB; twenty questions'],
     ] },
-    { kind: 'figure', caption: 'The powers ladder. Bar heights step up EVENLY — one unit per rung — because each rung is exactly double the one below: an even staircase is the signature of an exponential. The top rung carries the twenty-questions annotation: 2^20 = 1,048,576, just over a million.', svg: cf31PowersSvg() },
+    { kind: 'figure', caption: 'The powers ladder. Bar heights step up EVENLY — one unit per rung — because each rung is exactly double the one below: an even staircase is the signature of an exponential. The top rung carries the twenty-questions annotation: 2²⁰ = 1,048,576, just over a million.', svg: cf31PowersSvg() },
     { kind: 'example', title: 'Illustration 6. Read three entries off the census and say what they buy: eight bits, sixteen bits, twenty bits. Then explain why twenty is the magic number for the parlor trick.', steps: [
       'Take the widths to the census: eight bits name $2^8 = 256$ patterns — one byte\u2019s worth.',
       'Sixteen bits name $2^{16} = 65{,}536$ — two bytes, the classic 64 K.',
@@ -965,11 +966,11 @@ export const lesson31: Lesson = {
             'Take the law: $n$ answers carry $n$ bits and sort among $2^{n}$ possibilities.',
             'Bracket the field: $2^{19} = 524{,}288 < 1{,}000{,}000$, so nineteen questions cannot cover a million.',
             'Check the next rung: $1{,}000{,}000 \\le 2^{20} = 1{,}048{,}576$, so twenty questions always suffice.',
-            'Hence 20 questions, because 2^19 = 524,288 < 1,000,000 <= 2^20 = 1,048,576.',
+            'Hence 20 questions, because 2¹⁹ = 524,288 < 1,000,000 <= 2²⁰ = 1,048,576.',
           ],
-          answer: '20 questions, because 2^19 = 524,288 < 1,000,000 <= 2^20 = 1,048,576',
+          answer: '20 questions, because 2¹⁹ = 524,288 < 1,000,000 <= 2²⁰ = 1,048,576',
           figures: [
-            { caption: 'The bracket on a line: a million sits beyond 2^19 = 524,288 and under 2^20 = 1,048,576 — so twenty questions are the least that always suffice.', svg: cf31SolBracketSvg() },
+            { caption: 'The bracket on a line: a million sits beyond 2¹⁹ = 524,288 and under 2²⁰ = 1,048,576 — so twenty questions are the least that always suffice.', svg: cf31SolBracketSvg() },
           ] },
       ] },
     ] },
@@ -1455,14 +1456,14 @@ function cf32HexCountLadderSvg(): string {
   const M = 16
   const pairs = [2, 4, 6]
   const labels = ['2 hex digits', '4 hex digits', '6 hex digits']
-  const insides = ['16 x 16 = 256 values - one byte', '16^4 = 65,536 values - sixteen bits', '16^6 = 16,777,216 values - the 24-bit colour census']
+  const insides = ['16 x 16 = 256 values - one byte', '16⁴ = 65,536 values - sixteen bits', '16⁶ = 16,777,216 values - the 24-bit colour census']
   const pxPerDigit = 90
   const barX0 = 110
   const barH = 28
   const stride = 50
   const y0 = 54
   const s: string[] = []
-  s.push(`<svg viewBox="0 0 ${W} 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The hex census ladder of naming power. Three horizontal bars whose lengths show the hex-digit counts: 2 hex digits name 16 x 16 = 256 values, one byte; 4 hex digits name 16^4 = 65,536 values, sixteen bits; 6 hex digits name 16^6 = 16,777,216 values, the 24-bit colour census. A note says every pair of hex digits is exactly one byte, and bar length shows the digit count, not the value.">`)
+  s.push(`<svg viewBox="0 0 ${W} 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The hex census ladder of naming power. Three horizontal bars whose lengths show the hex-digit counts: 2 hex digits name 16 x 16 = 256 values, one byte; 4 hex digits name 16⁴ = 65,536 values, sixteen bits; 6 hex digits name 16⁶ = 16,777,216 values, the 24-bit colour census. A note says every pair of hex digits is exactly one byte, and bar length shows the digit count, not the value.">`)
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="34" font-size="11" font-weight="bold" fill="#0d9488">the hex census ladder - naming power in digit pairs</text>`)
   pairs.forEach((p, i) => {
     const by = y0 + i * stride
@@ -1470,7 +1471,7 @@ function cf32HexCountLadderSvg(): string {
     s.push(`<rect x="${barX0}" y="${by}" width="${p * pxPerDigit}" height="${barH}" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>`)
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX0 + 10}" y="${by + 18}" font-size="10" fill="#166534">${insides[i]}</text>`)
   })
-  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="218" font-size="10" fill="#166534">every pair of hex digits is exactly one byte - 16^2 = 2^8 = 256</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="218" font-size="10" fill="#166534">every pair of hex digits is exactly one byte - 16² = 2⁸ = 256</text>`)
   s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="236" font-size="9.5" fill="#0f766e">bar length shows the digit count, not the value</text>`)
   s.push('</svg>')
   return s.join('')
@@ -1488,9 +1489,9 @@ function cf32ByteProofStripSvg(): string {
   const xs = [16, 152, 288, 424]
   const y = 58
   const chips = [
-    { l1: '16 = 2^4', l2: 'one hex digit', l3: '= 4 bits' },
+    { l1: '16 = 2⁴', l2: 'one hex digit', l3: '= 4 bits' },
     { l1: 'two hex digits', l2: '4 + 4 = 8 bits', l3: '= one byte' },
-    { l1: '16^2 = (2^4)^2', l2: '= 2^8', l3: '= 256' },
+    { l1: '16² = (2⁴)²', l2: '= 2⁸', l3: '= 256' },
     { l1: 'the byte census', l2: '256 values', l3: '0 through 255' },
   ]
   const s: string[] = []
@@ -1948,7 +1949,7 @@ export const lesson32: Lesson = {
               'Count the values: $16^2 = 256$ on the hex side and $2^8 = 256$ on the bit side \u2014 the same census, because $(2^4)^2 = 2^8$.',
               'Hence one byte is exactly two hex digits \u2014 $2D_{16}$ for this byte \u2014 because $16^2 = 2^8 = 256$. (The strip figure draws the mapping.)',
             ],
-            answer: 'One byte = 8 bits = exactly 2 hex digits (here 2D); the two digits span 16 x 16 = 256 = 2^8 values.',
+            answer: 'One byte = 8 bits = exactly 2 hex digits (here 2D); the two digits span 16 x 16 = 256 = 2⁸ values.',
             figures: [
               { caption: 'The byte-to-hex mapping strip: the eight bits 0010 1101 split into two blocks of four that translate to 2 and D \u2014 and 16 x 16 = 256 values span the whole byte, from 00 to FF.', svg: cf32ByteHexStripSvg() },
             ],
@@ -2051,9 +2052,9 @@ export const lesson32: Lesson = {
               'Now, octal: one octal digit spans $2^3 = 8$ values, that is, exactly 3 bits, but 8 bits divided by 3 leaves a remainder of 2 \u2014 so an 8-bit pattern regrouped in threes must borrow a leading zero.',
               'Hence one byte is exactly two hex digits spanning $16^2 = 2^8 = 256$ values, while octal fits bytes poorly because 8 is a multiple of 4 but not of 3. (The proof strip draws the chain.)',
             ],
-            answer: 'One byte = 8 bits = exactly 2 hex digits; 16^2 = 2^8 = 256 values; octal needs a borrowed zero because 8 is not a multiple of 3.',
+            answer: 'One byte = 8 bits = exactly 2 hex digits; 16² = 2⁸ = 256 values; octal needs a borrowed zero because 8 is not a multiple of 3.',
             figures: [
-              { caption: 'The byte-law proof strip: 16 = 2^4 makes one hex digit 4 bits; two digits make 8 bits, one byte; 16^2 = 2^8 = 256 values, 0 through 255.', svg: cf32ByteProofStripSvg() },
+              { caption: 'The byte-law proof strip: 16 = 2⁴ makes one hex digit 4 bits; two digits make 8 bits, one byte; 16² = 2⁸ = 256 values, 0 through 255.', svg: cf32ByteProofStripSvg() },
             ],
           },
           {
@@ -2066,7 +2067,7 @@ export const lesson32: Lesson = {
               'Compare: $999{,}999 \\le 1{,}048{,}575$ \u2014 so yes, every six-digit decimal number fits inside five hex digits, with room to spare.',
               'Hence 5 hex digits name $1{,}048{,}576$ values with largest $FFFFF_{16} = 1{,}048{,}575$, and $999{,}999$ fits inside.',
             ],
-            answer: 'Five hex digits name 16^5 = 1,048,576 values; largest FFFFF = 1,048,575; 999,999 fits inside.',
+            answer: 'Five hex digits name 16⁵ = 1,048,576 values; largest FFFFF = 1,048,575; 999,999 fits inside.',
           },
           {
             q: 'Exam-style (an original item in the examination idiom, not a real past-paper question). For each of the values 8, 15 and 16, give the binary, octal and hexadecimal dresses; then name the smallest value whose hex dress is a letter, and give the letter.',
@@ -5419,8 +5420,8 @@ function cf36OdometerSvg(): string {
   s.push(cf36Txt(x2 + w2 + 30, row2Y + 60, 10.5, c36.tealInk, 'too big for eight wheels', 'normal', 'start'))
   // the summary strip
   s.push(`<rect x="${M}" y="${stripY}" width="${W - 2 * M}" height="${stripH}" rx="8" fill="${c36.paper}" stroke="${c36.faint}" stroke-width="2"/>`)
-  s.push(cf36Txt(W / 2, stripY + 27, 12, c36.ink, 'largest 8-bit value: 2^8 - 1 = 255 = 11111111'))
-  s.push(cf36Txt(W / 2, stripY + 50, 10, c36.tealInk, 'and 256 = 2^8 needs NINE bits - the odometer rolls over exactly as 999 + 1 rolls a three-digit odometer to 1000'))
+  s.push(cf36Txt(W / 2, stripY + 27, 12, c36.ink, 'largest 8-bit value: 2⁸ - 1 = 255 = 11111111'))
+  s.push(cf36Txt(W / 2, stripY + 50, 10, c36.tealInk, 'and 256 = 2⁸ needs NINE bits - the odometer rolls over exactly as 999 + 1 rolls a three-digit odometer to 1000'))
   s.push('</g>')
   s.push('</svg>')
   return s.join('')
@@ -5999,12 +6000,12 @@ export const lesson36: Lesson = {
       { term: 'positional (powers) method', def: 'Conversion by filling place values: subtract the largest power of two that fits, mark that place with a 1, and repeat with the remainder; places that do not fit earn a 0. The marks read from the largest place down.' },
       { term: 'bit length', def: 'The number of bits a whole number occupies in binary — the count of ladder rungs, or one more than the exponent of the leading power of two.' },
       { term: 'byte', def: 'A group of 8 bits; the addressable unit of main memory. Its range is 0 to 255, and 256 is the first value that spills out.' },
-      { term: 'all-ones ceiling', def: 'The largest value that fits in n bits, namely 2^n - 1 — the reading with every wheel at 1, one click short of the roll-over into a new place.' },
+      { term: 'all-ones ceiling', def: 'The largest value that fits in n bits, namely 2ⁿ - 1 — the reading with every wheel at 1, one click short of the roll-over into a new place.' },
       { term: 'fraction ladder', def: 'The repeated-doubling procedure for converting a decimal fraction to binary: multiply by 2, record the integer part, continue with the fraction part; the bits read down, in their order of production.' },
       { term: 'terminating binary fraction', def: 'A fraction whose binary expansion ends — exactly those fractions whose lowest-terms denominator is a power of 2.' },
       { term: 'repeating binary fraction', def: 'A fraction whose fraction ladder never empties: the bits settle into a block that repeats forever, written with an overbar, as 0.1 = 0.0001100110011… with the block 0011 repeating.' },
     ] },
-    { kind: 'formula', name: 'The largest n-bit value', latex: '\\text{largest in } n \\text{ bits} \\;=\\; 2^n - 1', note: 'Eight bits top out at 255; sixteen at 65,535. The first value that does not fit is 2^n, which needs one more bit.' },
+    { kind: 'formula', name: 'The largest n-bit value', latex: '\\text{largest in } n \\text{ bits} \\;=\\; 2^n - 1', note: 'Eight bits top out at 255; sixteen at 65,535. The first value that does not fit is 2ⁿ, which needs one more bit.' },
     { kind: 'formula', name: 'Bits a whole number needs', latex: '\\text{bits}(n) \\;=\\; \\lfloor \\log_2 n \\rfloor + 1', note: '45 needs 6, 100 needs 7, 256 needs 9, 2026 needs 11 — the count of ladder rungs.' },
     { kind: 'formula', name: 'The division-ladder split', latex: 'n = 2q + r, \\qquad r \\in \\{0, 1\\}', note: 'Every rung of the whole-number ladder: the remainder r is the next bit, least significant first; the quotient q is the next dividend.' },
     { kind: 'formula', name: 'The fraction-ladder split', latex: '2f = b + f^{\\prime}, \\qquad b \\in \\{0, 1\\}', note: 'Every rung of the fraction ladder: the integer part b is the next bit after the point, most significant first; the leftover fraction is the next input.' },
@@ -6957,7 +6958,7 @@ export const lesson37: Lesson = {
     { kind: 'heading', text: 'Method One: the Weight Sum' },
     { kind: 'para', text: 'Method 1 is the definition with its sleeves rolled up. Write the numeral. Above each digit write that digit’s weight, counting from the right: $1$, $2$, $4$, $8$, $16$, $32$, $64$, $128$, doubling leftward as far as the numeral reaches. Then add the weights that sit under $1$-bits, and stop — the total is the decimal value. There is no carrying and no borrowing, because a sum of *distinct* powers of two can never collide: each weight is larger than all the smaller ones put together, so every partial total is just another bit pattern wearing decimal clothes. That observation is worth its own box later; first, the method at work.' },
     { kind: 'algorithm', title: 'The weight-sum method, line by line', lines: [
-      { code: 'write the numeral; number the places from the RIGHT, starting at 0', note: 'the rightmost bit is place 0 — its weight is 2^0 = 1' },
+      { code: 'write the numeral; number the places from the RIGHT, starting at 0', note: 'the rightmost bit is place 0 — its weight is 2⁰ = 1' },
       { code: 'above each bit write its weight 2^place', note: 'doubling right to left: 1, 2, 4, 8, 16, 32, ...' },
       { code: 'keep the weights under 1-bits; drop the rest', note: 'a 0-bit contributes nothing and is simply not added' },
       { code: 'add the kept weights', note: 'the total is the decimal value of the numeral' },
@@ -7237,7 +7238,7 @@ export const lesson37: Lesson = {
         q: 'How many 1-bits does the witness 11111101010 (base 2) carry?',
         options: ['7', '9', '6', '8'],
         answer: 3,
-        explain: 'Count the ones: six in the leading run, then the 1 sitting on the 8-weight, then the 1 sitting on the 2-weight — eight in all. The option 7 drops one of the sparse ones; 9 counts a 0-bit as live, adding one that is not there; 6 counts only the leading run and ignores the two stragglers. Hence the popcount is 8, which is also why the value must be at least 2^8 - 1 = 255 — and 2026 clears that wall.',
+        explain: 'Count the ones: six in the leading run, then the 1 sitting on the 8-weight, then the 1 sitting on the 2-weight — eight in all. The option 7 drops one of the sparse ones; 9 counts a 0-bit as live, adding one that is not there; 6 counts only the leading run and ignores the two stragglers. Hence the popcount is 8, which is also why the value must be at least 2⁸ - 1 = 255 — and 2026 clears that wall.',
       },
     ] },
 
@@ -8020,7 +8021,7 @@ export const lesson38: Lesson = {
     'binary addition and the carry rule 1 + 1 = 10',
     'binary subtraction and the borrow chain',
     'multiplication as shifts and adds',
-    'the shift-double law: x 2^k appends k zeros',
+    'the shift-double law: x 2ᵏ appends k zeros',
     'two-valued logic on two-state switches (Boole to Shannon)',
   ],
   objectives: [
@@ -8267,7 +8268,7 @@ export const lesson38: Lesson = {
       { term: 'two’s complement', def: 'the fixed-width convention that reassigns the patterns of a register so that some name negative values — eight columns name -128 through +127 — letting one adder serve both addition and subtraction; the theory belongs to Digital Logic Design.' },
     ] },
     { kind: 'formula', name: 'Positional value', latex: 'V = \\sum_{i=0}^{m} d_i\\, b^i', note: 'one machine, many alphabets: read each digit, multiply by its place, add.' },
-    { kind: 'formula', name: 'Largest n-digit numeral in base b', latex: 'b^n - 1', note: 'all-nines in decimal, all-ones in binary: 999 = 10^3 - 1, and 111 in base 2 = 2^3 - 1 = 7.' },
+    { kind: 'formula', name: 'Largest n-digit numeral in base b', latex: 'b^n - 1', note: 'all-nines in decimal, all-ones in binary: 999 = 10³ - 1, and 111 in base 2 = 2³ - 1 = 7.' },
     { kind: 'formula', name: 'The shift-double law', latex: '(N \\text{ shifted left by } k) = N \\cdot 2^k', note: 'appending k zeros multiplies by 2 to the k: 1101 is 13, so 11010 is 26 and 110100 is 52.' },
     { kind: 'formula', name: 'The digit trade', latex: '\\text{bits per decimal digit} = \\log_2 10 \\approx 3.32', note: 'about three and a third: a million wears 7 digits or 20 bits; a billion wears 10 or 30.' },
 
@@ -8591,10 +8592,10 @@ function cf3RPowersSvg(): string {
   const stripH = 56
   const H = stripY + stripH + M
   const bars = [
-    { ex: '2^7', val: '128', w1: 'ASCII', w2: '33 + 95 codes', h: 60 },
-    { ex: '2^8', val: '256', w1: 'the byte', w2: 'two hex digits fill it', h: 100 },
-    { ex: '2^16', val: '65,536', w1: 'a Unicode plane', w2: 'one of seventeen', h: 140 },
-    { ex: '2^20', val: '1,048,576', w1: 'one MiB', w2: 'sorts a million', h: 180 },
+    { ex: '2⁷', val: '128', w1: 'ASCII', w2: '33 + 95 codes', h: 60 },
+    { ex: '2⁸', val: '256', w1: 'the byte', w2: 'two hex digits fill it', h: 100 },
+    { ex: '2¹⁶', val: '65,536', w1: 'a Unicode plane', w2: 'one of seventeen', h: 140 },
+    { ex: '2²⁰', val: '1,048,576', w1: 'one MiB', w2: 'sorts a million', h: 180 },
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The harvest ladder: four rising bars for the powers of two the chapter leans on - 2 to the 7 equals 128 labelled ASCII with 33 plus 95 codes, 2 to the 8 equals 256 labelled the byte, 2 to the 16 equals 65,536 labelled a Unicode plane, 2 to the 20 equals 1,048,576 labelled one MiB that sorts a million. A note strip adds the honest ladder: KiB +2.40 percent, MiB +4.86, GiB +7.37, TiB +9.95.">`)
@@ -8887,13 +8888,13 @@ function cf3RCensusSvg(): string {
     if (i < 2) {
       const midY = boxY + boxH / 2
       arrowParts.push(cf3RArrow(x + boxW + 3, midY, x + boxW + gap - 3, midY, c3R.conn, 1.8))
-      arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY - 10, 10.5, c3R.conn, i === 0 ? '\u00d7 90' : '\u00f7 2^20', 'bold'))
+      arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY - 10, 10.5, c3R.conn, i === 0 ? '\u00d7 90' : '\u00f7 2²⁰', 'bold'))
       arrowParts.push(cf3RTxt(x + boxW + gap / 2, midY + 18, 9, c3R.tealInk, i === 0 ? 'the clip length' : 'one MiB'))
     }
   })
   s.push(...arrowParts)
   s.push(cf3RBox(M, stripY, W - 2 * M, stripH, c3R.paper, c3R.faint, 8))
-  s.push(cf3RTxt(W / 2, stripY + 24, 10.5, c3R.ink, 'exactly 15.140533447265625 MiB, printed to 4 dp as 15.1405 - the decimal mega (10^6 B) is the wrong unit', 'bold'))
+  s.push(cf3RTxt(W / 2, stripY + 24, 10.5, c3R.ink, 'exactly 15.140533447265625 MiB, printed to 4 dp as 15.1405 - the decimal mega (10⁶ B) is the wrong unit', 'bold'))
   s.push(cf3RTxt(W / 2, stripY + 46, 9.5, c3R.tealInk, 'one minute would be 10,584,000 B; ninety seconds is one-and-a-half of those, and the arithmetic shows it'))
   s.push('</g>')
   s.push('</svg>')
@@ -8966,7 +8967,7 @@ function cf3RGroupSvg(): string {
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 24, 11, c3R.ink, 'the weight check', 'bold'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 48, 10.5, c3R.tealInk, '1024 + 512 + 256 + 128'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 66, 10.5, c3R.tealInk, '+ 64 + 32 + 8 + 2 = 2026'))
-  s.push(cf3RTxt(panelX + panelW / 2, panelY + 92, 10.5, c3R.accent, 'the width: 2^10 \u2264 2026 &lt; 2^11', 'bold'))
+  s.push(cf3RTxt(panelX + panelW / 2, panelY + 92, 10.5, c3R.accent, 'the width: 2¹⁰ \u2264 2026 &lt; 2¹¹', 'bold'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 114, 10, c3R.tealInk, 'eleven bits, exactly as the ladder produced'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 136, 10, c3R.tealInk, 'three dresses, one value - the chapter\u2019s method'))
   s.push(cf3RBox(M, stripY, W - 2 * M, stripH, c3R.panelA, c3R.accent, 8))
@@ -9090,7 +9091,7 @@ export const lesson3R: Lesson = {
     // ================================================================
     { kind: 'heading', text: 'Lesson 3.1 Recap: Why Two Symbols Carry Everything' },
     { kind: 'para', text: 'Lesson 3.1 asked the chapter\u2019s founding question: why does the machine get away with an alphabet of exactly two symbols? The answer was the **census law** - $n$ bits name $2^n$ patterns - watched through the exponents running away from ten fingers. The harvest was threefold. First, the twenty-questions miracle: $2^{20} = 1{,}048{,}576$, which is why twenty honest yes/no questions sort a million-item catalogue - 1,048,576 covers a million with 48,576 spare rooms. Second, the honest ladder: because $2^{10} = 1{,}024$ is not $1{,}000$, every binary prefix sits above its decimal rival, and the gap WIDENS as you climb - KiB +2.40%, MiB +4.86%, GiB +7.37%, TiB +9.95%. Third, the census\u2019s outer wall: the largest value that fits in $n$ bits is $2^n - 1$, so a byte tops out at 255 and the first number that needs a ninth bit is 256 itself. Where the theory truly lives: the full counting theory and the arithmetic of the prefixes belong to our doorstep book *Arithmetic and Number Systems*; this chapter needed only the census law itself.' },
-    { kind: 'figure', caption: 'The harvest ladder: the four powers the whole chapter leans on, drawn as one rising staircase - 2^7 = 128 (ASCII\u2019s alphabet), 2^8 = 256 (the byte, two hex digits), 2^16 = 65,536 (one Unicode plane), 2^20 = 1,048,576 (one MiB, the twenty-questions census) - with the honest ladder beneath: the binary prefixes run +2.40%, +4.86%, +7.37%, +9.95% above their decimal rivals, and the gap only grows.', svg: cf3RPowersSvg() },
+    { kind: 'figure', caption: 'The harvest ladder: the four powers the whole chapter leans on, drawn as one rising staircase - 2⁷ = 128 (ASCII\u2019s alphabet), 2⁸ = 256 (the byte, two hex digits), 2¹⁶ = 65,536 (one Unicode plane), 2²⁰ = 1,048,576 (one MiB, the twenty-questions census) - with the honest ladder beneath: the binary prefixes run +2.40%, +4.86%, +7.37%, +9.95% above their decimal rivals, and the gap only grows.', svg: cf3RPowersSvg() },
     { kind: 'table', caption: 'The honest ladder of lesson 3.1: each binary prefix against its decimal rival, the gap widening by design - 1,024 is not 1,000, and no marketing changes the arithmetic.', head: ['Prefix', 'True value', 'Decimal rival', 'The honest gap'], rows: [
       ['1 KiB', '$2^{10} = 1{,}024$ B', '1 kB = $10^3 = 1{,}000$ B', '+2.40%'],
       ['1 MiB', '$2^{20} = 1{,}048{,}576$ B', '1 MB = $10^6 = 1{,}000{,}000$ B', '+4.86%'],
@@ -9210,10 +9211,10 @@ export const lesson3R: Lesson = {
     { kind: 'heading', text: 'The Formula and Vocabulary Harvest' },
     { kind: 'para', text: 'Five cards and ten words - the chapter\u2019s whole toolkit, ready for the formula sheet and the glossary. Each card names the law and the witness that proves it; each word is the chapter\u2019s own definition, pinned to its engine-verified census. Read them once here, then let the mixed bench below test whether they stuck.' },
     { kind: 'formula', name: 'The positional value formula', latex: 'V = \\sum_{i=0}^{k} d_i \\, b^i', note: 'One formula, every alphabet: 101101 in base 2, 55 in base 8, 2D in base 16 - each digit times its place value, summed. The 45 witness in one line.' },
-    { kind: 'formula', name: 'n bits name 2^n patterns', latex: 'n \\text{ bits} \\;\\Rightarrow\\; 2^n \\text{ patterns}', note: 'The census law: twenty questions sort a million because 2^20 = 1,048,576 > 1,000,000. Under every code, every key and every width.' },
+    { kind: 'formula', name: 'n bits name 2ⁿ patterns', latex: 'n \\text{ bits} \\;\\Rightarrow\\; 2^n \\text{ patterns}', note: 'The census law: twenty questions sort a million because 2²⁰ = 1,048,576 > 1,000,000. Under every code, every key and every width.' },
     { kind: 'formula', name: 'The media rate law', latex: '\\text{rate} = \\text{measurements/s} \\times \\text{bytes} \\times \\text{channels}', note: 'CD stereo: 44,100 \u00d7 2 \u00d7 2 = 176,400 B/s; one 1080p RGB frame is 1920 \u00d7 1080 \u00d7 3 = 6,220,800 B. One multiplication for text, image and sound.' },
     { kind: 'formula', name: 'The compression ratio', latex: '\\text{ratio} = \\text{original size} \\div \\text{compressed size}', note: 'Huffman\u2019s witness: 18/15 = 1.2x. The CD-to-MP3 door at 128 kbit/s: 1,411,200/128,000 = 11.025x.' },
-    { kind: 'formula', name: 'The largest n-bit value', latex: '\\text{largest in } n \\text{ bits} \\;=\\; 2^n - 1', note: 'The all-ones ceiling: 8 bits top out at 255, 16 at 65,535 - and the first value that does not fit is 2^n itself, one bit wider.' },
+    { kind: 'formula', name: 'The largest n-bit value', latex: '\\text{largest in } n \\text{ bits} \\;=\\; 2^n - 1', note: 'The all-ones ceiling: 8 bits top out at 255, 16 at 65,535 - and the first value that does not fit is 2ⁿ itself, one bit wider.' },
     { kind: 'terms', items: [
       { term: 'Bit', def: 'A bit is one binary digit, 0 or 1 - the single coin of machine information, named by John Tukey and measured by Claude Shannon\u2019s 1948 theory. The census law fixes its power: $n$ bits name $2^n$ patterns, so twenty bits already sort a million.' },
       { term: 'Byte', def: 'A byte is a group of 8 bits - $2^8 = 256$ patterns, exactly two hexadecimal digits, and the standard cell in which a character, a loudness sample or a colour channel rides.' },
@@ -9402,7 +9403,7 @@ export const lesson3R: Lesson = {
           'Thus for (ii): the KiB gap is $(1024 - 1000)/1000 = 2.40\\%$ to 2 dp.',
           'So the gap widens because the binary prefix doubles its distance from the decimal one at each rung: the difference grows with the exponent, giving 4.86% at MiB, 7.37% at GiB, 9.95% at TiB.',
           'Hence the honest habit: name the unit you mean, and convert with $2^{20}$, never with $10^6$.',
-        ], answer: '1 MiB = 1,048,576 B; the decoys are 10^6 and 1000 \u00d7 1024; the KiB gap is +2.40%, widening to +9.95% at TiB' },
+        ], answer: '1 MiB = 1,048,576 B; the decoys are 10⁶ and 1000 \u00d7 1024; the KiB gap is +2.40%, widening to +9.95% at TiB' },
       ] },
     ] },
 

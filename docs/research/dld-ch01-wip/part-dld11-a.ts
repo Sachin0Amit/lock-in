@@ -7,9 +7,9 @@ import type { Block } from '../../../src/data/library/types'
 
 function cf11LadderSvg(): string {
   const rows: [string, string][] = [
-    ['2^1', '2'], ['2^2', '4'], ['2^3', '8'], ['2^4', '16'],
-    ['2^5', '32'], ['2^6', '64'], ['2^8', '256'], ['2^10', '1,024'],
-    ['2^12', '4,096'], ['2^16', '65,536'],
+    ['2¹', '2'], ['2²', '4'], ['2³', '8'], ['2⁴', '16'],
+    ['2⁵', '32'], ['2⁶', '64'], ['2⁸', '256'], ['2¹⁰', '1,024'],
+    ['2¹²', '4,096'], ['2¹⁶', '65,536'],
   ]
   const W = 560, rowH = 34, top = 20, left = 130, barW = 300
   const bars = rows.map(([p, v], i) => {
@@ -50,10 +50,10 @@ export const blocks11a: Block[] = [
   { kind: 'para', text: 'Every computer you have ever touched is, at bottom, a machine that can tell two conditions apart. Not three, not ten: two. A wire in a digital circuit sits at a voltage near the bottom of its range or near the top, and by convention we call the bottom 0 and the top 1. That is the whole alphabet - two letters - and the astonishing fact this book builds on is that an alphabet of two is enough to write arithmetic, logic, memory, and eventually everything software means. The question this chapter answers is the first honest one: **why two?** Not why binary arithmetic works (the maths shelf\'s *Arithmetic and Number Systems* settled that long ago), but why a circuit designer, handed a physical wire, prices two distinguishable levels above ten.' },
   { kind: 'para', text: 'The answer has three parts, and they all reduce to cost. Two levels are the cheapest to distinguish reliably; two states per wire double the counting space with every wire added; and the whole machinery of arithmetic and logic on two levels is small enough, regular enough, and fast enough to build by the billion. Each part gets its own section below, and each returns in later lessons: the reliability story returns every time we meet a datasheet, the counting ladder returns in seat 1.2 when we convert between bases, and the machinery argument returns in chapter 2, where Boolean algebra turns the two levels into a calculus. Six sibling lessons follow this one - base conversions, complements and signed representation, floating-point, error detection and correction, binary codes and registers, and the analog-versus-digital circuits that carry the signals - and each assumes the choice made here.' },
   { kind: 'para', text: 'One sentence of orientation before the first argument. This is the CS shelf\'s book #2, *Digital Logic Design*, and its first chapter is the ground floor for the whole shelf: the two levels named here become the truth tables of chapter 2, the flip-flops of chapter 6, and the registers in which every program of every later book is stored. When a later book says *the machine remembers your program as bits*, this chapter is what those words mean. The ladder below is the chapter\'s first artifact, and it is worth reading slowly: it is the price list of counting space.' },
-  { kind: 'table', caption: 'The 2^n ladder. Each added wire doubles the number of distinguishable combinations; sixteen wires already address 65,536 states.', head: ['wires n', 'states 2^n'], rows: [
+  { kind: 'table', caption: 'The 2ⁿ ladder. Each added wire doubles the number of distinguishable combinations; sixteen wires already address 65,536 states.', head: ['wires n', 'states 2ⁿ'], rows: [
     ['1', '2'], ['2', '4'], ['3', '8'], ['4', '16'], ['5', '32'], ['6', '64'], ['8', '256'], ['10', '1,024'], ['12', '4,096'], ['16', '65,536'],
   ] },
-  { kind: 'figure', caption: 'The doubling staircase: ten rungs of the 2^n ladder from 2 states on one wire to 65,536 states on sixteen. Each rung is one added wire; the bar\'s length tracks the state count.', svg: cf11LadderSvg() },
+  { kind: 'figure', caption: 'The doubling staircase: ten rungs of the 2ⁿ ladder from 2 states on one wire to 65,536 states on sixteen. Each rung is one added wire; the bar\'s length tracks the state count.', svg: cf11LadderSvg() },
   { kind: 'callout', tone: 'insight', title: 'Why a ladder, not a slope', text: 'Counting space in binary never grows gradually - it doubles. Eight wires hold exactly 256 combinations, no more and no fewer; the eighth wire is worth as much as the first seven combined. This all-or-nothing growth is why engineers speak of bit-widths (8-bit, 16-bit, 32-bit) rather than vague magnitudes: the width is the capacity, exactly, and seat 1.3\'s range tables will read the same ladder signed.' },
 
   { kind: 'heading', text: 'What a Signal Costs: the Noise-Margin Argument' },

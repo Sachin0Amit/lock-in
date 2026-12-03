@@ -106,8 +106,9 @@ function cf31PowersSvg(): string {
   const barW = 21
   const base = 400
   const unit = 16
+  const supDigits = (v: number | string): string => String(v).replace(/[0-9]/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)])
   const milestones = [0, 4, 8, 12, 16, 20]
-  const values = ['2^0=1', '2^4=16', '2^8=256', '2^12=4,096', '2^16=65,536', '2^20=1,048,576']
+  const values = ['2⁰=1', '2⁴=16', '2⁸=256', '2¹²=4,096', '2¹⁶=65,536', '2²⁰=1,048,576']
   const H = base + 98
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${FONT}" role="img" aria-label="The powers ladder: twenty-one bars, one for each power of two from 2 to the 0 through 2 to the 20. The bar heights step up evenly, one unit per rung, because each rung is exactly double the one below - an even staircase is the signature of the exponential. Milestone rungs are highlighted: 2 to the 0 is 1, 2 to the 4 is 16, 2 to the 8 is 256, 2 to the 12 is 4,096, 2 to the 16 is 65,536, and 2 to the 20 is 1,048,576. An annotation at the top rung notes that twenty bits name 1,048,576 patterns, just over a million, which is why twenty yes-or-no questions sort a million possibilities.">`)
@@ -117,7 +118,7 @@ function cf31PowersSvg(): string {
     const h = (n + 1) * unit
     const isMile = milestones.includes(n)
     s.push(`<rect x="${bx}" y="${base - h}" width="${barW}" height="${h}" rx="3" fill="${isMile ? C.panelA : C.white}" stroke="${isMile ? C.accent : C.struct}" stroke-width="${isMile ? 2.5 : 2}"/>`)
-    s.push(cf31T(bx + barW / 2, base - h - 6, 9.5, C.tealInk, 'middle', `2^${n}`))
+    s.push(cf31T(bx + barW / 2, base - h - 6, 9.5, C.tealInk, 'middle', `2${supDigits(n)}`))
   }
   s.push(`<line x1="${x0}" y1="${base}" x2="${x0 + 20 * stride + barW}" y2="${base}" stroke="${C.ink}" stroke-width="2"/>`)
   milestones.forEach((n, i) => {
@@ -311,7 +312,7 @@ function cf31SolByteSvg(): string {
   s.push(`<line x1="${x0}" y1="146" x2="${x0}" y2="139" stroke="${C.ink}" stroke-width="1.5"/>`)
   s.push(`<line x1="${x0 + span}" y1="146" x2="${x0 + span}" y2="139" stroke="${C.ink}" stroke-width="1.5"/>`)
   s.push(cf31T(W / 2, 166, 10, C.ink, 'middle', 'all eight cells set: 128+64+32+16+8+4+2+1 = 255, the largest byte', true))
-  s.push(cf31T(W / 2, 186, 9.5, C.tealInk, 'middle', 'the census: 2^8 = 256 patterns, naming 0 through 255'))
+  s.push(cf31T(W / 2, 186, 9.5, C.tealInk, 'middle', 'the census: 2⁸ = 256 patterns, naming 0 through 255'))
   s.push('</svg>')
   return s.join('')
 }
@@ -393,9 +394,9 @@ function cf31SolBracketSvg(): string {
   const ax1 = 640
   const ay = 110
   const marks = [
-    { x: 200, name: '2^19', val: '524,288', hot: false },
+    { x: 200, name: '2¹⁹', val: '524,288', hot: false },
     { x: 380, name: 'a million', val: '1,000,000', hot: true },
-    { x: 560, name: '2^20', val: '1,048,576', hot: false },
+    { x: 560, name: '2²⁰', val: '1,048,576', hot: false },
   ]
   const H = 196
   const s: string[] = []
@@ -409,8 +410,8 @@ function cf31SolBracketSvg(): string {
     s.push(cf31T(m.x, 94, 10, C.ink, 'middle', m.name, true))
     s.push(cf31T(m.x, 136, 9.5, C.tealInk, 'middle', m.val))
   })
-  s.push(cf31T(W / 2, 166, 10, C.ink, 'middle', '2^19 = 524,288 < 1,000,000 <= 2^20 = 1,048,576', true))
-  s.push(cf31T(W / 2, 186, 9.5, C.tealInk, 'middle', 'twenty answers carry 20 bits, and 20 bits name exactly 2^20 patterns'))
+  s.push(cf31T(W / 2, 166, 10, C.ink, 'middle', '2¹⁹ = 524,288 < 1,000,000 <= 2²⁰ = 1,048,576', true))
+  s.push(cf31T(W / 2, 186, 9.5, C.tealInk, 'middle', 'twenty answers carry 20 bits, and 20 bits name exactly 2²⁰ patterns'))
   s.push('</svg>')
   return s.join('')
 }
@@ -425,7 +426,7 @@ export const lesson31: Lesson = {
   concepts: [
     'the two-symbol alphabet and the noise margin',
     'the bit as the unit of information',
-    'the powers-of-two census 2^0 to 2^20',
+    'the powers-of-two census 2⁰ to 2²⁰',
     'the byte: eight bits, 256 patterns',
     'counting in binary - a first taste',
     'SI decimal versus IEC binary prefixes',
@@ -546,7 +547,7 @@ export const lesson31: Lesson = {
     ], result: 'So $n$ bits name exactly $2^n$ patterns, largest wearer $2^n - 1$ — a law with no exceptions, from one bit to a memory chip.' },
     { kind: 'equation', latex: 'N = 2^n \\tag{2}', note: 'The census law: n independent two-way cells name two-to-the-n patterns. Read it aloud whenever you meet a bit width — the width tells you the census without further work.' },
     { kind: 'para', text: 'Here is the census itself, every rung from $2^0$ to $2^{20}$, with the landmarks this course will keep meeting. Do not memorise it as a list; read it as a staircase where every step doubles, and let your eye learn the SHAPES — the round thousands at the powers of ten never quite coincide with the powers of two, which is the seed of the honest ladder late in this lesson.' },
-    { kind: 'table', caption: 'The powers census from 2^0 to 2^20 — the multiplication table of the machine.', head: ['n', '2 to the n', 'value', 'landmark'], rows: [
+    { kind: 'table', caption: 'The powers census from 2⁰ to 2²⁰ — the multiplication table of the machine.', head: ['n', '2 to the n', 'value', 'landmark'], rows: [
       ['0', '$2^{0}$', '1', 'the empty purse - every wheel shows 0'],
       ['1', '$2^{1}$', '2', 'one bit: the readings 0 and 1'],
       ['2', '$2^{2}$', '4', 'two flips name four outcomes'],
@@ -569,7 +570,7 @@ export const lesson31: Lesson = {
       ['19', '$2^{19}$', '524,288', 'just under a million'],
       ['20', '$2^{20}$', '1,048,576', 'one MiB; twenty questions'],
     ] },
-    { kind: 'figure', caption: 'The powers ladder. Bar heights step up EVENLY — one unit per rung — because each rung is exactly double the one below: an even staircase is the signature of an exponential. The top rung carries the twenty-questions annotation: 2^20 = 1,048,576, just over a million.', svg: cf31PowersSvg() },
+    { kind: 'figure', caption: 'The powers ladder. Bar heights step up EVENLY — one unit per rung — because each rung is exactly double the one below: an even staircase is the signature of an exponential. The top rung carries the twenty-questions annotation: 2²⁰ = 1,048,576, just over a million.', svg: cf31PowersSvg() },
     { kind: 'example', title: 'Illustration 6. Read three entries off the census and say what they buy: eight bits, sixteen bits, twenty bits. Then explain why twenty is the magic number for the parlor trick.', steps: [
       'Take the widths to the census: eight bits name $2^8 = 256$ patterns — one byte\u2019s worth.',
       'Sixteen bits name $2^{16} = 65{,}536$ — two bytes, the classic 64 K.',
@@ -934,11 +935,11 @@ export const lesson31: Lesson = {
             'Take the law: $n$ answers carry $n$ bits and sort among $2^{n}$ possibilities.',
             'Bracket the field: $2^{19} = 524{,}288 < 1{,}000{,}000$, so nineteen questions cannot cover a million.',
             'Check the next rung: $1{,}000{,}000 \\le 2^{20} = 1{,}048{,}576$, so twenty questions always suffice.',
-            'Hence 20 questions, because 2^19 = 524,288 < 1,000,000 <= 2^20 = 1,048,576.',
+            'Hence 20 questions, because 2¹⁹ = 524,288 < 1,000,000 <= 2²⁰ = 1,048,576.',
           ],
-          answer: '20 questions, because 2^19 = 524,288 < 1,000,000 <= 2^20 = 1,048,576',
+          answer: '20 questions, because 2¹⁹ = 524,288 < 1,000,000 <= 2²⁰ = 1,048,576',
           figures: [
-            { caption: 'The bracket on a line: a million sits beyond 2^19 = 524,288 and under 2^20 = 1,048,576 — so twenty questions are the least that always suffice.', svg: cf31SolBracketSvg() },
+            { caption: 'The bracket on a line: a million sits beyond 2¹⁹ = 524,288 and under 2²⁰ = 1,048,576 — so twenty questions are the least that always suffice.', svg: cf31SolBracketSvg() },
           ] },
       ] },
     ] },

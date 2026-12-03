@@ -377,7 +377,7 @@ export const lessonPf102: Lesson = {
     { kind: 'para', text: 'Read the table as the lesson 1.1 ladders made official. The proton rung at $8.4 \\times 10^{-16}\\ \\text{m}$ is a fraction of a femtometre; the DNA helix at $2 \\times 10^{-9}\\ \\text{m}$ is two nanometres; the universe\\u2019s age at $4.35 \\times 10^{17}\\ \\text{s}$ is about $0.44$ exaseconds. Every decade from $10^{-30}$ to $10^{30}$ has a name, so no measurement is too large or too small to be spoken aloud. The ladder also explains why scientific notation and prefixes are interchangeable: $3 \\times 10^{-9}\\ \\text{s}$ and $3\\ \\text{ns}$ are the same sentence in two fonts.' },
     { kind: 'para', text: 'The ladder also gives you a reading habit for the real world: whenever a quantity arrives with a prefix, translate it to its decade before doing arithmetic. A capacitor labelled 47 uF (microfarads) is $47 \\times 10^{-6}\\ \\text{F}$; a data centre consuming 5 PW is $5 \\times 10^{15}\\ \\text{W}$; a laser pulse of 30 fs is $3 \\times 10^{-14}\\ \\text{s}$. Translation first, arithmetic second — the same unit habit lesson 1.1 installed, now with sixty named rungs to walk on. Students who skip the translation multiply the wrong powers of ten; the ladder exists precisely so that never happens silently. Sixty named decades, one habit: translate, then compute. The translation is the unit habit at the prefix rung: read the decade first, then compute.' },
     { kind: 'callout', tone: 'warn', title: 'The kilogram trap', text: 'The kilogram is the only base unit whose name already contains a prefix: kilo-gram. The base unit is still the kilogram, and $1\\ \\text{kg} = 1000\\ \\text{g}$ — the gram is a prefixed unit, not the base. The safest route is always through grams: convert to grams, then to kilograms, and the factors write themselves. Converting masses therefore needs one extra step of care: $1\\ \\text{mg} = 10^{-6}\\ \\text{kg}$, not $10^{-3}$. Write the chain through grams and the trap never fires.' },
-    { kind: 'figure', caption: 'The prefix ladder as a walk: six decades from quecto to quetta with the 2022 additions tagged.', svg: pf2Svg(640, 360, 'The SI prefix ladder from quecto 10^-30 to quetta 10^30', [
+    { kind: 'figure', caption: 'The prefix ladder as a walk: six decades from quecto to quetta with the 2022 additions tagged.', svg: pf2Svg(640, 360, 'The SI prefix ladder from quecto 10⁻³⁰ to quetta 10³⁰', [
       pf2Txt(320, 26, 'The Prefix Ladder: sixty named decades', 15, c2.tealInk, 'middle', '700'),
       pf2Line(320, 60, 320, 320, c2.sep, 1.8),
       pf2Txt(335, 78, 'Q quetta  1e30', 13.5, c2.amber, 'start', '700'),
@@ -389,7 +389,7 @@ export const lessonPf102: Lesson = {
       pf2Txt(335, 258, 'n nano    1e-9', 13, c2.ink, 'start'),
       pf2Txt(335, 288, 'r ronto   1e-27  (CGPM 2022)', 13, c2.ink, 'start'),
       pf2Txt(335, 318, 'q quecto  1e-30', 13.5, c2.amber, 'start', '700'),
-      pf2Txt(320, 344, 'from 10^-30 to 10^30 = 60 decades, every rung named', 11.5, c2.ink, 'middle'),
+      pf2Txt(320, 344, 'from 10⁻³⁰ to 10³⁰ = 60 decades, every rung named', 11.5, c2.ink, 'middle'),
     ]) },
 
     { kind: 'heading', text: 'Converting Units Without Fear' },
@@ -470,7 +470,7 @@ export const lessonPf102: Lesson = {
         { q: 'The old kilogram drifted relative to its copies. Explain why that drift threatened science even though no experiment\u2019s numbers visibly changed.', solution: ['The cylinder was the definition: whatever it weighed WAS one kilogram, exactly.', 'Its copies drifted from it by tens of micrograms — but with no independent referee, nobody could say which side moved.', 'So, every calibrated balance on Earth inherited an unknown uncertainty from the top of its calibration chain.', 'Hence fixing h replaced the uncheckable object with a checkable constant: drift became measurable, and therefore correctable, everywhere.'], answer: 'The object was its own referee; constants provide an external one' },
       ] },
       { level: 'L6', questions: [
-        { q: 'A student claims: \u201csince 1 mg = 10^-3 g, therefore 1 mg = 10^-3 kg.\u201d Diagnose and repair the claim using the kilogram trap.', solution: ['The gram step is right: $1\\ \\text{mg} = 10^{-3}\\ \\text{g}$.', 'The kilogram step doubles the prefix: $1\\ \\text{kg} = 1000\\ \\text{g} = 10^{3}\\ \\text{g}$, not $1\\ \\text{g}$.', 'So, chain honestly: $1\\ \\text{mg} = 10^{-3}\\ \\text{g} = 10^{-6}\\ \\text{kg}$.', 'Hence the student\\u2019s claim is off by $10^{3}$ — the kilogram carries a built-in prefix, the only base unit that does.'], answer: '$1\\ \\text{mg} = 10^{-6}\\ \\text{kg}$ (the kilo in kilogram is a real prefix)' },
+        { q: 'A student claims: \u201csince 1 mg = 10⁻³ g, therefore 1 mg = 10⁻³ kg.\u201d Diagnose and repair the claim using the kilogram trap.', solution: ['The gram step is right: $1\\ \\text{mg} = 10^{-3}\\ \\text{g}$.', 'The kilogram step doubles the prefix: $1\\ \\text{kg} = 1000\\ \\text{g} = 10^{3}\\ \\text{g}$, not $1\\ \\text{g}$.', 'So, chain honestly: $1\\ \\text{mg} = 10^{-3}\\ \\text{g} = 10^{-6}\\ \\text{kg}$.', 'Hence the student\\u2019s claim is off by $10^{3}$ — the kilogram carries a built-in prefix, the only base unit that does.'], answer: '$1\\ \\text{mg} = 10^{-6}\\ \\text{kg}$ (the kilo in kilogram is a real prefix)' },
         { q: 'Argue why the 2019 revision makes the SI immune to loss, using the seven constants as premises.', solution: ['Premise: all seven defining constants have exact numerical values fixed by convention.', 'Premise: constants of nature are realizable anywhere light, cesium, or counted atoms exist — no vault holds them.', 'So, any laboratory on any continent can realize any SI unit by measuring the constants against its own instruments.', 'Hence the system cannot be lost, worn, or drifted: the 2019 architecture is a procedure, not a possession — the deepest possible answer to the Sevres problem. Loss, wear and drift became categories of the past: the units now live in the constants, and the constants live everywhere.'], answer: 'Constants are everywhere realizable; objects were losable — the SI is now a procedure' },
       ] },
     ] },
@@ -683,7 +683,7 @@ export const lessonPf103: Lesson = {
     ] },
     { kind: 'exercises', title: 'Graded exercises', sets: [
       { level: 'L1', questions: [
-        { q: 'Round the light-year to one significant figure, as an order of magnitude.', solution: ['The pinned value is $9.4607 \\times 10^{15}\\ \\text{m}$.', 'Split: one significant figure keeps one mantissa digit, so the mantissa 9.4607 rounds to 9.', 'Take: $9 \\times 10^{15}\\ \\text{m}$ is the one-significant-figure rounding.', 'Check the decade rule: $\\sqrt{10} \\approx 3.16$ and $9.4607 > 3.16$, so the order of magnitude is the decade above — $10^{16}\\ \\text{m}$.', 'Hence the rounding keeps 9e15 while the decade is 10^16: both statements are honest, and which one you quote depends on whether you are rounding or laddering.'], answer: '$9 \\times 10^{15}\\ \\text{m}$ to one significant figure; order of magnitude $10^{16}\\ \\text{m}$' },
+        { q: 'Round the light-year to one significant figure, as an order of magnitude.', solution: ['The pinned value is $9.4607 \\times 10^{15}\\ \\text{m}$.', 'Split: one significant figure keeps one mantissa digit, so the mantissa 9.4607 rounds to 9.', 'Take: $9 \\times 10^{15}\\ \\text{m}$ is the one-significant-figure rounding.', 'Check the decade rule: $\\sqrt{10} \\approx 3.16$ and $9.4607 > 3.16$, so the order of magnitude is the decade above — $10^{16}\\ \\text{m}$.', 'Hence the rounding keeps 9e15 while the decade is 10¹⁶: both statements are honest, and which one you quote depends on whether you are rounding or laddering.'], answer: '$9 \\times 10^{15}\\ \\text{m}$ to one significant figure; order of magnitude $10^{16}\\ \\text{m}$' },
         { q: 'Express the Earth-Moon distance 384,400 km in metres, in scientific notation.', solution: ['Convert: $1\\ \\text{km} = 10^{3}\\ \\text{m}$.', 'Take: $384{,}400 \\times 10^{3} = 3.844 \\times 10^{8}\\ \\text{m}$.', 'Hence the distance is $3.844 \\times 10^{8}\\ \\text{m}$.'], answer: '$3.844 \\times 10^{8}\\ \\text{m}$' },
       ] },
       { level: 'L2', questions: [
@@ -703,17 +703,17 @@ export const lessonPf103: Lesson = {
         { q: 'Show the powers-of-ten shortcut on $(6 \\times 10^{7}) \\times (5 \\times 10^{-4})$ and explain why the mantissa product needed re-normalizing.', solution: ['Take: mantissas $6 \\times 5 = 30$; exponents $7 + (-4) = 3$.', 'So, the raw product is $30 \\times 10^{3}$.', 'Normalize: $30 = 3 \\times 10^{1}$, so the answer is $3 \\times 10^{4}$.', 'Hence re-normalizing moved one factor of ten from the mantissa into the exponent — the form $a \\times 10^{m}$ demands $1 \\le a < 10$.'], answer: '$3 \\times 10^{4}$', figures: [{ caption: 'The powers-of-ten multiply map: mantissas multiply, exponents add, then re-normalize', svg: pf3Svg(520, 170, 'Powers of ten multiply map from two factors to the normalized product', [
           pf3Box(20, 60, 120, 44, c3.paper, c3.tealInk, 7),
           pf3Txt(80, 78, 'first factor', 11, c3.ink, 'middle', '700'),
-          pf3Txt(80, 95, '6 x 10^7', 12, c3.tealInk, 'middle'),
+          pf3Txt(80, 95, '6 x 10⁷', 12, c3.tealInk, 'middle'),
           pf3Box(200, 60, 120, 44, c3.paper, c3.tealInk, 7),
           pf3Txt(260, 78, 'second factor', 11, c3.ink, 'middle', '700'),
-          pf3Txt(260, 95, '5 x 10^-4', 12, c3.tealInk, 'middle'),
+          pf3Txt(260, 95, '5 x 10⁻⁴', 12, c3.tealInk, 'middle'),
           pf3Arrow(140, 82, 200, 82, c3.mid, 1.8),
           pf3Txt(170, 70, 'multiply', 10, c3.mid, 'middle'),
           pf3Box(340, 60, 160, 44, c3.panel, c3.tealInk, 7),
           pf3Txt(420, 78, 'mantissas: 6 x 5 = 30', 10.5, c3.ink, 'middle'),
           pf3Txt(420, 95, 'exponents: 7 - 4 = 3', 10.5, c3.tealInk, 'middle'),
           pf3Box(150, 118, 220, 36, c3.panel2, c3.amber, 7),
-          pf3Txt(260, 141, '30 x 10^3 = 3 x 10^4', 12.5, c3.amber, 'middle', '700'),
+          pf3Txt(260, 141, '30 x 10³ = 3 x 10⁴', 12.5, c3.amber, 'middle', '700'),
         ]) }] },
       ] },
       { level: 'L6', questions: [

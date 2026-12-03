@@ -62,7 +62,7 @@ function cf14FieldMapSvg(): string {
   }
   parts.push('<text x="350" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">→ hex 0x3E200000</text>')
   parts.push(
-    '<text x="350" y="206" text-anchor="middle" font-size="12" fill="#64748b">value 0.15625 = 1.01 × 2^(-3) · exponent field 124 = 127 + (-3) · fraction 01 then 21 zeros</text>'
+    '<text x="350" y="206" text-anchor="middle" font-size="12" fill="#64748b">value 0.15625 = 1.01 × 2⁻³ · exponent field 124 = 127 + (-3) · fraction 01 then 21 zeros</text>'
   )
   const chips = [
     { x: 30, w: 130, color: '#dc2626', label: 's = 0 · positive' },
@@ -99,7 +99,7 @@ function cf14PipelineSvg(): string {
     {
       tag: 'NORMALIZE',
       color: '#059669',
-      main: '1.10111011 × 2^6',
+      main: '1.10111011 × 2⁶',
       sub: 'slide the point 6 places left: exactly one 1 stays in front of it',
     },
     {
@@ -117,7 +117,7 @@ function cf14PipelineSvg(): string {
   ]
   const parts: string[] = []
   parts.push(
-    '<svg viewBox="0 0 700 338" role="img" aria-label="Encoding pipeline for -110.75: decimal, binary 1101110.11, normalize to 1.10111011 times 2^6, fields s=1 e=10000101 f=10111011 plus zeros, hex 0xC2DD8000">'
+    '<svg viewBox="0 0 700 338" role="img" aria-label="Encoding pipeline for -110.75: decimal, binary 1101110.11, normalize to 1.10111011 times 2⁶, fields s=1 e=10000101 f=10111011 plus zeros, hex 0xC2DD8000">'
   )
   parts.push(
     '<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Encoding -110.75 into an IEEE 754 single: five stations to 0xC2DD8000</text>'
@@ -195,7 +195,7 @@ export const blocks14a: Block[] = [
   {
     kind: 'figure',
     caption:
-      'Figure 2. The encoding pipeline for -110.75: decimal -110.75 → binary 1101110.11 → normalized 1.10111011 × 2^6 → fields s = 1, e = 10000101 (133 = 6 + 127), f = 10111011 plus zeros → hex 0xC2DD8000.',
+      'Figure 2. The encoding pipeline for -110.75: decimal -110.75 → binary 1101110.11 → normalized 1.10111011 × 2⁶ → fields s = 1, e = 10000101 (133 = 6 + 127), f = 10111011 plus zeros → hex 0xC2DD8000.',
     svg: cf14PipelineSvg(),
   },
   {
@@ -233,7 +233,7 @@ export const blocks14a: Block[] = [
     kind: 'derivation',
     title: 'Derivation — normalization is pure bookkeeping',
     statement:
-      'Every nonzero binary number, whether it has digits on both sides of the point or only on one side, can be rewritten as 1.f × 2^E with an integer E — without changing its value.',
+      'Every nonzero binary number, whether it has digits on both sides of the point or only on one side, can be rewritten as $1.f \times 2^{E}$ with an integer E — without changing its value.',
     steps: [
       {
         label: 'Weights of the digits',
@@ -245,13 +245,13 @@ export const blocks14a: Block[] = [
         label: 'Find the leading 1',
         formula: 'N = (\\ldots\\,b_k\\,b_{k-1}\\ldots b_0\\,.\\,b_{-1}\\ldots)_2, \\quad b_k = 1',
         explanation:
-          'A nonzero number has a leftmost 1 somewhere; call its place value 2^k. For 1101110.11 the leading 1 sits at weight 2^6, so k = 6.',
+          'A nonzero number has a leftmost 1 somewhere; call its place value 2ᵏ. For 1101110.11 the leading 1 sits at weight 2⁶, so k = 6.',
       },
       {
         label: 'Slide the point k places left',
         formula: '(1.\\,b_{k-1}\\ldots b_0\\,b_{-1}\\ldots)_2 \\times 2^{k}',
         explanation:
-          'Dividing by 2^k parks the point just after the leading 1; multiplying back by 2^k restores the value, so the slide loses nothing.',
+          'Dividing by 2ᵏ parks the point just after the leading 1; multiplying back by 2ᵏ restores the value, so the slide loses nothing.',
       },
       {
         label: 'Name the exponent',

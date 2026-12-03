@@ -9,7 +9,7 @@ export const blocks1Rc: Block[] = [
     ['fan-out (same family)', '10 inputs', '50 inputs'],
     ['static power per gate', '~10 mW', '~10 nW'],
     ['gate-chain witness', '12 gates at 8 ns = 96 ns', 'same chain, inside the 500 ns micro-cycle'],
-    ['counter witness', '2^16 at 1 MHz wraps 65.536 ms', 'identical arithmetic'],
+    ['counter witness', '2¹⁶ at 1 MHz wraps 65.536 ms', 'identical arithmetic'],
   ] },
   { kind: 'para', text: 'Interfacing closed the loop with a warning worth keeping: TTL’s $V_{OH}$ of 2.4 V cannot satisfy CMOS’s $V_{IH}$ of 3.5 V — a 1.1 V deficit that a pull-up resistor repairs — while the reverse direction passes on margins but pays in sourcing current, which caps fan-out below the datasheet’s 50. And the analog shadow keeps its claim: the 8-bit converter’s 19.531 mV step, rise times, ground bounce and the flip-flop’s forbidden window are all seats 1.1 and 1.7 agreeing that the clean two-level world is a *managed* approximation, priced and defended, not granted.' },
   { kind: 'heading', text: 'The Self-Test and the Bridge' },
@@ -121,7 +121,7 @@ export const blocks1Rc: Block[] = [
   { kind: 'table', caption: 'The unit’s eight flagship skills, inventoried: the seat that taught each, one pinned witness that certifies it, and the shelf that assumes it without re-teaching it.', head: ['skill', 'seat', 'pinned witness', 'the shelf it feeds'], rows: [
     ['price two levels against ten', '1.1', '5:1 spacing ratio; about 13,092x fewer misreads (model)', 'Computer Organization — every bus and register rides two-level signals'],
     ['convert between bases and check back', '1.2', '(183)10 = (10110111)2 = (267)8 = (B7)16', 'Computer Organization — hex dumps and memory spellings'],
-    ['negate by complement, read signed bytes', '1.3', '180 → two’s complement 76 = (01001100)2; -128 = 0x80', 'Computer Organization — signed arithmetic; Cryptography — arithmetic mod 2^w'],
+    ['negate by complement, read signed bytes', '1.3', '180 → two’s complement 76 = (01001100)2; -128 = 0x80', 'Computer Organization — signed arithmetic; Cryptography — arithmetic mod 2ʷ'],
     ['pack and unpack IEEE 754 words', '1.4', '0.15625 = 0x3E200000; 0.1+0.2 one ulp above 0.3', 'Computer Organization — the floating-point unit’s fields'],
     ['complete a parity promise', '1.5', '0x4F: 5 ones → even-parity bit 1', 'Networks — serial links ship parity bits'],
     ['decode a wounded word by syndrome', '1.5', 'error at position 3 → syndrome 3; 0001 → 1101001', 'Networks — error control; Computer Organization — ECC memory'],

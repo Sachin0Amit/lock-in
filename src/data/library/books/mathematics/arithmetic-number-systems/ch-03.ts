@@ -82,7 +82,7 @@ export const chapter03: Chapter = {
         'Existence by iterated division',
         'Uniqueness from the remainder band',
         'The digits are the remainders',
-        'The digit-count window b^(k−1) ≤ n < b^k',
+        'The digit-count window bᵏ⁻¹ ≤ n < bᵏ',
         'Canonical names and leading zeros',
       ],
       objectives: [
@@ -717,7 +717,7 @@ export const chapter03: Chapter = {
                     'Take the instances: $b = 2, k = 8$: exactly $2^8 = 256$ numbers, $0$ through $255$, hold at-most-eight-bit names — the byte\u2019s whole world; $b = 10, k = 3$: exactly $1000$ numbers $0$ through $999$.',
                     'Hence $b^k$ names of at most $k$ digits — the counting form of the window theorem, and the reason a $k$-bit register holds exactly $2^k$ values.',
                   ],
-                  answer: 'exactly b^k numbers (0 through b^k − 1); 256 and 1000 on the instances',
+                  answer: 'exactly bᵏ numbers (0 through bᵏ − 1); 256 and 1000 on the instances',
                   figures: [
                     {
                       caption:
@@ -2446,12 +2446,12 @@ export const chapter03: Chapter = {
         {
           kind: 'callout',
           tone: 'definition',
-          title: 'The machine charter: k bits, 2^k patterns',
+          title: 'The machine charter: k bits, 2ᵏ patterns',
           text: 'A row of $k$ bits is a $k$-seat name in base two (Lesson 3.1). Each seat holds one of $2$ values, so the row admits $2^k$ strings; as *fixed-width* names (padding with leading zeros, Lesson 3.1\u2019s honest costume) they name exactly the numbers $0 \\le n \\le 2^k - 1$. Thus, $k$ bits hold $2^k$ patterns, and the largest value a $k$-bit register can hold is $2^k - 1$ — the digit-count window of Lesson 3.1 at $b = 2$. A **nibble** is 4 bits ($2^4 = 16$ patterns: one hexadecimal symbol); a **byte** is 8 bits ($2^8 = 256$ patterns: two hex symbols).',
         },
         {
           kind: 'table',
-          caption: 'The register charter: k bits, the pattern count, the honest ceiling, and the hex symbols the width needs. Every row is 2^k and 2^k − 1, recomputed by the verify script.',
+          caption: 'The register charter: k bits, the pattern count, the honest ceiling, and the hex symbols the width needs. Every row is 2ᵏ and 2ᵏ − 1, recomputed by the verify script.',
           head: ['width $k$', 'patterns $2^k$', 'largest value $2^k - 1$', 'hex symbols $k/4$'],
           rows: [
             ['4 (a nibble)', '16', '15 = $F_{16}$', '1'],

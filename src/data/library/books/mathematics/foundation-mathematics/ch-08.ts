@@ -2318,7 +2318,7 @@ export const chapter08: Chapter = {
                   'Every claim used is quoted: the straight angle from 8.2, the alternate-interior equality from 8.3 (itself derived from the corresponding-angles axiom), and the parallel\u2019s existence-and-uniqueness from 8.3\u2019s Playfair note. Nothing was asserted; the theorem is *earned*. The figure below shows the whole exchange at one glance.',
               },
             ],
-            result: '\\angle A + \\angle B + \\angle C = 180^\\circ',
+            result: '$\\angle A + \\angle B + \\angle C = 180^{\\circ}$',
           },
           {
             kind: 'equation',

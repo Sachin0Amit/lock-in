@@ -77,7 +77,7 @@ export const chapter07: Chapter = {
   slug: 'building-the-rationals',
   title: 'Building the Rationals',
   summary:
-    'The second great extension, done by the same honest method. Lesson 7.1 measures the division failure ℤ inherits — x·c = d solves exactly when c divides d, barely 56 of 144 pairs on the ±6 square, and x·0 = d dead by the zero-product lemma — then builds the rationals as fraction pairs (a, b) over ℤ × (ℤ − {0}): FM 4.2’s cross-multiplication test re-founded as the DEFINITION of sameness, proved an equivalence relation by the cancellation engine of 6.3, classes named a/b, canonical reduced representatives from the gcd, and addition, multiplication and negation proved well-defined by sweeps. Lesson 7.2 derives every law through the construction — and the new one: every nonzero class inverts via [(b,a)], division is defined, division by zero is proved impossible, and ℚ stands as the reader’s first field met as a building (Dedekind’s 1871 word), its order extended and already dense. Lesson 7.3 proves the two structural theorems: density (the midpoint (ps+rq)/(2qs) argument, iterated forever) and the decimal mirror (terminating-or-repeating from the division algorithm’s remainder pigeonhole, the terminating criterion 2^m·5^n from the FTA, and the recurring-decimal conversions of FM 5.2 now proved rather than used).',
+    'The second great extension, done by the same honest method. Lesson 7.1 measures the division failure ℤ inherits — x·c = d solves exactly when c divides d, barely 56 of 144 pairs on the ±6 square, and x·0 = d dead by the zero-product lemma — then builds the rationals as fraction pairs (a, b) over ℤ × (ℤ − {0}): FM 4.2’s cross-multiplication test re-founded as the DEFINITION of sameness, proved an equivalence relation by the cancellation engine of 6.3, classes named a/b, canonical reduced representatives from the gcd, and addition, multiplication and negation proved well-defined by sweeps. Lesson 7.2 derives every law through the construction — and the new one: every nonzero class inverts via [(b,a)], division is defined, division by zero is proved impossible, and ℚ stands as the reader’s first field met as a building (Dedekind’s 1871 word), its order extended and already dense. Lesson 7.3 proves the two structural theorems: density (the midpoint (ps+rq)/(2qs) argument, iterated forever) and the decimal mirror (terminating-or-repeating from the division algorithm’s remainder pigeonhole, the terminating criterion 2ᵐ·5ⁿ from the FTA, and the recurring-decimal conversions of FM 5.2 now proved rather than used).',
   status: 'complete',
   plannedLessons: [],
   lessons: [
@@ -1734,15 +1734,15 @@ export const chapter07: Chapter = {
         'Density without bound: infinitely many rationals between any two',
         'The long-division engine r → 10r mod b',
         'Terminating or repeating: the remainder pigeonhole',
-        'The terminating criterion 2^m·5^n from the FTA',
+        'The terminating criterion 2ᵐ·5ⁿ from the FTA',
         'Periods of 1/p divide p − 1 (the Fermat shadow)',
-        'Converting recurring decimals: D/(10^k − 1)',
+        'Converting recurring decimals: D/(10ᵏ − 1)',
         'The mirror edge: 0.999… = 1',
       ],
       objectives: [
         'Prove that between any two distinct rationals lie infinitely many — by iterating the midpoint theorem of 7.2 without bound',
         'Derive the decimal expansion from the division algorithm: every rational expands as terminating or repeating, with period at most b − 1',
-        'Prove the terminating criterion — a/b (reduced) terminates exactly when b = 2^m·5^n — from the Fundamental Theorem of Arithmetic',
+        'Prove the terminating criterion — a/b (reduced) terminates exactly when b = 2ᵐ·5ⁿ — from the Fundamental Theorem of Arithmetic',
         'Read the mirror backwards: convert any recurring decimal to its exact fraction, including the pre-period formula and the edge case 0.999… = 1',
       ],
       blocks: [
@@ -1876,7 +1876,7 @@ export const chapter07: Chapter = {
         },
         {
           kind: 'derivation',
-          title: 'a/b (reduced) terminates exactly when b = 2^m·5^n',
+          title: 'a/b (reduced) terminates exactly when b = 2ᵐ·5ⁿ',
           statement:
             'Claim: let $\\tfrac{a}{b}$ be canonical ($b > 0$, $\\gcd(a,b) = 1$). The decimal expansion terminates if and only if $b$’s prime factorization contains no prime but $2$ and $5$.',
           steps: [
@@ -1900,7 +1900,7 @@ export const chapter07: Chapter = {
             },
           ],
           result:
-            'a/b terminates ⟺ b = 2^m·5^n. The mirror’s two shapes are the FTA read through the division algorithm — no observation, all theorem.',
+            'a/b terminates ⟺ b = 2ᵐ·5ⁿ. The mirror’s two shapes are the FTA read through the division algorithm — no observation, all theorem.',
         },
         { kind: 'heading', text: 'The period table and the Fermat shadow' },
         {
@@ -1924,7 +1924,7 @@ export const chapter07: Chapter = {
         },
         {
           kind: 'derivation',
-          title: '0.D̄ over k digits equals D/(10^k − 1)',
+          title: '0.D̄ over k digits equals D/(10ᵏ − 1)',
           statement:
             'Claim: if a decimal’s digits after the point are a block $D$ of $k$ digits repeated forever, its value is exactly $\\tfrac{D}{10^k - 1}$ (as a rational number).',
           steps: [
@@ -1954,7 +1954,7 @@ export const chapter07: Chapter = {
             },
           ],
           result:
-            'A pure recurring decimal of period k names exactly D/(10^k − 1) — the mirror reads backwards as cleanly as it writes.',
+            'A pure recurring decimal of period k names exactly D/(10ᵏ − 1) — the mirror reads backwards as cleanly as it writes.',
         },
         {
           kind: 'para',
@@ -2117,7 +2117,7 @@ export const chapter07: Chapter = {
           items: [
             {
               term: 'Terminating decimal',
-              def: 'An expansion whose remainder walk hits 0 — a finite digit string. Happens exactly when the reduced denominator is 2^m·5^n.',
+              def: 'An expansion whose remainder walk hits 0 — a finite digit string. Happens exactly when the reduced denominator is 2ᵐ·5ⁿ.',
             },
             {
               term: 'Recurring (repeating) decimal',
@@ -2137,11 +2137,11 @@ export const chapter07: Chapter = {
             },
             {
               term: 'The terminating criterion',
-              def: 'a/b (reduced) terminates ⟺ b = 2^m·5^n — the FTA read through the engine. Foreign primes force repetition.',
+              def: 'a/b (reduced) terminates ⟺ b = 2ᵐ·5ⁿ — the FTA read through the engine. Foreign primes force repetition.',
             },
             {
               term: 'The conversion formula',
-              def: '0.overline{D} over k digits = D/(10^k − 1); with pre-period: 0.A overline{D} = (A(10^k − 1) + D)/((10^k − 1)·10^m). Proven by shift-and-subtract.',
+              def: '0.overline{D} over k digits = D/(10ᵏ − 1); with pre-period: 0.A overline{D} = (A(10ᵏ − 1) + D)/((10ᵏ − 1)·10ᵐ). Proven by shift-and-subtract.',
             },
             {
               term: 'The mirror edge',
@@ -2491,7 +2491,7 @@ export const chapter07: Chapter = {
           kind: 'formula',
           name: 'Pre-period conversion',
           latex: '0.A\\,\\overline{D_k} = \\frac{A(10^k - 1) + D}{(10^k - 1)\\,10^m}',
-          note: 'Freeze the head with 10^m, convert the cycle, reassemble.',
+          note: 'Freeze the head with 10ᵐ, convert the cycle, reassemble.',
         },
         {
           kind: 'callout',

@@ -61,7 +61,7 @@ const chapters: Chapter[] = [
     slug: 'analytic-functions',
     title: 'Analytic Functions',
     summary:
-      'Differentiability in the plane: the complex limit (direction-independence as the new demand), the derivative defined, the Cauchy\u2013Riemann equations derived as the price of complex differentiability (with the converse\u2019s honest hypotheses), analyticity and harmonicity (the real and imaginary parts as harmonic partners — the potential-theory connection named), and the exponential\u2019s periodicity in the plane (why e^z meets the trig families).',
+      'Differentiability in the plane: the complex limit (direction-independence as the new demand), the derivative defined, the Cauchy\u2013Riemann equations derived as the price of complex differentiability (with the converse\u2019s honest hypotheses), analyticity and harmonicity (the real and imaginary parts as harmonic partners — the potential-theory connection named), and the exponential\u2019s periodicity in the plane (why eᶻ meets the trig families).',
     status: 'planned',
     lessons: [],
     plannedLessons: [
@@ -75,11 +75,11 @@ const chapters: Chapter[] = [
     slug: 'elementary-functions-in-the-plane',
     title: 'The Elementary Functions in the Plane',
     summary:
-      'The families rebuilt for z: e^z with its period 2\u03c0i, the trigonometric functions as exponentials (Euler\u2019s formula DERIVED, not quoted — Trigonometry\u2019s identities reappearing as algebra), the hyperbolic family, the complex logarithm with its branch structure (the multi-valued machine Advanced Algebra ch. 9\u2019s inverse theory foreshadowed — here the point needs cutting), complex powers, and the mapping pictures every function draws.',
+      'The families rebuilt for z: eᶻ with its period 2\u03c0i, the trigonometric functions as exponentials (Euler\u2019s formula DERIVED, not quoted — Trigonometry\u2019s identities reappearing as algebra), the hyperbolic family, the complex logarithm with its branch structure (the multi-valued machine Advanced Algebra ch. 9\u2019s inverse theory foreshadowed — here the point needs cutting), complex powers, and the mapping pictures every function draws.',
     status: 'planned',
     lessons: [],
     plannedLessons: [
-      'e^z and Euler, Derived',
+      'eᶻ and Euler, Derived',
       'The Logarithm and Its Branches',
       'Powers and the Mapping Pictures',
     ],
@@ -154,7 +154,7 @@ export const complexAnalysis: Book = {
   discipline: 'mathematics',
   level: 'First-course university complex analysis \u2192 the research doorstep',
   description:
-    'The book that makes the complex plane differentiable. The algebra of Advanced Algebra\u2019s chapter 3 recalled once, then the geometry deepened (roots of unity, multiplication as rotation); complex limits and the derivative with the Cauchy\u2013Riemann equations derived as the price of differentiability; the elementary functions rebuilt for z — e^z with Euler\u2019s formula derived, the logarithm with its branches cut honestly; the miracle chapter (Cauchy\u2019s theorem and integral formula, Liouville proving the fundamental theorem of algebra in one page — Advanced Algebra\u2019s stated-not-proved debt paid); the residue engine evaluating real integrals through the plane; and conformal mapping with the M\u00f6bius census and potential-theory applications. Cross-references Advanced Algebra, Trigonometry, Integral Calculus and Real Analysis; hands off to the research frontier and Mathematical Methods.',
+    'The book that makes the complex plane differentiable. The algebra of Advanced Algebra\u2019s chapter 3 recalled once, then the geometry deepened (roots of unity, multiplication as rotation); complex limits and the derivative with the Cauchy\u2013Riemann equations derived as the price of differentiability; the elementary functions rebuilt for z — eᶻ with Euler\u2019s formula derived, the logarithm with its branches cut honestly; the miracle chapter (Cauchy\u2019s theorem and integral formula, Liouville proving the fundamental theorem of algebra in one page — Advanced Algebra\u2019s stated-not-proved debt paid); the residue engine evaluating real integrals through the plane; and conformal mapping with the M\u00f6bius census and potential-theory applications. Cross-references Advanced Algebra, Trigonometry, Integral Calculus and Real Analysis; hands off to the research frontier and Mathematical Methods.',
   status: 'planned',
   accent: ['#a21caf', '#86198f'],
   chapters,

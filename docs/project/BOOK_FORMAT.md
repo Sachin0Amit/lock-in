@@ -115,6 +115,20 @@ joins so prose breaks carry the line.
 ## House style (from the master instruction §5–7)
 
 - **Depth**: explain from zero; intuitive → formal; no unexplained symbols.
+- **Superscript notation law (owner directive 2026-12-03: "here in svg the
+  power is shown using ^ symbol i want it to be shown up without symbol ^
+  like in superscript or subscript do this change everywhere")**: a power
+  written in PLAIN text — SVG figure text (including aria-labels), table
+  cells, quiz `q`/`options`/`explain`, captions, objectives, terms,
+  concepts chips, book/chapter descriptions — NEVER shows a caret. Use
+  true Unicode superscripts (`10⁻³`, `[M L T⁻²]`, `m s⁻²`, `2ⁿ`, `x²`,
+  `(M1/M2)ᵃ`; the ᵢ-glyph precedent generalized). Where Unicode cannot
+  express the exponent (fractions, towers like 2^(2^n), `e^{iθ}`), wrap
+  the math in `$...$` KaTeX inside RichText fields, or reword in
+  plain-rendered fields. Carets live ONLY inside `$...$` spans, `latex:`/
+  `formula:` fields and algorithm `code:` lines; XOR in prose and figures
+  is written ⊕, never `^`. (The 2026-12-03 library-wide retrofit:
+  `scripts/superscript_notation_fix.py` + `superscript_handfix.py`.)
 - **Derivations**: every non-trivial formula gets a `derivation` block.
 - **Figures**: original SVG, labelled axes/units, caption that teaches.
   Figure numbers are auto-assigned by the reader.

@@ -785,7 +785,7 @@ export const chapter09: Chapter = {
       ],
       objectives: [
         'Say what makes the metric system a system: every step between a unit and its multiples is the same step — a power of ten — and read the six school prefixes (kilo, hecto, deca, deci, centi, milli) with their factors',
-        'State and prove the point-shift law: h hops down the ladder multiply the count by 10^h, so converting is moving the decimal point, not doing arithmetic',
+        'State and prove the point-shift law: h hops down the ladder multiply the count by 10ʰ, so converting is moving the decimal point, not doing arithmetic',
         'Work the three school families — kilometre–metre–centimetre–millimetre, kilogram–gram–milligram, litre–millilitre — in both directions, including decimal quantities',
         'Use the litre bridge (1 L = 1 dm³ = 1000 cm³, 1 m³ = 1000 L) to carry volume problems, and place the tonne on the mass rail',
         'Tell the metre\u2019s three bodies honestly — the Earth-quadrant definition of 1791, the platinum bar of 1799 (0.02% short, one part in 5,000), the light-speed metre of 1983 — and date the 1795 prefix law and the world\u2019s adoption',

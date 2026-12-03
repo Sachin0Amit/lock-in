@@ -167,17 +167,17 @@ export const lessonPf201: Lesson = {
       caption: 'The classic census of mechanics, assembled from the base dimensions M, L and T.',
       head: ['Quantity', 'Dimensional formula'],
       rows: [
-        ['Area', '[M^0 L^2 T^0]'],
-        ['Volume', '[M^0 L^3 T^0]'],
-        ['Density', '[M^1 L^-3 T^0]'],
-        ['Velocity', '[M^0 L^1 T^-1]'],
-        ['Acceleration', '[M^0 L^1 T^-2]'],
-        ['Momentum', '[M^1 L^1 T^-1]'],
-        ['Force', '[M^1 L^1 T^-2]'],
-        ['Work', '[M^1 L^2 T^-2]'],
-        ['Power', '[M^1 L^2 T^-3]'],
-        ['Pressure', '[M^1 L^-1 T^-2]'],
-        ['Frequency', '[M^0 L^0 T^-1]']
+        ['Area', '[M⁰ L² T⁰]'],
+        ['Volume', '[M⁰ L³ T⁰]'],
+        ['Density', '[M¹ L⁻³ T⁰]'],
+        ['Velocity', '[M⁰ L¹ T⁻¹]'],
+        ['Acceleration', '[M⁰ L¹ T⁻²]'],
+        ['Momentum', '[M¹ L¹ T⁻¹]'],
+        ['Force', '[M¹ L¹ T⁻²]'],
+        ['Work', '[M¹ L² T⁻²]'],
+        ['Power', '[M¹ L² T⁻³]'],
+        ['Pressure', '[M¹ L⁻¹ T⁻²]'],
+        ['Frequency', '[M⁰ L⁰ T⁻¹]']
       ]
     },
     { kind: 'heading', text: 'The Angular Family' },
@@ -309,7 +309,7 @@ export const lessonPf201: Lesson = {
         },
         {
           q: "The dimensional formula of pressure is:",
-          options: ['[M L^-1 T^-1]', '[M L^2 T^-2]', '[M L^-1 T^-2]', '[M L T^-2]'],
+          options: ['[M L⁻¹ T⁻¹]', '[M L² T⁻²]', '[M L⁻¹ T⁻²]', '[M L T⁻²]'],
           answer: 2,
           explain: "Pressure is force divided by area, so divide the force formula $[M\\,L\\,T^{-2}]$ by $[L^{2}]$ and collect the exponents to get $[M\\,L^{-1}\\,T^{-2}]$; this is the same census address that energy density occupies, since energy per unit volume collapses to identical powers."
         },

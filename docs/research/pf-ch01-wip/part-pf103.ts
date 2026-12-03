@@ -201,7 +201,7 @@ export const lessonPf103: Lesson = {
     ] },
     { kind: 'exercises', title: 'Graded exercises', sets: [
       { level: 'L1', questions: [
-        { q: 'Round the light-year to one significant figure, as an order of magnitude.', solution: ['The pinned value is $9.4607 \\times 10^{15}\\ \\text{m}$.', 'Split: one significant figure keeps one mantissa digit, so the mantissa 9.4607 rounds to 9.', 'Take: $9 \\times 10^{15}\\ \\text{m}$ is the one-significant-figure rounding.', 'Check the decade rule: $\\sqrt{10} \\approx 3.16$ and $9.4607 > 3.16$, so the order of magnitude is the decade above — $10^{16}\\ \\text{m}$.', 'Hence the rounding keeps 9e15 while the decade is 10^16: both statements are honest, and which one you quote depends on whether you are rounding or laddering.'], answer: '$9 \\times 10^{15}\\ \\text{m}$ to one significant figure; order of magnitude $10^{16}\\ \\text{m}$' },
+        { q: 'Round the light-year to one significant figure, as an order of magnitude.', solution: ['The pinned value is $9.4607 \\times 10^{15}\\ \\text{m}$.', 'Split: one significant figure keeps one mantissa digit, so the mantissa 9.4607 rounds to 9.', 'Take: $9 \\times 10^{15}\\ \\text{m}$ is the one-significant-figure rounding.', 'Check the decade rule: $\\sqrt{10} \\approx 3.16$ and $9.4607 > 3.16$, so the order of magnitude is the decade above — $10^{16}\\ \\text{m}$.', 'Hence the rounding keeps 9e15 while the decade is 10¹⁶: both statements are honest, and which one you quote depends on whether you are rounding or laddering.'], answer: '$9 \\times 10^{15}\\ \\text{m}$ to one significant figure; order of magnitude $10^{16}\\ \\text{m}$' },
         { q: 'Express the Earth-Moon distance 384,400 km in metres, in scientific notation.', solution: ['Convert: $1\\ \\text{km} = 10^{3}\\ \\text{m}$.', 'Take: $384{,}400 \\times 10^{3} = 3.844 \\times 10^{8}\\ \\text{m}$.', 'Hence the distance is $3.844 \\times 10^{8}\\ \\text{m}$.'], answer: '$3.844 \\times 10^{8}\\ \\text{m}$' },
       ] },
       { level: 'L2', questions: [
@@ -221,17 +221,17 @@ export const lessonPf103: Lesson = {
         { q: 'Show the powers-of-ten shortcut on $(6 \\times 10^{7}) \\times (5 \\times 10^{-4})$ and explain why the mantissa product needed re-normalizing.', solution: ['Take: mantissas $6 \\times 5 = 30$; exponents $7 + (-4) = 3$.', 'So, the raw product is $30 \\times 10^{3}$.', 'Normalize: $30 = 3 \\times 10^{1}$, so the answer is $3 \\times 10^{4}$.', 'Hence re-normalizing moved one factor of ten from the mantissa into the exponent — the form $a \\times 10^{m}$ demands $1 \\le a < 10$.'], answer: '$3 \\times 10^{4}$', figures: [{ caption: 'The powers-of-ten multiply map: mantissas multiply, exponents add, then re-normalize', svg: pf3Svg(520, 170, 'Powers of ten multiply map from two factors to the normalized product', [
           pf3Box(20, 60, 120, 44, c3.paper, c3.tealInk, 7),
           pf3Txt(80, 78, 'first factor', 11, c3.ink, 'middle', '700'),
-          pf3Txt(80, 95, '6 x 10^7', 12, c3.tealInk, 'middle'),
+          pf3Txt(80, 95, '6 x 10⁷', 12, c3.tealInk, 'middle'),
           pf3Box(200, 60, 120, 44, c3.paper, c3.tealInk, 7),
           pf3Txt(260, 78, 'second factor', 11, c3.ink, 'middle', '700'),
-          pf3Txt(260, 95, '5 x 10^-4', 12, c3.tealInk, 'middle'),
+          pf3Txt(260, 95, '5 x 10⁻⁴', 12, c3.tealInk, 'middle'),
           pf3Arrow(140, 82, 200, 82, c3.mid, 2.5),
           pf3Txt(170, 70, 'multiply', 10, c3.mid, 'middle'),
           pf3Box(340, 60, 160, 44, c3.panel, c3.tealInk, 7),
           pf3Txt(420, 78, 'mantissas: 6 x 5 = 30', 10.5, c3.ink, 'middle'),
           pf3Txt(420, 95, 'exponents: 7 - 4 = 3', 10.5, c3.tealInk, 'middle'),
           pf3Box(150, 118, 220, 36, c3.panel2, c3.amber, 7),
-          pf3Txt(260, 141, '30 x 10^3 = 3 x 10^4', 12.5, c3.amber, 'middle', '700'),
+          pf3Txt(260, 141, '30 x 10³ = 3 x 10⁴', 12.5, c3.amber, 'middle', '700'),
         ]) }] },
       ] },
       { level: 'L6', questions: [

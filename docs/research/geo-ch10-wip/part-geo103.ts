@@ -1030,7 +1030,7 @@ export const lessonGeo103: Lesson = {
     },
     {
       kind: 'para',
-      text: 'How the exam dresses this one: it gives you the cone and a depth (or a radius of the water surface — the same triangle run backwards), and it asks for the water volume, the empty volume, or the depth at which the cone is half full. Half full by volume is the sneaky variant: it wants (1/2)^(1/3) of the height, an irrational fraction no integer depth will give — which is exactly why honest exams ask for the depth 4 of our witness instead. When you see a partial fill, draw the mini cone inside the big one, mark the shared angle, and run similar triangles once: everything else is the machines of Sections 4 and 5.',
+      text: 'How the exam dresses this one: it gives you the cone and a depth (or a radius of the water surface — the same triangle run backwards), and it asks for the water volume, the empty volume, or the depth at which the cone is half full. Half full by volume is the sneaky variant: it wants $(1/2)^{1/3}$ of the height, an irrational fraction no integer depth will give — which is exactly why honest exams ask for the depth 4 of our witness instead. When you see a partial fill, draw the mini cone inside the big one, mark the shared angle, and run similar triangles once: everything else is the machines of Sections 4 and 5.',
     },
 
     /* -------------------------------------------------------------- */

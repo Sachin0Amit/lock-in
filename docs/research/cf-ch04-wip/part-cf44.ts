@@ -93,12 +93,12 @@ function cf44WidthBarsSvg(): string {
   const barW = 88
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f44}" role="img" aria-label="The width arithmetic bar. Four bars for 8, 16, 32 and 64 address lines, with heights growing one doubling per step because each added line doubles the reach. Eight lines name 256 bytes, sixteen name 64 KiB, thirty-two name exactly 4 GiB - highlighted as the witness - and sixty-four name 16 EiB. A witness strip notes that 4,294,967,296 bytes divided by 2 to the 30 is exactly 4.">`)
-  s.push(cf44T(W / 2, 30, 12, c44.teal, 'middle', 'THE WIDTH ARITHMETIC BAR - n LINES NAME 2^n ADDRESSES', true))
+  s.push(cf44T(W / 2, 30, 12, c44.teal, 'middle', 'THE WIDTH ARITHMETIC BAR - n LINES NAME 2ⁿ ADDRESSES', true))
   const bars = [
-    { n: 8, exp: '2^8', val: '256 B', fill: c44.white, stroke: c44.struct },
-    { n: 16, exp: '2^16', val: '65,536 B = 64 KiB', fill: c44.white, stroke: c44.struct },
-    { n: 32, exp: '2^32', val: '4,294,967,296 B', fill: c44.panelA, stroke: c44.accent },
-    { n: 64, exp: '2^64', val: '18,446,744,073,709,551,616 B', fill: c44.white, stroke: c44.struct },
+    { n: 8, exp: '2⁸', val: '256 B', fill: c44.white, stroke: c44.struct },
+    { n: 16, exp: '2¹⁶', val: '65,536 B = 64 KiB', fill: c44.white, stroke: c44.struct },
+    { n: 32, exp: '2³²', val: '4,294,967,296 B', fill: c44.panelA, stroke: c44.accent },
+    { n: 64, exp: '2⁶⁴', val: '18,446,744,073,709,551,616 B', fill: c44.white, stroke: c44.struct },
   ]
   for (let i = 0; i < bars.length; i++) {
     const b = bars[i]
@@ -115,7 +115,7 @@ function cf44WidthBarsSvg(): string {
   /* the witness strip */
   s.push(`<rect x="40" y="496" width="640" height="48" rx="8" fill="${c44.panelB}" stroke="${c44.conn}" stroke-width="2"/>`)
   s.push(cf44T(W / 2, 514, 10.5, c44.ink, 'middle', 'THE WITNESS: 32 lines name exactly 4,294,967,296 bytes = 4 GiB', true))
-  s.push(cf44T(W / 2, 532, 9.5, c44.tealInk, 'middle', 'the honest ladder closes the loop: 4,294,967,296 / 2^30 = 4'))
+  s.push(cf44T(W / 2, 532, 9.5, c44.tealInk, 'middle', 'the honest ladder closes the loop: 4,294,967,296 / 2³⁰ = 4'))
   s.push('</svg>')
   return s.join('')
 }
@@ -286,12 +286,12 @@ function cf44SolWidth30Svg(): string {
   const H = 260
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f44}" role="img" aria-label="Sizing a 1 GiB memory. Two check boxes: 29 lines name 536,870,912 bytes, which is 512 MiB and falls short; 30 lines name 1,073,741,824 bytes, which is exactly 1 GiB and fits. A closing strip names 30 lines as the least width that suffices.">`)
-  s.push(cf44T(W / 2, 34, 11, c44.teal, 'middle', 'SIZING A 1 GiB MEMORY - FIND THE LEAST n WITH 2^n >= 1 GiB', true))
+  s.push(cf44T(W / 2, 34, 11, c44.teal, 'middle', 'SIZING A 1 GiB MEMORY - FIND THE LEAST n WITH 2ⁿ >= 1 GiB', true))
   s.push(`<rect x="40" y="56" width="440" height="52" rx="8" fill="${c44.white}" stroke="${c44.warn}" stroke-width="2"/>`)
-  s.push(cf44T(W / 2, 78, 10, c44.ink, 'middle', '29 lines name 2^29 = 536,870,912 B = 512 MiB', true))
+  s.push(cf44T(W / 2, 78, 10, c44.ink, 'middle', '29 lines name 2²⁹ = 536,870,912 B = 512 MiB', true))
   s.push(cf44T(W / 2, 96, 9.5, c44.warn, 'middle', 'falls short - half of what is asked'))
   s.push(`<rect x="40" y="136" width="440" height="52" rx="8" fill="${c44.panelA}" stroke="${c44.accent}" stroke-width="2.5"/>`)
-  s.push(cf44T(W / 2, 158, 10, c44.ink, 'middle', '30 lines name 2^30 = 1,073,741,824 B = 1 GiB', true))
+  s.push(cf44T(W / 2, 158, 10, c44.ink, 'middle', '30 lines name 2³⁰ = 1,073,741,824 B = 1 GiB', true))
   s.push(cf44T(W / 2, 176, 9.5, c44.struct, 'middle', 'reaches exactly - the least width that suffices'))
   s.push(`<rect x="40" y="208" width="440" height="36" rx="8" fill="${c44.panelB}" stroke="${c44.conn}" stroke-width="2"/>`)
   s.push(cf44T(W / 2, 231, 10, c44.ink, 'middle', 'answer: 30 address lines, with nothing to spare', true))
@@ -404,7 +404,7 @@ export const lesson44: Lesson = {
   title: 'Buses and Ports: How the Pieces Talk',
   concepts: [
     'the three buses: address, data, control',
-    'address-width arithmetic: n lines name 2^n addresses',
+    'address-width arithmetic: n lines name 2ⁿ addresses',
     'why the shared bus jams: one transaction at a time',
     'parallel versus serial, and the skew that killed width',
     'PCIe lanes and generations priced with the encoding toll',
@@ -414,7 +414,7 @@ export const lesson44: Lesson = {
   ],
   objectives: [
     'By the end of this lesson you can name the three buses of the classic design - address, data and control - and say, in one phrase each, which question each road answers.',
-    'By the end of this lesson you can compute the reach of any address bus from its width: n lines name 2^n addresses, so 32 lines name 4,294,967,296 bytes = exactly 4 GiB and 64 lines name 16 EiB.',
+    'By the end of this lesson you can compute the reach of any address bus from its width: n lines name 2ⁿ addresses, so 32 lines name 4,294,967,296 bytes = exactly 4 GiB and 64 lines name 16 EiB.',
     'By the end of this lesson you can explain why a shared bus jams - one transaction at a time - and why parallel gave way to serial once skew punished width at speed.',
     'By the end of this lesson you can price a PCIe lane from its generation: transfers per second through the encoding toll, per lane and per x16 bundle, from 250 MB/s at gen 1.0 to 63.0154 GB/s at x16 gen 5.0.',
     'By the end of this lesson you can recite the port census with dates and rates - USB 1.0 1996 to USB4 2019, HDMI 1.0 of 9 December 2002 to 2.1 of 2017, SATA 1.0 of 2003 to 3.0 of 2009 - and convert line rates to byte rates honestly.',
@@ -435,7 +435,7 @@ export const lesson44: Lesson = {
     { kind: 'heading', text: 'The Three-Bus Census: Where, What, When' },
     { kind: 'para', text: 'The census matters because each road answers a DIFFERENT question, and the three together make one complete transaction. Suppose the CPU wants the byte stored at location 1,000. The address bus carries the number 1,000 - the where. The control bus raises the read line - the when and how. Only then does the data bus carry the byte back - the what. Remove any one road and the transaction collapses: no where and the data lands at an unknown address; no when and two masters collide on the wires; no what and nothing moves. This division of labour is why examiners love the three-bus census, and why the figure below draws them as three separate roads rather than one thick cable.' },
     { kind: 'table', caption: 'The three-bus census: one purpose per road, one question each.', head: ['Bus', 'Question it answers', 'Typical direction', 'What its width buys'], rows: [
-      ['Address bus', 'WHERE - which location', 'one way, to memory', 'n lines name 2^n locations; 32 lines name 4 GiB'],
+      ['Address bus', 'WHERE - which location', 'one way, to memory', 'n lines name 2ⁿ locations; 32 lines name 4 GiB'],
       ['Data bus', 'WHAT - the payload', 'both ways', 'w lines carry w/8 bytes per beat; 32 lines carry 4 bytes'],
       ['Control bus', 'WHEN and HOW - timing, permission', 'mixed', 'commands: read, write, grant, interrupt - one signal each'],
     ] },
@@ -447,7 +447,7 @@ export const lesson44: Lesson = {
     { kind: 'para', text: 'The width law is nothing more than counting in binary, but its consequences deserve the full ceremonial walk. Take $n = 8$: eight address lines name $2^8 = 256$ locations - a toy. Take $n = 16$: $2^{16} = 65,536$ locations = 64 KiB - the beloved 64 KiB boundary of the eight-bit era. Take $n = 32$: $2^{32} = 4,294,967,296$ locations. Now attach the honest unit ladder of chapter 3: divide by $2^{30}$ and the answer is exactly 4 - so 32 address lines name 4,294,967,296 bytes, which is EXACTLY 4 GiB. Nothing rounds, nothing approximates: 4,294,967,296 is 4 GiB by construction, and the famous "4 GB limit" of thirty-two-bit machines is this line of arithmetic wearing its street clothes.' },
     { kind: 'equation', latex: '2^{32} = 4{,}294{,}967{,}296 \\text{ bytes} = 4\\ \\text{GiB}', note: 'the width law at n = 32: the address space of every thirty-two-bit machine, exact to the last byte' },
     { kind: 'para', text: 'Push the same law one rung higher and the numbers leave the everyday scale. Sixty-four address lines name $2^{64} = 18,446,744,073,709,551,616$ bytes. Chapter 3\'s ladder prices it: divide by $2^{60}$ - one exbibyte is $2^{60}$ bytes - and the answer is exactly 16, so 64 lines name 16 EiB. To feel the size, compare with lesson 4.3\'s warehouse census: one tebibyte is $2^{40}$ bytes, so 16 EiB is $16 \\times 2^{20}$ tebibytes - over sixteen MILLION tebibytes. No machine today ships a 16 EiB memory; the width is there because the lines are cheap and the future is long, not because anyone has filled it.' },
-    { kind: 'equation', latex: '2^{64} = 18{,}446{,}744{,}073{,}709{,}551{,}616 \\text{ bytes} = 16\\ \\text{EiB}', note: 'the width law at n = 64: 18.446744073709552 x 10^18 bytes, priced by the IEC ladder' },
+    { kind: 'equation', latex: '2^{64} = 18{,}446{,}744{,}073{,}709{,}551{,}616 \\text{ bytes} = 16\\ \\text{EiB}', note: 'the width law at n = 64: 18.446744073709552 x 10¹⁸ bytes, priced by the IEC ladder' },
     { kind: 'para', text: 'The data bus obeys the same doubling logic with a different unit. A data bus of $w$ lines moves $w/8$ bytes per beat - 32 lines move 4 bytes, 64 lines move 8. So doubling the data width doubles the payload of every single beat, which is why data-bus width was THE bragging number of every architecture generation: eight-bit machines moved one byte per beat, sixteen-bit machines two, thirty-two-bit machines four, sixty-four-bit machines eight. Width buys throughput one clean doubling at a time, with no clock raised at all - the cheapest speed a designer ever bought.' },
     { kind: 'example', title: 'Illustration 1. A memory board holds 2 GiB of RAM. How many address lines must run to it, at minimum?', steps: [
       'Take the question as a width-law lookup: find the least $n$ with $2^{n} \\ge 2$ GiB.',
@@ -573,7 +573,7 @@ export const lesson44: Lesson = {
     { kind: 'callout', tone: 'exam', title: 'Exam corner — where this lesson meets the papers', text: 'Banking and SSC computer-awareness papers ask the census cold: name the three buses, match each to its question; place USB generations with dates (1996, 27 April 2000, 2008, 2019); ask what SATA\'s 6 Gbit/s yields (600 MB/s raw) and what HDMI is FOR (video and audio to a display). School boards lean on the width law: "a 32-bit address bus names how many locations?" - 4,294,967,296, exactly 4 GiB. Cambridge 9618 and A-level-style questions (exam-style wording throughout - no claim to quote a real paper) prefer the REASONING: explain why serial links replaced parallel at high speed (skew grows with width and speed); explain what a PCIe lane is and what x16 means; state that NVMe rides PCIe lanes. Drill the pinned numbers until the derivations, not just the results, are reflexes.' },
     { kind: 'terms', items: [
       { term: 'bus', def: 'a shared communication pathway carrying signals between components - a set of parallel lines with one agreed purpose, serving one transaction at a time.' },
-      { term: 'address bus', def: 'the unidirectional road answering WHERE: n lines name 2^n locations; 32 lines name 4,294,967,296 bytes = 4 GiB.' },
+      { term: 'address bus', def: 'the unidirectional road answering WHERE: n lines name 2ⁿ locations; 32 lines name 4,294,967,296 bytes = 4 GiB.' },
       { term: 'data bus', def: 'the bidirectional road answering WHAT: w lines carry w/8 bytes per beat - 32 lines carry 4 bytes, 64 carry 8.' },
       { term: 'control bus', def: 'the referee\'s road answering WHEN and HOW: read or write, grants, interrupts, timing - one agreed signal per line.' },
       { term: 'arbitration', def: 'the referee process deciding which master may drive a shared bus next; its queue is why one transaction at a time is the law.' },
@@ -587,10 +587,10 @@ export const lesson44: Lesson = {
       { term: 'NVMe', def: 'the storage protocol that rides PCIe lanes directly - typically x4, about 7.8769 GB/s on gen 4.0, roughly 13.128205 times the SATA 3.0 ceiling.' },
       { term: 'USB-C', def: 'the reversible connector SHAPE specified in August 2014 - one plug that has carried everything from USB 2.0 to USB4; a shape, never a speed.' },
     ] },
-    { kind: 'formula', name: 'Address-bus reach (the width law)', latex: '2^{n} \\text{ addresses from } n \\text{ lines}', note: 'n lines name 2^n locations: 8 lines 256 B, 16 lines 64 KiB, 32 lines 4,294,967,296 B = 4 GiB, 64 lines 16 EiB.' },
+    { kind: 'formula', name: 'Address-bus reach (the width law)', latex: '2^{n} \\text{ addresses from } n \\text{ lines}', note: 'n lines name 2ⁿ locations: 8 lines 256 B, 16 lines 64 KiB, 32 lines 4,294,967,296 B = 4 GiB, 64 lines 16 EiB.' },
     { kind: 'formula', name: 'PCIe lane payload through the toll', latex: '\\text{MB/s} = \\text{GT/s} \\times \\frac{128}{130} \\times \\frac{1000}{8}', note: 'gen 3.0: 8 x 128/130 / 8 = 984.6154 MB/s per lane; gen 4 doubles to 1969.2308; gen 5 doubles again to 3938.4615.' },
     { kind: 'formula', name: 'x16 slot bundle', latex: '\\text{slot GB/s} = 16 \\times \\text{lane GB/s}', note: 'x16 gen 4.0 = 31.5077 GB/s; x16 gen 5.0 = 63.0154 GB/s; x16 gen 1.0 = 16 x 250 MB/s = 4 GB/s.' },
-    { kind: 'formula', name: 'Line rate to byte rate', latex: '\\text{MB/s} = \\text{Mbit/s} \\div 8', note: 'USB 2.0: 480 Mbit/s / 8 = 60 MB/s line rate; SATA 3.0 pays the 8b/10b toll first: 6 x 10^9 x 8/10 / 8 = 600 MB/s raw.' },
+    { kind: 'formula', name: 'Line rate to byte rate', latex: '\\text{MB/s} = \\text{Mbit/s} \\div 8', note: 'USB 2.0: 480 Mbit/s / 8 = 60 MB/s line rate; SATA 3.0 pays the 8b/10b toll first: 6 x 10⁹ x 8/10 / 8 = 600 MB/s raw.' },
     { kind: 'formula', name: 'The divide ratio', latex: '\\frac{31507.6923 \\text{ MB/s}}{60 \\text{ MB/s}} = 525.1282', note: 'the x16 gen 4.0 graphics road against the USB 2.0 stick line rate - the port-versus-internal-road divide in one number.' },
     { kind: 'quiz', title: 'Check yourself — five questions, one correct option each', items: [
       { q: 'A machine has a 32-line address bus. How many byte locations can it name, and what is that in the honest unit ladder?',

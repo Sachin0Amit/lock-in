@@ -522,7 +522,7 @@ function fixedSumProductSvg(): string {
     'Prove the weighted AM-GM for whole-number weights by replication — nothing assumed beyond 4.1\u2019s plain law — and extend it to rational weights by scaling.',
     'State the real-weight law honestly as the chapter 9 doorstep: the logarithm will make the whole engine one line, a NAMED promise never cashed here.',
     'Compute the four named power means — quadratic, arithmetic, geometric (as the honest limit) and harmonic — prove the owned rungs (the variance square, the reciprocal route), and read the ladder law as one monotone statement.',
-    'Run the normalization discipline: maximise asymmetric monomials x^a y^b under priced linear constraints at exam speed, equality seats included.',
+    'Run the normalization discipline: maximise asymmetric monomials xᵃ yᵇ under priced linear constraints at exam speed, equality seats included.',
     'Use the three-variable symmetric bounds and the exponent-priced split rule, and certify every answer with the equality discipline.',
   ],
   prerequisites: ['aa-the-arithmetic-geometric-mean-inequality', 'al-solving-linear-inequalities'],
@@ -541,7 +541,7 @@ function fixedSumProductSvg(): string {
       '(iii) weights $(3, 1)$ on $(1, 81)$: $A_w = \\dfrac{3 + 81}{4} = 21$ and $G_w = \\left(1 \\cdot 81\\right)^{1/4} = 3$ — a wide gap, priced by the heavy weight on the small entry;',
       '(iv) weights $(1, 1)$ on $(6, 24)$: $A_w = 15$ and $G_w = \\sqrt{144} = 12$ — 4.1\u2019s plain pair, seated inside the weighted family as its equal-weight row.',
     ] },
-    { kind: 'figure', caption: 'Weights are repetitions. Left: the weights (3, 2) on (4, 9) are the plain list [4, 4, 4, 9, 9] — its arithmetic mean (12+18)/5 = 6 and its geometric mean (4³·9²)^(1/5) ≈ 5.53 are 4.1\u2019s own means of a longer list. Right: the same facts read as weighted means — the weighted A bar against the weighted G bar, the law visible as bar lengths. The weighted AM-GM is not a new theorem; it is the plain theorem, read on the replicated list.', svg: weightReplicationSvg() },
+    { kind: 'figure', caption: 'Weights are repetitions. Left: the weights (3, 2) on (4, 9) are the plain list [4, 4, 4, 9, 9] — its arithmetic mean (12+18)/5 = 6 and its geometric mean $(4^3 \cdot 9^2)^{1/5} \approx 5.53$ are 4.1\u2019s own means of a longer list. Right: the same facts read as weighted means — the weighted A bar against the weighted G bar, the law visible as bar lengths. The weighted AM-GM is not a new theorem; it is the plain theorem, read on the replicated list.', svg: weightReplicationSvg() },
     { kind: 'derivation', title: 'The weighted AM-GM for whole-number weights, by replication', statement: 'For positive $x$ and $y$ and positive whole numbers $m$ and $n$: $\\dfrac{mx + ny}{m + n} \\geq \\left(x^m y^n\\right)^{\\dfrac{1}{m+n}}$, with equality exactly when $x = y$. For a tuple of entries with whole weights: $\\dfrac{\\sum w_ix_i}{\\sum w_i} \\geq \\left(\\prod x_i^{w_i}\\right)^{1/\\sum w_i}$, equality exactly when all entries are equal.', steps: [
       { label: 'Replicate', formula: '\\underbrace{x,\\ x,\\ \\ldots,\\ x}_{m \\text{ times}},\\ \\underbrace{y,\\ y,\\ \\ldots,\\ y}_{n \\text{ times}}', explanation: 'Build the plain list of $m + n$ entries: $x$ written $m$ times and $y$ written $n$ times. Nothing new is being defined — a weight of $m$ on $x$ IS $x$ sitting in the list $m$ times. The figure above is this sentence.' },
       { label: 'Apply 4.1\u2019s plain law', formula: '\\frac{\\underbrace{x + \\cdots + x}_{m} + \\underbrace{y + \\cdots + y}_{n}}{m+n} \\geq \\left(x^{m} y^{n}\\right)^{\\frac{1}{m+n}}', explanation: '4.1\u2019s arithmetic–geometric mean inequality holds for a list of any length — its doubling proof covers every power of two, and the honest general-length certificate rides chapter 7\u2019s induction exactly as 4.1 recorded. The plain law applied to the LONGER list is the entire proof; no new assumption enters.' },
@@ -575,7 +575,7 @@ function fixedSumProductSvg(): string {
       '(iv) the arithmetic rung $M_1 = \\dfrac{1 + 2 + 6}{3} = 3$;',
       '(v) the quadratic rung $M_2 = \\sqrt{\\dfrac{1 + 4 + 36}{3}} = \\sqrt{\\dfrac{41}{3}} \\approx 3.697$ — and the ladder reads $1.8 < 2.289 < 2.628 < 3 < 3.697$, strict at every rung because the entries differ.',
     ] },
-    { kind: 'figure', caption: 'The power-mean ladder of the tuple (1, 2, 6): the rungs sit at M(−1) = 9/5 = 1.8, M(0) = 12^(1/3) ≈ 2.289 (the honest limit rung), the fractional r = ½ rung ≈ 2.628 (dashed), M(1) = 3, M(2) = √(41/3) ≈ 3.697. Climb the order r and the mean climbs — one family, one monotone law; the rungs meet only at an all-equal tuple, where every rung reads the same value.', svg: powerLadderSvg() },
+    { kind: 'figure', caption: 'The power-mean ladder of the tuple (1, 2, 6): the rungs sit at M(−1) = 9/5 = 1.8, M(0) = $12^{1/3} \approx 2.289$ (the honest limit rung), the fractional r = ½ rung ≈ 2.628 (dashed), M(1) = 3, M(2) = √(41/3) ≈ 3.697. Climb the order r and the mean climbs — one family, one monotone law; the rungs meet only at an all-equal tuple, where every rung reads the same value.', svg: powerLadderSvg() },
     { kind: 'derivation', title: 'AM ≤ QM: the variance square', statement: 'For every real tuple $x_1, \\ldots, x_n$ — no positivity needed — the quadratic mean never falls below the arithmetic mean: $M_2 \\geq M_1$, with equality exactly when all the entries are equal.', steps: [
       { label: 'Square the gap', formula: '\\frac{\\sum (x_i - A)^2}{n} \\geq 0', explanation: 'A sum of real squares divided by $n$ cannot be negative — the one fact a square cannot hide, and the same discipline that proved $A \\geq G$ for two numbers in 4.1.' },
       { label: 'Expand the sum', formula: '\\frac{\\sum x_i^2}{n} - 2A\\,\\frac{\\sum x_i}{n} + A^2 = \\frac{\\sum x_i^2}{n} - A^2', explanation: 'The cross term collapses because the entries sum to $nA$: the mean of the squared deviations is the mean of the squares minus the square of the mean — the variance identity, exact for every tuple.' },
@@ -842,7 +842,7 @@ function weightReplicationSvg(): string {
   ${brace(34, 148, 148, 'weight 3 on x — x repeated 3 times', 178)}
   ${brace(220, 334, 148, 'weight 2 on y — y repeated 2 times', 178)}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="216" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the plain A of [4, 4, 4, 9, 9] = (12 + 18)/5 = 6</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="238" font-size="11.5" font-weight="700" text-anchor="middle" fill="#65a30d">the plain G = (4³ · 9²)^(1/5) ≈ 5.53</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="238" font-size="11.5" font-weight="700" text-anchor="middle" fill="#65a30d">the plain G = ⁵√(4³ · 9²) ≈ 5.53</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="272" font-size="10.5" text-anchor="middle" fill="#0d9488">the list has 3 + 2 = 5 entries — 4.1\u2019s plain law runs on it</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="290" font-size="10.5" text-anchor="middle" fill="#0d9488">and THAT is the whole proof of the weighted law</text>
   ${bar(116, 228, '#d97706', 'A', '= (3·4 + 2·9)/5 = 6')}
@@ -2770,9 +2770,9 @@ function reunionLadderSvg(): string {
   // meeting on them, M0 marked as the honest limit rung.
   const bars: { label: string; sub: string; val: string; inner: string; h: number; fill: string }[] = [
     { label: 'H = 18/11', sub: '≈ 1.64', val: 'r = −1', inner: '≈ 1.64', h: 87, fill: '#16a34a' },
-    { label: 'G = 6^(1/3)', sub: '≈ 1.82 · the limit rung', val: 'r = 0', inner: '≈ 1.82', h: 123, fill: '#d97706' },
+    { label: 'G = ∛6', sub: '≈ 1.82 · the limit rung', val: 'r = 0', inner: '≈ 1.82', h: 123, fill: '#d97706' },
     { label: 'A = 2', sub: 'the equal split', val: 'r = 1', inner: '2', h: 160, fill: '#16a34a' },
-    { label: 'Q = (14/3)^(1/2)', sub: '≈ 2.16', val: 'r = 2', inner: '≈ 2.16', h: 192, fill: '#16a34a' },
+    { label: 'Q = √(14/3)', sub: '≈ 2.16', val: 'r = 2', inner: '≈ 2.16', h: 192, fill: '#16a34a' },
   ]
   const xs = [95, 245, 395, 545]
   let inner = ''

@@ -206,7 +206,7 @@ export const lessonWh102: Lesson = {
     'Classify a given source as religious literature, secular literature, a foreign account, an inscription, a coin or material culture',
     'Recount the decipherment stories of Brahmi (Prinsep, 1836\u20131838) and Egyptian hieroglyphs (the Rosetta Stone, 1822)',
     'State the law of superposition and apply it to read an excavation trench',
-    'Use the radiocarbon law N = N\u2080(1/2)^(t/5730) and name the practical edge near 50,000 years',
+    'Use the radiocarbon law N = N\u2080$(1/2)^{t/5730}$ and name the practical edge near 50,000 years',
     'Compute the travellers\u2019 arithmetic: 700 years from Megasthenes to Fa\u2011Hien and 216 years from Fa\u2011Hien to Xuanzang',
   ],
   prerequisites: ['wh-how-history-is-written'],
@@ -254,10 +254,10 @@ export const lessonWh102: Lesson = {
     { kind: 'para', text: 'The field side of the register begins with stratigraphy, drawn in Figure 2. An excavation trench is read as a stack of layers \u2014 strata \u2014 and the law of superposition states that in any undisturbed sequence, each layer is older than the layer above it. The law sounds obvious and is ruthless: it means a sherd sealed inside Layer B cannot be younger than Layer B, whatever its style suggests; it means a pit dug from Layer C down into Layer A is a later event cutting earlier layers; it means the archaeologist\u2019s first duty is to record exactly what sealed what, because the sequence of sealing IS the sequence of time.' },
     { kind: 'heading', text: 'The dating sciences' },
     { kind: 'derivation', title: 'The radiocarbon law', statement: 'Given that the carbon\u201114 in any once-living thing decays exponentially with a half-life of 5730 years, find the fraction remaining after t years and locate the practical measurement edge.', steps: [
-      { label: 'Decay is exponential', explanation: 'Radioactive decay removes a fixed FRACTION of the surviving atoms per unit time, not a fixed number. The fraction left after t years is therefore a power: N = N\u2080 \u00d7 (1/2)^(t/5730), where N\u2080 is the count at death.' },
+      { label: 'Decay is exponential', explanation: 'Radioactive decay removes a fixed FRACTION of the surviving atoms per unit time, not a fixed number. The fraction left after t years is therefore a power: N = N\u2080 \u00d7 $(1/2)^{t/5730}$, where N\u2080 is the count at death.' },
       { label: 'One half-life halves the count', explanation: 'At t = 5730 years exactly one power of one-half has elapsed: N = N\u2080/2. At t = 11460 = 2 \u00d7 5730, N = N\u2080/4; at t = 17190 = 3 \u00d7 5730, N = N\u2080/8. The ladder of fractions 1, 1/2, 1/4, 1/8 is the spine of the curve in Figure 3.' },
-      { label: 'The measurement edge', explanation: 'After roughly 50,000 years the surviving fraction is (1/2)^(50000/5730) \u2248 0.00236 \u2014 about 0.236 percent \u2014 so few atoms remain that contamination and instrument noise swamp the signal. That is the practical edge of the method, not a cliff in physics.' },
-    ], result: 'N = N\u2080(1/2)^(t/5730); the fractions 1, 1/2, 1/4, 1/8 fall at 5730, 11460 and 17190 years, and near 50,000 years only about 0.236 percent remains \u2014 the working edge of radiocarbon dating.' },
+      { label: 'The measurement edge', explanation: 'After roughly 50,000 years the surviving fraction is $(1/2)^{50000/5730} \approx 0.00236$ \u2014 about 0.236 percent \u2014 so few atoms remain that contamination and instrument noise swamp the signal. That is the practical edge of the method, not a cliff in physics.' },
+    ], result: 'N = N\u2080$(1/2)^{t/5730}$; the fractions 1, 1/2, 1/4, 1/8 fall at 5730, 11460 and 17190 years, and near 50,000 years only about 0.236 percent remains \u2014 the working edge of radiocarbon dating.' },
     { kind: 'figure', caption: 'Figure 3. The radiocarbon decay curve, computed point by point: the remaining fraction falls from 1 through 1/2, 1/4 and 1/8 at 5730, 11460 and 17190 years. The boxed edge mark at 50,000 years \u2014 0.236 percent remaining \u2014 is where measurement noise overtakes the signal and the method retires.', svg: wh1BF3() },
     { kind: 'para', text: 'The method behind Figure 3 was built by Willard Libby and his collaborators at the University of Chicago in the mid\u20111940s, on the insight that living things exchange carbon with the atmosphere and stop exchanging it at death; the date earned Libby the Nobel Prize in 1960. Radiocarbon dates a death, not an event: the beam tells you when the tree was cut, the grain when it grew, the bone when its owner stopped eating. The calibration problem \u2014 atmospheric carbon has not been constant \u2014 is handled against other clocks, chiefly tree rings.' },
     { kind: 'para', text: 'Dendrochronology counts the annual rings of long-lived trees and of timbers reused in old buildings, assembling master sequences thousands of years long; a ring\u2019s width pattern is a fingerprint that places the ring\u2019s year exactly, and a radiocarbon measurement on the same ring calibrates the curve. Thermoluminescence dates fired clay by measuring the energy stored since firing, and so covers what radiocarbon cannot: pottery itself, the most ordinary artifact of all. Behind all the laboratory clocks stands the older, humbler craft of typology \u2014 the seriation of styles: pot shapes, coin dies, grave goods change fashion generation by generation, and a layer whose styles sit midway between two dated layers sits midway in time too.' },
@@ -289,7 +289,7 @@ export const lessonWh102: Lesson = {
       { term: 'Stratigraphy', def: 'The reading of an excavation as a sequence of layers, each sealing the events beneath it.' },
       { term: 'Law of superposition', def: 'In an undisturbed sequence, each layer is older than the layer above it \u2014 the field archaeologist\u2019s first clock.' },
       { term: 'Typology and seriation', def: 'Dating by the ordered succession of styles; the method behind the three-age system.' },
-      { term: 'Radiocarbon dating', def: 'Dating a once-living thing from its remaining carbon\u201114: N = N\u2080(1/2)^(t/5730).' },
+      { term: 'Radiocarbon dating', def: 'Dating a once-living thing from its remaining carbon\u201114: N = N\u2080$(1/2)^{t/5730}$.' },
       { term: 'Half-life', def: 'The time in which half of a radioactive isotope decays \u2014 5730 years for carbon\u201114.' },
       { term: 'Dendrochronology', def: 'Dating by annual tree-ring sequences; also the master calibration for radiocarbon.' },
       { term: 'Thermoluminescence', def: 'Dating fired clay by the energy stored since its last firing; covers pottery where radiocarbon cannot.' },
@@ -406,13 +406,13 @@ export const lessonWh102: Lesson = {
         ], answer: 'the inscription is fixed by medium; the oral text is fixed by audited technique \u2014 different proofs of stability' },
       ] },
       { level: 'L5', questions: [
-        { q: 'Radiocarbon\u2019s edge: compute the percent of carbon\u201114 remaining at 50,000 years using N = N\u2080(1/2)^(t/5730), and explain why the method retires near this point rather than at some exact cutoff.', solution: [
+        { q: 'Radiocarbon\u2019s edge: compute the percent of carbon\u201114 remaining at 50,000 years using N = N\u2080$(1/2)^{t/5730}$, and explain why the method retires near this point rather than at some exact cutoff.', solution: [
           'Sol. Compute the power: 50000/5730 \u2248 8.726 half-lives.',
-          'Now the fraction: (1/2)^8.726 \u2248 0.00236 \u2014 about 0.236 percent.',
+          'Now the fraction: $(1/2)^{8.726} \approx 0.00236$ \u2014 about 0.236 percent.',
           'So at the edge, roughly one carbon\u201114 atom survives per 424 originally present.',
           'Then, the reason the method fades rather than stops: counts that small sit inside instrument noise and contamination levels, so error bars swallow the date.',
           'Hence \u22480.236% remains at 50,000 years \u2014 a practical measurement edge, not a physical cliff.',
-        ], answer: '(1/2)^(50000/5730) \u2248 0.00236, i.e. about 0.236 percent remaining \u2014 the practical edge where noise swamps signal' },
+        ], answer: '$(1/2)^{50000/5730} \approx 0.00236$, i.e. about 0.236 percent remaining \u2014 the practical edge where noise swamps signal' },
         { q: 'Design in outline a dating strategy for a single sealed burial: charcoal fragments, a bronze mirror, leather, and local pottery of a known style-series. Which clock applies to which object, and what order of operations do you follow?', solution: [
           'Sol. Assign each object its usable clock first: charcoal \u2192 radiocarbon; leather \u2192 radiocarbon (collagen-free but carbon-bearing, poorer preservation); bronze mirror \u2192 typology of the type-series; pottery \u2192 seriation against the established local sequence.',
           'Now the order: establish the stratigraphic seal (superposition) so everything inside is one event \u2014 one burial, one date.',

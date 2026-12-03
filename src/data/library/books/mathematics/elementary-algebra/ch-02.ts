@@ -143,7 +143,7 @@ function extensionLadderSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="164" font-size="11.5" fill="#0d9488">a⁰ unspeakable</text>')
   parts.push('<rect x="44" y="200" width="280" height="80" rx="6" fill="none" stroke="#65a30d" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="224" font-size="12" fill="#166534" font-weight="700">quotient law restricted</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="244" font-size="11.5" fill="#0d9488">a^m / a^n needs m &gt; n</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="244" font-size="11.5" fill="#0d9488">aᵐ / aⁿ needs m &gt; n</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="264" font-size="11.5" fill="#0d9488">2² / 2⁵ = 1/8 unspeakable</text>')
   // right panel: AFTER
   parts.push('<rect x="376" y="60" width="320" height="240" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
@@ -255,7 +255,7 @@ function twoDialsSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   parts.push('<rect x="24" y="14" width="684" height="36" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="37" font-size="13.5" fill="#166534" text-anchor="middle" font-weight="700">a × 10^k — two dials, one number</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="37" font-size="13.5" fill="#166534" text-anchor="middle" font-weight="700">a × 10ᵏ — two dials, one number</text>')
   // left panel: the coefficient (precision dial)
   parts.push('<rect x="30" y="80" width="300" height="180" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="106" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">the coefficient a — precision dial</text>')
@@ -272,8 +272,8 @@ function twoDialsSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="150" font-size="13" fill="#166534" text-anchor="middle">k = the place-shifts of the point</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="170" font-size="11.5" fill="#0d9488" text-anchor="middle">k &gt; 0 big, k &lt; 0 small, k = 0 the unit rung</text>')
   parts.push('<rect x="410" y="192" width="260" height="56" rx="6" fill="none" stroke="#65a30d" stroke-width="1.3"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="216" font-size="13" fill="#166534" text-anchor="middle">10^9 → nine shifts right (giga rung)</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="236" font-size="11.5" fill="#0d9488" text-anchor="middle">10^-4 → four shifts left (a ten-thousandth)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="216" font-size="13" fill="#166534" text-anchor="middle">10⁹ → nine shifts right (giga rung)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="236" font-size="11.5" fill="#0d9488" text-anchor="middle">10⁻⁴ → four shifts left (a ten-thousandth)</text>')
   // arrow between panels
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="175" font-size="20" fill="#166534" text-anchor="middle">↔</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="310" font-size="12" fill="#0d9488" text-anchor="middle">changing a refines the claim; changing k moves the number — the two dials never trade jobs</text>')
@@ -1011,7 +1011,7 @@ export const chapter02: Chapter = {
       number: '2.3',
       title: 'Scientific Notation and Orders of Magnitude',
       concepts: [
-        'the standard form a x 10^k',
+        'the standard form a x 10ᵏ',
         'the canonical clause 1 <= a < 10',
         'converting large and small numbers',
         'computing with the exponent laws',
@@ -1021,7 +1021,7 @@ export const chapter02: Chapter = {
         'the two dials of a number',
       ],
       objectives: [
-        'convert any decimal — grotesquely large or vanishingly small — into the standard form a x 10^k with 1 <= a < 10',
+        'convert any decimal — grotesquely large or vanishingly small — into the standard form a x 10ᵏ with 1 <= a < 10',
         'explain why the standard form is a NAME (unique per number) rather than a choice',
         'multiply and divide in standard form using the exponent laws of 2.1 and 2.2, renormalising when the coefficient leaves [1, 10)',
         'state what a coefficient claims about precision, and count its significant digits',
@@ -1032,7 +1032,7 @@ export const chapter02: Chapter = {
       blocks: [
         { kind: 'para', text: 'The chapter’s practical bill comes due. The exponent family now spans every integer (Lesson 2.2), and the moment has come to spend it. Consider the numbers a working scientist or an engineer actually meets: the mass of an electron is $0.0000000000000000000000000000009109$ kilograms — thirty leading zeros before the digits begin — and a processor’s transistor count runs past $10,000,000,000$. Written as plain decimals, the zeros crowd out the information: counting them is slow, copying them invites errors, and no eye can compare two such numbers at a glance. The repair of 2.2 turns both into one-liners: $9.109 \\times 10^{-31}$ kg and $10^{10}$ transistors. This lesson builds that shorthand properly — as a *form* with a uniqueness theorem, a conversion engine, arithmetic driven by the laws we proved, and an honest account of what the form says and does not say.' },
         { kind: 'para', text: 'One habit from Foundation Mathematics rides the whole lesson: place value (FM 1.1) already taught that a digit’s seat is a power of ten, and the metric ladder (FM 9.2) already named six rungs — kilo to milli — as prefixes on units. This lesson promotes both to a general notation for *numbers as such*, extends the ladder up to giga and down to micro, and adds the second thing place value never needed: a way to say how *precise* a written number claims to be.' },
-        { kind: 'heading', text: 'The Form: a × 10^k, Done Honestly' },
+        { kind: 'heading', text: 'The Form: a × 10ᵏ, Done Honestly' },
         { kind: 'callout', tone: 'definition', title: 'Definition — standard form (scientific notation)', text: 'A number is said to be in **standard form** (also called **scientific notation**) when it is written as $a \\times 10^{k}$ with the coefficient $a$ satisfying $1 \\le a < 10$ and the exponent $k$ an integer. Thus $4725 = 4.725 \\times 10^{3}$, and $0.000000207 = 2.07 \\times 10^{-7}$. Numbers like $47.25 \\times 10^{2}$ (coefficient 47.25, too big) or $0.4725 \\times 10^{4}$ (coefficient 0.4725, too small) name the same value but are *not* standard form.' },
         { kind: 'para', text: 'Why the clause $1 \\le a < 10$? Because it makes the form a **name**. Without it, one value wears many costumes — $45{,}000$ can be written $45 \\times 10^{3}$, $0.45 \\times 10^{5}$, $450 \\times 10^{2}$, $4500 \\times 10^{1}$, $4.5 \\times 10^{4}$ — and nothing in the writing tells you which costume is *the* number. With the clause, exactly one costume qualifies: the exponent $k$ is forced (it counts how many seats the decimal point must shift) and the coefficient follows. The uniqueness is a theorem, and this chapter’s verifier checked it empirically: every integer from 1 to 9,999 lands on exactly one canonical pair $(a, k)$, and every $d/10^{6}$ for $d$ from 1 to 999 admits exactly one canonical exponent — zero exceptions in 10,998 trials.' },
         { kind: 'para', text: 'The conversion engine reads straight off place value. **A large number**: shift the point left until one nonzero digit remains in front; the number of shifts is $k$. So $89{,}200$ becomes $8.92 \\times 10^{4}$ (four shifts) and $4725$ becomes $4.725 \\times 10^{3}$ (three shifts) — a quick check: $k$ equals one less than the digit count, because the first digit already sits one seat above the ones place. **A small number**: shift the point right until the first nonzero digit leads; the number of rightward shifts, negated, is $k$. So $0.000301$ becomes $3.01 \\times 10^{-4}$ (four shifts right) and $0.0047$ becomes $4.7 \\times 10^{-3}$ (three shifts right). Lesson 2.2’s flip rule is the small-number engine in algebraic dress: dividing by $10^{k}$ *is* multiplying by $10^{-k}$.' },
@@ -1108,7 +1108,7 @@ export const chapter02: Chapter = {
         { kind: 'figure', caption: 'The two dials: the coefficient carries the digits (the precision claim), the exponent carries the place-shifts (the size) — changing one never does the other’s job.', svg: twoDialsSvg() },
         { kind: 'heading', text: 'Who Thought This Way First? the Sand Reckoner' },
         { kind: 'para', text: 'The impulse to ride powers of ten past every written zero is very old. In the 3rd century BC, Archimedes wrote the *Sand Reckoner* (*Psammites*) for the young Syracusean king Gelon: a short treatise that set out to count — or rather to bound — the grains of sand the universe could hold, against the common claim that the count was infinite. To say any such number aloud in Greek, which named numbers only into the myriads (ten-thousands), Archimedes had to invent a naming machine: periods and orders built on the **myriad-myriad** ($10^{8}$), a base-ten ladder of ladders that climbed far past anything commerce needed. The answer his machinery produced: no more than $10^{63}$ grains ("ten thousand units of the eighth order" in his phrasing) under the astronomy he assumed. The number is not the point; the *method* is — name the rungs, let the rungs do the talking, and let the exponent carry the size so the digits can carry the detail. That is exactly the two-dial discipline of this lesson, twenty-two centuries before the notation settled.' },
-        { kind: 'callout', tone: 'historical', title: 'Historical note — from Sand Reckoner to standard form', text: 'Archimedes’ periods-of-10^8 scheme (3rd century BC) was the first systematic power-ladder naming; the decimal point’s standard form with a clause like $1 \\le a < 10$ settled much later, riding on the place-value decimal system (Stevin, 1585) and the exponent notation itself (Descartes’ 1637 superscripts, met in Lesson 1.1). The phrase "order of magnitude" belongs to the same metric-era family as the SI prefixes of FM 9.2 — each prefix (mega, giga, micro, nano) is one rung of Archimedes’ ladder wearing its modern name.' },
+        { kind: 'callout', tone: 'historical', title: 'Historical note — from Sand Reckoner to standard form', text: 'Archimedes’ periods-of-10⁸ scheme (3rd century BC) was the first systematic power-ladder naming; the decimal point’s standard form with a clause like $1 \\le a < 10$ settled much later, riding on the place-value decimal system (Stevin, 1585) and the exponent notation itself (Descartes’ 1637 superscripts, met in Lesson 1.1). The phrase "order of magnitude" belongs to the same metric-era family as the SI prefixes of FM 9.2 — each prefix (mega, giga, micro, nano) is one rung of Archimedes’ ladder wearing its modern name.' },
         { kind: 'para', text: 'What the chapter has built, assembled in one place: Lesson 2.1 defined the power and proved three laws; Lesson 2.2 repaired the family across zero and negative exponents under the permanence charter; this lesson spent the family on the standard form — the notation that turns place value into a general language for size. Chapter 3 picks the letters back up: polynomials, where the exponent finally applies to *letters* systematically and the laws of this chapter become the engine of algebra itself.' },
         { kind: 'terms', items: [
           { term: 'Standard form (scientific notation)', def: 'The canonical writing $a \\times 10^{k}$ with $1 \\le a < 10$ and $k$ an integer — one name per number. $4.725 \\times 10^{3}$ qualifies; $47.25 \\times 10^{2}$ names the same value but breaks the coefficient clause.' },

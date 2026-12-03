@@ -812,7 +812,7 @@ const PQM = polyD(1, 0, 1).mul(polyD(1, 0, -3)) // (x²+1)(x²−3)
       ok(!!headerS && exprs.length === 5 && pills.length === 5, 'H: sieve composition (1 header + 5 + 5)')
       ok(pairwise(exprs) && pairwise(pills), 'H: sieve rows pairwise disjoint')
       ok(rs.every((r) => r.h !== 44 || r === headerS), 'H: sieve header clear of the row band')
-      ok(figs[1].svg.includes('PASS') && figs[1].svg.includes('FAIL') && figs[1].svg.includes('2^x'), 'H: sieve carries the PASS/FAIL verdicts and the 2^x row')
+      ok(figs[1].svg.includes('PASS') && figs[1].svg.includes('FAIL') && figs[1].svg.includes('2ˣ'), 'H: sieve carries the PASS/FAIL verdicts and the 2^x row')
     }
   }
   {

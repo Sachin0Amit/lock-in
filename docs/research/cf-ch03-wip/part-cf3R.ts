@@ -171,10 +171,10 @@ function cf3RPowersSvg(): string {
   const stripH = 56
   const H = stripY + stripH + M
   const bars = [
-    { ex: '2^7', val: '128', w1: 'ASCII', w2: '33 + 95 codes', h: 60 },
-    { ex: '2^8', val: '256', w1: 'the byte', w2: 'two hex digits fill it', h: 100 },
-    { ex: '2^16', val: '65,536', w1: 'a Unicode plane', w2: 'one of seventeen', h: 140 },
-    { ex: '2^20', val: '1,048,576', w1: 'one MiB', w2: 'sorts a million', h: 180 },
+    { ex: '2⁷', val: '128', w1: 'ASCII', w2: '33 + 95 codes', h: 60 },
+    { ex: '2⁸', val: '256', w1: 'the byte', w2: 'two hex digits fill it', h: 100 },
+    { ex: '2¹⁶', val: '65,536', w1: 'a Unicode plane', w2: 'one of seventeen', h: 140 },
+    { ex: '2²⁰', val: '1,048,576', w1: 'one MiB', w2: 'sorts a million', h: 180 },
   ]
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The harvest ladder: four rising bars for the powers of two the chapter leans on - 2 to the 7 equals 128 labelled ASCII with 33 plus 95 codes, 2 to the 8 equals 256 labelled the byte, 2 to the 16 equals 65,536 labelled a Unicode plane, 2 to the 20 equals 1,048,576 labelled one MiB that sorts a million. A note strip adds the honest ladder: KiB +2.40 percent, MiB +4.86, GiB +7.37, TiB +9.95.">`)
@@ -464,12 +464,12 @@ function cf3RCensusSvg(): string {
     if (i < 2) {
       const midY = boxY + boxH / 2
       s.push(cf3RArrow(x + boxW + 3, midY, x + boxW + gap - 3, midY, C.conn, 2.4))
-      s.push(cf3RTxt(x + boxW + gap / 2, midY - 10, 10.5, C.conn, i === 0 ? '\u00d7 90' : '\u00f7 2^20', 'bold'))
+      s.push(cf3RTxt(x + boxW + gap / 2, midY - 10, 10.5, C.conn, i === 0 ? '\u00d7 90' : '\u00f7 2²⁰', 'bold'))
       s.push(cf3RTxt(x + boxW + gap / 2, midY + 18, 9, C.tealInk, i === 0 ? 'the clip length' : 'one MiB'))
     }
   })
   s.push(cf3RBox(M, stripY, W - 2 * M, stripH, C.paper, C.faint, 8))
-  s.push(cf3RTxt(W / 2, stripY + 24, 10.5, C.ink, 'exactly 15.140533447265625 MiB, printed to 4 dp as 15.1405 - the decimal mega (10^6 B) is the wrong unit', 'bold'))
+  s.push(cf3RTxt(W / 2, stripY + 24, 10.5, C.ink, 'exactly 15.140533447265625 MiB, printed to 4 dp as 15.1405 - the decimal mega (10⁶ B) is the wrong unit', 'bold'))
   s.push(cf3RTxt(W / 2, stripY + 46, 9.5, C.tealInk, 'one minute would be 10,584,000 B; ninety seconds is one-and-a-half of those, and the arithmetic shows it'))
   s.push('</g>')
   s.push('</svg>')
@@ -542,7 +542,7 @@ function cf3RGroupSvg(): string {
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 24, 11, C.ink, 'the weight check', 'bold'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 48, 10.5, C.tealInk, '1024 + 512 + 256 + 128'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 66, 10.5, C.tealInk, '+ 64 + 32 + 8 + 2 = 2026'))
-  s.push(cf3RTxt(panelX + panelW / 2, panelY + 92, 10.5, C.accent, 'the width: 2^10 \u2264 2026 < 2^11', 'bold'))
+  s.push(cf3RTxt(panelX + panelW / 2, panelY + 92, 10.5, C.accent, 'the width: 2¹⁰ \u2264 2026 < 2¹¹', 'bold'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 114, 10, C.tealInk, 'eleven bits, exactly as the ladder produced'))
   s.push(cf3RTxt(panelX + panelW / 2, panelY + 136, 10, C.tealInk, 'three dresses, one value - the chapter\u2019s method'))
   s.push(cf3RBox(M, stripY, W - 2 * M, stripH, C.panelA, C.accent, 8))
@@ -666,7 +666,7 @@ export const lesson3R: Lesson = {
     // ================================================================
     { kind: 'heading', text: 'Lesson 3.1 Recap: Why Two Symbols Carry Everything' },
     { kind: 'para', text: 'Lesson 3.1 asked the chapter\u2019s founding question: why does the machine get away with an alphabet of exactly two symbols? The answer was the **census law** - $n$ bits name $2^n$ patterns - watched through the exponents running away from ten fingers. The harvest was threefold. First, the twenty-questions miracle: $2^{20} = 1{,}048{,}576$, which is why twenty honest yes/no questions sort a million-item catalogue - 1,048,576 covers a million with 48,576 spare rooms. Second, the honest ladder: because $2^{10} = 1{,}024$ is not $1{,}000$, every binary prefix sits above its decimal rival, and the gap WIDENS as you climb - KiB +2.40%, MiB +4.86%, GiB +7.37%, TiB +9.95%. Third, the census\u2019s outer wall: the largest value that fits in $n$ bits is $2^n - 1$, so a byte tops out at 255 and the first number that needs a ninth bit is 256 itself. Where the theory truly lives: the full counting theory and the arithmetic of the prefixes belong to our doorstep book *Arithmetic and Number Systems*; this chapter needed only the census law itself.' },
-    { kind: 'figure', caption: 'The harvest ladder: the four powers the whole chapter leans on, drawn as one rising staircase - 2^7 = 128 (ASCII\u2019s alphabet), 2^8 = 256 (the byte, two hex digits), 2^16 = 65,536 (one Unicode plane), 2^20 = 1,048,576 (one MiB, the twenty-questions census) - with the honest ladder beneath: the binary prefixes run +2.40%, +4.86%, +7.37%, +9.95% above their decimal rivals, and the gap only grows.', svg: cf3RPowersSvg() },
+    { kind: 'figure', caption: 'The harvest ladder: the four powers the whole chapter leans on, drawn as one rising staircase - 2⁷ = 128 (ASCII\u2019s alphabet), 2⁸ = 256 (the byte, two hex digits), 2¹⁶ = 65,536 (one Unicode plane), 2²⁰ = 1,048,576 (one MiB, the twenty-questions census) - with the honest ladder beneath: the binary prefixes run +2.40%, +4.86%, +7.37%, +9.95% above their decimal rivals, and the gap only grows.', svg: cf3RPowersSvg() },
     { kind: 'table', caption: 'The honest ladder of lesson 3.1: each binary prefix against its decimal rival, the gap widening by design - 1,024 is not 1,000, and no marketing changes the arithmetic.', head: ['Prefix', 'True value', 'Decimal rival', 'The honest gap'], rows: [
       ['1 KiB', '$2^{10} = 1{,}024$ B', '1 kB = $10^3 = 1{,}000$ B', '+2.40%'],
       ['1 MiB', '$2^{20} = 1{,}048{,}576$ B', '1 MB = $10^6 = 1{,}000{,}000$ B', '+4.86%'],
@@ -786,10 +786,10 @@ export const lesson3R: Lesson = {
     { kind: 'heading', text: 'The Formula and Vocabulary Harvest' },
     { kind: 'para', text: 'Five cards and ten words - the chapter\u2019s whole toolkit, ready for the formula sheet and the glossary. Each card names the law and the witness that proves it; each word is the chapter\u2019s own definition, pinned to its engine-verified census. Read them once here, then let the mixed bench below test whether they stuck.' },
     { kind: 'formula', name: 'The positional value formula', latex: 'V = \\sum_{i=0}^{k} d_i \\, b^i', note: 'One formula, every alphabet: 101101 in base 2, 55 in base 8, 2D in base 16 - each digit times its place value, summed. The 45 witness in one line.' },
-    { kind: 'formula', name: 'n bits name 2^n patterns', latex: 'n \\text{ bits} \\;\\Rightarrow\\; 2^n \\text{ patterns}', note: 'The census law: twenty questions sort a million because 2^20 = 1,048,576 > 1,000,000. Under every code, every key and every width.' },
+    { kind: 'formula', name: 'n bits name 2ⁿ patterns', latex: 'n \\text{ bits} \\;\\Rightarrow\\; 2^n \\text{ patterns}', note: 'The census law: twenty questions sort a million because 2²⁰ = 1,048,576 > 1,000,000. Under every code, every key and every width.' },
     { kind: 'formula', name: 'The media rate law', latex: '\\text{rate} = \\text{measurements/s} \\times \\text{bytes} \\times \\text{channels}', note: 'CD stereo: 44,100 \u00d7 2 \u00d7 2 = 176,400 B/s; one 1080p RGB frame is 1920 \u00d7 1080 \u00d7 3 = 6,220,800 B. One multiplication for text, image and sound.' },
     { kind: 'formula', name: 'The compression ratio', latex: '\\text{ratio} = \\text{original size} \\div \\text{compressed size}', note: 'Huffman\u2019s witness: 18/15 = 1.2x. The CD-to-MP3 door at 128 kbit/s: 1,411,200/128,000 = 11.025x.' },
-    { kind: 'formula', name: 'The largest n-bit value', latex: '\\text{largest in } n \\text{ bits} \\;=\\; 2^n - 1', note: 'The all-ones ceiling: 8 bits top out at 255, 16 at 65,535 - and the first value that does not fit is 2^n itself, one bit wider.' },
+    { kind: 'formula', name: 'The largest n-bit value', latex: '\\text{largest in } n \\text{ bits} \\;=\\; 2^n - 1', note: 'The all-ones ceiling: 8 bits top out at 255, 16 at 65,535 - and the first value that does not fit is 2ⁿ itself, one bit wider.' },
     { kind: 'terms', items: [
       { term: 'Bit', def: 'A bit is one binary digit, 0 or 1 - the single coin of machine information, named by John Tukey and measured by Claude Shannon\u2019s 1948 theory. The census law fixes its power: $n$ bits name $2^n$ patterns, so twenty bits already sort a million.' },
       { term: 'Byte', def: 'A byte is a group of 8 bits - $2^8 = 256$ patterns, exactly two hexadecimal digits, and the standard cell in which a character, a loudness sample or a colour channel rides.' },
@@ -978,7 +978,7 @@ export const lesson3R: Lesson = {
           'Thus for (ii): the KiB gap is $(1024 - 1000)/1000 = 2.40\\%$ to 2 dp.',
           'So the gap widens because the binary prefix doubles its distance from the decimal one at each rung: the difference grows with the exponent, giving 4.86% at MiB, 7.37% at GiB, 9.95% at TiB.',
           'Hence the honest habit: name the unit you mean, and convert with $2^{20}$, never with $10^6$.',
-        ], answer: '1 MiB = 1,048,576 B; the decoys are 10^6 and 1000 \u00d7 1024; the KiB gap is +2.40%, widening to +9.95% at TiB' },
+        ], answer: '1 MiB = 1,048,576 B; the decoys are 10⁶ and 1000 \u00d7 1024; the KiB gap is +2.40%, widening to +9.95% at TiB' },
       ] },
     ] },
 

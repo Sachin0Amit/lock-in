@@ -203,7 +203,7 @@ export const chapter05: Chapter = {
             },
             {
               term: 'Decimal places',
-              def: 'The number of digits after the point: 42.357 has three decimal places. By the atom test, a lowest-terms fraction with denominator 2^m × 5^n wears a decimal dress with exactly max(m, n) places.',
+              def: 'The number of digits after the point: 42.357 has three decimal places. By the atom test, a lowest-terms fraction with denominator 2ᵐ × 5ⁿ wears a decimal dress with exactly max(m, n) places.',
             },
             {
               term: 'Equivalent decimals',
@@ -344,29 +344,29 @@ export const chapter05: Chapter = {
               label: 'The re-cut direction (if)',
               formula: 'b = 2^m \\cdot 5^n,\\ m \\ge n \\;\\Rightarrow\\; \\tfrac{a}{b} = \\tfrac{a \\cdot 5^{m-n}}{10^m}',
               explanation:
-                'Suppose b = 2^m × 5^n with m ≥ n. Multiply numerator and denominator by 5^(m−n) — the multiplying rule of Lesson 4.2 with the legal factor 5^(m−n)/5^(m−n) = 1. The denominator becomes 2^m · 5^n · 5^(m−n) = 2^m · 5^m = 10^m, so a/b = (a · 5^(m−n))/10^m: a count of 10^m-ths, an exact decimal with m places. The case n > m is symmetric (multiply by 2^(n−m) instead).',
+                'Suppose b = 2ᵐ × 5ⁿ with m ≥ n. Multiply numerator and denominator by 5ᵐ⁻ⁿ — the multiplying rule of Lesson 4.2 with the legal factor 5ᵐ⁻ⁿ/5ᵐ⁻ⁿ = 1. The denominator becomes 2ᵐ · 5ⁿ · 5ᵐ⁻ⁿ = 2ᵐ · 5ᵐ = 10ᵐ, so a/b = (a · 5ᵐ⁻ⁿ)/10ᵐ: a count of 10ᵐ-ths, an exact decimal with m places. The case n > m is symmetric (multiply by 2ⁿ⁻ᵐ instead).',
             },
             {
               label: 'The refusal direction (only if)',
               formula: '10^k = 2^k \\cdot 5^k \\quad \\text{carries no other atoms}',
               explanation:
-                'A power of ten factorises as 2^k × 5^k and nothing else — Lesson 3.2\'s uniqueness of factorisation says so exactly. If b divided some 10^k, every atom of b would be an atom of 10^k, hence 2 or 5. Contrapositive: any other atom (3, 7, 11, …) disqualifies b from dividing every power of ten at once — no re-cut can add atoms to a denominator that 10^k does not carry.',
+                'A power of ten factorises as 2ᵏ × 5ᵏ and nothing else — Lesson 3.2\'s uniqueness of factorisation says so exactly. If b divided some 10ᵏ, every atom of b would be an atom of 10ᵏ, hence 2 or 5. Contrapositive: any other atom (3, 7, 11, …) disqualifies b from dividing every power of ten at once — no re-cut can add atoms to a denominator that 10ᵏ does not carry.',
             },
             {
               label: 'Why the refusal is total',
               formula: '10^k \\bmod 3 = 1 \\text{ for every } k',
               explanation:
-                'One non-atom is enough to refuse forever. 10 = 9 + 1 leaves remainder 1 on division by 3, and so does every power of 10 — Lesson 3.1\'s digit-sum test in action. So no count of tenths, millionths or any 10^k-ths can equal a number of twelfths exactly: the decimal dress of 5/12 would need infinitely many places. The same argument runs with any other prime.',
+                'One non-atom is enough to refuse forever. 10 = 9 + 1 leaves remainder 1 on division by 3, and so does every power of 10 — Lesson 3.1\'s digit-sum test in action. So no count of tenths, millionths or any 10ᵏ-ths can equal a number of twelfths exactly: the decimal dress of 5/12 would need infinitely many places. The same argument runs with any other prime.',
             },
             {
               label: 'Count the places',
               formula: '\\text{places} = \\max(m, n)',
               explanation:
-                'The winning power is 10^m or 10^n, whichever exponent is larger: 1/8 (2³) needs 3 places (0.125); 3/25 (5²) needs 2 (0.12); 9/40 (2³ × 5) needs max(3, 1) = 3 (0.225); 11/250 (2 × 5³) needs 3 (0.044).',
+                'The winning power is 10ᵐ or 10ⁿ, whichever exponent is larger: 1/8 (2³) needs 3 places (0.125); 3/25 (5²) needs 2 (0.12); 9/40 (2³ × 5) needs max(3, 1) = 3 (0.225); 11/250 (2 × 5³) needs 3 (0.044).',
             },
           ],
           result:
-            'a/b in lowest terms has an exact decimal dress ⇔ b = 2^m · 5^n; the dress needs max(m, n) decimal places. Any other atom — 3, 7, 11 — refuses every power of ten, and the decimal runs on forever.',
+            'a/b in lowest terms has an exact decimal dress ⇔ b = 2ᵐ · 5ⁿ; the dress needs max(m, n) decimal places. Any other atom — 3, 7, 11 — refuses every power of ten, and the decimal runs on forever.',
         },
         {
           kind: 'para',
@@ -553,7 +553,7 @@ export const chapter05: Chapter = {
           rows: [
             ['Fraction with a 10-family denominator', 'read the places off the digits', '47/100', '= 0.47'],
             ['Denominator built from 2s and 5s', 're-cut to the nearest power of ten (Lesson 4.2)', '7/20 = 35/100', '= 0.35'],
-            ['Decimal back to a fraction', 'count the places, put over 10^k, simplify', '0.305 = 305/1000', '= 61/200'],
+            ['Decimal back to a fraction', 'count the places, put over 10ᵏ, simplify', '0.305 = 305/1000', '= 61/200'],
             ['Comparing two decimals', 'align the points, pad tails, compare left to right', '5.64 → 5.640 vs 5.603', '5.64 > 5.603'],
             ['Small units to decimal notation', 'paise → hundredths, mm → tenths, g → thousandths', '₹8 and 5 paise; 9 cm 8 mm', '= ₹8.05; 9.8 cm'],
             ['Locating a decimal', 'walk wholes, then tenths, then hundredths', '2.74 = 2 + 7 tenths + 4 hundredths', 'between 2.7 and 2.8'],
@@ -1016,7 +1016,7 @@ export const chapter05: Chapter = {
             },
             {
               term: 'Cycle length',
-              def: 'The number of digits in the repetend: 1 for 1/3, 2 for 1/11, 3 for 1/37, 6 for 1/7. For pure recurrence it is the smallest k with 10^k leaving remainder 1 on division by b — and never more than b − 1.',
+              def: 'The number of digits in the repetend: 1 for 1/3, 2 for 1/11, 3 for 1/37, 6 for 1/7. For pure recurrence it is the smallest k with 10ᵏ leaving remainder 1 on division by b — and never more than b − 1.',
             },
           ],
         },
@@ -1030,7 +1030,7 @@ export const chapter05: Chapter = {
               label: 'The head pays the 2-and-5 part',
               formula: 'H = \\max(m, n) \\;\\Rightarrow\\; \\tfrac{a \\cdot 10^{H}}{b} \\text{ reduces to a fraction with denominator } c',
               explanation:
-                'After H shifts the machine has measured the debt in 10^H-ths: 2^m·5^n divides 10^H exactly (H ≥ m and H ≥ n), so those atoms cancel and the reduced debt carries only the stranger denominator c — 5/12 after two shifts is 125/3; 11/150 after two shifts is 22/3.',
+                'After H shifts the machine has measured the debt in $10^H$-ths: $2^m \cdot 5^n$ divides $10^H$ exactly (H ≥ m and H ≥ n), so those atoms cancel and the reduced debt carries only the stranger denominator c — 5/12 after two shifts is 125/3; 11/150 after two shifts is 22/3.',
             },
             {
               label: 'A denominator coprime to ten walks purely',
@@ -1042,7 +1042,7 @@ export const chapter05: Chapter = {
               label: 'Why the head cannot be shorter',
               formula: 'k < \\max(m, n) \\;\\Rightarrow\\; 2^m \\cdot 5^n \\nmid 10^k',
               explanation:
-                'A shorter shift leaves some 2 or 5 atoms unpaid — 10^k carries only k of each atom, too poor to match the 2-and-5 part. The digits before place max(m, n) are genuinely mixed: they belong to the paying-out, not to the cycle.',
+                'A shorter shift leaves some 2 or 5 atoms unpaid — 10ᵏ carries only k of each atom, too poor to match the 2-and-5 part. The digits before place max(m, n) are genuinely mixed: they belong to the paying-out, not to the cycle.',
             },
           ],
           result:
@@ -1333,7 +1333,7 @@ export const chapter05: Chapter = {
                     'And the walk can never die: a zero remainder would need some $10^k$ divisible by $9$, and $10^k$ leaves remainder $1$ on division by $9$ forever (Lesson 3.1\'s digit-sum view).',
                     'Hence $\\tfrac{4}{9} = 0.\\overline{4}$ — pure recurring, cycle $1$, the atom $3$\'s oldest signature.',
                   ],
-                  answer: '4/9 = 0.4̄ (pure, cycle 1; no 10^k is divisible by 9)',
+                  answer: '4/9 = 0.4̄ (pure, cycle 1; no 10ᵏ is divisible by 9)',
                 },
                 {
                   q: 'Write 13/25 as a decimal, naming the re-cut factor and the number of places.',
@@ -1826,11 +1826,11 @@ export const chapter05: Chapter = {
             },
             {
               term: 'Places-add rule',
-              def: 'The product of a j-place and a k-place decimal wears j + k places, since (a/10^j) × (b/10^k) = ab/10^(j+k). Example: 0.3 × 0.2 = 0.06; 0.75 × 0.4 = 0.300 = 0.3 after the licence trims.',
+              def: 'The product of a j-place and a k-place decimal wears j + k places, since (a/10ʲ) × (b/10ᵏ) = ab/10ʲ⁺ᵏ. Example: 0.3 × 0.2 = 0.06; 0.75 × 0.4 = 0.300 = 0.3 after the licence trims.',
             },
             {
               term: 'Point-shift rule',
-              def: 'Multiplying by 10^k hops the point k rooms right; dividing by 10^k hops it k rooms left; the digit string never reorders. Example: 4.75 × 10 = 47.5; 45.6 ÷ 100 = 0.456.',
+              def: 'Multiplying by 10ᵏ hops the point k rooms right; dividing by 10ᵏ hops it k rooms left; the digit string never reorders. Example: 4.75 × 10 = 47.5; 45.6 ÷ 100 = 0.456.',
             },
             {
               term: 'Clearing the divisor',
@@ -2053,7 +2053,7 @@ export const chapter05: Chapter = {
                     'And the break: a recurring factor owns no whole-over-power-of-ten dress — $\\tfrac{1}{3}$ refuses every $10^m$ (5.2\'s theorem) — so the engine has no finite $a$ to run and no places to count; the product\'s dress is decided by the remainders, not by addition.',
                     'Hence terminating $\\times$ terminating terminates in at most $j + k$ places — and terminating $\\times$ recurring recurs: $0.5 \\times 0.\\overline{3} = 0.1\\overline{6}$, the waltz slowed but not stopped. □',
                   ],
-                  answer: 'The places-add law (a/10^j)(b/10^k) = ab/10^(j+k); products of terminating decimals terminate in at most j + k places; a recurring factor breaks the whole-over-power-of-ten reading',
+                  answer: 'The places-add law (a/10ʲ)(b/10ᵏ) = ab/10ʲ⁺ᵏ; products of terminating decimals terminate in at most j + k places; a recurring factor breaks the whole-over-power-of-ten reading',
                 },
               ],
             },

@@ -404,7 +404,7 @@ const geo81Fermat = (aria: string): string => {
     parts.push(geo81Txt(x, y + 4, String(n), 12.5, yes ? c81.green : c81.red))
   }
   parts.push(`<rect x="150" y="316" width="14" height="14" fill="${c81.green}" fill-opacity="0.35" stroke="${c81.green}" stroke-width="1.6"/>`)
-  parts.push(geo81Txt(172, 327, 'YES — n = 2^a × distinct Fermat primes', 11.5, c81.green, 'start'))
+  parts.push(geo81Txt(172, 327, 'YES — n = 2ᵃ × distinct Fermat primes', 11.5, c81.green, 'start'))
   parts.push(`<rect x="150" y="340" width="14" height="14" fill="${c81.red}" fill-opacity="0.2" stroke="${c81.red}" stroke-width="1.6"/>`)
   parts.push(geo81Txt(172, 351, 'NO — a non-Fermat prime, or a repeated Fermat factor', 11.5, c81.red, 'start'))
   parts.push(geo81Txt(320, 396, 'yes: 3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20 · no: 7, 9, 11, 13, 14, 18, 19', 12, c81.ink))
@@ -871,7 +871,7 @@ export const lessonGeo801: Lesson = {
     },
     {
       kind: 'figure',
-      caption: 'Figure F7 — the Fermat census plate. Every n from 3 to 20, green if constructible (n = 2^a × distinct Fermat primes), red if not. The amber halo crowns n = 17, Gauss\u2019s discovery — the only green prime the ancient geometers never suspected.',
+      caption: 'Figure F7 — the Fermat census plate. Every n from 3 to 20, green if constructible (n = 2ᵃ × distinct Fermat primes), red if not. The amber halo crowns n = 17, Gauss\u2019s discovery — the only green prime the ancient geometers never suspected.',
       svg: geo81Fermat('Two rows of labelled circles for n from 3 to 20: green circles mark the constructible values 3, 4, 5, 6, 8, 10, 12, 15, 16, 17 and 20; red circles mark 7, 9, 11, 13, 14, 18 and 19; the circle 17 is crowned with the note Gauss 1796; a legend states the criterion.'),
     },
     {
@@ -922,7 +922,7 @@ export const lessonGeo801: Lesson = {
         'The question: the regular pentagon\u2019s central angle is 360/5 = 72°. Is it on the constructible side of the census?',
         'Now consult the criterion (2): n = 5 is a Fermat prime, so the pentagon is constructible — therefore its central angle 72° is constructible with it.',
         'So audit the number: 72° needs cos 72°, and the pentagon diagonal/side ratio is φ = (1 + √5)/2 = 1.6180340, built from √5 = 2.2360680 — the legs-(1, 2) hypotenuse, one square root deep.',
-        'Now confirm the tower is clean: φ² = 1 + φ = 2.6180340 is a quadratic, not a cubic — degree 2 divides 2^k, no barrier.',
+        'Now confirm the tower is clean: φ² = 1 + φ = 2.6180340 is a quadratic, not a cubic — degree 2 divides 2ᵏ, no barrier.',
         'Hence 72° is constructible, by the Fermat criterion and by the explicit √5 tower — and its dividend 72 − 60 = 12, halved twice, stocks the ladder down to 3°.',
       ],
       answer: 'yes — 72° is constructible: 5 is a Fermat prime, cos 72° rides on φ = 1.6180340 = (1 + √5)/2 with √5 = 2.2360680, one licensed square root.',
@@ -1058,7 +1058,7 @@ export const lessonGeo801: Lesson = {
             'the 11-gon, since 11 is prime',
           ],
           answer: 1,
-          explain: 'The criterion demands n = 2^a × DISTINCT Fermat primes. Option (b) qualifies: 12 = 2² × 3, central angle 30°, a straight ladder rung. Option (a) fails on distinctness: 3² repeats the Fermat factor (the 9-gon\u2019s central angle 40° is twice the impossible 20°). Option (c) fails because 7 is prime but NOT Fermat. Option (d) fails exactly as (a) does — the repeated 3. Option (e) fails because primality alone is not enough: 11 is not of the form 2^(2^m) + 1. The census: yes 3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20; no 7, 9, 11, 13, 14, 18, 19.',
+          explain: 'The criterion demands n = 2ᵃ × DISTINCT Fermat primes. Option (b) qualifies: 12 = 2² × 3, central angle 30°, a straight ladder rung. Option (a) fails on distinctness: 3² repeats the Fermat factor (the 9-gon\u2019s central angle 40° is twice the impossible 20°). Option (c) fails because 7 is prime but NOT Fermat. Option (d) fails exactly as (a) does — the repeated 3. Option (e) fails because primality alone is not enough: 11 is not of the form $2^{2^m} + 1$. The census: yes 3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20; no 7, 9, 11, 13, 14, 18, 19.',
         },
         {
           q: 'Why does squaring the circle fail — the honest reason?',
@@ -1231,7 +1231,7 @@ export const lessonGeo801: Lesson = {
               '$\\varphi = \\tfrac{1 + \\sqrt{5}}{2}$ with $\\sqrt{5} = 2.2360680$, so $\\varphi = 1.6180340$ and the diagonal is $2 \\times 1.6180340 = 3.2360680$.',
               'Where the √5 lives: the legs-(1, 2) right triangle has hypotenuse $\\sqrt{1 + 4} = \\sqrt{5} = 2.2360680$ — one licensed square root, which is why the pentagon is constructible at all (5 is a Fermat prime).',
               'Verify the golden identity: $\\varphi^2 = 1.6180340^2 = 2.6180340$ and $1 + \\varphi = 2.6180340$ — equal to every printed digit, i.e. $\\varphi^2 = 1 + \\varphi$, the quadratic $\\varphi^2 - \\varphi - 1 = 0$.',
-              'Quadratics are legal: degree 2 divides 2^k, so the whole tower is square-root-clean — no cubic wall like the trisection.',
+              'Quadratics are legal: degree 2 divides 2ᵏ, so the whole tower is square-root-clean — no cubic wall like the trisection.',
               'Hence diagonal 3.2360680, identity φ² = 1 + φ = 2.6180340 confirmed, √5 = 2.2360680 from legs 1 and 2.',
             ],
             answer: 'diagonal 2φ = 3.2360680; φ² = 2.6180340 = 1 + φ; √5 = 2.2360680 is the legs-(1, 2) hypotenuse.',
@@ -1248,7 +1248,7 @@ export const lessonGeo801: Lesson = {
               'Contradiction — the supposition fails: the 60° angle cannot be trisected by the two tools.',
               'Hence 20° is NOT constructible; the credit line reads Wantzel, 1837 — polynomial by polynomial, door by door.',
             ],
-            answer: 'no — cos 20° = 0.9396926 satisfies 8x³ − 6x − 1 = 0; degree 3 divides no 2^k (Wantzel 1837).',
+            answer: 'no — cos 20° = 0.9396926 satisfies 8x³ − 6x − 1 = 0; degree 3 divides no 2ᵏ (Wantzel 1837).',
           },
           {
             q: 'The Delian altar: a cube of side 1 must be replaced by a cube of double the volume. Give the required side, verify it numerically, and prove the task impossible with the two tools.',
@@ -4860,7 +4860,7 @@ export const lessonGeo804: Lesson = {
         { term: 'circumradius R', def: 'The circumcircle\u2019s radius; for a right triangle R = c/2, half the hypotenuse (Thales). Witness: 5/2 = 2.5.' },
         { term: 'compass walk', def: 'The hexagon construction: step the raw radius round the circle six times; each chord of 60° equals r, and the sixth step lands home.' },
         { term: 'regular polygon', def: 'A polygon with all sides and all angles equal; inscribing one in radius r is governed by the side engine s = 2r·sin(180°/n).' },
-        { term: 'constructible n-gon', def: 'A regular n-gon the ruler and compass can build: n = 2^a times a product of DISTINCT Fermat primes (3, 5, 17, 257, 65537). The heptagon, 51.4285714° to a side-step, is not one.' },
+        { term: 'constructible n-gon', def: 'A regular n-gon the ruler and compass can build: n = 2ᵃ times a product of DISTINCT Fermat primes (3, 5, 17, 257, 65537). The heptagon, 51.4285714° to a side-step, is not one.' },
         { term: '15-gon arc trick', def: 'Euclid IV.16: the hexagon\u2019s 60° arc minus the decagon\u2019s 36° arc leaves 24° = 360°/15 — the 15-gon built by subtracting two constructions.' },
       ],
     },

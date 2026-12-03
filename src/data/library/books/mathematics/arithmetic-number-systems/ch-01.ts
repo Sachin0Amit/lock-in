@@ -681,7 +681,7 @@ export const chapter01: Chapter = {
                     'Therefore no two members coincide: the chain from $1$ is injective end to end.',
                     'With axiom (ii) (the chain never halts) this is the complete architecture of "and so on": endless, and never twice to the same place.',
                   ],
-                  answer: 'S^j(1) = S^i(1) with i < j forces a successor to equal 1 — contradicting axiom (iv)',
+                  answer: 'Sʲ(1) = Sⁱ(1) with i < j forces a successor to equal 1 — contradicting axiom (iv)',
                 },
               ],
             },
@@ -1317,7 +1317,7 @@ export const chapter01: Chapter = {
                     'Hence the step; with the base, every run of nines is a multiple of nine.',
                     'Instance at $n = 6$: $10^6 - 1 = 999999 = 9 \\times 111111$ ✓ (the digit-sum test of Foundation Mathematics Lesson 3.1, standing on its proof).',
                   ],
-                  answer: '9 | (10^n − 1) for all n ≥ 1; 999999 = 9 × 111111',
+                  answer: '9 | (10ⁿ − 1) for all n ≥ 1; 999999 = 9 × 111111',
                   figures: [
                     {
                       caption:
@@ -1363,7 +1363,7 @@ export const chapter01: Chapter = {
                     'Chain the inequalities: $k + 1 < 2^{k+1}$ — exactly the statement at $k + 1$.',
                     'Hence the step; with the base, $n < 2^n$ for every $n$. Instance: $7 < 128 = 2^7$ ✓ — and the gap only widens from there.',
                   ],
-                  answer: 'n < 2^n for every n ≥ 1 (the step needs only k ≥ 1)',
+                  answer: 'n < 2ⁿ for every n ≥ 1 (the step needs only k ≥ 1)',
                 },
                 {
                   q: 'Prove by induction: $1 \\cdot 2 + 2 \\cdot 3 + \\cdots + n(n+1) = \\frac{n(n+1)(n+2)}{3}$ for every $n \\ge 1$.',
@@ -1393,7 +1393,7 @@ export const chapter01: Chapter = {
                     'Instance: $7^4 = 2401$, so $7^4 - 1 = 2400 = 6 \\times 400$ ✓.',
                     'Compare with the $10^n - 1$ proof: same skeleton, different patch ($6$ instead of $9$) — the pattern of "peel and patch" is the exam-transferable skill.',
                   ],
-                  answer: '6 | (7^n − 1) for all n ≥ 1; 7⁴ − 1 = 2400 = 6 × 400',
+                  answer: '6 | (7ⁿ − 1) for all n ≥ 1; 7⁴ − 1 = 2400 = 6 × 400',
                 },
                 {
                   q: '(Exam-style, foundation level) In the proof of $1 + 2 + 4 + \\cdots + 2^{n-1} = 2^n - 1$, write the step\u2019s key move and verify it concretely at $k = 5$ (that is, check $31 + 32 = 63$).',
@@ -1404,7 +1404,7 @@ export const chapter01: Chapter = {
                     'Check the closed form: $2^6 - 1 = 64 - 1 = 63$ ✓.',
                     'Hence the step verified concretely: doubling the sum plus one lands on the next power of two, minus one — every rung, every time.',
                   ],
-                  answer: '(2^k − 1) + 2^k = 2^(k+1) − 1; at k = 5: 31 + 32 = 63 = 2⁶ − 1 ✓',
+                  answer: '(2ᵏ − 1) + 2ᵏ = 2ᵏ⁺¹ − 1; at k = 5: 31 + 32 = 63 = 2⁶ − 1 ✓',
                 },
               ],
             },

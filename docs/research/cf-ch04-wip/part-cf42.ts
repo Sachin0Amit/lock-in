@@ -211,11 +211,11 @@ function cf42MooreLadderSvg(): string {
   const barW = 66
   const bars = [
     { yr: '1971', val: 2300, lab: '2,300', tag: 'the 4004', star: false },
-    { yr: '1981', val: 73600, lab: '73,600', tag: 'x 2^5', star: false },
-    { yr: '1991', val: 2355200, lab: '2,355,200', tag: 'x 2^10', star: false },
-    { yr: '2001', val: 75366400, lab: '75,366,400', tag: 'x 2^15', star: false },
-    { yr: '2011', val: 2411724800, lab: '2,411,724,800', tag: 'x 2^20', star: false },
-    { yr: '2023', val: 154350387200, lab: '154,350,387,200', tag: '2^26 predicted', star: true },
+    { yr: '1981', val: 73600, lab: '73,600', tag: 'x 2⁵', star: false },
+    { yr: '1991', val: 2355200, lab: '2,355,200', tag: 'x 2¹⁰', star: false },
+    { yr: '2001', val: 75366400, lab: '75,366,400', tag: 'x 2¹⁵', star: false },
+    { yr: '2011', val: 2411724800, lab: '2,411,724,800', tag: 'x 2²⁰', star: false },
+    { yr: '2023', val: 154350387200, lab: '154,350,387,200', tag: '2²⁶ predicted', star: true },
     { yr: '2023', val: 134000000000, lab: '134,000,000,000', tag: 'M2 Ultra actual', star: false },
   ]
   for (let i = 0; i < bars.length; i++) {
@@ -346,11 +346,11 @@ function cf42SolMooreStairsSvg(): string {
   const barW = 64
   const steps = [
     { yr: '1971', val: 2300, lab: '2,300', tag: 'start' },
-    { yr: '1981', val: 73600, lab: '73,600', tag: 'x 2^5' },
-    { yr: '1991', val: 2355200, lab: '2,355,200', tag: 'x 2^10' },
-    { yr: '2001', val: 75366400, lab: '75,366,400', tag: 'x 2^15' },
-    { yr: '2011', val: 2411724800, lab: '2.41 billion', tag: 'x 2^20' },
-    { yr: '2021', val: 77175193600, lab: '77.18 billion', tag: 'x 2^25' },
+    { yr: '1981', val: 73600, lab: '73,600', tag: 'x 2⁵' },
+    { yr: '1991', val: 2355200, lab: '2,355,200', tag: 'x 2¹⁰' },
+    { yr: '2001', val: 75366400, lab: '75,366,400', tag: 'x 2¹⁵' },
+    { yr: '2011', val: 2411724800, lab: '2.41 billion', tag: 'x 2²⁰' },
+    { yr: '2021', val: 77175193600, lab: '77.18 billion', tag: 'x 2²⁵' },
   ]
   for (let i = 0; i < steps.length; i++) {
     const st = steps[i]
@@ -365,7 +365,7 @@ function cf42SolMooreStairsSvg(): string {
   s.push(`<line x1="40" y1="${base}" x2="520" y2="${base}" stroke="${c42.ink}" stroke-width="2"/>`)
   s.push(cf42T(W / 2, 372, 9, c42.tealInk, 'middle', 'each ten-year step is five doublings - two years a doubling, as revised in 1975'))
   s.push(`<rect x="40" y="380" width="480" height="32" rx="8" fill="${c42.panelB}" stroke="${c42.conn}" stroke-width="2"/>`)
-  s.push(cf42T(W / 2, 400, 9.5, c42.ink, 'middle', 'the 2021 rung: 2,300 x 2^25 = 77,175,193,600 - one rung below the 2023 pin', true))
+  s.push(cf42T(W / 2, 400, 9.5, c42.ink, 'middle', 'the 2021 rung: 2,300 x 2²⁵ = 77,175,193,600 - one rung below the 2023 pin', true))
   s.push('</svg>')
   return s.join('')
 }
@@ -594,9 +594,9 @@ export const lesson42: Lesson = {
       { term: "Moore's law", def: 'Gordon Moore\'s observation, printed 19 April 1965 in Electronics and revised in 1975: transistor counts double about every two years - an engineering trend, not a law of physics.' },
       { term: 'gigahertz race', def: 'the sprint to 1 GHz: AMD Athlon first on 6 March 2000, Intel two days later - ended by the power-and-heat wall, answered in May 2005 by the dual-core month.' },
     ] },
-    { kind: 'formula', name: 'Cycle period (the beat)', latex: 'T = \\frac{1}{f}', note: '1 GHz = 10^9 cycles/s gives a 1 ns beat; 5 GHz gives 0.2 ns; the 4004\'s 740 kHz gives 1.3513514 microseconds.' },
+    { kind: 'formula', name: 'Cycle period (the beat)', latex: 'T = \\frac{1}{f}', note: '1 GHz = 10⁹ cycles/s gives a 1 ns beat; 5 GHz gives 0.2 ns; the 4004\'s 740 kHz gives 1.3513514 microseconds.' },
     { kind: 'formula', name: 'Clock ratios against the 4004', latex: '\\frac{5 \\times 10^{9}}{740{,}000} = 6756.7568,\\quad \\frac{10^{9}}{740{,}000} = 1351.3514', note: 'a 5 GHz core makes 6756.7568 beats inside one 4004 beat; the 1 GHz milestone machine makes 1351.3514.' },
-    { kind: 'formula', name: "Moore's law scaling", latex: 'N(y\') = N(y) \\times 2^{(y\' - y)/2}', note: 'doubling every two years, the 1975 revision: 2,300 in 1971 gives 2,300 x 2^26 = 154,350,387,200 for 2023.' },
+    { kind: 'formula', name: "Moore's law scaling", latex: 'N(y\') = N(y) \\times 2^{(y\' - y)/2}', note: 'doubling every two years, the 1975 revision: 2,300 in 1971 gives 2,300 x 2²⁶ = 154,350,387,200 for 2023.' },
     { kind: 'formula', name: 'Summed beat-time', latex: '\\text{summed GHz} = \\text{cores} \\times \\text{clock}', note: '4 x 3 = 12 GHz, 2 x 3 = 6 GHz, 8 x 2.4 = 19.2 GHz - at most, and only for work that divides.' },
     { kind: 'formula', name: 'Prediction against actual', latex: '\\frac{154{,}350{,}387{,}200}{134 \\times 10^{9}} = 1.151869', note: 'the Moore prediction for 2023 over the M2 Ultra actual: 15.186856 percent above after 52 years.' },
     { kind: 'quiz', title: 'Check yourself — five questions, one correct option each', items: [
@@ -744,7 +744,7 @@ export const lesson42: Lesson = {
             'Compute the power: $2^{10} = 1024$.',
             'Multiply the census: $2{,}300 \\times 1024 = 2{,}355{,}200$.',
           ],
-          answer: '2,300 x 2^10 = 2,355,200 transistors for 1991',
+          answer: '2,300 x 2¹⁰ = 2,355,200 transistors for 1991',
           figures: [
             { caption: 'The Moore staircase for this solution: the rungs from 1971 to 2021 at five doublings a decade, with the 1991 rung at 2,355,200 on the climb and the 2021 rung at 77,175,193,600 highlighted.', svg: cf42SolMooreStairsSvg() },
           ] },
@@ -764,7 +764,7 @@ export const lesson42: Lesson = {
             'Multiply: $2{,}300 \\times 33{,}554{,}432 = 77{,}175{,}193{,}600$ for 2021.',
             'Now, 2023 is one more doubling: $77{,}175{,}193{,}600 \\times 2 = 154{,}350{,}387{,}200$ - the 2023 pin, arrived at from below.',
           ],
-          answer: '2,300 x 2^25 = 77,175,193,600 for 2021; doubled, it gives the 154,350,387,200 pin' },
+          answer: '2,300 x 2²⁵ = 77,175,193,600 for 2021; doubled, it gives the 154,350,387,200 pin' },
         { q: 'The 2023 prediction is 154,350,387,200 and the M2 Ultra actual is 134 billion. Compute the ratio, the percentage overshoot, and the absolute difference.',
           solution: [
             'Take the ratio: $154{,}350{,}387{,}200 \\div 134{,}000{,}000{,}000 = 1.151869$ to six decimals.',
@@ -783,7 +783,7 @@ export const lesson42: Lesson = {
             'Divide the two forecasts: $2^{52} \\div 2^{26} = 2^{26} = 67{,}108{,}864$ times the biennial figure.',
             'Hence the 1975 revision was the difference between a forecast and a fantasy: sixty-seven million times, on one decision.',
           ],
-          answer: '10,358,279,142,952,140,800 predicted; exactly 2^26 = 67,108,864 times the revised prediction' },
+          answer: '10,358,279,142,952,140,800 predicted; exactly 2²⁶ = 67,108,864 times the revised prediction' },
         { q: 'Exam-style synthesis. Tell the dated story of the metronome from 1971 to 2005 with every pinned date and number, explain honestly why clocks flattened while cores multiplied, and close by computing how many 5 GHz beats fit inside one beat of the 4004.',
           solution: [
             'Open with the ancestor: the 4004, announced 15 November 1971, 2,300 transistors, clocked at 740 kHz - 740,000 cycles/s, a 1.3513514 microsecond beat.',

@@ -268,12 +268,12 @@ function in101Ex8Svg(): string {
 function in101Ex13Svg(): string {
   const W = 640, H = 288, base = 222
   const bars = [
-    { x: 190, w: 108, v: 64.3775165, top: '64.3775', lab: 'ln(5^40) = 40 ln 5', col: c101.conn },
-    { x: 372, w: 108, v: 69.3147181, top: '69.3147', lab: 'ln(4^50) = 50 ln 4', col: c101.teal },
+    { x: 190, w: 108, v: 64.3775165, top: '64.3775', lab: 'ln(5⁴⁰) = 40 ln 5', col: c101.conn },
+    { x: 372, w: 108, v: 69.3147181, top: '69.3147', lab: 'ln(4⁵⁰) = 50 ln 4', col: c101.teal },
   ]
   const hScale = 1.92
   let out: string[] = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Two bars comparing 40 ln 5 against 50 ln 4: the taller bar for 50 ln 4 certifies that 4^50 beats 5^40.">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Two bars comparing 40 ln 5 against 50 ln 4: the taller bar for 50 ln 4 certifies that 4⁵⁰ beats 5⁴⁰.">`,
     in101Txt(320, 30, 'the taller log wins the duel', 13, c101.mid, 'middle', '600'),
   ]
   for (const b of bars) {
@@ -284,7 +284,7 @@ function in101Ex13Svg(): string {
   }
   out.push(`<line x1="${bars[0].x + bars[0].w}" y1="${(base - bars[0].v * hScale).toFixed(1)}" x2="${bars[1].x}" y2="${(base - bars[1].v * hScale).toFixed(1)}" stroke="${c101.accent}" stroke-width="1.6" stroke-dasharray="5 4"/>`)
   out.push(`<line x1="150" y1="${base}" x2="530" y2="${base}" stroke="${c101.struct}" stroke-width="1.6"/>`)
-  out.push(in101Txt(320, H - 28, 'integer check: (4^5)^10 = 1024^10 beats (5^4)^10 = 625^10', 12.5, c101.tealInk, 'middle', '600'))
+  out.push(in101Txt(320, H - 28, 'integer check: (4⁵)¹⁰ = 1024¹⁰ beats (5⁴)¹⁰ = 625¹⁰', 12.5, c101.tealInk, 'middle', '600'))
   out.push(in101Txt(320, H - 8, 'same tenth-power read, no logarithm needed at all', 12, c101.mid))
   out.push(`</svg>`)
   return out.join('')
@@ -680,7 +680,7 @@ export const lesson101: Lesson = {
           'Now, the clean read: both exponents share the factor $10$, so $4^{50} = (4^5)^{10} = 1024^{10}$ and $5^{40} = (5^4)^{10} = 625^{10}$.',
           'And $1024 > 625$ settles the same duel without any logarithm at all.',
           'Hence $4^{50} > 5^{40}$ — by logs $69.3147181 > 64.3775165$, and by pairing $1024^{10} > 625^{10}$.',
-        ], answer: '$4^{50} > 5^{40}$', figures: [{ caption: 'The log duel as two bars: 50 ln 4 = 69.3147 stands above 40 ln 5 = 64.3775, and the integer check (4^5)^10 = 1024^10 beats (5^4)^10 = 625^10 needs no logarithm.', svg: in101Ex13Svg() }] },
+        ], answer: '$4^{50} > 5^{40}$', figures: [{ caption: 'The log duel as two bars: 50 ln 4 = 69.3147 stands above 40 ln 5 = 64.3775, and the integer check (4⁵)¹⁰ = 1024¹⁰ beats (5⁴)¹⁰ = 625¹⁰ needs no logarithm.', svg: in101Ex13Svg() }] },
         { q: 'Split $\\frac{1}{k(k+1)(k+2)}$ into a difference of two-part reciprocals, price $S_5$, and read the limit of $S_n$ as $n \\to \\infty$.', solution: [
           'Split: $\\frac{1}{k(k+1)(k+2)} = \\frac{1}{2}\\left( \\frac{1}{k(k+1)} - \\frac{1}{(k+1)(k+2)} \\right)$ — a two-step gap between two-part reciprocals.',
           'Now, sum from $k = 1$ to $n$: the interior cancels in pairs, leaving $S_n = \\frac{1}{2}\\left( \\frac{1}{2} - \\frac{1}{(n+1)(n+2)} \\right) = \\frac{1}{4} - \\frac{1}{2(n+1)(n+2)}$.',
@@ -803,7 +803,7 @@ function fn102CycleSvg(): string {
     out.push(fn102Txt(p.x, p.y + 14, `witness: ${s.wit}`, 11.5, c102.accent, 'middle', '600'))
   })
   out.push(fn102Txt(cx, cy - 38, 'f⁴ = identity', 14, c102.tealInk, 'middle', '700'))
-  out.push(fn102Txt(cx, H - 30, '2026 ≡ 2 (mod 4), so f^2026 = f²: the remote iterate is −1/x', 12.5, c102.mid))
+  out.push(fn102Txt(cx, H - 30, '2026 ≡ 2 (mod 4), so f²⁰²⁶ = f²: the remote iterate is −1/x', 12.5, c102.mid))
   out.push(fn102Txt(cx, H - 10, 'a Möbius machine nobody planted — the rule grew it', 12, c102.mid))
   out.push(`</svg>`)
   return out.join('')
@@ -1359,12 +1359,12 @@ function syn103Wiring(): string {
   const st: string[][] = [
     ['1', 'Functions', 'machine grammar', 'witness: 49 vs 19'],
     ['2', 'Quadratic', 'the vertex', 'witness: max 11 @ x = 3'],
-    ['3', 'Complex', 'closure repaired', 'witness: (1+i)^8 = 16'],
+    ['3', 'Complex', 'closure repaired', 'witness: (1+i)⁸ = 16'],
     ['4', 'Inequalities', 'bounds as tools', 'witness: min 12 @ x = 2/3'],
-    ['5', 'Series', 'sums priced', 'witness: sum k/2^k = 2'],
+    ['5', 'Series', 'sums priced', 'witness: sum k/2ᵏ = 2'],
     ['6', 'Counting', 'exact counts', 'witness: C(10,3) = 120'],
     ['7', 'Induction +', 'Binomial', 'witness: row 12 = 4096'],
-    ['8', 'Equations', 'deep algebra', 'witness: a^3+b^3 = 112'],
+    ['8', 'Equations', 'deep algebra', 'witness: a³+b³ = 112'],
     ['9', 'Exp · Log', 'inverse family', 'witness: 31 digits'],
     ['10', 'Synthesis', 'the map + limit', 'witness: this page'],
   ]
@@ -1394,7 +1394,7 @@ function syn103Ledger(): string {
   const W = 920
   const H = 336
   const rows: string[][] = [
-    ['9.1 — the nested-bracket convergence proof for the sum of k/2^k', 'Calculus'],
+    ['9.1 — the nested-bracket convergence proof for the sum of k/2ᵏ', 'Calculus'],
     ['9.5 — e as a limit: the 2.7182818 series was used, its limit unproved', 'Calculus'],
     ['9.6 — the fast-series remainder: how close S_n sits to e was bounded', 'Calculus'],
     ['the squeezes of ch. 5 assumed the completeness of the reals', 'Real Analysis'],
@@ -1554,8 +1554,8 @@ function syn103Digits(): string {
   const xs = [24, 166, 308]
   const data: string[][] = [
     ['C(16, 8)', '12870', '5 digits'],
-    ['2^16', '65536', '5 digits'],
-    ['(1+i)^16', '256', '3 digits'],
+    ['2¹⁶', '65536', '5 digits'],
+    ['(1+i)¹⁶', '256', '3 digits'],
   ]
   let s = '<svg role="img" aria-label="Three digit-count stations: C of 16 and 8 equals 12870 with 5 digits, 2 to the 16 equals 65536 with 5 digits, and 1 plus i to the 16 equals 256 with 3 digits" viewBox="0 0 460 226" xmlns="http://www.w3.org/2000/svg">'
   s += '<defs><marker id="awDig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="' + SYN.conn + '"/></marker></defs>'
@@ -1569,7 +1569,7 @@ function syn103Digits(): string {
       s += '<line x1="' + (xs[i] + bw + 4) + '" y1="' + (y0 + bh / 2) + '" x2="' + (xs[i + 1] - 4) + '" y2="' + (y0 + bh / 2) + '" stroke="' + SYN.conn + '" stroke-width="1.8" marker-end="url(#awDig)"/>'
     }
   }
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="192" text-anchor="middle" font-size="10.5" fill="' + SYN.mid + '">log10 C(16,8) = 4.1096 · log10 2^16 = 4.8165 · 256 &lt; 1000</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="192" text-anchor="middle" font-size="10.5" fill="' + SYN.mid + '">log10 C(16,8) = 4.1096 · log10 2¹⁶ = 4.8165 · 256 &lt; 1000</text>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="210" text-anchor="middle" font-size="10.5" fill="' + SYN.tealInk + '">one chain, three registers, every digit count confirmed exactly</text>'
   s += '</svg>'
   return s
@@ -1958,7 +1958,7 @@ const dr104SecantLadder = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
 
 const dr104LadderBars = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Bar ladder of (2 to the h minus 1) over h for h = 0.1, 0.01, 0.001, 0.0001 closing in on ln 2 = 0.6931472">
   <rect x="0" y="0" width="600" height="360" fill="#ffffff"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="26" font-size="14" text-anchor="middle" fill="#166534">(2^h − 1)/h closes on ln 2 = 0.6931472</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="26" font-size="14" text-anchor="middle" fill="#166534">(2ʰ − 1)/h closes on ln 2 = 0.6931472</text>
   <line x1="50" y1="300" x2="560" y2="300" stroke="#166534" stroke-width="1.4"/>
   <line x1="60" y1="308" x2="60" y2="40" stroke="#166534" stroke-width="1.4"/>
   <rect x="90" y="73.6" width="70" height="226.4" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.6"/>
@@ -2089,7 +2089,7 @@ const dr104JumpSol = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 2
 
 const dr104ExpLadderSol = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" role="img" aria-label="Bar ladder of secant slopes of 2 to the x at x = 3 descending toward 8 ln 2 = 5.5451774">
   <rect x="0" y="0" width="480" height="290" fill="#ffffff"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="26" font-size="13.5" text-anchor="middle" fill="#166534">the 2^x ladder at x = 3 descends on 8·ln 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="26" font-size="13.5" text-anchor="middle" fill="#166534">the 2ˣ ladder at x = 3 descends on 8·ln 2</text>
   <line x1="50" y1="240" x2="460" y2="240" stroke="#166534" stroke-width="1.4"/>
   <rect x="70" y="57.3" width="60" height="182.7" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.4"/>
   <rect x="180" y="217.9" width="60" height="22.1" fill="#5eead4" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.4"/>
@@ -2113,7 +2113,7 @@ const dr104ExpLadderSol = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
 
 const dr104ExpGraph = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Graph of y = 2 to the x on the window from x = minus 1.2 to 3.1: the exponential curve rises through the marked points (0, 1), (1, 2) and (2, 4) and leaves the dashed comparison line y = 2x behind after the second crossing">
   <rect x="0" y="0" width="600" height="400" fill="#ffffff"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="315" y="22" font-size="14" text-anchor="middle" fill="#166534">the exponential 2^x against the line y = 2x — both own (1, 2) and (2, 4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="315" y="22" font-size="14" text-anchor="middle" fill="#166534">the exponential 2ˣ against the line y = 2x — both own (1, 2) and (2, 4)</text>
   <line x1="60.0" y1="335.2" x2="570.0" y2="335.2" stroke="#166534" stroke-width="1.4"/>
   <line x1="196.0" y1="356.0" x2="196.0" y2="34.0" stroke="#166534" stroke-width="1.4"/>
   <line x1="82.7" y1="335.2" x2="82.7" y2="341.2" stroke="#166534" stroke-width="1.2"/>
@@ -2144,7 +2144,7 @@ const dr104ExpGraph = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="319.3" y="258.0" font-size="11" fill="#166534">(1, 2)</text>
   <circle cx="422.7" cy="196.7" r="3.5" fill="#0f766e"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432.7" y="188.7" font-size="11" fill="#166534">(2, 4)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="485.0" y="96.3" font-size="12.5" fill="#166534">y = 2^x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="485.0" y="96.3" font-size="12.5" fill="#166534">y = 2ˣ</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="225" font-size="12.5" fill="#dc2626">y = 2x (dashed)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="315" y="385" font-size="11.5" text-anchor="middle" fill="#65a30d">each step of +1 in x doubles the curve but only adds 2 to the line</text>
   </svg>`
@@ -2193,7 +2193,7 @@ const dr104LogMirror = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="323.8" y="256.8" font-size="11" fill="#166534">(2, 1)</text>
   <circle cx="269.2" cy="195.2" r="3.5" fill="#0f766e"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="279.2" y="189.2" font-size="11" fill="#166534">(1, 2)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="116.8" y="261.2" font-size="12.5" fill="#166534">y = 2^x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="116.8" y="261.2" font-size="12.5" fill="#166534">y = 2ˣ</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="468" y="152" font-size="12.5" text-anchor="end" fill="#0f766e">y = log₂ x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="367.1" y="115.6" font-size="12" fill="#d97706">y = x (the mirror)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="448" font-size="11.5" text-anchor="middle" fill="#65a30d">fold along y = x: (0, 1) mirrors to (1, 0), (1, 2) to (2, 1) — the upside down made visible</text>
@@ -2218,8 +2218,8 @@ export const lesson104: Lesson = {
   ],
   objectives: [
     'state the ε–N form of the convergence promise and price it on the 0.9-tail',
-    'compute secant slopes of x², 1/x, 2^x and log₂ x at pinned points for a chain of h values',
-    'carry the quotient algebra of x² and 1/x to its exact exit and say precisely where it fails for 2^x',
+    'compute secant slopes of x², 1/x, 2ˣ and log₂ x at pinned points for a chain of h values',
+    'carry the quotient algebra of x² and 1/x to its exact exit and say precisely where it fails for 2ˣ',
     'name the derivative as the limit of secant slopes and read the four-family derivative table with its honest status marks',
     'separate the line rate (one number) from the curve rate (a new function) across the AL 10.2 seam',
     'witness continuity and its failure through the signum and GIF jumps',
@@ -2240,7 +2240,7 @@ export const lesson104: Lesson = {
     /* ---------- 1. the infinite tail met again ---------- */
     { kind: 'heading', text: 'The Infinite Tail, Met Again' },
     { kind: 'para', text: 'Take the old witness apart once more, now with the doorstep vocabulary. The partial sums of $\\sum 0.9^k$ (the rungs $k = 1, 2, 3, \\dots$) are $S_n = 9(1 - 0.9^n)$ — the same closed form Lesson 5.2 derived, and the engine re-sums it rung by rung to certify every value below. The tail — what is still owed after $n$ terms — is $9 - S_n = 9 \\cdot 0.9^n$.' },
-    { kind: 'table', caption: 'Partial sums of Σ0.9^k and the remaining tail, recomputed rung by rung', head: ['n', 'Sₙ = 9(1 − 0.9ⁿ)', 'tail 9 − Sₙ'], rows: [
+    { kind: 'table', caption: 'Partial sums of Σ0.9ᵏ and the remaining tail, recomputed rung by rung', head: ['n', 'Sₙ = 9(1 − 0.9ⁿ)', 'tail 9 − Sₙ'], rows: [
       ['10', '5.8618940', '3.1381060'],
       ['20', '7.9058101', '1.0941899'],
       ['30', '8.6184796', '0.3815204'],
@@ -2307,7 +2307,7 @@ export const lesson104: Lesson = {
     /* ---------- family 3: 2^x — the wall ---------- */
     { kind: 'heading', text: 'The Exponential: Where the Wall Stands' },
     { kind: 'para', text: 'Third family: $f(x) = 2^x$ at the fixed point $x = 1$. Compute the ladder directly — $(2 + 0.1)^1$ is a number, $2^{1.1}$ is a number, and the engine prices every rung:' },
-    { kind: 'table', caption: 'Secant slopes of f(x) = 2^x at x = 1: the ladder descends on 1.3862944 from above', head: ['h', 'secant slope (f(1+h) − f(1))/h'], rows: [
+    { kind: 'table', caption: 'Secant slopes of f(x) = 2ˣ at x = 1: the ladder descends on 1.3862944 from above', head: ['h', 'secant slope (f(1+h) − f(1))/h'], rows: [
       ['0.1', '1.4354693'],
       ['0.01', '1.3911100'],
       ['0.001', '1.3867749'],
@@ -2315,18 +2315,18 @@ export const lesson104: Lesson = {
     { kind: 'para', text: 'The ladder $1.4354693 > 1.3911100 > 1.3867749$ descends and closes on $1.3862944$ — which is $2 \\ln 2$, twice the value $\\ln 2 = 0.6931472$ priced by the fast series of Lesson 9.5. The target is thus PRICED, not derived here. And now the honest obstruction: try to repeat the trick of the last two families. The numerator is $2^{x+h} - 2^x = 2^x(2^h - 1)$. No binomial theorem expands $2^h$ — the exponential puts its variable in the POSSESSIVE position, upstairs, where Chapter 7\'s algebra has no grip. The quotient $2^x (2^h - 1)/h$ simplifies no further at school level: the factor $(2^h - 1)/h$ is stuck.' },
     { kind: 'callout', tone: 'warn', title: 'The wall, stated precisely', text: 'The difference quotient of $a^x$ reduces to $a^x \\cdot (a^h - 1)/h$, and NO algebraic identity collapses $(a^h - 1)/h$ — that is the wall. What this lesson does is name the landing value ($2\\ln 2$ at $x = 1$ for $a = 2$, with $\\ln 2 = 0.6931472$ priced by 9.5\'s series) and certify that the numeric ladder closes on it. The ALGEBRAIC machinery that evaluates such limits is calculus\'s, and it lives behind the Calculus door.' },
     { kind: 'para', text: 'The wall has a most informative special rung: stand at $x = 0$, where $a^x = 1$ and the quotient collapses to $(a^h - 1)/h$ — the base itself, no $x$ anywhere. For $a = 2$ the ladder is:' },
-    { kind: 'table', caption: 'The base ladder (2^h − 1)/h: closing on ln 2 = 0.6931472', head: ['h', '(2^h − 1)/h'], rows: [
+    { kind: 'table', caption: 'The base ladder (2ʰ − 1)/h: closing on ln 2 = 0.6931472', head: ['h', '(2ʰ − 1)/h'], rows: [
       ['0.1', '0.7177346'],
       ['0.01', '0.6955550'],
       ['0.001', '0.6933875'],
       ['0.0001', '0.6931712'],
     ] },
-    { kind: 'figure', caption: 'Figure 3 — the base ladder (2^h − 1)/h closes on ln 2 = 0.6931472; each halving of h shrinks the gap roughly tenfold', svg: dr104LadderBars },
+    { kind: 'figure', caption: 'Figure 3 — the base ladder (2ʰ − 1)/h closes on ln 2 = 0.6931472; each halving of h shrinks the gap roughly tenfold', svg: dr104LadderBars },
     { kind: 'para', text: 'This ladder prices a fact we shall use in a moment: $(2^h - 1)/h \\to \\ln 2$. Note what the wall means for exam honesty: when an examination item asks for the slope of $2^x$ at a point, the expected work is to READ the named rule and price it numerically — exactly what we do here — because the quotient cannot be simplified by hand.' },
 
     /* ---------- the exponential family: portrait + growth chain (run 130) ---------- */
     { kind: 'para', text: 'The wall is a statement about RATES, so before leaving the family give it the portrait the other named families earned in their chapters. The exponential $2^x$ is the DOUBLING machine: every step of $+1$ in the input multiplies the output by $2$, while the line $y = 2x$ — the line through the curve\'s two integer points $(1, 2)$ and $(2, 4)$ — merely ADDS $2$ per step. The engine prices both machines on one chain of inputs:' },
-    { kind: 'table', caption: 'The growth chain of f(x) = 2^x priced against the line y = 2x — both own (1, 2) and (2, 4)', head: ['x', '2^x (each +1 doubles)', '2x (each +1 adds 2)', 'gap 2^x − 2x'], rows: [
+    { kind: 'table', caption: 'The growth chain of f(x) = 2ˣ priced against the line y = 2x — both own (1, 2) and (2, 4)', head: ['x', '2ˣ (each +1 doubles)', '2x (each +1 adds 2)', 'gap 2ˣ − 2x'], rows: [
       ['−1', '0.5', '−2', '2.5'],
       ['0', '1', '0', '1'],
       ['1', '2', '2', '0'],
@@ -2335,8 +2335,8 @@ export const lesson104: Lesson = {
       ['10', '1024', '20', '1004'],
     ] },
     { kind: 'para', text: 'Read the gap column as the race itself. The two machines tie exactly at $x = 1$ and $x = 2$ — $2^1 = 2 = 2 \\cdot 1$ and $2^2 = 4 = 2 \\cdot 2$ — and between those two ties the line leads, for instance $2^{1.5} = 2.8284271 < 3 = 2 \\cdot 1.5$. Beyond the second tie there is no contest: the gap is $22$ at $x = 5$ and $1004$ at $x = 10$, because five doublings build $1$ into $32$ where five line-steps build only $10$. The graph draws the same story geometrically — the curve through its $y$-intercept $(0, 1)$, the dashed line pinned to the two shared points, and the bend away after $(2, 4)$.' },
-    { kind: 'figure', caption: 'The exponential y = 2^x with its y-intercept (0, 1) marked, against the dashed line y = 2x through the two shared points (1, 2) and (2, 4) — beyond the second crossing the curve doubles away from the line for good', svg: dr104ExpGraph },
-    { kind: 'example', title: 'The doubling chain: 2^x priced against the line y = 2x', steps: [
+    { kind: 'figure', caption: 'The exponential y = 2ˣ with its y-intercept (0, 1) marked, against the dashed line y = 2x through the two shared points (1, 2) and (2, 4) — beyond the second crossing the curve doubles away from the line for good', svg: dr104ExpGraph },
+    { kind: 'example', title: 'The doubling chain: 2ˣ priced against the line y = 2x', steps: [
       'Take the chain the engine prices: $2^{-1} = 0.5$, $2^0 = 1$, $2^1 = 2$, $2^2 = 4$, $2^5 = 32$, $2^{10} = 1024$ — every step of $+1$ in $x$ MULTIPLIES the output by $2$, so ten steps from $x = 0$ build $1$ into $1024$.',
       'Now, price the line $y = 2x$ on the same six inputs: $-2, 0, 2, 4, 10, 20$ — every step of $+1$ only ADDS $2$, so the same ten steps build $0$ into a mere $20$, and the gap $2^x - 2x$ reads $2.5, 1, 0, 0, 22, 1004$.',
       'So, the two machines agree exactly at $x = 1$ and $x = 2$ and at no other input of the table; between those ties the line leads ($2^{1.5} = 2.8284271 < 3$), and past $x = 2$ the curve leads forever ($32 > 10$ at $x = 5$, $1024 > 20$ at $x = 10$).',
@@ -2346,7 +2346,7 @@ export const lesson104: Lesson = {
     /* ---------- the natural base revealed ---------- */
     { kind: 'heading', text: 'The Natural Base Revealed' },
     { kind: 'para', text: 'Run the same base ladder for the other famous base — Lesson 9.5\'s priced constant $e = 2.7182818$:' },
-    { kind: 'table', caption: 'The base ladder (e^h − 1)/h: closing on 1', head: ['h', '(e^h − 1)/h'], rows: [
+    { kind: 'table', caption: 'The base ladder (eʰ − 1)/h: closing on 1', head: ['h', '(eʰ − 1)/h'], rows: [
       ['0.1', '1.0517092'],
       ['0.01', '1.0050167'],
       ['0.001', '1.0005002'],
@@ -2366,7 +2366,7 @@ export const lesson104: Lesson = {
 
     /* ---------- the mirror portrait + the log crafts (run 130) ---------- */
     { kind: 'para', text: 'The upside-down deserves its portrait too, and the fold that draws it is old property: Lesson 9.2\'s mirror law traded the coordinates of a function and its inverse, so the exponential\'s $(0, 1)$ and $(1, 2)$ become the logarithm\'s $(1, 0)$ and $(2, 1)$ — $\\log_2 1 = 0$ because $2^0 = 1$, and $\\log_2 2 = 1$ because $2^1 = 2$. The picture below folds the two curves along the dashed line $y = x$, drawn from computed points at equal scale so the fold is honest. What the exponential does upward the logarithm does rightward: one hugs the $x$-axis far left, the other plunges below it, each the other\'s reflection.' },
-    { kind: 'figure', caption: 'The mirror pair y = 2^x and y = log₂ x folded along the dashed line y = x, drawn true to scale from computed points — the marked points (0, 1), (1, 0), (1, 2) and (2, 1) trade coordinates across the fold', svg: dr104LogMirror },
+    { kind: 'figure', caption: 'The mirror pair y = 2ˣ and y = log₂ x folded along the dashed line y = x, drawn true to scale from computed points — the marked points (0, 1), (1, 0), (1, 2) and (2, 1) trade coordinates across the fold', svg: dr104LogMirror },
     { kind: 'example', title: 'Solve $2^x = 10$: the logarithm names what the wall hides', steps: [
       'Take the equation and bracket it first: $2^3 = 8 < 10 < 16 = 2^4$, so the exponent that builds $10$ lives strictly between $3$ and $4$.',
       'Now, apply the upside-down machine to both sides — $\\log_2$ undoes the power exactly, so $x = \\log_2 10$, and the change-of-base law of Lesson 9.3 re-prices it in the natural base: $x = \\frac{\\ln 10}{\\ln 2} = \\frac{2.3025851}{0.6931472} = 3.3219281$.',
@@ -2425,7 +2425,7 @@ export const lesson104: Lesson = {
     { kind: 'callout', tone: 'historical', title: 'The first time through the door', text: 'The machine named in this lesson has a famous birth. In the 17th century, Isaac Newton in England and Gottfried Wilhelm Leibniz on the continent independently built the calculus — the same limit machinery this book deferred, each publishing in his own notation, each convinced the other had taken his ideas; the priority dispute between their followers ran for generations and is a standing lesson in how jealous new machines make their makers. What matters here is the shape of their common achievement: both understood that secant slopes pushed to a limit answer the ancient questions of tangents and of changing quantities at once, and both priced their machines on the same kinds of ladders this lesson printed. The doorway the limit opened is the one this book ends at.' },
 
     /* ---------- Illustrations 2-4 ---------- */
-    { kind: 'example', title: 'Illustration 2 — pricing an ε–N rank on a fresh tail', steps: ['Question: for the tail of Σ 0.8^k, whose sum is 0.8/(1 − 0.8) = 5, find the first rank n with the remaining tail below ε = 0.05.', 'Now, the tail is 5 · 0.8^n, and the engine prices the boundary: 5 · 0.8^20 = 0.0576461, which is still above 0.05.', 'So, n = 20 fails, while the next rung gives 5 · 0.8^21 = 0.0461169 < 0.05.', 'Hence the first witness rank is n = 21 — and past it every later rank is smaller still, since the tail multiplies by 0.8 at every step.'] },
+    { kind: 'example', title: 'Illustration 2 — pricing an ε–N rank on a fresh tail', steps: ['Question: for the tail of Σ 0.8ᵏ, whose sum is 0.8/(1 − 0.8) = 5, find the first rank n with the remaining tail below ε = 0.05.', 'Now, the tail is 5 · 0.8ⁿ, and the engine prices the boundary: 5 · 0.8²⁰ = 0.0576461, which is still above 0.05.', 'So, n = 20 fails, while the next rung gives 5 · 0.8²¹ = 0.0461169 < 0.05.', 'Hence the first witness rank is n = 21 — and past it every later rank is smaller still, since the tail multiplies by 0.8 at every step.'] },
     { kind: 'example', title: 'Illustration 3 — reading the jumps off the zoo', steps: ['Question: name the jump sizes of signum and GIF at their break points, with witnesses.', 'Now, signum at 0: signum(0.001) − signum(−0.001) = 1 − (−1) = 2, so the jump is 2; away from 0 the same move gives signum(1.001) − signum(0.999) = 0.', 'So, GIF at each integer: gif(1.0001) − gif(0.9999) = 1 and gif(2.001) − gif(1.999) = 1, so the jump is 1 everywhere on the integers; at a non-integer such as 2.5 the move gives 0.', 'Hence the derivative machine is welcome on the smooth intervals of both functions and is barred exactly at 0 for signum (jump 2) and at each integer for GIF (jump 1).'] },
     { kind: 'example', title: 'Illustration 4 — the half-wall: √x priced through the conjugate', steps: ['Question: price the secant slopes of f(x) = √x at x = 4 for h = 0.1, 0.01, 0.001 and name the landing value.', 'Now, (√(4+h) − 2)/h is not binomial-expanded, but the conjugate move rationalises it exactly: √(4+h) − 2 = h/(√(4+h) + 2), so the quotient equals 1/(√(4+h) + 2) — an identity the engine certifies at all three h.', 'So, h = 0.1 gives 1/(√4.1 + 2) = 0.2484567, h = 0.01 gives 0.2498439, and h = 0.001 gives 0.2499844.', 'Hence the ladder closes on 1/(√4 + 2) = 1/4 = 0.25, which is plain arithmetic at h = 0 — the naive wall is a half-wall: the algebra exits and the push only has to read the answer.'] },
 
@@ -2453,9 +2453,9 @@ export const lesson104: Lesson = {
     { kind: 'quiz', title: 'Checkpoint — five questions on the doorstep', items: [
       { q: 'The secant slope of $f(x) = x^2$ at $x = 3$ with step $h = 0.1$ is:', options: ['6', '6.01', '6.1', '7'], answer: 2, explain: 'The quotient gives ((3.1)² − 9)/0.1 = (9.61 − 9)/0.1 = 6.1 — option 2. Option 0 (6) is the landing value, the h → 0 endpoint, not the rung at h = 0.1; option 1 (6.01) is the rung at h = 0.01; option 3 (7) is the rung at h = 1. Each rung belongs to its own h.' },
       { q: 'Before any limit is taken, the difference quotient of $f(x) = x^2$ simplifies exactly to:', options: ['2x', '2x + h', 'x² + h', '2x − h'], answer: 1, explain: '(x+h)² − x² = 2xh + h², and division by h gives 2x + h — option 1. Option 0 (2x) is the landing value AFTER the push h → 0, not the quotient; option 2 forgets the x² cancellation; option 3 has the wrong sign pattern for the cross term. The h survives in the quotient and dies only in the push.' },
-      { q: 'The base $a$ for which $(a^h - 1)/h \\to 1$ as $h \\to 0$ is:', options: ['e', '2', '10', '1'], answer: 0, explain: 'The ladder (e^h − 1)/h closes on 1 (1.0517092 at h = 0.1, 1.0050167 at h = 0.01, ...) — option 0. For a = 2 the same ladder closes on ln 2 = 0.6931472, for a = 10 on ln 10 = 2.3025851, and a = 1 gives the constant quotient 0 = (1^h − 1)/h, never 1. Only e makes the base ladder land exactly at 1.' },
-      { q: 'Which of these machines has a jump at $x = 0$?', options: ['x²', '2^x', 'signum', 'log₂ x on the positive reals'], answer: 2, explain: 'signum(0.001) − signum(−0.001) = 2: a jump of 2 at 0 — option 2. The parabola x² moves 0.0601 under the same input change (continuous, banded exactly by h(2|x| + h)); 2^x moves by about 0.00139 (continuous, though its slope hits the wall); log₂ x is not even defined at 0, and on the positive reals it moves continuously with no break.' },
-      { q: 'For $\\sum 0.9^k$, the smallest $n$ for which the RUNG $0.9^n$ falls below $0.1$ is:', options: ['21', '22', '30', '10'], answer: 1, explain: '0.9^21 = 0.1094190 is still above 0.1 while 0.9^22 = 0.0984771 is below — option 1. Option 0 stops one rung early; option 2 confuses the term read with looser bounds; option 3 is far too small (0.9^10 = 0.3486784). Note this is the TERM read; the tail read (9 · 0.9^n < 0.1) answers n = 43 — the factor 9 pushes the rank up.' },
+      { q: 'The base $a$ for which $(a^h - 1)/h \\to 1$ as $h \\to 0$ is:', options: ['e', '2', '10', '1'], answer: 0, explain: 'The ladder (eʰ − 1)/h closes on 1 (1.0517092 at h = 0.1, 1.0050167 at h = 0.01, ...) — option 0. For a = 2 the same ladder closes on ln 2 = 0.6931472, for a = 10 on ln 10 = 2.3025851, and a = 1 gives the constant quotient 0 = (1ʰ − 1)/h, never 1. Only e makes the base ladder land exactly at 1.' },
+      { q: 'Which of these machines has a jump at $x = 0$?', options: ['x²', '2ˣ', 'signum', 'log₂ x on the positive reals'], answer: 2, explain: 'signum(0.001) − signum(−0.001) = 2: a jump of 2 at 0 — option 2. The parabola x² moves 0.0601 under the same input change (continuous, banded exactly by h(2|x| + h)); 2ˣ moves by about 0.00139 (continuous, though its slope hits the wall); log₂ x is not even defined at 0, and on the positive reals it moves continuously with no break.' },
+      { q: 'For $\\sum 0.9^k$, the smallest $n$ for which the RUNG $0.9^n$ falls below $0.1$ is:', options: ['21', '22', '30', '10'], answer: 1, explain: '0.9²¹ = 0.1094190 is still above 0.1 while 0.9²² = 0.0984771 is below — option 1. Option 0 stops one rung early; option 2 confuses the term read with looser bounds; option 3 is far too small (0.9¹⁰ = 0.3486784). Note this is the TERM read; the tail read (9 · 0.9ⁿ < 0.1) answers n = 43 — the factor 9 pushes the rank up.' },
     ] },
 
     /* ---------- exercises ---------- */
@@ -2468,7 +2468,7 @@ export const lesson104: Lesson = {
       { level: 'L2', questions: [
         { q: 'Price the secant slope of $f(x) = 1/x$ at $x = 3$ with $h = 0.1$, both directly and through the exact identity $-1/(x(x+h))$, and name the landing value.', solution: ['Take the direct quotient: (1/3.1 − 1/3)/0.1 = (0.3225806 − 0.3333333)/0.1 = −0.0107527/0.1 = −0.1075269.', 'Now, the exact identity gives −1/(3 · 3.1) = −1/9.3 = −0.1075269 — the same value, as the engine certifies to twelve decimals.', 'So, the push h → 0 drives the identity to −1/x², which at x = 3 is −1/9.', 'Hence the rung is −0.1075269 and the landing value is −1/9 ≈ −0.1111111, the ladder closing on it from above.'], answer: '−0.1075269 at h = 0.1; landing value −1/9 ≈ −0.1111111' },
         { q: 'Carry the cube: show $(x+h)^3 - x^3 = 3x^2h + 3xh^2 + h^3$, simplify the difference quotient of $f(x) = x^3$, and price it at $x = 2$, $h = 0.1$.', solution: ['Take the binomial expansion of Chapter 7: (x + h)³ = x³ + 3x²h + 3xh² + h³, so subtracting x³ leaves 3x²h + 3xh² + h³ — an identity the engine checks at (1, 0.1) and (2, 0.01) exactly.', 'Now, dividing by h the quotient collapses to 3x² + 3xh + h².', 'So, at x = 2 with h = 0.1: 3(4) + 3(2)(0.1) + 0.01 = 12 + 0.6 + 0.01 = 12.61, and the direct read (2.1³ − 8)/0.1 = (9.261 − 8)/0.1 = 12.61 agrees.', 'Hence the rung is 12.61 and the push names the landing value 3x² = 12 at x = 2.'], answer: 'quotient 3x² + 3xh + h²; rung 12.61; landing value 12' },
-        { q: 'For $\\sum 0.5^k$ (sum 1), find the smallest $n$ for which the tail $1 \\cdot 0.5^n$ falls below $\\varepsilon = 0.01$.', solution: ['Now, the tail is 1 · 0.5^n, and the engine prices the boundary: 0.5⁶ = 0.0156250 is still above 0.01.', 'So, the next rung 0.5⁷ = 0.0078125 < 0.01 answers the tolerance.', 'Hence the first witness rank is n = 7, and every later rank is smaller still since the tail multiplies by 0.5 at each step.'], answer: 'n = 7' },
+        { q: 'For $\\sum 0.5^k$ (sum 1), find the smallest $n$ for which the tail $1 \\cdot 0.5^n$ falls below $\\varepsilon = 0.01$.', solution: ['Now, the tail is 1 · 0.5ⁿ, and the engine prices the boundary: 0.5⁶ = 0.0156250 is still above 0.01.', 'So, the next rung 0.5⁷ = 0.0078125 < 0.01 answers the tolerance.', 'Hence the first witness rank is n = 7, and every later rank is smaller still since the tail multiplies by 0.5 at each step.'], answer: 'n = 7' },
       ] },
       { level: 'L3', questions: [
         { q: 'Price the secant slopes of $f(x) = \\sqrt{x}$ at $x = 4$ for $h = 0.1, 0.01, 0.001$, rationalise the quotient by the conjugate, and name the landing value.', figures: [{ caption: 'the √x ladder at x = 4 closes on 1/4 = 0.25 — a half-wall: the conjugate exits, the push reads the answer', svg: dr104SqrtLadderSol }], solution: ['Take the quotient (√(4+h) − 2)/h: at h = 0.1 it prices 0.2484567, at h = 0.01 it prices 0.2498439, at h = 0.001 it prices 0.2499844.', 'Now, the naive binomial expansion of √(4+h) does not exist at school level — but the conjugate move does: √(4+h) − 2 = h/(√(4+h) + 2), so the quotient equals 1/(√(4+h) + 2), an identity the engine certifies at all three h.', 'So, the push h → 0 turns the conjugate form into 1/(√4 + 2) = 1/4 by plain arithmetic.', 'Hence the landing value is 1/4 = 0.25 and the ladder 0.2484567, 0.2498439, 0.2499844 closes on it from below — the wall here is a half-wall.'], answer: '0.2484567, 0.2498439, 0.2499844; landing value 1/4 = 0.25' },
@@ -2476,17 +2476,17 @@ export const lesson104: Lesson = {
         { q: 'Witness the jumps of GIF at the integers 1 and 2, the absence of a jump at 2.5, and state where the derivative machine is barred.', figures: [{ caption: 'GIF steps: jump 1 at x = 1 and at x = 2; no move at the non-integer 2.5', svg: dr104JumpSol }], solution: ['Take the engine witnesses: gif(1.0001) − gif(0.9999) = 1 and gif(2.001) − gif(1.999) = 1 — an input change of about 0.002 moves the output a whole 1.', 'Now, at the non-integer 2.5 the same-sized move gives gif(2.501) − gif(2.499) = 2 − 2 = 0.', 'So, the jump of GIF is 1 at every integer and 0 everywhere else; the step chart shows the two jumps at 1 and 2.', 'Hence the secant slopes refuse to settle exactly at the integers (left rates herd to the lower value, right rates to the upper), and the derivative machine is barred there — while on every open interval between integers GIF is constant and the machine reads 0.'], answer: 'jump 1 at each integer (witnesses 1 and 2); 0 at 2.5; the machine is barred at the integers' },
       ] },
       { level: 'L4', questions: [
-        { q: 'Price the secant slopes of $f(x) = 2^x$ at $x = 3$ for $h = 0.1, 0.01, 0.001, 0.0001$ and check the ladder against the named landing value $8 \\ln 2$.', figures: [{ caption: 'the 2^x ladder at x = 3 descends toward the named landing value 8 ln 2 = 5.5451774 from above', svg: dr104ExpLadderSol }], solution: ['Take the ladder: at h = 0.1 the quotient prices 5.7418770, at h = 0.01 it prices 5.5644400, at h = 0.001 it prices 5.5470997, at h = 0.0001 it prices 5.5453696.', 'Now, the named rule (a^x)′ = a^x ln a prices the landing value at x = 3 as 8 ln 2 = 5.5451774.', 'So, the ladder descends 5.7418770 > 5.5644400 > 5.5470997 > 5.5453696 > 5.5451774 — every rung above the target, the gap dying by roughly a factor of 10 per shrink of h.', 'Hence the numerics certify the named row: the derivative of 2^x at x = 3 is priced 5.5451774, a numerically-priced row of the table (the wall blocks any algebraic exit).'], answer: 'ladder 5.7418770, 5.5644400, 5.5470997, 5.5453696; named landing value 8 ln 2 = 5.5451774' },
+        { q: 'Price the secant slopes of $f(x) = 2^x$ at $x = 3$ for $h = 0.1, 0.01, 0.001, 0.0001$ and check the ladder against the named landing value $8 \\ln 2$.', figures: [{ caption: 'the 2ˣ ladder at x = 3 descends toward the named landing value 8 ln 2 = 5.5451774 from above', svg: dr104ExpLadderSol }], solution: ['Take the ladder: at h = 0.1 the quotient prices 5.7418770, at h = 0.01 it prices 5.5644400, at h = 0.001 it prices 5.5470997, at h = 0.0001 it prices 5.5453696.', 'Now, the named rule (aˣ)′ = aˣ ln a prices the landing value at x = 3 as 8 ln 2 = 5.5451774.', 'So, the ladder descends 5.7418770 > 5.5644400 > 5.5470997 > 5.5453696 > 5.5451774 — every rung above the target, the gap dying by roughly a factor of 10 per shrink of h.', 'Hence the numerics certify the named row: the derivative of 2ˣ at x = 3 is priced 5.5451774, a numerically-priced row of the table (the wall blocks any algebraic exit).'], answer: 'ladder 5.7418770, 5.5644400, 5.5470997, 5.5453696; named landing value 8 ln 2 = 5.5451774' },
         { q: 'Price the secant slopes of $f(x) = \\log_{10} x$ at $x = 100$ for $h = 0.1$ and $h = 0.01$, and check them against the named landing value $1/(100 \\ln 10)$.', solution: ['Take the ladder: at h = 0.1 the quotient prices 0.0043408, at h = 0.01 it prices 0.0043427.', 'Now, the named rule (log_a x)′ = 1/(x ln a) prices the landing value at x = 100 as 1/(100 ln 10), and ln 10 = 2.3025851, so the target is 1/230.25851 = 0.0043429.', 'So, the ladder climbs 0.0043408 < 0.0043427 < 0.0043429 — from below, the gap already below 0.0000002 at the second rung.', 'Hence the numerics certify the named row at a fresh point: the derivative of log₁₀ x at x = 100 is priced 0.0043429.'], answer: 'rungs 0.0043408, 0.0043427; named landing value 1/(100 ln 10) = 0.0043429' },
-        { q: 'The tail of $\\sum 0.99^k$ (sum 100): find the smallest $n$ for which the tail $100 \\cdot 0.99^n$ falls below $\\varepsilon = 1$.', solution: ['Now, the engine prices the boundary: 100 · 0.99^458 = 1.0021186 is still above 1.', 'So, the next rung 100 · 0.99^459 = 0.9920974 < 1 answers the tolerance.', 'Hence the first witness rank is n = 459 — the slow ratio 0.99 makes the promise patient, and the same tolerance at ε = 0.01 needs n = 917.'], answer: 'n = 459' },
+        { q: 'The tail of $\\sum 0.99^k$ (sum 100): find the smallest $n$ for which the tail $100 \\cdot 0.99^n$ falls below $\\varepsilon = 1$.', solution: ['Now, the engine prices the boundary: 100 · 0.99⁴⁵⁸ = 1.0021186 is still above 1.', 'So, the next rung 100 · 0.99⁴⁵⁹ = 0.9920974 < 1 answers the tolerance.', 'Hence the first witness rank is n = 459 — the slow ratio 0.99 makes the promise patient, and the same tolerance at ε = 0.01 needs n = 917.'], answer: 'n = 459' },
       ] },
       { level: 'L5', questions: [
-        { q: 'Run the two base ladders side by side at $h = 0.1$ and $h = 0.01$ — $(e^h - 1)/h$ and $(2^h - 1)/h$ — and explain, with the numbers, why $e$ is called the natural base.', solution: ['Take the two ladders: at h = 0.1 the e-ladder prices 1.0517092 while the 2-ladder prices 0.7177346; at h = 0.01 the e-ladder prices 1.0050167 while the 2-ladder prices 0.6955550.', 'Now, the landing values: the e-ladder closes on 1 exactly, the 2-ladder on ln 2 = 0.6931472 — priced by 9.5\'s series, not derived here.', 'So, at x = 0 the exponential e^x climbs at slope 1 with no scale factor, while 2^x climbs at slope ln 2 and needs the correction factor in every row of its derivative rule (a^x)′ = a^x ln a.', 'Hence e is natural in the honest, numeric sense: it is the one base whose secant ladder at 0 lands on exactly 1, the ladder 1.0517092, 1.0050167, 1.0005002, 1.0000500 closing on it.'], answer: 'the e-ladder lands on 1; the 2-ladder on ln 2 = 0.6931472 — e is the base of slope 1' },
+        { q: 'Run the two base ladders side by side at $h = 0.1$ and $h = 0.01$ — $(e^h - 1)/h$ and $(2^h - 1)/h$ — and explain, with the numbers, why $e$ is called the natural base.', solution: ['Take the two ladders: at h = 0.1 the e-ladder prices 1.0517092 while the 2-ladder prices 0.7177346; at h = 0.01 the e-ladder prices 1.0050167 while the 2-ladder prices 0.6955550.', 'Now, the landing values: the e-ladder closes on 1 exactly, the 2-ladder on ln 2 = 0.6931472 — priced by 9.5\'s series, not derived here.', 'So, at x = 0 the exponential eˣ climbs at slope 1 with no scale factor, while 2ˣ climbs at slope ln 2 and needs the correction factor in every row of its derivative rule (aˣ)′ = aˣ ln a.', 'Hence e is natural in the honest, numeric sense: it is the one base whose secant ladder at 0 lands on exactly 1, the ladder 1.0517092, 1.0050167, 1.0005002, 1.0000500 closing on it.'], answer: 'the e-ladder lands on 1; the 2-ladder on ln 2 = 0.6931472 — e is the base of slope 1' },
         { q: 'Price the secant slopes of $f(x) = \\log_2 x$ at $x = 8$ for $h = 0.1, 0.01, 0.001$ and certify the named landing value $1/(8 \\ln 2)$.', solution: ['Take the ladder: at h = 0.1 the quotient prices 0.1792191, at h = 0.01 it prices 0.1802243, at h = 0.001 it prices 0.1803256.', 'Now, the named rule prices the landing value at x = 8 as 1/(8 ln 2), and 8 ln 2 = 8 × 0.6931472 = 5.5451774, so the target is 1/5.5451774 = 0.1803369.', 'So, the ladder climbs 0.1792191 < 0.1802243 < 0.1803256 < 0.1803369 — from below, mirroring the exponential ladder which descends on the reciprocal landing value 5.5451774.', 'Hence the upside-down pairing is certified numerically at a fresh point: the log\'s landing value at 8 is the exponential\'s landing value at 3, inverted.'], answer: 'ladder 0.1792191, 0.1802243, 0.1803256; named landing value 1/(8 ln 2) = 0.1803369' },
       ] },
       { level: 'L6', questions: [
-        { q: 'The honest chain at $a = 3$: price the ladder $(3^h - 1)/h$ at $h = 0.1, 0.01, 0.001$, name the landing value, and connect it to the fast series of Lesson 9.5 that prices it.', solution: ['Take the ladder: at h = 0.1 the quotient prices 1.1612317, at h = 0.01 it prices 1.1046692, at h = 0.001 it prices 1.0992160.', 'Now, the ladder descends toward the named landing value ln 3 — the base ladder (a^h − 1)/h always closes on ln a, the wall case of the exponential row.', 'So, price ln 3 the way Lesson 9.5 did, by the fast series at x = 0.5: five terms give 1.0984995, and nine terms give 1.0986120 — within 2.6 × 10⁻⁷ of the priced value.', 'Hence the chain is honest end to end: the ladder 1.1612317, 1.1046692, 1.0992160 closes on ln 3 = 1.0986123, a value PRICED by 9.5\'s series and not derived by algebra — the wall, met honestly and handed to the Calculus door.'], answer: 'ladder 1.1612317, 1.1046692, 1.0992160; landing value ln 3 = 1.0986123, priced by the 9.5 series (9 terms within 2.6 × 10⁻⁷)' },
-        { q: 'The two reads, kept distinct: for the 0.9-tail with $\\varepsilon = 0.1$, find the term-read rank (first $n$ with $0.9^n < 0.1$) and the tail-read rank (first $n$ with $|S_n - 9| < 0.1$), and explain the factor between them.', solution: ['Take the term read: 0.9²¹ = 0.1094190 is still above 0.1 and 0.9²² = 0.0984771 is below, so the term-read rank is n = 22.', 'Now, the tail read asks for 9 · 0.9^n < 0.1: the engine prices 9 · 0.9^42 = 0.1077526, still above, and 9 · 0.9^43 = 0.0969774, below — so the tail-read rank is n = 43.', 'So, the two honest answers differ by the factor 9 sitting in front of the rung: asking the whole remaining debt (9 · 0.9^n) to fit the tolerance takes 21 further steps of patience beyond asking one rung.', 'Hence both ranks are correct for their own questions — 22 for the rung, 43 for the tail — and the definition-shaped promise (ε–N on |Sₙ − 9|) is the tail read: the rank N = 43 answers ε = 0.1, and N = 87 answers ε = 0.001.'], answer: 'term read n = 22; tail read n = 43 (and N = 87 for ε = 0.001)' },
+        { q: 'The honest chain at $a = 3$: price the ladder $(3^h - 1)/h$ at $h = 0.1, 0.01, 0.001$, name the landing value, and connect it to the fast series of Lesson 9.5 that prices it.', solution: ['Take the ladder: at h = 0.1 the quotient prices 1.1612317, at h = 0.01 it prices 1.1046692, at h = 0.001 it prices 1.0992160.', 'Now, the ladder descends toward the named landing value ln 3 — the base ladder (aʰ − 1)/h always closes on ln a, the wall case of the exponential row.', 'So, price ln 3 the way Lesson 9.5 did, by the fast series at x = 0.5: five terms give 1.0984995, and nine terms give 1.0986120 — within 2.6 × 10⁻⁷ of the priced value.', 'Hence the chain is honest end to end: the ladder 1.1612317, 1.1046692, 1.0992160 closes on ln 3 = 1.0986123, a value PRICED by 9.5\'s series and not derived by algebra — the wall, met honestly and handed to the Calculus door.'], answer: 'ladder 1.1612317, 1.1046692, 1.0992160; landing value ln 3 = 1.0986123, priced by the 9.5 series (9 terms within 2.6 × 10⁻⁷)' },
+        { q: 'The two reads, kept distinct: for the 0.9-tail with $\\varepsilon = 0.1$, find the term-read rank (first $n$ with $0.9^n < 0.1$) and the tail-read rank (first $n$ with $|S_n - 9| < 0.1$), and explain the factor between them.', solution: ['Take the term read: 0.9²¹ = 0.1094190 is still above 0.1 and 0.9²² = 0.0984771 is below, so the term-read rank is n = 22.', 'Now, the tail read asks for 9 · 0.9ⁿ < 0.1: the engine prices 9 · 0.9⁴² = 0.1077526, still above, and 9 · 0.9⁴³ = 0.0969774, below — so the tail-read rank is n = 43.', 'So, the two honest answers differ by the factor 9 sitting in front of the rung: asking the whole remaining debt (9 · 0.9ⁿ) to fit the tolerance takes 21 further steps of patience beyond asking one rung.', 'Hence both ranks are correct for their own questions — 22 for the rung, 43 for the tail — and the definition-shaped promise (ε–N on |Sₙ − 9|) is the tail read: the rank N = 43 answers ε = 0.1, and N = 87 answers ε = 0.001.'], answer: 'term read n = 22; tail read n = 43 (and N = 87 for ε = 0.001)' },
       ] },
     ] },
   ],
@@ -2592,7 +2592,7 @@ function rv10RCycleSvg(): string {
     out.push(rv10RTxt(p.x, p.y + 15, `witness ${s.wit}`, 11.5, c10R.accent, 'middle', '600'))
   })
   out.push(rv10RTxt(cx, cy - 38, 'f⁴ = identity', 13.5, c10R.tealInk, 'middle', '700'))
-  out.push(rv10RTxt(cx, H - 30, '2026 ≡ 2 (mod 4): the remote iterate f^2026(x) is just −1/x', 12.5, c10R.mid))
+  out.push(rv10RTxt(cx, H - 30, '2026 ≡ 2 (mod 4): the remote iterate f²⁰²⁶(x) is just −1/x', 12.5, c10R.mid))
   out.push(rv10RTxt(cx, H - 10, 'redrawn, not recalled — the review\'s own layout, the same four stations', 12, c10R.mid))
   out.push(`</svg>`)
   return out.join('')
@@ -2686,7 +2686,7 @@ function rv10R3CycleSvg(): string {
     out.push(rv10RTxt(p.x, p.y + 5, s.v, 14.5, c10R.ink, 'middle', '600'))
   })
   out.push(rv10RTxt(cx, cy + 5, '3 steps', 12.5, c10R.tealInk, 'middle', '600'))
-  out.push(rv10RTxt(cx, H - 10, '2027 ≡ 2 (mod 3), so f^2027(3) = f²(3) = 2/3', 12, c10R.mid))
+  out.push(rv10RTxt(cx, H - 10, '2027 ≡ 2 (mod 3), so f²⁰²⁷(3) = f²(3) = 2/3', 12, c10R.mid))
   out.push(`</svg>`)
   return out.join('')
 }
@@ -2708,7 +2708,7 @@ function rv10RHStairSvg(): string {
   let out: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The staircase of (3 to the h minus 1) over h at h = 0.1, 0.01, 0.001, 0.0001, with values 1.1612317, 1.1046692, 1.0992160, 1.0986726 descending toward ln 3 = 1.0986123.">`,
     rv10RArrowDef(),
-    rv10RTxt(W / 2, 26, 'the (3^h − 1)/h staircase closes on ln 3', 13.5, c10R.tealInk, 'middle', '600'),
+    rv10RTxt(W / 2, 26, 'the (3ʰ − 1)/h staircase closes on ln 3', 13.5, c10R.tealInk, 'middle', '600'),
     `<line x1="${x0}" y1="${yBase}" x2="600" y2="${yBase}" stroke="${c10R.struct}" stroke-width="1.6"/>`,
     `<line x1="${x0}" y1="${yBase}" x2="${x0}" y2="${yTop - 12}" stroke="${c10R.struct}" stroke-width="1.6"/>`,
     `<line x1="${x0}" y1="${yOf(ln3).toFixed(1)}" x2="600" y2="${yOf(ln3).toFixed(1)}" stroke="${c10R.teal}" stroke-width="1.8" stroke-dasharray="7 5"/>`,
@@ -2977,7 +2977,7 @@ export const lesson10R: Lesson = {
           'Split: the engine table reads $1.1612317, 1.1046692, 1.0992160, 1.0986726$ — decreasing, every rung above the target.',
           'Take: the limit is $\\ln 3 = 1.0986123$, priced by the exponential series of chapter 9.',
           'Hence the table $1.1612317, 1.1046692, 1.0992160, 1.0986726$ closes on $\\ln 3 = 1.0986123$ — the staircase from 10.4 and the series from 9.5 meeting at one number.',
-        ], answer: '$1.1612317, 1.1046692, 1.0992160, 1.0986726 \\to \\ln 3 = 1.0986123$', figures: [{ caption: 'The (3^h − 1)/h staircase: rungs 1.1612317, 1.1046692, 1.0992160, 1.0986726 descend toward the dashed line ln 3 = 1.0986123 without ever crossing it.', svg: rv10RHStairSvg() }] },
+        ], answer: '$1.1612317, 1.1046692, 1.0992160, 1.0986726 \\to \\ln 3 = 1.0986123$', figures: [{ caption: 'The (3ʰ − 1)/h staircase: rungs 1.1612317, 1.1046692, 1.0992160, 1.0986726 descend toward the dashed line ln 3 = 1.0986123 without ever crossing it.', svg: rv10RHStairSvg() }] },
         { q: 'Solve $(x^2 - 4x + 1)^2 - 6(x^2 - 4x + 1) + 8 = 0$ completely, and report the root sum and product.', solution: [
           'Split: set $t = x^2 - 4x + 1$, so $t^2 - 6t + 8 = (t-2)(t-4) = 0$ — two families.',
           'Take: $t = 2$ gives $x^2 - 4x - 1 = 0$ with discriminant $20$, so $x = 2 \\pm \\sqrt{5}$; $t = 4$ gives $x^2 - 4x - 3 = 0$ with discriminant $28$, so $x = 2 \\pm \\sqrt{7}$.',

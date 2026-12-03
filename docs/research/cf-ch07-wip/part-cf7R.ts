@@ -113,7 +113,7 @@ function cf7RTrapSvg(): string {
       x: 20, y: 84, name: 'TRAP 1: THE 1000-VS-1024 GAP',
       t1: ['the box says 1 TB, the', 'system shows 931.32 GiB'],
       t2: ['500 GB shows 465.66;', 'the gap ladder 2.34 / 4.63', '/', '6.87 / 9.05% grows with', 'the rung'],
-      fix: ['REPAIR: drive makers count', 'decimally (10^12), software', 'counts binary (2^30)'],
+      fix: ['REPAIR: drive makers count', 'decimally (10¹²), software', 'counts binary (2³⁰)'],
     },
     {
       x: 500, y: 84, name: 'TRAP 2: THE HIDDEN EXTENSION',
@@ -563,7 +563,7 @@ export const lesson7R: Lesson = {
       'So, the gap the buyer will notice: $250 - 232.83 = 17.17$ GiB - smaller than the 1 TB drive\'s 92.68, because the gap scales with the drive.',
       'Check the ladder\'s prediction: at the GB rung the percentage gap is pinned at 6.87 percent, and $17.17 / 250$ is about 6.87 percent - the fresh audit agrees with the ladder.',
       'Hence the honest answer when a relative asks where the missing gigabytes went: nowhere - two number systems, one drive, and now you can show the division.',
-    ], answer: '250 GB = 250 x 10^9 bytes = 232.83 GiB as the system reports it; the 17.17 GiB gap is the 6.87 percent GB-rung gap, honestly scaled.' },
+    ], answer: '250 GB = 250 x 10⁹ bytes = 232.83 GiB as the system reports it; the 17.17 GiB gap is the 6.87 percent GB-rung gap, honestly scaled.' },
     { kind: 'para', text: 'Backup is the first pillar of protection, and the chapter\'s rule is the professional baseline: **3-2-1** - at least THREE copies of important data, meaning one original plus two backups, on TWO different kinds of media, with ONE copy kept offsite. The media census runs to six kinds: internal SSD or HDD, external HDD, USB flash, optical disc, NAS and cloud. The optical ladder is pinned by capacity: CD at 700 MB, DVD at 4.7 GB, Blu-ray at 25 GB single-layer. Why offsite is load-bearing: ransomware and fire reach every drive in the room, so the copy that survives is the copy that was never there. The refinements exist and are named honestly - 3-2-1-1-0 adds one immutable copy and zero restore errors, 4-3-2 is the same family grown larger - and CISA/US-CERT and NIST endorse the family; the review keeps 3-2-1 as the baseline you can state in one breath.' },
     { kind: 'para', text: 'Passwords are the second pillar, and the chapter priced them with one law: $E = L \\times \\log_2 N$ bits, for a password of $L$ characters drawn from an alphabet of $N$ symbols. The pinned rows are worth re-deriving rather than memorising, because the derivation is one multiplication each: 8 lowercase letters give $8 \\times \\log_2 26 = 37.60$ bits; 8 full-mix characters over the 62-symbol alphabet (a-z, A-Z, 0-9) give $47.63$; 12 lowercase give $56.41$; 12 full-mix give $71.45$; 16 lowercase give $75.21$; 16 full-mix give $95.27$; and 20 lowercase give $94.01$ - one breath short of the 16 full-mix champion. The headline the chapter boxed in capital letters: LENGTH BEATS COMPLEXITY - sixteen plain lowercase words out-gun eight mixed-character puzzles by $75.21$ against $47.63$, which is why the passphrase is the modern habit.' },
     { kind: 'table', caption: 'The entropy ladder, re-run to two places: seven pinned rows, one law. Read the last two rows together - 20 lowercase nearly matches 16 full-mix, and both dwarf the 8-character rows.', head: ['The password', 'L', 'N', 'E in bits'], rows: [
@@ -603,7 +603,7 @@ export const lesson7R: Lesson = {
     { kind: 'para', text: 'The drill below is the review\'s shortest and sharpest instrument: twelve \'if the examination says this, reach for that\' pairs, read aloud. Each pair names the clue an ask wears and the family that answers it, with the one witness that proves the reach. Cover the right-hand halves with your palm, read the left, and say the reach before you look - hesitation on any row names the section to reopen tonight.' },
     { kind: 'list', marker: 'roman', items: [
       '(i) \'a file renamed from .pdf to .txt still opens as a PDF\' - reach for the MAGIC NUMBERS: the first bytes, 25 50 44 46 for PDF, are what file checkers read; the extension is a label, not a guarantee;',
-      '(ii) \'the drive shows fewer gigabytes than the box promised\' - reach for the TWO LADDERS: decimal 10^12 against binary 2^30; 1 TB = 931.32 GiB, 500 GB = 465.66 GiB, and nobody stole anything;',
+      '(ii) \'the drive shows fewer gigabytes than the box promised\' - reach for the TWO LADDERS: decimal 10¹² against binary 2³⁰; 1 TB = 931.32 GiB, 500 GB = 465.66 GiB, and nobody stole anything;',
       '(iii) \'v10 sorts before v2 in the listing\' - reach for LEXICOGRAPHIC ORDER: the character 1 (0x31) sorts before the character 2 (0x32); repair by zero-padding (v09 before v10) or ISO dates;',
       '(iv) \'invoice.pdf.exe arrived as an attachment\' - reach for the HIDDEN-EXTENSION TRICK: Windows hides known extensions by default, the LAST dot is the true contract, and the file is a program in costume;',
       '(v) \'how many bytes in one raw 1920 x 1080 frame\' - reach for the BITMAP WITNESS: width x height x 3 = 6,220,800 bytes = 5.93 MiB;',
@@ -625,7 +625,7 @@ export const lesson7R: Lesson = {
     { kind: 'callout', tone: 'exam', title: 'Exam corner - what this chapter answers, honestly labelled', text: 'Banking and SSC computer-awareness papers, school boards and CUET-style papers, CBSE IX-X (whose IT-402 names digital documentation and the .odt/.ods/.odp trio, and whose CA-165 names the virus scanner, encryption tools and the basics of IT) and Cambridge 9618-style file-organisation asks all draw on this chapter\'s ground: memory units, file extensions, file and folder management, backup and security basics. The asks below are the stable ones, phrased in OUR OWN words in the style such papers use; nothing here claims to quote a real paper. Each row carries the one-line solution an examiner can mark at a glance - the fastest honest marks in the hall, because every number in them was engine-pinned before this prose was written.' },
     { kind: 'table', caption: 'The chapter\'s examination checklist: eight stable asks, the seat that answers each, and the one-line solution to write. The mixed bench that follows drills them at full length.', head: ['The examination ask (our own wording)', 'The seat', 'The one-line solution'], rows: [
       ['Arrange the units: KiB, MiB, GiB, TiB - and give 1 GiB in bytes.', '7.3', 'each rung x 1024; 1 GiB = 1,073,741,824 B'],
-      ['A 1 TB drive shows how much in Windows, and why?', '7.3', '931.32 GiB - the box counts 10^12, the system counts 2^30'],
+      ['A 1 TB drive shows how much in Windows, and why?', '7.3', '931.32 GiB - the box counts 10¹², the system counts 2³⁰'],
       ['Count the folders and files in a drawn tree.', '7.1', 'the pinned /home/mira tree: 6 folders, 5 files, 11 nodes'],
       ['Resolve a relative path containing ..', '7.1', 'each .. pops one folder off the CWD: ../../Music/song.mp3 from /home/mira/Documents/school lands at /home/mira/Music/song.mp3'],
       ['Match extensions to their families (.odt, .xlsx, .png, .zip).', '7.2', 'documents, spreadsheets, images, archives - of the 8 families, 37 extensions'],
@@ -681,7 +681,7 @@ export const lesson7R: Lesson = {
     { kind: 'formula', name: 'The entropy law', latex: 'E = L \\times \\log_2 N', note: 'L characters over N symbols: 8 lowercase = 37.60 bits, 16 lowercase = 75.21, 16 full-mix = 95.27 - and length beats complexity.' },
     { kind: 'formula', name: 'The compression ratio', latex: '\\text{ratio} = \\frac{\\text{bytes in}}{\\text{bytes out}}', note: 'The RLE witness: 12 bytes to 3 = 4:1 at 75 percent; the failure ABABABAB pays 16 for 8 - a 2x expansion.' },
     { kind: 'formula', name: 'The raw bitmap', latex: '\\text{bytes} = \\text{width} \\times \\text{height} \\times \\text{bytes per pixel}', note: '1920 x 1080 x 3 = 6,220,800 bytes = 5.93 MiB = 6.22 MB - why every image format is a compression strategy.' },
-    { kind: 'formula', name: 'The marketing conversion', latex: '\\text{GiB shown} = \\frac{\\text{bytes on the box}}{2^{30}}', note: '1 TB = 10^12 / 2^30 = 931.32 GiB (gap 92.68); 500 GB shows 465.66; the review\'s fresh 250 GB shows 232.83.' },
+    { kind: 'formula', name: 'The marketing conversion', latex: '\\text{GiB shown} = \\frac{\\text{bytes on the box}}{2^{30}}', note: '1 TB = 10¹² / 2³⁰ = 931.32 GiB (gap 92.68); 500 GB shows 465.66; the review\'s fresh 250 GB shows 232.83.' },
     { kind: 'formula', name: 'The gap percentage', latex: '\\text{gap\\%} = \\frac{\\text{binary rung} - \\text{decimal rung}}{\\text{binary rung}} \\times 100', note: 'The ladder: 2.34 percent at kB, 4.63 at MB, 6.87 at GB, 9.05 at TB - the gap grows with the rung.' },
     { kind: 'formula', name: 'The path resolution', latex: '\\text{CWD} \\xrightarrow{\\ \\dots\\ } \\text{pop} \\qquad \\text{name} \\xrightarrow{\\ \\dots\\ } \\text{push}', note: 'Each .. pops one folder; each named segment pushes one: ../../Music/song.mp3 from /home/mira/Documents/school lands at /home/mira/Music/song.mp3.' },
     { kind: 'formula', name: 'The tree census', latex: '\\text{nodes} = \\text{folders} + \\text{files}', note: 'The pinned /home/mira tree: 6 folders + 5 files = 11 nodes, school files at depth 5, everything else at 4.' },
@@ -783,7 +783,7 @@ export const lesson7R: Lesson = {
           'So, (b): against the 1024 GiB a buyer might expect, the gap is $1024 - 931.32 = 92.68$ GiB.',
           'Then (c): $500 \\times 10^9 / 2^{30} = 465.66$ GiB - the gap scales with the drive.',
           'Hence (d): the ladder reads 2.34, 4.63, 6.87 and 9.05 percent at kB, MB, GB and TB - the percentage grows because the exponent gap between $2^{10k}$ and $10^{3k}$ grows with the rung, and nobody stole anything.',
-        ], answer: '1 TB = 10^12 bytes = 931.32 GiB; gap 92.68 GiB; 500 GB shows 465.66 GiB; the gap ladder 2.34 / 4.63 / 6.87 / 9.05 percent, growing with the rung.' },
+        ], answer: '1 TB = 10¹² bytes = 931.32 GiB; gap 92.68 GiB; 500 GB shows 465.66 GiB; the gap ladder 2.34 / 4.63 / 6.87 / 9.05 percent, growing with the rung.' },
         { q: '(Exam-style) Compute, by the law E = L x log2 N: (a) 8 characters over the full 62-symbol mix; (b) 16 lowercase letters; (c) 16 full-mix. (d) State the headline the rows prove, and the two NIST numbers.', solution: [
           'Take (a): $8 \\times \\log_2 62 = 47.63$ bits.',
           'Now, (b): $16 \\times \\log_2 26 = 75.21$ bits.',

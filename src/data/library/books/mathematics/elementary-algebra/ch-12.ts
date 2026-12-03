@@ -1292,7 +1292,7 @@ const lessonReview: Lesson = {
       { term: 'The licence (chapter-wide)', def: 'ad = bc for proportions, b² = ac for ladders, A = kB for variation — one cross-product reading per dress.' },
       { term: 'The recovery formula', def: '(x+y) : (x−y) = p : q implies x : y = (p+q) : (p−q) — componendo–dividendo reversed.' },
       { term: 'The mean proportional', def: 'b = √(ac), the geometric mean — always between the extremes, drawn as the equal-area square.' },
-      { term: 'The insertion ratio', def: 'r = (c/a)^(1/(k+1)) — the common ratio that grows k mean proportionals between a and c.' },
+      { term: 'The insertion ratio', def: 'r = the (k+1)-th root of (c/a) — the common ratio that grows k mean proportionals between a and c.' },
       { term: 'The k-method', def: 'Write the variation, fix k from one honest data point, predict, round-trip — the craft of 12.2 unchanged.' },
       { term: 'The parts-count discipline', def: 'Divisions count parts (m + n or the LCM-normalized parts); sums divide by a + b; differences by m − n.' },
       { term: 'The two checks', def: 'Sum AND cross-products; original ratio AND new ratio; prediction AND round-trip — the paired checks that leave traps nowhere to hide.' },

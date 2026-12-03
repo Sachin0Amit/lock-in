@@ -36,9 +36,9 @@ import type { Block, Chapter, Lesson } from '../../../types'
 
 function cf11LadderSvg(): string {
   const rows: [string, string][] = [
-    ['2^1', '2'], ['2^2', '4'], ['2^3', '8'], ['2^4', '16'],
-    ['2^5', '32'], ['2^6', '64'], ['2^8', '256'], ['2^10', '1,024'],
-    ['2^12', '4,096'], ['2^16', '65,536'],
+    ['2¹', '2'], ['2²', '4'], ['2³', '8'], ['2⁴', '16'],
+    ['2⁵', '32'], ['2⁶', '64'], ['2⁸', '256'], ['2¹⁰', '1,024'],
+    ['2¹²', '4,096'], ['2¹⁶', '65,536'],
   ]
   const W = 560, rowH = 34, top = 20, left = 130, barW = 300
   const bars = rows.map(([p, v], i) => {
@@ -79,10 +79,10 @@ export const blocks11a: Block[] = [
   { kind: 'para', text: 'Every computer you have ever touched is, at bottom, a machine that can tell two conditions apart. Not three, not ten: two. A wire in a digital circuit sits at a voltage near the bottom of its range or near the top, and by convention we call the bottom 0 and the top 1. That is the whole alphabet - two letters - and the astonishing fact this book builds on is that an alphabet of two is enough to write arithmetic, logic, memory, and eventually everything software means. The question this chapter answers is the first honest one: **why two?** Not why binary arithmetic works (the maths shelf\'s *Arithmetic and Number Systems* settled that long ago), but why a circuit designer, handed a physical wire, prices two distinguishable levels above ten.' },
   { kind: 'para', text: 'The answer has three parts, and they all reduce to cost. Two levels are the cheapest to distinguish reliably; two states per wire double the counting space with every wire added; and the whole machinery of arithmetic and logic on two levels is small enough, regular enough, and fast enough to build by the billion. Each part gets its own section below, and each returns in later lessons: the reliability story returns every time we meet a datasheet, the counting ladder returns in seat 1.2 when we convert between bases, and the machinery argument returns in chapter 2, where Boolean algebra turns the two levels into a calculus. Six sibling lessons follow this one - base conversions, complements and signed representation, floating-point, error detection and correction, binary codes and registers, and the analog-versus-digital circuits that carry the signals - and each assumes the choice made here.' },
   { kind: 'para', text: 'One sentence of orientation before the first argument. This is the CS shelf\'s book #2, *Digital Logic Design*, and its first chapter is the ground floor for the whole shelf: the two levels named here become the truth tables of chapter 2, the flip-flops of chapter 6, and the registers in which every program of every later book is stored. When a later book says *the machine remembers your program as bits*, this chapter is what those words mean. The ladder below is the chapter\'s first artifact, and it is worth reading slowly: it is the price list of counting space.' },
-  { kind: 'table', caption: 'The 2^n ladder. Each added wire doubles the number of distinguishable combinations; sixteen wires already address 65,536 states.', head: ['wires n', 'states 2^n'], rows: [
+  { kind: 'table', caption: 'The 2ⁿ ladder. Each added wire doubles the number of distinguishable combinations; sixteen wires already address 65,536 states.', head: ['wires n', 'states 2ⁿ'], rows: [
     ['1', '2'], ['2', '4'], ['3', '8'], ['4', '16'], ['5', '32'], ['6', '64'], ['8', '256'], ['10', '1,024'], ['12', '4,096'], ['16', '65,536'],
   ] },
-  { kind: 'figure', caption: 'The doubling staircase: ten rungs of the 2^n ladder from 2 states on one wire to 65,536 states on sixteen. Each rung is one added wire; the bar\'s length tracks the state count.', svg: cf11LadderSvg() },
+  { kind: 'figure', caption: 'The doubling staircase: ten rungs of the 2ⁿ ladder from 2 states on one wire to 65,536 states on sixteen. Each rung is one added wire; the bar\'s length tracks the state count.', svg: cf11LadderSvg() },
   { kind: 'callout', tone: 'insight', title: 'Why a ladder, not a slope', text: 'Counting space in binary never grows gradually - it doubles. Eight wires hold exactly 256 combinations, no more and no fewer; the eighth wire is worth as much as the first seven combined. This all-or-nothing growth is why engineers speak of bit-widths (8-bit, 16-bit, 32-bit) rather than vague magnitudes: the width is the capacity, exactly, and seat 1.3\'s range tables will read the same ladder signed.' },
 
   { kind: 'heading', text: 'What a Signal Costs: the Noise-Margin Argument' },
@@ -681,7 +681,7 @@ function cf14FieldMapSvg(): string {
   }
   parts.push('<text x="350" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">→ hex 0x3E200000</text>')
   parts.push(
-    '<text x="350" y="206" text-anchor="middle" font-size="12" fill="#64748b">value 0.15625 = 1.01 × 2^(-3) · exponent field 124 = 127 + (-3) · fraction 01 then 21 zeros</text>'
+    '<text x="350" y="206" text-anchor="middle" font-size="12" fill="#64748b">value 0.15625 = 1.01 × 2⁻³ · exponent field 124 = 127 + (-3) · fraction 01 then 21 zeros</text>'
   )
   const chips = [
     { x: 30, w: 130, color: '#dc2626', label: 's = 0 · positive' },
@@ -718,7 +718,7 @@ function cf14PipelineSvg(): string {
     {
       tag: 'NORMALIZE',
       color: '#059669',
-      main: '1.10111011 × 2^6',
+      main: '1.10111011 × 2⁶',
       sub: 'slide the point 6 places left: exactly one 1 stays in front of it',
     },
     {
@@ -736,7 +736,7 @@ function cf14PipelineSvg(): string {
   ]
   const parts: string[] = []
   parts.push(
-    '<svg viewBox="0 0 700 338" role="img" aria-label="Encoding pipeline for -110.75: decimal, binary 1101110.11, normalize to 1.10111011 times 2^6, fields s=1 e=10000101 f=10111011 plus zeros, hex 0xC2DD8000">'
+    '<svg viewBox="0 0 700 338" role="img" aria-label="Encoding pipeline for -110.75: decimal, binary 1101110.11, normalize to 1.10111011 times 2⁶, fields s=1 e=10000101 f=10111011 plus zeros, hex 0xC2DD8000">'
   )
   parts.push(
     '<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Encoding -110.75 into an IEEE 754 single: five stations to 0xC2DD8000</text>'
@@ -814,7 +814,7 @@ export const blocks14a: Block[] = [
   {
     kind: 'figure',
     caption:
-      'Figure 2. The encoding pipeline for -110.75: decimal -110.75 → binary 1101110.11 → normalized 1.10111011 × 2^6 → fields s = 1, e = 10000101 (133 = 6 + 127), f = 10111011 plus zeros → hex 0xC2DD8000.',
+      'Figure 2. The encoding pipeline for -110.75: decimal -110.75 → binary 1101110.11 → normalized 1.10111011 × 2⁶ → fields s = 1, e = 10000101 (133 = 6 + 127), f = 10111011 plus zeros → hex 0xC2DD8000.',
     svg: cf14PipelineSvg(),
   },
   {
@@ -852,7 +852,7 @@ export const blocks14a: Block[] = [
     kind: 'derivation',
     title: 'Derivation — normalization is pure bookkeeping',
     statement:
-      'Every nonzero binary number, whether it has digits on both sides of the point or only on one side, can be rewritten as 1.f × 2^E with an integer E — without changing its value.',
+      'Every nonzero binary number, whether it has digits on both sides of the point or only on one side, can be rewritten as $1.f \times 2^{E}$ with an integer E — without changing its value.',
     steps: [
       {
         label: 'Weights of the digits',
@@ -864,13 +864,13 @@ export const blocks14a: Block[] = [
         label: 'Find the leading 1',
         formula: 'N = (\\ldots\\,b_k\\,b_{k-1}\\ldots b_0\\,.\\,b_{-1}\\ldots)_2, \\quad b_k = 1',
         explanation:
-          'A nonzero number has a leftmost 1 somewhere; call its place value 2^k. For 1101110.11 the leading 1 sits at weight 2^6, so k = 6.',
+          'A nonzero number has a leftmost 1 somewhere; call its place value 2ᵏ. For 1101110.11 the leading 1 sits at weight 2⁶, so k = 6.',
       },
       {
         label: 'Slide the point k places left',
         formula: '(1.\\,b_{k-1}\\ldots b_0\\,b_{-1}\\ldots)_2 \\times 2^{k}',
         explanation:
-          'Dividing by 2^k parks the point just after the leading 1; multiplying back by 2^k restores the value, so the slide loses nothing.',
+          'Dividing by 2ᵏ parks the point just after the leading 1; multiplying back by 2ᵏ restores the value, so the slide loses nothing.',
       },
       {
         label: 'Name the exponent',
@@ -1237,7 +1237,7 @@ function cf15SpherePackSvg(): string {
     p.push('<text x="' + (gx + 29) + '" y="' + (base + 38) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="' + wcolor + '" text-anchor="middle">idle ' + wasted + '</text>')
   }
   p.push('<line x1="40" y1="' + base + '" x2="500" y2="' + base + '" stroke="' + muted + '" stroke-width="1"/>')
-  p.push('<text x="40" y="36" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">syndrome pool 2^p versus demand n+1</text>')
+  p.push('<text x="40" y="36" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">syndrome pool 2ᵖ versus demand n+1</text>')
   p.push('<text x="40" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + accent + '">blue = pool of distinct syndromes</text>')
   p.push('<text x="40" y="76" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="' + success + '">green = no-error class + n one-bit classes</text>')
   p.push('<text x="40" y="316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + ink + '">the bars meet exactly at n = 7 and n = 15 &#8212; the perfect Hamming lengths; every other</text>')
@@ -1842,9 +1842,9 @@ function cf17CounterWrapSvg(): string {
   const ticks = [
     { v: 0, t: '0' },
     { v: 16384, t: '16,384' },
-    { v: 32768, t: '32,768 = 2^15' },
+    { v: 32768, t: '32,768 = 2¹⁵' },
     { v: 49152, t: '49,152' },
-    { v: 65536, t: '65,536 = 2^16' },
+    { v: 65536, t: '65,536 = 2¹⁶' },
   ]
   for (const tick of ticks) {
     const x = x0 + (tick.v / 65536) * (x1 - x0)
@@ -1856,7 +1856,7 @@ function cf17CounterWrapSvg(): string {
   p.push('<text x="' + ((x0 + x1) / 2) + '" y="' + (y + 72) + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + accent + '" text-anchor="middle">on the 65,536th tick the count rolls back to 0 &#8212; the wrap</text>')
   p.push('<text x="46" y="200" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '">fed at 1 MHz, one tick costs 1 us:</text>')
   p.push('<text x="46" y="222" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="' + ink + '" font-weight="600">65,536 counts x 1 us = 65,536 us = 0.065536 s = 65.536 ms per sweep</text>')
-  p.push('<text x="46" y="248" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">the same 2^16 census seat 1.1 priced as 65,536 &#8212; now wearing a clock</text>')
+  p.push('<text x="46" y="248" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="' + success + '">the same 2¹⁶ census seat 1.1 priced as 65,536 &#8212; now wearing a clock</text>')
   return '<svg viewBox="0 0 540 270" role="img" aria-label="The 2 to the 16 counter wrap timeline: 65536 counts of one microsecond each sweep 65.536 milliseconds before rolling over to zero">' + p.join('') + '</svg>'
 }
 
@@ -1977,7 +1977,7 @@ function cf1RConceptMapSvg(): string {
 function cf1RSkillLadderSvg(): string {
   const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
   const skills = [
-    'Price two levels against ten: noise margins, the 2^n ladder, ADC steps',
+    'Price two levels against ten: noise margins, the 2ⁿ ladder, ADC steps',
     'Convert across bases 2, 8, 10, 16 — and verify by the check-back',
     'Subtract by adding r’s complements; read signed bytes honestly',
     'Encode and decode IEEE 754 singles by hand, bias included',
@@ -2381,8 +2381,8 @@ function cf13NumLineSvg(): string {
       `<text x="${x}" y="${y - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b">${hx}</text>` +
       `<text x="${x}" y="${y + 24}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="${color}">${val}</text>`
   }).join('')
-  const tmin = `<text x="50" y="${y - 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626">TMin = -2^7</text>`
-  const tmax = `<text x="508" y="${y - 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#059669">TMax = 2^7 - 1</text>`
+  const tmin = `<text x="50" y="${y - 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626">TMin = -2⁷</text>`
+  const tmax = `<text x="508" y="${y - 34}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#059669">TMax = 2⁷ - 1</text>`
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The 8-bit signed number line from minus 128 at 0x80 to plus 127 at 0x7F, asymmetric around zero">` + axis + ticks + tmin + tmax + `</svg>`
 }
 
@@ -2482,8 +2482,8 @@ export const blocks14b: Block[] = [
   { kind: 'heading', text: 'The Exponent\'s Reach and the Edges' },
   { kind: 'para', text: 'The exponent field is 8 bits, storing $e + 127$ as an unsigned value from 1 to 254 - the values 0 and 255 are reserved as the edges\' flags, a convention the next paragraph makes precise. That gives normalized exponents from $-126$ to $+127$, and the reach is enormous in both directions: the largest single-precision value is $(2 - 2^{-23}) \\times 2^{127} \\approx 3.4028235 \\times 10^{38}$, and the smallest *normalized* one is $2^{-126} \\approx 1.1754944 \\times 10^{-38}$. Double precision repeats the design with 11 exponent bits and bias 1023: normalized exponents $-1022$ to $+1023$, and a largest value of about $1.7976931348623157 \\times 10^{308}$ - the number every language\'s docs quote as the double ceiling.' },
   { kind: 'table', caption: 'The edges of the two IEEE 754 formats. "Min subnormal" is the smallest positive value at all - the denormal territory below the normal floor.', head: ['format', 'bias', 'largest value', 'min normal', 'min subnormal'], rows: [
-    ['single (32-bit)', '127', '3.4028235e+38', '2^-126 = 1.1754944e-38', '2^-149 = 1.4012985e-45'],
-    ['double (64-bit)', '1023', '1.7976931348623157e+308', '2^-1022', '2^-1074'],
+    ['single (32-bit)', '127', '3.4028235e+38', '2⁻¹²⁶ = 1.1754944e-38', '2⁻¹⁴⁹ = 1.4012985e-45'],
+    ['double (64-bit)', '1023', '1.7976931348623157e+308', '2⁻¹⁰²²', '2⁻¹⁰⁷⁴'],
   ] },
   { kind: 'para', text: 'Below the normal floor the format refuses to underflow abruptly: when the exponent field hits 0, the implicit leading 1 is dropped and the *fraction* itself becomes the significand - **subnormal** (denormal) numbers, which trade precision for reach and let the format fade toward zero gracefully instead of cliff-dropping. The smallest positive single is the subnormal $2^{-149}$, fifteen powers of two below the normal floor. Seat 1.3\'s asymmetry lesson repeats here at scale: the format\'s biggest and smallest values are wildly asymmetric ($3.4 \\times 10^{38}$ against $1.4 \\times 10^{-45}$), and nothing about the bit layout suggests symmetry - the edges are engineered, and honest code checks them rather than assuming them.' },
   { kind: 'callout', tone: 'warn', title: 'Reserved exponent fields are not values', text: 'Exponent field 255 on a single means NaN (fraction nonzero) or infinity (fraction zero); field 0 means zero (fraction zero) or subnormal (fraction nonzero). None of the four is a number in the ordinary sense - comparisons and arithmetic special-case them. Reading a float\'s hex always starts by checking the exponent field before reading anything else.' },
@@ -2781,8 +2781,8 @@ export const blocks1Rb: Block[] = [
   { kind: 'heading', text: 'The Floating-Point Witness, Recalled' },
   { kind: 'para', text: 'Seat 1.4\'s two flagship encodes deserve cold recall, because they exercise the whole packing craft in one breath. The small fraction first: $0.15625$ normalizes to $1.01_2 \\times 2^{-3}$, so the 8-bit exponent field stores $-3 + 127 = 124$ = 0x7C and the fraction carries the $01$ tail followed by zeros — packed, the word is 0x3E200000, whose full bit spelling is $(00111110001000000000000000000000)_2$. The larger magnitude second: $-110.75$ is $-(1101110.11)_2 = -1.10111011_2 \\times 2^{6}$, so the exponent field holds $6 + 127 = 133$, the sign bit is 1, and the fraction carries $10111011$ followed by zeros — the word 0xC2DD8000. Same craft both times: normalize, bias the exponent, lay the fraction, stamp the sign.' },
   { kind: 'table', caption: 'The two single-precision witnesses, unpacked field by field. Bias 127 in both exponent fields; the implicit leading 1 sits in front of each fraction.', head: ['value', 'sign', 'exponent field', 'fraction (leading bits)', 'word'], rows: [
-    ['0.15625 = 1.01 x 2^-3', '0', '124 = 0x7C', '01000...', '0x3E200000'],
-    ['-110.75 = -1.10111011 x 2^6', '1', '133 = 10000101', '10111011 000...', '0xC2DD8000'],
+    ['0.15625 = 1.01 x 2⁻³', '0', '124 = 0x7C', '01000...', '0x3E200000'],
+    ['-110.75 = -1.10111011 x 2⁶', '1', '133 = 10000101', '10111011 000...', '0xC2DD8000'],
   ] },
   { kind: 'figure', caption: 'The skill ladder recap: the unit\'s climb from two voltage levels through conversions, complements, floating point, codes, and protection. The floating-point rung spotlighted by this section carries the witnesses 0x3E200000 (0.15625), 0xC2DD8000 (-110.75), the one-ulp pair ...334 vs ...333, and epsilon $2^{-23} = 1.1920929 \\times 10^{-7}$.', svg: cf1RSkillLadderSvg() },
   { kind: 'para', text: 'Then the witness every working programmer eventually meets. Seat 1.2\'s seed — $(0.1)_{10} = (0.000110011001\\ldots)_2$, period 0011, never terminating — forces a rounding the moment 0.1 is stored: the double nearest 0.1 is 0x3FB999999999999A, and the double nearest 0.2 is 0x3FC999999999999A, each erring slightly upward. Their adder sum rounds once more and lands on 0x3FD3333333333334, while the double nearest 0.3 is 0x3FD3333333333333 — exactly **one ulp** apart, the smallest step the format can take. The residue $0.1 + 0.2 - 0.3$ is 0.00000000000000006: not zero, not mysterious, one honest rounding\'s worth. The review\'s point is that the famous surprise was never a bug — it is the format\'s arithmetic made visible in the last hex digit.' },
@@ -3221,8 +3221,8 @@ export const blocks12c: Block[] = [
     { q: 'Converting $(183)_{10}$ to binary by the division ladder, when do you stop?', options: ['when the remainder is 0', 'when the quotient reaches 0', 'after exactly 8 divisions', 'when the remainder repeats'], answer: 1, explain: 'The ladder runs while the quotient is nonzero; the final division $1 \\div 2 = 0$ remainder 1 ends it, and the remainders read upward give (10110111)2. Wrong options: the remainder is 1 in the final step, not 0 (a); "exactly 8 divisions" is coincidence for this number, not a rule (c); repetition belongs to the fraction ladder, not the integer ladder (d).' },
     { q: 'The pinned round trip $(183)_{10} = (10110111)_2 = (267)_8 = (B7)_{16}$ shows the grouping craft. What is the honest route from $(267)_8$ to $(B7)_{16}$?', options: ['convert to decimal first, then divide by 16', 'match octal digits to hex digits one-for-one', 'regroup the same 9 bits (padded to 12) in fours', 'multiply the octal digits by 3'], answer: 2, explain: 'Octal triples and hex quads both unpack to the same bits: $(267)_8 = 010\\,110\\,111$; drop the leading zero of the leftmost group and regroup in fours: $1011\\,0111 \\to (\\text{B}7)_{16}$ - no decimal step needed. (a) works but wastes the whole point of grouping; (b) is false - 3 bits and 4 bits never align digit-for-digit; (d) is nonsense.' },
     { q: 'Why does $(0.4)_{10}$ have no terminating binary spelling?', options: ['because 0.4 is negative in binary', 'because 2/5 has a denominator with a factor other than 2', 'because binary has only two digits', 'because 0.4 is larger than 1/2'], answer: 1, explain: 'A fraction terminates in base r exactly when its reduced denominator divides a power of r; 2/5 reduced still carries the 5, and no power of two is divisible by 5, so the pattern 0110 repeats forever. Wrong options: sign has nothing to do with termination (a); two digits is enough for exactness when denominators cooperate - 0.5 = 0.1 terminates (c); 0.4 < 0.5, and size is irrelevant anyway (d).' },
-    { q: 'How many bits does one octal digit unpack to, and one hex digit?', options: ['4 and 4', '2 and 4', '3 and 4', '3 and 3'], answer: 2, explain: '8 = 2^3 and 16 = 2^4, so octal digits carry exactly 3 bits and hex digits exactly 4 - that is why the grouping board splits the 16-bit word into triples for (151365)8 and quads for (D2F5)16. Wrong options: 4-and-4 would be hex and... another hex-like base of 16 (a); 2 bits give base 4, never used here (b); 3-and-3 would make hex base 8, which is octal (d).' },
-    { q: 'The pinned reading $(F2E9)_{16} = (62{,}185)_{10}$: what does the final digit 9 alone tell you?', options: ['the number is odd and congruent to 9 mod 16', 'the number is divisible by 9', 'the number ends in binary 1001', 'both (a) and (c)'], answer: 3, explain: 'The last hex digit carries only the 2^0..2^3 bits, so the whole number mod 16 is 9 - which makes it odd - and its low nibble unpacks to 1001. Wrong options individually: (a) is true alone, (c) is true alone, and the question asks for the complete claim, so both (d); (b) confuses the digit 9 with divisibility by 9, which the last hex digit says nothing about.' },
+    { q: 'How many bits does one octal digit unpack to, and one hex digit?', options: ['4 and 4', '2 and 4', '3 and 4', '3 and 3'], answer: 2, explain: '8 = 2³ and 16 = 2⁴, so octal digits carry exactly 3 bits and hex digits exactly 4 - that is why the grouping board splits the 16-bit word into triples for (151365)8 and quads for (D2F5)16. Wrong options: 4-and-4 would be hex and... another hex-like base of 16 (a); 2 bits give base 4, never used here (b); 3-and-3 would make hex base 8, which is octal (d).' },
+    { q: 'The pinned reading $(F2E9)_{16} = (62{,}185)_{10}$: what does the final digit 9 alone tell you?', options: ['the number is odd and congruent to 9 mod 16', 'the number is divisible by 9', 'the number ends in binary 1001', 'both (a) and (c)'], answer: 3, explain: 'The last hex digit carries only the 2⁰..2³ bits, so the whole number mod 16 is 9 - which makes it odd - and its low nibble unpacks to 1001. Wrong options individually: (a) is true alone, (c) is true alone, and the question asks for the complete claim, so both (d); (b) confuses the digit 9 with divisibility by 9, which the last hex digit says nothing about.' },
   ] },
   { kind: 'exercises', title: 'Exercises', sets: [
     { level: 'L1', questions: [
@@ -3271,7 +3271,7 @@ export const blocks12c: Block[] = [
         'So, the base-$b$ reading equals the binary reading term by term: same sum, different notation - the craft is an identity, not a trick.',
         'Check the failure case: if $b$ is not a power of two, place weights do not align with bit boundaries - e.g. base 3\'s weight 9 is $1001_2$ - and no regrouping of bits can isolate the digits; you must run the full division ladder instead.',
         'Hence the grouping craft is exactly the statement $8 = 2^3$ and $16 = 2^4$ - and its limitation is exactly that only powers of two share binary\'s place boundaries.',
-      ], answer: 'grouping is an identity exactly when b = 2^k' },
+      ], answer: 'grouping is an identity exactly when b = 2ᵏ' },
     ] },
   ] },
 
@@ -3312,7 +3312,7 @@ function cf13ExFlowSvg(): string {
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Flow of subtraction by two's complement: compute complement of subtrahend, add, then branch on the end carry">` +
     `<defs><marker id="ar13" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#64748b"/></marker></defs>` +
     box(180, 16, 260, 34, 'to compute M - N on n bits', '#2563eb') +
-    box(120, 70, 380, 34, 'add M + (2^n - N)  (one adder, no subtractor)', '#7c3aed') +
+    box(120, 70, 380, 34, 'add M + (2ⁿ - N)  (one adder, no subtractor)', '#7c3aed') +
     box(60, 130, 220, 40, 'end carry 1?', '#d97706') +
     arr(310, 50, 310, 66) + arr(240, 104, 170, 126) + arr(300, 104, 420, 150) +
     box(40, 186, 260, 40, 'YES: discard carry -> M - N', '#059669') +
@@ -3388,7 +3388,7 @@ export const blocks13c: Block[] = [
 
   { kind: 'quiz', title: 'Check yourself', items: [
     { q: 'The two\'s-complement recipe applied to $(10110100)_2$ gives which byte?', options: ['(01001011)2', '(01001100)2', '(10101011)2', '(01001001)2'], answer: 1, explain: 'Invert (10110100)2 -> (01001011)2, then add exactly 1 -> (01001100)2 (= 76 = 256 - 180). Option (a) is the one\'s complement - the classic forgot-the-plus-one slip; (c) is an inversion of the wrong bits; (d) loses the carry of the +1.' },
-    { q: 'On 8 bits, the signed range runs:', options: ['-127 to +127', '-128 to +128', '-128 to +127', '-255 to +255'], answer: 2, explain: 'TMin = -2^7 = -128 (the byte 0x80) and TMax = 2^7 - 1 = 127 (0x7F): one more negative than positive, because zero spends one of the 256 patterns. (a) is the one\'s-complement range; (b) is asymmetric in the wrong direction - +128 has no byte; (d) is an unsigned-flavored guess.' },
+    { q: 'On 8 bits, the signed range runs:', options: ['-127 to +127', '-128 to +128', '-128 to +127', '-255 to +255'], answer: 2, explain: 'TMin = -2⁷ = -128 (the byte 0x80) and TMax = 2⁷ - 1 = 127 (0x7F): one more negative than positive, because zero spends one of the 256 patterns. (a) is the one\'s-complement range; (b) is asymmetric in the wrong direction - +128 has no byte; (d) is an unsigned-flavored guess.' },
     { q: 'Which encoding represents -128 on 8 bits?', options: ['sign-magnitude: 10000000', 'one\'s complement: 01111111', 'two\'s complement: 10000000', 'none can'], answer: 2, explain: 'Two\'s complement reaches -128 at 0x80 because the negated top weight makes the pattern -128 exactly. Sign-magnitude cannot: its top bit is pure sign, so 10000000 reads -0 (|N| would need 128 > 127). One\'s complement cannot either: its range stops at -127. (b)\'s pattern 01111111 is +127 in every encoding.' },
     { q: 'The three encodings of -6 are, respectively:', options: ['10000110 / 11111001 / 11111010', '10000110 / 11111010 / 11111001', '11111010 / 11111001 / 10000110', '10000110 / 11111001 / 11111111'], answer: 0, explain: 'Sign-magnitude keeps the magnitude 0000110 and sets the sign: 10000110. One\'s complement inverts +6 (00000110): 11111001. Two\'s complement adds 1 to that: 11111010 = 0xFA. (b) swaps one\'s and two\'s; (c) reverses the order entirely; (d) misreads -1\'s two\'s-complement pattern as -6\'s.' },
     { q: 'On 8 signed bits, which addition overflows?', options: ['-100 + -27', '100 + 27', '64 + 64', '-100 + 100'], answer: 2, explain: '64 + 64 = 128 > TMax 127; the byte lands on 0x80 and reads -128 - two positives producing a negative, the overflow signature. (a) gives -127, inside the range; (b) gives exactly 127 = TMax, the boundary without crossing; (d) gives 0 - mixed-sign sums can never overflow.' },
@@ -3485,7 +3485,7 @@ function cf14ExEncodeSvg(): string {
   const W = 620, H = 150
   const groups: [string, string, string, string][] = [
     ['s', '0', '#2563eb', 'sign'],
-    ['e (8 bits)', '01111111', '#7c3aed', '127 = 2^7 + 0 -> value 1.0 = 1.f x 2^0'],
+    ['e (8 bits)', '01111111', '#7c3aed', '127 = 2⁷ + 0 -> value 1.0 = 1.f x 2⁰'],
     ['f (23 bits)', '00000000000000000000000', '#059669', 'all zero: fraction = 1.0 exactly'],
   ]
   const y0 = 30, rh = 36
@@ -3511,7 +3511,7 @@ function cf14ExEpsilonSvg(): string {
     `<line x1="${x}" y1="${y - 10 + dy}" x2="${x}" y2="${y + 10 + dy}" stroke="${color}" stroke-width="2"/>` +
     `<text x="${x}" y="${y + 26 + dy}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="${color}">${label}</text>`
   const gap = `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#d97706" stroke-width="3" stroke-opacity="0.45"/>` +
-    `<text x="${(x1 + x2) / 2}" y="${y - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706">one ulp = 2^-23 = 1.1920929e-07 (near 1.0)</text>`
+    `<text x="${(x1 + x2) / 2}" y="${y - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706">one ulp = 2⁻²³ = 1.1920929e-07 (near 1.0)</text>`
   const lost = `<circle cx="${x3}" cy="${y}" r="5" fill="#94a3b8"/>` +
     `<text x="${x3}" y="${y - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b">1.0 + eps/2 -> rounds to 1.0</text>`
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Machine epsilon near 1.0: 1.0 plus one epsilon is representable, 1.0 plus half epsilon rounds back to 1.0">` +
@@ -3538,8 +3538,8 @@ export const blocks14c: Block[] = [
     { q: 'The IEEE 754 single splits its 32 bits as:', options: ['1 sign / 7 exponent / 24 fraction', '1 sign / 8 exponent / 23 fraction', '2 sign / 8 exponent / 22 fraction', '1 sign / 12 exponent / 19 fraction'], answer: 1, explain: 'The format spends 1 bit on sign, 8 on the biased exponent (127), and 23 on the fraction - 24 significant bits counting the implicit leading 1. (a) miscounts the bias space (7 bits would only reach 127 unsigned with no room); (c) invents a 2-bit sign; (d) is a made-up split with no bias that works.' },
     { q: 'The exponent field stores $e + 127$. What exponent field does the value $0.15625 = 1.01_2 \\times 2^{-3}$ carry?', options: ['124 = 0x7C', '125 = 0x7D', '130 = 0x82', '127'], answer: 0, explain: 'The exponent is -3, so the field is -3 + 127 = 124 = 01111100 - exactly the pinned bits of 0x3E200000. (b) is the off-by-one slip; (c) adds instead of subtracting; (d) forgets the bias entirely.' },
     { q: 'Bit-exact, what does $0.1 + 0.2$ store as a double, and how does it compare with $0.3$?', options: ['the same bits as 0.3', '0x3FD3333333333334 - one ulp above 0.3\'s 0x3FD3333333333333', '0x3FD3333333333332 - one ulp below', 'it is NaN'], answer: 1, explain: 'The rounded sum lands at 0x3FD3333333333334; the double nearest 0.3 is 0x3FD3333333333333 - adjacent doubles, hence the printed 0.30000000000000004. (a) is the equality myth; (c) gets the direction wrong; (d) - nothing here is not-a-number; the residue is about 5.55e-17.' },
-    { q: 'Machine epsilon for single precision is:', options: ['2^-24, about 5.96e-08', '2^-23, about 1.1920929e-07', '2^-52, about 2.22e-16', 'the smallest subnormal 2^-149'], answer: 1, explain: 'Epsilon is the step from 1.0 to the next representable single: one unit in the last place of the 24-bit significand = 2^-23 (the implicit 1 contributes no step). (a) miscounts the implicit bit; (c) is the double epsilon; (d) is the minimum value, a different edge entirely.' },
-    { q: 'Why does a single store 16,777,217 as 16,777,216?', options: ['the value is too large for the exponent field', 'the value needs 25 significant bits but the fraction prices only 24', 'the sign bit overflows', '16,777,217 is prime, so floats round primes'], answer: 1, explain: '2^24 + 1 needs 25 significant bits; with only 24, the candidates 2^24 and 2^24+2 tie in distance and round-to-even stores 2^24 = 16,777,216. (a) confuses the exactness ceiling with the magnitude ceiling - the exponent field is fine here; (c) is nonsense; (d) - primality has nothing to do with rounding.' },
+    { q: 'Machine epsilon for single precision is:', options: ['2⁻²⁴, about 5.96e-08', '2⁻²³, about 1.1920929e-07', '2⁻⁵², about 2.22e-16', 'the smallest subnormal 2⁻¹⁴⁹'], answer: 1, explain: 'Epsilon is the step from 1.0 to the next representable single: one unit in the last place of the 24-bit significand = 2⁻²³ (the implicit 1 contributes no step). (a) miscounts the implicit bit; (c) is the double epsilon; (d) is the minimum value, a different edge entirely.' },
+    { q: 'Why does a single store 16,777,217 as 16,777,216?', options: ['the value is too large for the exponent field', 'the value needs 25 significant bits but the fraction prices only 24', 'the sign bit overflows', '16,777,217 is prime, so floats round primes'], answer: 1, explain: '2²⁴ + 1 needs 25 significant bits; with only 24, the candidates 2²⁴ and 2²⁴+2 tie in distance and round-to-even stores 2²⁴ = 16,777,216. (a) confuses the exactness ceiling with the magnitude ceiling - the exponent field is fine here; (c) is nonsense; (d) - primality has nothing to do with rounding.' },
   ] },
   { kind: 'exercises', title: 'Exercises', sets: [
     { level: 'L1', questions: [
@@ -3563,7 +3563,7 @@ export const blocks14c: Block[] = [
         'So, the gap: $-126$ to $-149$ is 23 powers of two in the fraction, plus the significand\'s shift - fifteen rungs below the floor the normals cannot reach.',
         'Check the design intent: subnormals make underflow gradual (gradual underflow) and keep $x - y = 0$ only when $x = y$ exactly.',
         'Hence min normal $2^{-126} \\approx 1.1754944 \\times 10^{-38}$; min subnormal $2^{-149} \\approx 1.4012985 \\times 10^{-45}$ - the format fades, it does not cliff.',
-      ], answer: '2^-126 then 2^-149' },
+      ], answer: '2⁻¹²⁶ then 2⁻¹⁴⁹' },
     ] },
     { level: 'L2', questions: [
       { q: 'Compute $1.0 + \\varepsilon$ and $1.0 + \\varepsilon/2$ on singles and state what each stores.', solution: [
@@ -3695,7 +3695,7 @@ export const blocks15c: Block[] = [
   { kind: 'heading', text: 'Sphere-Packing: the Price List' },
   { kind: 'para', text: 'Correction is not free: every parity bit is a bit that does not carry data. A received word has $n + 1$ states that matter - clean, or wrong at any one of $n$ positions - and the decoder must tell them all apart. With $p$ parity bits there are $2^p$ syndromes, so single-error correction demands $2^p \\ge n + 1$ - the same claim as packing the codewords\' radius-1 spheres ($1 + n$ words each) disjointly into the $2^n$-word space.' },
   { kind: 'equation', latex: '2^p \\ge n + 1 \\quad\\Longleftrightarrow\\quad k \\le n - \\log_2(n+1)', note: '$p$ parity bits, $k$ data bits, $n = k + p$: the price list\'s law' },
-  { kind: 'table', caption: 'The sphere-packing price list (pinned): parity p is the smallest count with 2^p at least n + 1; k = n - p rides as data.', head: ['word width n', 'parity bits p', 'data bits k', 'reading'], rows: [
+  { kind: 'table', caption: 'The sphere-packing price list (pinned): parity p is the smallest count with 2ᵖ at least n + 1; k = n - p rides as data.', head: ['word width n', 'parity bits p', 'data bits k', 'reading'], rows: [
     ['4', '3', '1', 'Hamming(4,1) padded'],
     ['7', '3', '4', 'Hamming(7,4) legal'],
     ['8', '4', '4', 'Hamming(8,4) padded'],
@@ -4019,7 +4019,7 @@ export const blocks17c: Block[] = [
     {
       q: 'An 8-bit ADC spans a 5 V swing. What is its quantization step in seat 1.1\'s resolution ladder?',
       options: [
-        '19.531 mV — 5 V divided by 2^8 = 256 levels.',
+        '19.531 mV — 5 V divided by 2⁸ = 256 levels.',
         '312.500 mV — the step of an 8-bit converter.',
         '1.221 mV — the smallest step an 8-bit ADC can reach.',
         '0.500 V — the universal step of any 5 V converter.',
@@ -4038,7 +4038,7 @@ export const blocks17c: Block[] = [
         'The counter fed by it wraps every 65.536 ms.',
       ],
       answer: 3,
-      explain: 'Inside the window the cross-coupled structure can land balanced between levels: the output hovers, then resolves unpredictably — metastability, mitigated but never excluded. Option 0: it does resolve, just unpredictably. Option 1: clean capture is guaranteed only outside the window. Option 2: the ~10 mW is TTL static dissipation, unrelated. Option 4: the 65.536 ms wrap is the 2^16 counter\'s period at 1 MHz — a timing fact, not this failure.',
+      explain: 'Inside the window the cross-coupled structure can land balanced between levels: the output hovers, then resolves unpredictably — metastability, mitigated but never excluded. Option 0: it does resolve, just unpredictably. Option 1: clean capture is guaranteed only outside the window. Option 2: the ~10 mW is TTL static dissipation, unrelated. Option 4: the 65.536 ms wrap is the 2¹⁶ counter\'s period at 1 MHz — a timing fact, not this failure.',
     },
     {
       q: 'From the TTL datasheet-typical levels VOHmin 2.4 V and VIHmin 2.0 V, what is the high-level noise margin NM_H?',
@@ -4078,7 +4078,7 @@ export const blocks17c: Block[] = [
       level: 'L2',
       questions: [
         {
-          q: 'A 2^16 counter is fed by a 1 MHz clock. How often does it wrap, and why is that interval useful?',
+          q: 'A 2¹⁶ counter is fed by a 1 MHz clock. How often does it wrap, and why is that interval useful?',
           solution: [
             'Take the two facts: $2^{16} = 65{,}536$ counts, and a 1 MHz clock has a period of 1 µs.',
             'So, one full sweep costs 65,536 × 1 µs = 65,536 µs.',
@@ -4088,7 +4088,7 @@ export const blocks17c: Block[] = [
           ],
           answer: 'It wraps every 65.536 ms (0.065536 s).',
           figures: [
-            { caption: 'The 2^16 counter wrap timeline: 65,536 counts of 1 µs each, one full sweep every 65.536 ms.', svg: cf17CounterWrapSvg() },
+            { caption: 'The 2¹⁶ counter wrap timeline: 65,536 counts of 1 µs each, one full sweep every 65.536 ms.', svg: cf17CounterWrapSvg() },
           ],
         },
         {
@@ -4177,7 +4177,7 @@ export const blocks1Rc: Block[] = [
     ['fan-out (same family)', '10 inputs', '50 inputs'],
     ['static power per gate', '~10 mW', '~10 nW'],
     ['gate-chain witness', '12 gates at 8 ns = 96 ns', 'same chain, inside the 500 ns micro-cycle'],
-    ['counter witness', '2^16 at 1 MHz wraps 65.536 ms', 'identical arithmetic'],
+    ['counter witness', '2¹⁶ at 1 MHz wraps 65.536 ms', 'identical arithmetic'],
   ] },
   { kind: 'para', text: 'Interfacing closed the loop with a warning worth keeping: TTL’s $V_{OH}$ of 2.4 V cannot satisfy CMOS’s $V_{IH}$ of 3.5 V — a 1.1 V deficit that a pull-up resistor repairs — while the reverse direction passes on margins but pays in sourcing current, which caps fan-out below the datasheet’s 50. And the analog shadow keeps its claim: the 8-bit converter’s 19.531 mV step, rise times, ground bounce and the flip-flop’s forbidden window are all seats 1.1 and 1.7 agreeing that the clean two-level world is a *managed* approximation, priced and defended, not granted.' },
   { kind: 'heading', text: 'The Self-Test and the Bridge' },
@@ -4289,7 +4289,7 @@ export const blocks1Rc: Block[] = [
   { kind: 'table', caption: 'The unit’s eight flagship skills, inventoried: the seat that taught each, one pinned witness that certifies it, and the shelf that assumes it without re-teaching it.', head: ['skill', 'seat', 'pinned witness', 'the shelf it feeds'], rows: [
     ['price two levels against ten', '1.1', '5:1 spacing ratio; about 13,092x fewer misreads (model)', 'Computer Organization — every bus and register rides two-level signals'],
     ['convert between bases and check back', '1.2', '(183)10 = (10110111)2 = (267)8 = (B7)16', 'Computer Organization — hex dumps and memory spellings'],
-    ['negate by complement, read signed bytes', '1.3', '180 → two’s complement 76 = (01001100)2; -128 = 0x80', 'Computer Organization — signed arithmetic; Cryptography — arithmetic mod 2^w'],
+    ['negate by complement, read signed bytes', '1.3', '180 → two’s complement 76 = (01001100)2; -128 = 0x80', 'Computer Organization — signed arithmetic; Cryptography — arithmetic mod 2ʷ'],
     ['pack and unpack IEEE 754 words', '1.4', '0.15625 = 0x3E200000; 0.1+0.2 one ulp above 0.3', 'Computer Organization — the floating-point unit’s fields'],
     ['complete a parity promise', '1.5', '0x4F: 5 ones → even-parity bit 1', 'Networks — serial links ship parity bits'],
     ['decode a wounded word by syndrome', '1.5', 'error at position 3 → syndrome 3; 0001 → 1101001', 'Networks — error control; Computer Organization — ECC memory'],
@@ -4323,7 +4323,7 @@ export const lesson11: Lesson = {
   id: 'dld-why-two-levels',
   number: '1.1',
   title: 'The Digital Idea: Why Two Levels',
-  concepts: ['two-level signals', 'noise margin', 'the 2^n ladder', 'bits per decimal digit', 'ADC resolution', 'binary vs decimal wires', 'the digital idea'],
+  concepts: ['two-level signals', 'noise margin', 'the 2ⁿ ladder', 'bits per decimal digit', 'ADC resolution', 'binary vs decimal wires', 'the digital idea'],
   objectives: ['explain why hardware prices two distinguishable levels over ten', 'compute state counts, margins and ADC resolution', 'state the founding trade: wires spent for certainty'],
   sources: ['cs-dld-mano-ch1', 'cs-dld-gate-s2'],
   blocks: [...blocks11a, ...blocks11b, ...blocks11c],
@@ -4355,7 +4355,7 @@ export const lesson14: Lesson = {
   id: 'dld-floating-point-fraction-and-exponent',
   number: '1.4',
   title: 'Floating-Point: the Fraction and the Exponent',
-  concepts: ['IEEE 754 fields', 'bias 127/1023', 'normalization', 'machine epsilon', 'the 0.1+0.2 witness', 'exactness ceilings 2^24/2^53', 'subnormals'],
+  concepts: ['IEEE 754 fields', 'bias 127/1023', 'normalization', 'machine epsilon', 'the 0.1+0.2 witness', 'exactness ceilings 2²⁴/2⁵³', 'subnormals'],
   objectives: ['encode and decode IEEE 754 singles by hand', 'state epsilon and the integer exactness ceilings', 'read the 0.1+0.2 residue honestly'],
   prerequisites: ['dld-complements-and-signed-representation'],
   sources: ['cs-dld-mano-ch1', 'cs-dld-csapp-ch2', 'cs-dld-ieee754'],

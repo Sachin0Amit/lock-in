@@ -98,11 +98,11 @@ const cf81LadderSvg = (): string => {
   const s: string[] = []
   const YEAR = 365.25 * 86400 /* 31,557,600 s */
   const rungs = [
-    { name: '4-digit PIN', sub: 'space 10^4 - rate 10/s', secs: 500, time: '8.3 minutes', col: c81.conn },
-    { name: '8-char full-mix', sub: 'space 62^8 - rate 10^9/s', secs: 109170, time: '30.3 hours', col: c81.accent },
-    { name: '8-char full-mix', sub: 'space 62^8 - rate 10^12/s', secs: 109, time: '109 seconds', col: c81.accent },
-    { name: '16 lowercase', sub: 'space 26^16 - rate 10^12/s', secs: 691 * YEAR, time: '691 years', col: c81.teal },
-    { name: '16 full-mix', sub: 'space 62^16 - rate 10^12/s', secs: 755e6 * YEAR, time: '755 million years', col: c81.struct },
+    { name: '4-digit PIN', sub: 'space 10⁴ - rate 10/s', secs: 500, time: '8.3 minutes', col: c81.conn },
+    { name: '8-char full-mix', sub: 'space 62⁸ - rate 10⁹/s', secs: 109170, time: '30.3 hours', col: c81.accent },
+    { name: '8-char full-mix', sub: 'space 62⁸ - rate 10¹²/s', secs: 109, time: '109 seconds', col: c81.accent },
+    { name: '16 lowercase', sub: 'space 26¹⁶ - rate 10¹²/s', secs: 691 * YEAR, time: '691 years', col: c81.teal },
+    { name: '16 full-mix', sub: 'space 62¹⁶ - rate 10¹²/s', secs: 755e6 * YEAR, time: '755 million years', col: c81.struct },
   ]
   const logs = rungs.map((r) => Math.log10(r.secs))
   const minLog = Math.min(...logs)
@@ -123,7 +123,7 @@ const cf81LadderSvg = (): string => {
     s.push(`<rect x="${barX}" y="${rowTop}" width="${bw.toFixed(1)}" height="30" rx="4" fill="${c81.panelB}" stroke="${r.col}" stroke-width="2"/>`)
     s.push(cf81T(barX + bw + 10, rowTop + 20, 10, c81.ink, 'start', r.time, true))
   }
-  s.push(cf81T(360, 185, 9, c81.accent, 'start', 'faster rig: 10^9 to 10^12 per second'))
+  s.push(cf81T(360, 185, 9, c81.accent, 'start', 'faster rig: 10⁹ to 10¹² per second'))
   s.push(cf81T(barX, 312, 9, c81.tealInk, 'start', 'log10 of expected seconds - each rung labelled with its space and rate'))
   s.push(`<rect x="16" y="324" width="${W - 32}" height="34" rx="8" fill="${c81.panelB}" stroke="${c81.conn}" stroke-width="2"/>`)
   s.push(cf81T(W / 2, 345, 9.5, c81.ink, 'middle', 'the year = 31,557,600 seconds (365.25 days) - the ladder is illustrative, honestly labelled', true))
@@ -325,7 +325,7 @@ const cf81GridSvg = (): string => {
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f81}" role="img" aria-label="The entropy-versus-time grid: two computed cells. A ten-lowercase password carries 47.00 bits over a space of 1.41 times ten to the 14, falling in 70.6 seconds at a trillion guesses per second; a twelve-character full-mix carries 71.45 bits over 3.23 times ten to the 21, holding out 51.1 years.">`)
   s.push(cf81T(W / 2, 24, 12, c81.teal, 'middle', 'THE ENTROPY-VERSUS-TIME GRID - TWO FRESH CELLS', true))
-  s.push(cf81T(W / 2, 42, 9.5, c81.tealInk, 'middle', 'E = L x log2 N first, then the ladder arithmetic at 10^12 guesses per second'))
+  s.push(cf81T(W / 2, 42, 9.5, c81.tealInk, 'middle', 'E = L x log2 N first, then the ladder arithmetic at 10¹² guesses per second'))
   /* the grid: computed column edges */
   const x0 = 24
   const gw = 712
@@ -334,8 +334,8 @@ const cf81GridSvg = (): string => {
   for (const f of fr) colX.push(colX[colX.length - 1] + f * gw)
   const head = ['password', 'E in bits', 'space', 'rate', 'expected time']
   const rows = [
-    ['10 lowercase', '47.00', '1.41 x 10^14', '10^12/s', '70.6 seconds'],
-    ['12 full-mix', '71.45', '3.23 x 10^21', '10^12/s', '51.1 years'],
+    ['10 lowercase', '47.00', '1.41 x 10¹⁴', '10¹²/s', '70.6 seconds'],
+    ['12 full-mix', '71.45', '3.23 x 10²¹', '10¹²/s', '51.1 years'],
   ]
   s.push(`<rect x="${x0}" y="64" width="${gw}" height="28" rx="4" fill="${c81.tealInk}"/>`)
   for (let c = 0; c < 5; c++) s.push(cf81T((colX[c] + colX[c + 1]) / 2, 82, 9.5, c81.white, 'middle', head[c], true))
@@ -346,8 +346,8 @@ const cf81GridSvg = (): string => {
   /* the worked arithmetic strip */
   s.push(`<rect x="${x0}" y="176" width="${gw}" height="76" rx="8" fill="${c81.panelB}" stroke="${c81.conn}" stroke-width="2"/>`)
   s.push(cf81T(40, 198, 9.5, c81.ink, 'start', 'expected seconds = space / 2 / rate', true))
-  s.push(cf81T(40, 218, 9, c81.tealInk, 'start', '26^10 / 2 / 10^12 = 70.6 s  (26^10 = 141,167,095,653,376)'))
-  s.push(cf81T(40, 238, 9, c81.tealInk, 'start', '62^12 / 2 / 10^12 = 1.61 x 10^9 s = 51.1 years'))
+  s.push(cf81T(40, 218, 9, c81.tealInk, 'start', '26¹⁰ / 2 / 10¹² = 70.6 s  (26¹⁰ = 141,167,095,653,376)'))
+  s.push(cf81T(40, 238, 9, c81.tealInk, 'start', '62¹² / 2 / 10¹² = 1.61 x 10⁹ s = 51.1 years'))
   s.push(cf81T(W / 2, 276, 9.5, c81.tealInk, 'middle', 'rates illustrative; expected = half the search space; year = 31,557,600 s'))
   s.push('</svg>')
   return s.join('')
@@ -651,12 +651,12 @@ export const lesson81: Lesson = {
     ], result: 'Hence the 8-character full-mix rung reads 109,170 seconds - 30.3 hours - at the slow rig, and 109 seconds at the fast one: the password did not change, the hardware did.' },
     { kind: 'table', caption: 'The attack-time ladder in full, every cell from equation (2). Note the two PIN rows: online-style rates, throttled by the very machine being attacked - and note how the 8-character row moves a thousandfold when the rate does.', head: ['Rung', 'Space', 'Rate', 'Expected time'], rows: [
       ['4-digit PIN', '10,000', '10/s (online-style)', '500 s = 8.3 minutes'],
-      ['4-digit PIN, fast rig', '10,000', '10^4/s', '0.5 s'],
-      ['6-digit PIN', '1,000,000', '10^4/s', '50 s'],
-      ['8-char full-mix', '218,340,105,584,896', '10^9/s', '109,170 s = 30.3 hours'],
-      ['8-char full-mix, fast rig', '218,340,105,584,896', '10^12/s', '109 seconds'],
-      ['16 lowercase', 'about 4.36 x 10^22', '10^12/s', '691 years'],
-      ['16 full-mix', 'about 4.77 x 10^28', '10^12/s', '755 million years'],
+      ['4-digit PIN, fast rig', '10,000', '10⁴/s', '0.5 s'],
+      ['6-digit PIN', '1,000,000', '10⁴/s', '50 s'],
+      ['8-char full-mix', '218,340,105,584,896', '10⁹/s', '109,170 s = 30.3 hours'],
+      ['8-char full-mix, fast rig', '218,340,105,584,896', '10¹²/s', '109 seconds'],
+      ['16 lowercase', 'about 4.36 x 10²²', '10¹²/s', '691 years'],
+      ['16 full-mix', 'about 4.77 x 10²⁸', '10¹²/s', '755 million years'],
     ] },
     { kind: 'example', title: 'Illustration 5. Place two PINs on the ladder: a 4-digit PIN at 10 guesses per second, then the same PIN against a faster rig at 10,000 guesses per second.', steps: [
       'Take the 4-digit space: $10^4 = 10{,}000$ codes, so the expected run is half of it, 5,000 guesses.',
@@ -676,7 +676,7 @@ export const lesson81: Lesson = {
     { kind: 'callout', tone: 'warn', title: 'Caution - the ladder is a model, and attackers know it', text: 'Real crackers do not walk the space evenly. They run dictionaries, mutated wordlists, and patterns harvested from previous breaches, so a human-chosen 16-character password can fall far faster than its 691 years - entropy prices a uniformly random string, and habit prices the human. This is exactly why NIST SP 800-63B asks for length AND screening against lists of known-breached passwords, and why the password manager, which draws uniformly at random, is the honest way to collect the bits the formula promises.' },
     { kind: 'formula', name: 'The entropy law', latex: 'E = L \\log_2 N', note: 'Length times the base-2 log of the alphabet: the brute-force price of a uniformly random password, in bits.' },
     { kind: 'formula', name: 'Expected attack time', latex: 'T_{\\text{expected}} = \\frac{N^L}{2r}', note: 'Half the space over the guess rate; the honest year is 31,557,600 seconds of 365.25 days.' },
-    { kind: 'formula', name: 'The one-year bar', latex: 'E \\ge \\log_2\\!\\left(2r \\times 31{,}557{,}600\\right)', note: 'The entropy that expects to survive a full year at rate r; at 10^12 per second this is 65.77 bits, about 66.' },
+    { kind: 'formula', name: 'The one-year bar', latex: 'E \\ge \\log_2\\!\\left(2r \\times 31{,}557{,}600\\right)', note: 'The entropy that expects to survive a full year at rate r; at 10¹² per second this is 65.77 bits, about 66.' },
     { kind: 'para', text: 'One more reading of the ladder, and it is the most important one. Every rung priced a uniformly random string; every real password is chosen by a person, and people are the weak alphabet. The honest conclusion is not that 75 bits makes you safe - it is that no single ring ever makes you safe. The password is one ring. The next section adds a second, made of a completely different material: not more bits in your head, but a factor the phisher cannot type.' },
 
     // ================================================================
@@ -2117,7 +2117,7 @@ const cf83SliceSvg = (): string => {
     { t: 'THE CONTRACT', ev: ['the extension .jpg', 'meets its magic'], num: 'head: FF D8 FF', ref: 'ch.7' },
     { t: 'THE BITS', ev: ['the raw bitmap', 'priced in bytes'], num: '36,000,000 bytes', ref: 'ch.3' },
     { t: 'THE APP', ev: ['an editor opens it;', 'the OS manages'], num: '4 MiB into RAM', ref: 'ch.5 + ch.4' },
-    { t: 'THE LINE', ev: ['the upload rides', '32 Mbps'], num: '1.05 s for 2^25 bits', ref: 'ch.6' },
+    { t: 'THE LINE', ev: ['the upload rides', '32 Mbps'], num: '1.05 s for 2²⁵ bits', ref: 'ch.6' },
     { t: 'THE COPIES', ev: ['offsite backup', 'by the rule'], num: '3-2-1 holds', ref: 'ch.7' },
     { t: 'THE SHARE', ev: ['link checked,', 'screen locked'], num: 'the steward acts', ref: 'ch.8' },
     { t: 'THE FRAME', ev: ['stored results', 're-enter as input'], num: 'I-P-O-S closes', ref: 'ch.1' },
@@ -2250,10 +2250,10 @@ const cf83IposSvg = (): string => {
 const cf83LadderSvg = (): string => {
   const W = 760
   const rungs = [
-    { name: 'the KiB rung', pow: '2^10', val: '1,024 bytes', gap: '2.34% above the decimal kB', bytes: 1024 },
-    { name: 'the MiB rung', pow: '2^20', val: '1,048,576 bytes', gap: '4.63% above the decimal MB', bytes: 1048576 },
-    { name: 'the GiB rung', pow: '2^30', val: '1,073,741,824 bytes', gap: '6.87% above the decimal GB', bytes: 1073741824 },
-    { name: 'the TiB rung', pow: '2^40', val: '1,099,511,627,776 bytes', gap: '9.05% above the decimal TB', bytes: 1099511627776 },
+    { name: 'the KiB rung', pow: '2¹⁰', val: '1,024 bytes', gap: '2.34% above the decimal kB', bytes: 1024 },
+    { name: 'the MiB rung', pow: '2²⁰', val: '1,048,576 bytes', gap: '4.63% above the decimal MB', bytes: 1048576 },
+    { name: 'the GiB rung', pow: '2³⁰', val: '1,073,741,824 bytes', gap: '6.87% above the decimal GB', bytes: 1073741824 },
+    { name: 'the TiB rung', pow: '2⁴⁰', val: '1,099,511,627,776 bytes', gap: '9.05% above the decimal TB', bytes: 1099511627776 },
   ]
   const logs = rungs.map((r) => Math.log10(r.bytes))
   const minLog = Math.min(...logs)
@@ -2515,7 +2515,7 @@ export const lesson83: Lesson = {
       'So, each digit carries $\\log_2 16 = 4$ bits, and the pair carries $4 + 4 = 8$ bits - one byte, $2^8 = 256$ patterns.',
       'Now, the ASCII side of the ladder: 7 bits per character give $2^7 = 128$ codes, the census chapter 3 fixed.',
       'Hence 2D names 8 bits and 256 patterns - one byte - while ASCII\'s 7-bit code owns 128 codes; Unicode then stepped past both by naming every character outright.',
-    ], answer: '2D is one byte: 8 bits, 256 patterns; ASCII owns 2^7 = 128 codes' },
+    ], answer: '2D is one byte: 8 bits, 256 patterns; ASCII owns 2⁷ = 128 codes' },
 
     /* ---------------- STOP 4 ---------------- */
     { kind: 'para', text: '**Stop 4 - the box (chapter 4, Inside the Box).** The fourth chapter opened the case and drew the board. The motherboard is the city plan; the processor is its busiest citizen, running the fetch-decode-execute beat under the command of the clock; the memory hierarchy is the ladder of waiting rooms - registers, cache, RAM, then the drives - each rung bigger and slower than the one above it; the buses are the roads between them, and the ports are the city gates. The chapter\'s witnesses were drawn on one board: a plot census of 12 (one socket, four DIMM slots, three PCIe slots, one chipset, one firmware chip, one coin cell, one VRM block), and a power census of $24 + 8 = 32$ pins - the 24-pin ATX main feed plus the 8-pin CPU feed, a 3:1 split. Deeper in the hierarchy sat the cloth census: SRAM spends six transistors on one bit, DRAM spends one transistor and one capacitor - which is why cache is small and fast while RAM is large and slower.' },
@@ -3179,7 +3179,7 @@ function cf8RBarSvg(): string {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The sixty-six-bit bar drawn against the six pinned entropy rows: 47.63 and 56.41 bits fall below the bar an offline year of guessing cannot cross, while 71.45, 75.21, 94.01 and 95.27 bits clear it, each row drawn as a bar on a scale from 40 to 100 bits.">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${c8R.paper}"/>`
   s += cf8RT(W / 2, 28, 'THE 66-BIT BAR AGAINST THE ENTROPY ROWS', 14, c8R.ink, 'middle', '700')
-  s += cf8RT(W / 2, 50, 'an attacker at 10^12 guesses per second, running a full year, expects half of a 2^66 space', 10.5, c8R.tealInk, 'middle')
+  s += cf8RT(W / 2, 50, 'an attacker at 10¹² guesses per second, running a full year, expects half of a 2⁶⁶ space', 10.5, c8R.tealInk, 'middle')
   /* the bar itself */
   const barX = X(66)
   s += cf8RLine(barX, 84, barX, 318, c8R.warn, 2)
@@ -3270,10 +3270,10 @@ function cf8RLadderSvg(): string {
   }
   const rungs = [
     { label: '4-digit PIN', secs: 500, time: '500 s = 8.3 min', rate: '10/s' },
-    { label: '8-char full-mix', secs: 109170, time: '30.3 hours', rate: '10^9/s' },
-    { label: '8-char full-mix', secs: 109.17, time: '109 s', rate: '10^12/s' },
-    { label: '16 lowercase', secs: 2.1804e10, time: '691 years', rate: '10^12/s' },
-    { label: '16 full-mix', secs: 2.3836e16, time: '755 million years', rate: '10^12/s' },
+    { label: '8-char full-mix', secs: 109170, time: '30.3 hours', rate: '10⁹/s' },
+    { label: '8-char full-mix', secs: 109.17, time: '109 s', rate: '10¹²/s' },
+    { label: '16 lowercase', secs: 2.1804e10, time: '691 years', rate: '10¹²/s' },
+    { label: '16 full-mix', secs: 2.3836e16, time: '755 million years', rate: '10¹²/s' },
   ]
   const Y0 = 100, RH = 48
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The attack-time ladder re-drawn to scale: five rungs placed by log ten of their seconds - the four-digit pin at five hundred seconds, the eight-character full mix at thirty point three hours at a billion guesses per second and one hundred and nine seconds at a trillion, sixteen lowercase at six hundred and ninety-one years, and sixteen full mix at seven hundred and fifty-five million years.">`
@@ -3290,11 +3290,12 @@ function cf8RLadderSvg(): string {
     s += cf8RT(clampCx(dx, r.rate, 9.5), cy + 22, r.rate, 9.5, c8R.tealInk, 'middle')
   })
   /* the log axis */
+  const supDigits = (v: number | string): string => String(v).replace(/[0-9]/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)])
   s += cf8RLine(LX0, 344, LX1, 344, c8R.ink, 1)
   for (let L = 1; L <= 16; L += 3) {
     const tx = LX0 + ((L - LOG0) / (LOG1 - LOG0)) * (LX1 - LX0)
     s += cf8RLine(tx, 344, tx, 350, c8R.ink, 1)
-    s += cf8RT(tx, 362, `10^${L} s`, 9.5, c8R.ink, 'middle')
+    s += cf8RT(tx, 362, `10${supDigits(L)} s`, 9.5, c8R.ink, 'middle')
   }
   s += '</svg>'
   return s
@@ -3418,12 +3419,12 @@ export const lesson8R: Lesson = {
     { kind: 'formula', name: 'the expected attack time', latex: 'T = \\frac{N_{\\text{space}}}{2r}', note: 'expected time is half the search space over the guessing rate r - the honest convention behind every rung of the ladder.' },
     { kind: 'para', text: 'The extension chapter 8 added to the law was time itself: the attack-time ladder, which prices each password class in seconds, hours or years at honestly-labelled illustrative rates. Read it as five rungs. A 4-digit PIN owns a space of just $10^4 = 10{,}000$, and half of it at 10 guesses per second is 500 s - about 8.3 minutes. An 8-character full-mix password owns $62^8 = 218{,}340{,}105{,}584{,}896$ possibilities; half of that at a billion guesses per second is 109,170 seconds, which is 30.3 hours, and at a trillion guesses per second it is 109 seconds flat. Sixteen lowercase letters own about $4.36 \\times 10^{22}$ possibilities, and half of that at a trillion per second is 691 years of 365.25 days. Sixteen full-mix characters own about $4.77 \\times 10^{28}$, and half of that at the same trillion-per-second rate is 755 million years. Two honesty notes travel with every rung: ONLINE attacks are rate-limited by the server - throttling is the defender\'s friend - while OFFLINE attack on a stolen hash file runs at hardware speed, which is why the ladder shows both rates.' },
     { kind: 'table', caption: 'The attack-time ladder, re-climbed. Illustrative rates, honestly labelled; expected time is half the space. The final row is the bar the whole ladder argues for.', head: ['The target', 'The space', 'The rate', 'The expected time'], rows: [
-      ['4-digit PIN', '10^4 = 10,000', '10 guesses/s', '500 s = 8.3 minutes'],
-      ['8-char full-mix', '62^8 = 218,340,105,584,896', '10^9/s', '30.3 hours'],
-      ['8-char full-mix, again', '62^8 = 218,340,105,584,896', '10^12/s', '109 seconds'],
-      ['16 lowercase', '26^16, about 4.36 x 10^22', '10^12/s', '691 years'],
-      ['16 full-mix', '62^16, about 4.77 x 10^28', '10^12/s', '755 million years'],
-      ['the bar itself', '2 x 10^12 x 31,557,600, about 2^66', 'a full year at 10^12/s', 'the ~66-bit bar'],
+      ['4-digit PIN', '10⁴ = 10,000', '10 guesses/s', '500 s = 8.3 minutes'],
+      ['8-char full-mix', '62⁸ = 218,340,105,584,896', '10⁹/s', '30.3 hours'],
+      ['8-char full-mix, again', '62⁸ = 218,340,105,584,896', '10¹²/s', '109 seconds'],
+      ['16 lowercase', '26¹⁶, about 4.36 x 10²²', '10¹²/s', '691 years'],
+      ['16 full-mix', '62¹⁶, about 4.77 x 10²⁸', '10¹²/s', '755 million years'],
+      ['the bar itself', '2 x 10¹² x 31,557,600, about 2⁶⁶', 'a full year at 10¹²/s', 'the ~66-bit bar'],
     ] },
     { kind: 'example', title: 'Recap Illustration: two cells of the ladder, re-derived from the space.', steps: [
       'Take the PIN cell first: the space is $10^4 = 10{,}000$, and expectation halves it, so $5{,}000$ guesses at $10$ per second is $500$ s.',
@@ -3431,7 +3432,7 @@ export const lesson8R: Lesson = {
       'So, the 8-character cell: the space is $62^8 = 218{,}340{,}105{,}584{,}896$; halve it and divide by $10^9$ to get $109{,}170$ seconds.',
       'Then, the hours: $109{,}170 / 3600 = 30.3$ - a day and a bit at a billion guesses per second, and just $109$ seconds at a trillion.',
       'Hence the ladder\'s lesson: the same password lives in two worlds - throttled online, naked offline - and length is the only rung that buys years.',
-    ], answer: 'the PIN falls in 500 s = 8.3 minutes; the 8-char full-mix in 109,170 s = 30.3 hours at 10^9/s, or 109 s at 10^12/s.' },
+    ], answer: 'the PIN falls in 500 s = 8.3 minutes; the 8-char full-mix in 109,170 s = 30.3 hours at 10⁹/s, or 109 s at 10¹²/s.' },
     { kind: 'derivation', title: 'The sixty-six-bit bar, re-derived', statement: 'Chapter 8 argued that a password priced at about 66 bits defeats an offline attacker running at a trillion guesses per second for a full year. The claim is pure arithmetic, and the review re-derives it.', steps: [
       { label: 'Count the year in seconds', formula: '365.25 \\times 86{,}400 = 31{,}557{,}600', explanation: 'A year of 365.25 days is 31,557,600 seconds - the astronomical convention the ladder uses, so every rung agrees with every other.' },
       { label: 'Count the guesses in a year', formula: '10^{12} \\times 31{,}557{,}600 \\approx 3.16 \\times 10^{19}', explanation: 'At one trillion guesses per second, a full year of attacking covers about $3.16 \\times 10^{19}$ possibilities.' },
@@ -3723,8 +3724,8 @@ export const lesson8R: Lesson = {
           'Now, (b): the bar sits at about 66 bits, and 94.01 clears it by a wide margin - one breath short of the 16-full-mix top row at 95.27.',
           'So, (c): at the illustrative trillion-per-second rate, half of $26^{20}$ is about 316 million years of 365.25-day years - a rung far beyond the 691-year 16-lowercase cell and one short of the 755-million-year 16-full-mix rung.',
           'Then, (d): if the password still leaks, the ransomware answer is the carried 3-2-1 rule - 3 copies on 2 media kinds with 1 offsite - and the phisher\'s answer is the second factor, drawn from the census of 3 kinds (knowledge, possession, inherence) and taken from a DIFFERENT kind than the password.',
-          'Hence the policy in one line: 94.01 bits for the 20 lowercase letters, clearing the ~66-bit bar, owning a rung near 316 million years at the illustrative 10^12-per-second rate - with 3-2-1 the resilience and 2FA the second lock.',
-        ], answer: '94.01 bits, well past the ~66-bit bar; about 316 million years at 10^12 guesses per second (illustrative); 3-2-1 answers ransomware, and 2FA pairs the password with a factor from knowledge, possession or inherence - a different kind.' },
+          'Hence the policy in one line: 94.01 bits for the 20 lowercase letters, clearing the ~66-bit bar, owning a rung near 316 million years at the illustrative 10¹²-per-second rate - with 3-2-1 the resilience and 2FA the second lock.',
+        ], answer: '94.01 bits, well past the ~66-bit bar; about 316 million years at 10¹² guesses per second (illustrative); 3-2-1 answers ransomware, and 2FA pairs the password with a factor from knowledge, possession or inherence - a different kind.' },
         { q: '(Cross-chapter) Close the book\'s census: give the lesson count per chapter, chapters 1 to 8 in order, and the total; say which two chapters break the run of four; and name one carried witness for chapter 3, chapter 6 and chapter 7 from the census table.', solution: [
           'Recall the drumbeat chapter by chapter: 4, 4, 9, 5, 4, 4, 4, 4 - chapter 1 four, chapter 2 four, chapter 3 nine, chapter 4 five, chapters 5 through 8 four each.',
           'Now, the total: $4 + 4 + 9 + 5 + 4 + 4 + 4 + 4 = 38$ written lessons across 8 chapters.',
@@ -3763,7 +3764,7 @@ export const lesson8R: Lesson = {
     { kind: 'quiz', items: [
       { q: 'The APWG phishing register crossed a line in 2025. Which quarter does the review quote for the crossing, and at what count?', options: ['Q4 2024, at 989,123 - the largest quarter of 2024', 'Q2 2025, at 1,130,393 - up 13% on Q1 2025', 'the 2024 year as a whole, 3,763,576 attacks', 'Q1 2025, at 1,003,924 - the first quarter past a million'], answer: 1, explain: 'The keyed option is the Q2 2025 quarter: 1,130,393 attacks, up 13% on Q1 2025 - the quarter the review keeps quoting because it confirms the crossing. Option 0 quotes Q4 2024, the largest quarter of 2024, but every 2024 quarter stayed below one million, so it cannot be the crossing; option 2 quotes the 2024 YEAR in total, 3,763,576 - the annual register, not a quarter, and not the crossing; option 3 names the genuine first-past-the-line quarter, Q1 2025 at 1,003,924, but the question asks for the quarter the review quotes for the crossing\'s confirmation, which is the larger quarter that followed. Say the shape, not just the number: four quarters below the line, then two above it.' },
       { q: 'Of the record 62 Mt of e-waste generated in 2022, how much was formally collected and recycled?', options: ['48.2 Mt - the uncollected share', '34.1 Mt - the 2010 baseline', '7.8 kg - the per-person line', '13.8 Mt - 22.3% of the register'], answer: 3, explain: 'The formally collected and recycled mass is 22.3% of 62 Mt, which is 13.8 Mt - the keyed option. Option 0 quotes the uncollected complement, 48.2 Mt (77.7%): the part that never reached formal recycling, which is the register\'s warning, not its collection; option 1 quotes the implied 2010 baseline, about 34.1 Mt, which is a different year\'s generation behind the 82% growth, not a share of 2022; option 2 quotes the per-capita line, 7.8 kg per person per year - a rate, not a mass. The register closes on the keyed value: 13.8 + 48.2 = 62, and documented recycling still rises five times slower than generation.' },
-      { q: 'Sixteen lowercase letters, attacked offline at a trillion guesses per second (an illustrative rate), hold out for about how long?', options: ['500 s', '30.3 hours', '109 seconds', '755 million years', '691 years'], answer: 4, explain: 'The keyed option is 691 years: half of the 26^16 space (about 4.36 x 10^22 possibilities) at 10^12 guesses per second, counted in 365.25-day years. Option 0 is the 4-digit PIN\'s cell - a 10,000-space at 10 guesses per second, about 8.3 minutes, which is why a PIN is never a password; option 1 is the 8-character full-mix cell at a billion per second (half of 62^8 is 109,170 seconds); option 2 is the SAME 8-character cell at the trillion rate - the lesson being that the same password lives in two worlds, throttled online and naked offline; option 3 is the 16 FULL-MIX rung (about 4.77 x 10^28 possibilities), which clears into hundreds of millions of years. Length is the only rung that buys years, and the rates stay labelled illustrative.' },
+      { q: 'Sixteen lowercase letters, attacked offline at a trillion guesses per second (an illustrative rate), hold out for about how long?', options: ['500 s', '30.3 hours', '109 seconds', '755 million years', '691 years'], answer: 4, explain: 'The keyed option is 691 years: half of the 26¹⁶ space (about 4.36 x 10²² possibilities) at 10¹² guesses per second, counted in 365.25-day years. Option 0 is the 4-digit PIN\'s cell - a 10,000-space at 10 guesses per second, about 8.3 minutes, which is why a PIN is never a password; option 1 is the 8-character full-mix cell at a billion per second (half of 62⁸ is 109,170 seconds); option 2 is the SAME 8-character cell at the trillion rate - the lesson being that the same password lives in two worlds, throttled online and naked offline; option 3 is the 16 FULL-MIX rung (about 4.77 x 10²⁸ possibilities), which clears into hundreds of millions of years. Length is the only rung that buys years, and the rates stay labelled illustrative.' },
       { q: 'At which stop of the whole-machine map does the byte-vs-bit rate witness 4 x 8 = 32 Mbps live?', options: ['STOP 6, the network stop (chapter 6)', 'STOP 3, the bits stop (chapter 3)', 'STOP 7, the files stop (chapter 7)', 'STOP 1, the cycle stop (chapter 1)'], answer: 0, explain: 'The rate witness belongs to STOP 6, the network stop: bits-per-second is transfer ground, and chapter 6 owns the byte-vs-bit conversion - 4 MB per second is 4 x 8 = 32 Mbps. Option 1 names STOP 3, the bits stop, which owns representation facts such as hex digit = 4 bits and ASCII\'s 128 codes - numbers about meaning, not motion; option 2 names STOP 7, the files stop, which owns the format families, the tree and the 3-2-1 rule - storage and stewardship, not transfer; option 3 names STOP 1, the cycle stop, which owns the I-P-O-S spine itself - the frame everything hangs on, not a rate. The one-stop law makes the placement unique: every fact lives at exactly one stop.' },
       { q: 'How many written lessons close this book?', options: ['32 - eight chapters of four each', '44 - the shelf\'s planned book count', '38 - the drumbeat 4+4+9+5+4+4+4+4', '34 - the running total after chapter 7'], answer: 2, explain: 'The keyed option is 38: the drumbeat reads 4 + 4 + 9 + 5 + 4 + 4 + 4 + 4, because chapter 3 shipped nine lessons and chapter 4 five, while the other six chapters shipped four each. Option 0 assumes four everywhere and forgets the two rung-breakers - the nine-lesson data-representation dive and the five-lesson box; option 1 quotes 44, which is the CS shelf\'s planned BOOK count, not this book\'s lesson count - a scale error the census strip exists to prevent; option 3 quotes 34, the running total after chapter 7, which forgets this chapter\'s four seats entirely. Close the census as the engine does: 4, 8, 17, 22, 26, 30, 34, 38 - the book ends at thirty-eight.' },
     ] },

@@ -457,7 +457,7 @@ export const chapter09: Chapter = {
           kind: 'derivation',
           title: 'Why the doubling method always computes the product',
           statement:
-            'For any naturals n and m with 1 ≤ m, the doubling method returns exactly n·m: the ticked rows are precisely the 1-bits of m (its binary expansion), so the ticked sum is Σ n·2^k over those k, which equals n·m by distributivity.',
+            'For any naturals n and m with 1 ≤ m, the doubling method returns exactly n·m: the ticked rows are precisely the 1-bits of m (its binary expansion), so the ticked sum is Σ n·2ᵏ over those k, which equals n·m by distributivity.',
           steps: [
             {
               label: 'The pick is a binary expansion',
@@ -822,7 +822,7 @@ export const chapter09: Chapter = {
       ],
       objectives: [
         'encode and decode numbers in the Babylonian two-wedge base-sixty notation',
-        'prove that the readings of a zeroless positional string form a geometric family V·60^j, and say exactly what a placeholder does and does not repair',
+        'prove that the readings of a zeroless positional string form a geometric family V·60ʲ, and say exactly what a placeholder does and does not repair',
         'explain why sixty was chosen — the regular numbers whose reciprocals terminate — and verify the YBC 7289 diagonal to one part in two million',
         'convert between Mayan dot-bar-shell numerals and decimal in both the pure vigesimal and the calendar (Long Count) readings',
         'compare the four historical systems against the decimal standard and name precisely what the Indian revolution completed',
@@ -853,9 +853,9 @@ export const chapter09: Chapter = {
         },
         {
           kind: 'derivation',
-          title: 'Every number under 60^k has exactly one sexagesimal name',
+          title: 'Every number under 60ᵏ has exactly one sexagesimal name',
           statement:
-            'For every natural N < 60^k there is exactly one digit string a_1 … a_k with 0 ≤ a_i ≤ 59 and N = a_1·60^{k-1} + … + a_k — and the repeated-division algorithm finds it.',
+            'For every natural N < 60ᵏ there is exactly one digit string a_1 … a_k with 0 ≤ a_i ≤ 59 and N = a_1·60ᵏ⁻¹ + … + a_k — and the repeated-division algorithm finds it.',
           steps: [
             {
               label: 'Existence by division',
@@ -885,7 +885,7 @@ export const chapter09: Chapter = {
           kind: 'derivation',
           title: 'The ambiguity theorem: a zeroless string names a geometric family',
           statement:
-            'Fix a two-group Babylonian string «a b» with 1 ≤ a, b ≤ 59 (a < 60, b < 60). Its readings are exactly the values {V·60^j : j ∈ ℤ} where V = 60a + b is the unit-anchored reading. Consequently any two readings of the same string differ by a factor of 60 raised to an integer power.',
+            'Fix a two-group Babylonian string «a b» with 1 ≤ a, b ≤ 59 (a < 60, b < 60). Its readings are exactly the values {V·60ʲ : j ∈ ℤ} where V = 60a + b is the unit-anchored reading. Consequently any two readings of the same string differ by a factor of 60 raised to an integer power.',
           steps: [
             {
               label: 'Sliding one place multiplies by sixty',
@@ -907,7 +907,7 @@ export const chapter09: Chapter = {
             },
           ],
           result:
-            'A zeroless string names not a number but a geometric family {V·60^j : j ∈ ℤ} — the value is determined only up to a factor of 60^j. A true zero digit plus a fixed scale collapses the family to a single point; that collapse is what the Indian revolution (lesson 9.3) achieved.',
+            'A zeroless string names not a number but a geometric family {V·60ʲ : j ∈ ℤ} — the value is determined only up to a factor of 60ʲ. A true zero digit plus a fixed scale collapses the family to a single point; that collapse is what the Indian revolution (lesson 9.3) achieved.',
         },
         {
           kind: 'callout',
@@ -1006,7 +1006,7 @@ export const chapter09: Chapter = {
           rows: [
             ['Hieroglyphs', '7 classes, repeated per digit', 'none', 'none', 'digit-sum printing; a new class per scale'],
             ['Roman', '7 letters + 6 subtractive pairs', 'none (local rule only)', 'none', 'ceiling 3,999; M-repeats; no product table'],
-            ['Babylonian', '2 wedge forms', 'yes — base 60', 'late placeholder, internal only', 'scale floats: values up to a factor 60^j'],
+            ['Babylonian', '2 wedge forms', 'yes — base 60', 'late placeholder, internal only', 'scale floats: values up to a factor 60ʲ'],
             ['Mayan', 'dot, bar, shell', 'yes — base 20 with an 18-kink', 'shell placeholder, from the start', 'the kink splits readings; zero’s number-status unsettled'],
             ['Decimal (ch. 3)', '10 digits, reused forever', 'yes — base 10', 'a digit and a number', 'none — the completion 9.3 tells'],
           ],
@@ -1022,7 +1022,7 @@ export const chapter09: Chapter = {
             { term: 'Plimpton 322', def: 'The Larsa tablet (c. 1800 BCE) listing fifteen short-side/diagonal integer pairs; its purpose is debated, with the scribal-exercise reading leading and the 2017 "trig table" proposal rejected by most historians of the corpus.' },
             { term: 'Vigesimal', def: 'Base-twenty naming; the Maya counted in it with dots (1), bars (5) and a shell (0), places stacked vertically.' },
             { term: 'Long Count', def: 'The Maya linear day count with ladder 1, 20, 360 (the 18 × 20 kink), 7,200, 144,000 — kin, uinal, tun, katun, baktun — read from a creation base 13.0.0.0.0 (August 3114 BCE in the most-cited correlation).' },
-            { term: 'Regular number', def: 'A number of the form 2^a·3^b·5^c; precisely the denominators whose reciprocals terminate in base sixty — 34 of the first 100, against 15 in base ten.' },
+            { term: 'Regular number', def: 'A number of the form 2ᵃ·3ᵇ·5ᶜ; precisely the denominators whose reciprocals terminate in base sixty — 34 of the first 100, against 15 in base ten.' },
           ],
         },
         {
@@ -1048,12 +1048,12 @@ export const chapter09: Chapter = {
               options: [
                 'Multiples of 20',
                 'The powers of 60 themselves',
-                'One value times every power of 60 — the geometric family {80·60^j : j ∈ ℤ}',
+                'One value times every power of 60 — the geometric family {80·60ʲ : j ∈ ℤ}',
                 'Exactly two readings, one integer and one fractional',
               ],
               answer: 2,
               explain:
-                'The ambiguity theorem: sliding the whole string one rung multiplies the reading by 60, so the readings are exactly 80 × 60^j — 1/45, 4/3, 80, 4,800, 288,000, … Option 0 spots the wrong factor, option 1 mistakes the multipliers for the values, and option 3 forgets the ladder runs forever in both directions.',
+                'The ambiguity theorem: sliding the whole string one rung multiplies the reading by 60, so the readings are exactly 80 × 60ʲ — 1/45, 4/3, 80, 4,800, 288,000, … Option 0 spots the wrong factor, option 1 mistakes the multipliers for the values, and option 3 forgets the ladder runs forever in both directions.',
             },
             {
               q: 'In the Mayan Long Count the third place is 360, not 400. Why?',
@@ -1175,7 +1175,7 @@ export const chapter09: Chapter = {
                     'Up the ladder: $150 \\cdot 60 = 9{,}000$; $150 \\cdot 3600 = 540{,}000$.',
                     'Five readings: $1/24$, $5/2$, $150$, $9{,}000$, $540{,}000$ — one geometric family in ratio sixty.',
                   ],
-                  answer: '{150·60^j}: 1/24, 5/2, 150, 9,000, 540,000',
+                  answer: '{150·60ʲ}: 1/24, 5/2, 150, 9,000, 540,000',
                 },
                 {
                   q: 'Convert the Long Count date 10.2.3.12.7 to days, then run the inverse algorithm to recover it.',
@@ -1247,7 +1247,7 @@ export const chapter09: Chapter = {
               level: 'L6',
               questions: [
                 {
-                  q: 'Theorem (the ambiguity theorem, full statement): the readings of any two-group zeroless string «a b» form exactly the set {V·60^j : j ∈ ℤ} with V = 60a + b; hence any two readings differ by a factor 60^k for some integer k. Prove it, and explain precisely how a true zero digit plus a fixed scale restores uniqueness.',
+                  q: 'Theorem (the ambiguity theorem, full statement): the readings of any two-group zeroless string «a b» form exactly the set {V·60ʲ : j ∈ ℤ} with V = 60a + b; hence any two readings differ by a factor 60ᵏ for some integer k. Prove it, and explain precisely how a true zero digit plus a fixed scale restores uniqueness.',
                   solution: [
                     'Parameterise readings: a reading is fixed by the place $m \\in \\mathbb{Z}$ of the rightmost group, giving $a \\cdot 60^{m+1} + b \\cdot 60^m = (60a + b) \\cdot 60^m = V \\cdot 60^m$.',
                     'So every reading lies in $\\{V \\cdot 60^j\\}$; conversely every $j \\in \\mathbb{Z}$ occurs by taking $m = j$ — the set is exactly the geometric family.',
@@ -1257,14 +1257,14 @@ export const chapter09: Chapter = {
                     'Hence the completion is two-part — a zero digit AND an end-of-string convention — and that two-part whole is what Babylon never wrote and India did.',
                   ],
                   answer:
-                    'Readings = {V·60^j : j ∈ ℤ}; any two differ by 60^k; uniqueness returns when zero fills every empty place and the string’s end anchors the units place',
+                    'Readings = {V·60ʲ : j ∈ ℤ}; any two differ by 60ᵏ; uniqueness returns when zero fills every empty place and the string’s end anchors the units place',
                 },
               ],
             },
           ],
         },
         { kind: 'formula', name: 'Sexagesimal value', latex: '\\langle a_1, \\ldots, a_k \\rangle_{60} = \\sum_{i=1}^{k} a_i \\cdot 60^{k-i}', note: '⟨1,13,46⟩₆₀ = 4,426; digits by repeated division by 60' },
-        { kind: 'formula', name: 'The ambiguity family', latex: '\\mathrm{readings}(\\langle a\\,b\\rangle) = \\{(60a+b) \\cdot 60^j : j \\in \\mathbb{Z}\\}', note: '«1 20» → 80·60^j: …, 1/45, 4/3, 80, 4,800, …' },
+        { kind: 'formula', name: 'The ambiguity family', latex: '\\mathrm{readings}(\\langle a\\,b\\rangle) = \\{(60a+b) \\cdot 60^j : j \\in \\mathbb{Z}\\}', note: '«1 20» → 80·60ʲ: …, 1/45, 4/3, 80, 4,800, …' },
         { kind: 'formula', name: 'Mayan Long Count value', latex: '144{,}000\\,b + 7{,}200\\,k + 360\\,t + 20\\,u + g', note: 'the 18 × 20 kink at the tun; 9.9.16.0.0 = 1,366,560 days' },
         { kind: 'formula', name: 'Regular numbers (base 60)', latex: 'n = 2^a 3^b 5^c \\iff 1/n \\text{ terminates in base } 60', note: '34 of n ≤ 100 vs 15 in base ten — why sixty divides' },
         {
@@ -1295,7 +1295,7 @@ export const chapter09: Chapter = {
       objectives: [
         'trace the written record of zero from Lokavibhāga (458) and Āryabhaṭa (499) through the Bakhshālī dot and the Gwalior inscription of 876 — with the dating debate stated honestly',
         "state Brahmagupta's zero rules of 628 and prove the modern verdicts: 0·n = 0 from the integer laws, division by zero impossible in both branches",
-        'prove that a zeroless positional string names the family {V·b^j} in any base, and that zero completes the uniqueness theorem of chapter 3',
+        'prove that a zeroless positional string names the family {V·bʲ} in any base, and that zero completes the uniqueness theorem of chapter 3',
         "recount the transmission — al-Khwārizmī's textbook, al-Uqlīdisī's decimal fractions, Fibonacci's zephirum — and the words it left: zero, cipher, algorithm",
         'write 3,601 and 2,807 in all five systems of this chapter and say exactly what each does with the empty place',
       ],
@@ -1657,7 +1657,7 @@ export const chapter09: Chapter = {
                   answer: 'a ≠ 0: no solution; a = 0: every solution — undefined in both branches',
                 },
                 {
-                  q: 'Verify the closed census formula N(k) = (10^k − 1) − (9^(k+1) − 9)/8 at k = 2, 3, 4, and explain why the k = 1 term contributes nothing.',
+                  q: 'Verify the closed census formula N(k) = (10ᵏ − 1) − (9ᵏ⁺¹ − 9)/8 at k = 2, 3, 4, and explain why the k = 1 term contributes nothing.',
                   solution: [
                     '$k = 2$: $(100 - 1) - (9^3 - 9)/8 = 99 - 720/8 = 99 - 90 = 9$. ✓',
                     '$k = 3$: $(1{,}000 - 1) - (9^4 - 9)/8 = 999 - 6{,}552/8 = 999 - 819 = 180$. ✓',
@@ -1707,7 +1707,7 @@ export const chapter09: Chapter = {
                     'Uniqueness with zero: two digit strings naming one $N$ differ digit-wise to give $\\sum c_i b^i = 0$ with $|c_i| \\le b - 1 < b$; the highest-place term dominates in absolute value unless $c_i = 0$ — so all $c_i = 0$ and the strings agree. The no-leading-zero convention fixes the units rung, killing the $b^j$ freedom.',
                     'Conclusion: a zeroless alphabet names families (and below $b^k$ it cannot even name every number — 819 strings for 999 numbers in the three-place decimal case); adding zero as a digit with the anchor convention collapses every family to a point. The tenth digit is the keystone: it carries no value and all the structure.',
                   ],
-                  answer: 'readings = {V·b^j} zeroless; with zero + anchor, exactly one name — uniqueness is zero\'s theorem',
+                  answer: 'readings = {V·bʲ} zeroless; with zero + anchor, exactly one name — uniqueness is zero\'s theorem',
                 },
               ],
             },
@@ -1716,7 +1716,7 @@ export const chapter09: Chapter = {
         { kind: 'formula', name: 'The decimal name (completed)', latex: 'N = \\sum_{i=0}^{d} a_i \\, 10^{i}, \\quad a_d \\in \\{1, \\ldots, 9\\}, \\ a_i \\in \\{0, \\ldots, 9\\}', note: 'exactly one name per number — chapter 3\'s theorem, completed by the zero digit' },
         { kind: 'formula', name: "Brahmagupta's zero rules (628)", latex: 'a + 0 = a, \\quad a - 0 = a, \\quad a \\cdot 0 = 0', note: 'BSS 18.30/18.32/18.33 — the identities are theorems (distributivity + cancellation)' },
         { kind: 'formula', name: 'The division-by-zero theorem', latex: 'a/0 = q \\iff a = q \\cdot 0 = 0', note: 'no q when a ≠ 0; every q when a = 0 — undefined in ℚ, both branches' },
-        { kind: 'formula', name: 'The zero census', latex: 'N(k) = (10^{k} - 1) - \\frac{9^{k+1} - 9}{8}', note: 'names below 10^k containing a zero: 9, 180, 2,619 for k = 2, 3, 4 — 26.2% below 10^4' },
+        { kind: 'formula', name: 'The zero census', latex: 'N(k) = (10^{k} - 1) - \\frac{9^{k+1} - 9}{8}', note: 'names below 10ᵏ containing a zero: 9, 180, 2,619 for k = 2, 3, 4 — 26.2% below 10⁴' },
       ],
     },
   ],

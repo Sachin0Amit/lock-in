@@ -254,7 +254,7 @@ const chapters: Chapter[] = [
       'The Doorway Map',
       'The Cation Groups and the Anion Tests',
       'Basic principles of inorganic qualitative analysis for ions specified in factual knowledge, flame tests; identification of Ag+, Ba2+, Fe3+, Cu2+, Cl-, CO32-, SO42',
-      'Analysis of Group I (Ag+, Pb2+, Hg2^2+)',
+      'Analysis of Group I (Ag+, Pb2+, Hg2²+)',
       'The Supramolecular Doorway',
     ],
   },

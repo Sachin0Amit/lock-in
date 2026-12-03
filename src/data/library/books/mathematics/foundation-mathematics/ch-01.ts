@@ -1534,7 +1534,7 @@ export const chapter01: Chapter = {
           kind: 'formula',
           name: 'Maximum error of one rounded number',
           latex: '|x - r| \\;\\le\\; \\tfrac{1}{2} \\times 10^{n}',
-          note: 'r = x rounded to the nearest 10^n. Nearest ten: at most 5. Nearest hundred: at most 50. Equality exactly at midpoints (tie rounds up).',
+          note: 'r = x rounded to the nearest 10ⁿ. Nearest ten: at most 5. Nearest hundred: at most 50. Equality exactly at midpoints (tie rounds up).',
         },
         {
           kind: 'formula',

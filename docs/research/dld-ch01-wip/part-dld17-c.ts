@@ -63,7 +63,7 @@ export const blocks17c: Block[] = [
     {
       q: 'An 8-bit ADC spans a 5 V swing. What is its quantization step in seat 1.1\'s resolution ladder?',
       options: [
-        '19.531 mV — 5 V divided by 2^8 = 256 levels.',
+        '19.531 mV — 5 V divided by 2⁸ = 256 levels.',
         '312.500 mV — the step of an 8-bit converter.',
         '1.221 mV — the smallest step an 8-bit ADC can reach.',
         '0.500 V — the universal step of any 5 V converter.',
@@ -82,7 +82,7 @@ export const blocks17c: Block[] = [
         'The counter fed by it wraps every 65.536 ms.',
       ],
       answer: 3,
-      explain: 'Inside the window the cross-coupled structure can land balanced between levels: the output hovers, then resolves unpredictably — metastability, mitigated but never excluded. Option 0: it does resolve, just unpredictably. Option 1: clean capture is guaranteed only outside the window. Option 2: the ~10 mW is TTL static dissipation, unrelated. Option 4: the 65.536 ms wrap is the 2^16 counter\'s period at 1 MHz — a timing fact, not this failure.',
+      explain: 'Inside the window the cross-coupled structure can land balanced between levels: the output hovers, then resolves unpredictably — metastability, mitigated but never excluded. Option 0: it does resolve, just unpredictably. Option 1: clean capture is guaranteed only outside the window. Option 2: the ~10 mW is TTL static dissipation, unrelated. Option 4: the 65.536 ms wrap is the 2¹⁶ counter\'s period at 1 MHz — a timing fact, not this failure.',
     },
     {
       q: 'From the TTL datasheet-typical levels VOHmin 2.4 V and VIHmin 2.0 V, what is the high-level noise margin NM_H?',
@@ -122,7 +122,7 @@ export const blocks17c: Block[] = [
       level: 'L2',
       questions: [
         {
-          q: 'A 2^16 counter is fed by a 1 MHz clock. How often does it wrap, and why is that interval useful?',
+          q: 'A 2¹⁶ counter is fed by a 1 MHz clock. How often does it wrap, and why is that interval useful?',
           solution: [
             'Take the two facts: $2^{16} = 65{,}536$ counts, and a 1 MHz clock has a period of 1 µs.',
             'So, one full sweep costs 65,536 × 1 µs = 65,536 µs.',
@@ -132,7 +132,7 @@ export const blocks17c: Block[] = [
           ],
           answer: 'It wraps every 65.536 ms (0.065536 s).',
           figures: [
-            { caption: 'The 2^16 counter wrap timeline: 65,536 counts of 1 µs each, one full sweep every 65.536 ms.', svg: cf17CounterWrapSvg() },
+            { caption: 'The 2¹⁶ counter wrap timeline: 65,536 counts of 1 µs each, one full sweep every 65.536 ms.', svg: cf17CounterWrapSvg() },
           ],
         },
         {

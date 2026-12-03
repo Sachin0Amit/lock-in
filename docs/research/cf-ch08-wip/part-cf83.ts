@@ -206,7 +206,7 @@ const cf83SliceSvg = (): string => {
     { t: 'THE CONTRACT', ev: ['the extension .jpg', 'meets its magic'], num: 'head: FF D8 FF', ref: 'ch.7' },
     { t: 'THE BITS', ev: ['the raw bitmap', 'priced in bytes'], num: '36,000,000 bytes', ref: 'ch.3' },
     { t: 'THE APP', ev: ['an editor opens it;', 'the OS manages'], num: '4 MiB into RAM', ref: 'ch.5 + ch.4' },
-    { t: 'THE LINE', ev: ['the upload rides', '32 Mbps'], num: '1.05 s for 2^25 bits', ref: 'ch.6' },
+    { t: 'THE LINE', ev: ['the upload rides', '32 Mbps'], num: '1.05 s for 2²⁵ bits', ref: 'ch.6' },
     { t: 'THE COPIES', ev: ['offsite backup', 'by the rule'], num: '3-2-1 holds', ref: 'ch.7' },
     { t: 'THE SHARE', ev: ['link checked,', 'screen locked'], num: 'the steward acts', ref: 'ch.8' },
     { t: 'THE FRAME', ev: ['stored results', 're-enter as input'], num: 'I-P-O-S closes', ref: 'ch.1' },
@@ -339,10 +339,10 @@ const cf83IposSvg = (): string => {
 const cf83LadderSvg = (): string => {
   const W = 760
   const rungs = [
-    { name: 'the KiB rung', pow: '2^10', val: '1,024 bytes', gap: '2.34% above the decimal kB', bytes: 1024 },
-    { name: 'the MiB rung', pow: '2^20', val: '1,048,576 bytes', gap: '4.63% above the decimal MB', bytes: 1048576 },
-    { name: 'the GiB rung', pow: '2^30', val: '1,073,741,824 bytes', gap: '6.87% above the decimal GB', bytes: 1073741824 },
-    { name: 'the TiB rung', pow: '2^40', val: '1,099,511,627,776 bytes', gap: '9.05% above the decimal TB', bytes: 1099511627776 },
+    { name: 'the KiB rung', pow: '2¹⁰', val: '1,024 bytes', gap: '2.34% above the decimal kB', bytes: 1024 },
+    { name: 'the MiB rung', pow: '2²⁰', val: '1,048,576 bytes', gap: '4.63% above the decimal MB', bytes: 1048576 },
+    { name: 'the GiB rung', pow: '2³⁰', val: '1,073,741,824 bytes', gap: '6.87% above the decimal GB', bytes: 1073741824 },
+    { name: 'the TiB rung', pow: '2⁴⁰', val: '1,099,511,627,776 bytes', gap: '9.05% above the decimal TB', bytes: 1099511627776 },
   ]
   const logs = rungs.map((r) => Math.log10(r.bytes))
   const minLog = Math.min(...logs)
@@ -604,7 +604,7 @@ export const lesson83: Lesson = {
       'So, each digit carries $\\log_2 16 = 4$ bits, and the pair carries $4 + 4 = 8$ bits - one byte, $2^8 = 256$ patterns.',
       'Now, the ASCII side of the ladder: 7 bits per character give $2^7 = 128$ codes, the census chapter 3 fixed.',
       'Hence 2D names 8 bits and 256 patterns - one byte - while ASCII\'s 7-bit code owns 128 codes; Unicode then stepped past both by naming every character outright.',
-    ], answer: '2D is one byte: 8 bits, 256 patterns; ASCII owns 2^7 = 128 codes' },
+    ], answer: '2D is one byte: 8 bits, 256 patterns; ASCII owns 2⁷ = 128 codes' },
 
     /* ---------------- STOP 4 ---------------- */
     { kind: 'para', text: '**Stop 4 - the box (chapter 4, Inside the Box).** The fourth chapter opened the case and drew the board. The motherboard is the city plan; the processor is its busiest citizen, running the fetch-decode-execute beat under the command of the clock; the memory hierarchy is the ladder of waiting rooms - registers, cache, RAM, then the drives - each rung bigger and slower than the one above it; the buses are the roads between them, and the ports are the city gates. The chapter\'s witnesses were drawn on one board: a plot census of 12 (one socket, four DIMM slots, three PCIe slots, one chipset, one firmware chip, one coin cell, one VRM block), and a power census of $24 + 8 = 32$ pins - the 24-pin ATX main feed plus the 8-pin CPU feed, a 3:1 split. Deeper in the hierarchy sat the cloth census: SRAM spends six transistors on one bit, DRAM spends one transistor and one capacitor - which is why cache is small and fast while RAM is large and slower.' },

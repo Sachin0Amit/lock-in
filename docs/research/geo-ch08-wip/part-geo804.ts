@@ -615,7 +615,7 @@ export const lessonGeo804: Lesson = {
         { term: 'circumradius R', def: 'The circumcircle\u2019s radius; for a right triangle R = c/2, half the hypotenuse (Thales). Witness: 5/2 = 2.5.' },
         { term: 'compass walk', def: 'The hexagon construction: step the raw radius round the circle six times; each chord of 60° equals r, and the sixth step lands home.' },
         { term: 'regular polygon', def: 'A polygon with all sides and all angles equal; inscribing one in radius r is governed by the side engine s = 2r·sin(180°/n).' },
-        { term: 'constructible n-gon', def: 'A regular n-gon the ruler and compass can build: n = 2^a times a product of DISTINCT Fermat primes (3, 5, 17, 257, 65537). The heptagon, 51.4285714° to a side-step, is not one.' },
+        { term: 'constructible n-gon', def: 'A regular n-gon the ruler and compass can build: n = 2ᵃ times a product of DISTINCT Fermat primes (3, 5, 17, 257, 65537). The heptagon, 51.4285714° to a side-step, is not one.' },
         { term: '15-gon arc trick', def: 'Euclid IV.16: the hexagon\u2019s 60° arc minus the decagon\u2019s 36° arc leaves 24° = 360°/15 — the 15-gon built by subtracting two constructions.' },
       ],
     },

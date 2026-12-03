@@ -44,7 +44,7 @@ function cf1RConceptMapSvg(): string {
 function cf1RSkillLadderSvg(): string {
   const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', success = '#059669'
   const skills = [
-    'Price two levels against ten: noise margins, the 2^n ladder, ADC steps',
+    'Price two levels against ten: noise margins, the 2ⁿ ladder, ADC steps',
     'Convert across bases 2, 8, 10, 16 — and verify by the check-back',
     'Subtract by adding r’s complements; read signed bytes honestly',
     'Encode and decode IEEE 754 singles by hand, bias included',

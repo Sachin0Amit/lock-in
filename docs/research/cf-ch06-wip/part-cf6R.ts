@@ -47,7 +47,7 @@ function cf6RMapSvg(): string {
         ['5 components: sender,', 'receiver, message, medium,', 'protocol (the rules)'],
         ['Span census: PAN, LAN,', 'MAN, WAN - and the Internet', 'is the largest WAN'],
         ['Topologies: star n - 1,', 'bus 1, ring n,', 'mesh n(n-1)/2 links'],
-        ['Units ladder: 2^10 to', '2^40 bps; 1 MBps = 8 Mbps;', 'bandwidth vs latency'],
+        ['Units ladder: 2¹⁰ to', '2⁴⁰ bps; 1 MBps = 8 Mbps;', 'bandwidth vs latency'],
         ['Packets: header over', 'payload; 750 B -> 3 x 270', '= 810 B, 7.41% overhead'],
       ],
     },
@@ -244,10 +244,10 @@ function cf6RSpanStripSvg(): string {
 function cf6RUnitsSvg(): string {
   const W = 760, H = 310
   const rungs = [
-    { sym: '1 Kbps = 2^10 bps', val: '1,024 bps' },
-    { sym: '1 Mbps = 2^20 bps', val: '1,048,576 bps' },
-    { sym: '1 Gbps = 2^30 bps', val: '1,073,741,824 bps' },
-    { sym: '1 Tbps = 2^40 bps', val: '1,099,511,627,776 bps' },
+    { sym: '1 Kbps = 2¹⁰ bps', val: '1,024 bps' },
+    { sym: '1 Mbps = 2²⁰ bps', val: '1,048,576 bps' },
+    { sym: '1 Gbps = 2³⁰ bps', val: '1,073,741,824 bps' },
+    { sym: '1 Tbps = 2⁴⁰ bps', val: '1,099,511,627,776 bps' },
   ]
   const BW = 178, X0 = 16, BH = 48
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Units ladder: 1 Kbps is 2 to the 10, 1,024 bps; 1 Mbps is 2 to the 20, 1,048,576 bps; 1 Gbps is 2 to the 30; 1 Tbps is 2 to the 40; with the byte law 1 MBps = 8 Mbps in a bar below.">`
@@ -463,7 +463,7 @@ export const lesson6R: Lesson = {
     { kind: 'para', text: 'The census re-run is the review\'s spine. One table per lesson, every entry engine-pinned by the seat that owns it; when you can fill each table from memory the chapter is yours, and when you cannot, the table\'s left column tells you which lesson to reopen. Read them as a rehearsal, not a reference: cover the right-hand columns with your palm and ask the left-hand column aloud.' },
     { kind: 'table', caption: 'The chapter census table: each seat\'s ground, its catalogued entries, and the witnesses its recap keeps quoting. Counts read from this review\'s own engine; the orchestrator re-checks the assembled chapter.', head: ['The seat', 'What it owns', 'Catalogued entries', 'The witnesses to quote'], rows: [
       ['6.1 The Network Idea', 'the anatomy of one conversation', '5 components, 4 spans, 4 topologies, 6 devices', 'mesh 15 at n = 6, 45 at n = 10; 810 bytes at 7.41%'],
-      ['6.2 The Internet', 'the joining of networks', '6 tier rungs, 8 dated beats, 3 address kinds, 4 DNS servers', '2^32 = 4,294,967,296; 13.9 hours at 9.6 kbit/s'],
+      ['6.2 The Internet', 'the joining of networks', '6 tier rungs, 8 dated beats, 3 address kinds, 4 DNS servers', '2³² = 4,294,967,296; 13.9 hours at 9.6 kbit/s'],
       ['6.3 Browsing the Web', 'the citizen\'s vocabulary', '5 URL parts, 2 HTTP messages, 3 ports, 2 cautions', 'ports 80/443/53; the padlock; the examp1e trick'],
       ['6.R this review', 'the synthesis and the bench', '1 map, 4 classify families, 7 gaps, 15 questions', 'Classify-12 at 3-3-3-3; gaps 14/3/9/26/2/2/2'],
     ] },
@@ -778,7 +778,7 @@ export const lesson6R: Lesson = {
           'So, IPv6 is 128 bits - eight groups of 16, a space of $2^{128}$, about $3.4 \\times 10^{38}$.',
           'Then the MAC is 48 bits - a 24-bit manufacturer OUI plus a 24-bit serial, written as 12 hex digits and burnt into the NIC.',
           'Hence the IPv4 space: $2^{32} = 4{,}294{,}967{,}296$ - just under 4.3 billion, and not enough for the world that joined.',
-        ], answer: 'IPv4 32 bits, IPv6 128 bits, MAC 48 bits; 2^32 = 4,294,967,296; MAC = OUI (24 bits) + serial (24 bits).' },
+        ], answer: 'IPv4 32 bits, IPv6 128 bits, MAC 48 bits; 2³² = 4,294,967,296; MAC = OUI (24 bits) + serial (24 bits).' },
         { q: '(Exam-style) Describe HTTP\'s two-message dance; state what stateless means, what 404 reports, and what HTTPS adds.', solution: [
           'Take the dance first: the browser - the client - sends a request (\'GET me this page\'), and the server returns a response: the page, or an error.',
           'So, stateless means each request stands alone: the protocol remembers nothing between requests, which is why cookies had to be invented.',

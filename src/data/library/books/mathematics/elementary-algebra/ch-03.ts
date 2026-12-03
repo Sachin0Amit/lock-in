@@ -118,8 +118,8 @@ function polynomialSieveSvg(): string {
     ['x³ − 2x + 1', 'PASS', 'exponents 3, 1, 0 — all nonnegative integers'],
     ['8', 'PASS', 'the constant 8 = 8x⁰ — exponent 0 is legal (2.2)'],
     ['1/x', 'FAIL', '1/x = x⁻¹ — exponent −1 is not a nonnegative integer'],
-    ['√x', 'FAIL', '√x = x^½ — exponent ½ is not an integer'],
-    ['2^x', 'FAIL', 'the variable sits in the EXPONENT — a different family'],
+    ['√x', 'FAIL', '√x = $x^{1/2}$ — exponent ½ is not an integer'],
+    ['2ˣ', 'FAIL', 'the variable sits in the EXPONENT — a different family'],
   ]
   rows.forEach(([expr, verdict, reason], i) => {
     const y = 96 + i * 42
@@ -476,7 +476,7 @@ export const chapter03: Chapter = {
         'define a polynomial term-by-term — a coefficient carrying a nonnegative integer power of the letter',
         'read the anatomy of any term: coefficient, base letter, degree — and price why the coefficient never counts toward degree',
         'classify polynomials by shape (monomial, binomial, trinomial, multinomial) and by degree (constant, linear, quadratic, cubic)',
-        'run the sieve: say exactly why 1/x, √x and 2^x are not polynomials, and why constants are',
+        'run the sieve: say exactly why 1/x, √x and 2ˣ are not polynomials, and why constants are',
         'evaluate a polynomial at any value with the substitution machine, and build its value table',
         'collect like terms at family scale and arrange answers in standard form',
       ],

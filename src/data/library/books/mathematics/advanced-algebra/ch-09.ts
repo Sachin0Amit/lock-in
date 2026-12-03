@@ -115,7 +115,7 @@ function squeezeLadderSvg(): string {
   const targetR1 = v1Px(TARGET)
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The squeeze ladder for two to the square root of two. Two magnified rungs are drawn. Rung one shows an index rail from 1.41 to 1.42 with an amber magnifier window around the sub-window 1.4142 to 1.4143, and a value rail beneath it from 2.657372 to 2.675855 carrying an amber window at the tight band and an orange target dot at 2.665144; a bracket underneath reads band width 0.018483. Rung two magnifies the window one hundred times: an index rail from 1.4142 to 1.4143 with the square root of two marked by a dot at 1.4142136 between the end ticks, and a value rail from 2.665119 to 2.665304 with the target dot at 2.6651441427 and a bracket reading band width 0.000185. Dashed teal trumpet lines join the tiny rung-one window to the full rung-two rail, and dashed amber connectors map each index tick to its value tick. The caption reads: each rung magnifies one hundred times, the brackets nest, and the pinned target is 2.6651441427.">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the squeeze ladder: two brackets pin 2^√2 — each rung magnifies ×100</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${T_Y}" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the squeeze ladder: two brackets pin 2 to the power √2 — each rung magnifies ×100</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${R1LBL_Y}" font-size="11" font-weight="600" text-anchor="middle" fill="#0d9488">rung 1 · the wide bracket on the window [1.41, 1.42]</text>
   ${rail(R1IDX_Y)}
   ${tick(i1Px(I1_LO), R1IDX_Y)}
@@ -181,11 +181,11 @@ function familyPortraitSvg(): string {
   const yPx = (y: number) => PB - ((y - YMIN) / (YMAX - YMIN)) * (PB - PT)
 
   const CURVES: [number, string, string][] = [
-    [8, '#16a34a', 'y = 8^x'],
-    [5, '#0d9488', 'y = 5^x'],
-    [3, '#65a30d', 'y = 3^x'],
-    [0.4, '#d97706', 'y = 0.4^x'],
-    [0.2, '#ea580c', 'y = 0.2^x'],
+    [8, '#16a34a', 'y = 8ˣ'],
+    [5, '#0d9488', 'y = 5ˣ'],
+    [3, '#65a30d', 'y = 3ˣ'],
+    [0.4, '#d97706', 'y = 0.4ˣ'],
+    [0.2, '#ea580c', 'y = 0.2ˣ'],
   ]
 
   const pathFor = (b: number): string => {
@@ -295,7 +295,7 @@ function raceSvg(): string {
   const C2 = 9.9395351414
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The race between y equals 2 to the x and y equals x cubed, drawn in two true-to-scale windows. Window one, x from 0 to 2.6 and y from 0 to 16: the green exponential 2 to the x starts above the amber cubic at x = 0 and x = 1, the cubic overtakes at the crossing dot x ≈ 1.3735, and the cubic is above through the integers 2 to 9. Window two, x from 8 to 11 and y from 0 to 2100: the cubic leads at x = 9 where 512 is below 729, the exponential retakes the lead at the second crossing dot x ≈ 9.9395, and at x = 10 the value 1024 beats 1000. The caption reads: the slow starter wins the long run.">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the race: y = 2^x against y = x³ — the slow starter wins the long run</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the race: y = 2ˣ against y = x³ — the slow starter wins the long run</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="46" font-size="11" font-weight="600" text-anchor="middle" fill="#0d9488">window 1 · the start — x from 0 to 2.6, y from 0 to 16</text>`
   // window 1 grid + axes
   for (const gx of [0.5, 1, 1.5, 2, 2.5]) {
@@ -326,7 +326,7 @@ function raceSvg(): string {
     s += `<path d="${d1.trim()}" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/>`
     s += `<path d="${d2.trim()}" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>`
   }
-  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="302" font-size="10.5" fill="#16a34a">y = 2^x</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="302" font-size="10.5" fill="#16a34a">y = 2ˣ</text>`
   s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="392" y="262" font-size="10.5" fill="#d97706">y = x³</text>
   <line x1="412" y1="268" x2="436" y2="298" stroke="#d97706" stroke-width="1.2"/>`
   // crossing 1 + witness dots
@@ -365,7 +365,7 @@ function raceSvg(): string {
     s += `<path d="${d1.trim()}" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/>`
     s += `<path d="${d2.trim()}" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>`
   }
-  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="470" font-size="10.5" text-anchor="end" fill="#16a34a">y = 2^x</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="470" font-size="10.5" text-anchor="end" fill="#16a34a">y = 2ˣ</text>`
   s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="545" font-size="10.5" text-anchor="end" fill="#d97706">y = x³</text>`
   // crossing 2 + witness dots
   s += `<circle cx="${bxPx(C2).toFixed(1)}" cy="${byPx(Math.pow(2, C2)).toFixed(1)}" r="4.5" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`
@@ -400,7 +400,7 @@ function countingExampleSvg(): string {
   const CROSS_Y = 0.2942758
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The single crossing of the equation 3x minus 5 equals 2 to the minus x. A green rising straight line y equals 3x minus 5 crosses a gently falling amber curve y equals 2 to the minus x exactly once, at the dot marked x ≈ 1.7648 with y ≈ 0.2943. Two amber dashed vertical bracket lines at x = 1.7 and x = 1.8 bracket the crossing, and the caption notes f(1.7) is negative while f(1.8) is positive, so bisection pins the root between them.">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="14" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one crossing: the rising line 3x − 5 meets the falling curve 2^(−x)</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="14" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one crossing: the rising line 3x − 5 meets the falling curve 2⁻ˣ</text>`
   // x-axis (y = 0)
   s += `<line x1="${PL}" y1="${yPx(0).toFixed(1)}" x2="${PR}" y2="${yPx(0).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
   for (const tx of [1.5, 1.6, 1.7, 1.8, 1.9, 2.0]) {
@@ -426,7 +426,7 @@ function countingExampleSvg(): string {
   // the line 3x − 5 (in-window from y = −0.5 at x = 1.5)
   s += `<line x1="${xPx(1.5).toFixed(1)}" y1="${yPx(-0.5).toFixed(1)}" x2="${xPx(2.0).toFixed(1)}" y2="${yPx(1.0).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
   s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="190" font-size="10" fill="#16a34a">y = 3x − 5</text>`
-  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="103" font-size="10" fill="#d97706">y = 2^(−x)</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="103" font-size="10" fill="#d97706">y = 2⁻ˣ</text>`
   // the crossing dot + label
   s += `<circle cx="${xPx(CROSS_X).toFixed(1)}" cy="${yPx(CROSS_Y).toFixed(1)}" r="4" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`
   s += `<line x1="${(xPx(CROSS_X) - 4).toFixed(1)}" y1="${(yPx(CROSS_Y) - 8).toFixed(1)}" x2="${(xPx(CROSS_X) - 9).toFixed(1)}" y2="${(yPx(CROSS_Y) - 22).toFixed(1)}" stroke="#d97706" stroke-width="1.2"/>`
@@ -454,7 +454,7 @@ function nestedBandsSvg(): string {
   const TARGET = 2.665144142690
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The nested bands pinning two to the square root of two. A parent value rail runs from 2.657372 to 2.675855 with an amber window around the tight band and an orange target dot at 2.665144. Dashed teal trumpet lines magnify that window into a second rail from 2.665119 to 2.665304, on which the target dot sits at 2.6651441427. A bracket underneath the second rail reads band width 0.000185. The caption reads: the bands nest, and the inner band already pins the target to six decimal places.">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">two nested bands pin 2^√2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">two nested bands pin 2 to the power √2</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="50" font-size="10" text-anchor="middle" fill="#0d9488">the parent band [2.657372, 2.675855] — width 0.018483</text>
   <line x1="${L}" y1="68" x2="${R}" y2="68" stroke="#16a34a" stroke-width="2"/>
   <line x1="${L}" y1="62" x2="${L}" y2="74" stroke="#16a34a" stroke-width="2"/>
@@ -499,7 +499,7 @@ function staircaseSvg(): string {
   const N_EXACT = 6.1162554 // ln 2 / ln 1.12, engine-bisected
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The staircase of 1.12 to the n against the doubling line y equals 2. The orange dashed doubling line runs horizontally at y = 2. The green staircase of yearly growth factors 1.12 to the n climbs from 1 at n = 0, passing the labelled values 1.9738 at n = 6 and 2.2107 at n = 7, so it crosses the doubling line between years 6 and 7. An amber dashed vertical guide marks the exact doubling time n ≈ 6.1163 between those risers. The caption reads: doubling needs 6.1163 years, and the rule of 72 estimates 6.">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the 1.12^n staircase against the doubling line y = 2</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the 1.12ⁿ staircase against the doubling line y = 2</text>`
   // y gridlines at 1, 1.5, 2.5 (2 is the doubling line)
   for (const gy of [1, 1.5, 2.5]) {
     s += `<line x1="${PL}" y1="${yPx(gy).toFixed(1)}" x2="${PR}" y2="${yPx(gy).toFixed(1)}" stroke="#5eead4" stroke-width="1.2"/>`
@@ -556,7 +556,7 @@ function crossingL4Svg(): string {
   const CROSS_Y = 0.3167912
 
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The single crossing of the rewritten equation 2x minus 3 equals 2 to the minus x. A green rising straight line y equals 2x minus 3 crosses a gently falling amber curve y equals 2 to the minus x exactly once, at the dot marked x ≈ 1.6584. Two amber dashed vertical bracket lines at x = 1.6 and x = 1.7 bracket the crossing; the caption notes h(1.6) is negative while h(1.7) is positive, so bisection pins the unique root between them.">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="14" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one crossing: the rising line 2x − 3 meets the falling curve 2^(−x)</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="14" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one crossing: the rising line 2x − 3 meets the falling curve 2⁻ˣ</text>`
   s += `<line x1="${PL}" y1="${yPx(0).toFixed(1)}" x2="${PR}" y2="${yPx(0).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
   for (const tx of [1.4, 1.5, 1.6, 1.7, 1.8]) {
     s += `<line x1="${xPx(tx).toFixed(1)}" y1="${yPx(0) - 5}" x2="${xPx(tx).toFixed(1)}" y2="${yPx(0) + 5}" stroke="#16a34a" stroke-width="1.6"/>`
@@ -578,7 +578,7 @@ function crossingL4Svg(): string {
   }
   s += `<line x1="${xPx(1.3).toFixed(1)}" y1="${yPx(-0.4).toFixed(1)}" x2="${xPx(1.9).toFixed(1)}" y2="${yPx(0.8).toFixed(1)}" stroke="#16a34a" stroke-width="2"/>`
   s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="196" font-size="10" fill="#16a34a">y = 2x − 3</text>`
-  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="118" font-size="10" fill="#d97706">y = 2^(−x)</text>`
+  s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="118" font-size="10" fill="#d97706">y = 2⁻ˣ</text>`
   s += `<circle cx="${xPx(CROSS_X).toFixed(1)}" cy="${yPx(CROSS_Y).toFixed(1)}" r="4" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`
   s += `<line x1="${(xPx(CROSS_X) + 4).toFixed(1)}" y1="${(yPx(CROSS_Y) - 4).toFixed(1)}" x2="${(xPx(CROSS_X) + 12).toFixed(1)}" y2="${(yPx(CROSS_Y) - 20).toFixed(1)}" stroke="#d97706" stroke-width="1.2"/>`
   s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(xPx(CROSS_X) + 15).toFixed(1)}" y="${(yPx(CROSS_Y) - 24).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#166534">x ≈ 1.6584</text>`
@@ -659,7 +659,7 @@ export const lesson91: Lesson = {
     { kind: 'heading', text: 'The Shape Family: One Shared Point, Two Behaviours' },
     { kind: 'para', text: 'Every family study begins with a witness table, and the natural witness is the smallest growth base, $2$. Sampling $y = 2^{x}$ across a spread of indices — including one long-range probe — gives the table below; every entry is engine-verified to the last digit shown.' },
     { kind: 'table', head: ['x', '−3', '−2', '−1', '0', '1', '2', '3', '10'], rows: [
-      ['y = 2^x', '0.125', '0.25', '0.5', '1', '2', '4', '8', '1024'],
+      ['y = 2ˣ', '0.125', '0.25', '0.5', '1', '2', '4', '8', '1024'],
     ], caption: 'The witness table for $y = 2^{x}$: negative indices deliver fractions (the repaired family of Elementary Algebra 2.2), zero delivers $1$, and each step up in the index DOUBLES the value — the last column is the long-range probe discussed below.' },
     { kind: 'para', text: 'Three readings, in increasing order of consequence. First, the values rise with the index, without exception — one instance of the monotonicity this section is about to prove as a law. Second, the row passes through $(0, 1)$ because $a^{0} = 1$ — that is Elementary Algebra 2.2’s repair, cited, not re-proved: the zero exponent was DEFINED so the laws would keep, and the shared point of the whole family is where that repair shows on a graph. Third, the long-range probe: $2^{10} = 1024$, while $10^{3} = 1000$ — the familiar "kilo" of computing sits $24$ over the metric kilo, an overshoot of $2.4\\%$. That tiny gap is the seed of the race this lesson runs later: a factor-$2$ machine and a factor-$10$ machine disagree slightly at $10$, and the disagreement compounds.' },
     { kind: 'callout', tone: 'theorem', title: 'The shape laws of the exponential family', text: 'Let $a > 0$ with $a \\neq 1$. Then the graph of $y = a^{x}$: (i) passes through $(0, 1)$; (ii) is strictly increasing on $\\mathbb{R}$ if $a > 1$ (the growth family), and strictly decreasing on $\\mathbb{R}$ if $0 < a < 1$ (the decay family); (iii) has range $(0, \\infty)$ — positive values only, arbitrarily large and arbitrarily close to $0$; and (iv) has the line $y = 0$ as a horizontal asymptote, approached in the direction the index runs NEGATIVE for growth bases and POSITIVE for decay bases — approached, never touched.' },
@@ -672,8 +672,8 @@ export const lesson91: Lesson = {
     ], result: 'the shape laws hold: growth bases rise, decay bases fall, all pass $(0, 1)$, all live in $(0, \\infty)$, and all approach $y = 0$ without touching it' },
     { kind: 'para', text: 'The mirror read deserves its own table, because it converts the decay family from a new object into a familiar one. Base $1/2$ is the reciprocal of base $2$, so $(1/2)^{x} = 2^{-x}$: the decay witness table is the growth witness table with the index signs flipped —' },
     { kind: 'table', head: ['x', '−3', '−2', '−1', '0', '1', '2', '3'], rows: [
-      ['y = (1/2)^x', '8', '4', '2', '1', '0.5', '0.25', '0.125'],
-      ['y = 2^x', '0.125', '0.25', '0.5', '1', '2', '4', '8'],
+      ['y = (1/2)ˣ', '8', '4', '2', '1', '0.5', '0.25', '0.125'],
+      ['y = 2ˣ', '0.125', '0.25', '0.5', '1', '2', '4', '8'],
     ], caption: 'The mirror table: $y = (1/2)^{x}$ reads the values of $y = 2^{x}$ right-to-left — the decay curve is the growth curve reflected in the $y$-axis, which is exactly what the identity $(1/2)^{x} = 2^{-x}$ says.' },
     { kind: 'figure', caption: 'The family portrait: five bases on one set of axes, $x$ from $-1$ to $1.2$ and $y$ from $-0.5$ to $3.0$. The growth members $y = 8^{x}$ (green), $y = 5^{x}$ (teal) and $y = 3^{x}$ (olive) rise through the window; the decay members $y = 0.4^{x}$ (amber) and $y = 0.2^{x}$ (orange) fall. All five pass through the one shared point $(0, 1)$, marked with the ringed dot. The sample dots at $x = \\pm 0.5$ carry the engine-pinned values: on the right, $2.828$, $2.236$, $1.732$ for the growth bases and $0.632$, $0.447$ for the decay bases; on the left, $2.236$, $1.581$ for the decay bases and $0.577$, $0.354$ for the growth bases, plus the unlabelled mirror dot $0.447 = 5^{-0.5}$. The caption’s teaching: a STEEPER BASE gives a STEEPER CURVE in BOTH directions — base $8$ climbs fastest on the right and collapses fastest on the left, base $0.2$ falls fastest on the right and climbs fastest on the left — and every legal base, growth or decay, passes through the one shared point.', svg: familyPortraitSvg() },
     { kind: 'para', text: 'Reading the portrait honestly: the three growth curves leave $(0, 1)$ at different steepnesses — $8^{x}$ steepest, then $5^{x}$, then $3^{x}$ — and the two decay curves fall in the same order of steepness, $0.2^{x}$ fastest. That is the steeper-base principle: the exponent laws give $(a^{k})^{x} = a^{kx}$, so a base that is a POWER of another is a horizontally SCALED copy of it — $8^{x} = 2^{3x}$ is the base-$2$ curve squeezed to one third of the width, hence three times steeper in both directions. One shared point, two behaviours, steepness inherited from the base: the whole qualitative theory of the family is on this single figure.' },
@@ -1168,7 +1168,7 @@ function eLadder92Svg(): string {
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${AXIS_X - 10}" y="${ly}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">${v === 2.7 ? '2.7' : v === 2.8 ? '2.8' : v}</text>`
 
   return `<svg viewBox="0 0 720 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The e-ladder. A vertical value axis runs from 0 to 3, and five amber bars show one plus one over m, all raised to the m, at m equals 1, 10, 100, 1000 and one million, with heights 2.000000, 2.593742, 2.704814, 2.716924 and 2.718280 — each bar labelled with its six-decimal value. A shaded band between the gridlines 2.7 and 2.8 contains the three tallest bar tops, and a dashed orange e-line at e equals 2.718281828 runs just above the last bar, which already meets it to the pixel. The footer notes the climb of the ladder and that the last bar is visually indistinguishable from the limit.">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the e-ladder: (1 + 1/m)^m climbs toward e = 2.718281828…</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the e-ladder: (1 + 1/m)ᵐ climbs toward e = 2.718281828…</text>
   <rect x="${AXIS_X}" y="${f(py(2.8))}" width="590" height="${f(py(2.7) - py(2.8))}" fill="#fef3c7"/>
   <line x1="${AXIS_X}" y1="${f(py(2.7))}" x2="690" y2="${f(py(2.7))}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>
   <line x1="${AXIS_X}" y1="${f(py(2.8))}" x2="690" y2="${f(py(2.8))}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>
@@ -1392,7 +1392,7 @@ export const lesson92: Lesson = {
   title: 'Logarithms: the Inverse Machine',
   concepts: [
     'the logarithm: the exponent read backwards',
-    'the definition pair log_a y = x iff a^x = y',
+    'the definition pair log_a y = x iff aˣ = y',
     'the two inverse identities',
     'the mirror law and the vertical asymptote x = 0',
     'the base-symmetry law log_{1/a} x = −log_a x',
@@ -1521,7 +1521,7 @@ export const lesson92: Lesson = {
     { kind: 'callout', tone: 'theorem', title: 'The sign law', text: 'For a base $a > 1$: $\\log_a x > 0$ if and only if $x > 1$; for a base $0 < a < 1$: $\\log_a x > 0$ if and only if $0 < x < 1$. Equivalently: at a base above one, the logarithm is positive exactly on the far side of $1$; at a base below one, exactly on the near side. Positivity of a logarithm is never a mystery — it is a statement about where the argument sits relative to $1$, read through the direction in which that base\'s exponential moves.' },
     { kind: 'derivation', title: 'The sign law, proved from monotonicity', statement: 'For every legal base $a$ and every $x > 0$: $\\log_a x > 0 \\iff x > 1$ when $a > 1$, and $\\log_a x > 0 \\iff 0 < x < 1$ when $0 < a < 1$.', steps: [
       { label: 'Unfold the logarithm', formula: 's = \\log_a x \\iff x = a^s', explanation: 'the definition pair restated: the sign question about $\\log_a x$ is a comparison question about $a^s$ versus the anchor value $a^0 = 1$.' },
-      { label: 'Case a > 1: compare with a^0', formula: 'a > 1: \\quad s > 0 \\iff a^s > a^0 = 1', explanation: 'lesson 9.1\'s monotonicity law: at a base above one the exponential is strictly increasing, so a bigger exponent gives a bigger value — positivity of the exponent is exactly the statement $x = a^s > 1$.' },
+      { label: 'Case a > 1: compare with a⁰', formula: 'a > 1: \\quad s > 0 \\iff a^s > a^0 = 1', explanation: 'lesson 9.1\'s monotonicity law: at a base above one the exponential is strictly increasing, so a bigger exponent gives a bigger value — positivity of the exponent is exactly the statement $x = a^s > 1$.' },
       { label: 'Case 0 < a < 1: the flipped comparison', formula: '0 < a < 1: \\quad s > 0 \\iff a^s < a^0 = 1', explanation: 'the same monotonicity law, decreasing branch: at a base below one the exponential FALLS as the exponent grows, so a positive exponent lands the value strictly below $1$ — and $x = a^s$ below $1$ forces $s$ positive.' },
       { label: 'Collect both rows', formula: 'a > 1: \\; \\log_a x > 0 \\iff x > 1; \\qquad 0 < a < 1: \\; \\log_a x > 0 \\iff 0 < x < 1', explanation: 'the two cases assemble into the theorem as stated — four quadrants in all, of which the next Illustration samples one value from each.' },
     ], result: 'the sign law: at a base above one, positive logarithm means argument past $1$; at a base below one, positive logarithm means argument between $0$ and $1$' },
@@ -1681,7 +1681,7 @@ export const lesson92: Lesson = {
           'Now, suppose $\\log_3 10 = \\tfrac{p}{q}$. The definition pair turns this into $3^{p/q} = 10$, and raising to the power $q$ gives $3^p = 10^q$ — an equation between whole numbers.',
           'So, count prime factors: the left side is built from the single prime $3$; the right side $10^q = 2^q 5^q$ owns the two primes $2$ and $5$ — by unique factorisation (the arithmetic shelf\'s theorem) the equality is impossible, since the two sides do not even share a prime.',
           'Hence no fraction pins $\\log_3 10$: it is irrational. The engine confirms no coincidence $3^p = 10^q$ for any small pair $(p, q)$ — exactly as the factorisation argument demands.',
-        ], answer: 'log₃ 10 is irrational (3^p = 10^q contradicts unique factorisation: primes 3 vs 2·5)' },
+        ], answer: 'log₃ 10 is irrational ($3^p = 10^q$ contradicts unique factorisation: primes 3 vs 2·5)' },
       ] },
       { level: 'L4', questions: [
         { q: 'Solve $\\log_2(x + 7) = 4 - x$, proving the solution unique.', solution: [
@@ -1744,7 +1744,7 @@ export const lesson92: Lesson = {
           'So, read at base $a$: the definition pair gives $-t = \\log_a x$; combining with step 1, $\\log_{1/a} x = t = -\\log_a x$ — the base-flip is exactly a sign-flip, for every $x > 0$.',
           'Now, verify: $\\log_{0.5} 8 = -3$ (for $0.5^{-3} = 2^3 = 8$) and $-\\log_2 8 = -3$ — agree; $\\log_{1/3} 81 = -4$ (for $(\\tfrac{1}{3})^{-4} = 3^4 = 81$) and $-\\log_3 81 = -4$ — agree; the engine confirms both to $10^{-12}$.',
           'Hence $\\log_{1/a} x = -\\log_a x$ on all of $(0, \\infty)$, both witnesses exact — and the falling curves of the base-family figure are this law made visible.',
-        ], answer: 'proved from (1/a)^t = a^{−t}; witnesses log_{0.5} 8 = −3 = −log₂ 8 and log_{1/3} 81 = −4 = −log₃ 81' },
+        ], answer: 'proved from (1/a)ᵗ = a⁻ᵗ; witnesses log_{0.5} 8 = −3 = −log₂ 8 and log_{1/3} 81 = −4 = −log₃ 81' },
       ] },
     ] },
   ],
@@ -1977,8 +1977,8 @@ function baseDial93Svg(): string {
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${AXIS_X - 10}" y="${f(py(v) + 4)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${txt}</text>`
 
   return `<svg viewBox="0 0 720 402" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The base dial. A vertical value axis runs from minus 3 to 6 with a horizontal zero line. Four bars show the logarithm of the fixed argument 64 at four bases: at base 2 the bar stands at 6; at base 4, which is 2 squared, at 3; at base 16, which is 2 to the fourth, at 1.5; and at base 0.25, which is 2 to the minus two, the bar hangs below the zero line at minus 3. Each bar carries its dial label b equals 1, 2, 4 or minus 2, and the axis is ticked at 6, 3, 1.5, 0 and minus 3. The footer states that the argument never moves while the base exponent dial divides the logarithm: the logarithm of 64 at base 2 to the b equals 6 over b, the base law in one picture.">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the base dial: log_(2^b) 64 = 6/b — the argument stays put, the dial turns</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="688" y="44" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="end">log_(2^b) 64 = 6/b</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the base dial: log_(2ᵇ) 64 = 6/b — the argument stays put, the dial turns</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="688" y="44" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="end">log_(2ᵇ) 64 = 6/b</text>
   <line x1="${AXIS_X}" y1="344" x2="${AXIS_X}" y2="60" stroke="#16a34a" stroke-width="2"/>
   <path d="M ${AXIS_X} 60 l -5 12 h 10 z" fill="#16a34a"/>
   <line x1="${AXIS_X}" y1="${BASE_Y}" x2="684" y2="${BASE_Y}" stroke="#16a34a" stroke-width="2"/>
@@ -1987,7 +1987,7 @@ function baseDial93Svg(): string {
   ${bars}
   <line x1="80" y1="356" x2="640" y2="356" stroke="#fcd34d" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="372" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the argument 64 never moves — turning the base's exponent dial b = 1, 2, 4, −2 reads 6, 3, 1.5, −3</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="388" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the base law log_(a^b) m = (1/b) log_a m: squaring the base halves the log; a below-one base flips its sign</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="388" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the base law log_(aᵇ) m = (1/b) log_a m: squaring the base halves the log; a below-one base flips its sign</text>
 </svg>`
 }
 
@@ -2122,7 +2122,7 @@ export const lesson93: Lesson = {
   title: 'The Laws of Logarithms and the Change of Base',
   concepts: [
     'the three cardinal laws, derived from the exponent laws they mirror',
-    'the base law log_(a^b) m = (1/b) log_a m and its combined form',
+    'the base law log_(aᵇ) m = (1/b) log_a m and its combined form',
     'the change-of-base law log_a m = log_b m / log_b a',
     'the reciprocal law log_a m = 1/log_m a and the order flip',
     'the telescoping chain of consecutive-base logarithms',
@@ -2443,7 +2443,7 @@ export const lesson93: Lesson = {
           'Now, conclude: the logarithm at the legal base $b$ is one-one, so equal logarithms certify equal numbers: $a^{\\log_b c} = c^{\\log_b a}$ — proved.',
           'Apply at $(a, b, c) = (2, 3, 5)$: $2^{\\log_3 5} = 5^{\\log_3 2}$ — the two expressions are EQUAL, not merely close; the engine pins both at $2.7606$ (4 dp) with difference below $10^{-15}$.',
           'Hence the identity holds, and the pair $2^{\\log_3 5}$ and $5^{\\log_3 2}$ are the same number — the base and the exponent trade places inside a power without changing its value.',
-        ], answer: 'proved; 2^{log₃ 5} = 5^{log₃ 2} ≈ 2.7606 (difference below 10⁻¹⁵)' },
+        ], answer: 'proved; $2^{\log_3 5} = 5^{\log_3 2} \approx 2.7606$ (difference below 10⁻¹⁵)' },
         { q: 'Prove $\\tfrac{1}{\\log_2 n} + \\tfrac{1}{\\log_3 n} + \\tfrac{1}{\\log_7 n} = \\tfrac{1}{\\log_{42} n}$ for $n > 1$, and verify at $n = 5$ (values to 7 dp).', solution: [
           'Flip each term by the reciprocal law: $\\tfrac{1}{\\log_2 n} = \\log_n 2$, and likewise $\\log_n 3$ and $\\log_n 7$ — three upside-down logarithms become three ordinary ones at the common base $n$.',
           'So, fuse by the product law: $\\log_n 2 + \\log_n 3 + \\log_n 7 = \\log_n(2 \\cdot 3 \\cdot 7) = \\log_n 42$.',
@@ -2474,7 +2474,7 @@ export const lesson93: Lesson = {
           'So, the survivors: numerator $\\log(n+1)$ from the last factor, denominator $\\log 2$ from the first: the product is $\\tfrac{\\log(n+1)}{\\log 2} = \\log_2(n+1)$ — first base, last argument.',
           'Verify at $n = 9$: the product $\\log_2 3 \\cdot \\log_3 4 \\cdots \\log_9 10$ telescopes to $\\log_2 10 = 3.3219281$ (engine, 7 dp; and the formula swept green for every $n = 2, \\ldots, 20$).',
           'Hence $\\prod_{k=2}^{n} \\log_k(k+1) = \\log_2(n+1)$ — the telescoping collapse in general form, with the lesson\'s six-factor chain as the instance at $n = 8$ (there shifted one base up, ending at $\\log_3 9 = 2$).',
-        ], answer: '∏_{k=2}^{n} log_k(k+1) = log₂(n+1); at n = 9 the value is log₂ 10 = 3.3219281' },
+        ], answer: '$\prod_{k=2}^{n} \log_k(k+1) = \log_2(n+1)$; at n = 9 the value is log₂ 10 = 3.3219281' },
       ] },
     ] },
   ],
@@ -2781,7 +2781,7 @@ function solBandL4c94Svg(): string {
   }
   return `<svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The answer band for log base zero point two five of x minus one greater than minus two. The number line runs from minus two to nineteen; the answer band from one to seventeen is shaded amber, walled by a teal domain wall at x equals one and an orange strict wall at x equals seventeen, with the label the answer band from one to seventeen above it. The witness point x equals five is marked inside the band with the note log base one quarter of four equals minus one which is greater than minus two; a point at x equals eighteen is an orange cross outside the band, labelled outside. The footer notes that x equals seventeen itself gives equality and is excluded by the strict sign.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the court for log₀.₂₅(x − 1) &gt; −2: the answer band (1, 17)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">base 0.25 &lt; 1 flips the read to x − 1 &lt; (1/4)^(−2) = 16; the domain keeps x &gt; 1; 17 itself gives equality and is excluded</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">base 0.25 &lt; 1 flips the read to x − 1 &lt; (1/4)⁻² = 16; the domain keeps x &gt; 1; 17 itself gives equality and is excluded</text>
   <rect x="${f(px(1))}" y="96" width="${f(px(17) - px(1))}" height="40" fill="#fef3c7"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${f((px(1) + px(17)) / 2)}" y="88" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">the answer band (1, 17)</text>
   <line x1="${f(px(1))}" y1="84" x2="${f(px(1))}" y2="148" stroke="#0d9488" stroke-width="1.8"/>
@@ -3155,7 +3155,7 @@ export const lesson94: Lesson = {
           'Now, exponentiate: $x = 3^{5/3}$, which the engine pins as $6.2402515 \\approx 6.2403$.',
           'Check: $\\log_3(3^{5/3}) = \\tfrac{5}{3}$ and $\\log_9(3^{5/3}) = \\tfrac{5}{6}$; the sum is $\\tfrac{5}{3} + \\tfrac{5}{6} = \\tfrac{5}{2}$ exactly, and the domain $x > 0$ is clear.',
           'Hence $x = 3^{5/3} \\approx 6.2403$.',
-        ], answer: 'x = 3^(5/3) ≈ 6.2403' },
+        ], answer: '$x = 3^{5/3} \approx 6.2403$' },
       ] },
       { level: 'L3', questions: [
         { q: 'Solve $\\log_{10}(3 - x) = 2\\log_{10}(x + 2)$, showing the domain court in full.', solution: [
@@ -4072,7 +4072,7 @@ function antilogMirrorSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${outL.x + chipW / 2}" y="${outL.y + 24}" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">3.6747</text>
   <line x1="${MX}" y1="140" x2="${MX}" y2="270" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MX}" y="190" font-size="10" font-weight="800" fill="#0f766e" text-anchor="middle">the identity</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MX}" y="214" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">10^(log n) = n</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MX}" y="214" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">antilog(log n) = n</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${MX}" y="248" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">both ways</text>
   <rect x="${AB.x}" y="${AB.y}" width="${AB.w}" height="${AB.h}" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${AB.x + AB.w / 2}" y="${AB.y + 26}" font-size="11" font-weight="800" fill="#0d9488" text-anchor="middle">THE ANTILOG TABLE</text>
@@ -4092,7 +4092,7 @@ function antilogMirrorSvg(): string {
   <line x1="24" y1="344" x2="696" y2="344" stroke="#fcd34d" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="368" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the .3296 family rides the same mirror: log 2136 = 3.3296, antilog 3.3296 = 2136</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="390" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">log 2.136 = 0.3296, antilog 0.3296 = 2.136 — the digits 2·1·3·6 never change</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 8}" font-size="9.5" font-weight="600" fill="#0d9488" text-anchor="middle">engine: 10^3.3296 = 2135.9939 → 2136; 10^0.3296 = 2.1359939 → 2.136 (both four-figure landings)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="${H - 8}" font-size="9.5" font-weight="600" fill="#0d9488" text-anchor="middle">engine: antilog 3.3296 = 2135.9939 → 2136; antilog 0.3296 = 2.1359939 → 2.136 (both four-figure landings)</text>
 </svg>`
 }
 
@@ -4243,7 +4243,7 @@ function charFanSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="172" font-size="10" font-weight="700" fill="#65a30d">the digits 2·1·3·6</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="190" font-size="10" font-weight="700" fill="#65a30d">never change —</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="208" font-size="10" font-weight="700" fill="#65a30d">only the point moves</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="230" font-size="9.5" font-weight="600" fill="#0f766e">engine: 10^0.3296 = 2.1359939</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="230" font-size="9.5" font-weight="600" fill="#0f766e">engine: antilog 0.3296 = 2.1359939</text>
 </svg>`
 }
 
@@ -4264,7 +4264,7 @@ function doublingLadderSvg(): string {
   const x15 = vx(0.3178)
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The log ladder for five percent growth. A horizontal rail of logarithm values runs from 0.29 to 0.33. An amber window brackets the stretch from 14 log 1.05 equals 0.2967 to 15 log 1.05 equals 0.3178, and inside it sits the green target dot at log 2 equals 0.3010, the doubling threshold. Below the 0.2967 mark: 1.05 to the fourteenth equals 1.9799, less than 2. Below the 0.3178 mark: 1.05 to the fifteenth equals 2.0789, greater than 2. The conclusion line reads the threshold sits inside the window, so the fifteenth period is the first to pass double. The engine note reads 1.05 to the fourteenth equals 1.9799316 and 1.05 to the fifteenth equals 2.0789282.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the log ladder at 5% per period: 14 log 1.05 &lt; log 2 &lt; 15 log 1.05</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="60" font-size="9.5" font-weight="600" fill="#0d9488" text-anchor="end">engine: 1.05^14 = 1.9799316, 1.05^15 = 2.0789282</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="60" font-size="9.5" font-weight="600" fill="#0d9488" text-anchor="end">engine: 1.05¹⁴ = 1.9799316, 1.05¹⁵ = 2.0789282</text>
   <rect x="${x14.toFixed(1)}" y="92" width="${(x15 - x14).toFixed(1)}" height="56" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" rx="4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${((x14 + x15) / 2).toFixed(1)}" y="164" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">the bracket window (0.2967 → 0.3178)</text>
   <line x1="${RX0}" y1="${railY}" x2="${RX1}" y2="${railY}" stroke="#16a34a" stroke-width="2"/>
@@ -4272,11 +4272,11 @@ function doublingLadderSvg(): string {
   <line x1="${x14.toFixed(1)}" y1="${railY - 7}" x2="${x14.toFixed(1)}" y2="${railY + 7}" stroke="#d97706" stroke-width="2"/>
   <circle cx="${x14.toFixed(1)}" cy="${railY}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x14.toFixed(1)}" y="186" font-size="10" font-weight="800" fill="#d97706" text-anchor="middle">14 log 1.05 = 0.2967</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x14.toFixed(1)}" y="204" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">1.05^14 = 1.9799 &lt; 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x14.toFixed(1)}" y="204" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">1.05¹⁴ = 1.9799 &lt; 2</text>
   <line x1="${x15.toFixed(1)}" y1="${railY - 7}" x2="${x15.toFixed(1)}" y2="${railY + 7}" stroke="#d97706" stroke-width="2"/>
   <circle cx="${x15.toFixed(1)}" cy="${railY}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x15.toFixed(1)}" y="186" font-size="10" font-weight="800" fill="#d97706" text-anchor="middle">15 log 1.05 = 0.3178</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x15.toFixed(1)}" y="204" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">1.05^15 = 2.0789 &gt; 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x15.toFixed(1)}" y="204" font-size="9.5" font-weight="600" fill="#65a30d" text-anchor="middle">1.05¹⁵ = 2.0789 &gt; 2</text>
   <line x1="${xLog2.toFixed(1)}" y1="${railY - 8}" x2="${xLog2.toFixed(1)}" y2="${railY - 26}" stroke="#166534" stroke-width="1.6" stroke-dasharray="4 3"/>
   <circle cx="${xLog2.toFixed(1)}" cy="${railY}" r="6.5" fill="#16a34a" stroke="#166534" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xLog2.toFixed(1)}" y="86" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">log 2 = 0.3010 — the doubling threshold</text>
@@ -4304,12 +4304,12 @@ export const lesson96: Lesson = {
     'four-figure precision and its honest limits',
   ],
   objectives: [
-    'Split any positive number as n = m × 10^p and read log n = p + log m: the integral part p — the characteristic — by inspection, the fractional part — the mantissa — from the significant digits.',
+    'Split any positive number as n = m × 10ᵖ and read log n = p + log m: the integral part p — the characteristic — by inspection, the fractional part — the mantissa — from the significant digits.',
     'Apply both inspection rules: for n at least 1 the characteristic is one less than the digit count left of the decimal point; for n between 0 and 1 it is negative, with magnitude one more than the zero count after the point.',
     'Use bar notation correctly: log 0.023 = 2̄.36173 means −2 + 0.36173, never −2.36173 — and evaluate a bar-form logarithm as a single number.',
     'Look up a four-figure mantissa through the row of the first two digits, the column of the third, and the mean difference of the fourth — and audit the last-place gap against the engine.',
     'Run the five-step antilogarithm method, including the Step-I normalization of a negative decimal part (−2.5983 = 3̄.4017), to recover a number from its logarithm.',
-    'Put the tables to work: multiplication, division, powers and roots, compound growth, and the digits-count craft (the number of digits in 2^64 read from 64 log 2).',
+    'Put the tables to work: multiplication, division, powers and roots, compound growth, and the digits-count craft (the number of digits in 2⁶⁴ read from 64 log 2).',
     'State the honest precision of a four-figure table: the route lands within about one unit of the correctly rounded value, and the gap is a design property, never a mistake.',
   ],
   prerequisites: [
@@ -4355,7 +4355,7 @@ export const lesson96: Lesson = {
       'Check the two columns against each other: $3 = 3$, $2 = 2$, $0 = 0$, $-1 = -1$, $-4 = -4$, $1 = 1$ — the exponent read and the inspection read agree on all six rows, which is exactly what the theorem below proves must happen.',
       'Hence the roster is banked: characteristic by inspection, mantissa by table, and the engine\'s floor check $\\lfloor \\log_{10} n \\rfloor$ confirms every row ($\\log 4728 = 3.6746775$ down to $\\log 0.0004728 = -3.3253225$, characteristics $3$ to $-4$).',
     ] },
-    { kind: 'derivation', title: 'Theorem: the two characteristic rules and the mantissa invariance', statement: 'For a positive number n written in the standard form n = m × 10^p with 1 ≤ m < 10: (i) if n ≥ 1 with k digits left of the decimal point, the characteristic of log n is k − 1; (ii) if 0 < n < 1 with z zeros between the point and the first nonzero digit, the characteristic is −(z + 1); and (iii) multiplying n by any power of ten moves the characteristic alone — the mantissa is a function of the significant digits only.', steps: [
+    { kind: 'derivation', title: 'Theorem: the two characteristic rules and the mantissa invariance', statement: 'For a positive number n written in the standard form n = m × 10ᵖ with 1 ≤ m < 10: (i) if n ≥ 1 with k digits left of the decimal point, the characteristic of log n is k − 1; (ii) if 0 < n < 1 with z zeros between the point and the first nonzero digit, the characteristic is −(z + 1); and (iii) multiplying n by any power of ten moves the characteristic alone — the mantissa is a function of the significant digits only.', steps: [
       { label: 'The split', formula: 'n = m \\times 10^{p}, \\quad \\log_{10} n = \\log_{10} m + p', explanation: 'Every positive number admits this form: slide the decimal point until one nonzero digit stands left of it, and the count of slides is $p$. The product law of lesson 9.3 does the rest, with $\\log 10 = 1$.' },
       { label: 'The mantissa is boxed into a fraction', formula: '1 \\leq m < 10 \\;\\Rightarrow\\; 0 \\leq \\log_{10} m < 1', explanation: 'The base-10 logarithm is strictly increasing (its base exceeds 1), so the bounds on $m$ transport to bounds on $\\log m$: a number in $[0, 1)$. Hence $\\log n$ really is an integer plus a proper fraction — the integer is the characteristic, the fraction the mantissa, and no other split is possible.' },
       { label: 'Rule one: the digit count', formula: '10^{k-1} \\leq n < 10^{k} \\;\\Rightarrow\\; k-1 \\leq \\log_{10} n < k', explanation: 'A number with exactly $k$ digits left of the point is at least $10^{k-1}$ (the smallest $k$-digit number) and strictly less than $10^{k}$ (one past the largest). Logs (increasing) give $k - 1 \\leq \\log n < k$, and the only integer in that half-open interval is $k - 1$: the characteristic, one less than the digit count.' },
@@ -4466,7 +4466,7 @@ export const lesson96: Lesson = {
       'Hence $4.72 \\times 213.6 \\approx 1008$ by the four-figure route.',
       'Audit: the engine\'s exact product is $1008.192$ — the route lands within $0.1$ of it, a gap of about $0.01\\%$: the product law cashed at four-figure precision, and both values agree on the four significant figures.',
     ] },
-    { kind: 'example', title: 'How many digits does 2^64 have? Run the same craft on 3^40', steps: [
+    { kind: 'example', title: 'How many digits does 2⁶⁴ have? Run the same craft on 3⁴⁰', steps: [
       'Set up: the digit count of $N$ is $\\lfloor \\log_{10} N \\rfloor + 1$ — lesson 9.5\'s bridge, now run through the tables. For $2^{64}$: $\\log 2^{64} = 64 \\log 2 = 64 \\times 0.3010300 = 19.2659197 \\approx 19.2659$.',
       'So, read the characteristic: $19$ — and the digit count is characteristic plus one: $19 + 1 = 20$ digits.',
       'Check against the integer itself: the engine expands $2^{64} = 18446744073709551616$ — exactly twenty digits, the floor law verified on the number.',
@@ -4774,7 +4774,7 @@ function familyPortrait9RSvg(): string {
   // six stations along the line, in teaching order
   const stX = [190, 270, 350, 430, 510, 590]
   const stations = [
-    { name: '9.1 · the family', sub: 'one-one machine · 2^√2 = 2.6651', below: true },
+    { name: '9.1 · the family', sub: 'one-one machine · the √2 power of 2 = 2.6651', below: true },
     { name: '9.2 · the inverse', sub: 'undo · log_(2√2) 128 = 14/3', below: false },
     { name: '9.3 · the laws', sub: 'laws · the chain = 2', below: true },
     { name: '9.4 · the equations', sub: 'craft · x = (−3+√13)/2', below: false },
@@ -5176,13 +5176,13 @@ export const lesson9R: Lesson = {
           'Now, equate exponents (licensed by strict monotonicity): $x + 1 = 4 - 2x$, so $3x = 3$.',
           'Check: at $x = 1$ both sides read $25$ — the engine’s substitution confirms it exactly.',
           'Hence $x = 1$ — a one-line craft the hall prices every year in exactly this costume.',
-        ], answer: 'x = 1 (5^{x+1} = 5^{4−2x} ⟹ 3x = 3)' },
+        ], answer: 'x = 1 (5ˣ⁺¹ = 5⁴⁻²ˣ ⟹ 3x = 3)' },
         { q: 'For $e^{x}$ at $x = 0.2$: (i) write the first three partial sums of the series; (ii) compare them with the engine value of $e^{0.2}$.', solution: [
           'Set up, the exponential series of 9.5: $e^{x} = 1 + x + \\tfrac{x^{2}}{2!} + \\tfrac{x^{3}}{3!} + \\cdots$.',
           'So, the partials at $x = 0.2$: one term gives $1$; two terms give $1 + 0.2 = 1.2$; three terms give $1.2 + 0.02 = 1.22$, since $\\tfrac{0.2^{2}}{2} = 0.02$.',
           'Now, the engine value: $e^{0.2} = 1.2214$ to four places — the third partial already holds the first two decimals and misses the third by $0.0014$.',
           'Hence the partials read $1,\\; 1.2,\\; 1.22$ against the truth $1.2214$: the series pays for itself fast exactly when $x$ is small — which is why the fast series of 9.5 ran at $x = \\tfrac{1}{3}$ and never at $x = 1$.',
-        ], answer: 'partials 1, 1.2, 1.22; e^{0.2} = 1.2214 (engine) — the third partial holds two decimals' },
+        ], answer: 'partials 1, 1.2, 1.22; $e^{0.2} = 1.2214$ (engine) — the third partial holds two decimals' },
       ] },
       { level: 'L3', questions: [
         { q: 'Evaluate the chain $(\\log_{4} 5)(\\log_{5} 6)(\\log_{6} 7)$, and reconcile the answer with the change of base.', solution: [
@@ -5267,7 +5267,7 @@ export const lesson9R: Lesson = {
           'Run it on $2^{100}$: $\\log 2^{100} = 100 \\times 0.3010300 = 30.10300$, so $\\lfloor 30.103 \\rfloor + 1 = 31$ digits.',
           'Check, the engine: $2^{100} = 1267650600228229401496703205376$ — a thirty-one-digit integer, counted exactly as the law claims; the engine also ran the law on $10^{k}$ for $k = 0, \\ldots, 5$ and it held at every seat.',
           'Hence $\\operatorname{digits}(N) = \\lfloor \\log_{10} N \\rfloor + 1$ for every positive integer $N$, and $2^{100}$ has $31$ digits — the theorem this review’s audit chain priced on $3^{40}$ and the bench prices again on the biggest power of two it owns.',
-        ], answer: 'proved: 10^k ≤ N < 10^{k+1} ⟹ k ≤ log N < k+1 ⟹ floor(log N) = k; 2¹⁰⁰ = 1267650600228229401496703205376 — 31 digits' },
+        ], answer: 'proved: 10ᵏ ≤ N < 10ᵏ⁺¹ ⟹ k ≤ log N < k+1 ⟹ floor(log N) = k; 2¹⁰⁰ = 1267650600228229401496703205376 — 31 digits' },
         { q: 'The capstone, in one paragraph: name the single property that every step of the chapter cashed, and price it on the two witnesses — the unique root of $\\log_{2}(x+2) = 4 - x$, and the digit count of $2^{64}$.', solution: [
           'Set up the claim: the property is STRICT MONOTONICITY — 9.1 proved $a^{x}$ strictly monotone (increasing for $a > 1$, decreasing for $0 < a < 1$), and everything the chapter built afterwards cashed that one fact.',
           'So, trace the cashings: monotone implies ONE-ONE, so the inverse exists — that is 9.2’s logarithm; one-one-ness makes the LAWS of 9.3 safe to derive, each law reading the definition pair on a unique exponent; the rising-versus-falling shape gives 9.4 its uniqueness certificate; the squeeze of 9.1 and every ordering of 9.3 ride the comparison law; and the series of 9.5 converge to values the tables of 9.6 then price — the tables work only because $a^{x}$ never repeats a value.',

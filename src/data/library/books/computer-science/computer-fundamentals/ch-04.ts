@@ -1183,11 +1183,11 @@ function cf42MooreLadderSvg(): string {
   const barW = 66
   const bars = [
     { yr: '1971', val: 2300, lab: '2,300', tag: 'the 4004', star: false },
-    { yr: '1981', val: 73600, lab: '73,600', tag: 'x 2^5', star: false },
-    { yr: '1991', val: 2355200, lab: '2,355,200', tag: 'x 2^10', star: false },
-    { yr: '2001', val: 75366400, lab: '75,366,400', tag: 'x 2^15', star: false },
-    { yr: '2011', val: 2411724800, lab: '2,411,724,800', tag: 'x 2^20', star: false },
-    { yr: '2023', val: 154350387200, lab: '154,350,387,200', tag: '2^26 predicted', star: true },
+    { yr: '1981', val: 73600, lab: '73,600', tag: 'x 2⁵', star: false },
+    { yr: '1991', val: 2355200, lab: '2,355,200', tag: 'x 2¹⁰', star: false },
+    { yr: '2001', val: 75366400, lab: '75,366,400', tag: 'x 2¹⁵', star: false },
+    { yr: '2011', val: 2411724800, lab: '2,411,724,800', tag: 'x 2²⁰', star: false },
+    { yr: '2023', val: 154350387200, lab: '154,350,387,200', tag: '2²⁶ predicted', star: true },
     { yr: '2023', val: 134000000000, lab: '134,000,000,000', tag: 'M2 Ultra actual', star: false },
   ]
   for (let i = 0; i < bars.length; i++) {
@@ -1318,11 +1318,11 @@ function cf42SolMooreStairsSvg(): string {
   const barW = 64
   const steps = [
     { yr: '1971', val: 2300, lab: '2,300', tag: 'start' },
-    { yr: '1981', val: 73600, lab: '73,600', tag: 'x 2^5' },
-    { yr: '1991', val: 2355200, lab: '2,355,200', tag: 'x 2^10' },
-    { yr: '2001', val: 75366400, lab: '75,366,400', tag: 'x 2^15' },
-    { yr: '2011', val: 2411724800, lab: '2.41 billion', tag: 'x 2^20' },
-    { yr: '2021', val: 77175193600, lab: '77.18 billion', tag: 'x 2^25' },
+    { yr: '1981', val: 73600, lab: '73,600', tag: 'x 2⁵' },
+    { yr: '1991', val: 2355200, lab: '2,355,200', tag: 'x 2¹⁰' },
+    { yr: '2001', val: 75366400, lab: '75,366,400', tag: 'x 2¹⁵' },
+    { yr: '2011', val: 2411724800, lab: '2.41 billion', tag: 'x 2²⁰' },
+    { yr: '2021', val: 77175193600, lab: '77.18 billion', tag: 'x 2²⁵' },
   ]
   for (let i = 0; i < steps.length; i++) {
     const st = steps[i]
@@ -1337,7 +1337,7 @@ function cf42SolMooreStairsSvg(): string {
   s.push(`<line x1="40" y1="${base}" x2="520" y2="${base}" stroke="${c42.ink}" stroke-width="2"/>`)
   s.push(cf42T(W / 2, 372, 9, c42.tealInk, 'middle', 'each ten-year step is five doublings - two years a doubling, as revised in 1975'))
   s.push(`<rect x="40" y="380" width="480" height="32" rx="8" fill="${c42.panelB}" stroke="${c42.conn}" stroke-width="2"/>`)
-  s.push(cf42T(W / 2, 400, 9.5, c42.ink, 'middle', 'the 2021 rung: 2,300 x 2^25 = 77,175,193,600 - one rung below the 2023 pin', true))
+  s.push(cf42T(W / 2, 400, 9.5, c42.ink, 'middle', 'the 2021 rung: 2,300 x 2²⁵ = 77,175,193,600 - one rung below the 2023 pin', true))
   s.push('</svg>')
   return s.join('')
 }
@@ -1567,9 +1567,9 @@ export const lesson42: Lesson = {
       { term: "Moore's law", def: 'Gordon Moore\'s observation, printed 19 April 1965 in Electronics and revised in 1975: transistor counts double about every two years - an engineering trend, not a law of physics.' },
       { term: 'gigahertz race', def: 'the sprint to 1 GHz: AMD Athlon first on 6 March 2000, Intel two days later - ended by the power-and-heat wall, answered in May 2005 by the dual-core month.' },
     ] },
-    { kind: 'formula', name: 'Cycle period (the beat)', latex: 'T = \\frac{1}{f}', note: '1 GHz = 10^9 cycles/s gives a 1 ns beat; 5 GHz gives 0.2 ns; the 4004\'s 740 kHz gives 1.3513514 microseconds.' },
+    { kind: 'formula', name: 'Cycle period (the beat)', latex: 'T = \\frac{1}{f}', note: '1 GHz = 10⁹ cycles/s gives a 1 ns beat; 5 GHz gives 0.2 ns; the 4004\'s 740 kHz gives 1.3513514 microseconds.' },
     { kind: 'formula', name: 'Clock ratios against the 4004', latex: '\\frac{5 \\times 10^{9}}{740{,}000} = 6756.7568,\\quad \\frac{10^{9}}{740{,}000} = 1351.3514', note: 'a 5 GHz core makes 6756.7568 beats inside one 4004 beat; the 1 GHz milestone machine makes 1351.3514.' },
-    { kind: 'formula', name: "Moore's law scaling", latex: 'N(y\') = N(y) \\times 2^{(y\' - y)/2}', note: 'doubling every two years, the 1975 revision: 2,300 in 1971 gives 2,300 x 2^26 = 154,350,387,200 for 2023.' },
+    { kind: 'formula', name: "Moore's law scaling", latex: 'N(y\') = N(y) \\times 2^{(y\' - y)/2}', note: 'doubling every two years, the 1975 revision: 2,300 in 1971 gives 2,300 x 2²⁶ = 154,350,387,200 for 2023.' },
     { kind: 'formula', name: 'Summed beat-time', latex: '\\text{summed GHz} = \\text{cores} \\times \\text{clock}', note: '4 x 3 = 12 GHz, 2 x 3 = 6 GHz, 8 x 2.4 = 19.2 GHz - at most, and only for work that divides.' },
     { kind: 'formula', name: 'Prediction against actual', latex: '\\frac{154{,}350{,}387{,}200}{134 \\times 10^{9}} = 1.151869', note: 'the Moore prediction for 2023 over the M2 Ultra actual: 15.186856 percent above after 52 years.' },
     { kind: 'quiz', title: 'Check yourself — five questions, one correct option each', items: [
@@ -1717,7 +1717,7 @@ export const lesson42: Lesson = {
             'Compute the power: $2^{10} = 1024$.',
             'Multiply the census: $2{,}300 \\times 1024 = 2{,}355{,}200$.',
           ],
-          answer: '2,300 x 2^10 = 2,355,200 transistors for 1991',
+          answer: '2,300 x 2¹⁰ = 2,355,200 transistors for 1991',
           figures: [
             { caption: 'The Moore staircase for this solution: the rungs from 1971 to 2021 at five doublings a decade, with the 1991 rung at 2,355,200 on the climb and the 2021 rung at 77,175,193,600 highlighted.', svg: cf42SolMooreStairsSvg() },
           ] },
@@ -1737,7 +1737,7 @@ export const lesson42: Lesson = {
             'Multiply: $2{,}300 \\times 33{,}554{,}432 = 77{,}175{,}193{,}600$ for 2021.',
             'Now, 2023 is one more doubling: $77{,}175{,}193{,}600 \\times 2 = 154{,}350{,}387{,}200$ - the 2023 pin, arrived at from below.',
           ],
-          answer: '2,300 x 2^25 = 77,175,193,600 for 2021; doubled, it gives the 154,350,387,200 pin' },
+          answer: '2,300 x 2²⁵ = 77,175,193,600 for 2021; doubled, it gives the 154,350,387,200 pin' },
         { q: 'The 2023 prediction is 154,350,387,200 and the M2 Ultra actual is 134 billion. Compute the ratio, the percentage overshoot, and the absolute difference.',
           solution: [
             'Take the ratio: $154{,}350{,}387{,}200 \\div 134{,}000{,}000{,}000 = 1.151869$ to six decimals.',
@@ -1756,7 +1756,7 @@ export const lesson42: Lesson = {
             'Divide the two forecasts: $2^{52} \\div 2^{26} = 2^{26} = 67{,}108{,}864$ times the biennial figure.',
             'Hence the 1975 revision was the difference between a forecast and a fantasy: sixty-seven million times, on one decision.',
           ],
-          answer: '10,358,279,142,952,140,800 predicted; exactly 2^26 = 67,108,864 times the revised prediction' },
+          answer: '10,358,279,142,952,140,800 predicted; exactly 2²⁶ = 67,108,864 times the revised prediction' },
         { q: 'Exam-style synthesis. Tell the dated story of the metronome from 1971 to 2005 with every pinned date and number, explain honestly why clocks flattened while cores multiplied, and close by computing how many 5 GHz beats fit inside one beat of the 4004.',
           solution: [
             'Open with the ancestor: the 4004, announced 15 November 1971, 2,300 transistors, clocked at 740 kHz - 740,000 cycles/s, a 1.3513514 microsecond beat.',
@@ -2382,7 +2382,7 @@ export const lesson43: Lesson = {
       ['IBM 350 disk (in the 305 RAMAC)', '1956', '50 spinning platters, about a ton', '3,750,000 bytes (5,000,000 x 6-bit characters)', 'slower than today’s platters - and the ton was part of the price'],
       ['Consumer HDD', 'today', 'spinning platters + travelling head', 'terabytes (hedged)', '10 ms seek'],
       ['Consumer SSD', 'today', 'flash, no moving parts', 'terabytes (hedged)', '150 μs random read'],
-      ['The DRAM warehouse', 'today', '1T1C cells, 64 ms refresh', '8 GiB class = 2^33 bytes', '100 ns'],
+      ['The DRAM warehouse', 'today', '1T1C cells, 64 ms refresh', '8 GiB class = 2³³ bytes', '100 ns'],
     ] },
     { kind: 'para', text: 'Flash storage — the SSD, the shelf’s newest cloth — closes the history with the honest direction of travel. It has NO moving parts: nothing spins, nothing travels, and its random read of 150 μs is 1,500 × the RAM wait but only 1/66.6667 of the platter’s seek. On the human ladder, flash moved one shelf of patience — from about 7.6 months to about three and a half days for one ask. One honest line on today’s sizes, hedged the way 3.1 taught: a terabyte is $10^{12}$ bytes in SI counting, and $1\\,\\text{TiB} = 2^{40} = 1{,}099{,}511{,}627{,}776$ bytes in binary counting — consumer SSDs and HDDs reach terabytes, RAM reaches tens of GiB, and the RATIOS of the census, not the absolute sizes, are what this chapter carries.' },
     { kind: 'example', title: 'Illustration 8. The first disk store, counted: the IBM 350’s cargo and its platter arithmetic.', steps: [
@@ -2755,12 +2755,12 @@ function cf44WidthBarsSvg(): string {
   const barW = 88
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f44}" role="img" aria-label="The width arithmetic bar. Four bars for 8, 16, 32 and 64 address lines, with heights growing one doubling per step because each added line doubles the reach. Eight lines name 256 bytes, sixteen name 64 KiB, thirty-two name exactly 4 GiB - highlighted as the witness - and sixty-four name 16 EiB. A witness strip notes that 4,294,967,296 bytes divided by 2 to the 30 is exactly 4.">`)
-  s.push(cf44T(W / 2, 30, 12, c44.teal, 'middle', 'THE WIDTH ARITHMETIC BAR - n LINES NAME 2^n ADDRESSES', true))
+  s.push(cf44T(W / 2, 30, 12, c44.teal, 'middle', 'THE WIDTH ARITHMETIC BAR - n LINES NAME 2ⁿ ADDRESSES', true))
   const bars = [
-    { n: 8, exp: '2^8', val: '256 B', fill: c44.white, stroke: c44.struct },
-    { n: 16, exp: '2^16', val: '65,536 B = 64 KiB', fill: c44.white, stroke: c44.struct },
-    { n: 32, exp: '2^32', val: '4,294,967,296 B', fill: c44.panelA, stroke: c44.accent },
-    { n: 64, exp: '2^64', val: '18,446,744,073,709,551,616 B', fill: c44.white, stroke: c44.struct },
+    { n: 8, exp: '2⁸', val: '256 B', fill: c44.white, stroke: c44.struct },
+    { n: 16, exp: '2¹⁶', val: '65,536 B = 64 KiB', fill: c44.white, stroke: c44.struct },
+    { n: 32, exp: '2³²', val: '4,294,967,296 B', fill: c44.panelA, stroke: c44.accent },
+    { n: 64, exp: '2⁶⁴', val: '18,446,744,073,709,551,616 B', fill: c44.white, stroke: c44.struct },
   ]
   for (let i = 0; i < bars.length; i++) {
     const b = bars[i]
@@ -2777,7 +2777,7 @@ function cf44WidthBarsSvg(): string {
   /* the witness strip */
   s.push(`<rect x="40" y="510" width="640" height="48" rx="8" fill="${c44.panelB}" stroke="${c44.conn}" stroke-width="2"/>`)
   s.push(cf44T(W / 2, 528, 10.5, c44.ink, 'middle', 'THE WITNESS: 32 lines name exactly 4,294,967,296 bytes = 4 GiB', true))
-  s.push(cf44T(W / 2, 546, 9.5, c44.tealInk, 'middle', 'the honest ladder closes the loop: 4,294,967,296 / 2^30 = 4'))
+  s.push(cf44T(W / 2, 546, 9.5, c44.tealInk, 'middle', 'the honest ladder closes the loop: 4,294,967,296 / 2³⁰ = 4'))
   s.push('</svg>')
   return s.join('')
 }
@@ -2948,12 +2948,12 @@ function cf44SolWidth30Svg(): string {
   const H = 260
   const s: string[] = []
   s.push(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="${f44}" role="img" aria-label="Sizing a 1 GiB memory. Two check boxes: 29 lines name 536,870,912 bytes, which is 512 MiB and falls short; 30 lines name 1,073,741,824 bytes, which is exactly 1 GiB and fits. A closing strip names 30 lines as the least width that suffices.">`)
-  s.push(cf44T(W / 2, 34, 11, c44.teal, 'middle', 'SIZING A 1 GiB MEMORY - FIND THE LEAST n WITH 2^n >= 1 GiB', true))
+  s.push(cf44T(W / 2, 34, 11, c44.teal, 'middle', 'SIZING A 1 GiB MEMORY - FIND THE LEAST n WITH 2ⁿ >= 1 GiB', true))
   s.push(`<rect x="40" y="56" width="440" height="52" rx="8" fill="${c44.white}" stroke="${c44.warn}" stroke-width="2"/>`)
-  s.push(cf44T(W / 2, 78, 10, c44.ink, 'middle', '29 lines name 2^29 = 536,870,912 B = 512 MiB', true))
+  s.push(cf44T(W / 2, 78, 10, c44.ink, 'middle', '29 lines name 2²⁹ = 536,870,912 B = 512 MiB', true))
   s.push(cf44T(W / 2, 96, 9.5, c44.warn, 'middle', 'falls short - half of what is asked'))
   s.push(`<rect x="40" y="136" width="440" height="52" rx="8" fill="${c44.panelA}" stroke="${c44.accent}" stroke-width="2"/>`)
-  s.push(cf44T(W / 2, 158, 10, c44.ink, 'middle', '30 lines name 2^30 = 1,073,741,824 B = 1 GiB', true))
+  s.push(cf44T(W / 2, 158, 10, c44.ink, 'middle', '30 lines name 2³⁰ = 1,073,741,824 B = 1 GiB', true))
   s.push(cf44T(W / 2, 176, 9.5, c44.struct, 'middle', 'reaches exactly - the least width that suffices'))
   s.push(`<rect x="40" y="208" width="440" height="36" rx="8" fill="${c44.panelB}" stroke="${c44.conn}" stroke-width="2"/>`)
   s.push(cf44T(W / 2, 231, 10, c44.ink, 'middle', 'answer: 30 address lines, with nothing to spare', true))
@@ -3066,7 +3066,7 @@ export const lesson44: Lesson = {
   title: 'Buses and Ports: How the Pieces Talk',
   concepts: [
     'the three buses: address, data, control',
-    'address-width arithmetic: n lines name 2^n addresses',
+    'address-width arithmetic: n lines name 2ⁿ addresses',
     'why the shared bus jams: one transaction at a time',
     'parallel versus serial, and the skew that killed width',
     'PCIe lanes and generations priced with the encoding toll',
@@ -3076,7 +3076,7 @@ export const lesson44: Lesson = {
   ],
   objectives: [
     'By the end of this lesson you can name the three buses of the classic design - address, data and control - and say, in one phrase each, which question each road answers.',
-    'By the end of this lesson you can compute the reach of any address bus from its width: n lines name 2^n addresses, so 32 lines name 4,294,967,296 bytes = exactly 4 GiB and 64 lines name 16 EiB.',
+    'By the end of this lesson you can compute the reach of any address bus from its width: n lines name 2ⁿ addresses, so 32 lines name 4,294,967,296 bytes = exactly 4 GiB and 64 lines name 16 EiB.',
     'By the end of this lesson you can explain why a shared bus jams - one transaction at a time - and why parallel gave way to serial once skew punished width at speed.',
     'By the end of this lesson you can price a PCIe lane from its generation: transfers per second through the encoding toll, per lane and per x16 bundle, from 250 MB/s at gen 1.0 to 63.0154 GB/s at x16 gen 5.0.',
     'By the end of this lesson you can recite the port census with dates and rates - USB 1.0 1996 to USB4 2019, HDMI 1.0 of 9 December 2002 to 2.1 of 2017, SATA 1.0 of 2003 to 3.0 of 2009 - and convert line rates to byte rates honestly.',
@@ -3098,7 +3098,7 @@ export const lesson44: Lesson = {
     { kind: 'heading', text: 'The Three-Bus Census: Where, What, When' },
     { kind: 'para', text: 'The census matters because each road answers a DIFFERENT question, and the three together make one complete transaction. Suppose the CPU wants the byte stored at location 1,000. The address bus carries the number 1,000 - the where. The control bus raises the read line - the when and how. Only then does the data bus carry the byte back - the what. Remove any one road and the transaction collapses: no where and the data lands at an unknown address; no when and two masters collide on the wires; no what and nothing moves. This division of labour is why examiners love the three-bus census, and why the figure below draws them as three separate roads rather than one thick cable.' },
     { kind: 'table', caption: 'The three-bus census: one purpose per road, one question each.', head: ['Bus', 'Question it answers', 'Typical direction', 'What its width buys'], rows: [
-      ['Address bus', 'WHERE - which location', 'one way, to memory', 'n lines name 2^n locations; 32 lines name 4 GiB'],
+      ['Address bus', 'WHERE - which location', 'one way, to memory', 'n lines name 2ⁿ locations; 32 lines name 4 GiB'],
       ['Data bus', 'WHAT - the payload', 'both ways', 'w lines carry w/8 bytes per beat; 32 lines carry 4 bytes'],
       ['Control bus', 'WHEN and HOW - timing, permission', 'mixed', 'commands: read, write, grant, interrupt - one signal each'],
     ] },
@@ -3110,7 +3110,7 @@ export const lesson44: Lesson = {
     { kind: 'para', text: 'The width law is nothing more than counting in binary, but its consequences deserve the full ceremonial walk. Take $n = 8$: eight address lines name $2^8 = 256$ locations - a toy. Take $n = 16$: $2^{16} = 65,536$ locations = 64 KiB - the beloved 64 KiB boundary of the eight-bit era. Take $n = 32$: $2^{32} = 4,294,967,296$ locations. Now attach the honest unit ladder of chapter 3: divide by $2^{30}$ and the answer is exactly 4 - so 32 address lines name 4,294,967,296 bytes, which is EXACTLY 4 GiB. Nothing rounds, nothing approximates: 4,294,967,296 is 4 GiB by construction, and the famous "4 GB limit" of thirty-two-bit machines is this line of arithmetic wearing its street clothes.' },
     { kind: 'equation', latex: '2^{32} = 4{,}294{,}967{,}296 \\text{ bytes} = 4\\ \\text{GiB}', note: 'the width law at n = 32: the address space of every thirty-two-bit machine, exact to the last byte' },
     { kind: 'para', text: 'Push the same law one rung higher and the numbers leave the everyday scale. Sixty-four address lines name $2^{64} = 18,446,744,073,709,551,616$ bytes. Chapter 3\'s ladder prices it: divide by $2^{60}$ - one exbibyte is $2^{60}$ bytes - and the answer is exactly 16, so 64 lines name 16 EiB. To feel the size, compare with lesson 4.3\'s warehouse census: one tebibyte is $2^{40}$ bytes, so 16 EiB is $16 \\times 2^{20}$ tebibytes - over sixteen MILLION tebibytes. No machine today ships a 16 EiB memory; the width is there because the lines are cheap and the future is long, not because anyone has filled it.' },
-    { kind: 'equation', latex: '2^{64} = 18{,}446{,}744{,}073{,}709{,}551{,}616 \\text{ bytes} = 16\\ \\text{EiB}', note: 'the width law at n = 64: 18.446744073709552 x 10^18 bytes, priced by the IEC ladder' },
+    { kind: 'equation', latex: '2^{64} = 18{,}446{,}744{,}073{,}709{,}551{,}616 \\text{ bytes} = 16\\ \\text{EiB}', note: 'the width law at n = 64: 18.446744073709552 x 10¹⁸ bytes, priced by the IEC ladder' },
     { kind: 'para', text: 'The data bus obeys the same doubling logic with a different unit. A data bus of $w$ lines moves $w/8$ bytes per beat - 32 lines move 4 bytes, 64 lines move 8. So doubling the data width doubles the payload of every single beat, which is why data-bus width was THE bragging number of every architecture generation: eight-bit machines moved one byte per beat, sixteen-bit machines two, thirty-two-bit machines four, sixty-four-bit machines eight. Width buys throughput one clean doubling at a time, with no clock raised at all - the cheapest speed a designer ever bought.' },
     { kind: 'example', title: 'Illustration 1. A memory board holds 2 GiB of RAM. How many address lines must run to it, at minimum?', steps: [
       'Take the question as a width-law lookup: find the least $n$ with $2^{n} \\ge 2$ GiB.',
@@ -3236,7 +3236,7 @@ export const lesson44: Lesson = {
     { kind: 'callout', tone: 'exam', title: 'Exam corner — where this lesson meets the papers', text: 'Banking and SSC computer-awareness papers ask the census cold: name the three buses, match each to its question; place USB generations with dates (1996, 27 April 2000, 2008, 2019); ask what SATA\'s 6 Gbit/s yields (600 MB/s raw) and what HDMI is FOR (video and audio to a display). School boards lean on the width law: "a 32-bit address bus names how many locations?" - 4,294,967,296, exactly 4 GiB. Cambridge 9618 and A-level-style questions (exam-style wording throughout - no claim to quote a real paper) prefer the REASONING: explain why serial links replaced parallel at high speed (skew grows with width and speed); explain what a PCIe lane is and what x16 means; state that NVMe rides PCIe lanes. Drill the pinned numbers until the derivations, not just the results, are reflexes.' },
     { kind: 'terms', items: [
       { term: 'bus', def: 'a shared communication pathway carrying signals between components - a set of parallel lines with one agreed purpose, serving one transaction at a time.' },
-      { term: 'address bus', def: 'the unidirectional road answering WHERE: n lines name 2^n locations; 32 lines name 4,294,967,296 bytes = 4 GiB.' },
+      { term: 'address bus', def: 'the unidirectional road answering WHERE: n lines name 2ⁿ locations; 32 lines name 4,294,967,296 bytes = 4 GiB.' },
       { term: 'data bus', def: 'the bidirectional road answering WHAT: w lines carry w/8 bytes per beat - 32 lines carry 4 bytes, 64 carry 8.' },
       { term: 'control bus', def: 'the referee\'s road answering WHEN and HOW: read or write, grants, interrupts, timing - one agreed signal per line.' },
       { term: 'arbitration', def: 'the referee process deciding which master may drive a shared bus next; its queue is why one transaction at a time is the law.' },
@@ -3250,10 +3250,10 @@ export const lesson44: Lesson = {
       { term: 'NVMe', def: 'the storage protocol that rides PCIe lanes directly - typically x4, about 7.8769 GB/s on gen 4.0, roughly 13.128205 times the SATA 3.0 ceiling.' },
       { term: 'USB-C', def: 'the reversible connector SHAPE specified in August 2014 - one plug that has carried everything from USB 2.0 to USB4; a shape, never a speed.' },
     ] },
-    { kind: 'formula', name: 'Address-bus reach (the width law)', latex: '2^{n} \\text{ addresses from } n \\text{ lines}', note: 'n lines name 2^n locations: 8 lines 256 B, 16 lines 64 KiB, 32 lines 4,294,967,296 B = 4 GiB, 64 lines 16 EiB.' },
+    { kind: 'formula', name: 'Address-bus reach (the width law)', latex: '2^{n} \\text{ addresses from } n \\text{ lines}', note: 'n lines name 2ⁿ locations: 8 lines 256 B, 16 lines 64 KiB, 32 lines 4,294,967,296 B = 4 GiB, 64 lines 16 EiB.' },
     { kind: 'formula', name: 'PCIe lane payload through the toll', latex: '\\text{MB/s} = \\text{GT/s} \\times \\frac{128}{130} \\times \\frac{1000}{8}', note: 'gen 3.0: 8 x 128/130 / 8 = 984.6154 MB/s per lane; gen 4 doubles to 1969.2308; gen 5 doubles again to 3938.4615.' },
     { kind: 'formula', name: 'x16 slot bundle', latex: '\\text{slot GB/s} = 16 \\times \\text{lane GB/s}', note: 'x16 gen 4.0 = 31.5077 GB/s; x16 gen 5.0 = 63.0154 GB/s; x16 gen 1.0 = 16 x 250 MB/s = 4 GB/s.' },
-    { kind: 'formula', name: 'Line rate to byte rate', latex: '\\text{MB/s} = \\text{Mbit/s} \\div 8', note: 'USB 2.0: 480 Mbit/s / 8 = 60 MB/s line rate; SATA 3.0 pays the 8b/10b toll first: 6 x 10^9 x 8/10 / 8 = 600 MB/s raw.' },
+    { kind: 'formula', name: 'Line rate to byte rate', latex: '\\text{MB/s} = \\text{Mbit/s} \\div 8', note: 'USB 2.0: 480 Mbit/s / 8 = 60 MB/s line rate; SATA 3.0 pays the 8b/10b toll first: 6 x 10⁹ x 8/10 / 8 = 600 MB/s raw.' },
     { kind: 'formula', name: 'The divide ratio', latex: '\\frac{31507.6923 \\text{ MB/s}}{60 \\text{ MB/s}} = 525.1282', note: 'the x16 gen 4.0 graphics road against the USB 2.0 stick line rate - the port-versus-internal-road divide in one number.' },
     { kind: 'quiz', title: 'Check yourself — five questions, one correct option each', items: [
       { q: 'A machine has a 32-line address bus. How many byte locations can it name, and what is that in the honest unit ladder?',
@@ -3656,7 +3656,7 @@ export const lesson4R: Lesson = {
     { kind: 'heading', text: 'Lesson 4.2 Recap: The Processor, Named Honestly' },
     { kind: 'para', text: 'Lesson 4.2 named the worker honestly: a processor is a **cycle** machine - fetch, decode, execute, write back, four stages turning forever - timed by a **clock** whose beat prices every move. The pinned laws: $1\\text{ GHz} = 10^9$ cycles per second, so a $5\\text{ GHz}$ clock beats once every $0.2\\text{ ns}$. The history the seat pinned: the Intel **4004** shipped on **15 November 1971** with **2,300** transistors beating at **740 kHz** - so a 5 GHz clock out-beats the first processor $5{,}000{,}000{,}000 \\div 740{,}000 = 6756.7568\\times$. The **1 GHz** race was won by **AMD on 6 March 2000**, Intel crossing two days later; **May 2005** was the dual-core month, when the industry stopped racing one clock and started counting workers. **Moore\'s law** - stated **19 April 1965**, revised in **1975** to a doubling every two years - predicts $2{,}300 \\times 2^{26} = 154{,}350{,}387{,}200$ transistors for 2023\'s flagship; the M2 Ultra actually shipped $134$ billion, so the prediction sits $1.151869\\times$ high - **15.1869%** above the truth after fifty-two years. And the honest footnote: cache is SRAM, priced at **6 transistors per bit** - speed bought in silicon real estate.' },
     { kind: 'para', text: 'The recap\'s honest lesson is HOW the numbers were graded, not only what they are. The clock ratio divides modern cycles by 1971\'s cycles; the Moore prediction compounds the 1971 census forward at the revised pace and then stands IN COURT against a real chip - and the verdict, 15.1869% high, is recorded rather than excused. Grade your laws the same way: derive, compare, report the miss.' },
-    { kind: 'figure', caption: 'The Moore census as one computed pair of bars: the revised two-year pace predicts 2,300 x 2^26 = 154,350,387,200 transistors for the 2023 flagship; the M2 Ultra actually carried 134,000,000,000. The prediction stands 1.151869x high - 15.1869% above the actual after 26 doublings - which is the honest way to grade a law: close, not exact.', svg: cf4RMooreSvg() },
+    { kind: 'figure', caption: 'The Moore census as one computed pair of bars: the revised two-year pace predicts 2,300 x 2²⁶ = 154,350,387,200 transistors for the 2023 flagship; the M2 Ultra actually carried 134,000,000,000. The prediction stands 1.151869x high - 15.1869% above the actual after 26 doublings - which is the honest way to grade a law: close, not exact.', svg: cf4RMooreSvg() },
     { kind: 'example', title: 'Recap Illustration: 6756.7568x - the first processor against the modern clock, in three moves.', steps: [
       'Take the two clocks as pinned: the 4004 beat at $740\\text{ kHz} = 7.4 \\times 10^5$ cycles/s; the modern part beats at $5\\text{ GHz} = 5 \\times 10^9$ cycles/s.',
       'So the ratio is $5 \\times 10^9 \\div 7.4 \\times 10^5 = 6756.7568$ (4 dp) - the modern clock beats 6756.7568 times for every one 4004 beat.',
@@ -3701,7 +3701,7 @@ export const lesson4R: Lesson = {
     { kind: 'para', text: 'The roads recap carries one habit above all: CONVERT before comparing. Ports speak Mbit/s, lanes speak MB/s or GB/s, SATA quotes signalling bits before its encoding toll; the strip\'s families only compose when their units agree. Once converted, the whole wall lines up on one ruler - and every doubling, gate and toll becomes a one-line division.' },
     { kind: 'figure', caption: 'The port census as one timeline strip, drawn on an even grid (the true ratios are printed, not scaled): PCIe lanes doubling 250 to 3938.4615 MB/s per lane from gen1 to gen5; USB climbing 12 Mbit/s to 40 Gbit/s through the 40x, 10.4167x and 8x gates; HDMI leaping 9.69697x from 4.95 to 48 Gbit/s; SATA tolling down to 600 MB/s. The roads of the city, priced per second.', svg: cf4RPortsSvg() },
     { kind: 'table', caption: 'The port census of lesson 4.4: every road, its pinned rates, and the honest unit habit each row teaches.', head: ['The road', 'The pinned rates', 'What it prices'], rows: [
-      ['Address bus (32 lines)', '2^32 = 4,294,967,296 bytes', 'exactly 4 GiB of reach'],
+      ['Address bus (32 lines)', '2³² = 4,294,967,296 bytes', 'exactly 4 GiB of reach'],
       ['PCIe per lane, gen1 to gen5', '250 to 984.6154 to 1969.2308 to 3938.4615 MB/s', 'each doubling generation doubles the lane'],
       ['PCIe x16 at gen4', '16 x 1969.2308 MB/s', '31.5077 GB/s - the graphics freight road'],
       ['USB 1996 to USB4 2019', '12 Mbit/s; 27 April 2000: 480 (40x); 2008: 5 Gbit/s (10.4167x); 2019: 40 Gbit/s (8x)', '3333.3333x across the family'],
@@ -3771,14 +3771,14 @@ export const lesson4R: Lesson = {
           'Now, the doublings: $(2023 - 1971) \\div 2 = 26$ - Moore\'s revised two-year pace, 26 doublings in 52 years.',
           'Check the width of the gap: 26 doublings is a factor $2^{26} = 67{,}108{,}864$ in transistor budget - the clock factor and the transistor factor are different censuses of the same half-century.',
           'Hence one modern second of beats would have taken the 4004 about 6756.7568 seconds to tick through.',
-        ], answer: '6756.7568x the clock; 26 doublings (2^26 = 67,108,864) from 1971 to 2023' },
+        ], answer: '6756.7568x the clock; 26 doublings (2²⁶ = 67,108,864) from 1971 to 2023' },
         { q: 'A machine\'s address bus is 32 lines wide. How many distinct addresses does it name, how many bytes does that reach, and what honest GiB figure is that?', solution: [
           'Take the census law: $n$ lines name $2^n$ addresses - 32 lines name $2^{32}$.',
           'So the bus names $2^{32} = 4{,}294{,}967{,}296$ addresses, one byte each at its smallest grain.',
           'Now, the honest unit: $4{,}294{,}967{,}296 \\div 2^{30} = 4$ exactly - exactly 4 GiB, not 4 decimal GB.',
           'Check the honest gap: $4{,}294{,}967{,}296 \\div 4{,}000{,}000{,}000 = 1.073741824$, so the decimal reading sells the reach 7.37% short.',
           'Hence the habit: quote the GiB - the binary prefix is the honest one.',
-        ], answer: '2^32 = 4,294,967,296 bytes = exactly 4 GiB (the decimal 4 GB undersells it by 7.37%)' },
+        ], answer: '2³² = 4,294,967,296 bytes = exactly 4 GiB (the decimal 4 GB undersells it by 7.37%)' },
         { q: 'One L2 visit costs 100 ns, one L1 hit costs 7 ns, one RAM visit costs 150 us. How many L1 hits fit inside one L2 miss (4 dp), how many L2 misses fit inside one RAM visit, and which working habit keeps a program on the cheap rungs?', solution: [
           'Take the ratios: $100 \\div 7 = 14.2857$ (4 dp) L1 hits fit inside one L2 miss.',
           'So one RAM visit costs $150{,}000 \\div 100 = 1{,}500$ L2 misses - the pinned RAM factor itself.',
@@ -3850,7 +3850,7 @@ export const lesson4R: Lesson = {
           'Thus for (ii): the honest road is $16 \\times 1969.2308\\text{ MB/s} = 31{,}507.7\\text{ MB/s} = 31.5077\\text{ GB/s}$ (4 dp).',
           'So the advert rounded $31.5077$ up to $32$ - a 1.6% boast, dressed as a round number.',
           'Hence the examination habit: quote the binary prefix and the per-lane reconstruction, and the round number loses its disguise.',
-        ], answer: '(i) 2^32 = 4,294,967,296 B = exactly 4 GiB, +7.37% over decimal 4 GB; (ii) 16 x 1969.2308 MB/s = 31.5077 GB/s - the advert rounded 31.5077 to 32' },
+        ], answer: '(i) 2³² = 4,294,967,296 B = exactly 4 GiB, +7.37% over decimal 4 GB; (ii) 16 x 1969.2308 MB/s = 31.5077 GB/s - the advert rounded 31.5077 to 32' },
       ] },
     ] },
 
@@ -3874,7 +3874,7 @@ export const lesson4R: Lesson = {
     { kind: 'table', caption: 'The chapter\'s examination checklist: every stable ask, the lesson that answers it, and the pinned witness to quote.', head: ['The examination ask', 'The lesson', 'The witness to quote'], rows: [
       ['State form-factor areas and fractions', '4.1', '74,420 mm2; 0.800000; 0.388336; 0.485421'],
       ['Price one clock beat; order the cycle stages', '4.2', '0.2 ns at 5 GHz; fetch, decode, execute, write back'],
-      ['Grade Moore\'s law against a real flagship', '4.2', '2,300 x 2^26 = 154,350,387,200 vs 134 billion = 1.151869x'],
+      ['Grade Moore\'s law against a real flagship', '4.2', '2,300 x 2²⁶ = 154,350,387,200 vs 134 billion = 1.151869x'],
       ['Order the latency rungs; state the factors', '4.3', '14x, 14.2857x, 200x, 1,500x, 66.6667x, 15x'],
       ['Translate the census to the human ladder', '4.3', '3.472222 days; 231.481481 days; 9.5064263 years'],
       ['State address-bus reach; bundle lane bandwidth', '4.4', '4,294,967,296 bytes = 4 GiB; 31.5077 GB/s'],
@@ -3888,7 +3888,7 @@ export const lesson4R: Lesson = {
     { kind: 'para', text: 'Six cards carry the chapter\'s arithmetic. Each latex line is the engine of one recap; each note quotes the pinned witnesses you have already derived twice. Learn them as MOVES - divide the areas, divide the latencies, multiply the lanes - not as strings; the moves survive any fresh number the examination invents.' },
     { kind: 'formula', name: 'The footprint fraction', latex: '\\text{fraction} = \\text{smaller area} \\div \\text{larger area}', note: 'microATX over ATX = 0.800000; Mini-ITX over ATX = 0.388336; Mini-ITX over microATX = 0.485421. ATX itself: 305 x 244 = 74,420 mm2.' },
     { kind: 'formula', name: 'One clock beat', latex: '\\text{beat (s)} = 1 \\div \\text{frequency (Hz)}', note: '5 GHz gives 0.2 ns; 3 GHz gives 0.3333 ns; the 4004\'s 740 kHz gave about 1.35 us. Never add beats across cores.' },
-    { kind: 'formula', name: 'The Moore census', latex: '\\text{transistors}(Y) = \\text{transistors}(Y_0) \\times 2^{(Y - Y_0)/2}', note: '2,300 x 2^26 = 154,350,387,200 predicted for 2023; the M2 Ultra shipped 134 billion; the prediction stands 1.151869x (15.1869%) high.' },
+    { kind: 'formula', name: 'The Moore census', latex: '\\text{transistors}(Y) = \\text{transistors}(Y_0) \\times 2^{(Y - Y_0)/2}', note: '2,300 x 2²⁶ = 154,350,387,200 predicted for 2023; the M2 Ultra shipped 134 billion; the prediction stands 1.151869x (15.1869%) high.' },
     { kind: 'formula', name: 'The times-slower factor', latex: '\\text{factor} = \\text{slower latency} \\div \\text{faster latency}', note: 'L1 over the registers = 14; L2 over L1 = 14.2857 (200x over the registers); RAM over L2 = 1,500; SSD over RAM = 66.6667; HDD over SSD = 15.' },
     { kind: 'formula', name: 'The human ladder', latex: '\\text{human time} = \\text{machine latency} \\times 2 \\times 10^9', note: 'One machine nanosecond becomes two human seconds: RAM 150 us = 3.472222 days; SSD 10 ms = 231.481481 days (7.6 months); HDD 150 ms = 9.5064263 years.' },
     { kind: 'formula', name: 'The lane budget', latex: '\\text{bundle (B/s)} = \\text{lanes} \\times \\text{per-lane rate (B/s)}', note: '16 x 1969.2308 MB/s = 31.5077 GB/s at gen4; at gen5, 16 x 3938.4615 = 63.0154 GB/s. SATA\'s toll: 6 Gbit/s x 8/10 = 600 MB/s.' },
@@ -3899,12 +3899,12 @@ export const lesson4R: Lesson = {
       { term: 'Form factor', def: 'The named footprint a board agrees to: ATX at 305 x 244 mm = 74,420 mm2 (1995), microATX at 59,536 mm2 = 0.800000 of ATX, Mini-ITX at 170 x 170 mm = 28,900 mm2 (VIA, 2001).' },
       { term: 'Chipset', def: 'The board\'s town hall - the silicon that stitches the slower districts (ports, storage, legacy) to the processor\'s roads, and the seat where the 24-pin and 8-pin power feeds arrive.' },
       { term: 'The cycle', def: 'The processor\'s four-stage day - fetch, decode, execute, write back - turning once per instruction, forever, at the tempo the clock sets.' },
-      { term: 'Clock', def: 'The machine\'s metronome: 1 GHz = 10^9 cycles/s, so a 5 GHz clock beats every 0.2 ns. Cores multiply the workforce, never the tempo - the summed-GHz trap.' },
-      { term: 'Moore\'s law', def: 'The 1965 observation (revised 1975) that transistor counts double every two years: 2,300 in 1971 predicts 2,300 x 2^26 = 154,350,387,200 for 2023 - graded honest at 1.151869x high.' },
+      { term: 'Clock', def: 'The machine\'s metronome: 1 GHz = 10⁹ cycles/s, so a 5 GHz clock beats every 0.2 ns. Cores multiply the workforce, never the tempo - the summed-GHz trap.' },
+      { term: 'Moore\'s law', def: 'The 1965 observation (revised 1975) that transistor counts double every two years: 2,300 in 1971 predicts 2,300 x 2²⁶ = 154,350,387,200 for 2023 - graded honest at 1.151869x high.' },
       { term: 'Memory hierarchy', def: 'The ladder of rungs - registers, L1/L2/L3, RAM, SSD, HDD, cloud - each rung bigger and cheaper but slower than the one above; FAST-BIG-CHEAP, pick two.' },
       { term: 'Latency', def: 'The time one visit costs: the census pins 0.5 ns / 7 ns / 100 ns / 150 us / 10 ms / 150 ms - a 300,000,000x span from the registers to the HDD ocean.' },
       { term: 'Locality', def: 'The two habits that make caches work: temporal (reuse what you just used) and spatial (use what sits beside it). The ladder\'s secret engine.' },
-      { term: 'Bus', def: 'One of the three roads inside the box: the address bus asks WHERE (32 lines reach 2^32 = 4,294,967,296 bytes = 4 GiB), the data bus carries WHAT, the control bus times WHEN.' },
+      { term: 'Bus', def: 'One of the three roads inside the box: the address bus asks WHERE (32 lines reach 2³² = 4,294,967,296 bytes = 4 GiB), the data bus carries WHAT, the control bus times WHEN.' },
       { term: 'Lane (PCIe)', def: 'One expandable freight road: 250 MB/s at gen1, 984.6154 at gen3, 1969.2308 at gen4, 3938.4615 at gen5 - and lane bandwidth adds, so x16 at gen4 bundles 31.5077 GB/s.' },
       { term: 'Port wall', def: 'Where the box meets the world: USB (1996, 12 Mbit/s) through USB4 (2019, 40 Gbit/s) with USB-C from August 2014; HDMI 4.95 to 48 Gbit/s (9.69697x); SATA 3.0 tolling to 600 MB/s.' },
     ] },
@@ -3967,7 +3967,7 @@ function cf4RMooreSvg(): string {
   s.push(cf4RT(279, 62, '26', 10, c4R.warn, 'middle', 'bold'))
   s.push(cf4RT(279, 94, 'doublings', 9, c4R.warn, 'middle'))
   s.push(`<rect x="${X0}" y="52" width="${W_BAR}" height="26" rx="4" fill="${c4R.conn}"/>`)
-  s.push(cf4RT(X0 + W_BAR + 10, 70, '2,300 x 2^26 = 154,350,387,200', 10.5, c4R.conn, 'start'))
+  s.push(cf4RT(X0 + W_BAR + 10, 70, '2,300 x 2²⁶ = 154,350,387,200', 10.5, c4R.conn, 'start'))
   s.push(`<rect x="${X0}" y="104" width="${wA}" height="26" rx="4" fill="${c4R.teal}"/>`)
   s.push(cf4RT(X0 + W_BAR + 10, 122, 'M2 Ultra = 134,000,000,000', 10.5, c4R.tealInk, 'start'))
   s.push(cf4RArrowV(X0 + 60, 150, 80, c4R.accent))
@@ -4035,7 +4035,7 @@ function cf4RPortsSvg(): string {
   s.push(cf4RBox(540, 200, 210, 32, c4R.panelA, c4R.struct))
   s.push(cf4RT(645, 214, 'SATA 3.0: 6 Gbit/s, 8b/10b', 9.5, c4R.ink))
   s.push(cf4RT(645, 228, '= 600 MB/s raw', 9.5, c4R.ink))
-  s.push(cf4RT(380, 252, 'the three buses ask WHERE, carry WHAT, time WHEN - 2^32 = 4,294,967,296 bytes = 4 GiB of reach', 10, c4R.tealInk, 'middle', 'bold'))
+  s.push(cf4RT(380, 252, 'the three buses ask WHERE, carry WHAT, time WHEN - 2³² = 4,294,967,296 bytes = 4 GiB of reach', 10, c4R.tealInk, 'middle', 'bold'))
   s.push('</svg>')
   return s.join('')
 }

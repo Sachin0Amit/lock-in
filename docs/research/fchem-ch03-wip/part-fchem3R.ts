@@ -52,7 +52,7 @@ export const lessonFchem3R: Lesson = {
       fR3Txt(238, 202, '1897', 15, fcR.orange, 'middle', '700'),
       fR3Txt(238, 220, 'Electron', 13, fcR.ink, 'middle', '700'),
       fR3Txt(238, 238, 'cathode rays: e/m =', 10, fcR.mid, 'middle', '400'),
-      fR3Txt(238, 256, '1.758820 × 10^11 C/kg', 10, fcR.mid, 'middle', '400'),
+      fR3Txt(238, 256, '1.758820 × 10¹¹ C/kg', 10, fcR.mid, 'middle', '400'),
       fR3Box(328, 144, 140, 96, fcR.panel, fcR.red),
       fR3Txt(398, 166, '1911', 15, fcR.red, 'middle', '700'),
       fR3Txt(398, 184, 'Nucleus', 13, fcR.ink, 'middle', '700'),
@@ -85,7 +85,7 @@ export const lessonFchem3R: Lesson = {
     { kind: 'para', text: "The mass census deserves its own re-run, because two of its numbers do completely different jobs. The ratio $e/m = 1.758820 \\times 10^{11}$ C/kg is enormous — compare it with any ion you have met in chapter 2 — and its sheer size is the argument: no charged particle carrying a whole atom's mass could bend that far in Thomson's fields, so the carriers of cathode rays had to be thousands of times lighter than hydrogen. The proton-to-electron mass ratio 1836 then finishes the thought in the opposite direction: whatever balances the electron's charge inside the atom must outweigh it by nearly two thousand times, which is exactly where the nucleus of 1911 put that charge. One number finds the electron, the other locates the mass — hold them as a pair and the ladder's shape stops being a story and becomes an inference." },
 
     { kind: 'heading', text: 'The Bohr census, re-run' },
-    { kind: 'para', text: "Bohr's rung is the chapter's arithmetic engine, and its census deserves a full re-run. One division, $E_n = -13.6/n^2$ eV, prints all four pinned levels: $-13.6$ eV at n = 1, $-3.40$ eV at n = 2, $-1.511$ eV at n = 3 and $-0.850$ eV at n = 4. One multiplication, $r_n = 52.9 n^2$ pm, prints the radii 52.9, 211.6 and 476.1 pm for the first three orbits. One division of speed, $v_n = 2.18 \\times 10^6/n$ m/s, says the ground-state electron moves at 2.18 × 10^6 m/s — a number you will need again in the limits inventory. Climbing from the ground level to the free-electron line costs the ionization energy, 13.6 eV, which on the chapter's conversion is exactly $2.18 \\times 10^{-18}$ J. Notice the echo: the same 2.18 appears in the speed census and the energy census, because both trace back to the same hydrogen constants." },
+    { kind: 'para', text: "Bohr's rung is the chapter's arithmetic engine, and its census deserves a full re-run. One division, $E_n = -13.6/n^2$ eV, prints all four pinned levels: $-13.6$ eV at n = 1, $-3.40$ eV at n = 2, $-1.511$ eV at n = 3 and $-0.850$ eV at n = 4. One multiplication, $r_n = 52.9 n^2$ pm, prints the radii 52.9, 211.6 and 476.1 pm for the first three orbits. One division of speed, $v_n = 2.18 \\times 10^6/n$ m/s, says the ground-state electron moves at 2.18 × 10⁶ m/s — a number you will need again in the limits inventory. Climbing from the ground level to the free-electron line costs the ionization energy, 13.6 eV, which on the chapter's conversion is exactly $2.18 \\times 10^{-18}$ J. Notice the echo: the same 2.18 appears in the speed census and the energy census, because both trace back to the same hydrogen constants." },
     { kind: 'table', caption: 'The Bohr level census, all four pinned levels.', head: ['Level', 'Energy (eV)', 'Radius (pm)', 'Orbital speed (m/s)'], rows: [
       ['n = 1', '$-13.6$', '52.9', '$2.18 \\times 10^{6}$'],
       ['n = 2', '$-3.40$', '211.6', '$1.09 \\times 10^{6}$'],
@@ -110,13 +110,13 @@ export const lessonFchem3R: Lesson = {
       fR3Txt(652, 90, '1.889 eV', 12, fcR.red, 'start', '600'),
       fR3Txt(652, 107, '656 nm light', 12, fcR.red, 'start', '600'),
       fR3Arrow(200, 300, 200, 30, fcR.orange, 2.5),
-      fR3Txt(214, 28, 'ionization: 13.6 eV = 2.18 × 10^−18 J', 11, fcR.orange, 'start', '700'),
-      fR3Txt(400, 326, 'radii: 52.9 / 211.6 / 476.1 pm for n = 1, 2, 3 — speed at n = 1: 2.18 × 10^6 m/s', 11, fcR.mid, 'middle', '400'),
+      fR3Txt(214, 28, 'ionization: 13.6 eV = 2.18 × 10⁻¹⁸ J', 11, fcR.orange, 'start', '700'),
+      fR3Txt(400, 326, 'radii: 52.9 / 211.6 / 476.1 pm for n = 1, 2, 3 — speed at n = 1: 2.18 × 10⁶ m/s', 11, fcR.mid, 'middle', '400'),
     ]) },
     { kind: 'formula', name: 'Bohr energy census', latex: 'E_n = -\\frac{13.6}{n^2}\\ \\text{eV}', note: 'one division prints all four pinned levels: −13.6, −3.40, −1.511 and −0.85 eV.' },
-    { kind: 'formula', name: 'Bohr radius and speed censuses', latex: 'r_n = 52.9\\, n^2\\ \\text{pm}, \\qquad v_n = \\frac{2.18 \\times 10^{6}}{n}\\ \\text{m/s}', note: 'radii 52.9, 211.6, 476.1 pm; the ground-state speed 2.18 × 10^6 m/s returns in the limits inventory.' },
+    { kind: 'formula', name: 'Bohr radius and speed censuses', latex: 'r_n = 52.9\\, n^2\\ \\text{pm}, \\qquad v_n = \\frac{2.18 \\times 10^{6}}{n}\\ \\text{m/s}', note: 'radii 52.9, 211.6, 476.1 pm; the ground-state speed 2.18 × 10⁶ m/s returns in the limits inventory.' },
     { kind: 'formula', name: 'The ionization pin', latex: '13.6\\ \\text{eV} = 2.18 \\times 10^{-18}\\ \\text{J}', note: 'the full climb from n = 1 to the free-electron line, in both unit systems.' },
-    { kind: 'derivation', title: 'The Hα line, re-derived', statement: 'E_n = -\\frac{13.6}{n^2}\\ \\text{eV}', steps: [
+    { kind: 'derivation', title: 'The Hα line, re-derived', statement: '$E_n = -\\frac{13.6}{n^2}\\ \\text{eV}$', steps: [
       { label: 'Split', formula: '\\Delta E = E_3 - E_2 = -\\frac{13.6}{9} + \\frac{13.6}{4}\\ \\text{eV}', explanation: 'the photon carries exactly the gap between the two pinned levels, so subtract the shallower binding from the deeper one.' },
       { label: 'Take', formula: '\\Delta E = 13.6 \\times \\left(\\frac{1}{4} - \\frac{1}{9}\\right) = 13.6 \\times \\frac{5}{36} = 1.889\\ \\text{eV}', explanation: 'one common denominator turns the two fractions into the difference 5/36, and the pinned ground energy does the rest.' },
       { label: 'Check', explanation: 'the product is the pinned photon energy 1.889 eV, which lands on the 656 nm red line of hydrogen — the school value for Hα.' },
@@ -163,13 +163,13 @@ export const lessonFchem3R: Lesson = {
 
     { kind: 'heading', text: 'The connections' },
     { kind: 'para', text: "The five lessons are one story, and the connections run in three clean lines. Line one: 3.1 feeds 3.4. Once Rutherford's 1911 nucleus carried nearly all the mass in a tiny volume, the isotope problem became acute — same element, same charge, different mass — and only the 1932 neutron could close that ledger. The isotope ladder of hydrogen and the weighted averages of chlorine hang directly off the last rung of the model ladder." },
-    { kind: 'para', text: "Line two: 3.2 feeds 3.5. The same level census that produced the beautiful 1.889 eV Hα photon also contains the orbital speed 2.18 × 10^6 m/s — and it is precisely that pinned speed against which the uncertainty blur of 5.79 × 10^5 m/s measures out to 0.27 and collapses the path. Bohr's greatest success and Bohr's collapse are the same arithmetic read twice. When you re-run the level census, you are also re-running the evidence that ended the orbit picture." },
+    { kind: 'para', text: "Line two: 3.2 feeds 3.5. The same level census that produced the beautiful 1.889 eV Hα photon also contains the orbital speed 2.18 × 10⁶ m/s — and it is precisely that pinned speed against which the uncertainty blur of 5.79 × 10⁵ m/s measures out to 0.27 and collapses the path. Bohr's greatest success and Bohr's collapse are the same arithmetic read twice. When you re-run the level census, you are also re-running the evidence that ended the orbit picture." },
     { kind: 'para', text: "Line three: 3.3 survives 3.5. The address system was never really about circles; it is about capacities — shells holding 2, 8, 18, 32 and subshells holding 2, 6, 10, 14. Those capacities migrate intact into the quantum model because quantum numbers, not orbits, do the addressing. That is why the argon and iron configurations you wrote in 3.3 remain correct after 3.5 demolition day: the grammar outlives the picture that taught it." },
     { kind: 'para', text: "Line four is the quietest and the easiest to miss: the limits inventory explains why the mole tie and the address system were able to sit side by side all along. Nothing in 3.3 or 3.4 ever claimed the electron follows a road; the census counted seats and weighed averages, and seats and averages are exactly what survive an uncertainty walk. That is the deepest pattern in the chapter — claims about counting survive, claims about paths do not — and it is worth one sentence of your own in the notebook: Bohr's energies stayed, Bohr's roads went, and everything the quantum model kept is arithmetic that never needed a road in the first place." },
 
     { kind: 'heading', text: 'The exam register' },
     { kind: 'para', text: "The NCERT class 11 Unit 2 line carries this chapter's load: structure of atom, from the subatomic particles through quantum numbers and electron configurations — the same five lessons you have just re-walked. The drills that follow are exam-style, written to rehearse the pinned censuses under question pressure; they are not official papers, and nothing here claims to be. What the register adds is a habit rather than a formula: state your depth in one clause. Write 'chlorine 35.5 (school; precise 35.45)' and you have answered at both depths honestly; write 'chlorine is about 35.5' and you have answered at neither." },
-    { kind: 'callout', tone: 'exam', title: 'The register habit, in one clause', text: "Every pinned number in this chapter has a school depth and a precise depth: 656 nm with the 656.3 nm observed value beside it, chlorine 35.5 beside 35.45, 13.6 eV beside 2.18 × 10^−18 J. The habit costs one clause per answer and buys you the honesty the marking scheme actually rewards. Exam-style practice exists to make that clause automatic." },
+    { kind: 'callout', tone: 'exam', title: 'The register habit, in one clause', text: "Every pinned number in this chapter has a school depth and a precise depth: 656 nm with the 656.3 nm observed value beside it, chlorine 35.5 beside 35.45, 13.6 eV beside 2.18 × 10⁻¹⁸ J. The habit costs one clause per answer and buys you the honesty the marking scheme actually rewards. Exam-style practice exists to make that clause automatic." },
     { kind: 'para', text: "Rehearse the habit now, on the three places it earns marks fastest. In spectrum questions, quote the school wavelength and name the observed one: 656 nm school, 656.3 nm observed in air, 656.5 nm vacuum. In mass questions, quote the register value and its precise neighbour: 35.5 and 35.45 for chlorine. In energy questions, quote both units at once: 13.6 eV equals $2.18 \\times 10^{-18}$ J. Three clauses, three honest answers, no invented precision anywhere." },
     { kind: 'para', text: "Timing advice belongs here too, because the register is also about pacing. The quiz below should take under four minutes and the exercises under twenty; both are calibrated to the censuses you have just re-run, so a question that sends you back more than one section is not a failure of speed but a signal of location — mark it, finish the paper, and repair the parent lesson the same day. And always close a chain with a Check line, even when nobody is marking it: re-count the electrons in the address, re-subtract the level gap, re-divide for the 0.27 fraction. A chain without a Check can be right by luck; a chain with one is right by construction. That closing line is the difference between hoping you can reproduce the census and knowing you can — and on the day of the paper, knowing is the only state worth being in." },
 
@@ -228,7 +228,7 @@ export const lessonFchem3R: Lesson = {
             'Now: ionization is the full climb from n = 1 to the free-electron line at 0, so it costs exactly 13.6 eV.',
             'Check: the pinned conversion makes $13.6$ eV $= 2.18 \\times 10^{-18}$ J, so both unit forms say the same climb and the census closes.',
           ],
-          answer: '−13.6, −3.40, −1.511, −0.850 eV; ionization 13.6 eV = 2.18 × 10^−18 J' },
+          answer: '−13.6, −3.40, −1.511, −0.850 eV; ionization 13.6 eV = 2.18 × 10⁻¹⁸ J' },
         { q: 'Fill the capacity ladder: how many electrons fit in the K, L, M and N shells, and name the M shell\u2019s subshells with their capacities?',
           solution: [
             'Split: the shell rule is $2n^2$, so square each shell number and double it.',
@@ -264,7 +264,7 @@ export const lessonFchem3R: Lesson = {
             'Now: compare with the pinned orbital speed $2.18 \\times 10^{6}$ m/s; the ratio $5.79/21.8 = 0.27$, so the blur is more than a quarter of the orbit speed.',
             'Check: a blur that large destroys a definite circular path, so the orbit survives for spectra but cannot serve as an address — quantum numbers must do the addressing instead.',
           ],
-          answer: 'Δv = 5.79 × 10^5 m/s = 0.27 of the 2.18 × 10^6 m/s orbital speed; the orbit cannot serve as an address' },
+          answer: 'Δv = 5.79 × 10⁵ m/s = 0.27 of the 2.18 × 10⁶ m/s orbital speed; the orbit cannot serve as an address' },
         { q: 'A metal has work function 2.00 eV, threshold 620 nm. Light of 400, 500 and 700 nm arrives. Which light ejects electrons, and with what kinetic energies?',
           solution: [
             'Split: the pinned photon census reads 3.10, 2.48 and 1.77 eV at 400, 500 and 700 nm, and the 620 nm threshold corresponds to exactly 2.00 eV.',

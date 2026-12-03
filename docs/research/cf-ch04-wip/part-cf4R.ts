@@ -191,7 +191,7 @@ export const lesson4R: Lesson = {
     { kind: 'heading', text: 'Lesson 4.2 Recap: The Processor, Named Honestly' },
     { kind: 'para', text: 'Lesson 4.2 named the worker honestly: a processor is a **cycle** machine - fetch, decode, execute, write back, four stages turning forever - timed by a **clock** whose beat prices every move. The pinned laws: $1\\text{ GHz} = 10^9$ cycles per second, so a $5\\text{ GHz}$ clock beats once every $0.2\\text{ ns}$. The history the seat pinned: the Intel **4004** shipped on **15 November 1971** with **2,300** transistors beating at **740 kHz** - so a 5 GHz clock out-beats the first processor $5{,}000{,}000{,}000 \\div 740{,}000 = 6756.7568\\times$. The **1 GHz** race was won by **AMD on 6 March 2000**, Intel crossing two days later; **May 2005** was the dual-core month, when the industry stopped racing one clock and started counting workers. **Moore\'s law** - stated **19 April 1965**, revised in **1975** to a doubling every two years - predicts $2{,}300 \\times 2^{26} = 154{,}350{,}387{,}200$ transistors for 2023\'s flagship; the M2 Ultra actually shipped $134$ billion, so the prediction sits $1.151869\\times$ high - **15.1869%** above the truth after fifty-two years. And the honest footnote: cache is SRAM, priced at **6 transistors per bit** - speed bought in silicon real estate.' },
     { kind: 'para', text: 'The recap\'s honest lesson is HOW the numbers were graded, not only what they are. The clock ratio divides modern cycles by 1971\'s cycles; the Moore prediction compounds the 1971 census forward at the revised pace and then stands IN COURT against a real chip - and the verdict, 15.1869% high, is recorded rather than excused. Grade your laws the same way: derive, compare, report the miss.' },
-    { kind: 'figure', caption: 'The Moore census as one computed pair of bars: the revised two-year pace predicts 2,300 x 2^26 = 154,350,387,200 transistors for the 2023 flagship; the M2 Ultra actually carried 134,000,000,000. The prediction stands 1.151869x high - 15.1869% above the actual after 26 doublings - which is the honest way to grade a law: close, not exact.', svg: cf4RMooreSvg() },
+    { kind: 'figure', caption: 'The Moore census as one computed pair of bars: the revised two-year pace predicts 2,300 x 2²⁶ = 154,350,387,200 transistors for the 2023 flagship; the M2 Ultra actually carried 134,000,000,000. The prediction stands 1.151869x high - 15.1869% above the actual after 26 doublings - which is the honest way to grade a law: close, not exact.', svg: cf4RMooreSvg() },
     { kind: 'example', title: 'Recap Illustration: 6756.7568x - the first processor against the modern clock, in three moves.', steps: [
       'Take the two clocks as pinned: the 4004 beat at $740\\text{ kHz} = 7.4 \\times 10^5$ cycles/s; the modern part beats at $5\\text{ GHz} = 5 \\times 10^9$ cycles/s.',
       'So the ratio is $5 \\times 10^9 \\div 7.4 \\times 10^5 = 6756.7568$ (4 dp) - the modern clock beats 6756.7568 times for every one 4004 beat.',
@@ -236,7 +236,7 @@ export const lesson4R: Lesson = {
     { kind: 'para', text: 'The roads recap carries one habit above all: CONVERT before comparing. Ports speak Mbit/s, lanes speak MB/s or GB/s, SATA quotes signalling bits before its encoding toll; the strip\'s families only compose when their units agree. Once converted, the whole wall lines up on one ruler - and every doubling, gate and toll becomes a one-line division.' },
     { kind: 'figure', caption: 'The port census as one timeline strip, drawn on an even grid (the true ratios are printed, not scaled): PCIe lanes doubling 250 to 3938.4615 MB/s per lane from gen1 to gen5; USB climbing 12 Mbit/s to 40 Gbit/s through the 40x, 10.4167x and 8x gates; HDMI leaping 9.69697x from 4.95 to 48 Gbit/s; SATA tolling down to 600 MB/s. The roads of the city, priced per second.', svg: cf4RPortsSvg() },
     { kind: 'table', caption: 'The port census of lesson 4.4: every road, its pinned rates, and the honest unit habit each row teaches.', head: ['The road', 'The pinned rates', 'What it prices'], rows: [
-      ['Address bus (32 lines)', '2^32 = 4,294,967,296 bytes', 'exactly 4 GiB of reach'],
+      ['Address bus (32 lines)', '2³² = 4,294,967,296 bytes', 'exactly 4 GiB of reach'],
       ['PCIe per lane, gen1 to gen5', '250 to 984.6154 to 1969.2308 to 3938.4615 MB/s', 'each doubling generation doubles the lane'],
       ['PCIe x16 at gen4', '16 x 1969.2308 MB/s', '31.5077 GB/s - the graphics freight road'],
       ['USB 1996 to USB4 2019', '12 Mbit/s; 27 April 2000: 480 (40x); 2008: 5 Gbit/s (10.4167x); 2019: 40 Gbit/s (8x)', '3333.3333x across the family'],
@@ -306,14 +306,14 @@ export const lesson4R: Lesson = {
           'Now, the doublings: $(2023 - 1971) \\div 2 = 26$ - Moore\'s revised two-year pace, 26 doublings in 52 years.',
           'Check the width of the gap: 26 doublings is a factor $2^{26} = 67{,}108{,}864$ in transistor budget - the clock factor and the transistor factor are different censuses of the same half-century.',
           'Hence one modern second of beats would have taken the 4004 about 6756.7568 seconds to tick through.',
-        ], answer: '6756.7568x the clock; 26 doublings (2^26 = 67,108,864) from 1971 to 2023' },
+        ], answer: '6756.7568x the clock; 26 doublings (2²⁶ = 67,108,864) from 1971 to 2023' },
         { q: 'A machine\'s address bus is 32 lines wide. How many distinct addresses does it name, how many bytes does that reach, and what honest GiB figure is that?', solution: [
           'Take the census law: $n$ lines name $2^n$ addresses - 32 lines name $2^{32}$.',
           'So the bus names $2^{32} = 4{,}294{,}967{,}296$ addresses, one byte each at its smallest grain.',
           'Now, the honest unit: $4{,}294{,}967{,}296 \\div 2^{30} = 4$ exactly - exactly 4 GiB, not 4 decimal GB.',
           'Check the honest gap: $4{,}294{,}967{,}296 \\div 4{,}000{,}000{,}000 = 1.073741824$, so the decimal reading sells the reach 7.37% short.',
           'Hence the habit: quote the GiB - the binary prefix is the honest one.',
-        ], answer: '2^32 = 4,294,967,296 bytes = exactly 4 GiB (the decimal 4 GB undersells it by 7.37%)' },
+        ], answer: '2³² = 4,294,967,296 bytes = exactly 4 GiB (the decimal 4 GB undersells it by 7.37%)' },
         { q: 'One L2 visit costs 100 ns, one L1 hit costs 7 ns, one RAM visit costs 150 us. How many L1 hits fit inside one L2 miss (4 dp), how many L2 misses fit inside one RAM visit, and which working habit keeps a program on the cheap rungs?', solution: [
           'Take the ratios: $100 \\div 7 = 14.2857$ (4 dp) L1 hits fit inside one L2 miss.',
           'So one RAM visit costs $150{,}000 \\div 100 = 1{,}500$ L2 misses - the pinned RAM factor itself.',
@@ -385,7 +385,7 @@ export const lesson4R: Lesson = {
           'Thus for (ii): the honest road is $16 \\times 1969.2308\\text{ MB/s} = 31{,}507.7\\text{ MB/s} = 31.5077\\text{ GB/s}$ (4 dp).',
           'So the advert rounded $31.5077$ up to $32$ - a 1.6% boast, dressed as a round number.',
           'Hence the examination habit: quote the binary prefix and the per-lane reconstruction, and the round number loses its disguise.',
-        ], answer: '(i) 2^32 = 4,294,967,296 B = exactly 4 GiB, +7.37% over decimal 4 GB; (ii) 16 x 1969.2308 MB/s = 31.5077 GB/s - the advert rounded 31.5077 to 32' },
+        ], answer: '(i) 2³² = 4,294,967,296 B = exactly 4 GiB, +7.37% over decimal 4 GB; (ii) 16 x 1969.2308 MB/s = 31.5077 GB/s - the advert rounded 31.5077 to 32' },
       ] },
     ] },
 
@@ -409,7 +409,7 @@ export const lesson4R: Lesson = {
     { kind: 'table', caption: 'The chapter\'s examination checklist: every stable ask, the lesson that answers it, and the pinned witness to quote.', head: ['The examination ask', 'The lesson', 'The witness to quote'], rows: [
       ['State form-factor areas and fractions', '4.1', '74,420 mm2; 0.800000; 0.388336; 0.485421'],
       ['Price one clock beat; order the cycle stages', '4.2', '0.2 ns at 5 GHz; fetch, decode, execute, write back'],
-      ['Grade Moore\'s law against a real flagship', '4.2', '2,300 x 2^26 = 154,350,387,200 vs 134 billion = 1.151869x'],
+      ['Grade Moore\'s law against a real flagship', '4.2', '2,300 x 2²⁶ = 154,350,387,200 vs 134 billion = 1.151869x'],
       ['Order the latency rungs; state the factors', '4.3', '14x, 14.2857x, 200x, 1,500x, 66.6667x, 15x'],
       ['Translate the census to the human ladder', '4.3', '3.472222 days; 231.481481 days; 9.5064263 years'],
       ['State address-bus reach; bundle lane bandwidth', '4.4', '4,294,967,296 bytes = 4 GiB; 31.5077 GB/s'],
@@ -423,7 +423,7 @@ export const lesson4R: Lesson = {
     { kind: 'para', text: 'Six cards carry the chapter\'s arithmetic. Each latex line is the engine of one recap; each note quotes the pinned witnesses you have already derived twice. Learn them as MOVES - divide the areas, divide the latencies, multiply the lanes - not as strings; the moves survive any fresh number the examination invents.' },
     { kind: 'formula', name: 'The footprint fraction', latex: '\\text{fraction} = \\text{smaller area} \\div \\text{larger area}', note: 'microATX over ATX = 0.800000; Mini-ITX over ATX = 0.388336; Mini-ITX over microATX = 0.485421. ATX itself: 305 x 244 = 74,420 mm2.' },
     { kind: 'formula', name: 'One clock beat', latex: '\\text{beat (s)} = 1 \\div \\text{frequency (Hz)}', note: '5 GHz gives 0.2 ns; 3 GHz gives 0.3333 ns; the 4004\'s 740 kHz gave about 1.35 us. Never add beats across cores.' },
-    { kind: 'formula', name: 'The Moore census', latex: '\\text{transistors}(Y) = \\text{transistors}(Y_0) \\times 2^{(Y - Y_0)/2}', note: '2,300 x 2^26 = 154,350,387,200 predicted for 2023; the M2 Ultra shipped 134 billion; the prediction stands 1.151869x (15.1869%) high.' },
+    { kind: 'formula', name: 'The Moore census', latex: '\\text{transistors}(Y) = \\text{transistors}(Y_0) \\times 2^{(Y - Y_0)/2}', note: '2,300 x 2²⁶ = 154,350,387,200 predicted for 2023; the M2 Ultra shipped 134 billion; the prediction stands 1.151869x (15.1869%) high.' },
     { kind: 'formula', name: 'The times-slower factor', latex: '\\text{factor} = \\text{slower latency} \\div \\text{faster latency}', note: 'L1 over the registers = 14; L2 over L1 = 14.2857 (200x over the registers); RAM over L2 = 1,500; SSD over RAM = 66.6667; HDD over SSD = 15.' },
     { kind: 'formula', name: 'The human ladder', latex: '\\text{human time} = \\text{machine latency} \\times 2 \\times 10^9', note: 'One machine nanosecond becomes two human seconds: RAM 150 us = 3.472222 days; SSD 10 ms = 231.481481 days (7.6 months); HDD 150 ms = 9.5064263 years.' },
     { kind: 'formula', name: 'The lane budget', latex: '\\text{bundle (B/s)} = \\text{lanes} \\times \\text{per-lane rate (B/s)}', note: '16 x 1969.2308 MB/s = 31.5077 GB/s at gen4; at gen5, 16 x 3938.4615 = 63.0154 GB/s. SATA\'s toll: 6 Gbit/s x 8/10 = 600 MB/s.' },
@@ -434,12 +434,12 @@ export const lesson4R: Lesson = {
       { term: 'Form factor', def: 'The named footprint a board agrees to: ATX at 305 x 244 mm = 74,420 mm2 (1995), microATX at 59,536 mm2 = 0.800000 of ATX, Mini-ITX at 170 x 170 mm = 28,900 mm2 (VIA, 2001).' },
       { term: 'Chipset', def: 'The board\'s town hall - the silicon that stitches the slower districts (ports, storage, legacy) to the processor\'s roads, and the seat where the 24-pin and 8-pin power feeds arrive.' },
       { term: 'The cycle', def: 'The processor\'s four-stage day - fetch, decode, execute, write back - turning once per instruction, forever, at the tempo the clock sets.' },
-      { term: 'Clock', def: 'The machine\'s metronome: 1 GHz = 10^9 cycles/s, so a 5 GHz clock beats every 0.2 ns. Cores multiply the workforce, never the tempo - the summed-GHz trap.' },
-      { term: 'Moore\'s law', def: 'The 1965 observation (revised 1975) that transistor counts double every two years: 2,300 in 1971 predicts 2,300 x 2^26 = 154,350,387,200 for 2023 - graded honest at 1.151869x high.' },
+      { term: 'Clock', def: 'The machine\'s metronome: 1 GHz = 10⁹ cycles/s, so a 5 GHz clock beats every 0.2 ns. Cores multiply the workforce, never the tempo - the summed-GHz trap.' },
+      { term: 'Moore\'s law', def: 'The 1965 observation (revised 1975) that transistor counts double every two years: 2,300 in 1971 predicts 2,300 x 2²⁶ = 154,350,387,200 for 2023 - graded honest at 1.151869x high.' },
       { term: 'Memory hierarchy', def: 'The ladder of rungs - registers, L1/L2/L3, RAM, SSD, HDD, cloud - each rung bigger and cheaper but slower than the one above; FAST-BIG-CHEAP, pick two.' },
       { term: 'Latency', def: 'The time one visit costs: the census pins 0.5 ns / 7 ns / 100 ns / 150 us / 10 ms / 150 ms - a 300,000,000x span from the registers to the HDD ocean.' },
       { term: 'Locality', def: 'The two habits that make caches work: temporal (reuse what you just used) and spatial (use what sits beside it). The ladder\'s secret engine.' },
-      { term: 'Bus', def: 'One of the three roads inside the box: the address bus asks WHERE (32 lines reach 2^32 = 4,294,967,296 bytes = 4 GiB), the data bus carries WHAT, the control bus times WHEN.' },
+      { term: 'Bus', def: 'One of the three roads inside the box: the address bus asks WHERE (32 lines reach 2³² = 4,294,967,296 bytes = 4 GiB), the data bus carries WHAT, the control bus times WHEN.' },
       { term: 'Lane (PCIe)', def: 'One expandable freight road: 250 MB/s at gen1, 984.6154 at gen3, 1969.2308 at gen4, 3938.4615 at gen5 - and lane bandwidth adds, so x16 at gen4 bundles 31.5077 GB/s.' },
       { term: 'Port wall', def: 'Where the box meets the world: USB (1996, 12 Mbit/s) through USB4 (2019, 40 Gbit/s) with USB-C from August 2014; HDMI 4.95 to 48 Gbit/s (9.69697x); SATA 3.0 tolling to 600 MB/s.' },
     ] },
@@ -502,7 +502,7 @@ function cf4RMooreSvg(): string {
   s.push(cf4RT(279, 62, '26', 10, c4R.warn, 'middle', 'bold'))
   s.push(cf4RT(279, 94, 'doublings', 9, c4R.warn, 'middle'))
   s.push(`<rect x="${X0}" y="52" width="${W_BAR}" height="26" rx="4" fill="${c4R.conn}"/>`)
-  s.push(cf4RT(X0 + W_BAR + 10, 70, '2,300 x 2^26 = 154,350,387,200', 10.5, c4R.conn, 'start'))
+  s.push(cf4RT(X0 + W_BAR + 10, 70, '2,300 x 2²⁶ = 154,350,387,200', 10.5, c4R.conn, 'start'))
   s.push(`<rect x="${X0}" y="104" width="${wA}" height="26" rx="4" fill="${c4R.teal}"/>`)
   s.push(cf4RT(X0 + W_BAR + 10, 122, 'M2 Ultra = 134,000,000,000', 10.5, c4R.tealInk, 'start'))
   s.push(cf4RArrowV(X0 + 60, 150, 80, c4R.accent))
@@ -570,7 +570,7 @@ function cf4RPortsSvg(): string {
   s.push(cf4RBox(540, 200, 210, 32, c4R.panelA, c4R.struct))
   s.push(cf4RT(645, 214, 'SATA 3.0: 6 Gbit/s, 8b/10b', 9.5, c4R.ink))
   s.push(cf4RT(645, 228, '= 600 MB/s raw', 9.5, c4R.ink))
-  s.push(cf4RT(380, 252, 'the three buses ask WHERE, carry WHAT, time WHEN - 2^32 = 4,294,967,296 bytes = 4 GiB of reach', 10, c4R.tealInk, 'middle', 'bold'))
+  s.push(cf4RT(380, 252, 'the three buses ask WHERE, carry WHAT, time WHEN - 2³² = 4,294,967,296 bytes = 4 GiB of reach', 10, c4R.tealInk, 'middle', 'bold'))
   s.push('</svg>')
   return s.join('')
 }

@@ -72,7 +72,7 @@ export const chapter04: Chapter = {
   slug: 'primes-and-the-fundamental-theorem',
   title: 'Primes and the Fundamental Theorem of Arithmetic',
   summary:
-    'The atoms of multiplication: the trichotomy that sorts every number above 1 into prime or composite, the trial-division bound and the sieve that hunt primes by machine, Euclid’s two-thousand-year-old proof that the primes never end, and the fundamental theorem — every number factors into primes in exactly one way — with existence proved by strong induction and uniqueness cashed through Bézout’s identity. Then the theorem put to work: the divisor count and divisor sum read off the canonical DNA, perfect and abundant numbers with the amicable pair (220, 284), the HCF × LCM = ab product rule proved from the exponents, the inverted census problems (the champions 60, 144, 360; the 405 zero landing; the skipped zero counts) — and the primes’ own scatter measured: gaps and records, twin primes with the unique 3, 5, 7, Bertrand’s doubling guarantee, the π(10^k) table under the prime number theorem’s shadow, and Euler’s 1737 divergence of Σ 1/p.',
+    'The atoms of multiplication: the trichotomy that sorts every number above 1 into prime or composite, the trial-division bound and the sieve that hunt primes by machine, Euclid’s two-thousand-year-old proof that the primes never end, and the fundamental theorem — every number factors into primes in exactly one way — with existence proved by strong induction and uniqueness cashed through Bézout’s identity. Then the theorem put to work: the divisor count and divisor sum read off the canonical DNA, perfect and abundant numbers with the amicable pair (220, 284), the HCF × LCM = ab product rule proved from the exponents, the inverted census problems (the champions 60, 144, 360; the 405 zero landing; the skipped zero counts) — and the primes’ own scatter measured: gaps and records, twin primes with the unique 3, 5, 7, Bertrand’s doubling guarantee, the π(10ᵏ) table under the prime number theorem’s shadow, and Euler’s 1737 divergence of Σ 1/p.',
   status: 'complete',
   plannedLessons: [],
   lessons: [
@@ -1822,7 +1822,7 @@ export const chapter04: Chapter = {
         },
         {
           kind: 'derivation',
-          title: 'The divisor sum: σ(n) = ∏ (p^(a+1) − 1)/(p − 1)',
+          title: 'The divisor sum: σ(n) = ∏ (pᵃ⁺¹ − 1)/(p − 1)',
           statement:
             'Claim: for $n = p_1^{a_1} \u22ef p_k^{a_k}$, $\\sigma(n) = \\prod_{i=1}^{k} \\left(1 + p_i + p_i^2 + \u22ef + p_i^{a_i}\\right) = \\prod_{i=1}^{k} \\frac{p_i^{a_i + 1} - 1}{p_i - 1}$.',
           steps: [
@@ -2570,7 +2570,7 @@ export const chapter04: Chapter = {
           kind: 'formula',
           name: 'Perfect, abundant, deficient',
           latex: '\\sigma(n) \\; \\{=, >, <\\} \\; 2n \\;\\Leftrightarrow\\; \\text{perfect, abundant, deficient}',
-          note: '6, 28, 496, 8128 perfect (Euclid IX.36: 2^(p−1)(2^p − 1)); 12 the first abundant; primes all deficient; (220, 284) amicable — σ of each is 504.',
+          note: '6, 28, 496, 8128 perfect (Euclid IX.36: 2ᵖ⁻¹(2ᵖ − 1)); 12 the first abundant; primes all deficient; (220, 284) amicable — σ of each is 504.',
         },
         {
           kind: 'formula',
@@ -2596,7 +2596,7 @@ export const chapter04: Chapter = {
         'Prime gaps and the canyon after 89',
         'Twin primes and the unique 3, 5, 7',
         "Bertrand's postulate",
-        'π(n) and the 10^k table',
+        'π(n) and the 10ᵏ table',
         'The prime number theorem, stated',
         'Σ 1/p diverges (Euler 1737)',
         'Bounded gaps: 70 million → 246',

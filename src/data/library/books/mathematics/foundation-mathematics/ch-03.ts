@@ -45,7 +45,7 @@ export const chapter03: Chapter = {
       ],
       objectives: [
         'Define divisibility through the division algorithm of Lesson 2.4 — d divides n exactly when the remainder is 0 — and use the d | n notation',
-        'Apply the tail tests for 2, 5, 10, 4, 25, 8 and 125, and derive them from the fact that 10^k = 2^k × 5^k',
+        'Apply the tail tests for 2, 5, 10, 4, 25, 8 and 125, and derive them from the fact that 10ᵏ = 2ᵏ × 5ᵏ',
         'Prove the digit-sum tests for 9 and 3, apply the alternating-sum test for 11, and read actual remainders off both',
         'Screen any number against every divisor from 2 to 12 in seconds, using the cheapest test first — and know why the parts in a compound test must be coprime',
       ],
@@ -134,7 +134,7 @@ export const chapter03: Chapter = {
           kind: 'derivation',
           title: 'The tail theorem',
           statement:
-            'The last k digits of a number decide its divisibility by 2^k and by 5^k. In particular: the last two digits decide divisibility by 4 and 25; the last three decide divisibility by 8 and 125.',
+            'The last k digits of a number decide its divisibility by 2ᵏ and by 5ᵏ. In particular: the last two digits decide divisibility by 4 and 25; the last three decide divisibility by 8 and 125.',
           steps: [
             {
               label: 'Split the number at the tail',
@@ -146,7 +146,7 @@ export const chapter03: Chapter = {
               label: 'The head contributes no remainder',
               formula: '2^k \\mid 10^k \\text{ and } 5^k \\mid 10^k, \\text{ since } 10^k = 2^k \\times 5^k',
               explanation:
-                'Every seat above the tail is a power of 10, and 10^k is a clean multiple of both 2^k and 5^k. So A · 10^k leaves remainder 0 on division by 2^k (and by 5^k) — the head vanishes from the verdict.',
+                'Every seat above the tail is a power of 10, and 10ᵏ is a clean multiple of both 2ᵏ and 5ᵏ. So A · 10ᵏ leaves remainder 0 on division by 2ᵏ (and by 5ᵏ) — the head vanishes from the verdict.',
             },
             {
               label: 'The tail decides alone',
@@ -188,13 +188,13 @@ export const chapter03: Chapter = {
               label: 'Every power of ten is one more than a multiple of nine',
               formula: '10 = 9 + 1, \\quad 100 = 99 + 1, \\quad 1000 = 999 + 1, \\quad \\ldots',
               explanation:
-                '10^k is written as k nines followed by a 1, so 10^k − 1 is a string of k nines — always a multiple of 9. Each power of ten leaves remainder exactly 1 on division by 9.',
+                '10ᵏ is written as k nines followed by a 1, so 10ᵏ − 1 is a string of k nines — always a multiple of 9. Each power of ten leaves remainder exactly 1 on division by 9.',
             },
             {
               label: 'Expand n seat by seat and discard the nines',
               formula: 'n = \\sum d_i \\cdot 10^i \\equiv \\sum d_i \\cdot 1 = S(n) \\pmod{9}',
               explanation:
-                'Replacing each 10^i by its remainder 1 turns the number into its own digit sum. For 4,731: the pile of nines from the equation above vanishes on division by 9, leaving 4 + 7 + 3 + 1 = 15.',
+                'Replacing each 10ⁱ by its remainder 1 turns the number into its own digit sum. For 4,731: the pile of nines from the equation above vanishes on division by 9, leaving 4 + 7 + 3 + 1 = 15.',
             },
             {
               label: 'Chain the digit sum down to one digit if you like',
@@ -985,7 +985,7 @@ export const chapter03: Chapter = {
             },
             {
               term: 'Fundamental theorem of arithmetic',
-              def: 'Every n ≥ 2 factors into primes in exactly one way, order aside: n = p₁^a₁ × p₂^a₂ × … × pₖ^aₖ. Gauss named it fundamental (1801).',
+              def: 'Every n ≥ 2 factors into primes in exactly one way, order aside: $n = p_1^{a_1} \times p_2^{a_2} \times \cdots \times p_k^{a_k}$. Gauss named it fundamental (1801).',
             },
             {
               term: 'Factor tree',
@@ -1246,7 +1246,7 @@ export const chapter03: Chapter = {
           kind: 'derivation',
           title: 'The divisor-count formula',
           statement:
-            'If n = p₁^a₁ × p₂^a₂ × … × pₖ^aₖ is the prime factorisation, then n has exactly (a₁ + 1)(a₂ + 1)⋯(aₖ + 1) divisors.',
+            'If $n = p_1^{a_1} \times p_2^{a_2} \times \cdots \times p_k^{a_k}$ is the prime factorisation, then n has exactly (a₁ + 1)(a₂ + 1)⋯(aₖ + 1) divisors.',
           steps: [
             {
               label: 'Every divisor is a choice of exponents',
@@ -1292,7 +1292,7 @@ export const chapter03: Chapter = {
           kind: 'formula',
           name: 'Divisor count from the atoms',
           latex: 'd(n) = (a_1 + 1)(a_2 + 1) \\cdots (a_k + 1) \\quad \\text{where } n = p_1^{a_1} \\cdots p_k^{a_k}',
-          note: 'Each +1 counts the exponent 0 — the choice "skip this prime". A prime has d = 2; a prime power p^a has d = a + 1. The formula needs the FULL factorisation: 48 as 6 × 8 or 2 × 24 reveals no counts, only 2⁴ × 3 does.',
+          note: 'Each +1 counts the exponent 0 — the choice "skip this prime". A prime has d = 2; a prime power pᵃ has d = a + 1. The formula needs the FULL factorisation: 48 as 6 × 8 or 2 × 24 reveals no counts, only 2⁴ × 3 does.',
         },
         {
           kind: 'callout',
@@ -1794,7 +1794,7 @@ export const chapter03: Chapter = {
               level: 'L6',
               questions: [
                 {
-                  q: 'The master key, end to end. (a) Factorise 4,896 — the exam-hall number of Lesson 3.1 — completely into primes. (b) Predict its divisor count with the formula. (c) Verify by enumerating all divisors from the atoms 2^a 3^b 17^c, and spot-check three: 48, 272 and 144. (d) Explain in one sentence why the three choice-counts multiply rather than add, and what the count becomes for a prime p.',
+                  q: 'The master key, end to end. (a) Factorise 4,896 — the exam-hall number of Lesson 3.1 — completely into primes. (b) Predict its divisor count with the formula. (c) Verify by enumerating all divisors from the atoms 2ᵃ 3ᵇ 17ᶜ, and spot-check three: 48, 272 and 144. (d) Explain in one sentence why the three choice-counts multiply rather than add, and what the count becomes for a prime p.',
                   solution: [
                     '(a) Strip the $2$s: $4{,}896 = 2 \\times 2{,}448 = 2^2 \\times 1{,}224 = 2^3 \\times 612 = 2^4 \\times 306 = 2^5 \\times 153$',
                     '$153$ is odd, and $153 = 3 \\times 51 = 3 \\times 3 \\times 17$, with $17$ prime ($4^2 = 16 < 17 < 25$; test $2, 3$: fail).',
@@ -3466,7 +3466,7 @@ export const chapter03: Chapter = {
               },
               {
                 term: 'Coprime split',
-                def: 'Splitting l ÷ h (LCM divided by HCF) into two coprime factors m and n. Each prime-power block of the quotient goes wholly to one side, so k blocks give 2^k ordered splits. 90 = 2 × 3² × 5 has three blocks and four unordered splits.',
+                def: 'Splitting l ÷ h (LCM divided by HCF) into two coprime factors m and n. Each prime-power block of the quotient goes wholly to one side, so k blocks give 2ᵏ ordered splits. 90 = 2 × 3² × 5 has three blocks and four unordered splits.',
               },
               {
                 term: 'Pair reconstruction',

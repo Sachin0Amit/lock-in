@@ -28,7 +28,7 @@ export const blocks15c: Block[] = [
   { kind: 'heading', text: 'Sphere-Packing: the Price List' },
   { kind: 'para', text: 'Correction is not free: every parity bit is a bit that does not carry data. A received word has $n + 1$ states that matter - clean, or wrong at any one of $n$ positions - and the decoder must tell them all apart. With $p$ parity bits there are $2^p$ syndromes, so single-error correction demands $2^p \\ge n + 1$ - the same claim as packing the codewords\' radius-1 spheres ($1 + n$ words each) disjointly into the $2^n$-word space.' },
   { kind: 'equation', latex: '2^p \\ge n + 1 \\quad\\Longleftrightarrow\\quad k \\le n - \\log_2(n+1)', note: '$p$ parity bits, $k$ data bits, $n = k + p$: the price list\'s law' },
-  { kind: 'table', caption: 'The sphere-packing price list (pinned): parity p is the smallest count with 2^p at least n + 1; k = n - p rides as data.', head: ['word width n', 'parity bits p', 'data bits k', 'reading'], rows: [
+  { kind: 'table', caption: 'The sphere-packing price list (pinned): parity p is the smallest count with 2ᵖ at least n + 1; k = n - p rides as data.', head: ['word width n', 'parity bits p', 'data bits k', 'reading'], rows: [
     ['4', '3', '1', 'Hamming(4,1) padded'],
     ['7', '3', '4', 'Hamming(7,4) legal'],
     ['8', '4', '4', 'Hamming(8,4) padded'],

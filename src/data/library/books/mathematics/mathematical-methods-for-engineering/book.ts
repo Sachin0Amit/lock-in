@@ -130,7 +130,7 @@ const chapters: Chapter[] = [
     slug: 'complex-methods-for-engineers',
     title: 'Complex Methods for Engineers',
     summary:
-      'Complex Analysis\u2019s applied half: residues evaluating the engineering integrals (the real-line and the damped-oscillation families flown through the plane — the craft chapter of that book, re-priced at engineering speed), conformal mapping solving potential problems (the electrostatic and fluid flows mapped from awkward domains to honest ones), and the phasor discipline (the sinusoidal steady state as complex arithmetic — the electrical engineer\u2019s daily bread, derived from e^{i\u03c9t}).',
+      'Complex Analysis\u2019s applied half: residues evaluating the engineering integrals (the real-line and the damped-oscillation families flown through the plane — the craft chapter of that book, re-priced at engineering speed), conformal mapping solving potential problems (the electrostatic and fluid flows mapped from awkward domains to honest ones), and the phasor discipline (the sinusoidal steady state as complex arithmetic — the electrical engineer\u2019s daily bread, derived from exp(i\u03c9t)).',
     status: 'planned',
     lessons: [],
     plannedLessons: [

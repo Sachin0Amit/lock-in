@@ -122,14 +122,14 @@ export const lessonPf205: Lesson = {
       { label: 'Equate the time powers', formula: 'T: \\quad -2z = 1 \\implies z = -\\tfrac{1}{2}', explanation: 'Gravity must sit in the denominator: stronger gravity makes quicker swings, and the badge forces the square root: the exponent $-\\frac{1}{2}$ is gravity sitting under a root in the denominator, written in the gate’s own language.' },
       { label: 'Equate the length powers and assemble', formula: 'L: \\quad y + z = 0 \\implies y = \\tfrac{1}{2}, \\qquad T = K\\sqrt{\\frac{l}{g}}', explanation: 'With $z = -\\frac{1}{2}$, the length balance forces $y = \\frac{1}{2}$, and the period takes its final shape — proportional to the square root of the length. The ladder is complete: three rungs of equating, one rung of assembling.' },
     ], result: 'The exponents are $x = 0$, $y = \\frac{1}{2}$, $z = -\\frac{1}{2}$, so $T = K\\sqrt{l/g}$ — the period depends on length and gravity only, and the mass of the bob never enters — the three exponents that every pendulum clock ever built silently comments on.' },
-    { kind: 'figure', caption: 'Rayleigh’s ladder for the pendulum: the assumed form $T = K\\, m^{x} l^{y} g^{z}$ forces $x = 0$, $y = \\frac{1}{2}$, $z = -\\frac{1}{2}$, giving $T = K\\sqrt{l/g}$ and $T = 2.006\\ \\text{s}$ for a one-metre pendulum.', svg: pf2ESvg(620, 400, 'Pendulum derivation ladder: from T = K m^x l^y g^z through the exponent equations to T = K sqrt(l/g) and 2.006 seconds', [
+    { kind: 'figure', caption: 'Rayleigh’s ladder for the pendulum: the assumed form $T = K\\, m^{x} l^{y} g^{z}$ forces $x = 0$, $y = \\frac{1}{2}$, $z = -\\frac{1}{2}$, giving $T = K\\sqrt{l/g}$ and $T = 2.006\\ \\text{s}$ for a one-metre pendulum.', svg: pf2ESvg(620, 400, 'Pendulum derivation ladder: from T = K mˣ lʸ gᶻ through the exponent equations to T = K sqrt(l/g) and 2.006 seconds', [
       pf2ETxt(250, 26, 'The Pendulum Ladder', 16.5, cE.tealInk, 'middle', '700'),
       pf2ETxt(250, 46, 'Rayleigh’s method: assume, then equate exponents', 11, cE.ink, 'middle'),
       pf2ELine(88, 58, 88, 386, cE.sep, 4),
       pf2ELine(412, 58, 412, 386, cE.sep, 4),
       // rung 1 — the assumption
       pf2EBox(104, 60, 292, 34, cE.paper, cE.tealInk, 6),
-      pf2ETxt(250, 82, 'T = K m^x l^y g^z', 13.5, cE.ink, 'middle', '700'),
+      pf2ETxt(250, 82, 'T = K mˣ lʸ gᶻ', 13.5, cE.ink, 'middle', '700'),
       pf2EArrow(250, 96, 250, 112, cE.mid, 2.5),
       // rung 2 — the badge equation
       pf2EBox(104, 114, 292, 34, cE.panel, cE.tealInk, 6),
@@ -246,12 +246,12 @@ export const lessonPf205: Lesson = {
         { q: 'Which is admissible in a physical equation: $\\sin(\\omega t)$ or $\\sin(\\omega)$? Give the reason in terms of badges.', solution: ['Take the badge of angular velocity: $[\\omega] = [T^{-1}]$.', 'Check the product $\\omega t$: $[T^{-1}][T]$ is dimensionless — the sine receives a pure number. Admissible.', 'Now, check $\\omega$ alone: it wears $[T^{-1}]$, and a function argument must be dimensionless.', 'So, $\\sin(\\omega)$ is suspicious — a time is missing from the connection.', 'Hence only $\\sin(\\omega t)$ may stand; the argument rule is a gate inside the gate, catching the error before any physics is done.'], answer: '$\\sin(\\omega t)$ only — its argument is dimensionless' },
       ] },
       { level: 'L5', questions: [
-        { q: 'Derive the period of a mass $m$ on a spring of constant $k$ (with $[k] = [M T^{-2}]$) by Rayleigh’s method, presenting the exponent balance.', solution: ['Assume the general form $T = K\\, m^{x} k^{y}$ with a dimensionless $K$.', 'Badge both sides: $[T] = [M^{0}L^{0}T^{1}]$ and $[m^{x}k^{y}] = [M^{x+y}T^{-2y}]$.', 'Equate the mass powers: $x + y = 0$.', 'Now, equate the time powers: $-2y = 1$, so $y = -\\frac{1}{2}$ and then $x = \\frac{1}{2}$ — the table below lays out the balance.', 'Hence $T = K\\, m^{1/2}k^{-1/2} = K\\sqrt{m/k}$ — the two rungs of the table pinned both exponents between them.'], answer: '$x = \\frac{1}{2}$ and $y = -\\frac{1}{2}$, so $T = K\\sqrt{m/k}$', figures: [{ caption: 'Exponent-balance table for the spring derivation: the mass row forces $x + y = 0$, the time row forces $-2y = 1$, and together they pin $x = \\frac{1}{2}$ and $y = -\\frac{1}{2}$.', svg: pf2ESvg(560, 190, 'Exponent balance table for the spring derivation T = K m^x k^y', [
-          pf2ETxt(280, 24, 'Exponent balance: T = K m^x k^y', 13, cE.tealInk, 'middle', '700'),
+        { q: 'Derive the period of a mass $m$ on a spring of constant $k$ (with $[k] = [M T^{-2}]$) by Rayleigh’s method, presenting the exponent balance.', solution: ['Assume the general form $T = K\\, m^{x} k^{y}$ with a dimensionless $K$.', 'Badge both sides: $[T] = [M^{0}L^{0}T^{1}]$ and $[m^{x}k^{y}] = [M^{x+y}T^{-2y}]$.', 'Equate the mass powers: $x + y = 0$.', 'Now, equate the time powers: $-2y = 1$, so $y = -\\frac{1}{2}$ and then $x = \\frac{1}{2}$ — the table below lays out the balance.', 'Hence $T = K\\, m^{1/2}k^{-1/2} = K\\sqrt{m/k}$ — the two rungs of the table pinned both exponents between them.'], answer: '$x = \\frac{1}{2}$ and $y = -\\frac{1}{2}$, so $T = K\\sqrt{m/k}$', figures: [{ caption: 'Exponent-balance table for the spring derivation: the mass row forces $x + y = 0$, the time row forces $-2y = 1$, and together they pin $x = \\frac{1}{2}$ and $y = -\\frac{1}{2}$.', svg: pf2ESvg(560, 190, 'Exponent balance table for the spring derivation T = K mˣ kʸ', [
+          pf2ETxt(280, 24, 'Exponent balance: T = K mˣ kʸ', 13, cE.tealInk, 'middle', '700'),
           pf2EBox(40, 40, 480, 26, cE.panel, cE.amber, 4),
           pf2ETxt(105, 58, 'power', 11, cE.amber, 'middle', '700'),
-          pf2ETxt(225, 58, 'from m^x', 11, cE.amber, 'middle', '700'),
-          pf2ETxt(335, 58, 'from k^y', 11, cE.amber, 'middle', '700'),
+          pf2ETxt(225, 58, 'from mˣ', 11, cE.amber, 'middle', '700'),
+          pf2ETxt(335, 58, 'from kʸ', 11, cE.amber, 'middle', '700'),
           pf2ETxt(455, 58, 'balance', 11, cE.amber, 'middle', '700'),
           pf2EBox(40, 68, 480, 34, cE.paper, cE.sep, 4),
           pf2ETxt(105, 90, 'M', 12, cE.ink, 'middle', '700'),

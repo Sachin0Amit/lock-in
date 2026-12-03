@@ -2370,7 +2370,7 @@ function threeMovesSvg85(): string {
   ${lane(92, 10, [[1, '1'], [2, '2'], [3, '3']], [[3, '3'], [4, '4'], [5, '5']], '#d97706', 'move 1 - SHIFT each root by +2', [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, '10']])}
   ${lane(196, 10, [[1, '1'], [2, '2'], [3, '3']], [[3, '3'], [6, '6'], [9, '9']], '#0d9488', 'move 2 - SCALE each root by 3', [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, '10']])}
   ${lane(300, 3.3, [[1, '1'], [2, '2'], [3, '3']], [[1, '1'], [0.5, '1/2'], [1 / 3, '1/3']], '#ea580c', 'move 3 - INVERT each root r to 1/r', [[0, '0'], [1, '1'], [2, '2'], [3, '3']])}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="384" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the three laws: increase by h -> P(x-h) = 0; scale by k -> k^n P(x/k) = 0; invert -> x^n P(1/x) = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="384" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the three laws: increase by h -> P(x-h) = 0; scale by k -> kⁿ P(x/k) = 0; invert -> xⁿ P(1/x) = 0</text>
 </svg>`
 }
 
@@ -2648,7 +2648,7 @@ const lesson85: Lesson = {
       'Hence $x^3-18x^2+99x-162 = 0$, roots $\\{3, 6, 9\\}$.',
     ], },
     { kind: 'para', text: 'The third move is the subtlest: send every root to its RECIPROCAL, $r_i \\mapsto 1/r_i$. Lesson 8.3 already met these numbers from the symmetric side — the sum of reciprocals $\\sum 1/r_i = \\sigma_2/\\sigma_3$ was a one-line Viète read — and the transformation side is just as clean: substitute $x \\mapsto 1/x$ and clear denominators.' },
-    { kind: 'derivation', title: 'Theorem: the inversion law — x^n P(1/x) = 0 has the roots 1/r_i', statement: 'If $P(x) = 0$ is a degree-$n$ equation with nonzero roots $r_1, \\ldots, r_n$, then $x^nP(1/x) = 0$ has exactly the roots $1/r_1, \\ldots, 1/r_n$ — the reciprocals of the original roots.', steps: [
+    { kind: 'derivation', title: 'Theorem: the inversion law — xⁿ P(1/x) = 0 has the roots 1/r_i', statement: 'If $P(x) = 0$ is a degree-$n$ equation with nonzero roots $r_1, \\ldots, r_n$, then $x^nP(1/x) = 0$ has exactly the roots $1/r_1, \\ldots, 1/r_n$ — the reciprocals of the original roots.', steps: [
       { label: 'Factor the polynomial', formula: 'P(x) = a\\,(x - r_1)(x - r_2)\\cdots(x - r_n)', explanation: 'the root list writes $P$ as a product of linear factors, $a$ the leading coefficient — the fundamental theorem\'s census of lesson 8.1 in factory form.' },
       { label: 'Substitute x -> 1/x', formula: 'P(1/x) = a\\prod_i\\left(\\frac{1}{x} - r_i\\right)', explanation: 'each factor becomes a difference of two fractions with denominator $x$.' },
       { label: 'Clear the denominators', formula: 'x^n P(1/x) = a\\prod_i (1 - r_i x)', explanation: 'multiplying by $x^n$ pulls one factor $x$ out of each of the $n$ brackets — the expression becomes a genuine polynomial of degree $n$ in $x$.' },
@@ -3701,7 +3701,7 @@ const lesson8R: Lesson = {
           'So, the structure: multiply by $(x-1)$ and the telescoping gives $(x-1)(x^{4}+x^{3}+x^{2}+x+1) = x^{5} - 1$ — the equation is the 5th roots of unity with $1$ removed.',
           'Now, the census: the four roots are $e^{2\\pi ik/5}$ for $k = 1, 2, 3, 4$ — the conjugate pairs $e^{\\pm 2\\pi i/5}$ and $e^{\\pm 4\\pi i/5}$, every one of them non-real.',
           'Hence $0$ real roots — the four roots are the four non-real 5th roots of unity, and the conjugate-pair census (non-real roots in pairs: $4 = 2 + 2$) reconciles the lens’s $0$-or-$2$-or-$4$ with the truth: none.',
-        ], answer: '0 real roots; the four roots are the non-real 5th roots of unity e^{2πik/5}, k = 1..4 (two conjugate pairs)' },
+        ], answer: '0 real roots; the four roots are the non-real 5th roots of unity $e^{2\pi i k/5}$, k = 1..4 (two conjugate pairs)' },
         { q: 'Form the equation whose roots are those of $x^{3} - 6x^{2} + 11x - 6 = 0$ each decreased by $1$: (i) write the shift and expand; (ii) factor the result; (iii) verify by the staircase as well as by the shift.', solution: [
           'Setup: decreasing the roots by $1$ means substituting $x + 1$ for $x$ — $Q(x) = P(x+1)$, the substitution running opposite to the roots.',
           'So, expand: $(x+1)^{3} - 6(x+1)^{2} + 11(x+1) - 6 = x^{3} + 3x^{2} + 3x + 1 - 6x^{2} - 12x - 6 + 11x + 11 - 6$.',

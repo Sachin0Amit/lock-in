@@ -83,7 +83,7 @@ const chapters: Chapter[] = [
     slug: 'the-regular-boundary',
     title: 'The Regular Boundary',
     summary:
-      'Where regularity ends: the pumping lemma for regular languages PROVED and weaponized (the nonregularity census — a^n b^n and friends), closure properties as a non-provability tool, Myhill-Nerode named as the deeper boundary, and the honest engineering echo — these limits are exactly what lexers respect.',
+      'Where regularity ends: the pumping lemma for regular languages PROVED and weaponized (the nonregularity census — aⁿ bⁿ and friends), closure properties as a non-provability tool, Myhill-Nerode named as the deeper boundary, and the honest engineering echo — these limits are exactly what lexers respect.',
     status: 'planned',
     lessons: [],
     plannedLessons: [

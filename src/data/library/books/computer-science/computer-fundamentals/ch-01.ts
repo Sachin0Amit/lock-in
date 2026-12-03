@@ -542,7 +542,7 @@ const lesson11: Lesson = {
     { kind: 'heading', text: 'Bus Width and Address Space' },
     { kind: 'para', text: 'The third measurement prices the machine’s reach. Primary memory is a long street of numbered locations; the address bus is the set of lines carrying the number of the location being read or written. The counting question — how many locations can $n$ lines name? — has the cleanest answer in the subject.' },
     { kind: 'callout', tone: 'definition', title: 'The address bus and the address space', text: 'The address bus is said to be the set of lines that carries the address of the memory location being read or written. The address space is said to be the set of locations the address bus can name — $2^{n}$ of them for $n$ address lines. Thus, the address space is the street the machine can post to, and its size doubles with every line added.' },
-    { kind: 'derivation', title: 'Why n address lines reach 2^n locations', statement: 'An address bus of $n$ lines — each line held at 0 or 1 — can name exactly $2^{n}$ distinct memory locations.', steps: [
+    { kind: 'derivation', title: 'Why n address lines reach 2ⁿ locations', statement: 'An address bus of $n$ lines — each line held at 0 or 1 — can name exactly $2^{n}$ distinct memory locations.', steps: [
       { label: 'One line, two states', formula: '2^{1} = 2', explanation: 'A single line reads 0 or 1, so a one-line bus names two locations: address 0 and address 1.' },
       { label: 'Each added line doubles', formula: '2,\\ 4,\\ 8,\\ \\ldots,\\ 2^{n}', explanation: 'With a second line, each of the first line’s two patterns rides in two versions — 00, 01, 10, 11 — so the count doubles with every line: lines are binary digits, and binary digits multiply, never add.' },
       { label: 'Count the patterns', formula: '\\underbrace{2 \\times 2 \\times \\cdots \\times 2}_{n \\text{ factors}} = 2^{n}', explanation: 'The $n$ lines form one $n$-digit binary word; the number of distinct words equals the product of the independent choices, one factor of two per line.' },
@@ -1018,6 +1018,7 @@ function mooreStaircaseSvg(): string {
   // the arrival point of the drill.
   const ks = Array.from({ length: 11 }, (_, i) => i * 2)
   const barW = 44, gap = 12, startX = 58, base = 252, unit = 9.5
+  const supDigits = (v: number | string): string => String(v).replace(/[0-9]/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)])
   let bars = ''
   ks.forEach((k, i) => {
     const bx = startX + i * (barW + gap)
@@ -1025,10 +1026,10 @@ function mooreStaircaseSvg(): string {
     const isLast = k === 20
     bars += `<rect x="${bx}" y="${(base - Math.max(h, 3)).toFixed(1)}" width="${barW}" height="${Math.max(h, 3).toFixed(1)}" fill="${isLast ? '#ffedd5' : '#fef3c7'}" stroke="${isLast ? '#ea580c' : '#d97706'}" stroke-width="1.4"/>`
     bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + barW / 2}" y="${(base - Math.max(h, 3) - 6).toFixed(1)}" font-size="9.2" font-weight="700" fill="${isLast ? '#ea580c' : '#166534'}" text-anchor="middle">${Math.pow(2, k).toLocaleString('en-US')}</text>`
-    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + barW / 2}" y="268" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">2^${k}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + barW / 2}" y="268" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">2${supDigits(k)}</text>`
   })
   return `<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Moore staircase: eleven bars, one for each even k from zero to twenty, with bar height proportional to k because the ladder is drawn on a logarithmic height scale. The bar values climb 1, 4, 16, 64, 256, 1,024, 4,096, 16,384, 65,536, 262,144 and 1,048,576, the last bar highlighted in orange as the arrival point. The footer states twenty doublings from 1971 to 2011 multiply the 4004's 2,300 transistors by 1,048,576, landing at 2,411,724,800, about 2.4 billion.">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="18" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the Moore staircase: 2^k for k = 0, 2, 4 … 20 — one bar per doubling step</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="18" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the Moore staircase: 2ᵏ for k = 0, 2, 4 … 20 — one bar per doubling step</text>
   ${bars}
   <line x1="50" y1="252" x2="670" y2="252" stroke="#0d9488" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="290" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">twenty doublings, 1971 → 2011: 2,300 × 1,048,576 = 2,411,724,800 ≈ 2.4 billion</text>
@@ -3148,7 +3149,7 @@ const lesson1R: Lesson = {
           'So, the span: $2011 - 1971 = 40$ years.',
           'Now, the doublings: $40 \\div 2 = 20$ of them.',
           'Hence the growth factor: $2^{20} = 1{,}048{,}576$ — the number the full computation rides.',
-        ], answer: '20 doublings; a growth factor of 2^20 = 1,048,576.' },
+        ], answer: '20 doublings; a growth factor of 2²⁰ = 1,048,576.' },
         { q: 'Clock drill: a modern machine runs at 2 GHz. (i) What is its cycle time? (ii) A short program runs 200 instructions, each needing 2 clock cycles — how long does the program take in total?', solution: [
           'Take the cycle-time law: $T = 1/f$.',
           'So, at $f = 2$ GHz: one beat lasts $T = 0.5$ ns.',

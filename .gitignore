@@ -1142,3 +1142,9 @@ server.log
 !/scripts/relocate_xor_fig.py
 !/scripts/e2e-cs20.sh
 !/scripts/ledger_cs20.py
+# exception: the 2026-12-03 superscript notation pass (owner directive — library-wide caret-power retirement)
+!/scripts/superscript_notation_fix.py
+!/scripts/superscript_handfix.py
+!/scripts/audit_latex_mangle.py
+!/scripts/fix_dld32c_quotes.py
+!/scripts/fix_dld32c_iterative.py

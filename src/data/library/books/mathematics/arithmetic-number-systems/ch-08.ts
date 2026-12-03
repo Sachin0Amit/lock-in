@@ -1122,7 +1122,7 @@ export const chapter08: Chapter = {
             },
             {
               term: 'The k-th root criterion',
-              def: '√[k]{n} is rational ⟺ every prime exponent of n is divisible by k (n = m^k). The FTA wall at height k; ∛8 = 2 rational, ∛4 irrational.',
+              def: '√[k]{n} is rational ⟺ every prime exponent of n is divisible by k (n = mᵏ). The FTA wall at height k; ∛8 = 2 rational, ∛4 irrational.',
             },
             {
               term: 'The squeeze chain',
@@ -2617,7 +2617,7 @@ export const chapter08: Chapter = {
                 'Each difference $(k^2 - (k-1)^2) = 2k - 1$ is the $(2k{-}1)$-th odd number, so the telescope is precisely the sum of the first $n$ odd numbers. Thus, $1 + 3 + 5 + 7 = 16 = 4^2$, and the walk continues forever: $1 + 3 + 5 + \\cdots + 17 = 81 = 9^2$ (nine terms, since $(17+1)/2 = 9$).',
             },
           ],
-          result: '1 + 3 + 5 + \\cdots + (2n - 1) = n^2 — the odd numbers are the gnomons of the squares',
+          result: '$1 + 3 + 5 + \\cdots + (2n - 1) = n^2$ — the odd numbers are the gnomons of the squares',
         },
         {
           kind: 'figure',

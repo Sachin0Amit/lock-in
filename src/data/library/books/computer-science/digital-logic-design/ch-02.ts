@@ -607,15 +607,15 @@ export const blocks21c: Block[] = [
       {
         q: 'How many distinct Boolean functions do 3 variables admit, and what does the exponent count?',
         options: [
-          '8 — one output choice per variable: 2^3',
+          '8 — one output choice per variable: 2³',
           '16 — the two-variable census carries over unchanged',
-          '256 — 2^(2^3) = 2^8: each of the 8 rows independently takes 0 or 1',
-          '64 — 2^(2 · 3), one bit per variable pair',
-          '65,536 — 2^(2^4), the census of four variables',
+          '256 — $2^{2^3} = 2^8$: each of the 8 rows independently takes 0 or 1',
+          '64 — $2^{2\cdot 3}$, one bit per variable pair',
+          '65,536 — $2^{2^4}$, the census of four variables',
         ],
         answer: 2,
         explain:
-          'A function is decided row by row: n = 3 gives 2^3 = 8 input rows, and each row’s output is an independent 0-or-1 choice, so the count is 2^8 = 256 — option 2, the pinned census value. Option 0 counts the rows (the domain, 2^3) and mistakes them for functions; the row count is the exponent’s inner story, not the answer. Option 1 is n = 2’s census; adding a variable doubles the rows, and doubling the rows squares the count — 16 becomes 256, it does not carry over. Option 3 misreads the structure as 2^(2 · 3) = 2^6 = 64; the true form is 2 raised to (2^3), a tower, not a product in the exponent. Option 4 is the pinned n = 4 value, 2^(2^4) = 65,536 — one variable too many for the question asked.',
+          'A function is decided row by row: n = 3 gives 2³ = 8 input rows, and each row’s output is an independent 0-or-1 choice, so the count is 2⁸ = 256 — option 2, the pinned census value. Option 0 counts the rows (the domain, 2³) and mistakes them for functions; the row count is the exponent’s inner story, not the answer. Option 1 is n = 2’s census; adding a variable doubles the rows, and doubling the rows squares the count — 16 becomes 256, it does not carry over. Option 3 misreads the structure as $2^{2\cdot 3} = 2^6 = 64$; the true form is 2 raised to $2^3$, a tower, not a product in the exponent. Option 4 is the pinned n = 4 value, $2^{2^4} = 65{,}536$ — one variable too many for the question asked.',
       },
       {
         q: "Under the discipline NOT > AND > OR, how does the unparenthesized expression x' + yz bind?",
@@ -659,16 +659,16 @@ export const blocks21c: Block[] = [
             ],
           },
           {
-            q: 'Use the census formula 2^(2^n) to count the distinct Boolean functions of 3 variables and of 4 variables, showing the one-step arithmetic at each stage.',
+            q: 'Use the census formula $2^{2^n}$ to count the distinct Boolean functions of 3 variables and of 4 variables, showing the one-step arithmetic at each stage.',
             solution: [
-              'Take the census rule from the lesson: n variables occupy 2^n input rows, and a function is an independent 0-or-1 choice on every row — hence 2 raised to the number of rows.',
-              'Now n = 3: rows = 2^3 = 8, so functions = 2^8 = 256.',
-              'Now n = 4: rows = 2^4 = 16, so functions = 2^16 = 65,536.',
-              'So the census ladder reads 4, 16, 256, 65,536 for n = 1, 2, 3, 4 — each new variable doubles the rows and thereby squares the census, since 2^(2 · 2^n) = (2^(2^n))².',
-              'Check the squaring rule by hand: from n = 3 to n = 4, 256² = 65,536 ✓ — it agrees with the direct 2^16.',
+              'Take the census rule from the lesson: n variables occupy 2ⁿ input rows, and a function is an independent 0-or-1 choice on every row — hence 2 raised to the number of rows.',
+              'Now n = 3: rows = 2³ = 8, so functions = 2⁸ = 256.',
+              'Now n = 4: rows = 2⁴ = 16, so functions = 2¹⁶ = 65,536.',
+              'So the census ladder reads 4, 16, 256, 65,536 for n = 1, 2, 3, 4 — each new variable doubles the rows and thereby squares the census, since $2^{2\cdot 2^n} = \left(2^{2^n}\right)^2$.',
+              'Check the squaring rule by hand: from n = 3 to n = 4, 256² = 65,536 ✓ — it agrees with the direct 2¹⁶.',
               'Hence 256 functions of three variables and 65,536 functions of four variables, exactly as pinned.',
             ],
-            answer: 'n = 3: 2^(2^3) = 2^8 = 256; n = 4: 2^(2^4) = 2^16 = 65,536.',
+            answer: 'n = 3: $2^{2^3} = 2^8 = 256$; n = 4: $2^{2^4} = 2^{16} = 65{,}536$.',
           },
         ],
       },
@@ -732,14 +732,14 @@ export const blocks21c: Block[] = [
             q: "From the column view, explain why exactly 16 functions of two variables exist, then verify from the operator tables that the bit-flip of XOR's column [0, 1, 1, 0] is the column of XNOR = x'y' + xy — and not the x' column.",
             solution: [
               'Take the column view from Illustration 3: a function of two variables is its output column down the four rows (x, y) = 00, 01, 10, 11 — a 4-bit word.',
-              'Now count: each of the 4 rows independently takes 0 or 1, so the words run from 0000 through 1111 and the census is 2^4 = 16 — pinned.',
+              'Now count: each of the 4 rows independently takes 0 or 1, so the words run from 0000 through 1111 and the census is 2⁴ = 16 — pinned.',
               "So every function owns exactly one word; XOR's word is the pinned column [0, 1, 1, 0] (the engine-verified x'y + xy').",
               'Now flip every bit of that word: [0, 1, 1, 0] becomes [1, 0, 0, 1] — the column of the complement function, because a function’s table column and its complement’s column differ in every row.',
               'Check which inhabitant owns [1, 0, 0, 1] by evaluating XNOR = x’y’ + xy straight from the tables: at 00 → 1 · 1 + 0 · 0 = 1 + 0 = 1; at 01 → 0 · 0 + 0 · 1 = 0 + 0 = 0; at 10 → 0 · 0 + 1 · 0 = 0 + 0 = 0; at 11 → 0 · 1 + 1 · 1 = 0 + 1 = 1. Column [1, 0, 0, 1] — it is XNOR’s.',
               "So the flip lands on XNOR, not on the x' column [1, 1, 0, 0]: x' is constant down the rows (1 wherever x = 0, 0 wherever x = 1) because it complements one variable, while flipping XOR's column complements a whole function row by row.",
               'Hence exactly 16 functions exist because there are exactly 16 four-bit columns, and XOR’s complement-check comes out [1, 0, 0, 1] = XNOR — derived from the tables and matching the pinned XNOR column.',
             ],
-            answer: "16 functions = 2^4 columns; flipping XOR's [0, 1, 1, 0] gives [1, 0, 0, 1] = XNOR's column (x'y' + xy), not the x' column [1, 1, 0, 0].",
+            answer: "16 functions = 2⁴ columns; flipping XOR's [0, 1, 1, 0] gives [1, 0, 0, 1] = XNOR's column (x'y' + xy), not the x' column [1, 1, 0, 0].",
           },
         ],
       },
@@ -3153,7 +3153,7 @@ function dld2RMegaSvg(): string {
   const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
   const seats = [
-    { x: 11, tag: 'SEAT 2.1', title: 'The Axioms', kw: ['postulates P1-P6', 'NOT·AND·OR order', '2^(2^n) census'] },
+    { x: 11, tag: 'SEAT 2.1', title: 'The Axioms', kw: ['postulates P1-P6', 'NOT·AND·OR order', 'double-exponential census'] },
     { x: 147, tag: 'SEAT 2.2', title: 'The Theorems', kw: ['ladder T1-T6', 'duality mirror', 'De Morgan T5'] },
     { x: 283, tag: 'SEAT 2.3', title: 'The Forms', kw: ['minterms m_i', 'maxterms M_i', 'Sigma/Pi lists'] },
     { x: 419, tag: 'SEAT 2.4', title: 'The Gates', kw: ['16 functions', 'NAND/NOR logic', 'TTL ECL CMOS'] },
@@ -3195,7 +3195,7 @@ function dld2RMegaSvg(): string {
   p.push(`<text x="340" y="243" font-size="12" font-weight="600" fill="${accent2}" text-anchor="middle" ${halo}>De Morgan rides the bubbles</text>`)
   p.push(`<text x="14" y="268" font-size="12" fill="${muted}" ${halo}>Solid arrows carry each seat's gift to the next; the dashed arc is the unit's deepest shortcut:</text>`)
   p.push(`<text x="14" y="285" font-size="12" fill="${muted}" ${halo}>T5's (xy)' = x' + y' is the engine inside every NAND bubble — and the K-maps of chapter 3 eat the Sigma-lists.</text>`)
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-label="The Unit 2 mega-map: four seat boxes left to right — 2.1 The Axioms with postulates P1-P6, NOT-AND-OR order and the 2^(2^n) census; 2.2 The Theorems with ladder T1-T6, the duality mirror and De Morgan T5; 2.3 The Forms with minterms m_i, maxterms M_i and Sigma/Pi lists; 2.4 The Gates with the 16 functions, NAND/NOR logic and the TTL ECL CMOS families — with arrows labeled postulates prove the theorem ladder, De Morgan ties m_i to M_i', Sigma-lists price the gate networks, and K-maps eat Sigma-lists into a dashed Chapter 3 Minimization box, plus a dashed arc from seat 2.2 to seat 2.4 labeled De Morgan rides the bubbles." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-label="The Unit 2 mega-map: four seat boxes left to right — 2.1 The Axioms with postulates P1-P6, NOT-AND-OR order and the double-exponential census; 2.2 The Theorems with ladder T1-T6, the duality mirror and De Morgan T5; 2.3 The Forms with minterms m_i, maxterms M_i and Sigma/Pi lists; 2.4 The Gates with the 16 functions, NAND/NOR logic and the TTL ECL CMOS families — with arrows labeled postulates prove the theorem ladder, De Morgan ties m_i to M_i', Sigma-lists price the gate networks, and K-maps eat Sigma-lists into a dashed Chapter 3 Minimization box, plus a dashed arc from seat 2.2 to seat 2.4 labeled De Morgan rides the bubbles." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
 }
 
 export const blocks2Ra: Block[] = [
@@ -3799,7 +3799,7 @@ export const lesson21: Lesson = {
   id: 'dld-boolean-algebra-axioms',
   number: '2.1',
   title: 'The Axioms of Boolean Algebra',
-  concepts: ['algebraic structure', 'Huntington postulates', 'two-valued Boolean algebra', 'operator tables', 'duality preview', 'operator precedence', 'the 2^(2^n) function census'],
+  concepts: ['algebraic structure', 'Huntington postulates', 'two-valued Boolean algebra', 'operator tables', 'duality preview', 'operator precedence', 'the double-exponential function census'],
   objectives: ['state the six Huntington postulates as pairs and verify them on B={0,1}', 'evaluate Boolean expressions with the precedence discipline', 'explain why Boolean algebra is not ordinary algebra'],
   prerequisites: ['dld-digital-electronics-analog-digital-circuits'],
   sources: ['cs-dld-mano-ch2', 'cs-dld-nptel-ds'],
