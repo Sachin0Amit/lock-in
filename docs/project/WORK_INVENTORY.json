@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 22:28:57 (Asia/Kolkata)",
+  "generated": "2026-12-03 22:29:36 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1000,8 +1000,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5598,
-                "readMins": 28,
+                "words": 6134,
+                "readMins": 31,
                 "concepts": [
                   "Equivalent fractions",
                   "The multiplying rule",
@@ -1262,7 +1262,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 27346
+            "words": 27882
           },
           {
             "number": 5,
@@ -63780,13 +63780,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 559,
-      "totalLines": 345220,
+      "totalLines": 345557,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 304280,
+        "src/data/library (content model + books)": 304617,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -107811,6 +107811,47 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "0a3d7f6ddf387d18994bcc980ec56b03393be44d",
+      "short": "0a3d7f6",
+      "date": "2026-12-03 16:59",
+      "message": "PHYSICS RUN 5 push record: ledgers closed — WORKLOG RUN 5 entry (riders paid first: pf-ch2 e2e 270/270 + VLM 56/56 with the halo class conditional + 25-f0 fix vision-verified; ch.3 closed 6/6, 39,097 words, verify-pf-ch03 479/479, 303 orchestrator-written after 6 empty-response deaths), SOURCE_LOG physics-pf-ground-ch03 (Cengage P1 Kinematics I Drive file 4 VLM extract + NCERT KEPH101/KEPH104), DETAILED_LOG row, PROGRESS foundation-physics 3/10 chapters 18/40 lessons, WORK_INVENTORY regenerated on the merged tree, pointer -> RUN 6 = pf-ch3 e2e+VLM debt-first then ch.4 whole; no token",
+      "filesChanged": 6,
+      "insertions": 829,
+      "deletions": 47,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 797,
+          "del": 41
+        }
+      ]
     }
   ],
   "totals": {
@@ -107820,7 +107861,7 @@
     "chaptersWritten": 81,
     "chaptersInProgress": 2,
     "lessonsWritten": 371,
-    "wordsAuthored": 2648377,
+    "wordsAuthored": 2648913,
     "termsDefined": 3355,
     "quizItems": 1855,
     "exerciseQuestions": 4919,
