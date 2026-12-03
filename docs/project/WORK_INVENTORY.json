@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 13:54:27 (Asia/Kolkata)",
+  "generated": "2026-12-03 15:56:57 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -24425,16 +24425,81 @@
             "slug": "simplification",
             "title": "Simplification of Boolean Functions",
             "summary": "The map method (Karnaugh maps) from two variables to six, groupings and the prime-implicant reading, product-of-sums simplification, two-level NAND and NOR implementations, don’t-care conditions as honest engineering freedom, and the tabulation (Quine-McCluskey) method — the algorithm K-maps visualize.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "in-progress",
+            "lessonsWritten": 1,
             "plannedLessons": [
-              "The Map Method: Two and Three Variables",
               "Four-Variable Maps and Beyond",
               "NAND and NOR Implementation",
-              "Don’t-Cares and the Tabulation Method"
+              "Don’t-Cares and the Tabulation Method",
+              "Unit 3 Completion Review"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "dld-map-method-two-three-vars",
+                "number": "3.1",
+                "title": "The Map Method: Two and Three Variables",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7148,
+                "readMins": 36,
+                "concepts": [
+                  "the map as a pictorial truth table",
+                  "Veitch and Karnaugh history",
+                  "Gray-coded adjacency",
+                  "two-variable map",
+                  "three-variable map and wraparound",
+                  "pair/quad/octet readings",
+                  "prime implicants on the map",
+                  "essential prime implicants",
+                  "the cyclic map"
+                ],
+                "objectives": [
+                  "translate any truth table or Sigma-list onto a two- or three-variable map",
+                  "read legal groups and write the simplified product term",
+                  "identify prime and essential prime implicants",
+                  "recognize a cyclic map and break ties honestly"
+                ],
+                "prerequisites": [
+                  "dld-canonical-standard-forms",
+                  "dld-boolean-theorems-duality"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch3",
+                  "cs-dld-nptel-kmap-qm"
+                ],
+                "blockCounts": {
+                  "para": 27,
+                  "callout": 7,
+                  "heading": 8,
+                  "example": 4,
+                  "figure": 4,
+                  "formula": 1,
+                  "derivation": 1,
+                  "table": 2,
+                  "algorithm": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "warn": 2,
+                  "definition": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 7
+              }
+            ],
+            "words": 7148
           },
           {
             "number": 4,
@@ -63037,13 +63102,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 556,
-      "totalLines": 338355,
+      "totalLines": 338342,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 297415,
+        "src/data/library (content model + books)": 297402,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -106001,6 +106066,190 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "e346b238076d6ff696b27369ae7b6b98da390167",
+      "short": "e346b23",
+      "date": "2026-12-03 08:24",
+      "message": "WORK_INVENTORY regenerated on the RUN-20 + figures-lane-13 merged tree (358 lessons, 2,564,400 words)",
+      "filesChanged": 1,
+      "insertions": 217,
+      "deletions": 8,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 217,
+          "del": 8
+        }
+      ]
+    },
+    {
+      "sha": "ac3aff5f0a75c1822e2226b3e9def8c9f7a295f7",
+      "short": "ac3aff5",
+      "date": "2026-12-03 08:39",
+      "message": "CS RUN 21 bank-first: pins_dld3.py engine GREEN (every ch.3 witness brute-forced: map groups incl. cyclic flagship + non-unique-optimum G, 4-var flagship + essential-corners E + POS H + 5-var K2, NAND/NOR/AOI/multilevel nets gate-simulated, BCD >4 priced with/without dc, two full QM runs with charts/essentials/minimum covers, key census 5 distinct disjoint) + Mano ch.3 + NPTEL K-map/QM extracts banked",
+      "filesChanged": 4,
+      "insertions": 6480,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/dld-ch03-wip/mano-ch3-ref.txt",
+          "add": 3628,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/nptel-kmap-qm-ref.txt",
+          "add": 2142,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/pins-dld3.txt",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dld3.py",
+          "add": 497,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "aca7df85214f40885a2627e18be64625a066e771",
+      "short": "aca7df8",
+      "date": "2026-12-03 08:42",
+      "message": "CS RUN 21 swarm specs: COMMON_SPEC ch.3 + 5 seat specs (3.1 map method, 3.2 four-var+POS+layers, 3.3 NAND/NOR, 3.4 don't-cares+QM, 3.R review) all pinned to the green engine",
+      "filesChanged": 16,
+      "insertions": 2541,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/dld-ch03-wip/COMMON_SPEC.md",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/_wc31.ts",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld31-a.ts",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld31-b.ts",
+          "add": 135,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld31-c.ts",
+          "add": 402,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld32-a.ts",
+          "add": 351,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld32-b.ts",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld32-c.ts",
+          "add": 389,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld34-a.ts",
+          "add": 299,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld3R-a.ts",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld3R-b.ts",
+          "add": 331,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/spec-dld31.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/spec-dld32.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/spec-dld33.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/spec-dld34.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/spec-dld3R.md",
+          "add": 18,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "bb47893a9a2206cf9375a3af9ee22cf32ac08040",
+      "short": "bb47893",
+      "date": "2026-12-03 10:20",
+      "message": "CS RUN 21 seat 3.1 AUTHORED orchestrator-solo (subagent gateway walled - 8 launch deaths; the RUN-19 remedy): part-dld31 a/b/c complete - 4 body + 2 solution SVGs, quiz key [3,0,2,4,1], 7 exercises, engine extended with the expansion witness + adjacency census",
+      "filesChanged": 7,
+      "insertions": 902,
+      "deletions": 596,
+      "files": [
+        {
+          "path": "docs/research/dld-ch03-wip/_check31.ts",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/_math31.ts",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld31-a.ts",
+          "add": 330,
+          "del": 79
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld31-b.ts",
+          "add": 115,
+          "del": 131
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld31-c.ts",
+          "add": 227,
+          "del": 386
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/pins-dld3.txt",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dld3.py",
+          "add": 22,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -106008,28 +106257,28 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 79,
-    "chaptersInProgress": 1,
-    "lessonsWritten": 358,
-    "wordsAuthored": 2564400,
-    "termsDefined": 3293,
-    "quizItems": 1790,
-    "exerciseQuestions": 4768,
+    "chaptersInProgress": 2,
+    "lessonsWritten": 359,
+    "wordsAuthored": 2571548,
+    "termsDefined": 3300,
+    "quizItems": 1795,
+    "exerciseQuestions": 4775,
     "blockTotals": {
-      "para": 7451,
-      "callout": 2582,
-      "heading": 2502,
+      "para": 7478,
+      "callout": 2589,
+      "heading": 2510,
       "list": 397,
-      "terms": 437,
+      "terms": 438,
       "image": 40,
       "equation": 629,
-      "figure": 1159,
-      "derivation": 777,
-      "table": 686,
-      "example": 1889,
-      "quiz": 358,
-      "exercises": 358,
-      "formula": 1484,
-      "algorithm": 66
+      "figure": 1163,
+      "derivation": 778,
+      "table": 688,
+      "example": 1893,
+      "quiz": 359,
+      "exercises": 359,
+      "formula": 1485,
+      "algorithm": 67
     }
   }
 }

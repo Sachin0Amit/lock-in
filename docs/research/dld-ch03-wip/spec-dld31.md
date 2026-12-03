@@ -13,7 +13,7 @@
 
 **Pinned witnesses you may print (all engine-verified in pins-dld3.txt):** all the readings above; the differing-row pairs if you need a precedence warning; the six-pair cyclic census; both cyclic covers A and B; G's essential xy' + both finishings P and Q; literal counts 6 vs 6.
 
-**Quiz key (V-DLD31): [3, 0, 2, 4, 1]** — write the 5 quiz items so the correct option INDEXES are exactly these.
+**Quiz key (V-DLD31): [2, 0, 4, 3, 1]** — write the 5 quiz items so the correct option INDEXES are exactly these.
 
 **Figure plan:** body: (1) the 3-variable map grid with Gray column labels and the wraparound arrow (draw the F = Σ(0,1,2,5,6,7) ones and the six pairs as outline overlays — caption the cyclic structure), (2) the group-size ladder (pair→quad→octet with literal drops 3→2→1→0), (3) the two tied cyclic covers side by side (cover A groups vs cover B groups on twin mini-maps). solution figures: a 2-var map walk for a Σ-list; the essential-PI drama map for G (m4 highlighted, its single pair outlined).
 

@@ -1,6 +1,7 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Digital Logic Design — the second book of the Computer Science shelf.
@@ -42,21 +43,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'simplification',
-    title: 'Simplification of Boolean Functions',
-    summary:
-      'The map method (Karnaugh maps) from two variables to six, groupings and the prime-implicant reading, product-of-sums simplification, two-level NAND and NOR implementations, don\u2019t-care conditions as honest engineering freedom, and the tabulation (Quine-McCluskey) method — the algorithm K-maps visualize.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Map Method: Two and Three Variables',
-      'Four-Variable Maps and Beyond',
-      'NAND and NOR Implementation',
-      'Don\u2019t-Cares and the Tabulation Method',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'combinational-design',

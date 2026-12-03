@@ -3357,5 +3357,57 @@
       "RUN 21 = DLD ch.3 'Simplification of Boolean Functions' whole-chapter swarm (4 content lessons per book.ts plannedLessons + 3.R review) - reference scan first (Mano cs-14 ch.3 + NPTEL Module 2 minimization + sibling shelves), pin engine before prose",
       "PUSH PENDING: no PAT in this continuation session (the one-time token rode the original cron payload, lost to the context compaction; SSH absent, anonymous HTTPS cannot push). The full stack is committed locally - the next token-carrying fire MUST: fetch, rebase if origin moved (FIRST-SHIPPED-STANDS), re-run the quick gates (verifier, tsc, lint, pack), then push ALL unpushed commits with the one-time URL and ls-remote verify."
     ]
+  },
+  "csRun21": {
+    "date": "2026-12-03",
+    "fire": "scheduled 05:05 IST Thu-night slot (job 555199), continued as an owner manual 'continue' past a context compaction - CS RUN 21",
+    "book": "digital-logic-design",
+    "chapter": "3 Simplification of Boolean Functions - STAGED OPEN 1/5 seats (3.1 shipped complete; 3.2, 3.3, 3.4, 3.R deferred to RUN 22 under the time-budget law)",
+    "cadence": "subagent gateway WALL (8 consecutive launch deaths across a 5-agent wave, a 2-agent wave and a solo fast-tier retry) -> orchestrator-solo authoring per the RUN 19 banked remedy; specs + engine + references all banked for the next fire's agents",
+    "seatsShipped": [
+      "dld-map-method-two-three-vars (3.1, 7,221 words, key [2,0,4,3,1] RE-KEYED after the live-CF-census collision catch, 4 body + 2 solution figures, 7 exercises)"
+    ],
+    "quizKeys": [
+      [
+        2,
+        0,
+        4,
+        3,
+        1
+      ],
+      [
+        4,
+        2,
+        1,
+        0,
+        3
+      ],
+      [
+        1,
+        4,
+        3,
+        2,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        2,
+        4
+      ],
+      [
+        4,
+        0,
+        3,
+        1,
+        2
+      ]
+    ],
+    "gates": "pins_dld3.py engine GREEN (every ch.3 witness brute-forced: map group censuses, the cyclic flagship with both tied covers, essential-PI dramas, POS H=(x+y)(z+w'), 5-var cross-layer K2, NAND/NOR/AOI/multilevel nets gate-simulated, BCD >4 with/without dc priced 5 vs 9 literals, two full Quine-McCluskey runs with charts/essentials/brute-forced minimum covers, key census); verify-cs-book2-ch03 27/27 STAGED census (id/key verbatim, word floor 7,000, figure bars, entity law zero-hit, book wiring, global id uniqueness, registry +1 exactly); tsc 338 standing baseline 0-in-DLD; eslint 0; lib:pack v2 PASS 269 books / 359 lessons (+1) / 2,571,548 words; dev route 200 on lesson 3.1 + book page, SVG + KaTeX + content verified in served HTML; e2e + VLM sweep DEFERRED to RUN 22 (run over the ~2h cap - the RUN 17->18 precedent)",
+    "riders": [
+      "RUN 22 = finish DLD ch.3: seats 3.2 'Four-Variable Maps and Beyond', 3.3 'NAND and NOR Implementation', 3.4 'Don't-Cares and the Tabulation Method', 3.R 'Unit 3 Completion Review' - the specs (spec-dld32/33/34/3R.md), the GREEN pin engine (pins_dld3.py + pins-dld3.txt) and both reference extracts are banked in docs/research/dld-ch03-wip/; try the agent swarm FIRST (the wall may have lifted), orchestrator-solo as the fallback; keys [4,2,1,0,3] / [1,4,3,2,0] / [3,1,0,2,4] / [4,0,3,1,2] are engine-planned and live-census-free",
+      "RUN 22 also rides the e2e-cs21 chain (quiz 5/5 on [2,0,4,3,1], solutions expand, figures render, dark mode, VLM light+dark) - the standing gate debt from this run"
+    ]
   }
 }

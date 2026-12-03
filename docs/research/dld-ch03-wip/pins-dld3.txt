@@ -226,7 +226,7 @@ OK   recheck NAND-NAND two-level law: True
 ========================================================================
 QUIZ-KEY CENSUS (5 keys, pairwise distinct, disjoint from ch.1 8 + ch.2 5)
 ========================================================================
-   seat keys: 3.1 -> [3,0,2,4,1]; 3.2 -> [4,2,1,0,3]; 3.3 -> [1,4,3,2,0]; 3.4 -> [3,1,0,2,4]; 3.R -> [4,0,3,1,2]
+   seat keys: 3.1 -> [2,0,4,3,1] (re-keyed RUN 21: the original [3,0,2,4,1] collides with a live CF census key, caught by verify-cs-book2-ch03 Z16); 3.2 -> [4,2,1,0,3]; 3.3 -> [1,4,3,2,0]; 3.4 -> [3,1,0,2,4]; 3.R -> [4,0,3,1,2]
    pairwise distinct: True
    disjoint from ch.1 + ch.2 censuses: True
    each key a full permutation of 0..4: True

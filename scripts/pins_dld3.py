@@ -507,9 +507,9 @@ P("QUIZ-KEY CENSUS (5 keys, pairwise distinct, disjoint from ch.1 8 + ch.2 5)")
 P("=" * 72)
 ch1_keys = ['2,4,1,0,3', '1,2,1,2,3', '1,2,2,0,2', '1,0,1,1,1', '4,0,2,1,3', '0,3,4,2,1', '4,2,0,3,1', '3,4,1,0,2']
 ch2_keys = ['1,3,4,2,0', '0,1,3,4,2', '2,4,0,1,3', '2,1,4,0,3', '0,2,1,4,3']
-ch3_plan = ['3,0,2,4,1', '4,2,1,0,3', '1,4,3,2,0', '3,1,0,2,4', '4,0,3,1,2']
+ch3_plan = ['2,0,4,3,1', '4,2,1,0,3', '1,4,3,2,0', '3,1,0,2,4', '4,0,3,1,2']
 prev = set(ch1_keys) | set(ch2_keys)
-P("   seat keys: 3.1 -> [3,0,2,4,1]; 3.2 -> [4,2,1,0,3]; 3.3 -> [1,4,3,2,0]; 3.4 -> [3,1,0,2,4]; 3.R -> [4,0,3,1,2]")
+P("   seat keys: 3.1 -> [2,0,4,3,1] (re-keyed RUN 21: the original [3,0,2,4,1] collides with a live CF census key, caught by verify-cs-book2-ch03 Z16); 3.2 -> [4,2,1,0,3]; 3.3 -> [1,4,3,2,0]; 3.4 -> [3,1,0,2,4]; 3.R -> [4,0,3,1,2]")
 P("   pairwise distinct:", len(set(ch3_plan)) == 5)
 P("   disjoint from ch.1 + ch.2 censuses:", all(k not in prev for k in ch3_plan))
 P("   each key a full permutation of 0..4:", all(sorted(map(int, k.split(','))) == [0, 1, 2, 3, 4] for k in ch3_plan))
