@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-04 (run 15 done)",
+  "updated": "2026-12-04 (run 16 done)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
     "chapter": 4,
-    "lessonId": "fm-comparing-fractions",
-    "lessonTitle": "Comparing Fractions",
+    "lessonId": "fm-adding-subtracting-fractions",
+    "lessonTitle": "Adding and Subtracting Fractions",
     "status": "pending",
-    "statusNote": "run 16 target; lesson 4.3 sits directly after run 15's lesson in ch-04.ts"
+    "statusNote": "run 17 target; lesson 4.4 sits directly after run 16's lesson in ch-04.ts"
   },
   "order": [
     {
@@ -54,8 +54,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 4,
-  "styleCursorNote": "run 15 attempted slot 3 (isometric miniature diorama) for fm-equivalent-fractions-simplification and SKIPPED the raster after 6 rejects across 4 scene families (the generator cannot draw flush equal-length rows with different equal-block counts — the exact invariant the lesson teaches; see SOURCE_LOG run-15 section); the cursor advances per lesson regardless (run-11 precedent), so run 16 for fm-comparing-fractions uses slot 4 (paper-cut layered collage).",
+  "styleCursor": 5,
+  "styleCursorNote": "run 16 shipped slot 4 (paper-cut layered collage) for fm-comparing-fractions — fm-4-3-jugs-brim.webp PASS on attempt 5 after 4 rejects across 2 scene families (the generator symmetrises MODERATE differences into equality; EXTREME contrast brim-full vs splash broke the bias — workaround banked in SOURCE_LOG run-16 section); the cursor advances per lesson regardless (run-11 precedent), so run 17 for fm-adding-subtracting-fractions uses slot 5 (retro screen-print).",
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
     "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
@@ -69,10 +69,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-equivalent-fractions-simplification",
+    "lessonId": "fm-comparing-fractions",
     "date": "2026-12-04",
-    "run": "figures lane run 15 (job 557902 fire, 03:35 IST slot; step-0 pull: clean ff e346b23..d31cc84, 14 commits)",
-    "summary": "Pass A: body 2/2 re-audited (three-rulers bar + cross-mult 18-piece ruler) — DOM 0 + VLM light+dark PASS, no fixes (fifth consecutive clean Pass A). Pass B: raster SKIPPED after 6 rejects across 4 scene families (workshop slats x2, tailor ribbons, fraction wall x2, chocolate bars; internet candidates were text-baked product ads) — no raster ships, cursor still advances per run-11 precedent. Pass C: 6 solution SVGs — L1Q1 raising ladder (5/10/15/35-cell bars, 2/4/6/14 shaded, one dashed mark, rungs reworded '2/5 raised by k' after the dark VLM read the chain sequentially); L2Q2 two-routes panel (stepwise /2 /2 /3 vs one-step /12, retitled 'lowest-terms name'); L3Q1 recipe bars (3/8 -> 6/8 -> 3/4 dashed at the shared mark; caption reworded to 'multiplying rule with k = 2'); L4Q2 additive-trap line + 888/900 licence cards (dots at 173.33/187.30 px; card sub-captions 11->12px after a crop-resolution misread); L5Q1 96-piece ruler (teal 56/96 raised by 8, orange 60/96 raised by 12); L5Q2 Euclid ladder (275=1x231+44 -> 231=5x44+11 -> 44=4x11+0 -> HCF 11 -> 21/25); every value code-verified (scripts/verify-fm-42-figures.py, 64 checks ALL OK); L1Q2/L2Q1/L3Q2/L4Q1/L6Q1/L6Q2 skipped deliberately. Gates: tsc 0 src errors (283 pre-existing dld-ch03-wip, CS-lane-committed), lint 0 lane errors, pack verify PASS (x4), route 200, KaTeX 0, DOM 0 all 8 expanded, VLM 16/16, E2E quiz 5/5 intended 1/0/1/2/2, 12 solutions expand, 8 SVGs mounted, no overflow 1280+390, 0 console errors. Ops: scripts/dev-restart-warm.sh prologue written (sandbox reaps background processes between tool calls) + scripts/vlm-audit-oneline.sh helper. Ledgers: audit +10, SOURCE_LOG run-15 skip section, queue entry refreshed to 2026-12-04, WORK_INVENTORY regenerated, PROGRESS date current, DETAILED_LOG row, pointer -> fm-comparing-fractions styleCursor 4."
+    "run": "figures lane run 16 (job 557902 fire, 09:35 IST slot; step-0 pull: clean ff 0ab6dc2..476fd32)",
+    "summary": "Pass A: body 2/2 re-audited (24-ruler common bars + 1/2→1 number line) — DOM 0 + VLM light+dark PASS, no fixes (sixth consecutive clean Pass A). Pass B: paper-cut collage raster fm-4-3-jugs-brim.webp SHIPPED on attempt 5 after 4 rejects across 2 scene families (photoreal jugs unequal; paper-cut right-jug-smaller; balance-scale beam level + photoreal; stencil jugs fill-symmetrised) — EXTREME fill contrast (brim-full vs splash) broke the generator symmetric-averaging bias, workaround banked; no watermark, no text, kind:'image' after the same-whole callout. Pass C: 6 solution SVGs — L1Q1 three-panel sign strip (4/11<7/11, 5/9>5/12 licence 60>45, 6/6=13/13), L1Q2 tenth-ruler (6/10 vs 7/10 dark 7th cell, dashed mark), L2Q1 unit-fraction line (1/100 hugging zero, true positions, alternating labels), L2Q2 benchmark zoom (2/5→3/5, below/above zones, 11/24 vs 8/15 around 1/2), L4Q2 completing-the-whole holes (1/12 hole narrower, 108<110), L5Q1 120-cell ruler (72<75<80<84); every value code-verified (scripts/verify-fm-43-figures.py, 32 checks ALL OK); L3Q1/L3Q2/L5Q2/L6Q1/L6Q2 skipped deliberately. One real catch: unescaped apostrophe in L4Q2 caption broke tsc, reworded. Gates: tsc 0 src errors (283 pre-existing dld-ch03-wip, lane-isolated), lint 0 lane errors, pack verify PASS, route 200, KaTeX 0, DOM 0 all 8 expanded, VLM light 6/6 + dark 6/6 (cream figure cards ARE the dark-mode card design), E2E quiz 5/5 intended [1,1,2,3,2], 12 solutions expand, 8 SVGs mounted, raster loaded via next/image, no overflow 1280+390, 0 console errors. Ledgers: audit +10, SOURCE_LOG run-16 provenance (4 rejected PNGs deleted), queue rebuilt + entry refreshed, WORK_INVENTORY regenerated, PROGRESS date current, DETAILED_LOG row, pointer -> fm-adding-subtracting-fractions styleCursor 5."
   },
   "history": [
     {
@@ -179,6 +179,13 @@
       "lesson": "fm-equivalent-fractions-simplification",
       "verdict": "done",
       "figures": "2 body re-audited (0 fixes — fifth clean Pass A) + raster SKIPPED per protocol (6 rejects across 4 scene families) + 6 solution SVGs added (4 VLM-driven rewording fixes, all re-audited to PASS)"
+    },
+    {
+      "run": 16,
+      "date": "2026-12-04",
+      "lesson": "fm-comparing-fractions",
+      "verdict": "done",
+      "figures": "2 body re-audited (0 fixes — sixth clean Pass A) + 1 raster added (paper-cut collage, PASS on attempt 5 after 4 rejects across 2 scene families; extreme-contrast workaround banked) + 6 solution SVGs added (all first-pass PASS after 32/32 value checks)"
     }
   ]
 }

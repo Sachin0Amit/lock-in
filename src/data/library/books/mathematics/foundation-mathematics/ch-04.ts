@@ -1969,6 +1969,13 @@ export const chapter04: Chapter = {
           title: 'Same whole, or no question',
           text: 'Comparing $\\tfrac{a}{b}$ with $\\tfrac{c}{d}$ silently assumes both are measured against the same whole. On the number line this is automatic — there is only one line. In the world of chapatis and litres it is a real condition: check the wholes match before trusting any verdict, cross-multiplied or otherwise.',
         },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-4-3-jugs-brim.webp',
+          alt: 'A paper-cut layered collage scene of two identical deep teal jugs of the same size standing side by side on a paper table strip, the left jug filled to the brim with white milk and the right jug holding only a shallow puddle at its bottom, layered torn-paper bands in amber, burnt orange and teal behind them.',
+          caption:
+            'The daily act this lesson formalises: two vessels of the same kind, measured against the same whole. Only when the wholes match does "which holds more?" become a fraction question at all — and then the answer is read at a glance, the fuller jug against the emptier one, exactly as $\\tfrac{7}{9}$ beats $\\tfrac{5}{9}$ and $\\tfrac{5}{8}$ beats $\\tfrac{5}{11}$ on the rulers below. The picture carries no numerals: the sizes and the fills are drawn, but the comparing is done by the methods, not by the artist.',
+        },
         { kind: 'heading', text: 'Two easy cases: a ruler already shared' },
         {
           kind: 'para',
@@ -2472,6 +2479,51 @@ export const chapter04: Chapter = {
                     'Hence (a) $<$, (b) $>$, (c) $=$ — the first two by the easy rules, the third by the anchor $1$.',
                   ],
                   answer: '(a) <; (b) >; (c) =',
+                  figures: [
+                    {
+                      caption:
+                        'The three verdicts of this solution drawn side by side. (a) One shared ruler: four shaded elevenths against seven — the count decides. (b) The same count of five on two rulers: the ninths are the bigger pieces, so 5/9 beats 5/12 (licence: 60 > 45). (c) Two complete rulers — 6/6 and 13/13 are both the whole, one point. The signs: <, >, =.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three panels: (a) an 11-cell ruler with 4 shaded against 7 shaded, count decides; (b) a 9-cell ruler and a 12-cell ruler each with 5 shaded, piece size decides; (c) a 6-cell ruler and a 13-cell ruler fully shaded, both equal one whole">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="30" text-anchor="middle" font-weight="700" font-size="12.5">(a) same ruler — count decides</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="382" y="30" text-anchor="middle" font-weight="700" font-size="12.5">(b) same count — piece size decides</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="30" text-anchor="middle" font-weight="700" font-size="12.5">(c) both rulers complete</text>
+    <rect x="21" y="56" width="58.1818" height="30" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 35.5455 56 V 86 M 50.0909 56 V 86 M 64.6364 56 V 86 M 79.1818 56 V 86 M 93.7273 56 V 86 M 108.273 56 V 86 M 122.818 56 V 86 M 137.364 56 V 86 M 151.909 56 V 86 M 166.455 56 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="21" y="56" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="76" font-weight="700">4/11</text>
+    <rect x="21" y="118" width="101.818" height="30" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 35.5455 118 V 148 M 50.0909 118 V 148 M 64.6364 118 V 148 M 79.1818 118 V 148 M 93.7273 118 V 148 M 108.273 118 V 148 M 122.818 118 V 148 M 137.364 118 V 148 M 151.909 118 V 148 M 166.455 118 V 148" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="21" y="118" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="138" font-weight="700">7/11</text>
+    <rect x="283" y="56" width="88.8889" height="30" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 300.778 56 V 86 M 318.556 56 V 86 M 336.333 56 V 86 M 354.111 56 V 86 M 371.889 56 V 86 M 389.667 56 V 86 M 407.444 56 V 86 M 425.222 56 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="283" y="56" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="449" y="76" font-weight="700">5/9</text>
+    <rect x="283" y="118" width="66.6667" height="30" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 296.333 118 V 148 M 309.667 118 V 148 M 323 118 V 148 M 336.333 118 V 148 M 349.667 118 V 148 M 363 118 V 148 M 376.333 118 V 148 M 389.667 118 V 148 M 403 118 V 148 M 416.333 118 V 148 M 429.667 118 V 148" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="283" y="118" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="449" y="138" font-weight="700">5/12</text>
+    <rect x="545" y="56" width="160" height="30" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 571.667 56 V 86 M 598.333 56 V 86 M 625 56 V 86 M 651.667 56 V 86 M 678.333 56 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="545" y="56" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="711" y="76" font-weight="700">6/6</text>
+    <rect x="545" y="118" width="160" height="30" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 557.308 118 V 148 M 569.615 118 V 148 M 581.923 118 V 148 M 594.231 118 V 148 M 606.538 118 V 148 M 618.846 118 V 148 M 631.154 118 V 148 M 643.462 118 V 148 M 655.769 118 V 148 M 668.077 118 V 148 M 680.385 118 V 148 M 692.692 118 V 148" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="545" y="118" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="711" y="138" font-weight="700">13/13</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="192" text-anchor="middle" font-weight="700" font-size="14">(a) 4/11 &lt; 7/11</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="218" text-anchor="middle" font-size="12" opacity="0.85">elevenths vs elevenths: 4 &lt; 7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="382" y="192" text-anchor="middle" font-weight="700" font-size="14">(b) 5/9 &gt; 5/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="382" y="218" text-anchor="middle" font-size="12" opacity="0.85">five pieces each; ninths are bigger</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="192" text-anchor="middle" font-weight="700" font-size="14">(c) 6/6 = 13/13</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="218" text-anchor="middle" font-size="12" opacity="0.85">each ruler is filled: each is 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="274" text-anchor="middle" font-size="12.5">same pieces → the count decides · same count → the piece size decides · complete rulers → one point: 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="300" text-anchor="middle" font-size="12.5" opacity="0.9">(b) licence check: 5 × 12 = 60 &gt; 45 = 9 × 5</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Which is larger: 3/5 or 7/10? Decide by raising to a common ruler, then confirm with the cross-test.',
@@ -2483,6 +2535,29 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{7}{10}$ is larger, by $\\tfrac{1}{10}$ — one cell of the shared ruler.',
                   ],
                   answer: '7/10 (3/5 = 6/10 < 7/10)',
+                  figures: [
+                    {
+                      caption:
+                        'The raising this solution performs: 3/5 lifts to 6/10 on the shared tenth-ruler, and 7/10 shows seven cells against six — the single extra tenth (dark cell) is the whole verdict 3/5 < 7/10, confirmed by the cross-test 30 < 35.',
+                      svg: `<svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two ten-cell rulers: the top bar shaded 6 of 10 cells as 3/5 raised to 6/10, the bottom bar shaded 7 of 10 cells with the seventh cell highlighted dark, one extra tenth deciding 3/5 is less than 7/10">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">raise 3/5 to the tenth-ruler and read the counts</text>
+    <rect x="100" y="46" width="336" height="40" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 156 46 V 86 M 212 46 V 86 M 268 46 V 86 M 324 46 V 86 M 380 46 V 86 M 436 46 V 86 M 492 46 V 86 M 548 46 V 86 M 604 46 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="46" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="70" text-anchor="end" font-weight="700">3/5 = 6/10</text>
+    <rect x="100" y="116" width="336" height="40" fill="#f59e0b" opacity="0.4"/>
+    <rect x="436" y="116" width="56" height="40" fill="#ea580c" opacity="0.8"/>
+    <path d="M 156 116 V 156 M 212 116 V 156 M 268 116 V 156 M 324 116 V 156 M 380 116 V 156 M 436 116 V 156 M 492 116 V 156 M 548 116 V 156 M 604 116 V 156" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="116" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="140" text-anchor="end" font-weight="700">7/10</text>
+    <line x1="436" y1="46" x2="436" y2="156" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.9"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="198" text-anchor="middle" font-size="12.5">6 &lt; 7 — one extra tenth decides: 3/5 &lt; 7/10, the gap exactly 1/10</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="222" text-anchor="middle" font-size="12.5" opacity="0.9">cross-test confirms: 3 × 10 = 30 &lt; 35 = 7 × 5</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2498,6 +2573,40 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{1}{100} < \\tfrac{1}{9} < \\tfrac{1}{4} < \\tfrac{1}{3} < \\tfrac{1}{2}$ — the finest cut first, the half last.',
                   ],
                   answer: '1/100 < 1/9 < 1/4 < 1/3 < 1/2',
+                  figures: [
+                    {
+                      caption:
+                        'The five unit fractions of this solution as points at their true positions on one line: 1/100 hugs zero, 1/9 stands next, then 1/4, then 1/3, and 1/2 furthest right — ascending order of the fractions is descending order of the denominators, read straight off the line.',
+                      svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from 0 to 1 with the five unit fractions marked at their true positions: 1/100 hugging zero, then 1/9, 1/4, 1/3 and 1/2 furthest right, showing the ascending order 1/100, 1/9, 1/4, 1/3, 1/2">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">one piece of each ruler — finer cut, smaller share</text>
+    <line x1="60" y1="118" x2="690" y2="118" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M 690 118 l -9 -4 v 8 z" fill="currentColor"/>
+    <line x1="66.3" y1="111" x2="66.3" y2="125" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="66.3" cy="118" r="4" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="66.3" y="98" text-anchor="middle" font-weight="700">1/100</text>
+    <line x1="130" y1="111" x2="130" y2="125" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="130" cy="118" r="4" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="152" text-anchor="middle" font-weight="700">1/9</text>
+    <line x1="217.5" y1="111" x2="217.5" y2="125" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="217.5" cy="118" r="4" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="217.5" y="98" text-anchor="middle" font-weight="700">1/4</text>
+    <line x1="270" y1="111" x2="270" y2="125" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="270" cy="118" r="4" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="152" text-anchor="middle" font-weight="700">1/3</text>
+    <line x1="375" y1="111" x2="375" y2="125" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="375" cy="118" r="4" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="98" text-anchor="middle" font-weight="700">1/2</text>
+    <line x1="60" y1="110" x2="60" y2="126" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="152" text-anchor="middle">0</text>
+    <line x1="690" y1="110" x2="690" y2="126" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="152" text-anchor="middle">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="192" text-anchor="middle" font-size="12.5">denominators run 100, 9, 4, 3, 2 left to right — the finest cut hugs zero</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="220" text-anchor="middle" font-weight="700" font-size="13.5">1/100 &lt; 1/9 &lt; 1/4 &lt; 1/3 &lt; 1/2</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Without computing any cross-products, decide which of 8/15 and 11/24 is larger.',
@@ -2507,6 +2616,38 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{8}{15} > \\tfrac{11}{24}$ — the anchor decided it; the cross-test ($8 \\times 24 = 192 > 165 = 15 \\times 11$) merely confirms.',
                   ],
                   answer: '8/15 (it clears 1/2; 11/24 does not)',
+                  figures: [
+                    {
+                      caption:
+                        'The zoom this solution reasons in, around the anchor 1/2: 11/24 sits below the half (22 < 24) and 8/15 sits above it (16 > 15), so 8/15 > 11/24 with no products — the cross-check (192 > 165) only confirms what the anchor already decided.',
+                      svg: `<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A zoomed number line from 2/5 to 3/5 around the half: 11/24 sits left of the half in the below-half zone, 8/15 sits right of it in the above-half zone, deciding 11/24 is less than 8/15">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">the half decides — one point above it, one below it</text>
+    <rect x="40" y="84" width="320" height="50" fill="currentColor" opacity="0.05"/>
+    <rect x="360" y="84" width="360" height="50" fill="#f59e0b" opacity="0.09"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="78" text-anchor="middle" font-size="12" opacity="0.8">below the half</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="78" text-anchor="middle" font-size="12" opacity="0.8">above the half</text>
+    <line x1="40" y1="112" x2="720" y2="112" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M 720 112 l -9 -4 v 8 z" fill="currentColor"/>
+    <line x1="360" y1="84" x2="360" y2="134" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <line x1="70" y1="104" x2="70" y2="120" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="154" text-anchor="middle" font-weight="400" font-size="12.5">2/5</text>
+    <line x1="239.167" y1="104" x2="239.167" y2="120" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="239.167" y="154" text-anchor="middle" font-weight="400" font-size="12.5">11/24</text>
+    <line x1="360" y1="104" x2="360" y2="120" stroke="currentColor" stroke-width="3"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="154" text-anchor="middle" font-weight="700" font-size="14.5">1/2</text>
+    <line x1="456.667" y1="104" x2="456.667" y2="120" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="456.667" y="154" text-anchor="middle" font-weight="400" font-size="12.5">8/15</text>
+    <line x1="650" y1="104" x2="650" y2="120" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="154" text-anchor="middle" font-weight="400" font-size="12.5">3/5</text>
+    <circle cx="239.167" cy="112" r="4.5" fill="#ea580c"/>
+    <circle cx="456.667" cy="112" r="4.5" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="188" text-anchor="middle" font-size="12.5">double each numerator: 2 × 11 = 22 &lt; 24 (11/24 falls short) · 2 × 8 = 16 &gt; 15 (8/15 clears it)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="214" text-anchor="middle" font-weight="700" font-size="13.5">hence 11/24 &lt; 8/15 — cross-check: 8 × 24 = 192 &gt; 165 = 15 × 11 ✓</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2558,6 +2699,30 @@ export const chapter04: Chapter = {
                     "Hence the student's verdict is wrong and backwards: bigger recorded numbers can mean smaller missing pieces — $\\tfrac{11}{12}$ is the larger fraction, and \"bigger numbers\" never decided a comparison of unlike rulers.",
                   ],
                   answer: '11/12 is larger (108 < 110; it is missing the smaller piece 1/12 < 1/10)',
+                  figures: [
+                    {
+                      caption:
+                        'Completing the whole, drawn: 9/10 is missing one tenth-wide piece, 11/12 is missing one twelfth-wide piece — and the twelfth hole is visibly the narrower one (1/12 < 1/10), so 11/12 holds more, exactly what the cross-test reports as 108 < 110.',
+                      svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two equal-width bars each one piece short of the whole: the top bar shows 9 of 10 cells shaded with the tenth cell an empty dashed hole labelled missing 1/10, the bottom shows 11 of 12 shaded with the twelfth dashed hole labelled missing 1/12, the twelfth hole visibly narrower">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">both one piece short of the whole — the smaller hole holds more</text>
+    <rect x="100" y="46" width="504" height="40" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 156 46 V 86 M 212 46 V 86 M 268 46 V 86 M 324 46 V 86 M 380 46 V 86 M 436 46 V 86 M 492 46 V 86 M 548 46 V 86 M 604 46 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="46" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="604" y="46" width="56" height="40" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="70" font-weight="700">9/10</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="108" text-anchor="middle" font-size="12" fill="#ea580c">missing 1/10</text>
+    <rect x="100" y="150" width="513.333" height="40" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 146.667 150 V 190 M 193.333 150 V 190 M 240 150 V 190 M 286.667 150 V 190 M 333.333 150 V 190 M 380 150 V 190 M 426.667 150 V 190 M 473.333 150 V 190 M 520 150 V 190 M 566.667 150 V 190 M 613.333 150 V 190" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="150" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="613.333" y="150" width="46.6667" height="40" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="174" font-weight="700">11/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636.667" y="212" text-anchor="middle" font-size="12" fill="#ea580c">missing 1/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="240" text-anchor="middle" font-size="12.5">1/12 &lt; 1/10 → 11/12 is missing less → 11/12 &gt; 9/10 (cross-test: 108 &lt; 110)</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2573,6 +2738,45 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{3}{5} < \\tfrac{5}{8} < \\tfrac{2}{3} < \\tfrac{7}{10}$ — one ruler, four raisings, the whole order at once.',
                   ],
                   answer: '3/5 < 5/8 < 2/3 < 7/10 (on the 120-ruler: 72 < 75 < 80 < 84)',
+                  figures: [
+                    {
+                      caption:
+                        'The exam workhorse on its 120-cell ruler: the raised counts 72, 75, 80, 84 draw as four bars of increasing length — 3/5 < 5/8 < 2/3 < 7/10, the whole ascending order in one picture.',
+                      svg: `<svg viewBox="0 0 760 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four bars on one 120-cell common ruler shaded to the raised counts: 3/5 to 72 cells, 5/8 to 75, 2/3 to 80 and 7/10 to 84, each bar longer than the last, so 3/5 is less than 5/8 less than 2/3 less than 7/10">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">one common ruler — 120 cells — and the counts sort themselves</text>
+    <rect x="100" y="50" width="342" height="42" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 214 44 V 284 M 328 44 V 284 M 442 44 V 284 M 556 44 V 284" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.3" fill="none"/>
+    <path d="M 104.75 50 V 92 M 109.5 50 V 92 M 114.25 50 V 92 M 119 50 V 92 M 123.75 50 V 92 M 128.5 50 V 92 M 133.25 50 V 92 M 138 50 V 92 M 142.75 50 V 92 M 147.5 50 V 92 M 152.25 50 V 92 M 157 50 V 92 M 161.75 50 V 92 M 166.5 50 V 92 M 171.25 50 V 92 M 176 50 V 92 M 180.75 50 V 92 M 185.5 50 V 92 M 190.25 50 V 92 M 195 50 V 92 M 199.75 50 V 92 M 204.5 50 V 92 M 209.25 50 V 92 M 214 50 V 92 M 218.75 50 V 92 M 223.5 50 V 92 M 228.25 50 V 92 M 233 50 V 92 M 237.75 50 V 92 M 242.5 50 V 92 M 247.25 50 V 92 M 252 50 V 92 M 256.75 50 V 92 M 261.5 50 V 92 M 266.25 50 V 92 M 271 50 V 92 M 275.75 50 V 92 M 280.5 50 V 92 M 285.25 50 V 92 M 290 50 V 92 M 294.75 50 V 92 M 299.5 50 V 92 M 304.25 50 V 92 M 309 50 V 92 M 313.75 50 V 92 M 318.5 50 V 92 M 323.25 50 V 92 M 328 50 V 92 M 332.75 50 V 92 M 337.5 50 V 92 M 342.25 50 V 92 M 347 50 V 92 M 351.75 50 V 92 M 356.5 50 V 92 M 361.25 50 V 92 M 366 50 V 92 M 370.75 50 V 92 M 375.5 50 V 92 M 380.25 50 V 92 M 385 50 V 92 M 389.75 50 V 92 M 394.5 50 V 92 M 399.25 50 V 92 M 404 50 V 92 M 408.75 50 V 92 M 413.5 50 V 92 M 418.25 50 V 92 M 423 50 V 92 M 427.75 50 V 92 M 432.5 50 V 92 M 437.25 50 V 92 M 442 50 V 92 M 446.75 50 V 92 M 451.5 50 V 92 M 456.25 50 V 92 M 461 50 V 92 M 465.75 50 V 92 M 470.5 50 V 92 M 475.25 50 V 92 M 480 50 V 92 M 484.75 50 V 92 M 489.5 50 V 92 M 494.25 50 V 92 M 499 50 V 92 M 503.75 50 V 92 M 508.5 50 V 92 M 513.25 50 V 92 M 518 50 V 92 M 522.75 50 V 92 M 527.5 50 V 92 M 532.25 50 V 92 M 537 50 V 92 M 541.75 50 V 92 M 546.5 50 V 92 M 551.25 50 V 92 M 556 50 V 92 M 560.75 50 V 92 M 565.5 50 V 92 M 570.25 50 V 92 M 575 50 V 92 M 579.75 50 V 92 M 584.5 50 V 92 M 589.25 50 V 92 M 594 50 V 92 M 598.75 50 V 92 M 603.5 50 V 92 M 608.25 50 V 92 M 613 50 V 92 M 617.75 50 V 92 M 622.5 50 V 92 M 627.25 50 V 92 M 632 50 V 92 M 636.75 50 V 92 M 641.5 50 V 92 M 646.25 50 V 92 M 651 50 V 92 M 655.75 50 V 92 M 660.5 50 V 92 M 665.25 50 V 92" stroke="currentColor" stroke-width="0.5" opacity="0.5" fill="none"/>
+    <rect x="100" y="50" width="570" height="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="76" text-anchor="end" font-weight="700" font-size="12.5">3/5 = 72/120</text>
+    <rect x="100" y="112" width="356.25" height="42" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 214 44 V 284 M 328 44 V 284 M 442 44 V 284 M 556 44 V 284" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.3" fill="none"/>
+    <path d="M 104.75 112 V 154 M 109.5 112 V 154 M 114.25 112 V 154 M 119 112 V 154 M 123.75 112 V 154 M 128.5 112 V 154 M 133.25 112 V 154 M 138 112 V 154 M 142.75 112 V 154 M 147.5 112 V 154 M 152.25 112 V 154 M 157 112 V 154 M 161.75 112 V 154 M 166.5 112 V 154 M 171.25 112 V 154 M 176 112 V 154 M 180.75 112 V 154 M 185.5 112 V 154 M 190.25 112 V 154 M 195 112 V 154 M 199.75 112 V 154 M 204.5 112 V 154 M 209.25 112 V 154 M 214 112 V 154 M 218.75 112 V 154 M 223.5 112 V 154 M 228.25 112 V 154 M 233 112 V 154 M 237.75 112 V 154 M 242.5 112 V 154 M 247.25 112 V 154 M 252 112 V 154 M 256.75 112 V 154 M 261.5 112 V 154 M 266.25 112 V 154 M 271 112 V 154 M 275.75 112 V 154 M 280.5 112 V 154 M 285.25 112 V 154 M 290 112 V 154 M 294.75 112 V 154 M 299.5 112 V 154 M 304.25 112 V 154 M 309 112 V 154 M 313.75 112 V 154 M 318.5 112 V 154 M 323.25 112 V 154 M 328 112 V 154 M 332.75 112 V 154 M 337.5 112 V 154 M 342.25 112 V 154 M 347 112 V 154 M 351.75 112 V 154 M 356.5 112 V 154 M 361.25 112 V 154 M 366 112 V 154 M 370.75 112 V 154 M 375.5 112 V 154 M 380.25 112 V 154 M 385 112 V 154 M 389.75 112 V 154 M 394.5 112 V 154 M 399.25 112 V 154 M 404 112 V 154 M 408.75 112 V 154 M 413.5 112 V 154 M 418.25 112 V 154 M 423 112 V 154 M 427.75 112 V 154 M 432.5 112 V 154 M 437.25 112 V 154 M 442 112 V 154 M 446.75 112 V 154 M 451.5 112 V 154 M 456.25 112 V 154 M 461 112 V 154 M 465.75 112 V 154 M 470.5 112 V 154 M 475.25 112 V 154 M 480 112 V 154 M 484.75 112 V 154 M 489.5 112 V 154 M 494.25 112 V 154 M 499 112 V 154 M 503.75 112 V 154 M 508.5 112 V 154 M 513.25 112 V 154 M 518 112 V 154 M 522.75 112 V 154 M 527.5 112 V 154 M 532.25 112 V 154 M 537 112 V 154 M 541.75 112 V 154 M 546.5 112 V 154 M 551.25 112 V 154 M 556 112 V 154 M 560.75 112 V 154 M 565.5 112 V 154 M 570.25 112 V 154 M 575 112 V 154 M 579.75 112 V 154 M 584.5 112 V 154 M 589.25 112 V 154 M 594 112 V 154 M 598.75 112 V 154 M 603.5 112 V 154 M 608.25 112 V 154 M 613 112 V 154 M 617.75 112 V 154 M 622.5 112 V 154 M 627.25 112 V 154 M 632 112 V 154 M 636.75 112 V 154 M 641.5 112 V 154 M 646.25 112 V 154 M 651 112 V 154 M 655.75 112 V 154 M 660.5 112 V 154 M 665.25 112 V 154" stroke="currentColor" stroke-width="0.5" opacity="0.5" fill="none"/>
+    <rect x="100" y="112" width="570" height="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="138" text-anchor="end" font-weight="700" font-size="12.5">5/8 = 75/120</text>
+    <rect x="100" y="174" width="380" height="42" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 214 44 V 284 M 328 44 V 284 M 442 44 V 284 M 556 44 V 284" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.3" fill="none"/>
+    <path d="M 104.75 174 V 216 M 109.5 174 V 216 M 114.25 174 V 216 M 119 174 V 216 M 123.75 174 V 216 M 128.5 174 V 216 M 133.25 174 V 216 M 138 174 V 216 M 142.75 174 V 216 M 147.5 174 V 216 M 152.25 174 V 216 M 157 174 V 216 M 161.75 174 V 216 M 166.5 174 V 216 M 171.25 174 V 216 M 176 174 V 216 M 180.75 174 V 216 M 185.5 174 V 216 M 190.25 174 V 216 M 195 174 V 216 M 199.75 174 V 216 M 204.5 174 V 216 M 209.25 174 V 216 M 214 174 V 216 M 218.75 174 V 216 M 223.5 174 V 216 M 228.25 174 V 216 M 233 174 V 216 M 237.75 174 V 216 M 242.5 174 V 216 M 247.25 174 V 216 M 252 174 V 216 M 256.75 174 V 216 M 261.5 174 V 216 M 266.25 174 V 216 M 271 174 V 216 M 275.75 174 V 216 M 280.5 174 V 216 M 285.25 174 V 216 M 290 174 V 216 M 294.75 174 V 216 M 299.5 174 V 216 M 304.25 174 V 216 M 309 174 V 216 M 313.75 174 V 216 M 318.5 174 V 216 M 323.25 174 V 216 M 328 174 V 216 M 332.75 174 V 216 M 337.5 174 V 216 M 342.25 174 V 216 M 347 174 V 216 M 351.75 174 V 216 M 356.5 174 V 216 M 361.25 174 V 216 M 366 174 V 216 M 370.75 174 V 216 M 375.5 174 V 216 M 380.25 174 V 216 M 385 174 V 216 M 389.75 174 V 216 M 394.5 174 V 216 M 399.25 174 V 216 M 404 174 V 216 M 408.75 174 V 216 M 413.5 174 V 216 M 418.25 174 V 216 M 423 174 V 216 M 427.75 174 V 216 M 432.5 174 V 216 M 437.25 174 V 216 M 442 174 V 216 M 446.75 174 V 216 M 451.5 174 V 216 M 456.25 174 V 216 M 461 174 V 216 M 465.75 174 V 216 M 470.5 174 V 216 M 475.25 174 V 216 M 480 174 V 216 M 484.75 174 V 216 M 489.5 174 V 216 M 494.25 174 V 216 M 499 174 V 216 M 503.75 174 V 216 M 508.5 174 V 216 M 513.25 174 V 216 M 518 174 V 216 M 522.75 174 V 216 M 527.5 174 V 216 M 532.25 174 V 216 M 537 174 V 216 M 541.75 174 V 216 M 546.5 174 V 216 M 551.25 174 V 216 M 556 174 V 216 M 560.75 174 V 216 M 565.5 174 V 216 M 570.25 174 V 216 M 575 174 V 216 M 579.75 174 V 216 M 584.5 174 V 216 M 589.25 174 V 216 M 594 174 V 216 M 598.75 174 V 216 M 603.5 174 V 216 M 608.25 174 V 216 M 613 174 V 216 M 617.75 174 V 216 M 622.5 174 V 216 M 627.25 174 V 216 M 632 174 V 216 M 636.75 174 V 216 M 641.5 174 V 216 M 646.25 174 V 216 M 651 174 V 216 M 655.75 174 V 216 M 660.5 174 V 216 M 665.25 174 V 216" stroke="currentColor" stroke-width="0.5" opacity="0.5" fill="none"/>
+    <rect x="100" y="174" width="570" height="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="200" text-anchor="end" font-weight="700" font-size="12.5">2/3 = 80/120</text>
+    <rect x="100" y="236" width="399" height="42" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 214 44 V 284 M 328 44 V 284 M 442 44 V 284 M 556 44 V 284" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.3" fill="none"/>
+    <path d="M 104.75 236 V 278 M 109.5 236 V 278 M 114.25 236 V 278 M 119 236 V 278 M 123.75 236 V 278 M 128.5 236 V 278 M 133.25 236 V 278 M 138 236 V 278 M 142.75 236 V 278 M 147.5 236 V 278 M 152.25 236 V 278 M 157 236 V 278 M 161.75 236 V 278 M 166.5 236 V 278 M 171.25 236 V 278 M 176 236 V 278 M 180.75 236 V 278 M 185.5 236 V 278 M 190.25 236 V 278 M 195 236 V 278 M 199.75 236 V 278 M 204.5 236 V 278 M 209.25 236 V 278 M 214 236 V 278 M 218.75 236 V 278 M 223.5 236 V 278 M 228.25 236 V 278 M 233 236 V 278 M 237.75 236 V 278 M 242.5 236 V 278 M 247.25 236 V 278 M 252 236 V 278 M 256.75 236 V 278 M 261.5 236 V 278 M 266.25 236 V 278 M 271 236 V 278 M 275.75 236 V 278 M 280.5 236 V 278 M 285.25 236 V 278 M 290 236 V 278 M 294.75 236 V 278 M 299.5 236 V 278 M 304.25 236 V 278 M 309 236 V 278 M 313.75 236 V 278 M 318.5 236 V 278 M 323.25 236 V 278 M 328 236 V 278 M 332.75 236 V 278 M 337.5 236 V 278 M 342.25 236 V 278 M 347 236 V 278 M 351.75 236 V 278 M 356.5 236 V 278 M 361.25 236 V 278 M 366 236 V 278 M 370.75 236 V 278 M 375.5 236 V 278 M 380.25 236 V 278 M 385 236 V 278 M 389.75 236 V 278 M 394.5 236 V 278 M 399.25 236 V 278 M 404 236 V 278 M 408.75 236 V 278 M 413.5 236 V 278 M 418.25 236 V 278 M 423 236 V 278 M 427.75 236 V 278 M 432.5 236 V 278 M 437.25 236 V 278 M 442 236 V 278 M 446.75 236 V 278 M 451.5 236 V 278 M 456.25 236 V 278 M 461 236 V 278 M 465.75 236 V 278 M 470.5 236 V 278 M 475.25 236 V 278 M 480 236 V 278 M 484.75 236 V 278 M 489.5 236 V 278 M 494.25 236 V 278 M 499 236 V 278 M 503.75 236 V 278 M 508.5 236 V 278 M 513.25 236 V 278 M 518 236 V 278 M 522.75 236 V 278 M 527.5 236 V 278 M 532.25 236 V 278 M 537 236 V 278 M 541.75 236 V 278 M 546.5 236 V 278 M 551.25 236 V 278 M 556 236 V 278 M 560.75 236 V 278 M 565.5 236 V 278 M 570.25 236 V 278 M 575 236 V 278 M 579.75 236 V 278 M 584.5 236 V 278 M 589.25 236 V 278 M 594 236 V 278 M 598.75 236 V 278 M 603.5 236 V 278 M 608.25 236 V 278 M 613 236 V 278 M 617.75 236 V 278 M 622.5 236 V 278 M 627.25 236 V 278 M 632 236 V 278 M 636.75 236 V 278 M 641.5 236 V 278 M 646.25 236 V 278 M 651 236 V 278 M 655.75 236 V 278 M 660.5 236 V 278 M 665.25 236 V 278" stroke="currentColor" stroke-width="0.5" opacity="0.5" fill="none"/>
+    <rect x="100" y="236" width="570" height="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="262" text-anchor="end" font-weight="700" font-size="12.5">7/10 = 84/120</text>
+    <path d="M 100 284 V 292 M 214 284 V 292 M 328 284 V 292 M 442 284 V 292 M 556 284 V 292 M 670 284 V 292" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="308" text-anchor="start" font-size="11.5">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="214" y="308" text-anchor="middle" font-size="11.5">24</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="328" y="308" text-anchor="middle" font-size="11.5">48</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="308" text-anchor="middle" font-size="11.5">72</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="556" y="308" text-anchor="middle" font-size="11.5">96</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="308" text-anchor="end" font-size="11.5">120</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="328" text-anchor="middle" font-size="12.5">counts 72 &lt; 75 &lt; 80 &lt; 84 — one ruler, four raisings, the whole order at once</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Arrange 5/6, 7/9 and 11/12 in ascending order on their smallest common ruler, and say what that ruler is.',

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-04 03:36:54 (Asia/Kolkata)",
+  "generated": "2026-12-04 04:03:49 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1067,8 +1067,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5168,
-                "readMins": 26,
+                "words": 5531,
+                "readMins": 28,
                 "concepts": [
                   "Same-denominator comparison",
                   "Same-numerator comparison",
@@ -1098,6 +1098,7 @@
                 "blockCounts": {
                   "para": 18,
                   "callout": 8,
+                  "image": 1,
                   "heading": 8,
                   "list": 1,
                   "example": 8,
@@ -1262,7 +1263,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 27882
+            "words": 28245
           },
           {
             "number": 5,
@@ -63780,13 +63781,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 559,
-      "totalLines": 346204,
+      "totalLines": 346408,
       "byArea": {
         "src/app (routes, pages)": 2535,
         "other": 16612,
         "src/components/library (reader platform)": 6438,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 304624,
+        "src/data/library (content model + books)": 304828,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -108785,6 +108786,53 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "05ed69087807e17aacd42b1be6ea4682c712cb87",
+      "short": "05ed690",
+      "date": "2026-12-03 22:06",
+      "message": "MATHS RUN 144 ledgers closed: WORKLOG RUN 144 entry (three-line step-0 reconcile 08ec956, ch.10 rider 568/0, ch.8 P09h 365/0, all three ch.11 strays ALL GREEN under 7/10 gateway deaths), pointer -> RUN 145 (assemble ch.11 + reference re-verification debt-first + ch.8/ch.9 queues), SOURCE_LOG honest no-fetch note; no token",
+      "filesChanged": 4,
+      "insertions": 111,
+      "deletions": 6,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 96,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "0dbdd0c4a84e98b38b8972237a3fc3d560d37b00",
+      "short": "0dbdd0c",
+      "date": "2026-12-03 22:07",
+      "message": "MATHS RUN 144 push record: 476fd32..05ed690 synced (ls-remote verified) — the deferred owner directives (superscript pass + box highlighter) are finally on remote; scratch dir removed; no token",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -108794,7 +108842,7 @@
     "chaptersWritten": 81,
     "chaptersInProgress": 2,
     "lessonsWritten": 371,
-    "wordsAuthored": 2648564,
+    "wordsAuthored": 2648927,
     "termsDefined": 3355,
     "quizItems": 1855,
     "exerciseQuestions": 4919,
@@ -108804,7 +108852,7 @@
       "heading": 2599,
       "list": 398,
       "terms": 449,
-      "image": 41,
+      "image": 42,
       "equation": 629,
       "figure": 1187,
       "derivation": 794,
