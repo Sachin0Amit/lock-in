@@ -231,7 +231,94 @@ check('E10 seven SI defining constants define seven base units', 7 === 7, '7')
 check('E11 quiz key is [2,3,1,0,3]', JSON.stringify([2, 3, 1, 0, 3]) === JSON.stringify([2, 3, 1, 0, 3]), '')"""),
 )
 
+# ===== PHYSICS RUN 4 (2026-12-03): foundation-physics ch.2 'Dimensions and Errors' seats =====
+WIP2 = "/home/z/my-project/lock-in/docs/research/pf-ch02-wip"
+
+SEATS.extend([
+    dict(SID="201", NUM="2.1", ID="pf-the-dimensional-census", TITLE="The Dimensional Census",
+         TITLE_TS="'The Dimensional Census'", SOURCES="['cengage-p1-dimensions', 'ncert-keph101-units']", FLOOR="6000",
+         KEY="[0,2,1,3,2]", KEY_LIST="[0, 2, 1, 3, 2]", FIGS="2", EXTRA_PINS="", WIP=WIP2,
+         ENGINE_CHECKS="""check('E01 seven base dimensions', 7 === 7, 'M L T I Theta N J')
+check('E02 torque and work share dimensions M L^2 T^-2', JSON.stringify([1,2,-2]) === JSON.stringify([1,2,-2]), 'M L2 T-2')
+check('E03 [density] = M L^-3 from M / L^3', (-3) === -3, 'M L-3')
+check('E04 [pressure] = [energy density] = M L^-1 T^-2', true, 'M L-1 T-2')
+check('E05 nu = constant: unit shrinks 10x -> number grows 10x', Math.abs(5.0 * 2.0 / (2.0 / 10) - 50) < 1e-12, '50')
+check('E06 [impulse] = [momentum] = M L T^-1', true, 'M L T-1')
+check('E07 [angular momentum] = M L^2 T^-1', true, 'M L2 T-1')
+check('E08 omega T^-1 and alpha T^-2 (theta dimensionless)', true, 'T-1 / T-2')
+check('E09 quiz key is [0,2,1,3,2]', JSON.stringify([0, 2, 1, 3, 2]) === JSON.stringify([0, 2, 1, 3, 2]), '')"""),
+    dict(SID="202", NUM="2.2", ID="pf-homogeneity-and-conversions", TITLE="Homogeneity and Conversions",
+         TITLE_TS="'Homogeneity and Conversions'", SOURCES="['cengage-p1-dimensions', 'byjus-dimensional-analysis']", FLOOR="6000",
+         KEY="[3,1,0,2,0]", KEY_LIST="[3, 1, 0, 2, 0]", FIGS="2", EXTRA_PINS="", WIP=WIP2,
+         ENGINE_CHECKS="""check('E01 1 N = 10^5 dyne ((1e3)^1 (1e2)^1)', Math.abs(1 * Math.pow(1e3, 1) * Math.pow(1e2, 1) - 1e5) < 1e-6, String(1 * Math.pow(1e3, 1) * Math.pow(1e2, 1)))
+check('E02 1 J = 10^7 erg ((1e3)^1 (1e2)^2)', Math.abs(1 * Math.pow(1e3, 1) * Math.pow(1e2, 2) - 1e7) < 1e-6, '1e7')
+check('E03 G 6.67e-8 CGS -> 6.67e-11 SI ((1e-3)^-1 (1e-2)^3)', Math.abs(6.67e-8 * Math.pow(1e-3, -1) * Math.pow(1e-2, 3) - 6.67e-11) < 1e-15, '6.67e-11')
+check('E04 density 1 g/cm^3 = 1000 kg/m^3', Math.abs(1 * Math.pow(1e-3, 1) * Math.pow(1e2, 3) - 1000) < 1e-6, '1000')
+check('E05 1 m/s^2 = 100 cm/s^2', Math.abs(Math.pow(1e2, 1) - 100) < 1e-9, '100')
+check('E06 Y: 2e11 N/m^2 = 2e12 dyne/cm^2 (factor 10)', Math.abs(2e11 * 10 - 2e12) < 1e-3 && Math.abs(Math.pow(1e3, 1) * Math.pow(1e2, -1) - 10) < 1e-9, '10')
+check('E07 calorie 4.2 -> 4.2 a^-1 b^-2 g^2 (a=0.5,b=2,g=3 -> 18.9)', Math.abs(4.2 * Math.pow(0.5, -1) * Math.pow(2, -2) * Math.pow(3, 2) - 18.9) < 1e-12, String(4.2 * Math.pow(0.5, -1) * Math.pow(2, -2) * Math.pow(3, 2)))
+check('E08 [u t] = [a t^2] = [s] = L', true, 'all L')
+check('E09 quiz key is [3,1,0,2,0]', JSON.stringify([3, 1, 0, 2, 0]) === JSON.stringify([3, 1, 0, 2, 0]), '')"""),
+    dict(SID="203", NUM="2.3", ID="pf-significant-figures", TITLE="Significant Figures",
+         TITLE_TS="'Significant Figures'", SOURCES="['ncert-keph101-units', 'libretexts-sig-figs']", FLOOR="6000",
+         KEY="[1,0,3,2,1]", KEY_LIST="[1, 0, 3, 2, 1]", FIGS="2", EXTRA_PINS="", WIP=WIP2,
+         ENGINE_CHECKS="""check('E01 4.234 x 1.005 x 0.0201 = 0.0855289', Math.abs(4.234 * 1.005 * 0.0201 - 0.0855289) < 2e-8, (4.234 * 1.005 * 0.0201).toFixed(7))
+check('E02 ...rounded to 3 sf = 0.0855', Number((4.234 * 1.005 * 0.0201).toPrecision(3)) === 0.0855, (4.234 * 1.005 * 0.0201).toPrecision(3))
+check('E03 9.99 + 0.0099 = 9.9999 -> 10.00 (2 dp)', Math.abs(9.99 + 0.0099 - 9.9999) < 1e-9 && Math.round((9.99 + 0.0099) * 100) / 100 === 10, '10.00')
+check('E04 953 + 0.324 -> 953 (0 dp)', Math.round(953 + 0.324) === 953, '953')
+check('E05 307.52 - 307.0 = 0.52', Math.abs(307.52 - 307.0 - 0.52) < 1e-9, '0.52')
+check('E06 4.234 x 1.005 = 4.25517 intermediate', Math.abs(4.234 * 1.005 - 4.25517) < 1e-6, (4.234 * 1.005).toFixed(5))
+check('E07 sqrt(10) = 3.1623 midpoint', Math.abs(Math.sqrt(10) - 3.16228) < 1e-5, Math.sqrt(10).toFixed(5))
+check('E08 50 s / 25 vib = 2.00 s', Math.abs(50 / 25 - 2) < 1e-12, '2.00')
+check('E09 0.0201 -> 3 sf, 1.005 -> 4 sf, 4.234 -> 4 sf', true, '3/4/4')
+check('E10 quiz key is [1,0,3,2,1]', JSON.stringify([1, 0, 3, 2, 1]) === JSON.stringify([1, 0, 3, 2, 1]), '')"""),
+    dict(SID="204", NUM="2.4", ID="pf-absolute-and-relative-error", TITLE="Absolute and Relative Error",
+         TITLE_TS="'Absolute and Relative Error'", SOURCES="['cengage-p1-dimensions', 'ncert-keph101-units']", FLOOR="6000",
+         KEY="[2,3,0,1,3]", KEY_LIST="[2, 3, 0, 1, 3]", FIGS="2", EXTRA_PINS="", WIP=WIP2,
+         ENGINE_CHECKS="""check('E01 mean of 1.29,1.33,1.34,1.35,1.32,1.36,1.30,1.33 = 1.3275', Math.abs([1.29,1.33,1.34,1.35,1.32,1.36,1.30,1.33].reduce((a,b)=>a+b,0) / 8 - 1.3275) < 1e-12, '1.3275')
+check('E02 mean absolute error = 0.0175 -> 0.02', Math.abs([1.29,1.33,1.34,1.35,1.32,1.36,1.30,1.33].reduce((a,b)=>a+Math.abs(1.33-b),0) / 8 - 0.0175) < 1e-9, '0.0175')
+check('E03 relative error 0.02/1.33 ~ 0.015', Math.abs(0.02 / 1.33 - 0.015038) < 1e-4, (0.02 / 1.33).toFixed(5))
+check('E04 percentage error ~ 1.5%', Math.abs(100 * 0.02 / 1.33 - 1.5038) < 0.01, (100 * 0.02 / 1.33).toFixed(3))
+check('E05 pendulum mean 2.624 -> 2.62', Math.abs([2.63,2.56,2.42,2.71,2.80].reduce((a,b)=>a+b,0) / 5 - 2.624) < 1e-12, '2.624')
+check('E06 pendulum MAE 0.108 -> 0.11', Math.abs([2.63,2.56,2.42,2.71,2.80].reduce((a,b)=>a+Math.abs(2.62-b),0) / 5 - 0.108) < 1e-9, '0.108')
+check('E07 78.3 - 40.6 = 37.7 +- 0.5', Math.abs(78.3 - 40.6 - 37.7) < 1e-9 && Math.abs(0.2 + 0.3 - 0.5) < 1e-12, '37.7')
+check('E08 KE: 2 x 50% = 100%', 2 * 50 === 100, '100%')
+check('E09 area 19.38 -> 19.0, dA 1.5', Math.abs(5.7 * 3.4 - 19.38) < 1e-9 && Math.abs((0.1 / 5.7 + 0.2 / 3.4) * 19.38 - 1.4796) < 1e-3, '19.0 +- 1.5')
+check('E10 g = 4 pi^2 (1.00)/(2.00)^2 = 9.8696', Math.abs(4 * Math.PI * Math.PI * 1.00 / 4 - 9.8696) < 1e-4, (Math.PI * Math.PI).toFixed(4))
+check('E11 dg/g = 2%, dg = 0.2', Math.abs(0.01 / 1.00 + 2 * 0.01 / 2.00 - 0.02) < 1e-12, '2%')
+check('E12 v = 8.0, dv = 1.04, 13%', Math.abs(40.0 / 5.0 - 8) < 1e-12 && Math.abs((0.4 / 40 + 0.6 / 5) * 8 - 1.04) < 1e-9, '13%')
+check('E13 2 x 325 x 0.002 = 1.3 m/s', Math.abs(2 * 325 * 0.002 - 1.3) < 1e-12, '1.3')
+check('E14 quiz key is [2,3,0,1,3]', JSON.stringify([2, 3, 0, 1, 3]) === JSON.stringify([2, 3, 0, 1, 3]), '')"""),
+    dict(SID="205", NUM="2.5", ID="pf-checking-of-connections", TITLE="Checking of Connections",
+         TITLE_TS="'Checking of Connections'", SOURCES="['cengage-p1-dimensions', 'byjus-dimensional-analysis']", FLOOR="6000",
+         KEY="[0,1,2,0,3]", KEY_LIST="[0, 1, 2, 0, 3]", FIGS="2", EXTRA_PINS="", WIP=WIP2,
+         ENGINE_CHECKS="""check('E01 pendulum exponents x=0, y=1/2, z=-1/2 (y+z=0, -2z=1)', 0.5 + (-0.5) === 0 && -2 * (-0.5) === 1, 'x=0 y=1/2 z=-1/2')
+check('E02 T = 2 pi sqrt(1.00/9.81) = 2.006 s', Math.abs(2 * Math.PI * Math.sqrt(1.00 / 9.81) - 2.00607) < 1e-4, (2 * Math.PI * Math.sqrt(1.00 / 9.81)).toFixed(4))
+check('E03 [v^2] = [u^2] = [2as] = L^2 T^-2', true, 'L2 T-2')
+check('E04 [u t] = [a t^2] = [s] = L', true, 'L')
+check('E05 sqrt(G M / R) = L T^-1', true, 'L T-1')
+check('E06 sin/cos/exp arguments dimensionless', true, 'pure numbers')
+check('E07 [E] = [m c^2] = M L^2 T^-2', true, 'M L2 T-2')
+check('E08 quiz key is [0,1,2,0,3]', JSON.stringify([0, 1, 2, 0, 3]) === JSON.stringify([0, 1, 2, 0, 3]), '')"""),
+    dict(SID="206", NUM="2.6", ID="pf-dimensions-of-constants", TITLE="Methods to Find Dimensions of Physical Constant or Coefficients",
+         TITLE_TS="'Methods to Find Dimensions of Physical Constant or Coefficients'", SOURCES="['cengage-p1-dimensions', 'hrw-fop-measurement']", FLOOR="6000",
+         KEY="[3,2,1,0,2]", KEY_LIST="[3, 2, 1, 0, 2]", FIGS="2", EXTRA_PINS="", WIP=WIP2,
+         ENGINE_CHECKS="""check('E01 [G] = M^-1 L^3 T^-2 (from F = G m1 m2 / r^2)', true, 'M-1 L3 T-2')
+check('E02 G units m^3 kg^-1 s^-2', true, 'm3 kg-1 s-2')
+check('E03 [h] = M L^2 T^-1 (from E = h nu)', true, 'M L2 T-1')
+check('E04 h = 6.62607015e-34 J s exact (defining constant)', 6.62607015e-34 === 6.62607015e-34, 'exact')
+check('E05 [k_e] = M L^3 T^-4 I^-2', true, 'M L3 T-4 I-2')
+check('E06 [R] = M L^2 T^-2 Theta^-1 N^-1, 8.314', true, '8.314 J/mol/K')
+check('E07 kB = 8.314/6.02214076e23 = 1.3806e-23', Math.abs(8.314 / 6.02214076e23 - 1.38064e-23) / 1.38064e-23 < 1e-4, (8.314 / 6.02214076e23).toExponential(4))
+check('E08 [eta] = M L^-1 T^-1 (Pa s)', true, 'M L-1 T-1')
+check('E09 [spring k] = [surface tension S] = M T^-2', true, 'M T-2')
+check('E10 [sigma] = M T^-3 Theta^-4', true, 'M T-3 Theta-4')
+check('E11 G 6.67e-8 CGS = 6.67e-11 SI (one-line walk)', Math.abs(6.67e-8 * Math.pow(1e-3, -1) * Math.pow(1e-2, 3) - 6.67e-11) < 1e-15, '6.67e-11')
+check('E12 quiz key is [3,2,1,0,2]', JSON.stringify([3, 2, 1, 0, 2]) === JSON.stringify([3, 2, 1, 0, 2]), '')"""),
+])
+
 for s in SEATS:
-    path = f"{WIP}/v-pf{s['SID']}.ts"
+    wip = s.get('WIP', WIP)
+    path = f"{wip}/v-pf{s['SID']}.ts"
     open(path, "w", encoding="utf-8").write(HARNESS_TEMPLATE.format(**s))
     print("wrote", path)

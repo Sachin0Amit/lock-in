@@ -366,6 +366,13 @@ export const chapter04: Chapter = {
           text: 'Our window into Egyptian reckoning is the **Rhind Mathematical Papyrus**, copied around 1650 BCE by the scribe **Ahmes** from a text already centuries older (from the era of king Amenemhat III) — making the mathematics inside it close to four thousand years old. Bought in Luxor by the Scottish antiquarian Alexander Henry Rhind in 1858 and housed in the British Museum since 1865, it is part textbook, part problem collection: loaves and beer rations, granaries and feed. Its front page is the tool that made unit fractions usable — a table decomposing $\\tfrac{2}{n}$ for every odd $n$ from $3$ to $101$ into sums of distinct unit fractions: $\\tfrac{2}{5} = \\tfrac{1}{3} + \\tfrac{1}{15}$, $\\tfrac{2}{7} = \\tfrac{1}{4} + \\tfrac{1}{28}$, fifty entries in all. Why the scribes chose these exact decompositions — of all the ones possible — is a question historians of mathematics still debate.',
         },
         {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-4-1-egyptian-scribe.webp',
+          alt: 'A soft storybook watercolor scene of an ancient Egyptian scribe at work: a scribe in white linen kneeling on a woven reed mat, a cut reed brush held just above a large blank cream papyrus sheet spread flat on the mat, a wooden tray with ink pots and a water cup beside his knee, a basket of rolled papyrus scrolls behind him, a mud-brick wall and tall green reeds in the background, warm amber and ochre palette.',
+          caption:
+            'The scribe at his mat, caught as he starts a fresh sheet. Ahmes copied the Rhind papyrus around 1650 BCE from a text already centuries old, and his whole working kit — cut reed brush, ink, blank papyrus, finished rolls in the basket — ran an arithmetic built almost entirely on unit fractions: the same $\\tfrac{1}{2} + \\tfrac{1}{3}$ that the bar below opens $\\tfrac{5}{6}$ into. The picture carries no numerals; the papyrus is blank because the counting belongs to the bar and the tables, not to the artist.',
+        },
+        {
           kind: 'figure',
           caption:
             'An Egyptian bar. Six equal cells, five shaded. Three cells make half the bar and two more make a third, so the shaded five sixths opens as 1/2 + 1/3 — exactly how a Rhind scribe would have written what we call 5/6. The one unshaded cell is the remaining 1/6: three unit fractions in a row tile the whole bar.',
@@ -589,6 +596,36 @@ export const chapter04: Chapter = {
                     '$\\tfrac{9}{9}$: improper at the boundary, worth $1$.',
                     'The two boundary cases are the point of the exercise: "improper" includes equality, and both $\\tfrac{8}{8}$ and $\\tfrac{9}{9}$ stand exactly on the frontier post $1$.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The wardrobe sort of this solution, drawn as three bins. The key is always numerator against denominator: 4/15 and 3/11 (fewer parts taken than cut) land in the proper bin, worth less than one whole; 8/8 and 9/9 sit exactly on the frontier post 1; 11/3 = 3 2/3 and 15/4 = 3 3/4 join the rebuilt 2 1/6 = 13/6 in the improper bin, worth at least one whole.',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three wardrobe bins sorting the fractions of this exercise: the proper bin holds 4/15 and 3/11 between 0 and 1, the frontier bin holds 8/8 and 9/9 worth exactly 1, the improper bin holds 13/6, 11/3 and 15/4 worth at least one whole">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" opacity="0.8">the question's fractions, sorted by the wardrobe key: numerator against denominator</text>
+    <rect x="70" y="48" width="200" height="150" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="280" y="48" width="200" height="150" rx="8" fill="#0f766e" opacity="0.1" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="490" y="48" width="200" height="150" rx="8" fill="#ea580c" opacity="0.1" stroke="#ea580c" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="76" text-anchor="middle" font-size="15" font-weight="700">PROPER</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="96" text-anchor="middle" font-size="12" opacity="0.85">worth less than 1 whole</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="126" text-anchor="middle">4/15 — between 0 and 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="154" text-anchor="middle">3/11 — between 0 and 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="182" text-anchor="middle" font-size="12" opacity="0.8">sorted: 4/15 &lt; 3/11</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="76" text-anchor="middle" font-size="15" font-weight="700">FRONTIER POST 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="96" text-anchor="middle" font-size="12" opacity="0.85">worth exactly one whole</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="126" text-anchor="middle">8/8 = 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="154" text-anchor="middle">9/9 = 1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="182" text-anchor="middle" font-size="12" opacity="0.8">numerator = denominator</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="76" text-anchor="middle" font-size="15" font-weight="700">IMPROPER</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="96" text-anchor="middle" font-size="12" opacity="0.85">worth at least 1 whole</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="126" text-anchor="middle">2 1/6 = 13/6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="154" text-anchor="middle">11/3 = 3 2/3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="182" text-anchor="middle">15/4 = 3 3/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="226" text-anchor="middle" font-size="12" opacity="0.85">the mixed 2 1/6 sorts with the improper once rebuilt: (2 × 6 + 1)/6 = 13/6</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Convert: (a) 17/5 to a mixed number; (b) 2 3/8 to an improper fraction; (c) 100/7 to a mixed number.',
@@ -597,6 +634,41 @@ export const chapter04: Chapter = {
                     '(b) $2\\tfrac{3}{8}$ rebuilds: multiply the whole by the denominator ($2 \\times 8 = 16$), add the numerator ($16 + 3 = 19$), keep the denominator: $\\tfrac{19}{8}$, which sits in the gap between $2$ and $3$.',
                     '(c) $\\tfrac{100}{7}$: $100 = 14 \\times 7 + 2$, so $14\\tfrac{2}{7}$ — the exact value that whole-number division could only stammer as "14 remainder 2".',
                     'All three are the division algorithm of Lesson 2.4, reread through the vinculum.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'Part (a) on the fifths line. Between 3 and 4 the fifth-ticks fall at 16/5, 17/5, 18/5, 19/5 — and 17/5 lands on the third fifth past 3: the division 17 = 3 × 5 + 2 hands the quotient 3 to the whole-number part and the remainder 2 (over the divisor 5) to the fraction part, which is exactly 3 2/5.',
+                      svg: `<svg viewBox="0 0 760 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from 3 to 4 with fifth-ticks at 16/5, 17/5, 18/5 and 19/5; the point 17/5 is marked at 3 wholes and 2 fifths, and the division 17 = 3 times 5 + 2 is shown as the conversion">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" opacity="0.8">part (a): the fifths between 3 and 4</text>
+    <line x1="70" y1="64" x2="690" y2="64" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="1.5">
+      <line x1="70" y1="56" x2="70" y2="72"/>
+      <line x1="194" y1="56" x2="194" y2="72"/>
+      <line x1="318" y1="56" x2="318" y2="72"/>
+      <line x1="442" y1="56" x2="442" y2="72"/>
+      <line x1="566" y1="56" x2="566" y2="72"/>
+      <line x1="690" y1="56" x2="690" y2="72"/>
+    </g>
+    <g text-anchor="middle" font-size="12.5" opacity="0.85">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="194" y="94">16/5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="94">17/5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="94">18/5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="566" y="94">19/5</text>
+    </g>
+    <g text-anchor="middle" font-size="15" font-weight="700">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="94">3</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="94">4</text>
+    </g>
+    <circle cx="318" cy="64" r="5" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="42" text-anchor="middle" fill="#ea580c" font-weight="700">17/5 = 3 2/5</text>
+    <rect x="145" y="120" width="470" height="70" rx="8" fill="#0f766e" opacity="0.1" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="149" text-anchor="middle" font-size="16" font-weight="700">17 = <tspan fill="#0f766e">3</tspan> × 5 + <tspan fill="#ea580c">2</tspan></text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="175" text-anchor="middle" font-size="12.5" opacity="0.9">quotient 3 → the 3 wholes · remainder 2 over divisor 5 → the 2/5 more</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
               ],
@@ -616,6 +688,42 @@ export const chapter04: Chapter = {
                     'In each case the exam-friendly structure is the same: the quantity divides cleanly by the denominator, so the unit share is a small whole number and the taking is a small multiplication.',
                     'That is the division face of the fraction doing all the work.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'Part (a), drawn as the split this solution describes. The quantity 84 divides into 4 equal shares of 21 (the four cells); taking 3 of them — the shaded cells — gives 3 × 21 = 63, so 3/4 of 84 is 63, and the untaken share is what keeps the honest bookkeeping: 63 + 21 = 84.',
+                      svg: `<svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar of four equal shares of 21 making 84: the first three shares shaded and taken as 3 times 21 equals 63, the fourth share left untaken">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" opacity="0.8">the quantity 84, split into 4 equal shares of 21 each</text>
+    <g fill="#f59e0b" opacity="0.18">
+      <rect x="70" y="50" width="155" height="56"/>
+      <rect x="225" y="50" width="155" height="56"/>
+      <rect x="380" y="50" width="155" height="56"/>
+    </g>
+    <rect x="70" y="50" width="620" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="1" opacity="0.7">
+      <line x1="225" y1="50" x2="225" y2="106"/>
+      <line x1="380" y1="50" x2="380" y2="106"/>
+      <line x1="535" y1="50" x2="535" y2="106"/>
+    </g>
+    <g text-anchor="middle" font-size="14" font-weight="700">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="147.5" y="85">21</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="302.5" y="85">21</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="457.5" y="85">21</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612.5" y="85">21</text>
+    </g>
+    <g stroke="#ea580c" stroke-width="1.5">
+      <line x1="70" y1="128" x2="535" y2="128"/>
+      <line x1="70" y1="124" x2="70" y2="132"/>
+      <line x1="535" y1="124" x2="535" y2="132"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="302.5" y="156" text-anchor="middle" fill="#ea580c" font-weight="700">3 shares taken: 3 × 21 = 63</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612.5" y="156" text-anchor="middle" font-size="12" opacity="0.85">the untaken share</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="192" text-anchor="middle" font-size="12" opacity="0.85">the shares rebuild the whole: 63 and 21 make 84</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'How many 1/6-pieces does it take to build 5 wholes? And what fraction of one whole is each piece?',
@@ -624,6 +732,48 @@ export const chapter04: Chapter = {
                     'Each piece is $\\tfrac{1}{6}$ of a whole — a unit fraction, the atom out of which the five wholes are stacked.',
                     'This is Lesson 2.4\'s grouping division in fraction dress: "how many $\\tfrac{1}{6}$s fit in $5$?" is the same question as "$5 \\div \\tfrac{1}{6}$", and counting pieces answers it without any new machinery.',
                     '(The full rule for dividing *by* a fraction arrives in Lesson 4.5 — but the grouping picture you just used is the reason that rule will work.)',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The grouping count of this solution: five wholes, each cut into six equal one-sixth pieces — five bars of six cells, thirty cells in all, exactly the 5 × 6 = 30 pieces the solution counts, and every cell is one 1/6 of a whole.',
+                      svg: `<svg viewBox="0 0 760 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five stacked bars of six equal cells each: every cell is one sixth of a whole, each bar is one whole, and the thirty cells together are the five wholes">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" opacity="0.8">five wholes, each cut into six equal one-sixth pieces</text>
+    <g text-anchor="end" font-size="11.5" opacity="0.85">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="68">1 whole</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="104">1 whole</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="140">1 whole</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="176">1 whole</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="212">1 whole</text>
+    </g>
+    <g fill="#f59e0b" opacity="0.15">
+      <rect x="70" y="50" width="620" height="28"/>
+      <rect x="70" y="86" width="620" height="28"/>
+      <rect x="70" y="122" width="620" height="28"/>
+      <rect x="70" y="158" width="620" height="28"/>
+      <rect x="70" y="194" width="620" height="28"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1.5">
+      <rect x="70" y="50" width="620" height="28" fill="none"/>
+      <rect x="70" y="86" width="620" height="28" fill="none"/>
+      <rect x="70" y="122" width="620" height="28" fill="none"/>
+      <rect x="70" y="158" width="620" height="28" fill="none"/>
+      <rect x="70" y="194" width="620" height="28" fill="none"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.7">
+      <line x1="173.33" y1="50" x2="173.33" y2="78"/><line x1="276.67" y1="50" x2="276.67" y2="78"/><line x1="380" y1="50" x2="380" y2="78"/><line x1="483.33" y1="50" x2="483.33" y2="78"/><line x1="586.67" y1="50" x2="586.67" y2="78"/>
+      <line x1="173.33" y1="86" x2="173.33" y2="114"/><line x1="276.67" y1="86" x2="276.67" y2="114"/><line x1="380" y1="86" x2="380" y2="114"/><line x1="483.33" y1="86" x2="483.33" y2="114"/><line x1="586.67" y1="86" x2="586.67" y2="114"/>
+      <line x1="173.33" y1="122" x2="173.33" y2="150"/><line x1="276.67" y1="122" x2="276.67" y2="150"/><line x1="380" y1="122" x2="380" y2="150"/><line x1="483.33" y1="122" x2="483.33" y2="150"/><line x1="586.67" y1="122" x2="586.67" y2="150"/>
+      <line x1="173.33" y1="158" x2="173.33" y2="186"/><line x1="276.67" y1="158" x2="276.67" y2="186"/><line x1="380" y1="158" x2="380" y2="186"/><line x1="483.33" y1="158" x2="483.33" y2="186"/><line x1="586.67" y1="158" x2="586.67" y2="186"/>
+      <line x1="173.33" y1="194" x2="173.33" y2="222"/><line x1="276.67" y1="194" x2="276.67" y2="222"/><line x1="380" y1="194" x2="380" y2="222"/><line x1="483.33" y1="194" x2="483.33" y2="222"/><line x1="586.67" y1="194" x2="586.67" y2="222"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="121.67" y="40" text-anchor="middle" font-size="11.5" font-weight="700">1/6</text>
+    <line x1="121.67" y1="44" x2="121.67" y2="50" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="250" text-anchor="middle" font-weight="700">5 wholes × 6 sixths = 30 pieces of 1/6</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
               ],
@@ -653,6 +803,42 @@ export const chapter04: Chapter = {
                     'Both are pairs of *distinct* unit fractions, as Egyptian style demands.',
                     '(A systematic way, previewing Lesson 4.2\'s toolkit: take the largest unit fraction not exceeding $\\tfrac{3}{10}$ — that is $\\tfrac{1}{4}$, since $\\tfrac{1}{3} \\approx 0.333$ overshoots — and study the remainder $\\tfrac{3}{10} - \\tfrac{1}{4} = \\tfrac{1}{20}$, itself a unit fraction. Done in two steps. The Rhind scribes\' own choices followed preferences — fewer terms, smaller denominators — that historians still debate.)',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The first opening of this solution on the common bar. Cut one whole into 20 equal twentieths: 5 cells make 1/4 of the bar, 1 more cell makes 1/20, and together they shade 6 of the 20 cells — 5/20 + 1/20 = 6/20 = 3/10, the value the two distinct unit fractions 1/4 and 1/20 deliver.',
+                      svg: `<svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar of twenty equal cells: five shaded amber as one quarter, one shaded teal as one twentieth, fourteen unshaded — six twentieths shaded in all, which is three tenths">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" opacity="0.8">the common bar: one whole cut into 20 equal twentieths</text>
+    <g stroke="#f59e0b" stroke-width="1.5">
+      <line x1="70" y1="42" x2="225" y2="42"/>
+      <line x1="70" y1="38" x2="70" y2="46"/>
+      <line x1="225" y1="38" x2="225" y2="46"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="147.5" y="60" text-anchor="middle" font-size="12.5" fill="#ea580c" font-weight="700">1/4 — 5 cells</text>
+    <g stroke="#0f766e" stroke-width="1.5">
+      <line x1="225" y1="42" x2="256" y2="42"/>
+      <line x1="256" y1="38" x2="256" y2="46"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240.5" y="60" text-anchor="middle" font-size="12.5" fill="#0f766e" font-weight="700">1/20 — 1 cell</text>
+    <g fill="#f59e0b" opacity="0.2">
+      <rect x="70" y="70" width="155" height="56"/>
+    </g>
+    <g fill="#0f766e" opacity="0.2">
+      <rect x="225" y="70" width="31" height="56"/>
+    </g>
+    <rect x="70" y="70" width="620" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="1" opacity="0.7">
+      <line x1="101" y1="70" x2="101" y2="126"/><line x1="132" y1="70" x2="132" y2="126"/><line x1="163" y1="70" x2="163" y2="126"/><line x1="194" y1="70" x2="194" y2="126"/>
+      <line x1="256" y1="70" x2="256" y2="126"/><line x1="287" y1="70" x2="287" y2="126"/><line x1="318" y1="70" x2="318" y2="126"/><line x1="349" y1="70" x2="349" y2="126"/><line x1="380" y1="70" x2="380" y2="126"/><line x1="411" y1="70" x2="411" y2="126"/><line x1="442" y1="70" x2="442" y2="126"/><line x1="473" y1="70" x2="473" y2="126"/><line x1="504" y1="70" x2="504" y2="126"/><line x1="535" y1="70" x2="535" y2="126"/><line x1="566" y1="70" x2="566" y2="126"/><line x1="597" y1="70" x2="597" y2="126"/><line x1="628" y1="70" x2="628" y2="126"/><line x1="659" y1="70" x2="659" y2="126"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="163" y="150" text-anchor="middle" font-size="12.5" fill="#ea580c" font-weight="700">6 of 20 cells shaded</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="473" y="150" text-anchor="middle" font-size="12.5" opacity="0.85">14 unshaded = 7/10 of the bar</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="182" text-anchor="middle" font-weight="700">1/4 + 1/20 = 5/20 + 1/20 = 6/20 = 3/10</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -666,6 +852,55 @@ export const chapter04: Chapter = {
                     'First: add numerators $3 + 4 = 7$, add denominators $7 + 9 = 16$: the fraction $\\tfrac{7}{16} = 0.4375$ sits strictly between $\\tfrac{3}{7} \\approx 0.42857$ and $\\tfrac{4}{9} \\approx 0.44444$ ✓ — guaranteed by the mediant theorem, but verified by division anyway: $0.42857 < 0.4375 < 0.44444$.',
                     'Second: take the mediant of $\\tfrac{7}{16}$ and $\\tfrac{4}{9}$: numerators $7 + 4 = 11$, denominators $16 + 9 = 25$, giving $\\tfrac{11}{25} = 0.44$, and indeed $0.4375 < 0.44 < 0.44444$ ✓.',
                     'The interval has been squeezed from width $0.0159$ to $0.0044$, and the machine can keep going forever — that endlessly repeatable squeeze *is* density.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The two mediant steps of this solution on one magnified line (window 0.42 to 0.45). The four dots sit in the order the solution proves — 3/7 ≈ 0.42857, then 7/16 = 0.4375, then 11/25 = 0.44, then 4/9 ≈ 0.44444 — and the brackets measure the squeeze: the 3/7-to-4/9 interval is 1/63 ≈ 0.0159 wide, the 11/25-to-4/9 interval only 1/225 ≈ 0.0044.',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A magnified number line from 0.42 to 0.45 with dots at 3/7, 7/16, 11/25 and 4/9 in increasing order; a bracket marks the interval 3/7 to 4/9 of width about 0.0159 and a second bracket the squeezed interval 11/25 to 4/9 of width about 0.0044">
+  <g font-size="13" fill="currentColor">
+    <line x1="70" y1="66" x2="690" y2="66" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="1.5">
+      <line x1="70" y1="58" x2="70" y2="74"/>
+      <line x1="173.33" y1="58" x2="173.33" y2="74"/>
+      <line x1="276.67" y1="58" x2="276.67" y2="74"/>
+      <line x1="380" y1="58" x2="380" y2="74"/>
+      <line x1="483.33" y1="58" x2="483.33" y2="74"/>
+      <line x1="586.67" y1="58" x2="586.67" y2="74"/>
+      <line x1="690" y1="58" x2="690" y2="74"/>
+    </g>
+    <g text-anchor="middle" font-size="12" opacity="0.85">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="96">0.42</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="173.33" y="96">0.425</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276.67" y="96">0.43</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="96">0.435</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="96">0.44</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586.67" y="96">0.445</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="96">0.45</text>
+    </g>
+    <circle cx="247.14" cy="66" r="5" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="247.14" y="44" text-anchor="middle" fill="#ea580c" font-weight="700" font-size="12.5">3/7 ≈ 0.42857</text>
+    <circle cx="431.67" cy="66" r="5" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="431.67" y="44" text-anchor="middle" fill="#ea580c" font-weight="700" font-size="12.5">7/16 = 0.4375</text>
+    <circle cx="483.33" cy="66" r="5" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="24" text-anchor="middle" fill="#ea580c" font-weight="700" font-size="12.5">11/25 = 0.44</text>
+    <circle cx="575.19" cy="66" r="5" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575.19" y="44" text-anchor="middle" fill="#ea580c" font-weight="700" font-size="12.5">4/9 ≈ 0.44444</text>
+    <g stroke="#f59e0b" stroke-width="1.5">
+      <line x1="247.14" y1="130" x2="575.19" y2="130"/>
+      <line x1="247.14" y1="126" x2="247.14" y2="134"/>
+      <line x1="575.19" y1="126" x2="575.19" y2="134"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="411.17" y="156" text-anchor="middle" font-size="12.5" fill="#ea580c" font-weight="700">3/7 → 4/9: width 1/63 ≈ 0.0159</text>
+    <g stroke="#0f766e" stroke-width="1.5">
+      <line x1="483.33" y1="178" x2="575.19" y2="178"/>
+      <line x1="483.33" y1="174" x2="483.33" y2="182"/>
+      <line x1="575.19" y1="174" x2="575.19" y2="182"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529.26" y="204" text-anchor="middle" font-size="12.5" fill="#0f766e" font-weight="700">11/25 → 4/9: width 1/225 ≈ 0.0044</text>
+  </g>
+</svg>`,
+                    },
                   ],
                 },
               ],

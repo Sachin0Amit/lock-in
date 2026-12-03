@@ -1071,6 +1071,11 @@ server.log
 !/scripts/assemble_pf1.py
 !/scripts/verify-pf-ch01.ts
 
+# physics run 4 (foundation-physics ch.2): pin register + assembler + chapter verifier
+!/scripts/pin_check_pf2.py
+!/scripts/assemble_pf2.py
+!/scripts/verify-pf-ch02.ts
+
 # physics run 3 e2e: generator + probes + driver
 !/scripts/gen-pf1-e2e.py
 !/scripts/e2e-pf1.sh
@@ -1127,6 +1132,9 @@ server.log
 # CHEMISTRY RUN 6 (2026-12-02, rebuilt after mid-run recycle): ch.4 harness generator + joint-sweep scripts + e2e battery (regen list in pointer)
 !/scripts/gen_fchem4_harnesses.py
 
+# FIGURES RUN 14 (2026-12-03): fm-idea-of-a-fraction three-pass enrichment e2e battery
+!/scripts/e2e-fm-14.sh
+!/scripts/e2e-fm-14.page.js
 # CS RUN 20 (2026-12-03): DLD ch.2 close tooling - fresh-witness engine + word counter + unpaired-dollar scan + figure relocation + e2e battery + ledger writer
 !/scripts/verify-wip-cs20.ts
 !/scripts/count-wip-cs20.ts

@@ -1,0 +1,357 @@
+# p1-ch1-ref — Cengage Physics P1 Mechanics I, ch.1 Dimensions and Measurement (VLM extract, PHYSICS RUN 4, 2026-12-03)
+# Source: Drive file p1-01 "1. Dimensions and Measurement.pdf" id 1cztM_va-2AauExMjSithibKidVsMD4X6 (39 MB scan, 47 pp), rendered 100 DPI, z-ai vision extraction pp.1-18 in 3 calls.
+# STUDY-NEVER-REPRODUCE: register/structure reference only; every table, example, quiz item and exercise in foundation-physics ch.2 is OUR OWN.
+
+
+
+===== EXTRACT CALL 3Here's the extracted structure from the three scanned pages:
+
+## Page 1 — Table of Contents (Chapter 1 opener)
+
+A chapter contents page with page numbers (page numbering style "1.x"):
+
+- **Exercises** — 1.19
+  - Single Correct Answer Type — 1.19
+  - Multiple Correct Answers Type — 1.23
+  - Linked Comprehension Type — 1.24
+  - Matrix Match Type — 1.25
+  - Numerical Value Type — 1.27
+- **Archives** — 1.28
+- **Answers Key** — 1.30
+
+A diagonal watermark ("Ananth Garag") appears across the page.
+
+## Page 2 — Chapter title page: "1 Dimensions and Measurement"
+
+### Section Headings
+- INTRODUCTION
+- PHYSICAL QUANTITY
+- TYPES OF PHYSICAL QUANTITY
+- FUNDAMENTAL AND DERIVED QUANTITIES
+
+### Key Definitions
+- **Physical quantity:** A quantity which can be measured and by which physical happenings can be explained/expressed as laws (e.g., length, mass, time, force).
+- **Scalar (magnitude only):** No direction; e.g., length, time, work, energy. Magnitude may be negative (negative sign does not indicate direction). Added by ordinary laws of addition.
+- **Vector (magnitude and direction):** e.g., displacement, velocity, acceleration, force. Added by vector laws of addition.
+- **Ratio (numerical value only):** Ratio of two similar quantities → no unit. Examples: Relative density = Density of object / Density of water at 4°C; Refractive index = Velocity of light in air / Velocity of light in medium; Strain = Change in dimension / Original dimension.
+- **Angle:** Exceptional quantity — a ratio of similar quantities (arc/radius) yet still needs a unit (degrees or radians).
+- **Fundamental quantities:** Independent of all others; also called absolute or base quantities.
+- **Derived quantities:** Obtained by multiplication/division of powers of fundamental quantities (e.g., area and volume from length with powers 2 and 3).
+
+### Formulas (plain text)
+- Physical quantity (Q) = Magnitude × Unit = n × u
+- nu = constant
+- n₁u₁ = n₂u₂ = constant ⟹ n ∝ 1/u (magnitude and unit are inversely proportional)
+
+### Table: Fundamental quantities in SI system and their units
+| S. No. | Physical quantity | Name of unit | Symbol |
+|---|---|---|---|
+| 1 | Mass | Kilogram | kg |
+| 2 | Length | Meter | m |
+| 3 | Time | Second | s |
+| 4 | Temperature | Kelvin | K |
+| 5 | Luminous Intensity | Candela | Cd |
+| 6 | Electric Current | Ampere | A |
+| 7 | Amount of Substance | Mole | mol |
+
+### Figures
+- Decorative chapter banner (blue ribbon with circle containing "1"). No physics diagrams on this page.
+
+## Page 3 — Content page "1.2 Mechanics I"
+
+### Section Headings
+- FUNDAMENTAL AND DERIVED UNITS
+- SI PREFIXES
+- Worked illustrations (Illustrations 1.1–1.4) plus an "Important Points" box
+
+### Key Definitions
+- **Fundamental/absolute/base unit:** Unit of mass, length, or time in mechanics.
+- **Derived units:** e.g., s⁻¹, m², kg m⁻¹; light year or km are fundamental (units of length).
+- **System of units:** A complete set of fundamental and derived units.
+
+### Tables
+
+**Table: Supplementary quantities in SI system and their units**
+| 1 | Plane angle | Radian | rad |
+|---|---|---|---|
+| 2 | Solid angle | Steradian | sr |
+
+**Table: Fundamental quantities in MKS / CGS / FPS / SI systems**
+| Quantity | MKS | CGS | FPS | SI |
+|---|---|---|---|---|
+| Length | m (meter) | cm (centimeter) | ft (foot) | Extended MKS; adds four more fundamental units for electricity, magnetism, heat, and light |
+| Mass | kg (kilogram) | g (gram) | lb (pound) | |
+| Time | s (second) | s (second) | s (second) | |
+
+**Table: Prefixes used for different powers of 10** (arranged in four column-blocks)
+- 10¹⁸ exa (E), 10¹⁵ peta (P), 10¹² tera (T), 10² hecto (h)
+- 10⁻¹ deci (d), 10⁻² centi (c), 10⁻³ milli (m), 10⁻¹⁵ femto (f)
+- 10⁹ giga (G), 10⁶ mega (M), 10³ kilo (k), 10¹ deca (da)
+- 10⁻⁶ micro (μ), 10⁻⁹ nano (n), 10⁻¹² pico (p), 10⁻¹⁸ atto (a)
+
+### Important Points box
+- To convert km/hour into m/sec, multiply by 5/18.
+
+### Worked Example Structures (Illustration → Sol. → boxed result)
+- **Illustration 1.1:** Given F = 5 N, convert to CGS.
+  F = 5 kg·m/s² = (5)(10³ g)(100 cm)/s² = 5 × 10⁵ g·cm/s² (in CGS system). Note: this unit (g cm/s²) is called dyne. *(Note: the book prints "s³" in the dyne parenthetical, evidently a typo.)*
+- **Illustration 1.2:** Particle velocity v = 90 km/h, convert to m/s.
+  v = (90)(1000 m)/(60 × 60 s) = (90)(1000/3600) m/s = 90 × (5/10) m/s ⟹ v = 25 m/s.
+- **Illustration 1.3:** Convert 78 pm into μm (solution uses "Let 7 pm = (x) μm or 7 × 10⁻¹² m = (x) × 10⁻⁶ m; x = 7 × 10⁻⁶; so 7 pm = (7 × 10⁻⁶) μm"). *(The problem says 78 pm but the solution works with 7 pm — an internal inconsistency in the source.)*
+- **Illustration 1.4:** New unit of length such that speed of light in vacuum is unity; find Sun–Earth distance if light takes 8 min 20 s.
+  c = 1 new unit of length s⁻¹; t = (8 × 60 + 20) s = 500 s; S = ct = 1 new unit of length s⁻¹ × 500 s = 500 new units of length.
+
+### Figures/Diagrams
+- No physics diagrams on this page; only styled UI elements: blue rounded "ILLUSTRATION x.x" banners, "Sol." callout tags, light-blue "Important Points" box, and shaded table headers. A watermark runs diagonally across the page. =====
+
+# Cengage "Dimensions and Measurement" — Extracted Content (Pages 1.3–1.6, Mechanics I)
+
+---
+
+## 1. Section Headings
+
+**Page 1.3**
+- Concept Application Exercise 1.1 (with Answers)
+- Dimensions of a Physical Quantity
+- Methods to Find Dimensions of Physical Constant or Coefficients
+
+**Page 1.4**
+- Dimensions of Angular Quantities
+- Applications of Dimensional Analysis
+  - To find the unit of a physical quantity in a given system of units
+  - To convert a physical quantity from one system to the other
+
+**Page 1.5**
+- (Illustrations 1.7–1.11; continuation of conversion applications)
+
+**Page 1.6**
+- To check the dimensional correctness of a given physical relation
+- As a research tool to derive new relations
+  - Time period of a simple pendulum
+
+---
+
+## 2. All Formulas (Plain Text)
+
+### Dimensional formulas derived in text
+- [Area] = [Length] × [Width] = [L] × [L] = [L²]
+- [Area of circle] = [π][r²] = [1][L²] = [L²]
+- [Volume] = [L²] × [L] = [L³]
+- [Volume of sphere] = [(4/3)π][r³] = (1)[L³] = [L³]
+- [Density] = [Mass]/[Volume] = [M]/[L³] = [M¹L⁻³]
+- [V] = [Displacement]/[Time] = [L]/[T] = [M⁰L¹T⁻¹]
+- [a] = ΔV/Δt = [LT⁻¹]/[T] = [LT⁻²]
+- [P] = [M][V] = [M][LT⁻¹] = [M¹L¹T⁻¹]
+- [F] = Ma = [M][LT⁻²] = [M¹L¹T⁻²]
+- [Work] = [Force][Displacement] = [M¹L¹T⁻²][L] = [M¹L²T⁻²]
+- [Power] = [Work]/[Time] = [M¹L²T⁻³]
+- [Pressure] = [Force]/[Area] = [M¹L¹T⁻²]/[L²] = [M¹L⁻¹T⁻²]
+
+### Angular quantities
+- [θ] = [Arc]/[Radius] = [L]/[L] = [M⁰L⁰T⁰] (dimensionless)
+- [ω] = [θ]/[t] = 1/[T] = [M⁰L⁰T⁻¹]
+- [α] = [dω]/[dt] = [M⁰L⁰T⁻¹]/[T] = [M⁰L⁰T⁻²]
+- [Torque] = [Force] × [Lever arm] = [M¹L¹T⁻²] × [L] = [M¹L²T⁻²]
+
+### Gravitational constant
+- F = G(m₁m₂)/r², or G = Fr²/(m₁m₂)
+- [G] = [MLT⁻²][L²] / ([M][M]) = [M⁻¹L³T⁻²]
+
+### n₁u₁ = n₂u₂ conversion formulas
+- n₁[u₁] = n₂[u₂]
+- n₁[M₁ᵃL₁ᵇT₁ᶜ] = n₂[M₂ᵃL₂ᵇT₂ᶜ]
+- **n₂ = n₁ [M₁/M₂]ᵃ [L₁/L₂]ᵇ [T₁/T₂]ᶜ** (master conversion formula)
+- Measure of a physical quantity: nu = constant
+
+### Principle of homogeneity
+- If X = A ± (BC)² ± √(DEF), then [X] = [A] = [(BC)²] = [√(DEF)]
+
+### Pendulum derivation
+- T = K mˣ lʸ gᶻ; [T] = [M]ˣ[L]ʸ[LT⁻²]ᶻ → [M⁰L⁰T¹] = [MˣLʸ⁺ᶻT⁻²ᶻ]
+- Solving: x = 0, y = 1/2, z = −1/2 (so T = K√(l/g))
+
+### Miscellaneous formulas used
+- Y = (F/A)·(L/Δl)
+- van der Waals: (p + a/V²)(V − b) = RT
+- Relativity: m = m₀/(1 − v²/c²)^(1/2)
+- Kinematics: v = u + at; v² − u² = 2as; S = ut + (1/2)at²
+
+---
+
+## 3. Tables
+
+### Table 1 (Illustration 1.5 — newton → dyne, [M¹L¹T⁻²], a=1, b=1, c=−2)
+| SI system | CGS system |
+|---|---|
+| M₁ = 1 kg | M₂ = 1 g |
+| L₁ = 1 m | L₂ = 1 cm |
+| T₁ = 1 s | T₂ = 1 s |
+
+Result: 1 N = 10⁵ dyne
+
+### Table 2 (Illustration 1.6 — joule → erg, [M¹L²T⁻²], a=1, b=2, c=−2)
+| SI system | CGS system |
+|---|---|
+| M₁ = 1 kg | M₂ = 1 g |
+| L₁ = 1 m | L₂ = 1 cm |
+| T₁ = 1 s | T₂ = 1 s |
+
+Result: 1 J = 10⁷ erg
+
+### Table 3 (Illustration 1.7 — G, [M⁻¹L³T⁻²], a=−1, b=3, c=−2)
+| SI system | CGS system |
+|---|---|
+| M₁ = 1 kg | M₂ = 1 g |
+| L₁ = 1 m | L₂ = 1 cm |
+| T₁ = 1 s | T₂ = 1 s |
+
+Result: G = 6.67 × 10⁻¹¹ MKS units (from 6.67 × 10⁻⁸ cm³ g s⁻² in CGS)
+
+### Table 4 (Illustration 1.9 — Young's modulus conversion factor, [ML⁻¹T⁻²])
+| MKS system | CGS system |
+|---|---|
+| M₁ = 1 kg | M₂ = 1 g |
+| L₁ = 1 m | L₂ = 1 cm |
+| T₁ = 1 s | T₂ = 1 s |
+
+Conversion factor n₂/n₁ = (1 g/10³ g)¹(1 cm/10² cm)⁻¹(1 s/1 s)⁻² = 1/10 = 0.1
+
+### Table 5 (Illustration 1.10 — calorie in new units, [ML²T⁻²])
+| SI system | NEW system |
+|---|---|
+| M₁ = 1 kg | M₂ = α kg |
+| L₁ = 1 m | L₂ = β m |
+| T₁ = 1 s | T₂ = γ s |
+| n₁ = 4.2 | n₂ = ? |
+
+Result: n₂ = 4.2 α⁻¹β⁻²γ²
+
+**Note:** No SI prefix table, no master dimension table of physical quantities appears on these pages — only these SI/CGS/MKS/new-unit comparison tables.
+
+---
+
+## 4. Concept Application Exercise 1.1 (structure)
+
+- **Q1** True/False: radian as supplementary unit; singular unit forms; capitalization of person-named units; homogeneity of A+B=C−D.
+- **Q2** Fill blanks: units of work/energy, power, energy per unit volume.
+- **Q3** Fill blanks: volume conversion (cm³→m³), cylinder surface area (mm²), speed 18 km/h → m in 1 s, relative density of lead (11.3) → density in g cm⁻³ / kg m⁻³.
+- **Q4** Unit conversions: 1 kg m² s⁻² → g cm² s⁻²; 3.0 m s⁻² → km h⁻²; G = 6.67×10⁻¹¹ N m² kg⁻² → (cm)³ s⁻² g⁻¹.
+- **Answers:** 1. all True; 2. (a) kg m² s⁻² (b) W (c) kg m⁻¹ s⁻¹; 3. (a) 10⁻⁶ (b) 1.5×10⁴ (c) 5 m (d) 1.13×10⁴ kg m⁻³ (likely 11.3×10³ in print, shown as 1.13×10⁴); 4. (a) 10⁷ (b) 3.9×10⁴ (c) 6.67×10⁻⁸
+
+---
+
+## 5. Worked Illustrations — Type & Method
+
+| # | Problem type | Method |
+|---|---|---|
+| 1.5 | Unit conversion: newton → dyne | Tabulate SI vs CGS base units; apply n₂ = n₁[M₁/M₂]ᵃ[L₁/L₂]ᵇ[T₁/T₂]ᶜ with a=1,b=1,c=−2 → 10⁵ |
+| 1.6 | Unit conversion: joule → erg | Same formula, a=1, b=2, c=−2 → 10⁷ |
+| 1.7 | Constant conversion: G from CGS to MKS | Dimensional formula [M⁻¹L³T⁻²]; negative exponent handled → 6.67×10⁻¹¹ |
+| 1.8 | Numerical value in non-standard system (100 dyne in kg–m–minute) | Same formula with T₂ = 1 min = 60 s → 3.6 |
+| 1.9 | Conversion factor for derived quantity (Young's modulus CGS→MKS) | Compute [Y] = [ML⁻¹T⁻²], ratio n₂/n₁ → 0.1 |
+| 1.10 | Express quantity (calorie = 4.2 J) in arbitrary units (α, β, γ) | a=1, b=2, c=−2 → n₂ = 4.2α⁻¹β⁻²γ² (proof type) |
+| 1.11 | Speed conversion 54 km h⁻¹ → m s⁻¹ | [v] = LT⁻¹, a=0, b=1, c=−1; 54×1000/3600 = 15 m s⁻¹ |
+| 1.12 | Dimensional correctness check of v = u + at | Find dimensions of each term; all [M⁰LT⁻¹] → correct |
+| 1.13 | Check v² − u² = 2as | LHS/RHS both [L²T⁻²] → correct |
+| 1.14 | Check S = ut + ½at² | Each term [M⁰L¹T⁰] → correct |
+| 1.15 | Find units & dimensions of constants a, b in van der Waals equation | Homogeneity: [a] = [p][V²] = [M¹L⁵T⁻²], unit N m⁴; [b] = [V] = [M⁰L³T⁰], unit m³ |
+| 1.16 | Fix missing constant c in relativistic mass formula | Dimensionless denominator argument → insert c² : m = m₀/(1 − v²/c²)^(1/2) |
+
+---
+
+## 6. Figures/Diagram Archetypes
+
+**These pages contain no true figures or diagrams.** All "visual" elements are textual/graphic devices:
+
+1. **Illustration boxes** — light-blue rounded/shaded callout boxes with a darker-blue pill label "ILLUSTRATION x.x"; solution marked with a "Sol." tab.
+2. **Exercise box** — large rounded light-blue box for Concept Application Exercise 1.1, with a banded "ANSWERS" strip.
+3. **Unit-comparison tables** — two-column bordered tables (SI vs CGS / MKS / NEW system) in light blue.
+4. **Section headings** — blue, bold, all-caps; sub-applications in smaller blue bold.
+5. **Watermark** — faint diagonal "Cengage" logo repeated across pages.
+6. **Page headers** — running headers ("Dimensions and Measurement 1.3" / "1.4 Mechanics I", etc.).
+7. **Fraction/ratio layout typography** — bracketed ratio chains [M₁/M₂]ᵃ... rendered as stacked fractions inside square brackets; these are the only mathematical "graphical" structures.
+8. **Inline numbered equations** — e.g., "(i)" tagging Force = Mass × Length × (Time)⁻².
+
+No graphs, plots, apparatus sketches, or geometric diagrams appear anywhere on pages 1.3–1.6. =====
+
+# Cengage "Dimensions and Measurement" — Extracted Structure (pp. 1.11–1.16)
+
+## Section Headings
+- ERRORS OF MEASUREMENT (p. 1.11)
+- PROPAGATION OF ERRORS (p. 1.11)
+- VERNIER CALLIPERS (p. 1.15)
+- READING A VERNIER CALLIPERS (p. 1.15)
+- ZERO ERROR AND ZERO CORRECTION (p. 1.16)
+- POSITIVE AND NEGATIVE ZERO ERROR (p. 1.16)
+- CALCULATING POSITIVE ZERO ERROR (p. 1.16)
+- Concept Application Exercise 1.3 (12 problems + answers)
+- Concept Application Exercise 1.4 (15 problems + answers)
+- Illustrations 1.27–1.44
+
+## Significant Figures Rules
+- **Multiplication/Division:** number of sig figs in product/quotient = smallest number of sig figs in any factor.
+- Example: volume of sheet = 4.234 × 1.005 × 0.0201 m² = 0.0855289 m³ → 3 sig figs → **0.0855 m³**
+- (Addition/subtraction implied via exercises: e.g., 9.99 + 0.0099 = 10.00 m; 953 + 0.324 = 953)
+
+## Error Definitions & Formulas
+- Measured values a₁, a₂, …, aₙ; arithmetic mean: **aₘ = (a₁ + a₂ + … + aₙ)/n** (taken as true value if unknown)
+- **Absolute errors:** Δa₁ = aₘ − a₁, Δa₂ = aₘ − a₂, …, Δaₙ = aₘ − aₙ (may be positive or negative)
+- **Mean absolute error:** Δā = (|Δa₁| + |Δa₂| + ⋯ + |Δaₙ|)/n
+- **Final result:** a = aₘ ± Δā (lies between aₘ + Δā and aₘ − Δā)
+- **Relative (fractional) error:** = Mean absolute error / Mean value = Δā/aₘ
+- **Percentage error:** = (Δā/aₘ) × 100%
+
+## Propagation of Errors
+- **Sum (x = a + b):** Δx = ±(Δa + Δb); % error = (Δa + Δb)/(a + b) × 100%
+- **Difference (x = a − b):** Δx = ±(Δa + Δb); % error = (Δa + Δb)/(a − b) × 100%
+- **Product (x = a × b):** Δx/x = ±(Δa/a + Δb/b); % error = % error in a + % error in b
+- **Quotient (x = a/b):** Δx/x = ±(Δa/a + Δb/b); % error = % error in a + % error in b
+- **Powers (x = aⁿ/bᵐ):** Δx/x = ±(n·Δa/a + m·Δb/b); % error = n(% error in a) + m(% error in b)
+- Note: quantity with maximum power must be measured most carefully (max contribution to error).
+
+## Worked Illustration Structures
+Each illustration: blue problem box → "Sol." tab → setup data → formula → substitution → rounding to sig figs → final answer with ± error.
+
+- **1.27:** 8 readings (1.29, 1.33, 1.34, 1.35, 1.32, 1.36, 1.30, 1.33); mean = 1.3275 = 1.33; Δx₁…Δx₈ = 0.04, 0.00, −0.01, −0.02, +0.01, −0.03, +0.03, 0.00; Δx̄ = 0.14/8 = 0.02; relative error = ±0.02/1.33 = ±0.02; percentage error = 1.5%
+- **1.28:** a = bᵅcᵝ/d^γ e^δ → max % error = (αb₁ + βc₁ + γd₁ + δe₁)%
+- **1.29:** RD = weight in air/weight loss = 5.00/1.00; RD = 5.0 ± (0.05/5.00 + 0.1/1.00)×100 = 5.0 ± 11%
+- **1.30:** pendulum periods 2.63, 2.56, 2.42, 2.71, 2.80 s; average = 2.62 s; |ΔT| = 0.01, 0.06, 0.20, 0.09, 0.18; ΔT̄ = 0.54/5 = 0.11 s
+- **1.31:** KE = ½mv², 50% error in v → error in E = 2×50 = 100%
+- **1.32:** θ₂ − θ₁ = 78.3 − 40.6 = 37.7°C; Δθ = ±(0.2+0.3) = 0.5°C → (37.7 ± 0.5)°C
+- **1.33:** l = (5.7 ± 0.1) cm, b = (3.4 ± 0.2) cm; A = 19.38 → 19.0 cm²; ΔA/A = ±1.48/19.38; ΔA = ±1.5; Area = (19.0 ± 1.5) cm²
+- **1.34:** x = a²b³/(c√d), errors 2%, 1%, 3%, 4% → ±[2×2% + 3×1% + 3% + ½×4%] = ±12%
+- **1.35:** l = (120 ± 2) m, b = (100 ± 5) m; ΔA/A = 2/120 + 5/100 = 0.0667; ΔA = 800.4 m²; A = (1.2 ± 0.08) × 10⁴ m²
+- **1.36:** T = 50 s for 25 vibrations, l = 100 cm; Δg/g = Δl/l + 2ΔT/T = 0.1/100 + 2(0.1/50) = 0.5%; g′ = 4π²l/T² = 9.8596 m/s²; % error vs 9.7720 = 0.8964%
+- **1.37:** v = s/t = 40.0/5.0 = 8.0 m/s; Δv = [0.4/40 + 0.6/5]×8 = 1.04; v = (8.0 ± 1.04) m/s; % error = 13%
+- **1.38:** v = 2f₀(l₂ − l₁); (dV)ₘₐₓ = 2f₀(Δl₂ + Δl₁) = 2(325)(0.1+0.1) = 1.3 m/s; V = (325 ± 1.3) m/s
+- **1.39:** ρ = R(πd²/4)/l; (dρ/ρ)ₘₐₓ = ΔR/R + 2Δd/d + Δl/l (least counts: ΔR = 0.01 Ω, Δd = 0.01 mm, Δl = 0.1 cm)
+- **1.40:** R = V/i; (dR/R)ₘₐₓ = ΔV/V + Δi/i = (0.1/5.0 + 0.01/2.00)×100% = 2.5%; R = (2.5 ± 2.5%) Ω
+- **1.41:** Y = mgl/[(π/4)d²x]; (dY/Y)ₘₐₓ = Δm/m + Δl/l + 2Δd/d + Δx/x = 4.3%
+- **1.42:** g = 4π²l/T²; (dg/g)ₘₐₓ = (0.01/1.00 + 2×0.01/2.00)×100% = 2%; g = 10.0 m/s²; dgₘₐₓ = 0.2; g = (10.0 ± 0.2) m/s²
+- **1.43:** 20 VSD = 10 MSD → 1 VSD = ½ MSD; LC = 1 MSD − ½ MSD = ½ × 0.1 cm = 0.05 cm
+- **1.44:** 50 VSD = 49 MSD; min inaccuracy = 1 MSD − (49/50)MSD = (1/50)×0.5 mm = 0.01 mm
+
+## Vernier Callipers Formulas
+- n VSD = (n − 1) MSD; 1 VSD = ((n−1)/n) MSD
+- 1 MSD − 1 VSD = (1/n) MSD
+- **VC = LC = 1 MSD − 1 VSD = (1/n) MSD = (smallest division on main scale)/(number of divisions on Vernier scale)**
+- Ordinary callipers: 1 MSD = 1 mm, 10 VSD = 9 MSD → 1 VSD = 0.9 mm; VC = 0.1 mm = 0.01 cm
+- **Total reading = N + n × VC** (N = main scale reading left of Vernier zero; n = coinciding Vernier division)
+- Example: AB = 1.0 + 5 × 0.01 = 1.05 cm; thickness = 24 mm + 7 × 0.1 mm
+
+## Zero Error / Correction
+- Zero error algebraically **subtracted**; zero correction (equal magnitude, opposite sign) algebraically **added**
+- Positive zero error: Vernier zero right of main zero → **= (N + x × VC)**
+- Negative zero error: Vernier zero left of main zero (jaws in contact)
+- Actual reading = Observed reading − Excess reading (zero error); example: 13.8 − 0.3 = 13.5 mm
+
+## Figure/Diagram Archetypes
+1. Vernier callipers labeled parts diagram (jaws C, D, A, B; main scale 0–10; sliding Vernier 3; screw S, pin P, stem E) — p. 1.15
+2. Simple main scale (0–3 cm) with Vernier scale V measuring length AB — reading diagram
+3. Magnified Vernier reading diagram (main scale reading 24 mm, Vernier coinciding at 30) with callout boxes: main scale reading + Vernier scale reading × least count (1 mm − 0.9 mm = 0.1 mm)
+4. Zero-error diagrams: jaws closed showing "excess reading = 0.3 mm (zero error)"; object inserted giving 13.8 mm; arrow-chain to actual thickness 13.5 mm
+5. Positive zero error diagram: main scale (0–2 cm) with Vernier scale (0–10), fifth division coinciding
+
+## Exercise Answer Keys
+- **1.3:** 1. Thickness; 2. 1.8 cm²; 3. TSA = 175.1 cm², V = 157.6 cm³; 4. 10.00 m; 5. 14.3; 6. 35.0 V; 7. (a) 953 (b) 954 (c) 953.3 (d) 953.4; 8. (a) 7 (b) 6 (c) 6.6 (d) 6.4; 9. 1.4 kg; 10. 0.99 m²; 11. (a) 4.6×10⁻⁵ (b) 4.7×10⁻⁴ (c) 4.6×10⁴; 12. Area = 8.72 m², Volume = 0.0855 m³
+- **1.4:** 1.(c); 2. Not significant; 3. 1/5; 4. Quantity with higher powers; 5. 3.45 m/s, 8.95%; 6. 3%; 7. 3.3 Ω ± 7%; 8. 35.0 V; 9. (3.80 ± 0.02) cm; 10. 8%; 11. 9%; 12. 7%; 13. 3%; 14. 16%; 15. Quantity C
