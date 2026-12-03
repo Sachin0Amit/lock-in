@@ -43,7 +43,7 @@ const fA = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf2ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf2ATxt = (x: number, y: number, s: string, size = 13, color = cA.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fA}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fA}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const pf2ALine = (x1: number, y1: number, x2: number, y2: number, color = cA.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf2ABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -642,7 +642,7 @@ const fB = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf2BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf2BTxt = (x: number, y: number, s: string, size = 13, color = cB.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fB}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fB}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const pf2BLine = (x1: number, y1: number, x2: number, y2: number, color = cB.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf2BBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -1225,7 +1225,7 @@ const fC = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf2CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf2CTxt = (x: number, y: number, s: string, size = 13, color = cC.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fC}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fC}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const pf2CLine = (x1: number, y1: number, x2: number, y2: number, color = cC.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf2CBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -1655,7 +1655,7 @@ const fD = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf2DSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf2DTxt = (x: number, y: number, s: string, size = 13, color = cD.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fD}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fD}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const pf2DLine = (x1: number, y1: number, x2: number, y2: number, color = cD.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf2DBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -2157,7 +2157,7 @@ const fE = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf2ESvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf2ETxt = (x: number, y: number, s: string, size = 13, color = cE.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fE}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fE}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const pf2ELine = (x1: number, y1: number, x2: number, y2: number, color = cE.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf2EBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -2235,8 +2235,7 @@ export const lessonPf205: Lesson = {
       pf2ELine(240, 275, 240, 321, cE.red, 6),
       pf2ELine(250, 284, 270, 308, cE.red, 3.5),
       pf2ELine(270, 284, 250, 308, cE.red, 3.5),
-      pf2ETxt(286, 292, 'STOPPED AT THE GATE', 11.5, cE.red, 'start', '700'),
-      pf2ETxt(286, 310, 'its badge L3 T-2 is not L2 T-2', 10.5, cE.red, 'start'),
+      pf2ETxt(40, 333, 'STOPPED AT THE GATE — its badge L3 T-2 is not L2 T-2', 10.5, cE.red, 'start'),
     ]) },
     { kind: 'example', title: 'Strike the dead: four candidates for a satellite’s period', steps: [
       'A satellite orbits a planet of mass $M$ at orbital radius $R$. Four candidates are proposed for the period: $\\sqrt{R^{3}/GM}$, $\\sqrt{GM/R^{3}}$, $\\sqrt{GM/R}$ and $\\sqrt{R/GM}$. Assemble the badges once: $[G] = [M^{-1}L^{3}T^{-2}]$, so $[GM] = [L^{3}T^{-2}]$.',
@@ -2438,7 +2437,7 @@ const fF = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf2FSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf2FTxt = (x: number, y: number, s: string, size = 13, color = cF.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fF}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fF}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const pf2FLine = (x1: number, y1: number, x2: number, y2: number, color = cF.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf2FBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>

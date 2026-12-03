@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 22:39:37 (Asia/Kolkata)",
+  "generated": "2026-12-03 22:29:36 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -602,7 +602,7 @@
                 ],
                 "objectives": [
                   "Define divisibility through the division algorithm of Lesson 2.4 — d divides n exactly when the remainder is 0 — and use the d | n notation",
-                  "Apply the tail tests for 2, 5, 10, 4, 25, 8 and 125, and derive them from the fact that 10ᵏ = 2ᵏ × 5ᵏ",
+                  "Apply the tail tests for 2, 5, 10, 4, 25, 8 and 125, and derive them from the fact that 10^k = 2^k × 5^k",
                   "Prove the digit-sum tests for 9 and 3, apply the alternating-sum test for 11, and read actual remainders off both",
                   "Screen any number against every divisor from 2 to 12 in seconds, using the cheapest test first — and know why the parts in a compound test must be coprime"
                 ],
@@ -655,8 +655,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6485,
-                "readMins": 32,
+                "words": 6500,
+                "readMins": 33,
                 "concepts": [
                   "Primes have exactly two factors",
                   "Composites have three or more",
@@ -915,7 +915,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 30071
+            "words": 30086
           },
           {
             "number": 4,
@@ -1000,8 +1000,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5598,
-                "readMins": 28,
+                "words": 6134,
+                "readMins": 31,
                 "concepts": [
                   "Equivalent fractions",
                   "The multiplying rule",
@@ -1262,7 +1262,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 27346
+            "words": 27882
           },
           {
             "number": 5,
@@ -1347,7 +1347,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5408,
+                "words": 5407,
                 "readMins": 27,
                 "concepts": [
                   "Long division as the decimal machine",
@@ -1608,7 +1608,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 24615
+            "words": 24614
           },
           {
             "number": 6,
@@ -2465,7 +2465,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5373,
+                "words": 5382,
                 "readMins": 27,
                 "concepts": [
                   "The triangle",
@@ -2595,7 +2595,7 @@
                 "termsDefined": 14
               }
             ],
-            "words": 27479
+            "words": 27488
           },
           {
             "number": 9,
@@ -2696,7 +2696,7 @@
                 ],
                 "objectives": [
                   "Say what makes the metric system a system: every step between a unit and its multiples is the same step — a power of ten — and read the six school prefixes (kilo, hecto, deca, deci, centi, milli) with their factors",
-                  "State and prove the point-shift law: h hops down the ladder multiply the count by 10ʰ, so converting is moving the decimal point, not doing arithmetic",
+                  "State and prove the point-shift law: h hops down the ladder multiply the count by 10^h, so converting is moving the decimal point, not doing arithmetic",
                   "Work the three school families — kilometre–metre–centimetre–millimetre, kilogram–gram–milligram, litre–millilitre — in both directions, including decimal quantities",
                   "Use the litre bridge (1 L = 1 dm³ = 1000 cm³, 1 m³ = 1000 L) to carry volume problems, and place the tonne on the mass rail",
                   "Tell the metre’s three bodies honestly — the Earth-quadrant definition of 1791, the platinum bar of 1799 (0.02% short, one part in 5,000), the light-speed metre of 1983 — and date the 1795 prefix law and the world’s adoption"
@@ -3913,7 +3913,7 @@
                   "Existence by iterated division",
                   "Uniqueness from the remainder band",
                   "The digits are the remainders",
-                  "The digit-count window bᵏ⁻¹ ≤ n < bᵏ",
+                  "The digit-count window b^(k−1) ≤ n < b^k",
                   "Canonical names and leading zeros"
                 ],
                 "objectives": [
@@ -4179,7 +4179,7 @@
             "number": 4,
             "slug": "primes-and-the-fundamental-theorem",
             "title": "Primes and the Fundamental Theorem of Arithmetic",
-            "summary": "The atoms of multiplication: the trichotomy that sorts every number above 1 into prime or composite, the trial-division bound and the sieve that hunt primes by machine, Euclid’s two-thousand-year-old proof that the primes never end, and the fundamental theorem — every number factors into primes in exactly one way — with existence proved by strong induction and uniqueness cashed through Bézout’s identity. Then the theorem put to work: the divisor count and divisor sum read off the canonical DNA, perfect and abundant numbers with the amicable pair (220, 284), the HCF × LCM = ab product rule proved from the exponents, the inverted census problems (the champions 60, 144, 360; the 405 zero landing; the skipped zero counts) — and the primes’ own scatter measured: gaps and records, twin primes with the unique 3, 5, 7, Bertrand’s doubling guarantee, the π(10ᵏ) table under the prime number theorem’s shadow, and Euler’s 1737 divergence of Σ 1/p.",
+            "summary": "The atoms of multiplication: the trichotomy that sorts every number above 1 into prime or composite, the trial-division bound and the sieve that hunt primes by machine, Euclid’s two-thousand-year-old proof that the primes never end, and the fundamental theorem — every number factors into primes in exactly one way — with existence proved by strong induction and uniqueness cashed through Bézout’s identity. Then the theorem put to work: the divisor count and divisor sum read off the canonical DNA, perfect and abundant numbers with the amicable pair (220, 284), the HCF × LCM = ab product rule proved from the exponents, the inverted census problems (the champions 60, 144, 360; the 405 zero landing; the skipped zero counts) — and the primes’ own scatter measured: gaps and records, twin primes with the unique 3, 5, 7, Bertrand’s doubling guarantee, the π(10^k) table under the prime number theorem’s shadow, and Euler’s 1737 divergence of Σ 1/p.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -4410,7 +4410,7 @@
                   "Prime gaps and the canyon after 89",
                   "Twin primes and the unique 3, 5, 7",
                   "Bertrand's postulate",
-                  "π(n) and the 10ᵏ table",
+                  "π(n) and the 10^k table",
                   "The prime number theorem, stated",
                   "Σ 1/p diverges (Euler 1737)",
                   "Bounded gaps: 70 million → 246",
@@ -4692,7 +4692,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5418,
+                "words": 5425,
                 "readMins": 27,
                 "concepts": [
                   "The linear congruence ax ≡ b (mod m)",
@@ -4701,7 +4701,7 @@
                   "Inverses modulo m and the coprime criterion",
                   "The Chinese remainder theorem (coprime moduli)",
                   "Sunzi’s problem and the ladder method",
-                  "Fermat’s little theorem aᵖ⁻¹ ≡ 1 (mod p)",
+                  "Fermat’s little theorem a^(p−1) ≡ 1 (mod p)",
                   "Exponent reduction modulo a prime"
                 ],
                 "objectives": [
@@ -4754,7 +4754,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 22435
+            "words": 22442
           },
           {
             "number": 6,
@@ -4980,7 +4980,7 @@
             "number": 7,
             "slug": "building-the-rationals",
             "title": "Building the Rationals",
-            "summary": "The second great extension, done by the same honest method. Lesson 7.1 measures the division failure ℤ inherits — x·c = d solves exactly when c divides d, barely 56 of 144 pairs on the ±6 square, and x·0 = d dead by the zero-product lemma — then builds the rationals as fraction pairs (a, b) over ℤ × (ℤ − {0}): FM 4.2’s cross-multiplication test re-founded as the DEFINITION of sameness, proved an equivalence relation by the cancellation engine of 6.3, classes named a/b, canonical reduced representatives from the gcd, and addition, multiplication and negation proved well-defined by sweeps. Lesson 7.2 derives every law through the construction — and the new one: every nonzero class inverts via [(b,a)], division is defined, division by zero is proved impossible, and ℚ stands as the reader’s first field met as a building (Dedekind’s 1871 word), its order extended and already dense. Lesson 7.3 proves the two structural theorems: density (the midpoint (ps+rq)/(2qs) argument, iterated forever) and the decimal mirror (terminating-or-repeating from the division algorithm’s remainder pigeonhole, the terminating criterion 2ᵐ·5ⁿ from the FTA, and the recurring-decimal conversions of FM 5.2 now proved rather than used).",
+            "summary": "The second great extension, done by the same honest method. Lesson 7.1 measures the division failure ℤ inherits — x·c = d solves exactly when c divides d, barely 56 of 144 pairs on the ±6 square, and x·0 = d dead by the zero-product lemma — then builds the rationals as fraction pairs (a, b) over ℤ × (ℤ − {0}): FM 4.2’s cross-multiplication test re-founded as the DEFINITION of sameness, proved an equivalence relation by the cancellation engine of 6.3, classes named a/b, canonical reduced representatives from the gcd, and addition, multiplication and negation proved well-defined by sweeps. Lesson 7.2 derives every law through the construction — and the new one: every nonzero class inverts via [(b,a)], division is defined, division by zero is proved impossible, and ℚ stands as the reader’s first field met as a building (Dedekind’s 1871 word), its order extended and already dense. Lesson 7.3 proves the two structural theorems: density (the midpoint (ps+rq)/(2qs) argument, iterated forever) and the decimal mirror (terminating-or-repeating from the division algorithm’s remainder pigeonhole, the terminating criterion 2^m·5^n from the FTA, and the recurring-decimal conversions of FM 5.2 now proved rather than used).",
             "status": "complete",
             "lessonsWritten": 3,
             "plannedLessons": [],
@@ -5136,15 +5136,15 @@
                   "Density without bound: infinitely many rationals between any two",
                   "The long-division engine r → 10r mod b",
                   "Terminating or repeating: the remainder pigeonhole",
-                  "The terminating criterion 2ᵐ·5ⁿ from the FTA",
+                  "The terminating criterion 2^m·5^n from the FTA",
                   "Periods of 1/p divide p − 1 (the Fermat shadow)",
-                  "Converting recurring decimals: D/(10ᵏ − 1)",
+                  "Converting recurring decimals: D/(10^k − 1)",
                   "The mirror edge: 0.999… = 1"
                 ],
                 "objectives": [
                   "Prove that between any two distinct rationals lie infinitely many — by iterating the midpoint theorem of 7.2 without bound",
                   "Derive the decimal expansion from the division algorithm: every rational expands as terminating or repeating, with period at most b − 1",
-                  "Prove the terminating criterion — a/b (reduced) terminates exactly when b = 2ᵐ·5ⁿ — from the Fundamental Theorem of Arithmetic",
+                  "Prove the terminating criterion — a/b (reduced) terminates exactly when b = 2^m·5^n — from the Fundamental Theorem of Arithmetic",
                   "Read the mirror backwards: convert any recurring decimal to its exact fraction, including the pre-period formula and the edge case 0.999… = 1"
                 ],
                 "prerequisites": [
@@ -5476,7 +5476,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5474,
+                "words": 5486,
                 "readMins": 27,
                 "concepts": [
                   "The squares census: odd-number sums and the 2n gap law",
@@ -5535,7 +5535,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 25812
+            "words": 25824
           },
           {
             "number": 9,
@@ -5637,7 +5637,7 @@
                 ],
                 "objectives": [
                   "encode and decode numbers in the Babylonian two-wedge base-sixty notation",
-                  "prove that the readings of a zeroless positional string form a geometric family V·60ʲ, and say exactly what a placeholder does and does not repair",
+                  "prove that the readings of a zeroless positional string form a geometric family V·60^j, and say exactly what a placeholder does and does not repair",
                   "explain why sixty was chosen — the regular numbers whose reciprocals terminate — and verify the YBC 7289 diagonal to one part in two million",
                   "convert between Mayan dot-bar-shell numerals and decimal in both the pure vigesimal and the calendar (Long Count) readings",
                   "compare the four historical systems against the decimal standard and name precisely what the Indian revolution completed"
@@ -5709,7 +5709,7 @@
                 "objectives": [
                   "trace the written record of zero from Lokavibhāga (458) and Āryabhaṭa (499) through the Bakhshālī dot and the Gwalior inscription of 876 — with the dating debate stated honestly",
                   "state Brahmagupta's zero rules of 628 and prove the modern verdicts: 0·n = 0 from the integer laws, division by zero impossible in both branches",
-                  "prove that a zeroless positional string names the family {V·bʲ} in any base, and that zero completes the uniqueness theorem of chapter 3",
+                  "prove that a zeroless positional string names the family {V·b^j} in any base, and that zero completes the uniqueness theorem of chapter 3",
                   "recount the transmission — al-Khwārizmī's textbook, al-Uqlīdisī's decimal fractions, Fibonacci's zephirum — and the words it left: zero, cipher, algorithm",
                   "write 3,601 and 2,807 in all five systems of this chapter and say exactly what each does with the empty place"
                 ],
@@ -6448,7 +6448,7 @@
                 "words": 4014,
                 "readMins": 20,
                 "concepts": [
-                  "the standard form a x 10ᵏ",
+                  "the standard form a x 10^k",
                   "the canonical clause 1 <= a < 10",
                   "converting large and small numbers",
                   "computing with the exponent laws",
@@ -6458,7 +6458,7 @@
                   "the two dials of a number"
                 ],
                 "objectives": [
-                  "convert any decimal — grotesquely large or vanishingly small — into the standard form a x 10ᵏ with 1 <= a < 10",
+                  "convert any decimal — grotesquely large or vanishingly small — into the standard form a x 10^k with 1 <= a < 10",
                   "explain why the standard form is a NAME (unique per number) rather than a choice",
                   "multiply and divide in standard form using the exponent laws of 2.1 and 2.2, renormalising when the coefficient leaves [1, 10)",
                   "state what a coefficient claims about precision, and count its significant digits",
@@ -6539,7 +6539,7 @@
                   "define a polynomial term-by-term — a coefficient carrying a nonnegative integer power of the letter",
                   "read the anatomy of any term: coefficient, base letter, degree — and price why the coefficient never counts toward degree",
                   "classify polynomials by shape (monomial, binomial, trinomial, multinomial) and by degree (constant, linear, quadratic, cubic)",
-                  "run the sieve: say exactly why 1/x, √x and 2ˣ are not polynomials, and why constants are",
+                  "run the sieve: say exactly why 1/x, √x and 2^x are not polynomials, and why constants are",
                   "evaluate a polynomial at any value with the substitution machine, and build its value table",
                   "collect like terms at family scale and arrange answers in standard form"
                 ],
@@ -9100,7 +9100,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 2505,
+                "words": 2501,
                 "readMins": 13,
                 "concepts": [
                   "the arc of the chapter: comparison grown from school arithmetic to lawful algebra",
@@ -9149,7 +9149,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 18689
+            "words": 18685
           }
         ]
       },
@@ -9195,7 +9195,7 @@
                 "objectives": [
                   "treat a relation as a concrete object — a chosen subset of the cartesian product — and display it as a roster, a set-builder rule or an arrow diagram",
                   "read the domain, range and codomain off any of the three displays, with the containment law Range ⊆ Codomain proved by inspection",
-                  "count relations with the $2^{pq}$ law and functions with the $n^m$ law, and keep the two counts apart",
+                  "count relations with the 2^(pq) law and functions with the n^m law, and keep the two counts apart",
                   "classify relations as empty, universal, trivial, identity, reflexive, symmetric, transitive — and prove an equivalence by checking all three properties",
                   "read equivalence classes as the packaging an equivalence imposes, and verify that the classes partition the set",
                   "state the two extra demands (totality and single-valuedness) that promote a relation into a function, and judge rosters against them"
@@ -9395,7 +9395,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4356,
+                "words": 4362,
                 "readMins": 22,
                 "concepts": [
                   "the undo machine and its two identity laws",
@@ -9751,7 +9751,7 @@
                   "the arc of the chapter: the machine became an object — first a set of pairs, then a classified, wired, catalogued, tested, edited and measured object",
                   "the three standing verdicts: one-one (does it waste inputs), onto (does it cover the codomain), periodic (does it repeat)",
                   "bijective = one-one + onto = invertible — the promise the inverse lesson cashed",
-                  "the counting census: 2ᵖq relations, nᵐ functions, the injection and surjection counts on small sets",
+                  "the counting census: 2^pq relations, n^m functions, the injection and surjection counts on small sets",
                   "the grammar of the chapter in one line: relation → function → verdicts → composition → inverse → zoo → parity → transformations → window"
                 ],
                 "objectives": [
@@ -9806,7 +9806,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 44248
+            "words": 44254
           },
           {
             "number": 2,
@@ -10030,7 +10030,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8621,
+                "words": 8650,
                 "readMins": 43,
                 "concepts": [
                   "the k-system: one a·f(k) principle answers every location question",
@@ -10165,7 +10165,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 29861
+            "words": 29890
           },
           {
             "number": 3,
@@ -10256,7 +10256,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5609,
+                "words": 5657,
                 "readMins": 28,
                 "concepts": [
                   "conjugate of a complex number",
@@ -10328,7 +10328,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5268,
+                "words": 5290,
                 "readMins": 26,
                 "concepts": [
                   "complex doors of a quadratic",
@@ -10398,7 +10398,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7227,
+                "words": 7254,
                 "readMins": 36,
                 "concepts": [
                   "polar form",
@@ -10470,7 +10470,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7706,
+                "words": 7822,
                 "readMins": 39,
                 "concepts": [
                   "De Moivre's theorem",
@@ -10540,7 +10540,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6102,
+                "words": 6108,
                 "readMins": 31,
                 "concepts": [
                   "the arc of the chapter: a closure failure forced a new number, its field laws, its bookkeeping, its first payoff, its second address and its powers — five storeys, one tower",
@@ -10604,7 +10604,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 37504
+            "words": 37723
           },
           {
             "number": 4,
@@ -10694,7 +10694,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7045,
+                "words": 7049,
                 "readMins": 35,
                 "concepts": [
                   "weighted AM-GM by replication",
@@ -10710,7 +10710,7 @@
                   "Prove the weighted AM-GM for whole-number weights by replication — nothing assumed beyond 4.1’s plain law — and extend it to rational weights by scaling.",
                   "State the real-weight law honestly as the chapter 9 doorstep: the logarithm will make the whole engine one line, a NAMED promise never cashed here.",
                   "Compute the four named power means — quadratic, arithmetic, geometric (as the honest limit) and harmonic — prove the owned rungs (the variance square, the reciprocal route), and read the ladder law as one monotone statement.",
-                  "Run the normalization discipline: maximise asymmetric monomials xᵃ yᵇ under priced linear constraints at exam speed, equality seats included.",
+                  "Run the normalization discipline: maximise asymmetric monomials x^a y^b under priced linear constraints at exam speed, equality seats included.",
                   "Use the three-variable symmetric bounds and the exponent-priced split rule, and certify every answer with the equality discipline."
                 ],
                 "prerequisites": [
@@ -11123,7 +11123,7 @@
                 "termsDefined": 9
               }
             ],
-            "words": 55579
+            "words": 55583
           },
           {
             "number": 5,
@@ -11214,9 +11214,9 @@
                 "readMins": 24,
                 "concepts": [
                   "geometric progression and the common ratio",
-                  "the general term arⁿ⁻¹",
+                  "the general term ar^(n-1)",
                   "increasing, decreasing and alternating G.P.s",
-                  "geometric means and their product Gⁿ",
+                  "geometric means and their product G^n",
                   "the AM-GM relation between two numbers",
                   "the sum of n terms by shift-and-subtract",
                   "the infinite tail: S = a/(1-r) for 0 < |r| < 1"
@@ -11363,7 +11363,7 @@
                 "objectives": [
                   "Census any series through its difference row, recognize when the row is itself an A.P. or a G.P., and predict which machine will sum the series before any algebra runs.",
                   "Prove the collapse law, sum the partial-fraction telescopes 1/(k(k+1)) and 1/(k(k+1)(k+2)) to n terms and to infinity, and run the odd-pair and surd telescopes at exam speed.",
-                  "Run the method of differences when the difference row is a G.P.: recover T_n by accumulation, fit the shape A·rⁿ + B from two terms, and split S_n into pieces the chapter already prices.",
+                  "Run the method of differences when the difference row is a G.P.: recover T_n by accumulation, fit the shape A·r^n + B from two terms, and split S_n into pieces the chapter already prices.",
                   "Run the triangular build when the difference row is an A.P., and price the sum through the hockey-stick identity Σ (k−1)(k−2)/2 = n(n−1)(n−2)/6.",
                   "Know where the machine stops: factorial ladders and other wild difference rows belong to lesson 5.5 — the cube telescope Σ(3k² − 3k + 1) = n³ is the bridge, and the exam classic 1 + 7 + 19 + 37 + ⋯ = n³ is its face."
                 ],
@@ -11799,7 +11799,7 @@
                   "the r vacant places and the shrinking chain",
                   "the formula nPr = n!/(n−r)! as the chain compressed",
                   "nPn = n! and the 0! consistency",
-                  "repetition allowed: the nʳ census told apart from nPr",
+                  "repetition allowed: the n^r census told apart from nPr",
                   "arrangements of alike things by the overcount division",
                   "the dictionary rank: 1 plus the words-before count",
                   "the small-case census as the wrong-model catcher"
@@ -11808,7 +11808,7 @@
                   "Define a permutation of n distinct objects taken r at a time as an arrangement in which order is priced, and count small cases by hand before any formula is trusted — the census discipline this chapter installed at lesson 6.1.",
                   "Derive the formula for permutation from the r vacant places themselves: the chain n, n−1, …, n−r+1 closed by the multiplication rule of lesson 6.1, then compressed by the factorial bookkeeping of lesson 6.2 into n!/(n−r)! — never memorized, always re-derivable.",
                   "Price the endpoints nPn = n! and nP1 = n, read the 0! = 1 consistency cross-referenced from lesson 6.2, and solve nPr equations by matching chains of consecutive factors.",
-                  "Tell the with-repetition count nʳ from nPr with the small-case census — each seat free versus each seat eating the pool — and price answer sheets, codes and signals of both kinds.",
+                  "Tell the with-repetition count n^r from nPr with the small-case census — each seat free versus each seat eating the pool — and price answer sheets, codes and signals of both kinds.",
                   "Count arrangements of alike things n!/(p!q!…) through the overcount argument: stamp the twins distinct, overcount to n!, then divide by every stamping — with the 2-alike-of-3 case listed by hand as the honest exhibit.",
                   "Compute the dictionary rank of a word among the arrangements of its letters: rank = 1 + the words-before count, priced seat by seat down the alphabetical ladder, with alike letters shrinking each rung.",
                   "Use the complement read (total minus bad) on adjacency questions such as two alike letters never together — the seed lesson 6.1 planted and lesson 6.4 will cash at full strength."
@@ -12013,7 +12013,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11429,
+                "words": 11432,
                 "readMins": 57,
                 "concepts": [
                   "selection from identical objects and the (n + 1)-seat census",
@@ -12156,7 +12156,7 @@
                 "termsDefined": 9
               }
             ],
-            "words": 67069
+            "words": 67072
           },
           {
             "number": 7,
@@ -12252,7 +12252,7 @@
                   "Pascal’s triangle and Pascal’s rule",
                   "the counting proof: coefficients are selection counts",
                   "the induction proof: the theorem lesson 7.1’s engine certifies",
-                  "the general term $T_{r+1} = nCr, a^{n-r} b^{r}$",
+                  "the general term T_{r+1} = nCr a^{n−r} b^r",
                   "the middle term(s) and the greatest coefficient",
                   "terms from the end: the (n + 2 − p) reversal",
                   "the reflex toolkit: (a ± b)², (a ± b)³ and kin"
@@ -12318,14 +12318,14 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6343,
+                "words": 6345,
                 "readMins": 32,
                 "concepts": [
                   "the binomial theorem for any rational index",
                   "the convergence window |x| < 1",
                   "infinite expansions vs finite ones",
-                  "the general term n(n-1)...(n-r+1)/r! xʳ",
-                  "(1+x)⁻ⁿ and (1-x)⁻ⁿ as counting rows",
+                  "the general term n(n-1)...(n-r+1)/r! x^r",
+                  "(1+x)^{-n} and (1-x)^{-n} as counting rows",
                   "the frequently used expansions",
                   "coefficient pricing at any index",
                   "honesty at the boundary: what diverges means"
@@ -12391,11 +12391,11 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6273,
+                "words": 6277,
                 "readMins": 31,
                 "concepts": [
-                  "the multinomial theorem for (a+b+c)ⁿ and beyond",
-                  "the general term $n!/(p!q!r!) a^p b^q c^r$",
+                  "the multinomial theorem for (a+b+c)^n and beyond",
+                  "the general term n!/(p!q!r!) a^p b^q c^r",
                   "the word census: coefficients as arrangement counts",
                   "the term-count law C(n+k-1, k-1)",
                   "the identical-distribution bridge from chapter 6",
@@ -12466,12 +12466,12 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8737,
+                "words": 8746,
                 "readMins": 44,
                 "concepts": [
                   "the substitution engine: sums of coefficients in any expansion",
                   "conjugate reads: the even and odd machines",
-                  "alternating squares via (1-x²)ⁿ",
+                  "alternating squares via (1-x²)^n",
                   "Vandermonde’s identity and series from products of expansions",
                   "the ratio of consecutive coefficients and the A.P. condition",
                   "greatest coefficient, twin peaks and the greatest term",
@@ -12541,13 +12541,13 @@
                 "words": 6835,
                 "readMins": 34,
                 "concepts": [
-                  "the linear approximation (1+x)ⁿ ≈ 1+nx and its honest error",
+                  "the linear approximation (1+x)^n ≈ 1+nx and its honest error",
                   "multi-factor linearizations of products and quotients",
                   "root estimates near perfect powers",
                   "divisibility, remainders and fractional parts by binomial reads",
                   "the conjugate-pair integer trick for surd powers",
                   "coefficient hunting via partial fractions on any-index objects",
-                  "the (1−x)⁻ᵏ cancellation engine",
+                  "the (1−x)^−k cancellation engine",
                   "Bernoulli’s inequality as the error bound"
                 ],
                 "objectives": [
@@ -12610,7 +12610,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8466,
+                "words": 8467,
                 "readMins": 42,
                 "concepts": [
                   "the arc of the chapter: one proof engine and its five consequences",
@@ -12677,7 +12677,7 @@
                 "termsDefined": 9
               }
             ],
-            "words": 48808
+            "words": 48824
           },
           {
             "number": 8,
@@ -13126,7 +13126,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9065,
+                "words": 9064,
                 "readMins": 45,
                 "concepts": [
                   "the arc: the census, the lens, the staircase, the solve, the craft, the symmetry",
@@ -13193,7 +13193,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 57333
+            "words": 57332
           },
           {
             "number": 9,
@@ -13284,11 +13284,11 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8934,
+                "words": 8935,
                 "readMins": 45,
                 "concepts": [
                   "the logarithm: the exponent read backwards",
-                  "the definition pair log_a y = x iff aˣ = y",
+                  "the definition pair log_a y = x iff a^x = y",
                   "the two inverse identities",
                   "the mirror law and the vertical asymptote x = 0",
                   "the base-symmetry law log_{1/a} x = −log_a x",
@@ -13357,11 +13357,11 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8702,
+                "words": 8710,
                 "readMins": 44,
                 "concepts": [
                   "the three cardinal laws, derived from the exponent laws they mirror",
-                  "the base law log_(aᵇ) m = (1/b) log_a m and its combined form",
+                  "the base law log_(a^b) m = (1/b) log_a m and its combined form",
                   "the change-of-base law log_a m = log_b m / log_b a",
                   "the reciprocal law log_a m = 1/log_m a and the order flip",
                   "the telescoping chain of consecutive-base logarithms",
@@ -13429,7 +13429,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8630,
+                "words": 8634,
                 "readMins": 43,
                 "concepts": [
                   "same-base discipline",
@@ -13583,12 +13583,12 @@
                   "four-figure precision and its honest limits"
                 ],
                 "objectives": [
-                  "Split any positive number as n = m × 10ᵖ and read log n = p + log m: the integral part p — the characteristic — by inspection, the fractional part — the mantissa — from the significant digits.",
+                  "Split any positive number as n = m × 10^p and read log n = p + log m: the integral part p — the characteristic — by inspection, the fractional part — the mantissa — from the significant digits.",
                   "Apply both inspection rules: for n at least 1 the characteristic is one less than the digit count left of the decimal point; for n between 0 and 1 it is negative, with magnitude one more than the zero count after the point.",
                   "Use bar notation correctly: log 0.023 = 2̄.36173 means −2 + 0.36173, never −2.36173 — and evaluate a bar-form logarithm as a single number.",
                   "Look up a four-figure mantissa through the row of the first two digits, the column of the third, and the mean difference of the fourth — and audit the last-place gap against the engine.",
                   "Run the five-step antilogarithm method, including the Step-I normalization of a negative decimal part (−2.5983 = 3̄.4017), to recover a number from its logarithm.",
-                  "Put the tables to work: multiplication, division, powers and roots, compound growth, and the digits-count craft (the number of digits in 2⁶⁴ read from 64 log 2).",
+                  "Put the tables to work: multiplication, division, powers and roots, compound growth, and the digits-count craft (the number of digits in 2^64 read from 64 log 2).",
                   "State the honest precision of a four-figure table: the route lands within about one unit of the correctly rounded value, and the gap is a design property, never a mistake."
                 ],
                 "prerequisites": [
@@ -13645,7 +13645,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8625,
+                "words": 8627,
                 "readMins": 43,
                 "concepts": [
                   "the arc: the family, the inverse, the laws, the equations, the series, the tables",
@@ -13713,7 +13713,7 @@
                 "termsDefined": 11
               }
             ],
-            "words": 60691
+            "words": 60706
           },
           {
             "number": 10,
@@ -13952,8 +13952,8 @@
                 ],
                 "objectives": [
                   "state the ε–N form of the convergence promise and price it on the 0.9-tail",
-                  "compute secant slopes of x², 1/x, 2ˣ and log₂ x at pinned points for a chain of h values",
-                  "carry the quotient algebra of x² and 1/x to its exact exit and say precisely where it fails for 2ˣ",
+                  "compute secant slopes of x², 1/x, 2^x and log₂ x at pinned points for a chain of h values",
+                  "carry the quotient algebra of x² and 1/x to its exact exit and say precisely where it fails for 2^x",
                   "name the derivative as the limit of secant slopes and read the four-family derivative table with its honest status marks",
                   "separate the line rate (one number) from the curve rate (a new function) across the AL 10.2 seam",
                   "witness continuity and its failure through the signum and GIF jumps"
@@ -16411,7 +16411,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10362,
+                "words": 10363,
                 "readMins": 52,
                 "concepts": [
                   "straightedge",
@@ -16683,7 +16683,7 @@
                 "termsDefined": 10
               }
             ],
-            "words": 43296
+            "words": 43297
           },
           {
             "number": 9,
@@ -17673,7 +17673,7 @@
             "number": 1,
             "slug": "the-idea-of-the-limit",
             "title": "The Idea of the Limit",
-            "summary": "The infinite tail Advanced Algebra met informally becomes an instrument: neighbourhoods, the limiting value, one-sided limits and existence; the algebra of limits and direct substitution; the sandwich rule; indeterminate forms and the rationalization craft; limits at infinity; the standard formulas; expansion methods; trigonometric, exponential and logarithmic limits; the 1-to-the-∞ form; and L’Hospital’s rule — used with its conditions stated, its full justification deferred to Real Analysis as an honest note.",
+            "summary": "The infinite tail Advanced Algebra met informally becomes an instrument: neighbourhoods, the limiting value, one-sided limits and existence; the algebra of limits and direct substitution; the sandwich rule; indeterminate forms and the rationalization craft; limits at infinity; the standard formulas; expansion methods; trigonometric, exponential and logarithmic limits; the 1^∞ form; and L’Hospital’s rule — used with its conditions stated, its full justification deferred to Real Analysis as an honest note.",
             "status": "planned",
             "lessonsWritten": 0,
             "plannedLessons": [
@@ -19864,7 +19864,7 @@
         "subtitle": "The plane becomes calculus — analyticity, residues, mapping",
         "discipline": "mathematics",
         "level": "First-course university complex analysis → the research doorstep",
-        "description": "The book that makes the complex plane differentiable. The algebra of Advanced Algebra’s chapter 3 recalled once, then the geometry deepened (roots of unity, multiplication as rotation); complex limits and the derivative with the Cauchy–Riemann equations derived as the price of differentiability; the elementary functions rebuilt for z — eᶻ with Euler’s formula derived, the logarithm with its branches cut honestly; the miracle chapter (Cauchy’s theorem and integral formula, Liouville proving the fundamental theorem of algebra in one page — Advanced Algebra’s stated-not-proved debt paid); the residue engine evaluating real integrals through the plane; and conformal mapping with the Möbius census and potential-theory applications. Cross-references Advanced Algebra, Trigonometry, Integral Calculus and Real Analysis; hands off to the research frontier and Mathematical Methods.",
+        "description": "The book that makes the complex plane differentiable. The algebra of Advanced Algebra’s chapter 3 recalled once, then the geometry deepened (roots of unity, multiplication as rotation); complex limits and the derivative with the Cauchy–Riemann equations derived as the price of differentiability; the elementary functions rebuilt for z — e^z with Euler’s formula derived, the logarithm with its branches cut honestly; the miracle chapter (Cauchy’s theorem and integral formula, Liouville proving the fundamental theorem of algebra in one page — Advanced Algebra’s stated-not-proved debt paid); the residue engine evaluating real integrals through the plane; and conformal mapping with the Möbius census and potential-theory applications. Cross-references Advanced Algebra, Trigonometry, Integral Calculus and Real Analysis; hands off to the research frontier and Mathematical Methods.",
         "status": "planned",
         "chaptersPlanned": 7,
         "chaptersWritten": 0,
@@ -19888,7 +19888,7 @@
             "number": 2,
             "slug": "analytic-functions",
             "title": "Analytic Functions",
-            "summary": "Differentiability in the plane: the complex limit (direction-independence as the new demand), the derivative defined, the Cauchy–Riemann equations derived as the price of complex differentiability (with the converse’s honest hypotheses), analyticity and harmonicity (the real and imaginary parts as harmonic partners — the potential-theory connection named), and the exponential’s periodicity in the plane (why eᶻ meets the trig families).",
+            "summary": "Differentiability in the plane: the complex limit (direction-independence as the new demand), the derivative defined, the Cauchy–Riemann equations derived as the price of complex differentiability (with the converse’s honest hypotheses), analyticity and harmonicity (the real and imaginary parts as harmonic partners — the potential-theory connection named), and the exponential’s periodicity in the plane (why e^z meets the trig families).",
             "status": "planned",
             "lessonsWritten": 0,
             "plannedLessons": [
@@ -19903,11 +19903,11 @@
             "number": 3,
             "slug": "elementary-functions-in-the-plane",
             "title": "The Elementary Functions in the Plane",
-            "summary": "The families rebuilt for z: eᶻ with its period 2πi, the trigonometric functions as exponentials (Euler’s formula DERIVED, not quoted — Trigonometry’s identities reappearing as algebra), the hyperbolic family, the complex logarithm with its branch structure (the multi-valued machine Advanced Algebra ch. 9’s inverse theory foreshadowed — here the point needs cutting), complex powers, and the mapping pictures every function draws.",
+            "summary": "The families rebuilt for z: e^z with its period 2πi, the trigonometric functions as exponentials (Euler’s formula DERIVED, not quoted — Trigonometry’s identities reappearing as algebra), the hyperbolic family, the complex logarithm with its branch structure (the multi-valued machine Advanced Algebra ch. 9’s inverse theory foreshadowed — here the point needs cutting), complex powers, and the mapping pictures every function draws.",
             "status": "planned",
             "lessonsWritten": 0,
             "plannedLessons": [
-              "eᶻ and Euler, Derived",
+              "e^z and Euler, Derived",
               "The Logarithm and Its Branches",
               "Powers and the Mapping Pictures"
             ],
@@ -20480,7 +20480,7 @@
             "number": 6,
             "slug": "complex-methods-for-engineers",
             "title": "Complex Methods for Engineers",
-            "summary": "Complex Analysis’s applied half: residues evaluating the engineering integrals (the real-line and the damped-oscillation families flown through the plane — the craft chapter of that book, re-priced at engineering speed), conformal mapping solving potential problems (the electrostatic and fluid flows mapped from awkward domains to honest ones), and the phasor discipline (the sinusoidal steady state as complex arithmetic — the electrical engineer’s daily bread, derived from exp(iωt)).",
+            "summary": "Complex Analysis’s applied half: residues evaluating the engineering integrals (the real-line and the damped-oscillation families flown through the plane — the craft chapter of that book, re-priced at engineering speed), conformal mapping solving potential problems (the electrostatic and fluid flows mapped from awkward domains to honest ones), and the phasor discipline (the sinusoidal steady state as complex arithmetic — the electrical engineer’s daily bread, derived from e^{iωt}).",
             "status": "planned",
             "lessonsWritten": 0,
             "plannedLessons": [
@@ -21571,7 +21571,7 @@
                 "concepts": [
                   "the two-symbol alphabet and the noise margin",
                   "the bit as the unit of information",
-                  "the powers-of-two census 2⁰ to 2²⁰",
+                  "the powers-of-two census 2^0 to 2^20",
                   "the byte: eight bits, 256 patterns",
                   "counting in binary - a first taste",
                   "SI decimal versus IEC binary prefixes",
@@ -22041,7 +22041,7 @@
                   "binary addition and the carry rule 1 + 1 = 10",
                   "binary subtraction and the borrow chain",
                   "multiplication as shifts and adds",
-                  "the shift-double law: x 2ᵏ appends k zeros",
+                  "the shift-double law: x 2^k appends k zeros",
                   "two-valued logic on two-state switches (Boole to Shannon)"
                 ],
                 "objectives": [
@@ -22383,7 +22383,7 @@
                 "readMins": 41,
                 "concepts": [
                   "the three buses: address, data, control",
-                  "address-width arithmetic: n lines name 2ⁿ addresses",
+                  "address-width arithmetic: n lines name 2^n addresses",
                   "why the shared bus jams: one transaction at a time",
                   "parallel versus serial, and the skew that killed width",
                   "PCIe lanes and generations priced with the encoding toll",
@@ -22393,7 +22393,7 @@
                 ],
                 "objectives": [
                   "By the end of this lesson you can name the three buses of the classic design - address, data and control - and say, in one phrase each, which question each road answers.",
-                  "By the end of this lesson you can compute the reach of any address bus from its width: n lines name 2ⁿ addresses, so 32 lines name 4,294,967,296 bytes = exactly 4 GiB and 64 lines name 16 EiB.",
+                  "By the end of this lesson you can compute the reach of any address bus from its width: n lines name 2^n addresses, so 32 lines name 4,294,967,296 bytes = exactly 4 GiB and 64 lines name 16 EiB.",
                   "By the end of this lesson you can explain why a shared bus jams - one transaction at a time - and why parallel gave way to serial once skew punished width at speed.",
                   "By the end of this lesson you can price a PCIe lane from its generation: transfers per second through the encoding toll, per lane and per x16 bundle, from 250 MB/s at gen 1.0 to 63.0154 GB/s at x16 gen 5.0.",
                   "By the end of this lesson you can recite the port census with dates and rates - USB 1.0 1996 to USB4 2019, HDMI 1.0 of 9 December 2002 to 2.1 of 2017, SATA 1.0 of 2003 to 3.0 of 2009 - and convert line rates to byte rates honestly.",
@@ -23634,7 +23634,7 @@
                 "concepts": [
                   "two-level signals",
                   "noise margin",
-                  "the 2ⁿ ladder",
+                  "the 2^n ladder",
                   "bits per decimal digit",
                   "ADC resolution",
                   "binary vs decimal wires",
@@ -23799,7 +23799,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7400,
+                "words": 7402,
                 "readMins": 37,
                 "concepts": [
                   "IEEE 754 fields",
@@ -23807,7 +23807,7 @@
                   "normalization",
                   "machine epsilon",
                   "the 0.1+0.2 witness",
-                  "exactness ceilings 2²⁴/2⁵³",
+                  "exactness ceilings 2^24/2^53",
                   "subnormals"
                 ],
                 "objectives": [
@@ -24102,7 +24102,7 @@
                 "termsDefined": 0
               }
             ],
-            "words": 58253
+            "words": 58255
           },
           {
             "number": 2,
@@ -24120,8 +24120,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7697,
-                "readMins": 38,
+                "words": 7713,
+                "readMins": 39,
                 "concepts": [
                   "algebraic structure",
                   "Huntington postulates",
@@ -24129,7 +24129,7 @@
                   "operator tables",
                   "duality preview",
                   "operator precedence",
-                  "the double-exponential function census"
+                  "the 2^(2^n) function census"
                 ],
                 "objectives": [
                   "state the six Huntington postulates as pairs and verify them on B={0,1}",
@@ -24419,7 +24419,7 @@
                 "termsDefined": 5
               }
             ],
-            "words": 40861
+            "words": 40877
           },
           {
             "number": 3,
@@ -25345,7 +25345,7 @@
             "number": 4,
             "slug": "the-regular-boundary",
             "title": "The Regular Boundary",
-            "summary": "Where regularity ends: the pumping lemma for regular languages PROVED and weaponized (the nonregularity census — aⁿ bⁿ and friends), closure properties as a non-provability tool, Myhill-Nerode named as the deeper boundary, and the honest engineering echo — these limits are exactly what lexers respect.",
+            "summary": "Where regularity ends: the pumping lemma for regular languages PROVED and weaponized (the nonregularity census — a^n b^n and friends), closure properties as a non-provability tool, Myhill-Nerode named as the deeper boundary, and the honest engineering echo — these limits are exactly what lexers respect.",
             "status": "planned",
             "lessonsWritten": 0,
             "plannedLessons": [
@@ -28247,7 +28247,7 @@
             "number": 5,
             "slug": "hashes-and-macs",
             "title": "Hashes and MACs",
-            "summary": "The integrity engines: the hash contract (one-way, collision-resistant — the avalanche discipline), Merkle-Damlård’s construction and the SHA family census, the birthday attack’s arithmetic derived (the square-root surprise), MACs as keyed integrity (HMAC traced), and the collision world’s honest history (the broken-family census).",
+            "summary": "The integrity engines: the hash contract (one-way, collision-resistant — the avalanche discipline), Merkle-Damlård’s construction and the SHA family census, the birthday attack’s arithmetic derived (the 2^(n/2) surprise), MACs as keyed integrity (HMAC traced), and the collision world’s honest history (the broken-family census).",
             "status": "planned",
             "lessonsWritten": 0,
             "plannedLessons": [
@@ -37072,7 +37072,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6160,
+                "words": 6158,
                 "readMins": 31,
                 "concepts": [
                   "literary sources",
@@ -37089,7 +37089,7 @@
                   "Classify a given source as religious literature, secular literature, a foreign account, an inscription, a coin or material culture",
                   "Recount the decipherment stories of Brahmi (Prinsep, 1836–1838) and Egyptian hieroglyphs (the Rosetta Stone, 1822)",
                   "State the law of superposition and apply it to read an excavation trench",
-                  "Use the radiocarbon law N = N₀$(1/2)^{t/5730}$ and name the practical edge near 50,000 years",
+                  "Use the radiocarbon law N = N₀(1/2)^(t/5730) and name the practical edge near 50,000 years",
                   "Compute the travellers’ arithmetic: 700 years from Megasthenes to Fa‑Hien and 216 years from Fa‑Hien to Xuanzang"
                 ],
                 "prerequisites": [
@@ -37200,7 +37200,7 @@
                 "termsDefined": 11
               }
             ],
-            "words": 19112
+            "words": 19110
           },
           {
             "number": 2,
@@ -43373,7 +43373,7 @@
         "description": "The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -44126,25 +44126,368 @@
             "slug": "motion-in-one-dimension",
             "title": "Motion in One Dimension",
             "summary": "Distance against displacement, speed against velocity, uniform and non-uniform motion read off graphs; average and instantaneous values; and the three equations of uniformly accelerated motion derived graphically and used on the classic trains-and-braking register.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Scalars and Vectors Introduced",
-              "Motion Graphs Read Honestly",
-              "The Three Equations",
-              "Classic One-Dimensional Problems",
-              "Distance Formulae",
-              "Defining Instantaneous Velocity and Instantaneous Acceleration",
-              "Subtraction of Vectors",
-              "Finding a Vector if x and y Components of the Vector are Given",
-              "Average Acceleration",
-              "Velocity of Approach",
-              "Instantaneous Impulse",
-              "Vector Operations",
-              "Position and Displacement"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pf-position-distance-displacement",
+                "number": "3.1",
+                "title": "Position, Distance and Displacement",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6220,
+                "readMins": 31,
+                "concepts": [
+                  "position",
+                  "origin",
+                  "distance",
+                  "displacement",
+                  "scalar",
+                  "vector",
+                  "path length"
+                ],
+                "objectives": [
+                  "Set up a frame of reference and read position as a signed coordinate $x$ on an axis, choosing the origin and positive direction deliberately and then obeying them.",
+                  "Compute distance and displacement for any walk on a line, booking reversals as additions in the distance and cancellations in the displacement.",
+                  "Show that displacement is independent of the origin by shifting the origin and recomputing $\\Delta x$ unchanged.",
+                  "Use Pythagoras on perpendicular legs (the 5-12-13 triangle) and on semicircular paths to find displacement when the path curves, and compare it with distance through the ratio register.",
+                  "Distinguish average speed from average velocity on a reversal, and state what scalars and vectors are at first pass."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph101-motion-line"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 17,
+                  "callout": 5,
+                  "terms": 1,
+                  "figure": 2,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-speed-velocity-acceleration",
+                "number": "3.2",
+                "title": "Speed, Velocity and Acceleration",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6923,
+                "readMins": 35,
+                "concepts": [
+                  "average speed",
+                  "average velocity",
+                  "instantaneous velocity",
+                  "acceleration",
+                  "deceleration",
+                  "rate of change"
+                ],
+                "objectives": [
+                  "Compute average speed and average velocity from multi-leg journeys, choosing correctly between the equal-distance harmonic rule $\\frac{2v_1v_2}{v_1+v_2}$ and the equal-time arithmetic mean.",
+                  "Convert between km/h and m/s fluently by dividing or multiplying by 3.6, and carry units through every rate calculation without dropping them.",
+                  "Read instantaneous velocity as the limit of shrinking chord slopes on a position-time graph, and evaluate it for simple position functions such as $x(t) = 5t^2 - 2t$.",
+                  "Define acceleration as the rate of change of velocity, compute it with sign from $a = \\frac{\\Delta v}{\\Delta t}$, and separate deceleration from mere 'slowing' language.",
+                  "Interpret a position function completely: where velocity vanishes, where the object reverses, and why the acceleration at a reversal is not zero."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph101-motion-line"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 17,
+                  "callout": 5,
+                  "example": 2,
+                  "table": 1,
+                  "figure": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-motion-graphs-read-honestly",
+                "number": "3.3",
+                "title": "Motion Graphs Read Honestly",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6145,
+                "readMins": 31,
+                "concepts": [
+                  "position-time graph",
+                  "velocity-time graph",
+                  "slope",
+                  "area under curve",
+                  "acceleration-time graph",
+                  "signed area",
+                  "graph reading"
+                ],
+                "objectives": [
+                  "Read slopes and areas off position-time, velocity-time and acceleration-time graphs with the correct meaning attached to each",
+                  "Compute displacement as signed area on a velocity-time graph and distance as total area, and keep the two straight when the curve crosses the axis",
+                  "Derive the trapezoid day-trip total of 80 m and its honest average speed of 5.71 m/s from the three regions of a profile",
+                  "Convert between graph descriptions and motion descriptions in both directions, including sketching an x-t twin of a given v-t profile",
+                  "Name and avoid the four classic misreads that cost marks on graph questions"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph101-motion-line"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 40,
+                  "callout": 4,
+                  "figure": 2,
+                  "example": 2,
+                  "table": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-three-equations-uniform-acceleration",
+                "number": "3.4",
+                "title": "The Three Equations",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7364,
+                "readMins": 37,
+                "concepts": [
+                  "uniform acceleration",
+                  "kinematic equations",
+                  "graphical derivation",
+                  "nth-second displacement",
+                  "braking distance",
+                  "free fall"
+                ],
+                "objectives": [
+                  "Derive and apply the three uniform-acceleration equations $v = u + at$, $s = ut + \\frac{1}{2}at^{2}$ and $v^{2} = u^{2} + 2as$, choosing at sight the equation that skips the quantity the problem never gives.",
+                  "Read the second equation as an area identity on the velocity-time graph, splitting the trapezoid into the rectangle $ut$ and the triangle $\\frac{1}{2}at^{2}$, and verify it with the pinned run $u = 5$, $a = 2$, $t = 3$.",
+                  "Use the average-velocity shortcut $s = \\frac{u + v}{2}\\,t$ and state its uniform-acceleration licence precisely.",
+                  "Compute displacement in the nth second from $D_{n} = u + \\frac{a}{2}(2n - 1)$ and explain when it is a distance and when it is not.",
+                  "Run the braking register — stopping time, braking distance $\\frac{v^{2}}{2|a|}$, reaction distance and the four-times law — and solve dropped, thrown-up and thrown-down free-fall problems with signed $g$."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph101-motion-line"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 19,
+                  "callout": 4,
+                  "derivation": 3,
+                  "figure": 2,
+                  "example": 4,
+                  "table": 1,
+                  "formula": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-classic-one-dimensional-problems",
+                "number": "3.5",
+                "title": "Classic One-Dimensional Problems",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6140,
+                "readMins": 31,
+                "concepts": [
+                  "relative velocity",
+                  "velocity of approach",
+                  "catch-up problems",
+                  "meeting problems",
+                  "impulse",
+                  "braking register"
+                ],
+                "objectives": [
+                  "Switch observers on a line: compute relative velocity by one subtraction and apply $v_{\\text{app}} = v_1 \\pm v_2$ with the correct sign for head-on and chasing pairs.",
+                  "Run the catch-up craft: set two position functions equal from one origin, extract the catch time, place and speed, and read the gap's rise and fall.",
+                  "Run the meeting craft in the vertical with one origin and honest signs, using the $t^2$ cancellation whenever both bodies share the same $g$.",
+                  "Read braking margins honestly with $v^2 = 2as$: convert km/h to m/s first, then decide whether a barrier is met exactly, hit, or cleared.",
+                  "Time any steady closure with $d = v_{\\text{rel}} \\times t$, and carry the impulse bridge $F\\,\\Delta t = \\Delta p$ from a caught ball to an average force."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph101-motion-line"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 18,
+                  "callout": 4,
+                  "example": 6,
+                  "figure": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-vector-operations-plane",
+                "number": "3.6",
+                "title": "Vector Operations in the Plane",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6305,
+                "readMins": 32,
+                "concepts": [
+                  "vector",
+                  "components",
+                  "resolution",
+                  "resultant",
+                  "unit vector",
+                  "vector subtraction"
+                ],
+                "objectives": [
+                  "Resolve any plane vector into $x$ and $y$ components from its magnitude and angle, using the 3-4-5 register (10 at 37 deg gives (8, 6); the 53 deg twin gives (6, 8)) and the machine values 100 N at 30 deg gives 86.6 N and 50 N.",
+                  "Reconstruct a vector from its components by $|\\vec{v}| = \\sqrt{v_x^2 + v_y^2}$ and $\\tan^{-1}(v_y/v_x)$, quoting 36.87 deg, 53.13 deg and 4.47, 7.07 style magnitudes on demand.",
+                  "Add and subtract vectors by column-wise component bookkeeping, and draw the head-to-tail and diamond constructions to scale, including the perpendicular 6 and 8 resultant of 10 at 53.13 deg.",
+                  "Manufacture unit vectors of magnitude 1, such as (0.6, 0.8) for (3, 4) and (0.6, -0.8) for (6, -8), and use them as pure direction carriers.",
+                  "Apply the zero-dot perpendicularity test, $(3, 4)$ against $(-4, 3)$ giving 0, and explain the independence of perpendicular directions that opens the gate to planar kinematics."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph104-motion-plane"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 18,
+                  "callout": 4,
+                  "figure": 2,
+                  "example": 3,
+                  "formula": 1,
+                  "table": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 39097
           },
           {
             "number": 4,
@@ -52025,7 +52368,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4955,
+                "words": 4958,
                 "readMins": 25,
                 "concepts": [
                   "The model ladder recapitulated",
@@ -52082,7 +52425,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 39015
+            "words": 39018
           },
           {
             "number": 4,
@@ -52962,7 +53305,7 @@
               "The Doorway Map",
               "The Cation Groups and the Anion Tests",
               "Basic principles of inorganic qualitative analysis for ions specified in factual knowledge, flame tests; identification of Ag+, Ba2+, Fe3+, Cu2+, Cl-, CO32-, SO42",
-              "Analysis of Group I (Ag+, Pb2+, Hg2²+)",
+              "Analysis of Group I (Ag+, Pb2+, Hg2^2+)",
               "The Supramolecular Doorway"
             ],
             "lessons": [],
@@ -63436,22 +63779,18 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 558,
-      "totalLines": 342780,
+      "srcFilesTracked": 559,
+      "totalLines": 345557,
       "byArea": {
-        "src/app (routes, pages)": 2535,
+        "src/app (routes, pages)": 2453,
         "other": 16612,
-        "src/components/library (reader platform)": 6438,
+        "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 301200,
+        "src/data/library (content model + books)": 304617,
         "src/hooks": 214,
         "src/lib": 10336
       },
       "libraryComponents": [
-        {
-          "file": "highlight-layer.tsx",
-          "lines": 1089
-        },
         {
           "file": "blocks.tsx",
           "lines": 976
@@ -63461,12 +63800,16 @@
           "lines": 745
         },
         {
+          "file": "highlight-layer.tsx",
+          "lines": 599
+        },
+        {
           "file": "book-view.tsx",
           "lines": 498
         },
         {
           "file": "lesson-view.tsx",
-          "lines": 453
+          "lines": 450
         },
         {
           "file": "graph-it.tsx",
@@ -63493,12 +63836,12 @@
           "lines": 226
         },
         {
-          "file": "highlight-store.ts",
-          "lines": 213
-        },
-        {
           "file": "glossary-view.tsx",
           "lines": 156
+        },
+        {
+          "file": "highlight-store.ts",
+          "lines": 148
         },
         {
           "file": "progress-store.ts",
@@ -107057,598 +107400,6 @@
       ]
     },
     {
-      "sha": "104db3f1aa3a292098f1cb6920c32d73b430182a",
-      "short": "104db3f",
-      "date": "2026-12-03 12:35",
-      "message": "SUPERSCRIPT NOTATION PASS (owner directive 2026-12-03): retire every visible caret power library-wide — 1,567 Unicode-superscript conversions + 111 hand-fixes (KaTeX wraps, rewords, runtime supDigits helpers) across the live registry and WIP part mirrors; bare-LaTeX raw-TeX leaks repaired; part-dld32-c apostrophe parse errors fixed; RUN_PROTOCOL amendment 15 + BOOK_FORMAT house rule recorded; gates: verify-pf-ch02 472/472 (PT deep compares green), cs-book2 67/67+27/27, book2/book3/book4/eng-mech/cf1 at-or-above pre-existing baselines (stash-verified), tsc 283-error baseline unchanged, eslint 0 errors, lib:pack 269/365/2,608,931 PASS; stale pins book3-ch03/book4-ch01 updated to follow content",
-      "filesChanged": 112,
-      "insertions": 2165,
-      "deletions": 1151,
-      "files": [
-        {
-          "path": ".gitignore",
-          "add": 6,
-          "del": 0
-        },
-        {
-          "path": "WORKLOG.md",
-          "add": 12,
-          "del": 0
-        },
-        {
-          "path": "docs/project/BOOK_FORMAT.md",
-          "add": 14,
-          "del": 0
-        },
-        {
-          "path": "docs/project/RUN_PROTOCOL.md",
-          "add": 5,
-          "del": 1
-        },
-        {
-          "path": "docs/project/WORKLOG.md",
-          "add": 12,
-          "del": 0
-        },
-        {
-          "path": "docs/project/WORK_INVENTORY.json",
-          "add": 177,
-          "del": 108
-        },
-        {
-          "path": "docs/research/cf-ch03-wip/part-cf31.ts",
-          "add": 14,
-          "del": 13
-        },
-        {
-          "path": "docs/research/cf-ch03-wip/part-cf32.ts",
-          "add": 9,
-          "del": 9
-        },
-        {
-          "path": "docs/research/cf-ch03-wip/part-cf36.ts",
-          "add": 4,
-          "del": 4
-        },
-        {
-          "path": "docs/research/cf-ch03-wip/part-cf37.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/cf-ch03-wip/part-cf38.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/cf-ch03-wip/part-cf3R.ts",
-          "add": 11,
-          "del": 11
-        },
-        {
-          "path": "docs/research/cf-ch04-wip/part-cf42.ts",
-          "add": 16,
-          "del": 16
-        },
-        {
-          "path": "docs/research/cf-ch04-wip/part-cf43.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/cf-ch04-wip/part-cf44.ts",
-          "add": 16,
-          "del": 16
-        },
-        {
-          "path": "docs/research/cf-ch04-wip/part-cf4R.ts",
-          "add": 12,
-          "del": 12
-        },
-        {
-          "path": "docs/research/cf-ch06-wip/part-cf62.ts",
-          "add": 24,
-          "del": 24
-        },
-        {
-          "path": "docs/research/cf-ch06-wip/part-cf6R.ts",
-          "add": 7,
-          "del": 7
-        },
-        {
-          "path": "docs/research/cf-ch07-wip/part-cf73.ts",
-          "add": 32,
-          "del": 32
-        },
-        {
-          "path": "docs/research/cf-ch07-wip/part-cf7R.ts",
-          "add": 6,
-          "del": 6
-        },
-        {
-          "path": "docs/research/cf-ch08-wip/part-cf81.ts",
-          "add": 18,
-          "del": 18
-        },
-        {
-          "path": "docs/research/cf-ch08-wip/part-cf83.ts",
-          "add": 6,
-          "del": 6
-        },
-        {
-          "path": "docs/research/cf-ch08-wip/part-cf8R.ts",
-          "add": 17,
-          "del": 16
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld11-a.ts",
-          "add": 5,
-          "del": 5
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld12-c.ts",
-          "add": 3,
-          "del": 3
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld13-b.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld13-c.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld14-a.ts",
-          "add": 7,
-          "del": 7
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld14-b.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld14-c.ts",
-          "add": 5,
-          "del": 5
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld15-a.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld15-c.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld17-a.ts",
-          "add": 3,
-          "del": 3
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld17-c.ts",
-          "add": 4,
-          "del": 4
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld1R-a.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld1R-b.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/dld-ch01-wip/part-dld1R-c.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/dld-ch02-wip/part-dld21-c.ts",
-          "add": 14,
-          "del": 14
-        },
-        {
-          "path": "docs/research/dld-ch02-wip/part-dld2R-a.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld31-b.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld32-c.ts",
-          "add": 16,
-          "del": 16
-        },
-        {
-          "path": "docs/research/fchem-ch02-wip/part-fchem204.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/fchem-ch03-wip/part-fchem301.ts",
-          "add": 8,
-          "del": 8
-        },
-        {
-          "path": "docs/research/fchem-ch03-wip/part-fchem3R.ts",
-          "add": 10,
-          "del": 10
-        },
-        {
-          "path": "docs/research/geo-ch04-wip/part-geo404.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/geo-ch08-wip/part-geo801.ts",
-          "add": 6,
-          "del": 6
-        },
-        {
-          "path": "docs/research/geo-ch08-wip/part-geo804.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/geo-ch10-wip/part-geo103.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/geo-ch11-wip/part-geo113.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/pf-ch01-wip/part-pf102.ts",
-          "add": 3,
-          "del": 3
-        },
-        {
-          "path": "docs/research/pf-ch01-wip/part-pf103.ts",
-          "add": 4,
-          "del": 4
-        },
-        {
-          "path": "docs/research/pf-ch02-wip/part-pf201.ts",
-          "add": 12,
-          "del": 12
-        },
-        {
-          "path": "docs/research/pf-ch02-wip/part-pf202.ts",
-          "add": 45,
-          "del": 45
-        },
-        {
-          "path": "docs/research/pf-ch02-wip/part-pf204.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/pf-ch02-wip/part-pf205.ts",
-          "add": 6,
-          "del": 6
-        },
-        {
-          "path": "docs/research/wh-ch01-wip/part-wh102.ts",
-          "add": 8,
-          "del": 8
-        },
-        {
-          "path": "scripts/audit_latex_mangle.py",
-          "add": 25,
-          "del": 0
-        },
-        {
-          "path": "scripts/fix_dld32c_iterative.py",
-          "add": 43,
-          "del": 0
-        },
-        {
-          "path": "scripts/fix_dld32c_quotes.py",
-          "add": 58,
-          "del": 0
-        },
-        {
-          "path": "scripts/superscript_handfix.py",
-          "add": 382,
-          "del": 0
-        },
-        {
-          "path": "scripts/superscript_notation_fix.py",
-          "add": 384,
-          "del": 0
-        },
-        {
-          "path": "scripts/verify-book3-ch03.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "scripts/verify-book4-ch01.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-02.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-03.ts",
-          "add": 18,
-          "del": 18
-        },
-        {
-          "path": "src/data/library/books/chemistry/inorganic-chemistry/book.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-01.ts",
-          "add": 5,
-          "del": 4
-        },
-        {
-          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-03.ts",
-          "add": 42,
-          "del": 41
-        },
-        {
-          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-04.ts",
-          "add": 45,
-          "del": 45
-        },
-        {
-          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-06.ts",
-          "add": 31,
-          "del": 31
-        },
-        {
-          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-07.ts",
-          "add": 38,
-          "del": 38
-        },
-        {
-          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-08.ts",
-          "add": 41,
-          "del": 40
-        },
-        {
-          "path": "src/data/library/books/computer-science/cryptography/book.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
-          "add": 42,
-          "del": 42
-        },
-        {
-          "path": "src/data/library/books/computer-science/digital-logic-design/ch-02.ts",
-          "add": 17,
-          "del": 17
-        },
-        {
-          "path": "src/data/library/books/computer-science/digital-logic-design/ch-03.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/computer-science/theory-of-computation/book.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/humanities/world-history/ch-01.ts",
-          "add": 8,
-          "del": 8
-        },
-        {
-          "path": "src/data/library/books/mathematics/advanced-algebra/ch-01.ts",
-          "add": 14,
-          "del": 14
-        },
-        {
-          "path": "src/data/library/books/mathematics/advanced-algebra/ch-02.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/mathematics/advanced-algebra/ch-03.ts",
-          "add": 25,
-          "del": 25
-        },
-        {
-          "path": "src/data/library/books/mathematics/advanced-algebra/ch-04.ts",
-          "add": 6,
-          "del": 6
-        },
-        {
-          "path": "src/data/library/books/mathematics/advanced-algebra/ch-05.ts",
-          "add": 9,
-          "del": 9
-        },
-        {
-          "path": "src/data/library/books/mathematics/advanced-algebra/ch-06.ts",
-          "add": 7,
-          "del": 7
-        },
-        {
-          "path": "src/data/library/books/mathematics/advanced-algebra/ch-07.ts",
-          "add": 35,
-          "del": 35
-        },
-        {
-          "path": "src/data/library/books/mathematics/advanced-algebra/ch-08.ts",
-          "add": 3,
-          "del": 3
-        },
-        {
-          "path": "src/data/library/books/mathematics/advanced-algebra/ch-09.ts",
-          "add": 45,
-          "del": 45
-        },
-        {
-          "path": "src/data/library/books/mathematics/advanced-algebra/ch-10.ts",
-          "add": 43,
-          "del": 43
-        },
-        {
-          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-01.ts",
-          "add": 5,
-          "del": 5
-        },
-        {
-          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-03.ts",
-          "add": 4,
-          "del": 4
-        },
-        {
-          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-04.ts",
-          "add": 4,
-          "del": 4
-        },
-        {
-          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-05.ts",
-          "add": 9,
-          "del": 9
-        },
-        {
-          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-07.ts",
-          "add": 12,
-          "del": 12
-        },
-        {
-          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-08.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-09.ts",
-          "add": 18,
-          "del": 18
-        },
-        {
-          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-10.ts",
-          "add": 5,
-          "del": 5
-        },
-        {
-          "path": "src/data/library/books/mathematics/complex-analysis/book.ts",
-          "add": 4,
-          "del": 4
-        },
-        {
-          "path": "src/data/library/books/mathematics/differential-calculus/book.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "src/data/library/books/mathematics/elementary-algebra/ch-02.ts",
-          "add": 8,
-          "del": 8
-        },
-        {
-          "path": "src/data/library/books/mathematics/elementary-algebra/ch-03.ts",
-          "add": 3,
-          "del": 3
-        },
-        {
-          "path": "src/data/library/books/mathematics/elementary-algebra/ch-12.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-01.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
-          "add": 10,
-          "del": 10
-        },
-        {
-          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-05.ts",
-          "add": 14,
-          "del": 14
-        },
-        {
-          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-08.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-09.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/mathematics/geometry/ch-04.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
-          "add": 7,
-          "del": 7
-        },
-        {
-          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/mathematics/mathematical-methods-for-engineering/book.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "src/data/library/books/physics/foundation-physics/ch-01.ts",
-          "add": 7,
-          "del": 7
-        },
-        {
-          "path": "src/data/library/books/physics/foundation-physics/ch-02.ts",
-          "add": 64,
-          "del": 64
-        }
-      ]
-    },
-    {
-      "sha": "31411ef7975b957d6a0f04322029056e349299b8",
-      "short": "31411ef",
-      "date": "2026-12-03 12:35",
-      "message": "SUPERSCRIPT NOTATION PASS push record: PENDING per the push-failure law (no token in this manual session; work committed as 104db3f, remote still 4427100; next token-carrying fire pushes all unpushed commits)",
-      "filesChanged": 2,
-      "insertions": 8,
-      "deletions": 0,
-      "files": [
-        {
-          "path": "WORKLOG.md",
-          "add": 4,
-          "del": 0
-        },
-        {
-          "path": "docs/project/WORKLOG.md",
-          "add": 4,
-          "del": 0
-        }
-      ]
-    },
-    {
       "sha": "69b52008775f9f3f0333a759798245d6a1eb70e7",
       "short": "69b5200",
       "date": "2026-12-03 12:54",
@@ -107831,42 +107582,304 @@
       ]
     },
     {
-      "sha": "c1b5413e6ad61c9a0e0691d6690f348fe0ac68bd",
-      "short": "c1b5413",
-      "date": "2026-12-03 16:43",
-      "message": "MERGE remote main d31cc84 (CHEMISTRY RUN 7) into local unpushed SUPERSCRIPT PASS 104db3f — diverged-lines reconciliation: WORKLOG unioned both blocks, WORK_INVENTORY kept remote (regen follows), part-fchem3R resolved to chemistry stroke 1.8 + superscript text byte-honest vs shipped ch-03.ts:1877-1879",
-      "filesChanged": 0,
-      "insertions": 0,
-      "deletions": 0,
-      "files": []
+      "sha": "80fd7dc27f700d0b948a0ae93366d6cca23eaa6f",
+      "short": "80fd7dc",
+      "date": "2026-12-03 16:57",
+      "message": "PHYSICS RUN 5: foundation-physics ch.3 'Motion in One Dimension' OPENED and CLOSED COMPLETE 6/6 — debt-first riders PAID FIRST (pf-ch2 e2e battery 270/270; 56-crop VLM sweep: white-halo class made conditional in all 6 pf2 helpers + 25-f0 gate-audit annotation relocated, vision-verified live light+dark; 22-f2 sticky-header capture artifact adjudicated), then the whole-chapter swarm: pin_check_pf3.py 107/107 GREEN pre-prose; Cengage P1 'Kinematics I' (Drive file 4, 100 DPI + 7-batch VLM extract banked p1-ch4-ref.txt) + NCERT KEPH101/KEPH104 reference spine; 13 plannedLessons titles folded into the honest 6-seat spine 3.1-3.6 (staged/fast-tier retries after 6 empty-response gateway deaths; 303 orchestrator-written as the final v9.1 remedy); harnesses 61 engine + 336 pins ALL GREEN; assemble_pf3.py byte-pass-through; verify-pf-ch03 479/479 ALL GREEN (PT + CLOSED-Z; 39,097 chapter words); tsc shipped-clean; lint clean on physics files (1 pre-existing CS-wip parse error untouched per lane discipline); lib:pack v14 269/371/2,648,377 PASS + check PASS; dev routes 200 x6; ch.3 e2e + VLM riders DEFERRED to RUN 6 debt-first",
+      "filesChanged": 44,
+      "insertions": 10340,
+      "deletions": 50,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf201.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf202.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf203.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf204.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf205.ts",
+          "add": 2,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf206.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/SPEC_CORE.md",
+          "add": 69,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/p1-ch4-ref.txt",
+          "add": 894,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf301.ts",
+          "add": 560,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf302.ts",
+          "add": 550,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf303.ts",
+          "add": 237,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf304.ts",
+          "add": 601,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf305.ts",
+          "add": 535,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf306.ts",
+          "add": 551,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf301.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf302.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf303.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf304.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf305.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf306.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf301.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf302.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf303.ts",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf304.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf305.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf306.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pf3.py",
+          "add": 465,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-21.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-22.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-23.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-24.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-25.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-26.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf2.sh",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-pf2-e2e.py",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_pf_harnesses.py",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_pf3.py",
+          "add": 195,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_pf2.sh",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pf-ch03.ts",
+          "add": 917,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm_adjudicate_pf2.py",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/book.ts",
+          "add": 12,
+          "del": 34
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-02.ts",
+          "add": 7,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-03.ts",
+          "add": 3105,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0a3d7f6ddf387d18994bcc980ec56b03393be44d",
+      "short": "0a3d7f6",
+      "date": "2026-12-03 16:59",
+      "message": "PHYSICS RUN 5 push record: ledgers closed — WORKLOG RUN 5 entry (riders paid first: pf-ch2 e2e 270/270 + VLM 56/56 with the halo class conditional + 25-f0 fix vision-verified; ch.3 closed 6/6, 39,097 words, verify-pf-ch03 479/479, 303 orchestrator-written after 6 empty-response deaths), SOURCE_LOG physics-pf-ground-ch03 (Cengage P1 Kinematics I Drive file 4 VLM extract + NCERT KEPH101/KEPH104), DETAILED_LOG row, PROGRESS foundation-physics 3/10 chapters 18/40 lessons, WORK_INVENTORY regenerated on the merged tree, pointer -> RUN 6 = pf-ch3 e2e+VLM debt-first then ch.4 whole; no token",
+      "filesChanged": 6,
+      "insertions": 829,
+      "deletions": 47,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 797,
+          "del": 41
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 80,
+    "chaptersWritten": 81,
     "chaptersInProgress": 2,
-    "lessonsWritten": 365,
-    "wordsAuthored": 2608931,
-    "termsDefined": 3325,
-    "quizItems": 1825,
-    "exerciseQuestions": 4847,
+    "lessonsWritten": 371,
+    "wordsAuthored": 2648913,
+    "termsDefined": 3355,
+    "quizItems": 1855,
+    "exerciseQuestions": 4919,
     "blockTotals": {
-      "para": 7590,
-      "callout": 2610,
-      "heading": 2555,
-      "list": 397,
-      "terms": 443,
+      "para": 7719,
+      "callout": 2636,
+      "heading": 2599,
+      "list": 398,
+      "terms": 449,
       "image": 41,
       "equation": 629,
-      "figure": 1175,
-      "derivation": 788,
-      "table": 692,
-      "example": 1914,
-      "quiz": 365,
-      "exercises": 365,
-      "formula": 1485,
+      "figure": 1187,
+      "derivation": 794,
+      "table": 697,
+      "example": 1932,
+      "quiz": 371,
+      "exercises": 371,
+      "formula": 1487,
       "algorithm": 67
     }
   }

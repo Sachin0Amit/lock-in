@@ -1,21 +1,21 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Foundation Physics — the first book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 4, 2026-12-03 — ch.1 'What Physics
+ * STATUS: IN-PROGRESS (PHYSICS RUN 5, 2026-12-03 — ch.1 'What Physics
  * Measures' CLOSED COMPLETE 6 of 6 by RUN 3 (~35,300 chapter words);
- * ch.2 'Dimensions and Errors' CLOSED COMPLETE 6 of 6 by RUN 4: 2.1 The
- * Dimensional Census (65/65, 6,061 words), 2.2 Homogeneity and
- * Conversions (65/65, 6,058), 2.3 Significant Figures (66/66, 6,077),
- * 2.4 Absolute and Relative Error (70/70, 6,017), 2.5 Checking of
- * Connections (64/64, 6,610), 2.6 Methods to Find Dimensions of Physical
- * Constant or Coefficients (68/68, 6,468); verify-pf-ch02 sections + PT
- * + CLOSED-Z census green; the six spine titles fold as the written
- * lessons — the honest 6-lesson shape, zero leak lines; 37,291 chapter
- * words; book stands 2 of 10 chapters complete).
+ * ch.2 'Dimensions and Errors' CLOSED COMPLETE 6 of 6 by RUN 4
+ * (37,291 chapter words); ch.3 'Motion in One Dimension' CLOSED
+ * COMPLETE 6 of 6 by RUN 5: 3.1 Position, Distance and Displacement,
+ * 3.2 Speed, Velocity and Acceleration, 3.3 Motion Graphs Read
+ * Honestly, 3.4 The Three Equations, 3.5 Classic One-Dimensional
+ * Problems, 3.6 Vector Operations in the Plane — the 13 Drive-TOC
+ * planned titles folded into the honest 6-lesson spine; the book
+ * stands 3 of 10 chapters complete).
  *
  * POSITIONING (no-duplication contract): Foundation Physics owns the school first-pass (the class 9-10 register: motion, force, gravitation, work, sound, light, heat, electricity at the descriptive level). The mechanics book owns the calculus-based deepening; heat-and-thermodynamics, optics and electricity-and-magnetism own the class 11-12 arcs; foundation-physics never re-derives them, it previews them honestly.
  *
@@ -29,30 +29,8 @@ const chapters: Chapter[] = [
 
   chapter2,
 
-  {
-    number: 3,
-    slug: 'motion-in-one-dimension',
-    title: 'Motion in One Dimension',
-    summary:
-      'Distance against displacement, speed against velocity, uniform and non-uniform motion read off graphs; average and instantaneous values; and the three equations of uniformly accelerated motion derived graphically and used on the classic trains-and-braking register.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Scalars and Vectors Introduced',
-      'Motion Graphs Read Honestly',
-      'The Three Equations',
-      'Classic One-Dimensional Problems',
-      'Distance Formulae',
-      'Defining Instantaneous Velocity and Instantaneous Acceleration',
-      'Subtraction of Vectors',
-      'Finding a Vector if x and y Components of the Vector are Given',
-      'Average Acceleration',
-      'Velocity of Approach',
-      'Instantaneous Impulse',
-      'Vector Operations',
-      'Position and Displacement',
-    ],
-  },
+  chapter3,
+
   {
     number: 4,
     slug: 'force-and-newtons-laws',

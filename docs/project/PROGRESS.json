@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -360,11 +360,11 @@
         "title": "Foundation Physics",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
-        "lessonsWritten": 6,
+        "chaptersWritten": 3,
+        "lessonsWritten": 18,
         "lessonsPlanned": 40,
         "termsAvailableForFlashcards": 0,
-        "notes": "IN-PROGRESS (PHYSICS RUN 3, 2026-12-01) — ch.1 'What Physics Measures' CLOSED COMPLETE 6/6 (~35,323 words, verify-pf-ch01 536/536, e2e 270/270); ch.2 'Dimensions and Errors' next (6 planned lessons)"
+        "notes": "IN-PROGRESS (PHYSICS RUN 5, 2026-12-03) — ch.1 'What Physics Measures' CLOSED COMPLETE 6/6 by RUN 3 (~35,323 words, verify-pf-ch01 536/536, e2e 270/270); ch.2 'Dimensions and Errors' CLOSED COMPLETE 6/6 by RUN 4 (37,291 words, verify-pf-ch02 472/472, e2e 270/270, VLM 56/56); ch.3 'Motion in One Dimension' CLOSED COMPLETE 6/6 by RUN 5 (39,097 words, verify-pf-ch03 479/479); ch.4 'Force and Newton's Laws' next (13 planned titles to fold honestly)"
       },
       {
         "id": "mechanics",

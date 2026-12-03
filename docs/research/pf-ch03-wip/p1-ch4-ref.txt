@@ -1,0 +1,894 @@
+# Cengage P1 Mechanics I, ch.4 'Kinematics I' — VLM reference extract (PHYSICS RUN 5, 2026-12-03)
+
+Source: Drive folder PHYSICS > P1. Mechanics I > "4. Kinematics I.pdf", file id
+1CXu5mjCYWIENpbHTu2LDMfW656-PQPIa (65 MB scan, 80 book pages 4.1-4.60; no text
+layer). Downloaded per scripts/download_drive_file.sh; rendered 100 DPI via
+pdftoppm; pages p-01..p-24 (book pages up to ~4.17 + TOC) transcribed by the
+vision model in seven batches. STUDY-NEVER-REPRODUCE: every shipped table,
+figure, example, quiz item and exercise in foundation-physics ch.3 is OUR OWN,
+engine-pinned in scripts/pin_check_pf3.py. This extract informs the register
+only.
+
+===== /tmp/kin1-vlm-1.json =====
+# Page-by-Page Transcription
+
+**Note:** Only 5 page images were provided (p-01 to p-05). Page p-06 was not supplied.
+
+---
+
+## PAGE p-01 — Chapter Opening / Table of Contents (Part 1)
+
+**Section headings (chapter title & TOC):**
+- Mechanics I (header banner)
+- CHAPTER 4
+- **Kinematics I** (pages 4.1–4.60)
+
+**Table of contents (with page numbers):**
+- Introduction — 4.1
+- Translatory Motion — 4.1
+- Frame of Reference — 4.1
+- Rest and Motion — 4.1
+- Trajectory — 4.1
+  - Trajectory Equation — 4.2
+  - Finding Trajectory Equation — 4.2
+- Displacement and Distance — 4.2
+  - Expressing Displacement in Case of Motion in One Dimension — 4.3
+- Velocity and Speed — 4.4
+  - Instantaneous Speed — 4.4
+  - Average Velocity and Average Speed — 4.4
+  - Instantaneous Velocity — 4.6
+- Acceleration — 4.7
+  - Average Acceleration — 4.7
+  - Instantaneous Acceleration — 4.8
+- Concept Application Exercise 4.1 — 4.10
+- Motion in a Straight Line — 4.11
+  - Formulae for Uniformly Accelerated Motion in a Straight Line — 4.11
+  - Displacement of a Particle in nth Second of its Motion in Uniformly Accelerated Motion — 4.12
+- Concept Application Exercise 4.2 — 4.14
+- One-Dimensional Motion in a Vertical Line (Motion Under Gravity) — 4.15
+- Motion Upon an Inclined Plane — 4.19
+- Concept Application Exercise 4.3 — 4.20
+  - Motion Along Other Slope Lines — 4.20
+- Relative Motion in One Dimension — 4.21
+  - Velocity of Approach/Separation — 4.22
+  - River–Man Problem in One Dimension — 4.26
+- Concept Application Exercise 4.4 — 4.27
+- Graphs in Motion in One Dimension — 4.28
+
+**Formulas:** none on this page.
+**Worked examples / graphs / tables / question types:** none (TOC only).
+
+---
+
+## PAGE p-02 — Table of Contents (Part 2)
+
+**Section headings (continuing TOC):**
+- Motion Diagrams — 4.28
+- Graphical Representation for Motion — 4.28
+- How to Analyze and Draw the Graphs — 4.28
+- Position–Time Relation — 4.29
+- Velocity–Time Graph — 4.31
+- Acceleration–Time Graph of Various Types of Motions of a Particle — 4.34
+- Velocity–Displacement Graph — 4.40
+- Acceleration–Displacement Graph — 4.41
+- Concept Application Exercise 4.5 — 4.42
+- Exercises — 4.44
+  - Single Correct Answer Type — 4.44
+  - Multiple Correct Answers Type — 4.50
+  - Linked Comprehension Type — 4.53
+  - Matrix Match Type — 4.55
+  - Numerical Value Type — 4.57
+- Archives — 4.59
+- Answers Key — 4.59
+
+**Practice-question archetypes (from TOC):** Single Correct Answer, Multiple Correct Answers, Linked Comprehension, Matrix Match, Numerical Value, Archives (past-exam questions).
+
+**Formulas / worked examples / graphs / tables:** none.
+
+---
+
+## PAGE p-03 — Text page 4.1
+
+**Section headings:**
+- **Kinematics I** (chapter title, with "4")
+- INTRODUCTION
+- TRANSLATORY MOTION
+- FRAME OF REFERENCE
+- REST AND MOTION
+- TRAJECTORY
+
+**Key definitions:**
+- Kinematics: the study of motion of an object ignoring the agents causing the motion.
+- Particle: an object without dimensions (no length, breadth, thickness); a body is modeled as a particle if its size is negligible and irrelevant to the description of motion.
+- Translatory motion: when a body moves such that the linear distance covered by each particle of the body is the same during the motion. Two types: curvilinear and rectilinear; the body does not change orientation.
+- Frame of reference: observer taken as reference point, generally at the origin of a coordinate system; the place where the observer is fixed is the "frame of reference."
+- Rest: body does not change position with time; Motion: body changes position continuously with time. Rest and motion are relative terms depending on the frame of reference (suitcase-on-trolley example: at rest for Observer 1 on trolley, moving for Observer 2 on ground).
+- Trajectory: the path followed by a point object during its motion (pen-tip mark, jet smoke-trail examples).
+
+**Illustrations/figures:** curvilinear vs rectilinear translatory motion diagrams (points A, B, C moving to A′, B′, C′); two observers watching a suitcase on a moving trolley.
+
+**Formulas / worked examples / tables:** none.
+
+---
+
+## PAGE p-04 — Text page 4.2
+
+**Section headings:**
+- TRAJECTORY EQUATION
+- FINDING TRAJECTORY EQUATION
+- DISPLACEMENT AND DISTANCE
+
+**Key definitions & formulas:**
+- Equation of trajectory: y = f(x) represents the path of a particle in the x-y plane; relates displacement along y-axis as function of displacement along x-axis ("locus equation").
+- Method (Finding Trajectory Equation): given r = x i + y j with x = g(t), y = h(t) — solve x = g(t) for t, substitute into y = h(t) to get y = f(x).
+- Displacement is a vector; magnitude = shortest distance between initial position 1 and final position 2.
+- Total (net) displacement:
+  - s = Δr = lim (Δr_i → 0) Σ(i=1 to n) Δr_i = ∫ dr
+- Total distance:
+  - D = lim (Δr_i → 0) Σ(i=1 to n) |Δr_i| = ∫ |dr|
+- Note: |∫ dr| = length of line joining 1 to 2 = |Δr|; ∫ |dr| = length of curve path traced by particle. They are different.
+
+**Worked examples:**
+- **Illustration 4.1** (trajectory-equation type): Particle in x-y plane with x = −8 sin(πt), y = −2 cos²(πt). Find equation of path; show on graph. Solution: y = −2(1 − sin² πt) = −2[1 − (−x/8)²] → y = −2 + x²/32; a parabola; graph shown (x-intercepts −8, −√32, +√32, +8; vertex −2).
+- **Illustration 4.2** (trajectory-equation type): r = (2 sin 3t) i + 2(1 − cos 3t) j. Solution: sin 3t = x/2, cos 3t = 1 − y/2; squaring and adding: x²/4 + (1 − y/2)² = 1 (a circle).
+
+**Graphs:** trajectory sketch P(x, y) in x-y plane; displacement diagram showing r₁, r₂, Δr and elementary displacements dr₁, dr₂, dr₃ along curved path; parabola graph for Illustration 4.1.
+
+---
+
+## PAGE p-05 — Text page 4.3–4.4
+
+**Section headings:**
+- EXPRESSING DISPLACEMENT IN CASE OF MOTION IN ONE DIMENSION
+- ILLUSTRATION 4.3
+- ILLUSTRATION 4.4
+- ILLUSTRATION 4.5
+- VELOCITY AND SPEED
+- INSTANTANEOUS SPEED
+- AVERAGE VELOCITY AND AVERAGE SPEED
+
+**Key definitions & formulas:**
+- Δx = x₂ − x₁ ... (i)
+- Displacement vector is independent of origin location (shift adds equally to x₁ and x₂).
+- 1-D sign convention: positive direction vs negative direction; e.g., moving from x₁ = −100 m to x₂ = 400 m gives Δx = +500 m; from x₁ = 200 m to x₂ = −300 m gives Δx = −500 m.
+- Illustration 4.3 result: |s| = |Δr| = |r₂ − r₁| = √(r₁² + r₂² − 2r₁r₂ cos θ)
+- Illustration 4.4 results: D = πR + R + 2R = (π + 3)R; r_C = 2R i + 2R j + R k; |s| = √(2² + 2² + 1²) R = 3R; hence D/s = (π + 3)/3
+- Illustration 4.5 results: circle radius R — (a)(i) displacement over half circle = 2R; (a)(ii) full circle = 0; (b)(i) distance over half circle = πR; (b)(ii) full circle = 2πR.
+- Speed = Distance / Time (instantaneous speed = magnitude of velocity at an instant, denoted v; scalar, never negative).
+- Uniform speed: equal distances in equal intervals of time (however small); speed constant, direction may change.
+- Uniform velocity: equal displacements in equal intervals of time; constant speed in same direction → uniform motion.
+- Important points (uniform motion): displacement = distance; average = instantaneous velocity; no net force required; velocity independent of time interval and choice of origin.
+- Average velocity: position changes at rate Δr / Δt (r₁ at t₁, r₂ at t₂).
+
+**Worked-example structures:**
+- Illustration 4.3: two-position displacement with angle θ (law of cosines setup).
+- Illustration 4.4: distance vs displacement ratio; semicircle + z-axis + y-axis segments (3-D path).
+- Illustration 4.5: circular-motion distance/displacement comparison.
+- Important Points boxes: distance scalar ≥ displacement vector; distance never negative; displacement can be zero/negative; displacement = distance only in straight-line no-reversal motion; distance never decreases with time.
+
+**Graphs:** displacement along a line (runner at t₁, t₂ with x₁, x₂, Δx arrows from origin); number-line diagrams showing +500 m (positive) and −500 m (negative) displacements from −400 m to +400 m; triangle OAB with r₁, r₂, Δr, angle θ; 3-D path O–A′–B–C with axes; circle of radius R with points A, B.
+
+**Tables of results / standard values:** none (no numerical data tables).
+**Practice-question archetypes:** none on this page.
+
+---
+
+## PAGE p-06 — NOT PROVIDED
+
+No sixth page image was supplied. Based on the TOC, it would likely cover the continuation of Average Velocity and Average Speed, Instantaneous Velocity, and Acceleration (book pages 4.5–4.8). Please provide the image to complete the transcription.
+
+===== /tmp/kin1-vlm-2.json =====
+# Kinematics I — Transcription of Pages p-07 to p-12
+
+---
+
+## PAGE p-07 (page 4.5, "Kinematics I")
+
+### Section headings
+(None new — continuation of Average Velocity / Average Speed discussion; Illustration boxes 4.6, 4.7, 4.8, 4.9)
+
+### Key definitions and formulae
+- Average velocity: v_av = Δr/Δt = (r2 − r1)/(t2 − t1)
+- To find average velocity, only total displacement from initial to final position is needed; nature of motion in between is irrelevant.
+- **Physical meaning of average velocity:** It is that uniform velocity with which the object would cover the same displacement in the given time as with its actual velocity.
+- **Average speed:** If particle covers distance D in time Δt (= t2 − t1), average rate of distance covered is D/Δt; v_av = Total distance / Total time taken = (s1 + s2 + s3)/Δt
+- **Note:** If motion is in the same direction, average speed = average velocity.
+- Two-segment trip (A→B→C with speeds v1, v2, distances S1, S2, times t1, t2):
+  - S1 = v1 t1 ⇒ t1 = S1/v1; S2 = v2 t2 ⇒ t2 = S2/v2
+  - v_av = (S1 + S2)/(t1 + t2) = (v1t1 + v2t2)/(t1 + t2) = (S1 + S2)/(S1/v1 + S2/v2)
+- **Notes:**
+  - If t1 = t2 = t, then v_av = (v1 + v2)/2 — arithmetic mean of speeds.
+  - If S1 = S2 = S, then v_av = 2v1v2/(v1 + v2) — harmonic mean of speeds.
+
+### Worked examples
+- **Illustration 4.6:** Train goes city A→B at 10 m/s, returns B→A at 20 m/s; find average speed. Setup: let distance be x; t1 = x/10, t2 = x/20. Average speed = 2x/(x/10 + x/20) = **40/3 m/s ≈ 13.33 m/s**.
+- **Illustration 4.7:** Particle starts x = 0, moves 25 m, stops, returns 10 m, stops 15 m from start; total time 10 s. Average speed = (25+10)/10 = **3.5 m/s**. Average velocity = (15 − 0)/10 = **1.5 m/s toward +x**. (Figure: initial position, displacement, final position; distance = 25 m + 10 m = 35 m.)
+- **Illustration 4.8:** Car moves at constant v1 for time t, then v2 for equal time t. d1 = v1t, d2 = v2t; D = v1t + v2t, T = 2t. Average velocity = (v1t + v2t)/2t = **(v1 + v2)/2**.
+- **Illustration 4.9 (setup only, answer on next page):** Particle covers half journey at speed v, half the remainder at 2v, rest at 4v; find average speed.
+
+### Graphs
+- Position-axis diagram (0 to 25 m scale) showing initial/final position, displacement, path length.
+- Straight-line segment diagram A→B→C with distances/velocities/times.
+
+### Tables / standard values
+- None.
+
+### Practice-question archetypes
+- Average speed over out-and-back trip (harmonic mean case)
+- Average speed vs. average velocity with direction reversal
+- Equal-time two-speed trip (arithmetic mean)
+- Piecewise-distance multi-speed journey
+
+---
+
+## PAGE p-08 (page 4.6, "Mechanics I")
+
+### Section headings
+- **INSTANTANEOUS VELOCITY** (new section)
+- Continuation: Solution of Illustration 4.9; Illustrations 4.10
+
+### Key definitions and formulae
+- Illustration 4.9 solution: t1 = (D/2)/v, t2 = (D/4)/2v, t3 = (D/4)/4v.
+  Average speed = D/(t1+t2+t3) = D/(D/2v + D/8v + D/16v) = v/(1/2 + 1/8 + 1/16) = v/(11/16) = **16v/11**
+- **Instantaneous velocity definition:** time rate of change of position (x) or displacement (s) at any instant t; denoted v.
+- Velocity = Displacement / Time
+- Mathematically: v = lim(Δt→0) (Δx/Δt) = dx/dt; also v = ds/dt (vector: v = dx/dt)
+- Three-panel x–t graph table:
+  1. Average velocity over Δt1: v̄1 = Δx1/Δt1 (chord slope)
+  2. Average velocity over smaller Δt2: v̄2 = Δx2/Δt2
+  3. Instantaneous velocity at t3: v(t3) = dx/dt |t=t3 — slope of tangent to curve
+- Instantaneous velocity = limit of average velocity as Δt → 0: v = lim(Δt→0) Δx/Δt = dx/dt
+- The instantaneous velocity is tangent to the path at each point.
+
+### Worked examples
+- **Illustration 4.10:** Point traverses half the distance with velocity v0; remaining half covered with v1 for half the time and v2 for the other half of the time; find average speed over whole motion.
+  Setup: total distance 2s; t_AB = s/v0; second part s = v1(t_BF/2) + v2(t_BF/2) ⇒ t_BF = 2s/(v1 + v2).
+  Average velocity = 2s/(t_AB + t_BF) = 2s/(s/v0 + 2s/(v1+v2))
+  ⇒ **<v_AF> = 2v0(v1 + v2)/(v1 + v2 + 2v0)**
+
+### Graphs
+- Three x–t graphs (curved position vs. time) showing chord slopes shrinking to tangent slope (average → instantaneous velocity).
+
+### Tables
+- Three-column graphic table contrasting two average-velocity cases and instantaneous velocity.
+
+### Practice-question archetypes
+- Multi-leg journey with mixed distance/time splits (combined harmonic/arithmetic averaging)
+- Limit/tangent-slope interpretation of x–t graphs
+
+---
+
+## PAGE p-09 (page 4.7, "Kinematics I")
+
+### Section headings
+- (Continuation of Instantaneous Velocity in 3-D)
+- **ACCELERATION**
+- **AVERAGE ACCELERATION**
+
+### Key definitions and formulae
+- Velocity components: v = dx/dt i + dy/dt j + dz/dt k = vx i + vy j + vz k, where vx = dx/dt, vy = dy/dt, vz = dz/dt
+- **Average acceleration:** ratio of total change in velocity to total time taken.
+  a_av = Total change in velocity / Total time taken = Δv/Δt
+- If velocity is v1 at t1 and v2 at t2: a_av = (v2 − v1)/(t2 − t1) = Δv/Δt
+- (Remember: change in velocity = Final velocity − Initial velocity)
+- Angle between vectors: θ = cos⁻¹[ (r·v)/(|r||v|) ]
+- Speed = magnitude of instantaneous velocity: v = |v| = √(vx² + vy²)
+
+### Worked examples
+- **Illustration 4.11:** Particle moves on curve x²/9 + y²/4 = 1 with constant speed v; express velocity vectorially as function of (x, y).
+  Setup: differentiate implicitly w.r.t. time: (2x/9)(dx/dt) + (2y/4)(dy/dt) = 0 ⇒ vx = −(9y/4x)vy.
+  With vx² + vy² = v²: vy = ±4xv/√(16x² + 81y²); vx = ±9yv/√(16x² + 81y²).
+  **Answer: v = (±9ŷ ±4x̂)v / √(16x² + 81y²)** (i.e., v = vx i + vy j = (±9y i ± 4x j)v/√(16x²+81y²))
+- **Illustration 4.12:** Position vector r = A cos(ωt) i + A sin(ωt) j. Find (a) initial velocity, (b) angle between r and v at any time, (c) speed at any instant.
+  Sol: v = dr/dt = −Aω sin(ωt) i + Aω cos(ωt) j.
+  (a) At t = 0: **v = Aω ĵ**.
+  (b) r·v = ωA²(−cos ωt sin ωt + sin ωt cos ωt) = 0 ⇒ θ = cos⁻¹0 = **π/2**, i.e., v ⊥ r.
+  (c) Speed = |v| = √((−Aω sin ωt)² + (Aω cos ωt)²) = **Aω** (constant).
+
+### Graphs
+- 3-D curved-path diagram with velocity vectors tangent at points P1, P2.
+- Number-line diagram for velocity change v → v + Δv at t and t + Δt.
+- Vector diagrams (a) average acceleration on curved path, (b) vector subtraction Δv = v2 − v1.
+
+### Tables
+- None.
+
+### Practice-question archetypes
+- Implicit differentiation of trajectory to get velocity direction
+- Circular/parametric motion: velocity, perpendicularity of r and v, constant speed
+
+---
+
+## PAGE p-10 (page 4.8, "Mechanics I")
+
+### Section headings
+- **INSTANTANEOUS ACCELERATION**
+- Important Points (boxed)
+- Illustrations 4.13, 4.14
+
+### Key definitions and formulae
+- Average acceleration deals with net change in velocity over finite interval; cannot describe instantaneous variation.
+- Three-panel v–t graph table:
+  1. Average acceleration a1 = Δv1/Δt1 (chord slope)
+  2. Average acceleration a2 = Δv2/Δt2
+  3. Instantaneous acceleration a(t3) = dv/dt |t=t3 — slope of tangent to v(t) curve
+- Instantaneous acceleration: a = lim(Δt→0) Δv/Δt = dv/dt; also a = dv/dt (vector a = dv/dt)
+- Component form: a = (dvx/dt) i + (dvy/dt) j + (dvz/dt) k = ax i + ay j + az k; ax = dvx/dt, etc.
+- Magnitude: |a| = √(ax² + ay² + az²)
+- **Important Points:**
+  - Deceleration = speed decrease over time ("slows down") = acceleration opposite to motion direction.
+  - If signs of velocity and acceleration are same, speed increases; if opposite, speed decreases.
+- **Note:**
+  - a = dv/dt = d²x/dt² (acceleration is second time derivative of position)
+  - a = dv/dt = v(dv/dx)  [chain rule form]
+  - Acceleration is a vector; can be positive, zero, or negative.
+
+### Worked examples
+- **Illustration 4.13:** Drag racer slows: t1 = 10 s, v1 = +25 m/s; t2 = 15 s, v2 = +15 m/s. Average acceleration = (15 − 25)/(15 − 10) = **−2 m/s²**. Negative ⇒ acceleration points left; a and v opposite ⇒ decelerating.
+- **Illustration 4.14:** Particle describes angle θ on circular path of radius R at constant speed v. Find (a) change in velocity, (b) average acceleration.
+  (a) |Δv| = √(v1² + v2² − 2v1v2 cos θ) = √(2v² − 2v² cos θ) = **2v sin(θ/2)**
+  (b) Δt = Rθ/v ⇒ |a_av| = |Δv|/Δt = 2v sin(θ/2)/(Rθ/v) = **(2v²/Rθ) sin(θ/2)**
+
+### Graphs
+- Three v–t graphs (curved) showing chord slope → tangent slope (average → instantaneous acceleration).
+
+### Tables
+- Three-column graphic table contrasting average acceleration cases with instantaneous acceleration.
+
+### Practice-question archetypes
+- Drag-racer-style average acceleration with signs/directions
+- Vector velocity change over a circular arc (Δv and average acceleration)
+
+---
+
+## PAGE p-11 (page 4.9, "Kinematics I")
+
+### Section headings
+- (No new main headings — Illustrations 4.15, 4.16, 4.17)
+
+### Key definitions and formulae
+- Retardation condition: particle retards when a and v are opposite: a·v < 0
+- For Illustration 4.16: v = −27 + 3t² (m/s); a = +6t (m/s²)
+- For Illustration 4.17: v = dx/dt = 4t − 3t²; a = d²x/dt² = 4 − 6t
+
+### Worked examples
+- **Illustration 4.15:** v = t² − t (m/s); find time interval of retardation.
+  a = dv/dt = 2t − 1. Require (2t − 1)(t² − t) < 0 ⇒ t(2t − 1)(t − 1) < 0. Since t > 0: (2t − 1)(t − 1) < 0 ⇒ **1/2 s < t < 1 s**.
+- **Illustration 4.16:** x = 4 − 27t + t³ (m, s).
+  (a) v = dx/dt = −27 + 3t²; a = dv/dt = +6t.
+  (b) v = 0 ⇒ 0 = −27 + 3t² ⇒ **t = ±3 s**.
+  (c) Motion description: at t = 0, x(0) = +4 m, v(0) = −27 m/s (moving in −x), a(0) = 0. For 0 < t < 3 s velocity stays negative (moving −x) but acceleration positive and increasing ⇒ slowing. Stops momentarily at t = 3 s at x = −50 m (farthest left). For t > 3 s, moves right with positive, growing v and a.
+  (Figure annotations: t = 0 velocity negative, a zero, leftward motion; t = 1 s velocity negative, a positive, slowing; t = 3 s velocity zero, direction changing; t = 4 s velocity positive, a positive, speeding up; axis marks −50 m to 10 m.)
+- **Illustration 4.17 (parts a start):** x = 2t² − t³. Questions asked: (a) max positive displacement and when, (b) describe motion, (c) distance in first 3 s, (d) displacement in first 4 s, (e) average speed & average velocity in first 3 s, (f) instantaneous acceleration at max x, (g) average acceleration between t = 2 s and t = 4 s.
+  Sol begins: v = dx/dt = 4t − 3t² = 0 ⇒ t = 0 and t = 4/3 s. a = d²x/dt² = 4 − 6t. For max/min, dx/dt = 0.
+
+### Graphs
+- Number-line motion diagram (−50 m to 10 m) with v and a arrows annotated at t = 0, 1, 3, 4 s.
+
+### Tables
+- None.
+
+### Practice-question archetypes
+- Find retardation interval from v(t) via a·v < 0
+- Full kinematic description from polynomial x(t): v(t), a(t), turning points, distance vs displacement, average quantities
+
+---
+
+## PAGE p-12 (page 4.10, "Mechanics I")
+
+### Section headings
+- (Continuation of Illustration 4.17 solution)
+- **CONCEPT APPLICATION EXERCISE 4.1** (practice set)
+
+### Key definitions and formulae
+- Maxima condition: dx/dt = 0 and d²x/dt² < 0
+- Average speed = Total distance / Total time
+- Average velocity = Total displacement / Total time
+- Average acceleration = Total change in velocity / Total time = (v(4) − v(2))/(4 − 2)
+- Total distance = |displacement 0→4/3 s| + |displacement 4/3 s→3 s|
+
+### Worked examples (Illustration 4.17 completed)
+- (a) t(4 − 3t) = 0 ⇒ t = 0 or t = 4/3 s. At t = 0, d²x/dt² = 4 (positive, minimum); at t = 4/3 s, d²x/dt² = 4 − 8 = −4 (negative, maximum). x_max = 2(4/3)² − (4/3)³ = **32/27 m at t = 4/3 s**.
+- (b) v > 0 for t > 0 and t < 4/3 s; a > 0 for t < 2/3 s. From t = 0 to 2/3 s, v and a same direction — speed increases; from t = 2/3 s onward a is negative — v decreases to zero at t = 4/3 s, then particle moves in −x. (Diagram: positions x = 16/27 m at t = 2/3 s, x = 32/27 m at t = 4/3 s, t = 3 s marked with v, a arrows.)
+- (c) Total distance = |x(4/3) − x(0)| + |x(3) − x(4/3)| = 16/9(2 − 4/3) + |9(2−3) − 16/9(2 − 4/3)| = **307/27 m**.
+- (d) Displacement in first 4 s: Δx = [2(4)² − 4³] − [0] = **−32 m**.
+- (e) Average speed (first 3 s) = 307/(27×3) = **307/81 m/s**; Average velocity = [2(3)² − 3³ − 0]/3 = **−3 m/s**.
+- (f) a = dv/dt = 4 − 6t; at t = 4/3 s: a = 4 − 6(4/3) = **−4 m/s²**.
+- (g) Average acceleration (2 s → 4 s) = {[4(4) − 3(4)²] − [4(2) − 3(2)²]}/2 = **−14 m/s²**.
+
+### Practice-question archetypes (Concept Application Exercise 4.1)
+1. Two cars same direction; car A's velocity exceeds car B's — does that mean A's acceleration is greater? Explain.
+2. Yes/No conceptual:
+   (a) Object moving north can have acceleration south?
+   (b) Object can reverse motion direction under constant acceleration?
+   (c) Object can reverse acceleration direction while continuing same direction?
+   (d) Average speed is magnitude of average velocity?
+   (e) At any instant, directions of change in velocity and acceleration are different?
+3. Can a body have:
+   (a) Zero instantaneous velocity yet accelerating?
+   (b) Zero average speed but non-zero average velocity?
+   (c) Negative acceleration yet speeding up?
+   (d) Magnitude of average velocity equal to average speed?
+4. Numerical: body moves at 100 m/s for 10 s, then 200 m/s for 20 s same direction; find average speed. (Fill in the blank.)
+
+### Graphs
+- Position/motion-strip diagram with v and a arrows at t = 0, 2/3 s, 4/3 s, 3 s.
+
+### Tables
+- None (exercise list only).
+
+===== /tmp/kin1-vlm-3.json =====
+I can only see one image in what was provided — the page numbered **4.11 (Kinematics I)**, which appears to be the first of your set (p-13). The other pages (p-14 to p-18) did not come through, so please re-upload them for transcription. Here is the complete transcription of the page I can see:
+
+---
+
+## PAGE p-13 (textbook page 4.11, Kinematics I)
+
+### Section headings
+- (Left column: continuation of a practice exercise — Questions 5–11, with an ANSWERS box)
+- **MOTION IN A STRAIGHT LINE**
+- **FORMULAE FOR UNIFORMLY ACCELERATED MOTION IN A STRAIGHT LINE**
+
+### Key definitions and concepts
+- **Motion in a straight line:** Only two possible directions exist for acceleration, velocity, and displacement, so vector symbols are unnecessary; quantities (s, v, a) are treated as "algebraic scalars," using plus (+) and minus (−) for direction. Quantities directed along the positive s-axis are written +a, +v, +s; along the negative s-axis, −a, −v, −s.
+- **Constant (uniform) acceleration:** Acceleration is said to be constant when both the magnitude and direction of acceleration remain constant.
+- **One-dimensional motion condition:** There will be one-dimensional motion if initial velocity and acceleration are parallel or anti-parallel to each other.
+
+### Formulae
+- No new formulas beyond the sign-convention rules above on this page (formulae for uniformly accelerated motion are introduced but listed on the following page).
+
+### Figures / graphs
+- Three panel figures with a car on an x-axis showing velocity vector v and acceleration vector a:
+  1. v and a both point right (positive) → car is **speeding up** (a in direction of v).
+  2. v points right (positive), a points left (negative) → car is **decelerating** (a opposite to v).
+  3. v points left (negative), a points right (positive) → car is **decelerating** (a opposite to v).
+- Each panel includes a −| + direction strip.
+- No x–t, v–t, or a–t graphs on this page.
+
+### Tables
+- None.
+
+### Practice questions (Exercise continuation, Q5–11)
+- **Q5:** Body moves south 10 s at 10 m/s, then east 10 s at 20 m/s. Fill in: magnitude of average velocity ___, average speed ___, total displacement ___.
+- **Q6:** Particle starts at A on a circle (120° arc to C, then to B with a right angle at center O), speeds s, 2s, 3s on the three segments — find average speed.
+- **Q7:** Straight-line motion: half the distance at 3 m/s; other half covered in two equal time intervals at 4.5 m/s and 7.5 m/s. Find average speed.
+- **Q8:** Car at constant speed on circular track, radius 200 m, 62.8 s per lap. Find average velocity and average speed per lap.
+- **Q9:** Athlete swims 50 m pool in 20 s, returns in 22 s. Average velocity for (a) first half, (b) second half, (c) round trip.
+- **Q10:** Move +x by 10 m, back 4 m, repeated 4 times in 10 minutes. Find (a) total distance and displacement, (b) average speed and velocity.
+- **Q11:** Student travels at 12 km/h, arrives 3 min late; next day at 13 km/h arrives 3 min early. Find house–school distance.
+
+### Answers table (ANSWERS)
+1. No
+2. (a) Yes (b) Yes (c) Yes (d) No (e) No
+3. (a) Yes (b) No (c) Yes (d) Yes
+4. 500/3 ms⁻¹
+5. (1) 5√5 ms⁻¹ (2) 15 m s⁻¹ (3) 100√5 m
+6. 1.8 s  7. 4 m s⁻¹
+8. Average velocity zero; Average speed = 20 m s⁻¹
+9. (a) 2.5 m s⁻¹ (b) 2.27 m s⁻¹ (c) v_av is zero for round trip
+10. (a)(i) 56 m (ii) +24 m; (b)(i) 5.6 m/minute (ii) +2.4 m/minute
+11. 15.6 km
+
+### Worked examples
+- None on this page (it contains only exercise questions, answers, and concept exposition).
+
+---
+
+**Note:** Only one page image was received. Please send the remaining pages (p-14 through p-18) and I will transcribe each in the same format.
+
+===== /tmp/kin1-vlm-3b.json =====
+# Page p-14 (textbook page 4.12, Mechanics I)
+
+## (1) Section headings
+- Table: "Situation / Kinematic equation" (summary of the three equations of motion with pictorial situations)
+- **DISPLACEMENT OF A PARTICLE IN NTH SECOND OF ITS MOTION IN UNIFORMLY ACCELERATED MOTION**
+- Important Points (box)
+- ILLUSTRATION 4.18
+
+## (2) Key definitions and formulae
+- v = u + a·t (velocity at time t, constant a)
+- x = x₀ + u·t + ½at² (position at time t, from x = x₀); d = ut + ½at²
+- v² = u² + 2a·Δx (velocity–displacement relation)
+- Δx = ((u+v)/2)·t = [(v_initial + v_final)/2] × Δt
+- Average velocity = (v_initial + v_final)/2
+- Displacement in nth second: EF = AF − AE; AF = un + ½an²; AE = u(n−1) + ½a(n−1)²
+- **D_n = u + (a/2)(2n − 1)**
+- Important points: D_n = distance only if motion is along a straight line without turning back; if the particle reverses direction during the nth second, distance ≠ displacement and the nth-second formula cannot be used.
+
+## (3) Worked-example structures
+- **Illustration 4.18** (stated, solved on next page): particle with uniform acceleration A→B, velocities v₁ and v₂ at A and B; C is midpoint; find velocity at C. (Diagram: A—C—B, distance x.)
+
+## (4) Graph types / figures
+- Four nearly identical 3D diagrams of a ball on a track moving along the x-axis (at t = 0 and at time t), each labelled with u, a, v, x₀, Δx, flag marker — illustrating each of the three kinematic equations plus average velocity.
+- Dot-interval diagram of positions A, B, C, D, E, F at t = 0, 1, 2, … (n−2), (n−1), n s, with callouts "Displacement in (n−1)th seconds" and "Displacement in nth seconds."
+- Dot-density motion diagram for the case where the particle's velocity becomes zero (turning point) at t = n s, showing x_(n−1)sec = x_n sec = x_t.
+
+## (5) Tables
+- Two-column table "Situation | Kinematic equation" with four rows (v = u + at; x = x₀ + ut + ½at²; v² = u² + 2aΔx; Δx = ((u+v)/2)t and average velocity).
+
+## (6) Question archetypes
+- Derive/apply displacement in the nth second; find velocity at the midpoint of a uniformly accelerated segment; identify when nth-second formula fails (turning point).
+
+---
+
+# Page p-15 (textbook page 4.13, Kinematics I)
+
+## (1) Section headings
+- Sol. (continuation of Illustration 4.18)
+- Important Points (segmented-motion box)
+- ILLUSTRATION 4.19, 4.20, 4.21, 4.22
+
+## (2) Key definitions and formulae
+- v² − u² = 2as applied to each half-segment: v² − v₁² = ax and v₂² − v² = ax ⇒ **v = √((v₁² + v₂²)/2)** (velocity at midpoint)
+- Important point: in segmented motion, the final velocity of one segment is the initial velocity of the next.
+
+## (3) Worked-example structures with key numbers/answers
+- **Ill. 4.18 (Sol.)**: algebra above; result v = √((v₁²+v₂²)/2).
+- **Ill. 4.19**: man loses 20% of velocity after 108 m; prove he cannot run more than 192 m further. Given (0.8u)² = u² + 2a(108) ⇒ a = −u²/600; then 0 = (0.8u)² + 2ax ⇒ x = 0.64 × 300 = **192 m**.
+- **Ill. 4.20**: trains P and Q at 20 m/s; P accelerates at 1 m/s²; after 50 s P crosses Q's engine; each train 400 m. S_P = 20×50 + ½×1×50² = **2250 m**; S_Q = 20×50 = **1000 m**; x + 800 = 1250 ⇒ **x = 450 m** initial gap.
+- **Ill. 4.21**: u = 5 m/s, a = −2 m/s². (a) 0 = 5 − 2t ⇒ **t = 2.5 s**. (b) second second: x_n = u + (a/2)(2n−1) = 5 − 1 = wait — book: 5 − (2/2)[2(2)−1] = **2 m**. (c) third second: formula gives 0 (invalid, since motion stops at t = 2.5 s); split 2 s ≤ t ≤ 2.5 s and 2.5 s ≤ t ≤ 3 s; x_2.5 = u²/2a = 25/4 = **6.25 m**; x₃ = x₂ = 5(2) + ½(−2)(2)² = **6 m**; distance in third second = (6.25−6) + (6.25−6) = **0.5 m**.
+- **Ill. 4.22** (stated, solved on next page): car race — A takes t s less than B, finishes with velocity v more than B; both start from rest with accelerations a₁, a₂; show v = √(a₁a₂)·t.
+
+## (4) Graph types / figures
+- Car diagram A→B→C on x-axis showing segments I, II with velocities v₁, v₂, v₃ (segmented motion concept).
+- Dot-density motion diagrams (like p-14) for Illustration 4.21: t = 2 s, 2.5 s, 3 s markers, a = 2 m/s opposite u = 5 m/s, showing x₂sec = x₃sec and x_2.5sec.
+
+## (5) Tables
+- None (only boxed illustrations).
+
+## (6) Question archetypes
+- Midpoint-velocity proof; percent velocity loss with uniform retardation (max further distance); two trains overtaking with initial separation + train lengths; deceleration to rest, distances in nth second near turning point; race proof v = √(a₁a₂)·t.
+
+---
+
+# Page p-16 (textbook page 4.14, Mechanics I)
+
+## (1) Section headings
+- Sol. (continuation of Illustration 4.22)
+- Important Points (box)
+- **CONCEPT APPLICATION EXERCISE 4.2**
+- ANSWERS
+
+## (2) Key definitions and formulae
+- From rest: v = √(2as); s = ½at² ⇒ t = √(2s/a)
+- Car A: v + u = √(2a₁s), T − t = √(2s/a₁); Car B: u = √(2a₂s), T = √(2s/a₂); dividing ⇒ **v = √(a₁a₂)·t**
+- Important points:
+  - From rest with uniform a: s ∝ t²; distances in 1, 2, 3 s in ratio 1 : 4 : 9.
+  - Distance in nth second s_n ∝ (2n − 1); ratios for I, II, III seconds: 1 : 3 : 5.
+  - Braking: 0 = u² − 2as ⇒ s = u²/2a ⇒ s ∝ u²; if u becomes n times, stopping distance becomes n² times.
+
+## (3) Worked-example structure
+- **Ill. 4.22 (Sol.)**: eliminate u and T from the two cars' equations to get v = √(2a₁s) − √(2a₂s) and t = √(2s/a₂) − √(2s/a₁); dividing gives **v = √(a₁a₂)·t**.
+
+## (4) Graph types / figures
+- None on this page (text and exercise only).
+
+## (5) Tables
+- ANSWERS block listing: 1. u + ½at  2. 24 m  3. 25 m  4. (a) 10 s, 5 m s⁻² (b) 1 m s⁻², 550 m (c) 180 m  5. 16 m  6. 2 m s⁻², 10 s  7. 0.8 m s⁻², −0.5 m s⁻², 86 s  8. 35 m  9. u = 7 m s⁻¹, a = 4 m s⁻²  10. 10√33 − 50 s  11. β/α
+
+## (6) Question archetypes (Exercise 4.2, Q1–11)
+1. Average velocity in first t seconds (u, a given).
+2. Two cars racing (4 m/s, 2 m/s; a = 1 m/s² each) finishing together — find path length.
+3. Car at 54 km/h, 400 m from check post, brakes (0.3 m/s²) — distance from post 2 min later.
+4. Car from rest to 50 m/s over 250 m: (a) a and t; (b) increased acceleration to 60 m/s in 10 s; (c) braking distance to stop in 6 s.
+5. 200 m train from rest, a = 4 cm/s²; headlight at t = 60 s, tail light at t = 120 s — distance between events for platform observer.
+6. 108 km/h reduced to 36 km/h over 200 m — retardation and time.
+7. Three-phase motion (accelerate 10 s to 8 m/s, constant velocity, stop in 64 m; total 584 m) — find a, retardation, total time.
+8. 10 m in 2nd second, 25 m in 5th second — distance in 7th second.
+9. 25 m in 5th second, 33 m in 7th — find u and a.
+10. Two 100 m trains, opposite directions, 50 & 40 km/h, accelerations 30 & 20 cm/s² — time to pass each other.
+11. Train accelerates at α for t₁ then retards at β for t₂ to rest — find t₁/t₂.
+
+===== /tmp/kin1-vlm-3c.json =====
+# Page 17 (textbook p. 4.15) — "Kinematics I"
+
+## (1) Section headings
+- **ONE-DIMENSIONAL MOTION IN A VERTICAL LINE (MOTION UNDER GRAVITY)**
+- **Important Points:** (boxed)
+- **ILLUSTRATION 4.23**
+
+## (2) Key definitions and formulae
+- **Free fall:** motion under gravitational attractive force only — includes rising bodies and momentarily-at-rest bodies at the highest point.
+- All bodies near earth's surface accelerate downward at **g = 9.81 m/s²** (approximated as **10 m/s²**).
+- **Sign convention:** upward = positive, downward = negative; displacement + if final position above initial; velocity + if upward; acceleration always **a = −g**.
+- Equations of motion (with a = −g):
+  - **v = u − gt**
+  - **s = ut − ½gt²**
+  - **v² = u² − 2gs**
+- Free-fall drop from rest: **t = √(2h/g)**, **v = √(2gh)**
+- Time of descent (t₁) = time of ascent (t₂) = **u/g**; total flight **T = t₁ + t₂ = 2u/g**
+- With air resistance (retardation a): ascent time **t₁ = u/(g+a)**, height **h = u²/[2(g+a)]**; descent: **h = ½(g−a)t₂²**, so **t₂ = u/√[(g+a)(g−a)]**; hence **t₂ > t₁**.
+
+## (3) Worked-example structures
+- **Illustration 4.23:** Ball thrown straight up from cliff edge at 20 m/s (case a) vs thrown straight down at 20 m/s (case b). Question: which strikes ground faster? Solution uses **time symmetry of free fall** — speed returning to launch point equals launch speed (20 m/s), same acceleration and displacement, so **both cases hit ground with the same speed**.
+
+## (4) Graphs/figures
+- Vertical arrow diagram showing positive (upward) vs negative (downward) direction convention.
+- Two pictorial diagrams of cliff with ball: Case (a) up-arrow 20 m/s, Case (b) down-arrow 20 m/s; plus a combined trajectory sketch showing dashed up-path and solid down-path.
+
+## (5) Tables
+- None.
+
+## (6) Question archetypes
+- Conceptual comparison (which lands faster/slower) exploiting free-fall symmetry.
+- Time-of-ascent vs time-of-descent with air resistance (algebraic proof t₂ > t₁).
+- Derive max height / total flight time from u and g.
+
+---
+
+# Page 18 (textbook p. 4.16) — "Mechanics I"
+
+## (1) Section headings
+- **ILLUSTRATION 4.24**
+- **ILLUSTRATION 4.25**
+
+## (2) Key definitions and formulae
+- Three phases of vertical toss: (i) upward, decreasing speed; (ii) at top, **v = 0** but **a = −10 m/s² still**; (iii) downward, increasing speed.
+- Equations used: **v² = v₀² + 2as**, **v = u + at**, **y = v₀t + ½at²**.
+- Acceleration vector is **constant** (−10 m/s²) throughout; not zero at the top.
+- Total up-down time = 2 × ascent time (symmetry); alternatively set net displacement y = 0 for entire trip.
+
+## (3) Worked-example structures
+- **Illustration 4.24:** Coin tossed at u = 5.0 m/s.
+  - (a) Max height: 0 = (5)² + 2(−10)y → **y = 1.25 m**
+  - (b) Total time: 0 = (+5)T + ½(−10)T² → **T = 1 s** (up time 0.5 s, doubled).
+- **Illustration 4.25:** Particle projected up at u = 10 m/s from top of building; strikes ground at t = 5 s. Using s = ut + ½at² with s = −H:
+  - s = (10)(5) + ½(−10)(5)² = 50 − 125 = −75 m → **H = 75 m**
+  - Notes: acceleration = −g always; displacement = −H.
+
+## (4) Graphs/figures
+- Coin-toss diagram: hand, v₀ = +5.00 m/s upward arrow, v = 0 at top, y-axis with +/− direction bar.
+- Building diagram: particle path A→B (top) →C (ground), u = 10 m/s, ā = −10 m/s², displacement s and height H labeled, +/− direction key.
+
+## (5) Tables
+- None.
+
+## (6) Question archetypes
+- Max height and total flight time of a tossed object.
+- Find building height from total fall time (displacement over whole trajectory).
+- Conceptual: is acceleration zero at the top? (No.)
+
+---
+
+# Page 19 (textbook p. 4.17) — "Kinematics I"
+
+## (1) Section headings
+- Continuation of **Illustration 4.25 solution** (net displacement, H = 75 m)
+- **ILLUSTRATION 4.26**
+- **ILLUSTRATION 4.27**
+
+## (2) Key definitions and formulae
+- **s = ut + ½at²** (vector form s = ut + ½at²), **v = u + at**, **v² = u² + 2as**
+- Average speed = total distance/total time; average velocity = Δy/Δt
+- For a ball passing a point P at times t₁ (up) and t₂ (down):
+  - **u = ½g(t₂ + t₁)** (speed of projection)
+  - **h = ½g t₁ t₂** (height of P)
+  - **v_P = ½g(t₂ − t₁)** (speed at P)
+  - **H_max = (g/8)(t₁ + t₂)²**
+  - **h′ = H_max − h = (g/8)(t₂ − t₁)²** (height above P)
+- Average velocity A→P (time t₁): **½ g t₂**; average velocity (time t₂ segment): **½ g t₁**; average speed over t₂ path: **g(t₁² + t₂²)/(4t₂)**
+
+## (3) Worked-example structures
+- **Illustration 4.26:** Ball projected up passes fixed point P at t₁ and t₂. Parts (a) height of P → h = ½gt₁t₂; (b) projection speed u = ½g(t₂+t₁); (c) velocity at P → v_P = ½g(t₂−t₁); (d) H_max = (g/8)(t₁+t₂)², h′ = (g/8)(t₂−t₁)²; (e) average speeds/velocities as above. Method: write h = ut₁ − ½gt₁² and h = ut₂ − ½gt₂², equate, solve.
+- **Illustration 4.27:** Two particles projected simultaneously upward, particle 1 from cliff top (v₁, height h), particle 2 from cliff base (v₂). Writing s₁ = v₁t − ½gt², s₂ = v₂t − ½gt², and s₂ − s₁ = h gives meeting time:
+  - **t = h/(v₂ − v₁)** (for collision above cliff top)
+- Continuation of 4.25: s = 50 − 125 = −75 m ⇒ **H = 75 m**.
+
+## (4) Graphs/figures
+- Vertical trajectory diagram for 4.26: point A (t = 0, speed u), point P crossed at t = t₁ (up) and t = t₂ (down), apex B.
+- Cliff diagram for 4.27: particle 1 launched at top (t = 0, v₁), particle 2 from bottom C (v₂), meeting/collision point labeled with s₁ and s₂ displacement arrows.
+- (Continuation figure: particle on building, a = −10 m/s², displacement −H.)
+
+## (5) Tables
+- None.
+
+## (6) Question archetypes
+- Two-pass timing problem (ball crosses a point at two different times → find u, h, H_max).
+- Average speed vs average velocity over asymmetric path segments.
+- Two-body simultaneous projection meeting/collision problem (relative-velocity shortcut t = h/(v₂−v₁)).
+
+===== /tmp/kin1-vlm-3d.json =====
+# Transcription & Structured Notes — Kinematics I (Mechanics I)
+
+---
+
+## PAGE 20 (Section 4.18, "Mechanics I")
+
+### 1. Section headings
+- Continuation of particle-collision discussion: **(b)** collision between top and bottom of cliff; **(c)** collision below the bottom of the cliff (ditch at base)
+- **ILLUSTRATION 4.28** (boxed problem)
+- **ILLUSTRATION 4.29**
+- **ILLUSTRATION 4.30**
+
+### 2. Key definitions and formulae
+- Position–time relation: s = ut + (1/2)at²
+- Case (b): particle 1: −s₁ = v₁t − (1/2)gt² → s₁ = (1/2)gt² − v₁t …(i)
+- Particle 2: s₂ = v₂t − (1/2)gt² …(ii); s₁ + s₂ = h …(iii)
+- Result: **t = h / (v₂ − v₁)**
+- Case (c): s₁ − s₂ = h, same substitution → **t = h / (v₂ − v₁)**
+- Illustration 4.28 solution: −h = u₀t₁ − (1/2)gt₁² …(i); −h = −u₀t₂ − (1/2)gt₂² …(ii); subtracting → u₀ = (1/2)g(t₁ − t₂) …(iii); combining gives h = (1/2)g t₁t₂ …(iv); free fall: h = (1/2)gt² …(v); combining (iv), (v): **t = √(t₁t₂)**
+- Illustration 4.29: v = u − gt₁ …(i); −v = u − gt₂ …(ii); result **t₂ − t₁ = 2v/g = 2(u/g − t₁)**
+
+### 3. Worked-example structures
+- **Ill. 4.28** (stated, solved on facing column): Body thrown up from tower top A reaches ground in t₁; thrown down with same speed reaches in t₂; free-fall time t. Structure: three kinematic equations for the same height h, eliminate u₀, get t = √(t₁t₂).
+- **Ill. 4.29**: Body projected up with u passes a point at t₁; find when it passes again on return. Structure: symmetric-velocity argument; answer t₂ − t₁ = 2(u/g − t₁).
+- **Ill. 4.30** (stated, solved next page): From A, 80 m above ground, particle projected up at 29.4 m/s; 5 s later another dropped from B, 34.3 m below A; find when/where one overtakes the other; g = 9.8 m/s².
+
+### 4. Graphs/figures
+- Two cliff diagrams with vectors v₁, v₂, heights s₁, s₂, "Point of collision" markers (no graphs; schematic displacement diagrams)
+- Tower illustration showing three trajectories (up, down, free fall) with times t₁, t₂, t
+
+### 5. Tables
+- None
+
+### 6. Question archetypes
+- Two-body vertical motion collision timing (collision above/below launch level)
+- Same-height, three-scenario projection comparison (t = √(t₁t₂))
+- Return-time at a point on vertical projection
+- Overtaking problem with staggered release times
+
+---
+
+## PAGE 21 (Section 4.19, "Kinematics I")
+
+### 1. Section headings
+- **Sol.** (continuation of Ill. 4.30)
+- **ILLUSTRATION 4.31**
+- **MOTION UPON AN INCLINED PLANE** (major section)
+- **ILLUSTRATION 4.32**
+
+### 2. Key definitions and formulae
+- Ill. 4.30 solution: For A: −(h + 34.3) = 29.4t − (1/2)gt²; For B: −h = −(1/2)g(t − 5)²; subtracting → 7 = −6t + (2t − 5)5 → **t = 8 s**; h = (1/2)(9.8)(8 − 5)² = **44.1 m**; H = 80 − 34.3 = 45.7 m; **h₁ = 45.7 − 44.1 = 1.6 m**
+- Definition: inclined plane = plane inclined to horizontal at definite angle; angle of inclination; **line of greatest slope** (line AB) — a free body always moves along it
+- Inclination "l in n": vertical rise of l for every n units along plane; sin θ = l/n (usually l = 1)
+- Ill. 4.31: packet dropped from balloon rising with acceleration a after time t₀; balloon velocity v = at₀, height y₀ = (1/2)at₀²; packet: s = ut − (1/2)gt² → gt² − 2at₀t − at₀² = 0; **t = (at₀/g)[1 + √(1 + g/a)]**
+- Ill. 4.32(a): sliding particle: v₁² = 2(g sin θ)s = 2g(h/s)s = 2gh → **v₁ = √(2gh)**; free fall: v₂ = √(2gh); hence equal
+- Ill. 4.32(b): s = (1/2)(g sin θ)t²
+
+### 3. Worked-example structures
+- **Ill. 4.30** (solved): two simultaneous equations, eliminate, t = 8 s, overtake point 1.6 m above ground.
+- **Ill. 4.31** (stated + solved): balloon + dropped packet; quadratic in t; answer with radical form.
+- **Ill. 4.32** (stated + solved): (a) prove sliding velocity = free-fall velocity over same height; (b) find sliding time — derivation continues to next page.
+
+### 4. Graphs/figures
+- Vertical motion diagram: A (u = 29.4 m/s), B, C levels, distances 80 m, 34.3 m, h, h₁, H, t
+- Balloon diagram: height y₀ = (1/2)at₀², velocity at₀
+- Inclined-plane 3D figure: horizontal plane MNST cut by inclined plane MNOP, angle θ at M; line of greatest slope
+- Figure (b): resolution of g into g sin θ (along plane) and g cos θ (perpendicular) on incline AB, with A, B, C triangle
+- Simple inclined-triangle diagram (C to A, distance s, height h, base B)
+
+### 5. Tables
+- None
+
+### 6. Question archetypes
+- Staggered-release overtaking (two bodies, offset times/positions)
+- Balloon (accelerating frame) packet-drop timing
+- Equivalence of sliding and free-fall speeds (energy-free kinematic proof)
+- Sliding time down an incline
+
+---
+
+## PAGE 22 (Section 4.20, "Mechanics I")
+
+### 1. Section headings
+- Continuation of Ill. 4.32 solution
+- **MOTION ALONG OTHER SLOPE LINES**
+- **ILLUSTRATION 4.33**
+- **CONCEPT APPLICATION EXERCISE 4.3**
+
+### 2. Key definitions and formulae
+- Sliding time (line of greatest slope): t² = 2s/(g sin θ) = 2h/(g sin²θ) → **t = √(2h/g) cosec θ**; t decreases as θ increases (cosec decreasing in first quadrant)
+- Other slope line BD at angle α to greatest slope: component of acceleration = g sin θ cos α; BD = AB sec α; AB = h cosec θ; s = h cosec θ sec α
+- t² = (2h/g)cosec²θ sec²α → **t = (√(2h/g) cosec θ)·sec α**; since sec α > 1 (0 < α < 90°): **t > √(2h/g) cosec θ**
+- Conclusion: line of greatest slope = **line of quickest descent**
+- Ill. 4.33: Ball 1 (released from top): u₁ = 0, a = g sin θ = g(h/l), s = l/2 → v = √(gh) …(i); v = g(h/l)t → t = l/√(gh) …(ii)
+- Ball 2 (projected from foot): a = −g(h/l); v₂² = u₂² − 2(g h/l)(l/2) …(iii); v₂ = u₂ − (g h/l)(l/√(gh)) …(iv); solving: **u₂ = √(gh), v₂ = 0**; ball 2 thrown at √(gh) and arrives at meeting point with zero velocity; ball 1 arrives with velocity √(gh)
+
+### 3. Worked-example structures
+- **Ill. 4.33** (stated + solved): Ball 1 released from top of smooth incline, ball 2 projected from foot simultaneously, meet halfway. Find (a) projection velocity, (b) velocities at meeting. Structure: two kinematic chains with common meeting time; answers u₂ = √(gh), meeting velocities √(gh) and 0.
+
+### 4. Graphs/figures
+- 3D inclined-plane figure: greatest slope AB with g sin θ along it, oblique line BD at angle α, height h, points M, A, C, D
+- Incline diagram for Ill. 4.33: length l, height h, angle θ, two balls
+
+### 5. Tables
+- None (Exercise 4.3 is a numbered list)
+
+### 6. Question archetypes (Concept Application Exercise 4.3)
+1. **(a)** True/false: (i) ball up takes more time going up than down; (ii) from rest, 25 m in third second of fall; (iii) packet from rising balloon moves up then down (ground observer); (iv) all bodies fall at same rate without air resistance.
+   **(b)** Fill in blanks: (i) at highest point of vertical throw (velocity/acceleration zero?); (ii) with air drag, ascent vs descent time greater?; (iii) upward flight — first half vs second half time?
+2. Ball thrown up reaches 20 m max height: find (a) initial velocity, (b) time to highest point, (c) velocity just before hitting ground, (d) displacement between 0.5 s and 2.5 s, (e) time(s) at 15 m.
+3. Body projected up smooth incline at 20 m/s, just reaches top in 4 s: find inclination and height.
+4. Ball dropped from elevator at 200 m altitude: time to reach ground if elevator is (continues, presumably at rest / moving up / down).
+
+===== /tmp/kin1-vlm-3e.json =====
+# Page 23 (Textbook p. 4.21) — Kinematics I
+
+## (1) Section headings
+- (Continuation of) Exercise problems (numbered 4–12 with answers box)
+- **RELATIVE MOTION IN ONE DIMENSION** (new section begins mid-page)
+
+## (2) Key definitions and formulae
+- Elevator figure: three cases with u = 0, u = 10 m/s (up), u = 10 m/s (down), over 200 m height.
+- Relative displacement: **x⃗_BA = x⃗_B − x⃗_A** …(i)
+- Concept: same object's motion appears different to different observers → need for relative velocity. Particles A and B with velocities v_A, v_B and accelerations a_A, a_B; positions x_A, x_B from origin O.
+
+## (3) Worked examples
+None on this page (exercise problems only). Key problems:
+- **Q5:** Balloon rises from rest with acceleration g/8; stone dropped at height H → time to ground. **Ans: 2√(H/g)**
+- **Q6:** Parachutist falls 50 m freely, then decelerates at 2 m/s², lands at 3 m/s. **Ans: 293 m**
+- **Q7:** Ball dropped from height h covers h/2 in last second → time in air. **Ans: 2 + √2 s**
+- **Q8:** Drop flower from 46.0 m roof on professor (1.80 m tall, walking at 1.20 m/s, g = 9.8 m/s²) → where should professor be? **Ans: 3.60 m**
+- **Q9:** Two particles released from A (incline, angle θ, height h) and D (height H); find H for collision. **Ans: (h/4sin²θ)(2 + sinθ)²**
+- **Q10:** Ball thrown up; velocity at h below launch = 2× velocity at h above launch → max height. **Ans: H = (5/3)h**
+- **Q11:** Ball thrown up at 25 m/s; another dropped from 15 m building; when same height? **Ans: 0.60 s**
+- **Q12:** Keys thrown up, caught at time t at height h → (a) u = h/t + gt/2, (b) v = h/t − gt/2
+- **Answers box** for Q1–Q4: e.g., Q2: (a) 20 m/s (b) 2 s (c) 20 m/s (d) 10 m (e) 1 s, 3 s; Q3: 30°, 20 m; Q4: √40 s, 1+√41 s, −1+√41 s.
+
+## (4) Graph types
+- **Three-panel elevator diagram** (a, b, c): illustrates relative motion / velocity observed from different frames.
+- **Building/professor diagram**: 46 m building, 1.8 m tall person walking at 1.2 m/s (Q8).
+- **Incline diagram**: incline at angle θ, height h, horizontal run h, point D at height H (Q9).
+- **Coordinate diagram (x–y axes)**: particles A and B with velocities v_A, v_B and positions x_A, x_B — introduces relative motion formalism.
+
+## (5) Tables
+None (ANSWERS box is a list, not a table).
+
+## (6) Question archetypes
+- Relative observation from moving elevator
+- Balloon + dropped stone (two-stage free fall)
+- Parachutist two-phase motion (free fall then deceleration)
+- "Last second" distance problems
+- Dropping object on moving target
+- Collision of two released particles (incline + vertical drop)
+- thrown ball with velocity ratio condition
+- Two-body meeting (thrown up vs dropped)
+- Ball toss catch (find u and v from h, t)
+
+---
+
+# Page 24 (Textbook p. 4.22) — Mechanics I
+
+## (1) Section headings
+- **Relative velocity / acceleration definitions** (continuation)
+- **VELOCITY OF APPROACH/SEPARATION**
+- Note box: Problem-solving tips for relative velocity
+- **ILLUSTRATION 4.34** (flatcar & scooter)
+- **ILLUSTRATION 4.35** (trains & monkey)
+
+## (2) Key definitions and formulae
+- Relative velocity: **v⃗_BA = v⃗_B − v⃗_A** …(ii)
+- Relative acceleration: **a⃗_BA = a⃗_B − a⃗_A**
+- Modified equations of motion (relative quantities):
+  - v⃗_rel = u⃗_rel + a⃗_rel t
+  - x⃗_rel = u⃗_rel t + ½ a⃗_rel t²
+  - v²_rel − u²_rel = 2 a_rel x_rel
+- **v⃗_Object,Observer = v⃗_Object − v⃗_Observer**, or v⃗_rel = v⃗_Object − v⃗_Observer
+- **Velocity of approach/separation:** component of relative velocity along line joining particles; separation decreasing → approach; increasing → separation. In 1D, it equals magnitude of relative velocity.
+- **Note:** all velocities are relative; unspecified "velocity of A" means w.r.t. ground.
+
+## (3) Worked examples (illustration structures)
+
+**Illustration 4.34 — Flatcar & scooter**
+- Flatcar moves right at 15 m/s; scooter's velocity relative to car = 10 m/s.
+- Case (a): scooter moves right (same direction): v_scooter = 10 + 15 = **25 m/s right**
+- Case (b): scooter moves left: v_scooter = −10 + 15 = **5 m/s right**
+
+**Illustration 4.35 — Trains & monkey**
+- Train A: 54 km/h north (= 15 m/s); Train B: 90 km/h south (= −25 m/s); monkey runs on A against motion at 18 km/h w.r.t. A (= −5 m/s).
+- (a) Ground observer: v_Monkey = −5 + 15 = **10 m/s (north)**
+- (b) Observer in train B: v_Monkey,B = v_Monkey − v_B = 10 − (−25) = 35 m/s north (implied continuation)
+
+## (4) Graph types / diagrams
+- **Two-panel illustration (Case a, Case b):** observer on ground, scooter (10 m/s) on flatcar (15 m/s), arrows show direction reversal — illustrates velocity addition vs subtraction in relative motion.
+- Coordinate setup (car + observers O₁, O) continues conceptually from previous page.
+
+## (5) Tables
+None.
+
+## (6) Question archetypes
+- Velocity chain: v_object,ground = v_object,vehicle + v_vehicle,ground (same/opposite directions)
+- Observer-on-train relative velocity conversions (km/h → m/s with ×5/18)
+- Monkey/person running on moving train as seen from ground and from another train
+- River/boat/wind frame ambiguity (tipped in problem-solving notes: man walking on train, bullet fired from gun on truck)
+- Velocity of approach/separation of two moving bodies

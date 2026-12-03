@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-03 (run 14 done)",
+  "updated": "2026-12-04 (run 15 done)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
     "chapter": 4,
-    "lessonId": "fm-equivalent-fractions-simplification",
-    "lessonTitle": "Equivalent Fractions and Simplification",
+    "lessonId": "fm-comparing-fractions",
+    "lessonTitle": "Comparing Fractions",
     "status": "pending",
-    "statusNote": "run 15 target; the queue still carries only the old fire-2 (2026-11-12) audit for this lesson — this lane's three-pass enrichment has NOT touched it yet (runs 1-3 re-walked similarly-marked lessons)"
+    "statusNote": "run 16 target; lesson 4.3 sits directly after run 15's lesson in ch-04.ts"
   },
   "order": [
     {
@@ -54,8 +54,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 3,
-  "styleCursorNote": "run 14 shipped slot 2 (soft storybook watercolor scene) for fm-idea-of-a-fraction — Egyptian-scribe scene (blank papyrus), 5/5 VLM PASS on attempt 6 after 5 rejects across 2 scene families (dinner-table chapati scene x4: child counts + pizza-prior cut failures; scribe x1: papyrus pseudo-script, re-prompted to a blank papyrus); the cursor advances per lesson, so run 15 for fm-equivalent-fractions-simplification uses slot 3 (isometric miniature diorama).",
+  "styleCursor": 4,
+  "styleCursorNote": "run 15 attempted slot 3 (isometric miniature diorama) for fm-equivalent-fractions-simplification and SKIPPED the raster after 6 rejects across 4 scene families (the generator cannot draw flush equal-length rows with different equal-block counts — the exact invariant the lesson teaches; see SOURCE_LOG run-15 section); the cursor advances per lesson regardless (run-11 precedent), so run 16 for fm-comparing-fractions uses slot 4 (paper-cut layered collage).",
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
     "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
@@ -69,10 +69,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-idea-of-a-fraction",
-    "date": "2026-12-03",
-    "run": "figures lane run 14 (job 557902 fire, 15:35 IST slot; step-0 pull: local aa826f8 already == origin/main, no-op)",
-    "summary": "Pass A: body 2/2 re-audited (two-panel number line + Egyptian bar) — DOM 0 + VLM light+dark PASS, no fixes (fourth consecutive clean Pass A; one cosmetic no-bracket note on the third span, logged). Pass B: raster ADDED on attempt 6 — soft storybook watercolor Egyptian-scribe scene (slot 2), 5/5 VLM PASS after 5 rejects across 2 scene families (dinner-table x4 — child counts + pizza-prior quarter-cut failures; scribe x1 — papyrus pseudo-script, re-prompted to a blank papyrus), webp q88 227 KB, kind:'image' embed after the Rhind callout. Pass C: six solution SVGs — L2Q1 wardrobe bins (4/15 < 3/11 proper; 8/8 = 9/9 = 1 frontier; 13/6 < 11/3 = 3 2/3 < 15/4 = 3 3/4 improper); L2Q2 fifths line (17 = 3 × 5 + 2 → 17/5 = 3 2/5, algorithm box); L3Q1 shares of 84 (4 × 21, take 3 → 63); L3Q2 five bars of six cells (5 × 6 = 30 pieces of 1/6); L4Q2 20-cell Egyptian bar (1/4 + 1/20 = 5/20 + 1/20 = 6/20 = 3/10); L5Q1 mediant squeeze (3/7 < 7/16 < 11/25 < 4/9 in the 0.42–0.45 window; brackets 1/63 ≈ 0.0159 → 1/225 ≈ 0.0044); every value code-verified (scripts/verify-fm-41-figures.py, 47 checks ALL OK); L1Q1/L1Q2/L4Q1/L6Q1 skipped deliberately. Fixes: shares bar viewBox re-seat + label rewording (VLM dark clip + glyph misreads), grid 1/6 label re-seated above the first cell — both re-audited to light+dark PASS. Gates: tsc 0 FM (338 pre-existing other-lane), lint 0, pack verify PASS (run 3× — the routes serve the content DB, lib:pack required after each edit batch), route 200, KaTeX 0 (226 nodes), DOM 0 all 8 expanded, VLM light 8/8 + dark 8/8, E2E ALL PASS 1280+390 (quiz 5/5 intended 1/2/0/3/1, 10 solutions expand, raster naturalWidth > 0, 0 console errors). Ops: dev server died twice — scripts/dev-restart-warm.sh prologue written and used for every server-needing batch. Ledgers: audit +10, SOURCE_LOG run-14 (six-prompt provenance), queue entry refreshed to 2026-12-03, WORK_INVENTORY regenerated, PROGRESS date current, DETAILED_LOG row, pointer → 4.2 styleCursor 3."
+    "lessonId": "fm-equivalent-fractions-simplification",
+    "date": "2026-12-04",
+    "run": "figures lane run 15 (job 557902 fire, 03:35 IST slot; step-0 pull: clean ff e346b23..d31cc84, 14 commits)",
+    "summary": "Pass A: body 2/2 re-audited (three-rulers bar + cross-mult 18-piece ruler) — DOM 0 + VLM light+dark PASS, no fixes (fifth consecutive clean Pass A). Pass B: raster SKIPPED after 6 rejects across 4 scene families (workshop slats x2, tailor ribbons, fraction wall x2, chocolate bars; internet candidates were text-baked product ads) — no raster ships, cursor still advances per run-11 precedent. Pass C: 6 solution SVGs — L1Q1 raising ladder (5/10/15/35-cell bars, 2/4/6/14 shaded, one dashed mark, rungs reworded '2/5 raised by k' after the dark VLM read the chain sequentially); L2Q2 two-routes panel (stepwise /2 /2 /3 vs one-step /12, retitled 'lowest-terms name'); L3Q1 recipe bars (3/8 -> 6/8 -> 3/4 dashed at the shared mark; caption reworded to 'multiplying rule with k = 2'); L4Q2 additive-trap line + 888/900 licence cards (dots at 173.33/187.30 px; card sub-captions 11->12px after a crop-resolution misread); L5Q1 96-piece ruler (teal 56/96 raised by 8, orange 60/96 raised by 12); L5Q2 Euclid ladder (275=1x231+44 -> 231=5x44+11 -> 44=4x11+0 -> HCF 11 -> 21/25); every value code-verified (scripts/verify-fm-42-figures.py, 64 checks ALL OK); L1Q2/L2Q1/L3Q2/L4Q1/L6Q1/L6Q2 skipped deliberately. Gates: tsc 0 src errors (283 pre-existing dld-ch03-wip, CS-lane-committed), lint 0 lane errors, pack verify PASS (x4), route 200, KaTeX 0, DOM 0 all 8 expanded, VLM 16/16, E2E quiz 5/5 intended 1/0/1/2/2, 12 solutions expand, 8 SVGs mounted, no overflow 1280+390, 0 console errors. Ops: scripts/dev-restart-warm.sh prologue written (sandbox reaps background processes between tool calls) + scripts/vlm-audit-oneline.sh helper. Ledgers: audit +10, SOURCE_LOG run-15 skip section, queue entry refreshed to 2026-12-04, WORK_INVENTORY regenerated, PROGRESS date current, DETAILED_LOG row, pointer -> fm-comparing-fractions styleCursor 4."
   },
   "history": [
     {
@@ -172,6 +172,13 @@
       "lesson": "fm-idea-of-a-fraction",
       "verdict": "done",
       "figures": "2 body re-audited (0 fixes — fourth clean Pass A) + 1 raster added (attempt 6 after 5 rejects across 2 scene families) + 6 solution SVGs added (2 fixed after VLM flags: shares-bar bottom seat + glyphs, grid 1/6 label)"
+    },
+    {
+      "run": 15,
+      "date": "2026-12-04",
+      "lesson": "fm-equivalent-fractions-simplification",
+      "verdict": "done",
+      "figures": "2 body re-audited (0 fixes — fifth clean Pass A) + raster SKIPPED per protocol (6 rejects across 4 scene families) + 6 solution SVGs added (4 VLM-driven rewording fixes, all re-audited to PASS)"
     }
   ]
 }

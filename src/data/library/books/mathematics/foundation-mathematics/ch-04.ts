@@ -1435,6 +1435,133 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{2}{5} = \\tfrac{4}{10} = \\tfrac{6}{15} = \\tfrac{14}{35}$ — three raisings by $2$, $3$ and $7$.',
                   ],
                   answer: '2/5 = 4/10 = 6/15 = 14/35',
+                  figures: [
+                    {
+                      caption:
+                        'The raising ladder of this solution. Starting from 2/5, each rung cuts every existing piece into the same number of equal sub-pieces — by 2, then 3, then 7 — so both parts multiply by the same whole number and the shaded stretch never moves off the dashed mark: 2/5 = 4/10 = 6/15 = 14/35, with the multipliers 2, 3 and 7 exactly as the solution computes them (4 ÷ 2 = 2, 15 ÷ 5 = 3, 14 ÷ 2 = 7).',
+                      svg: `<svg viewBox="0 0 760 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four bars of 5, 10, 15 and 35 cells with 2, 4, 6 and 14 shaded; each rung multiplies both parts by the same whole number and the shading ends at the same dashed mark, showing 2/5 = 4/10 = 6/15 = 14/35">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8">the family of 2/5 — three raisings of the multiplying rule</text>
+    <rect x="70" y="38" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g fill="#ea580c" opacity="0.15">
+      <rect x="70" y="38" width="124" height="44"/>
+      <rect x="194" y="38" width="124" height="44"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.7">
+      <line x1="194" y1="38" x2="194" y2="82"/>
+      <line x1="318" y1="38" x2="318" y2="82"/>
+      <line x1="442" y1="38" x2="442" y2="82"/>
+      <line x1="566" y1="38" x2="566" y2="82"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="64" font-weight="700">2/5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="103" font-size="12.5" opacity="0.85">2/5 raised by k = 2 — both parts × 2</text>
+    <rect x="70" y="124" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g fill="#ea580c" opacity="0.15">
+      <rect x="70" y="124" width="62" height="44"/>
+      <rect x="132" y="124" width="62" height="44"/>
+      <rect x="194" y="124" width="62" height="44"/>
+      <rect x="256" y="124" width="62" height="44"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.7">
+      <line x1="132" y1="124" x2="132" y2="168"/>
+      <line x1="194" y1="124" x2="194" y2="168"/>
+      <line x1="256" y1="124" x2="256" y2="168"/>
+      <line x1="318" y1="124" x2="318" y2="168"/>
+      <line x1="380" y1="124" x2="380" y2="168"/>
+      <line x1="442" y1="124" x2="442" y2="168"/>
+      <line x1="504" y1="124" x2="504" y2="168"/>
+      <line x1="566" y1="124" x2="566" y2="168"/>
+      <line x1="628" y1="124" x2="628" y2="168"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="150" font-weight="700">4/10</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="189" font-size="12.5" opacity="0.85">2/5 raised by k = 3 — both parts × 3</text>
+    <rect x="70" y="210" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g fill="#ea580c" opacity="0.15">
+      <rect x="70" y="210" width="41.33" height="44"/>
+      <rect x="111.33" y="210" width="41.33" height="44"/>
+      <rect x="152.67" y="210" width="41.33" height="44"/>
+      <rect x="194" y="210" width="41.33" height="44"/>
+      <rect x="235.33" y="210" width="41.33" height="44"/>
+      <rect x="276.67" y="210" width="41.33" height="44"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.7">
+      <line x1="111.33" y1="210" x2="111.33" y2="254"/>
+      <line x1="152.67" y1="210" x2="152.67" y2="254"/>
+      <line x1="194" y1="210" x2="194" y2="254"/>
+      <line x1="235.33" y1="210" x2="235.33" y2="254"/>
+      <line x1="276.67" y1="210" x2="276.67" y2="254"/>
+      <line x1="318" y1="210" x2="318" y2="254"/>
+      <line x1="359.33" y1="210" x2="359.33" y2="254"/>
+      <line x1="400.67" y1="210" x2="400.67" y2="254"/>
+      <line x1="442" y1="210" x2="442" y2="254"/>
+      <line x1="483.33" y1="210" x2="483.33" y2="254"/>
+      <line x1="524.67" y1="210" x2="524.67" y2="254"/>
+      <line x1="566" y1="210" x2="566" y2="254"/>
+      <line x1="607.33" y1="210" x2="607.33" y2="254"/>
+      <line x1="648.67" y1="210" x2="648.67" y2="254"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="236" font-weight="700">6/15</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="275" font-size="12.5" opacity="0.85">2/5 raised by k = 7 — both parts × 7</text>
+    <rect x="70" y="296" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g fill="#ea580c" opacity="0.15">
+      <rect x="70" y="296" width="17.71" height="44"/>
+      <rect x="87.71" y="296" width="17.71" height="44"/>
+      <rect x="105.43" y="296" width="17.71" height="44"/>
+      <rect x="123.14" y="296" width="17.71" height="44"/>
+      <rect x="140.86" y="296" width="17.71" height="44"/>
+      <rect x="158.57" y="296" width="17.71" height="44"/>
+      <rect x="176.29" y="296" width="17.71" height="44"/>
+      <rect x="194" y="296" width="17.71" height="44"/>
+      <rect x="211.71" y="296" width="17.71" height="44"/>
+      <rect x="229.43" y="296" width="17.71" height="44"/>
+      <rect x="247.14" y="296" width="17.71" height="44"/>
+      <rect x="264.86" y="296" width="17.71" height="44"/>
+      <rect x="282.57" y="296" width="17.71" height="44"/>
+      <rect x="300.29" y="296" width="17.71" height="44"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.5">
+      <line x1="87.71" y1="296" x2="87.71" y2="340"/>
+      <line x1="105.43" y1="296" x2="105.43" y2="340"/>
+      <line x1="123.14" y1="296" x2="123.14" y2="340"/>
+      <line x1="140.86" y1="296" x2="140.86" y2="340"/>
+      <line x1="158.57" y1="296" x2="158.57" y2="340"/>
+      <line x1="176.29" y1="296" x2="176.29" y2="340"/>
+      <line x1="194" y1="296" x2="194" y2="340"/>
+      <line x1="211.71" y1="296" x2="211.71" y2="340"/>
+      <line x1="229.43" y1="296" x2="229.43" y2="340"/>
+      <line x1="247.14" y1="296" x2="247.14" y2="340"/>
+      <line x1="264.86" y1="296" x2="264.86" y2="340"/>
+      <line x1="282.57" y1="296" x2="282.57" y2="340"/>
+      <line x1="300.29" y1="296" x2="300.29" y2="340"/>
+      <line x1="318" y1="296" x2="318" y2="340"/>
+      <line x1="335.71" y1="296" x2="335.71" y2="340"/>
+      <line x1="353.43" y1="296" x2="353.43" y2="340"/>
+      <line x1="371.14" y1="296" x2="371.14" y2="340"/>
+      <line x1="388.86" y1="296" x2="388.86" y2="340"/>
+      <line x1="406.57" y1="296" x2="406.57" y2="340"/>
+      <line x1="424.29" y1="296" x2="424.29" y2="340"/>
+      <line x1="442" y1="296" x2="442" y2="340"/>
+      <line x1="459.71" y1="296" x2="459.71" y2="340"/>
+      <line x1="477.43" y1="296" x2="477.43" y2="340"/>
+      <line x1="495.14" y1="296" x2="495.14" y2="340"/>
+      <line x1="512.86" y1="296" x2="512.86" y2="340"/>
+      <line x1="530.57" y1="296" x2="530.57" y2="340"/>
+      <line x1="548.29" y1="296" x2="548.29" y2="340"/>
+      <line x1="566" y1="296" x2="566" y2="340"/>
+      <line x1="583.71" y1="296" x2="583.71" y2="340"/>
+      <line x1="601.43" y1="296" x2="601.43" y2="340"/>
+      <line x1="619.14" y1="296" x2="619.14" y2="340"/>
+      <line x1="636.86" y1="296" x2="636.86" y2="340"/>
+      <line x1="654.57" y1="296" x2="654.57" y2="340"/>
+      <line x1="672.29" y1="296" x2="672.29" y2="340"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="322" font-weight="700">14/35</text>
+    <line x1="318" y1="36" x2="318" y2="344" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="356" text-anchor="middle" font-weight="700">every rung raises both parts — the shading still ends at the same mark: 2/5 = 4/10 = 6/15 = 14/35</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Which of these are equivalent to 1/2: 5/10, 7/12, 9/18, 50/100?',
@@ -1473,6 +1600,44 @@ export const chapter04: Chapter = {
                     'Hence both routes end at $\\tfrac{5}{7}$ — the stops differ ($2$, then $2$, then $3$; or $12$ once), the destination does not: peeling $2$, $2$ and $3$ *is* dividing by $2 \\times 2 \\times 3 = 12$.',
                   ],
                   answer: '60/84 = 5/7 by both routes',
+                  figures: [
+                    {
+                      caption:
+                        'The two routes of this solution side by side. The stepwise route peels small common factors — divide by 2 into 30/42, by 2 again into 15/21, by 3 into 5/7; the one-step route runs Euclid first (84 = 1 × 60 + 24, 60 = 2 × 24 + 12, 24 = 2 × 12 + 0, so HCF(60, 84) = 12) and divides once. The stops differ, the destination 5/7 does not — peeling 2, 2 and 3 IS dividing by 2 × 2 × 3 = 12.',
+                      svg: `<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two route diagrams from 60/84 to 5/7: the stepwise route divides by 2, then 2, then 3 through 30/42 and 15/21; the one-step route divides by the HCF 12 directly">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8" font-weight="700">two routes to the lowest-terms name of 60/84</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="40" font-size="12" opacity="0.7">stepwise route</text>
+    <rect x="94" y="48" width="116" height="44" rx="8" fill="#ea580c" opacity="0.1" stroke="#ea580c" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="75" text-anchor="middle">60/84</text>
+    <line x1="210" y1="70" x2="240" y2="70" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="246,70 238,66 238,74" fill="currentColor"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228" y="62" text-anchor="middle" font-size="11.5">÷ 2</text>
+    <rect x="246" y="48" width="116" height="44" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="304" y="75" text-anchor="middle">30/42</text>
+    <line x1="362" y1="70" x2="392" y2="70" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="398,70 390,66 390,74" fill="currentColor"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="62" text-anchor="middle" font-size="11.5">÷ 2</text>
+    <rect x="398" y="48" width="116" height="44" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="456" y="75" text-anchor="middle">15/21</text>
+    <line x1="514" y1="70" x2="544" y2="70" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="550,70 542,66 542,74" fill="currentColor"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="62" text-anchor="middle" font-size="11.5">÷ 3</text>
+    <rect x="550" y="48" width="116" height="44" rx="8" fill="#0f766e" opacity="0.15" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="608" y="75" text-anchor="middle" font-weight="700">5/7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="140" font-size="12" opacity="0.7">one-step route</text>
+    <rect x="94" y="148" width="116" height="44" rx="8" fill="#ea580c" opacity="0.1" stroke="#ea580c" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="175" text-anchor="middle">60/84</text>
+    <line x1="210" y1="170" x2="544" y2="170" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="550,170 542,166 542,174" fill="currentColor"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="162" text-anchor="middle" font-size="12">÷ 12 — Euclid hands over the HCF in one division</text>
+    <rect x="550" y="148" width="116" height="44" rx="8" fill="#0f766e" opacity="0.15" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="608" y="175" text-anchor="middle" font-weight="700">5/7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="222" text-anchor="middle" font-size="12.5" opacity="0.85">the stops differ — 2, then 2, then 3, or 12 once — the destination does not (2 × 2 × 3 = 12)</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1488,6 +1653,77 @@ export const chapter04: Chapter = {
                     'Hence the recipe needs $\\tfrac{3}{8}$ kg doubled, which is $\\tfrac{6}{8}$ kg $= \\tfrac{3}{4}$ kg — and $\\tfrac{3}{4}$ is the lowest-terms name ($\\mathrm{HCF}(3, 4) = 1$), so your friend\'s note is the one a mark scheme would write.',
                   ],
                   answer: 'the doubled amount is 6/8 kg = 3/4 kg; 3/4 is in lowest terms',
+                  figures: [
+                    {
+                      caption:
+                        'The recipe note of this solution, drawn as three bars. The recipe calls for 3/8 kg (3 of 8 cells shaded); doubling applies the multiplying rule with k = 2 — both parts × 2 — and lands on 6/8 kg (6 of 8 cells: the shading moves, because the amount doubled); the friend divides both parts by HCF(6, 8) = 2 to get 3/4 kg (3 of 4 cells) — and 6/8 and 3/4 end at exactly the same mark, the dashed line: one amount, two spellings, 6 × 4 = 24 = 8 × 3.',
+                      svg: `<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three bars: 3/8 of 8 cells shaded for the recipe, 6/8 of 8 cells shaded after doubling, 3/4 of 4 cells shaded after simplifying; the 6/8 and 3/4 bars end at the same dashed mark">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8">the recipe note: 3/8 kg doubled, then simplified</text>
+    <rect x="70" y="38" width="500" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g fill="#ea580c" opacity="0.15">
+      <rect x="70" y="38" width="62.5" height="44"/>
+      <rect x="132.5" y="38" width="62.5" height="44"/>
+      <rect x="195" y="38" width="62.5" height="44"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.7">
+      <line x1="132.5" y1="38" x2="132.5" y2="82"/>
+      <line x1="195" y1="38" x2="195" y2="82"/>
+      <line x1="257.5" y1="38" x2="257.5" y2="82"/>
+      <line x1="320" y1="38" x2="320" y2="82"/>
+      <line x1="382.5" y1="38" x2="382.5" y2="82"/>
+      <line x1="445" y1="38" x2="445" y2="82"/>
+      <line x1="507.5" y1="38" x2="507.5" y2="82"/>
+    </g>
+    <g>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="58" font-weight="700">3/8 kg</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="76" font-size="11.5" opacity="0.7">the recipe calls for</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="103" font-size="12.5" opacity="0.85">double it — both parts × 2: 3 × 2 = 6, 8 × 2 = 8</text>
+    <rect x="70" y="112" width="500" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g fill="#ea580c" opacity="0.15">
+      <rect x="70" y="112" width="62.5" height="44"/>
+      <rect x="132.5" y="112" width="62.5" height="44"/>
+      <rect x="195" y="112" width="62.5" height="44"/>
+      <rect x="257.5" y="112" width="62.5" height="44"/>
+      <rect x="320" y="112" width="62.5" height="44"/>
+      <rect x="382.5" y="112" width="62.5" height="44"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.7">
+      <line x1="132.5" y1="112" x2="132.5" y2="156"/>
+      <line x1="195" y1="112" x2="195" y2="156"/>
+      <line x1="257.5" y1="112" x2="257.5" y2="156"/>
+      <line x1="320" y1="112" x2="320" y2="156"/>
+      <line x1="382.5" y1="112" x2="382.5" y2="156"/>
+      <line x1="445" y1="112" x2="445" y2="156"/>
+      <line x1="507.5" y1="112" x2="507.5" y2="156"/>
+    </g>
+    <g>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="132" font-weight="700">6/8 kg</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="150" font-size="11.5" opacity="0.7">your doubled note</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="177" font-size="12.5" opacity="0.85">simplify — divide both parts by HCF(6, 8) = 2</text>
+    <rect x="70" y="186" width="500" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g fill="#ea580c" opacity="0.15">
+      <rect x="70" y="186" width="125" height="44"/>
+      <rect x="195" y="186" width="125" height="44"/>
+      <rect x="320" y="186" width="125" height="44"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.7">
+      <line x1="195" y1="186" x2="195" y2="230"/>
+      <line x1="320" y1="186" x2="320" y2="230"/>
+      <line x1="445" y1="186" x2="445" y2="230"/>
+    </g>
+    <g>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="206" font-weight="700">3/4 kg</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="224" font-size="11.5" opacity="0.7">friend's lowest name</text>
+    </g>
+    <line x1="445" y1="108" x2="445" y2="234" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="266" text-anchor="middle" font-size="12.5" opacity="0.85">the doubling moved the shading (3/8 → 6/8); the simplification only re-spelled it (6/8 → 3/4)</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Use cross-multiplication to test: are 14/21 and 18/27 equivalent? Are 14/21 and 16/27?',
@@ -1525,6 +1761,38 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{24}{36} = \\tfrac{2}{3}$, and $\\tfrac{25}{37}$ is a genuinely different (larger) number — $888 < 900$ is the whole argument in two products.',
                   ],
                   answer: '24/36 = 2/3; 25/37 is not equivalent — it lies strictly between 2/3 and 1',
+                  figures: [
+                    {
+                      caption:
+                        'Where the equal addition actually lands. On the line from 0.60 to 1, the dot 2/3 = 24/36 and the dot 25/37 sit just 0.009 apart — the mediant theorem of Lesson 4.1 parks 25/37 strictly between 24/36 and 1, so equal additions creep past the fraction without ever reaching 1. The two cards carry the licence verdict: 24 × 37 = 888 against 36 × 25 = 900 — unequal products, unequal fractions, and 888 < 900 says 24/36 < 25/37.',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from 0.60 to 1 with the teal dot 2/3 = 24/36 and the orange dot 25/37 just to its right, plus two cross-product cards showing 24 × 37 = 888 and 36 × 25 = 900 unequal">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8" font-weight="700">the additive trap: where 25/37 actually sits</text>
+    <line x1="70" y1="76" x2="690" y2="76" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="1.5">
+      <line x1="70" y1="68" x2="70" y2="84"/>
+      <line x1="690" y1="68" x2="690" y2="84"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="54" text-anchor="middle" font-size="12" opacity="0.7">the equal addition creeps past 2/3 towards 1 — never reaching it</text>
+    <circle cx="173.33" cy="76" r="5" fill="#0f766e"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="173.33" y="54" text-anchor="middle" fill="#0f766e" font-weight="700">2/3 = 24/36</text>
+    <circle cx="187.3" cy="76" r="5" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187.3" y="108" text-anchor="middle" fill="#ea580c" font-weight="700">25/37</text>
+    <g text-anchor="middle" font-size="12" opacity="0.7">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="124">0.60</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="124">1</text>
+    </g>
+    <rect x="70" y="146" width="290" height="54" rx="8" fill="#0f766e" opacity="0.08" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="170" text-anchor="middle" font-weight="700">24 × 37 = 888</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="190" text-anchor="middle" font-size="12" opacity="0.85">numerator × other denominator</text>
+    <rect x="390" y="146" width="290" height="54" rx="8" fill="#ea580c" opacity="0.08" stroke="#ea580c" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="170" text-anchor="middle" font-weight="700">36 × 25 = 900</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="190" text-anchor="middle" font-size="12" opacity="0.85">denominator × other numerator</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="224" text-anchor="middle" font-size="12.5" opacity="0.85">888 ≠ 900 — not equivalent; and 888 &lt; 900 says 24/36 &lt; 25/37</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1541,6 +1809,46 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{7}{12} = \\tfrac{56}{96}$ and $\\tfrac{5}{8} = \\tfrac{60}{96}$ — two fractions mounted on one $96$-piece ruler, ready for the comparing and adding of Lessons 4.3–4.4.',
                   ],
                   answer: '7/12 = 56/96 and 5/8 = 60/96',
+                  figures: [
+                    {
+                      caption:
+                        'The two raisings of this solution mounted on one 96-piece ruler. Raising 7/12 by k = 96 ÷ 12 = 8 puts its name at the 56th mark; raising 5/8 by k = 96 ÷ 8 = 12 puts its name at the 60th — both now count pieces of one single size, 1/96. The anchors 0, 1/2 and 3/4 fix the scale, and the licence check sits underneath: 7 × 96 = 672 = 12 × 56 and 5 × 96 = 480 = 8 × 60.',
+                      svg: `<svg viewBox="0 0 760 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 96-piece ruler with the teal mark 7/12 = 56/96 raised by 8 and the orange mark 5/8 = 60/96 raised by 12, anchored at 0, 1/2, 3/4 and 1">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8" font-weight="700">two raisings mounted on one 96-piece ruler</text>
+    <line x1="70" y1="76" x2="690" y2="76" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="1.5">
+      <line x1="70" y1="68" x2="70" y2="84"/>
+      <line x1="690" y1="68" x2="690" y2="84"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.45">
+      <line x1="121.67" y1="70" x2="121.67" y2="82"/>
+      <line x1="173.33" y1="70" x2="173.33" y2="82"/>
+      <line x1="225" y1="70" x2="225" y2="82"/>
+      <line x1="276.67" y1="70" x2="276.67" y2="82"/>
+      <line x1="328.33" y1="70" x2="328.33" y2="82"/>
+      <line x1="380" y1="70" x2="380" y2="82"/>
+      <line x1="431.67" y1="70" x2="431.67" y2="82"/>
+      <line x1="483.33" y1="70" x2="483.33" y2="82"/>
+      <line x1="535" y1="70" x2="535" y2="82"/>
+      <line x1="586.67" y1="70" x2="586.67" y2="82"/>
+      <line x1="638.33" y1="70" x2="638.33" y2="82"/>
+    </g>
+    <line x1="431.67" y1="56" x2="431.67" y2="84" stroke="#0f766e" stroke-width="2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="431.67" y="48" text-anchor="middle" fill="#0f766e" font-weight="700">7/12 = 56/96 (raised by 8)</text>
+    <line x1="457.5" y1="68" x2="457.5" y2="96" stroke="#ea580c" stroke-width="2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="457.5" y="112" text-anchor="middle" fill="#ea580c" font-weight="700">5/8 = 60/96 (raised by 12)</text>
+    <g text-anchor="middle" font-size="12" opacity="0.7">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="132">0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="132">1/2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="132">3/4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="132">1</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="160" text-anchor="middle" font-size="12.5" opacity="0.85">the licence check: 7 × 96 = 672 = 12 × 56 · 5 × 96 = 480 = 8 × 60</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Without trial-dividing by every candidate, decide whether 231/275 is in lowest terms — and if it is not, simplify it.',
@@ -1551,6 +1859,35 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{231}{275} = \\tfrac{21}{25}$ — and $\\mathrm{HCF}(21, 25) = 1$, so this name is lowest. The factor view agrees: $231 = 3 \\times 7 \\times 11$, $275 = 5 \\times 5 \\times 11$ — exactly one shared atom, the $11$ Euclid found.',
                   ],
                   answer: '231/275 = 21/25',
+                  figures: [
+                    {
+                      caption:
+                        "Euclid's algorithm running on 231 and 275, exactly as this solution walks it: 275 = 1 × 231 + 44, then 231 = 5 × 44 + 11, then 44 = 4 × 11 + 0 — the zero stops the machine and the last nonzero remainder 11 is the HCF. Dividing both parts by it gives 231 ÷ 11 = 21 and 275 ÷ 11 = 25, so 231/275 = 21/25; the factor view agrees, 231 = 3 × 7 × 11 and 275 = 5 × 5 × 11 share exactly one atom.",
+                      svg: `<svg viewBox="0 0 760 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Euclid's algorithm ladder for 231 and 275: 275 = 1 × 231 + 44, 231 = 5 × 44 + 11, 44 = 4 × 11 + 0, so the HCF is 11, and dividing both parts by 11 gives 231/275 = 21/25">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8" font-weight="700">Euclid's algorithm decides 231/275 without trial-dividing</text>
+    <rect x="250" y="40" width="260" height="40" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="64" text-anchor="middle">275 = 1 × 231 + 44</text>
+    <line x1="380" y1="80" x2="380" y2="108" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="380,114 376,106 384,106" fill="currentColor"/>
+    <rect x="250" y="114" width="260" height="40" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="138" text-anchor="middle">231 = 5 × 44 + 11</text>
+    <line x1="380" y1="154" x2="380" y2="172" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="380,178 376,170 384,170" fill="currentColor"/>
+    <rect x="230" y="178" width="300" height="40" rx="8" fill="#0f766e" opacity="0.15" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="202" text-anchor="middle" font-weight="700">44 = 4 × 11 + 0 — the HCF is 11</text>
+    <line x1="530" y1="198" x2="554" y2="170" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="560,164 550,166 556,174" fill="currentColor"/>
+    <rect x="560" y="114" width="184" height="104" rx="8" fill="#0f766e" opacity="0.08" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="138" text-anchor="middle" font-size="12" opacity="0.75">divide both by 11:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="160" text-anchor="middle">231 ÷ 11 = 21</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="182" text-anchor="middle">275 ÷ 11 = 25</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="206" text-anchor="middle" fill="#0f766e" font-weight="700">231/275 = 21/25</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="242" text-anchor="middle" font-size="12.5" opacity="0.85">factor view agrees: 231 = 3 × 7 × 11 and 275 = 5 × 5 × 11 — exactly one shared atom</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
