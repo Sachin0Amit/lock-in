@@ -8585,4 +8585,4 @@ A parallel physics fire closed the SAME chapter concurrently and shipped first: 
 
 **Ledgers:** FIGURE_AUDIT_LOG +10 lines; SOURCE_LOG run-15 skip section; FIGURE_AUDIT_QUEUE entry refreshed to 2026-12-04; pointer → run 16 target fm-comparing-fractions (4.3), styleCursor 4; WORK_INVENTORY regenerated; PROGRESS date current; DETAILED_LOG row added.
 
-**FIGURES LANE RUN 15 push record:** run-end push d31cc84..e781daf on main (1 commit, ALL unpushed — local was level with origin after the step-0 ff); ls-remote verified — final synced HEAD **e781dafb1d14**; tree clean after the push-record amend-free append... (this note appended post-push; the WORKLOG change it carries rides the next lane's or the push job's commit per the append-only law).
+**FIGURES LANE RUN 15 push record:** run-end pushes d31cc84..e781daf then e781daf..c79bdf6 on main (2 commits: the run commit + this record; ALL unpushed shipped — local was level with origin after the step-0 ff); ls-remote verified twice — final synced HEAD **c79bdf6f3753**; tree clean after the push; PAT used only inside the two one-time push/fetch URLs, never written to any file, config, remote or log.
