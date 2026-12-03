@@ -1,135 +1,119 @@
 import type { Block } from '../../../src/data/library/types'
 
-// part-dld31-b.ts — CS RUN 21, seat 3.1 'The Map Method: Two and Three
-// Variables', chunk b: the engine-pinned readings of the three-variable
-// map, the group-size law, and prime / essential prime implicants with
-// the professional reading procedure. Self-contained SVG builder for the
-// group-size ladder (body figure 2 of 3) lives here, house palette,
-// dark-mode safe. All readings engine-pinned in pins-dld3.txt.
-
-/**
- * Body figure 2 — the group-size ladder on the three-variable map.
- * Three mini 2×4 grids side by side: the pair Σ(6,7) = xy (two literals),
- * the quad Σ(1,3,5,7) = z (one literal), the octet Σ(0,…,7) = 1 (zero
- * literals). Pure computed SVG, house palette, thin strokes, haloed text.
- */
-function dld31LadderSvg(): string {
-  const ink = '#1e293b', muted = '#64748b'
-  const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
-  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
-  const cols = ['00', '01', '11', '10']
-  const row0 = ['m0', 'm1', 'm3', 'm2'] // x = 0 row, Gray column order
-  const row1 = ['m4', 'm5', 'm7', 'm6'] // x = 1 row
-  const cw = 44, ch = 38, gy = 78
-  const panels: { x: number; head: string; sub: string; color: string; hot: string[]; term: string; s1: string; s2: string }[] = [
-    { x: 36, head: 'pair', sub: '2 cells', color: '#2563eb', hot: ['m6', 'm7'], term: 'xy', s1: '3 − 1 = 2 literals', s2: 'one variable dropped' },
-    { x: 268, head: 'quad', sub: '4 cells', color: '#7c3aed', hot: ['m1', 'm3', 'm5', 'm7'], term: 'z', s1: '3 − 2 = 1 literal', s2: 'two variables dropped' },
-    { x: 500, head: 'octet', sub: '8 cells', color: '#059669', hot: ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'], term: '1', s1: '3 − 3 = 0 literals', s2: 'three dropped — the constant 1' },
-  ]
-  let out = ''
-  for (const p of panels) {
-    const cx = p.x + 4 * cw / 2
-    out += `<text x="${cx}" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="${ink}" ${font} ${halo}>${p.head}</text>`
-    out += `<text x="${cx}" y="56" text-anchor="middle" font-size="11.5" fill="${muted}" ${font}>${p.sub}</text>`
-    for (let c = 0; c < 4; c++) {
-      out += `<text x="${p.x + c * cw + cw / 2}" y="72" text-anchor="middle" font-size="10" fill="${muted}" ${font}>${cols[c]}</text>`
-    }
-    for (let r = 0; r < 2; r++) {
-      const names = r === 0 ? row0 : row1
-      for (let c = 0; c < 4; c++) {
-        const nm = names[c]
-        const hot = p.hot.includes(nm)
-        out += `<rect x="${p.x + c * cw}" y="${gy + r * ch}" width="${cw}" height="${ch}" fill="${p.color}" fill-opacity="${hot ? 0.14 : 0}" stroke="${ink}" stroke-width="1"/>`
-        out += `<text x="${p.x + c * cw + cw / 2}" y="${gy + r * ch + 23}" text-anchor="middle" font-size="11" fill="${hot ? ink : muted}" ${font} ${halo}>${nm}</text>`
-      }
-    }
-    // group outline: pair = cols 2-3 row 1; quad = cols 1-2 both rows; octet = all
-    let ox = 0, oy = 0, ow = 0, oh = 0
-    if (p.head === 'pair') { ox = p.x + 2 * cw + 2; oy = gy + ch + 2; ow = 2 * cw - 4; oh = ch - 4 }
-    if (p.head === 'quad') { ox = p.x + cw + 2; oy = gy + 2; ow = 2 * cw - 4; oh = 2 * ch - 4 }
-    if (p.head === 'octet') { ox = p.x + 2; oy = gy + 2; ow = 4 * cw - 4; oh = 2 * ch - 4 }
-    out += `<rect x="${ox}" y="${oy}" width="${ow}" height="${oh}" rx="4" fill="none" stroke="${p.color}" stroke-width="1.8"/>`
-    out += `<text x="${cx}" y="186" text-anchor="middle" font-size="21" font-weight="700" fill="${p.color}" ${font} ${halo}>${p.term}</text>`
-    out += `<text x="${cx}" y="208" text-anchor="middle" font-size="12" fill="${muted}" ${font}>${p.s1}</text>`
-    out += `<text x="${cx}" y="224" text-anchor="middle" font-size="11.5" fill="${muted}" ${font}>${p.s2}</text>`
-  }
-  return `<svg viewBox="0 0 700 268" role="img" aria-label="The group-size ladder on the three-variable map: a pair of two cells reads xy with two literals, a quad of four cells reads z with one literal, an octet of eight cells reads the constant 1 with zero literals" ${font}>
-  <text x="16" y="20" font-size="13" font-weight="600" fill="${ink}" ${font}>The group-size ladder on the three-variable map</text>
-  ${out}
-  <text x="350" y="246" text-anchor="middle" font-size="12" fill="${ink}" ${font} ${halo}>Each doubling of the group drops one more variable: a group of 2^k cells keeps 3 − k literals.</text>
-  <text x="350" y="260" text-anchor="middle" font-size="11" fill="${muted}" ${font}>Every rung is an engine-pinned reading: Σ(6,7) = xy · Σ(1,3,5,7) = z · Σ(0,…,7) = 1.</text>
-</svg>`
-}
-
 export const blocks31b: Block[] = [
-  { kind: 'para', text: "Begin with the reading that makes or breaks map literacy: the wraparound quad. Light the four cells $m_0, m_2, m_4, m_6$ — the entire $yz = 00$ column and the entire $yz = 10$ column, both rows, edge to edge across the seam. All four cells hold $z = 0$; $x$ swings down the rows, $y$ swings across the seam, and both swinging variables die. The group reads $z'$ — one literal for four cells. Read the same cells the poorer ways and you feel the ladder at once: as two vertical pairs they are $y'z' + yz'$, four literals; as the four minterms of seat 2.3 they are twelve. Same cells, three prices, and only the third is the map's answer." },
-
-  { kind: 'equation', latex: "F = \\Sigma(0, 2, 4, 6) = z'", note: "The wraparound quad: the $yz = 00$ and $yz = 10$ columns join across the seam; every cell holds $z = 0$, and $x$ and $y$ both die. Engine-verified on all 8 rows." },
-
-  { kind: 'para', text: "Every other pinned reading is the same rule in a different costume, and it is worth walking all of them once, slowly, because together they are the complete vocabulary of the three-variable map. The vertical pair in the $yz = 11$ column — $m_3$ above $m_7$ — holds $y = 1$ and $z = 1$ while $x$ swings: it reads $yz$. The top row, all four cells of $x = 0$, is a $1 \\times 4$ quad: $y$ and $z$ both run through the Gray sequence and only $x$ survives, complemented — $\\Sigma(0,1,2,3) = x'$. The middle $2 \\times 2$ block — columns $01$ and $11$, both rows, the cells $m_1, m_3, m_5, m_7$ — is the quad of $z$: those two columns are adjacent (one bit apart, in $y$) and both hold $z = 1$. The bottom-row pair $m_7, m_6$ — columns $11$ and $10$ — holds $x = 1$ and $y = 1$ while $z$ swings: $\\Sigma(6,7) = xy$. And the whole map lit is the octet $\\Sigma(0, \\dots, 7)$, in which every variable swings: the constant 1." },
-
-  { kind: 'equation', latex: "F = \\Sigma(3, 7) = yz", note: "A vertical pair: the $yz = 11$ column, top and bottom; $x$ swings, $y$ and $z$ hold 1." },
-
-  { kind: 'equation', latex: "F = \\Sigma(0, 1, 2, 3) = x'", note: "A full row is a quad: the $x = 0$ row through all four Gray columns; $y$ and $z$ swing and both die." },
-
-  { kind: 'equation', latex: "F = \\Sigma(1, 3, 5, 7) = z", note: "The middle $2 \\times 2$ block: columns $01$ and $11$ are one bit apart, and all four cells hold $z = 1$." },
-
-  { kind: 'equation', latex: "F = \\Sigma(6, 7) = xy", note: "A horizontal pair in the bottom row: columns $11$ and $10$; both cells hold $x = 1$ and $y = 1$, and $z$ dies." },
-
-  { kind: 'para', text: "Notice what all the readings share, because it is the only rule you truly need: a group's product term is exactly the literals its cells agree on — complemented when they agree on 0 — and nothing else. Run the rule once more on the pair $\\{6, 7\\}$ as a drill. $m_6$ is 110 and $m_7$ is 111; bit by bit, they agree on $x = 1$ and $y = 1$, and they differ in $z$; the term is $xy$, two literals, $z$ gone. Run it on the quad $\\{1, 3, 5, 7\\}$: the cells are 001, 011, 101 and 111, agreeing only on the last bit $z = 1$; the term is $z$. The rule never fails, it never needs the theorem kit in hand, and it scales to the four-variable maps of seat 3.2 unchanged — only the number of bits grows." },
-
-  { kind: 'para', text: "One more piece of vocabulary before the law itself: groups may overlap, and overlap is legal. A cell can serve in several candidate groups at once — $m_7$ belongs to the pairs $\\{5,7\\}$ and $\\{6,7\\}$ simultaneously, and to the quad $\\{1,3,5,7\\}$ as well. The map's obligation when you finally write an answer is only that every 1 is covered by at least one chosen group and no 0 is touched; nothing says a cell may be used once. Cost is counted over the groups you actually ship, so overlaps in the final cover are harmless but not free — you would not pay for two groups where one suffices. Keep that distinction in mind: candidate groups overlap freely; a good final cover wastes nothing." },
-
-  { kind: 'heading', text: 'The Group-Size Law: Pairs, Quads, Octets' },
-
-  { kind: 'para', text: "Now collect the pattern into the law. A single cell keeps all three literals — it is the minterm itself. A pair keeps two: one variable died. A quad keeps one: two died. The octet keeps none: three died, and the term is the constant 1. In general, on an $n$-variable map a legal group of $2^k$ cells keeps $n - k$ literals — every doubling of the group merges two subgroups that differ in one more variable, and that variable annihilates exactly as the pair-annihilation move predicts. For $n = 3$ the ladder is short enough to memorize cold: 2 cells → 2 literals, 4 cells → 1, 8 cells → 0. The ladder figure below pins each rung to a reading this lesson has already verified." },
-
-  { kind: 'derivation', title: 'Why a pair kills exactly one literal', statement: "On the three-variable map, the pair of cells $m_6$ and $m_7$ covers the minterms $xyz'$ and $xyz$. The engine pins the pair's reading as $xy$; the algebra shows why the reading could not possibly be anything else.", steps: [
-    { label: 'Write the two minterms', formula: "xyz' + xyz", explanation: "The cells sit side by side in the bottom row — columns $yz = 11$ and $yz = 10$ — so the pair is legal, and the two products differ in exactly one literal, $z$." },
-    { label: 'Factor the shared literals', formula: "xy(z' + z)", explanation: "Distributivity, straight from seat 2.2's theorem kit, pulls out what both cells agree on: $x = 1$ and $y = 1$." },
-    { label: 'Apply the complement law', formula: "xy \\cdot 1 = xy", explanation: "$z' + z = 1$ is the complement law; the differing variable multiplies away to nothing at all." },
-  ], result: "A pair keeps the literals its cells agree on and drops the one they differ in: $\\Sigma(6,7) = xy$, three literals down to two — and a group of $2^k$ cells repeats this merge $k$ times, dropping $k$ literals." },
-
-  { kind: 'figure', caption: 'The group-size ladder on the three-variable map, every rung an engine-pinned reading: the pair Σ(6,7) keeps two literals, the quad Σ(1,3,5,7) keeps one, the octet Σ(0,…,7) keeps none. Each doubling of the group drops one more variable; a legal group is a rectangle of 2^k cells in Gray space.', svg: dld31LadderSvg() },
-
-  { kind: 'para', text: "Shape matters as much as size, and the law is strict: a group must be a rectangle of $2^k$ cells in Gray space — on the cylinder, where the seam columns touch. On the three-variable map that admits exactly the following forms, and nothing else besides the degenerate single cell:" },
-
-  { kind: 'list', marker: 'disc', items: [
-    "$1 \\times 1$ — one cell, three literals: the minterm itself.",
-    "$1 \\times 2$ and $2 \\times 1$ — pairs, two literals: horizontal neighbours (edge to edge, including across the seam) or vertical neighbours.",
-    "$1 \\times 4$ — a full row, one literal: the row variable is the only survivor.",
-    "$2 \\times 2$ — a two-column block, one literal: adjacent columns, both rows — including the seam pair of columns $00$ and $10$.",
-    "$2 \\times 4$ — the entire map, zero literals: the constant 1.",
-  ] },
-
-  { kind: 'callout', tone: 'warn', title: 'Groups the map refuses', text: "No L-shapes: a 2 × 2 block plus one trailing cell is not a rectangle, and the trailing cell has no partner with which to annihilate. No diagonals: diagonal cells differ in two variables, so neither one dies. No groups of 3, 6 or 7 cells: those counts are not powers of two, and there is no way to pair off the cells so that every swinging variable swings in lockstep. No treating columns $00$ and $11$ as adjacent: they differ in two bits, $y$ and $z$ — only edge-touching columns may merge. A legal group is a power-of-two rectangle in the cylinder's geometry, and every pinned reading in this lesson is a reading of a legal group." },
-
-  { kind: 'para', text: "The ladder dictates the reading order: bigger groups first, always. A quad is never worse than any pair-cover of the same cells and is usually far better. Cover the cells $\\{1, 3, 5, 7\\}$ with the pairs $\\{1,3\\}$ and $\\{5,7\\}$ and you pay $x'z + xz$ — four literals — while the quad they sit inside costs one, $z$; the algebra concurs, since $x'z + xz = (x' + x)z = z$. Missing a quad is the classic expensive mistake of map work, and this lesson's finale exhibits a function where a whole classroom of pair-chasers ships six literals while three sit on the table. The procedure at the end of this section installs the rule so firmly you cannot forget it." },
-
-  { kind: 'heading', text: 'Prime Implicants and Essential Prime Implicants' },
-
-  { kind: 'para', text: "Two definitions turn group-hunting into engineering. An implicant of a function is any legal group whose cells are all 1s — any power-of-two rectangle of 1-cells, of any legal size. A prime implicant is an implicant not contained in any bigger implicant: you cannot grow it one step in any direction without swallowing a 0. Prime implicants are the only candidates a minimum answer can use, because any non-prime group can be replaced by the bigger group containing it — never more expensive, usually cheaper. The map's first job is therefore to list prime implicants: hunt octets, then quads, then pairs, and keep only what cannot be grown." },
-
-  { kind: 'terms', items: [
-    { term: 'Implicant', def: "A legal group of 1-cells; the product term it reads implies the function — it is 1 only where the function is 1." },
-    { term: 'Prime implicant (PI)', def: "An implicant that no larger legal implicant contains — on the map, a group you cannot enlarge without touching a 0." },
-    { term: 'Essential prime implicant', def: "A prime implicant that covers at least one 1-cell no other prime implicant covers — a cell with a single owner. It belongs to every minimum cover." },
-    { term: 'Census', def: "The count, for each 1-cell, of how many prime implicants reach it; the census is what reveals essentials — and reveals their absence." },
-    { term: 'Cyclic map', def: "A map whose every 1-cell is covered by exactly two prime implicants, so that no prime implicant is essential and minimum covers come in tied pairs — the finale of this lesson." },
-  ] },
-
-  { kind: 'callout', tone: 'definition', title: 'Prime implicant · essential prime implicant', text: "A prime implicant of $F$ is a legal group of 1-cells that no larger legal group of 1-cells contains. An essential prime implicant is a prime implicant covering at least one 1-cell that no other prime implicant covers. Essential prime implicants are forced: any cover whatsoever must include them, because their uniquely-covered cell has no other way of being covered." },
-
-  { kind: 'para', text: "Essential prime implicants are the closest thing this subject has to certainties. If the cell $m_4$ of some function is reached by exactly one prime implicant, then every cover of the function — minimum or not — must include that group, because something must cover $m_4$ and only one candidate exists. The professional order of operations follows immediately: list the prime implicants biggest-first, census every 1-cell, lock in every prime implicant that owns a cell outright, then cover what remains as cheaply as the ties allow. A small demonstration on a pinned witness: for $\\Sigma(0,1,2,3)$ the entire top row is one legal quad, every pair and single cell inside it is contained in that quad, so the prime-implicant list is the single group $x'$ — each of the four 1-cells is owned by exactly that group, $x'$ is essential, and the unique minimum is $x'$ itself: one literal, no choice anywhere in the problem." },
-
-  { kind: 'algorithm', title: 'Reading a two- or three-variable map — the professional order', lines: [
-    { code: '1. LIGHT THE MAP — write 1 into every cell of the Σ-list; leave the 0s dark.', note: "Placement is mechanical: minterm $k$'s bits choose the row ($x$) and the column ($yz$, in Gray order)." },
-    { code: '2. HUNT BIG FIRST — list every legal octet, then every quad, then every pair of 1-cells.', note: "A legal group is a rectangle of $2^k$ cells in Gray space; the seam makes columns $00$ and $10$ adjacent." },
-    { code: '3. KEEP ONLY PRIME — discard any group contained in a bigger listed group.', note: "What survives is the prime-implicant list: the only candidates a minimum may use." },
-    { code: '4. CENSUS EVERY 1 — for each 1-cell, count the prime implicants that reach it.', note: "A cell with census 1 has a single owner: that prime implicant is essential and goes into the answer." },
-    { code: '5. COVER THE REST — finish the uncovered 1s with the fewest, biggest prime implicants.', note: "Ties can be genuine: when the census is uniform, distinct minimum covers may coexist — count literals and choose freely." },
-    { code: '6. VERIFY — every 1 covered, no 0 touched, literal count stated.', note: "Check each reading against the engine pins; an answer you cannot verify is a guess, not an answer." },
-  ], note: "The sequence is the lesson: line 2 (biggest first) must precede line 4 (the census), because a census taken on an incomplete group list can report essentials and ties that bigger groups would dissolve — the finale of this lesson exhibits exactly that failure, on purpose." },
-
-  { kind: 'para', text: "One situation remains, and it is the most instructive in the whole method: a map where the census comes out perfectly uniform — every 1-cell owned by exactly two prime implicants — so that nothing is essential and no rule breaks the tie. Such a map is called cyclic, and it deserves a complete, unhurried walkthrough rather than a definition. The next section gives it one: a function carried from truth table to map to prime-implicant list to census to two equally cheap answers, every step engine-verified, ending in the honest discovery that the minimum of a Boolean function need not be unique — and in a second function where an apparent tie dissolves the moment the procedure's first rule is obeyed." },
+  {
+    kind: 'heading',
+    text: 'Prime implicants and essential ones',
+  },
+  {
+    kind: 'para',
+    text: 'Group reading needs vocabulary precise enough to argue with. A **group** you have met: a legal rectangle of 1s. An **implicant** is any product term that is 1 only where the function is 1 — every legal group is an implicant, and so is any smaller rectangle inside it. A **prime implicant** is an implicant that is not contained in any larger legal group: you cannot grow it without leaving the 1s. Prime implicants are the only candidates for a minimal expression, because any non-prime group is beaten by the bigger group that contains it. On the map, the prime implicants are exactly the maximal rectangles of 1s.',
+  },
+  {
+    kind: 'callout',
+    tone: 'definition',
+    title: 'Prime and essential prime implicants',
+    text: 'An implicant of F is a product term that implies F. A prime implicant (PI) is an implicant that no larger implicant contains. An essential prime implicant is a prime implicant that covers at least one minterm of F which no other prime implicant covers — a 1 reachable from exactly one maximal rectangle. Every minimal expression must contain all the essential prime implicants; they are forced.',
+  },
+  {
+    kind: 'para',
+    text: 'That last sentence is the working procedure of the whole method, so it deserves a second reading. First find *all* the prime implicants — grow every group until it cannot grow. Then look at each 1 and count how many prime implicants reach it. If a 1 is reached by exactly one prime implicant, that implicant is essential and its term goes into the answer, no discussion. Only after the essentials are in place do you have a genuine choice: the remaining 1s may be coverable in several ways of equal cost, and you pick any cheapest completion. The NPTEL lecture notes we banked phrase it exactly this way — find the smallest set of prime implicants that includes all the essential ones — and the tabulation method of seat 3.4 will turn this same sentence into a chart-and-tick algorithm.',
+  },
+  {
+    kind: 'callout',
+    tone: 'insight',
+    title: 'Why "prime" is the right word',
+    text: 'The terminology comes from logic and number theory: a prime implicant cannot be factored into — or covered by — a bigger one, just as a prime number cannot be factored into smaller pieces. And as with primes, the *essential* ones are those that cannot be replaced by any of their colleagues. The map shows both visually: maximal rectangles are prime; rectangles owning a private 1 are essential.',
+  },
+  {
+    kind: 'heading',
+    text: 'The cyclic flagship: a map with no essential implicant',
+  },
+  {
+    kind: 'para',
+    text: 'Most textbook examples are engineered so that the essential prime implicants already cover everything, and the "procedure" collapses to listing them. Engineering is not always so polite. Our pinned **cyclic flagship** is the function F = \u03a3(0, 1, 2, 5, 6, 7), chosen by the engine precisely because it has *no* essential prime implicant at all. Place the 1s: on the x = 0 row, cells m0, m1 and m2 are 1 (m3 is 0); on the x = 1 row, cells m5, m6 and m7 are 1 (m4 is 0). The two 0s sit diagonally across the middle of the map — m3 top-right area and m4 bottom-left — and that diagonal split is what makes the map *cyclic*.',
+  },
+  {
+    kind: 'para',
+    text: 'Enumerate the pairs with the engine, not with hope. The six adjacent pairs inside F are: {0, 1} = x\u2032y\u2032, {0, 2} = x\u2032z\u2032, {1, 5} = y\u2032z, {2, 6} = yz\u2032, {5, 7} = xz and {6, 7} = xy. The engine also answers the quad question honestly: no quad exists inside F — every would-be 2\u00d72 or 1\u00d74 rectangle stumbles on m3 or m4. So the prime implicants are exactly these six pairs. Now count coverage: each of the six 1s — m0, m1, m2, m5, m6, m7 — lies in *exactly two* pairs (the engine census reads 0:2, 1:2, 2:2, 5:2, 6:2, 7:2). No 1 has a private owner, so no prime implicant is essential. The essentials-first procedure has nothing to grip.',
+  },
+  {
+    kind: 'figure',
+    caption: 'The cyclic flagship F = \u03a3(0, 1, 2, 5, 6, 7) and its two tied minimum covers. Cover A (blue) groups {0,1}, {2,6}, {5,7} and reads x\u2032y\u2032 + yz\u2032 + xz; cover B (purple) groups {0,2}, {1,5}, {6,7} and reads x\u2032z\u2032 + y\u2032z + xy. Both are 6 literals, both are engine-verified equal to F on all 8 rows.',
+    svg: dld31CyclicCoversSvg(),
+  },
+  {
+    kind: 'example',
+    title: 'Illustration 3. Walk the cyclic flagship end to end',
+    steps: [
+      'Take the minterm list F = \u03a3(0, 1, 2, 5, 6, 7). Place the 1s on the Gray map: row x = 0 carries m0, m1, m2 (not m3); row x = 1 carries m5, m6, m7 (not m4).',
+      'Now, grow every group. Each 1 has exactly two neighbours among the 1s, and every attempt to fold four cells together hits m3 or m4 — so all six maximal groups are pairs: {0,1}, {0,2}, {1,5}, {2,6}, {5,7}, {6,7}.',
+      'Check each 1 for a private owner: every 1 appears in exactly two pairs — the engine census says 2 for all six minterms — so there is no essential prime implicant. The map is cyclic.',
+      'Choose a cover by hand: cover A takes {0,1} = x\u2032y\u2032, {2,6} = yz\u2032 and {5,7} = xz. Check the union: {0,1} \u222a {2,6} \u222a {5,7} = {0,1,2,5,6,7} — every 1 is covered, exactly once.',
+      'Hence F = x\u2032y\u2032 + yz\u2032 + xz, and the engine confirms it equals the minterm list on all 8 input rows. The alternative cover B = x\u2032z\u2032 + y\u2032z + xy is equally valid and equally short.',
+    ],
+    answer: 'F = x\u2032y\u2032 + yz\u2032 + xz (cover A) or F = x\u2032z\u2032 + y\u2032z + xy (cover B) — both minimal',
+  },
+  {
+    kind: 'para',
+    text: 'The honest lesson of the cyclic map is that **the minimum is not unique**. Cover A and cover B both use three product terms and six literals; the engine verified both against the truth table, and neither can be beaten — a two-pair cover leaves at least two 1s uncovered, so three terms is a floor. When a checker or an examiner accepts "any minimal form", this is why. When a circuit must match a *specific* published expression, you need the whole specification, not just the minterm list — a point that returns with force when don\u2019t-care conditions enter in seat 3.4, because there the freedom is even wider.',
+  },
+  {
+    kind: 'callout',
+    tone: 'exam',
+    title: 'Cyclic maps are an examination favourite',
+    text: 'The GATE Digital Logic paper and every university exam in our banked syllabi love cyclic maps, because they separate students who memorised "essential first" from students who understand it. On a cyclic map, the essentials step returns nothing and the exam wants the tie-breaking judgement. Practise the flagship until you can produce either cover, with its pair census, without notes.',
+  },
+  {
+    kind: 'callout',
+    tone: 'warn',
+    title: 'Three traps the flip test catches',
+    text: 'Trap one: the illegal shape. Groups must be rectangles of 2\u1d4f cells — an L of three cells or a diagonal pair is never legal, however tempting the drawing looks. Trap two: the odd count. A group of three, five or six cells is never a legal group, because 3, 5 and 6 are not powers of two; six adjacent 1s (a full row of four plus a neighbouring pair, say) must be read as a quad plus a pair, and the two groups may overlap. Trap three — and this one surprises everyone the first time — the answer to "may a cell belong to two groups?" is YES. Overlapping groups are perfectly legal: cover A of the cyclic flagship reuses no cell, but the expansion witness reuses m1 in both of its essential pairs, and bigger maps routinely overlap groups to reach the minimum. The flip test on each group separately is all the law there is.',
+  },
+  {
+    kind: 'heading',
+    text: 'A tamer flagship: one essential, then a free choice',
+  },
+  {
+    kind: 'para',
+    text: 'Between the tame "essentials cover everything" examples and the fully cyclic flagship sits the most instructive case of all: a map with exactly one essential prime implicant and a genuine choice for the rest. Our second pinned witness is G = \u03a3(1, 3, 4, 5, 7). Its five 1s: m1 and m3 on the top row, m4, m5 and m7 on the bottom. The engine enumerates the pairs: {1,3} = x\u2032z, {1,5} = y\u2032z, {3,7} = yz, {4,5} = xy\u2032 and {5,7} = xz. Again no quad exists — the 1s are too scattered — so the five pairs are the prime implicants.',
+  },
+  {
+    kind: 'para',
+    text: 'Now the coverage census differs from the cyclic case in one crucial spot: m4 appears in exactly *one* pair, {4,5}. Its only neighbour among the 1s is m5; no other prime implicant reaches it. So {4,5} = xy\u2032 is an **essential** prime implicant — the term is forced into every minimal expression. The remaining minterms {1, 3, 7} can be closed two ways, both engine-verified: cover P adds {1,3} = x\u2032z and {3,7} = yz, giving G = xy\u2032 + x\u2032z + yz; cover Q adds {1,5} = y\u2032z and {3,7} = yz, giving G = xy\u2032 + y\u2032z + yz. Both cost six literals. The essential term is a fact; the finishing is a choice.',
+  },
+  {
+    kind: 'figure',
+    caption: 'The essential-implicant drama on G = \u03a3(1, 3, 4, 5, 7). Minterm m4 (dashed ring) has exactly one neighbouring 1, m5, so the pair {4,5} = xy\u2032 is essential. After it, the remainder {1,3,7} closes either as x\u2032z + yz (cover P) or as y\u2032z + yz (cover Q).',
+    svg: dld31EssentialGSvg(),
+  },
+  {
+    kind: 'example',
+    title: 'Illustration 4. Find the essential, then choose freely',
+    steps: [
+      'Take G = \u03a3(1, 3, 4, 5, 7) and place the 1s. Enumerate the pairs with the adjacency rule: {1,3}, {1,5}, {3,7}, {4,5}, {5,7} — all engine-pinned.',
+      'Count owners per 1: m1 has two ({1,3} and {1,5}), m3 has two ({1,3} and {3,7}), m5 has three, m7 has two — but m4 has exactly one, {4,5}.',
+      'So {4,5} = xy\u2032 is essential: it must appear. Cross off its minterms {4,5}; the uncovered remainder is {1,3,7}.',
+      'Close the remainder: {1,3} = x\u2032z plus {3,7} = yz covers it (cover P), or {1,5} = y\u2032z plus {3,7} = yz also covers it (cover Q). Check both are within the pinned pair list — they are.',
+      'Hence G = xy\u2032 + x\u2032z + yz or G = xy\u2032 + y\u2032z + yz; the engine verifies both equal the minterm list on all 8 rows, at 6 literals each.',
+    ],
+    answer: 'essential xy\u2032, then either x\u2032z + yz or y\u2032z + yz — two minimal forms',
+  },
+  {
+    kind: 'para',
+    text: 'Notice what the two flagships teach together. The cyclic F shows a map where *nothing* is forced; G shows a map where *one thing* is forced and the rest is free. Every map you will ever meet is a mixture of these two situations: some 1s are private property of a single prime implicant, others are contested ground. The procedure — enumerate the prime implicants, mark the private 1s, ship the essentials, then choose the cheapest completion — handles every mixture, and it is worth stating as an algorithm before the seat closes.',
+  },
+  {
+    kind: 'algorithm',
+    title: 'Reading a Karnaugh map (the three-variable procedure)',
+    lines: [
+      { code: 'place: mark a 1 in each cell of Sigma-list, 0 elsewhere', note: 'the map is the truth table folded' },
+      { code: 'grow: for every 1, find the maximal rectangle of 1s containing it', note: 'rectangles of 2^k cells only; wraparound counts' },
+      { code: 'list: collect the distinct maximal rectangles — the prime implicants', note: 'each is a candidate product term' },
+      { code: 'mark: for each 1, count the prime implicants that cover it', note: 'a count of 1 means: private property' },
+      { code: 'ship: take every prime implicant that owns a private 1 (essential)', note: 'these terms are forced' },
+      { code: 'close: cover the remaining 1s with the fewest extra prime implicants', note: 'ties are real — any cheapest completion ships' },
+    ],
+    note: 'Literal cost = sum of literal counts of the chosen terms. Fewer, bigger groups always cost less.',
+  },
 ]

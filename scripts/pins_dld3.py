@@ -234,6 +234,28 @@ check_sop("G cover P: xy' + x'z + yz", msG, 3, covP)
 check_sop("G cover Q: xy' + y'z + yz", msG, 3, covQ)
 P("   both cost 6 literals — after the essential xy', the remainder {1,3,7} has two equal covers")
 
+
+P("")
+P("-- EXPANSION WITNESS (the expression -> minterms -> map pipeline)")
+P("   F = x'z + y'z: expand each product to its minterms (2.3's expansion law)")
+check_sop("x'z = Sigma(1,3)", {1, 3}, 3, [{0: 0, 2: 1}])
+check_sop("y'z = Sigma(1,5)", {1, 5}, 3, [{1: 0, 2: 1}])
+check_sop("F = x'z + y'z = Sigma(1,3,5)", {1, 3, 5}, 3, [{0: 0, 2: 1}, {1: 0, 2: 1}])
+P("   F's 1s: m1, m3, m5. Adjacent pairs inside F: {1,3} = x'z, {1,5} = y'z (m3 has no other 1 neighbour: m7 not in F; m5: m7 not in F)")
+P("   owner census: m1 in TWO pairs, m3 in ONE ({1,3}), m5 in ONE ({1,5}) -> both pairs essential")
+P("   cover: x'z + y'z (the given form is ALREADY minimal; 4 literals)")
+P("   the expansion drill: each product term's minterm set = the cells its literals fix; OR the sets")
+
+P("")
+P("-- ADJACENCY TABLE of the 3-variable map (cell -> its neighbours, wraparound included)")
+def neighbors(m, k=3):
+    nb = []
+    for b in range(k):
+        nb.append(m ^ (1 << (k - 1 - b)))
+    return sorted(nb)
+for m in range(8):
+    P(f"   m{m} (x={bits(m,3)[0]}, yz={bits(m,3)[1]}{bits(m,3)[2]}): neighbours {neighbors(m)}")
+
 P("=" * 72)
 P("SEAT 3.2 — FOUR-VARIABLE MAPS AND BEYOND")
 P("=" * 72)
