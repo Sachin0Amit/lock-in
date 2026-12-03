@@ -163,7 +163,7 @@ const geo105B2 = (title: string, desc: string): string => {
   parts.push(geo105Txt(244, 220, 'h = 12 (throw)', 12, c105.teal, 'middle'))
   parts.push(geo105Txt(408, 196, 'beam disc r = 5', 12, c105.mid, 'start'))
   parts.push(geo105Dot(ax, ay, c105.red, 4.5))
-  parts.push(geo105Txt(108, 192, 'apex', 11.5, c105.red, 'start'))
+  parts.push(geo105Txt(108, 160, 'apex', 11.5, c105.red, 'start'))
   // the three ratios, at the bottom
   parts.push(geo105Line(120, 336, 520, 336, c105.sep, 1.6))
   parts.push(geo105Txt(320, 356, 'sin(θ/2) = 5/13 = 0.3846154      cos(θ/2) = 12/13 = 0.9230769      tan(θ/2) = 5/12 = 0.4166667', 12, c105.ink))
@@ -248,7 +248,7 @@ const geo105B4 = (title: string, desc: string): string => {
   parts.push(geo105Arc(cx, cy, 58, (-90 * Math.PI) / 180, (-30 * Math.PI) / 180, c105.orange, 2.6))
   parts.push(geo105Txt(302, 204, 'α = 60°', 12.5, c105.orange, 'end', '700'))
   parts.push(geo105Txt(446, 180, 'r = 1 (unit sphere)', 12, c105.ink, 'start'))
-  parts.push(geo105Txt(cx, 150, 'cap A = π', 12.5, c105.amber, 'middle', '700'))
+  parts.push(geo105Txt(cx, 94, 'cap A = π', 12.5, c105.amber, 'middle', '700'))
   parts.push(geo105Txt(252, 234, 'cap rim', 10.5, c105.mid))
   parts.push(geo105Dot(cx, cy, c105.red, 4.5))
   parts.push(geo105Txt(340, 282, 'centre = the cone’s apex', 11, c105.red, 'start'))
@@ -371,7 +371,7 @@ const geo105B7 = (title: string, desc: string): string => {
   parts.push(geo105Arc(lx, ly, 84, -aRad, 0, c105.red, 2.4))
   parts.push(geo105Txt(lx + 96, ly - 22, 'α = 10°', 12, c105.red, 'start', '700'))
   parts.push(geo105Txt(404, ly + 22, 'the beam axis (sea level)', 11, c105.teal))
-  parts.push(geo105Txt(388, ly - 96, 'the instant fan: azimuth Φ = 20°, elevation ±10°', 11.5, c105.amber, 'start', '700'))
+  parts.push(geo105Txt(320, ly - 96, 'the instant fan: azimuth Φ = 20°, elevation ±10°', 11.5, c105.amber, 'middle', '700'))
   // the lighthouse: lantern room on a tower, below the beam origin
   parts.push(geo105Poly([[lx - 12, ly + 10], [lx + 12, ly + 10], [lx + 22, ly + 160], [lx - 22, ly + 160]], c105.panel, 0.9, c105.ink, 2.4))
   parts.push(`<rect x="${lx - 15}" y="${ly - 16}" width="30" height="26" rx="4" fill="${c105.amber}" fill-opacity="0.85" stroke="${c105.ink}" stroke-width="2.2"/>`)

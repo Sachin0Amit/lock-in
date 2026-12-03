@@ -202,10 +202,11 @@ const geo103Fig2 = (aria: string): string => {
   parts.push(geo103Txt(280, 322, 'V = 72', 13, c103.ink, 'middle', '700'))
   parts.push(geo103Txt(226, 266, 'V = 72', 13, c103.ink, 'middle', '700'))
   parts.push(geo103Txt(452, 378, 'V = 72', 13, c103.ink, 'middle', '700'))
-  parts.push(geo103Txt(280, 458, 'edge 6', 11, c103.teal))
-  parts.push(geo103Txt(320, 440, 'each pyramid: square base 36, height 6 — V = (1/3) · 36 · 6 = 72', 12, c103.teal))
-  parts.push(geo103Txt(320, 470, 'the cube is tiled EXACTLY: three congruent pyramids, one third each — the special case, proved', 11.5, c103.ink))
-  return geo103Svg(640, 484, aria, parts)
+  parts.push(geo103Txt(150, 428, 'edge 6', 11, c103.teal, 'end'))
+  parts.push(geo103Txt(320, 462, 'each pyramid: square base 36, height 6 — V = (1/3) · 36 · 6 = 72', 12, c103.teal))
+  parts.push(geo103Txt(320, 480, 'the cube is tiled EXACTLY: three congruent pyramids,', 11.5, c103.ink))
+  parts.push(geo103Txt(320, 496, 'one third each — the special case, proved', 11.5, c103.ink))
+  return geo103Svg(640, 504, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -410,8 +411,8 @@ const geo103Ill2 = (aria: string): string => {
   parts.push(geo103Line(192, 90, 216, 308, c103.ink, 2.6))
   parts.push(geo103Line(288, 90, 264, 308, c103.ink, 2.6))
   parts.push(geo103DimV(150, 90, 308, 'h = 14', c103.teal, 'end', 10))
-  parts.push(geo103Txt(348, 88, 'R = 2 (the rim)', 11, c103.amber, 'start'))
-  parts.push(geo103Txt(300, 330, 'r = 1 (the base)', 11, c103.amber, 'start'))
+  parts.push(geo103Txt(240, 68, 'R = 2 (the rim)', 11, c103.amber, 'middle'))
+  parts.push(geo103Txt(240, 332, 'r = 1 (the base)', 11, c103.amber, 'middle'))
   // the certificate panel
   parts.push(`<rect x="408" y="60" width="204" height="230" rx="8" fill="${c103.paper}" stroke="${c103.sep}" stroke-width="1.6"/>`)
   parts.push(geo103Txt(510, 88, 'the direct machine', 11.5, c103.teal, 'middle', '700'))
@@ -422,8 +423,10 @@ const geo103Ill2 = (aria: string): string => {
   parts.push(geo103Txt(510, 210, 'big: 112π/3 ≈ 117.2861257', 11, c103.ink, 'middle'))
   parts.push(geo103Txt(510, 230, 'small: 14π/3 ≈ 14.6607657', 11, c103.ink, 'middle'))
   parts.push(geo103Txt(510, 258, 'difference = 98π/3 ✓', 12.5, c103.green, 'middle', '700'))
-  parts.push(geo103Txt(320, 368, 'a tall slim glass: 98π/3 ≈ 102.6253600 ml — just over the classic 100 ml shot, priced by one formula and certified by another', 11.5, c103.teal))
-  return geo103Svg(640, 386, aria, parts)
+  parts.push(geo103Txt(320, 360, 'a tall slim glass: 98π/3 ≈ 102.6253600 ml', 11.5, c103.teal))
+  parts.push(geo103Txt(320, 377, 'just over the classic 100 ml shot,', 11.5, c103.teal))
+  parts.push(geo103Txt(320, 394, 'priced by one formula and certified by another', 11.5, c103.teal))
+  return geo103Svg(640, 402, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */

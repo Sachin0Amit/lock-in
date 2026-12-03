@@ -1765,7 +1765,7 @@ const geo82SSSArcs = (aria: string, desc: string): string => {
   parts.push(geo82Txt(px(1.2), py(2.9), 'r_B = 5', 11.5, c82.amber))
   parts.push(geo82Txt(px(5.4), py(2.6), 'r_C = 4', 11.5, c82.mid))
   // annotation column (start-anchored, x = 470)
-  parts.push(geo82Txt(470, 130, 'gate: |5 − 4| &lt; 6 &lt; 9', 11.5, c82.orange, 'start'))
+  parts.push(geo82Txt(435, 130, 'gate: |5 − 4| &lt; 6 &lt; 9', 11.5, c82.orange, 'start'))
   parts.push(geo82Txt(470, 158, 'x = 3.75 from the', 11.5, c82.teal, 'start'))
   parts.push(geo82Txt(470, 180, 'coordinate machine', 11.5, c82.teal, 'start'))
   parts.push(geo82Txt(470, 208, 'h = √10.9375 =', 11.5, c82.red, 'start'))

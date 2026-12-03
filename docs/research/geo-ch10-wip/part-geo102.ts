@@ -101,7 +101,8 @@ const geo102FigB1 = (): string => {
   parts.push(geo102Line(238, 228, 238, 140, c102.amber, 1.8))
   parts.push(geo102Head(238, 140, -90, c102.amber, 7), geo102Head(238, 228, 90, c102.amber, 7))
   parts.push(geo102Txt(248, 188, 'height h', 11, c102.amber, 'start'))
-  parts.push(geo102Txt(148, 272, 'right prism: every copy sits directly above the base', 11.5, c102.mid))
+  parts.push(geo102Txt(148, 267, 'right prism: every copy sits', 11.5, c102.mid))
+  parts.push(geo102Txt(148, 282, 'directly above the base', 11.5, c102.mid))
   // panel B: the oblique push (tilted)
   parts.push(geo102Txt(502, 46, 'B. the tilted push', 12, c102.mid, 'middle', '700'))
   const bB: Array<[number, number]> = [[410, 228], [520, 228], [555, 196], [445, 196]]
@@ -115,8 +116,9 @@ const geo102FigB1 = (): string => {
   parts.push(geo102Line(410, 228, 410, 150, c102.teal, 1.8, '4 4'))
   parts.push(geo102RA(410, 228, -1, 0, 0, -1, 9, c102.red))
   parts.push(geo102Txt(402, 194, 'h', 11, c102.teal, 'end'))
-  parts.push(geo102Txt(466, 184, 'the push (slant)', 10.5, c102.amber, 'start'))
-  parts.push(geo102Txt(502, 272, 'oblique prism: copies slide sideways — same base, same height', 11.5, c102.mid))
+  parts.push(geo102Txt(546, 106, 'the push (slant)', 10.5, c102.amber, 'middle'))
+  parts.push(geo102Txt(502, 267, 'oblique prism: copies slide sideways', 11.5, c102.mid))
+  parts.push(geo102Txt(502, 282, 'same base, same height', 11.5, c102.mid))
   return geo102Svg(660, 288, 'The push that builds a prism: perpendicular versus tilted', 'One trapezoid base is pushed along a line. Pushed straight up it builds a right prism; pushed at a tilt it builds an oblique prism with the same base and the same perpendicular height.', parts)
 }
 
@@ -152,8 +154,8 @@ const geo102FigB2 = (): string => {
   parts.push(geo102Txt(x0 + w3 + w4 / 2, yT - 8, '4 cm', 11, c102.ink))
   parts.push(geo102Txt(x0 + w3 + w4 + w5 / 2, yT - 8, '5 cm', 11, c102.ink))
   // cap area labels
-  parts.push(geo102Txt(109, 85, '6 cm²', 9.5, c102.teal))
-  parts.push(geo102Txt(169, 247, '6 cm²', 9.5, c102.teal))
+  parts.push(geo102Txt(84, 74, '6 cm²', 9.5, c102.teal, 'end'))
+  parts.push(geo102Txt(210, 252, '6 cm²', 9.5, c102.teal, 'start'))
   // face areas inside the rectangles
   parts.push(geo102Txt(x0 + w3 / 2, 172, '30', 13, c102.ink, 'middle', '700'))
   parts.push(geo102Txt(x0 + w3 / 2, 187, 'cm²', 9.5, c102.ink))
@@ -191,7 +193,7 @@ const geo102FigB3 = (): string => {
   parts.push(geo102Line(105 + R, 60, 105 + R, 150, c102.mid, 2.4))
   parts.push(geo102Line(105, 60, 105 + R, 60, c102.orange, 2))
   parts.push(geo102Dot(105, 60, c102.orange, 3.5))
-  parts.push(geo102Txt(136, 52, 'r = 7', 11.5, c102.orange))
+  parts.push(geo102Txt(136, 26, 'r = 7', 11.5, c102.orange))
   parts.push(geo102Line(190, 60, 190, 150, c102.amber, 1.8))
   parts.push(geo102Head(190, 60, -90, c102.amber, 7), geo102Head(190, 150, 90, c102.amber, 7))
   parts.push(geo102Txt(198, 108, 'h = 10', 11, c102.amber, 'start'))

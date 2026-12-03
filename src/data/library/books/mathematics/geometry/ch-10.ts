@@ -1501,7 +1501,8 @@ const geo102FigB1 = (): string => {
   parts.push(geo102Line(238, 228, 238, 140, c102.amber, 1.8))
   parts.push(geo102Head(238, 140, -90, c102.amber, 7), geo102Head(238, 228, 90, c102.amber, 7))
   parts.push(geo102Txt(248, 188, 'height h', 11, c102.amber, 'start'))
-  parts.push(geo102Txt(148, 272, 'right prism: every copy sits directly above the base', 11.5, c102.mid))
+  parts.push(geo102Txt(148, 267, 'right prism: every copy sits', 11.5, c102.mid))
+  parts.push(geo102Txt(148, 282, 'directly above the base', 11.5, c102.mid))
   // panel B: the oblique push (tilted)
   parts.push(geo102Txt(502, 46, 'B. the tilted push', 12, c102.mid, 'middle', '700'))
   const bB: Array<[number, number]> = [[410, 228], [520, 228], [555, 196], [445, 196]]
@@ -1515,8 +1516,9 @@ const geo102FigB1 = (): string => {
   parts.push(geo102Line(410, 228, 410, 150, c102.teal, 1.8, '4 4'))
   parts.push(geo102RA(410, 228, -1, 0, 0, -1, 9, c102.red))
   parts.push(geo102Txt(402, 194, 'h', 11, c102.teal, 'end'))
-  parts.push(geo102Txt(466, 184, 'the push (slant)', 10.5, c102.amber, 'start'))
-  parts.push(geo102Txt(648, 272, 'oblique prism: copies slide sideways — same base and height', 11.5, c102.mid, 'end'))
+  parts.push(geo102Txt(546, 106, 'the push (slant)', 10.5, c102.amber, 'middle'))
+  parts.push(geo102Txt(502, 267, 'oblique prism: copies slide sideways', 11.5, c102.mid))
+  parts.push(geo102Txt(502, 282, 'same base, same height', 11.5, c102.mid))
   return geo102Svg(660, 288, 'The push that builds a prism: perpendicular versus tilted', 'One trapezoid base is pushed along a line. Pushed straight up it builds a right prism; pushed at a tilt it builds an oblique prism with the same base and the same perpendicular height.', parts)
 }
 
@@ -1552,8 +1554,8 @@ const geo102FigB2 = (): string => {
   parts.push(geo102Txt(x0 + w3 + w4 / 2, yT - 8, '4 cm', 11, c102.ink))
   parts.push(geo102Txt(x0 + w3 + w4 + w5 / 2, yT - 8, '5 cm', 11, c102.ink))
   // cap area labels
-  parts.push(geo102Txt(114, 42, '6 cm²', 9.5, c102.teal, 'middle'))
-  parts.push(geo102Txt(200, 252, '6 cm²', 9.5, c102.teal, 'start'))
+  parts.push(geo102Txt(84, 74, '6 cm²', 9.5, c102.teal, 'end'))
+  parts.push(geo102Txt(210, 252, '6 cm²', 9.5, c102.teal, 'start'))
   // face areas inside the rectangles
   parts.push(geo102Txt(x0 + w3 / 2, 172, '30', 13, c102.ink, 'middle', '700'))
   parts.push(geo102Txt(x0 + w3 / 2, 187, 'cm²', 9.5, c102.ink))
@@ -1591,7 +1593,7 @@ const geo102FigB3 = (): string => {
   parts.push(geo102Line(105 + R, 60, 105 + R, 150, c102.mid, 1.8))
   parts.push(geo102Line(105, 60, 105 + R, 60, c102.orange, 2))
   parts.push(geo102Dot(105, 60, c102.orange, 3.5))
-  parts.push(geo102Txt(136, 36, 'r = 7', 11.5, c102.orange))
+  parts.push(geo102Txt(136, 26, 'r = 7', 11.5, c102.orange))
   parts.push(geo102Line(190, 60, 190, 150, c102.amber, 1.8))
   parts.push(geo102Head(190, 60, -90, c102.amber, 7), geo102Head(190, 150, 90, c102.amber, 7))
   parts.push(geo102Txt(200, 96, 'h = 10', 11, c102.amber, 'start'))
@@ -1657,9 +1659,9 @@ const geo102FigB4 = (): string => {
   // labels
   parts.push(geo102Txt(214, 234, '12', 11, c102.ink))
   parts.push(geo102Txt(254, 196, '9', 11, c102.ink, 'start'))
-  parts.push(geo102Txt(230, 148, '8', 11, c102.ink, 'start'))
+  parts.push(geo102Txt(230, 162, '8', 11, c102.ink, 'start'))
   parts.push(geo102Txt(196, 210, '15', 11.5, c102.amber, 'start', '700'))
-  parts.push(geo102Txt(178, 148, '17', 12, c102.orange, 'start', '700'))
+  parts.push(geo102Txt(200, 128, '17', 12, c102.orange, 'end', '700'))
   parts.push(geo102Txt(250, 258, 'floor: 12² + 9² = 225 = 15²   →   body: 15² + 8² = 289 = 17²', 11.5, c102.ink, 'middle', '700'))
   return geo102Svg(500, 272, 'Two Pythagoras applications prove the 12-9-8 room diagonal 17', 'A cuboid room 12 by 9 by 8: the amber floor diagonal is 15 by the first Pythagoras, and the orange body diagonal is 17 by the second, closing the vertical triangle with legs 15 and 8.', parts)
 }
@@ -1799,7 +1801,7 @@ const geo102FigB8 = (): string => {
   parts.push(geo102Line(170, 170, 250, 170, c102.ink, 2))
   parts.push(geo102Txt(206, 188, 'R = 5', 11, c102.ink))
   parts.push(geo102Line(170, 170, 215.3, 124.7, c102.orange, 2))
-  parts.push(geo102Txt(238, 101, 'r = 4', 11, c102.orange))
+  parts.push(geo102Txt(247, 91, 'r = 4', 11, c102.orange))
   parts.push(geo102Txt(170, 292, 'ring: π(R² − r²) = π(25 − 16) = 9π ≈ 28.27', 11.5, c102.teal, 'middle', '700'))
   // arrow across
   parts.push(geo102Line(292, 170, 356, 170, c102.amber, 2))
@@ -2956,10 +2958,11 @@ const geo103Fig2 = (aria: string): string => {
   parts.push(geo103Txt(222, 322, 'V = 72', 13, c103.ink, 'middle', '700'))
   parts.push(geo103Txt(226, 266, 'V = 72', 13, c103.ink, 'middle', '700'))
   parts.push(geo103Txt(460, 356, 'V = 72', 13, c103.ink, 'middle', '700'))
-  parts.push(geo103Txt(330, 428, 'edge 6', 11, c103.teal))
-  parts.push(geo103Txt(320, 458, 'each pyramid: square base 36, height 6 — V = (1/3) · 36 · 6 = 72', 12, c103.teal))
-  parts.push(geo103Txt(320, 474, 'the cube is tiled EXACTLY: three congruent pyramids, one third each — the special case, proved', 11.5, c103.ink))
-  return geo103Svg(640, 484, aria, parts)
+  parts.push(geo103Txt(150, 428, 'edge 6', 11, c103.teal, 'end'))
+  parts.push(geo103Txt(320, 462, 'each pyramid: square base 36, height 6 — V = (1/3) · 36 · 6 = 72', 12, c103.teal))
+  parts.push(geo103Txt(320, 480, 'the cube is tiled EXACTLY: three congruent pyramids,', 11.5, c103.ink))
+  parts.push(geo103Txt(320, 496, 'one third each — the special case, proved', 11.5, c103.ink))
+  return geo103Svg(640, 504, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -3164,8 +3167,8 @@ const geo103Ill2 = (aria: string): string => {
   parts.push(geo103Line(192, 90, 216, 308, c103.ink, 1.8))
   parts.push(geo103Line(288, 90, 264, 308, c103.ink, 1.8))
   parts.push(geo103DimV(150, 90, 308, 'h = 14', c103.teal, 'end', 10))
-  parts.push(geo103Txt(296, 84, 'R = 2 (the rim)', 11, c103.amber, 'start'))
-  parts.push(geo103Txt(300, 330, 'r = 1 (the base)', 11, c103.amber, 'start'))
+  parts.push(geo103Txt(240, 68, 'R = 2 (the rim)', 11, c103.amber, 'middle'))
+  parts.push(geo103Txt(240, 332, 'r = 1 (the base)', 11, c103.amber, 'middle'))
   // the certificate panel
   parts.push(`<rect x="408" y="60" width="204" height="230" rx="8" fill="${c103.paper}" stroke="${c103.sep}" stroke-width="1.6"/>`)
   parts.push(geo103Txt(510, 88, 'the direct machine', 11.5, c103.teal, 'middle', '700'))
@@ -3176,9 +3179,10 @@ const geo103Ill2 = (aria: string): string => {
   parts.push(geo103Txt(510, 210, 'big: 112π/3 ≈ 117.2861257', 11, c103.ink, 'middle'))
   parts.push(geo103Txt(510, 230, 'small: 14π/3 ≈ 14.6607657', 11, c103.ink, 'middle'))
   parts.push(geo103Txt(510, 258, 'difference = 98π/3 ✓', 12.5, c103.green, 'middle', '700'))
-  parts.push(geo103Txt(320, 360, 'a tall slim glass: 98π/3 ≈ 102.6253600 ml — just over the classic 100 ml shot,', 11.5, c103.teal))
-  parts.push(geo103Txt(320, 377, 'priced by one formula and certified by another', 11.5, c103.teal))
-  return geo103Svg(640, 386, aria, parts)
+  parts.push(geo103Txt(320, 360, 'a tall slim glass: 98π/3 ≈ 102.6253600 ml', 11.5, c103.teal))
+  parts.push(geo103Txt(320, 377, 'just over the classic 100 ml shot,', 11.5, c103.teal))
+  parts.push(geo103Txt(320, 394, 'priced by one formula and certified by another', 11.5, c103.teal))
+  return geo103Svg(640, 402, aria, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -5642,7 +5646,7 @@ const geo105B2 = (title: string, desc: string): string => {
   parts.push(geo105Txt(244, 220, 'h = 12 (throw)', 12, c105.teal, 'middle'))
   parts.push(geo105Txt(408, 196, 'beam disc r = 5', 12, c105.mid, 'start'))
   parts.push(geo105Dot(ax, ay, c105.red, 4.5))
-  parts.push(geo105Txt(106, 174, 'apex', 11.5, c105.red, 'start'))
+  parts.push(geo105Txt(108, 160, 'apex', 11.5, c105.red, 'start'))
   // the three ratios, at the bottom
   parts.push(geo105Line(120, 336, 520, 336, c105.sep, 1.6))
   parts.push(geo105Txt(320, 356, 'sin(θ/2) = 5/13 = 0.3846154      cos(θ/2) = 12/13 = 0.9230769      tan(θ/2) = 5/12 = 0.4166667', 12, c105.ink))
@@ -5727,7 +5731,7 @@ const geo105B4 = (title: string, desc: string): string => {
   parts.push(geo105Arc(cx, cy, 58, (-90 * Math.PI) / 180, (-30 * Math.PI) / 180, c105.orange, 1.8))
   parts.push(geo105Txt(302, 196, 'α = 60°', 12.5, c105.orange, 'end', '700'))
   parts.push(geo105Txt(446, 180, 'r = 1 (unit sphere)', 12, c105.ink, 'start'))
-  parts.push(geo105Txt(cx, 108, 'cap A = π', 12.5, c105.amber, 'middle', '700'))
+  parts.push(geo105Txt(cx, 94, 'cap A = π', 12.5, c105.amber, 'middle', '700'))
   parts.push(geo105Txt(214, 218, 'cap rim', 10.5, c105.mid, 'middle'))
   parts.push(geo105Dot(cx, cy, c105.red, 4.5))
   parts.push(geo105Txt(350, 306, 'centre = the cone’s apex', 11, c105.red, 'middle'))
@@ -5850,7 +5854,7 @@ const geo105B7 = (title: string, desc: string): string => {
   parts.push(geo105Arc(lx, ly, 84, -aRad, 0, c105.red, 1.8))
   parts.push(geo105Txt(210, 156, 'α = 10°', 12, c105.red, 'start', '700'))
   parts.push(geo105Txt(440, 202, 'the beam axis (sea level)', 11, c105.teal, 'end'))
-  parts.push(geo105Txt(336, ly - 96, 'the instant fan: azimuth Φ = 20°, elevation ±10°', 11.5, c105.amber, 'start', '700'))
+  parts.push(geo105Txt(320, ly - 96, 'the instant fan: azimuth Φ = 20°, elevation ±10°', 11.5, c105.amber, 'middle', '700'))
   // the lighthouse: lantern room on a tower, below the beam origin
   parts.push(geo105Poly([[lx - 12, ly + 10], [lx + 12, ly + 10], [lx + 22, ly + 160], [lx - 22, ly + 160]], c105.panel, 0.9, c105.ink, 1.8))
   parts.push(`<rect x="${lx - 15}" y="${ly - 16}" width="30" height="26" rx="4" fill="${c105.amber}" fill-opacity="0.85" stroke="${c105.ink}" stroke-width="2"/>`)
@@ -5944,7 +5948,7 @@ const geo105S3 = (): string => {
   for (let i = 0; i < 3; i++) {
     const r = rads[i], ey = ay + r * Math.sin((60 * Math.PI) / 180)
     parts.push(geo105Arc(ax, ay, r, (60 * Math.PI) / 180, (120 * Math.PI) / 180, cols[i], 2))
-    // area label seated right of the cone's 45-degree right edge
+    // area label seated right of the cone’s 45-degree right edge
     parts.push(geo105Txt(ax + (ey - ay) + 13, ey + 4, areas[i], 11.5, cols[i], 'start', '700'))
     // r-label just below its arc on the axis; the third drops lower to clear
     // the axis endpoint (ay + 228) and the Ω note
