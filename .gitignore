@@ -1071,6 +1071,11 @@ server.log
 !/scripts/assemble_pf1.py
 !/scripts/verify-pf-ch01.ts
 
+# physics run 4 (foundation-physics ch.2): pin register + assembler + chapter verifier
+!/scripts/pin_check_pf2.py
+!/scripts/assemble_pf2.py
+!/scripts/verify-pf-ch02.ts
+
 # physics run 3 e2e: generator + probes + driver
 !/scripts/gen-pf1-e2e.py
 !/scripts/e2e-pf1.sh

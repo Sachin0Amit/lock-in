@@ -1,18 +1,21 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Foundation Physics — the first book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 3, 2026-12-01 — ch.1 'What Physics
- * Measures' CLOSED COMPLETE 6 of 6: 1.1 The Scope of Physics (74/74,
- * 6,030 words), 1.2 The SI System: Length, Time, Mass (79/79, 6,032),
- * 1.3 Estimation and Order of Magnitude (69/69, 6,065), 1.4 The
- * Physicist's Tool Kit (69/69, 6,068), 1.5 Laws, Theories and Guesses
- * (66/66, 6,490), 1.R Unit 1 Completion Review (73/73, 4,638);
- * verify-pf-ch01 sections + PT + CLOSED-Z census green; the four real
- * spine titles fold as the written lessons and the SIXTEEN Drive-TOC leak
- * lines trimmed — the honest 6-lesson shape; ~35,300 chapter words).
+ * STATUS: IN-PROGRESS (PHYSICS RUN 4, 2026-12-03 — ch.1 'What Physics
+ * Measures' CLOSED COMPLETE 6 of 6 by RUN 3 (~35,300 chapter words);
+ * ch.2 'Dimensions and Errors' CLOSED COMPLETE 6 of 6 by RUN 4: 2.1 The
+ * Dimensional Census (65/65, 6,061 words), 2.2 Homogeneity and
+ * Conversions (65/65, 6,058), 2.3 Significant Figures (66/66, 6,077),
+ * 2.4 Absolute and Relative Error (70/70, 6,017), 2.5 Checking of
+ * Connections (64/64, 6,610), 2.6 Methods to Find Dimensions of Physical
+ * Constant or Coefficients (68/68, 6,468); verify-pf-ch02 sections + PT
+ * + CLOSED-Z census green; the six spine titles fold as the written
+ * lessons — the honest 6-lesson shape, zero leak lines; 37,291 chapter
+ * words; book stands 2 of 10 chapters complete).
  *
  * POSITIONING (no-duplication contract): Foundation Physics owns the school first-pass (the class 9-10 register: motion, force, gravitation, work, sound, light, heat, electricity at the descriptive level). The mechanics book owns the calculus-based deepening; heat-and-thermodynamics, optics and electricity-and-magnetism own the class 11-12 arcs; foundation-physics never re-derives them, it previews them honestly.
  *
@@ -24,23 +27,8 @@ import { chapter1 } from './ch-01'
 const chapters: Chapter[] = [
   chapter1,
 
-  {
-    number: 2,
-    slug: 'dimensions-and-errors',
-    title: 'Dimensions and Errors',
-    summary:
-      'Dimensional analysis as the physicist\u2019s type-checking: the [M L T] census of every quantity, the homogeneity test, and the conversion of units between systems; then the honest arithmetic of measurement — least count, significant figures, absolute and relative error.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Dimensional Census',
-      'Homogeneity and Conversions',
-      'Significant Figures',
-      'Absolute and Relative Error',
-      'Checking of Connections',
-      'Methods to Find Dimensions of Physical Constant or Coefficients',
-    ],
-  },
+  chapter2,
+
   {
     number: 3,
     slug: 'motion-in-one-dimension',
