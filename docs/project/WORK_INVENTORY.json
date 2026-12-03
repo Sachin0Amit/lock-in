@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-02 22:04:22 (Asia/Kolkata)",
+  "generated": "2026-12-03 06:25:54 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -23626,8 +23626,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6130,
-                "readMins": 31,
+                "words": 7229,
+                "readMins": 36,
                 "concepts": [
                   "two-level signals",
                   "noise margin",
@@ -23648,18 +23648,18 @@
                   "cs-dld-gate-s2"
                 ],
                 "blockCounts": {
-                  "heading": 6,
-                  "para": 13,
+                  "heading": 7,
+                  "para": 18,
                   "table": 3,
                   "figure": 3,
-                  "callout": 5,
-                  "example": 2,
+                  "callout": 6,
+                  "example": 3,
                   "terms": 1,
                   "quiz": 1,
                   "exercises": 1
                 },
                 "calloutTones": {
-                  "insight": 3,
+                  "insight": 4,
                   "definition": 1,
                   "historical": 1
                 },
@@ -23737,8 +23737,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5770,
-                "readMins": 29,
+                "words": 7309,
+                "readMins": 37,
                 "concepts": [
                   "r's and (r-1)'s complements",
                   "two's-complement subtraction",
@@ -23761,14 +23761,14 @@
                   "cs-dld-gate-s2"
                 ],
                 "blockCounts": {
-                  "heading": 10,
-                  "para": 15,
+                  "heading": 12,
+                  "para": 22,
                   "terms": 1,
-                  "callout": 10,
+                  "callout": 11,
                   "formula": 4,
                   "derivation": 1,
                   "table": 5,
-                  "example": 11,
+                  "example": 13,
                   "equation": 1,
                   "figure": 3,
                   "algorithm": 1,
@@ -23777,7 +23777,7 @@
                 },
                 "calloutTones": {
                   "definition": 2,
-                  "insight": 4,
+                  "insight": 5,
                   "warn": 3,
                   "exam": 1
                 },
@@ -23796,8 +23796,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5474,
-                "readMins": 27,
+                "words": 7402,
+                "readMins": 37,
                 "concepts": [
                   "IEEE 754 fields",
                   "bias 127/1023",
@@ -23821,13 +23821,13 @@
                   "cs-dld-ieee754"
                 ],
                 "blockCounts": {
-                  "heading": 11,
-                  "para": 18,
-                  "callout": 6,
+                  "heading": 13,
+                  "para": 29,
+                  "callout": 7,
                   "equation": 1,
                   "formula": 3,
                   "figure": 3,
-                  "example": 7,
+                  "example": 8,
                   "derivation": 1,
                   "table": 2,
                   "quiz": 1,
@@ -23836,7 +23836,7 @@
                 "calloutTones": {
                   "definition": 2,
                   "warn": 1,
-                  "insight": 1,
+                  "insight": 2,
                   "exam": 2
                 },
                 "quizItems": 5,
@@ -23854,8 +23854,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6102,
-                "readMins": 31,
+                "words": 7213,
+                "readMins": 36,
                 "concepts": [
                   "parity even and odd",
                   "XOR as the parity computer",
@@ -23882,13 +23882,13 @@
                   "cs-dld-gate-s2"
                 ],
                 "blockCounts": {
-                  "heading": 8,
-                  "para": 28,
+                  "heading": 10,
+                  "para": 36,
                   "callout": 3,
                   "equation": 5,
                   "table": 5,
                   "figure": 3,
-                  "example": 2,
+                  "example": 3,
                   "derivation": 2,
                   "list": 1,
                   "formula": 1,
@@ -23916,8 +23916,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6258,
-                "readMins": 31,
+                "words": 7305,
+                "readMins": 37,
                 "concepts": [
                   "weighted vs non-weighted codes",
                   "BCD 8421",
@@ -23945,13 +23945,13 @@
                   "cs-dld-gate-s2"
                 ],
                 "blockCounts": {
-                  "heading": 8,
-                  "para": 28,
-                  "callout": 4,
+                  "heading": 10,
+                  "para": 34,
+                  "callout": 5,
                   "terms": 4,
                   "table": 4,
                   "figure": 3,
-                  "example": 3,
+                  "example": 4,
                   "derivation": 3,
                   "formula": 2,
                   "quiz": 1,
@@ -23960,7 +23960,7 @@
                 "calloutTones": {
                   "definition": 1,
                   "historical": 1,
-                  "insight": 1,
+                  "insight": 2,
                   "exam": 1
                 },
                 "quizItems": 5,
@@ -23979,8 +23979,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6140,
-                "readMins": 31,
+                "words": 7144,
+                "readMins": 36,
                 "concepts": [
                   "transistors as switches",
                   "logic families TTL and CMOS",
@@ -24008,24 +24008,26 @@
                   "cs-dld-csapp-ch2"
                 ],
                 "blockCounts": {
-                  "heading": 8,
-                  "para": 29,
-                  "callout": 5,
+                  "heading": 10,
+                  "para": 35,
+                  "callout": 6,
                   "equation": 1,
                   "figure": 3,
                   "table": 3,
                   "terms": 2,
-                  "example": 3,
+                  "example": 4,
                   "formula": 1,
                   "derivation": 1,
                   "quiz": 1,
-                  "exercises": 1
+                  "exercises": 1,
+                  "list": 1
                 },
                 "calloutTones": {
                   "definition": 1,
                   "insight": 2,
                   "historical": 1,
-                  "warn": 1
+                  "warn": 1,
+                  "exam": 1
                 },
                 "quizItems": 5,
                 "exercisesByLevel": {
@@ -24043,8 +24045,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4713,
-                "readMins": 24,
+                "words": 7628,
+                "readMins": 38,
                 "concepts": [
                   "the unit arc",
                   "cross-seat connections",
@@ -24073,19 +24075,19 @@
                   "cs-dld-ieee754"
                 ],
                 "blockCounts": {
-                  "heading": 7,
-                  "para": 23,
+                  "heading": 11,
+                  "para": 41,
                   "figure": 2,
-                  "example": 3,
-                  "table": 5,
-                  "callout": 3,
+                  "example": 4,
+                  "table": 6,
+                  "callout": 4,
                   "list": 1,
                   "quiz": 1,
                   "exercises": 1
                 },
                 "calloutTones": {
                   "exam": 2,
-                  "insight": 1
+                  "insight": 2
                 },
                 "quizItems": 5,
                 "exercisesByLevel": {
@@ -24097,23 +24099,143 @@
                 "termsDefined": 0
               }
             ],
-            "words": 47612
+            "words": 58255
           },
           {
             "number": 2,
             "slug": "boolean-algebra-and-logic-gates",
             "title": "Boolean Algebra and Logic Gates",
             "summary": "Switching algebra from the axioms (Huntington’s postulates priced on example circuits), the basic theorems and the duality craft, Boolean functions and their truth tables, canonical and standard forms (minterms and maxterms — the exact vocabulary the Minimization chapter weaponizes), the gate census from AND/OR/NOT to XOR, and the IC families’ real-world behaviour.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "in-progress",
+            "lessonsWritten": 2,
             "plannedLessons": [
-              "The Axioms of Boolean Algebra",
-              "Theorems and the Duality Craft",
               "Canonical and Standard Forms",
               "The Gate Census and the IC Families"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "dld-boolean-algebra-axioms",
+                "number": "2.1",
+                "title": "The Axioms of Boolean Algebra",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7713,
+                "readMins": 39,
+                "concepts": [
+                  "algebraic structure",
+                  "Huntington postulates",
+                  "two-valued Boolean algebra",
+                  "operator tables",
+                  "duality preview",
+                  "operator precedence",
+                  "the 2^(2^n) function census"
+                ],
+                "objectives": [
+                  "state the six Huntington postulates as pairs and verify them on B={0,1}",
+                  "evaluate Boolean expressions with the precedence discipline",
+                  "explain why Boolean algebra is not ordinary algebra"
+                ],
+                "prerequisites": [
+                  "dld-digital-electronics-analog-digital-circuits"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch2",
+                  "cs-dld-nptel-ds"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 23,
+                  "callout": 8,
+                  "figure": 3,
+                  "terms": 3,
+                  "equation": 5,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "warn": 2,
+                  "insight": 3,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 17
+              },
+              {
+                "id": "dld-boolean-theorems-duality",
+                "number": "2.2",
+                "title": "Theorems and the Duality Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8434,
+                "readMins": 42,
+                "concepts": [
+                  "the theorem ladder T1-T6",
+                  "duality principle",
+                  "perfect induction",
+                  "algebraic simplification",
+                  "consensus theorem",
+                  "complement of a function",
+                  "De Morgan generalized",
+                  "literal minimization"
+                ],
+                "objectives": [
+                  "prove theorems by perfect induction and by algebra",
+                  "take the dual of any expression",
+                  "complement a function via De Morgan",
+                  "simplify expressions by the absorption-consensus family"
+                ],
+                "prerequisites": [
+                  "dld-boolean-algebra-axioms"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch2",
+                  "cs-dld-nptel-ds"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 30,
+                  "callout": 9,
+                  "terms": 2,
+                  "table": 2,
+                  "figure": 3,
+                  "list": 1,
+                  "equation": 3,
+                  "derivation": 2,
+                  "formula": 4,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3,
+                  "theorem": 1,
+                  "warn": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              }
+            ],
+            "words": 16147
           },
           {
             "number": 3,
@@ -62731,14 +62853,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 555,
-      "totalLines": 333641,
+      "srcFilesTracked": 556,
+      "totalLines": 335555,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 292701,
+        "src/data/library (content model + books)": 294615,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -104454,6 +104576,874 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "756d6933944121c8ac03704efe72c7be2bd4785f",
+      "short": "756d693",
+      "date": "2026-12-02 16:37",
+      "message": "figures lane RUN 11: FM lesson 3.3 fm-highest-common-factor enriched — Pass A body Venn re-audited untouched (the lane's first clean Pass A: DOM 0 expanded, VLM light 6/6 + dark PASS, nits cosmetic only), Pass B raster SKIPPED per the section-11 law after 5 REJECTS across 3 pivoted scenes (workshop cutting / overhead bench / pinned display / flat-lay pieces / tiled floor — the generator cannot draw honest equal-segment rows or perfect tile grids; full reject ledger in SOURCE_LOG; styleCursor still advances to 0), Pass C six solution SVGs (L1Q1 factor chips 36/54 with green common core + divisor-set-of-18 band; L2Q1 three atoms-route lanes 12/34/9 incl. the smaller-number case; L2Q2 folding ladder 105/70 -> 35 + fold 175 = 5 x 35; L5Q1 subtract-then-HCF 684/1,116/1,692 -> 36 with atoms + full rebuild; L5Q2 differences 125/150/275 -> 25 + divide-back secret remainder 2; L6Q1 six coprime splits of 13 -> six pairs HCF 12 sum 156 with completeness band) — every drawn value code-verified first (scripts/verify-fm-33-figures.py, 29 checks ALL OK), L1Q2/L3Q1/L4Q1/L4Q2 skipped deliberately (0-2/exercise discipline); gates tsc 0 FM (338 pre-existing other-lane wip), lint 0, pack verify PASS, route 200, KaTeX 264/0, DOM 0 all 7 figures expanded, VLM light 6/6 + dark 6/6 PASS (f4 dark FAIL adjudicated: VLM resolution misread of 3-squared, disproven by 3x zoom + code-verified values), e2e-fm-33 ALL PASS 1280+390 (quiz 5/5 intended 1/3/2/0/1, 7 figures after expand, 0 console errors, no overflow); ops: dev server died twice mid-fire, restarted via setsid nohup + audits re-bundled into single shell calls (run11-audit-bundle.sh); ledgers appended (audit +8, SOURCE_LOG run-11 block, queue 3.3 -> 7 figures done, WORK_INVENTORY regenerated, pointer -> fm-lowest-common-multiple (3.4) styleCursor 0, DETAILED_LOG, WORKLOG run-11)",
+      "filesChanged": 8,
+      "insertions": 472,
+      "deletions": 43,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 16,
+          "del": 9
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 25,
+          "del": 27
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 281,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
+          "add": 118,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "106b73cff86b6ec9552eda4f1ea3c358ca42aa33",
+      "short": "106b73c",
+      "date": "2026-12-02 16:37",
+      "message": "figures lane RUN 11 push record: 3f3a00c..756d693 synced (ls-remote verified) — pointer at fm-lowest-common-multiple (3.4), styleCursor 0",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "a36e7c58aa520b0b5bb0628b34c8cb389e664417",
+      "short": "a36e7c5",
+      "date": "2026-12-02 17:38",
+      "message": "Pre-push re-gate fixes (restored working tree after sandbox recycle — this is the 03b89d2 content from the lost timeline): AA ch-09 row-47 route rescaled to the 720 law (cells 41px, boxes x=488, mantissa arrow re-rooted) + fchem/cellbio part files replayed (17 regressed PT pairs restored) + WORKLOG re-gate record. tsc 338 baseline, 68-verifier battery zero residual regressions vs pushed base",
+      "filesChanged": 27,
+      "insertions": 98,
+      "deletions": 80,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell101.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell102.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell103.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/cellbio-ch01-wip/part-cell104.ts",
+          "add": 10,
+          "del": 8
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem101.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem102.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem103.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem104.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem105.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem1R.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem201.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem202.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem203.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem204.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem205.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem206.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem2R.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem301.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem302.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem303.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem304.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem305.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem3R.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-02.ts",
+          "add": 18,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-03.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-09.ts",
+          "add": 5,
+          "del": 5
+        }
+      ]
+    },
+    {
+      "sha": "dd2976e0f495a12edf258cd7c893e916a152f56e",
+      "short": "dd2976e",
+      "date": "2026-12-02 17:46",
+      "message": "THIN-LINE LAW (owner directive: a bit thin everywhere it is a bit thick): all authored books' figure strokes remapped at source — 2.0-2.6px -> 1.8, 2.6-3.6 -> 2.0, 3.6-6 -> 2.4 (>6 adjudicated decorative heroes kept: WH season ring, anatomy strands, cell-bio arrows, eng-mech beams; text halos + translucent strokes exempt; fill-opacity alone no longer exempts). Helper defaults + call args (transitive width params incl. += call pattern) + ternary VALUE branches only (lookahead fix for the consumed-separator ': 2.6' miss; k%3/e[4] condition corruptions of the first draft caught by diff audit — 0 damaged sites) + object-literal/local-const widths (AA log family, anatomy, CF, eng-mech spread args) by hand. Census: 4,286 x 1.8, everything else <= 2.0 except 1 law-output 2.4 + keep-class",
+      "filesChanged": 51,
+      "insertions": 3058,
+      "deletions": 3058,
+      "files": [
+        {
+          "path": "src/data/library/books/biology/cell-biology/ch-01.ts",
+          "add": 154,
+          "del": 154
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-01.ts",
+          "add": 66,
+          "del": 66
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-02.ts",
+          "add": 44,
+          "del": 44
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-03.ts",
+          "add": 60,
+          "del": 60
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-01.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-02.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-03.ts",
+          "add": 15,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-04.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-06.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-07.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-08.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-01.ts",
+          "add": 87,
+          "del": 87
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-02.ts",
+          "add": 111,
+          "del": 111
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-03.ts",
+          "add": 133,
+          "del": 133
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-01.ts",
+          "add": 27,
+          "del": 27
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-02.ts",
+          "add": 19,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-03.ts",
+          "add": 39,
+          "del": 39
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-04.ts",
+          "add": 37,
+          "del": 37
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-01.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-02.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-01.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-02.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-03.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-04.ts",
+          "add": 25,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-05.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-06.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-07.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-08.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-09.ts",
+          "add": 55,
+          "del": 55
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-02.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-07.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-09.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-06.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-07.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-10.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-01.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-11.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-01.ts",
+          "add": 59,
+          "del": 59
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-02.ts",
+          "add": 121,
+          "del": 121
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-03.ts",
+          "add": 184,
+          "del": 184
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-04.ts",
+          "add": 131,
+          "del": 131
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-05.ts",
+          "add": 165,
+          "del": 165
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-06.ts",
+          "add": 102,
+          "del": 102
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-07.ts",
+          "add": 450,
+          "del": 450
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
+          "add": 254,
+          "del": 254
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-09.ts",
+          "add": 86,
+          "del": 86
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
+          "add": 299,
+          "del": 299
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-01.ts",
+          "add": 64,
+          "del": 64
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-02.ts",
+          "add": 33,
+          "del": 33
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-01.ts",
+          "add": 33,
+          "del": 33
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-01.ts",
+          "add": 68,
+          "del": 68
+        }
+      ]
+    },
+    {
+      "sha": "89325ee694cfc23223c6ad5645c36afff3762617",
+      "short": "89325ee",
+      "date": "2026-12-02 17:55",
+      "message": "GEOMETRY ch-10 overlap sweep to ZERO (the screenshot chapter): band-figure h=2 moved to an external right-side dimension with extension lines (the latitude arcs criss-cross the band interior — no in-band seat); both sphere captions stacked below the circle (crossed the outline); R=5/r=4.2/r=6 family re-seated clear of outlines, walls and auto-scaled cap arcs (the capsule's A-command radius auto-scales 33->55 — label moved past the true bulge); captions of the three-pyramids/unroll/apex-triangle figures moved below the wireframe; slice-machine y-labels below their slice lines; joined-cubes '4' tags above the slanted band; geo105 area labels right of the 45-degree cone edge; apex labels above the apex dots; detector upgraded with ellipse/polygon/polyline coverage (audit-svg-overlaps-strict). Halo-strict audit: ch10 505-figure book scan = 0 issues in ch-10 (was 22); tsc 338 baseline",
+      "filesChanged": 2,
+      "insertions": 101,
+      "deletions": 66,
+      "files": [
+        {
+          "path": "scripts/audit-svg-overlaps.page.js",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
+          "add": 76,
+          "del": 66
+        }
+      ]
+    },
+    {
+      "sha": "e3b0a64559c30af4b690e8dea828a06775923fcd",
+      "short": "e3b0a64",
+      "date": "2026-12-02 18:26",
+      "message": "Overlap-audit toolchain banked against sandbox recycles (git add -f past the scripts ignore): audit-book-strict.sh (dump+strict-DOM-audit one-shot), probe-hits.ts (identifies which element crosses each flagged label), dump-book-harness.ts, audit-svg-overlaps-strict.page.js (halo-exemption-off variant of the committed detector)",
+      "filesChanged": 4,
+      "insertions": 359,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/audit-book-strict.sh",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps-strict.page.js",
+          "add": 211,
+          "del": 0
+        },
+        {
+          "path": "scripts/dump-book-harness.ts",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe-hits.ts",
+          "add": 57,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8fd5d7c59854fcf70b82297a671c2b3fd06fc862",
+      "short": "8fd5d7c",
+      "date": "2026-12-02 18:29",
+      "message": "GEOMETRY ch-1 swept to ZERO + ch-4 BPT verdict re-seated (AD=6 clear of DE's chevron and line; [BDE]=[CDE] clear of the BC edge). ch-1: line-l label below the line end clear of the plane's slant edge, B off the vertex dot, 'not equivalent' below the crossing arms, 'vacuous' tags clear of the truth-table column edge. Remaining ch-4 flags adjudicated in the ledger (vertex letters on 4px dots, angle labels in their angle pockets — the letter-at-the-point idiom)",
+      "filesChanged": 2,
+      "insertions": 8,
+      "deletions": 8,
+      "files": [
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-01.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-04.ts",
+          "add": 3,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "7682b03dbd6cfafe0c1722e72e853a6b72104607",
+      "short": "7682b03",
+      "date": "2026-12-02 18:40",
+      "message": "Ledger: thin-line law + overlap sweep run record (ch-10/ch-1 to zero, toolchain committed, residual debt enumerated for the next pass); db repacked v2 on disk (db/ is gitignored — the pack self-heals on next request)",
+      "filesChanged": 1,
+      "insertions": 12,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f8318975690d791bbd153ddbdd95b0d5d6291245",
+      "short": "f831897",
+      "date": "2026-12-02 18:40",
+      "message": "Push record: PENDING (PAT wiped by sandbox recycles) — stack a36e7c5..HEAD ready, reconcile+push rides the next session with a token",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d82d3e6ee922072602ac25a1b330eea98047c92b",
+      "short": "d82d3e6",
+      "date": "2026-12-02 19:37",
+      "message": "Merge origin/main: reconcile PENDING local stack (thin-line law + geometry sweeps) with figures-lane run-11 remote stack",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "2f43452ae9c194b263bd8dd38e9adc99937a60dc",
+      "short": "2f43452",
+      "date": "2026-12-02 20:55",
+      "message": "CS RUN 18 rider fire: house-bar top-up (all 8 DLD ch.1 seats >= 7,000 engine words via 7 swarm enrichment chunks, PIN LAW kept) + the RUN 17-deferred VLM sweep discharged (6 figure defects fixed at source, re-audited OVERALL PASS) + book-wide fix of 210 literal-displaying text-field entities; gates: verifier 89/89 x2, tsc 0 DLD, eslint 0, pack v4 PASS; pointer -> RUN 19 = DLD ch.2 Boolean Algebra and Logic Gates",
+      "filesChanged": 22,
+      "insertions": 1553,
+      "deletions": 700,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 23,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld11-c.ts",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld12-c.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld13-b.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld13-c.ts",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld14-c.ts",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld15-c.ts",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld16-a.ts",
+          "add": 22,
+          "del": 21
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld16-c.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld17-a.ts",
+          "add": 6,
+          "del": 5
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld17-c.ts",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld1R-a.ts",
+          "add": 17,
+          "del": 16
+        },
+        {
+          "path": "docs/research/dld-ch01-wip/part-dld1R-c.ts",
+          "add": 92,
+          "del": 41
+        },
+        {
+          "path": "scripts/count-dld-seats.ts",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_dld_entities.py",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/resweep_vlm_cs18.sh",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_cs18.sh",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
+          "add": 893,
+          "del": 604
+        }
+      ]
+    },
+    {
+      "sha": "9be645950408dda17e866d24eca5579ad3b5fc59",
+      "short": "9be6459",
+      "date": "2026-12-02 20:56",
+      "message": "RUN 18 push record: 106b73c..2f43452 synced (ls-remote verified) — rider fire complete, pointer at DLD ch.2 opening",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4af25e2b6b4a1831ee4a5437c75db3d915192544",
+      "short": "4af25e2",
+      "date": "2026-12-02 22:06",
+      "message": "CS RUN 19 bank-first: pins_dld2 engine green (all identities truth-table verified, maxterm polarity fixed by the engine, quiz keys [1,3,4,2,0]/[0,1,3,4,2]/[2,4,0,1,3]/[2,1,4,0,3]/[0,2,1,4,3] disjoint from CF census + ch.1), ch.2 wip seeded (Mano cs-14 extract + 5 seat specs + COMMON_SPEC), SOURCE_LOG cs-dld-mano-ch2 + cs-dld-nptel-ds",
+      "filesChanged": 19,
+      "insertions": 9051,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/COMMON_SPEC.md",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/mano-ch2-ref.txt",
+          "add": 6450,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld21-a.ts",
+          "add": 332,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld21-b.ts",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld21-c.ts",
+          "add": 322,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld22-a.ts",
+          "add": 297,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld22-b.ts",
+          "add": 241,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld22-c.ts",
+          "add": 296,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld23-a.ts",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld23-b.ts",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld24-a.ts",
+          "add": 297,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/pins-dld2.txt",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/spec-dld21.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/spec-dld22.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/spec-dld23.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/spec-dld24.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/spec-dld2R.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dld2.py",
+          "add": 227,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "316cac053a47669b5ef3d63bca5a3f1b932bd160",
+      "short": "316cac0",
+      "date": "2026-12-03 00:54",
+      "message": "CS RUN 19 staged close of DLD ch.2: seats 2.1 'The Axioms of Boolean Algebra' (7,713 words, key [1,3,4,2,0]) and 2.2 'Theorems and the Duality Craft' (8,434 words, key [0,1,3,4,2]) shipped whole - 3 body + 2 solution figures each; pins engine scripts/pins_dld2.py (exhaustive truth-table verification, maxterm polarity fix, keys disjoint from CF census + ch.1); verifier verify-cs-book2-ch02 33/33; tsc 0 DLD errors; lib:pack v2 PASS 269/355 (+2); routes 200; 2.3 (parts a/b) + 2.4 (part a) banked in wip for the next fire - 2.R + their completion ride RUN 20 under the time-budget law",
+      "filesChanged": 4,
+      "insertions": 1876,
+      "deletions": 1082,
+      "files": [
+        {
+          "path": "scripts/assemble_cs19.py",
+          "add": 131,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-book2-ch02.ts",
+          "add": 116,
+          "del": 1067
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/book.ts",
+          "add": 2,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-02.ts",
+          "add": 1627,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -104461,27 +105451,27 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 78,
-    "chaptersInProgress": 1,
-    "lessonsWritten": 353,
-    "wordsAuthored": 2511977,
-    "termsDefined": 3236,
-    "quizItems": 1765,
-    "exerciseQuestions": 4739,
+    "chaptersInProgress": 2,
+    "lessonsWritten": 355,
+    "wordsAuthored": 2538767,
+    "termsDefined": 3263,
+    "quizItems": 1775,
+    "exerciseQuestions": 4751,
     "blockTotals": {
-      "para": 7252,
-      "callout": 2537,
-      "heading": 2452,
-      "list": 394,
-      "terms": 425,
+      "para": 7366,
+      "callout": 2560,
+      "heading": 2480,
+      "list": 396,
+      "terms": 430,
       "image": 38,
-      "equation": 615,
-      "figure": 1144,
-      "derivation": 770,
-      "table": 671,
-      "example": 1866,
-      "quiz": 353,
-      "exercises": 353,
-      "formula": 1480,
+      "equation": 623,
+      "figure": 1150,
+      "derivation": 773,
+      "table": 675,
+      "example": 1878,
+      "quiz": 355,
+      "exercises": 355,
+      "formula": 1484,
       "algorithm": 66
     }
   }
