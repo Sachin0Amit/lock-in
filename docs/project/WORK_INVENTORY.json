@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-04 04:03:49 (Asia/Kolkata)",
+  "generated": "2026-12-04 04:28:17 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1135,8 +1135,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4916,
-                "readMins": 25,
+                "words": 5303,
+                "readMins": 27,
                 "concepts": [
                   "Like fractions share a ruler",
                   "Unlike fractions and the LCM method",
@@ -1165,6 +1165,7 @@
                 ],
                 "blockCounts": {
                   "para": 19,
+                  "image": 1,
                   "heading": 7,
                   "callout": 5,
                   "list": 2,
@@ -1263,7 +1264,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 28245
+            "words": 28632
           },
           {
             "number": 5,
@@ -63781,13 +63782,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 559,
-      "totalLines": 346408,
+      "totalLines": 346579,
       "byArea": {
         "src/app (routes, pages)": 2535,
         "other": 16612,
         "src/components/library (reader platform)": 6438,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 304828,
+        "src/data/library (content model + books)": 304999,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -108833,6 +108834,88 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "9f98ccbbe20f2050c820093099b0d308856f4010",
+      "short": "9f98ccb",
+      "date": "2026-12-03 22:32",
+      "message": "figures lane: run 16 — fm-comparing-fractions enriched (4.3): Pass A clean 6th (2 body figs DOM 0 + VLM light/dark), paper-cut collage raster shipped attempt 5 (extreme-contrast workaround banked), 6 solution SVGs 32/32 value-checked, gates green (tsc/lint/pack/route/KaTeX/DOM/E2E quiz 5-5), pointer -> 4.4 cursor 5",
+      "filesChanged": 11,
+      "insertions": 455,
+      "deletions": 47,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 16,
+          "del": 9
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 72,
+          "del": 30
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 56,
+          "del": 8
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-4-3-jugs-brim.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm43.page.js",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-04.ts",
+          "add": 204,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7b90dc5063b742fcaeddab08a5ac43236f88ce40",
+      "short": "7b90dc5",
+      "date": "2026-12-03 22:34",
+      "message": "figures lane run 16 push record finalized: run commit 9f98ccb synced (ls-remote verified) after FIRST-SHIPPED-STANDS rebase over MATHS RUN 144",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -108842,7 +108925,7 @@
     "chaptersWritten": 81,
     "chaptersInProgress": 2,
     "lessonsWritten": 371,
-    "wordsAuthored": 2648927,
+    "wordsAuthored": 2649314,
     "termsDefined": 3355,
     "quizItems": 1855,
     "exerciseQuestions": 4919,
@@ -108852,7 +108935,7 @@
       "heading": 2599,
       "list": 398,
       "terms": 449,
-      "image": 42,
+      "image": 43,
       "equation": 629,
       "figure": 1187,
       "derivation": 794,
