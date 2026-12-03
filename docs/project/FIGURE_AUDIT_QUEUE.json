@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-03 (figures lane run 12: fm-lowest-common-multiple 2 -> 8 figures done)",
+  "updated": "2026-12-03",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 353,
-    "figureTotal": 1145,
+    "lessonsWithFigures": 355,
+    "figureTotal": 1151,
     "done": 79,
-    "pending": 274
+    "pending": 276
   },
   "items": [
     {
@@ -113,7 +113,7 @@
       "lessonId": "fm-lowest-common-multiple",
       "bookId": "foundation-mathematics",
       "chapter": 3,
-      "figures": 8,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-03",
       "note": "figures lane run 12: body Venn-union figure NEW + bus-timetable re-audit PASS (DOM 0, VLM light+dark) + 6 NEW solution SVGs PASS (DOM 0 expanded, VLM light PASS; dark PASS, pair-hunt VLM clip-flag disproven by 3x zoom; values code-verified 46 checks) + 1 flat-vector raster PASS 5/5 (SOURCE_LOG)"
@@ -122,10 +122,10 @@
       "lessonId": "fm-hcf-lcm-and-how-they-relate",
       "bookId": "foundation-mathematics",
       "chapter": 3,
-      "figures": 1,
+      "figures": 8,
       "status": "done",
-      "lastAudited": "2026-11-12",
-      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+      "lastAudited": "2026-12-03",
+      "note": "figures lane run 13: body rectangle-identity re-audit PASS (DOM 0, VLM light+dark, no fixes) + 6 NEW solution SVGs PASS (DOM 0 expanded, VLM light+dark PASS; values code-verified 40 checks) + 1 ink-sketch watercolor raster PASS 5/5 on attempt 5 (SOURCE_LOG)"
     },
     {
       "lessonId": "fm-idea-of-a-fraction",
@@ -2190,6 +2190,20 @@
       "bookId": "digital-logic-design",
       "chapter": 1,
       "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-boolean-algebra-axioms",
+      "bookId": "digital-logic-design",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-boolean-theorems-duality",
+      "bookId": "digital-logic-design",
+      "chapter": 2,
+      "figures": 3,
       "status": "pending"
     },
     {

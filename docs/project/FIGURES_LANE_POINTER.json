@@ -1,14 +1,15 @@
 {
-  "updated": "2026-12-03 (run 12 done)",
+  "updated": "2026-12-03 (run 13 done)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
-    "chapter": 3,
-    "lessonId": "fm-hcf-lcm-and-how-they-relate",
-    "lessonTitle": "HCF, LCM and How They Relate",
-    "status": "pending"
+    "chapter": 4,
+    "lessonId": "fm-idea-of-a-fraction",
+    "lessonTitle": "The Idea of a Fraction",
+    "status": "pending",
+    "statusNote": "run 14 target; the queue still carries only the old fire-2 (2026-11-12) audit for this lesson — this lane's three-pass enrichment has NOT touched it yet (runs 1-3 re-walked similarly-marked lessons)"
   },
   "order": [
     {
@@ -53,8 +54,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 1,
-  "styleCursorNote": "run 12 shipped slot 0 (flat vector textbook illustration, warm amber-orange-teal on cream) for fm-lowest-common-multiple — bus-depot dawn scene, 5/5 VLM PASS first attempt; the cursor advances per lesson, so run 13 for fm-hcf-lcm-and-how-they-relate uses slot 1 (hand-drawn ink sketch with warm watercolor wash).",
+  "styleCursor": 2,
+  "styleCursorNote": "run 13 shipped slot 1 (hand-drawn ink sketch with warm watercolor wash) for fm-hcf-lcm-and-how-they-relate — forensic stamp-pad scene, 5/5 VLM PASS on attempt 5 after 4 rejects across 3 pivoted scenes; the cursor advances per lesson, so run 14 for fm-idea-of-a-fraction uses slot 2 (soft storybook watercolor scene).",
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
     "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
@@ -68,10 +69,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-lowest-common-multiple",
+    "lessonId": "fm-hcf-lcm-and-how-they-relate",
     "date": "2026-12-03",
-    "run": "figures lane run 12 (job 557902 fire, 06:05 +08 slot; step-0 pull 3f3a00c..9be6459 — the cs run-18 rider stack, clean fast-forward)",
-    "summary": "Pass A: body bus-timetable SVG DOM 0 + VLM light+dark PASS, no fixes (second consecutive clean Pass A). Pass B: raster ADDED first attempt — flat-vector bus-depot dawn scene (slot 0), 5/5 VLM PASS, webp q88, kind:'image' embed after the opening para. Pass C: seven SVGs — body Venn-union picture (overlap 48, territories 2/15, union 1,440 = 48 × 2 × 15) + six solution SVGs (L1Q2 number line 0-50 rings on 12/24/36/48; L2Q1 larger-power panel 18/24 → 72; L3Q1 division ladder 8/12/15/20 → 120 badges 2/2/2/3/5; L4Q2 laps of 288 → 1,152 with the 1,000 gate; L5Q2 equal-deficiency panel 51; L6Q1 pair-hunt grid of 18, 15 pairs 7 winners); every value code-verified (scripts/verify-fm-34-figures.py, 46 checks ALL OK); L1Q1/L2Q2/L3Q2/L4Q1/L5Q1 skipped deliberately. VLM fixes: '12 minutes' unit slip reworded; ladder badge loop recomputed (shifted one transition down, ÷5 missing); pair-hunt dark clip-flag disproven by 3× zoom. Gates: tsc 0 FM (338 pre-existing other-lane), lint 0, pack v6 verify PASS, route 200, KaTeX 262/0, DOM 0 all 8 figures expanded, VLM light PASS 8/8 + dark PASS, e2e-fm-34 ALL PASS 1280+390 (quiz 5/5 intended 2/3/1/2/3, 8 figures + 1 raster, 0 console errors, no overflow). Ops: dev server died four times mid-fire — all audit batches re-bundled with restart-and-wait prologues. Ledgers: audit +10, SOURCE_LOG run-12, queue 3.4 → 8 figures done, WORK_INVENTORY regenerated, PROGRESS date refreshed, DETAILED_LOG row, pointer → 3.5 styleCursor 1."
+    "run": "figures lane run 13 (job 557902 fire, 12:05 +08 slot; step-0 pull 7bbc626..77ee4fa — the CS run-19 landing, clean fast-forward)",
+    "summary": "Pass A: body rectangle-identity SVG DOM 0 + VLM light+dark PASS, no fixes (third consecutive clean Pass A). Pass B: raster ADDED on attempt 5 — ink-sketch watercolor forensic stamp scene (slot 1), 5/5 VLM PASS after 4 rejects across 3 pivoted scenes (photoreal look; coin pseudo-lettering; right-edge clip; two-magnifier scene error), webp q88 165 KB, kind:'image' embed after the exam-hall paragraph. Pass C: six solution SVGs — L1Q1 crossing-products panel (5 × 60 = 300 = 15 × 20); L1Q2 Venn territories of 45/60 (overlap 15, LCM 180, 2,700 both ways); L2Q2 broken divisibility chain (18 → a → 380, failure box 380 = 21 × 18 + 2); L3Q2 prime-power verdict (9 = 3², (1,9) → (10,90), (3,3) struck); L5Q1 rectangle-identity construction (8 × 12 tiled by six 4 × 4, packed by six 8 × 12 in 24 × 24); L6Q1 collector allocation map (90 = 2 × 3² × 5, 2³ = 8 ordered → 4 survivors + 2 strikes); every value code-verified (scripts/verify-fm-35-figures.py, 40 checks ALL OK); L2Q1/L3Q1/L4Q1/L4Q2/L5Q2 skipped deliberately. Gates: tsc 0 FM (338 pre-existing other-lane), lint 0, pack v3 verify PASS, route 200, KaTeX 0, DOM 0 all 7 SVGs expanded, VLM light 7/7 + dark 7/7, E2E ALL PASS 1280+390 (quiz 5/5 intended 2/1/2/3/1, 11 solutions expand, raster naturalWidth > 0, 0 console errors). Ops: dev server died twice mid-fire — audit batches re-bundled with restart-and-wait prologues. Ledgers: audit +10, SOURCE_LOG run-13, queue entry → 8 figures done, WORK_INVENTORY regenerated, PROGRESS date current, DETAILED_LOG row, pointer → 4.1 styleCursor 2."
   },
   "history": [
     {
@@ -157,6 +158,13 @@
       "lesson": "fm-lowest-common-multiple",
       "verdict": "done",
       "figures": "2 body re-audited (bus PASS untouched; Venn-union NEW) + 1 raster added (first-attempt 5/5) + 6 solution SVGs added (2 fixed after VLM flags: fig2 unit slip, fig4 badge loop)"
+    },
+    {
+      "run": 13,
+      "date": "2026-12-03",
+      "lesson": "fm-hcf-lcm-and-how-they-relate",
+      "verdict": "done",
+      "figures": "1 body re-audited (0 fixes — third clean Pass A) + 1 raster added (attempt 5 after 4 rejects across 3 pivoted scenes) + 6 solution SVGs added (all first-pass PASS)"
     }
   ]
 }
