@@ -4010,3 +4010,15 @@ Seat 1.2 'The Particulate Nature of Matter' re-authored from the banked brief (d
 - Internet source. https://archive.nptel.ac.in/content/storage2/courses/106108099/Digital%20Systems.pdf (re-downloaded to /tmp/nptel-ds.pdf, 3.6 MB, text layer; K-map method + prime/essential implicant + don't-care + QM lecture extracts banked as docs/research/dld-ch03-wip/nptel-kmap-qm-ref.txt).
 - Independent second reference for the chapter arc: the Karnaugh map method (adjacency by perception), prime implicant and essential prime implicant definitions ("find the smallest set of prime implicants that includes all the essential ones"), don't-care usage, and the two-stage Quine-McCluskey procedure — confirming the Mano ch.3 roster (maps -> POS -> NAND/NOR -> don't-cares -> tabulation) as the canonical university arc. Study-never-reproduce: arc-informing only.
 
+
+### 2026-12-04 (figures lane run 15) — fm-equivalent-fractions-simplification Pass B raster policy
+- Pass B raster policy: AI-generated in the lane's rotating style slot 3 "isometric miniature diorama". NO-WATERMARK GATE absolute. Verdict: **SKIPPED — no raster ships for this lesson.** Six generation attempts (z-ai image, 1344x768, 2026-12-04, every one VLM-audited on the 5-point rubric and REJECTED):
+  1. workshop bench, three slats cut into 4/8/16 compartments with level orange runs → rendered a single 4×4 cubby tray, caliper clipped at frame edge, distracting props;
+  2. retry (extreme close-up, nothing-else constraint) → orange caps at slat ends instead of level runs, near-identical fine divisions on all slats, a fourth stray slab, photoreal product look;
+  3. tailor's cutting table, three ribbons cut few/many/very-many → rolled fabric bundles, no cut strips, table legs clipped;
+  4. wooden fraction wall 1/2/3/4/6/8 → pyramid stack with unequal row lengths, mostly undivided rows, photoreal close-up;
+  5. fraction wall 1/2/4/8/4/2 doubling → staggered parallelogram, unequal block sizes within rows, no doubling;
+  6. two same-length chocolate bars, 2 squares vs 8 squares → both bars rendered as 3×3 grids, staggered diagonally.
+- Pattern across rejects: the generator cannot produce flush equal-length rows with different equal-block counts — the ONE geometric invariant equivalent fractions rest on. Per the section-11 law ("regenerate or re-source up to 2 times then pick another scene or skip") the raster is skipped rather than shipping a figure that contradicts the mathematics.
+- Internet fallback considered and declined: image search (wooden fraction wall / montessori) returned product advertisements with baked text and site logos, or generic fraction-circle toys that do not carry equivalence; a labeled chart would violate the section-3.3 no-baked-labels law. Deferral noted in WORKLOG run 15; style cursor still advances (slot 3 attempted → next lesson slot 4).
+- No generated file ships: the last rejected PNG was deleted from the working tree; nothing under public/figures/foundation-mathematics/ changes in run 15.
