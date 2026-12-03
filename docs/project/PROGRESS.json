@@ -360,11 +360,11 @@
         "title": "Foundation Physics",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
-        "lessonsWritten": 6,
+        "chaptersWritten": 3,
+        "lessonsWritten": 18,
         "lessonsPlanned": 40,
         "termsAvailableForFlashcards": 0,
-        "notes": "IN-PROGRESS (PHYSICS RUN 3, 2026-12-01) — ch.1 'What Physics Measures' CLOSED COMPLETE 6/6 (~35,323 words, verify-pf-ch01 536/536, e2e 270/270); ch.2 'Dimensions and Errors' next (6 planned lessons)"
+        "notes": "IN-PROGRESS (PHYSICS RUN 5, 2026-12-03) — ch.1 'What Physics Measures' CLOSED COMPLETE 6/6 by RUN 3 (~35,323 words, verify-pf-ch01 536/536, e2e 270/270); ch.2 'Dimensions and Errors' CLOSED COMPLETE 6/6 by RUN 4 (37,291 words, verify-pf-ch02 472/472, e2e 270/270, VLM 56/56); ch.3 'Motion in One Dimension' CLOSED COMPLETE 6/6 by RUN 5 (39,097 words, verify-pf-ch03 479/479); ch.4 'Force and Newton's Laws' next (13 planned titles to fold honestly)"
       },
       {
         "id": "mechanics",

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 18:24:17 (Asia/Kolkata)",
+  "generated": "2026-12-03 22:28:57 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -43373,7 +43373,7 @@
         "description": "The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -44126,25 +44126,368 @@
             "slug": "motion-in-one-dimension",
             "title": "Motion in One Dimension",
             "summary": "Distance against displacement, speed against velocity, uniform and non-uniform motion read off graphs; average and instantaneous values; and the three equations of uniformly accelerated motion derived graphically and used on the classic trains-and-braking register.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Scalars and Vectors Introduced",
-              "Motion Graphs Read Honestly",
-              "The Three Equations",
-              "Classic One-Dimensional Problems",
-              "Distance Formulae",
-              "Defining Instantaneous Velocity and Instantaneous Acceleration",
-              "Subtraction of Vectors",
-              "Finding a Vector if x and y Components of the Vector are Given",
-              "Average Acceleration",
-              "Velocity of Approach",
-              "Instantaneous Impulse",
-              "Vector Operations",
-              "Position and Displacement"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pf-position-distance-displacement",
+                "number": "3.1",
+                "title": "Position, Distance and Displacement",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6220,
+                "readMins": 31,
+                "concepts": [
+                  "position",
+                  "origin",
+                  "distance",
+                  "displacement",
+                  "scalar",
+                  "vector",
+                  "path length"
+                ],
+                "objectives": [
+                  "Set up a frame of reference and read position as a signed coordinate $x$ on an axis, choosing the origin and positive direction deliberately and then obeying them.",
+                  "Compute distance and displacement for any walk on a line, booking reversals as additions in the distance and cancellations in the displacement.",
+                  "Show that displacement is independent of the origin by shifting the origin and recomputing $\\Delta x$ unchanged.",
+                  "Use Pythagoras on perpendicular legs (the 5-12-13 triangle) and on semicircular paths to find displacement when the path curves, and compare it with distance through the ratio register.",
+                  "Distinguish average speed from average velocity on a reversal, and state what scalars and vectors are at first pass."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph101-motion-line"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 17,
+                  "callout": 5,
+                  "terms": 1,
+                  "figure": 2,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-speed-velocity-acceleration",
+                "number": "3.2",
+                "title": "Speed, Velocity and Acceleration",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6923,
+                "readMins": 35,
+                "concepts": [
+                  "average speed",
+                  "average velocity",
+                  "instantaneous velocity",
+                  "acceleration",
+                  "deceleration",
+                  "rate of change"
+                ],
+                "objectives": [
+                  "Compute average speed and average velocity from multi-leg journeys, choosing correctly between the equal-distance harmonic rule $\\frac{2v_1v_2}{v_1+v_2}$ and the equal-time arithmetic mean.",
+                  "Convert between km/h and m/s fluently by dividing or multiplying by 3.6, and carry units through every rate calculation without dropping them.",
+                  "Read instantaneous velocity as the limit of shrinking chord slopes on a position-time graph, and evaluate it for simple position functions such as $x(t) = 5t^2 - 2t$.",
+                  "Define acceleration as the rate of change of velocity, compute it with sign from $a = \\frac{\\Delta v}{\\Delta t}$, and separate deceleration from mere 'slowing' language.",
+                  "Interpret a position function completely: where velocity vanishes, where the object reverses, and why the acceleration at a reversal is not zero."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph101-motion-line"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 17,
+                  "callout": 5,
+                  "example": 2,
+                  "table": 1,
+                  "figure": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-motion-graphs-read-honestly",
+                "number": "3.3",
+                "title": "Motion Graphs Read Honestly",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6145,
+                "readMins": 31,
+                "concepts": [
+                  "position-time graph",
+                  "velocity-time graph",
+                  "slope",
+                  "area under curve",
+                  "acceleration-time graph",
+                  "signed area",
+                  "graph reading"
+                ],
+                "objectives": [
+                  "Read slopes and areas off position-time, velocity-time and acceleration-time graphs with the correct meaning attached to each",
+                  "Compute displacement as signed area on a velocity-time graph and distance as total area, and keep the two straight when the curve crosses the axis",
+                  "Derive the trapezoid day-trip total of 80 m and its honest average speed of 5.71 m/s from the three regions of a profile",
+                  "Convert between graph descriptions and motion descriptions in both directions, including sketching an x-t twin of a given v-t profile",
+                  "Name and avoid the four classic misreads that cost marks on graph questions"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph101-motion-line"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 40,
+                  "callout": 4,
+                  "figure": 2,
+                  "example": 2,
+                  "table": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-three-equations-uniform-acceleration",
+                "number": "3.4",
+                "title": "The Three Equations",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7364,
+                "readMins": 37,
+                "concepts": [
+                  "uniform acceleration",
+                  "kinematic equations",
+                  "graphical derivation",
+                  "nth-second displacement",
+                  "braking distance",
+                  "free fall"
+                ],
+                "objectives": [
+                  "Derive and apply the three uniform-acceleration equations $v = u + at$, $s = ut + \\frac{1}{2}at^{2}$ and $v^{2} = u^{2} + 2as$, choosing at sight the equation that skips the quantity the problem never gives.",
+                  "Read the second equation as an area identity on the velocity-time graph, splitting the trapezoid into the rectangle $ut$ and the triangle $\\frac{1}{2}at^{2}$, and verify it with the pinned run $u = 5$, $a = 2$, $t = 3$.",
+                  "Use the average-velocity shortcut $s = \\frac{u + v}{2}\\,t$ and state its uniform-acceleration licence precisely.",
+                  "Compute displacement in the nth second from $D_{n} = u + \\frac{a}{2}(2n - 1)$ and explain when it is a distance and when it is not.",
+                  "Run the braking register — stopping time, braking distance $\\frac{v^{2}}{2|a|}$, reaction distance and the four-times law — and solve dropped, thrown-up and thrown-down free-fall problems with signed $g$."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph101-motion-line"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 19,
+                  "callout": 4,
+                  "derivation": 3,
+                  "figure": 2,
+                  "example": 4,
+                  "table": 1,
+                  "formula": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-classic-one-dimensional-problems",
+                "number": "3.5",
+                "title": "Classic One-Dimensional Problems",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6140,
+                "readMins": 31,
+                "concepts": [
+                  "relative velocity",
+                  "velocity of approach",
+                  "catch-up problems",
+                  "meeting problems",
+                  "impulse",
+                  "braking register"
+                ],
+                "objectives": [
+                  "Switch observers on a line: compute relative velocity by one subtraction and apply $v_{\\text{app}} = v_1 \\pm v_2$ with the correct sign for head-on and chasing pairs.",
+                  "Run the catch-up craft: set two position functions equal from one origin, extract the catch time, place and speed, and read the gap's rise and fall.",
+                  "Run the meeting craft in the vertical with one origin and honest signs, using the $t^2$ cancellation whenever both bodies share the same $g$.",
+                  "Read braking margins honestly with $v^2 = 2as$: convert km/h to m/s first, then decide whether a barrier is met exactly, hit, or cleared.",
+                  "Time any steady closure with $d = v_{\\text{rel}} \\times t$, and carry the impulse bridge $F\\,\\Delta t = \\Delta p$ from a caught ball to an average force."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph101-motion-line"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 18,
+                  "callout": 4,
+                  "example": 6,
+                  "figure": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-vector-operations-plane",
+                "number": "3.6",
+                "title": "Vector Operations in the Plane",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6305,
+                "readMins": 32,
+                "concepts": [
+                  "vector",
+                  "components",
+                  "resolution",
+                  "resultant",
+                  "unit vector",
+                  "vector subtraction"
+                ],
+                "objectives": [
+                  "Resolve any plane vector into $x$ and $y$ components from its magnitude and angle, using the 3-4-5 register (10 at 37 deg gives (8, 6); the 53 deg twin gives (6, 8)) and the machine values 100 N at 30 deg gives 86.6 N and 50 N.",
+                  "Reconstruct a vector from its components by $|\\vec{v}| = \\sqrt{v_x^2 + v_y^2}$ and $\\tan^{-1}(v_y/v_x)$, quoting 36.87 deg, 53.13 deg and 4.47, 7.07 style magnitudes on demand.",
+                  "Add and subtract vectors by column-wise component bookkeeping, and draw the head-to-tail and diamond constructions to scale, including the perpendicular 6 and 8 resultant of 10 at 53.13 deg.",
+                  "Manufacture unit vectors of magnitude 1, such as (0.6, 0.8) for (3, 4) and (0.6, -0.8) for (6, -8), and use them as pure direction carriers.",
+                  "Apply the zero-dot perpendicularity test, $(3, 4)$ against $(-4, 3)$ giving 0, and explain the independence of perpendicular directions that opens the gate to planar kinematics."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cengage-p1-kinematics1",
+                  "ncert-keph104-motion-plane"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 18,
+                  "callout": 4,
+                  "figure": 2,
+                  "example": 3,
+                  "formula": 1,
+                  "table": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 39097
           },
           {
             "number": 4,
@@ -63436,14 +63779,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 558,
-      "totalLines": 342137,
+      "srcFilesTracked": 559,
+      "totalLines": 345220,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 301197,
+        "src/data/library (content model + books)": 304280,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -107055,34 +107398,447 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "69b52008775f9f3f0333a759798245d6a1eb70e7",
+      "short": "69b5200",
+      "date": "2026-12-03 12:54",
+      "message": "CHEMISTRY RUN 7: RUN 6 rider debt PAID IN FULL — ch.3 e2e battery rebuilt green 306/0 (gen-fchem3-e2e.py: six probes + driver, keys verified vs shipped census, KaTeX floors 83/179/15/52/124/80, raster scroll-into-view fix, svgAll key); joint 192-crop VLM sweep ch.2+ch.3 light+dark 178 PASS/14 FAIL=7 classes -> 4 real defects fixed at source + vision-verified live (221-f0 SI-map connector miswiring rewired + missing kilogram->g/mol connector; 223-f2/335-f1/335-f2 white-halo smear class: halo now conditional in all ch.1/ch.2/ch.3 text-helper families) + 3 non-defects adjudicated (2 overflow-x-auto tables by-design, 1 sticky-header capture artifact); provenance replay re-applied per a36e7c5 (13 shipped lesson blocks transplanted into wip parts + helper default widths synced): verify-book-fchem3 110/110 ALL GREEN, verify-book-fchem2 125/127 (E1-E7 green, Z02d/Z10e pre-existing trim-stale census); pre-existing verify-book-fchem1 88/95 logged debt-first; ch.4 NOT opened — 35-minute law held, five runway-ready seats + five rasters ride RUN 8 whole; pointer -> RUN 8 = ch.1 part replay + fchem2 Z-census refresh, then ch.4 whole; no token",
+      "filesChanged": 31,
+      "insertions": 988,
+      "deletions": 128,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 72,
+          "del": 3
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem201.ts",
+          "add": 4,
+          "del": 3
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem202.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem203.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem204.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem205.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem206.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch02-wip/part-fchem2R.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem301.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem302.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem303.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem304.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem305.ts",
+          "add": 12,
+          "del": 11
+        },
+        {
+          "path": "docs/research/fchem-ch03-wip/part-fchem3R.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "scripts/e2e-fchem-31.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-32.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-33.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-34.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-35.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-3R.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem3.sh",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-fchem3-e2e.py",
+          "add": 189,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_fchem23.sh",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm_adjudicate_fchem23.py",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-02.ts",
+          "add": 10,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-03.ts",
+          "add": 6,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "d31cc847c11111d5a0806a9b34e687d4170b6a41",
+      "short": "d31cc84",
+      "date": "2026-12-03 12:55",
+      "message": "CHEMISTRY RUN 7 push record: 4427100..69b5200 synced (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "80fd7dc27f700d0b948a0ae93366d6cca23eaa6f",
+      "short": "80fd7dc",
+      "date": "2026-12-03 16:57",
+      "message": "PHYSICS RUN 5: foundation-physics ch.3 'Motion in One Dimension' OPENED and CLOSED COMPLETE 6/6 — debt-first riders PAID FIRST (pf-ch2 e2e battery 270/270; 56-crop VLM sweep: white-halo class made conditional in all 6 pf2 helpers + 25-f0 gate-audit annotation relocated, vision-verified live light+dark; 22-f2 sticky-header capture artifact adjudicated), then the whole-chapter swarm: pin_check_pf3.py 107/107 GREEN pre-prose; Cengage P1 'Kinematics I' (Drive file 4, 100 DPI + 7-batch VLM extract banked p1-ch4-ref.txt) + NCERT KEPH101/KEPH104 reference spine; 13 plannedLessons titles folded into the honest 6-seat spine 3.1-3.6 (staged/fast-tier retries after 6 empty-response gateway deaths; 303 orchestrator-written as the final v9.1 remedy); harnesses 61 engine + 336 pins ALL GREEN; assemble_pf3.py byte-pass-through; verify-pf-ch03 479/479 ALL GREEN (PT + CLOSED-Z; 39,097 chapter words); tsc shipped-clean; lint clean on physics files (1 pre-existing CS-wip parse error untouched per lane discipline); lib:pack v14 269/371/2,648,377 PASS + check PASS; dev routes 200 x6; ch.3 e2e + VLM riders DEFERRED to RUN 6 debt-first",
+      "filesChanged": 44,
+      "insertions": 10340,
+      "deletions": 50,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf201.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf202.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf203.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf204.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf205.ts",
+          "add": 2,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pf-ch02-wip/part-pf206.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/SPEC_CORE.md",
+          "add": 69,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/p1-ch4-ref.txt",
+          "add": 894,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf301.ts",
+          "add": 560,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf302.ts",
+          "add": 550,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf303.ts",
+          "add": 237,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf304.ts",
+          "add": 601,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf305.ts",
+          "add": 535,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf306.ts",
+          "add": 551,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf301.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf302.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf303.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf304.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf305.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/spec-pf306.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf301.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf302.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf303.ts",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf304.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf305.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/v-pf306.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pf3.py",
+          "add": 465,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-21.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-22.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-23.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-24.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-25.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-26.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf2.sh",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-pf2-e2e.py",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_pf_harnesses.py",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_pf3.py",
+          "add": 195,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_pf2.sh",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pf-ch03.ts",
+          "add": 917,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm_adjudicate_pf2.py",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/book.ts",
+          "add": 12,
+          "del": 34
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-02.ts",
+          "add": 7,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-03.ts",
+          "add": 3105,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 80,
+    "chaptersWritten": 81,
     "chaptersInProgress": 2,
-    "lessonsWritten": 365,
-    "wordsAuthored": 2609280,
-    "termsDefined": 3325,
-    "quizItems": 1825,
-    "exerciseQuestions": 4847,
+    "lessonsWritten": 371,
+    "wordsAuthored": 2648377,
+    "termsDefined": 3355,
+    "quizItems": 1855,
+    "exerciseQuestions": 4919,
     "blockTotals": {
-      "para": 7590,
-      "callout": 2610,
-      "heading": 2555,
-      "list": 397,
-      "terms": 443,
+      "para": 7719,
+      "callout": 2636,
+      "heading": 2599,
+      "list": 398,
+      "terms": 449,
       "image": 41,
       "equation": 629,
-      "figure": 1175,
-      "derivation": 788,
-      "table": 692,
-      "example": 1914,
-      "quiz": 365,
-      "exercises": 365,
-      "formula": 1485,
+      "figure": 1187,
+      "derivation": 794,
+      "table": 697,
+      "example": 1932,
+      "quiz": 371,
+      "exercises": 371,
+      "formula": 1487,
       "algorithm": 67
     }
   }
