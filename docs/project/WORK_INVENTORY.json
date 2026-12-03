@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 10:10:59 (Asia/Kolkata)",
+  "generated": "2026-12-03 14:08:46 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -933,8 +933,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6069,
-                "readMins": 30,
+                "words": 6510,
+                "readMins": 33,
                 "concepts": [
                   "Fractions name parts of a whole",
                   "Numerator and denominator",
@@ -970,6 +970,7 @@
                   "example": 2,
                   "figure": 2,
                   "table": 1,
+                  "image": 1,
                   "quiz": 1,
                   "exercises": 1
                 },
@@ -1261,7 +1262,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 26905
+            "words": 27346
           },
           {
             "number": 5,
@@ -62856,13 +62857,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 556,
-      "totalLines": 336118,
+      "totalLines": 336353,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 295178,
+        "src/data/library (content model + books)": 295413,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -105612,6 +105613,78 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "73ead0bc6872f10367a4272c6ce792d0a06434b2",
+      "short": "73ead0b",
+      "date": "2026-12-03 04:42",
+      "message": "figures lane run 13: fm-hcf-lcm-and-how-they-relate enriched — Pass A clean (3rd), ink-sketch watercolor raster shipped (attempt 5, 5/5 VLM), 6 solution SVGs (40 value checks ALL OK); DOM 0 all 7 expanded, VLM light+dark 7/7, gates green; pointer -> fm-idea-of-a-fraction styleCursor 2",
+      "filesChanged": 9,
+      "insertions": 390,
+      "deletions": 26,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 18,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 22,
+          "del": 8
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 139,
+          "del": 8
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-3-5-ink-fingerprint.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
+          "add": 181,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "aa826f894ac4feb9e01025a0e5940b3c65692149",
+      "short": "aa826f8",
+      "date": "2026-12-03 04:42",
+      "message": "figures lane run 13 push record finalized: final synced HEAD 73ead0b (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -105621,7 +105694,7 @@
     "chaptersWritten": 78,
     "chaptersInProgress": 2,
     "lessonsWritten": 355,
-    "wordsAuthored": 2539670,
+    "wordsAuthored": 2540111,
     "termsDefined": 3263,
     "quizItems": 1775,
     "exerciseQuestions": 4751,
@@ -105631,7 +105704,7 @@
       "heading": 2480,
       "list": 396,
       "terms": 430,
-      "image": 40,
+      "image": 41,
       "equation": 623,
       "figure": 1151,
       "derivation": 773,
