@@ -1,0 +1,2142 @@
+expression F2 is
+
+NOR is another functionally complete set. NOR representation of the same function F1 is
+
+Digital Electronics
+Module 2: Boolean Algebra and Boolean
+Operators: Karnaugh Map Method
+N.J. Rao
+Indian Institute of Science
+
+Karnaugh Map
+• Key to minimizing a logic expression is identification of
+logic adjacency
+• Graphic representation of logic expression can facilitate
+identification of adjacency
+• M. Karnaugh introduced (1953) a map to pictorially
+represent a logical expression.
+• It is known as Karnaugh Map abbreviated as K-map.
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+2
+
+Karnaugh Map
+• K-Map is a pictorial form of the truth-table.
+• The inherent structure of the map facilitates systematic
+minimization
+• K-map uses the ability of human perception to identify
+patterns and relationships when the information is
+presented graphically
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+3
+
+Logical Adjacency
+• Two terms are logically adjacent if they differ with
+respect any one variable.
+• ABC is logically adjacent to A/BC, AB/C and ABC/
+• ABC is not logically adjacent to A/B/C, A/BC/, A/B/C/,
+AB/C/
+• The entries that are adjacent in a truth-table are not
+necessarily logically adjacent
+• K-map arranges the logically adjacent terms to be
+physically adjacent
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+4
+
+Representation of a K-map
+• There are two popular ways
+• K-maps of a two variable function (representation ‘a’ is
+preferred)
+A
+
+A
+B
+
+B
+
+0
+
+2
+
+0
+
+2
+
+1
+
+3
+
+1
+
+3
+
+a
+
+December 2006
+
+b
+
+N.J. Rao
+
+M2L3
+
+5
+
+Cells in a K-Map
+The four cells (squares)
+represent four minterms
+Cell 0  minterm m0
+Cell 1  minterm m1
+Cell 2  minterm m2
+Cell 3  minterm m3
+
+A
+
+B
+
+0
+
+2
+
+1
+
+3
+
+Cell 1 (minterm m1) is adjacent
+to cell 0 (minterm m0) and cell 3
+(minterm m3)
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+6
+
+Example 1
+Consider a two-variable logic function
+F = A/B + AB/
+The truth table
+A
+
+B
+
+F
+
+0
+0
+1
+1
+
+0
+1
+0
+1
+
+0
+1
+1
+0
+
+A/B (01) and AB/ (10) are not logically adjacent
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+7
+
+Example 1(2)
+K-map of F
+)
+
+%
+
+$
+
+
+
+
+
+
+
+
+
+The two cells in which "1" is entered are not positionally
+adjacent and hence are not logically adjacent
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+8
+
+Example 2
+F = A/B + AB
+K-map
+$
+
+%
+
+
+
+
+
+
+
+
+
+Cells in which "1" is entered are positionally adjacent
+and hence logically adjacent
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+9
+
+Three-Variable Karnaugh Map
+A three-variable (A, B and C) K-map has 23 = 8 cells
+
+• The numbering followed assures logical adjacency
+• Cell 0 (000) and the cell 4 (100) are also adjacent (cyclic
+adjacency)
+• The boundaries on the opposite sides of a K-map are
+considered to be one common side for the associated two
+cells
+December 2006
+
+N.J. Rao
+
+M2L3
+
+10
+
+Group of Terms
+Adjacency is not merely between two cells
+F =  (1, 3, 5, 7)
+= A/B/C + A/BC + AB/C + ABC
+= A/C(B/+B) + AC(B/+B)
+= A/C + AC = (A/+A)C = C
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+11
+
+Cyclic Adjacency
+A cyclic relationship among the
+cells 1, 3, 5 and 7 can be
+observed on the map
+In a three-variable map other
+groups of cells that are
+cyclically adjacent are
+ 0, 1, 3 and 2
+ 2, 3, 7 and 6
+ 6, 7, 5 and 4
+ 4, 5, 1 and 0
+ 0, 2, 6 and 4
+December 2006
+
+N.J. Rao
+
+M2L3
+
+12
+
+Four-variable K-Map
+A
+
+C
+
+0
+
+4
+
+12 8
+
+1
+
+5 13 9
+
+3
+
+7 15 11
+
+2
+
+6 14 10
+
+D
+
+Groups with cyclic adjacency:
+• 0, 1, 5 and 4
+• 1, 5, 7, and 3 etc.
+• 0, 1, 3, 2, 10, 11, 9 and 8
+• 4, 12, 13,15,14, 6, 7 and 5
+etc.
+
+B
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+13
+
+Function of four variables
+
+F =  (2, 3, 8, 9, 11, 12)
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+14
+
+5-Variable K-Map
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+15
+
+5-Variable K-Map (2)
+• Simple and cyclic adjacencies are applicable to this map
+• They need to be applied separately to the two sections
+of the map
+• Cell 8 and cell 0 are adjacent.
+• Taking the assertion and non-assertion of A into
+account, cell 0 and cell 16 are adjacent.
+• Similarly there are 15 more adjacent cell pairs
+(4-20,12-28, 8-24, 1-17, 5-21, 13-29, 9-25, 3-19, 7-23,
+15-31,11-27, 2-18, 6-22, 14-30, and 10-26).
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+16
+
+5-Variable Function
+F = A/BC/DE/ + A/BCDE/ + A/BC/DE + ABCDE + A/BC/D/E
++ ABC/DE/ + ABCDE/ + ABC/DE + ABC/D/E + ABC/D/E/
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+17
+
+K-Map Properties
+• Karnaugh Map's main feature is to convert logic
+adjacency into positional adjacency
+• Every K-map has 2n cells corresponding to 2n
+minterms
+• Combinations are arranged in a special order so as to
+keep the equivalence of logic adjacency to positional
+adjacency
+• There are three kinds of positional adjacency, namely
+simple, cyclic and symmetric
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+18
+
+Function not in canonical POS form
+• If the Boolean function is available in the canonical SOP
+form, a "1" is entered in all those cells representing the
+minterms of the expression, and "0" in all the other cells
+• If it is not available in the canonical form, convert the
+non-canonical form into canonical SOP form
+• Convert the function into the standard SOP form and
+directly prepare the K-map.
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+19
+
+Example
+F = A/B + A/B/C/ + ABC/D + ABCD/
+There are four variables in the expression
+A/B, containing two variables represents four minterms
+A/B/C/ represents two minterms
+A
+
+C
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+1
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+D
+
+B
+December 2006
+
+N.J. Rao
+
+M2L3
+
+20
+
+Function in POS form
+F = (0, 4, 6, 7, 11, 12, 14, 15)
+0s are filled in the cells represented by the maxterms
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+21
+
+Function in standard POS form
+• Initially convert the standard POS form of the expression
+into its canonical form, and enter 0s in the cells
+representing the maxterms
+• Enter 0s directly into the map by observing the sum
+terms one after the other
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+22
+
+Example in the POS form
+/
+F = (A+B+D/).(A/ +B+C/ +D).(B/ +C)
+Convert into canonical POS form
+F = (A+B+C+D/).(A+B+C/ +D/)(A/ +B+C/ +D). (A+B/ +C+D).
+(A/ +B/ +C+D).(A+B/ +C+D/). (A/ +B/ +C+D/)
+= M1 . M3 . M10 . M4 . M12 . M5 . M13
+
+The cells 1, 3, 4, 5, 10, 12 and 13 can have 0s entered in
+them while the remaining cells are filled with 1s
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+23
+
+Example in the POS form
+F = (A+B+D/).(A/+B+C/+D).(B/+C)
+•(A+B+D/) has A and B asserted and D non-asserted. The two
+maxterms associated with this sum term are 0001 (M1) and 0011 (M3)
+•(A/+B+C/+D) is in canonical form and the maxterm associated with is
+1010 (M10)
+•Maxterms associated with (B/+C) are 0100 (M4), 1100 (M12), 0101
+(M5) and 1101 (M13)
+A
+
+C
+
+1
+
+0 0
+
+1
+
+0
+
+0 0
+
+1
+
+0
+
+1 1 1
+1 1 0
+
+1
+
+D
+
+B
+December 2006
+
+N.J. Rao
+
+M2L3
+
+24
+
+Essential, Prime and Redundant
+Implicants
+The patterns of adjacency of 1-entered cells are referred to
+as implicants.
+An implicant is a group of 2i (i = 0, 1 ....n) minterms
+(1-entered cells) that are logically (positionally) adjacent.
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+25
+
+Implicants and Product Terms
+An implicant represents a product term
+• Implicant 1 represents the product term AC/
+• Implicant 2 represents ABD
+• Implicant 3 represents BCD
+• Implicant 4 represents A/B/CD/
+Smaller the number of implicants the smaller the number of
+product terms in the simplified Boolean expression.
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+26
+
+Many ways of identifying implicants
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+27
+
+Implicants with properties
+• A prime implicant is one that is not a subset of any
+other implicant
+• A prime implicant which includes a 1-entered cell that is
+not included in any other prime implicant is called an
+essential prime implicant.
+• A redundant implicant is one in which all the 1-entered
+cells are covered by other implicants
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+28
+
+Example
+•Implicants 2, 3, 4 and 5 in (a), and 1, 2 and 3 in (b) are prime implicants
+•Implicants 2, 4 and 5 in (a), and
+1, 2 and 3 in (b) are essential prime implicants
+•Implicants 1 and 3 in (a) are redundant implicants
+•No redundant implicants in (b)
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+29
+
+K-map minimisation
+• Find the smallest set of prime implicants that
+includes all the essential prime implicants
+• If there is a choice, the simpler prime implicant
+should be chosen.
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+30
+
+Example 1
+Implicants
+X1 = C/D/
+X9 = B/C/D/
+X2 = B/C/
+X10 = A/C/D/
+X3 = BD/
+X11 = AC/D/
+X4 = ACD
+X12 = AB/D
+X5 = AB/C/ X13 = ABC
+X6 = BCD/
+X14 = A/BD/
+X7 = A/B/C/ X15 = ABD/
+X8 = BC/D/ X16 = B/C/D
+All are not prime implicants
+X2, X3 and X4 are essential
+prime implicants
+December 2006
+
+N.J. Rao
+
+M2L3
+
+31
+
+Combination 1
+F1 = X1 + X4 + X6 + X16
+;
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+;
+
+
+'
+
+
+
+
+
+
+
+
+
+&
+
+;
+
+
+
+
+
+
+
+
+
+;
+
+%
+December 2006
+
+N.J. Rao
+
+M2L3
+
+32
+
+Combination 2
+F1 = X4 + X5 + X6 + X7 + X8
+;
+$
+
+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;
+
+&
+
+'
+;
+
+
+;
+
+%
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+33
+
+Combination 3
+F1 = X2 + X3 + X4
+;
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;
+
+'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&
+
+;
+
+
+
+%
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+34
+
+Combination 4
+F1 = X10 + X11 + X8 + X4 + X6
+;
+;
+
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;
+
+'
+
+
+
+
+
+
+
+
+
+
+
+;
+
+
+
+&
+
+
+
+
+
+;
+
+%
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+35
+
+Example 1: Minimization
+Smallest set of prime implicants that includes
+all the essential prime implicants
+F1 = X2 + X3 + X4
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+36
+
+Example
+
+Three sets of prime implicants
+(a) X1 = B/D/ X2 = A/B X3 = BD X4 = ACD
+(b) X4 = ACD X5 = AB/D/ X6 = A/B/D/ X7 = ABD X8 = A/BC
+X9 = A/BC/
+(c) X7 = ABD X10 = B/C/D/ X11 = A/C/D/ X12 = A/BD
+X13 = A/C/D/ X14 = AB/C
+December 2006
+
+N.J. Rao
+
+M2L3
+
+37
+
+Example (2)
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+38
+
+Some simplified expressions
+F = X1 + X2 + X3 + X4
+= X4 + X6 + X7 + X8 + X9
+= X7 + X10 + X11 + X12 + X13 + X14
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+39
+
+Standard POS form from K- map
+(Example)
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+40
+
+Four implicants are identified
+• Implicant 1 and it is represented by (A + B/)
+• Implicant 2 is represented by (B/ + D/)
+• Implicant 3 is represented by (B + D)
+• Implicant 4 is represented by (A/ + C/ + D/)
+The simplified expression in the POS form is given by;
+F = (A + B/) . (B/ + D/) . (B + D) . (A/ + C/ + D/)
+If we choose the implicant 5 instead of 4, the simplified
+expression
+F = (A + B/) . (B/ + D/).(B + D).(A/ + B +C/)
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+41
+
+Minimization procedure
+1. Draw the K-map with 2n cells, where n is the
+number of variables in a Boolean function.
+2. Fill in the K-map with 1s and 0s as per the
+function given in the algebraic form (SOP or
+POS) or truth-table form.
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+42
+
+Minimization procedure (2)
+3.
+
+Determine the set of prime implicants that consist of all
+the essential prime implicants as per the criteria:
+• All the 1-entered or 0-entered cells are covered by a
+set of implicants, while making the number of cells
+covered by each implicant as large as possible.
+• Eliminate the redundant implicants.
+• Identify all the essential prime implicants.
+• Whenever there is a choice among the prime
+implicants select the prime implicant with the
+smaller number of literals.
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+43
+
+Minimization procedure (3)
+4. If the final expression is to be generated in SOP
+form, the prime implicants should be identified
+by suitably grouping the positionally adjacent
+1-entered cells, and converting each of the
+prime implicant into a product term. The final
+SOP expression is the OR of all the product
+terms.
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+44
+
+Minimization procedure (4)
+5. If the final simplified expression is to be given
+in the POS form, the prime implicants should
+be identified by suitably grouping the
+positionally adjacent 0-entered cells, and
+converting each of the prime implicant into a
+sum term. The final POS expression is the
+AND of all sum terms.
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+45
+
+Incompletely specified functions
+All Boolean functions are not always completely specified
+Consider the BCD decoder,
+• Only 10 outputs are decoded from 16 possible input
+combinations
+• The six invalid combinations of the inputs never occur
+• We don’t-care what the output is for any of these
+combinations that should never occur
+• These don’t-care situations can be used advantageously in
+generating a simpler Boolean expression
+• Such don’t-care combinations of the variables are
+represented by an "X" in the appropriate cell of the K-map
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+46
+
+Example
+The decoder has three inputs A, B and C and
+an output F
+Mode No
+1
+2
+3
+4
+5
+
+December 2006
+
+Input Code
+0
+0
+0
+1
+1
+
+0
+1
+1
+0
+0
+
+1
+0
+1
+0
+1
+
+N.J. Rao
+
+Output
+0
+0
+0
+1
+1
+
+M2L3
+
+Description
+Input from keyboard
+Input from mouse
+Input from light-pen
+Output to printer
+Output to plotter
+
+47
+
+Truth-table and K-map with don’t
+cares
+Using the three don’t care conditions
+A
+
+B
+
+C
+
+F
+
+0
+
+0
+
+0
+
+X
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1
+
+0
+
+X
+
+1
+
+1
+
+1
+
+X
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+K-map
+
+48
+
+SOP and POS forms
+F = S (4, 5) + d (0, 6, 7)
+F = P (1, 2, 3) . d (0, 6, 7)
+• The term d (0, 6, 7) represent the don’t-care terms.
+• Xs can be treated either as 0s or as 1s depending on the
+convenience
+
+F=A
+F = AB/
+
+December 2006
+
+N.J. Rao
+
+M2L3
+
+49
+
+Example
+F = S (0,1,4,8,10,11,12) + d(2,3,6,9,15)
+
+The simplified expression F = B/ + C/D/
+December 2006
+
+N.J. Rao
+
+M2L3
+
+50
+
+Multiple functions in same set of
+variables
+F1(A,B,C) = (0, 3, 4, 5, 6); F2(A,B,C) = (1, 2, 4, 6, 7);
+F3(A,B,C) = (1, 3, 4, 5, 6)
+
+The resultant minimal expressions
+F1 = B/C/ + AC/ + AB/ + A/BC
+F2 = BC/ + AC/ + AB + A/B/C
+F3 = AC/ + B/C + A/C
+
+M2L4
+
+31
+
+Quine-McCluskey Method of Minimization
+Karnaugh Map provides a good method of minimizing a logic function. However, it depends
+on our ability to observe appropriate patterns and identify the necessary implicants. If the
+number of variables increases beyond five, K-map or its variant Variable Entered Map can
+become very messy and there is every possibility of committing a mistake.
+
+What we
+
+require is a method that is more suitable for implementation on a computer, even if it is
+inconvenient for paper-and-pencil procedures.
+originally formulated by Quine in 1952.
+
+The concept of tabular minimisation was
+
+This method was later improved upon by
+
+McClusky in 1956, hence the name Quine-McClusky.
+This Learning Unit is concerned with the Quine-McClusky method of minimisation.
+method is tedious, time-consuming and subject to error when performed by hand.
+
+This
+
+But it is
+
+better suited to implementation on a digital computer.
+Principle of Quine-McClusky Method
+The Quine-McClusky method is a two stage simplification process.
+
+
+Generate prime implicants of the given Boolean function by a special tabulation
+process.
+
+
+
+Determine the minimal set of implicants is determined from the set of implicants
+generated in the first stage.
+
+The tabulation process starts with a listing of the specified minterms for the 1s (or 0s)
+of a function and don’t-cares (the unspecified minterms) in a particular format.
+
+All the
+
+prime implicants are generated from them using the simple logical adjacency theorem,
+namely, AB/ + AB = A. The main feature of this stage is that we work with the equivalent
+binary number of the product terms.
+
+For example in a four variable case, the minterms
+
+A/BCD/ and A/BC/D/ are entered as 0110 and 0100.
+/
+
+minterms A BCD
+
+/
+
+/
+
+/
+
+As
+
+the two logically adjacent
+
+/
+
+and A BC D can be combined to form a product term A/BD/,the two
+
+binary terms 0110 and 0100 are combined to form a term represented as "01-0", where ‘-‘
+(dash) indicates the position where the combination took place.
+Stage two involves creating a prime implicant table.
+
+This table provides a means of
+
+identifying, by a special procedure, the smallest number of prime implicants that represents
+the original Boolean function.
+
+The selected prime implicants are combined to form the
+
+simplified expression in the SOP form. While we confine our discussion to the creation of
+minimal SOP expression of a Boolean function in the canonical form, it is easy to
+extend the procedure to functions that are given in the standard or any other forms.
+Generation of Prime Implicants
+The process of generating prime implicants is best presented through an example.
+Example 1: F = Σ (1,2,5,6,7,9,10,11,14)
+
+All the minterms are tabulated as binary numbers in sectionalised format, so that each
+section consists of the equivalent binary numbers containing the same number of 1s, and
+the number of 1s in the equivalent binary numbers of each section is always more than that
+in its previous section. This process is illustrated in the table as below.
+Section
+
+Column 1
+No. of 1s Binary
+
+1
+
+1
+
+2
+
+2
+
+3
+
+3
+
+0001
+0010
+0101
+0110
+1001
+1010
+0111
+1011
+1110
+
+Decimal
+1
+2
+5
+6
+9
+10
+7
+11
+14
+
+The next step is to look for all possible combinations between the equivalent binary
+numbers in the adjacent sections by comparing every binary number in each section with
+every binary number in the next section.
+
+The combination of two terms in the adjacent
+
+sections is possible only if the two numbers differ from each other with respect to only one
+bit. For example 0001 (1) in section 1 can be combined with 0101 (5) in section 2 to result
+in 0-01 (1, 5). Notice that combinations cannot occur among the numbers belonging to the
+same section. The results of such combinations are entered into another column,
+sequentially along with their decimal equivalents indicating the binary equivalents from
+which the result of combination came, like (1, 5) as mentioned above. The second column
+also will get sectionalised based on the number of 1s. The entries of one section in the
+second column can again be combined together with entries in the next section, in a
+similar manner. These combinations are illustrated in the Table below
+Section
+No.of 1s
+Decimal
+
+Column 1
+Binary
+
+Column 2
+
+1
+
+1
+
+0001 9
+0010 9
+
+1
+2
+
+2
+
+2
+
+0101 9
+0110 9
+1001 9
+1010 9
+
+5
+6
+9
+10
+
+3
+
+3
+
+0111 9
+1011 9
+1110 9
+
+7
+11
+14
+
+1-01
+-001
+0-10
+-010
+
+(1,5)
+(1,9)
+(2,6)9
+(2,10) 9
+
+01-1
+011-110
+10-1
+1011-10
+
+(5,7)
+(6,7)
+(6,14) 9
+(9,11)
+(10,11)
+(10,14) 9
+
+Column 3
+
+--10
+--10
+
+(2,6,10,14)
+(2,10,6,14)
+
+All the entries in the column which are paired with entries in the next section
+checked
+
+2
+
+off.
+
+Column 2 is again sectionalised with respect t the number of 1s.
+
+are
+
+Column 3
+
+is generated by pairing off entries in the first section of the column 2 with those items in
+the second section. In principle this pairing could continue until no further combinations
+can take place.
+
+All those entries that are paired can be checked off. It may be noted that
+
+combination of entries in column 2 can only take place if the corresponding entries have the
+dashes at the same place. This rule is applicable for generating all other columns as well.
+After the tabulation is completed, all those terms which are not checked off constitute the
+set of prime implicants of the given function. The repeated terms, like --10 in the column
+3, should be eliminated.
+
+Therefore,
+
+from the above tabulation procedure, we
+
+obtain
+
+seven prime implicants (denoted by their decimal equivalents) as (1,5), (1,9), (5,7),
+(6,7),
+
+(9,11), (10,11), (2,6,10,14).
+
+The next stage is to determine the minimal set of
+
+prime implicants.
+Determination of the Minimal Set of Prime Implicants
+The prime implicants generated through the tabular method do not constitute the minimal
+set. The prime implicants are represented in so called "prime implicant table". Each column
+in the table represents a decimal equivalent of the minterm. A row is placed for each prime
+implicant with its corresponding product appearing to the left and the decimal group to the
+right side.
+
+Asterisks are entered at those intersections where the columns of binary
+
+equivalents
+
+intersect
+
+the
+
+row that
+
+covers them. The prime implicant table for the
+
+function under consideration is shown in the figure.
+
+In the selection of minimal set of implicants, similar to that in a K-map, essential implicants
+should be determined first. An essential prime implicant in a prime implicant table is
+one
+
+that covers (at least
+
+one) minterms which are not covered
+
+by any other prime
+
+implicant. This can be done by looking for that column that has only one asterisk.
+example, the columns 2 and 14 have only one asterisk each.
+
+For
+
+The associated row,
+
+indicated by the prime implicant CD/, is an essential prime implicant. CD/ is selected as a
+
+member of the minimal set (mark that row by an asterisk). The corresponding columns,
+namely 2, 6, 10, 14, are also removed from the prime implicant table, and a new
+table is construction as shown in the figure.
+
+We then select dominating prime implicants, which are the rows that have more asterisks
+than others.
+
+For example, the row A/BD includes the minterm 7, which is the only one
+
+included in the row represented by A/BC. A/BD is dominant implicant over A/BC, and hence
+A/BC can be eliminated.
+
+Mark A/BD by an asterisk and check off the column 5 and 7.
+
+We then choose AB/D as the dominating row over the row represented by AB/C.
+Consequently, we mark the row AB/D by an asterisk, and eliminate the row AB/C and the
+columns 9 and 11 by checking them off.
+Similarly, we select A/C/D as the dominating one over B/C/D. However, B/C/D can also be
+chosen as the dominating prime implicant and eliminate the implicant A/C/D.
+Retaining A/C/D as the dominant prime implicant the minimal set of prime implicants is
+{CD/, A/C/D, A/BD and AB/D).
+
+The corresponding minimal SOP expression for the Boolean
+
+function is:
+F = CD/ + A/C/D + A/BD + AB/D
+If we choose B/C/D instead of A/C/D, then the minimal SOP expression for the Boolean
+function is:
+F = CD/ + B/C/D + A/BD + AB/D
+This indicates that if the selection of the minimal set of prime implicants is not unique,
+then the minimal expression is also not unique.
+There are two types of implicant tables that have some special properties. One is referred
+to as cyclic prime implicant table, and the other as semi-cyclic prime implicant table. A
+prime implicant table is considered to be cyclic if
+
+4
+
+1.
+
+it does not have any essential implicants which implies that there are at least two
+asterisks in every column, and
+
+2.
+
+There are no dominating implicants, which implies that there are same number of
+asterisks in every row.
+
+Example 2: A Boolean function with a cyclic prime implicant table is shown in the figure 3.
+The function is given by
+F = Σ (0, 1, 3, 4, 7, 12, 14, 15)
+All possible prime implicants of the function are:
+a = A/B/C/ (0,1)
+/
+
+e = ABC
+
+(14,15)
+
+/
+
+/
+
+f = ABD
+
+c = A CD
+
+/
+
+/
+
+/
+
+/
+
+b = A B D (1,3)
+/
+
+d = BCD
+
+(3,7)
+
+(12,14)
+
+g = BC D
+/
+
+(7,15)
+
+(4,12)
+
+h = A C D (0,4)
+
+As it may be noticed from the prime implicant table in the figure that all columns have two
+asterisks and there are no essential prime implicants. In such a case we can choose any
+one of the prime implicants to start with.
+
+If we start with prime implicant a, it can be
+
+marked with asterisk and the corresponding columns, 0 and 1, can be deleted from the
+table. After their removal, row c becomes dominant over row b, so that row c is selected
+and hence row b is can be eliminated.
+
+The columns 3 and 7 can now be deleted.
+
+observe then that the row e dominates row d, and row d can be eliminated.
+row e enables us to delete columns 14 and 15.
+
+We
+
+Selection of
+
+If, from the reduced prime implicant table shown in the figure, we choose row g it covers
+the remaining asterisks associated with rows h and f.
+
+That covers the entire prime
+
+implicant table. The minimal set for the Boolean function is given by:
+
+F=a+c+e+g
+= A'B'C' + A'CD + ABC + BC'D'
+The K-map of the simplified function is shown in the following figure
+
+A semi-cyclic prime implicant table differs from a cyclic prime implicant table in one respect.
+In the cyclic case the number of minterms covered by each prime implicant is identical.
+a semi-cyclic function this is not necessarily true.
+
+6
+
+In
+
+Example 3: Consider a semi-cyclic prime implicant table of a five variable Boolean function
+shown in the figure.
+
+Examination of the prime-implicant table reveals that rows a, b, c and d contain four
+minterms each.
+
+The remaining rows in the table contain two asterisks each.
+
+minimal sets of prime implicants
+
+can be selected.
+
+Several
+
+Based on the procedures presented
+
+through the earlier examples, we find the following candidates for the minimal set:
+F=a+c+d+e+h+j
+or
+
+F=a+c+d+g+h+j
+
+or
+
+F=a+c+d+g+j+i
+
+or
+
+F=a+c+d+g+i+k
+
+Based on the examples presented we may summarise the procedure for determination of
+the minimal set of implicants:
+1.
+
+Find, if any, all the essential prime implicants, mark them with *, and remove the
+corresponding rows and columns covered by them from the prime implicant table.
+
+2.
+
+Find, if any, all the dominating prime implicants, and remove all dominated prime
+implicants from the table marking the dominating implicants with *s. Remove the
+corresponding rows and columns covered by the dominating implicants.
+
+3.
+
+For cyclic or semi-cyclic prime implicant table, select any one prime implicant as the
+dominating one, and follow the procedure until the table is no longer cyclic or semicyclic.
+
+4.
+
+After covering all the columns, collect all the * marked prime implicants together to
+form the minimal set, and convert them to form the minimal expression for the
+function.
+
+Simplification of Incompletely Specified functions
+The simplification procedure for completely
+sections
+
+can
+
+easily
+
+be
+
+extended
+
+specified functions presented in the earlier
+
+to incompletely specified functions. The initial
+
+tabulation is drawn up including the dont-cares. However, when the prime implicant table is
+constructed, columns associated with dont-cares need not be included because they do not
+necessarily have to be covered. The remaining part of the simplification is similar to that
+for completely specified functions.
+Example 4: Simplify the following function:
+F(A,B,C,D,E) =∑(1,4,6,10,20,22,24,26) + d(0,11,16,27)
+Tabulation of the implicants
+00000 (d)
+
+03
+
+00001
+00100
+10000 (d)
+
+13
+43
+16 3
+
+00110
+01010
+10100
+11000
+
+63
+10 3
+20 3
+24 3
+
+10110
+11010
+01011 (d)
+
+22 3
+26 3
+11 3
+
+11011 (d)
+
+27 3
+
+0000- (0,1)
+00-00 (0,4) 3
+-0000 (0,16) (d)
+001-0 (4, 6) 3
+-0100 (4,20) 3
+10-00 (16,20) 3
+1-000 (16,24) 3
+
+-0-00 (0,4,16,20)
+-0-00 (0,16,4,20)
+-01-0 (4,6,20,22)
+-01-0 (4,20,6,22)
+-101- (10,26,11,27)
+-101- (10,11,26,27)
+
+-0110 (6,22) 3
+-1010 (10,26) 3
+0101- (10,11) 3
+101-0 (20,22) 3
+110-0 (24,26)
+1101- (26,27) 3
+-1011 (11,27) 3
+
+Pay attention to the don’t-care terms as well as to the combinations among themselves, by
+marking them with (d).
+Six binary equivalents are obtained from the procedure.
+
+These are 0000- (0,1), 1-000
+
+(16,24), 110-0 (24,26), -0-00 (0,4,16,20), -01-0 (4,6,20,22) and -101and they correspond to the following prime implicants:
+a = A/B/C/D//
+d = B/D/E/
+
+b = AC/D/E/
+
+e = B/CE/
+
+c = ABC/E/
+
+g = BC/D
+
+The prime implicant table is plotted as shown in the figure.
+
+8
+
+(10,11,26,27)
+
+It may be noted that the don’t-cares are not included.
+The minimal expression is given by:
+F(A,B,C,D,E) = a + c + e + g
+= A'B'C'D' + ABC'E' + B'CE' + BC'D
+
+Digital Electronics – Module 3
+
+Logic Families: Introduction
+N.J. Rao
+Indian Institute of Science
+
+Logic families
+A logic family is characterized by
+• Its circuit configuration
+• Its technology
+• Specific optimization of a set of desirable properties
+Many logic families were introduced into the market since
+the introduction of integrated circuits in 1960s.
+Some of the IC families had very short life spans.
+• Standard TTL family which dominated the IC market got
+superseded by the Low Power Schottky family.
+• Necessary to be aware of the evolving technologies
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+2
+
+Features of a Logic Family
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+
+Logic flexibility
+Availability of complex functions
+High noise immunity
+Wide operating temperature range
+Loading
+Speed
+Low power dissipation
+Lack of generated noise
+Input and output structures
+Packaging
+Low cost
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+3
+
+Logic Flexibility
+It is a measure of the capability and versatility or the
+amount of work or variety of uses that can be obtained
+from a logic family.
+Factors that enhance the logic flexibility
+ Wired-logic capability
+ Asserted/ not-asserted outputs
+ Driving capability
+ I/O interfacing
+ Driving other logic families
+ Multiple gates
+December 2006
+
+N.J.Rao
+
+M3L1
+
+4
+
+Complex Functions
+• A complex function represents a grouping of basic gates
+requiring a relatively high level of integration.
+• As complexity increases, the number of input/output pins
+also increases - but usually at a decreasing rate.
+• High pin count gives the benefit of decreasing assembly
+costs per gate while increasing the reliability per gate.
+• The complexity is also measured in terms of gates per
+chip.
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+5
+
+Noise Immunity
+High immunity to noise is desired to prevent the occurrence
+of false logic signals in a system.
+Common sources of noise:
+• Variations of the dc supply voltage,
+• Ground noise
+• Excessive coupling between signal leads
+• Magnetically coupled voltages from adjacent lines,
+• External sources (relays, circuit breakers, and power line
+transients)
+• Radiated signals
+December 2006
+
+N.J.Rao
+
+M3L1
+
+6
+
+Measures of Noise Immunity
+• Voltage noise immunity (noise margin) is the amount of
+voltage that can be added algebraically to the worst-case
+output level before a worst-case gate tied to that output
+will begin to switch.
+• Noise immunity is specified in terms of millivolts or volts
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+7
+
+DC Noise Margin
+It is a measure of its noise immunity, a gate’s ability to
+withstand dc input signal variations.
+ VIL: Low level input voltage
+ VIH: High level input voltage
+ VOL: Low level output voltage
+ VOH High level output voltage
+Voltage levels associated with logic High and logic Low
+levels are not single values but a band of values.
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+8
+
+DC Noise Margin (2)
+A gate may accept an input signal in the range of 0.0 V to
+0.8 V as logic Low while it produces at its output a Low
+voltage of 0.4 V under worst loading and voltage supply
+conditions.
+DC margin is considered to be 0.4 V (0.8 - 0.4 = 0.4 V)
+The dc noise margins are defined as
+Low level dc noise margin: VILmax- VOLmax
+High level dc noise margin: VOHmin - VIHmin
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+9
+
+DC Noise Margin (3)
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+10
+
+AC Noise Margin
+• It refers to the immunity of a gate to noise of very short
+durations.
+• Amplitude and duration of the noise signals become
+important.
+• The noise signal must contain enough energy to effect a
+change in the state of the circuit.
+• AC noise margins are higher than dc noise margins.
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+11
+
+AC Noise Margin (2)
+The ability of a logic element to operate in a noisy
+environment depends on
+• Built-in operating margins
+• Time required for the device to react
+• The ease with which a noise voltage is developed
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+12
+
+Operating Temperature Range
+• For commercial and industrial needs, temperatures
+usually range from 0o or -30o C to 55o, 70o or 85o C
+• The military has an universal requirement for operability
+from -55o C to 125o C.
+• Advantages of a wide temperature specification are
+offset by the increased cost
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+13
+
+Loading
+• The output of a logic gate may be connected to the
+inputs of several other similar gates
+• The fan out of a gate is the maximum number of inputs
+of the same IC family that the gate can drive while
+maintaining its output levels within specified limits.
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+14
+
+Loading
+The input and output loading parameters are normalized, with
+regard to TTL devices
+1 TTL Unit Load (U.L.) = 40 A in the High state (Logic “1”)
+1 TTL Unit Load (U.L.) = -1.6 mA in the Low state (Logic “0”)
+The output of 74LS00 will sink 8.0 mA in Low state and source
+400 A in the High state.
+• The normalized output Low drive factor is: (8.0/1.6) = 5 U.L.
+• Output High drive factor is: (400 A/40 A) = 10 U.L.
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+15
+
+Speed
+• The shorter the propagation delay, the higher the speed
+of the circuit
+• Propagation delay of a gate:
+time interval between the application of an input pulse
+and the occurrence of the resulting output pulse.
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+16
+
+Propagation Delays
+Two propagation delays associated with a logic gate:
+tPHL: The time between a specified reference point on the
+input pulse and a corresponding reference point on the
+output pulse, with the output changing from the High
+level to the Low level.
+tPLH: The time between specified reference point on the
+input pulse and a corresponding reference point on the
+output pulse, with the output changing from the Low level
+to the High level.
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+17
+
+Speed
+The reference points are chosen as the 50% of the leading
+and trailing edges of the wave forms, or the threshold
+voltage (where the input and output voltages of the gate are
+equal) point.
+B
+
+A
+
+A
+
+t PHL
+t PLH
+
+B
+
+December 2006
+
+N.J.Rao
+
+M3L1
+
+18
+
+Power Dissipation
+Low power dissipation is desired in large systems as it

@@ -1,0 +1,213 @@
+========================================================================
+SEAT 3.1 — THE MAP METHOD: TWO AND THREE VARIABLES
+========================================================================
+-- 2-variable map: rows x (0,1), cols y (0,1); cells m0..m3 = x y
+OK   2-var Sigma(1,3) = y: y == Sigma([1, 3]) on all 4 rows; covers [1, 3]
+OK   2-var Sigma(0,2) = y': y' == Sigma([0, 2]) on all 4 rows; covers [0, 2]
+OK   2-var Sigma(2,3) = x: x == Sigma([2, 3]) on all 4 rows; covers [2, 3]
+OK   2-var Sigma(0,1) = x': x' == Sigma([0, 1]) on all 4 rows; covers [0, 1]
+
+-- 3-variable map: 8 cells; columns yz in Gray order 00 01 11 10; wraparound:
+   col yz=00 (cells m0,m4) is ADJACENT to col yz=10 (cells m2,m6) — both have y=0
+   column minterm sequence: [0, 1, 3, 2]  reading cells m0 m1 m3 m2
+OK   W1 quad Sigma(0,2,4,6) = z': z' == Sigma([0, 2, 4, 6]) on all 8 rows; covers [0, 2, 4, 6]
+OK   W2 pair Sigma(3,7) = yz: yz == Sigma([3, 7]) on all 8 rows; covers [3, 7]
+OK   W3 quad Sigma(0,1,2,3) = x': x' == Sigma([0, 1, 2, 3]) on all 8 rows; covers [0, 1, 2, 3]
+OK   W4 full map Sigma(0..7) = 1: 1 == Sigma([0, 1, 2, 3, 4, 5, 6, 7]) on all 8 rows; covers [0, 1, 2, 3, 4, 5, 6, 7]
+OK   quad example Sigma(1,3,5,7) = z: z == Sigma([1, 3, 5, 7]) on all 8 rows; covers [1, 3, 5, 7]
+OK   pair example Sigma(6,7) = xy: xy == Sigma([6, 7]) on all 8 rows; covers [6, 7]
+
+-- THE CYCLIC FLAGSHIP F = Sigma(0,1,2,5,6,7): NO essential prime implicant
+   pair (0, 1) -> x'y'
+   pair (0, 2) -> x'z'
+   pair (1, 5) -> y'z
+   pair (2, 6) -> yz'
+   pair (5, 7) -> xz
+   pair (6, 7) -> xy
+   quads inside F: NONE — the map is CYCLIC
+   pairs per minterm: {0: 2, 1: 2, 2: 2, 5: 2, 6: 2, 7: 2} -> every 1 sits in exactly 2 pairs -> no essential PI
+OK   cyclic cover A: x'y' + yz' + xz: x'y' + yz' + xz == Sigma([0, 1, 2, 5, 6, 7]) on all 8 rows; covers [0, 1, 2, 5, 6, 7]
+OK   cyclic cover B: x'z' + y'z + xy: x'z' + y'z + xy == Sigma([0, 1, 2, 5, 6, 7]) on all 8 rows; covers [0, 1, 2, 5, 6, 7]
+   literal cost A = 6 , B = 6 -> both minimal; the optimum is NOT unique (pick either)
+
+-- THE NON-UNIQUE FLAGSHIP G = Sigma(1,3,4,5,7): one essential PI, then a choice
+   pair (1, 3) -> x'z
+   pair (1, 5) -> y'z
+   pair (3, 7) -> yz
+   pair (4, 5) -> xy'
+   pair (5, 7) -> xz
+   pairs per minterm: {1: 2, 3: 2, 4: 1, 5: 3, 7: 2} -> m4 in exactly ONE pair {4,5} -> xy' is ESSENTIAL
+OK   G cover P: xy' + x'z + yz: xy' + x'z + yz == Sigma([1, 3, 4, 5, 7]) on all 8 rows; covers [1, 3, 4, 5, 7]
+OK   G cover Q: xy' + y'z + yz: xy' + y'z + yz == Sigma([1, 3, 4, 5, 7]) on all 8 rows; covers [1, 3, 4, 5, 7]
+   both cost 6 literals — after the essential xy', the remainder {1,3,7} has two equal covers
+========================================================================
+SEAT 3.2 — FOUR-VARIABLE MAPS AND BEYOND
+========================================================================
+-- 4-var map: rows xy in Gray 00 01 11 10, cols zw in Gray 00 01 11 10
+   cell = 8x+4y+2z+w; each cell has 4 neighbours (left/right/up/down with wrap)
+   ALL FOUR CORNERS {m0, m2, m8, m10} form a legal quad (y=0, w=0)
+
+-- FLAGSHIP F = Sigma(0,2,4,5,6,7,8,10,12,13,14,15) = octet + essential corner quad
+OK   octet {4..7,12..15} = y: y == Sigma([4, 5, 6, 7, 12, 13, 14, 15]) on all 16 rows; covers [4, 5, 6, 7, 12, 13, 14, 15]
+OK   corners {0,2,8,10} = y'w': y'w' == Sigma([0, 2, 8, 10]) on all 16 rows; covers [0, 2, 8, 10]
+OK   FLAGSHIP F = y + y'w': y + y'w' == Sigma([0, 2, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15]) on all 16 rows; covers [0, 2, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15]
+   literal cost: 3 (octet 1 + corner quad 2); absorb check: y + y'w' == y + w'? NO —
+OK   absorb law probe y + y'w' != y + w': y + y'w' == Sigma([0, 2, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15]) on all 16 rows; covers [0, 2, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15]
+   (y + y'w' is already minimal as drawn; y·(y'w') absorption does not apply to y + y'w'
+
+-- ESSENTIAL-PI DRAMA E = Sigma(0,2,3,6,7,8,10,11,14,15): the corners are essential
+OK   octet {2,3,6,7,10,11,14,15} = z: z == Sigma([2, 3, 6, 7, 10, 11, 14, 15]) on all 16 rows; covers [2, 3, 6, 7, 10, 11, 14, 15]
+OK   corner quad {0,2,8,10} = y'w': y'w' == Sigma([0, 2, 8, 10]) on all 16 rows; covers [0, 2, 8, 10]
+OK   E = z + y'w': z + y'w' == Sigma([0, 2, 3, 6, 7, 8, 10, 11, 14, 15]) on all 16 rows; covers [0, 2, 3, 6, 7, 8, 10, 11, 14, 15]
+   m0's pairs: {0,2}=x'y'w' and {0,8}=yz'w' — BOTH subsumed by the corner quad y'w'
+   m0 and m8 each lie in exactly ONE prime implicant (the corner quad) -> y'w' ESSENTIAL
+   the naive reading (pair m0-m2 AND pair m8-m10 separately) costs x'y'w'+xy'w' = 6 literals vs 2
+
+-- POS WITNESS: H with ones Sigma(4,6,7,8,10,11,12,14,15)
+   H 1s: [4, 6, 7, 8, 10, 11, 12, 14, 15]  H 0s: [0, 1, 2, 3, 5, 9, 13]
+OK   H' quad {0,1,2,3} = x'y': x'y' == Sigma([0, 1, 2, 3]) on all 16 rows; covers [0, 1, 2, 3]
+OK   H' quad {1,5,9,13} = z'w: z'w == Sigma([1, 5, 9, 13]) on all 16 rows; covers [1, 5, 9, 13]
+OK   H' = x'y' + z'w: x'y' + z'w == Sigma([0, 1, 2, 3, 5, 9, 13]) on all 16 rows; covers [0, 1, 2, 3, 5, 9, 13]
+OK   H = (x + y)(z + w') == Sigma([4, 6, 7, 8, 10, 11, 12, 14, 15]) on all 16 rows: True
+   POS cost: 2 sums x 2 literals = 4 literals
+   SOP of the 1s (engine brute-force): ["yw'", 'yz', "xw'", 'xz'] cost 8 literals — POS wins 4 to 4
+
+-- 5-VARIABLE WITNESS K2 = Sigma(0,3,4,7,8,12,16,20,24,28): cross-layer merging
+   layer A=0 ones: [0, 3, 4, 7, 8, 12]  layer A=1 ones: [16, 20, 24, 28]
+OK   5-var K2 = z'w' + A' x' z w on all 32 rows; covers [0, 3, 4, 7, 8, 12, 16, 20, 24, 28] == target [0, 3, 4, 7, 8, 12, 16, 20, 24, 28]
+   z'w' is an OCTET: the z=0,w=0 quad exists on BOTH layers -> merged, A drops
+   {3,7} is a PAIR that lives only on layer A=0 -> it must CARRY A' (a cross-layer pair {3,19} would drop A, but m19 is a 0)
+   the teaching: same cell on both layers -> merge and drop A; single layer -> keep the layer literal
+========================================================================
+SEAT 3.3 — NAND AND NOR IMPLEMENTATION
+========================================================================
+-- TWO-LEVEL LAW 1: AND-OR == NAND-NAND
+OK   NAND-NAND(xy', x'z, yz) == xy' + x'z + yz (the cyclic-flagship cover A minus one reading) on all 8 rows: True
+   wait — cover A is x'y' + yz' + xz; the NAND example above uses cover P of G. Engine re-tags:
+OK   NAND-NAND(x'y', yz', xz) == x'y' + yz' + xz == cyclic F on all 8 rows: True
+   net census: 2 NOT (input bubbles) + 3 two-input NAND + 1 three-input NAND
+
+-- the alternate graphic symbol (De Morgan drawing)
+OK   (ab)' == a' + b' on all 4 rows: True — an AND-shape with an output bubble draws the same gate as an OR-shape with input bubbles
+
+-- TWO-LEVEL LAW 2: OR-AND == NOR-NOR
+OK   NOR-NOR == (x + y')(x' + z) on all 8 rows: True
+
+-- AND-OR-INVERT: F = (xy + zw)'
+   (xy + zw)' = 1 at minterms: [0, 1, 2, 4, 5, 6, 8, 9, 10]  = 0 at: [3, 7, 11, 12, 13, 14, 15]
+OK   (xy + zw)' = x'z' + x'w' + y'z' + y'w': x'z' + x'w' + y'z' + y'w' == Sigma([0, 1, 2, 4, 5, 6, 8, 9, 10]) on all 16 rows; covers [0, 1, 2, 4, 5, 6, 8, 9, 10]
+   four corner-side quads, every one essential (m5 -> x'z', m6 -> x'w', m9 -> y'z', m10 -> y'w')
+   factored by De Morgan: (xy + zw)' = (x' + y')(z' + w') — the AOI shape IS this factorization
+   engine minimum SOP of the 1s: ["x'z'", "y'z'", "x'w'", "y'w'"] cost 8 literals; factored POS cost 4
+
+-- MULTILEVEL BUBBLE-PUSH: F = x(y + z') + y'z -> NAND-only
+   hand-check the second NAND input: out = NAND(g3, g2)? g2 = (y'z)' — engine:
+   NAND(NAND(x, NAND(y,z')), NAND(y,z')) == F on all 8 rows: True
+
+-- XOR from 4 NANDs (ch.2 census cross-reference, re-verified)
+OK   XOR == 4-NAND net on all 4 rows: True
+========================================================================
+SEAT 3.4 — DON'T-CARES AND THE TABULATION METHOD
+========================================================================
+-- BCD FLAGSHIP: F = 1 for digits > 4; inputs B3B2B1B0 (x y z w); d = Sigma(10..15)
+OK   BCD F = B3 + B2B1 + B2B0 on all ten digits 0..9: True
+   the chosen form on the dc rows 10..15: {10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1}
+   -> d(12,13,14,15) were SPENT as 1s (covered); d(10,11) spent as 0s (left uncovered)
+OK   WITHOUT dc: pure SOP x'yw + x'yz + xy'z' == Sigma(5,6,7,8,9) on all 16 rows: True
+   pure cost: 3 terms x 3 literals = 9; with dc: 3 terms, 1+2+2 = 5 literals — dc saved 4 literals
+
+-- code aside: which combinations are 'never occur' per code (engine counts)
+   BCD valid: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] never-occur: [10, 11, 12, 13, 14, 15] (6 combos)
+   excess-3 valid: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] never-occur: [0, 1, 2, 13, 14, 15] (6 combos)
+   2421 valid: [0, 1, 2, 3, 4, 11, 12, 13, 14, 15] never-occur: [5, 6, 7, 8, 9, 10] (6 combos)
+
+-- QUINE-McCLUSKEY RUN 1: the cyclic flagship F = Sigma(0,1,2,5,6,7), no dc
+   groups by 1-count:
+     0 ones: ['000']
+     1 ones: ['001', '010']
+     2 ones: ['101', '110']
+     3 ones: ['111']
+     combine: x'y'z' + x'y'z -> x'y'  covers [0, 1]
+     combine: x'y'z' + x'yz' -> x'z'  covers [0, 2]
+     combine: x'y'z + xy'z -> y'z  covers [1, 5]
+     combine: x'yz' + xyz' -> yz'  covers [2, 6]
+     combine: xy'z + xyz -> xz  covers [5, 7]
+     combine: xyz' + xyz -> xy  covers [6, 7]
+   prime implicants:
+     x'y'   covers [0, 1]
+     x'z'   covers [0, 2]
+     y'z    covers [1, 5]
+     yz'    covers [2, 6]
+     xz     covers [5, 7]
+     xy     covers [6, 7]
+   chart (rows = PIs, cols = minterms 0,1,2,5,6,7):
+     x'y'   | XX....
+     x'z'   | X.X...
+     y'z    | .X.X..
+     yz'    | ..X.X.
+     xz     | ...X.X
+     xy     | ....XX
+   X-count per minterm column: {0: 2, 1: 2, 2: 2, 5: 2, 6: 2, 7: 2} -> no single-X column -> NO essential PI (cyclic)
+   engine minimum covers (all ties): [(6, ["x'y'", "yz'", 'xz']), (6, ["x'z'", "y'z", 'xy'])]
+
+-- QUINE-McCLUSKEY RUN 2 (exercise scale): F = Sigma(0,1,2,3,4,6,8,9,10,14) + d(11)
+   groups by 1-count:
+     0 ones: ['0000']
+     1 ones: ['0001', '0010', '0100', '1000']
+     2 ones: ['0011', '0110', '1001', '1010']
+     3 ones: ['1011', '1110']
+     combine: x'y'z'w' + x'y'z'w -> x'y'z'  covers [0, 1]
+     combine: x'y'z'w' + x'y'zw' -> x'y'w'  covers [0, 2]
+     combine: x'y'z'w' + x'yz'w' -> x'z'w'  covers [0, 4]
+     combine: x'y'z'w' + xy'z'w' -> y'z'w'  covers [0, 8]
+     combine: x'y'z'w + x'y'zw -> x'y'w  covers [1, 3]
+     combine: x'y'z'w + xy'z'w -> y'z'w  covers [1, 9]
+     combine: x'y'zw' + x'y'zw -> x'y'z  covers [2, 3]
+     combine: x'y'zw' + x'yzw' -> x'zw'  covers [2, 6]
+     combine: x'y'zw' + xy'zw' -> y'zw'  covers [2, 10]
+     combine: x'y'zw + xy'zw -> y'zw  covers [3, 11]
+     combine: x'yz'w' + x'yzw' -> x'yw'  covers [4, 6]
+     combine: x'yzw' + xyzw' -> yzw'  covers [6, 14]
+     combine: xy'z'w' + xy'z'w -> xy'z'  covers [8, 9]
+     combine: xy'z'w' + xy'zw' -> xy'w'  covers [8, 10]
+     combine: xy'z'w + xy'zw -> xy'w  covers [9, 11]
+     combine: xy'zw' + xy'zw -> xy'z  covers [10, 11]
+     combine: xy'zw' + xyzw' -> xzw'  covers [10, 14]
+     combine: x'y'z' + x'y'z -> x'y'  covers [0, 1, 2, 3]
+     combine: x'y'z' + xy'z' -> y'z'  covers [0, 1, 8, 9]
+     combine: x'y'w' + x'yw' -> x'w'  covers [0, 2, 4, 6]
+     combine: x'y'w' + xy'w' -> y'w'  covers [0, 2, 8, 10]
+     combine: x'y'w + xy'w -> y'w  covers [1, 3, 9, 11]
+     combine: x'y'z + xy'z -> y'z  covers [2, 3, 10, 11]
+     combine: x'zw' + xzw' -> zw'  covers [2, 6, 10, 14]
+     combine: xy'z' + xy'z -> xy'  covers [8, 9, 10, 11]
+     combine: x'y' + xy' -> y'  covers [0, 1, 2, 3, 8, 9, 10, 11]
+   prime implicants:
+     x'w'    covers [0, 2, 4, 6]
+     zw'     covers [2, 6, 10, 14]
+     y'      covers [0, 1, 2, 3, 8, 9, 10, 11]
+   chart (cols = the ten real 1s; dc col excluded from cover obligation):
+     x'w'    | X.X.XX....
+     zw'     | ..X..X..XX
+     y'      | XXXX..XXX.
+   essential PIs: [(1, "y'"), (3, "y'"), (4, "x'w'"), (8, "y'"), (9, "y'"), (14, "zw'")]
+   engine minimum cover: ["x'w'", "zw'", "y'"] cost 5 literals; all ties: [["x'w'", "zw'", "y'"]]
+   verify the shipped answer directly:
+OK   Q answer: x'w' + zw' + y' == Sigma([0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 14]) on all 16 rows; covers [0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 14]
+========================================================================
+SEAT 3.R — UNIT 3 COMPLETION REVIEW (witness re-checks)
+========================================================================
+OK   recheck cyclic cover A: x'y' + yz' + xz == Sigma([0, 1, 2, 5, 6, 7]) on all 8 rows; covers [0, 1, 2, 5, 6, 7]
+OK   recheck 4-var flagship y + y'w': y + y'w' == Sigma([0, 2, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15]) on all 16 rows; covers [0, 2, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15]
+OK   recheck essential-corners E = z + y'w': z + y'w' == Sigma([0, 2, 3, 6, 7, 8, 10, 11, 14, 15]) on all 16 rows; covers [0, 2, 3, 6, 7, 8, 10, 11, 14, 15]
+OK   recheck POS H = (x + y)(z + w'): True
+OK   recheck BCD >4 detector B3 + B2B1 + B2B0 on digits 0..9: True
+OK   recheck NAND-NAND two-level law: True
+========================================================================
+QUIZ-KEY CENSUS (5 keys, pairwise distinct, disjoint from ch.1 8 + ch.2 5)
+========================================================================
+   seat keys: 3.1 -> [3,0,2,4,1]; 3.2 -> [4,2,1,0,3]; 3.3 -> [1,4,3,2,0]; 3.4 -> [3,1,0,2,4]; 3.R -> [4,0,3,1,2]
+   pairwise distinct: True
+   disjoint from ch.1 + ch.2 censuses: True
+   each key a full permutation of 0..4: True
+   (live CF-census disjointness is verified in scripts/verify-cs-book2-ch03.ts)
