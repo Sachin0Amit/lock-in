@@ -1,5 +1,6 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Digital Logic Design — the second book of the Computer Science shelf.
@@ -40,21 +41,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'boolean-algebra-and-logic-gates',
-    title: 'Boolean Algebra and Logic Gates',
-    summary:
-      'Switching algebra from the axioms (Huntington\u2019s postulates priced on example circuits), the basic theorems and the duality craft, Boolean functions and their truth tables, canonical and standard forms (minterms and maxterms — the exact vocabulary the Minimization chapter weaponizes), the gate census from AND/OR/NOT to XOR, and the IC families\u2019 real-world behaviour.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Axioms of Boolean Algebra',
-      'Theorems and the Duality Craft',
-      'Canonical and Standard Forms',
-      'The Gate Census and the IC Families',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'simplification',
