@@ -105,7 +105,7 @@ ok('Z25 book wiring: DLD book carries 3 chapters with lessons', digitalLogicDesi
 const seen = new Set<string>(); let dup = 0
 for (const book of allBooks) for (const ch of book.chapters) for (const l of ch.lessons) { if (seen.has(l.id)) dup++; seen.add(l.id) }
 ok('Z26 global lesson-id uniqueness (no new dups)', dup === 0, `${dup} dups`)
-ok('Z27 book registry lesson count grew by exactly 1 (358 -> 359)', seen.size === 359, String(seen.size))
+ok('Z27 DLD book carries exactly 14 lessons (ch.1 8 + ch.2 5 + ch.3 staged 1); registry total ' + seen.size, digitalLogicDesign.chapters.reduce((s, c) => s + c.lessons.length, 0) === 14 && seen.size >= 365, String(seen.size))
 
 console.log(`\nverify-cs-book2-ch03: ${P} PASS, ${F} FAIL`)
 if (F > 0) { console.log('FAILURES:'); for (const f of fails) console.log('  - ' + f); process.exit(1) }
