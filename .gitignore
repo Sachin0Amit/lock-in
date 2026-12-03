@@ -1160,3 +1160,4 @@ server.log
 !/scripts/audit_latex_mangle.py
 !/scripts/fix_dld32c_quotes.py
 !/scripts/fix_dld32c_iterative.py
+!/scripts/e2e-box-highlight.sh
