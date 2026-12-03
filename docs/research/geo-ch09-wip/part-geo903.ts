@@ -112,7 +112,8 @@ const geo93SectorPlate = (aria: string): string => {
   parts.push(geo93Txt(cx - 22, cy - 92, 'r = 6', 12.5, c93.ink))
   // arc + chord labels
   const pm = p(60)
-  parts.push(geo93Txt(pm[0] + 30, pm[1] - 16, 'arc = 2π ≈ 6.2831853', 11.5, c93.amber, 'start', '700'))
+  // arc label sits right of the arc's upper flank — clear of the arc stroke, faint circle and chord
+  parts.push(geo93Txt(296, 62, 'arc = 2π ≈ 6.2831853', 11.5, c93.amber, 'start', '700'))
   const cm: [number, number] = [(P0[0] + P1[0]) / 2, (P0[1] + P1[1]) / 2]
   parts.push(geo93Txt(cm[0] - 12, cm[1] + 26, 'chord = 6', 11.5, c93.teal, 'end', '700'))
   // right-hand annotation column
@@ -128,8 +129,12 @@ const geo93SectorPlate = (aria: string): string => {
   parts.push(geo93Txt(408, 272, 'sector = (θ/360)·πr²', 12.5, c93.ink, 'start', '700'))
   parts.push(geo93Txt(408, 292, 'arc = (θ/360)·2πr', 12.5, c93.ink, 'start', '700'))
   parts.push(geo93Txt(408, 312, 'one fraction, two dimensions', 11.5, c93.teal, 'start'))
-  parts.push(geo93Head('THE SECTOR PLATE AT r = 6, θ = 60°', 'the whole plate is 36π ≈ 113.0973355; the 60° slice owns exactly one sixth of it'))
-  return geo93Svg(640, 340, aria, 'A circle of radius 6 with the 60 degree sector shaded: two ink radii from the centre O, the amber arc labelled 2 pi, about 6.2831853, the dashed teal chord labelled 6, and the red 60 degree angle at the centre; the right column prices the slice as 6 pi, about 18.8495559, and the arc-chord gap as about 0.2831853.', parts)
+  parts.push(geo93Txt(320, 24, 'THE SECTOR PLATE AT r = 6, θ = 60°', 13, c93.ink, 'middle', '700'))
+  // whole-plate lines live under the figure: the top-right corner belongs to the arc, and the old
+  // single-line head-sub (81 chars, 320 ± 289 at y=42) garbled across the arc label and the arc top
+  parts.push(geo93Txt(320, 404, 'the whole plate is 36π ≈ 113.0973355;', 11.5, c93.teal, 'middle', '400'))
+  parts.push(geo93Txt(320, 420, 'the 60° slice owns exactly one sixth of it', 11.5, c93.teal, 'middle', '400'))
+  return geo93Svg(640, 428, aria, 'A circle of radius 6 with the 60 degree sector shaded: two ink radii from the centre O, the amber arc labelled 2 pi, about 6.2831853, the dashed teal chord labelled 6, and the red 60 degree angle at the centre; the right column prices the slice as 6 pi, about 18.8495559, and the arc-chord gap as about 0.2831853.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -256,7 +261,9 @@ const geo93OTri120 = (aria: string): string => {
   parts.push(geo93Txt(398, 260, 'sector 12π ≈ 37.6991118', 12, c93.mid, 'start', '700'))
   parts.push(geo93Txt(398, 280, 'segment 12π − 9√3 ≈ 22.1106546', 12, c93.green, 'start', '700'))
   parts.push(geo93Head('THE 120° O-TRIANGLE, BUILT FROM ITS TWO 30° HALVES', 'bisect the slice: two 30·60·90 halves give half-chord and apothem — nothing new'))
-  return geo93Svg(640, 316, aria, 'A 120 degree sector of radius 6 split by the apothem into two right triangles shaded amber and teal: the chord 6 root 3 stands vertical, the apothem 3 runs from the centre to its midpoint M, the half-chord is 3 root 3, and the column prices the O-triangle as 9 root 3 and the segment as 12 pi minus 9 root 3, about 22.1106546.', parts)
+  // viewBox extended past the faint circle's bottom rim (cy+r+stroke = 360.75) so the
+  // circle and the teal 30° triangle can never read as clipped at the bottom edge
+  return geo93Svg(640, 376, aria, 'A 120 degree sector of radius 6 split by the apothem into two right triangles shaded amber and teal: the chord 6 root 3 stands vertical, the apothem 3 runs from the centre to its midpoint M, the half-chord is 3 root 3, and the column prices the O-triangle as 9 root 3 and the segment as 12 pi minus 9 root 3, about 22.1106546.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -275,7 +282,9 @@ const geo93SolSeg90 = (aria: string): string => {
   parts.push(geo93RA(cx, cy, 1, 0, 0, -1, 14, c93.red))
   parts.push(geo93Txt(cx - 30, cy - 78, 'r = 6', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Txt(cx + 84, cy - 88, 'sector 9π ≈ 28.2743339', 11.5, c93.mid, 'start', '700'))
-  parts.push(geo93Txt(cx + 70, cy - 26, 'triangle 18', 11.5, c93.ink, 'start', '700'))
+  // slides down-left inside the white triangle: the hypotenuse (chord x = y + 94) sits at
+  // x 272..282 across the glyph band, so end-anchor at (250,188) keeps ~22px of clearance
+  parts.push(geo93Txt(cx + 100, cy - 12, 'triangle 18', 11.5, c93.ink, 'end', '700'))
   parts.push(geo93Txt(cx + 108, cy - 122, 'segment 9π − 18 ≈ 10.2743339', 11.5, c93.amber, 'start'))
   parts.push(geo93Head('ILLUSTRATION 3, ON THE PLATE', 'sector minus triangle: 9π ≈ 28.2743339 take away 18 leaves the amber segment'))
   return geo93Svg(640, 268, aria, 'The 90 degree segment computation at radius 6: the quarter sector priced 9 pi, the white central triangle priced 18, and the amber segment between chord and arc priced 9 pi minus 18, about 10.2743339.', parts)
@@ -326,11 +335,11 @@ const geo93Bounds = (aria: string): string => {
   parts.push(geo93Line(x0, axisY, x1, axisY, c93.ink, 2.4))
   // markers: [value, above-label, below-label, color]
   const marks: Array<[number, string, string, string]> = [
-    [3.1393502, '96-gon 3.1393502', '', c93.teal],
+    [3.1393502, '', '', c93.teal],
     [3 + 10 / 71, '', '3 10/71 = 3.1408451', c93.ink],
-    [3.1410320, '192-gon 3.1410320', '', c93.orange],
-    [3.1415927, '', 'π = 3.1415927', c93.red],
-    [3 + 1 / 7, '3 1/7 = 3.1428571', '', c93.ink],
+    [3.1410320, '', '', c93.orange],
+    [3.1415927, '', '', c93.red],
+    [3 + 1 / 7, '', '', c93.ink],
   ]
   for (const [v, above, below, color] of marks) {
     const mx = X(v)
@@ -339,6 +348,14 @@ const geo93Bounds = (aria: string): string => {
     if (above) parts.push(geo93Txt(mx, 152, above, 11.5, color, 'middle', '700'))
     if (below) parts.push(geo93Txt(mx, 206, below, 11.5, color, 'middle', '700'))
   }
+  // polygon labels ride above the band (staggered 84/108) so none of them crosses a
+  // band edge stroke, and each keeps 14px+ of vertical air from its neighbour
+  parts.push(geo93Txt(X(3.1393502), 108, '96-gon 3.1393502', 11.5, c93.teal, 'middle', '700'))
+  parts.push(geo93Txt(X(3.1410320), 84, '192-gon 3.1410320', 11.5, c93.orange, 'middle', '700'))
+  // the 1/7 bound rides high too — at y=152 it crossed the band's right edge stroke
+  parts.push(geo93Txt(X(3 + 1 / 7), 84, '3 1/7 = 3.1428571', 11.5, c93.ink, 'middle', '700'))
+  // π label slides right of its tick so it never merges with the 3 10/71 label
+  parts.push(geo93Txt(X(3.1415927) + 9, 206, 'π = 3.1415927', 11.5, c93.red, 'start', '700'))
   parts.push(geo93Txt(x0 + 2, axisY + 34, '3.139', 11, c93.teal, 'start'))
   parts.push(geo93Txt(x1 - 2, axisY + 34, '3.144', 11, c93.teal, 'end'))
   parts.push(geo93Line(x0, 234, x1, 234, c93.sep, 1.6))
@@ -398,7 +415,8 @@ const geo93Garden = (aria: string): string => {
   parts.push(geo93Txt(x0 + W / 2, y0 + H + 42, '30', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Line(x0 - 20, y0, x0 - 20, y0 + H, c93.ink, 2))
   parts.push(geo93Txt(x0 - 30, y0 + H / 2 + 4, '20', 12, c93.ink, 'middle', '700'))
-  parts.push(geo93Txt(x0 + W + 24, pz - u + 2, 'width 2', 11.5, c93.amber, 'start', '700'))
+  // on the grass, 10px under the horizontal strip's bottom edge and 36px left of the census column
+  parts.push(geo93Txt(px + 96, pz + 32, 'width 2', 11.5, c93.amber, 'middle', '700'))
   parts.push(geo93Txt(408, 84, 'the paths, counted honestly:', 11.5, c93.teal, 'start', '700'))
   parts.push(geo93Txt(408, 106, '30·2 + 20·2 = 60 + 40 = 100', 12, c93.ink, 'start'))
   parts.push(geo93Txt(408, 126, 'but the 2 × 2 crossing sits in', 11.5, c93.ink, 'start'))
@@ -430,7 +448,8 @@ const geo93Trap = (aria: string): string => {
   parts.push(geo93Line(x0, y0 + 22, x0 + 10 * u, y0 + 22, c93.ink, 2))
   parts.push(geo93Txt(x0 + 5 * u, y0 + 44, '10', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Line(D[0], D[1] - 12, C[0], C[1] - 12, c93.ink, 2))
-  parts.push(geo93Txt(x0 + 5 * u, D[1] - 20, '6', 12, c93.ink, 'middle', '700'))
+  // the 6 label sits 26px left of the dashed radius stroke (x = scx), clear of the arc flank
+  parts.push(geo93Txt(x0 + 4 * u, D[1] - 20, '6', 12, c93.ink, 'middle', '700'))
   parts.push(geo93Line(x0 - 22, y0, x0 - 22, y0 - 4 * u, c93.amber, 2))
   parts.push(geo93Txt(x0 - 32, y0 - 2 * u + 4, '4', 12, c93.amber, 'middle', '700'))
   parts.push(geo93Txt(408, 84, 'split → machine → sum:', 11.5, c93.teal, 'start', '700'))
