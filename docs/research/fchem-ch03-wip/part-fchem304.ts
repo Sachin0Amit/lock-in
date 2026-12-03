@@ -6,14 +6,14 @@ const fE3 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem3DSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fD3Txt = (x: number, y: number, s: string, size = 13, color = fcD.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fE3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fD3Line = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 2.5, dash = ''): string =>
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fE3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const fD3Line = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fD3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fD3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fD3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 2.5): string =>
+const fD3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 1.8): string =>
   fD3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 /* body SVG (i): the hydrogen isotope census panel */
@@ -65,10 +65,10 @@ const figD_Seesaw = fchem3DSvg(660, 330, 'The chloride weighted average drawn as
   fD3Box(456, 64, 96, 44, fcD.panel2, fcD.orange),
   fD3Txt(504, 82, 'Cl-37', 13, fcD.ink, 'middle', '700'),
   fD3Txt(504, 100, '25%', 12, fcD.orange, 'middle', '700'),
-  fD3Line(90, 112, 570, 112, fcD.ink, 3),
-  fD3Line(270, 114, 248, 154, fcD.ink, 2.5),
-  fD3Line(270, 114, 292, 154, fcD.ink, 2.5),
-  fD3Line(248, 154, 292, 154, fcD.ink, 2.5),
+  fD3Line(90, 112, 570, 112, fcD.ink, 2),
+  fD3Line(270, 114, 248, 154, fcD.ink, 1.8),
+  fD3Line(270, 114, 292, 154, fcD.ink, 1.8),
+  fD3Line(248, 154, 292, 154, fcD.ink, 1.8),
   fD3Line(90, 212, 570, 212, fcD.ink, 2),
   fD3Line(90, 206, 90, 218, fcD.ink, 2),
   fD3Line(210, 206, 210, 218, fcD.ink, 2),
@@ -80,7 +80,7 @@ const figD_Seesaw = fchem3DSvg(660, 330, 'The chloride weighted average drawn as
   fD3Txt(330, 234, '36', 12, fcD.ink),
   fD3Txt(450, 234, '37', 12, fcD.ink),
   fD3Txt(570, 234, '38', 12, fcD.ink),
-  fD3Arrow(270, 158, 270, 204, fcD.orange, 2.5),
+  fD3Arrow(270, 158, 270, 204, fcD.orange, 1.8),
   fD3Txt(282, 172, 'school ladder lands at 35.5', 12, fcD.orange, 'start', '700'),
   fD3Circle(264, 212, 4, fcD.teal),
   fD3Line(264, 220, 264, 252, fcD.teal, 2, '5 4'),
@@ -112,12 +112,12 @@ const figD_GoldLadder = fchem3DSvg(560, 310, 'The census ladder for gold: mass n
   fD3Box(120, 48, 320, 58, fcD.panel, fcD.amber),
   fD3Txt(280, 72, 'A = 197', 14, fcD.ink, 'middle', '700'),
   fD3Txt(280, 92, 'mass number — protons + neutrons', 11, fcD.tealInk),
-  fD3Arrow(280, 106, 280, 138, fcD.ink, 2.5),
+  fD3Arrow(280, 106, 280, 138, fcD.ink, 1.8),
   fD3Txt(294, 126, 'subtract the protons', 11.5, fcD.orange, 'start', '600'),
   fD3Box(120, 138, 320, 58, fcD.panel2, fcD.orange),
   fD3Txt(280, 162, 'Z = 79', 14, fcD.ink, 'middle', '700'),
   fD3Txt(280, 182, 'the protons', 11, fcD.tealInk),
-  fD3Arrow(280, 196, 280, 228, fcD.ink, 2.5),
+  fD3Arrow(280, 196, 280, 228, fcD.ink, 1.8),
   fD3Txt(294, 216, 'whatever remains is the neutrons', 11.5, fcD.orange, 'start', '600'),
   fD3Box(120, 228, 320, 62, fcD.white, fcD.teal),
   fD3Txt(280, 254, 'N = 197 − 79 = 118', 14, fcD.tealInk, 'middle', '700'),

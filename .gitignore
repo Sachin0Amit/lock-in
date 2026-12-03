@@ -1066,6 +1066,18 @@ server.log
 !/scripts/e2e-fchem-26.page.js
 !/scripts/e2e-fchem-2R.page.js
 
+# chemistry run 7 (foundation-chemistry ch.3 riders): e2e generator + probes + driver + VLM sweep + adjudicator
+!/scripts/gen-fchem3-e2e.py
+!/scripts/e2e-fchem3.sh
+!/scripts/e2e-fchem-31.page.js
+!/scripts/e2e-fchem-32.page.js
+!/scripts/e2e-fchem-33.page.js
+!/scripts/e2e-fchem-34.page.js
+!/scripts/e2e-fchem-35.page.js
+!/scripts/e2e-fchem-3R.page.js
+!/scripts/sweep_vlm_fchem23.sh
+!/scripts/vlm_adjudicate_fchem23.py
+
 # physics run 3 (foundation-physics ch.1): harness generator + assembler + chapter verifier
 !/scripts/gen_pf_harnesses.py
 !/scripts/assemble_pf1.py

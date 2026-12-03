@@ -6,14 +6,14 @@ const fF3 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem3ESvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fE3Txt = (x: number, y: number, s: string, size = 13, color = fcE.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fF3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fE3Line = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 2.5, dash = ''): string =>
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fF3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const fE3Line = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fE3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fE3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fE3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 2.5): string =>
+const fE3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 1.8): string =>
   fE3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonFchem305: Lesson = {
@@ -39,11 +39,11 @@ export const lessonFchem305: Lesson = {
     { kind: 'callout', tone: 'historical', title: 'Two dates to carry through this lesson', text: 'In 1924 de Broglie proposed that every moving particle carries a wavelength $\\lambda = h/mv$. In 1927 Davisson and Germer fired electrons at a crystal and saw them diffract — a wave pattern built from particles. Between the proposal and the bench confirmation lies the hinge on which the orbit picture turned: matter itself was waving, at a scale the old drawings never left room for.' },
     { kind: 'terms', items: [
       { term: 'photon', def: 'A quantum of light: the smallest packet electromagnetic radiation can deliver, carrying energy $E = h\\nu$ (school shortcut $E(\\text{eV}) = 1240/\\lambda(\\text{nm})$). One photon interacts with one electron at a time.' },
-      { term: 'work function ($W_0$)', def: 'The minimum energy a metal charges to free an electron from its surface — the escape fee. For this lesson\u2019s worked metal, $W_0 = 2.00$ eV.' },
-      { term: 'threshold wavelength ($\\lambda_0$)', def: 'The longest wavelength that can still eject electrons from a given metal: $\\lambda_0 = 1240/W_0$. Photons redder than this can never pay the fee, however bright the beam.' },
+      { term: 'work function (W₀)', def: 'The minimum energy a metal charges to free an electron from its surface — the escape fee. For this lesson\u2019s worked metal, $W_0 = 2.00$ eV.' },
+      { term: 'threshold wavelength (λ₀)', def: 'The longest wavelength that can still eject electrons from a given metal: $\\lambda_0 = 1240/W_0$. Photons redder than this can never pay the fee, however bright the beam.' },
       { term: 'de Broglie wavelength', def: 'The wavelength belonging to any moving particle, $\\lambda = h/mv$. For an electron at $10^{6}$ m/s it is 0.727 nm — atomic-scale; for a cricket ball it is $1.10 \\times 10^{-34}$ m — unobservable.' },
       { term: 'Heisenberg uncertainty principle', def: 'The hard floor $\\Delta x \\cdot \\Delta p \\geq h/4\\pi$: position and momentum cannot both be known sharply. A rule of nature, not of clumsy instruments.' },
-      { term: 'probability density ($\\psi^2$)', def: 'The squared wavefunction: at each location it gives the odds per unit volume of finding the electron there. Densest at the centre of an s orbital.' },
+      { term: 'probability density (ψ²)', def: 'The squared wavefunction: at each location it gives the odds per unit volume of finding the electron there. Densest at the centre of an s orbital.' },
       { term: 'orbital', def: 'The probability cloud a standing matter wave defines — a region of odds, not a path. It replaces the Bohr orbit and carries the address system (n, l, m, s) of lesson 3.3.' },
     ] },
     { kind: 'heading', text: 'The Photoelectric Effect: Light Pays in Quanta' },
@@ -166,12 +166,13 @@ export const lessonFchem305: Lesson = {
       fE3Txt(440, 28, 'THE SAME GROUND STATE, DRAWN TWICE', 13, fcE.ink, 'middle', '700'),
       fE3Txt(440, 48, 'the orbit habit on the left; the probability cloud quantum mechanics actually allows on the right', 10.5, fcE.tealInk),
       fE3Box(30, 62, 370, 300, fcE.paper, fcE.sep),
-      fE3Circle(215, 205, 116, 'none', fcE.ink, 2.5),
-      fE3Circle(215, 205, 76, 'none', fcE.mid, 2.5),
-      fE3Circle(215, 205, 36, 'none', fcE.sep, 2.5),
+      fE3Circle(215, 205, 116, 'none', fcE.ink, 1.8),
+      fE3Circle(215, 205, 76, 'none', fcE.mid, 1.8),
+      fE3Circle(215, 205, 36, 'none', fcE.sep, 1.8),
       fE3Circle(215, 205, 9, fcE.amber),
       fE3Circle(251, 205, 6, fcE.orange),
-      fE3Txt(215, 96, 'n = 1, 2, 3 — fixed tracks', 10.5, fcE.ink, 'middle', '700'),
+      `<rect x="105" y="67" width="220" height="17" fill="${fcE.paper}" stroke="none"/>`,
+      fE3Txt(215, 79, 'n = 1, 2, 3 — fixed tracks', 10.5, fcE.ink, 'middle', '700'),
       fE3Txt(215, 344, 'Bohr orbits: one dot per instant, exact speeds', 10, fcE.ink),
       fE3Box(490, 62, 360, 300, fcE.paper, fcE.sep),
       `<circle cx="655" cy="205" r="130" fill="${fcE.amber}" fill-opacity="0.06"/>`,
@@ -182,7 +183,7 @@ export const lessonFchem305: Lesson = {
       fE3Circle(655, 205, 8, fcE.orange),
       fE3Txt(655, 108, 'ψ² — probability density', 11, fcE.orange, 'middle', '700'),
       fE3Txt(655, 344, 'the 1s orbital: a cloud of odds, densest at the centre', 10, fcE.tealInk),
-      fE3Arrow(408, 205, 482, 205, fcE.red, 2.5),
+      fE3Arrow(408, 205, 482, 205, fcE.red, 1.8),
       fE3Txt(445, 188, 'orbits retire', 9, fcE.red, 'middle', '700'),
       fE3Txt(445, 228, 'orbitals inherit', 9, fcE.red, 'middle', '700'),
       fE3Txt(440, 374, 'the label n = 1 survives; the drawn circle around it does not', 10.5, fcE.tealInk, 'middle', '700'),

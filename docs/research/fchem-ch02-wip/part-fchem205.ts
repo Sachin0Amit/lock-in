@@ -6,7 +6,7 @@ const fF2 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem2ESvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fETxt = (x: number, y: number, s: string, size = 13, color = fcE.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fF2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fF2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fELine = (x1: number, y1: number, x2: number, y2: number, color = fcE.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fEBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -147,8 +147,8 @@ export const lessonFchem205: Lesson = {
     { kind: 'equation', latex: 'M = \\frac{n_{\\text{solute}}}{V_{\\text{solution}}}', note: 'Volume in litres; the subscript names the denominator — the whole solution, solvent plus solute together.' },
     { kind: 'para', text: 'Watch the definition work on the pinned brine. Weigh 5.85 g of sodium chloride — molar mass 58.44 g/mol, so 5.85 ÷ 58.44 = 0.100 mol. Dissolve it and make the volume up to exactly 500 mL. The molarity is 0.100 mol divided by 0.500 L, which is 0.200 M: two hundred millimoles of salt in every litre the flask fixes. From that stock the arithmetic flows downhill: a 25 mL pipette aliquot of it carries 0.200 × 0.025 = 0.0050 mol, ready for any reaction or titration that needs counting.' },
     { kind: 'para', text: 'The same walk prices the caustic bottle. 4.0 g of sodium hydroxide, molar mass 40.00 g/mol, is 0.100 mol; made up to 500 mL it reads 0.2 M. Notice how the definition’s two divisions — grams to moles, then moles to litres — are the entire skill, and the mole ledger of the previous lesson supplies the first of them wholesale. Nothing about the solvent’s identity enters the computation; water, ethanol or any other liquid medium would give the same answer for the same flask. That solvent-blindness is molarity’s great convenience and, two paragraphs from now, its quiet weakness.' },
-    { kind: 'para', text: 'Step back and look at the bench the way the photograph below does. The row of volumetric flasks holding pale amber, orange and teal liquids is the definition made visible: each flask fixes its litre at the mark, whatever the liquid’s colour. The pipettes on the rack deliver their aliquots; the burette clamped to the stand measures what leaves it drop by measured drop. Volume is the quantity glassware handles best — and molarity is the concentration term that meets it halfway.' },
-    { kind: 'image', src: '/figures/foundation-chemistry/fchem-2-5-glassware.webp', alt: 'Flat-vector laboratory bench with a row of volumetric flasks holding pale amber, orange and teal liquids, two pipettes resting on a rack, and a burette clamped to a stand', caption: 'The glassware is the definition: a row of volumetric flasks fixes the litre that molarity divides by, the pipette rack delivers its aliquots, and the clamped burette measures what leaves it drop by drop.' },
+    { kind: 'para', text: 'Step back and look at the bench the way the photograph below does. The row of long-necked volumetric flasks holding pale amber, orange and teal liquids is the definition made visible: each flask fixes its litre at the neck mark, whatever the liquid’s colour. The slim tubes on the rack wait to deliver their aliquots; the burette clamped to the stand measures what leaves it drop by measured drop. Volume is the quantity glassware handles best — and molarity is the concentration term that meets it halfway.' },
+    { kind: 'image', src: '/figures/foundation-chemistry/fchem-2-5-glassware.webp', alt: 'Flat-vector laboratory bench with three long-necked volumetric flasks with calibration marks on their necks holding pale amber, orange and teal liquids, a wooden rack of slim tubes, and a burette clamped to a dark retort stand', caption: 'The glassware is the definition: a row of long-necked volumetric flasks fixes the litre that molarity divides by, the rack of slim tubes stands ready for its aliquots, and the clamped burette measures what leaves it drop by drop.' },
     { kind: 'para', text: 'Here is the honest footnote. Warm a 0.200 M solution gently and nothing leaves the vessel: the moles stay put, but liquids expand, and the solution now occupies slightly more than its cold-volume litre. The denominator has grown while the numerator held still, so the molarity has drifted down — a small effect at kitchen scales, a real one at analytical precision. Volumetric glassware is therefore calibrated at a stated reference temperature, and careful protocols quote molarity at that temperature. The lesson is not to avoid molarity but to know which of its parts is bolted down: the moles are permanent, the litre is not.' },
     { kind: 'callout', tone: 'warn', title: 'Molarity moves with temperature', text: 'A 0.200 M solution warmed on a hot plate still holds its 0.100 mol, but the liquid expands into a slightly larger volume and the molarity drifts down a little. The mole count is permanent; the litre is not. That is why volumetric glassware is calibrated at a stated temperature and why careful notebooks record the temperature beside every molarity.' },
     { kind: 'para', text: 'One practical payoff of the litre-based register deserves its own paragraph: stock bottles and working flasks. Suppliers ship reagents as concentrated stocks, and the bench manufactures working strengths from them by dilution — so a single stock can feed a whole shelf of flasks at different molarities, each labelled with its own moles-per-litre fraction. The label is the contract: read the M, read the solute, and the glassware does the rest. Every walk in this section has been that contract being honoured in slow motion.' },
@@ -168,24 +168,24 @@ export const lessonFchem205: Lesson = {
     { kind: 'figure', caption: 'Molarity versus molality under warming: the solution side expands its litre so M drifts, while the solvent-side kilogram cannot move and m holds steady.', svg: fchem2ESvg(760, 300, 'Two beakers warmed side by side: the solution side shows its liquid level rising so molarity drifts down, while the molality side counts kilograms of solvent which cannot expand', [
       fETxt(145, 44, 'Molarity reads the volume', 12.5, fcE.orange, 'middle', '700'),
       fETxt(615, 44, 'Molality reads the mass', 12.5, fcE.tealInk, 'middle', '700'),
-      fEArrow(145, 56, 145, 78, fcE.red, 2.5),
-      fEArrow(615, 56, 615, 78, fcE.red, 2.5),
+      fEArrow(145, 56, 145, 78, fcE.red, 1.8),
+      fEArrow(615, 56, 615, 78, fcE.red, 1.8),
       fETxt(380, 70, 'warm both solutions', 11, fcE.red, 'middle', '700'),
-      fELine(70, 80, 70, 240, fcE.ink, 3),
-      fELine(220, 80, 220, 240, fcE.ink, 3),
-      fELine(70, 240, 220, 240, fcE.ink, 3),
+      fELine(70, 80, 70, 240, fcE.ink, 2),
+      fELine(220, 80, 220, 240, fcE.ink, 2),
+      fELine(70, 240, 220, 240, fcE.ink, 2),
       fEBox(73, 130, 144, 107, fcE.faint, fcE.tealInk, 4),
       fELine(73, 150, 217, 150, fcE.tealInk, 2, '6 4'),
-      fELine(73, 130, 217, 130, fcE.orange, 2.5),
+      fELine(73, 130, 217, 130, fcE.orange, 1.8),
       fETxt(228, 128, 'level rises:', 10, fcE.orange, 'start', '700'),
       fETxt(228, 144, 'volume grows,', 10, fcE.orange, 'start'),
       fETxt(228, 160, 'M drifts down', 10, fcE.orange, 'start'),
       fETxt(228, 180, 'old level (dashed)', 10, fcE.tealInk, 'start'),
-      fELine(540, 80, 540, 240, fcE.ink, 3),
-      fELine(690, 80, 690, 240, fcE.ink, 3),
-      fELine(540, 240, 690, 240, fcE.ink, 3),
+      fELine(540, 80, 540, 240, fcE.ink, 2),
+      fELine(690, 80, 690, 240, fcE.ink, 2),
+      fELine(540, 240, 690, 240, fcE.ink, 2),
       fEBox(543, 150, 144, 87, fcE.panel, fcE.amber, 4),
-      fELine(543, 150, 677, 150, fcE.tealInk, 2.5),
+      fELine(543, 150, 677, 150, fcE.tealInk, 1.8),
       fETxt(532, 128, 'level never', 10, fcE.tealInk, 'end', '700'),
       fETxt(532, 144, 'moves — mass', 10, fcE.tealInk, 'end'),
       fETxt(532, 160, 'cannot expand', 10, fcE.tealInk, 'end'),
@@ -251,7 +251,7 @@ export const lessonFchem205: Lesson = {
       fEBox(460, 64, 240, 180, fcE.panel, fcE.amber, 10),
       fECircle(500, 124, 8, fcE.amber), fECircle(540, 124, 8, fcE.amber), fECircle(580, 124, 8, fcE.amber), fECircle(620, 124, 8, fcE.amber), fECircle(660, 124, 8, fcE.amber),
       fECircle(500, 192, 8, fcE.amber), fECircle(540, 192, 8, fcE.amber), fECircle(580, 192, 8, fcE.amber), fECircle(620, 192, 8, fcE.amber), fECircle(660, 192, 8, fcE.amber),
-      fEArrow(220, 154, 450, 154, fcE.orange, 2.5),
+      fEArrow(220, 154, 450, 154, fcE.orange, 1.8),
       fETxt(335, 138, 'add 300 mL of water', 11, fcE.orange, 'middle', '700'),
       fETxt(155, 268, '100 mL of 1.0 M', 11, fcE.ink, 'middle', '700'),
       fETxt(155, 286, '0.100 mol inside', 10.5, fcE.ink),
@@ -345,7 +345,7 @@ export const lessonFchem205: Lesson = {
             fEBox(40, 46, 90, 66, fcE.amber, fcE.tealInk, 8),
             fECircle(65, 68, 7, fcE.panel, fcE.amber, 2), fECircle(105, 68, 7, fcE.panel, fcE.amber, 2),
             fECircle(65, 94, 7, fcE.panel, fcE.amber, 2), fECircle(105, 94, 7, fcE.panel, fcE.amber, 2),
-            fEArrow(140, 79, 340, 79, fcE.orange, 2.5),
+            fEArrow(140, 79, 340, 79, fcE.orange, 1.8),
             fETxt(240, 66, 'add water', 10.5, fcE.orange, 'middle', '700'),
             fEBox(350, 46, 180, 66, fcE.panel, fcE.amber, 8),
             fECircle(388, 68, 7, fcE.amber), fECircle(472, 68, 7, fcE.amber),

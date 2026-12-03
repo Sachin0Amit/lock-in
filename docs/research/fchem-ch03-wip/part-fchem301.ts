@@ -6,7 +6,7 @@ const fB3 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem3ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fA3Txt = (x: number, y: number, s: string, size = 13, color = fcA.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fB3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fB3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fA3Line = (x1: number, y1: number, x2: number, y2: number, color = fcA.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fA3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -57,7 +57,7 @@ export const lessonFchem301: Lesson = {
       fA3Line(318, 200, 318, 218, fcA.ink, 1.5),
       fA3Txt(318, 232, 'anode (+)', 11, fcA.amber),
       fA3Txt(308, 172, 'anode slit', 10, fcA.ink, 'end'),
-      fA3Line(186, 150, 428, 150, fcA.red, 2.5),
+      fA3Line(186, 150, 428, 150, fcA.red, 1.8),
       fA3Circle(230, 150, 2.2, fcA.red),
       fA3Circle(270, 150, 2.2, fcA.red),
       fA3Circle(300, 150, 2.2, fcA.red),
@@ -66,8 +66,8 @@ export const lessonFchem301: Lesson = {
       fA3Txt(495, 106, 'positive plate (+)', 11, fcA.amber),
       fA3Box(430, 188, 130, 10, fcA.tealInk, 'none', 2),
       fA3Txt(495, 226, 'negative plate (−)', 11, fcA.tealInk),
-      fA3Line(430, 150, 540, 138, fcA.red, 2.5),
-      fA3Arrow(540, 138, 658, 124, fcA.red, 2.5),
+      fA3Line(430, 150, 540, 138, fcA.red, 1.8),
+      fA3Arrow(540, 138, 658, 124, fcA.red, 1.8),
       fA3Txt(560, 160, 'bends toward the + plate', 10.5, fcA.red),
       fA3Box(660, 104, 14, 96, fcA.sep, fcA.amber, 4),
       fA3Circle(667, 124, 4, fcA.red),
@@ -111,7 +111,7 @@ export const lessonFchem301: Lesson = {
       fA3Box(40, 138, 80, 44, fcA.panel2, fcA.orange, 6),
       fA3Txt(80, 158, 'alpha', 11, fcA.orange),
       fA3Txt(80, 174, 'source', 11, fcA.orange),
-      fA3Arrow(122, 160, 414, 160, fcA.orange, 2.5),
+      fA3Arrow(122, 160, 414, 160, fcA.orange, 1.8),
       fA3Circle(180, 160, 2.5, fcA.orange),
       fA3Circle(240, 160, 2.5, fcA.orange),
       fA3Circle(300, 160, 2.5, fcA.orange),
@@ -121,11 +121,11 @@ export const lessonFchem301: Lesson = {
       fA3Circle(424, 160, 5, fcA.red),
       fA3Line(430, 166, 468, 196, fcA.red, 1.5, '3 2'),
       fA3Txt(472, 200, 'nucleus: all the + charge, tiny and heavy', 10.5, fcA.red, 'start'),
-      fA3Arrow(429, 160, 700, 160, fcA.green, 2.5),
+      fA3Arrow(429, 160, 700, 160, fcA.green, 1.8),
       fA3Txt(566, 152, 'most pass straight through', 11, fcA.green),
-      fA3Arrow(429, 152, 668, 88, fcA.teal, 2.5),
+      fA3Arrow(429, 152, 668, 88, fcA.teal, 1.8),
       fA3Txt(590, 74, 'a few bend by small angles', 11, fcA.tealInk),
-      fA3Arrow(420, 150, 330, 92, fcA.red, 2.5),
+      fA3Arrow(420, 150, 330, 92, fcA.red, 1.8),
       fA3Txt(298, 76, 'rarely, one rebounds', 11, fcA.red),
       fA3Txt(380, 262, 'the pudding prediction: every alpha should slide through with barely a nudge', 11, fcA.ink),
       fA3Txt(380, 288, 'what the foil delivered: only a tiny, heavy, positive core could turn an alpha around', 11.5, fcA.amber),

@@ -6,7 +6,7 @@ const fC3 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem3BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fB3Txt = (x: number, y: number, s: string, size = 13, color = fcB.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fC3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fC3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fB3Line = (x1: number, y1: number, x2: number, y2: number, color = fcB.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fB3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -65,9 +65,9 @@ export const lessonFchem302: Lesson = {
       fB3Txt(112, 82, 'Hγ 434.0 nm', 11, fcB.amber, 'start', '700'),
       fB3Txt(261, 82, 'Hβ 486.1 nm', 11, fcB.tealInk, 'middle', '700'),
       fB3Txt(636, 82, 'Hα 656.3 nm', 11, fcB.red, 'middle', '700'),
-      fB3Line(94, 92, 94, 165, fcB.mid, 4),
-      fB3Line(147, 92, 147, 165, fcB.amber, 5),
-      fB3Line(261, 92, 261, 165, fcB.tealInk, 6),
+      fB3Line(94, 92, 94, 165, fcB.mid, 1.8),
+      fB3Line(147, 92, 147, 165, fcB.amber, 1.8),
+      fB3Line(261, 92, 261, 165, fcB.tealInk, 1.8),
       fB3Line(636, 92, 636, 165, fcB.red, 8),
       fB3Line(94, 165, 94, 186, fcB.sep, 1.5, '3 3'),
       fB3Line(147, 165, 147, 186, fcB.sep, 1.5, '3 3'),
@@ -137,18 +137,18 @@ export const lessonFchem302: Lesson = {
       fB3Txt(350, 24, 'THE BOHR ENERGY LADDER FOR HYDROGEN', 13, fcB.ink, 'middle', '700'),
       fB3Txt(695, 32, 'E = 0: free electron', 10.5, fcB.mid, 'end'),
       fB3Line(130, 40, 560, 40, fcB.mid, 1.5, '6 4'),
-      fB3Line(130, 380, 430, 380, fcB.red, 3),
-      fB3Line(130, 125, 430, 125, fcB.amber, 3),
-      fB3Line(130, 78, 430, 78, fcB.tealInk, 3),
-      fB3Line(130, 61, 430, 61, fcB.mid, 3),
+      fB3Line(130, 380, 430, 380, fcB.red, 2),
+      fB3Line(130, 125, 430, 125, fcB.amber, 2),
+      fB3Line(130, 78, 430, 78, fcB.tealInk, 2),
+      fB3Line(130, 61, 430, 61, fcB.mid, 2),
       fB3Txt(440, 65, 'n = 4    E4 = −0.85 eV', 12, fcB.ink, 'start'),
       fB3Txt(440, 82, 'n = 3    E3 = −1.511 eV', 12, fcB.ink, 'start'),
       fB3Txt(440, 129, 'n = 2    E2 = −3.4 eV', 12, fcB.ink, 'start'),
       fB3Txt(440, 384, 'n = 1    E1 = −13.6 eV', 12, fcB.ink, 'start'),
-      fB3Arrow(100, 372, 100, 52, fcB.orange, 2.5),
+      fB3Arrow(100, 372, 100, 52, fcB.orange, 1.8),
       fB3Txt(14, 200, 'ionization', 10.5, fcB.orange, 'start'),
       fB3Txt(14, 215, '13.6 eV', 10.5, fcB.orange, 'start'),
-      fB3Arrow(380, 82, 380, 121, fcB.red, 2.5),
+      fB3Arrow(380, 82, 380, 121, fcB.red, 1.8),
       fB3Txt(370, 96, 'Hα: n = 3 → 2', 11.5, fcB.red, 'end'),
       fB3Txt(370, 112, 'ΔE = 1.889 eV', 11.5, fcB.red, 'end'),
       fB3Txt(350, 415, 'The gaps shrink as n grows — the 2 → 1 jump (10.2 eV) is the deepest cut.', 11, fcB.ink),
@@ -163,7 +163,7 @@ export const lessonFchem302: Lesson = {
       fB3Circle(350, 205, 68, 'none', fcB.tealInk, 2),
       fB3Circle(350, 205, 17, 'none', fcB.amber, 2),
       fB3Circle(350, 205, 6, fcB.red),
-      fB3Arrow(246, 101, 299, 154, fcB.red, 2.5),
+      fB3Arrow(246, 101, 299, 154, fcB.red, 1.8),
       fB3Txt(150, 75, 'jump 3 → 2', 11, fcB.red, 'middle'),
       fB3Circle(510, 90, 4, fcB.mid),
       fB3Txt(522, 94, 'n = 3', 11.5, fcB.mid, 'start'),
