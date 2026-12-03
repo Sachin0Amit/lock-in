@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 10:32:50 (Asia/Kolkata)",
+  "generated": "2026-12-03 13:54:27 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -855,8 +855,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4802,
-                "readMins": 24,
+                "words": 5279,
+                "readMins": 26,
                 "concepts": [
                   "The HCF–LCM product rule",
                   "Coprime leftovers",
@@ -883,6 +883,7 @@
                 ],
                 "blockCounts": {
                   "para": 14,
+                  "image": 1,
                   "terms": 1,
                   "heading": 8,
                   "derivation": 2,
@@ -914,7 +915,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 29609
+            "words": 30086
           },
           {
             "number": 4,
@@ -63036,13 +63037,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 556,
-      "totalLines": 338174,
+      "totalLines": 338355,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 297234,
+        "src/data/library (content model + books)": 297415,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -105792,6 +105793,214 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "73ead0bc6872f10367a4272c6ce792d0a06434b2",
+      "short": "73ead0b",
+      "date": "2026-12-03 04:42",
+      "message": "figures lane run 13: fm-hcf-lcm-and-how-they-relate enriched — Pass A clean (3rd), ink-sketch watercolor raster shipped (attempt 5, 5/5 VLM), 6 solution SVGs (40 value checks ALL OK); DOM 0 all 7 expanded, VLM light+dark 7/7, gates green; pointer -> fm-idea-of-a-fraction styleCursor 2",
+      "filesChanged": 9,
+      "insertions": 390,
+      "deletions": 26,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 18,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 22,
+          "del": 8
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 139,
+          "del": 8
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-3-5-ink-fingerprint.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
+          "add": 181,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "aa826f894ac4feb9e01025a0e5940b3c65692149",
+      "short": "aa826f8",
+      "date": "2026-12-03 04:42",
+      "message": "figures lane run 13 push record finalized: final synced HEAD 73ead0b (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "935289e6877b7126627f401a971d51a123204229",
+      "short": "935289e",
+      "date": "2026-12-03 05:03",
+      "message": "CS RUN 20: DLD ch.2 CLOSED COMPLETE - 2.3 canonical-forms + 2.4 gate-census/IC + 2.R review shipped (5-agent micro-chunk swarm all-first-try + 2.3-c orchestrator-solo; witnesses engine-pinned 24/24; verify 67/67; tsc 338 baseline 0-ch2; lint 0; pack 269/358 +3; e2e 5/5 x3 + dark; VLM all-PASS after 3 fix rounds; push PENDING no-token - rides the next token fire)",
+      "filesChanged": 23,
+      "insertions": 8169,
+      "deletions": 3435,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3349,
+          "del": 3295
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 341,
+          "del": 30
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld23-a.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld23-c.ts",
+          "add": 372,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld24-b.ts",
+          "add": 231,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld24-c.ts",
+          "add": 395,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld2R-a.ts",
+          "add": 179,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld2R-b.ts",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch02-wip/part-dld2R-c.ts",
+          "add": 365,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs19.py",
+          "add": 66,
+          "del": 46
+        },
+        {
+          "path": "scripts/count-wip-cs20.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs20.sh",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "scripts/find-unpaired-dollars.ts",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs20.py",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "scripts/relocate_xor_fig.py",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-book2-ch02.ts",
+          "add": 54,
+          "del": 42
+        },
+        {
+          "path": "scripts/verify-wip-cs20.ts",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-02.ts",
+          "add": 2254,
+          "del": 17
+        }
+      ]
+    },
+    {
+      "sha": "5fcf129dd4ae73c904ca15e3c2a728c30a0341c8",
+      "short": "5fcf129",
+      "date": "2026-12-03 08:24",
+      "message": "Merge origin/main: reconcile CS RUN 20 close with figures-lane run-13 landing (SOURCE_LOG unioned by the append law; WORK_INVENTORY to be regenerated on the merged tree)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
@@ -105801,7 +106010,7 @@
     "chaptersWritten": 79,
     "chaptersInProgress": 1,
     "lessonsWritten": 358,
-    "wordsAuthored": 2563923,
+    "wordsAuthored": 2564400,
     "termsDefined": 3293,
     "quizItems": 1790,
     "exerciseQuestions": 4768,
@@ -105811,7 +106020,7 @@
       "heading": 2502,
       "list": 397,
       "terms": 437,
-      "image": 39,
+      "image": 40,
       "equation": 629,
       "figure": 1159,
       "derivation": 777,
