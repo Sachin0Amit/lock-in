@@ -110,8 +110,8 @@ export const blocks23a: Block[] = [
 
   { kind: 'terms', items: [
     { term: 'Literal', def: 'A single variable or its complement — $x$, $x\'$, $y$, $y\'$ — the atomic letters out of which every Boolean expression is spelled.' },
-    { term: 'Minterm $m_i$', def: 'An AND term containing every function variable exactly once; $m_i$ evaluates to 1 on exactly row $i$ of the truth table and to 0 on all the other rows.' },
-    { term: 'Maxterm $M_i$', def: 'An OR term containing every function variable exactly once; $M_i$ evaluates to 0 on exactly row $i$ and to 1 on all the other rows.' },
+    { term: 'Minterm', def: 'An AND term containing every function variable exactly once; $m_i$ evaluates to 1 on exactly row $i$ of the truth table and to 0 on all the other rows.' },
+    { term: 'Maxterm', def: 'An OR term containing every function variable exactly once; $M_i$ evaluates to 0 on exactly row $i$ and to 1 on all the other rows.' },
     { term: 'Canonical sum of products', def: 'The OR of the minterms of a function\'s 1-rows, written F = Σ(rows where F = 1); the unique SOP spelling in which every product term contains all the variables.' },
     { term: 'Canonical product of sums', def: 'The AND of the maxterms of a function\'s 0-rows, written F = Π(rows where F = 0); the unique POS spelling in which every sum term contains all the variables.' },
   ] },

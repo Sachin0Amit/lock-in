@@ -1130,3 +1130,10 @@ server.log
 # FIGURES RUN 14 (2026-12-03): fm-idea-of-a-fraction three-pass enrichment e2e battery
 !/scripts/e2e-fm-14.sh
 !/scripts/e2e-fm-14.page.js
+# CS RUN 20 (2026-12-03): DLD ch.2 close tooling - fresh-witness engine + word counter + unpaired-dollar scan + figure relocation + e2e battery + ledger writer
+!/scripts/verify-wip-cs20.ts
+!/scripts/count-wip-cs20.ts
+!/scripts/find-unpaired-dollars.ts
+!/scripts/relocate_xor_fig.py
+!/scripts/e2e-cs20.sh
+!/scripts/ledger_cs20.py

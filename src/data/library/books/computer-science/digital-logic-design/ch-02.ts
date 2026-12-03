@@ -2,15 +2,13 @@ import type { Block, Chapter, Lesson } from '../../../types'
 
 /**
  * Digital Logic Design - chapter 2 "Boolean Algebra and Logic Gates"
- * (STAGED close by the CS RUN 19 swarm, 2026-12-03, under the
- * whole-chapter cadence: seats 2.1 'The Axioms of Boolean Algebra'
- * (V-DLD21, key [1,3,4,2,0]) and 2.2 'Theorems and the Duality Craft'
- * (V-DLD22, key [0,1,3,4,2]) shipped whole; seats 2.3 'Canonical and
- * Standard Forms' (parts a/b banked in docs/research/dld-ch02-wip),
- * 2.4 'The Gate Census and the IC Families' (part a banked) and 2.R
- * 'Unit 2 Completion Review' ride the next fire under the time-budget
- * law - the RUN 16 staged-close precedent; the gateway's empty-response
- * wall + a sandbox recycle consumed the budget).
+ * (FULL close: RUN 19 staged 2.1 + 2.2; RUN 20, 2026-12-03, shipped the
+ * remainder under the whole-chapter cadence - seats 2.3 'Canonical and
+ * Standard Forms' (V-DLD23, key [2,4,0,1,3]), 2.4 'The Gate Census and the
+ * IC Families' (V-DLD24, key [2,1,4,0,3]) and 2.R 'Unit 2 Completion
+ * Review' (V-DLD2R, key [0,2,1,4,3]); the seat 2.3-c part was written
+ * orchestrator-solo after four agent deaths, 2.4-b/c and 2.R-a/b/c by the
+ * RUN 20 micro-chunk swarm, one agent per part).
  *
  * PROVENANCE: ground = the RUN 19 reference scans banked under citation
  * keys `cs-dld-mano-ch2` (Mano, Digital Logic and Computer Design, ch.2 -
@@ -18,8 +16,9 @@ import type { Block, Chapter, Lesson } from '../../../types'
  * 106108099, Modules 2-3, internet) - both logged in
  * docs/project/SOURCE_LOG.md. STUDY-NEVER-REPRODUCE absolute: every
  * roster, figure, quiz item and exercise below is OUR OWN, engine-pinned
- * in scripts/pins_dld2.py (brute-force + exhaustive truth-table
- * verification) and closed by the Z census (scripts/verify-cs-book2-ch02.ts).
+ * in scripts/pins_dld2.py + scripts/verify-wip-cs20.ts (brute-force +
+ * exhaustive truth-table verification) and closed by the Z census
+ * (scripts/verify-cs-book2-ch02.ts).
  */
 
 // ==================== SEAT 2.1 ====================
@@ -1584,6 +1583,2214 @@ export const blocks22c: Block[] = [
   },
 ]
 
+// ==================== SEAT 2.3 ====================
+
+// ----- part-dld23-a.ts -----
+// ---------------------------------------------------------------------------
+// Figure builder — self-contained design-system SVG (CS-19, seat 2.3, part a)
+// ---------------------------------------------------------------------------
+
+function dld23CensusSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const W = 620
+  const H = 272
+  const x0 = 10
+  const y0 = 10
+  const headH = 26
+  const rowH = 28
+  const widths = [50, 60, 46, 148, 46, 252] // row | xyz | m_i | minterm | M_i | maxterm
+  const xs: number[] = [x0]
+  for (const w of widths) xs.push(xs[xs.length - 1] + w)
+  const right = xs[xs.length - 1]
+  const yHead = y0 + headH
+  const gridH = 8 * rowH
+  const yEnd = yHead + gridH
+  const centers = widths.map((w, i) => xs[i] + w / 2)
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  const R: Array<{ bits: string; m: string; M: string }> = [
+    { bits: '000', m: "x'y'z'", M: 'x+y+z' },
+    { bits: '001', m: "x'y'z", M: "x+y+z'" },
+    { bits: '010', m: "x'yz'", M: "x+y'+z" },
+    { bits: '011', m: "x'yz", M: "x+y'+z'" },
+    { bits: '100', m: "xy'z'", M: "x'+y+z" },
+    { bits: '101', m: "xy'z", M: "x'+y+z'" },
+    { bits: '110', m: "xyz'", M: "x'+y'+z" },
+    { bits: '111', m: 'xyz', M: "x'+y'+z'" },
+  ]
+  const text = (x: number, y: number, body: string, fill: string, weight = 'normal'): string =>
+    `<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const sub = (base: string, idx: string): string =>
+    `${base}<tspan dy="3" font-size="9">${idx}</tspan>`
+  const parts: string[] = []
+  // translucent bands: minterm side, maxterm side, row-5 highlight, header
+  parts.push(`<rect x="${xs[2]}" y="${yHead}" width="${xs[4] - xs[2]}" height="${gridH}" fill="${accent2}" opacity="0.10"/>`)
+  parts.push(`<rect x="${xs[4]}" y="${yHead}" width="${right - xs[4]}" height="${gridH}" fill="${accent}" opacity="0.10"/>`)
+  parts.push(`<rect x="${x0}" y="${yHead + 5 * rowH}" width="${right - x0}" height="${rowH}" fill="${accent2}" opacity="0.14"/>`)
+  parts.push(`<rect x="${x0}" y="${y0}" width="${right - x0}" height="${headH}" fill="${accent}" opacity="0.14"/>`)
+  // thin grid lines
+  for (let k = 1; k < 8; k++) {
+    parts.push(`<line x1="${x0}" y1="${yHead + k * rowH}" x2="${right}" y2="${yHead + k * rowH}" stroke="${muted}" stroke-width="1" opacity="0.4"/>`)
+  }
+  for (let j = 1; j < 6; j++) {
+    parts.push(`<line x1="${xs[j]}" y1="${y0}" x2="${xs[j]}" y2="${yEnd}" stroke="${muted}" stroke-width="1" opacity="0.4"/>`)
+  }
+  parts.push(`<rect x="${x0}" y="${y0}" width="${right - x0}" height="${yEnd - y0}" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
+  parts.push(`<line x1="${x0}" y1="${yHead}" x2="${right}" y2="${yHead}" stroke="${ink}" stroke-width="1"/>`)
+  // header row
+  const hy = y0 + headH / 2 + 4
+  parts.push(text(centers[0], hy, 'row', ink, '600'))
+  parts.push(text(centers[1], hy, 'xyz', ink, '600'))
+  parts.push(text(centers[2], hy, sub('m', 'i'), ink, '600'))
+  parts.push(text(centers[3], hy, 'minterm term', ink, '600'))
+  parts.push(text(centers[4], hy, sub('M', 'i'), ink, '600'))
+  parts.push(text(centers[5], hy, 'maxterm term', ink, '600'))
+  // data rows
+  R.forEach((r, k) => {
+    const cy = yHead + k * rowH + rowH / 2 + 4
+    parts.push(text(centers[0], cy, String(k), ink))
+    parts.push(text(centers[1], cy, r.bits, muted))
+    parts.push(text(centers[2], cy, sub('m', String(k)), accent2))
+    parts.push(text(centers[3], cy, r.m, ink))
+    parts.push(text(centers[4], cy, sub('M', String(k)), accent))
+    parts.push(text(centers[5], cy, r.M, ink))
+  })
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Census grid of the eight minterms m0 through m7 and the eight maxterms M0 through M7 for variables x, y, z, with x as the most significant bit; row 5, the row used in Illustration 1, is tinted" font-family="ui-sans-serif, system-ui, sans-serif">${parts.join('')}</svg>`
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 2.3 · Canonical and Standard Forms — part a (first third)
+// ---------------------------------------------------------------------------
+
+export const blocks23a: Block[] = [
+  { kind: 'heading', text: '2.3 Canonical and Standard Forms' },
+
+  { kind: 'para', text: 'Seat 2.1 gave Boolean algebra its axioms and seat 2.2 gave it the working theorems, yet every result so far has been an identity between expressions. This lesson changes the subject: from algebra back to the truth tables of chapter 1, and it asks the question every designer eventually faces — given a function as a table, what is its expression? With three variables there are $2^{2^3} = 256$ possible columns, so ad-hoc guessing will not scale; we need a mechanical dictionary that turns any column into a formula and any formula back into a column. The dictionary has two entries, one for each of the dual operators: a canonical sum of products built from minterms, and a canonical product of sums built from maxterms. This opening section defines both atoms, takes the complete census of them for the three variables $x$, $y$, $z$, and builds the row-by-row bridge between the two families.' },
+
+  { kind: 'heading', text: 'Minterms, Maxterms, and the Row Census' },
+
+  { kind: 'para', text: 'A **minterm** is an AND term that contains every variable of the function exactly once, primed or unprimed, and nothing else. For the three-variable world of this lesson each minterm therefore has exactly three literals — no variable repeated, none missing. The definition earns its name by where the term is true: $m_i$ evaluates to 1 on exactly one row of the table, row $i$, and to 0 on every other row, so it covers a minimal slice of the table. The literal rule converts a row number into a term mechanically: write the row index in binary with $x$ as the most significant bit, then leave a variable unprimed where its bit is 1 and prime it where its bit is 0. Row 101, for instance, fixes $x = 1$, $y = 0$, $z = 1$ and produces the minterm $xy\'z$.' },
+
+  { kind: 'callout', tone: 'definition', title: 'Definition — minterm mᵢ', text: 'For a function of the variables $x$, $y$, $z$, the minterm $m_i$ is the AND of all three variables, each appearing once: a variable is left unprimed when its bit in the binary expansion of $i$ is 1 and is primed when that bit is 0. Thus $m_5 = xy\'z$ for row 101, and $m_i$ is 1 on exactly row $i$.' },
+
+  { kind: 'para', text: 'The **maxterm** is the De Morgan twin of the minterm. $M_i$ is an OR term that contains every variable exactly once, and it earns its name from the opposite behavior: it evaluates to 0 on exactly row $i$ and to 1 on every other row, so it covers a maximal slice of the table. Because the zero-row is now the signature, the literal rule reverses: a variable is unprimed where its bit is 0 and primed where its bit is 1. Row 101 again fixes $x = 1$, $y = 0$, $z = 1$, but this time it produces $M_5 = x\' + y + z\'$ — primed where the bit is 1, unprimed where it is 0. Keep the two directions straight: for minterms the 1-bits survive unprimed, for maxterms the 0-bits survive unprimed.' },
+
+  { kind: 'callout', tone: 'definition', title: 'Definition — maxterm Mᵢ', text: 'The maxterm $M_i$ is the OR of all the function variables, each appearing once: unprimed where the bit of $i$ is 0, primed where it is 1. Thus $M_5 = x\' + y + z\'$ for row 101, and $M_i$ is 0 on exactly row $i$ while staying 1 on all the other rows.' },
+
+  { kind: 'para', text: 'The two families are not independent — each is the complement of the other, row by row. Since $m_i$ is 1 only on row $i$ and $M_i$ is 0 only on row $i$, their two columns are exact complements of each other, and De Morgan\'s law from seat 2.2 shows the same fact algebraically: $(xy\'z)\' = x\' + y + z\'$, the general pattern being $m_i\' = M_i$. The engine verified the bridge exhaustively, checking $m_i = M_i\'$ for all eight index values against all eight rows — 64 checks, all True. Two mirror identities come free with it: $m_i\' = M_i$ and $M_i\' = m_i$, so complementing a canonical expression will later be a bookkeeping exercise rather than new algebra.' },
+
+  { kind: 'para', text: 'Everything now hangs on one reading convention: the row number in binary *is* the bit pattern. With $x$ the most significant bit, row 5 is 101, so $x = 1$, $y = 0$, $z = 1$, and the census assigns that row the pair $m_5 = xy\'z$ and $M_5 = x\' + y + z\'$. The full census $m_0$ through $m_7$ over rows 000 through 111 is the complete dictionary between row indices and three-literal terms, and it is worth internalizing before any conversion machinery appears. Illustration 1 builds one pair from scratch and probes it on three rows to make both rules concrete.' },
+
+  { kind: 'example', title: 'Illustration 1. Building and probing m₅ and M₅ on row 101', steps: [
+    'Take row 5 and expand the index in binary with $x$ as the most significant bit: $5 = 101$, so $x = 1$, $y = 0$, $z = 1$.',
+    'So the minterm keeps the 1-bits unprimed and primes the 0-bit: $m_5 = xy\'z$ — unprimed $x$, primed $y$, unprimed $z$.',
+    'Now the maxterm reverses the rule, priming the 1-bits and keeping the 0-bit: $M_5 = x\' + y + z\'$.',
+    'Check the minterm on three probe rows: at 101 it evaluates $1 \\cdot 1 \\cdot 1 = 1$; at 000 it evaluates $0 \\cdot 1 \\cdot 1 = 0$; at 111 it evaluates $1 \\cdot 0 \\cdot 1 = 0$ — so $m_5$ is 1 on exactly row 101 and nowhere else.',
+    'Check the maxterm on the same three rows: at 101 it evaluates $0 + 0 + 0 = 0$; at 000 it evaluates $1 + 0 + 1 = 1$; at 111 it evaluates $0 + 1 + 0 = 1$ — so $M_5$ is 0 on exactly row 101 and nowhere else.',
+    'Hence $m_5 = M_5\'$ at every probe: $1$ against $0$ at row 101, then $0$ against $1$ at rows 000 and 111 — the very pattern the engine confirmed on all 64 checks.',
+  ], answer: 'Row 101 carries the pair $m_5 = xy\'z$ and $M_5 = x\' + y + z\'$, with $m_5 = M_5\'$ verified at rows 101, 000 and 111.' },
+
+  { kind: 'figure', caption: 'The eight-row minterm/maxterm census for $x$, $y$, $z$ with $x$ as the most significant bit: each row lists the index, its bits, the minterm that is 1 there, and the maxterm that is 0 there. Row 5 — the row probed in Illustration 1 — is tinted, and the minterm side (violet) and maxterm side (blue) are shaded apart.', svg: dld23CensusSvg() },
+
+  { kind: 'terms', items: [
+    { term: 'Literal', def: 'A single variable or its complement — $x$, $x\'$, $y$, $y\'$ — the atomic letters out of which every Boolean expression is spelled.' },
+    { term: 'Minterm', def: 'An AND term containing every function variable exactly once; $m_i$ evaluates to 1 on exactly row $i$ of the truth table and to 0 on all the other rows.' },
+    { term: 'Maxterm', def: 'An OR term containing every function variable exactly once; $M_i$ evaluates to 0 on exactly row $i$ and to 1 on all the other rows.' },
+    { term: 'Canonical sum of products', def: 'The OR of the minterms of a function\'s 1-rows, written F = Σ(rows where F = 1); the unique SOP spelling in which every product term contains all the variables.' },
+    { term: 'Canonical product of sums', def: 'The AND of the maxterms of a function\'s 0-rows, written F = Π(rows where F = 0); the unique POS spelling in which every sum term contains all the variables.' },
+  ] },
+
+  { kind: 'table', caption: 'The full census: every row number expands to one minterm and one maxterm, and $m_i = M_i\'$ holds on every row.', head: ['row', 'xyz', 'mᵢ', 'minterm term', 'Mᵢ', 'maxterm term'], rows: [
+    ['0', '000', '$m_0$', "$x'y'z'$", '$M_0$', '$x+y+z$'],
+    ['1', '001', '$m_1$', "$x'y'z$", '$M_1$', "$x+y+z'$"],
+    ['2', '010', '$m_2$', "$x'yz'$", '$M_2$', "$x+y'+z$"],
+    ['3', '011', '$m_3$', "$x'yz$", '$M_3$', "$x+y'+z'$"],
+    ['4', '100', '$m_4$', "$xy'z'$", '$M_4$', "$x'+y+z$"],
+    ['5', '101', '$m_5$', "$xy'z$", '$M_5$', "$x'+y+z'$"],
+    ['6', '110', '$m_6$', "$xyz'$", '$M_6$', "$x'+y'+z$"],
+    ['7', '111', '$m_7$', '$xyz$', '$M_7$', "$x'+y'+z'$"],
+  ] },
+
+  { kind: 'heading', text: 'Canonical Sum of Products and Canonical Product of Sums' },
+
+  { kind: 'para', text: 'With the census in hand, any function column can be rebuilt term by term. The claim of the **canonical sum of products** is this: OR together the minterms of exactly the rows where the function is 1, and the result reproduces the column. The reason is visible straight from the definitions — each minterm is 1 on its own row and 0 on the other seven, so no minterm can contribute anywhere except its home row. On a 1-row exactly one term in the OR contributes a 1; on a 0-row every term contributes 0, so the OR stays 0. Writing Σ for the list of row numbers, F = Σ(rows where F = 1) is called the canonical SOP, or sum of minterms, and it is unique for a given column.' },
+
+  { kind: 'para', text: 'The witness function for this section is $F = \\Sigma(1, 3, 5)$, whose column over rows 000 through 111 is $[0, 1, 0, 1, 0, 1, 0, 0]$. Expanding through the census dictionary, row 001 contributes $m_1 = x\'y\'z$, row 011 contributes $m_3 = x\'yz$, and row 101 contributes $m_5 = xy\'z$, so the canonical SOP is $F = x\'y\'z + x\'yz + xy\'z$. The engine evaluated this OR on all eight rows and confirmed that it reproduces the pinned column exactly. Notice the mechanics: on a 1-row the matching minterm wakes up and the OR outputs 1, while on a 0-row all three minterms lie dormant and the OR outputs 0. Seat 2.2\'s function $F_1 = x\'yz\' + x\'y\'z$ was already an accidental canonical SOP of this kind — its ones sit at rows 1 and 2, so the same function is written $F_1 = \\Sigma(1, 2)$. The Σ-notation and the expanded expression are two spellings of one object.' },
+
+  { kind: 'para', text: 'The duality principle from seat 2.2 suggests a mirror construction, and it works with no new machinery. The **canonical product of sums** ANDs together the maxterms of exactly the rows where the function is 0: each maxterm is 0 on its own row and 1 on the other seven, so the product is forced to 0 precisely on the zero-rows and stays 1 everywhere else. Writing Π for the list of zero-rows, F = Π(rows where F = 0) is the canonical POS, or product of maxterms, and it is just as unique as the Σ spelling. For the witness $F$ the zero-rows are 0, 2, 4, 6, 7 — five rows against three, a standing reminder that the two lists always partition rows 0…7 between them.' },
+
+  { kind: 'para', text: 'Reading the census at those zero-rows gives $M_0 = x+y+z$, $M_2 = x+y\'+z$, $M_4 = x\'+y+z$, $M_6 = x\'+y\'+z$ and $M_7 = x\'+y\'+z\'$. The canonical POS is therefore $F = (x+y+z)(x+y\'+z)(x\'+y+z)(x\'+y\'+z)(x\'+y\'+z\')$, and the engine confirmed that this product also reproduces the column $[0, 1, 0, 1, 0, 1, 0, 0]$ on all eight rows. In the SOP a 1-row is carried by its own minterm; in the POS a 0-row is carried by its own maxterm — the dual symmetry in action.' },
+
+  { kind: 'callout', tone: 'insight', title: 'Σ and Π are complementary bookkeeping', text: 'For any column of a three-variable table, Σ lists the rows where the function is 1 and Π lists the rows where it is 0, and the two lists always partition rows 0…7 between them. That is why either list determines the other, and why both encodings evaluate to the same column — the SOP wakes up on the 1-rows, the POS shuts down on the 0-rows, and the remaining rows are carried by the definitions of the atoms themselves.' },
+
+  { kind: 'example', title: 'Illustration 2. Reading both canonical forms of F off one table', steps: [
+    'Take the pinned column of $F$ across rows 000 to 111: $[0, 1, 0, 1, 0, 1, 0, 0]$ — 1-rows at 1, 3, 5 and 0-rows at 0, 2, 4, 6, 7.',
+    'So the sum side reads three minterms straight off the census: $m_1 = x\'y\'z$, $m_3 = x\'yz$, $m_5 = xy\'z$, giving $F = x\'y\'z + x\'yz + xy\'z$.',
+    'Now the product side reads five maxterms: $M_0 = x+y+z$, $M_2 = x+y\'+z$, $M_4 = x\'+y+z$, $M_6 = x\'+y\'+z$, $M_7 = x\'+y\'+z\'$, giving $F = (x+y+z)(x+y\'+z)(x\'+y+z)(x\'+y\'+z)(x\'+y\'+z\')$.',
+    'Check the SOP at row 011: $m_3$ evaluates to $1$ while the other two minterms evaluate to $0$, so the OR outputs $1$ — matching the column\'s fourth entry.',
+    'Check the POS at row 010: $M_2$ evaluates to $0 + 0 + 0 = 0$ while every other maxterm is $1$ there, so the AND outputs $0$ — again matching the column.',
+    'Hence both spellings — three minterms ORed and five maxterms ANDed — evaluate to the same column $[0, 1, 0, 1, 0, 1, 0, 0]$, exactly as the engine confirmed on all eight rows.',
+  ], answer: 'F = Σ(1, 3, 5) = Π(0, 2, 4, 6, 7) — one table, two canonical spellings.' },
+
+  { kind: 'table', caption: 'Both readings of $F$ in one view: a 1-row contributes its minterm to the Σ-list, a 0-row contributes its maxterm to the Π-list.', head: ['row', 'xyz', 'F', 'Σ-list (minterm)', 'Π-list (maxterm)'], rows: [
+    ['0', '000', '0', '—', '$x+y+z$'],
+    ['1', '001', '1', "$x'y'z$", '—'],
+    ['2', '010', '0', '—', "$x+y'+z$"],
+    ['3', '011', '1', "$x'yz$", '—'],
+    ['4', '100', '0', '—', "$x'+y+z$"],
+    ['5', '101', '1', "$xy'z$", '—'],
+    ['6', '110', '0', '—', "$x'+y'+z$"],
+    ['7', '111', '0', '—', "$x'+y'+z'$"],
+  ] },
+
+  { kind: 'para', text: 'Canonical forms are faithful but expensive: the SOP spelling of $F$ spends nine literals across three AND gates and one OR, and its POS spelling spends fifteen literals across five OR gates and one AND, before counting any input inverters. Uniqueness is precisely the point — these are the reference spellings against which every cheaper form is measured — and the next section develops the conversion machinery that reaches them from any expression, then relaxes them into standard forms whose terms may drop literals. Chapter 3\'s minimization takes such a canonical starting point and shrinks it systematically with grouping maps. The dictionary built here — row number → bits → term — is also the key that unlocks those maps, so the eight-row census above is worth more than its size suggests.' },
+]
+
+// ----- part-dld23-b.ts -----
+function dld23ExpandSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const label = (x: number, y: number, size: number, fill: string, weight: number, text: string) =>
+    `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${text}</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 348" role="img" aria-label="Rewrite chain from the standard form G = xy + x'z with 4 literals, through inserting (z + z') and (y + y'), to the canonical sum of products xyz + xyz' + x'yz + x'y'z with 12 literals, then collecting by row to Sigma of 1, 3, 6, 7 with minterms m1 = x'y'z, m3 = x'yz, m6 = xyz', m7 = xyz." font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <marker id="dld23x-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${muted}"/></marker>
+  </defs>
+  ${label(320, 26, 14, ink, 600, 'Standard → canonical: the expansion rewrite chain for G = xy + x\'z')}
+  <rect x="200" y="40" width="240" height="52" rx="6" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.5"/>
+  ${label(320, 60, 13, ink, 600, 'xy + x\'z')}
+  ${label(320, 79, 12, muted, 400, 'standard SOP — 4 literals')}
+  <line x1="320" y1="92" x2="320" y2="120" stroke="${muted}" stroke-width="1.4" marker-end="url(#dld23x-arr)"/>
+  <text x="334" y="110" font-size="12" fill="${muted}" ${halo}>insert (z + z'), (y + y')</text>
+  <rect x="150" y="124" width="340" height="52" rx="6" fill="${accent2}" fill-opacity="0.12" stroke="${accent2}" stroke-width="1.5"/>
+  ${label(320, 144, 13, ink, 600, 'xyz + xyz\' + x\'yz + x\'y\'z')}
+  ${label(320, 163, 12, muted, 400, 'canonical SOP — 12 literals, 4 minterms')}
+  <line x1="320" y1="176" x2="320" y2="204" stroke="${muted}" stroke-width="1.4" marker-end="url(#dld23x-arr)"/>
+  <text x="334" y="194" font-size="12" fill="${muted}" ${halo}>collect by row</text>
+  <rect x="120" y="208" width="400" height="106" rx="6" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.5"/>
+  ${label(320, 232, 14, ink, 600, 'Σ(1, 3, 6, 7)')}
+  <text x="140" y="258" font-size="12" fill="${ink}" ${halo}>m<tspan font-size="9" dy="3">1</tspan><tspan dy="-3"> = x'y'z</tspan></text>
+  <text x="330" y="258" font-size="12" fill="${ink}" ${halo}>m<tspan font-size="9" dy="3">6</tspan><tspan dy="-3"> = xyz'</tspan></text>
+  <text x="140" y="282" font-size="12" fill="${ink}" ${halo}>m<tspan font-size="9" dy="3">3</tspan><tspan dy="-3"> = x'yz</tspan></text>
+  <text x="330" y="282" font-size="12" fill="${ink}" ${halo}>m<tspan font-size="9" dy="3">7</tspan><tspan dy="-3"> = xyz</tspan></text>
+  ${label(320, 330, 12, muted, 400, 'inserting the missing variable as (v + v\') changes names, not the column')}
+</svg>`
+}
+
+export const blocks23b: Block[] = [
+  { kind: 'heading', text: 'Conversion Laws: Complementing a Function Swaps Its Lists' },
+
+  { kind: 'para', text: "Section 2 dressed the witness function in both canonical costumes — $F = \\Sigma(1,3,5)$ written as the sum of minterms $x'y'z + x'yz + xy'z$, and $F = \\Pi(0,2,4,6,7)$ written as the product of maxterms, the engine verifying the two forms equal on all eight rows of $xyz$. One question begs to follow: what happens to those row lists when the function itself is complemented? The column view answers before any algebra does. Complementing a function flips every output bit, so the column of $F$, which reads $[0,1,0,1,0,1,0,0]$ over the rows $xyz = 000\\ldots111$, turns into the column $[1,0,1,0,1,0,0,1]$ for $F'$. The ones of $F'$ land exactly on the zero rows of $F$ — rows 0, 2, 4, 6, 7 — and the zeros of $F'$ land exactly on the one rows of $F$ — rows 1, 3, 5. Two canonical descriptions of the complement therefore fall straight out of the table, and the engine checks that both readings name one and the same function." },
+
+  { kind: 'equation', latex: "F' = \\Sigma(0,2,4,6,7) = \\Pi(1,3,5)", note: "The complement conversion laws on the witness $F = \\Sigma(1,3,5)$: the Σ reading collects the zero rows of F, the Π reading collects the one rows of F — both columns equal [1,0,1,0,1,0,0,1] over xyz = 000…111, engine-checked." },
+
+  { kind: 'para', text: "Why do the two readings agree? The bridge is the law $m_i = M_i'$ that the census section verified on all 64 minterm–maxterm pairs. Spot-check the pair at $i = 1$ to see the mechanism. The minterm $m_1 = x'y'z$ equals 1 exactly on row 001: at $(x,y,z) = (0,0,1)$ all three factors read 1·1·1 = 1, and on any other row at least one factor collapses to 0. The maxterm $M_1 = x + y + z'$ equals 0 exactly on row 001: there it reads 0 + 0 + 0 = 0, while row 000 supplies $z' = 1$, row 010 supplies $y = 1$, and row 100 supplies $x = 1$, so every other row keeps the sum at 1. Complementing the minterm by De Morgan — $(x'y'z)' = x + y + z'$ — lands exactly on that maxterm. Every index behaves the same way, so complementing a whole sum of minterms turns each one into the maxterm of the same index." },
+
+  { kind: 'derivation', title: "From Σ(1,3,5) to Π(1,3,5) by De Morgan alone", statement: "Complement the canonical SOP $F = x'y'z + x'yz + xy'z$ and watch each minterm flip into the maxterm of its own index; the goal is to recover $F' = \\Pi(1,3,5)$ purely by algebra, with the truth table consulted only at the end as a check.", steps: [
+    { label: 'De Morgan over the three-term sum', formula: "(x'y'z + x'yz + xy'z)' = (x'y'z)' \\cdot (x'yz)' \\cdot (xy'z)'", explanation: "The three-variable clause $(A + B + C)' = A' \\cdot B' \\cdot C'$ — Theorem T5, engine-verified in seat 2.2 — breaks the complement of a sum into the product of the complements. Each factor is now the complement of one minterm." },
+    { label: 'De Morgan inside each minterm', formula: "(x'y'z)' = x + y + z', \\qquad (x'yz)' = x + y' + z', \\qquad (xy'z)' = x' + y + z'", explanation: "The AND-side clause $(ABC)' = A' + B' + C'$ applied factor by factor, with the involution $T3$ cancelling the primed letters that were already complements. Each result is an OR term that reads 0 on exactly one row — 001, 011 and 101 respectively — which is precisely the maxterm signature: the three factors are $M_1$, $M_3$, $M_5$." },
+    { label: 'Assemble the product of maxterms', formula: "F' = (x + y + z')(x + y' + z')(x' + y + z') = M_1 \\cdot M_3 \\cdot M_5 = \\Pi(1,3,5)", explanation: "Each factor forces its own row to 0, so the product reads 0 exactly on rows 1, 3, 5 and 1 on the other five rows — a canonical POS for the complement, built without evaluating a single row of $F$." },
+  ], result: "$F' = M_1 M_3 M_5 = \\Pi(1,3,5)$ — the same function the column reading reports as $\\Sigma(0,2,4,6,7)$; one complement, two canonical costumes, both engine-checked." },
+
+  { kind: 'para', text: "So the conversion laws, stated once and for all: the one-list of a function and its zero-list are complements of each other inside the row set $\\{0, 1, \\ldots, 2^n - 1\\}$, and complementing the function exchanges the two lists. In the four-entry form the engine verified for our witness: $F = \\Sigma(1,3,5) = \\Pi(0,2,4,6,7)$, and $F' = \\Sigma(0,2,4,6,7) = \\Pi(1,3,5)$. The eight rows split cleanly into the pair of lists $\\{1,3,5\\}$ and $\\{0,2,4,6,7\\}$ — five rows against three, and $3 + 5 = 8$ is the honest arithmetic of $2^3$. The same bookkeeping ran in seat 2.2 for the smaller witness $F_1 = x'yz' + x'y'z$, whose ones sit at rows 1 and 2: the law predicts $F_1' = \\Pi(1,2) = (x + y + z')(x + y' + z)$, and that is exactly the factorization $(x + y' + z)(x + y + z')$ the engine confirmed equals $1 - F_1$ on all eight rows. No new machinery was needed — only the lists moved." },
+
+  { kind: 'callout', tone: 'theorem', title: 'The conversion laws, boxed', text: "For any $n$-variable function with one-list $A$ (the rows where $F = 1$): $F = \\Sigma(A) = \\Pi(\\text{rows missing from } A)$, and $F' = \\Sigma(\\text{rows missing from } A) = \\Pi(A)$. On the witness: $F = \\Sigma(1,3,5) = \\Pi(0,2,4,6,7)$ and $F' = \\Sigma(0,2,4,6,7) = \\Pi(1,3,5)$ — all four readings engine-verified. The lists of $F$ and $F'$ are row-complements exactly as the functions are column-complements." },
+
+  { kind: 'para', text: "The engine's double reading deserves one walked example, because the two forms of $F'$ must agree row by row if the conversion law is to be trusted. Evaluate the Π form $M_1 M_3 M_5$ at row 000: $M_1 = 0 + 0 + 1 = 1$, $M_3 = 0 + 1 + 1 = 1$, $M_5 = 1 + 0 + 1 = 1$, so the product is 1 — matching $F'$ at row 000, whose bit reads 1 in the complement column. Row 010 gives the same verdict, $1 \\cdot 1 \\cdot 1 = 1$, and so does row 110. Row 011 is the kill shot for any rival form: there $M_3 = x + y' + z' = 0 + 0 + 0 = 0$, so the whole product collapses to 0, exactly as the Σ reading demands — row 3 is a one-row of $F$, hence a zero-row of $F'$. A single row where the two forms disagreed would veto the conversion law outright; every row agreeing is the perfect-induction stamp the engine applied." },
+
+  { kind: 'para', text: "These laws are the workhorses of every exercise that begins with one canonical form and asks for another, and they deserve a moment of respect before the standard forms arrive. A prompt that hands you $F = \\Sigma(\\ldots)$ and demands a product of maxterms is asking only for the missing rows; a prompt that demands the complement in the other dress is asking for the same list worn by the other function. Chapter 3 will add the map method, which minimizes a function before you ever fix a form, but the map itself is drawn from a canonical reading — so a reader who can move between Σ and Π without hesitation has already done the chapter's bookkeeping in advance. The GATE paper's Digital Logic section asks this conversion as a routine one-marker, and the two boxed laws reduce it to list arithmetic every time." },
+
+  { kind: 'heading', text: 'Standard Forms: When a Term Drops a Variable' },
+
+  { kind: 'para', text: "Canonical forms are uniform, and uniformity is expensive: every product term of a three-variable canonical SOP carries three literals, and a four-variable table would demand four. Real expressions rarely pay that price. Consider $G = xy + x'z$ — the very expression seat 2.2's consensus theorem arrived at when it trimmed $xy + x'z + yz$ down. Neither term carries all three variables: $xy$ drops $z$ and $x'z$ drops $y$. That is the signature of a *standard* form (also called a reduced form): a sum of products in which no product term need include every variable, or dually, a product of sums in which no sum term need include every variable. The function is perfectly well defined without the padding — the engine pins its column at $[0,1,0,1,0,0,1,1]$ over $xyz = 000\\ldots111$ — but the terms no longer announce their rows by name, which is exactly why a vocabulary for restoring the padding exists." },
+
+  { kind: 'terms', items: [
+    { term: 'Standard (reduced) form', def: "A Boolean expression whose product terms (or sum terms) need not carry every variable — G = xy + x'z is standard because xy drops z and x'z drops y." },
+    { term: 'Expansion law', def: "Multiply each deficient term by (v + v') for its missing variable v; since v + v' = 1 by P5(a) and x·1 = x, the column never changes and every term grows into a full minterm." },
+    { term: 'Dual vs complement', def: "The dual swaps · with + and leaves every variable alone; the complement swaps the operators AND primes every variable. For G = xy + x'z the dual (x+y)(x'+z) fails as a POS, while the complement G' = (x'+y')(x+z') is engine-verified on all 8 rows." },
+  ] },
+
+  { kind: 'para', text: "Restoring canonical dress is one multiplication away. A product term missing a variable $v$ can be multiplied by $(v + v')$, because $v + v' = 1$ — the complement law P5(a) from chapter 1 — and multiplying by 1 changes nothing, by the identity law. The term $xy$ is missing $z$, so it grows into $xy(z + z') = xyz + xyz'$; the term $x'z$ is missing $y$, so it grows into $x'z(y + y') = x'yz + x'y'z$. Spreading both, the standard form becomes four full products of three literals each:" },
+
+  { kind: 'equation', latex: "G = xy + x'z = xy(z + z') + x'z(y + y') = xyz + xyz' + x'yz + x'y'z = \\Sigma(1,3,6,7)", note: "The expansion law at work on the standard form: each insertion costs nothing, and the engine column [0,1,0,1,0,0,1,1] pins the ones at rows 1, 3, 6, 7." },
+
+  { kind: 'para', text: "Each expanded product now carries every variable exactly once, so each is a minterm and announces its row: $xyz$ is $m_7$, $xyz'$ is $m_6$, $x'yz$ is $m_3$, and $x'y'z$ is $m_1$. Collecting and sorting the rows ascending gives the canonical reading $G = \\Sigma(1,3,6,7)$ — the pin table lists the raw collection order as $\\Sigma(7,6,3,1)$ before the sort, the same set either way. Nothing was simplified and nothing was lost; the column the engine computes for the expanded form is the same $[0,1,0,1,0,0,1,1]$ it computes for the standard form. The rewrite chain below is the whole procedure, and it is worth memorizing as a gesture: insert, spread, collect." },
+
+  { kind: 'figure', caption: "The expansion rewrite chain: the standard form xy + x'z (4 literals) gains the missing variables as (z + z') and (y + y'), spreads into the canonical SOP xyz + xyz' + x'yz + x'y'z (12 literals), and collects by row into Σ(1,3,6,7) with its four minterms named.", svg: dld23ExpandSvg() },
+
+  { kind: 'para', text: "The same insert-and-collect discipline runs in the POS direction, provided the lists are read honestly. The engine column of $G$ has zeros at rows 0, 2, 4, 5, so the canonical POS is $G = \\Pi(0,2,4,5)$; naming each maxterm by the mirror rule (a literal is unprimed where its row bit is 0, primed where the bit is 1) gives $M_0 = x + y + z$, $M_2 = x + y' + z$, $M_4 = x' + y + z$, $M_5 = x' + y + z'$, and indeed $G = (x + y + z)(x + y' + z)(x' + y + z)(x' + y + z')$. Notice these four factors each carry all three variables — this is the canonical POS. A *standard* POS for $G$ would be shorter, and ch.3's map method is the tool that finds it; what matters here is that the zero rows, not the dual instinct, decide what multiplies." },
+
+  { kind: 'callout', tone: 'warn', title: 'The honest note: the dual of G is not a POS of G', text: "It is tempting to dualize $G = xy + x'z$ into $(x + y)(x' + z)$ and call it G's product of sums. The engine refuses: at row $(x,y,z) = (0,0,1)$ the true $G$ reads $0 \\cdot 0 + 1 \\cdot 1 = 1$, while the dual candidate reads $(0 + 0)(1 + 1) = 0 \\cdot 1 = 0$ — the two disagree. Duality swaps operators but leaves variables untouched; the complement also primes every variable. The engine-verified complement is $G' = (x' + y')(x + z')$ — De Morgan on the whole expression, since $(xy + x'z)' = (xy)'(x'z)' = (x' + y')(x + z')$, equal to $1 - G$ on all 8 rows — and the honest POS for $G$ itself is read from the zero rows 0, 2, 4, 5 as $\\Pi(0,2,4,5)$." },
+
+  { kind: 'para', text: "The failed candidate repays a second look, because the trap is structural. The dual $(x + y)(x' + z)$ is a perfectly good product of sums — it is the POS face of G's *dual function*, and seat 2.2's duality principle promised exactly such mirrors. But the dual of a function is almost never the complement of the function: dualizing keeps $x$, $y$, $z$ standing while the complement flips them all. On the witness row $(0,0,1)$ the two notions split — 0 for the dual against 1 for $G$ — and one disagreement is enough to disqualify the identity forever, by the same perfect-induction discipline that settled every theorem in seat 2.1. When you need a POS of a function, read its zero rows; when you need the complement, apply De Morgan to the whole expression. Two different jobs, two different constructions." },
+
+  { kind: 'para', text: "Curiosity can settle exactly what function the dual $(x + y)(x' + z)$ does name, and the POS-side expansion law does it in one move. Where a deficient product gains $(v + v') = 1$, a deficient sum gains $v \\cdot v' = 0$, since $A + 0 = A$: the term $(x + y)$ is missing $z$, and $(x + y) = (x + y + z \\cdot z') = (x + y + z)(x + y + z')$; the term $(x' + z)$ is missing $y$, and it splits the same way into $(x' + z + y \\cdot y') = (x' + y + z)(x' + y' + z)$. Four maxterms result — $M_0, M_1, M_4, M_6$ — so the dual is canonically $\\Pi(0,1,4,6)$, while $G$ itself is $\\Pi(0,2,4,5)$. The lists differ at rows 1, 2, 5, 6, and row 001 is precisely the engine's witness where the dual reads 0 against G's 1. One honest expansion, and the impostor is not merely rejected — it is identified, named, and filed away as a different function entirely." },
+
+  { kind: 'para', text: "Now price the two dresses, because the ledger explains why both vocabularies survive side by side. The standard form $xy + x'z$ carries 4 literals in 3 gate terms — two AND gates and one OR gate, with the inverter for $x'$ understood — while the canonical form $\\Sigma(1,3,6,7)$ carries 12 literals (four minterms of three literals each) in 4 AND gates plus 1 OR gate, the engine's pinned census. Three times the literals, five gates instead of three: that is the cost of making every term carry every variable. Canonical forms exist because they are the truth table's native tongue — one minterm per one-row, one maxterm per zero-row, no thought required — and standard forms exist because every real circuit is built to be paid for. Chapter 3's minimization maps will take a canonical or standard starting point and drive the literal count back down; seat 2.4 will re-price this same circuit once more when the gates are all NANDs." },
+
+  { kind: 'example', title: 'Illustration 3. Expand G = xy + x\'z to canonical form and price both versions.', steps: [
+    "Take the standard form $G = xy + x'z$ and spot the deficient terms: $xy$ carries no $z$, and $x'z$ carries no $y$.",
+    "So, insert each missing variable as a sum with its complement: $G = xy(z + z') + x'z(y + y')$ — a no-op by P5(a), since $z + z' = 1$ and $y + y' = 1$.",
+    "Now, spread the products: $xy(z + z') = xyz + xyz'$ and $x'z(y + y') = x'yz + x'y'z$, giving four product terms of three literals each — 12 literals in all.",
+    "Now, name each product by the one row where it equals 1: $xyz = m_7$, $xyz' = m_6$, $x'yz = m_3$, $x'y'z = m_1$.",
+    "Check a few rows against the engine column $[0,1,0,1,0,0,1,1]$: row 001 gives $0 \\cdot 0 + 1 \\cdot 1 = 1$, row 101 gives $1 \\cdot 0 + 0 \\cdot 1 = 0$, row 110 gives $1 \\cdot 1 + 0 \\cdot 0 = 1$ — ones exactly at rows 1, 3, 6, 7.",
+    "Hence $G = \\Sigma(1,3,6,7)$ in canonical dress, and the price of uniformity is pinned: the standard form carries 4 literals in 3 gate terms (2 AND + 1 OR), while the canonical form carries 12 literals in 4 AND gates + 1 OR gate — three times the literals for the identical column.",
+  ], answer: "$G = \\Sigma(1,3,6,7)$; standard form 4 literals vs canonical form 12 literals (pinned), 3 gate terms vs 4 AND + 1 OR." },
+
+  { kind: 'callout', tone: 'insight', title: 'Canonical is the interface, standard is the economy', text: "Keep both vocabularies for what they are for. The canonical Σ/Π forms are the *interface*: they convert to each other by list arithmetic, they feed the Karnaugh maps of ch.3, and they make two-level circuits uniform. The standard forms are the *economy*: they are what simplification leaves behind, and the scoreboard is the literal count — 4 against 12 on today's witness." },
+]
+
+// ----- part-dld23-c.ts -----
+// ---------------------------------------------------------------------------
+// Figure builders — self-contained design-system SVGs (CS-20, seat 2.3, part c)
+// ---------------------------------------------------------------------------
+
+function dld23TwoLevelSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
+  const txt = (x: number, y: number, body: string, fill: string, weight = 'normal', anchor = 'middle', size = 12) =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const wire = (x1: number, y1: number, x2: number, y2: number) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width="1.4"/>`
+  const box = (x: number, y: number, w: number, h: number, label: string, stroke: string) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${stroke}" fill-opacity="0.12" stroke="${stroke}" stroke-width="1.5"/>` +
+    txt(x + w / 2, y + h / 2 + 4, label, ink, '600')
+  const p: string[] = []
+  // level bands (translucent, behind everything)
+  p.push(`<rect x="195" y="55" width="110" height="190" rx="10" fill="${accent}" fill-opacity="0.08"/>`)
+  p.push(`<rect x="350" y="110" width="100" height="85" rx="10" fill="${accent2}" fill-opacity="0.08"/>`)
+  // input rails
+  p.push(txt(46, 86, 'x', ink, '600', 'end'))
+  p.push(txt(46, 116, 'y', ink, '600', 'end'))
+  p.push(txt(46, 221, 'z', ink, '600', 'end'))
+  // x wire to AND1 + junction drop to the inverter
+  p.push(wire(56, 82, 210, 82))
+  p.push(`<circle cx="140" cy="82" r="3" fill="${ink}"/>`)
+  p.push(wire(140, 82, 140, 197))
+  // y wire to AND1
+  p.push(wire(56, 112, 210, 112))
+  // inverter (level 0 — outside the AND-plane band)
+  p.push(box(152, 182, 40, 30, 'NOT', muted))
+  p.push(wire(140, 197, 152, 197))
+  p.push(txt(196, 210, "x'", muted, '600', 'start'))
+  // x' and z wires into AND2
+  p.push(wire(192, 197, 200, 197))
+  p.push(wire(200, 197, 200, 187))
+  p.push(wire(200, 187, 210, 187))
+  p.push(wire(56, 217, 210, 217))
+  // the gates
+  p.push(box(210, 67, 80, 60, 'AND', accent))
+  p.push(box(210, 172, 80, 60, 'AND', accent))
+  p.push(box(360, 122, 80, 60, 'OR', accent2))
+  // AND outputs into the OR
+  p.push(wire(290, 97, 330, 97))
+  p.push(wire(330, 97, 330, 137))
+  p.push(wire(330, 137, 360, 137))
+  p.push(wire(290, 202, 330, 202))
+  p.push(wire(330, 202, 330, 167))
+  p.push(wire(330, 167, 360, 167))
+  // output
+  p.push(wire(440, 152, 492, 152))
+  p.push(txt(500, 156, "G = xy + x'z", ink, '600', 'start', 13))
+  // level labels
+  p.push(txt(250, 262, 'level 1 — the product plane', accent, '600'))
+  p.push(txt(400, 214, 'level 2 — the sum', accent2, '600'))
+  p.push(txt(320, 292, "the inverter conditions x before level 1 — counted separately, or absorbed into a NAND network (seat 2.4)", muted, 'normal', 'middle', 11))
+  return `<svg viewBox="0 0 640 304" role="img" aria-label="Two-level circuit shape of the sum-of-products G = xy + x'z: an inverter produces x prime, two AND gates form the products xy and x prime z at level one, and one OR gate sums them at level two; the AND plane and the OR sum are tinted as the two levels." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+}
+
+function dld23SigmaPiSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
+  const txt = (x: number, y: number, body: string, fill: string, weight = 'normal', anchor = 'middle', size = 12) =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const arrow = `marker-end="url(#dld23sp)"` 
+  const p: string[] = []
+  p.push(`<defs><marker id="dld23sp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${muted}"/></marker></defs>`)
+  p.push(txt(320, 24, 'The Σ ↔ Π conversion flow on F = Σ(1, 3, 5)', ink, '600', 'middle', 14))
+  // the truth column (left)
+  p.push(`<rect x="62" y="44" width="112" height="196" rx="8" fill="${accent}" fill-opacity="0.06" stroke="${muted}" stroke-width="1"/>`)
+  p.push(txt(96, 62, 'row', muted, '600'))
+  p.push(txt(128, 62, 'xyz', muted, '600'))
+  p.push(txt(158, 62, 'F', muted, '600'))
+  const rows = [
+    ['0', '000', '0'], ['1', '001', '1'], ['2', '010', '0'], ['3', '011', '1'],
+    ['4', '100', '0'], ['5', '101', '1'], ['6', '110', '0'], ['7', '111', '0'],
+  ]
+  rows.forEach((r, i) => {
+    const y = 82 + i * 19
+    if (r[2] === '1') p.push(`<rect x="64" y="${y - 13}" width="108" height="17" fill="${success}" fill-opacity="0.14"/>`)
+    p.push(txt(96, y, r[0], muted))
+    p.push(txt(128, y, r[1], ink))
+    p.push(txt(158, y, r[2], r[2] === '1' ? success : muted, r[2] === '1' ? '600' : 'normal'))
+  })
+  // Sigma box (ones of F)
+  p.push(`<rect x="230" y="52" width="180" height="58" rx="8" fill="${success}" fill-opacity="0.10" stroke="${success}" stroke-width="1.4"/>`)
+  p.push(txt(320, 74, 'Σ(1, 3, 5)', ink, '600', 'middle', 13))
+  p.push(txt(320, 96, "ones of F → m<tspan font-size=\"9\" dy=\"3\">1</tspan><tspan dy=\"-3\"> m</tspan><tspan font-size=\"9\" dy=\"3\">3</tspan><tspan dy=\"-3\"> m</tspan><tspan font-size=\"9\" dy=\"3\">5</tspan>", muted, 'normal', 'middle', 11))
+  // Pi box (zeros of F)
+  p.push(`<rect x="230" y="130" width="180" height="58" rx="8" fill="${accent2}" fill-opacity="0.10" stroke="${accent2}" stroke-width="1.4"/>`)
+  p.push(txt(320, 152, 'Π(0, 2, 4, 6, 7)', ink, '600', 'middle', 13))
+  p.push(txt(320, 174, "zeros of F → M<tspan font-size=\"9\" dy=\"3\">0</tspan><tspan dy=\"-3\"> M</tspan><tspan font-size=\"9\" dy=\"3\">2</tspan><tspan dy=\"-3\"> M</tspan><tspan font-size=\"9\" dy=\"3\">4</tspan><tspan dy=\"-3\"> M</tspan><tspan font-size=\"9\" dy=\"3\">6</tspan><tspan dy=\"-3\"> M</tspan><tspan font-size=\"9\" dy=\"3\">7</tspan>", muted, 'normal', 'middle', 11))
+  // arrows from the column to the two boxes
+  p.push(`<line x1="174" y1="90" x2="228" y2="80" stroke="${muted}" stroke-width="1.3" ${arrow}/>`)
+  p.push(`<line x1="174" y1="168" x2="228" y2="160" stroke="${muted}" stroke-width="1.3" ${arrow}/>`)
+  // the m_i = M_i' bridge between the two boxes (label sits left of the arrows,
+  // clear of both the truth column at x<=174 and the complement box at x>=462)
+  p.push(`<line x1="320" y1="110" x2="320" y2="128" stroke="${muted}" stroke-width="1.3" ${arrow}/>`)
+  p.push(`<line x1="332" y1="128" x2="332" y2="110" stroke="${muted}" stroke-width="1.3" ${arrow}/>`)
+  p.push(txt(306, 122, "m<tspan font-size=\"9\" dy=\"3\">i</tspan><tspan dy=\"-3\"> = M</tspan><tspan font-size=\"9\" dy=\"3\">i</tspan><tspan dy=\"-3\">' — 64 checks</tspan>", muted, 'normal', 'end', 11))
+  // the complement box (right)
+  p.push(`<rect x="462" y="80" width="166" height="82" rx="8" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.4"/>`)
+  p.push(txt(545, 102, "F' = Σ(0, 2, 4, 6, 7)", ink, '600', 'middle', 12))
+  p.push(txt(545, 124, "= Π(1, 3, 5)", ink, '600', 'middle', 12))
+  p.push(txt(545, 148, 'the lists trade places', muted, 'normal', 'middle', 11))
+  p.push(`<line x1="410" y1="74" x2="456" y2="106" stroke="${muted}" stroke-width="1.3" ${arrow}/>`)
+  p.push(`<line x1="410" y1="168" x2="456" y2="138" stroke="${muted}" stroke-width="1.3" ${arrow}/>`)
+  p.push(txt(395, 122, 'ones → Π of F′', muted, 'normal', 'middle', 10))
+  p.push(txt(400, 202, 'zeros → Σ of F′', muted, 'normal', 'middle', 10))
+  // bottom note
+  p.push(txt(320, 296, 'one column, two lists, four canonical readings — the lists partition rows 0…7 between them', muted, 'normal', 'middle', 11))
+  p.push(txt(320, 276, '3 + 5 = 8 = 2³ rows: the two lists are complements exactly as the columns are', muted, 'normal', 'middle', 11))
+  return `<svg viewBox="0 0 640 306" role="img" aria-label="Conversion flow between canonical forms for F = Sigma of 1, 3, 5: the truth column's one rows feed the Sigma box listing minterms m1, m3, m5, the zero rows feed the Pi box listing maxterms M0, M2, M4, M6, M7, a double arrow between the boxes marks the bridge m i equals M i prime on all 64 checks, and a complement box shows F prime equals Sigma of 0, 2, 4, 6, 7 equals Pi of 1, 3, 5 with the lists swapped." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+}
+
+function dld23CostSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
+  const txt = (x: number, y: number, body: string, fill: string, weight = 'normal', anchor = 'middle', size = 12) =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const p: string[] = []
+  p.push(txt(320, 24, 'The cost census: standard 4 literals vs canonical 12', ink, '600', 'middle', 14))
+  // left panel — the standard form
+  p.push(`<rect x="30" y="42" width="260" height="204" rx="10" fill="${accent2}" fill-opacity="0.08" stroke="${accent2}" stroke-width="1.2"/>`)
+  p.push(txt(160, 62, "standard: xy + x'z", ink, '600', 'middle', 13))
+  const chip = (x: number, y: number, lit: string) =>
+    `<rect x="${x}" y="${y}" width="36" height="24" rx="6" fill="${accent2}" fill-opacity="0.14" stroke="${accent2}" stroke-width="1"/>` +
+    txt(x + 18, y + 16, lit, ink, '600')
+  chip(70, 74, 'x'); chip(114, 74, 'y'); chip(158, 74, "x'"); chip(202, 74, 'z')
+  p.push(txt(160, 122, 'AND · AND · OR — 3 gate terms', muted, 'normal', 'middle', 11))
+  p.push(txt(160, 146, '4 literals', ink, '600', 'middle', 13))
+  p.push(txt(160, 168, 'gate inputs: 6 (+1 inverter)', muted, 'normal', 'middle', 11))
+  p.push(txt(160, 192, 'terms may drop variables', muted, 'normal', 'middle', 11))
+  p.push(txt(160, 222, 'column [0,1,0,1,0,0,1,1]', muted, 'normal', 'middle', 11))
+  // right panel — the canonical form
+  p.push(`<rect x="350" y="42" width="260" height="204" rx="10" fill="${accent}" fill-opacity="0.08" stroke="${accent}" stroke-width="1.2"/>`)
+  p.push(txt(480, 62, 'canonical: Σ(1, 3, 6, 7)', ink, '600', 'middle', 13))
+  const minRows: Array<[string, string[]]> = [
+    ['1', ["x'", "y'", 'z']], ['3', ["x'", 'y', 'z']], ['6', ['x', 'y', "z'"]], ['7', ['x', 'y', 'z']],
+  ]
+  minRows.forEach((mr, i) => {
+    const y = 76 + i * 30
+    p.push(`<text x="366" y="${y + 16}" text-anchor="start" font-size="11" font-weight="600" fill="${muted}" ${halo}>m<tspan font-size="8" dy="3">${mr[0]}</tspan></text>`)
+    mr[1].forEach((lit, j) => {
+      const x = 392 + j * 48
+      p.push(`<rect x="${x}" y="${y}" width="40" height="24" rx="6" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1"/>`)
+      p.push(txt(x + 20, y + 16, lit, ink, '600'))
+    })
+  })
+  p.push(txt(480, 206, '4 AND + 1 OR', muted, 'normal', 'middle', 11))
+  p.push(txt(480, 228, '12 literals · 16 gate inputs (+3 shared inverters)', muted, 'normal', 'middle', 11))
+  // the expansion arrow between the panels
+  p.push(`<defs><marker id="dld23ca" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${muted}"/></marker></defs>`)
+  p.push(`<line x1="292" y1="144" x2="348" y2="144" stroke="${muted}" stroke-width="1.4" marker-end="url(#dld23ca)"/>`)
+  p.push(txt(320, 130, 'expand', muted, '600', 'middle', 11))
+  p.push(txt(320, 164, "(z+z'), (y+y')", muted, 'normal', 'middle', 10))
+  // bottom strip
+  p.push(txt(320, 274, 'uniformity costs 3× the literals for the identical column — ch.3 map method drives the count back down', muted, 'normal', 'middle', 11))
+  return `<svg viewBox="0 0 640 286" role="img" aria-label="Cost census comparing the standard form xy + x prime z, drawn as four literal chips x, y, x prime, z over three gate terms with 4 literals and 6 gate inputs, against the canonical Sigma of 1, 3, 6, 7 drawn as four minterm rows of three literal chips each, twelve literals in 4 AND gates plus one OR with 16 gate inputs; an arrow labeled expand with the insertions z plus z prime and y plus y prime runs from the standard panel to the canonical panel." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 2.3 · Canonical and Standard Forms — part c (final third)
+// ---------------------------------------------------------------------------
+
+export const blocks23c: Block[] = [
+  { kind: 'heading', text: 'Two-Level Implementation: The Shape of a Sum of Products' },
+
+  { kind: 'para', text: "The last section priced the two vocabularies in literals; this one asks what the prices buy in wire. A sum of products is not merely a notation — it is a **circuit shape**. Every product term is one AND gate: the term $xy$ is a gate that reads the wires $x$ and $y$; the term $x'z$ is a gate that reads $x'$ and $z$. The sum that joins the terms is one OR gate collecting every AND's output. So an SOP expression maps onto a network in which every signal path from an input to the output passes through **at most two gates**: first an AND (or its inverted-input helper), then the final OR. That is the **two-level** structure, the shape chapter 1 sketched when it first distinguished combinational circuits from their stored counterparts, and the shape this chapter has been quietly preparing ever since." },
+
+  { kind: 'para', text: "Walk the standard witness $G = xy + x'z$ through the mapping. Level one is the product plane: two AND gates, one computing $xy$, the other computing $x'z$. Level two is the sum: a single OR gate reading both AND outputs and delivering $G$. One honest asterisk rides along: the literal $x'$ is not a primary input but a conditioned one, produced by an inverter ahead of the AND plane. Convention counts that inverter as *level zero* — a conditioning stage — because every SOP network needs it at most once per variable, and chapter 3 will often absorb it entirely. The figure below draws the whole arrangement, with the inverter sitting deliberately outside the two tinted levels." },
+
+  { kind: 'figure', caption: "The two-level shape of G = xy + x'z: an inverter conditions x to x' (level zero), two AND gates form the products xy and x'z (level one — the product plane), and one OR gate sums them (level two). Every input-to-output path crosses at most two gates.", svg: dld23TwoLevelSvg() },
+
+  { kind: 'para', text: "The product of sums wears the mirrored shape. A POS expression is an OR-plane feeding an AND-plane: each sum term is one OR gate, and the product that joins them is a final AND. For the witness $F = \\Pi(0,2,4,6,7)$ that means five OR gates — one per maxterm — whose outputs meet in a single AND. Duality, met in seat 2.2 as an algebraic craft, here shows up as a layout symmetry: swap the planes, swap the shapes, keep the column. The canonical forms are the *uniform* members of each family — in a canonical SOP every AND gate reads exactly $n$ inputs, one per variable, so the whole plane looks like a regular grid rather than a tailored cluster. Uniformity is exactly what makes canonical forms the reference spelling: a Karnaugh map of chapter 3 is, in effect, this regular AND-plane drawn as a table, waiting to be simplified." },
+
+  { kind: 'callout', tone: 'insight', title: 'Two forms, two shapes — and a NAND shadow', text: "An SOP is an AND-plane into an OR; a POS is an OR-plane into an AND. Chapter 4's combinational blocks — the adders, decoders and multiplexers — are two-level networks at heart, so the shape you are looking at is the shape of designed hardware. And there is a shadow worth naming now: by De Morgan, an AND-plane feeding an OR is equivalent to a plane of NANDs feeding one NAND — which is why seat 2.4's universality story will feel like the same picture redrawn in a single gate type." },
+
+  { kind: 'para', text: "Level counting matters because levels cost time. A signal crossing two gates accumulates two gate delays; a network that wanders through six gates is roughly three times slower at the same technology, however clever its algebra. Two-level form is the fastest shape a sum-of-products can take, and the price of staying two-level is precisely the literal count: folding the expression into fewer gates by sharing sub-expressions (multi-level logic) buys area at the cost of depth. This unit stays two-level and prices honestly in literals; the multi-level trade-offs belong to later chapters, where timing becomes a first-class citizen rather than a promissory note." },
+
+  { kind: 'heading', text: 'The Cost Census: Pricing a Form Before You Buy It' },
+
+  { kind: 'para', text: "The pricing begun after the expansion law deserves its own ledger, because two different currencies are in circulation. **Literals** count the appearances of variables: each literal is an input pin on a gate, a wire into the plane. **Gate terms** count the gates themselves: each product term is an AND, and the sum adds one OR. The standard form $xy + x'z$ carries 4 literals in 3 gate terms — two ANDs and one OR, with the inverter for $x'$ understood — while its canonical expansion $\\Sigma(1,3,6,7)$ carries 12 literals (four minterms of three literals each) in 4 AND gates plus 1 OR. The engine pinned this census; the table below lays the two receipts side by side and adds the third currency, raw gate inputs." },
+
+  { kind: 'table', caption: "The cost census for G in both dresses — literals, gate terms and gate inputs; the AND/OR pin counts are one-step sums of the pinned gate counts, with input inverters listed separately (one counting scheme, stated honestly).", head: ['form of G', 'literals', 'gate terms', 'gate inputs (AND/OR pins)', 'inverters'], rows: [
+    ["standard — xy + x'z", '4', '2 AND + 1 OR', '2 + 2 + 2 = 6', '1 (for x\')'],
+    ['canonical — Σ(1, 3, 6, 7)', '12', '4 AND + 1 OR', '4·3 + 4 = 16', '3 shared (x\', y\', z\')'],
+  ] },
+
+  { kind: 'para', text: "Read the gate-input column as an engineer would: the standard form presents 6 pins to the AND/OR gates — two per two-input AND, two to the two-term OR — plus one inverter; the canonical form presents 16, because four three-input ANDs draw twelve pins and the four-term OR draws four more, plus up to three shared inverters manufacturing $x'$, $y'$ and $z'$. Every extra pin is a physical connection on a real die, which is why datasheets and textbooks alike count literals as the honest unit cost of a form. The same census prices the lesson's other witness $F = \\Sigma(1,3,5)$: its SOP dress spends 9 literals in 3 AND + 1 OR, its POS dress $\\Pi(0,2,4,6,7)$ spends 15 literals in 5 OR + 1 AND — five maxterms against three minterms, the arithmetic of a column with more zeros than ones, and the reason a designer flips to whichever list is shorter." },
+
+  { kind: 'para', text: "The general law behind the census scales with the variables. A canonical SOP of an $n$-variable function spends exactly $n$ literals per one-row: three-variable minterms cost 3 apiece, four-variable minterms 4, and a function with $k$ one-rows bills $k \\cdot n$ literals before the OR. The standard form exists precisely because that bill is negotiable — $xy + x'z$ keeps 4 literals where its canonical dress would bill 12, a 3-for-1 discount bought by letting terms drop variables. Chapter 3's map method is the systematic negotiation: it starts from the canonical reading (because maps are drawn from Σ-lists) and drives the literal count toward the standard form's economy, or below it when adjacent minterms merge. The census here is the price tag before the haggling begins." },
+
+  { kind: 'example', title: 'Illustration 4. Price both dresses of G in all three currencies.', steps: [
+    "Take the standard form $G = xy + x'z$: literals first — $x$, $y$, $x'$, $z$ — four appearances, so 4 literals.",
+    "So, count the gate terms: one AND for $xy$, one AND for $x'z$, one OR to sum them — 3 gate terms, plus the understood inverter for $x'$.",
+    "Now, sum the gate inputs: the ANDs draw 2 pins each and the OR draws 2, so $2 + 2 + 2 = 6$ gate inputs, plus 1 inverter pin.",
+    "Now, take the canonical dress $\\Sigma(1,3,6,7) = x'y'z + x'yz + xyz' + xyz$: four minterms of three literals each bill 12 literals.",
+    "Check the gates: four ANDs (one per minterm) plus the final four-input OR — 4 AND + 1 OR, drawing $4 \\cdot 3 + 4 = 16$ gate inputs, with up to three shared inverters for $x'$, $y'$ and $z'$.",
+    "Hence the receipt: 4 literals / 6 pins against 12 literals / 16 pins, both delivering the identical column $[0,1,0,1,0,0,1,1]$ — uniformity triples the price, and chapter 3 exists to haggle.",
+  ], answer: "Standard: 4 literals, 2 AND + 1 OR, 6 gate inputs (+1 inverter). Canonical: 12 literals, 4 AND + 1 OR, 16 gate inputs (+3 shared inverters)." },
+
+  { kind: 'callout', tone: 'exam', title: 'GATE drill: literal counts and level identification', text: "The examination favorites from this section are one-markers: count the literals in a given form (watch the repeats — $x$ appearing twice counts twice), state the number of gates in the two-level realization, or identify the levels a given network crosses. Remember the two honest footnotes: input inverters are usually counted separately (or absorbed), and a two-level count assumes no term shares sub-expressions. When the options include both a literal count and a gate count, read the question twice — the two currencies are deliberately mixed in the distractors." },
+
+  { kind: 'para', text: "With the shape priced and the receipts filed, the lesson's arc is complete: a column of bits became minterms and maxterms, the minterms became a canonical sum, the sum relaxed into a standard form, the form mapped onto a two-level shape, and the shape acquired a price. The quiz and exercises below drill every link of that chain, and the unit review that follows will run one function through the whole machinery end to end." },
+
+  { kind: 'quiz', title: 'Check yourself', items: [
+    {
+      q: 'Using the census convention of this lesson (x the most significant bit), the minterm $m_5$ of the three variables $x$, $y$, $z$ is:',
+      options: [
+        "$x'yz$ — prime the bits that read 1",
+        "$x' + y + z'$ — the term that is 0 on row 101",
+        "$xy'z$ — leave unprimed the bits that read 1",
+        "$x'y'z$ — the minterm of row 001",
+        "$xy'z'$ — leave unprimed the bits that read 0",
+      ],
+      answer: 2,
+      explain: "Row 5 is 101, so $x = 1$, $y = 0$, $z = 1$, and the minterm rule keeps 1-bits unprimed: $m_5 = xy'z$. Option 0 primes the wrong bits — that is the maxterm's rule — and $x'yz$ is in fact $m_3$, the row 011 term. Option 1 belongs to the mirrored family: it is $M_5$, the maxterm that is 0 on row 101, an OR rather than an AND. Option 3 names $m_1$, the row 001 minterm. Option 4 unprimes the 0-bits in an AND — giving $xy'z'$, which is $m_4$ and wakes on the wrong row.",
+    },
+    {
+      q: "A three-variable function's column over rows 000…111 reads $[0, 1, 0, 1, 0, 1, 0, 0]$. Its canonical product of sums is:",
+      options: [
+        '$\\Sigma(1, 3, 5)$',
+        '$\\Pi(1, 3, 5)$',
+        '$\\Sigma(0, 2, 4, 6, 7)$',
+        '$\\Pi(0, 2, 4, 6)$',
+        '$\\Pi(0, 2, 4, 6, 7)$',
+      ],
+      answer: 4,
+      explain: "A canonical Π lists the zero rows, and the zeros of this column sit at rows 0, 2, 4, 6, 7 — five maxterms, so $\\Pi(0,2,4,6,7)$, engine-verified against the column. Option 0 is the same function's Σ spelling (the one-rows 1, 3, 5) — a true description, but a sum of minterms, not a product of maxterms. Option 1 is the complement's Π: $F' = \\Pi(1,3,5)$. Option 2 is the complement's Σ. Option 3 forgets the zero at row 7; that product would read 0 on only four rows and would flip the function's value at 111.",
+    },
+    {
+      q: 'The conversion laws say that for $F = \\Sigma(1, 3, 5)$, the complement $F\'$ equals:',
+      options: [
+        '$\\Sigma(0, 2, 4, 6, 7)$',
+        '$\\Pi(0, 2, 4, 6, 7)$',
+        '$\\Sigma(1, 3, 5)$',
+        '$\\Pi(0, 1, 2, 3, 4)$',
+        '$\\Sigma(0, 2, 4, 6)$',
+      ],
+      answer: 0,
+      explain: "Complementing flips every bit, so the ones of $F'$ land on the zeros of $F$ — rows 0, 2, 4, 6, 7 — giving $F' = \\Sigma(0,2,4,6,7)$, and the same law reads it dually as $\\Pi(1,3,5)$; both engine-verified. Option 1 is $F$ itself in POS dress, not the complement. Option 2 is $F$ itself. Option 3 lists five consecutive rows as its zero set — a perfectly good function, but not this complement, whose zeros sit exactly at 1, 3 and 5. Option 4 drops row 7, leaving a function that differs from $F'$ at 111.",
+    },
+    {
+      q: "Expanding the standard form $xy + x'z$ into canonical sum of products gives:",
+      options: [
+        '$\\Sigma(1, 3, 5)$',
+        '$\\Sigma(1, 3, 6, 7)$',
+        '$\\Pi(1, 3, 6, 7)$',
+        '$\\Sigma(1, 2, 6, 7)$',
+        '$\\Sigma(3, 6, 7)$',
+      ],
+      answer: 1,
+      explain: "Insert the missing variables: $xy(z + z') = xyz + xyz'$ covers rows 7 and 6, and $x'z(y + y') = x'yz + x'y'z$ covers rows 3 and 1 — collect to $\\Sigma(1,3,6,7)$, whose column $[0,1,0,1,0,0,1,1]$ the engine confirmed identical to the standard form. Option 0 is the other witness's list. Option 2 is a product of maxterms over those same indexes — a different function (it reads 0 exactly on rows 1, 3, 6, 7). Option 3 invents a row-2 minterm that neither term covers. Option 4 loses the $x'y'z$ term and with it row 1.",
+    },
+    {
+      q: 'In this lesson\'s cost census, the standard form $xy + x\'z$ and its canonical expansion $\\Sigma(1, 3, 6, 7)$ price at:',
+      options: [
+        '9 vs 15 literals — the two dresses of the witness F',
+        '4 vs 8 literals',
+        '6 vs 12 literals',
+        '4 vs 12 literals',
+        '12 vs 4 literals — canonical is the cheaper dress',
+      ],
+      answer: 3,
+      explain: "The standard form carries 4 literals ($x$, $y$, $x'$, $z$) in 3 gate terms; the canonical form carries 12 (four minterms at three literals each) in 4 AND + 1 OR — the pinned census. Option 0 quotes the other witness $F$: 9 literals in its SOP dress against 15 in its POS dress. Option 1 underprices the canonical dress — no whole number of three-literal minterms bills 8 — and option 2 gets the canonical 12 right but overprices the standard form at 6. Option 4 reverses the census: uniformity is the expensive dress, not the cheap one.",
+    },
+  ] },
+
+  { kind: 'exercises', title: 'Exercises', sets: [
+    {
+      level: 'L1',
+      questions: [
+        {
+          q: 'Build $m_2$ and $M_2$ from the census rules (x the most significant bit), then verify $m_2 = M_2\'$ at rows 010, 000 and 111.',
+          solution: [
+            'Take row 2 and expand it in binary: $2 = 010$, so $x = 0$, $y = 1$, $z = 0$.',
+            "So, build the minterm by priming the 0-bits: $m_2 = x'yz'$ — the AND term that is 1 exactly on row 010.",
+            "Now, build the maxterm by priming the 1-bits instead: $M_2 = x + y' + z$ — the OR term that is 0 exactly on row 010.",
+            "Check row 010: $m_2 = 1 \\cdot 1 \\cdot 1 = 1$ and $M_2 = 0 + 0 + 0 = 0$ — the two columns disagree, as complements must.",
+            "Check row 000: $m_2 = 1 \\cdot 0 \\cdot 1 = 0$ and $M_2 = 0 + 1 + 0 = 1$; check row 111: $m_2 = 0 \\cdot 1 \\cdot 0 = 0$ and $M_2 = 1 + 0 + 1 = 1$.",
+            "Hence $m_2 = M_2'$ at every probe — one instance of the bridge the engine verified on all 64 minterm–maxterm pairs.",
+          ],
+          answer: "$m_2 = x'yz'$ and $M_2 = x + y' + z$, complementary on rows 010, 000 and 111 — $m_2 = M_2'$.",
+        },
+        {
+          q: "The column of a function $J$ over rows 000…111 reads $[1, 1, 0, 0, 1, 0, 0, 1]$. Read both canonical forms of $J$, name every minterm and maxterm involved, and verify one row for each form.",
+          solution: [
+            'Take the one-rows first: the column is 1 at rows 0, 1, 4, 7, so the canonical sum of products is $J = \\Sigma(0, 1, 4, 7)$.',
+            "So, name the minterms from the census: $m_0 = x'y'z'$, $m_1 = x'y'z$, $m_4 = xy'z'$, $m_7 = xyz$ — four three-literal terms, 12 literals in 4 AND + 1 OR.",
+            "Now, take the zero-rows: 2, 3, 5, 6, so the canonical product of sums is $J = \\Pi(2, 3, 5, 6)$.",
+            "So, name the maxterms: $M_2 = x + y' + z$, $M_3 = x + y' + z'$, $M_5 = x' + y + z'$, $M_6 = x' + y' + z$ — four factors, 12 literals in 4 OR + 1 AND.",
+            'Check the Σ at row 001: only $m_1$ wakes ($1 \\cdot 1 \\cdot 1 = 1$), the others sleep, so the OR outputs 1 — matching the column. Check the Π at row 010: $M_2 = 0 + 0 + 0 = 0$ forces the product to 0 — also matching.',
+            "Hence $J = \\Sigma(0,1,4,7) = \\Pi(2,3,5,6)$ — one column, two canonical spellings, and note the two lists partition the eight rows evenly, 4 against 4.",
+          ],
+          answer: '$J = \\Sigma(0, 1, 4, 7) = x\'y\'z\' + x\'y\'z + xy\'z\' + xyz$ and $J = \\Pi(2, 3, 5, 6)$, each verified at a witness row.',
+        },
+      ],
+    },
+    {
+      level: 'L2',
+      questions: [
+        {
+          q: "Starting from $F = \\Sigma(1, 3, 5)$, write the complement $F'$ in BOTH canonical dresses, and verify your answer at rows 011 and 000.",
+          solution: [
+            'Take the conversion law: complementing a function exchanges its one-list and zero-list, so the ones of $F\'$ are the zeros of $F$ — rows 0, 2, 4, 6, 7.',
+            "So, the Σ dress of the complement is $F' = \\Sigma(0, 2, 4, 6, 7)$, with minterms $m_0, m_2, m_4, m_6, m_7$.",
+            "Now, the Π dress reads the complement's zero-rows — which are $F$'s one-rows 1, 3, 5 — so $F' = \\Pi(1, 3, 5)$, with maxterms $M_1, M_3, M_5$.",
+            "Check row 011 (a one-row of $F$, hence a zero-row of $F'$): the Σ dress has no minterm awake — $m_3$ is absent — so the OR outputs 0 ✓; the Π dress evaluates $M_3 = 0 + 0 + 0 = 0$, killing the product ✓.",
+            'Check row 000 (a zero-row of $F$, hence a one-row of $F\'$): $m_0 = 1 \\cdot 1 \\cdot 1 = 1$ wakes the OR ✓, and every maxterm in the Π dress reads 1 there, so the product stays 1 ✓.',
+            "Hence $F' = \\Sigma(0,2,4,6,7) = \\Pi(1,3,5)$ — both dresses engine-verified, and the flow diagram below is the whole mechanism at a glance.",
+          ],
+          answer: "$F' = \\Sigma(0, 2, 4, 6, 7) = \\Pi(1, 3, 5)$, verified at rows 011 and 000 in both dresses.",
+          figures: [
+            {
+              caption: "The Σ ↔ Π conversion flow on the witness $F = \\Sigma(1,3,5)$: the column's one-rows feed the Σ box, the zero-rows feed the Π box, the $m_i = M_i'$ bridge ties the two boxes, and complementing swaps the lists into $F' = \\Sigma(0,2,4,6,7) = \\Pi(1,3,5)$ — the same flow this exercise runs by hand.",
+              svg: dld23SigmaPiSvg(),
+            },
+          ],
+        },
+        {
+          q: "Expand the standard form $H = xz + yz$ into canonical sum of products, and price both dresses in literals and gate terms.",
+          solution: [
+            "Take the deficient terms: $xz$ is missing $y$, and $yz$ is missing $x$.",
+            "So, insert the missing variables: $xz(y + y') = xyz + xy'z$ and $yz(x + x') = xyz + x'yz$ — each insertion multiplies by 1 and changes nothing.",
+            "Now, spread and collect: the products are $xyz$, $xy'z$ and $x'yz$ — note $xyz$ arises from both terms, and an OR absorbs the duplicate by idempotence $x + x = x$.",
+            "Check the rows: $xyz$ covers row 7, $xy'z$ covers row 5, $x'yz$ covers row 3 — so $H = \\Sigma(3, 5, 7)$, with column $[0, 0, 0, 1, 0, 1, 0, 1]$.",
+            "Check a couple of rows against the original: row 011 gives $xz + yz = 0 \\cdot 1 + 1 \\cdot 1 = 1$ ✓; row 110 gives $1 \\cdot 0 + 1 \\cdot 0 = 0$ ✓.",
+            'Hence the pricing: the standard form carries 4 literals in 3 gate terms (2 AND + 1 OR), while the canonical form carries 9 literals (three minterms of three literals) in 3 AND + 1 OR — uniformity bills more than twice the literals for the identical column.',
+          ],
+          answer: "$H = \\Sigma(3, 5, 7) = x'yz + xy'z + xyz$; standard 4 literals / 3 gate terms vs canonical 9 literals / 3 AND + 1 OR.",
+        },
+      ],
+    },
+    {
+      level: 'L3',
+      questions: [
+        {
+          q: "Price the standard form $xy + x'z$ and its canonical expansion $\\Sigma(1, 3, 6, 7)$ in all three currencies — literals, gate terms, gate inputs — stating your inverter policy explicitly, and name the two-level shape each realizes.",
+          solution: [
+            "Take the standard form: literals $x$, $y$, $x'$, $z$ — 4; gate terms 2 AND + 1 OR; gate inputs $2 + 2 + 2 = 6$ across the AND/OR gates, with one inverter manufacturing $x'$ (counted separately, level zero).",
+            "So, its two-level shape: an AND-plane of two gates feeding one OR — every path crosses exactly two gates, the fastest shape an SOP can take.",
+            "Now, the canonical form: four minterms of three literals bill 12 literals; gates 4 AND + 1 OR; gate inputs $4 \\cdot 3 + 4 = 16$, with up to three shared inverters for $x'$, $y'$ and $z'$.",
+            "So, its shape is the uniform version of the same picture: every AND reads exactly three inputs, one per variable — the regular grid the Karnaugh maps of chapter 3 are drawn from.",
+            'Check the moral in the census figure below: 4 literals and 6 pins against 12 literals and 16 pins, for the identical column $[0,1,0,1,0,0,1,1]$.',
+            "Hence the two receipts — standard: 4 / 2 AND + 1 OR / 6 (+1 inverter); canonical: 12 / 4 AND + 1 OR / 16 (+3 shared) — the price of uniformity, and the reason chapter 3 starts from canonical and haggles down.",
+          ],
+          answer: "Standard: 4 literals, 2 AND + 1 OR, 6 gate inputs (+1 inverter), two-level AND-into-OR. Canonical: 12 literals, 4 AND + 1 OR, 16 gate inputs (+3 shared inverters), uniform two-level.",
+          figures: [
+            {
+              caption: 'The cost census side by side: the standard form as four literal chips over three gate terms (4 literals, 6 gate inputs) against the canonical form as four minterm rows of three chips each (12 literals, 16 gate inputs), with the expansion insertions $(z+z\')$ and $(y+y\')$ bridging the two panels.',
+              svg: dld23CostSvg(),
+            },
+          ],
+        },
+        {
+          q: "Implement $J = \\Sigma(0, 1, 4, 7)$ as a two-level network: name the gates in each plane, count the levels and the gate inputs, and say what changes if the same function is built from its Π reading.",
+          solution: [
+            'Take the Σ reading: four minterms — $x\'y\'z\'$, $x\'y\'z$, $xy\'z\'$, $xyz$ — so level one is four AND gates, one per minterm.',
+            'So, level two is a single four-input OR collecting the AND outputs: the network is an AND-plane into an OR, and every path crosses exactly two gates.',
+            "Now, count the gate inputs: the ANDs draw $4 \\cdot 3 = 12$ pins, the OR draws 4, so 16 gate inputs — plus shared inverters for $x'$ (twice), $y'$ (three times: rows 0, 1, 4 carry $y'$), and $z'$ (rows 0 and 4) — up to three distinct inverters, shared across the plane.",
+            "Check the uniformity: every AND reads exactly three inputs, one per variable — the signature of a canonical SOP, and the reason the plane is a regular grid.",
+            "Now, the Π reading $J = \\Pi(2, 3, 5, 6)$ mirrors everything: level one becomes four OR gates (one per maxterm), level two a four-input AND, still two levels, still 16 gate inputs — duality as a layout symmetry.",
+            'Hence both readings realize the same column $[1,1,0,0,1,0,0,1]$ in two levels and 16 AND/OR pins; the choice between them is a question of which literal family the surrounding circuit prefers, not of speed or cost.',
+          ],
+          answer: "Σ reading: 4 AND + 1 OR, two levels, 16 gate inputs (+ up to 3 shared inverters). Π reading: 4 OR + 1 AND — the mirrored two-level shape at the same price.",
+        },
+      ],
+    },
+  ] },
+]
+
+// ==================== SEAT 2.4 ====================
+
+// ----- part-dld24-a.ts -----
+// ---------------------------------------------------------------------------
+// Figure builders — self-contained design-system SVGs (CS-19, seat 2.4, part a)
+// ---------------------------------------------------------------------------
+
+function dld24CensusSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const warn = '#d97706'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  type Fam = 'constant' | 'transfer' | 'complement' | 'operator'
+  const famColor: Record<Fam, string> = {
+    constant: accent2,
+    transfer: muted,
+    complement: warn,
+    operator: accent,
+  }
+  const R: Array<{ f: string; name: string; col: number[]; fam: Fam }> = [
+    { f: 'F0', name: 'Null', col: [0, 0, 0, 0], fam: 'constant' },
+    { f: 'F1', name: 'Inhibition', col: [1, 0, 0, 0], fam: 'operator' },
+    { f: 'F2', name: 'Transfer x', col: [0, 1, 0, 0], fam: 'transfer' },
+    { f: 'F3', name: 'Inhibition', col: [1, 1, 0, 0], fam: 'operator' },
+    { f: 'F4', name: 'Transfer y', col: [0, 0, 1, 0], fam: 'transfer' },
+    { f: 'F5', name: 'AND', col: [1, 0, 1, 0], fam: 'operator' },
+    { f: 'F6', name: 'XOR', col: [0, 1, 1, 0], fam: 'operator' },
+    { f: 'F7', name: 'OR', col: [1, 1, 1, 0], fam: 'operator' },
+    { f: 'F8', name: 'NOR', col: [0, 0, 0, 1], fam: 'operator' },
+    { f: 'F9', name: 'XNOR', col: [1, 0, 0, 1], fam: 'operator' },
+    { f: 'F10', name: 'NOT y', col: [0, 1, 0, 1], fam: 'complement' },
+    { f: 'F11', name: 'Implication', col: [1, 1, 0, 1], fam: 'operator' },
+    { f: 'F12', name: 'NOT x', col: [0, 0, 1, 1], fam: 'complement' },
+    { f: 'F13', name: 'Implication', col: [1, 0, 1, 1], fam: 'operator' },
+    { f: 'F14', name: 'NAND', col: [0, 1, 1, 1], fam: 'operator' },
+    { f: 'F15', name: 'Identity', col: [1, 1, 1, 1], fam: 'constant' },
+  ]
+  const W = 470
+  const H = 384
+  const x0 = 10
+  const y0 = 10
+  const headH = 24
+  const rowH = 20
+  const widths = [46, 122, 30, 30, 30, 30, 150]
+  const xs: number[] = [x0]
+  for (const w of widths) xs.push(xs[xs.length - 1] + w)
+  const right = xs[xs.length - 1]
+  const yHead = y0 + headH
+  const yEnd = yHead + R.length * rowH
+  const centers = widths.map((w, i) => xs[i] + w / 2)
+  const famOpacity: Record<Fam, number> = { constant: 0.14, transfer: 0.14, complement: 0.14, operator: 0.10 }
+  const text = (x: number, y: number, body: string, fill: string, weight = 'normal', anchor = 'middle'): string =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="12" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const parts: string[] = []
+  // family color-bands: one translucent band per row, colored by family
+  R.forEach((r, k) => {
+    parts.push(`<rect x="${x0}" y="${yHead + k * rowH}" width="${right - x0}" height="${rowH}" fill="${famColor[r.fam]}" opacity="${famOpacity[r.fam]}"/>`)
+  })
+  // header band
+  parts.push(`<rect x="${x0}" y="${y0}" width="${right - x0}" height="${headH}" fill="${accent}" opacity="0.14"/>`)
+  // thin grid lines
+  for (let k = 1; k < R.length; k++) {
+    parts.push(`<line x1="${x0}" y1="${yHead + k * rowH}" x2="${right}" y2="${yHead + k * rowH}" stroke="${muted}" stroke-width="1" opacity="0.4"/>`)
+  }
+  for (let j = 1; j < 7; j++) {
+    parts.push(`<line x1="${xs[j]}" y1="${y0}" x2="${xs[j]}" y2="${yEnd}" stroke="${muted}" stroke-width="1" opacity="0.4"/>`)
+  }
+  parts.push(`<rect x="${x0}" y="${y0}" width="${right - x0}" height="${yEnd - y0}" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
+  parts.push(`<line x1="${x0}" y1="${yHead}" x2="${right}" y2="${yHead}" stroke="${ink}" stroke-width="1"/>`)
+  // outlines on the two rows walked in Illustration 1 (F6, F9)
+  for (const k of [6, 9]) {
+    parts.push(`<rect x="${x0 + 1}" y="${yHead + k * rowH + 1}" width="${right - x0 - 2}" height="${rowH - 2}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="3 2"/>`)
+  }
+  // header labels
+  const hy = y0 + headH / 2 + 4
+  parts.push(text(centers[0], hy, 'Fn', ink, '600'))
+  parts.push(text(centers[1], hy, 'name', ink, '600'))
+  parts.push(text(centers[2], hy, '00', ink, '600'))
+  parts.push(text(centers[3], hy, '01', ink, '600'))
+  parts.push(text(centers[4], hy, '10', ink, '600'))
+  parts.push(text(centers[5], hy, '11', ink, '600'))
+  parts.push(text(centers[6], hy, 'family', ink, '600'))
+  // data rows
+  R.forEach((r, k) => {
+    const cy = yHead + k * rowH + rowH / 2 + 4
+    parts.push(text(centers[0], cy, r.f, ink, '600'))
+    parts.push(text(centers[1], cy, r.name, ink))
+    r.col.forEach((v, j) => {
+      parts.push(text(centers[2 + j], cy, String(v), v === 1 ? accent : muted, v === 1 ? '600' : 'normal'))
+    })
+    parts.push(text(centers[6], cy, r.fam, famColor[r.fam]))
+  })
+  // legend
+  const legend: Array<{ c: string; t: string; x: number }> = [
+    { c: accent2, t: 'constant', x: 14 },
+    { c: muted, t: 'transfer', x: 96 },
+    { c: warn, t: 'complement', x: 178 },
+    { c: accent, t: 'binary-operator function', x: 272 },
+  ]
+  for (const g of legend) {
+    parts.push(`<rect x="${g.x}" y="${yEnd + 9}" width="10" height="10" fill="${g.c}" opacity="0.35" stroke="${g.c}" stroke-width="1"/>`)
+    parts.push(text(g.x + 16, yEnd + 18, g.t, muted, 'normal', 'start'))
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Census grid of all sixteen Boolean functions F0 through F15 of two variables x and y: for each function the four-bit column over the row codes 00, 01, 10 and 11, its census name, and its family — constants in violet, transfers in grey, complements in amber, binary-operator functions in blue; the rows F6 and F9 walked in Illustration 1 are outlined" font-family="ui-sans-serif, system-ui, sans-serif">${parts.join('')}</svg>`
+}
+
+function dld24GatesSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  const W = 650
+  const H = 440
+  type Kind = 'and' | 'or' | 'nand' | 'nor' | 'xor' | 'xnor' | 'not' | 'buf'
+  const cells: Array<{ name: string; kind: Kind; bx: number; by: number; rows: string[]; vals: string[]; hdr: [string, string] }> = [
+    { name: 'AND', kind: 'and', bx: 18, by: 16, rows: ['00', '01', '10', '11'], vals: ['0', '0', '0', '1'], hdr: ['xy', 'F'] },
+    { name: 'OR', kind: 'or', bx: 340, by: 16, rows: ['00', '01', '10', '11'], vals: ['0', '1', '1', '1'], hdr: ['xy', 'F'] },
+    { name: 'NAND', kind: 'nand', bx: 18, by: 124, rows: ['00', '01', '10', '11'], vals: ['1', '1', '1', '0'], hdr: ['xy', 'F'] },
+    { name: 'NOR', kind: 'nor', bx: 340, by: 124, rows: ['00', '01', '10', '11'], vals: ['1', '0', '0', '0'], hdr: ['xy', 'F'] },
+    { name: 'XOR', kind: 'xor', bx: 18, by: 232, rows: ['00', '01', '10', '11'], vals: ['0', '1', '1', '0'], hdr: ['xy', 'F'] },
+    { name: 'XNOR', kind: 'xnor', bx: 340, by: 232, rows: ['00', '01', '10', '11'], vals: ['1', '0', '0', '1'], hdr: ['xy', 'F'] },
+    { name: 'NOT', kind: 'not', bx: 18, by: 340, rows: ['0', '1'], vals: ['1', '0'], hdr: ['x', 'F'] },
+    { name: 'buffer', kind: 'buf', bx: 340, by: 340, rows: ['0', '1'], vals: ['0', '1'], hdr: ['x', 'F'] },
+  ]
+  const text = (x: number, y: number, body: string, fill: string, weight = 'normal', anchor = 'middle'): string =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="12" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const parts: string[] = []
+  for (const c of cells) {
+    const unary = c.kind === 'not' || c.kind === 'buf'
+    const gx = c.bx + 40
+    const gy = unary ? c.by + 20 : c.by + 18
+    const fillCol = unary ? accent2 : accent
+    // gate name
+    parts.push(text(c.bx + 2, c.by + 6, c.name, muted, '600', 'start'))
+    // input stubs and labels
+    if (unary) {
+      const iy = gy + 20
+      parts.push(`<line x1="${gx - 26}" y1="${iy}" x2="${gx}" y2="${iy}" stroke="${ink}" stroke-width="1.5"/>`)
+      parts.push(text(gx - 30, iy + 4, 'x', ink, '600', 'end'))
+    } else {
+      const y1 = gy + 11
+      const y2 = gy + 33
+      const endX = c.kind === 'and' || c.kind === 'nand' ? gx : gx + 6
+      parts.push(`<line x1="${gx - 26}" y1="${y1}" x2="${endX}" y2="${y1}" stroke="${ink}" stroke-width="1.5"/>`)
+      parts.push(`<line x1="${gx - 26}" y1="${y2}" x2="${endX}" y2="${y2}" stroke="${ink}" stroke-width="1.5"/>`)
+      parts.push(text(gx - 30, y1 + 4, 'x', ink, '600', 'end'))
+      parts.push(text(gx - 30, y2 + 4, 'y', ink, '600', 'end'))
+    }
+    // gate bodies
+    if (c.kind === 'and' || c.kind === 'nand') {
+      parts.push(`<path d="M ${gx} ${gy} h 20 a 22 22 0 0 1 0 44 h -20 Z" fill="${fillCol}" fill-opacity="0.10" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`)
+    } else if (c.kind !== 'not' && c.kind !== 'buf') {
+      const d = `M ${gx} ${gy} Q ${gx + 16} ${gy + 22} ${gx} ${gy + 44} Q ${gx + 30} ${gy + 40} ${gx + 44} ${gy + 22} Q ${gx + 30} ${gy + 4} ${gx} ${gy}`
+      parts.push(`<path d="${d}" fill="${fillCol}" fill-opacity="0.10" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`)
+      if (c.kind === 'xor' || c.kind === 'xnor') {
+        parts.push(`<path d="M ${gx - 7} ${gy} Q ${gx + 9} ${gy + 22} ${gx - 7} ${gy + 44}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>`)
+      }
+    } else {
+      parts.push(`<path d="M ${gx} ${gy} L ${gx} ${gy + 40} L ${gx + 34} ${gy + 20} Z" fill="${fillCol}" fill-opacity="0.10" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`)
+    }
+    // output bubble, stub, label
+    let stubStart = 0
+    let outY = gy + 26
+    if (c.kind === 'and' || c.kind === 'nand') {
+      const tip = gx + 42
+      if (c.kind === 'nand') {
+        parts.push(`<circle cx="${tip + 4.5}" cy="${gy + 22}" r="4.5" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
+        stubStart = tip + 9
+      } else {
+        stubStart = tip
+      }
+    } else if (c.kind === 'or' || c.kind === 'nor' || c.kind === 'xor' || c.kind === 'xnor') {
+      const tip = gx + 44
+      if (c.kind === 'nor' || c.kind === 'xnor') {
+        parts.push(`<circle cx="${tip + 4.5}" cy="${gy + 22}" r="4.5" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
+        stubStart = tip + 9
+      } else {
+        stubStart = tip
+      }
+    } else {
+      const tip = gx + 34
+      if (c.kind === 'not') {
+        parts.push(`<circle cx="${tip + 4.5}" cy="${gy + 20}" r="4.5" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
+        stubStart = tip + 9
+        outY = gy + 24
+      } else {
+        stubStart = tip
+        outY = gy + 24
+      }
+    }
+    parts.push(`<line x1="${stubStart}" y1="${outY - 4}" x2="${stubStart + 18}" y2="${outY - 4}" stroke="${ink}" stroke-width="1.5"/>`)
+    parts.push(text(stubStart + 22, outY, 'F', ink, '600', 'start'))
+    // truth column beside the gate
+    const tx = c.bx + 220
+    parts.push(text(tx, c.by + 16, c.hdr[0], muted, '600', 'start'))
+    parts.push(text(tx + 30, c.by + 16, c.hdr[1], muted, '600', 'start'))
+    c.rows.forEach((r, k) => {
+      const ry = c.by + 34 + k * 16
+      parts.push(text(tx, ry, r, muted))
+      const v = c.vals[k]
+      parts.push(text(tx + 30, ry, v, v === '1' ? accent : muted, v === '1' ? '600' : 'normal'))
+    })
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gate-symbol panel of the eight working gates in house style: AND, OR, NAND, NOR, XOR and XNOR drawn with inputs x and y and output F beside their four-row truth columns over rows 00, 01, 10, 11, and NOT and buffer drawn with single input x; NAND and NOR and NOT carry output bubbles, XOR and XNOR carry double back-curves, the buffer is the bubble-less triangle" font-family="ui-sans-serif, system-ui, sans-serif">${parts.join('')}</svg>`
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 2.4 · The Gate Census and the IC Families — part a (first third)
+// ---------------------------------------------------------------------------
+
+export const blocks24a: Block[] = [
+  { kind: 'heading', text: '2.4 The Gate Census and the IC Families' },
+
+  { kind: 'para', text: 'Seat 2.1 ended on a count: with two variables there are exactly $2^{2^2} = 16$ Boolean functions, because a function of $x$ and $y$ is nothing more than a choice of output — 0 or 1 — for each of the four input rows 00, 01, 10, 11. Seat 2.2 armed us with De Morgan\'s pair and the other working theorems, and seat 2.3 taught us to read any column canonically as a $Σ$-list of minterms or a $Π$-list of maxterms. This lesson finally cashes all of that in: it walks the complete census of the sixteen functions, sorts them into families, and then meets the objects hardware actually sells — gates, the physical carriers of the operators worth silicon. The tour has three legs: the census of sixteen, the gate family and its universal pair, and the integrated-circuit families that package the gates in volume.' },
+
+  { kind: 'heading', text: 'The Census of Sixteen' },
+
+  { kind: 'para', text: 'The arithmetic is one line, but it deserves to be read slowly. A truth table for two variables has four rows — 00, 01, 10, 11 — and a function assigns each row exactly one value, 0 or 1, so choosing a column means choosing four independent bits and $2 × 2 × 2 × 2 = 2^4 = 2^{2^2} = 16$ choices exist. Seat 2.1 pinned the same count from the general law: $n$ variables give $2^{2^n}$ functions, so $n = 1$ gives $2^{2^1} = 4$, $n = 2$ gives 16, $n = 3$ gives $2^{2^3} = 256$, and $n = 4$ already gives 65,536. This seat is the $n = 2$ case walked in full — small enough to display in one grid, rich enough to contain every operator the rest of the shelf will ever need. The engine pins the roster F0 through F15 exactly as the grid below prints it, and the discipline of this book is to reproduce that table row for row rather than rebuild it from memory.' },
+
+  { kind: 'figure', caption: 'The engine\'s pinned census of all sixteen Boolean functions of two variables: for each F, the four-bit column over the row codes 00, 01, 10, 11, its census name, and its family — constants (violet), transfers (grey), complements (amber), binary-operator functions (blue). Rows F6 and F9, walked in Illustration 1, are outlined.', svg: dld24CensusSvg() },
+
+  { kind: 'para', text: 'Read the grid one row at a time. The leftmost cell names the function by its census number $F_0$ through $F_{15}$; the next cell gives the roster\'s name for it; the four 0/1 cells are the function\'s column written across the row codes 00, 01, 10, 11; and the rightmost cell names the family the census assigns. The values are the bank\'s pinned entries — F1 is Inhibition with column [1, 0, 0, 0], F5 is AND with column [1, 0, 1, 0], F7 is OR with column [1, 1, 1, 0], F14 is NAND with column [0, 1, 1, 1], and F15 is Identity with column [1, 1, 1, 1]. Seat 2.3\'s reading kit applies to any column you like: F6\'s column [0, 1, 1, 0] has ones at rows 1 and 2, so as a canonical sum it is $Σ(1, 2)$, and its zero-rows 0 and 3 give the mirror reading $Π(0, 3)$. Nothing in the grid is decoration — every entry is a function you will meet again as a gate, a wire, or a constant.' },
+
+  { kind: 'table', caption: 'The pinned roster F0–F15, reproduced exactly: census name and four-bit column per row code, with the family the census assigns.', head: ['Fn', 'name', '00', '01', '10', '11', 'family'], rows: [
+    ['F0', 'Null', '0', '0', '0', '0', 'constant'],
+    ['F1', 'Inhibition', '1', '0', '0', '0', 'operator'],
+    ['F2', 'Transfer x', '0', '1', '0', '0', 'transfer'],
+    ['F3', 'Inhibition', '1', '1', '0', '0', 'operator'],
+    ['F4', 'Transfer y', '0', '0', '1', '0', 'transfer'],
+    ['F5', 'AND', '1', '0', '1', '0', 'operator'],
+    ['F6', 'XOR', '0', '1', '1', '0', 'operator'],
+    ['F7', 'OR', '1', '1', '1', '0', 'operator'],
+    ['F8', 'NOR', '0', '0', '0', '1', 'operator'],
+    ['F9', 'XNOR', '1', '0', '0', '1', 'operator'],
+    ['F10', 'NOT y', '0', '1', '0', '1', 'complement'],
+    ['F11', 'Implication', '1', '1', '0', '1', 'operator'],
+    ['F12', 'NOT x', '0', '0', '1', '1', 'complement'],
+    ['F13', 'Implication', '1', '0', '1', '1', 'operator'],
+    ['F14', 'NAND', '0', '1', '1', '1', 'operator'],
+    ['F15', 'Identity', '1', '1', '1', '1', 'constant'],
+  ] },
+
+  { kind: 'para', text: 'Sort the sixteen rows by family and four tidy groups fall out. Two rows are **constants**: F0, the Null function whose column is [0, 0, 0, 0] on every row, and F15, the Identity whose column is [1, 1, 1, 1] on every row. Two rows are **transfers** — F2, Transfer x, and F4, Transfer y — functions that relay one of the two inputs. Two rows are **complements** — F10, NOT y, and F12, NOT x — the unary negations of the individual inputs. That accounts for 2 + 2 + 2 = 6 rows, and the remaining 10 are **binary-operator functions**, the census\'s name for functions that genuinely combine both inputs rather than ignoring or merely relaying them. The arithmetic closes on the nose: 2 constants + 2 transfers + 2 complements + 10 binary-operator functions = 16.' },
+
+  { kind: 'callout', tone: 'definition', title: 'Definition — function, operator, gate', text: 'A **function** is one column — one of the sixteen ways to fill rows 00, 01, 10, 11 with 0s and 1s. An **operator** is a named way of combining inputs — AND, OR, NAND, NOR, XOR, XNOR, inhibition, implication — and several functions can realize one operator, which is exactly what happens here: the 10 binary-operator functions realize 8 distinct operators. A **gate** is a hardware symbol the shelf decides is worth manufacturing. The census counts functions, logic names operators, the shelf gates only some of them — and the gap between the three counts, 16 functions → 8 operators → 8 gate symbols, is where this lesson\'s story lives.' },
+
+  { kind: 'para', text: 'Two of the eight named operators never earn a gate. **Inhibition** is the logicians\' name for an AND with one input complemented — read it as "x but not y" — and the census carries two inhibition rows, F1 with column [1, 0, 0, 0] and F3 with column [1, 1, 0, 0]. **Implication** is the IF…THEN of symbolic logic, and it likewise appears twice: F11 with column [1, 1, 0, 1] and F13 with column [1, 0, 1, 1]. These four columns are perfectly respectable — seat 2.3\'s machinery writes each as a $Σ$-list without complaint — yet none of the four becomes a gate symbol. The shelf\'s two-input kit instead takes its AND, OR, NAND, NOR, XOR and XNOR from the operator family\'s gate-worthy members.' },
+
+  { kind: 'terms', items: [
+    { term: 'Census', def: 'The complete roster of the sixteen Boolean functions of two variables, F0 through F15, each with its four-bit column over rows 00, 01, 10, 11 and its family.' },
+    { term: 'Null function', def: 'The constant-0 row F0, column [0, 0, 0, 0] — it outputs 0 on every input row and so ignores its inputs entirely.' },
+    { term: 'Identity', def: 'The constant-1 row F15, column [1, 1, 1, 1] — the census name for the function that returns 1 everywhere; its hardware spirit reappears in the buffer.' },
+    { term: 'Transfer', def: 'A function that relays one input through untouched: the census\'s F2 is Transfer x and its F4 is Transfer y.' },
+    { term: 'Complement', def: 'The unary negation of a single input: the census\'s F10 is NOT y and its F12 is NOT x.' },
+    { term: 'Inhibition', def: 'The logicians\' AND with one input negated — "x but not y"; the census carries it on two rows (F1, F3) and no gate symbol exists for it.' },
+    { term: 'Implication', def: 'The IF…THEN operator of symbolic logic; the census carries it on two rows (F11, F13), likewise without a dedicated gate.' },
+    { term: 'Binary-operator function', def: 'A census function that genuinely combines its two inputs; the 10 such rows realize the 8 distinct named operators.' },
+  ] },
+
+  { kind: 'example', title: 'Illustration 1. Walking F6 and F9 — a complement pair in the census', steps: [
+    'Take the two census rows this lesson flags for inspection: F6, named XOR, with column [0, 1, 1, 0], and F9, named XNOR, with column [1, 0, 0, 1].',
+    'So, read F6 across the row codes 00, 01, 10, 11: the column is 0 at rows 00 and 11 and 1 at rows 01 and 10 — its ones sit exactly on the two rows where the inputs disagree, which is why the roster names it XOR.',
+    'Now read F9 the same way: 1 at rows 00 and 11, 0 at rows 01 and 10 — its ones sit exactly on the rows where the inputs agree, hence the name XNOR.',
+    'Check the pairing: complement F6\'s column entry by entry — 0 → 1, 1 → 0, 1 → 0, 0 → 1 — and the result is [1, 0, 0, 1], precisely F9\'s column; the census\'s XNOR is its XOR run through complementation.',
+    'Confirm the algebra with seat 2.1\'s pins: $x\'y + xy\'$ equals $x ⊕ y$ on all four rows with column [0, 1, 1, 0], and the working identities $x ⊕ 0 = x$, $x ⊕ 1 = x\'$, $x ⊕ x = 0$, $x ⊕ x\' = 1$ all hold on those rows.',
+    'Hence both rows belong to the operator family — the census\'s largest — and both realize operators worth gates; the census grid draws the pair outlined, and complement pairs like them are exactly what seat 2.2\'s De Morgan laws predict.',
+  ], answer: 'F6 (XOR) has column [0, 1, 1, 0]; F9 (XNOR) has column [1, 0, 0, 1]; F9\'s column is F6\'s complemented entry by entry, and both are operator-family functions worth gates.' },
+
+  { kind: 'para', text: 'The census is the complete supply side: sixteen columns, four families, eight named operators. The demand side is hardware, and a designer does not buy functions — a designer buys gates, physical symbols with pins, and the shelf carries exactly eight of them. Six come from the operator family\'s gate-worthy operators: AND, OR, NAND, NOR, XOR, XNOR. One comes from the complement rows: the inverter, the two-input census\'s NOT. One is the buffer, the hardware reading of identity — output equals input — the wire-amplifier that restores a weakened signal without changing its logic value. The next section introduces all eight symbols, their shapes, and their pinned truth columns.' },
+
+  { kind: 'heading', text: 'The Gate Family' },
+
+  { kind: 'para', text: 'Gates are drawn, not tabulated, because a schematic must be read at a glance. The house style of this shelf uses thin strokes and a small set of shapes: the **AND** gate is a flat-backed D whose output is 1 only when both inputs are 1 — column [0, 0, 0, 1]; the **OR** gate curves from a concave back to a point — column [0, 1, 1, 1], 0 only when both inputs are 0. The **buffer** is a bare triangle: output equals input, identity made hardware, drawn with no bubble because nothing is inverted — and in silicon it is the wire-amplifier that regenerates a logic level a long wire has degraded. The **NOT** gate — the inverter — is that same triangle with a small bubble on its output, and its column over input $x$ is [1, 1, 0, 0]: 1 exactly where $x$ is 0. The bubble is the family\'s universal sign of complementation, and it reappears on the two gates that fold AND and OR into themselves.' },
+
+  { kind: 'figure', caption: 'The eight working gates in house style: AND, OR, NAND, NOR, XOR and XNOR with inputs x, y and output F beside their four-row truth columns (rows 00, 01, 10, 11), and NOT, buffer with single input x. NAND, NOR and NOT carry the output bubble; XOR and XNOR carry the double back-curve; the buffer is the bubble-less triangle.', svg: dld24GatesSvg() },
+
+  { kind: 'para', text: 'The remaining four symbols are the complemented pair and the difference pair. **NAND** — column [1, 1, 1, 0] — is an AND gate with the bubble on its output: 0 exactly at row 11, 1 everywhere else. **NOR** — column [1, 0, 0, 0] — is an OR gate with the bubble: 1 exactly at row 00, 0 everywhere else. Read their columns against the positive gates and seat 2.2\'s De Morgan laws stand up in hardware: NAND\'s column is OR\'s column [0, 1, 1, 1] complemented entry by entry, and NOR\'s column is AND\'s column [0, 0, 0, 1] complemented — $(xy)\' = x\' + y\'$ and $(x + y)\' = x\'y\'$ dressed in a gate. **XOR** — column [0, 1, 1, 0] — is drawn with a double back-curve to mark its difference business, 1 exactly where the inputs disagree, and **XNOR** — column [1, 0, 0, 1] — bubbles the same shape, 1 exactly where they agree. Illustration 1 already caught this pair as complement columns; here they are gates.' },
+
+  { kind: 'callout', tone: 'insight', title: 'Insight — why NAND and NOR are called universal', text: 'A NAND is an AND with the complement already folded into its output; a NOR is an OR with the complement folded in — each does a positive job and a negation job in one symbol. That double duty is the seed of the claim that NAND and NOR are **universal**, able to stand in for the whole family, because De Morgan\'s laws guarantee that complementing an AND turns it into an OR of complements and vice versa, so a bubbled gate can always be re-read as the other kind. The pinned columns record the fact: NAND [1, 1, 1, 0] carries OR\'s column [0, 1, 1, 1] upside down, and NOR [1, 0, 0, 0] carries AND\'s column [0, 0, 0, 1] upside down. The next section cashes the claim in full, building NOT, AND and OR from NANDs alone and from NORs alone and counting what each construction costs — nothing here asks you to take universality on faith, only to notice that the bubble never travels alone.' },
+
+  { kind: 'table', caption: 'The shelf\'s eight working gates with their pinned truth columns over rows 00, 01, 10, 11 (single input x for NOT and buffer).', head: ['gate', 'inputs', 'column (00, 01, 10, 11)', 'reading'], rows: [
+    ['AND', 'x, y', '[0, 0, 0, 1]', '1 exactly at row 11'],
+    ['OR', 'x, y', '[0, 1, 1, 1]', '0 exactly at row 00'],
+    ['NOT', 'x', '[1, 1, 0, 0]', '1 exactly where x = 0'],
+    ['buffer', 'x', '[0, 0, 1, 1]', 'copies x, row for row'],
+    ['NAND', 'x, y', '[1, 1, 1, 0]', '0 exactly at row 11'],
+    ['NOR', 'x, y', '[1, 0, 0, 0]', '1 exactly at row 00'],
+    ['XOR', 'x, y', '[0, 1, 1, 0]', '1 where the inputs differ'],
+    ['XNOR', 'x, y', '[1, 0, 0, 1]', '1 where the inputs agree'],
+  ] },
+
+  { kind: 'para', text: 'Eight symbols, pinned columns, no more. Chapter 3 will take functions from this census — written canonically by seat 2.3\'s machinery — and minimize them into networks of exactly these gates; chapter 4 will assemble the minimized networks into the adders, decoders and multiplexers of combinational design. The quiz at the end of this lesson and the exercises after it will drill the census table until F0 through F15 are reflexes, because every later seat assumes you can name a column\'s family on sight. The same $⊕$ that Illustration 1 walked will even reappear when three inputs chain — $a ⊕ b ⊕ c$ is 1 exactly when an odd number of ones arrive — a thread this lesson picks up in its exercises. One story remains before the lesson closes: how industry packaged these symbols into integrated-circuit families, the TTL, ECL and CMOS lineages with their distinct voltage conventions, and why the universal pair dominates the catalogs. That story needs the constructions of the next section first, so the gate family above is the last object you may take purely on its shape.' },
+
+  { kind: 'callout', tone: 'historical', title: 'Historical — vocabulary older than the transistor', text: 'The census names Null, Inhibition, Implication and Identity are older than the transistor: they come from symbolic logic, the discipline that computed with truth values before anyone computed with voltages. When switching engineers adopted Boolean algebra in the 1930s, they inherited the logicians\' operator names along with the algebra — and then the parts catalogs kept only the operators whose silicon earned its keep. That is why a modern logician\'s toolkit still lists implication while a modern parts catalog does not: the census remembers all sixteen, the shelf sells the eight, and the vocabulary gap between the two is itself a piece of history.' },
+]
+
+// ----- part-dld24-b.ts -----
+// ---------------------------------------------------------------------------
+// Figure builders — self-contained design-system SVGs (CS-19, seat 2.4, part b)
+// ---------------------------------------------------------------------------
+
+function dld24UnivSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', warn = '#d97706'
+  const success = '#059669'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
+  // NAND gate: AND-shaped body (36 tall) + output bubble. gx = flat back, gy = top.
+  const nandAt = (gx: number, gy: number) => {
+    const h = 36
+    const r = h / 2
+    const flat = 16
+    const tip = gx + flat + r
+    const bubble = tip + 4
+    const pin1 = gy + 9
+    const pin2 = gy + h - 9
+    const mid = gy + h / 2
+    const svg =
+      `<path d="M ${gx} ${gy} h ${flat} a ${r} ${r} 0 0 1 0 ${h} h -${flat} Z" fill="${accent}" fill-opacity="0.10" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>` +
+      `<circle cx="${bubble}" cy="${mid}" r="4" fill="none" stroke="${ink}" stroke-width="1.5"/>`
+    return { svg, tip, bubble, pin1, pin2, mid, outX: bubble + 4 }
+  }
+  const wire = (x1: number, y1: number, x2: number, y2: number) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width="1.2"/>`
+  const dot = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="2.5" fill="${ink}"/>`
+  const txt = (x: number, y: number, body: string, fill: string, weight = 'normal', anchor = 'middle', size = 12) =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const p: string[] = []
+  p.push(txt(320, 26, 'The NAND parts bin: NOT, AND and OR from NANDs alone', ink, '600', 'middle', 14))
+  p.push(`<line x1="12" y1="140" x2="628" y2="140" stroke="${muted}" stroke-width="1" stroke-opacity="0.3"/>`)
+  p.push(`<line x1="12" y1="244" x2="628" y2="244" stroke="${muted}" stroke-width="1" stroke-opacity="0.3"/>`)
+
+  // ---- panel 1: NOT from 1 NAND -------------------------------------------
+  const g1 = nandAt(200, 70)
+  p.push(txt(14, 46, 'NOT — 1 NAND', ink, '600', 'start', 13))
+  p.push(txt(154, 92, 'x', ink, '600', 'end'))
+  p.push(wire(160, 88, 180, 88))
+  p.push(wire(180, 79, 200, 79))
+  p.push(wire(180, 79, 180, 97))
+  p.push(wire(180, 97, 200, 97))
+  p.push(dot(180, 88))
+  p.push(g1.svg)
+  p.push(wire(g1.outX, 88, 270, 88))
+  p.push(txt(277, 92, "x'", success, '600', 'start'))
+  p.push(txt(330, 114, "(x · x)' = x'", muted))
+  p.push(txt(185, 60, 'tie both inputs', warn))
+
+  // ---- panel 2: AND from 2 NANDs ------------------------------------------
+  const g2 = nandAt(110, 166)
+  const g3 = nandAt(238, 166)
+  p.push(txt(14, 154, 'AND — 2 NANDs', ink, '600', 'start', 13))
+  p.push(txt(73, 179, 'a', ink, '600', 'end'))
+  p.push(txt(73, 197, 'b', ink, '600', 'end'))
+  p.push(wire(78, 175, 110, 175))
+  p.push(wire(78, 193, 110, 193))
+  p.push(g2.svg)
+  p.push(wire(g2.outX, 184, 208, 184))
+  p.push(dot(208, 184))
+  p.push(wire(208, 175, 238, 175))
+  p.push(wire(208, 175, 208, 193))
+  p.push(wire(208, 193, 238, 193))
+  p.push(g3.svg)
+  p.push(txt(188, 199, "(ab)'", accent2, '600'))
+  p.push(wire(g3.outX, 184, 306, 184))
+  p.push(txt(313, 188, 'ab', success, '600', 'start'))
+  p.push(txt(340, 210, "((ab)')' = ab", muted))
+  p.push(txt(223, 158, 'self-invert', warn))
+
+  // ---- panel 3: OR from 3 NANDs -------------------------------------------
+  const i1 = nandAt(120, 266)
+  const i2 = nandAt(120, 309)
+  const g4 = nandAt(246, 288)
+  p.push(txt(14, 258, 'OR — 3 NANDs', ink, '600', 'start', 13))
+  p.push(txt(73, 288, 'a', ink, '600', 'end'))
+  p.push(txt(73, 331, 'b', ink, '600', 'end'))
+  p.push(wire(78, 284, 96, 284))
+  p.push(wire(96, 275, 120, 275))
+  p.push(wire(96, 275, 96, 293))
+  p.push(wire(96, 293, 120, 293))
+  p.push(dot(96, 284))
+  p.push(wire(78, 327, 96, 327))
+  p.push(wire(96, 318, 120, 318))
+  p.push(wire(96, 318, 96, 336))
+  p.push(wire(96, 336, 120, 336))
+  p.push(dot(96, 327))
+  p.push(i1.svg)
+  p.push(i2.svg)
+  p.push(wire(i1.outX, 284, 184, 284))
+  p.push(txt(194, 288, "a'", accent2, '600'))
+  p.push(wire(204, 284, 216, 284))
+  p.push(wire(216, 284, 216, 297))
+  p.push(wire(216, 297, 246, 297))
+  p.push(wire(i2.outX, 327, 184, 327))
+  p.push(txt(194, 331, "b'", accent2, '600'))
+  p.push(wire(204, 327, 226, 327))
+  p.push(wire(226, 327, 226, 315))
+  p.push(wire(226, 315, 246, 315))
+  p.push(g4.svg)
+  p.push(wire(g4.outX, 306, 312, 306))
+  p.push(txt(319, 310, 'a + b', success, '600', 'start'))
+  p.push(txt(400, 334, "(a' · b')' = a + b — De Morgan", muted))
+  p.push(txt(240, 270, 'invert each input', warn))
+
+  return `<svg viewBox="0 0 640 360" role="img" aria-label="NAND universality by construction in three stacked panels, every gate box a NAND symbol: NOT built from one NAND with both input pins tied to x, output x prime; AND built from two NANDs where the second gate self-inverts the first output (ab) prime back to ab; OR built from three NANDs where a and b are each self-inverted to a prime and b prime, then NANDed together to give a plus b by De Morgan. Wires carry the labels x, a, b and every intermediate signal, and amber tags name each trick." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 2.4 · The Gate Census and the IC Families — part b (middle third)
+// ---------------------------------------------------------------------------
+
+export const blocks24b: Block[] = [
+  { kind: 'heading', text: 'Universality: NAND and NOR Earn Their Title' },
+
+  { kind: 'para', text: "The last section ended on a promise: the title **universal**, pinned to NAND and NOR, would be earned by construction, not accepted on faith. This section pays the debt. We build NOT, AND and OR from NANDs alone, labelling every wire; then the mirror construction from NORs alone; then we count what each build costs — a claim this strong deserves a receipt. The tools are seat 2.2's workhorses — idempotence $x \\cdot x = x$, involution $(x')' = x$, De Morgan's pair — the same algebra, soldered into wire." },
+
+  { kind: 'callout', tone: 'definition', title: 'Definition — universal gate', text: "A gate type is **universal** when copies of that one gate can realize every one of the sixteen census functions — that is, when any network from the eight-gate shelf can be rebuilt from that gate alone. NAND and NOR are the two universal members: each carries a bubble, so each can complement, and De Morgan lets a complemented AND act as an OR of complements, and vice versa. AND and OR alone are not universal — both are monotone, so no assembly of them can invert a signal. The bubble is the ticket." },
+
+  { kind: 'para', text: "Start with the cheapest trick in the family. Tie one signal to both input pins of a NAND — the junction dot in the figure — and the gate computes $(x \\cdot x)'$. Idempotence collapses the product, so the output is $x'$: one NAND is an inverter, engine-verified on both rows of $x$. A two-input gate with both pins on one wire is still one gate, one package slot, one delay." },
+
+  { kind: 'equation', latex: "\\mathrm{NAND}(x, x) = (x \\cdot x)' = x'", note: "NOT from one NAND, engine-verified: tie both pins to the same signal, and idempotence (T1) turns the gate into an inverter." },
+
+  { kind: 'para', text: "AND costs one more gate, and the trick is self-inversion. First NAND the inputs: that wire carries $(ab)'$. Feed it to both pins of a second NAND, and the second gate computes $\\big((ab)'\\big)'$, which involution reduces to $ab$. Two NANDs, one honest AND — the first gate deliberately overshoots, the second cancels the overshoot." },
+
+  { kind: 'equation', latex: "\\mathrm{NAND}\\big(\\mathrm{NAND}(a, b),\\ \\mathrm{NAND}(a, b)\\big) = \\big((ab)'\\big)' = ab", note: "AND from two NANDs, engine-verified on all four rows: the first NAND overshoots to $(ab)'$, and the tied-input second NAND complements back by involution (T3)." },
+
+  { kind: 'para', text: "OR is where De Morgan stands up in hardware, and it takes three gates. Self-invert each input separately — $a' = \\mathrm{NAND}(a, a)$, then $b' = \\mathrm{NAND}(b, b)$ — and NAND the two complements together. The derivation below proves the final wire carries $a + b$; the engine has already verified all three constructions, NOT, AND and OR, row by row." },
+
+  { kind: 'derivation', title: "De Morgan on the wire: three NANDs make an OR", statement: "Self-invert each input — $a' = \\mathrm{NAND}(a, a)$, $b' = \\mathrm{NAND}(b, b)$ — then NAND the two complements. Claim: the output is exactly $a + b$ on all four rows.", steps: [
+    { label: 'Write the final gate out', formula: "\\mathrm{NAND}(a', b') = (a' \\cdot b')'", explanation: "A NAND is an AND plus a complement: the output is the complement of the product on its pins." },
+    { label: 'De Morgan, AND side (T5)', formula: "(a' \\cdot b')' = a'' + b''", explanation: "Seat 2.2's $(xy)' = x' + y'$ breaks a complemented product into a sum of complements." },
+    { label: 'Involution (T3)', formula: "a'' + b'' = a + b", explanation: "$(x')' = x$ cancels each double prime, collapsing $a''$ to $a$ and $b''$ to $b$." },
+  ], result: "$\\mathrm{NAND}(a', b') = a + b$ — three NANDs realize OR, engine-confirmed on all four rows: the OR column [0, 1, 1, 1] row for row." },
+
+  { kind: 'figure', caption: "NAND universality by construction: NOT from one NAND (both pins tied to x), AND from two (NAND, then self-invert), OR from three (invert each input, then NAND the complements — De Morgan on the wire). Every box is a NAND gate; amber tags name the tricks.", svg: dld24UnivSvg() },
+
+  { kind: 'para', text: "NOR runs the same movie in a mirror. Tie both pins: $\\mathrm{NOR}(x, x) = (x + x)' = x'$ — one inverter, by dual idempotence $x + x = x$. Chain two: $\\mathrm{NOR}(a, b)$ hands back $(a + b)'$, and self-inverting that wire returns $a + b$ — OR from two NORs. Three gates reprise the AND trick from the far side: $\\mathrm{NOR}(a', b') = (a' + b')' = ab$. Every NAND construction has a NOR twin with AND and OR exchanged — duality wearing a solder mask." },
+
+  { kind: 'table', caption: 'The two universal families priced gate by gate — every construction engine-verified; the recipes mirror each other.', head: ['operator', 'NAND recipe', 'cost', 'NOR recipe', 'cost'], rows: [
+    ["NOT — x'", 'tie inputs: NAND(x, x)', '1', 'tie inputs: NOR(x, x)', '1'],
+    ['AND — ab', 'NAND(a, b), then self-invert', '2', "invert both inputs, then NOR(a', b')", '3'],
+    ['OR — a + b', "invert both inputs, then NAND(a', b')", '3', 'NOR(a, b), then self-invert', '2'],
+  ] },
+
+  { kind: 'example', title: 'Illustration 2. Build OR from three NANDs and verify row (1, 0) by hand', steps: [
+    "Take the recipe: self-invert each input — $\\mathrm{NAND}(a, a) = a'$, $\\mathrm{NAND}(b, b) = b'$ — then NAND the complements.",
+    "So, at row $(a, b) = (1, 0)$: $\\mathrm{NAND}(1, 1) = 0$, so $a' = 0$; and $\\mathrm{NAND}(0, 0) = 1$, so $b' = 1$.",
+    "Now, the final gate computes $\\mathrm{NAND}(0, 1) = (0 \\cdot 1)' = 1$ — and $a + b$ at row (1, 0) is $1 + 0 = 1$. Match.",
+    "Check row $(0, 0)$: both inverters output 1, so the final gate computes $\\mathrm{NAND}(1, 1) = 0$ — the OR column's lone 0.",
+    "Hence three NANDs reproduce the OR column [0, 1, 1, 1] row for row — De Morgan's $(a' \\cdot b')' = a + b$ on the wire, engine-confirmed on all four rows.",
+  ], answer: "OR from three NANDs: NAND(a, a), NAND(b, b), then NAND(a', b') — hand-checked at rows (1, 0) and (0, 0), engine-verified on all four." },
+
+  { kind: 'para', text: "XOR keeps its own counsel — its complement is XNOR, a fellow shelf member, not an AND/OR construction — and its gate form yields only to cleverness: the classic four-NAND network. Let $n_1 = \\mathrm{NAND}(a, b)$, $n_2 = \\mathrm{NAND}(a, n_1)$, $n_3 = \\mathrm{NAND}(n_1, b)$, and $\\mathrm{out} = \\mathrm{NAND}(n_2, n_3)$. The table chases the signals: out lands on [0, 1, 1, 0], the XOR column, every time — engine-verified, a first taste of gate-level design." },
+
+  { kind: 'table', caption: "The classic 4-NAND XOR: n1 = NAND(a, b), n2 = NAND(a, n1), n3 = NAND(n1, b), out = NAND(n2, n3) — out equals a ⊕ b on all four rows, engine-verified.", head: ['a', 'b', 'n1', 'n2', 'n3', 'out', 'a ⊕ b'], rows: [
+    ['0', '0', '1', '1', '1', '0', '0'],
+    ['0', '1', '1', '1', '0', '1', '1'],
+    ['1', '0', '1', '0', '1', '1', '1'],
+    ['1', '1', '0', '1', '1', '0', '0'],
+  ] },
+
+  { kind: 'para', text: "Now the receipt. Take $F = xy + x'z$ — seat 2.3's standard-form witness, column $[0, 1, 0, 1, 0, 0, 1, 1]$ — and rebuild it with nothing but NANDs, gate by gate. The engine's pinned ledger: $x'$ costs 1 NAND, $xy$ costs 2, $x'z$ costs 2, the final OR costs 3 — eight in all, against four for the mixed-symbol SOP network (2 AND + 1 OR + 1 NOT). That 8 is honest for **one counting scheme**, the literal translation that never shares circuitry; Illustration 3 walks it term by term. Counts matter because packages sell gates four at a time — a 7400 quad holds four two-input NANDs, so eight gates buy two packages with nothing to spare." },
+
+  { kind: 'example', title: "Illustration 3. Price F = xy + x'z as a pure-NAND network, gate by gate", steps: [
+    "Take $F = xy + x'z$ and allow nothing but NANDs; translate one operator at a time, keeping a running total.",
+    "So, the inverter: $x' = \\mathrm{NAND}(x, x)$ — one gate. Total: 1.",
+    "Now, $xy$: NAND it, then self-invert — two gates. Total: 3.",
+    "Now, $x'z$ the same way — two more gates. Total: 5.",
+    "Now, the top-level OR by the three-gate recipe: self-invert each term, then one NAND on top — three gates. Total: 8.",
+    "Check the honesty: the scheme never shares wires — the $(xy)'$ from step 3 is recomputed inside step 5. Wiring the top NAND straight onto the $(xy)'$ and $(x'z)'$ outputs already on the board needs only 4 NANDs; that redesign is chapter 3's opening move.",
+    "Hence 8 NANDs — $1 + 2 + 2 + 3$, the engine's pinned count — two full 7400 quads with nothing to spare; a six-gate design would bank two spares. Counts are felt modulo four.",
+  ], answer: "8 NAND gates: 1 for x', 2 for xy, 2 for x'z, 3 for the final OR — one honest counting scheme, two full quad packages." },
+
+  { kind: 'callout', tone: 'exam', title: 'Exam — the gate-count question', text: "Gate-count questions are staples of the GATE paper's digital section: 'how many two-input NAND gates are needed to realize …?' Memorize the pinned answers — NOT 1, AND 2, OR 3, XOR 4, and the NOR mirror NOT 1, OR 2, AND 3. Two cautions: state your scheme (the literal translation of $xy + x'z$ costs 8, a shared-signal redesign 4), and read the gate width — the one-gate NOT is legal because tied-input inversion exists." },
+
+  { kind: 'terms', items: [
+    { term: 'Universal gate', def: "A gate whose copies alone can realize every one of the sixteen census functions; NAND and NOR are the shelf's two universal members." },
+    { term: 'Tied-input inversion', def: "One signal on both input pins: NAND(x, x) = x' and NOR(x, x) = x' — the one-gate inverter of each universal family." },
+    { term: 'Gate-count census', def: "How many copies of a chosen gate a network needs under a stated counting scheme; for F = xy + x'z the gate-by-gate NAND translation pins at 8." },
+  ] },
+
+  { kind: 'heading', text: 'The XOR Identities and the Parity Thread' },
+
+  { kind: 'para', text: "XOR owns four private identities, every one engine-verified: $x ⊕ 0 = x$, $x ⊕ 1 = x'$, $x ⊕ x = 0$, $x ⊕ x' = 1$. Read them as wiring instructions: a 0 on one pin makes the gate a wire, a 1 makes it an inverter, a signal XORed with itself grounds to 0, a signal XORed with its complement pulls to 1. Two of the four are constant generators — XOR manufactures both logic values with no power symbol in sight." },
+
+  { kind: 'table', caption: "XOR's private identities — engine-verified; together they make the gate a switch between pass and complement.", head: ['identity', 'reading', 'hardware meaning'], rows: [
+    ['x ⊕ 0 = x', 'zero passes x through', 'the gate acts as a wire'],
+    ["x ⊕ 1 = x'", 'one complements x', 'the gate acts as an inverter'],
+    ['x ⊕ x = 0', 'a signal cancels itself', 'a constant-0 source'],
+    ["x ⊕ x' = 1", 'a signal and its complement disagree on every row', 'a constant-1 source'],
+  ] },
+
+  { kind: 'para', text: "Hold one input at a control value $c$, the other carrying data $x$: when $c = 0$ the gate passes $x$ untouched, when $c = 1$ it delivers $x'$. One operand decides, the other obeys — a one-bit switch between copy and complement, the **controlled inverter**. A half adder's sum bit is exactly $a ⊕ b$, and complement-on-command lets an adder-subtractor add or subtract without duplicating hardware." },
+
+  { kind: 'para', text: "Chain the operator and a bigger pattern appears. On all eight rows the engine verifies that $a ⊕ b ⊕ c = 1$ exactly when the number of ones is odd — rows 001, 010, 100, 111 — and 0 on the four even rows. That is **parity**, and you have met it: chapter 1's parity bit is this same $⊕$, chained across a data word so a receiver can catch any single flipped bit. Chapter 4 computes wide parity with these chains; chapter 3's maps will meet $⊕$ again as a checkerboard pattern." },
+
+  
+  { kind: 'terms', items: [
+    { term: 'Controlled inverter', def: "An XOR with one input held as control c: output x when c = 0, x' when c = 1 — the second operand chooses pass or complement." },
+    { term: 'Parity function', def: "A chain a ⊕ b ⊕ c ⊕ … that outputs 1 exactly when an odd number of inputs are 1; the operator behind chapter 1's parity bit." },
+    { term: 'Difference detector', def: 'XOR by its column [0, 1, 1, 0]: 1 exactly where its inputs differ; XNOR, [1, 0, 0, 1], is the agree twin.' },
+  ] },
+
+  { kind: 'heading', text: 'The Same Gate, Twice: Positive and Negative Logic' },
+
+  { kind: 'para', text: "Everything so far assumed the obvious naming: logic 1 is the higher voltage, 0 the lower. That is a convention, not a law. A physical gate maps voltage levels — its datasheet speaks of H and L, never of 0 and 1 — and the designer chooses which level to call 1. **Positive logic** names H as 1; **negative logic** names L as 1. The choice changes which operator the same silicon implements: a device that is AND under positive logic is OR under negative — De Morgan dressed in wire conventions." },
+
+  { kind: 'callout', tone: 'definition', title: 'Definition — positive and negative logic', text: "**Positive logic** maps H to 1 and L to 0; **negative logic** maps L to 1 and H to 0. To re-read a gate under the other convention, reverse its truth column (row labels swap names) and complement it (output names swap too): [0, 0, 0, 1] becomes [0, 1, 1, 1]. Hence AND ↔ OR, NAND ↔ NOR, XOR ↔ XNOR — while NOT and the buffer, defined by levels rather than names, keep their identities. This shelf's symbols are positive-logic unless stated otherwise." },
+
+  { kind: 'table', caption: 'One physical device — output High only when both inputs are High — read under both conventions: AND in positive logic, OR (after the row re-sort) in negative.', head: ['input A', 'input B', 'output', 'positive (H = 1)', 'negative (L = 1)'], rows: [
+    ['L', 'L', 'L', 'x y = 00 → F = 0', 'x y = 11 → F = 1'],
+    ['L', 'H', 'L', 'x y = 01 → F = 0', 'x y = 10 → F = 1'],
+    ['H', 'L', 'L', 'x y = 10 → F = 0', 'x y = 01 → F = 1'],
+    ['H', 'H', 'H', 'x y = 11 → F = 1', 'x y = 00 → F = 0'],
+  ] },
+
+  { kind: 'derivation', title: 'Worked example — one device, two operators', statement: 'A datasheet specifies a device by levels: output H exactly when both inputs are H, L otherwise. What operator does this silicon implement under each naming convention?', steps: [
+    { label: 'Write the physical table', formula: "\\text{LL}, \\text{LH}, \\text{HL} \\to \\text{L}; \\quad \\text{HH} \\to \\text{H}", explanation: 'The device is specified entirely in levels, not 0s and 1s — the rest is naming.' },
+    { label: 'Positive reading (H = 1)', formula: "00, 01, 10 \\to 0; \\quad 11 \\to 1", explanation: 'Name H as 1: the rows become logic rows in the same order, output column [0, 0, 0, 1] — 1 exactly at row 11. An AND gate.' },
+    { label: 'Negative reading (L = 1)', formula: "11, 10, 01 \\to 1; \\quad 00 \\to 0", explanation: 'Name L as 1 instead: every signal swaps its name, so the rows carry the labels 11, 10, 01, 00 top to bottom, each output flipping.' },
+    { label: 'Re-sort into standard row order', formula: "00 \\to 0; \\quad 01, 10, 11 \\to 1", explanation: 'Truth tables list rows ascending 00, 01, 10, 11 — flip the order: the column reads [0, 1, 1, 1], 0 exactly at row 00. An OR gate.' },
+  ], result: "Positive logic reads the device as AND [0, 0, 0, 1]; negative logic reads OR [0, 1, 1, 1] — one piece of silicon, two operators, De Morgan guaranteeing the pairing." },
+
+  { kind: 'para', text: "The pairing generalizes because De Morgan forces it. Complement AND's column [0, 0, 0, 1] and NAND's [1, 1, 1, 0] appears; do the same to OR's and NOR's [1, 0, 0, 0] appears; reverse-and-complement — the naming swap's full effect — turns AND into OR and XOR's [0, 1, 1, 0] into XNOR's [1, 0, 0, 1]. Under negative logic the shelf trades partners: the physical AND is sold as an OR, the NAND as a NOR. The moral: never mix naming conventions on one board." },
+
+  { kind: 'callout', tone: 'warn', title: 'Warn — the convention trap', text: "Datasheets and exam statements do not always announce their convention, and the operator a 'gate' implements flips silently with it. Three defenses: fix one convention per system — mixed names make the De Morgan bookkeeping unreadable; translate mechanically — reverse-and-complement the column, [0, 0, 0, 1] becomes [0, 1, 1, 1]; and memorize the classic pairings — a positive-logic NAND is a negative-logic NOR, a favorite one-marker. The silicon never changed; only its name did." },
+
+  { kind: 'para', text: "Universality is proved, XOR's identities are banked, and the naming conventions are on the table — the logic of the gate census is complete. What remains is the hardware story promised at the start: the integrated-circuit families — TTL, ECL and CMOS — that packaged these gates by the billion, the catalogs famously betting on NAND first, with typical voltage levels including one family that runs both High and Low below zero volts. Chapter 3 then takes up minimization — fewer and cheaper gates, from a shelf this lesson has stocked and priced." },
+]
+
+// ----- part-dld24-c.ts -----
+// ---------------------------------------------------------------------------
+// Solution-figure builders — self-contained design-system SVGs (CS-19, seat 2.4, part c)
+// ---------------------------------------------------------------------------
+
+function dld24XorNandSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', warn = '#d97706', success = '#059669', danger = '#dc2626'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const t = (x: number, y: number, body: string, fill: string, weight = 'normal', anchor = 'middle', size = 12): string =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const wire = (x1: number, y1: number, x2: number, y2: number): string =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width="1.5"/>`
+  const gate = (x: number, y: number, tag: string): string => {
+    const cy = y + 20
+    return `<rect x="${x}" y="${y}" width="64" height="40" rx="5" fill="${accent}" fill-opacity="0.12" stroke="${ink}" stroke-width="1.5"/>` +
+      `<circle cx="${x + 68.5}" cy="${cy}" r="4.5" fill="none" stroke="${ink}" stroke-width="1.5"/>` +
+      t(x + 32, cy + 4, 'NAND', ink, '600') +
+      t(x + 2, y - 7, tag, muted)
+  }
+  const parts: string[] = []
+  parts.push(t(16, 26, 'XOR from four NAND gates — the engine-verified construction', ink, '700', 'start', 13))
+  // input rails a (y 90) and b (y 180), branching at x 110
+  parts.push(wire(28, 90, 110, 90))
+  parts.push(wire(110, 90, 110, 70))
+  parts.push(wire(110, 70, 280, 70))
+  parts.push(wire(110, 90, 110, 130))
+  parts.push(wire(110, 130, 150, 130))
+  parts.push(wire(28, 180, 110, 180))
+  parts.push(wire(110, 180, 110, 150))
+  parts.push(wire(110, 150, 150, 150))
+  parts.push(wire(110, 180, 110, 210))
+  parts.push(wire(110, 210, 280, 210))
+  parts.push(t(28, 77, 'a', ink, '600'))
+  parts.push(t(28, 167, 'b', ink, '600'))
+  // the four NAND gates (bubble on each output marks the built-in complement)
+  parts.push(gate(150, 120, 'G1'))
+  parts.push(gate(280, 60, 'G2'))
+  parts.push(gate(280, 180, 'G3'))
+  parts.push(gate(420, 120, 'G4'))
+  // n1 fans out from G1 into G2 and G3
+  parts.push(wire(223, 140, 250, 140))
+  parts.push(wire(250, 140, 250, 90))
+  parts.push(wire(250, 90, 280, 90))
+  parts.push(wire(250, 140, 250, 190))
+  parts.push(wire(250, 190, 280, 190))
+  // n2 and n3 feed the final gate
+  parts.push(wire(353, 80, 400, 80))
+  parts.push(wire(400, 80, 400, 130))
+  parts.push(wire(400, 130, 420, 130))
+  parts.push(wire(353, 200, 400, 200))
+  parts.push(wire(400, 200, 400, 150))
+  parts.push(wire(400, 150, 420, 150))
+  // output wire with arrowhead
+  parts.push(wire(493, 140, 566, 140))
+  parts.push(`<polygon points="566,135.5 575,140 566,144.5" fill="${ink}"/>`)
+  // junction dots where rails branch
+  for (const [jx, jy] of [[110, 90], [110, 180], [250, 140]]) {
+    parts.push(`<circle cx="${jx}" cy="${jy}" r="2.5" fill="${accent}"/>`)
+  }
+  // signal labels: inputs ink, intermediates warn, output accent
+  parts.push(t(236, 131, 'n1', warn, '600'))
+  parts.push(t(376, 71, 'n2', warn, '600'))
+  parts.push(t(376, 217, 'n3', warn, '600'))
+  parts.push(t(528, 128, 'out = a ⊕ b', accent, '600'))
+  // truth annotation panel
+  parts.push(`<rect x="20" y="238" width="120" height="92" rx="6" fill="${accent2}" fill-opacity="0.10" stroke="${accent2}" stroke-width="1"/>`)
+  parts.push(`<line x1="30" y1="262" x2="130" y2="262" stroke="${accent2}" stroke-width="1" opacity="0.5"/>`)
+  parts.push(t(44, 256, 'a', muted, '600'))
+  parts.push(t(62, 256, 'b', muted, '600'))
+  parts.push(t(78, 256, '|', muted))
+  parts.push(t(96, 256, 'out', muted, '600'))
+  const rows: Array<[string, string, string]> = [['0', '0', '0'], ['0', '1', '1'], ['1', '0', '1'], ['1', '1', '0']]
+  rows.forEach((r, k) => {
+    const ry = 274 + k * 16
+    parts.push(t(44, ry, r[0], muted))
+    parts.push(t(62, ry, r[1], muted))
+    parts.push(t(78, ry, '|', muted))
+    parts.push(t(96, ry, r[2], r[2] === '1' ? accent : muted, r[2] === '1' ? '600' : 'normal'))
+  })
+  // worked check and closing notes
+  parts.push(t(160, 264, 'Check row 11: n1 = NAND(1, 1) = 0, n2 = NAND(1, 0) = 1,', ink, '600', 'start'))
+  parts.push(t(160, 284, 'n3 = NAND(0, 1) = 1, so out = NAND(1, 1) = 0 — and 1 ⊕ 1 = 0 ✓', success, '600', 'start'))
+  parts.push(t(160, 306, 'the chain pins the XOR column [0, 1, 1, 0] on rows 00, 01, 10, 11', muted, 'normal', 'start'))
+  parts.push(t(160, 326, 'four NANDs, one family — XOR without any other symbol', accent2, '600', 'start'))
+  return `<svg viewBox="0 0 640 340" role="img" aria-label="Four-NAND XOR construction: input rails a and b feed gate G1, a NAND producing n1; n1 with a feeds G2 producing n2; n1 with b feeds G3 producing n3; gate G4 NANDs n2 and n3 to produce out equal to a XOR b; the truth annotation reads a and b against out over rows 00, 01, 10, 11 as 0, 1, 1, 0; the worked check shows row 11 giving n1 = 0, n2 = 1, n3 = 1 and out = 0" font-family="ui-sans-serif, system-ui, sans-serif">${parts.join('')}</svg>`
+}
+
+function dld24IcSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', warn = '#d97706', success = '#059669', danger = '#dc2626'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const t = (x: number, y: number, body: string, fill: string, weight = 'normal', anchor = 'middle', size = 12): string =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const vx = (v: number): number => 200 + v * 65 // volts → pixels, 0 V at x 200
+  const parts: string[] = []
+  parts.push(t(16, 26, 'IC families — typical H and L levels', ink, '700', 'start', 13))
+  parts.push(t(632, 26, 'series: TTL 5400/7400 · ECL 10000 · CMOS 4000', muted, 'normal', 'end'))
+  parts.push(t(16, 44, 'shared voltage axis −2 V to +6 V · typical values, not guaranteed rails', muted, 'normal', 'start'))
+  // faint gridlines at each volt; the 0 V reference drawn stronger and dashed
+  for (let v = -2; v <= 6; v++) {
+    if (v === 0) continue
+    parts.push(`<line x1="${vx(v)}" y1="54" x2="${vx(v)}" y2="300" stroke="${muted}" stroke-width="1" opacity="0.22"/>`)
+  }
+  parts.push(`<line x1="${vx(0)}" y1="54" x2="${vx(0)}" y2="300" stroke="${muted}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65"/>`)
+  // axis and labeled ticks
+  parts.push(`<line x1="62" y1="300" x2="598" y2="300" stroke="${ink}" stroke-width="1.5"/>`)
+  for (let v = -2; v <= 6; v++) {
+    parts.push(`<line x1="${vx(v)}" y1="300" x2="${vx(v)}" y2="306" stroke="${ink}" stroke-width="1.2"/>`)
+    parts.push(t(vx(v), 320, v === 0 ? '0 V' : v < 0 ? `−${-v}` : `${v}`, muted))
+  }
+  // family lane labels
+  parts.push(t(16, 74, 'TTL', ink, '700', 'start', 13))
+  parts.push(t(16, 142, 'ECL', ink, '700', 'start', 13))
+  parts.push(t(16, 210, 'CMOS', ink, '700', 'start', 13))
+  // TTL: H 3.5 V, L 0.2 V at Vcc = 5 V — bars run right of 0 V
+  parts.push(`<rect x="${vx(0)}" y="62" width="${vx(3.5) - vx(0)}" height="16" rx="3" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-width="1.2"/>`)
+  parts.push(t(vx(3.5) + 8, 74, 'H ≈ 3.5 V', ink, '600', 'start'))
+  parts.push(`<rect x="${vx(0)}" y="88" width="${vx(0.2) - vx(0)}" height="16" rx="3" fill="${warn}" fill-opacity="0.18" stroke="${warn}" stroke-width="1.2"/>`)
+  parts.push(t(vx(0.2) + 8, 100, 'L ≈ 0.2 V · Vcc = 5 V', ink, '600', 'start'))
+  // ECL: H −0.8 V, L −1.6 V — bars drawn honestly left of 0 V
+  parts.push(`<rect x="${vx(-0.8)}" y="130" width="${vx(0) - vx(-0.8)}" height="16" rx="3" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-width="1.2"/>`)
+  parts.push(t(vx(-0.8) - 8, 142, 'H ≈ −0.8 V', ink, '600', 'end'))
+  parts.push(`<rect x="${vx(-1.6)}" y="156" width="${vx(0) - vx(-1.6)}" height="16" rx="3" fill="${warn}" fill-opacity="0.18" stroke="${warn}" stroke-width="1.2"/>`)
+  parts.push(t((vx(-1.6) + vx(0)) / 2, 168, 'L ≈ −1.6 V', ink, '600'))
+  parts.push(t(vx(-1.6), 190, 'negative rails — both levels sit below 0 V', muted, 'normal', 'start'))
+  // CMOS: H = VDD as a shaded band 3…15 V, clipped at the +6 V axis edge; L = 0 V
+  parts.push(`<rect x="${vx(3)}" y="196" width="${vx(6) - vx(3)}" height="20" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.2"/>`)
+  parts.push(t(vx(3) + 8, 210, 'H = VDD (3 … 15 V)', ink, '600', 'start'))
+  parts.push(`<polygon points="${vx(6) - 2},197 ${vx(6) + 7},206 ${vx(6) - 2},215" fill="${accent}"/>`)
+  parts.push(t(vx(6), 262, 'band runs on to 15 V — clipped at the +6 V axis edge', muted, 'normal', 'end'))
+  parts.push(`<circle cx="${vx(0)}" cy="232" r="4" fill="${warn}"/>`)
+  parts.push(t(vx(0) + 12, 236, 'L = 0 V', ink, '600', 'start'))
+  // honesty note
+  parts.push(t(16, 332, 'typical values — datasheet levels vary by series, load and temperature', muted, 'normal', 'start'))
+  return `<svg viewBox="0 0 640 340" role="img" aria-label="IC family comparison chart on a shared voltage axis from −2 V to +6 V with ticks at each volt: TTL typical high bar runs to 3.5 V and typical low bar to 0.2 V at Vcc 5 V; ECL typical high bar runs to −0.8 V and typical low bar to −1.6 V, both left of the zero line on negative rails; CMOS typical high is a VDD band from 3 V to 15 V, clipped at the +6 V axis edge with a continuation chevron, and typical low sits at 0 V; series noted as TTL 5400/7400, ECL 10000 and CMOS 4000" font-family="ui-sans-serif, system-ui, sans-serif">${parts.join('')}</svg>`
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 2.4 · The Gate Census and the IC Families — part c (final third)
+// ---------------------------------------------------------------------------
+
+function dld24XorIdentitySvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
+  const txt = (x: number, y: number, body: string, fill: string, weight = 'normal', anchor = 'middle', size = 12) =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const p: string[] = []
+  // ---- left: the four identities ------------------------------------------
+  p.push(txt(16, 32, 'The four XOR identities — engine-verified', ink, '600', 'start', 13))
+  const ids = [
+    { f: 'x ⊕ 0', vals: ['0', '1'], read: 'passes x' },
+    { f: 'x ⊕ 1', vals: ['1', '0'], read: 'flips x' },
+    { f: 'x ⊕ x', vals: ['0', '0'], read: 'always 0' },
+    { f: "x ⊕ x'", vals: ['1', '1'], read: 'always 1' },
+  ]
+  const cxs = [52, 124, 196, 268]
+  ids.forEach((id, i) => {
+    const cx = cxs[i]
+    p.push(`<rect x="${cx - 34}" y="48" width="68" height="112" rx="6" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1"/>`)
+    p.push(txt(cx, 68, id.f, accent, '600', 'middle', 13))
+    p.push(txt(cx - 14, 88, 'x', muted, '600'))
+    p.push(txt(cx + 14, 88, 'F', muted, '600'))
+    p.push(txt(cx - 14, 108, '0', ink))
+    p.push(txt(cx - 14, 130, '1', ink))
+    p.push(txt(cx + 14, 108, id.vals[0], id.vals[0] === '1' ? accent : muted, id.vals[0] === '1' ? '600' : 'normal'))
+    p.push(txt(cx + 14, 130, id.vals[1], id.vals[1] === '1' ? accent : muted, id.vals[1] === '1' ? '600' : 'normal'))
+    p.push(txt(cx, 150, id.read, muted))
+  })
+  // ---- left: the controlled inverter --------------------------------------
+  p.push(`<rect x="18" y="180" width="284" height="96" rx="6" fill="${accent2}" fill-opacity="0.10" stroke="${accent2}" stroke-width="1"/>`)
+  p.push(txt(160, 202, 'The controlled inverter — x ⊕ c', ink, '600', 'middle', 13))
+  p.push(txt(160, 228, 'c = 0 → out = x (pass)', muted))
+  p.push(txt(160, 252, "c = 1 → out = x' (flip)", accent, '600'))
+  p.push(txt(160, 300, 'the switch inside every adder of ch.4', muted))
+  // ---- divider -------------------------------------------------------------
+  p.push(`<line x1="310" y1="24" x2="310" y2="310" stroke="${muted}" stroke-width="1" stroke-opacity="0.35"/>`)
+  // ---- right: the parity grid ----------------------------------------------
+  p.push(txt(472, 32, 'a ⊕ b ⊕ c — parity on three bits', ink, '600', 'middle', 13))
+  const cols = [340, 376, 412, 458, 524, 588]
+  const heads = ['a', 'b', 'c', 'a ⊕ b', 'a ⊕ b ⊕ c', 'ones']
+  heads.forEach((h, i) => p.push(txt(cols[i], 56, h, muted, '600')))
+  const rows = [
+    ['0', '0', '0', '0', '0', '0'],
+    ['0', '0', '1', '0', '1', '1'],
+    ['0', '1', '0', '1', '1', '1'],
+    ['0', '1', '1', '1', '0', '2'],
+    ['1', '0', '0', '1', '1', '1'],
+    ['1', '0', '1', '1', '0', '2'],
+    ['1', '1', '0', '0', '0', '2'],
+    ['1', '1', '1', '0', '1', '3'],
+  ]
+  rows.forEach((r, i) => {
+    const y = 76 + i * 20
+    if (r[4] === '1') p.push(`<rect x="318" y="${y - 13}" width="304" height="17" fill="${accent}" fill-opacity="0.10"/>`)
+    r.forEach((v, j) => {
+      let fill = ink
+      let weight = 'normal'
+      if (j === 4) {
+        fill = v === '1' ? accent : muted
+        weight = v === '1' ? '600' : 'normal'
+      } else if (j === 5) {
+        fill = v === '1' || v === '3' ? accent : muted
+        weight = v === '1' || v === '3' ? '600' : 'normal'
+      }
+      p.push(txt(cols[j], y, v, fill, weight))
+    })
+  })
+  p.push(txt(472, 244, '= 1 exactly where the ones count is odd', muted))
+  p.push(txt(472, 262, "chapter 1's parity bit — this same operator, chained", muted))
+
+  return `<svg viewBox="0 0 640 360" role="img" aria-label="Left: four mini truth checks of the XOR identities — x XOR 0 equals x, x XOR 1 equals x prime, x XOR x equals 0, x XOR x prime equals 1 — above a controlled-inverter panel reading c = 0 passes x and c = 1 flips it, the switch inside chapter 4 adders. Right: an eight-row parity grid for inputs a, b and c with columns a XOR b, a XOR b XOR c and the ones count; the highlighted odd rows 001, 010, 100 and 111 output 1." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+}
+
+export const blocks24c: Block[] = [
+  { kind: 'heading', text: 'The IC Families: TTL, ECL and CMOS' },
+
+  { kind: 'para', text: 'The census and the constructions have been pure logic — columns of 0s and 1s with no physics in sight. But a gate is a physical object: seat 1.7\'s electronics floor showed how transistors carve two ranges out of a continuum of voltages, and seat 1.1\'s two-level idea named them H and L. Industry sells gates as integrated circuits, and every chip belongs to a family — a lineage fixed by its transistor technology and its voltage convention. The founding family is TTL, transistor–transistor logic, a bipolar technology whose typical output levels are H = 3.5 V and L = 0.2 V at supply Vcc = 5 V. Its catalog, the 5400/7400 series, counts its wares in part numbers: the 7400 is a quad 2-input NAND — four NANDs in one package — the 7404 a hex inverter, six inverters per package. Typical does honest work throughout: representative levels, not rails, and datasheets vary.' },
+
+  { kind: 'para', text: 'Two rival families price the same eight gates differently. ECL, emitter-coupled logic, refuses to let its transistors saturate — the secret of its speed; ECL is the fastest of the three — and it pays with a negative supply: typical H = −0.8 V and L = −1.6 V, both below ground on negative rails. Its catalog is the 10000 series, whose 10102 is a quad 2-input NOR. CMOS, complementary metal-oxide-semiconductor logic, builds gates from field-effect transistor pairs that draw almost no current at rest; its convention is the cleanest possible: H = VDD and L = 0 V, with VDD anywhere from 3 V to 15 V. The 4000 series is CMOS\'s catalog, and its near-zero static power lets it pack gates at densities the bipolar families cannot reach.' },
+
+  { kind: 'table', caption: 'The three IC families side by side: typical output levels (honest typicals, not rails), supply, and the pinned series chips.', head: ['family', 'typical H', 'typical L', 'supply', 'example series chips'], rows: [
+    ['TTL', '3.5 V', '0.2 V', 'Vcc = 5 V', '5400/7400 series — 7400 quad 2-input NAND, 7404 hex inverter'],
+    ['ECL', '−0.8 V', '−1.6 V', 'negative rails', '10000 series — 10102 quad 2-input NOR'],
+    ['CMOS', 'VDD', '0 V', 'VDD = 3–15 V', '4000 series'],
+  ] },
+
+  { kind: 'para', text: 'Why do three families coexist? Each sells a different mix of speed, power and density: ECL for speed, CMOS for density and low power, TTL the workhorse middle — dependable and everywhere. Chapter 1\'s noise margins explain why the H–L gap in the table is not decoration: a receiver must decide 1 or 0 from a voltage the wiring has degraded, and the wider the gap, the more noise it tolerates before a 1 is misread as a 0. TTL\'s gap is 3.5 − 0.2 = 3.3 V — comfortable; ECL\'s is −0.8 − (−1.6) = 0.8 V — barely a volt, the price of speed; CMOS\'s gap is the whole VDD, from 3 V to 15 V, which is why CMOS rules noisy environments. And what a design pays per gate is what chapter 3 drives down: minimization deletes product terms, each deleted term a chip never bought.' },
+
+  { kind: 'callout', tone: 'historical', title: 'Historical — the 7400 dynasty, and CMOS\'s slow victory', text: 'The 7400 series arrived in the mid-1960s and became the dynasty of small-scale logic: for roughly two decades "74-series" meant TTL itself, and the chip heading its catalog was a quad 2-input NAND, not an inverter, not an AND. That is universality made market: a NAND catalog needs no other symbol, and the 10102 mirrors it in ECL — a quad NOR heading the 10000 series. CMOS\'s 4000 series began as the slow, tolerant newcomer, but density and power compounded each process generation until CMOS took the whole industry — every modern processor is CMOS, and the universal pair had led each dynasty\'s catalog all along.' },
+
+  { kind: 'terms', items: [
+    { term: 'TTL', def: 'Transistor–transistor logic — the bipolar family with typical levels H = 3.5 V, L = 0.2 V at Vcc = 5 V; catalog the 5400/7400 series (7400 quad 2-input NAND, 7404 hex inverter).' },
+    { term: 'ECL', def: 'Emitter-coupled logic — the fastest family, transistors never saturating; typical levels H = −0.8 V, L = −1.6 V on negative rails; catalog the 10000 series (10102 quad 2-input NOR).' },
+    { term: 'CMOS', def: 'Complementary metal-oxide-semiconductor logic — typical levels H = VDD, L = 0 V, VDD 3–15 V; near-zero static power and the highest density; catalog the 4000 series.' },
+  ] },
+
+  { kind: 'callout', tone: 'exam', title: 'GATE CS: the census, the constructions and the typicals are exam facts', text: 'GATE\'s Digital Logic section drills this lesson cold: census arithmetic (2 + 2 + 2 + 10 rows realizing 8 operators), the gate columns, universality with its counts (NOT 1, AND 2, OR 3 from NANDs, plus the NOR mirror), the 4-NAND XOR, parity chains. The IC facts arrive as match-the-following: 7400 to quad 2-input NAND, 7404 to hex inverter, 10102 to quad 2-input NOR, 4000 to CMOS. Recall the typicals as a triple — TTL 3.5/0.2 V at 5 V, ECL −0.8/−1.6 V, CMOS VDD/0 with VDD 3–15 V — and the gap arithmetic (3.3 V versus 0.8 V) comes free. Counting classic: price $xy + x\'z$ as NANDs (8).' },
+
+  { kind: 'para', text: 'The lesson opened with a count — sixteen functions — and closes with three families selling eight of them: sixteen become eight operators, the operators eight gate symbols, the universal pair locks any circuit to one symbol, and the IC families put the symbols in catalogs with part numbers. Seat 2.3\'s canonical forms are the bridge onward: chapter 3 will take a $Σ$-list, minimize it, and buy the smallest network of 7400s or 4000-series chips that realizes it — the algebra finally meeting the invoice. Checkpoint first: five questions, then exercises that build, count and price.' },
+
+  { kind: 'quiz', title: 'Check yourself', items: [
+    {
+      q: 'The census of sixteen two-variable functions sorts its rows into families. Which sorting is the engine-pinned one?',
+      options: [
+        '8 constants and 8 operators — half the columns ignore their inputs',
+        '4 constants, 4 transfers, 4 complements, 4 operators — four even families of four',
+        '2 constants, 2 transfers, 2 complements and 10 binary-operator functions realizing 8 distinct operators',
+        '6 constants, 2 transfers, 2 complements and 6 operators — most columns pinned to a fixed value',
+        '16 binary-operator functions — every column genuinely combines both inputs',
+      ],
+      answer: 2,
+      explain: 'The pinned arithmetic: 2 + 2 + 2 + 10 = 16 — constants F0, F15; transfers F2, F4; complements F10, F12; ten operator rows realizing 8 operators (inhibition and implication take two rows, the six gate operators one each). Option 0 invents constants — only Null and Identity ignore their inputs. Option 1\'s split is false: transfers and complements have two rows each. Option 3 needs six constant columns; the table admits two. Option 4 forgets transfers and complements, which relay or negate one input.',
+    },
+    {
+      q: 'NAND is universal: NOT, AND and OR can each be built from NAND gates alone. Which option gives a correct OR construction and its gate count?',
+      options: [
+        'a single NAND reading $a$ and $b$ — 1 gate, since NAND already equals OR',
+        'NAND($a$,$a$) and NAND($b$,$b$) to invert each input, then a NAND of the two results — 3 gates',
+        'NAND($a$,$b$), then that output NANDed with itself — 2 gates',
+        'two NANDs sharing one input, their outputs wired together — 2 gates',
+        'the four-gate chain $n_1 = \\mathrm{NAND}(a,b)$, $n_2 = \\mathrm{NAND}(a,n_1)$, $n_3 = \\mathrm{NAND}(n_1,b)$, $\\mathrm{NAND}(n_2,n_3)$ — 4 gates',
+      ],
+      answer: 1,
+      explain: 'Tie each input to itself — NAND($a$,$a$) $= a\'$, NAND($b$,$b$) $= b\'$ — then NAND the complements: $(a\'b\')\' = a + b$ by De Morgan; 3 gates, engine-verified. Option 0 swaps columns: NAND [1, 1, 1, 0] is 0 at row 11, OR [0, 1, 1, 1] at row 00. Option 2 is the AND construction — 2 gates, wrong operator. Option 3 shorts two outputs, not a legal network; two NANDs can only compose $ab$, $a\' + b$ or $a + b\'$, never OR. Option 4 is a true chain — of XOR, whose column [0, 1, 1, 0] it pins.',
+    },
+    {
+      q: 'Three inputs feed the chain $a ⊕ b ⊕ c$. Which statement is the honest one?',
+      options: [
+        '$a ⊕ b ⊕ c = 1$ exactly when at least two inputs are 1',
+        '$a ⊕ b ⊕ c = 1$ exactly when all three inputs are equal',
+        '$a ⊕ b ⊕ c = 1$ exactly when exactly two inputs are 1',
+        'the chain is undefined — $⊕$ is a two-input operator, so $a ⊕ b ⊕ c$ means nothing until brackets are added',
+        '$a ⊕ b ⊕ c = 1$ exactly when an odd number of the inputs are 1 — one or three of them',
+      ],
+      answer: 4,
+      explain: 'The parity fact, engine-verified on all eight rows: 1 at 001, 010, 100, 111 — one or three ones — and 0 elsewhere. Option 0 fails at 011: $0 ⊕ 1 ⊕ 1 = 0$ despite two ones. Option 1 fails at 000: all equal, output 0. Option 2 fails likewise — two ones is even, and even counts fold to 0 (at 110, $1 ⊕ 1 ⊕ 0 = 0$). Option 3 is refuted by associativity: either bracketing agrees on every row.',
+    },
+    {
+      q: 'A device outputs H only when both inputs are H; positive logic (H = 1, L = 0) reads it as an AND gate. Under negative logic (H = 0, L = 1), which operator does it implement?',
+      options: [
+        'OR — a positive-logic AND is a negative-logic OR',
+        'AND — a naming convention cannot change which operator a device implements',
+        'NAND — swapping the names complements the output',
+        'NOR — swapping the names complements the inputs and the output',
+        'XOR — the two readings disagree on exactly two of the four rows',
+      ],
+      answer: 0,
+      explain: 'Rename the level table: H out only on the physical pair (H, H) — named row 00, output 0 — and L elsewhere, now named 1. The named column is [0, 1, 1, 1], OR\'s, as De Morgan\'s $(xy)\' = x\' + y\'$ predicts when every name flips. Option 1 is the trap: physics is fixed, but an operator is its named truth table, and the names flipped. Option 2 is output complementation — NAND under the old names. Option 3 invents a double complement. Option 4 miscounts: on the same physical rows the readings disagree on all four.',
+    },
+    {
+      q: 'The IC families and their series designations. Which ledger entry is honest?',
+      options: [
+        'TTL: typical H = 5 V and L = 0 V, the levels sitting at the supply rails — catalog the 4000 series',
+        'ECL: typical H = +0.8 V and L = −0.8 V, straddling ground — catalog the 7400 series',
+        'CMOS: H = VDD and L = 0 V, but VDD is pinned at exactly 5 V — catalog the 10000 series',
+        'ECL: typical H = −0.8 V and L = −1.6 V on negative rails — catalog the 10000 series, whose 10102 is a quad 2-input NOR',
+        'TTL: the 7400 is a hex inverter and the 7404 a quad 2-input NAND',
+      ],
+      answer: 3,
+      explain: 'ECL\'s typicals both sit below zero — H = −0.8 V, L = −1.6 V — in the 10000 series, led by the 10102 quad 2-input NOR. Option 0 hands TTL CMOS\'s rail-to-rail levels (H = VDD, L = 0 V) and the 4000 designation; TTL\'s typicals are 3.5 V and 0.2 V at Vcc = 5 V, 5400/7400 series. Option 1 symmetrizes ECL about ground and assigns TTL\'s series number. Option 2 pins CMOS\'s VDD at 5 V (it tolerates 3–15 V) and hands CMOS ECL\'s series. Option 4 swaps the part numbers: 7400 is the quad NAND, 7404 the hex inverter.',
+    },
+  ] },
+
+  { kind: 'exercises', title: 'Exercises', sets: [
+    {
+      level: 'L1',
+      questions: [
+        {
+          q: 'Evaluate the four XOR identities $x ⊕ 0$, $x ⊕ 1$, $x ⊕ x$, $x ⊕ x\'$ at $x = 0$ and $x = 1$, then fold the chain $0 ⊕ 1 ⊕ 1 ⊕ 0 ⊕ 1$ with them, checking against the odd-count rule.',
+          solution: [
+            'Take the identities at both values: at $x = 0$ they give 0, 1, 0, 1; at $x = 1$ they give 1, 0, 0, 1.',
+            'So, read them as rules: $x ⊕ 0 = x$ passes through, $x ⊕ 1 = x\'$ flips, $x ⊕ x = 0$ annihilates equal bits, $x ⊕ x\' = 1$ certifies complements.',
+            'Now, fold left to right: $0 ⊕ 1 = 1$ (flip), $1 ⊕ 1 = 0$ (annihilate), $0 ⊕ 0 = 0$ (pass), $0 ⊕ 1 = 1$ (flip).',
+            'Check by counting: three 1s — odd — and the parity rule, pinned for $a ⊕ b ⊕ c$ and extended by these identities, sends odd counts to 1.',
+            'Hence $0 ⊕ 1 ⊕ 1 ⊕ 0 ⊕ 1 = 1$, each step one of the four identities.',
+          ],
+          answer: '$0 ⊕ 1 ⊕ 1 ⊕ 0 ⊕ 1 = 1$ — three ones, an odd count.',
+          figures: [
+            {
+              caption: 'The four XOR identities as two-row checks (left): 0 passes x, 1 flips it, x cancels itself, x prime pins the output to 1 — the controlled inverter beneath. The parity grid (right): a ⊕ b ⊕ c over all eight rows, 1 exactly on the highlighted odd rows — the odd-count rule this exercise folds by hand.',
+              svg: dld24XorIdentitySvg(),
+            },
+          ],
+        },
+      ],
+    },
+    {
+      level: 'L2',
+      questions: [
+        {
+          q: 'The four-NAND XOR construction runs $n_1 = \\mathrm{NAND}(a, b)$, $n_2 = \\mathrm{NAND}(a, n_1)$, $n_3 = \\mathrm{NAND}(n_1, b)$, $out = \\mathrm{NAND}(n_2, n_3)$. Evaluate all four signals on each input row and confirm it pins XOR\'s column [0, 1, 1, 0].',
+          solution: [
+            'Take the wiring: four NANDs, nothing else — $n_1$ reads $a$, $b$; $n_2$ reads $a$, $n_1$; $n_3$ reads $n_1$, $b$; the final gate reads $n_2$, $n_3$.',
+            'Now, row 00: $n_1 = (0 · 0)\' = 1$, $n_2 = (0 · 1)\' = 1$, $n_3 = (1 · 0)\' = 1$, so $out = (1 · 1)\' = 0 = 0 ⊕ 0$.',
+            'So, row 01: $n_1 = (0 · 1)\' = 1$, $n_2 = (0 · 1)\' = 1$, $n_3 = (1 · 1)\' = 0$, so $out = (1 · 0)\' = 1 = 0 ⊕ 1$.',
+            'Now, row 10: $n_1 = (1 · 0)\' = 1$, $n_2 = (1 · 1)\' = 0$, $n_3 = (1 · 0)\' = 1$, so $out = (0 · 1)\' = 1 = 1 ⊕ 0$.',
+            'Check row 11: $n_1 = (1 · 1)\' = 0$, $n_2 = (1 · 0)\' = 1$, $n_3 = (0 · 1)\' = 1$, so $out = (1 · 1)\' = 0 = 1 ⊕ 1$.',
+            'Hence the output column is [0, 1, 1, 0] — XOR\'s pinned column, engine-verified, from four gates of one family.',
+          ],
+          answer: '$out = a ⊕ b$: the four-NAND chain produces [0, 1, 1, 0] over rows 00, 01, 10, 11 — the XOR column exactly.',
+          figures: [
+            {
+              caption: 'The four-NAND XOR with signal annotations: gates G1–G4 chained as $n_1 = \\mathrm{NAND}(a,b)$, $n_2 = \\mathrm{NAND}(a,n_1)$, $n_3 = \\mathrm{NAND}(n_1,b)$, $out = \\mathrm{NAND}(n_2,n_3)$, with the truth annotation and row-11 check beneath.',
+              svg: dld24XorNandSvg(),
+            },
+          ],
+        },
+        {
+          q: 'Price $F = xy + x\'z$ twice: as the direct SOP network in mixed gate symbols, and as a pure-NAND network from the standard constructions (NOT = 1 NAND, AND = 2, OR = 3). State both counts and the moral.',
+          solution: [
+            'Take the SOP reading: one inverter for $x\'$, one AND per term, one OR to sum them — 4 gates (1 inverter + 2 AND + 1 OR).',
+            'So, convert symbol by symbol: the inverter is one NAND with tied inputs; each AND is a NAND plus a self-inverting NAND, 2 apiece; the OR is the 3-gate construction.',
+            'Now, tally: 1 (for $x\'$) + 2 (for $xy$) + 2 (for $x\'z$) + 3 (final OR) = 8 NAND gates.',
+            'Check against the engine\'s census: the same network prices at 8 — one counting scheme, honestly labeled, since cleverer rewrites can shift it.',
+            'Hence 4 mixed symbols become 8 single-family gates — a premium chapter 3\'s minimization trims.',
+          ],
+          answer: 'Mixed symbols: 4 gates (1 inverter + 2 AND + 1 OR); pure NAND: 8 (1 + 2 + 2 + 3).',
+        },
+      ],
+    },
+    {
+      level: 'L3',
+      questions: [
+        {
+          q: 'Tabulate the three families\' typical H and L levels with supplies and series examples, compute each typical H–L gap, rank the margins, and explain ECL\'s trade.',
+          solution: [
+            'Take the typicals as pinned: TTL 3.5 V and 0.2 V at Vcc = 5 V; ECL −0.8 V and −1.6 V on negative rails; CMOS VDD and 0 V, VDD from 3 V to 15 V.',
+            'So, compute the gaps: TTL $3.5 − 0.2 = 3.3$ V; ECL $−0.8 − (−1.6) = 0.8$ V; CMOS $\\mathit{VDD} − 0 = \\mathit{VDD}$, from 3 V to 15 V.',
+            'Now, rank: CMOS at 5 V or more is widest, TTL\'s 3.3 V the workhorse middle, ECL\'s 0.8 V the narrowest.',
+            'Check the trade: ECL keeps its transistors unsaturated — hence fastest — while its levels crowd within 0.8 V, demanding careful interconnects; CMOS spends its supply range on margins and near-zero static power, winning density.',
+            'Hence the trade census — ECL for speed, CMOS for density and low power, TTL the workhorse middle — with chapter 1\'s noise margins the reason the gap matters.',
+          ],
+          answer: 'Gaps: TTL 3.3 V, ECL 0.8 V, CMOS = VDD (3–15 V) — CMOS widest, TTL middle, ECL narrowest; ECL sells margin to buy speed.',
+          figures: [
+            {
+              caption: 'The three families\' typical levels on a shared −2 V to +6 V axis: TTL 0 → 3.5 V (H) and 0 → 0.2 V (L) at Vcc = 5 V; ECL left of zero to −0.8 V and −1.6 V on negative rails; CMOS\'s H the VDD band 3–15 V, clipped at the axis edge; L = 0 V.',
+              svg: dld24IcSvg(),
+            },
+          ],
+        },
+        {
+          q: 'A device outputs H whenever at least one input is H. Show that positive logic (H = 1, L = 0) reads it as an OR while negative logic (H = 0, L = 1) reads the same device as an AND — the mirror of the lesson\'s pairing — verifying one physical pair under both.',
+          solution: [
+            'Take the level table: output H on the physical rows (H, H), (H, L) and (L, H), and L only on (L, L).',
+            'So, under positive logic the named column over 00, 01, 10, 11 is [0, 1, 1, 1] — OR.',
+            'Now, rename for negative logic: named row 00 is the physical (H, H), output H → 0; rows 01, 10 are (H, L), (L, H), still H → 0; row 11 is (L, L), output L → 1. The column is [0, 0, 0, 1] — AND.',
+            'Check the pair (H, L): positive logic reads (1, 0), output 1 = OR(1, 0) ✓; negative logic reads (0, 1), output 0 = AND(0, 1) ✓ — one device, two operators.',
+            'Hence the mirror pairing: a positive-logic OR is a negative-logic AND, as De Morgan\'s $(x + y)\' = x\'y\'$ predicts when every name flips.',
+          ],
+          answer: 'Positive logic reads it as OR, [0, 1, 1, 1]; negative logic reads the same device as AND, [0, 0, 0, 1] — the mirror pairing.',
+        },
+      ],
+    },
+  ] },
+]
+
+// ==================== SEAT 2.R ====================
+
+// ----- part-dld2R-a.ts -----
+// part-dld2R-a.ts — CS RUN 19 swarm, seat 2.R 'Unit 2 Completion Review', chunk a.
+// FIRST THIRD: the opening frame; the unit arc in one walk (with the mega-map
+// figure); Cross-Seat Map I: the algebra chain — P4(b) -> T5 -> the complement
+// of F1 = x'yz' + x'y'z — with Illustration 1 recomputing the chain cold, and
+// the recap terms. Every number below is pinned in pins-dld2.txt or derived
+// from it in one step; no quiz, no exercises (they live in part c).
+
+function dld2RMegaSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const seats = [
+    { x: 11, tag: 'SEAT 2.1', title: 'The Axioms', kw: ['postulates P1-P6', 'NOT·AND·OR order', '2^(2^n) census'] },
+    { x: 147, tag: 'SEAT 2.2', title: 'The Theorems', kw: ['ladder T1-T6', 'duality mirror', 'De Morgan T5'] },
+    { x: 283, tag: 'SEAT 2.3', title: 'The Forms', kw: ['minterms m_i', 'maxterms M_i', 'Sigma/Pi lists'] },
+    { x: 419, tag: 'SEAT 2.4', title: 'The Gates', kw: ['16 functions', 'NAND/NOR logic', 'TTL ECL CMOS'] },
+  ]
+  const flows = [
+    { a: 125, b: 147, l1: 'postulates prove', l2: 'the theorem ladder' },
+    { a: 261, b: 283, l1: 'De Morgan ties', l2: "m_i to M_i'" },
+    { a: 397, b: 419, l1: 'Sigma-lists price', l2: 'the gate networks' },
+    { a: 533, b: 555, l1: 'K-maps eat', l2: 'Sigma-lists' },
+  ]
+  const p: string[] = []
+  p.push(`<text x="14" y="25" font-size="13.5" font-weight="700" fill="${ink}" ${halo}>Unit 2 in one walk — four seats, one spine</text>`)
+  p.push(`<text x="668" y="25" font-size="12" font-weight="600" fill="${success}" text-anchor="end" ${halo}>every link engine-pinned</text>`)
+  for (const s of seats) {
+    const cx = s.x + 57
+    p.push(`<rect x="${s.x}" y="44" width="114" height="104" rx="8" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.3"/>`)
+    p.push(`<text x="${cx}" y="63" font-size="12" font-weight="700" fill="${accent}" text-anchor="middle" ${halo}>${s.tag}</text>`)
+    p.push(`<text x="${cx}" y="83" font-size="13.5" font-weight="700" fill="${ink}" text-anchor="middle" ${halo}>${s.title}</text>`)
+    for (let i = 0; i < 3; i++) p.push(`<text x="${cx}" y="${103 + i * 18}" font-size="12" fill="${ink}" text-anchor="middle" ${halo}>${s.kw[i]}</text>`)
+  }
+  p.push(`<rect x="555" y="44" width="114" height="104" rx="8" fill="${accent2}" fill-opacity="0.12" stroke="${accent2}" stroke-width="1.3" stroke-dasharray="6 3"/>`)
+  p.push(`<text x="612" y="63" font-size="12" font-weight="700" fill="${accent2}" text-anchor="middle" ${halo}>CHAPTER 3</text>`)
+  p.push(`<text x="612" y="83" font-size="13.5" font-weight="700" fill="${ink}" text-anchor="middle" ${halo}>Minimization</text>`)
+  const kw3 = ['Karnaugh maps', 'consensus by eye', 'fewest literals']
+  for (let i = 0; i < 3; i++) p.push(`<text x="612" y="${103 + i * 18}" font-size="12" fill="${ink}" text-anchor="middle" ${halo}>${kw3[i]}</text>`)
+  for (let f = 0; f < flows.length; f++) {
+    const g = flows[f]
+    const col = f === flows.length - 1 ? accent2 : accent
+    p.push(`<line x1="${g.a + 2}" y1="96" x2="${g.b - 8}" y2="96" stroke="${col}" stroke-width="1.6"/>`)
+    p.push(`<polygon points="${g.b - 8},92.6 ${g.b - 8},99.4 ${g.b - 1.5},96" fill="${col}"/>`)
+    const c = (g.a + g.b) / 2
+    p.push(`<line x1="${c}" y1="104" x2="${c}" y2="165" stroke="${muted}" stroke-width="1" stroke-dasharray="2 3"/>`)
+    p.push(`<text x="${c}" y="178" font-size="12" fill="${ink}" text-anchor="middle" ${halo}>${g.l1}</text>`)
+    p.push(`<text x="${c}" y="193" font-size="12" fill="${ink}" text-anchor="middle" ${halo}>${g.l2}</text>`)
+  }
+  p.push(`<path d="M 204 150 C 204 252, 476 252, 476 150" fill="none" stroke="${accent2}" stroke-width="1.6" stroke-dasharray="7 4"/>`)
+  p.push(`<circle cx="204" cy="152" r="3" fill="${accent2}"/>`)
+  p.push(`<polygon points="471.5,162 480.5,162 476,149" fill="${accent2}"/>`)
+  p.push(`<text x="340" y="243" font-size="12" font-weight="600" fill="${accent2}" text-anchor="middle" ${halo}>De Morgan rides the bubbles</text>`)
+  p.push(`<text x="14" y="268" font-size="12" fill="${muted}" ${halo}>Solid arrows carry each seat's gift to the next; the dashed arc is the unit's deepest shortcut:</text>`)
+  p.push(`<text x="14" y="285" font-size="12" fill="${muted}" ${halo}>T5's (xy)' = x' + y' is the engine inside every NAND bubble — and the K-maps of chapter 3 eat the Sigma-lists.</text>`)
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-label="The Unit 2 mega-map: four seat boxes left to right — 2.1 The Axioms with postulates P1-P6, NOT-AND-OR order and the 2^(2^n) census; 2.2 The Theorems with ladder T1-T6, the duality mirror and De Morgan T5; 2.3 The Forms with minterms m_i, maxterms M_i and Sigma/Pi lists; 2.4 The Gates with the 16 functions, NAND/NOR logic and the TTL ECL CMOS families — with arrows labeled postulates prove the theorem ladder, De Morgan ties m_i to M_i', Sigma-lists price the gate networks, and K-maps eat Sigma-lists into a dashed Chapter 3 Minimization box, plus a dashed arc from seat 2.2 to seat 2.4 labeled De Morgan rides the bubbles." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+}
+
+export const blocks2Ra: Block[] = [
+  { kind: 'heading', text: '2.R Unit 2 Completion Review' },
+
+  {
+    kind: 'para',
+    text: "Chapter 1 closed with a promissory note — representation was the rehearsal, and the performance would begin when two levels learned to reason — and Unit 2 paid it across four seats, from algebra's postulates to silicon's catalogs. Seat 2.1 wrote the law: Huntington's postulates on $B = \\{0, 1\\}$, both distributive laws included, and the precedence discipline that gives every unparenthesized expression exactly one reading. Seat 2.2 built the craft that law licenses — a six-rung theorem ladder, the duality mirror, De Morgan's bar-crossing pair, and the simplifiers that turn algebra into savings. Seat 2.3 coined the vocabulary — minterms, maxterms, Σ-lists and Π-lists, the canonical spellings every truth table wears. Seat 2.4 delivered the physics: sixteen two-variable functions, the gate columns that realize them, NAND and NOR universality, and the TTL, ECL and CMOS families that ship the algebra as numbered parts. The unit's plot in one line — the postulates license the algebra, the theorems are the craft, the canonical forms are the vocabulary, the gates are the physics — and this review walks that plot once before it audits it.",
+  },
+
+  { kind: 'heading', text: 'The Unit Arc in One Walk' },
+
+  {
+    kind: 'para',
+    text: "The first movement runs from law to craft. Seat 2.1 asked what Boolean algebra stands on and answered with six postulates — closure, identity, commutativity, the distributive pair, complement, and the existence of two distinct elements — asserting nothing the engine did not pin on $B = \\{0, 1\\}$, and counting the landscape with the census $2^{2^n}$: 16 functions of two variables, 256 of three, 65,536 of four. Seat 2.2 spent that license. Every rung of the ladder — idempotence T1, domination T2, involution T3, associativity T4, De Morgan T5, absorption T6 — was derived from the postulates alone, with perfect induction standing guard: on a two-element domain, checking every row of the table is a complete proof, not a spot check. Above the ladder hung the duality principle, promising every theorem a mirror twin for one proof's price, and beside it worked the simplifiers — $x + x'y = x + y$ collapsing 3 literals to 2, the consensus theorem $xy + x'z + yz = xy + x'z$ collapsing 6 to 4 — that chapter 3 will industrialize into map methods.",
+  },
+
+  {
+    kind: 'para',
+    text: "The second movement turns craft into vocabulary. Seat 2.3 named the two canonical spellings a function wears: the minterm sum, each product term true on exactly one row with variables unprimed where the row's bit is 1, and the maxterm product, each sum factor false on exactly one row with variables unprimed where the bit is 0. The bridge $m_i = M_i'$ — engine-checked on all 64 three-variable pairs — is De Morgan wearing canonical clothes, and it lets one function be named by its ones or by its zeros: $F = \\Sigma(1,3,5)$ is equally $F = \\Pi(0,2,4,6,7)$, and complementing $F$ reduces to swapping the lists. The seat was equally honest about price. The standard form $xy + x'z$ carries 4 literals in 3 gate terms; blown up canonically the same function demands 12 literals, four ANDs and an OR. And the dual $(x+y)(x'+z)$ — which reads 0 at row 001 where $G$ reads 1 — stands as the seat's warning that a tidy product of sums is not automatically a POS of your function.",
+  },
+
+  {
+    kind: 'para',
+    text: "The final movement is physics. Seat 2.4 counted the sixteen two-variable functions — two constants, two transfers, two complements, ten binary-operator functions — and matched the useful ones to gate columns: AND $[0,0,0,1]$, OR $[0,1,1,1]$, NAND $[1,1,1,0]$, NOR $[1,0,0,0]$, XOR $[0,1,1,0]$, XNOR $[1,0,0,1]$. Universality crowned NAND and NOR: NOT costs one gate, AND two, OR three, the 4-NAND construction delivers XOR, and the 8-NAND census of $xy + x'z$ re-wired a standard form wholesale. XOR collected its identity set — $x \\oplus 0 = x$, $x \\oplus 1 = x'$, $x \\oplus x = 0$, $x \\oplus x' = 1$ — and cascaded into the parity law, $a \\oplus b \\oplus c = 1$ exactly when the ones count odd. Then the IC families priced the physics in typicals — TTL's 3.5 V high and 0.2 V low at Vcc = 5 V, ECL's −0.8 V, CMOS riding VDD from 3 V to 15 V. But the arc's real plot is the contributions: seat 2.2's De Morgan is the engine inside seat 2.4's NAND bubbles, and seat 2.3's Σ-lists are exactly what chapter 3's Karnaugh maps will eat. One frame holds the whole walk:",
+  },
+
+  {
+    kind: 'figure',
+    caption: "The Unit 2 mega-map: the four seats left to right — 2.1 The Axioms, 2.2 The Theorems, 2.3 The Forms, 2.4 The Gates — each carrying its keyword contributions; the solid arrows are labeled with what flows between seats, the dashed arc carries De Morgan from seat 2.2 into seat 2.4's NAND bubbles, and the final arrow hands the Σ-lists to chapter 3's minimization, where Karnaugh maps eat them.",
+    svg: dld2RMegaSvg(),
+  },
+
+  {
+    kind: 'para',
+    text: "The map's order is not decoration — each seat borrows from its predecessors and lends to its successors, and the review keeps pulling those seams taut. The postulates of 2.1 are the license every later proof cites; De Morgan from 2.2 is what lets 2.3 read one table two ways, by its ones as a Σ-list or by its zeros as a Π-list; the literal counts of 2.3 are what price 2.4's gate networks, four literals against twelve. Even the census numbers chain: 2.1's $2^{2^n}$ counted the sixteen two-variable functions that 2.4's census then classified, and the 256 three-variable functions that 2.3's minterm dictionary must be ready to name. When the self-test arrives at the unit's end, test the connections first — the seams are where the marks leak.",
+  },
+
+  { kind: 'heading', text: 'The Cross-Seat Map I: The Algebra Chain' },
+
+  {
+    kind: 'para',
+    text: "A completion review in this house does not recite seats in isolation; it walks chains across them, because understanding lives in the seams. The first chain is pure algebra — one postulate, one theorem, one construction, each feeding the next, every link engine-pinned. The postulate is P4(b), the distributive mirror; the theorem is T5, De Morgan's pair; the construction is the complement of seat 2.2's witness $F_1 = x'yz' + x'y'z$. And the chain closes into a loop: the postulate that opens it also compresses its final answer. Walk it slowly once here — then rebuild it from memory in Illustration 1, because a chain you can recompute cold is a chain you own.",
+  },
+
+  {
+    kind: 'para',
+    text: "Begin at the postulate. P4(a) is the distributive law ordinary algebra also owns, $x(y+z) = xy + xz$; P4(b) is the one it does not: $x + yz = (x+y)(x+z)$. Try the mirror in arithmetic — $1 + 2 \\times 3 = 7$ while $(1+2)(1+3) = 12$ — and it collapses; try it on $B = \\{0,1\\}$, row by row, and it holds, pinned True by the engine. The mirror matters downstream because it certifies OR and AND as genuine peers, each distributing over the other — which is why product-of-sums shapes are first-class citizens of this algebra rather than awkward guests. A sum can always be refactored into a product of sums, and a product of sums sharing a literal can always collapse back: $(x+y)(x+z) = x + yz$. File that collapse away; it returns at the chain's end to close the loop.",
+  },
+
+  {
+    kind: 'para',
+    text: "Climb to the theorem. T5 is De Morgan's pair, $(x+y)' = x'y'$ and $(xy)' = x' + y'$: the complement of a sum is the product of the complements, and the complement of a product is the sum of the complements. When a bar crosses an operator the operator swaps, and every literal beneath it flips. The three-variable forms ride associativity T4 up from the pair — $(A+B+C)' = ((A+B)+C)' = (A+B)'C' = A'B'C'$, with the dual $(ABC)' = A'+B'+C'$ — and both are pinned True on all 8 rows. The pair's two directions are also the two halves of seat 2.3's bridge: $m_i' = M_i$ is the product form running on a minterm, $M_i' = m_i$ is the sum form running on a maxterm, so the theorem about to complement $F_1$ is the very glue holding Σ and Π together. One law, three costumes — bar-crosser, operator-swap, bridge-builder.",
+  },
+
+  {
+    kind: 'para',
+    text: "Arrive at the construction. Seat 2.2's witness is $F_1 = x'yz' + x'y'z$, column $[0, 1, 1, 0, 0, 0, 0, 0]$ down the rows $xyz = 000$ to $111$ — ones at rows 1 and 2, exactly where $x = 0$ and precisely one of $y, z$ is 1. Complementing a function offers two routes, and the unit insists both be owned. Route (i) flips the column value by value and predicts $[1, 0, 0, 1, 1, 1, 1, 1]$; route (ii) pushes the bar through the formula with De Morgan alone. The derivation below runs route (ii) move by move — watch the shapes trade places as the bar descends, a sum of products going in and a product of sums coming out — and the engine has already pinned that the two routes agree on all 8 rows: two computations, one function, no drift. Seat 2.3's vocabulary even names the outcome, for the factors are maxterms $M_1$ and $M_2$, so $F_1' = \\Pi(1,2)$ — a reading the forms chain will cash two sections from now.",
+  },
+
+  {
+    kind: 'derivation',
+    title: "The bar crosses F1 — route (ii), move by move",
+    statement: "Complement $F_1 = x'yz' + x'y'z$ with De Morgan's theorems alone, starting from the whole expression under a single bar.",
+    steps: [
+      { label: "T5(a) — split the sum", formula: "(x'yz' + x'y'z)' = (x'yz')' \\cdot (x'y'z)'", explanation: "The complement of a sum is the product of the complements — one factor per term, and the SOP shape has already become a POS shape before any literal is touched." },
+      { label: "De Morgan inside each product", formula: "(x'yz')' = x'' + y' + z'' \\qquad (x'y'z)' = x'' + y'' + z'", explanation: "The three-variable form $(ABC)' = A'+B'+C'$, itself built from T5 and associativity, flips every literal as the bar passes; double bars stand where a literal was already primed." },
+      { label: "T3 — clear the double bars", formula: "x'' = x, \\quad y'' = y, \\quad z'' = z", explanation: "Involution returns each twice-complemented literal to itself — which is why a literal that was primed under the bar comes out plain, not primed again." },
+    ],
+    result: "$F_1' = (x+y'+z)(x+y+z')$ — a product of sums, engine-pinned equal to the flipped column $[1, 0, 0, 1, 1, 1, 1, 1]$ on all 8 rows.",
+  },
+
+  {
+    kind: 'para',
+    text: "Then verify at the rows, because a chain you cannot check is a chain you do not yet own. The flip promises 1 at row 000 — $F_1$'s column opens with 0 — and the product delivers: at $(x, y, z) = (0, 0, 0)$ it reads $(0+1+0)(0+0+1) = 1 \\cdot 1 = 1$. The flip promises 0 at row 001 — one of $F_1$'s own rows — and the product delivers again: at $(0, 0, 1)$ it reads $(0+1+1)(0+0+0) = 1 \\cdot 0 = 0$, the second factor killing the product exactly where the minterm $x'y'z$ fires. Two rows audited by hand, eight pinned by the engine, one answer: postulate, theorem, and construction in agreement — and the same audit, run cold and from memory, is Illustration 1's job.",
+  },
+
+  {
+    kind: 'callout',
+    tone: 'warn',
+    title: "The half-crossed bar — the chain's classic trap",
+    text: "The chain's most common failure is a bar that only half crosses. Hasty hands write $(x'yz')' = x' + y' + z'$ — operators swapped, literals spared — but that is the dual move, not the complement: it disagrees with the true $x + y' + z$ exactly where $y = 1$ and $z = 0$, and it would flip $F_1'$ at rows 010 and 110, where the engine would catch it instantly. The rule the chain enforces: every literal flips as the bar passes, and T3 is what turns $x''$ back into $x$ — primed-in comes plain-out, never primed-again. Seat 2.2 boxed this rule as 'the bar must cross every literal'; the review repeats it because examinations bet on it.",
+  },
+
+  {
+    kind: 'example',
+    title: "Illustration 1. Recompute the chain cold: complement F1 = x'yz' + x'y'z by De Morgan alone, then audit the rows where F1 is 1",
+    steps: [
+      "Take the witness $F_1 = x'yz' + x'y'z$ and put the whole expression under one bar, $F_1' = (x'yz' + x'y'z)'$ — no truth table, no column flip, algebra only, exactly as the chain prescribes.",
+      "So, split the sum with T5(a), $(A+B)' = A'B'$: $F_1' = (x'yz')'(x'y'z)'$ — the complement of a sum is now a product of complements, the shape-trade the chain promised.",
+      "Now, cross each product with the three-variable form $(ABC)' = A'+B'+C'$: $(x'yz')' = x'' + y' + z''$ and $(x'y'z)' = x'' + y'' + z'$, double bars standing where the literals were already primed.",
+      "Check the double bars with T3, $(x')' = x$: $x'' = x$, $y'' = y$ and $z'' = z$, so the factors read $x + y' + z$ and $x + y + z'$ — and note what T3 did, for it is the step hasty hands skip: a literal already primed under the bar comes back plain, so the first factor opens with $x$, never $x'$.",
+      "Hence $F_1' = (x+y'+z)(x+y+z')$ — and now audit at rows 001 and 010, the two rows where $F_1 = 1$: the complement must read 0 at both, or the algebra has drifted.",
+      "Check row 001, $(x, y, z) = (0, 0, 1)$: the factors give $(0+1+1)(0+0+0) = 1 \\cdot 0 = 0$ — killed by the second factor, exactly where the minterm $x'y'z$ fires.",
+      "Check row 010, $(0, 1, 0)$: the first factor reads $(0+0+0) = 0$, because $y = 1$ forces $y' = 0$, so the product is 0 without the second factor mattering — the minterm $x'yz'$ fires here, and the complement goes silent.",
+      "Hence the chain holds cold: $F_1' = (x+y'+z)(x+y+z')$, matching the flipped column $[1, 0, 0, 1, 1, 1, 1, 1]$ on all 8 rows — engine-pinned, and identical to what route (i) delivers by flipping values.",
+    ],
+    answer: "$F_1' = (x+y'+z)(x+y+z')$ — the De Morgan complement, reading 0 at rows 001 and 010 exactly as the flipped column $[1, 0, 0, 1, 1, 1, 1, 1]$ demands.",
+  },
+
+  {
+    kind: 'callout',
+    tone: 'insight',
+    title: "The chain closes: P4(b) collapses its own answer",
+    text: "The loop promised at the chain's opening: $F_1' = (x+y'+z)(x+y+z')$ is a product of sums whose two factors share the literal $x$, and shared-literal products of sums are exactly what P4(b) collapses. Run the postulate right-to-left, $(x+A)(x+B) = x + AB$: the factors merge to $x + (y'+z)(y+z')$, the inner product spreads to $y'z' + yz$, and $F_1'$ stands re-spelled as $x + y'z' + yz$ — 6 literals down to 5, the opening postulate compressing the chain's own result. The residue $y'z' + yz$ is the equality pattern of $y$ and $z$ — seat 2.4's XNOR column $[1,0,0,1]$ — and dually $F_1$ itself factors as $x'(yz' + y'z) = x' \\cdot (y \\oplus z)$, seat 2.4's XOR. The algebra chain ends exactly where the physics chain begins.",
+  },
+
+  {
+    kind: 'terms',
+    items: [
+      { term: 'postulate', def: "A founding law accepted without proof, because an axiomatic system must start somewhere. Huntington's six license closure, identity, commutativity, both distributives and complement on $B = \\{0, 1\\}$; everything else in the unit was derived from them, never assumed beside them." },
+      { term: 'duality', def: "The algebra's mirror symmetry: exchange every $+$ with $\\cdot$ and every 0 with 1 in a true statement, and the result is true again. It delivered each ladder theorem as an (a)/(b) pair for one proof's price — but it is not complementation, because a dual spares every literal while a complement must cross every one." },
+      { term: 'minterm', def: "A product term in which every variable appears exactly once, true on exactly one row of the table: row $i$'s minterm $m_i$ carries each variable unprimed where that row's bit is 1. A canonical SOP is a sum of minterms, so $\\Sigma(1,3,5)$ is shorthand for $m_1 + m_3 + m_5$." },
+      { term: 'maxterm', def: "A sum term in which every variable appears exactly once, false on exactly one row: row $i$'s maxterm $M_i$ carries each variable unprimed where the bit is 0. A canonical POS is a product of maxterms, and the bridge $m_i = M_i'$ — all 64 checks — is De Morgan restated in canonical vocabulary." },
+      { term: 'universal gate', def: "A single gate type from which every Boolean function can be built. NAND qualifies — NOT costs 1 NAND, AND costs 2, OR costs 3, XOR takes 4 — and NOR mirrors the construction; the 8-NAND census of $xy + x'z$ is the receipt for a standard form re-wired wholesale." },
+    ],
+  },
+
+  {
+    kind: 'para',
+    text: "One chain down, two to go. The forms chain runs $\\Sigma(1,3,5)$ through both canonical spellings, expands $G = xy + x'z$ to $\\Sigma(1,3,6,7)$, and prices the standard form against the canonical; the physics chain rides XOR from the sixteen-function census through the parity law and on into the IC typicals. Both walks follow, and behind them wait the honest edges — what this unit never claimed — the whole-unit skill inventory, and the self-test, where one function rides every seat's machinery in turn. Carry the five terms above into all of it: they are the unit's working vocabulary, and nothing that follows will pause to re-teach them.",
+  },
+]
+
+// ----- part-dld2R-b.ts -----
+function dld2RFloorsSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', warn = '#d97706', success = '#059669', danger = '#dc2626'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const item = (x: number, y: number, mark: string, markColor: string, main: string, sub: string) =>
+    `<text x="${x}" y="${y}" font-size="13" font-weight="700" fill="${markColor}" ${halo}>${mark}</text>` +
+    `<text x="${x + 16}" y="${y}" font-size="13" font-weight="600" fill="${ink}" ${halo}>${main}</text>` +
+    `<text x="${x + 16}" y="${y + 17}" font-size="12" font-weight="400" fill="${muted}" ${halo}>${sub}</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="The honest floors of Unit 2 as two ledgers. Left, verified outright: every identity by perfect induction on every row, the m_i equals M_i prime bridge on all 64 checks, the 4-NAND XOR on all 4 rows, the parity law on all 8 rows, and the cost census of 4 versus 12 literals. Right, named but not climbed: Karnaugh maps and multi-level optimization belong to chapter 3, gate delays and timing to chapter 3 and beyond, implication and inhibition are logic without silicon, and the physics beneath the IC typicals remains datasheet guarantees rather than derived laws." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="${ink}" ${halo}>The honest floors of Unit 2 — two ledgers, filed side by side</text>
+  <rect x="18" y="40" width="314" height="266" rx="8" fill="${success}" fill-opacity="0.10" stroke="${success}" stroke-width="1.5"/>
+  <text x="175" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="${success}" ${halo}>VERIFIED OUTRIGHT</text>
+  <line x1="34" y1="76" x2="316" y2="76" stroke="${success}" stroke-width="1" stroke-opacity="0.5"/>
+  ${item(36, 100, '✓', success, 'every identity, every row', 'perfect induction: P4(b), T5, consensus')}
+  ${item(36, 142, '✓', success, "m_i = M_i' on all 64 checks", 'every minterm–maxterm pair, i = 0…7')}
+  ${item(36, 184, '✓', success, 'the 4-NAND XOR, all 4 rows', 'engine-checked 4-gate construction')}
+  ${item(36, 226, '✓', success, 'parity a XOR b XOR c = 1 on odd rows', 'engine-checked on all 8 rows of abc')}
+  ${item(36, 268, '✓', success, 'cost census: 4 vs 12 literals', 'G: 3 gate terms vs 4 AND + 1 OR')}
+  <rect x="348" y="40" width="314" height="266" rx="8" fill="${warn}" fill-opacity="0.10" stroke="${warn}" stroke-width="1.5"/>
+  <text x="505" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="${warn}" ${halo}>NAMED, NOT CLIMBED</text>
+  <line x1="364" y1="76" x2="646" y2="76" stroke="${warn}" stroke-width="1" stroke-opacity="0.5"/>
+  ${item(366, 100, '→', warn, 'Karnaugh maps', 'systematic minimization → ch.3')}
+  ${item(366, 142, '→', warn, 'multi-level optimization', 'only two-level forms priced → ch.3')}
+  ${item(366, 184, '→', warn, 'gate delays and timing', 'the analog floor owns them → ch.3+')}
+  ${item(366, 226, '→', warn, 'implication and inhibition', 'named in the census — logic, not silicon')}
+  ${item(366, 268, '→', warn, 'the physics beneath the typicals', 'datasheet guarantees, not derived laws')}
+</svg>`
+}
+
+export const blocks2Rb: Block[] = [
+  { kind: 'heading', text: 'The Cross-Seat Map II: The Forms Chain' },
+
+  { kind: 'para', text: "The first chain followed a single identity through the algebra; the second follows a single column through the wardrobe. Seat 2.3's pinned witness $F$ carries the column $[0,1,0,1,0,1,0,0]$ over $xyz = 000\\ldots111$, and the forms machinery dresses that one column two ways at once. Read the ones — rows 1, 3, 5 — and the census dictionary names a minterm for each: $m_1 = x'y'z$, $m_3 = x'yz$, $m_5 = xy'z$, so $F = x'y'z + x'yz + xy'z = \\Sigma(1,3,5)$. Read the zeros — rows 0, 2, 4, 6, 7 — and the same dictionary names a maxterm for each, giving $F = \\Pi(0,2,4,6,7)$, one OR factor per silent row. The engine certified the two dresses equal on all eight rows, and nothing about the function changed in between: the column is the function, the forms are costumes, and the row-number dictionary is the dressing room." },
+
+  { kind: 'para', text: "The chain's second link runs the wardrobe in reverse — from economy dress back up to canonical. The standard form $G = xy + x'z$, the expression consensus left behind after trimming $xy + x'z + yz$, carries only 4 literals in 3 gate terms, because $xy$ drops $z$ and $x'z$ drops $y$. The expansion law re-inflates it at no cost to the column: multiply by $(z + z')$ and $(y + y')$ — both equal 1 by the complement law P5(a), so the multiplication changes nothing — then spread. Four full products result, each carrying all three variables, and each therefore a minterm that announces its own row:" },
+
+  { kind: 'equation', latex: "G = xy + x'z = xy(z + z') + x'z(y + y') = xyz + xyz' + x'yz + x'y'z = \\Sigma(1,3,6,7)", note: "The expansion law on the standard form: inserting the missing variables as (v + v') costs nothing — the engine pins G's column at [0,1,0,1,0,0,1,1] before and after — and the canonical dress prices at 12 literals in 4 AND gates plus 1 OR, against 4 literals and 3 gate terms for the standard form." },
+
+  { kind: 'para', text: "The third link is the complement, and it is what glues the two readings into one machinery. De Morgan on $G$ runs the bar across both operators at once: $G' = (xy + x'z)' = (xy)'(x'z)' = (x'+y')(x+z')$, engine-verified equal to $1 - G$ on all 8 rows. The tempting shortcut — dualizing into $(x+y)(x'+z)$ — fails the very next check: at row 001 the true $G$ reads 1 while the dual reads 0, so the dual is a different function, not a POS of $G$. The honest glue is elsewhere, in the bridge $m_i = M_i'$ that the engine checked on all 64 minterm–maxterm pairs: complementing a minterm yields the maxterm of the same index. Complementing a function flips its column, ones trade places with zeros, and so the two row lists trade places with each other —" },
+
+  { kind: 'equation', latex: "F = \\Sigma(1,3,5) = \\Pi(0,2,4,6,7) \\qquad\\Rightarrow\\qquad F' = \\Sigma(0,2,4,6,7) = \\Pi(1,3,5)", note: "The list-swap law on the witness: the one-list of F becomes the Π-list of F', and the zero-list of F becomes the Σ-list of F' — two canonical costumes for each of the two functions, all four readings engine-verified on the 8 rows." },
+
+  { kind: 'para', text: "Run the links together and seat 2.3 compresses to four moves on lists. Canonicalize: insert $(v + v')$, spread, collect. Complement: swap the lists — or run De Morgan term by term; the two routes meet at the same answer, which is precisely what the 64-check bridge certifies. Read a POS: go to the zero rows, never to the dual. Price: count literals and gate terms, and expect the canonical form to cost more — 12 against 4, four ANDs and an OR against two ANDs and an OR — because uniformity is a purchase, not a gift. Every exercise the seat posed was one of these four moves or a short chain of them, and chapter 3's maps are drawn directly from these lists, so the bookkeeping done here is the map method's front half." },
+
+  { kind: 'callout', tone: 'insight', title: 'One column, four moves', text: "The forms chain, one sentence per move: expand — $xy + x'z \\to \\Sigma(1,3,6,7)$ by inserting $(z+z')$ and $(y+y')$; complement — the lists swap, $\\Sigma(1,3,5)$ and $\\Pi(0,2,4,6,7)$ trading owners between $F$ and $F'$; read zeros for a POS — the dual $(x+y)(x'+z)$ is a different function, disqualified at row 001; price — 4 literals and 3 gate terms against 12 literals and 4 AND + 1 OR. Four moves, one column, and no algebra beyond what seat 2.2 already licensed." },
+
+  { kind: 'example', title: "Illustration 2. Read both canonical forms of a fresh column, cold.", steps: [
+    "Take a fresh witness $H$, given only by its column $[1,0,1,0,0,1,0,1]$ over $xyz = 000\\ldots111$ — no expression, no hint, exactly the way a truth table hands a function to an engineer.",
+    "So, read the ones: rows 0, 2, 5, 7 carry $H = 1$, and the census dictionary names each — $m_0 = x'y'z'$ on row 000, $m_2 = x'yz'$ on row 010, $m_5 = xy'z$ on row 101, $m_7 = xyz$ on row 111.",
+    "Hence the canonical SOP, one minterm per one-row: $H = \\Sigma(0,2,5,7) = x'y'z' + x'yz' + xy'z + xyz$ — four terms of three literals each, 12 in all.",
+    "Now, read the zeros: rows 1, 3, 4, 6 carry $H = 0$, and the mirror rule names each maxterm — a literal stands unprimed where the row's bit is 0 and primed where it is 1: $M_1 = x + y + z'$, $M_3 = x + y' + z'$, $M_4 = x' + y + z$, $M_6 = x' + y' + z$.",
+    "Hence the canonical POS, one maxterm per zero-row: $H = \\Pi(1,3,4,6) = (x+y+z')(x+y'+z')(x'+y+z)(x'+y'+z)$.",
+    "Check one row each way, as the engine would. Row 010 must read 1, and $m_2 = x'yz' = 1 \\cdot 1 \\cdot 1 = 1$ wakes — the only minterm that can, since each of the other three dies on some literal at 010. Row 001 must read 0, and $M_1 = x + y + z' = 0 + 0 + 0 = 0$ — one dead factor kills the whole product, exactly as the column demands.",
+  ], answer: "$H = \\Sigma(0,2,5,7) = x'y'z' + x'yz' + xy'z + xyz = \\Pi(1,3,4,6)$ — both canonical forms read off one column, with no algebra at all." },
+
+  { kind: 'para', text: "The Illustration cashes the bridge for free: the same column hands over the complement by list arithmetic alone — $H' = \\Sigma(1,3,4,6) = \\Pi(0,2,5,7)$. And nothing about $H$ was special: any of the 256 three-variable columns that seat 2.1's census counted submits to the same two readings, which is why the Σ/Π vocabulary, not any particular expression, is the seat's real product — one column, two canonical dresses, and the complement wearing the other's lists." },
+
+  { kind: 'heading', text: 'The Cross-Seat Map III: The Physics Chain' },
+
+  { kind: 'para', text: "The third chain runs from a census column to a powered chip. Seat 2.4's census of the sixteen two-variable functions — 2 constants, 2 transfers, 2 complements, 10 binary-operator functions — is a taxonomy of columns, and one column in it has been walking through the whole book: $[0,1,1,0]$, the XOR. Seat 2.1 pinned its algebraic spelling, $x'y + xy'$, equal on all 4 rows; seat 1.5 used it, before it ever had a gate's name, as the parity computer. The physics chain asks the manufacturer's question — which columns are worth silicon? — and the parts shelf answers with exactly eight operators: two unary (the buffer and the NOT) and six binary (AND, OR, NAND, NOR, XOR, XNOR). The census's remaining named inhabitants, the implication and inhibition pairs among them, stay what the census made them — well-defined columns on paper, unstocked." },
+
+  { kind: 'para', text: "Universality is what makes the shelf feel smaller than it is. NAND alone reproduces the whole inventory — NOT from 1 NAND, AND from 2, OR from 3, with the NOR mirror running the same trick in mirror image — and even the census's most interesting column costs only four gates: $n_1 = \\mathrm{NAND}(a,b)$, then $n_2 = \\mathrm{NAND}(a,n_1)$ and $n_3 = \\mathrm{NAND}(n_1,b)$, then $\\mathrm{out} = \\mathrm{NAND}(n_2,n_3)$, a construction the engine certified equal to $a \\oplus b$ on all 4 rows. Price the forms chain's own witness the same way and the NAND census for $F = xy + x'z$ reads 8 gates — one for the inverter, two for each AND, three for the OR. The two chains meet exactly here: a function that the previous section dressed in Σ and Π is now a bill of parts, and the bill is what a design lab actually pays." },
+
+  { kind: 'para', text: "The XOR identities — $x \\oplus 0 = x$, $x \\oplus 1 = x'$, $x \\oplus x = 0$, $x \\oplus x' = 1$, all four engine-verified — are what let XOR cascade, and the cascade is the parity law: $a \\oplus b \\oplus c = 1$ exactly on the rows carrying an odd number of ones, engine-checked on all 8 rows of $abc$ and true at any width. That closes a loop unit 1 opened: seat 1.5's parity bit — even parity computed as 1 on the 5 ones of the pinned byte 0x4F — was XOR work all along, one gate per bit position. And the discipline that keeps those gates' outputs readable is unit 1's electronics floor: the typical levels a family prints are the raw material of seat 1.7's noise-margin arithmetic, and the unit pinned them for all three families." },
+
+  { kind: 'table', caption: "The IC-family typicals as pinned in seat 2.4 — manufacturer's typical values, the raw inputs to seat 1.7's margin arithmetic.", head: ['family', 'logic-1 typical', 'logic-0 typical', 'series witness'], rows: [
+    ['TTL', 'H = 3.5 V', 'L = 0.2 V (at Vcc = 5 V)', '7400 quad 2-input NAND · 7404 hex inverter'],
+    ['ECL', 'H = −0.8 V', 'L = −1.6 V', '10000 series · 10102 quad 2-input NOR'],
+    ['CMOS', 'H = VDD', 'L = 0 V (VDD = 3–15 V)', '4000 series'],
+  ] },
+
+  { kind: 'para', text: "Two honesty notes complete the chain. First, the levels above are typicals — manufacturer's numbers, quoted rather than derived; seat 1.7's margins are computed from the guaranteed extremes, and the physics beneath both belongs to the analog shelf. Second, the census counted functions of abstract bits while the shelf sells voltages, and the translation between the two is the logic convention: positive logic reads the higher voltage as 1, negative logic reads it as 0, and the very same physical device is an AND gate in one convention and an OR gate in the other — the columns $[0,0,0,1]$ and $[0,1,1,1]$ are two readings of one piece of silicon. Census, shelf and convention together close the chain: what may be computed, what may be bought, and how the two are wired together." },
+
+  { kind: 'heading', text: 'The Honest Edges: What Unit 2 Did NOT Claim' },
+
+  { kind: 'callout', tone: 'warn', title: 'The audit question every completion review asks', text: "For each sentence a unit prints, ask: verified outright, or named with a signpost? Unit 2's ledger is sharp. Verified outright — every identity by perfect induction on every row, the $m_i = M_i'$ bridge on all 64 checks, the 4-NAND XOR on all rows, the parity law on 8 rows, the cost census of 4 against 12 literals. Named but not climbed — Karnaugh maps and multi-level optimization (chapter 3), gate delays and timing (chapter 3 and beyond), implication and inhibition (logic, not silicon), and the physics beneath the IC typicals (the analog shelf)." },
+
+  { kind: 'para', text: "The biggest unclaimed territory is minimization. Every simplification the unit performed was done by hand — absorption $x + xy = x$, the redundancy family $x + x'y = x + y$, consensus $xy + x'z + yz = xy + x'z$ — each applied because a pattern happened to be recognized, never because a procedure searched for it. Nothing in the unit establishes that the 4-literal $xy + x'z$ is the cheapest form of $G$; the engine verified it equal to its input and cheaper, but no systematic hunt for cheaper was ever conducted. That hunt is chapter 3's map method: the Karnaugh map takes the very Σ lists this unit built, lays them out so that combinable minterms sit adjacent, and turns list arithmetic into a visual search for the largest combinable blocks." },
+
+  { kind: 'para', text: "The second and third edges are edges of scope. The unit priced only two-level forms — SOP and POS, with literal counts and gate counts like 4 against 12 — and never touched multi-level optimization, the art of factoring circuits into deeper trees that trade delay for gates; that craft begins in chapter 3. And the unit said nothing about time: no gate delay was assigned, no path timed, no hazard named. Chapter 1's electronics floor owns the analog side — the typicals above are quoted, not derived — and the dynamics of real gates ride with chapter 3's combinational circuits and the sequential chapters beyond them. A unit that verified everything it printed still printed only part of the story; knowing which part is the reader's armor." },
+
+  { kind: 'para', text: "The fourth edge is inside the census itself. The sixteen-function census named implication and inhibition — four of its ten binary-operator functions — and then declined to stock them: no gate symbol, no IC series witness, no NAND construction. The parts shelf sells only the eight operators worth gates, the two unary and six binary of the physics chain; the other named columns remain legitimate functions, with algebra and truth tables of their own, useful in logic and in the theory of inference, but not silicon. Naming a function and building it are different claims, and the census made exactly the first — which is why the count of sixteen and the count of eight both stand in the pins, honestly different numbers for honestly different claims." },
+
+  { kind: 'para', text: "What the unit did claim, it verified outright, by perfect induction — every row, every time. The full ledger: the Huntington postulates and theorems T1–T6 checked row by row on $B = \\{0,1\\}$; the simplification family and consensus on all their rows; the $m_i = M_i'$ bridge on all 64 minterm–maxterm pairs; $G' = (x'+y')(x+z')$ equal to $1 - G$ on all 8 rows, with the dual $(x+y)(x'+z)$ refuted at row 001; all four XOR identities; the 4-NAND construction equal to XOR on all 4 rows; the parity law on all 8 rows; the cost census, 4 literals against 12. The figure files the two ledgers side by side — the green floor the unit stands on, and the amber signposts marking where the next chapters begin." },
+
+  { kind: 'figure', caption: "The honest floors of Unit 2, filed side by side: the green ledger lists what was verified outright — identities by perfect induction, the 64-check m_i = M_i' bridge, the 4-NAND XOR, the parity law on 8 rows, the 4-vs-12 cost census — and the amber ledger lists what was named with a signpost: Karnaugh maps and multi-level optimization for chapter 3, gate timing for chapter 3 and beyond, implication and inhibition unstocked, and the datasheet physics beneath the typicals.", svg: dld2RFloorsSvg() },
+
+  { kind: 'heading', text: 'The Whole-Unit Skill Inventory' },
+
+  { kind: 'para', text: "A review converts memory into inventory only if it can say exactly what the reader should now be able to do cold. The nine skills below are the unit's product: each was earned at a specific seat, each is certified by a pinned witness, and each is about to be spent by a later chapter without being re-taught. Treat the list as a checklist — any row you cannot perform on paper, without notes, in about a minute is a debt the next chapter will collect." },
+
+  { kind: 'list', marker: 'decimal', items: [
+    "Verify a postulate or identity by perfect induction — walk every row of the table and check the law at each. Earned in seat 2.1, where P4(b) $x + yz = (x+y)(x+z)$ and its siblings were confirmed row by row on $B = \\{0,1\\}$, and the census $2^{2^n}$ — 16, 256, 65,536 — counted what all the rows together can say.",
+    "Take a dual — swap $+$ with $\\cdot$ and 0 with 1, spare every literal, respect the parentheses. Earned in seat 2.2, where the twin identity $x(x'+y) = xy$ fell out of $x + x'y = x + y$ by the mirror alone.",
+    "Complement a function via De Morgan — break the bar across every operator and prime every literal. Earned in seat 2.2 on $F_1' = (x+y'+z)(x+y+z')$ and re-earned on $G' = (x'+y')(x+z')$, both engine-verified on all 8 rows.",
+    "Simplify by absorption and consensus — recognize $x + xy = x$ and $xy + x'z + yz = xy + x'z$ and strike the redundant term. Earned in seat 2.2, where the consensus craft took 6 literals down to 4 with nothing further removable.",
+    "Read Σ and Π off a truth table — ones name minterms, zeros name maxterms, one pass, no algebra. Earned in seat 2.3 on $F = \\Sigma(1,3,5) = \\Pi(0,2,4,6,7)$ and rehearsed cold on the fresh column of Illustration 2.",
+    "Expand a standard form to canonical — insert $(v + v')$ for each missing variable, spread, collect. Earned in seat 2.3, where $G = xy + x'z$ grew into $\\Sigma(1,3,6,7)$ at the pinned price of 4 literals becoming 12.",
+    "Construct NAND-universal networks — NOT from 1 NAND, AND from 2, OR from 3, XOR from 4, with the NOR mirror in reserve. Earned in seat 2.4, where the same discipline priced $xy + x'z$ at 8 NAND gates.",
+    "Use the XOR identities and parity — $x \\oplus 0 = x$, $x \\oplus 1 = x'$, $x \\oplus x = 0$, $x \\oplus x' = 1$, cascaded into the odd-ones law $a \\oplus b \\oplus c$. Earned in seat 2.4, cashing the promise that seat 1.5's parity bit made before XOR had a gate to its name.",
+    "Read the IC-family typicals honestly — TTL's 3.5 V and 0.2 V at Vcc = 5 V, ECL's −0.8 V and −1.6 V, CMOS's VDD and 0 V on a 3–15 V rail, with the 7400, 10102 and 4000 series as witnesses. Earned in seat 2.4, and already flowing back into seat 1.7's margin arithmetic.",
+  ] },
+
+  { kind: 'para', text: "Two habits keep the inventory honest. Audit by witness, not by feeling: reproduce one pinned number per row — the dual's failure at row 001, the 64-check bridge, the 8-gate NAND bill — before believing the skill is owned. And read the inventory forward: chapter 3 assumes every row of it without re-teaching, drawing its Karnaugh maps from the Σ lists, pricing its two-level circuits with the literal census, and naming its hazards with the very gates this unit priced. The skills above are the unit's whole claim to completion — and the next section tests that claim by running one function through several seats' machinery at once." },
+]
+
+// ----- part-dld2R-c.ts -----
+/* ------------------------------------------------------------------ */
+/* SVG builders — the two SOLUTION figures of the 2.R self-test        */
+/* (self-contained, house palette, no cross-file imports)              */
+/* ------------------------------------------------------------------ */
+
+function dld2RChainSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', warn = '#d97706', success = '#059669'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const T = (x: number, y: number, body: string, fill: string, weight = 'normal', size = 12, anchor = 'middle'): string =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const p: string[] = []
+  // input pill
+  p.push(`<rect x="90" y="14" width="180" height="34" rx="17" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.5"/>`)
+  p.push(T(180, 36, "G = xy + x'z", ink, '700', 14))
+  // arrow: pill -> station 1
+  p.push(`<line x1="180" y1="48" x2="180" y2="67" stroke="${ink}" stroke-width="1.5"/>`)
+  p.push(`<polygon points="175,67 185,67 180,76" fill="${ink}"/>`)
+  p.push(T(190, 64, 'start', muted, '600', 12, 'start'))
+  // station boxes
+  const station = (bx: number, by: number, color: string, head: string, lines: string[]): void => {
+    p.push(`<rect x="${bx}" y="${by}" width="280" height="88" rx="8" fill="${color}" fill-opacity="0.10" stroke="${color}" stroke-width="1.5"/>`)
+    const cx = bx + 140
+    p.push(T(cx, by + 23, head, ink, '700', 12.5))
+    lines.forEach((l, i) => p.push(T(cx, by + 46 + i * 17, l, ink, i === lines.length - 1 ? '600' : 'normal', 12)))
+  }
+  station(30, 78, accent, '1 · SIMPLIFY — algebra seat', [
+    "consensus: xy + x'z + yz = xy + x'z",
+    'G lacks the yz term —',
+    'nothing to remove; 4 literals stand',
+  ])
+  station(370, 78, accent2, '2 · EXPAND — forms seat', [
+    "xy(z+z') + x'z(y+y')",
+    "= xyz + xyz' + x'yz + x'y'z",
+    '= Σ(1,3,6,7) — 12 literals',
+  ])
+  station(370, 196, warn, '3 · COMPLEMENT — algebra seat', [
+    "G' = (xy + x'z)' = (xy)'(x'z)'",
+    "= (x'+y')(x+z') — De Morgan",
+    'zeros of G: rows 0, 2, 4, 5',
+  ])
+  station(30, 196, success, '4 · BUILD — gates seat', [
+    'pure NAND: NOT(x) 1 + AND(xy) 2',
+    "+ AND(x'z) 2 + OR 3",
+    '= 8 gates total',
+  ])
+  // arrow: station 1 -> station 2
+  p.push(`<line x1="313" y1="122" x2="361" y2="122" stroke="${ink}" stroke-width="1.5"/>`)
+  p.push(`<polygon points="361,117.5 361,126.5 368,122" fill="${ink}"/>`)
+  p.push(T(340, 113, 'expand', muted, '600'))
+  // arrow: station 2 -> station 3
+  p.push(`<line x1="510" y1="169" x2="510" y2="188" stroke="${ink}" stroke-width="1.5"/>`)
+  p.push(`<polygon points="505,188 515,188 510,195" fill="${ink}"/>`)
+  p.push(T(522, 183, 'De Morgan', muted, '600', 12, 'start'))
+  // arrow: station 3 -> station 4
+  p.push(`<line x1="367" y1="240" x2="319" y2="240" stroke="${ink}" stroke-width="1.5"/>`)
+  p.push(`<polygon points="319,235.5 319,244.5 312,240" fill="${ink}"/>`)
+  p.push(T(340, 231, 'NAND', muted, '600'))
+  // arrow: station 4 -> price strip
+  p.push(`<line x1="170" y1="287" x2="170" y2="295" stroke="${ink}" stroke-width="1.5"/>`)
+  p.push(`<polygon points="165,295 175,295 170,302" fill="${ink}"/>`)
+  // price strip
+  p.push(`<rect x="30" y="302" width="620" height="34" rx="8" fill="${muted}" fill-opacity="0.12" stroke="${muted}" stroke-width="1.2"/>`)
+  p.push(T(340, 324, 'Two-level price — standard 4 literals · 2 AND + 1 OR vs canonical 12 literals · 4 AND + 1 OR', ink, '600', 12.5))
+  return `<svg viewBox="0 0 680 350" role="img" aria-label="The function G equals xy plus x prime z flowing through four stations: station one, the consensus check, leaves the 4-literal form standing; station two expands to Sigma of 1, 3, 6, 7; station three complements by De Morgan to (x prime + y prime)(x + z prime); station four builds a pure-NAND network of 8 gates; a price strip compares 4 literals and 2 AND plus 1 OR against 12 literals and 4 AND plus 1 OR" font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+}
+
+function dld2RBridgeSvg(): string {
+  const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', warn = '#d97706', success = '#059669'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const T = (x: number, y: number, body: string, fill: string, weight = 'normal', size = 12, anchor = 'middle'): string =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
+  const p: string[] = []
+  const bits = ['000', '001', '010', '011', '100', '101', '110', '111']
+  const kv = [0, 1, 1, 0, 0, 1, 1, 0]
+  const cy = (k: number) => 77.5 + 27 * k
+  // truth table
+  p.push(`<rect x="41" y="41" width="118" height="23" fill="${muted}" fill-opacity="0.14"/>`)
+  p.push(`<rect x="40" y="40" width="120" height="240" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
+  p.push(`<line x1="40" y1="64" x2="160" y2="64" stroke="${ink}" stroke-width="1"/>`)
+  p.push(`<line x1="64" y1="40" x2="64" y2="280" stroke="${muted}" stroke-opacity="0.35" stroke-width="1"/>`)
+  p.push(`<line x1="106" y1="40" x2="106" y2="280" stroke="${muted}" stroke-opacity="0.35" stroke-width="1"/>`)
+  p.push(T(52, 56, 'i', ink, '700', 12.5))
+  p.push(T(85, 56, 'x y z', ink, '700', 12.5))
+  p.push(T(133, 56, 'K', ink, '700', 12.5))
+  bits.forEach((b, k) => {
+    p.push(`<rect x="41.5" y="${65 + 27 * k}" width="117" height="25" rx="3" fill="${kv[k] ? accent : accent2}" fill-opacity="${kv[k] ? 0.12 : 0.10}"/>`)
+    p.push(T(52, cy(k) + 4, String(k), muted, '600'))
+    p.push(T(85, cy(k) + 4, b, ink, '600', 12.5))
+    p.push(T(133, cy(k) + 4, String(kv[k]), kv[k] ? accent : accent2, '700', 13))
+  })
+  // routes: ones -> minterms, zeros -> maxterms
+  const ones: Array<[number, number]> = [[1, 62], [2, 84], [5, 106], [6, 128]]
+  const zeros: Array<[number, number]> = [[0, 216], [3, 238], [4, 260], [7, 282]]
+  ones.forEach(([k, t]) => {
+    p.push(`<path d="M 160 ${cy(k)} C 240 ${cy(k)}, 250 ${t}, 326 ${t}" fill="none" stroke="${accent}" stroke-width="1.3"/>`)
+    p.push(`<circle cx="160" cy="${cy(k)}" r="2.5" fill="${accent}"/>`)
+  })
+  zeros.forEach(([k, t]) => {
+    p.push(`<path d="M 160 ${cy(k)} C 245 ${cy(k)}, 250 ${t}, 326 ${t}" fill="none" stroke="${accent2}" stroke-width="1.3"/>`)
+    p.push(`<circle cx="160" cy="${cy(k)}" r="2.5" fill="${accent2}"/>`)
+  })
+  p.push(T(246, 50, 'K = 1 → minterms', accent, '600'))
+  p.push(T(246, 304, 'K = 0 → maxterms', accent2, '600'))
+  // minterm (sum) box
+  p.push(`<rect x="330" y="36" width="220" height="110" rx="8" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.5"/>`)
+  p.push(T(440, 58, 'minterms — rows where K = 1', ink, '700', 12.5))
+  p.push(T(440, 78, 'm1 + m2 + m5 + m6', ink))
+  p.push(T(440, 96, 'K = Σ(1,2,5,6)', ink, '700'))
+  p.push(T(440, 114, "x'y'z + x'yz' + xy'z + xyz'", ink))
+  p.push(T(440, 132, "= y'z + yz' = y ⊕ z", success, '600'))
+  // maxterm (product) box
+  p.push(`<rect x="330" y="194" width="220" height="110" rx="8" fill="${accent2}" fill-opacity="0.10" stroke="${accent2}" stroke-width="1.5"/>`)
+  p.push(T(440, 216, 'maxterms — rows where K = 0', ink, '700', 12.5))
+  p.push(T(440, 236, 'M0 · M3 · M4 · M7', ink))
+  p.push(T(440, 254, 'K = Π(0,3,4,7)', ink, '700'))
+  p.push(T(440, 272, "(x+y+z)(x+y'+z')", ink))
+  p.push(T(440, 290, "(x'+y+z)(x'+y'+z')", ink))
+  // the m_i = M_i' bridge, across the middle
+  p.push(`<line x1="440" y1="150" x2="440" y2="190" stroke="${ink}" stroke-width="1.5"/>`)
+  p.push(`<polygon points="435,156 445,156 440,150" fill="${ink}"/>`)
+  p.push(`<polygon points="435,184 445,184 440,190" fill="${ink}"/>`)
+  p.push(T(452, 163, "m_i = M_i'", warn, '700', 13, 'start'))
+  p.push(T(452, 179, 'same row i, opposite value', muted, '600', 12, 'start'))
+  // footer
+  p.push(T(340, 328, 'K ignores x — K = 1 exactly when y and z differ', muted, '600'))
+  return `<svg viewBox="0 0 680 340" role="img" aria-label="The Sigma-Pi bridge for K: eight truth-table rows with K column 0 1 1 0 0 1 1 0; the ones at rows 1, 2, 5, 6 route to the minterms forming Sigma of 1, 2, 5, 6, equal to y prime z plus y z prime, which is y XOR z; the zeros at rows 0, 3, 4, 7 route to the maxterms forming Pi of 0, 3, 4, 7; and the m_i = M_i prime bridge joins the two sides" font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+}
+
+/* ------------------------------------------------------------------ */
+/* SEAT 2.R — part c: whole-unit self-test, quiz, exercises            */
+/* ------------------------------------------------------------------ */
+
+export const blocks2Rc: Block[] = [
+  { kind: 'heading', text: 'The Self-Test: One Function Through the Whole Unit' },
+
+  {
+    kind: 'para',
+    text: "A unit review earns its keep only when one object survives contact with every seat's machinery, and that is the test this closing section runs. The witness is an old friend — $G = xy + x'z$, the function that has carried the unit since 2.2, from the consensus theorem through the NAND census — and the stations are the seats themselves. The discipline is strict: at each station, produce the result cold from the pinned facts before reading on, because every move below is one of the nine skills the inventory asked you to own. Nothing new is introduced. Wherever a station stalls you, that stall is your personal map of what to re-climb before chapter 3.",
+  },
+
+  {
+    kind: 'example',
+    title: "Illustration 3. The G mega-walk — one function through every seat",
+    steps: [
+      "Take $G = xy + x'z$ to station 1, the algebra seat, and ask the simplification question first: the consensus theorem $xy + x'z + yz = xy + x'z$ deletes a $yz$-shaped third term, but $G$ never carried one — there is nothing to remove.",
+      "So, close the station-1 audit honestly: absorption $x + xy = x$ needs a bare literal heading a product, and $G$ has no single-literal term; the ladder $x + x'y = x + y$ never matches either; and the two products $xy$ and $x'z$ differ in two positions, so no complement pair merges them. The 4-literal form stands — 'already minimal' is a verdict, not a failure.",
+      "Now, station 2, the forms seat: expand to canonical SOP by inserting the missing variables — $xy(z + z') + x'z(y + y') = xyz + xyz' + x'yz + x'y'z$ — so $G = \\Sigma(1,3,6,7)$, twelve literals across four minterms; and since the column [0, 1, 0, 1, 0, 0, 1, 1] is 0 at rows 0, 2, 4, 5, the same function is $G = \\Pi(0,2,4,5)$.",
+      "So, station 3, back to the algebra seat for the complement: $G' = (xy + x'z)' = (xy)'(x'z)' = (x' + y')(x + z')$ — De Morgan twice, with the double prime $(x')'$ swept to $x$ before anyone looks.",
+      "Now, station 4, the gates seat: build $G$ in pure 2-input NAND. The universality census prices NOT at 1 NAND, AND at 2, OR at 3, so the bill reads NOT(x) 1 + AND(xy) 2 + AND(x'z) 2 + OR 3 = 8 gates.",
+      "Check the two-level price tag both ways: the standard SOP costs 4 literals and 2 AND + 1 OR (plus the implicit inverter that makes $x'$), while the canonical form costs 12 literals and 4 AND + 1 OR — three times the literal count for the identical column.",
+      "Hence the mega-walk verdict, in one line: $G$ is already minimal (station 1), canonically $\\Sigma(1,3,6,7) = \\Pi(0,2,4,5)$ (station 2), complemented to $(x' + y')(x + z')$ (station 3), and priced at 8 NANDs or a 3-gate SOP board (station 4) — one function, four seats, no contradictions.",
+    ],
+    answer: "$G$ clears every station: minimal at 4 literals, canonical $\\Sigma(1,3,6,7) = \\Pi(0,2,4,5)$, complement $(x'+y')(x+z')$, pure-NAND cost 8 gates, standard board 2 AND + 1 OR.",
+  },
+
+  {
+    kind: 'para',
+    text: "Notice how quiet that walk was. The consensus station found nothing to delete, the expansion merely re-inflated the same column, and the price audit confirmed that the obvious form was already the cheap one — three of four stations confirmed rather than transformed. That quietness is the honest signature of a function in good shape, and it is why $G$ served the whole unit without ever contradicting a seat. But one witness is luck. A chain you can trust needs a second, fresher function run through the same stations — ideally one whose column hides a familiar gate.",
+  },
+
+  {
+    kind: 'example',
+    title: "Illustration 4. The second witness — K, the SOP face of XOR, chained",
+    steps: [
+      "Take a fresh witness so the chain is not luck: $K = y'z + yz'$, the sum-of-products face of XOR in the variables $y$ and $z$. Tabulate it over $xyz = 000 \\ldots 111$ and the column reads [0, 1, 1, 0, 0, 1, 1, 0].",
+      "So, read the column the census way: $K$ ignores $x$ — each $(y, z)$ pattern appears twice, once with $x = 0$ and once with $x = 1$, and both copies agree — and on the $(y, z)$ face, over rows 00, 01, 10, 11, the column reads [0, 1, 1, 0], exactly the XOR row of the 16-function census. So $K = y \\oplus z$, equal to 1 exactly when $y$ and $z$ differ.",
+      "Now, the forms seat: the ones sit at rows 1, 2, 5, 6, so $K = \\Sigma(1,2,5,6)$ with canonical SOP $x'y'z + x'yz' + xy'z + xyz'$; the zeros sit at rows 0, 3, 4, 7, so $K = \\Pi(0,3,4,7)$ — complementary index sets, glued by $m_i = M_i'$.",
+      "So, run the algebra seat in both directions: merge the minterm pairs, $m_1 + m_5 = y'z(x' + x) = y'z$ and $m_2 + m_6 = yz'(x' + x) = yz'$, recovering the 4-literal start; then complement, $K' = (y'z + yz')' = (y'z)'(yz')' = (y + z')(y' + z)$ — the XNOR, column [1, 0, 0, 1, 1, 0, 0, 1].",
+      "Check the pinned witness row 001, $(x, y, z) = (0, 0, 1)$: $K = y'z + yz' = 1 \\cdot 1 + 0 \\cdot 0 = 1$, exactly what $\\Sigma(1, \\ldots)$ promised; and $K' = (y + z')(y' + z) = (0 + 0)(1 + 1) = 0$, exactly what the XNOR demands.",
+      "Hence the price: 4 literals, 2 AND + 1 OR, plus two implicit inverters for $y'$ and $z'$ — while the crafted 4-NAND XOR network ($n_1 = \\mathrm{NAND}(a, b)$, $n_2 = \\mathrm{NAND}(a, n_1)$, $n_3 = \\mathrm{NAND}(n_1, b)$, out $= \\mathrm{NAND}(n_2, n_3)$) builds the same function with 4 gates. The direct SOP-to-NAND translation would bill 1 + 1 + 2 + 2 + 3 = 9; the crafted network wins because it computes $n_1$ once and reuses it twice.",
+    ],
+    answer: "$K = \\Sigma(1,2,5,6) = \\Pi(0,3,4,7) = y \\oplus z$ with column [0, 1, 1, 0, 0, 1, 1, 0]; $K' = (y+z')(y'+z)$, the XNOR [1, 0, 0, 1, 1, 0, 0, 1]; price 4 literals, 2 AND + 1 OR — or 4 NANDs, crafted.",
+  },
+
+  {
+    kind: 'para',
+    text: "Two witnesses, eight station visits, zero contradictions: the four seats behave like one subject because they are one subject. The self-test worth sitting for is the open version — pick any three-variable function, tabulate its column, and walk it through the stations unaided. Chapter 3 then mechanizes the only station that still owes you a procedure: the simplify-check, where the map method turns 'hunt for a consensus pair' into 'read adjacent cells off a Karnaugh map', exactly as the Honest Edges section promised it would. The forms, the complement craft, and the gate pricing carry over untouched — minimization is not a new subject, it is this subject with better tools.",
+  },
+
+  {
+    kind: 'callout',
+    tone: 'exam',
+    title: 'GATE CS: the chain is the question bank',
+    text: "The GATE exam's Digital Logic section does not test the four seats separately — it tests the chain, which is why this review drilled end-to-end walks. The one-mark form converters hand you one index set and want the other: answer with the complementary set, so $\\Sigma(1,3,5)$ converts to $\\Pi(0,2,4,6,7)$ and to nothing else. The De Morgan drills want a clean product of sums — $(xy)'(x'z)'$ must end as $(x'+y')(x+z')$, the double prime swept away, not left dangling as $x''$. The counting questions price NAND networks straight off the universality census — NOT 1, AND 2, OR 3 — so $xy + x'z$ bills 8 gates, and the option reading 7 forgot the inverter. And when two options both look algebraic, spend ten seconds on a witness row: one row of the column kills every distractor built from a dual or a half-complement.",
+  },
+
+  {
+    kind: 'quiz',
+    title: 'Check yourself',
+    items: [
+      {
+        q: "Reduce $x + x'y$ to its minimum-literal form and name the theorem that fires:",
+        options: [
+          "$x + y$ — the ladder identity $x + x'y = x + y$",
+          "$x$ — absorption, $x + xy = x$",
+          "$x'y$ — the consensus theorem deletes the bare $x$",
+          "$x + x'y$ is already minimal — no theorem applies",
+          "$1$ — because $x + x' = 1$",
+        ],
+        answer: 0,
+        explain:
+          "The ladder identity is exactly this move — $x + x'y = x + y$, three literals down to two — provable in one line from P4(b): $x + x'y = (x + x')(x + y) = 1 \\cdot (x + y)$. Option 2 misfires absorption: $x + xy = x$ needs the product to carry the same literal $x$, but $x'y$ carries the complement, and at $(x, y) = (0, 1)$ the expression reads 1 while bare $x$ reads 0. Option 3 inverts the consensus story: consensus deletes a third, $yz$-shaped term from $xy + x'z + yz$, never a bare literal, and at $(1, 0)$ the expression reads 1 while $x'y$ reads 0. Option 4 is refuted by the identity itself, pinned on all four rows by perfect induction. Option 5 confuses the summands — the pair here is $x$ and $x'y$, not $x$ and $x'$, and at $(0, 0)$ the expression reads 0, not 1.",
+      },
+      {
+        q: "A catalog lists a three-variable control line as $F = \\Sigma(1,3,5)$. The same function as a canonical product of maxterms is:",
+        options: [
+          '$\\Pi(1,3,5)$',
+          '$\\Pi(0,2,4,6)$',
+          '$\\Pi(0,2,4,6,7)$',
+          '$\\Sigma(0,2,4,6,7)$',
+          '$\\Pi(2,4,6,7)$',
+        ],
+        answer: 2,
+        explain:
+          "$F$ is 1 exactly at rows 1, 3, 5, so it is 0 exactly on the complementary set {0, 2, 4, 6, 7}, and a canonical POS lists the zero rows: $F = \\Pi(0,2,4,6,7)$ — the $m_i = M_i'$ bridge doing its job. Option 1 reuses the minterm indices as maxterm indices; that product is the POS of $F'$, a different function that reads 0 exactly where $F$ reads 1. Option 2 forgets row 7: without $M_7$ the product reads 1 at row 7, where $F$ reads 0. Option 3 returns a sum, not a product — $\\Sigma(0,2,4,6,7)$ is $F'$ in SOP dress, the complement rather than the POS. Option 4 drops row 0, leaving that zero-row uncovered, so the product wrongly reads 1 at row 0.",
+      },
+      {
+        q: "A technician must build $G = xy + x'z$ from 2-input NAND gates only. Counting the inverter that produces $x'$, how many NANDs does the network need?",
+        options: [
+          '5 — one NAND per gate of the AND-OR diagram',
+          "8 — NOT(x) 1, AND(xy) 2, AND(x'z) 2, OR 3",
+          '6 — the inverter plus one NAND for each other gate',
+          '7 — ANDs and OR priced correctly, inverter free',
+          '10 — three NANDs per gate plus a spare buffer',
+        ],
+        answer: 1,
+        explain:
+          "The universality census prices each operator in NANDs: NOT is 1, wired as $\\mathrm{NAND}(x, x)$; AND is 2, a NAND followed by an inverting NAND; OR is 3, by De Morgan — invert both inputs, then NAND, realizing $(a'b')' = a + b$. So the bill for $G$ reads 1 + 2 + 2 + 3 = 8 gates. Option 1 buys AND and OR at one NAND apiece and never pays for $x'$. Option 3 pays the inverter but still underprices the two ANDs and the OR. Option 4 prices three of the four blocks correctly, then declares the inverter free — $x'$ costs a gate like everything else. Option 5 overcounts every block; nothing in the census costs three NANDs per gate.",
+      },
+      {
+        q: 'A 4000-series CMOS gate is powered at $V_{DD} = 9$ V. Its typical output LOW and HIGH levels are:',
+        options: [
+          'LOW 0.2 V, HIGH 3.5 V',
+          'LOW -1.6 V, HIGH -0.8 V',
+          'LOW 0 V, HIGH 5 V',
+          'LOW 0.2 V, HIGH 9 V',
+          'LOW 0 V, HIGH 9 V',
+        ],
+        answer: 4,
+        explain:
+          "CMOS typicals ride the supply rails — H = $V_{DD}$, L = 0 V — and the 4000 series tolerates $V_{DD}$ anywhere in the 3–15 V band, so at 9 V the output swings 0 V to 9 V, rail to rail. Option 1 quotes TTL's typicals (H = 3.5 V, L = 0.2 V), which belong to a 5 V $V_{cc}$ part such as the 7400, not to a CMOS chip at 9 V. Option 2 quotes ECL's negative levels (H = -0.8 V, L = -1.6 V), the 10102 family's territory. Option 3 pins a 5 V rail that was never connected — CMOS levels move with the supply rather than sitting fixed at 5 V. Option 4 splices a TTL LOW onto a CMOS HIGH; a family's levels come from one physics, not a cocktail.",
+      },
+      {
+        q: 'Using the XOR identities from the gate census, evaluate $x \\oplus 1$ and $x \\oplus x$, respectively:',
+        options: [
+          '$x$ and $0$',
+          "$x'$ and $1$",
+          '$1$ and $x$',
+          "$x'$ and $0$",
+          "$0$ and $x'$",
+        ],
+        answer: 3,
+        explain:
+          "Two identities fire: the toggle $x \\oplus 1 = x'$ — XOR with 1 flips the bit — and the cancel $x \\oplus x = 0$ — a value XORed with itself always dies, the engine under the parity law that $a \\oplus b \\oplus c = 1$ exactly when the ones count is odd. Option 1 swaps the two answers: it is $x \\oplus 0 = x$ that returns $x$, because 0 is the identity element, while 1 is the toggler. Option 2 is half right — the 1 belongs to the complement pair $x \\oplus x' = 1$, a different identity from the cancel. Option 3 fails twice: $x \\oplus 1$ flips with $x$, so it is never the constant 1, and $x \\oplus x$ never depends on $x$ at all. Option 4 reads like both answers inverted, with the $\\oplus 0$ identity again supplying the confusion.",
+      },
+    ],
+  },
+
+  {
+    kind: 'exercises',
+    title: 'Exercises',
+    sets: [
+      {
+        level: 'L1',
+        questions: [
+          {
+            q: "Expand $G = xy + x'z$ to its canonical sum-of-products form, then read the canonical product-of-sums form off the same table.",
+            solution: [
+              "Take each product term and make it touch all three variables: $xy$ gains $(z + z')$ and $x'z$ gains $(y + y')$.",
+              "So, $xy(z+z') + x'z(y+y') = xyz + xyz' + x'yz + x'y'z$ — the minterms $m_7, m_6, m_3, m_1$ in descending row order.",
+              "Now, sort the indices and check the column: $G = \\Sigma(1,3,6,7)$, whose column over $xyz = 000 \\ldots 111$ reads [0, 1, 0, 1, 0, 0, 1, 1].",
+              "Check the zeros of that column — rows 0, 2, 4, 5 — because a canonical POS lists exactly the zero rows as maxterms.",
+              "Hence $G = \\Sigma(1,3,6,7) = \\Pi(0,2,4,5)$: two canonical names, one function, glued by the $m_i = M_i'$ bridge.",
+            ],
+            answer: '$G = \\Sigma(1,3,6,7) = \\Pi(0,2,4,5)$.',
+          },
+          {
+            q: "For $F = \\Sigma(1,3,5)$, write the complement $F'$ as a minterm sum and as a maxterm product, and confirm the $m_i = M_i'$ bridge at row 3.",
+            solution: [
+              'Take the index set of $F$: ones at rows 1, 3, 5, so the complement is 1 exactly on the remaining rows.',
+              'So, $F\' = \\Sigma(0,2,4,6,7)$ — the complementary index set, read off with no algebra at all.',
+              'Now, the product form: $F\'$ is 0 exactly at rows 1, 3, 5, so $F\' = \\Pi(1,3,5)$.',
+              "Check the bridge at row 3 ($xyz = 011$): $m_3 = x'yz$ reads 1 there while $M_3 = x + y' + z'$ reads 0 — complements on the nose.",
+              "Hence $F' = \\Sigma(0,2,4,6,7) = \\Pi(1,3,5)$, and every maxterm of $F'$ is the complement of the same-index minterm of $F$.",
+            ],
+            answer: "$F' = \\Sigma(0,2,4,6,7) = \\Pi(1,3,5)$; at row 3, $m_3 = 1$ and $M_3 = 0$.",
+          },
+        ],
+      },
+      {
+        level: 'L2',
+        questions: [
+          {
+            q: "Run $G = xy + x'z$ through the whole unit in one pass: simplify-check, canonical expansion, De Morgan complement, pure-NAND census, and the two-level price comparison.",
+            solution: [
+              "Take station 1: the consensus theorem $xy + x'z + yz = xy + x'z$ would delete a $yz$ term, but $G$ has none, no absorption matches (there is no bare-literal term), and $xy$ and $x'z$ differ in two positions so no merge fires — the 4-literal form is already minimal.",
+              "So, station 2: $xy(z+z') + x'z(y+y') = xyz + xyz' + x'yz + x'y'z$, hence $G = \\Sigma(1,3,6,7)$; and the zero rows of the column [0, 1, 0, 1, 0, 0, 1, 1] hand over the POS twin, $G = \\Pi(0,2,4,5)$.",
+              "Now, station 3: De Morgan twice — $G' = (xy + x'z)' = (xy)'(x'z)' = (x'+y')(x+z')$. Then station 4: the universality census prices NOT at 1, AND at 2, OR at 3 NANDs, so the pure-NAND bill is NOT(x) 1 + AND(xy) 2 + AND(x'z) 2 + OR 3 = 8 gates.",
+              "Check the ledger both ways: the standard SOP costs 4 literals and 2 AND + 1 OR plus the implicit inverter for $x'$; the canonical form costs 12 literals and 4 AND + 1 OR — the same column at three times the literal count.",
+              "Hence the walk in one line: $G$ minimal at 4 literals, canonical $\\Sigma(1,3,6,7) = \\Pi(0,2,4,5)$, complement $(x'+y')(x+z')$, NAND price 8.",
+            ],
+            answer:
+              "Minimal at 4 literals; $\\Sigma(1,3,6,7) = \\Pi(0,2,4,5)$; $G' = (x'+y')(x+z')$; 8 NANDs; standard 2 AND + 1 OR vs canonical 12 literals, 4 AND + 1 OR.",
+            figures: [
+              {
+                caption:
+                  "The $G = xy + x'z$ chain through the four stations: the consensus check leaves the 4-literal form standing, expansion reaches $\\Sigma(1,3,6,7)$, De Morgan delivers $G' = (x'+y')(x+z')$, the pure-NAND census bills 8 gates, and the price strip compares the standard 4 literals · 2 AND + 1 OR against the canonical 12 literals · 4 AND + 1 OR.",
+                svg: dld2RChainSvg(),
+              },
+            ],
+          },
+          {
+            q: "Tabulate $K = y'z + yz'$ over $xyz = 000 \\ldots 111$; write its Σ and Π forms; identify $K$ from the 16-function census; derive $K'$ by De Morgan; and verify row 001.",
+            solution: [
+              "Take the table row by row: $y'z$ fires when $y = 0, z = 1$, and $yz'$ fires when $y = 1, z = 0$, so the column reads [0, 1, 1, 0, 0, 1, 1, 0].",
+              "So, the ones sit at rows 1, 2, 5, 6 — $K = \\Sigma(1,2,5,6)$, canonical SOP $x'y'z + x'yz' + xy'z + xyz'$ — and the zeros at rows 0, 3, 4, 7 — $K = \\Pi(0,3,4,7)$.",
+              "Now, collapse to the $(y, z)$ face: $K$ ignores $x$, and over rows 00, 01, 10, 11 the column reads [0, 1, 1, 0] — the census XOR column — so $K = y \\oplus z$; De Morgan then gives $K' = (y'z + yz')' = (y+z')(y'+z)$, the XNOR column [1, 0, 0, 1, 1, 0, 0, 1].",
+              "Check row 001, $(x, y, z) = (0, 0, 1)$: $K = 1 \\cdot 1 + 0 \\cdot 0 = 1$, matching $\\Sigma(1, \\ldots)$, and $K' = (0+0)(1+1) = 0$, matching the XNOR.",
+              "Hence $K = \\Sigma(1,2,5,6) = \\Pi(0,3,4,7) = y \\oplus z$ with $K' = (y+z')(y'+z)$ — one column, two canonical names, bridged by $m_i = M_i'$.",
+            ],
+            answer:
+              "$K = \\Sigma(1,2,5,6) = \\Pi(0,3,4,7) = y \\oplus z$, column [0, 1, 1, 0, 0, 1, 1, 0]; $K' = (y+z')(y'+z)$, the XNOR.",
+            figures: [
+              {
+                caption:
+                  "The Σ/Π bridge for $K = y'z + yz'$: the eight rows with $K$'s column [0, 1, 1, 0, 0, 1, 1, 0]; the ones at rows 1, 2, 5, 6 route to the minterms forming $\\Sigma(1,2,5,6) = y'z + yz' = y \\oplus z$, the zeros at rows 0, 3, 4, 7 route to the maxterms forming $\\Pi(0,3,4,7)$, and the $m_i = M_i'$ bridge joins the two sides — same row, opposite value.",
+                svg: dld2RBridgeSvg(),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        level: 'L3',
+        questions: [
+          {
+            q: "A classmate claims that dualizing $G = xy + x'z$ to $(x+y)(x'+z)$ yields a product-of-sums form of $G$ itself, 'since POS is the dual of SOP'. Refute the claim with a witness row and give the true canonical POS of $G$.",
+            solution: [
+              'Take the claim seriously enough to test it: a POS of $G$ must read 0 exactly where $G$ reads 0 — rows 0, 2, 4, 5 of the column [0, 1, 0, 1, 0, 0, 1, 1].',
+              "So, evaluate the dual $D = (x+y)(x'+z)$ at row 001, $(x, y, z) = (0, 0, 1)$: $D = (0+0)(1+1) = 0$, while $G = 0 \\cdot 0 + 1 \\cdot 1 = 1$ — one row kills the claim.",
+              "Now, diagnose the error: duality is a theorem about identities, not a transformation of functions; the dual of a bare expression is a third function — here one disagreeing with $G$ on rows 001, 010, 101, 110.",
+              "Check the true POS: $G$ is 0 at rows 0, 2, 4, 5, so $G = \\Pi(0,2,4,5) = (x+y+z)(x+y'+z)(x'+y+z)(x'+y+z')$ — each $M_i$ built by complementing the bits of row $i$.",
+              "Hence the dual is neither $G$ nor $G'$; the honest POS comes from the zero rows of the column, never from the duality craft.",
+            ],
+            answer: "The dual reads 0 at row 001 where $G$ reads 1, so it is not a POS of $G$; the true form is $G = \\Pi(0,2,4,5)$.",
+          },
+          {
+            q: 'Three boards arrive: a TTL board with a 7400 quad 2-input NAND, an ECL board with a 10102 quad 2-input NOR, and a CMOS board with a 4000-series gate. Quote each family\'s typical output HIGH and LOW, and explain why only the CMOS part tolerates a supply anywhere from 3 V to 15 V.',
+            solution: [
+              'Take the typicals from the pins: TTL reads H = 3.5 V, L = 0.2 V at $V_{cc} = 5$ V; ECL reads H = -0.8 V, L = -1.6 V; CMOS reads H = $V_{DD}$, L = 0 V.',
+              'So, name the parts: the 7400 is TTL\'s quad 2-input NAND (the 7404 hex inverter rides the same family), the 10102 is the ECL 10000-family quad 2-input NOR, and the 4000 series is CMOS.',
+              'Now, the physics: a CMOS output stage is a complementary pair that pulls the output to whichever rail it selects, so the levels are the rails themselves — move $V_{DD}$ inside 3–15 V and both levels move with it.',
+              'Check at $V_{DD} = 9$ V: the CMOS part swings 0 V to 9 V, while the TTL part at $V_{cc} = 5$ V still shows 0.2 V and 3.5 V, and the ECL part still sits at its negative typicals.',
+              'Hence the interface rule: TTL and ECL levels are fixed offsets characteristic of the family, while CMOS levels ride the supply — which is why level translation matters the moment these boards must talk.',
+            ],
+            answer:
+              'TTL H = 3.5 V, L = 0.2 V at $V_{cc}$ = 5 V; ECL H = -0.8 V, L = -1.6 V; CMOS H = $V_{DD}$, L = 0 V, with $V_{DD}$ free in 3–15 V because the levels are the rails themselves.',
+          },
+        ],
+      },
+    ],
+  },
+]
+
 // ---------------------------------------------------------------------------
 // Lesson exports (orchestrator-written; the part files carry the blocks)
 // ---------------------------------------------------------------------------
@@ -1610,18 +3817,48 @@ export const lesson22: Lesson = {
   blocks: [...blocks22a, ...blocks22b, ...blocks22c],
 }
 
+export const lesson23: Lesson = {
+  id: 'dld-canonical-standard-forms',
+  number: '2.3',
+  title: 'Canonical and Standard Forms',
+  concepts: ['minterm', 'maxterm', 'the m_i = M_i\u2019 bridge', 'canonical SOP \u03a3', 'canonical POS \u03a0', 'conversion between canonical forms', 'standard (reduced) forms', 'the expansion law', 'two-level implementation preview', 'gate-input cost'],
+  objectives: ['build the minterm/maxterm census for three variables', 'read canonical forms straight off a truth table', 'convert \u03a3-\u03a0 and expand standard forms to canonical', 'price a form in literals and gate inputs'],
+  prerequisites: ['dld-boolean-theorems-duality'],
+  sources: ['cs-dld-mano-ch2', 'cs-dld-nptel-ds'],
+  blocks: [...blocks23a, ...blocks23b, ...blocks23c],
+}
+
+export const lesson24: Lesson = {
+  id: 'dld-gate-census-ic-families',
+  number: '2.4',
+  title: 'The Gate Census and the IC Families',
+  concepts: ['the 16 two-variable functions census', 'the gate family AND/OR/NOT/buffer/NAND/NOR/XOR/XNOR', 'NAND universality', 'NOR universality', 'the 4-NAND XOR', 'XOR identities and parity', 'positive vs negative logic', 'TTL/ECL/CMOS IC families', 'series designations'],
+  objectives: ['census the 16 two-variable functions and name the 8 binary operators', 'verify NAND and NOR universality by construction', 'use the XOR identities and the parity extension', 'read the IC families\u2019 typical values honestly'],
+  prerequisites: ['dld-canonical-standard-forms'],
+  sources: ['cs-dld-mano-ch2', 'cs-dld-nptel-ds'],
+  blocks: [...blocks24a, ...blocks24b, ...blocks24c],
+}
+
+export const lesson2R: Lesson = {
+  id: 'dld-unit-2-completion-review',
+  number: '2.R',
+  title: 'Unit 2 Completion Review',
+  concepts: ['the unit arc', 'cross-seat connections', 'review drills on the pinned witnesses', 'whole-unit self-test', 'the bridge to minimization'],
+  objectives: ['recompute the flagship identities, forms and gate constructions cold', 'name the connection each seat feeds the next', 'pass a whole-unit self-test'],
+  prerequisites: ['dld-boolean-algebra-axioms', 'dld-boolean-theorems-duality', 'dld-canonical-standard-forms', 'dld-gate-census-ic-families'],
+  sources: ['cs-dld-mano-ch2', 'cs-dld-nptel-ds'],
+  blocks: [...blocks2Ra, ...blocks2Rb, ...blocks2Rc],
+}
+
 export const chapter2: Chapter = {
   number: 2,
   slug: 'boolean-algebra-and-logic-gates',
   title: 'Boolean Algebra and Logic Gates',
   summary:
     'Switching algebra from the axioms (Huntington\u2019s postulates priced on example circuits), the basic theorems and the duality craft, Boolean functions and their truth tables, canonical and standard forms (minterms and maxterms — the exact vocabulary the Minimization chapter weaponizes), the gate census from AND/OR/NOT to XOR, and the IC families\u2019 real-world behaviour.',
-  status: 'in-progress',
+  status: 'complete',
   lessons: [
-    lesson21, lesson22,
+    lesson21, lesson22, lesson23, lesson24, lesson2R,
   ],
-  plannedLessons: [
-    'Canonical and Standard Forms',
-    'The Gate Census and the IC Families',
-  ],
+  plannedLessons: [],
 }
