@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 06:25:54 (Asia/Kolkata)",
+  "generated": "2026-12-03 06:26:40 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -789,8 +789,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5046,
-                "readMins": 25,
+                "words": 5472,
+                "readMins": 27,
                 "concepts": [
                   "Common multiples of two numbers",
                   "LCM as the first shared departure",
@@ -817,13 +817,14 @@
                 ],
                 "blockCounts": {
                   "para": 17,
+                  "image": 1,
                   "heading": 7,
                   "callout": 5,
                   "terms": 1,
                   "example": 3,
                   "derivation": 2,
+                  "figure": 2,
                   "formula": 3,
-                  "figure": 1,
                   "table": 1,
                   "quiz": 1,
                   "exercises": 1
@@ -913,7 +914,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 29183
+            "words": 29609
           },
           {
             "number": 4,
@@ -62854,13 +62855,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 556,
-      "totalLines": 335555,
+      "totalLines": 335937,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 294615,
+        "src/data/library (content model + books)": 294997,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -105444,6 +105445,42 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "1f8e4e4aec1376d6480dca1d699c90ad265a59eb",
+      "short": "1f8e4e4",
+      "date": "2026-12-03 00:55",
+      "message": "CS RUN 19 ledger close-out: WORKLOG + PROGRESS csRun19 + pointer (RUN 20 = ch.2 close: 2.3-c fresh, 2.4-b/c, 2.R per banked specs) + DETAILED_LOG row + WORK_INVENTORY regen",
+      "filesChanged": 5,
+      "insertions": 4386,
+      "deletions": 3316,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3294,
+          "del": 3235
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1069,
+          "del": 79
+        }
+      ]
     }
   ],
   "totals": {
@@ -105453,7 +105490,7 @@
     "chaptersWritten": 78,
     "chaptersInProgress": 2,
     "lessonsWritten": 355,
-    "wordsAuthored": 2538767,
+    "wordsAuthored": 2539193,
     "termsDefined": 3263,
     "quizItems": 1775,
     "exerciseQuestions": 4751,
@@ -105463,9 +105500,9 @@
       "heading": 2480,
       "list": 396,
       "terms": 430,
-      "image": 38,
+      "image": 39,
       "equation": 623,
-      "figure": 1150,
+      "figure": 1151,
       "derivation": 773,
       "table": 675,
       "example": 1878,
