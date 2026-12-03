@@ -8522,3 +8522,5 @@ scripts/.zai-runtime/ and scripts/.hero-audit/.
 **Ledgers.** FIGURE_AUDIT_LOG +10 lines (9 figure/discipline rows), SOURCE_LOG run-13 block (raster provenance + all five prompts' verdicts), audit queue rebuilt (statuses preserved) + fm-hcf-lcm entry → 8 figures done, PROGRESS date refreshed, WORK_INVENTORY regenerated, DETAILED_LOG row, pointer → fm-idea-of-a-fraction with styleCursor 2.
 
 **Budget.** ~55 min used of the ~2 h cap; a second lesson (fm-idea-of-a-fraction) was considered and deferred per the one-lesson-per-fire default — the run ends clean with the tree committed and pushed.
+
+**FIGURES RUN 13 push record:** one-time-URL push **77ee4fa..73ead0b main -> main** (single unpushed commit); anonymous ls-remote verifies refs/heads/main == 73ead0bc6872f10367a4272c6ce792d0a06434b2 == local HEAD — **SYNCED**; tree clean. The PAT lived only inside the single one-time HTTPS push URL (never written to any file, config, log or commit, never echoed); origin stays token-free. End of FIGURES RUN 13 — RUN 14 (next fire) = fm-idea-of-a-fraction with styleCursor 2 (soft storybook watercolor scene).
