@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 06:26:40 (Asia/Kolkata)",
+  "generated": "2026-12-03 10:10:59 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -855,8 +855,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4802,
-                "readMins": 24,
+                "words": 5279,
+                "readMins": 26,
                 "concepts": [
                   "The HCF–LCM product rule",
                   "Coprime leftovers",
@@ -883,6 +883,7 @@
                 ],
                 "blockCounts": {
                   "para": 14,
+                  "image": 1,
                   "terms": 1,
                   "heading": 8,
                   "derivation": 2,
@@ -914,7 +915,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 29609
+            "words": 30086
           },
           {
             "number": 4,
@@ -62855,13 +62856,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 556,
-      "totalLines": 335937,
+      "totalLines": 336118,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 294997,
+        "src/data/library (content model + books)": 295178,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -105310,6 +105311,110 @@
       ]
     },
     {
+      "sha": "71b2eeab2f7836ebed611070c48241fca4251217",
+      "short": "71b2eea",
+      "date": "2026-12-02 22:46",
+      "message": "figures lane run 12: fm-lowest-common-multiple enriched — Pass A body bus SVG clean (DOM 0 + VLM light/dark, no fixes); Pass B flat-vector bus-depot raster added first-attempt (5/5 VLM, slot 0, webp q88); Pass C 7 new SVGs (body Venn-union 96/720 union 1,440 + solutions L1Q2 number line / L2Q1 larger-power panel / L3Q1 ladder / L4Q2 laps of 288 / L5Q2 deficiency panel / L6Q1 pair-hunt grid) all values code-verified 46 checks; 2 VLM fixes (unit slip, ladder badge loop) + 1 zoom disproof; gates: tsc 0 FM, lint 0, pack v6 verify PASS, route 200, KaTeX 262/0, DOM 0 x8 expanded, e2e-fm-34 ALL PASS 1280+390; ledgers + pointer -> 3.5 styleCursor 1",
+      "filesChanged": 9,
+      "insertions": 1334,
+      "deletions": 182,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 15,
+          "del": 8
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 27,
+          "del": 27
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 800,
+          "del": 66
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-3-4-bus-depot.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
+          "add": 463,
+          "del": 81
+        }
+      ]
+    },
+    {
+      "sha": "4238eccb4fee2a9c7530eacfff716bc2fce77ed2",
+      "short": "4238ecc",
+      "date": "2026-12-02 22:47",
+      "message": "figures lane run 12 push record: 9be6459..71b2eea synced (ls-remote verified), pointer at fm-hcf-lcm-and-how-they-relate",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1f1c5f600eabd15b71eecb28d0c981a6ea6f6e50",
+      "short": "1f1c5f6",
+      "date": "2026-12-02 22:47",
+      "message": "figures lane run 12 push record finalized: final synced HEAD 4238ecc (ls-remote verified)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "7bbc626ea7560dc9b69ad5d5c0fbdf7e8856aa0d",
+      "short": "7bbc626",
+      "date": "2026-12-02 22:47",
+      "message": "figures lane run 12: run closed, final synced HEAD recorded",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
       "sha": "4af25e2b6b4a1831ee4a5437c75db3d915192544",
       "short": "4af25e2",
       "date": "2026-12-02 22:06",
@@ -105481,6 +105586,32 @@
           "del": 79
         }
       ]
+    },
+    {
+      "sha": "260a0ffa19944b40b5d09b89672a884a4732a6d6",
+      "short": "260a0ff",
+      "date": "2026-12-03 00:56",
+      "message": "Merge origin/main: reconcile RUN 19 staged close with figures-lane run-12 landing (FIRST-SHIPPED-STANDS; SOURCE_LOG unioned by the append law, WORK_INVENTORY regenerated on the merged tree)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "77ee4faf082ac26e19ec2b4297a2951d84d985f8",
+      "short": "77ee4fa",
+      "date": "2026-12-03 00:57",
+      "message": "CS RUN 19 push record: 7bbc626..260a0ff synced (ls-remote verified) after FIRST-SHIPPED-STANDS reconcile with figures-lane run-12",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -105490,7 +105621,7 @@
     "chaptersWritten": 78,
     "chaptersInProgress": 2,
     "lessonsWritten": 355,
-    "wordsAuthored": 2539193,
+    "wordsAuthored": 2539670,
     "termsDefined": 3263,
     "quizItems": 1775,
     "exerciseQuestions": 4751,
@@ -105500,7 +105631,7 @@
       "heading": 2480,
       "list": 396,
       "terms": 430,
-      "image": 39,
+      "image": 40,
       "equation": 623,
       "figure": 1151,
       "derivation": 773,

@@ -3447,6 +3447,13 @@ export const chapter03: Chapter = {
             text: 'The exam hall has been setting this genre for a century: *the HCF and LCM of two numbers are $63$ and $1{,}260$; one of the numbers is $315$; find the other*. The paper hands you a fingerprint — a pair summarised by the two objects this chapter taught — and asks you to run the film backwards. Three questions hang in the air, and they arrange the lesson. Is the fingerprint even possible — do numbers exist that wear it? If they exist, how many pairs share it? And can the missing member, or the whole pair, be rebuilt without any search? The answers are one theorem (the product rule), one engine (the coprime split), and one guard (the HCF must divide the LCM) — every one of them a corollary of the Venn picture already drawn.',
           },
           {
+            kind: 'image',
+            src: '/figures/foundation-mathematics/fm-3-5-ink-fingerprint.webp',
+            alt: 'A hand-drawn ink sketch with warm watercolor wash of a forensic desk scene: an open dark ink pad in a wooden tray, a round wooden rubber stamp lying beside it, and a cream card bearing one large whorled sepia fingerprint, all on a warm wooden desk.',
+            caption:
+              'The chapter\'s favourite metaphor, inked. A stamp, a pad, and one whorled print on a card: the fingerprint a pair of numbers leaves behind is exactly this lesson\'s object — two lines, the HCF and the LCM. No two pairs press quite the same print: Lesson 3.3\'s pair left $48$ and $1{,}440$, the buses left $6$ and $36$. The detective\'s work below is to run the pad backwards — read the print, and rebuild every hand that could have pressed it.',
+          },
+          {
             kind: 'terms',
             items: [
               {
@@ -3763,6 +3770,35 @@ export const chapter03: Chapter = {
                       'all primes at larger powers give $2^2 \\times 3 \\times 5 = 60$, the LCM.',
                     ],
                     answer: 'The other member is $20$.',
+                    figures: [
+                      {
+                        caption:
+                          'The crossing products for the fingerprint (5, 60) with one member known: the object diagonal — HCF 5 × LCM 60 — and the pair\'s own diagonal — 15 × 20 — meet at the same 300, the product the rule guarantees. Dividing 300 by the known member 15 hands over the missing member: 20.',
+                        svg: `<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crossing products for HCF 5 and LCM 60 with one member 15: 5 times 60 equals 300 and 15 times 20 equals 300, so the missing member is 20">
+  <g fill="currentColor" font-size="13">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" text-anchor="middle" font-weight="700">the product rule run backwards: h × l = a × b</text>
+    <path d="M 230 70 Q 360 126 490 178" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.75"/>
+    <path d="M 490 70 Q 360 126 230 178" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.75"/>
+    <rect x="60" y="44" width="170" height="52" rx="10" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="66" text-anchor="middle" font-size="12">the HCF h</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="87" text-anchor="middle" font-size="16" font-weight="700">5</text>
+    <rect x="490" y="44" width="170" height="52" rx="10" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="66" text-anchor="middle" font-size="12">the LCM l</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="87" text-anchor="middle" font-size="16" font-weight="700">60</text>
+    <rect x="60" y="152" width="170" height="52" rx="10" fill="#ffedd5" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="174" text-anchor="middle" font-size="12">known member a</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="195" text-anchor="middle" font-size="16" font-weight="700">15</text>
+    <rect x="490" y="152" width="170" height="52" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="174" text-anchor="middle" font-size="12">rebuilt member b</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="195" text-anchor="middle" font-size="16" font-weight="700">20</text>
+    <circle cx="360" cy="127" r="46" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="123" text-anchor="middle" font-size="18" font-weight="700">300</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="141" text-anchor="middle" font-size="11">the product</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="232" text-anchor="middle" font-size="12.5">the crossing product 300 ÷ the known member 15 = 20</text>
+  </g>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'Verify the product rule on the pair 45 and 60, computing all four quantities from scratch.',
@@ -3773,6 +3809,31 @@ export const chapter03: Chapter = {
                       'Product of the pair: $45 \\times 60 = 2{,}700$.',
                       'Product of the objects: $15 \\times 180 = 2{,}700$.',
                       'Equal — the rule holds, and the Venn reading says why: $45 = 15 \\times 3$, $60 = 15 \\times 4$, with coprime leftovers 3 and 4.',
+                    ],
+                    figures: [
+                      {
+                        caption:
+                          'The Venn territories verify the rule from scratch. The atoms of 45 = 15 × 3 and 60 = 15 × 4: the overlap carries the shared 3 × 5 = 15 — the HCF — the 45-only strip the spare 3, the 60-only strip the spare 2². The whole picture 15 × 3 × 4 = 180 is the LCM, and 15 × 180 = 2,700 = 45 × 60 exactly.',
+                        svg: `<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn territories of 45 and 60: the overlap carries 3 times 5 equals 15, the 45-only strip the spare 3, the 60-only strip the spare 2 squared; below, HCF equals 15, LCM equals 15 times 3 times 4 equals 180, and 15 times 180 equals 2700 equals 45 times 60">
+  <g fill="currentColor" font-size="13">
+    <circle cx="285" cy="124" r="95" fill="#ffedd5" fill-opacity="0.4" stroke="#0f766e" stroke-width="1.8"/>
+    <circle cx="395" cy="124" r="95" fill="#fef3c7" fill-opacity="0.4" stroke="#f59e0b" stroke-width="1.8"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="255" y="26" text-anchor="middle" font-size="14" font-weight="700">45 = 15 × 3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="445" y="26" text-anchor="middle" font-size="14" font-weight="700">60 = 15 × 4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="118" text-anchor="middle" font-size="13" font-weight="700">3 × 5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="136" text-anchor="middle" font-size="14" font-weight="700">= 15</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="120" text-anchor="middle" font-size="13">spare 3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="138" text-anchor="middle" font-size="11">(45\'s spare)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="461" y="120" text-anchor="middle" font-size="13">spare 2²</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="461" y="138" text-anchor="middle" font-size="11">(60\'s spare)</text>
+    <rect x="60" y="238" width="600" height="28" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="257" text-anchor="middle" font-size="13">HCF = the overlap = 3 × 5 = 15</text>
+    <rect x="60" y="272" width="600" height="28" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="291" text-anchor="middle" font-size="13">LCM = the whole picture = 15 × 3 × 4 = 180</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="310" text-anchor="middle" font-size="12.5">15 × 180 = 2,700 = 45 × 60 — the rule verified</text>
+  </g>
+</svg>`,
+                      },
                     ],
                   },
                 ],
@@ -3797,6 +3858,36 @@ export const chapter03: Chapter = {
                       'The HCF must divide the LCM, and $380 \\div 18 = 21$ remainder $2$ — not exact.',
                       'Since every member is a multiple of the HCF $18$ and the LCM is a multiple of every member, the chain $18 \\mid \\text{member} \\mid 380$ would force $18 \\mid 380$ — it fails.',
                       'No pair anywhere wears this fingerprint.',
+                    ],
+                    figures: [
+                      {
+                        caption:
+                          'The one-division verdict, drawn as a chain. If the HCF 18 divides a member a and a divides the LCM 380, the chain would force 18 to divide 380 — but 380 = 21 × 18 + 2 leaves remainder 2, the chain breaks, and no pair anywhere wears the fingerprint.',
+                        svg: `<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A divisibility chain from 18 through any member a to 380; the dashed conclusion that 18 would divide 380 is broken by the division 380 equals 21 times 18 plus 2, remainder 2">
+  <g fill="currentColor" font-size="13">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" text-anchor="middle" font-size="12.5">if 18 divides a and a divides 380, then 18 would divide 380 — one division tests it</text>
+    <rect x="50" y="46" width="130" height="56" rx="10" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="72" text-anchor="middle" font-size="16" font-weight="700">18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="92" text-anchor="middle" font-size="11">the HCF</text>
+    <rect x="295" y="46" width="130" height="56" rx="10" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="72" text-anchor="middle" font-size="16" font-weight="700">a</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="92" text-anchor="middle" font-size="11">any member</text>
+    <rect x="540" y="46" width="130" height="56" rx="10" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="605" y="72" text-anchor="middle" font-size="16" font-weight="700">380</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="605" y="92" text-anchor="middle" font-size="11">the LCM</text>
+    <line x1="180" y1="74" x2="287" y2="74" stroke="#16a34a" stroke-width="1.5"/>
+    <path d="M 287 69 L 295 74 L 287 79 Z" fill="#16a34a"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="237" y="64" text-anchor="middle" font-size="12">18 divides a</text>
+    <line x1="425" y1="74" x2="532" y2="74" stroke="#16a34a" stroke-width="1.5"/>
+    <path d="M 532 69 L 540 74 L 532 79 Z" fill="#16a34a"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="64" text-anchor="middle" font-size="12">a divides 380</text>
+    <path d="M 115 102 C 115 196, 605 196, 605 102" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.8"/>
+    <rect x="230" y="158" width="260" height="44" rx="8" fill="#ffedd5" stroke="#dc2626" stroke-width="1.8"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="176" text-anchor="middle" font-size="13.5" font-weight="700">380 = 21 × 18 + 2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="194" text-anchor="middle" font-size="12">remainder 2 — the chain breaks</text>
+  </g>
+</svg>`,
+                      },
                     ],
                   },
                 ],
@@ -3824,6 +3915,32 @@ export const chapter03: Chapter = {
                       'So exactly one pair: $(10, 90)$ — the divisibility extreme, since $10 \\mid 90$.',
                       'The difference: when the leftovers\' product is a prime power, one member must take the whole thing, and the fingerprint forces a unique pair.',
                       'Verify: $\\gcd(10, 90) = 10$, $\\mathrm{lcm}(10, 90) = 90$.',
+                    ],
+                    figures: [
+                      {
+                        caption:
+                          'Why the fingerprint allows exactly one pair. The leftovers\' product 9 = 3² is a single prime-power block: the split (1, 9) is coprime and rebuilds (10, 90) — the divisibility extreme; the split (3, 3) shares the 3, the rebuilt pair (30, 30) would carry HCF 30, and it is struck.',
+                        svg: `<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The quotient 9 equals 3 squared is one prime-power block: the split (1, 9) is coprime and rebuilds the unique pair (10, 90); the split (3, 3) is struck — both sides would carry a 3, giving HCF 30">
+  <g fill="currentColor" font-size="13">
+    <rect x="60" y="32" width="600" height="42" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="58" text-anchor="middle" font-size="13.5">the leftovers\' product: 90 ÷ 10 = 9 = 3² — one block, impossible to halve</text>
+    <rect x="80" y="94" width="560" height="56" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <circle cx="130" cy="122" r="24" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="127" text-anchor="middle" font-size="12.5" font-weight="700">(1, 9)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="116" font-size="12.5">one side takes the empty 1, the other the whole block</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="134" font-size="12.5">→ the unique pair (10, 90), the divisibility extreme</text>
+    <path d="M 585 122 l 6 7 l 13 -15" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+    <rect x="80" y="162" width="560" height="56" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <circle cx="130" cy="190" r="24" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="195" text-anchor="middle" font-size="12.5" font-weight="700">(3, 3)</text>
+    <line x1="110" y1="174" x2="150" y2="206" stroke="#dc2626" stroke-width="2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="184" font-size="12.5">both sides take a 3 — the shared 3 sneaks past the HCF</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="202" font-size="12.5">→ rebuilt (30, 30): HCF 30, not 10 — struck</text>
+    <path d="M 585 184 l 14 14 M 599 184 l -14 14" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="244" text-anchor="middle" font-size="12.5">a prime power has only the 1-and-all split — the fingerprint forces a unique pair</text>
+  </g>
+</svg>`,
+                      },
                     ],
                   },
                 ],
@@ -3867,6 +3984,35 @@ export const chapter03: Chapter = {
                       'and $24 \\times 24 = 576 = 6 \\times 96$ — the big square\'s area is six rectangles.',
                       'The identity $4 \\times 24 = 8 \\times 12$ is the product rule on the pair (8, 12).',
                     ],
+                    figures: [
+                      {
+                        caption:
+                          'The rectangle identity, drawn for the pair in the exercise. An 8 × 12 rectangle tiles into six 4 × 4 squares (2 across, 3 down) — the largest square that fits, side gcd(8, 12) = 4; the same rectangle packs a 24 × 24 square in six copies (3 across, 2 up) — the smallest square it fills, side lcm(8, 12) = 24. The three products agree: 4 × 24 = 96 = 8 × 12, and the big square\'s area 576 = 6 × 96.',
+                        svg: `<svg viewBox="0 0 724 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: an 8 by 12 rectangle tiled by six 4 by 4 squares, two across and three down. Right: a 24 by 24 square packed with six 8 by 12 copies, three across and two up. 4 times 24 equals 96 equals 8 times 12">
+  <g fill="currentColor" font-size="13">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="168" y="38" text-anchor="middle" font-size="13" font-weight="700">an 8 × 12 rectangle</text>
+    <g fill="none" stroke="currentColor" stroke-width="1.6">
+      <rect x="80" y="52" width="176" height="264"/>
+      <path d="M 168 52 V 316" stroke-width="0.9" opacity="0.5"/>
+      <path d="M 80 140 H 256 M 80 228 H 256" stroke-width="0.9" opacity="0.5"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="168" y="334" text-anchor="middle" font-size="12">six 4 × 4 squares — side gcd(8, 12) = 4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="168" y="350" text-anchor="middle" font-size="12">area 8 × 12 = 96</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="160" text-anchor="middle" font-size="14" font-weight="700">4 × 24</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="180" text-anchor="middle" font-size="14" font-weight="700">= 96</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="200" text-anchor="middle" font-size="12.5">= 8 × 12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="524" y="38" text-anchor="middle" font-size="13" font-weight="700">a 24 × 24 square</text>
+    <g fill="none" stroke="currentColor" stroke-width="1.6">
+      <rect x="404" y="52" width="240" height="240"/>
+      <path d="M 484 52 V 292 M 564 52 V 292" stroke-width="0.9" opacity="0.5"/>
+      <path d="M 404 172 H 644" stroke-width="0.9" opacity="0.5"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="524" y="312" text-anchor="middle" font-size="12">six 8 × 12 copies — side lcm(8, 12) = 24</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="524" y="328" text-anchor="middle" font-size="12">area 24 × 24 = 576 = 6 × 96</text>
+  </g>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'For each fingerprint, decide whether some pair wears it, and give a witness pair when possible: (i) HCF 9, LCM 45; (ii) HCF 9, LCM 50; (iii) HCF 9, LCM 72.',
@@ -3894,6 +4040,41 @@ export const chapter03: Chapter = {
                       'Completeness: any pair with this fingerprint must be $14$ times a coprime split of 90, and all eight ordered splits were enumerated — four pairs, no more.',
                       'Spot-check $(126, 140)$: $126 = 2 \\times 3^2 \\times 7$, $140 = 2^2 \\times 5 \\times 7$ — HCF $2 \\times 7 = 14$, LCM $2^2 \\times 3^2 \\times 5 \\times 7 = 1{,}260$.',
                       '(Notice the LCM: the same $1{,}260$ the exam genre opened this lesson with — one fingerprint, four pairs, every one of them wearing both demands.)',
+                    ],
+                    figures: [
+                      {
+                        caption:
+                          'The collector\'s allocation map. The leftovers\' product 90 = 2 × 3² × 5 has three prime-power blocks, each going wholly to one side: 2³ = 8 ordered splits fold into four unordered survivors — (1, 90), (2, 45), (5, 18), (9, 10) — rebuilt as (14, 1,260), (28, 630), (70, 252), (126, 140). The factor-sharing splits (3, 30) and (6, 15) are struck, and with all eight ordered splits enumerated, the list of four is complete.',
+                        svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1,260 divided by 14 equals 90 equals 2 times 3 squared times 5; three prime-power blocks give 2 cubed equals 8 ordered splits folded into four unordered survivors (1,90), (2,45), (5,18), (9,10), rebuilt times 14 as (14,1260), (28,630), (70,252), (126,140); the splits (3,30) and (6,15) sharing a factor are struck">
+  <g fill="currentColor" font-size="13">
+    <rect x="60" y="30" width="640" height="42" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="56" text-anchor="middle" font-size="13.5">1,260 ÷ 14 = 90 = 2 × 3² × 5 — three prime-power blocks</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="102" text-anchor="middle" font-size="13">each block goes wholly to one side: 2³ = 8 ordered splits → 4 unordered survivors</text>
+    <rect x="60" y="124" width="150" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="150" text-anchor="middle" font-size="13.5" font-weight="700">(1, 90)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="172" text-anchor="middle" font-size="12">× 14 → (14, 1,260)</text>
+    <rect x="230" y="124" width="150" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="150" text-anchor="middle" font-size="13.5" font-weight="700">(2, 45)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="172" text-anchor="middle" font-size="12">× 14 → (28, 630)</text>
+    <rect x="400" y="124" width="150" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="475" y="150" text-anchor="middle" font-size="13.5" font-weight="700">(5, 18)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="475" y="172" text-anchor="middle" font-size="12">× 14 → (70, 252)</text>
+    <rect x="570" y="124" width="150" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="645" y="150" text-anchor="middle" font-size="13.5" font-weight="700">(9, 10)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="645" y="172" text-anchor="middle" font-size="12">× 14 → (126, 140)</text>
+    <rect x="60" y="214" width="150" height="56" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="238" text-anchor="middle" font-size="13.5" font-weight="700">(3, 30)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="257" text-anchor="middle" font-size="12">shares 3 — struck</text>
+    <line x1="85" y1="222" x2="185" y2="262" stroke="#dc2626" stroke-width="2"/>
+    <rect x="230" y="214" width="150" height="56" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="238" text-anchor="middle" font-size="13.5" font-weight="700">(6, 15)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="257" text-anchor="middle" font-size="12">shares 3 — struck</text>
+    <line x1="255" y1="222" x2="355" y2="262" stroke="#dc2626" stroke-width="2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="240" text-anchor="middle" font-size="12.5">every split sharing a factor dies —</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="258" text-anchor="middle" font-size="12.5">four pairs, the list is complete</text>
+  </g>
+</svg>`,
+                      },
                     ],
                   },
                 ],
