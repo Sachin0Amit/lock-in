@@ -6,7 +6,7 @@ const fE2 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem2DSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fDTxt = (x: number, y: number, s: string, size = 13, color = fcD.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fE2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fE2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fDLine = (x1: number, y1: number, x2: number, y2: number, color = fcD.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fDBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -63,9 +63,9 @@ export const lessonFchem204: Lesson = {
       fDBox(205, 92, 165, 64, fcD.panel, fcD.tealInk),
       fDBox(394, 92, 165, 64, fcD.panel, fcD.amber),
       fDBox(583, 92, 165, 64, fcD.panel2, fcD.orange),
-      fDArrow(186, 124, 200, 124, fcD.orange, 3),
-      fDArrow(375, 124, 389, 124, fcD.orange, 3),
-      fDArrow(564, 124, 578, 124, fcD.orange, 3),
+      fDArrow(186, 124, 200, 124, fcD.orange, 2),
+      fDArrow(375, 124, 389, 124, fcD.orange, 2),
+      fDArrow(564, 124, 578, 124, fcD.orange, 2),
       fDTxt(98, 118, 'Balanced equation', 12, fcD.ink, 'middle', '700'),
       fDTxt(98, 140, 'CH4 + 2O2 → CO2 + 2H2O', 10, fcD.tealInk),
       fDTxt(287, 118, 'Read coefficients', 12, fcD.ink, 'middle', '700'),
@@ -183,7 +183,7 @@ export const lessonFchem204: Lesson = {
 
     { kind: 'heading', text: 'The Crucible Ledger: Magnesium in the Flame' },
     { kind: 'para', text: 'Now the walk meets fire. Chapter 1 pinned a memory worth reusing here: 4.86 g of magnesium is 0.200 mol. Magnesium ribbon is the classic first flame of the chemistry bench — a thin strip of silver metal that, once lit from the spirit lamp, burns with a dazzling white-gold glare and leaves a crumbly white powder where the bright metal stood. The picture beside this paragraph is that bench: a ceramic crucible waiting on the surface, the ribbon held in tongs above it, the spirit lamp for ignition and a beaker of water standing by on the tiles. The reaction it hosts is the cleanest first ledger in chemistry: 2Mg + O2 → 2MgO.' },
-    { kind: 'image', src: '/figures/foundation-chemistry/fchem-2-4-magnesium.webp', alt: 'Flat-vector laboratory scene: a ceramic crucible on a bench holds a burning magnesium ribbon with a dazzling white-gold flame and radiating light rays, metal tongs rest beside it with a beaker of water and a spirit lamp', caption: 'Magnesium ribbon burns in a ceramic crucible with a dazzling white-gold flame — the classic first stoichiometry ledger, where 4.86 g of metal borrows 3.2 g of oxygen from the air to become 8.06 g of white oxide.' },
+    { kind: 'image', src: '/figures/foundation-chemistry/fchem-2-4-magnesium.webp', alt: 'Flat-vector laboratory scene: a pair of long metal tongs holds a glowing magnesium ribbon with a dazzling white-gold flame and radiating light rays above a terracotta crucible resting on a tripod stand, a beaker of pale water on the left and a spirit lamp on the right', caption: 'Magnesium ribbon burns in a dazzling white-gold flame held above the crucible on its tripod — the classic first stoichiometry ledger, where 4.86 g of metal borrows 3.2 g of oxygen from the air to become 8.06 g of white oxide.' },
     { kind: 'example', title: 'The crucible ledger, walked at the chapter 1 pin', steps: [
       'Take the chapter 1 pin: 4.86 g of magnesium is 0.200 mol, by the pinned 24.305 g per mol.',
       'Now, read the equation 2Mg + O2 → 2MgO: the 2 : 1 : 2 ratio gives 0.100 mol of O2 and 0.200 mol of MgO.',
@@ -336,15 +336,15 @@ export const lessonFchem204: Lesson = {
             fDBox(16, 40, 160, 56, fcD.white, fcD.tealInk),
             fDBox(200, 40, 160, 56, fcD.panel, fcD.tealInk),
             fDBox(384, 40, 160, 56, fcD.panel2, fcD.orange),
-            fDArrow(180, 68, 196, 68, fcD.orange, 3),
-            fDArrow(364, 68, 380, 68, fcD.orange, 3),
+            fDArrow(180, 68, 196, 68, fcD.orange, 2),
+            fDArrow(364, 68, 380, 68, fcD.orange, 2),
             fDTxt(96, 62, 'C3H8 on hand', 12, fcD.ink, 'middle', '700'),
             fDTxt(96, 82, '11.0 g = 0.25 mol', 10, fcD.tealInk),
             fDTxt(280, 62, 'ratio 1 : 5 : 3', 12, fcD.ink, 'middle', '700'),
             fDTxt(280, 82, 'O2 = 0.25 × 5 = 1.25 mol', 10, fcD.tealInk),
             fDTxt(464, 62, 'price the oxygen', 12, fcD.ink, 'middle', '700'),
             fDTxt(464, 82, '1.25 × 32.00 = 40.0 g', 10, fcD.orange),
-            fDArrow(280, 100, 280, 124, fcD.amber, 3),
+            fDArrow(280, 100, 280, 124, fcD.amber, 2),
             fDBox(180, 128, 280, 52, fcD.panel, fcD.amber, 10),
             fDTxt(320, 150, 'the CO2 leg rides 1 : 3', 10.5, fcD.amber, 'middle', '700'),
             fDTxt(320, 170, '0.25 × 3 = 0.75 mol = 33.0 g', 10, fcD.ink),

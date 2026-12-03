@@ -6,7 +6,7 @@ const fC2 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem2BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fBTxt = (x: number, y: number, s: string, size = 13, color = fcB.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fC2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fC2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fBLine = (x1: number, y1: number, x2: number, y2: number, color = fcB.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fBBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -35,7 +35,7 @@ export const lessonFchem202: Lesson = {
     { kind: 'para', text: 'The patterns that emerged were called laws, and the word means something narrower here than it does in court. A law of chemical combination is a summary of thousands of weighings that never found a counterexample: whatever you combine, whatever the scale, whatever the source of the sample, the pattern holds. But each of these laws did more than summarise. Each one forced a move on the picture of matter — a step chemists would rather not have taken, because every step pointed toward invisible particles behaving with bookkeeping precision. The four laws of this lesson are best read as one story told in four squeezes, each tightening the case for the atom. The timeline below sets the five voices in order; keep it open as you read.' },
     { kind: 'figure', caption: 'The combination laws arrived as one story: Lavoisier\u2019s balances closed the mass ledger, Proust fixed the compound recipe, Dalton read whole atoms out of multiple ratios, Gay-Lussac heard volumes counting, and Avogadro told the century what a gas volume counts.', svg: fchem2BSvg(760, 300, 'Timeline of the combination laws from Lavoisier through Proust, Dalton and Gay-Lussac to Avogadro, with one claim box each', [
       fBTxt(380, 30, 'The combination laws on one timeline', 13, fcB.ink, 'middle', '700'),
-      fBArrow(40, 150, 724, 150, fcB.tealInk, 2.5),
+      fBArrow(40, 150, 724, 150, fcB.tealInk, 1.8),
       fBCircle(100, 150, 5, fcB.amber, fcB.ink, 1.5),
       fBCircle(230, 150, 5, fcB.amber, fcB.ink, 1.5),
       fBCircle(360, 150, 5, fcB.amber, fcB.ink, 1.5),
@@ -174,7 +174,7 @@ export const lessonFchem202: Lesson = {
       fBBox(280, 52, 90, 56, fcB.panel2, fcB.orange),
       fBTxt(325, 80, 'O2', 13, fcB.amber, 'middle', '700'),
       fBTxt(325, 97, '1 vol', 10, fcB.ink),
-      fBArrow(378, 80, 428, 80, fcB.ink, 2.5),
+      fBArrow(378, 80, 428, 80, fcB.ink, 1.8),
       fBBox(438, 52, 90, 56, fcB.white, fcB.tealInk),
       fBTxt(483, 80, 'steam', 13, fcB.tealInk, 'middle', '700'),
       fBTxt(483, 97, '1 vol', 10, fcB.ink),
@@ -198,7 +198,7 @@ export const lessonFchem202: Lesson = {
       fBBox(390, 182, 90, 56, fcB.panel, fcB.amber),
       fBTxt(435, 210, 'H2', 13, fcB.tealInk, 'middle', '700'),
       fBTxt(435, 227, '1 vol', 10, fcB.ink),
-      fBArrow(488, 210, 538, 210, fcB.ink, 2.5),
+      fBArrow(488, 210, 538, 210, fcB.ink, 1.8),
       fBBox(548, 182, 90, 56, fcB.white, fcB.tealInk),
       fBTxt(593, 210, 'ammonia', 12.5, fcB.tealInk, 'middle', '700'),
       fBTxt(593, 227, '1 vol', 10, fcB.ink),
@@ -286,7 +286,7 @@ export const lessonFchem202: Lesson = {
           answer: '92.6 g of mercury + 7.4 g of oxygen; 92.6 + 7.4 = 100.0 g on both sides — the closed ledger demonstrates the law of conservation of mass.',
           figures: [{ caption: 'The mercuric-oxide ledger drawn as a two-pan balance: 100.0 g of HgO taken on one pan levels against 92.6 g of mercury plus 7.4 g of oxygen on the other.', svg: fchem2BSvg(560, 220, 'Two-pan balance showing 100.0 g of HgO on one pan levelling 92.6 g of mercury plus 7.4 g of oxygen on the other', [
             fBTxt(280, 30, 'the ledger closes: 100.0 g in, 100.0 g out', 12.5, fcB.ink, 'middle', '700'),
-            fBLine(80, 72, 480, 72, fcB.ink, 3),
+            fBLine(80, 72, 480, 72, fcB.ink, 2),
             fBLine(280, 74, 262, 104, fcB.amber, 2),
             fBLine(280, 74, 298, 104, fcB.amber, 2),
             fBLine(262, 104, 298, 104, fcB.amber, 2),
@@ -330,7 +330,7 @@ export const lessonFchem202: Lesson = {
             fBCircle(268, 78, 11, fcB.panel, fcB.tealInk, 1.5),
             fBTxt(232, 82, 'O', 11, fcB.tealInk, 'middle', '700'),
             fBTxt(268, 82, 'O', 11, fcB.tealInk, 'middle', '700'),
-            fBArrow(300, 78, 348, 78, fcB.ink, 2.5),
+            fBArrow(300, 78, 348, 78, fcB.ink, 1.8),
             fBLine(394, 72, 407, 64, fcB.ink, 1.5),
             fBLine(394, 84, 407, 92, fcB.ink, 1.5),
             fBCircle(385, 78, 11, fcB.panel, fcB.tealInk, 1.5),

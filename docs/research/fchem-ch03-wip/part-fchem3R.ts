@@ -5,7 +5,7 @@ const fR3 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchemRSvg3 = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fR3Txt = (x: number, y: number, s: string, size = 13, color = fcR.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fR3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fR3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fR3Line = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fR3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -68,10 +68,10 @@ export const lessonFchem3R: Lesson = {
       fR3Txt(718, 112, 'Neutron', 13, fcR.ink, 'middle', '700'),
       fR3Txt(718, 130, 'isotope masses close', 10, fcR.mid, 'middle', '400'),
       fR3Txt(718, 148, 'the ledger at last', 10, fcR.mid, 'middle', '400'),
-      fR3Arrow(148, 260, 166, 232, fcR.ink, 2.5),
-      fR3Arrow(308, 224, 326, 196, fcR.ink, 2.5),
-      fR3Arrow(468, 188, 486, 160, fcR.ink, 2.5),
-      fR3Arrow(628, 152, 646, 124, fcR.ink, 2.5),
+      fR3Arrow(148, 260, 166, 232, fcR.ink, 1.8),
+      fR3Arrow(308, 224, 326, 196, fcR.ink, 1.8),
+      fR3Arrow(468, 188, 486, 160, fcR.ink, 1.8),
+      fR3Arrow(628, 152, 646, 124, fcR.ink, 1.8),
       fR3Txt(400, 332, 'each rung is installed by experiment, not by opinion', 10, fcR.mid, 'middle', '400'),
     ]) },
     { kind: 'table', caption: 'The ladder census at a glance.', head: ['Year', 'Rung', 'Evidence', 'Pinned number'], rows: [
@@ -97,19 +97,19 @@ export const lessonFchem3R: Lesson = {
     { kind: 'figure', caption: "The Bohr level census strip: four pinned levels, the Hα jump of 1.889 eV landing at 656 nm, and the 13.6 eV ionization climb.", svg: fchemRSvg3(800, 340, 'Bohr level census strip: levels at −13.6, −3.40, −1.511 and −0.85 eV, the Hα jump of 1.889 eV at 656 nm, and the 13.6 eV ionization arrow to the free-electron line', [
       fR3Line(130, 40, 640, 40, fcR.amber, 2, '6 4'),
       fR3Txt(646, 44, 'free electron, 0 eV', 11, fcR.amber, 'start', '600'),
-      fR3Line(130, 56, 640, 56, fcR.mid, 2.5),
+      fR3Line(130, 56, 640, 56, fcR.mid, 1.8),
       fR3Txt(122, 60, 'n = 4, −0.85 eV', 11, fcR.ink, 'end', '600'),
-      fR3Line(130, 69, 640, 69, fcR.mid, 2.5),
+      fR3Line(130, 69, 640, 69, fcR.mid, 1.8),
       fR3Txt(122, 73, 'n = 3, −1.511 eV', 11, fcR.ink, 'end', '600'),
-      fR3Line(130, 105, 640, 105, fcR.mid, 2.5),
+      fR3Line(130, 105, 640, 105, fcR.mid, 1.8),
       fR3Txt(122, 109, 'n = 2, −3.40 eV', 11, fcR.ink, 'end', '600'),
-      fR3Line(130, 300, 640, 300, fcR.red, 2.5),
+      fR3Line(130, 300, 640, 300, fcR.red, 1.8),
       fR3Txt(122, 304, 'n = 1, −13.6 eV', 11, fcR.ink, 'end', '600'),
-      fR3Arrow(560, 69, 560, 105, fcR.red, 3),
+      fR3Arrow(560, 69, 560, 105, fcR.red, 2),
       fR3Txt(652, 73, 'Hα: 3 → 2', 12, fcR.red, 'start', '700'),
       fR3Txt(652, 90, '1.889 eV', 12, fcR.red, 'start', '600'),
       fR3Txt(652, 107, '656 nm light', 12, fcR.red, 'start', '600'),
-      fR3Arrow(200, 300, 200, 30, fcR.orange, 2.5),
+      fR3Arrow(200, 300, 200, 30, fcR.orange, 1.8),
       fR3Txt(214, 28, 'ionization: 13.6 eV = 2.18 × 10^−18 J', 11, fcR.orange, 'start', '700'),
       fR3Txt(400, 326, 'radii: 52.9 / 211.6 / 476.1 pm for n = 1, 2, 3 — speed at n = 1: 2.18 × 10^6 m/s', 11, fcR.mid, 'middle', '400'),
     ]) },
@@ -278,7 +278,7 @@ export const lessonFchem3R: Lesson = {
               caption: 'The photon-fence map for the worked question: three photon energies measured against the 2.00 eV fence — two clear it, one falls short.',
               svg: fchemRSvg3(800, 300, 'Photon-fence map: bars at 3.10, 2.48 and 1.77 eV for 400, 500 and 700 nm photons against a horizontal 2.00 eV fence line, the first two clearing it with kinetic energies 1.10 and 0.48 eV, the third falling 0.23 eV short', [
                 fR3Box(8, 8, 784, 284, fcR.paper, fcR.sep, 10),
-                fR3Line(40, 240, 760, 240, fcR.amber, 3),
+                fR3Line(40, 240, 760, 240, fcR.amber, 2),
                 fR3Txt(60, 258, 'fence: W0 = 2.00 eV (threshold 620 nm)', 13, fcR.amber, 'start'),
                 fR3Box(80, 90, 70, 150, fcR.panel2, fcR.green, 6),
                 fR3Txt(115, 80, '400 nm', 14, fcR.ink, 'middle'),

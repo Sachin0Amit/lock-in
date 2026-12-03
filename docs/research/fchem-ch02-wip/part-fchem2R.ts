@@ -6,7 +6,7 @@ const fR2 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchemRSvg2 = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fRTxt = (x: number, y: number, s: string, size = 13, color = fcR.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fR2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fR2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fRLine = (x1: number, y1: number, x2: number, y2: number, color = fcR.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fRBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -91,7 +91,7 @@ export const lessonFchem2R: Lesson = {
       fRTxt(718, 64, '2.6 BALANCE', 10.5, fcR.amber, 'middle', '700'),
       fRTxt(718, 82, '2 C2H6 + 7 O2 →', 9.5, fcR.ink),
       fRTxt(718, 98, '4 CO2 + 6 H2O', 9.5, fcR.ink),
-      fRArrow(390, 114, 390, 144, fcR.amber, 2.5),
+      fRArrow(390, 114, 390, 144, fcR.amber, 1.8),
       fRTxt(402, 132, 'the glucose walk threads every station below', 9.5, fcR.amber, 'start', '700'),
       fRBox(8, 154, 182, 80, fcR.panel, fcR.tealInk),
       fRBox(202, 154, 182, 80, fcR.white, fcR.tealInk),
@@ -116,11 +116,11 @@ export const lessonFchem2R: Lesson = {
       fRTxt(681, 192, 'n = 180.16 ÷ 30.03 = 6', 9.5, fcR.ink),
       fRTxt(681, 208, 'molecular C6H12O6', 10, fcR.ink, 'middle', '700'),
       fRTxt(681, 224, 'molar mass 180.16 g/mol', 9, fcR.ink),
-      fRLine(681, 234, 681, 262, fcR.amber, 2.5),
+      fRLine(681, 234, 681, 262, fcR.amber, 1.8),
       fRCircle(681, 262, 3, fcR.amber),
-      fRLine(681, 262, 99, 262, fcR.amber, 2.5),
+      fRLine(681, 262, 99, 262, fcR.amber, 1.8),
       fRCircle(99, 262, 3, fcR.amber),
-      fRArrow(99, 262, 99, 294, fcR.amber, 2.5),
+      fRArrow(99, 262, 99, 294, fcR.amber, 1.8),
       fRTxt(390, 256, 'the walk steps from the formula into the flame', 9.5, fcR.amber, 'middle', '700'),
       fRBox(8, 300, 182, 80, fcR.sep, fcR.amber),
       fRBox(202, 300, 182, 80, fcR.white, fcR.amber),

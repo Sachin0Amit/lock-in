@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-03 15:59:03 (Asia/Kolkata)",
+  "generated": "2026-12-03 18:24:17 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -63437,13 +63437,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 558,
-      "totalLines": 342136,
+      "totalLines": 342137,
       "byArea": {
         "src/app (routes, pages)": 2453,
         "other": 16612,
         "src/components/library (reader platform)": 5880,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 301196,
+        "src/data/library (content model + books)": 301197,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -106986,6 +106986,75 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "e01fd533de329679ee4fc8091d7cc2e3db55ce14",
+      "short": "e01fd53",
+      "date": "2026-12-03 10:29",
+      "message": "WORK_INVENTORY regenerated on the RUN-21 + figures-14 + physics-4 merged tree (365 lessons: +1 CS 3.1, +6 physics ch.2)",
+      "filesChanged": 1,
+      "insertions": 772,
+      "deletions": 36,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 772,
+          "del": 36
+        }
+      ]
+    },
+    {
+      "sha": "437af84c5fccd233bcc69341b2a3177f35e60d35",
+      "short": "437af84",
+      "date": "2026-12-03 10:29",
+      "message": "verify-cs-book2-ch03 Z27 made lane-relative (DLD 14 lessons) - the absolute 359 pin went stale the moment physics run-4's 6 lessons landed; re-verified 28/28 on the merged tree",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "scripts/verify-cs-book2-ch03.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "fd596673cc3e0dc57e58456b843bbfa7aab3e9d5",
+      "short": "fd59667",
+      "date": "2026-12-03 10:29",
+      "message": "CS RUN 21 push record finalized: final synced HEAD 437af84 (ls-remote verified) after FIRST-SHIPPED-STANDS reconcile with figures-lane run-14 + physics run-4",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4427100d1f746c572c9cd3548912516a4c20deca",
+      "short": "4427100",
+      "date": "2026-12-03 10:35",
+      "message": "PHYSICS RUN 4 duplicate-instance record: this sandbox's closure YIELDED under FIRST-SHIPPED-STANDS (remote close c688312..02e1e77 stands, re-verified 472/472 here; local redundant commits discarded per the DIVERGED law, reflog retains)",
+      "filesChanged": 2,
+      "insertions": 14,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 7,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {

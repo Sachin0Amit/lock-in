@@ -3417,5 +3417,16 @@
       "RUN 22 = finish DLD ch.3: seats 3.2 'Four-Variable Maps and Beyond', 3.3 'NAND and NOR Implementation', 3.4 'Don't-Cares and the Tabulation Method', 3.R 'Unit 3 Completion Review' - the specs (spec-dld32/33/34/3R.md), the GREEN pin engine (pins_dld3.py + pins-dld3.txt) and both reference extracts are banked in docs/research/dld-ch03-wip/; try the agent swarm FIRST (the wall may have lifted), orchestrator-solo as the fallback; keys [4,2,1,0,3] / [1,4,3,2,0] / [3,1,0,2,4] / [4,0,3,1,2] are engine-planned and live-census-free",
       "RUN 22 also rides the e2e-cs21 chain (quiz 5/5 on [2,0,4,3,1], solutions expand, figures render, dark mode, VLM light+dark) - the standing gate debt from this run"
     ]
+  },
+  "chemistryRun7": {
+    "date": "2026-12-03",
+    "fire": "17:35 IST honored in-session (job 557871)",
+    "step0": "aa826f8..4427100 clean ff; mode-flip artifact + byte-identical physics stray discarded",
+    "rider1": "ch.3 e2e battery rebuilt (gen-fchem3-e2e.py: six probes + driver, keys verified vs shipped census, KaTeX floors 83/179/15/52/124/80, raster scroll-into-view fix, svgAll key) — 306 PASS / 0 FAIL",
+    "rider2": "joint 192-crop VLM sweep ch.2+ch.3 light+dark — 178 PASS / 14 FAIL = 7 classes; 4 real defects fixed + vision-verified live (SI-map connector rewiring; white-halo smear class fixed via conditional halo in 13+13 helper families); 3 non-defects adjudicated (2 by-design overflow-x-auto tables, 1 capture artifact)",
+    "provenance": "a36e7c5-style replay re-applied: 13 shipped lesson blocks transplanted into wip parts + helper default widths synced — verify-book-fchem3 110/110, verify-book-fchem2 125/127 (Z02d/Z10e pre-existing trim-stale)",
+    "preExistingDebt": "verify-book-fchem1 88/95 at HEAD (ch.1 part replay lost in RUN 6 recycle) — RUN 8 debt-first",
+    "ch4": "NOT opened — 35-minute law held; five seats + five rasters ride RUN 8 whole",
+    "push": "pending this run end"
   }
 }

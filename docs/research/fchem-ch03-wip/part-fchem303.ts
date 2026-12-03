@@ -6,14 +6,14 @@ const fD3 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem3CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fC3Txt = (x: number, y: number, s: string, size = 13, color = fcC.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fD3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fC3Line = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 2.5, dash = ''): string =>
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fD3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const fC3Line = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fC3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fC3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fC3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 2.5): string =>
+const fC3Arrow = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 1.8): string =>
   fC3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 const fC3Ell = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, rot = 0): string =>
   `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="2"${rot ? ` transform="rotate(${rot} ${cx} ${cy})"` : ''}/>`
@@ -71,22 +71,22 @@ const fillMapSvg = fchem3CSvg(760, 330, 'The n plus l filling map: subshell boxe
   fC3Txt(410, 268, '4s · 2', 12.5, fcC.ink, 'middle', '700'),
   fC3Box(480, 185, 60, 42, fcC.panel2, fcC.orange),
   fC3Txt(510, 210, '3d · 10', 12.5, fcC.ink, 'middle', '700'),
-  fC3Arrow(140, 100, 180, 127, fcC.orange, 2.2),
+  fC3Arrow(140, 100, 180, 127, fcC.orange, 1.8),
   fC3Circle(160, 113, 9, fcC.white, fcC.orange, 2),
   fC3Txt(160, 117, '1', 10, fcC.orange, 'middle', '700'),
-  fC3Arrow(240, 148, 280, 148, fcC.orange, 2.2),
+  fC3Arrow(240, 148, 280, 148, fcC.orange, 1.8),
   fC3Circle(260, 148, 9, fcC.white, fcC.orange, 2),
   fC3Txt(260, 152, '2', 10, fcC.orange, 'middle', '700'),
-  fC3Arrow(310, 169, 310, 185, fcC.orange, 2.2),
+  fC3Arrow(310, 169, 310, 185, fcC.orange, 1.8),
   fC3Circle(310, 177, 9, fcC.white, fcC.orange, 2),
   fC3Txt(310, 181, '3', 10, fcC.orange, 'middle', '700'),
-  fC3Arrow(340, 206, 380, 206, fcC.orange, 2.2),
+  fC3Arrow(340, 206, 380, 206, fcC.orange, 1.8),
   fC3Circle(360, 206, 9, fcC.white, fcC.orange, 2),
   fC3Txt(360, 210, '4', 10, fcC.orange, 'middle', '700'),
-  fC3Arrow(410, 227, 410, 243, fcC.orange, 2.2),
+  fC3Arrow(410, 227, 410, 243, fcC.orange, 1.8),
   fC3Circle(410, 235, 9, fcC.white, fcC.orange, 2),
   fC3Txt(410, 239, '5', 10, fcC.orange, 'middle', '700'),
-  fC3Arrow(440, 258, 488, 232, fcC.orange, 2.2),
+  fC3Arrow(440, 258, 488, 232, fcC.orange, 1.8),
   fC3Circle(464, 245, 9, fcC.white, fcC.orange, 2),
   fC3Txt(464, 249, '6', 10, fcC.orange, 'middle', '700'),
   fC3Txt(410, 315, 'Ties in the sum — 2p and 3s both give n + l = 3 — go to the lower n: 2p fills before 3s', 11, fcC.ink),
@@ -138,15 +138,15 @@ const crWalkSvg = fchem3CSvg(680, 210, 'Chromium census walk: argon core box of 
   fC3Txt(130, 77, 'argon core', 10.5, fcC.mid),
   fC3Txt(130, 95, '1s2 2s2 2p6 3s2 3p6', 12, fcC.ink, 'middle', '700'),
   fC3Txt(130, 112, 'census 18', 9.5, fcC.ink),
-  fC3Arrow(230, 87, 280, 87, fcC.orange, 2.2),
+  fC3Arrow(230, 87, 280, 87, fcC.orange, 1.8),
   fC3Box(280, 55, 90, 64, fcC.white, fcC.amber),
   fC3Txt(325, 92, '4s1', 13, fcC.ink, 'middle', '700'),
   fC3Txt(325, 110, 'census 19', 9.5, fcC.ink),
-  fC3Arrow(370, 87, 420, 87, fcC.orange, 2.2),
+  fC3Arrow(370, 87, 420, 87, fcC.orange, 1.8),
   fC3Box(420, 55, 100, 64, fcC.panel2, fcC.orange),
   fC3Txt(470, 92, '3d5', 13, fcC.ink, 'middle', '700'),
   fC3Txt(470, 110, 'census 24', 9.5, fcC.ink),
-  fC3Arrow(520, 87, 560, 87, fcC.orange, 2.2),
+  fC3Arrow(520, 87, 560, 87, fcC.orange, 1.8),
   fC3Box(560, 55, 100, 64, fcC.white, fcC.green),
   fC3Txt(610, 92, '24', 15, fcC.green, 'middle', '700'),
   fC3Txt(610, 110, 'matches Z', 9.5, fcC.ink),

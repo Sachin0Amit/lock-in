@@ -6,7 +6,7 @@ const fB2 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem2ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fATxt = (x: number, y: number, s: string, size = 13, color = fcA.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fB2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fB2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fALine = (x1: number, y1: number, x2: number, y2: number, color = fcA.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -61,9 +61,10 @@ export const lessonFchem201: Lesson = {
       fATxt(698, 62, 'candela', 11, fcA.tealInk, 'middle', '700'),
       fATxt(698, 76, 'luminous', 9.5, fcA.ink),
       fATxt(698, 87, 'intensity', 9.5, fcA.ink),
-      fALine(168, 94, 168, 122, fcA.ink, 2),
-      fALine(274, 94, 345, 122, fcA.ink, 2),
+      fALine(62, 94, 130, 122, fcA.ink, 2),
+      fALine(168, 94, 330, 122, fcA.ink, 2),
       fALine(592, 94, 592, 122, fcA.ink, 2),
+      fALine(168, 94, 530, 122, fcA.ink, 2),
       fABox(83, 122, 170, 56, fcA.white, fcA.tealInk),
       fABox(295, 122, 170, 56, fcA.panel2, fcA.orange),
       fABox(507, 122, 170, 56, fcA.panel, fcA.amber),

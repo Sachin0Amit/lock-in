@@ -6,7 +6,7 @@ const fD2 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const fchem2CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fCTxt = (x: number, y: number, s: string, size = 13, color = fcC.ink, anchor = 'middle', weight = '600'): string =>
-  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fD2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fD2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const fCLine = (x1: number, y1: number, x2: number, y2: number, color = fcC.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fCBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -99,13 +99,13 @@ export const lessonFchem203: Lesson = {
       fCBox(470, 180, 136, 60, fcC.panel2, fcC.teal, 8),
       fCTxt(538, 204, 'VOLUME (L)', 13, fcC.teal, 'middle', '700'),
       fCTxt(538, 224, 'litres of gas at STP', 10, fcC.ink),
-      fCArrow(280, 310, 280, 246, fcC.ink, 2.5),
-      fCArrow(280, 174, 280, 110, fcC.ink, 2.5),
+      fCArrow(280, 310, 280, 246, fcC.ink, 1.8),
+      fCArrow(280, 174, 280, 110, fcC.ink, 1.8),
       fCTxt(266, 270, 'climb: ÷ M (g/mol)', 10.5, fcC.ink, 'end'),
       fCTxt(266, 290, 'descend: × M', 10.5, fcC.orange, 'end'),
       fCTxt(266, 134, 'climb: × 6.022e23', 10.5, fcC.tealInk, 'end'),
       fCTxt(266, 154, 'descend: ÷ 6.022e23', 10.5, fcC.ink, 'end'),
-      fCArrow(384, 210, 466, 210, fcC.teal, 2.5),
+      fCArrow(384, 210, 466, 210, fcC.teal, 1.8),
       fCTxt(425, 192, 'gas: × 22.4', 10.5, fcC.teal, 'middle'),
       fCTxt(425, 232, 'back: ÷ 22.4', 10.5, fcC.ink, 'middle'),
       fCTxt(280, 412, 'M = molar mass (g/mol) · the Avogadro constant is 6.022e23 per mol', 10.5, fcC.ink, 'middle'),
