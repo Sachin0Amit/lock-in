@@ -1957,7 +1957,7 @@ async function sectionZ(): Promise<SectionResult> {
   z('Z16 book status in-progress', geometry.status === 'in-progress', geometry.status)
   z('Z17 twelve chapters planned', geometry.chapters.length === 12, String(geometry.chapters.length))
   z('Z18 chapter 1 carries the four shipped lessons', geometry.chapters[0].lessons.length === 4, String(geometry.chapters[0].lessons.length))
-  z('Z19 chapters 11-12 still planned (the census as of the run-142 close)', geometry.chapters.slice(10).every((c) => c.status === 'planned'))
+  z('Z19 chapter 12 still planned (the census as of the run-145 close)', geometry.chapters.slice(11).every((c) => c.status === 'planned'))
   z('Z20 the geo- prefix in use', ids.every((id) => id.startsWith('geo-')))
   z('Z21 every lesson carries a real body', chapter1.lessons.every((l) => l.blocks.length >= 10))
   const bookWords = chapter1.lessons.reduce((m, l) => m + countLessonWords(l), 0)

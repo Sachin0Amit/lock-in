@@ -1184,3 +1184,5 @@ server.log
 !/scripts/gen_geo8_audit_page.ts
 !/scripts/gen_geo9_audit_page.ts
 !/scripts/gen_geo10_audit_page.ts
+!/scripts/assemble_run142.py
+!/scripts/verify-book5-ch11.ts

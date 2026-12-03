@@ -9,26 +9,24 @@ import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
 import { chapter9 } from './ch-09'
 import { chapter10 } from './ch-10'
+import { chapter11 } from './ch-11'
 
 /**
  * Geometry — the fifth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (run 142, 2026-12-02 — chapters 1-10 CLOSED
- * COMPLETE: ch.10 'Surface Areas and Volumes' shipped all five
- * lessons across the run-141/142 arc — 10.1 'Cross-Sections and
- * Solids of Revolution' (geo101, banked v-geo101 99/99), 10.2
- * 'Prisms and Cylinders' (geo102, authored whole at RUN 142 by the
- * staged B-body + B-tail agents, v-geo102 94/94, 10,224 words),
- * 10.3 'Pyramids, Cones and Frustums' (geo103, the staged partial
- * completed by the C-tail agent, v-geo103 122/122, 12,386 words),
- * 10.4 'Spheres, Hemispheres and Combinations of Solids' (geo104,
- * banked v-geo104 104/104), 10.5 'Relation in Half Angle of Cone
- * and Solid Angle at Vertex' (geo105, the RUN 141 body completed
- * by the E-tail agent, v-geo105 108/108, 10,153 words) — every
- * seat engine-green on the run-141 master pin set
- * (scripts/pin_check_geo140.py 83/83);
- * ch.11 'Proof, the Postulates and the Non-Euclidean Door' rides
- * the next fire).
+ * STATUS: IN-PROGRESS (run 145, 2026-12-04 — chapters 1-11 CLOSED
+ * COMPLETE: ch.11 'Proof, the Postulates and the Non-Euclidean
+ * Door' shipped all three seats across the run-143/144/145 arc —
+ * 11.1 'Equivalent Forms of the Parallel Postulate' (geo111,
+ * validated v-geo111 117/0, 14,538 words, quiz 40213), 11.2
+ * "Hilbert's Axioms: the Full Rulebook" (geo112, v-geo112 120/0,
+ * quiz 12043, the Townsend-1902 census byte-pinned against the
+ * book's own CONTENTS), 11.3 'The Non-Euclidean Door: when
+ * Parallel Lines Misbehave' (geo113, v-geo113 114/0, 13,782
+ * words, quiz 34102) — the RUN 143 strays validated at RUN 144,
+ * the reference ground re-verified per the v9.2 law at RUN 145
+ * (docs/research/GEO_CH11_MASTER_PLAN.md + SOURCE_LOG);
+ * ch.12 'The Synthesis and the Doorstep' rides the next fire).
  */
 const chapters: Chapter[] = [
   chapter1,
@@ -41,20 +39,7 @@ const chapters: Chapter[] = [
   chapter8,
   chapter9,
   chapter10,
-  {
-    number: 11,
-    slug: 'proof-and-the-postulates',
-    title: 'Proof, the Postulates and the Non-Euclidean Door',
-    summary:
-      'The chapter the shelf owes its most curious readers: equivalents of the parallel postulate (Playfair\u2019s form, the angle-sum statement), Hilbert\u2019s repair of Euclid\u2019s gaps, the discovery that the fifth postulate cannot be proved — and that denying it builds honest geometries (spherical/elliptic and hyperbolic, with Gauss, Lobachevsky and B\u00f3lyai named). History verified, not folklore; the door to differential geometry named.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Equivalent Forms of the Parallel Postulate',
-      'Hilbert\u2019s Axioms: the Full Rulebook',
-      'The Non-Euclidean Door: when Parallel Lines Misbehave',
-    ],
-  },
+  chapter11,
   {
     number: 12,
     slug: 'the-synthesis-and-the-doorstep',
