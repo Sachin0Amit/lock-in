@@ -746,7 +746,7 @@ export const chapter01: Chapter = {
           kind: 'figure',
           caption:
             'The domination bound of the inequality above, drawn to scale for j = 1. One step of the deciding tens seat — (9 − 8) × 10 = 10 — against the absolute most every lower seat could ever muster: 9 × 1 = 9. Even a full-strength revolt of the ones seat cannot close the dashed gap of 1, which is why the ones 9 of 4,589 is overruled by the tens 9 of 4,598.',
-          svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bars on a zero to ten scale: the deciding tens seat contributes ten; every lower seat combined, even at maximum, contributes nine; the dashed segment from nine to ten is the gap of one that can never be closed">
+          svg: `<svg viewBox="-11.7 -6 700.7 243.4" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bars on a zero to ten scale: the deciding tens seat contributes ten; every lower seat combined, even at maximum, contributes nine; the dashed segment from nine to ten is the gap of one that can never be closed">
   <defs>
     <pattern id="fig-tug-stripes" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
       <rect width="8" height="8" fill="currentColor" opacity="0.08"/>
