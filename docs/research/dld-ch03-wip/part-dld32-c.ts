@@ -48,7 +48,7 @@ export function dld32LayersSvg(): string {
   p.push(`<circle cx="420" cy="116" r="11" fill="none" stroke="${danger}" stroke-width="1.6"/>`)
   // the mirror-merge connector between the two z'w' columns
   p.push(`<path d="M 80 260 L 80 288 L 340 288 L 340 260" fill="none" stroke="${success}" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#dld32l-arr)" marker-end="url(#dld32l-arr)"/>`)
-  p.push(t(210, 292, "the mirror merge — same cell on both layers — A drops", success, 11, 600))
+  p.push(t(210, 306, "the mirror merge — same cell on both layers — A drops", success, 11, 600))
   p.push(t(140, 322, "pair {3, 7} — layer 0 only → carries A'", accent2, 11, 600))
   p.push(t(140, 338, "within its layer the pair reads x'zw", muted, 10.5))
   p.push(t(380, 322, "m19 — m3's mirror — is a 0", danger, 11, 600))

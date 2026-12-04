@@ -127,7 +127,7 @@ export function dld32FlagshipMapSvg(): string {
   s += `<text x="82" y="352" font-size="12" fill="#1e293b">octet {4,5,6,7,12,13,14,15} reads y — 1 literal</text>`
   s += `<rect x="60" y="365" width="14" height="14" rx="3" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed" stroke-width="1.5"/>`
   s += `<text x="82" y="376" font-size="12" fill="#1e293b">corner quad {0,2,8,10} reads y′w′ — 2 literals; the corners wrap</text>`
-  s += `<text x="60" y="400" font-size="12" font-weight="700" fill="#1e293b">F = y + y′w′ — 3 literals as drawn (naive Σ-list: 12 terms × 4 = 48)</text>`
+  s += `<text x="60" y="400" font-size="12" font-weight="700" fill="#1e293b">F = y + y′w′ — 3 literals (naive Σ-list: 12 × 4 = 48)</text>`
   s += `</g></svg>`
   return s
 }

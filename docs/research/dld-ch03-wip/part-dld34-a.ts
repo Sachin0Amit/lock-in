@@ -48,7 +48,7 @@ export function dld34BcdDcMapSvg(): string {
         const x = gx + c * cw, y = gy + r * ch
         const v = val(m)
         o.push(`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="none" stroke="${MUT}" stroke-width="1"/>`)
-        o.push(`<text x="${x + 4}" y="${y + 13}" font-size="12" fill="${v === '1' ? INK : MUT}">${m}</text>`)
+        o.push(`<text x="${x + 4}" y="${y + 13}" font-size="12" fill="${v === '1' ? INK : MUT}" ${halo}>${m}</text>`)
         const vf = v === '1' ? INK : v === 'X' ? WAR : MUT
         const vw = v === '0' ? '400' : '700'
         o.push(`<text x="${x + cw / 2}" y="${y + 24}" font-size="14" font-weight="${vw}" fill="${vf}" text-anchor="middle" ${halo}>${v}</text>`)
@@ -81,9 +81,9 @@ export function dld34BcdDcMapSvg(): string {
     'the six unused words read as 0',
     leftVal,
     [
-      { r0: 1, r1: 1, c0: 1, c1: 2, color: WAR, inset: 5 },
-      { r0: 1, r1: 1, c0: 2, c1: 3, color: AC2, inset: 9 },
-      { r0: 3, r1: 3, c0: 0, c1: 1, color: ACC, inset: 5 },
+      { r0: 1, r1: 1, c0: 1, c1: 2, color: WAR, inset: 3 },
+      { r0: 1, r1: 1, c0: 2, c1: 3, color: AC2, inset: 7 },
+      { r0: 3, r1: 3, c0: 0, c1: 1, color: ACC, inset: 3 },
     ],
     [
       { color: WAR, label: "x'yw" },
@@ -100,8 +100,8 @@ export function dld34BcdDcMapSvg(): string {
     rightVal,
     [
       { r0: 2, r1: 3, c0: 0, c1: 3, color: ACC, inset: -3 },
-      { r0: 1, r1: 2, c0: 2, c1: 3, color: AC2, inset: 6 },
-      { r0: 1, r1: 2, c0: 1, c1: 2, color: SUC, inset: 11 },
+      { r0: 1, r1: 2, c0: 2, c1: 3, color: AC2, inset: 4 },
+      { r0: 1, r1: 2, c0: 1, c1: 2, color: SUC, inset: 8 },
     ],
     [
       { color: ACC, label: 'B3 (octet)' },

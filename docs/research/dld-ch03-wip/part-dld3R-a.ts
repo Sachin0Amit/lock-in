@@ -25,9 +25,9 @@ function dld3RConceptSvg(): string {
   // supply pills (chapter 1 + 2 gifts), positioned above their customers
   const pills = [
     { x: 8, w: 130, label: 'CH 2.3 · Σ-lists' },
-    { x: 300, w: 116, label: 'CH 2.2 · De Morgan' },
-    { x: 424, w: 116, label: 'CH 2.4 · NAND univ.' },
-    { x: 548, w: 120, label: 'CH 1.6 · BCD codes' },
+    { x: 288, w: 112, label: 'CH 2.2 · De Morgan' },
+    { x: 436, w: 100, label: 'CH 2.4 · NAND' },
+    { x: 556, w: 120, label: 'CH 1.6 · BCD codes' },
   ]
   for (const s of pills) {
     p.push(`<rect x="${s.x}" y="46" width="${s.w}" height="30" rx="15" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.2"/>`)
@@ -36,9 +36,9 @@ function dld3RConceptSvg(): string {
   // down arrows with the law each carries
   p.push(arrow(73, 76, 73, 114, ink))
   p.push(T(81, 100, 'every map placement', muted, '600', 11, 'start'))
-  p.push(arrow(358, 76, 392, 114, ink))
+  p.push(arrow(344, 76, 392, 114, ink))
   p.push(T(350, 100, 'every re-wire', muted, '600', 11, 'end'))
-  p.push(arrow(482, 76, 448, 114, ink))
+  p.push(arrow(486, 76, 448, 114, ink))
   p.push(T(488, 100, 'two-level law', muted, '600', 11, 'start'))
   p.push(arrow(608, 76, 602, 114, ink))
   p.push(T(614, 100, 'never-occur', muted, '600', 11, 'start'))
@@ -58,11 +58,11 @@ function dld3RConceptSvg(): string {
   }
   // between-seat arrows, one-line law labels in the gaps
   p.push(arrow(134, 170, 186, 170, ink))
-  p.push(T(161, 162, 'scales up', muted, '600', 10.5))
+  p.push(T(161, 163, 'scales up', muted, '600', 10))
   p.push(arrow(310, 170, 362, 170, ink))
-  p.push(T(337, 162, 'POS → NOR', muted, '600', 10.5))
+  p.push(T(337, 163, 'POS→NOR', muted, '600', 10))
   p.push(arrow(486, 170, 538, 170, ink))
-  p.push(T(513, 162, 'then QM', muted, '600', 10.5))
+  p.push(T(513, 163, 'then QM', muted, '600', 10))
   // dashed return arc: 3.1's PIs come back as 3.4's chart rows
   p.push(`<path d="M 73 226 C 73 278, 470 278, 534 200" fill="none" stroke="${accent2}" stroke-width="1.6" stroke-dasharray="7 4"/>`)
   p.push(`<circle cx="73" cy="226" r="3" fill="${accent2}"/>`)
