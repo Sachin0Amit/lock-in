@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-04 08:43:57 (Asia/Kolkata)",
+  "generated": "2026-12-04 10:19:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1203,8 +1203,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5154,
-                "readMins": 26,
+                "words": 5463,
+                "readMins": 27,
                 "concepts": [
                   "Multiplication as 'of'",
                   "The multiplying rule ac/bd",
@@ -1264,7 +1264,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 28632
+            "words": 28941
           },
           {
             "number": 5,
@@ -63985,13 +63985,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 560,
-      "totalLines": 350927,
+      "totalLines": 351168,
       "byArea": {
         "src/app (routes, pages)": 2555,
         "other": 16612,
         "src/components/library (reader platform)": 6630,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 309135,
+        "src/data/library (content model + books)": 309376,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -109514,6 +109514,93 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "4b0f37cfe3f2681daaafd93fb380e85804ea192b",
+      "short": "4b0f37c",
+      "date": "2026-12-04 02:46",
+      "message": "CHEMISTRY RUN 8 run-end: seat 4.1 banked on the reconciled tree + pointer -> RUN 9 (relaunch 4.2/4.3 fast-tier-first with the orchestrator-writes fallback, then the five rasters under the no-watermark gate, then assembly + full battery per chapter close) + WORKLOG RUN 8 record (both riders PAID 95/95+127/127, 3/5 seats green, the 11-launch agent-infrastructure failure documented, 3 mid-run restores survived by the bank-first law, rasters honestly deferred — z-ai CLI 401 all fire)",
+      "filesChanged": 3,
+      "insertions": 289,
+      "deletions": 4,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem401.ts",
+          "add": 269,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "acd0707050e7642cd43566d7d4f9fce637af1e04",
+      "short": "acd0707",
+      "date": "2026-12-04 03:17",
+      "message": "BOX HIGHLIGHTER DRAG-TO-MOVE (owner directive 2026-12-04 follow-up): a committed box drags anywhere in the pane — press, move ≥6px, release re-anchors it to the block under its centre exactly like a fresh draw (block/fractions/label recomputed, colour/note kept; store moveBox); 400ms just-dragged guard eats the browser's trailing click so moves never pop the popover, clean clicks still do; triple-tap detector ignores presses on boxes; touchmove scroll-guard extended to moves; pointercancel reverts, window-level listeners survive capture-less drags, unmount cleanup; gates: e2e-box-highlight extended 22/22 (drag dispatch, clamped ±3px, store re-anchor, trailing-click suppression, clean-click popover, far-drag clamp, reload at the moved position; the reload-wiped console-trap hole fixed), tsc 334 = 2771c7a baseline exactly (stash-verified 0 new), eslint 0/5w standing, lib:pack 269/374/2,690,527 PASS + check PASS; pixel-instrument visual pass light+dark (rendered tint = DOM rect; VLM flags adjudicated coincidental content)",
+      "filesChanged": 8,
+      "insertions": 457,
+      "deletions": 21,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 109,
+          "del": 10
+        },
+        {
+          "path": "scripts/e2e-box-highlight.sh",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 24,
+          "del": 4
+        },
+        {
+          "path": "src/components/library/highlight-layer.tsx",
+          "add": 165,
+          "del": 5
+        },
+        {
+          "path": "src/components/library/highlight-store.ts",
+          "add": 32,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 2,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "6a21af83fb3759165ac57446a458599379fc68b7",
+      "short": "6a21af8",
+      "date": "2026-12-04 04:04",
+      "message": "PULL reconcile 2026-12-04 CS fire: WORKLOG union (chemistry RUN 8 run-end record + box drag-to-move records) per the append law; line divergence 2771c7a vs 4b0f37c resolved under FIRST-SHIPPED-STANDS (content overlap: ledgers only)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
@@ -109523,7 +109610,7 @@
     "chaptersWritten": 82,
     "chaptersInProgress": 2,
     "lessonsWritten": 374,
-    "wordsAuthored": 2690527,
+    "wordsAuthored": 2690836,
     "termsDefined": 3379,
     "quizItems": 1870,
     "exerciseQuestions": 4964,

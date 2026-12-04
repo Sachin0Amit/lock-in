@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-04 (figures lane run 16 + 16b: fm-comparing-fractions and fm-adding-subtracting-fractions refreshed)",
+  "updated": "2026-12-04",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 371,
-    "figureTotal": 1187,
+    "lessonsWithFigures": 374,
+    "figureTotal": 1211,
     "done": 79,
-    "pending": 292
+    "pending": 295
   },
   "items": [
     {
@@ -149,7 +149,7 @@
       "lessonId": "fm-comparing-fractions",
       "bookId": "foundation-mathematics",
       "chapter": 4,
-      "figures": 9,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-04",
       "note": "figures lane run 16: 2 body figs re-audited DOM 0 issues + strict VLM light+dark PASS (sixth consecutive clean Pass A, no fixes); +1 paper-cut layered collage raster fm-4-3-jugs-brim.webp (style slot 4, PASS on attempt 5 after 4 rejects across 2 scene families — extreme fill contrast broke the generator symmetric-averaging bias; VLM 5-point PASS, no watermark/text); +6 solution SVGs (L1Q1 three-panel sign strip; L1Q2 tenth-ruler 6/10 vs 7/10 with dark 7th cell; L2Q1 unit-fraction number line with true positions incl 1/100 hugging zero; L2Q2 benchmark zoom 2/5-3/5 around 1/2 with below/above zones; L4Q2 completing-the-whole holes 1/10 vs 1/12; L5Q1 120-cell ruler four ascending bars 72/75/80/84) - 32/32 value checks OK (scripts/verify-fm-43-figures.py), DOM 0 all 8 expanded, VLM light 6/6 + dark 6/6 (cream figure cards are the dark-mode design); L3Q1/L3Q2/L5Q2/L6Q1/L6Q2 skipped deliberately; e2e quiz 5/5 intended [1,1,2,3,2], KaTeX 0, console 0, overflow 0 at 1280+390"
@@ -158,7 +158,7 @@
       "lessonId": "fm-adding-subtracting-fractions",
       "bookId": "foundation-mathematics",
       "chapter": 4,
-      "figures": 9,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-04",
       "note": "figures lane run 16b (second lesson of run 16, first audited clean + budget held): 2 body figs re-audited DOM 0 + strict VLM light+dark PASS (seventh consecutive clean Pass A; dark captured via viewport stitching after the full-page CDP screenshot began failing on the 15.7k px page); +1 retro screen-print raster fm-4-4-two-pours.webp (style slot 5, PASS 5/5 FIRST ATTEMPT — one cosmetic note: pouring-cup handle slightly clipped, adjudicated non-content-critical); +6 solution SVGs (L1Q2 pool-then-recut 8/10=4/5; L2Q1 crossing-the-whole 13/10=1 3/10; L3Q2 tank complement 7/12+5/12=1; L4Q1 salary two-tone complement 7/20; L4Q2 two-routes panel to 4 1/4; L5Q1 18-ruler three-addend pool 9+6+2=17) - 31/31 value checks OK (scripts/verify-fm-44-figures.py), 1 real DOM catch (route labels touching first boxes, moved to margin) re-audited 0, F1 montage FAIL adjudicated crop-resolution misread on native-res re-audit (5 cells/4 shaded exact); L1Q1/L2Q2/L3Q1/L5Q2/L6Q1/L6Q2 skipped deliberately; e2e quiz 5/5 intended [1,2,2,1,0], KaTeX 0, console 0, overflow 0 at 1280+390"
@@ -167,10 +167,10 @@
       "lessonId": "fm-multiplying-dividing-fractions",
       "bookId": "foundation-mathematics",
       "chapter": 4,
-      "figures": 2,
+      "figures": 8,
       "status": "done",
-      "lastAudited": "2026-11-12",
-      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+      "lastAudited": "2026-12-04",
+      "note": "figures lane run 17 (job 557902 fire, 09:35 IST slot): 2 body figs re-audited DOM 0 + strict VLM light+dark PASS (eighth consecutive clean Pass A; light sheet flag on fig1's dashed overlap outline adjudicated crop-resolution misread on native-res re-audit — dashed rect shares the exact top edge, CLEAN); Pass B raster SKIPPED per protocol after 7 rejects across 4 scene families (flatbread-of, drum-and-bottles x2, jug-of-cup x2, pitcher-to-mug — generator keeps swapping vessel materials/adding objects; SOURCE_LOG run-17 section); +6 solution SVGs (L1Q2 halving sieve 4/10=2/5; L2Q2 18-ruler measuring 12/8=3/2; L3Q1 cross-cancellation arrows 5&25, 6&12 -> 2/5; L4Q2 tank two-sieve 240->160->120 used/40 left=1/6; L5Q1 quarter-ruler 9/6=1 1/2; L5Q2 ten 3/4-L bottle-fills bar) - 36/36 value checks OK (scripts/verify-fm-45-figures.py), 1 real DOM catch (svg4 arrow endpoints grazing the 1px-padded bboxes of 6 and 25 — endpoints/head tips recomputed, repack, re-audit 0), L1Q1/L2Q1/L3Q2/L4Q1/L6Q1/L6Q2 skipped deliberately; e2e quiz 5/5 intended [1,2,1,0,3], KaTeX 0, console 0, overflow 0 at 1280+390, dark legible"
     },
     {
       "lessonId": "fm-decimal-places-and-the-point",
@@ -1825,6 +1825,27 @@
       "lessonId": "geo-half-angle-and-solid-angle-at-the-vertex",
       "bookId": "geometry",
       "chapter": 10,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-equivalent-forms-of-the-parallel-postulate",
+      "bookId": "geometry",
+      "chapter": 11,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-hilberts-axioms-the-full-rulebook",
+      "bookId": "geometry",
+      "chapter": 11,
+      "figures": 9,
+      "status": "pending"
+    },
+    {
+      "lessonId": "geo-the-non-euclidean-door-when-parallel-lines-misbehave",
+      "bookId": "geometry",
+      "chapter": 11,
       "figures": 7,
       "status": "pending"
     },
