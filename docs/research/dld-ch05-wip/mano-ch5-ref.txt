@@ -1,0 +1,2027 @@
+                                           5
+                               C h a p t e r
+
+
+
+  Combinational Logic with MSI and LSI
+
+
+
+
+5.1   Introduction
+The purpose of Boolean function simplification is to obtain an algebraic expression that, when
+implemented, results in a low-cost circuit. However, the criteria that determine a low-cost circuit
+or system must be defined if we are to evaluate the success of the achieved simplification. The
+design procedure for combinational circuits presented in Section 4-2 minimizes the number of
+gates required to implement a given function. This classical procedure assumes that, given two
+circuits that perform the same function, the one that requires fewer gates is preferable because it
+will cost less. This is not necessarily true when integrated circuits are used.
+      Since several logic gates are included in a single IC package, it becomes economical to use
+as many of the gates from an already used package even if, by doing so. we increase the total
+number of gates. Moreover, some of the interconnections among gates in many ICs are internal to
+the chip and it is more economical to use as many internal interconnections as possible in order to
+minimize the number of wires between external pins. With integrated circuits, it is not the count
+of gates that determines the cost but the number and type of ICs employed and the number of
+external interconnections needed to implement the given function.
+      There are numerous occasions where the classical method of Section 4-2 will not produce
+the best combinational circuit for implementing a given function. Moreover, the truth table and
+the simplification procedure in this method become too cumbersome if the number of input
+variables is excessively large. The final circuit obtained dictates that it be implemented with a
+random connection of SSI gates, which may require a relatively large number of ICs and inter-
+connecting wires. In many cases the application of an alternate design procedure can produce a
+combinational circuit for a given function which is far better than the one obtained by following
+the classical design method. The possibility of an alternate design procedure depends on the
+particular problem and the ingenuity of the designer. The classical method constitutes a general
+procedure that, if followed, guarantees to produce a result. However, before applying the classical
+method, it is always wise to investigate the possibility of an alternate method which may be more
+efficient for the particular problem at hand.
+      The first question that must be answered before going through a detailed design of a com-
+binational circuit is whether the function is already available in an IC package. Numerous MSI
+138 Chapter 5
+
+
+devices are available commercially. These devices perform specific digital functions commonly
+employed in the design of digital computer systems. If an MSI device cannot be found to produce
+exactly the function needed, a resourceful designer may be able to formulate a method so as to
+incorporate an MSI device in his circuit. The selection of MSI components in preference to SSI
+gates is extremely important, since it would invariably result in a considerable reduction of IC
+packages and interconnecting wires.
+     The first half of this chapter presents examples of combinational circuits designed by meth-
+ods other than the classical procedure. All of the examples demonstrate the internal construction
+of existing MSI functions. Thus we present new design tools and at the same time acquaint the
+reader with existing MSI functions. Familiarity with available MSI functions is very important
+not only in the design of combinational circuits, but also in the design of more complicated digital
+computer systems.
+     Occasionally one finds MSI and LSI circuits that can be applied directly to the design and
+implementation of any combinational circuit. Four techniques of combinational logic design by
+means of MSI and LSI are introduced in the second half of the chapter. These techniques make
+use of the general properties of decoders, multiplexers, read-only memories (ROM), and pro-
+grammable logic arrays (PLA). These four IC components have a large number of applications.
+Their use in implementing combinational circuits as described here is just one of many other
+applications.
+
+
+5.2 Binary Parallel Adder
+The full-adder introduced in Section 4-3 forms the sum of two bits and a previous carry. Two bi-
+nary numbers of n bits each can be added by means of this circuit. To demonstrate with a specific
+example, consider two binary numbers, A = 1011 and B = 0011, whose sum is S = 1110. When
+a pair of bits are added through a full-adder, the circuit produces a carry to be used with the pair
+of bits one significant position higher. This is shown in the following table:
+
+                                                                   Full-adder
+                        Subscript i            4321                of Fig. 4-5
+                      Input carry              0110        Ci           z
+                      Augend                   1011        Ai           x
+                      Addend                   0011        Bi           y
+                      Sum                      1110        Si           S
+                      Output carry             0011        Ci+1         C
+
+      The bits are added with full-adders, starting from the least significant position (subscript i),
+to form the sum bit and carry bit. The inputs and outputs of the full-adder circuit of Fig. 4-5 are
+also indicated above. The input carry C1 in the least significant position must be 0. The value of
+Ci+1 in a given significant position is the output carry of the full-adder. This value is transferred
+into the input carry of the full-adder that adds the bits one higher significant position to the left.
+The sum bits are thus generated starting from the rightmost position and are available as soon as
+the corresponding previous carry bit is generated.
+                                                           Combinational Logic with MSI and LSI 139
+
+
+                          B4 A4         B3 A3          B2 A2          B1 A1
+
+
+
+
+                    C5             C4             C3           C2
+                           FA             FA            FA             FA      C1
+
+
+
+
+                            S4             S3             S2            S1
+
+                                    Figure 5-1    4-bit full-adders
+
+
+
+
+      The sum of two n-bit binary numbers, A and B, can be generated in two ways: either in a
+serial fashion or in parallel. The serial addition method uses only one full-adder circuit and a
+storage device to hold the generated output carry. The pair of bits in A and B are transferred seri-
+ally, one at a time, through the single full-adder to produce a string of output bits for the sum.
+The stored output carry from one pair of bits is used as an input carry for the next pair of bits.
+The parallel method uses n full-adder circuits, and all bits of A and B are applied simultaneously.
+The output carry from one full-adder is connected to the input carry of the full-adder one posi-
+tion to its left. As soon as the carries are generated, the correct sum bits emerge from the sum
+outputs of all full-adders.
+      A. binary parallel adder is a digital function that produces the arithmetic sum of two binary
+numbers in parallel. It consists of full-adders connected in cascade. with the output carry from
+one full-adder connected to the input carry of the next full-adder.
+      Figure 5-1 shows the interconnection of four full-adder (FA) circuits to provide a 4-bit
+binary parallel adder. The augend bits of A and the addend bits of B are designated by subscript
+numbers from right to left, with subscript 1 denoting the low-order bit. The carries are connected
+in a chain through the full-adders. The input carry to the adder is C1 and the output carry is C5.
+The S outputs generate the required sum bits. When the 4-bit full-adder circuit is enclosed within
+an IC package, it has four terminals for the augend bits, four terminals for the addend bits, four
+terminals for the sum bits, and two terminals for the input and output carries.*
+      An n-bit parallel adder requires n full-adders. It can be constructed from 4-bit, 2-bit, and
+1-bit full-adders ICs by cascading several packages. The output carry from one package must be
+connected to the input carry of the one with the next higher-order bits.
+      The 4-bit full-adders is a typical example of an MSI function. It can be used in many ap-
+plications involving arithmetic operations. Observe that the design of this circuit by the classical
+method would require a truth table with 29 = 512 entries, since there are nine inputs to the circuit.
+By using an iterative method of cascading an already known function, we were able to obtain a
+simple and well-organized implementation.
+      The application of this MSI function to the design of a combinational circuit is demon-
+strated in the following example.
+
+*
+ An example of a 4-bit full-adders is the TTL type 74283 IC.
+140 Chapter 5
+
+
+                                             Not used
+
+
+                                               C5
+                                      A1
+
+                          BCD         A2
+                          input       A3                S1
+                                      A4                S2
+                                                                 Excess-3
+                                                        S3       output
+                         1            B1                S4
+
+                                      B2
+
+                                      B3
+                         0            B4
+                                               C1
+
+
+
+
+                         Figure 5-2        BCD-to-excess-3 code converter
+
+
+
+ EXAMPLE 5-1: Design a BCD-to-excess-3 code converter.
+       This circuit was designed in Section 4-5 by the classical method. The circuit obtained
+ from this design is shown in Fig. 4-8 and requires 11 gates. When implemented with SSI
+ gates, it requires 3 IC packages and 14 internal wire connections (not including input and
+ output connections). Inspection of the truth table immediately reveals that the excess-3 equiv-
+ alent code can be obtained from the BCD code by the addition of binary 0011. This addition
+ can be easily implemented by means of a 4-bit full-adders MSI circuit, as shown in Fig. 5-2.
+ The BCD digit is applied to inputs A. Inputs B are set to a constant 0011. This is done by ap-
+ plying logic-1 B1 and B2 and logic-0 to B3, B4, and C1. Logic-1 and logic-0 are physical signals
+ whose values depend on the IC logic family used. For TTL circuits, logic-1 is equivalent to
+ 3.5 volts and logic-0 is equivalent to ground. The S outputs from the circuit give the excess-3
+ equivalent code of the input BCD digit. This implementation requires one IC package and five
+ wire connections, not including input and output wiring.
+
+
+
+5.2.1 Carry Propagation
+The addition of two binary numbers in parallel implies that all the bits of the augend and the
+addend are available for computation at the same time. As in any combinational circuit, the
+signal must propagate through the gates before the correct output sum is available in the output
+terminals. The total propagation time is equal to the propagation delay of a typical gate times
+the number of gate levels in the circuit. The longest propagation delay time in a parallel adder is
+the time it takes the carry to propagate through the full-adders. Since each bit of the sum output
+depends on the value of the input carry, the value of Si in any given stage in the adder will be in
+its steady-state final value only after the input carry to that stage has been propagated. Consider
+output S4 in Fig. 5-1. Inputs A4 and B4 reach a steady value as soon as input signals are applied
+                                                         Combinational Logic with MSI and LSI 141
+
+
+                 Ai                     Pi
+                 Bi                                                            Si
+
+                                       Gi
+
+                                                                               Ci + 1
+
+
+
+
+                 Ci
+
+                                   Figure 5-3    Full-adder crcuit
+
+
+to the adder. But input carry C4 does not settle to its final steady-state value until C3 is available
+in its steady-state value. Similarly C3 has to wait for C2, and so on down to C1. Thus only after
+the carry propagates through all stages will the last output S4 and carry C5 settle to their final
+steady-state value.
+      The number of gate levels for the carry propagation can be found from the circuit of the
+full-adder. This circuit was derived in Fig. 4-5 and is redrawn in Fig. 5-3 for convenience. The
+input and output variables use the subscript i to denote a typical stage in the parallel adder. The
+signals at Pi and Gi settle to their steady-state value after the propagation through their respective
+gates. These two signals are common to all full-adders and depend only on the input augend and
+addend bits. The signal from the input carry, Ci, to the output carry, Ci+1, propagates through an
+
+
+
+
+                                                                                    C4
+
+
+
+                 P3
+                 G3
+
+
+
+
+                                                                                    C3
+
+                 P2
+                 G2
+
+
+
+                 P1                                                                 C2
+
+                 G1
+                 C1
+
+                   Figure 5-4    Logic diagram of a look-ahead carry generator
+142 Chapter 5
+
+
+AND gate and an OR gate, which constitute two gate levels. If there are four full-adders in the
+parallel adder, the output carry C5 would have 2 × 4 = 8 gate levels from C1 to C5. The total pro-
+pagation time in the adder would be the propagation time in one half-adder plus eight gate levels.
+For an n-bit parallel adder, there are 2n gate levels for the carry to propagate through.
+       The carry propagation time is a limiting factor on the speed with which two numbers are
+added in parallel. Although a parallel adder, or any combinational circuit, will always have some
+value at its output terminals, the outputs will not be correct unless the signals are given enough
+time to propagate through the gates connected from the inputs to the outputs. Since all other
+arithmetic operations are implemented by successive additions, the time consumed during the
+addition process is very critical. An obvious solution for reducing the carry propagation delay
+time is to employ faster gates with reduced delays. But physical circuits have a limit to their
+capability. Another solution is to increase the equipment complexity in such a way that the carry
+delay time is reduced. There are several techniques for reducing the carry propagation time in a
+parallel adder. The most widely used technique employs the principle of look-ahead carry and
+is described below.
+      Consider the circuit of the full-adder shown in Fig. 5-3. If we define two new binary vari-
+ables:
+
+                                            Pi = Ai ⊕ Bi
+                                            Gi = AiBi
+
+the output sum and carry can be expressed as:
+
+                                             Si = Pi ⊕ Ci
+                                          Ci + 1 = Gi + PiCi
+
+Gi is called a carry generate and it produces an output carry when both Ai and Bi are one, regard-
+less of the input carry. Pi is called a carry propagate because it is the term associated with the
+propagation of the carry from Ci to Ci+1.
+       We now write the Boolean function for the carry output of each stage and substitute for
+each Ci its value from the previous equations:
+
+                  C2= G1+ P1C1
+                  C3= G2 + P2C2 = G2 + P2(G1 + P1C1) = G2 + P2G1 + P2 P1C1
+                  C4= G3 + P3C3 = G3 + P3G2 + P3P2G1 + P3P2P1C1
+
+Since the Boolean function for each output carry is expressed in sum of products, each function
+can be implemented with one level of AND gates followed by an OR gate (or by a two-level
+NAND). The three Boolean functions for C2, C3, and C4 are implemented in the look-ahead carry
+generator shown in Fig. 5-4. Note that C4 does not have to wait for C3 and C2 to propagate; in fact,
+C4 is propagated at the same time as C2 and C3.†
+      The construction of a 4-bit parallel adder with a look-ahead carry scheme is shown in
+Fig. 5-5. Each sum output requires two exclusive-OR gates. The output of the first exclusive-OR
+gate generate the Pi variable, and the AND gale generates the Gi variable. All the P’s and G’s are
+
+†
+ A typical look-ahead carry generator is the IC type 74182. It is implemented with AND-OR-INVERT
+  gates. It also has two outputs, G and P, to generate C5 = G + PC1.
+                                                          Combinational Logic with MSI and LSI 143
+
+
+
+               B4
+                                      P4                  C5                        C5
+               A4
+                                                               P4
+                                                                                    S4
+                                                          C4
+                                      G4
+
+
+               B3
+               A3                     P3
+                                                               P3
+                                                                                    S3
+                                                          C3
+                                      G3
+                                             Look-ahead
+                                                carry
+               B2                             generator
+                                      P2
+               A2
+                                                               P2
+                                                                                    S2
+                                                          C2
+                                      G2
+
+
+
+               B1
+               A1                     P1
+                                                               P1
+                                                                                    S1
+                                      G1
+               C1                     C1
+
+
+
+                       Figure 5-5    4-bit full-adders with look-ahead carry
+
+
+generated in two gate levels. The carries are propagated through the look-ahead carry generator
+(similar to that in Fig. 5-4) and applied as inputs to the second exclusive-OR gate. After the P and
+G signals settle into their steady-state values, all output carries are generated after a delay of two
+levels of gates. Thus, outputs S2 through S4 have equal propagation delay times. The two-level
+circuit for the output carry C5 is not shown in Fig 5-4. This circuit can be easily derived by the
+equation-substitution method as done above (see Problem 5-4).
+
+5.3 Decimal Adder
+Computers or calculators that perform arithmetic operations directly in the decimal number sys-
+tem represent decimal numbers in binary-coded form. An adder for such a computer must em-
+ploy arithmetic circuits that accept coded decimal numbers and present results in the accepted
+code. For binary addition, it was sufficient to consider a pair of significant bits at a time, together
+with a previous carry. A decimal adder requires a minimum of nine inputs and five outputs, since
+four bits are required to code each decimal digit and the circuit must have an input carry and out-
+put carry. Of course, there is a wide variety of possible decimal adder circuits, dependent upon
+the code used to represent the decimal digits.
+     The design of a nine-input, five-output combinational circuit by the classical method
+requires a truth table with 29 = 512 entries. Many of the input combinations are don’t-care
+144 Chapter 5
+
+
+conditions, since each binary code input has six combinations that are invalid. The simplified
+Boolean functions for the circuit may be obtained by a computer-generated tabular method, and
+the result would probably be a connection of gates forming an irregular pattern. An alternate
+procedure is to add the numbers with full-adder circuits, taking into consideration the fact that
+six combinations in each 4-bit input are not used. The output must be modified so that only those
+binary combinations which are valid combinations of the decimal code are generated.
+
+5.3.1 BCD adder
+Consider the arithmetic addition of two decimal digits in BCD, together with a possible carry
+from a previous stage. Since each input digit does not exceed 9, the output sum cannot be greater
+than 9 + 9 + 1 = 19, the 1 in the sum being an input carry. Suppose we apply two BCD digits to a
+4-bit binary adder. The adder will form the sum in binary and produce a result which may range
+from 0 to 19. These binary numbers are listed in Table 5-1 and are labeled by symbols K, Z8, Z4,
+Z2, and Z1. K is the carry, and the subscripts under the letter Z represent the weights 8, 4, 2, and 1
+that can be assigned to the four bits in the BCD code. The first column in the table lists the binary
+sums as they appear in the outputs of a 4-bit binary adder. The output sum of two decimal digits
+
+                                 Table 5-1   Derivation of a BCD adder
+
+                Binary sum                                    BCD sum                       Decimal
+   K       Z8       Z4       Z2       Z1          C      S8       S4      S2       S1
+   0        0       0        0         0          0       0       0        0       0            0
+   0        0       0        0         1          0       0       0        0       1            1
+   0        0       0        1         0          0       0       0        1       0            2
+   0        0       0        1         1          0       0       0        1       1            3
+   0        0       1        0         0          0       0       1        0       0            4
+   0        0       1        0         1          0       0       1        0       1            5
+   0        0       1        1         0          0       0       1        1       0            6
+   0        0       1        1         1          0       0       1        1       1            7
+   0        1       0        0         0          0       1       0        0       0            8
+   0        1       0        0         1          0       1       0        0       1            9
+   0        1       0        1         0          1       0       0        0       0           10
+   0        1       0        1         1          1       0       0        0       1           11
+   0        1       1        0         0          1       0       0        1       0           12
+   0        1       1        0         1          1       0       0        1       1           13
+   0        1       1        1         0          1       0       1        0       0           14
+   0        1       1        1         1          1       0       1        0       1           15
+   1        0       0        0         0          1       0       1        1       0           16
+   1        0       0        0         1          1       0       1        1       1           17
+   1        0       0        1         0          1       1       0        0       0           18
+   1        0       0        1         1          1       1       0        0       1           19
+                                                         Combinational Logic with MSI and LSI 145
+
+
+must be represented in BCD and should appear in the form listed in the second column of the
+table. The problem is to find a simple rule by which the binary number in the first column can be
+converted to the correct BCD-digit representation of the number in the second column.
+       In examining the contents of the table, it is apparent that when the binary sum is equal to
+or less than 1001, the corresponding BCD number is identical, and therefore no conversion is
+needed. When the binary sum is greater than 1001, we obtain a nonvalid BCD representation.
+The addition of binary 6 (0110) to the binary sum converts it to the correct BCD representation
+and also produces an output carry as required.
+       The logic circuit that detects the necessary correction can be derived from the table entries.
+It is obvious that a correction is needed when the binary sum has an output carry K = 1. The other
+six combinations from 1010 to 1111 that need a correction have a 1 in position Z8. To distinguish
+them from binary 1000 and 1001 which also have a 1 in position Z8, we specify further that either
+Z4 or Z2 must have a 1. The condition for a correction and an output carry can be expressed by
+the Boolean function:
+
+                                       C = K + Z8Z4 + Z8Z2
+
+when C = 1, it is necessary to add 0110 to the binary sum and provide an output carry for the
+next stage.
+       A BCD adder is a circuit that adds two BCD digits in parallel and produces a sum digit also
+in BCD. A BCD adder must include the correction logic in its internal construction. To add 0110
+to the binary sum, we use a second 4-bit binary adder as shown in Fig. 5-6. The two decimal
+digits, together with the input carry, are first added in the top 4-bit binary adder to produce the
+binary sum. When the output carry is equal to zero, nothing is added to the binary sum. When
+it is equal to one, binary 0110 is added to the binary sum through the bottom 4-bit binary adder.
+The output carry generated from the bottom binary adder can be ignored, since it supplies infor-
+mation already available at the output-carry terminal.
+       The BCD adder can be constructed with three IC packages. Each of the 4-bit adders is an
+MSI function and the three gates for the correction logic need one SSI package. However, the
+BCD adder is available in one MSI circuit.‡ To achieve shorter propagation delays, an MSI BCD
+adder includes the necessary circuits for look-ahead carries. The adder circuit for the correction
+does not need all four full-adders, and this circuit can be optimized within the IC package.
+       A decimal parallel adder that adds n decimal digits needs n BCD adder stages. The output
+carry from one stage must be connected to the input carry of the next higher-order stage.
+
+5.4 Magnitude Comparator
+The comparison of two numbers is an operation that determines if one number is greater than,
+less than, or equal to the other number. A magnitude comparator is a combinational circuit that
+compares two numbers. A and B, and determines their relative magnitudes. The outcome of the
+comparison is specified by three binary variables that indicate whether A > B, A = B. or A < B.
+      The circuit for comparing two n-bit numbers has 22n entries in the truth table and be-
+comes too cumbersome even with n = 3. On the other hand, as one may suspect, a comparator
+circuit possesses a certain amount of regularity. Digital functions which possess an inherent
+
+‡
+ TTL IC type 82S83 is a BCD adder.
+146 Chapter 5
+
+
+                                             Addend                     Augend
+
+
+
+
+                         Carry
+                                                   4-bit binary adder                   Carry
+                          out
+                                                                                         in
+                                                  Z8    Z4    Z2         Z1
+
+
+
+
+           Output
+            carry
+
+
+
+
+                                  0
+
+
+                                                        4-bit binary adder
+
+
+
+
+                                                  S8     S4        S2         S1
+
+                            Figure 5-6     Block diagram of a BCD adder
+
+
+well-defined regularity can usually be designed by means of an algorithmic procedure if one is
+found to exist. An algorithm is a procedure that specifics a finite set of steps which, if followed,
+give the solution to a problem. We illustrate this method here by deriving an algorithm for the
+design of a 4-bit magnitude comparator.
+      The algorithm is a direct application of the procedure a person uses to compare the relative
+magnitudes of two numbers. Consider two numbers, A and B, with four digits each. Write the
+coefficients of the numbers with descending significance as follows:
+
+                                                 A = A3A2A1A0
+                                                B = B3B2B1B0
+
+where each subscripted letter represents one of the digits in the number. The two numbers are
+equal if all pairs of significant digits are equal i.e., if A3 = B3 and A2 = B2 and A1 = B1 and A0 = B0.
+When the numbers are binary, the digits are either 1 or 0 and the equality relation of each pair of
+bits can be expressed logically with an equivalence function:
+
+                                  xi = AiBi + A′i B′i      i = 0, 1, 2, 3
+
+where xi = 1 only if the pair of bits in position i are equal, i.e., if both are 1’s or both are 0’s.
+                                                          Combinational Logic with MSI and LSI 147
+
+
+      The equality of the two numbers, A and B, is displayed in a combinational circuit by an
+output binary variable which we designate by the symbol (A = B). This binary variable is equal to
+1 if the input numbers, A and B, are equal, and it is equal to 0 otherwise. For the equality condi-
+tion to exist, all xi variables must be equal to 1. This dictates an AND operation of all variables:
+
+                                         (A = B) = x3 x2 x1 x0
+
+the binary variable (A = B) is equal to 1 only if all pairs of digits of the two numbers are equal.
+      To determine if A is greater than or less than B, we inspect the relative magnitudes of pairs
+of significant digits starting from the most significant position. If the two digits are equal, we
+compare the next lower significant pair of digits. This comparison continues until a pair of un-
+equal digits is reached. If the corresponding digit of A is 1 and that of B is 0, we conclude that
+A > B. If the corresponding digit of A is 0 and that of B is 1, we have that A < B. The sequential
+comparison can be expressed logically by the following two Boolean functions:
+
+                    (A > B) = A3B′3 + x3A2B′2 + x3x2A1B′1 + x3x2x1A0B′0
+                    (A < B) = A′3B3 + x3A′2B2 + x3x2A′1B1 + x3x2x1A′0B0
+
+the symbols (A > B) and (A < B) are binary output variables which are equal to 1 when A > B or
+A < B, respectively.
+      The gate implementation of the three output variables just derived is simpler than it seems
+because it involves a certain amount of repetition. The “unequal” outputs can use the same gates
+that are needed to generate the “equal” output. The logic diagram of the 4-bit magnitude com-
+parator is shown in Fig. 5-7.§ The four x outputs are generated with equivalence (exclusive-NOR)
+circuits and applied to an AND gate to give the output binary variable (A = B). The other two
+outputs use the x variables to generate the Boolean functions listed above. This is a multilevel
+implementation and, as clearly seen, it has a regular pattern. The procedure for obtaining magni-
+tude comparator circuits for binary numbers with more than four bits should be obvious from this
+example. The same circuit can be used to compare the relative magnitudes of two BCD digits.
+
+5.5   Decoders
+Discrete quantities of information are represented in digital systems with binary codes. A binary
+code of n bits is capable of representing up to 2n distinct elements of the coded information.
+A decoder is a combinational circuit that converts binary information from n input lines to a
+maximum of 2n unique output lines. If the n-bit decoded information has unused or don’t-care
+combinations, the decoder output will have less than 2n outputs.
+      The decoders presented here are called n-to-m line decoders where m ≤ 2n Their purpose
+is to generate the 2n (or less) minterms of n input variables. The name decoder is also used in
+conjunction with some code converters such as a BCD-to-seven-segment decoder (see Problem
+4-14).
+      As an example, consider the 3-to-8 line decoder circuit of Fig. 5-8. The three inputs are de-
+coded into eight outputs, each output representing one of the minterms of the 3-input variables.
+
+TTL type 7485 is a 4-bit magnitude comparator. It has three more inputs for connecting comparators in
+§
+
+ cascade (see Problem 5-14).
+148 Chapter 5
+
+
+
+    A3
+                                                  x3
+
+
+    B3
+
+
+
+
+    A2
+                                                 x2
+
+
+    B2
+
+
+
+                                                                                       (A < B)
+    A1
+                                             x1
+
+
+    B1
+
+
+
+
+    A1
+
+                                            x0                                         (A > B)
+
+
+    B0
+
+
+
+                                                                                       (A = B)
+
+                           Figure 5-7    4-bit magnitude comparator
+
+The three inverters provide the complement of the inputs, and each one of the eight AND gates
+generates one of the minterms. A particular application of this decoder would be a binary-to-
+octal conversion. The input variables may represent a binary number, and the outputs will then
+represent the eight digits in the octal number system. However, a 3-to-8 line decoder can be used
+for decoding any 3-bit code to provide eight outputs, one for each element of the code.
+      The operation of the decoder may be further clarified from its input-output relationships,
+listed in Table 5-2. Observe that the output variables are mutually exclusive because only one
+output can be equal to 1 at any one time. The output line whose value is equal to 1 represents the
+minterm equivalent of the binary number presently available in the input lines.¶
+
+¶
+IC type 74138 is a 3-to-8 line decoder. It is constructed with NAND gates. The outputs are the
+ complements of the values shown in Table 5-2.
+                                                       Combinational Logic with MSI and LSI 149
+
+
+
+                                                                         D0 = x´y´z´
+
+
+
+
+             z                                                           D1 = x´y´z
+
+
+
+                                                                         D2 = x´yz´
+
+             y
+                                                                         D3 = x´yz
+
+
+
+                                                                         D4 = xy´z´
+             x
+
+
+
+                                                                         D5 = xy´z
+
+
+
+                                                                         D6 = xyz´
+
+
+
+                                                                         D7 = xyz
+
+                              Figure 5-8    A 3-to-8-line decoder
+
+
+
+EXAMPLE 5-2: Design a BCD-to-decimal decoder.
+     The elements of information in this case are the ten decimal digits represented by the
+BCD code. The code itself has four bits. Therefore, the decoder should have four inputs to
+accept the coded digit and ten outputs, one for each decimal digit. This will give a 4-line to
+10-line BCD-to-decimal decoder.
+     There is really no need to design such a decoder because it can be found in IC form as
+an MSI function. We will design it anyway for two reasons. First, it gives insight on what to
+expect in such an MSI function. Second, this is a good example for demonstrating the practi-
+cal consequences of don’t-care conditions.
+     Since the circuit has ten outputs, it would be necessary to draw ten maps to simplify each
+one of the output functions. There are six don’t-care conditions here, and they must be taken
+into consideration when we simplify each of the output functions. Instead of drawing ten
+maps, we will draw only one map and write each of the output variables, D0 to D9, inside its
+corresponding minterm square as shown in Fig. 5-9. Six input combinations will never occur,
+so we mark their corresponding minterm squares with X’s.
+     It is the designer’s responsibility to decide on how to treat the don’t-care conditions. As-
+sume that it is decided to use them in such a way as to simplify the functions to the minimum
+150 Chapter 5
+
+
+                            Table 5-2         Truth table of a 3-to-8 line decoder
+                      Inputs                                   Outputs
+                 x      y      z         D0         D1        D2        D3       D4   D5   D6   D7
+                 0      0      0         1          0         0         0        0    0    0    0
+                 0      0      1         0          1         0         0        0    0    0    0
+                 0      1      0         0          0         1         0        0    0    0    0
+                 0      1      1         0          0         0         1        0    0    0    0
+                 1      0      0         0          0         0         0        1    0    0    0
+                 1      0      1         0          0         0         0        0    1    0    0
+                 1      1      0         0          0         0         0        0    0    1    0
+                 1      1      1         0          0         0         0        0    0    0    1
+
+
+
+ number of literals. D0 and D1 cannot be combined with any don’t-care minterms. D2 can be
+ combined with the don’t care minterm m10 to give:
+
+                                                    D2 = x’yz’
+
+ The square with D9 can be combined with three other don’t-care squares to give:
+
+                                                     D9 = wz
+
+ Using the don’t-care terms for the other outputs, we obtain the circuit shown in Fig. 5-10.
+ Thus the don’t-care terms cause a reduction in the number of inputs in most of the AND gates.
+
+
+      A careful designer should investigate the effect of the above minimization. Although it is
+true that under normal operating conditions the invalid six combina­tions will never occur, what
+if there is a malfunction and they do occur? An analysis of the circuit of Fig. 5-10 shows that the
+
+
+                                                                    y
+                                              yz
+                                       wx     00     01        11           10
+
+                                        00    D0     D1        D3           D2
+
+                                        01    D4     D5        D7           D6
+                                                                                      x
+                                        11    X      X         X            X
+                                   w
+                                        10    D8     D9        X            X
+
+
+                                                          z
+
+                     Figure 5-9        Map for simplifying a BCD-to-decimal decoder
+                                                             Combinational Logic with MSI and LSI 151
+
+
+
+                                                                                    D0 = w´x´y´z´
+
+                                                                                    D1 = w´x´y´z
+           w
+                                                                                    D2 = x´yz´
+
+
+                                                                                    D3 = x´yz
+
+           x                                                                        D4 = xy´z´
+
+                                                                                    D5 = xy´z
+
+
+                                                                                    D6 = xyz´
+           y
+
+                                                                                    D7 = xyz
+
+
+                                                                                    D8 = wz´
+           z
+
+                                                                                    D9 = wz
+
+
+                               Figure 5-10     BCD-to-decimal decoder
+
+
+six invalid input combinations will produce outputs as listed in Table 5-3. The reader can look at
+the table and decide whether this is a good or bad design.
+      Another reasonable design decision would be to make all outputs equal to 0 when an invalid
+input combination occurs.** This would require ten 4-input AND gates. Other possibilities may
+be considered. In any case, one should not treat don’t-care conditions indiscriminately but should
+try to investigate their effect once the circuit is in operation.
+
+5.5.1 Combinational Logic Implementation
+A decoder provides the 2n minterm of n input variables. Since any Boolean function can be ex-
+pressed in sum of minterms canonical form, one can use a decoder to generate the minterms and
+an external OR gate to form the sum. In this way, any combinational circuit with n inputs and m
+outputs can be implemented with an n-to-2 n line decoder and m OR gates.
+     The procedure for implementing a combinational circuit by means of a decoder and OR
+gates requires that the Boolean functions for the circuit be expressed in sum of minterms. This
+form can be easily obtained from the truth table or by expanding the functions to their sum of
+minterms (see Section 2-5). A decoder is then chosen which generates all the minterms of the n
+input variables. The inputs to each OR gate are selected from the decoder outputs according to
+the minterm list in each function.
+
+ IC type 7442 is a BCD-to-decimal decoder. The selected outputs are in the 0 state, and all the invalid
+**
+
+  combinations give an output of all 1’s.
+152 Chapter 5
+
+
+                         Table 5-3       Partial truth table for the circuit of Fig, 5-10
+
+              Inputs                                                Outputs
+        w    x       y     z        D0     D1       D2     D3      D4     D5     D6   D7    D8   D9
+        1    0       1    0         0       0        1      0      0       0     0    0     1    0
+        1    0       1    1         0       0        0      1      0       0     0    0     0    1
+        1    1       0    0         0       0        0      0      1       0     0    0     1    0
+        1    1       0    1         0       0        0      0      0       1     0    0     0    1
+        1    1       1    0         0       0        0      0      0       0     1    0     1    0
+        1    1       1    1         0       0        0      0      0       0     0    1     0    1
+
+
+
+
+ EXAMPLE 5-3: Implement a full-adder circuit with a decoder and two OR gates.
+     From the truth table of the full-adder (Section 4-3), we obtain the functions for this
+ combinational circuit in sum of minterms:
+
+                                                   S(x, y, z) = ∑(1, 2, 4, 7)
+                                                   C(x, y, z,) = ∑(3, 5, 6, 7)
+
+ Since there are three inputs and a total of eight minterms, we need a 3-to-8 line decoder. The
+ implementation is shown in Fig. 5-11. The decoder generates the eight minterms for x, y, z.
+ The OR gate for output S forms the sum of minterms 1, 2, 4, and 7. The OR gate for output C
+ forms the sum of minterms 3, 5, 6, and 7.
+
+
+     A function with a long list of minterms requires an OR gate with a large number of inputs.
+A function F having a list of k minterms can be expressed in its complemented form F′ with 2n -
+k minterms. If the number of minterms in a function is greater than 2n /2, then F′ can be expressed
+with fewer minterms than required for F. In such a case, it is advantageous to use a NOR gate to
+sum the minterms of F′. The output of the NOR gate will generate the normal output F.
+
+
+
+                                                     0
+                                                     1
+                 x             22                                                            S
+                                                     2
+
+                 y             21                    3
+                                         3×8         4
+                                         decoder
+                 z             20
+                                                     5                                      C
+                                                     6
+                                                     7
+
+
+                     Figure 5-11         Implementation of a full-adder with a decoder
+                                                         Combinational Logic with MSI and LSI 153
+
+
+      The decoder method can be used to implement any-combinational circuit. However, its
+implementation must be compared with all other possible implementations to determine the best
+solution. In some cases this method may provide the best implementation, especially if the com-
+binational circuit has many outputs and if each output function (or its complement) is expressed
+with a small number of minterms.
+
+5.5.2    Demultiplexers
+Some IC decoders are constructed with NAND gates. Since a NAND gate produces the AND
+operation with an inverted output, it becomes more economical to generate the decoder minterms
+in their complemented form. Most, if not all, IC decoders include one or more enable inputs
+to control the circuit operation. A 2-to-4 line decoder with an enable input constructed with
+NAND gates is shown in Fig, 5-12. All outputs are equal to 1 if enable input E is 1, regardless of
+the values of inputs A and B. When the enable input is 0, the circuit operates as a decoder with
+complemented outputs. The truth table lists these conditions. The X’s under A and B are don’t-
+care conditions. Normal decoder operation occurs only with E = 0, and the outputs are selected
+when they are in the 0 state.
+      The block diagram of the decoder is shown in Fig. 5-13(a). The small circle at input E in-
+dicates that the decoder is enabled when E = 0. The small circles at the outputs indicate that all
+outputs are complemented.
+      A decoder with an enable input can function as a demultiplexer. A demultiplexer is a circuit
+that receives information on a single line and transmits this information on one of 2 n possible
+output lines. The selection of a specific output line is controlled by the bit values of n selection
+lines. The decoder of Fig. 5-12 can function as a demultiplexer if the E line is taken as a data
+input line and lines A and B are taken as the selection lines. This is shown in Fig. 5-13(b). The
+single input variable E has a path to all four outputs, but the input information is directed to only
+one of the output lines, as specified by the binary value of the two selection lines A and B. This
+can be verified from the truth table of this circuit, shown in Fig. 5-12(b). For example, if the
+selection lines AB = 10, output D2 will be the same as the input value E, while all other outputs
+are maintained at 1. Because decoder and demultiplexer operations are obtained from the same
+
+
+                                                             D0
+
+
+
+                                                             D1
+
+   A
+                                                                    E    A B     D0   D1   D2   D3
+                                                             D2     1    X X     1    1    1    1
+   B                                                                 0   0   0   0    1    1    1
+                                                                     0   0   1   1    0    1    1
+                                                             D3
+                                                                     0   1   0   1    1    0    1
+   E                                                                 0   1   1   1    1    1    0
+
+                         (a) Logic diagram                                   (b) Truth table
+                    Figure 5-12    A 2-to-4 line decoder with enable (E) input
+154 Chapter 5
+
+
+
+
+                                              D0                                       D0
+              A
+                                              D1        E            1×4               D1
+            Inputs          2⋅4
+                           decoder            D2      Input       demultiplexer        D2
+              B
+                                              D3                                       D3
+
+
+             E                                                       A            B
+           Enable                                                        Select
+                  (a) Decoder with enable                         (b) Demultiplexer
+                      Figure 5-13    Block diagrams for the circuit of Fig. 5-12
+
+
+circuit, a decoder with an enable input is referred to as a decoder/demultiplexer. It is the enable
+input that makes the circuit a demultiplexer; the decoder itself can use AND, NAND, or NOR
+gates.
+      Decoder/demultiplexer circuits can be connected together to form a larger decoder circuit.
+Figure 5-14 shows two 3×8 decoders with enable inputs connected to form a 4 × 16 decoder.
+When w = 0, the top decoder is enabled and the other is disabled. The bottom decoder outputs
+are all 0’s, and the top eight outputs generate minterms 0000 to 0111. When w = 1, the enable
+conditions are reversed; the bottom decoder outputs generate minterms 1000 to 1111, while the
+outputs of the top decoder are all 0’s. This example demonstrates the usefulness of enable inputs
+in ICs. In general, enable lines are a convenient feature for connecting two or more IC packages
+for the purpose of expanding the digital function into a similar function with more inputs and
+outputs.
+
+5.5.3    Encoders
+An encoder is a digital function that produces a reverse operation from that of a decoder. An en-
+coder has 2n (or less) input lines and n output lines. The output lines generate the binary code for
+the 2n input variables. An example of an encoder is shown in Fig. 5-15. The octal-to-binary en-
+
+
+                      x
+                                                        3×8
+                      y                                 decoder            D0 to D7
+                      z
+                                                          E
+
+                     w
+
+
+
+                                                        3×8
+                                                        decoder            D8 to D15
+
+                                                          E
+
+
+
+             Figure 5-14     A 4 × 16 decoder constructed with two 3 × 8 decoders
+                                                              Combinational Logic with MSI and LSI 155
+
+
+
+         D0
+                                                                          x = D4 + D5 + D6 + D7
+         D1
+
+         D2
+
+         D3                                                               y = D2 + D3 + D6 + D7
+         D4
+
+         D5
+
+         D6
+                                                                          z = D1 + D3 + D5 + D7
+          D7
+
+                                Figure 5-15     Octal-to-binary encoder
+
+
+coder consists of eight inputs, one for each of the eight digits, and three outputs that generate the
+corresponding binary number. It is constructed with OR gates whose inputs can be determined
+from the truth table given in Table 5-4. The low-order output bit z is 1 if the input octal digit is
+odd. Output y is 1 for octal digits 2, 3, 6, or 7. Output x is a 1 for octal digits 4, 5, 6, or 7. Note
+that D0 is not connected to any OR gate; the binary output must be all 0’s in this case. An all 0’s
+output is also obtained when all inputs are all 0’s. This discrepancy can be resolved by providing
+one more output to indicate the fact that all inputs are not 0’s.
+     The encoder in Fig. 5-15 assumes that only one input line can be equal to 1 at any time;
+otherwise the circuit has no meaning. Note that the circuit has eight inputs and could have 28 =
+256 possible input combinations. Only eight of these combinations have any meaning. The other
+input combinations are don’t-care conditions.
+     Encoders of this type (Fig. 5-15) are not available in IC packages, since they can be easily
+constructed with OR gates. The type of encoder available in IC form is called a priority encoder††
+
+††
+ For example, IC type 74148.
+
+
+                           Table 5-4   Truth table ol octai-to-binary encoder
+
+                                            Inputs                                  Outputs
+               D0      D1       D2      D3       D4      D5       D6     D7     x     y   z
+               1       0        0       0            0   0         0      0     0     0   0
+               0       1        0       0            0   0         0      0     0     0   1
+               0       0        1       0            0   0         0      0     0     1   0
+               0       0        0       1            0   0         0      0     0     1   1
+               0       0        0       0            1   0         0      0     1     0   0
+               0       0        0       0            0   1         0      0     1     0   1
+               0       0        0       0            0   0         1      0     1     1   0
+               0       0        0       0            0   0         0      1     1     1   1
+156 Chapter 5
+
+
+These encoders establish an input priority to ensure that only the highest-priority input line is
+encoded. Thus, in Table 5-4, if priority is given to an input with a higher subscript number over
+one with a lower subscript number, then if both D2 and D5 are logic-1 simultaneously, the output
+will be 101 because D5 has a higher priority over D2. Of course, the truth table of a priority enco-
+der is different from the one in Table 5-4 (see Problem 5-21).
+
+5.6    Multiplexers
+Multiplexing means transmitting a large number of information units over a smaller number of
+channels or lines. A digital multiplexer is a combinational circuit that selects binary information
+from one of many input lines and directs it to a single output line. The selection of a particular
+input line is controlled by a set of selection lines. Normally, there are 2n input lines and n selec-
+tion lines whose bit combinations determine which input is selected.
+      A 4-line to 1-line multiplexer is shown in Fig. 5-16. Each of the four input lines, I0 to I3, is
+applied to one input of an AND gate. Selection lines s1 and s0 are decoded to select a particular
+AND gate. The function table in the figure lists the input-to-output path for each possible bit
+combination of the selection lines. When this MSI function is used in the design of a digital sys-
+tem, it is represented in block diagram form as shown in Fig. 5-16(c). To demonstrate the circuit
+operation, consider the case when s1s0 = 10. The AND gate associated with input I2 has two of
+its inputs equal to 1 and the third input connected to I2. The other three AND gates have at least
+one input equal to 0, which makes their output equal to 0. The OR-gale output is now equal to
+the value of I2, thus providing a path from the selected input to the output. A multiplexer is also
+called a data selector, since it selects one of many inputs and steers the binary information to the
+output line.
+
+
+l0
+                                                                         0
+
+                                                                         1    4×1
+l1                                                              Inputs        MUX                    Output
+                                                                         2
+
+                                                            Y            3   s1            s0
+l2
+                                                                                  Select
+                                                                         (a) Logic diagram
+l3
+
+
+
+
+                                                                             s1       s0        Y
+                                                                              0       0         l0
+                                                                              0       1         l1
+s1                                                                                              l2
+                                                                              1       0
+s0                                                                            1       1         l3
+
+                    (b) Block diagram                                     (c) Function table
+                              Figure 5-16    A 4-to-1 line multiplexer
+                                                         Combinational Logic with MSI and LSI 157
+
+
+      The AND gates and inverters in the multiplexer resemble a decoder circuit and, indeed, they
+decode the input selection lines. In general, a 2n-to-1 line multiplexer is constructed from an n-to-
+2n decoder by adding to it 2n input lines, one to each AND gate. The outputs of the AND gates are
+applied to a single OR gate to provide the 1-line output. The size of a multiplexer is specified by
+the number 2n of its input lines and the single output line. It is then implied that it also contains
+n selection lines. A multiplexer is often abbreviated as MUX.
+      As in decoders, multiplexer ICs may have an enable input to control the operation of the
+unit. When the enable input is in a given binary state, the outputs are disabled, and when it is in
+the other state (the enable state), the circuit functions as a normal multiplexer. The enable input
+(sometimes called strobe) can be used to expand two or more multiplexer ICs to a digital multi-
+plexer with a larger number of inputs.
+      In some cases two or more multiplexers are enclosed within one IC package. The selection
+and enable inputs in multiple-unit ICs may be common to all multiplexers. As an illustration, a
+quadruple 2-line to 1-line multiplexer IC is shown in Fig. 5-17.‡‡ It has four multiplexers, each
+capable of selecting one of two input lines. Output Y1 can be selected to be equal to either A1
+or B1. Similarly, output Y2 may have the value of A2 or B2, and so on. One input selection line,
+S, suffices to select one of two lines in all four multiplexers. The control input E enables the
+multiplexers in the 0 state and disables them in the 1 state. Although the circuit contains four
+multiplexers, we may think of it as a circuit that selects one in a pair of 4-tnput lines. As shown
+in the function table, the unit is selected when E = 0. Then, if S = 0, the four A inputs have a path
+to the outputs. On the other hand, if S = 1, the four B inputs are selected. The outputs have all 0’s
+when E = 1, regardless of the value of S.
+      The multiplexer is a very useful MSI function and has a multitude of applications. It is
+used for connecting two or more sources to a single destination among computer units, and it is
+useful for constructing a common bus system. These and other uses of the multiplexer are dis-
+cussed in later chapters in conjunction with their particular applications. Here we demonstrate
+the general properties of this device and show that it can be used to implement any Boolean
+function.
+
+5.6.1 Boolean Function Implementation
+It was shown in the previous section that a decoder can be used to implement a Boolean function
+by employing an external OR gale. A quick reference to the multiplexer of Fig. 5-16 reveals that
+it is essentially a decoder with the OR gate already available. The minterms out of the decoder
+to be chosen can be controlled with the input lines. The minterms to be included with the func-
+tion being implemented are chosen by making their corresponding input lines equal to 1, those
+minterms not included in the function are disabled by making their input lines equal to 0. This
+gives a method for implementing any Boolean function of n variables with a 2n-to-l multiplexer.
+However, it is possible to do better than that.
+       If we have a Boolean function of n + 1 variables, we lake n of these variables and connect
+them to the selection lines of a multiplexer. The remaining single variable of the function is used
+for the inputs of the multiplexer. If A is this single variable, the inputs of the multiplexer are
+chosen to be either A or A′ or 1 or 0. By judicious use of these four values for the inputs and by
+connecting the other variables to the selection lines, one can implement any Boolean function
+
+‡‡
+ This is similar to IC type 74157.
+158 Chapter 5
+
+
+    A1
+                                                                                     Y1
+
+    A2
+                   •               •                                                Y2
+
+    A3
+                   •               •                                                Y3
+
+    A4
+                   •               •                                                Y4
+
+
+
+
+    B1
+                                                                              Function table
+                                   •                                 E    S           Output Y
+    B2                                                               1    x           .all 0’s
+                              • •                                    0    0           select A
+                                                                     0    1           select B
+    B3
+                               • •
+    B4
+                              • •
+      S
+    (Select)
+                   •
+      E
+    (Enable)
+
+                        Figure 5-17     Quadruple 2-to-1 line multiplexers
+
+with a multiplexer. In this way it is possible to generate any function of n + I variables with a 2n
+-to-l multiplexer.
+      To demonstrate this procedure with a concrete example, consider the function of three
+variables:
+                                       F(A, B, C) = ∑(1,3,5,6)
+The function can be implemented with a 4-to-l multiplexer as shown in Fig. 5-18. Two of the
+variables, B and C are applied to the selection lines in that order, i.e.. B is connected to s1 and C
+to s0. The inputs of the multiplexer are 0, 1, A, and A′. When BC = 00, output F = 0 since I0 = 0.
+Therefore, both minterms m0 = A′B′C′ and m4 = AB′C′ produce a 0 output, since the output is 0
+when BC = 00 regardless of the value of A. When BC = 01, output F = 1, since I1 = 1, Therefore,
+both minterms m1 = A′B′C and m5 = AB′C produce a 1 output, since the output is 1 when BC =
+                                                            Combinational Logic with MSI and LSI 159
+
+
+
+     0           l0
+
+     1           l1   4×1                         Minterm    A   B   C   F
+                      MUX         Y        F        0        0   0   0   0
+     A           l2                                          0   0   1
+                                                    1                    1
+                                                    2        0   1   0   0
+     A´          l3   s1    s0
+                                                    3        0   1   1   1           l0   l1   l2   l3
+                                                    4        1   0   0   0      A´    0   1    2    3
+    B                                               5        1   0   1   1
+                                                    6        1   1   0   1      A    4    5    6    7
+    C                                               7        1   1   1   0           0    1    A    A´
+          (a) Multiplexer implementation               (b) Truth table       (c) Implementation table
+                Figure 5-18      Implementing F(A,B,C) = ∑ (1,3,5,6,) with a miltiplexer
+
+
+01 regardless of the value of A, When BC = 10, input I2 is selected. Since A is connected to this
+input, the output will be equal to 1 only for minterm m6 = ABC. but not for minterm m2 = A′BC′,
+because when A′ = 1, then A = 0, and since I2 = 0, we have F = 0. Finally, when BC = 11, input
+I3 is selected. Since A′ is connected to this input, the output will be equal to 1 only for minterm
+m3 = A′BC. but not for m7 = ABC. This information is summarized in Fig. 5-18(b), which is the
+truth table of the function we want to implement.
+       The above discussion shows by analysis that the multiplexer implements the required func-
+tion. We now present a general procedure for implementing any Boolean function of n variables
+with a 2n-1-to-l multiplexer.
+       First, express the function in its sum of minterms form. Assume that the ordered sequence
+of variables chosen for the minterms is ABCD …, where A is the leftmost variable in the ordered
+sequence of n variables and BCD … are the remaining n − 1 variables. Connect the n - 1 variables
+to the selection lines of the multiplexer with B connected to the high-order selection line, C to the
+next lower selection line, and so on down to the last variable, which is connected to the lowest-
+order selection line s0. Consider now the single variable A. Since this variable is in the highest-
+order position in the sequence of variables, it will be complemented in minterms 0 to (2n/2) - 1
+which comprise the first half in the list of minterms. The second half of the minterms will have
+their A variable uncomplemented. For a three-variable function, A, B, C, we have eight minterms.
+Variable A is complemented in minterms 0 to 3 and uncomplemented in minterms 4 to 7.
+       List the inputs of the multiplexer and under them list all the minterms in two rows. The first
+row lists all those minterms where A is complemented, and the second row all the minterms with
+A uncomplemented, as shown in Fig. 5-l8(c). Circle all the minterms of the function and inspect
+each column separately.
+
+     If the two minterms in a column are not circled, apply 0 to the corresponding multiplexer
+           input.
+     If the two minterms are circled, apply 1 to the corresponding multiplexer input.
+     If the bottom minterm is circled and the top is not circled, apply A to the corresponding
+           multiplexer input.
+     If the top minterm is circled and the bottom is not circled, apply A′ to the corresponding
+           multiplexer input.
+
+This procedure follows from the conditions established during the previous analysis.
+160 Chapter 5
+
+
+
+                                              C               l0
+
+                                                              l1   4×1
+                                                                   MUX         Y      F
+                                                              l2
+
+                      l0   l1   l2     l3                     l3   s1    s0
+                 C´    0   2    4      6
+                                                    A
+                 C    1    3    5      7
+                      C    C    C      C´          B
+             (a) Implementation table                   (b) Multiplexer connection
+                Figure 5-19          Alternate Implementation for F(A,B,C) = ∑ (1,3,5,6,)
+
+
+
+     Figure 5-l8(c) shows the implementation table for the Boolean function;
+
+                                            F(A, B,C) = ∑(1,3,5,6)
+
+from which we obtain the multiplexer connections of Fig, 5-18(a), Note that B must be connected
+to s1 and C to s0.
+      It is not necessary to choose the leftmost variable in the ordered sequence of a variable list
+for the inputs to the multiplexer. In fact, we can choose any one of the variables for the inputs
+of the multiplexer, provided we modify the multiplexer implementation table. Suppose we want
+to implement the same function with a multiplexer, but using variables A and B for selection
+lines s1 and s0 and variable C for the inputs of the multiplexer. Variable C is complemented in
+the even-numbered minterms and uncomplemented in the odd-numbered minterms, since it is
+the last variable in the sequence of listed variables. The arrangement of the two minterm rows in
+this case must be as shown in Fig. 5-19(a). By circling the minterms of the function and using
+the rules stated above, we obtain the multi­plexer connection for implementing the function as in
+Fig. 5-19(b).
+        In a similar fashion, it is possible to use any single variable of the function for use in the
+ multiplexer inputs. One can formulate various combinations for imple­menting a Boolean func-
+ tion with multiplexers. In any case, all the input variables, except one, are applied to the selection
+ lines. The remaining single variable, or its complement, or 0 or 1, are then applied to the inputs
+ of the multiplexer.
+
+
+ EXAMPLE 5-4: Implement the following function with a multiplexer:
+
+                                     F(A, B, C, D) = ∑(0, 1, 3, 4, 8, 9, 15)
+
+ This is a four-variable function and therefore we need a multiplexer with three selection lines
+ and eight inputs. We choose to apply variables B, C, and D to the selection lines. The imple-
+ mentation table is then as shown in Fig. 5-20, The first half of the minterms are associated
+ with A’ and the second half with A. By circling the minterms of the function and applying
+ the rules for finding values for the multiplexer inputs, we obtain the implementation shown.
+                                                            Combinational Logic with MSI and LSI 161
+
+
+
+                                                        1             l0
+
+                                                                      l1
+                                                        0             l2
+                                                                      l3        8×1
+                                                                                MUX       Y   F
+                                                                      l4
+
+                                                                      l5
+                                                                      l6
+
+                                                    A                 l7
+                                                                           s2    s1 s0
+         l0   l1   l2   l3   l4   l5   l6   l7
+    A´        1    2    3    4    5     6    7      B
+         0
+    A    8    9                                    C
+                   10   11 12     13   14 15
+         1    1    0    A´ A´     0    0  A         D
+
+                   Figure 5-20     Implementing F(A, B, C, D) = ∑(0, 1, 3, 4, 8, 9, 15)
+
+
+      Let us now compare the multiplexer method with the decoder method for implementing
+combinational circuits. The decoder method requires an OR gate for each output function, but
+only one decoder is needed to generate all minterms. The multiplexer method uses smaller-size
+units but requires one multiplexer for each output function. It would seem reasonable to assume
+that combinational circuits with a small number of outputs should be implemented with multi-
+plexers. Combinational circuits with many output functions would probably use fewer ICs with
+the decoder method.
+      Although multiplexers and decoders may be used in the implementation of combinational
+circuits, it must be realized that decoders are mostly used for decoding binary information and
+multiplexers are mostly used to form a selected path between multiple sources and a single des-
+tination. They should be considered when designing small, special combinational circuits which
+are not otherwise available as MSI functions. For large combinational circuits with multiple
+inputs and outputs, there is a more suitable IC component, and it is presented in the following
+section.
+
+5.7 Read-Only Memory (ROM)
+We saw in Section 5-5 that a decoder generates the 2n minterms of the n input variables. By in-
+serting OR gates to sum the minterms of Boolean functions, we were able to generate any desired
+combinational circuit. A read-only memory (ROM) is a device that includes both the decoder and
+the OR gates within a single IC package. The connections between the outputs of the decoder and
+the inputs of the OR gates can be specified for each particular configuration by “programming”
+the ROM. The ROM is very often used to implement a complex combinational circuit in one IC
+package and thus eliminate all interconnecting wires.
+      A ROM is essentially a memory (or storage) device in which a fixed set of binary informa-
+tion is stored. The binary information must first be specified by the user and is then embedded
+in the unit to form the required interconnection pattern. ROMs come with special internal links
+162 Chapter 5
+
+
+                                              n inputs
+
+
+
+
+                                               2n×m
+                                               ROM
+
+
+
+
+                                             m outputs
+
+                               Figure 5-21    ROM block diagram
+
+
+that can be fused or broken. The desired interconnection for a particular application requires that
+certain links be fused to form the required circuit paths. Once a pattern is established for a ROM,
+it remains fixed even when power is turned off and then on again.
+      A block diagram of a ROM is shown in Fig. 5-21. It consists of n input lines and m output
+lines. Each bit combination of the input variables is called an address. Each bit combination that
+comes out of the output lines is called a word. The number of bits per word is equal to the number
+of output lines m. An address is essentially a binary number that denotes one of the minterms of n
+variables. The number of distinct addresses possible with n input variables is 2n. An output word
+can be selected by a unique address, and since there are 2n distinct addresses in a ROM, there are
+2n distinct words which are said to be stored in the unit. The word available on the output lines at
+any given time depends on the address value applied to the input lines. A ROM is characterized
+by the number of words 2n and the number of bits per word m. This terminology is used because
+of the similarity between the read-only memory and the read-write memory which is presented
+in Section 7-7.
+      Consider a 32 × 8 ROM. The unit consists of 32 words of 8 bits each. This means that there
+are eight output lines and that there are 32 distinct words stored in the unit, each of which may be
+applied to the output lines. The particular word selected that is presently available on the output
+lines is determined from the five input lines. There are only five inputs in a 32 × 8 ROM because
+25 = 32, and with five variables we can specify 32 addresses or minterms. For each address input,
+there is a unique selected word. Thus, if the input address is 00000, word number 0 is selected
+and it appears on the output lines. If the input address is 11111, word number 31 is selected and
+applied to the output lines. In between, there are 30 other addresses that can select the other 30
+words.
+      The number of addressed words in a ROM is determined from the fact that n input lines are
+needed to specify 2n words. A ROM is sometimes specified by the total number of bits it contains,
+which is 2n × m. For example, a 2048-bit ROM may be organized as 512 words of 4 bits each.
+This means that the unit has 4 output lines and 9 input lines to specify 29 = 512 words. The total
+number of bits stored in the unit is 512 × 4 = 2048.
+      Internally, the ROM is a combinational circuit with AND gates connected as a decoder and
+a number of OR gates equal to the number of outputs in the unit. Figure 5-22 shows the internal
+logic construction of a 32 × 4 ROM. The five input variables are decoded into 32 lines by means
+of 32 AND gates and 5 inverters. Each output of the decoder represents one of the minterms of a
+                                                          Combinational Logic with MSI and LSI 163
+
+
+                             Minterms
+       Address input
+
+          A0                          0
+          A1                          1
+          A2                          2
+                         5×32
+          A3            decorder
+
+          A4
+                                   31
+
+
+                          128 links
+
+
+
+
+                                                F1          F2           F3          F4
+
+                       Figure 5-22        Logic construction of a 32 × 4 ROM
+
+
+
+function of five variables. Each one of the 32 addresses selects one and only one output from the
+decoder. The address is a 5-bit number applied to the inputs, and the selected minterm out of the
+decoder is the one marked with the equivalent decimal number. The 32 outputs of the decoder
+are connected through links to each OR gate. Only four of these links are shown in the diagram,
+but actually each OR gate has 32 inputs and each input goes through a link that can be broken
+as desired.
+      The ROM is a two-level implementation in sum of minterms form. It does not have to be an
+AND-OR implementation, but it can be any other possible two-level minterm implementation.
+The second level is usually a wired-logic connection (see Section 3-7) to facilitate the fusing of
+links.
+      ROMs have many important applications in the design of digital computer systems. Their
+use for implementing complex combinational circuits is just one of these applications. Other
+uses of ROMs are presented in other parts of the book in conjunction with their particular ap-
+plications.
+
+5.7.1 Combinational Logic Implementation
+From the logic diagram of the ROM, it is clear that each output provides the sum of all the mint-
+erms of the n input variables. Remember that any Boolean function can be expressed in sum-of-
+minterms form. By breaking the links of those minterms not included in the function, each ROM
+output can be made to represent the Boolean function of one of the output variables in the com-
+binational circuit. For an n-input, m-output combinational circuit, we need a 2n × m ROM. The
+164 Chapter 5
+
+
+
+                                         A1     A0   F1     F2
+                                         0      0    0      1
+                                         0      1    1      0
+                                         1      0    1      1
+                                         1      1    1      0
+
+                                          (a) Truth table
+
+                                                                              00
+                                                      A0
+                                                                     2×4      01
+                                                                    decoder   10
+                         00
+                                                      A1                      11
+A0                       01
+                         10
+             2×4
+             decoder     11
+A1
+
+
+
+
+                                                                                               F2
+                                F1         F2                                      F1
+
+        (b) ROM with AND - OR gates                        (c) ROM with AND - OR - INVERT gates
+             Figure 5-23      Combinational-circuit implementaion with a 4 × 2 ROM
+
+
+
+opening of the links is referred to as programming the ROM. The designer need only specify a
+ROM program table that gives the information for the required paths in the ROM. The actual pro-
+gramming is a hardware procedure which follows the specifications listed in the program table.
+     Let us clarify the process with a specific example. The truth table in Fig. 5-23(a) specifies a
+combinational circuit with two inputs and two outputs. The Boolean functions can be expressed
+in sum of minterms:
+
+                                       F1(A1, A0) = ∑ (1, 2, 3)
+                                       F2(A1, A0) = ∑ (0, 2)
+
+      When a combinational circuit is implemented by means of a ROM, the functions must be
+expressed in sum of minterms or, better yet, by a truth table. If the output functions are simpli-
+fied, we find that the circuit needs only one OR gate and an inverter. Obviously, this is too simple
+a combinational circuit to be implemented with a ROM. The advantage of a ROM is in complex
+                                                          Combinational Logic with MSI and LSI 165
+
+
+combinational circuits. This example merely demonstrates the procedure and should not be con-
+sidered in a practical situation.
+      The ROM that implements the combinational circuit must have two inputs and two outputs;
+so its size must be 4 × 2. Figure 5-23(b) shows the internal construction of such a ROM. It is
+now necessary to determine which of the eight available links must be broken and which should
+be left in place. This can be easily done from the output functions listed in the truth table. Those
+minterms that specify an output of 0 should not have a path to the output through the OR gate.
+Thus, for this particular case the truth table shows three 0’s, and their corresponding links to the
+OR gates must be removed. It is obvious that we must assume here that an open input to an OR
+gate behaves as a 0 input.
+      Some ROM units come with an inverter after each of the OR gates and, as a consequence,
+they are specified as having initially all 0’s at their outputs. The programming procedure in such
+ROMs requires that we open the link paths of the minterms (or addresses) that specify an output
+of l in the truth table. The output of the OR gate will then generate the complement of the func-
+tion, but the inverter placed after the OR gate complements the function once more to provide the
+normal output. This is shown in the ROM of Fig. 5-23(c).
+      The previous example demonstrates the general procedure for implementing any combina-
+tional circuit with a ROM. From the number of inputs and outputs in the combinational circuit,
+we first determine the size of ROM required. Then we must obtain the programming truth table of
+the ROM; no other manipulation or simplification is required. The 0’s (or 1’s) in the output func-
+tions of the truth table directly specify those links that must be removed to provide the required
+combinational circuit in sum of minterms form.
+      In practice, when one designs a circuit by means of a ROM, it is not necessary to show the
+internal gate connections of links inside the unit as was done in Fig. 5-23. This was shown here
+for demonstration purposes only. All the designer has to do is specify the particular ROM (or its
+designation number) and provide the ROM truth table as in Fig. 5-23(a). The truth table gives all
+the information for programming the ROM. No internal logic diagram is needed to accompany
+the truth table.
+
+
+ EXAMPLE 5-5: Design a combinational circuit using a ROM. The circuit accepts a 3-bit
+ number and generates an output binary number equal to the square of the input number.
+        The first step is to derive the truth table for the combinational circuit. In most cases this
+ is all that is needed. In some cases we can fit a smaller truth table for the ROM by using cer-
+ tain properties in the truth table of the combinational circuit. Table 5-5 is the truth table for the
+ combinational circuit. Three inputs and six outputs are needed to accommodate all possible
+ numbers. We note that output B0 is always equal to input A0; so there is no need to generate
+ B0 with a ROM since it is equal to an input variable. Moreover, output B1 is always 0, so this
+ output is always known. We actually need to generate only four outputs with the ROM; the
+ other two are easily obtained. The minimum size ROM needed must have three inputs and
+ four outputs. Three inputs specify eight words, so the ROM size must be 8 × 4. The ROM
+ implementation is shown in Fig. 5-24. The three inputs specify eight words of four bits each.
+ The other two outputs of the combinational circuit are equal to 0 and A0. The truth table in
+ Fig. 5-24 specifies all the information needed for programming the ROM, and the block dia-
+ gram shows the required connections.
+166 Chapter 5
+
+
+                         Table: 5-5        Truth table for circuit of Example 5-5
+
+                  Inputs                                Outputs                     Decimal
+            A2      A1      A0        B5       B4      B3     B2     B1     B0
+             0       0       0        0         0       0      0     0       0        0
+             0       0       1        0         0       0      0     0       1        1
+             0       1       0        0         0       0      1     0       0        4
+             0       1       1        0         0       1      0     0       1        9
+             1       0       0        0         1       0      0     0       0        16
+             1       0       1        0         1       1      0     0       1        25
+             1       1       0        1         0       0      1     0       0        36
+             I       1       1        1         1       0      0     0       1        49
+
+
+
+5.7.2 Types of ROMs
+The required paths in a ROM may be programmed in two different ways. The first is called mask
+programming and is done by the manufacturer during the last fabrication process of the unit. The
+procedure for fabricating a ROM requires that the customer fill out the truth table he wishes the
+ROM to satisfy. The truth table may be submitted on a special form provided by the manufactu-
+rer. More often, it is submitted on paper tape or punch cards in the format specified on the data
+sheet of the particular ROM. The manufacturer makes the corresponding mask for the paths to
+produce the 1’s and 0’s according to the customer’s truth table. This procedure is costly because
+the vendor charges the customer a special fee for custom masking a ROM. For this reason, mask
+programming is economical only if large quantities of the same ROM configuration are to be
+manufactured.
+      For small quantities, it is more economical to use a second type of ROM called a program-
+mable read-only memory or PROM. When ordered, PROM units contain all 0’s (or all l’s) in
+every bit of the stored words. The links in the PROM are broken by application of current pulses
+through the output terminals. A broken link defines one binary state and an unbroken link rep-
+resents the other state. This allows the user to program the unit in his own laboratory to achieve
+the desired relationship between input addresses and stored words. Special units called PROM
+programmers are available commercially to facilitate this procedure. In any case, all procedures
+for programming ROMs are hardware procedures even though the word programming is used.
+      The hardware procedure for programming ROMs or PROMs is irreversible and, once pro-
+grammed the fixed pattern is permanent and cannot be altered. Once a bit pattern has been
+established, the unit must be discarded if the bit pattern is to be changed. A third type of unit
+available is called erasable PROM or EPROM. EPROMs can be restructured to the initial value
+(all 0’s or all 1’s) even though they have been changed previously. When an EPROM is placed
+under a special ultraviolet light for a given period of time, the short-wave radiation discharges the
+internal gates that serve as contacts. After erasure, the ROM returns to its initial state and can be
+reprogrammed. Certain ROMs can be erased with electrical signals instead of ultraviolet light,
+and these are sometimes called electrically alterable ROMs or EAROMs.
+      The function of a ROM can be interpreted in two different ways. The first interpretation is of
+a unit that implements any combinational circuit. From this point of view, each output terminal
+                                                       Combinational Logic with MSI and LSI 167
+
+
+              A2   A1      A0
+
+
+
+
+                                                A2     A1       A0   F1   F2      F3   F4
+                                                0      0        0    0    0       0    0
+                   8×4                          0      0        1    0    0       0    0
+                   ROM                          0      1        0    0    0       0    1
+                                                0      1        1    0    0       1    0
+            F 1 F 2 F3 F 4       0              1      0        0    0    1       0    0
+                                                1      0        1    0    1       1    0
+                                                1      1        0    1    0       0    1
+             B5 B4 B3 B2         B1     B0      1      1        1    1    1       0    0
+                   (a) Block diagram                        (b) ROM truth table
+                         Figure 5-24   ROM implementaion of Example 5-5
+
+
+is considered separately as the output of a Boolean function expressed in sum of minterms. The
+second interpretation considers the ROM to be a storage unit having a fixed pattern of bit strings
+called words. From this point of view, the inputs specify an address to a specific stored word
+which is then applied to the outputs. For example, the ROM of Fig. 5-24 has three address lines
+which specify eight stored words as given by the truth table. Each word is four bits long. This
+is the reason why the unit is given the name read-only memory. Memory is commonly used to
+designate a storage unit. Read is commonly used to signify that the contents of a word specified
+by an address in a storage unit is placed at the output terminals. Thus, a ROM is a memory unit
+with a fixed word pattern that can be read out upon application of a given address. The bit pattern
+in the ROM is permanent and cannot be changed during normal operation.
+      ROMs are widely used to implement complex combinational circuits directly from their
+truth tables. They are useful for converting from one binary code to another (such as ASCII to
+EBCDIC and vice versa), for arithmetic functions such as multipliers, for display of characters
+in a cathode-ray tube, and in many other applications requiring a large number of inputs and out-
+puts. They are also em­ployed in the design of control units of digital systems. As such, they are
+used to store fixed bit patterns that represent the sequence of control variables needed to enable
+the various operations in the system. A control unit that utilizes a ROM to store binary control
+information is called a microprogrammed control unit. Chapter 10 deals with this subject in more
+detail.
+
+5.8 Programmable Logic Array (PLA)
+A combinational circuit may occasionally have don’t-care conditions. When imple­mented with
+a ROM, a don’t-care condition becomes an address input that will never occur. The words at the
+don’t-care addresses need not be programmed and may be left in their original state (all 0’s or
+all 1’s). The result is that not all the bit patterns available in the ROM are used, which may be
+considered a waste of available equipment.
+      Consider, for example, a combinational circuit that converts a 12-bit card code to a 6-bit
+internal alphanumeric code as listed in Table 1-5. The input card code consists of 12 lines desig-
+nated by 0, 1, 2…….,9, 11, 12. The size of the ROM for implementing the code converter must
+168 Chapter 5
+
+
+                                                                                  m
+                    n×k                                                         links
+                    links                                    m sum
+                               k product                     terms
+                                  terms                    (OR gates)
+                                                k×m                                       m
+                               (AND gates)
+        n                                       links                                   output
+                    n×k
+     inputs         links
+
+                               Figure 5-25    PLA block diagram
+
+be 4096 × 6, since there are 12 inputs and 6 outputs. There are only 47 valid entries for the card
+code; all other input combinations are don’t-care conditions. Thus only 47 words of the 4096
+available are used. The remaining 4049 words of ROM are not used and are thus wasted.
+      For cases where the number of don’t-care conditions is excessive, it is more economical to
+use a second type of LSI component called programmable logic array or PLA. A PLA is similar
+to a ROM in concept; however, the PLA does not provide full decoding of the variables and does
+not generate all the minterms as in the ROM. In the PLA, the decoder is replaced by a group of
+AND gates, each of which can be programmed to generate a product term of the input variables.
+The AND and OR gates inside the PLA are initially fabricated with links among them. The spe-
+cific Boolean functions are implemented in sum of products form by opening appropriate links
+and leaving the desired connections.
+      A block diagram of the PLA is shown in Fig. 5-25. It consists of n inputs, m outputs, k
+product terms, and m sum terms. The product terms constitute a group of k AND gates and the
+sum terms constitute a group of m OR gates. Links are inserted between all n inputs and their
+complement values to each of the AND gates. Links are also provided between the outputs of the
+AND gates and the inputs of the OR gates. Another set of links in the output inverters allows the
+output function to be generated either in the AND-OR form or in the AND-OR-INVERT form.
+With the inverter link in place, the inverter is bypassed, giving an AND-OR implementation.
+With the link broken, the inverter becomes part of the circuit and the function is implemented in
+the AND-OR-INVERT form.
+      The size of the PLA is specified by the number of inputs, the number of product terms, and
+the number of outputs (the number of sum terms is equal to the number of outputs). A typical
+PLA has 16 inputs, 48 product terms, and 8 outputs.§§ The number of programmed links is 2n ×
+k + k × m + m, whereas that of a ROM is 2n × m.
+      Figure 5-26 shows the internal construction of a specific PLA. It has three inputs, three
+product terms, and two outputs. Such a PLA is too small to be available commercially; it is pre-
+sented here merely for demonstration purposes. Each input and its complement are connected
+through links to the inputs of all AND gates. The outputs of the AND gates are connected through
+links to each input of the OR gates. Two more links are provided with the output inverters. By
+breaking selected links and leaving others in place, it is possible to implement Boolean functions
+in their sum of products form.
+      As with a ROM, the PLA may be mask-programmable or field programmable. With a mask-
+programmable PLA, the customer must submit a PLA program table to the manufacturer. This
+table is used by the vendor to produce a custom-made PLA that has the required internal paths
+
+§§
+ TTL IC type 82S100.
+A
+                                                    1
+
+
+
+                                                                               1                   F1
+
+B                                                   2
+
+
+                                                                                2                  F2
+
+
+                                                    3
+C
+
+
+
+
+Figure 5-26   PLA with 3 inputs, 3 product terms, and 2 outputs; it implements the combinational cir-
+                                      cuit specified in Fig. 5-27
+                                                                                                        Combinational Logic with MSI and LSI 169
+170 Chapter 5
+
+
+between inputs and outputs. A second type of PLA available is called a field programmable logic
+array or FPLA. The FPLA can be programmed by the user by means of certain recommended
+procedures. Commercial hardware programmer units are available for use in conjunction with
+certain FPLAs.
+
+5.8.1 PLA Program Table
+The use of a PLA must be considered for combinational circuits that have a large number of
+inputs and outputs. It is superior to a ROM for circuits that have a large number of don’t-care
+conditions. The example presented below demonstrates how a PLA is programmed. Bear in mind
+when going through the example that such a simple circuit will not require a PLA because it can
+be implemented more economically with SSI gates.
+      Consider the truth table of the combinational circuit, shown in Fig. 5-27(a). Although a
+ROM implements a combinational circuit in its sum of minterms form, a PLA implements the
+functions in their sum of products form. Each product term in the expression requires an AND
+gate. Since the number of AND gates in a PLA is finite, it is necessary to simplify the function to
+a minimum number of product terms in order to minimize the number of AND gates used. The
+simplified functions in sum of products are obtained from the maps of Fig. 5-27(b):
+
+                                             F1 = AB′ + AC
+                                             F2 = AC + BC
+
+      There are three distinct product terms in this combinational circuit: AB′, AC, and BC. The
+circuit has three inputs and two outputs; so the PLA of Fig. 5-26 can be used to implement this
+combinational circuit.
+      Programming the PLA means that we specify the paths in its AND-OR-NOT pattern. A
+typical PLA program table is shown in Fig. 5-27(c). It consists of three columns. The first col-
+umn lists the product terms numerically. The second column specifies the required paths between
+inputs and AND gates. The third column specifies the paths between the AND gates and the OR
+gates. Under each output variable, we write a T (for true) if the output inverter is to be bypassed,
+and C (for complement) if the function is to be complemented with the output inverter. The Bool-
+ean terms listed at the left are not part of the table: they are included for reference only.
+      For each product term, the inputs are marked with 1, 0, or - (dash). If a variable in the prod-
+uct term appears in its normal form (unprimed), the corresponding input variable is marked with
+a 1. If it appears complemented (primed), the corresponding input variable is marked with a 0. If
+the variable is absent in the product term, it is marked with a dash. Each product term is associ-
+ated with an AND gate. The paths between the inputs and the AND gates are specified under the
+column heading inputs. A 1 in the input column specifies a path from the corresponding input to
+the input of the AND gate that forms the product term, A 0 in the input column specifies a path
+from the corresponding complemented input to the input of the AND gate. A dash specifies no
+connection. The appropriate links are broken, and the ones left in place form the desired paths, as
+shown in Fig. 5-26, It is assumed that the open terminals in the AND gate behave like a 1 input.
+      The paths between the AND and OR gates are specified under the column heading outputs.
+The output variables are marked with l’s for all those product terms that formulate the function.
+In the example of Fig. 5-27, we have:
+
+                                          F1 = AB′ + AC
+                                                               Combinational Logic with MSI and LSI 171
+
+
+                                                                                           B
+
+
+
+
+                                                       A       1         1         1
+
+
+                                                                             C
+                                                                        F1 = AB´ + AC
+                 A      B      C    F1     F2                                        B
+                 0      0      0    0      0
+                 0      0      1    0      0                                           1
+                 0      1      0    0      0
+                 0      1      1    0      1                                 1         1
+                                                        A
+                 1      0      0    1      0
+                 1      0      1    1      1
+                 1      1      0    0      0                                  C
+                 1      1      1    1      1                             F2 = AC + BC
+                         (a) Truth table                       (b) Map simplification.
+
+                                Product             Inputs         Outputs
+                                 term           A     B C          F1 F2
+                            AB´    1            1     0    -        1 -
+                            AC     2            1     -    1        1 1
+                            BC     3            -     1    1        -   1
+                                                                    T    T       T/C
+                                     (c) PLA program table.
+                      Figure 5-27    Steps required in PLA implementation
+
+
+
+
+so F1 is marked with 1’s for product terms 1 and 2 and with a dash for product term 3. Each
+product term that has a 1 in the output column requires a path from the corresponding AND gate
+to the output OR gate. Those marked with a dash specify no connection. Finally, a T (true) output
+dictates that the link across the output inverter remains in place, and a C (complement) specifies
+that the corre­sponding link be broken. The internal paths of the PLA for this circuit are shown
+in Fig. 5-26. It is assumed that an open terminal in an OR gate behaves like a 0, and that a short
+circuit across the output inverter does not damage the circuit.
+      When designing a digital system with a PLA, there is no need to show the internal connec-
+tions of the unit as was done in Fig. 5-26. All that is needed is a PLA program table from which
+the PLA can be programmed to supply the appropriate paths.
+      When implementing a combinational circuit with PLA, careful investigation must be un-
+dertaken in order to reduce the total number of distinct product terms, since a given PLA would
+have a finite number of AND terms. This can be done by simplifying each function to a minimum
+number of terms. The number of literals in a term is not important since we have available all
+input variables. Both the true value and the complement of the function should be simplified to
+see which one can be expressed with fewer product terms and which one provides product terms
+that are common to other functions.
+172 Chapter 5
+
+
+                                            B                                              B
+
+
+                                       1                         1                             1
+
+
+             A             1          1          1          A    1                     1
+
+
+                                C                                           C
+                       F1 = AC + AB + BC                         F2 = B´C´ + A´C´ + ABC
+
+                                             B                                             B
+
+
+                   0           0                 0                           0         0
+
+              A    0                                        A                0                 0
+
+
+                               C                                            C
+                    F´1 = B´C´ + A´C´ + A´B´                     F´2 = B´C´ + A´C + ABC´
+
+                                      PLA program table
+                                      Product      Inputs        Outputs
+                                       term     A B C            F1 F2
+                            B´C´         1      -    0    0       1   1
+                            A´C´         2      0    -    0       1   1
+                            A´B´         3      0    0    -       1   -
+                            ABC          4      1    1    1       -   1
+                                                                     C   T       T/C
+
+                                   Figure 5-28       Solution to Example 5-6
+
+
+
+ EXAMPLE 5-6: A combinational circuit is defined by the functions:
+
+                                           F1(A, B, C) = ∑(3, 5, 6, 7)
+                                           F2(A, B, C) = ∑(0, 2, 4, 7)
+
+ Implement the circuit with a PLA having three inputs, four product terms, and two outputs.
+ The two functions are simplified in the maps of Fig. 5-28. Both the true values and the com-
+ plements of the functions are simplified. The combinations that gives a minimum number of
+ product terms are:
+
+                                           F1 = (B′C + A′C′ + A′B′)’
+                                           F2 = B′C + A′C′ + ABC
+
+ This gives only four distinct product terms: B′C, A′C′, A′B′, and ABC. The PLA program
+ table for this combination is shown in Fig. 5-28. Note that output F1 is the normal (or true)
+ output even though a C is marked under it. This is because F′1 is generated prior to the output
+ inverter. The inverter complements the function to produce F1 in the output.
+                                                            Combinational Logic with MSI and LSI 173
+
+
+      The combinational circuit for this example is too small for practical implementation with
+a PLA. It was presented here merely for demonstration purposes. A typical commercial PLA
+would have over 10 inputs and about 50 product terms. The simplification of Boolean functions
+with so many variables should be carried out by means of a tabulation method or other computer-
+assisted simplification method. This is where a computer program may aid in the design of com-
+plex digital systems. The computer program should simplify each function of the combinational
+circuit and its complement to a minimum number of terms. The program then selects a minimum
+number of distinct terms that cover all functions in their true or complement form.
+
+5.9 Concluding Remarks
+This chapter presented a variety of design methods for combinational circuits. It also presented
+and explained a number of MSI and LSI circuits that can be used when designing more com-
+plicated digital systems. The emphasis here was on combinational logic MSI and LSI functions.
+Sequential logic MSI functions are discussed in Chapter 7. Processor and control MSI and LSI
+functions are pre­sented in Chapters 9 and 10. Microcomputer LSI components are introduced in
+Chapter 12.
+      The MSI functions presented here and others available commercially are described in data
+books or catalogs. IC data books contain exact descriptions of many MSI and other integrated
+circuits. Some of these data books are listed in the following References.
+      MSI and LSI circuits can be used in a variety of applications. Some of these applications
+were discussed throughout the chapter, some are included in Problems, and others will be found
+in succeeding chapters in conjunction with their particular applications. Resourceful designers
+may find many other applications to suit their particular needs. Manufacturers of integrated cir-
+cuits publish numerous application notes to suggest possible utilization of their products. A list
+of available application notes can be obtained by writing to manufacturers directly or by inqui-
+ring of their local representatives.
+
+
+REFERENCES
+
+ 1.   Mano, M. M., Computer System Architecture. Englewood Cliffs, N. J.: Prentice-Hall, Inc., 1976.
+ 2.   Morris, R. L. and J. R. Miller, eds., Designing with TTL Integrated Circuits. New York: McGraw-Hill
+      Book Co., 1971.
+ 3.   Blakeslee, T. R., Digital Design with Standard MSI and LSI. New York: John Wiley & Sons, 1975.
+ 4.   Barna A., and D. I. Porat, Integrated Circuits in Digital Electronics. New York: John Wiley & Sons,
+      1973.
+ 5.   Lee, S. C., Digital Circuits and Logic Design, Englewood Cliffs, N. J. Prentice-Hall, Inc., 1976.
+ 6.   Semiconductor Manufacturers Data Books (Consult latest edition):
+      (a) The TTL Data Book for Design Engineers. Dallas, Texas: Texas Instruments, Inc.
+      (b) The Fairchild Semiconductor TTL Data Book. Mountain View, Calif.; Fairchild Semiconductor.
+      (c) Digital Integrated Circuits. Santa Clara, Calif.: National Semiconductor Corp.
+      (d) Signetics Digital, Linear, MOS. Sunnyvale, Calif.: Signetics.
+      (e) MECL Integrated Circuits Data Book. Phoenix, Ariz; Motorola Semiconductor Products, Inc.
+      (f) RCA Solid State Data Book Series. Somerville, N. J.: RCA Solid State Div.
+174 Chapter 5
+
+
+
+PROBLEMS
+
+5-1.   Design an excess-3-to-BCD code converter using a 4-bit full-adders MSI circuit.
+5-2.   Using four MSI circuits, construct a binary parallel adder to add two 16-bit binary numbers. Label
+       all carries between the MSI circuits.
+5-3.   Using 4 exclusive-OR gates and a 4-bit full-adders MSI circuit, construct a 4-bit parallel adder/
+       subtractor. Use an input select variable V so that when V = 0, the circuit adds and when V = 1, the
+       circuit subtracts. (Hint: Use 2’s complement subtraction.)
+5-4.   Derive the two-level equation for the output carry C5 shown in the look-ahead carry generator of
+       Fig. 5-5.
+5-5.   (a) Using the AND-OR-1NVERT implementation procedure described in Section 3-7, show that the
+            output carry in a full-adder circuit can be expressed as:
+
+                                         Ci + 1 = Gi + PiCi = (Gi′Pi′ + Gi′Ci′)
+
+       (b) IC type 74182 is a look-ahead carry generator MSI circuit that generates the carries with AND-
+            OR-INVERT gates. The MSI circuit assumes that the input terminals have the complements of
+            the G’s, the P’s, and of C1. Derive the Boolean functions for the look-ahead carries C2, C3, and C4
+           in this IC. (Hint: Use the equation substitution method to derive the carries in terms of C′1).
+5-6.   (a) Redefine the carry propagate and carry generate as follows:
+
+                                              Pi = Ai + Bi
+                                              Gi = Ai Bi
+
+          Show that the output carry and output sum of a full-adder becomes:
+
+                                  Ci + 1 = (Ci′Gi′ + Pi′) = Gi + PiCi
+                                     Si = (PiGi′) ⊕ Ci
+
+       (b) The logic diagram of the first stage of a 4-bit parallel adder as implemented in IC type 74283 is
+            shown in Fig. P5-6. Identify the P1′ and G1′ terminals as defined in (a) and show that the circuit
+            implements a full-adder circuit.
+
+
+                                                                                               C2
+
+
+
+
+            B1
+
+                                                                                               S1
+
+           A1
+
+
+           C1
+
+                             Figure P5-6       First stage of a parallel adder
+                                                               Combinational Logic with MSI and LSI 175
+
+
+       (c) Obtain the output carries C3 and C4 as a function of P′1, P′2, P′3, G′1, G′2, G′3, and C in AND-OR-
+            INVERT form, and draw the two-level look-ahead circuit for this IC. [Hint: Use the equation-
+            substitution method as done in the text when deriving Fig. 5-4, but use the AND-OR-INVERT
+            function given in (a) for Ci + 1].
+5-7.   (a) Assume that the exclusive-OR gate has a propagation delay of 20 ns and that the AND or OR
+            gates have a propagation delay of 10 ns. What is the total propagation delay time in the 4-bit adder
+            of Fig. 5-5?
+       (b) Assume that C5 is propagated in the box of Fig. 5-5 at the same time as the other carries (see
+            problem 5-4). What will be the propagation delay time of the 16-bit adder of problem 5-2?
+5-8.   Design a binary multiplier that multiplies a 4-bit number B = b3b2b1b0 by a 3-bit number A = a2 a1 a0
+       to form the product C = c6c5c4c3c2c1c0. This can be done with 12 gates and two 4-bit parallel adders.
+       The AND gates are used to form the products of pairs of bits. For example, the product of a0 and b0
+       can be generated by ANDing a0 with b0. The partial products formed by the AND gates are summed
+       with the parallel adders.
+5-9.   How many don’t-care inputs are there in a BCD adder?
+5-10. Design a combinational circuit that generates the 9’s complement of a BCD digit.
+5-11. Design a decimal arithmetic unit with two selection variables, V1 and V0, and two BCD digits, A
+      and B. The unit should have four arithmetic operations which depend on the values of the selection
+      variables as shown below.
+
+                                V1          V0     Output function
+                                 0          0      A + 9’s complement of B
+                                 0          1      A+B
+                                 1          0      A + 10’s complement of B
+                                 1          1      A + 1 (add 1 to A)
+
+       Use MSI functions in the design and the 9’s complementer of problem 5-10.
+5-12. It is necessary to design a decimal adder for two digits represented in the excess-3 code (Table 1-2).
+      Show that the correction after adding the two digits with a 4-bit binary adder is as follows:
+       (a) The output carry is equal to the carry out of the binary adder.
+       (b) If output carry = 1, add 0011.
+       (c) If output carry = 0, add 1101.
+       Construct the adder with two 4-bit binary adders and an inverter.
+5-13. Design a circuit that compares two 4-bit numbers, A and B, to check if they are equal. The circuit has
+      one output x, so that x =1 if A = B, and x = 0 if A ≠ B.
+5-14. The 74L85 IC is a 4-bit magnitude comparator similar to that in Fig. 5-7, except that it has three
+      more inputs and internal circuits that perform the equivalent logic as shown in Fig. P5-14. With these
+      ICs, numbers of greater length may be compared by connecting comparators in cascade. The A < B,
+      A > B, and A = B outputs of a stage handling less-significant bits are connected to the corresponding
+      A < B, A > B, and A = B inputs of the next stage handling more-significant bits. The stage that handles
+      the least-significant bits must be a circuit as shown in Fig. 5-7. If the 74L85 IC is used, a 1 must be
+      applied to the A = B input and a 0 to the A < B and A > B inputs in the IC that handles the four least
+      significant bits. Using one circuit as in Fig. 5-7 and one 74L85 IC, obtain a circuit to compare two
+      8-bit numbers. Justify the circuit operation.
+176 Chapter 5
+
+
+
+           A3                        A<B
+                                                                                                A<B
+           A2
+           A1
+           A0              Circuit
+                             of
+           B3              Fig.5-7   A>B
+                                                                                                A>B
+           B2
+           B1
+           B0
+                                     A=B
+                                                                                                A=B
+
+       A<B
+
+       A>B
+        A=B
+
+
+                    Figure P5-14       Logically equivalent circuit of IC type 74L85
+
+5-15. Modify the BCD-to-decimal decoder of Fig. 5-10 to give an output of all 0’s when any invalid input
+      combination occurs.
+5-16. Design a BCD-to-excess-3 code converter with a BCD-to-decimal decoder and four OR gates.
+5-17. A combinational circuit is defined by the following three functions:
+
+                                           F1 = x′ y′ + xyz′
+                                           F2 = x′ + y
+                                           F3 = xy + x′y′
+       Design the circuit with a decoder and external gates.
+5-18. A combinational circuit is defined by the following two functions:
+
+                                           F1(x, y) = ∑(0, 3)
+                                           F2(x, y) = ∑(1, 2, 3)
+
+       Implement the combinational circuit by means of the decoder shown in Fig. 5-12 and external
+       NAND gates.
+5-19. Construct a 5 × 32 decoder with four 3×8 decoder/demultiplexers and a 2 × 4 decoder. Use a block
+      diagram construction as in Fig. 5-14.
+5-20. Draw the logic diagram of a 2-line to 4-line decoder/demultiplexer using NOR gates only.
+5-21. Specify the truth table of an octal-to-binary priority encoder. Provide an output to indicate if at least
+      one of the inputs is a 1. The table can be listed with 9 rows, and some of the inputs will have don’t-
+      care values.
+5-22. Design a 4-line to 2-line priority encoder. Include an output E to indicate that at least one input
+      is a 1.
+5-23. Implement the Boolean function of Example 5-4 with an 8 × 1 multiplexer with A, B, and D connec-
+      ted to selection lines s2, s1, and s0, respectively.
+
