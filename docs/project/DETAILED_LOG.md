@@ -4313,3 +4313,13 @@ FM 2.4 fm-division-remainders-zero enriched under FIGURE_VERIFICATION_PROTOCOL �
 - Solo seat 5.1: parts a/b/c banked, tsc-clean, ~3.2k counted words + 7 figures + quiz key [1,0,3,2,4] — under the 7,300 floor; honestly deferred; no ch-05.ts assembly; book.ts untouched.
 - Focus auto-sync feature (owner request): still unstarted; standing app rider.
 - Push: see the push-record entry (head at close: 408bbc6 + ledger commit).
+
+## 2026-12-05 — CS RUN 26 detail (scheduled Sat 03:05 IST fire, fire 2 of 3)
+
+- Step-0: SSH fetch failed (no ssh binary) -> anonymous HTTPS fetch -> local main already at origin/main 5ae0667; no PAT spent on the fetch.
+- Rider pins: scripts/pins_dld5.py rebuilt from the RUN 25 WORKLOG entry; seven engine bugs found and fixed BY the engine's own checks (cover column map, trace index, BCD3 carry precedence, ripple join order, CLA carry-in mapping, banked census method) before ALL GREEN; new pins for the extension content (expander 8/8 + 16/16, one-cold 11111011, FA taps {1,2,4,7}/{3,5,6,7}, absorption exactly-twice census).
+- Seat 5.1 extension (orchestrator-solo, the RUN 25 precedent): part-a +1,277 counted (one-cold reading incl. the De-Morgan collector law + expander tree incl. new builder dld51ExpanderTreeSvg + composition laws); part-b +926 (full-adder second flagship + Illustration 4 + ten-cover walk + absorption ledger table + 5.2 residual teaser); part-c +808 (priority derivation block with the D3'-absorption step + guard localization + width-8 note; 7th exercise: seven-high simple-encoder lie 111 vs priority 110; quiz re-keyed [1,2,2,2,2] -> [1,0,3,2,4] by option reordering with explains updated; Illustrations 2/3 -> 3/5 renumbered with the part-c cross-reference fixed).
+- Assembly: assemble_cs25.py OPEN 1-of-6 (collision check 11 names distinct; ch-05.ts 78,256 bytes; chapter5 export status in-progress, lessons [lesson51], plannedLessons the remaining five incl. the unit review; book.ts literal replaced by import + STATUS header refreshed).
+- Verifier: verify-cs-dld-ch05.ts written (55/55 ALL GREEN); ch.4 verifier Z5 total 24 -> 25 (OPEN chapter) — regression 145/145.
+- Riders figure/e2e: as logged in PROGRESS csRun26.riders — six defects fixed + re-adjudicated from live screenshots (incl. the legend-anchor root cause found ON the re-adjudication), 4.3 raw-dollar terms defect caught by the re-ride and fixed (accumulator (A), the latch Q₋₁), e2e ALL PASS 7 lessons + 2 dark, lib:pack 394 lessons, 5.1 serves 200.
+- Honest notes: budget did not allow opening seat 5.2 (the pointer's THEN clause); the Focus auto-sync feature remains the standing app rider.
