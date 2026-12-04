@@ -973,7 +973,7 @@ const wh1BF3 = (): string => {
   b.push(wh1BBox(452, 74, 156, 40, c12.panel, c12.amber))
   b.push(wh1BTxt(530, 90, 'at 50,000 years', 12, c12.amber))
   b.push(wh1BTxt(530, 106, '0.236% remains', 12.5, c12.amber))
-  b.push(wh1BTxt(x0 + 8, yTop - 2, 'half\u2011life = 5730 years', 12, c12.tealInk))
+  b.push(wh1BTxt(x0 + 12, yTop - 2, 'half\u2011life = 5730 years', 12, c12.tealInk, 'start'))
   b.push(wh1BTxt(320, 376, 'Each 5730 years halves the count: 1, 1/2, 1/4, 1/8 \u2014 until the measurement edge near 50,000 years.', 12.5, c12.amber))
   return wh1BSvg(620, 396, 'Radiocarbon decay curve with computed half-life points and the 50000-year edge', b)
 }

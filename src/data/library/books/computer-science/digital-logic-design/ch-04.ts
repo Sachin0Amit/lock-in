@@ -55,8 +55,8 @@ export function dld41PipelineSvg(): string {
   panels += `<text x="80" y="136" font-size="11" fill="${ink}" text-anchor="middle" ${halo}>a, b, c agree"</text>`
   panels += `<text x="80" y="166" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>inputs: 3 · outputs: 1</text>`
   // panel 2 — the truth table (8 rows)
-  let ty = 62
-  panels += `<rect x="170" y="34" width="140" height="176" rx="8" fill="${accent2}" fill-opacity="0.07" stroke="${accent2}" stroke-width="1.4"></rect>`
+  let ty = 76
+  panels += `<rect x="170" y="34" width="140" height="190" rx="8" fill="${accent2}" fill-opacity="0.07" stroke="${accent2}" stroke-width="1.4"></rect>`
   panels += `<text x="240" y="56" font-size="12.5" font-weight="600" fill="${ink}" text-anchor="middle" ${halo}>2 · Tabulate it</text>`
   const rows: [string, string, boolean][] = [
     ['0 0 0', '0', false], ['0 0 1', '0', false], ['0 1 0', '0', false], ['0 1 1', '1', true],
@@ -68,7 +68,7 @@ export function dld41PipelineSvg(): string {
     panels += `<text x="206" y="${y}" font-size="10.5" fill="${ink}" text-anchor="middle" ${halo}>${r[0]}</text>`
     panels += `<text x="278" y="${y}" font-size="10.5" font-weight="${r[2] ? '700' : '400'}" fill="${ink}" text-anchor="middle" ${halo}>${r[1]}</text>`
   })
-  panels += `<text x="240" y="204" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>M = Σ(3, 5, 6, 7)</text>`
+  panels += `<text x="240" y="216" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>M = Σ(3, 5, 6, 7)</text>`
   // panel 3 — the map with groups
   panels += `<rect x="330" y="34" width="140" height="176" rx="8" fill="${success}" fill-opacity="0.07" stroke="${success}" stroke-width="1.4"></rect>`
   panels += `<text x="400" y="56" font-size="12.5" font-weight="600" fill="${ink}" text-anchor="middle" ${halo}>3 · Simplify it</text>`
@@ -156,7 +156,7 @@ export function dld41VoterSvg(): string {
   g += `<line x1="212" y1="92" x2="240" y2="92" stroke="${ink}" stroke-width="1.6"></line>`
   g += `<text x="248" y="96" font-size="12" font-weight="600" fill="${ink}" ${halo}>M</text>`
   g += `<text x="130" y="212" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>M = ab + ac + bc — three 2-input ANDs, one 3-input OR</text>`
-  return `<svg viewBox="0 0 270 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The voter circuit: three two-input AND gates labelled a-b, a-c and b-c feeding one three-input OR gate whose output is M">
+  return `<svg viewBox="-25 0 310 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The voter circuit: three two-input AND gates labelled a-b, a-c and b-c feeding one three-input OR gate whose output is M">
 <g font-family="ui-sans-serif, system-ui, sans-serif">
 ${g}
 </g>
@@ -178,7 +178,7 @@ export function dld41AnalysisSvg(): string {
   g += `<circle cx="47" cy="60" r="5" fill="none" stroke="${ink}" stroke-width="1.2"></circle>`
   g += `<path d="M 40 52 v 16 l 6 -8 z" fill="none" stroke="${ink}" stroke-width="1.2"></path>`
   g += `<line x1="52" y1="60" x2="86" y2="60" stroke="${ink}" stroke-width="1.2"></line>`
-  g += `<text x="66" y="52" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>a′</text>`
+  g += `<text x="66" y="60" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>a′</text>`
   g += `<line x1="24" y1="140" x2="40" y2="140" stroke="${ink}" stroke-width="1.2"></line>`
   g += `<circle cx="47" cy="140" r="5" fill="none" stroke="${ink}" stroke-width="1.2"></circle>`
   g += `<path d="M 40 132 v 16 l 6 -8 z" fill="none" stroke="${ink}" stroke-width="1.2"></path>`
@@ -188,7 +188,7 @@ export function dld41AnalysisSvg(): string {
   g += `<line x1="24" y1="60" x2="24" y2="140" stroke="${ink}" stroke-width="1.2"></line>`
   g += `<path d="M 86 53 h 14 a 12 12 0 0 1 0 24 h -14 z" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1.4"></path>`
   g += `<line x1="78" y1="74" x2="86" y2="74" stroke="${ink}" stroke-width="1.2"></line>`
-  g += `<text x="93" y="45" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>g1 = a′b</text>`
+  g += `<text x="84" y="45" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>g1 = a′b</text>`
   g += `<path d="M 86 107 h 14 a 12 12 0 0 1 0 24 h -14 z" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1.4"></path>`
   g += `<line x1="78" y1="128" x2="86" y2="128" stroke="${ink}" stroke-width="1.2"></line>`
   g += `<text x="93" y="99" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>g2 = ab′</text>`
@@ -214,7 +214,7 @@ export function dld41AnalysisSvg(): string {
   g += `<line x1="223" y1="89" x2="248" y2="89" stroke="${ink}" stroke-width="1.6"></line>`
   g += `<text x="256" y="93" font-size="12" font-weight="600" fill="${ink}" ${halo}>F</text>`
   g += `<text x="130" y="262" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>F = (a′b + ab′)(a + b) — 7 drawn elements: 2 inverters, 3 ANDs, 2 ORs</text>`
-  return `<svg viewBox="0 0 278 274" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The analysis flagship circuit: a and b pass through inverters into two AND gates g1 equals a-prime-b and g2 equals a-b-prime, whose OR output g3 is ANDed with the OR of a and b to produce F">
+  return `<svg viewBox="-62 0 384 274" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The analysis flagship circuit: a and b pass through inverters into two AND gates g1 equals a-prime-b and g2 equals a-b-prime, whose OR output g3 is ANDed with the OR of a and b to produce F">
 <g font-family="ui-sans-serif, system-ui, sans-serif">
 ${g}
 </g>
@@ -252,7 +252,7 @@ export function dld41GuardSvg(): string {
   g += `<line x1="188" y1="85" x2="214" y2="85" stroke="${ink}" stroke-width="1.6"></line>`
   g += `<text x="222" y="89" font-size="12" font-weight="600" fill="${danger}" ${halo}>D</text>`
   g += `<text x="120" y="226" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>D = A(B + C) = AB + AC — the invalid-BCD guard, 4 literals</text>`
-  return `<svg viewBox="0 0 240 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The invalid BCD guard circuit: input A into one AND gate with B, and into a second AND with the OR of B and C, producing D">
+  return `<svg viewBox="-43 0 326 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The invalid BCD guard circuit: input A into one AND gate with B, and into a second AND with the OR of B and C, producing D">
 <g font-family="ui-sans-serif, system-ui, sans-serif">
 ${g}
 </g>
@@ -342,7 +342,7 @@ export function dld41GuardMapSvg(): string {
   })
   g += `<text x="20" y="46" font-size="10.5" fill="${muted}" ${halo}>AB \\ CD</text>`
   g += `<text x="130" y="222" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>D = Σ(10…15) = AB + AC — the six invalid rows, two quads</text>`
-  return `<svg viewBox="0 0 268 234" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-variable Karnaugh map of the invalid BCD guard: minterms 10 through 15 shaded red, covered by the AB quad and the AC quad">
+  return `<svg viewBox="-34 0 328 234" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-variable Karnaugh map of the invalid BCD guard: minterms 10 through 15 shaded red, covered by the AB quad and the AC quad">
 <g font-family="ui-sans-serif, system-ui, sans-serif">
 ${g}
 </g>
@@ -1987,9 +1987,9 @@ export function dld43RestoreFlowSvg(): string {
   g += `<text x="132" y="174" font-size="12.5" font-weight="700" fill="#1e293b" text-anchor="middle" ${halo}>R &lt; 0 ?</text>`
   g += `<line x1="180" y1="170" x2="196" y2="170" stroke="#1e293b" stroke-width="1.4" marker-end="url(#dld43arrI)"/>`
   g += `<text x="188" y="162" font-size="12" font-style="italic" fill="#64748b" text-anchor="middle" ${halo}>no</text>`
-  g += `<rect x="202" y="152" width="90" height="32" rx="6" fill="#059669" fill-opacity="0.10" stroke="#059669" stroke-width="1.4"/>`
-  g += `<text x="247" y="166" font-size="12.5" fill="#1e293b" text-anchor="middle" ${halo}>keep new R</text>`
-  g += `<text x="247" y="179" font-size="12.5" font-weight="700" fill="#059669" text-anchor="middle" ${halo}>q ← 1</text>`
+  g += `<rect x="202" y="152" width="90" height="40" rx="6" fill="#059669" fill-opacity="0.10" stroke="#059669" stroke-width="1.4"/>`
+  g += `<text x="247" y="167" font-size="12.5" fill="#1e293b" text-anchor="middle" ${halo}>keep new R</text>`
+  g += `<text x="247" y="185" font-size="12.5" font-weight="700" fill="#059669" text-anchor="middle" ${halo}>q ← 1</text>`
   g += `<line x1="132" y1="198" x2="132" y2="206" stroke="#1e293b" stroke-width="1.4" marker-end="url(#dld43arrI)"/>`
   g += `<text x="140" y="203" font-size="12" font-style="italic" fill="#64748b" text-anchor="start" ${halo}>yes</text>`
   g += `<rect x="44" y="208" width="176" height="32" rx="6" fill="#d97706" fill-opacity="0.10" stroke="#d97706" stroke-width="1.4"/>`
@@ -4897,7 +4897,7 @@ function dld4RConceptMapSvg(): string {
 <defs><marker id="dld4RcmArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"></path></marker></defs>
 <g font-family="ui-sans-serif, system-ui, sans-serif">
 <rect x="270" y="16" width="420" height="456" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="5 4"></rect>
-<text x="285" y="34" font-size="11" font-style="italic" fill="#64748b" ${halo}>Unit 4 — combinational design</text>
+<text x="285" y="29" font-size="11" font-style="italic" fill="#64748b" ${halo}>Unit 4 — combinational design</text>
 ${nodeSvg}${edgeSvg}${labelSvg}
 </g>
 </svg>`

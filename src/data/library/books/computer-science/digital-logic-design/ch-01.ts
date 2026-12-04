@@ -2261,7 +2261,7 @@ function cf12GroupingSvg(): string {
   }).join('')
   const octLabels = ['1', '5', '1', '3', '6', '5'].map((d, i) => {
     const g = octGroups[i], x = x0 + g[1] * cell + ((g[2] * cell - 4) / 2)
-    return `<text x="${x}" y="${y0 + 106}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#7c3aed">${d}</text>`
+    return `<text x="${x}" y="${y0 + 101}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#7c3aed">${d}</text>`
   }).join('')
   // hex quads: 1101 0010 1111 0101 -> D 2 F 5
   const hexGroups = [[0, 4], [4, 4], [8, 4], [12, 4]]

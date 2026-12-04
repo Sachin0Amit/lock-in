@@ -540,7 +540,7 @@ const wh3BF1 = (): string => {
   b.push(wh3BTxt((fx(1420) + fx(1644)) / 2, 210, 'Ming seat 1420–1644 = 224 years', 12, c32.mid))
   b.push(wh3BLine(fx(1368), 228, fx(1644), 228, c32.ink, 1.6))
   b.push(wh3BDot(fx(1368), 228, c32.ink, 3)); b.push(wh3BDot(fx(1644), 228, c32.ink, 3))
-  b.push(wh3BTxt((fx(1368) + fx(1644)) / 2, 222, 'Ming = 276 years', 12, c32.ink))
+  b.push(wh3BTxt(fx(1420) - 8, 222, 'Ming = 276 years', 12, c32.ink, 'end'))
   b.push(wh3BLine(fx(1644), 228, fx(1912), 228, c32.ink, 1.6))
   b.push(wh3BDot(fx(1912), 228, c32.ink, 3))
   b.push(wh3BTxt((fx(1644) + fx(1912)) / 2, 222, 'Qing = 268 years', 12, c32.ink))

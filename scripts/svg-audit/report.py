@@ -26,10 +26,18 @@ def load_jsonl(path):
                     pass
     return out
 
+def dedup_latest(results):
+    """keep the LATEST result per lesson (smoke re-runs and --force re-audits append)"""
+    latest = {}
+    for r in results:
+        latest[r.get('lessonId')] = r
+    return list(latest.values())
+
 def main():
     reg = json.load(open(f'{STATE}/registry.json'))
     l2b = {r['lessonId']: r for r in reg}
-    results = [r for r in load_jsonl(f'{STATE}/audit-results.jsonl') if not r.get('navFail') and not r.get('parseFail')]
+    results = [r for r in dedup_latest(load_jsonl(f'{STATE}/audit-results.jsonl'))
+               if not r.get('navFail') and not r.get('parseFail')]
     nav_fails = [r for r in load_jsonl(f'{STATE}/audit-results.jsonl') if r.get('navFail') or r.get('parseFail')]
     autofix = {}
     if os.path.exists(f'{STATE}/autofix-result.json'):

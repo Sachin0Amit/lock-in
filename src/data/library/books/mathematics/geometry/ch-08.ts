@@ -3326,7 +3326,7 @@ const geo83Dial = (aria: string): string => {
   parts.push(geo83Txt(394, 170, '73.7397953°', 11, c83.orange, 'end'))
   parts.push(geo83Txt(262, 288, '106.2602047°', 11, c83.teal, 'start'))
   parts.push(geo83Txt(140, 180, '53.1301024°', 11, c83.green, 'middle'))
-  parts.push(geo83Txt(268, 120, '90°', 11.5, c83.red, 'start'))
+  parts.push(geo83Txt(268, 124, '90°', 11.5, c83.red, 'start'))
   parts.push(geo83Txt(268, 368, '90°', 11.5, c83.red, 'start'))
   parts.push(geo83Txt(320, 446, 'half-angle arcsin(3/5) = 36.8698976°; full 73.7397953° = 180° − 106.2602047°', 12, c83.teal))
   return geo83Svg(640, 470, aria, parts)
@@ -4372,7 +4372,7 @@ const geo84DualWitness = (aria: string): string => {
   parts.push(geo84Txt(508, 176, 'R = 2.5', 11.5, c84.mid, 'start'))
   parts.push(geo84Txt(352, 396, 'AB = 4', 11.5, c84.ink, 'start'))
   parts.push(geo84Txt(215.8, 297.2, 'AC = 3', 11.5, c84.ink, 'end'))
-  parts.push(geo84Txt(396, 330, 'BC = 5', 11.5, c84.ink, 'start'))
+  parts.push(geo84Txt(396, 336, 'BC = 5', 11.5, c84.ink, 'start'))
   parts.push(geo84Txt(322.6, 446.8, 'inside: tangent to all three sides; around: through all three vertices', 12, c84.teal))
   return geo84Svg(640, 452, aria, parts)
 }

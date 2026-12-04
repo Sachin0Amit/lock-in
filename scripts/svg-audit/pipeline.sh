@@ -123,17 +123,21 @@ fi
 
 if [ "${phase}" = "push" ]; then
   say "STEP 3: commit + push (LAST)"
-  git add -f download/svg-audit-report.md scripts/svg-audit 2>/dev/null || true
+  # toolkit scripts only — state/ holds raw dumps and is gitignored
+  git add scripts/svg-audit/*.py scripts/svg-audit/*.sh scripts/svg-audit/*.js \
+          scripts/svg-audit/*.ts scripts/svg-audit/state/.gitignore 2>/dev/null || true
+  git add -f download/svg-audit-report.md 2>/dev/null || true
+  # stage book sources FIRST, then commit whatever is staged under them
+  git add src/data/library/books 2>/dev/null || true
   if git diff --cached --quiet -- src/data/library/books; then
-    say "no staged book-source changes"
+    say "no book-source changes to commit"
   else
-    git add src/data/library/books
     DET=$(git diff --cached --numstat -- src/data/library/books | awk '{n+=$1} END {print n+0}')
-    git commit -m "svg deep-audit run: safe autofix pass ($DET inserted lines) — root-space detector, house halo law, viewBox grow repairs; report download/svg-audit-report.md" || true
+    git commit -m "svg deep-audit run: safe autofix pass ($DET inserted lines) — root-space detector, house halo law, viewBox grow repairs; report download/svg-audit-report.md" || say "book-source commit FAILED"
   fi
   # the toolkit + report get their own commit if they changed
   if ! git diff --cached --quiet; then
-    git commit -m "svg-audit: report + pipeline state refresh" || true
+    git commit -m "svg-audit: toolkit + report refresh (state/ gitignored)" || say "toolkit commit FAILED"
   fi
   set +e
   git push origin main 2>/tmp/push-err.txt

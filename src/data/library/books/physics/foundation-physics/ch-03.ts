@@ -1233,7 +1233,7 @@ export const lessonPf303: Lesson = {
       pf3CTxt(318, 240, '48 m', 12, cC.amber, 'middle', '700'),
       pf3CTxt(488, 302, '16 m', 12, cC.orange, 'middle', '700'),
       // slope labels clear of every line
-      pf3CTxt(100, 240, '+2 m/s2', 10.5, cC.tealInk, 'end'),
+      pf3CTxt(114, 240, '+2 m/s2', 10.5, cC.tealInk, 'end'),
       pf3CTxt(318, 124, 'steady 8 m/s', 10.5, cC.ink),
       pf3CTxt(500, 230, '-2 m/s2', 10.5, cC.orange, 'start'),
       // totals

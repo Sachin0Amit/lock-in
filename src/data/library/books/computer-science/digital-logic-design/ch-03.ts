@@ -1703,7 +1703,7 @@ export function dld33AlternateSymbolsSvg(): string {
   const p: string[] = []
   p.push(t(280, 22, 'One gate, two honest portraits — the De Morgan identities', '#1e293b', 13.5, 700))
   // ---- row 1: NAND ----
-  p.push(t(36, 100, 'NAND', '#2563eb', 12.5, 700, 'start'))
+  p.push(t(36, 64, 'NAND', '#2563eb', 12.5, 700, 'start'))
   p.push(dld33Wire([[80, 84], [96, 84]]))
   p.push(dld33Wire([[80, 104], [96, 104]]))
   p.push(dld33Wire([[173, 94], [188, 94]]))
@@ -1712,7 +1712,7 @@ export function dld33AlternateSymbolsSvg(): string {
   p.push(t(74, 88, 'a', '#64748b', 11, 400, 'end'))
   p.push(t(74, 108, 'b', '#64748b', 11, 400, 'end'))
   p.push(t(196, 98, '(a·b)′', '#1e293b', 12.5, 700, 'start'))
-  p.push(t(258, 99, '≡', '#1e293b', 16, 700))
+  p.push(t(250, 99, '≡', '#1e293b', 16, 700))
   p.push(dld33Wire([[272, 84], [282.5, 84]]))
   p.push(dld33Wire([[272, 104], [282.5, 104]]))
   p.push(dld33Wire([[360, 94], [376, 94]]))
@@ -1726,7 +1726,7 @@ export function dld33AlternateSymbolsSvg(): string {
   p.push(t(326, 136, 'OR shape · input bubbles', '#64748b', 10.5))
   p.push(t(280, 156, '(ab)′ = a′ + b′ — engine-verified on all 4 rows; two portraits, one package', '#64748b', 12))
   // ---- row 2: NOR ----
-  p.push(t(36, 222, 'NOR', '#7c3aed', 12.5, 700, 'start'))
+  p.push(t(36, 186, 'NOR', '#7c3aed', 12.5, 700, 'start'))
   p.push(dld33Wire([[80, 206], [96, 206]]))
   p.push(dld33Wire([[80, 228], [96, 228]]))
   p.push(dld33Wire([[173, 216], [188, 216]]))
@@ -1735,7 +1735,7 @@ export function dld33AlternateSymbolsSvg(): string {
   p.push(t(74, 210, 'a', '#64748b', 11, 400, 'end'))
   p.push(t(74, 232, 'b', '#64748b', 11, 400, 'end'))
   p.push(t(196, 220, '(a + b)′', '#1e293b', 12.5, 700, 'start'))
-  p.push(t(258, 221, '≡', '#1e293b', 16, 700))
+  p.push(t(253, 221, '≡', '#1e293b', 13, 700))
   p.push(dld33Wire([[272, 206], [282.5, 206]]))
   p.push(dld33Wire([[272, 228], [282.5, 228]]))
   p.push(dld33Wire([[360, 216], [376, 216]]))
@@ -1771,7 +1771,7 @@ export function dld33BubblePushSvg(): string {
   p.push(t(280, 22, 'Multilevel bubble pushing — F = x(y + z′) + y′z in three moves', '#1e293b', 13.5, 700))
   p.push(t(280, 40, 'from three gate types to four NANDs — the net engine-verified equal to F on all 8 rows', '#64748b', 11.5))
   // ---- panel 1: the original mixed circuit ----
-  p.push(t(36, 64, '1 · the original mixed circuit — 6 gates, 3 types (NOT, AND, OR)', '#2563eb', 12, 600, 'start'))
+  p.push(t(48, 64, '1 · the original mixed circuit — 6 gates, 3 types (NOT, AND, OR)', '#2563eb', 12, 600, 'start'))
   p.push(dld33Wire([[50, 70], [160, 70], [160, 91], [190, 91]]))
   p.push(dld33Dot(110, 70))
   p.push(dld33Wire([[110, 70], [110, 130]]))
@@ -1802,7 +1802,7 @@ export function dld33BubblePushSvg(): string {
   p.push(t(486, 140, 'F', '#1e293b', 12.5, 700, 'start'))
   p.push(t(280, 192, 'two NOTs, two ANDs, two ORs — three gate types on one bill of materials', '#64748b', 11))
   // ---- panel 2: the rewrite ----
-  p.push(t(36, 210, '2 · the rewrite — y′z = (y + z′)′: complement the second product', '#7c3aed', 12, 600, 'start'))
+  p.push(t(48, 210, '2 · the rewrite — y′z = (y + z′)′: complement the second product', '#7c3aed', 12, 600, 'start'))
   p.push(dld33Wire([[50, 235], [170, 235]]))
   p.push(dld33Wire([[50, 274], [156, 274], [156, 253], [160.5, 253]]))
   p.push(dld33Bubble(165, 253))
@@ -1826,7 +1826,7 @@ export function dld33BubblePushSvg(): string {
   p.push(t(280, 306, 'the two NOTs and the second AND of panel 1 collapse — one identity does their work', '#64748b', 11))
   p.push(t(280, 320, 'both product terms now hang from the single sum s = y + z′', '#64748b', 11))
   // ---- panel 3: the all-NAND net ----
-  p.push(t(36, 340, '3 · the all-NAND net — 4 NANDs, zero other gate types', '#059669', 12, 600, 'start'))
+  p.push(t(48, 340, '3 · the all-NAND net — 4 NANDs, zero other gate types', '#059669', 12, 600, 'start'))
   p.push(dld33Wire([[50, 377], [100, 377]]))
   p.push(dld33Dot(100, 377))
   p.push(dld33Wire([[100, 377], [100, 369], [120, 369]]))
@@ -3781,7 +3781,7 @@ function dld3RConceptSvg(): string {
   p.push(arrow(134, 170, 186, 170, ink))
   p.push(T(161, 163, 'scales up', muted, '600', 10))
   p.push(arrow(310, 170, 362, 170, ink))
-  p.push(T(337, 163, 'POS→NOR', muted, '600', 10))
+  p.push(T(333, 163, 'POS→NOR', muted, '600', 9))
   p.push(arrow(486, 170, 538, 170, ink))
   p.push(T(513, 163, 'then QM', muted, '600', 10))
   // dashed return arc: 3.1's PIs come back as 3.4's chart rows

@@ -1,1 +1,0 @@
-"{\"lessonId\":\"pf-unit-1-completion-review\",\"url\":\"/book/foundation-physics/lesson/pf-unit-1-completion-review\",\"figures\":[{\"i\":0,\"vb\":\"0 0 720 360\",\"W\":720,\"H\":360,\"cap\":\"Figure 1 — The unit map: five lesson boxes with their three-word takeaways converge on the 1.R unit review, wh\",\"texts\":20,\"issues\":[],\"cont\":[24,12.3,672,339.7]}],\"skipped\":0}"

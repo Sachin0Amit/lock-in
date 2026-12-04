@@ -746,7 +746,7 @@ const svgPassiveGrid = eng2CSvg(700, 420, 'The passive across eight tense cells 
   eng2CBox(30, 296, 640, 88, c21c.panel2, c21c.sep, 8),
   eng2CT(150, 322, 'future: will be + pp', 12), eng2CT(150, 342, 'the parcel will be delivered', 10.5, c21c.tealInk),
   eng2CT(430, 322, 'future perfect: will have been + pp', 11.5), eng2CT(430, 342, 'the parcel will have been delivered', 10.5, c21c.tealInk),
-  eng2CT(350, 394, 'eight strings, one participle \u2014 the whole passive supply chain', 11.5, c21c.tealInk),
+  eng2CT(350, 398, 'eight strings, one participle \u2014 the whole passive supply chain', 11.5, c21c.tealInk),
 ])
 
 /* F3 — the nearest-wins agreement tree */
