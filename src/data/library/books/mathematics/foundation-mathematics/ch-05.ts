@@ -528,6 +528,13 @@ export const chapter05: Chapter = {
           text: 'The decimal system was built for the marketplace, and the marketplace repays the loan daily. The rule is one sentence: **the small unit names the place**. Paise are hundredths of a rupee, so they write into the hundredths column; millimetres are tenths of a centimetre and centimetres are hundredths of a metre, so they write into the tenths and hundredths columns; grams are thousandths of a kilogram. Nine centimetres eight millimetres is $9.8$ cm; two metres forty-five centimetres is $2.45$ m; two thousand seven hundred fifty grams is $2.750 = 2.75$ kg. One trap guards the gate, and it is the most examined zero in school arithmetic:',
         },
         {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-5-1-bazaar-counter.webp',
+          alt: 'A hand-drawn ink sketch with warm watercolor wash of an old Indian bazaar shop counter: a brass beam balance weighing bowls of spices, folded fabrics stacked at the left, a pile of coins and a closed ledger on the wooden counter, spice bowls in amber and orange at the right.',
+          caption:
+            'The marketplace this lesson cashes in — the counter runs all three arenas at once. The beam balance weighs the mass that lands in the thousandths column ($2750$ g $= 2.750$ kg); the folded cloth waits for the tape whose millimetres read into the tenths column ($9$ cm $8$ mm $= 9.8$ cm); the coin stack counts the money whose paise live in the hundredths column (₹$8.05$, the most examined zero in school arithmetic). The picture carries no numerals: the columns and their zero-filling belong to the method below, not to the artist.',
+        },
+        {
           kind: 'callout',
           tone: 'warn',
           title: 'The zero-filling trap',
@@ -625,7 +632,7 @@ export const chapter05: Chapter = {
                 '5.0 — the point hops past the 5',
                 '0.45 — the 5 with its neighbour',
               ],
-              answer: 1,
+              answer: 0,
               explain:
                 'The trailing-zero licence: 5/10 = 50/100, so 0.5 = 0.50 exactly (Option 1). Option 2 shrinks the amount tenfold — leading zeros after the point are load-bearing. Option 3 grows it tenfold: the point does not hop for free. Option 4 is a different amount wearing a similar tail.',
             },
@@ -659,6 +666,57 @@ export const chapter05: Chapter = {
                     'Hence (a) $0.9$, (b) $0.27$, (c) $1.039$ — the 10-family bridge, crossed without re-cutting.',
                   ],
                   answer: '(a) 0.9; (b) 0.27; (c) 1.039',
+                  figures: [
+                    {
+                      caption:
+                        'The drop board for this solution: each 10-family denominator sends its digits straight to their columns — 9/10 lands 9 in the tenths; 27/100 lands 2 and 7; 1039/1000 lands 1, then the two load-bearing zeros, then 9 in the thousandths. The dashed line marks the point between the wholes and the pieces.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A drop board with columns Ones, Tenths, Hundredths, Thousandths: 9/10 drops 9 into the tenths, 27/100 drops 2 and 7, 1039/1000 drops 1 then 0 then 0 then 9, each last digit highlighted">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-size="12">10-family denominators: the digits drop straight into their places</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395" y="48" text-anchor="middle" font-size="10" font-style="italic" fill="#ea580c">the point</text>
+    <line x1="395" y1="52" x2="395" y2="272" stroke="#ea580c" stroke-width="1" stroke-dasharray="3 3"/>
+    <g text-anchor="middle" font-size="12" font-weight="700" opacity="0.85">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="64">Ones</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="64">Tenths</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="64">Hundredths</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="64">Thousandths</text>
+    </g>
+    <line x1="80" y1="76" x2="702" y2="76" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+    <g text-anchor="middle">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="117" font-size="14" font-weight="700">9/10</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="117" font-size="13">=</text>
+      <rect x="308" y="94" width="64" height="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="117" font-size="17" opacity="0.45">0</text>
+      <rect x="418" y="94" width="64" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="117" font-size="17" font-weight="700" fill="#ea580c">9</text>
+      <rect x="528" y="94" width="64" height="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <rect x="638" y="94" width="64" height="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="187" font-size="14" font-weight="700">27/100</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="187" font-size="13">=</text>
+      <rect x="308" y="164" width="64" height="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="187" font-size="17" opacity="0.45">0</text>
+      <rect x="418" y="164" width="64" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="187" font-size="17" font-weight="700">2</text>
+      <rect x="528" y="164" width="64" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="187" font-size="17" font-weight="700" fill="#ea580c">7</text>
+      <rect x="638" y="164" width="64" height="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="257" font-size="14" font-weight="700">1039/1000</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="257" font-size="13">=</text>
+      <rect x="308" y="234" width="64" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="257" font-size="17" font-weight="700">1</text>
+      <rect x="418" y="234" width="64" height="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="257" font-size="17" opacity="0.45">0</text>
+      <rect x="528" y="234" width="64" height="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="257" font-size="17" opacity="0.45">0</text>
+      <rect x="638" y="234" width="64" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="257" font-size="17" font-weight="700" fill="#ea580c">9</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="290" font-size="10.5" fill="#ea580c" opacity="0.9">(the zeros hold their columns)</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="308" text-anchor="middle" font-size="12" opacity="0.85">the last place names the denominator: one place — tenths; two — hundredths; three — thousandths</text>
+    </g>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Write 0.9, 0.27 and 1.039 as fractions in lowest terms.',
@@ -694,6 +752,45 @@ export const chapter05: Chapter = {
                     'Hence $205$ hundredths — the same number that $2.05$ names, counted in its own finest pieces.',
                   ],
                   answer: '205 hundredths (2.05 = 205/100)',
+                  figures: [
+                    {
+                      caption:
+                        "The hundredths ruler of this solution, drawn: two whole grids carry 100 hundredths each and the extra squares carry 5 more — 200 + 5 = 205 hundredths, which is exactly what 2.05 names. The zero in the tenths column never enters the count: the hundredths ruler counts every hundredth alike.",
+                      svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two 10 by 10 hundredths grids fully filled, representing 200 hundredths, plus 5 extra small squares, summing to 205 hundredths, the value of 2.05">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-size="12">2.05 read on the hundredths ruler: two whole grids, five extra squares</text>
+    <g>
+      <rect x="80" y="50" width="140" height="140" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <g stroke="#f59e0b" stroke-width="0.8" opacity="0.7">
+        <line x1="94" y1="50" x2="94" y2="190"/><line x1="108" y1="50" x2="108" y2="190"/><line x1="122" y1="50" x2="122" y2="190"/><line x1="136" y1="50" x2="136" y2="190"/><line x1="150" y1="50" x2="150" y2="190"/><line x1="164" y1="50" x2="164" y2="190"/><line x1="178" y1="50" x2="178" y2="190"/><line x1="192" y1="50" x2="192" y2="190"/><line x1="206" y1="50" x2="206" y2="190"/>
+        <line x1="80" y1="64" x2="220" y2="64"/><line x1="80" y1="78" x2="220" y2="78"/><line x1="80" y1="92" x2="220" y2="92"/><line x1="80" y1="106" x2="220" y2="106"/><line x1="80" y1="120" x2="220" y2="120"/><line x1="80" y1="134" x2="220" y2="134"/><line x1="80" y1="148" x2="220" y2="148"/><line x1="80" y1="162" x2="220" y2="162"/><line x1="80" y1="176" x2="220" y2="176"/>
+      </g>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="216" text-anchor="middle" font-size="11.5" opacity="0.85">whole 1 = 100 hundredths</text>
+    </g>
+    <g>
+      <rect x="260" y="50" width="140" height="140" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+      <g stroke="#f59e0b" stroke-width="0.8" opacity="0.7">
+        <line x1="274" y1="50" x2="274" y2="190"/><line x1="288" y1="50" x2="288" y2="190"/><line x1="302" y1="50" x2="302" y2="190"/><line x1="316" y1="50" x2="316" y2="190"/><line x1="330" y1="50" x2="330" y2="190"/><line x1="344" y1="50" x2="344" y2="190"/><line x1="358" y1="50" x2="358" y2="190"/><line x1="372" y1="50" x2="372" y2="190"/><line x1="386" y1="50" x2="386" y2="190"/>
+        <line x1="260" y1="64" x2="400" y2="64"/><line x1="260" y1="78" x2="400" y2="78"/><line x1="260" y1="92" x2="400" y2="92"/><line x1="260" y1="106" x2="400" y2="106"/><line x1="260" y1="120" x2="400" y2="120"/><line x1="260" y1="134" x2="400" y2="134"/><line x1="260" y1="148" x2="400" y2="148"/><line x1="260" y1="162" x2="400" y2="162"/><line x1="260" y1="176" x2="400" y2="176"/>
+      </g>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="216" text-anchor="middle" font-size="11.5" opacity="0.85">whole 2 = 100 hundredths</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="126" text-anchor="middle" font-size="20" font-weight="700">+</text>
+    <g fill="#0f766e">
+      <rect x="460" y="112" width="16" height="16" stroke="#0f766e" stroke-width="1"/>
+      <rect x="482" y="112" width="16" height="16" stroke="#0f766e" stroke-width="1"/>
+      <rect x="504" y="112" width="16" height="16" stroke="#0f766e" stroke-width="1"/>
+      <rect x="526" y="112" width="16" height="16" stroke="#0f766e" stroke-width="1"/>
+      <rect x="548" y="112" width="16" height="16" stroke="#0f766e" stroke-width="1"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="216" text-anchor="middle" font-size="11.5" opacity="0.85">+ 5 more hundredths</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="112" text-anchor="middle" font-size="14" font-weight="700">2.05 = 205/100</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#ea580c">= 205 hundredths</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="246" text-anchor="middle" font-size="12" opacity="0.85">the zero in the tenths column costs nothing in this count — the hundredths ruler counts every hundredth alike</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -709,6 +806,54 @@ export const chapter05: Chapter = {
                     'Hence $0.5$, $0.6$, $0.35$, $0.36$ — two one-place dresses, two two-place dresses, each denominator landing on its 10-family ruler.',
                   ],
                   answer: '0.5; 0.6; 0.35; 0.36',
+                  figures: [
+                    {
+                      caption:
+                        'The four re-cuts of this solution as arrows: each fraction multiplies by its legal factor (5/5, 2/2, 5/5, 4/4) until the denominator lands on a power of ten — and the decimal dress falls straight out of the 10-family card on the right. Two one-place dresses, two two-place dresses.',
+                      svg: `<svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four re-cut rows: 1/2 times 5/5 gives 5/10 equals 0.5; 3/5 times 2/2 gives 6/10 equals 0.6; 7/20 times 5/5 gives 35/100 equals 0.35; 9/25 times 4/4 gives 36/100 equals 0.36">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="12">the re-cut: multiply by a legal factor c/c = 1 until the denominator lands on a power of ten</text>
+    <g text-anchor="middle" font-size="11" opacity="0.7">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="48">fraction</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="48">the legal factor</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="48">10-family ruler</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="48">decimal dress</text>
+    </g>
+    <g text-anchor="middle" font-weight="700">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="93" font-size="15">1/2</text>
+      <line x1="170" y1="88" x2="330" y2="88" stroke="#0f766e" stroke-width="1.2"/>
+      <polygon points="336,88 326,84 326,92" fill="#0f766e"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="78" font-size="12" fill="#0f766e">× 5/5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="93" font-size="15">5/10</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="93" font-size="14" font-weight="400">=</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="93" font-size="15" fill="#ea580c">0.5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="141" font-size="15">3/5</text>
+      <line x1="170" y1="136" x2="330" y2="136" stroke="#0f766e" stroke-width="1.2"/>
+      <polygon points="336,136 326,132 326,140" fill="#0f766e"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="126" font-size="12" fill="#0f766e">× 2/2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="141" font-size="15">6/10</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="141" font-size="14" font-weight="400">=</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="141" font-size="15" fill="#ea580c">0.6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="189" font-size="15">7/20</text>
+      <line x1="170" y1="184" x2="330" y2="184" stroke="#0f766e" stroke-width="1.2"/>
+      <polygon points="336,184 326,180 326,188" fill="#0f766e"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="174" font-size="12" fill="#0f766e">× 5/5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="189" font-size="15">35/100</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="189" font-size="14" font-weight="400">=</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="189" font-size="15" fill="#ea580c">0.35</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="237" font-size="15">9/25</text>
+      <line x1="170" y1="232" x2="330" y2="232" stroke="#0f766e" stroke-width="1.2"/>
+      <polygon points="336,232 326,228 326,236" fill="#0f766e"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="222" font-size="12" fill="#0f766e">× 4/4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="237" font-size="15">36/100</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="237" font-size="14" font-weight="400">=</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="237" font-size="15" fill="#ea580c">0.36</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="262" text-anchor="middle" font-size="12" opacity="0.85">two one-place dresses, two two-place dresses — every denominator lands on its 10-family ruler</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Express as rupees: (a) 30 rupees 40 paise; (b) 5 paise.',
@@ -744,6 +889,42 @@ export const chapter05: Chapter = {
                     'Hence $0.099 < 0.1 < 0.21 < 0.35 < 0.4$ — and note the honest upset: $0.099$, with the most digits, is the smallest of all.',
                   ],
                   answer: '0.099 < 0.1 < 0.21 < 0.35 < 0.4',
+                  figures: [
+                    {
+                      caption:
+                        "This solution's order, drawn on one thousandths line: the padded counts 99, 100, 210, 350, 400 place 0.099 just left of 0.1 (the two addresses nearly touch), then 0.21, 0.35 and 0.4 spread right. The most-digits number sits leftmost — the honest upset the padding exposes.",
+                      svg: `<svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from 0 to 0.45 with the five ordered decimals placed by their thousandths counts: 0.099 at 99 just left of 0.1 at 100, then 0.21 at 210, 0.35 at 350 and 0.4 at 400">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-size="12">pad to thousandths, then order the counts: 99 &lt; 100 &lt; 210 &lt; 350 &lt; 400</text>
+    <line x1="70" y1="170" x2="690" y2="170" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="70" y1="164" x2="70" y2="176" stroke="currentColor" stroke-width="1"/>
+    <line x1="690" y1="164" x2="690" y2="176" stroke="currentColor" stroke-width="1"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="192" text-anchor="middle" font-size="11" opacity="0.5">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="192" text-anchor="middle" font-size="11" opacity="0.5">0.45</text>
+    <line x1="206.5" y1="156" x2="206.5" y2="162" stroke="#ea580c" stroke-width="1"/>
+    <circle cx="206.5" cy="170" r="5" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="206.5" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">0.099</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="206.5" y="150" text-anchor="middle" font-size="11" fill="#ea580c" opacity="0.85">(99 thousandths)</text>
+    <line x1="207.8" y1="176" x2="207.8" y2="196" stroke="#0f766e" stroke-width="1"/>
+    <circle cx="207.8" cy="170" r="5" fill="#0f766e"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="207.8" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">0.1 (100)</text>
+    <line x1="359.3" y1="156" x2="359.3" y2="162" stroke="#ea580c" stroke-width="1"/>
+    <circle cx="359.3" cy="170" r="5" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="359.3" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">0.21</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="359.3" y="150" text-anchor="middle" font-size="11" fill="#ea580c" opacity="0.85">(210 thousandths)</text>
+    <line x1="552.2" y1="156" x2="552.2" y2="162" stroke="#ea580c" stroke-width="1"/>
+    <circle cx="552.2" cy="170" r="5" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="552.2" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">0.35</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="552.2" y="150" text-anchor="middle" font-size="11" fill="#ea580c" opacity="0.85">(350 thousandths)</text>
+    <line x1="621.1" y1="176" x2="621.1" y2="196" stroke="#0f766e" stroke-width="1"/>
+    <circle cx="621.1" cy="170" r="5" fill="#0f766e"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="621.1" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">0.4 (400)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ea580c">the honest upset: 0.099 — the most digits of all — is the smallest</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="274" text-anchor="middle" font-size="12" opacity="0.85">tail length measures the fineness of the ruler, never the size of the amount</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -759,6 +940,77 @@ export const chapter05: Chapter = {
                     'Hence (a) $5.64 > 5.603$ and (b) $0.5 > 0.45$ — the more-digits fraud retired twice in one exercise.',
                   ],
                   answer: '(a) 5.64 (5.640 vs 5.603); (b) 0.5 (50 > 45 hundredths)',
+                  figures: [
+                    {
+                      caption:
+                        'The two aligned comparisons of this solution, column by column. In (a) the ties hold through wholes and tenths and the hundredths column decides, 4 > 0 — the trailing 3 never gets a vote. In (b) the tenths decide, 5 > 4, and the hundredths never vote. Padding first is what lines the columns up.',
+                      svg: `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two aligned comparison panels: panel a pads 5.64 to 5.640 against 5.603 and the hundredths column decides with 4 over 0; panel b pads 0.5 to 0.50 against 0.45 and the tenths column decides with 5 over 4">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="225" y="40" text-anchor="middle" font-size="12" font-weight="700">(a) 5.64 vs 5.603 — pad the tail: 5.640 vs 5.603</text>
+    <g text-anchor="middle" font-size="11" opacity="0.75">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="68">wholes</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="68">tenths</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="68">hundredths</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="68">thousandths</text>
+    </g>
+    <g text-anchor="middle">
+      <rect x="83" y="86" width="44" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="110" font-size="18" font-weight="700">5</text>
+      <rect x="173" y="86" width="44" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="110" font-size="18" font-weight="700">6</text>
+      <rect x="263" y="86" width="44" height="36" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="110" font-size="18" font-weight="700" fill="#ea580c">4</text>
+      <rect x="353" y="86" width="44" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="110" font-size="18" font-weight="700">0</text>
+      <rect x="83" y="132" width="44" height="36" fill="#ffedd5" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="156" font-size="18" font-weight="700">5</text>
+      <rect x="173" y="132" width="44" height="36" fill="#ffedd5" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="156" font-size="18" font-weight="700">6</text>
+      <rect x="263" y="132" width="44" height="36" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="156" font-size="18" font-weight="700" fill="#ea580c">0</text>
+      <rect x="353" y="132" width="44" height="36" fill="#ffedd5" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="156" font-size="18" font-weight="700">3</text>
+    </g>
+    <g text-anchor="middle" font-size="11">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="196" fill="#166534">= tie</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="196" fill="#166534">= tie</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="196" font-weight="700" fill="#ea580c">4 &gt; 0 — decides</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="196" opacity="0.6">3: no vote</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="225" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="#ea580c">(a) 5.64 &gt; 5.603</text>
+    <line x1="430" y1="56" x2="430" y2="236" stroke="currentColor" stroke-width="1" opacity="0.25"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="40" text-anchor="middle" font-size="12" font-weight="700">(b) 0.5 vs 0.45 — pad: 0.50 vs 0.45</text>
+    <g text-anchor="middle" font-size="11" opacity="0.75">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="68">ones</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="68">tenths</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="68">hundredths</text>
+    </g>
+    <g text-anchor="middle">
+      <rect x="468" y="86" width="44" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="110" font-size="18" font-weight="700">0</text>
+      <rect x="548" y="86" width="44" height="36" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="110" font-size="18" font-weight="700" fill="#ea580c">5</text>
+      <rect x="628" y="86" width="44" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="110" font-size="18" font-weight="700">0</text>
+      <rect x="468" y="132" width="44" height="36" fill="#ffedd5" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="156" font-size="18" font-weight="700">0</text>
+      <rect x="548" y="132" width="44" height="36" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="156" font-size="18" font-weight="700" fill="#ea580c">4</text>
+      <rect x="628" y="132" width="44" height="36" fill="#ffedd5" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="156" font-size="18" font-weight="700">5</text>
+    </g>
+    <g text-anchor="middle" font-size="11">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="196" fill="#166534">= tie</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="196" font-weight="700" fill="#ea580c">5 &gt; 4 — decides</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="196" opacity="0.6">never voted</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="#ea580c">(b) 0.5 &gt; 0.45</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="270" text-anchor="middle" font-size="12.5" opacity="0.9">the coarse cut always outvotes the fine — the first difference decides</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="292" text-anchor="middle" font-size="12" opacity="0.85">more digits is not more value: a longer tail is a finer ruler</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'exam-style: Convert: (a) 2750 g to kg; (b) ₹0.50 to paise.',
@@ -794,6 +1046,49 @@ export const chapter05: Chapter = {
                     'Hence the applications: $8 = 2^3$ wears $3$ places — $\\tfrac{7}{8} = 0.875$; $12 = 2^2 \\times 3$ refuses forever — $\\tfrac{5}{12}$ has no exact decimal dress; $40 = 2^3 \\times 5$ wears $3$ — $\\tfrac{9}{40} = \\tfrac{225}{1000} = 0.225$; $250 = 2 \\times 5^3$ wears $3$ — $\\tfrac{11}{250} = \\tfrac{44}{1000} = 0.044$. □',
                   ],
                   answer: '7/8: yes, 3 places (0.875); 5/12: never (atom 3); 9/40: 3 places (0.225); 11/250: 3 places (0.044)',
+                  figures: [
+                    {
+                      caption:
+                        'The atom test as this solution runs it: factor the lowest-terms denominator, then one question decides. All atoms 2s and 5s — the dress exists and needs max(m, n) places: 7/8 = 2³ lands in 3 places (0.875), 9/40 = 2³ × 5 in 3 (0.225), 11/250 = 2 × 5³ in 3 (0.044). One stranger atom — the 3 inside 12 — refuses every 10ᵏ, and 5/12 walks forever into Lesson 5.2.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A decision flow for the atom test: factor b, ask whether every atom is a 2 or a 5; yes leads to an exact dress of max(m, n) places with applications 7/8 to 0.875, 9/40 to 0.225 and 11/250 to 0.044; no leads to a stranger atom refusing every power of ten, with 5/12 as the example">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="12" font-weight="700">the atom test as one decision: only 2s and 5s wear an exact dress</text>
+    <rect x="290" y="36" width="180" height="28" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="55" text-anchor="middle" font-size="12.5" font-weight="700">factor b — lowest terms</text>
+    <line x1="380" y1="64" x2="380" y2="76" stroke="currentColor" stroke-width="1.2"/>
+    <polygon points="380,80 376,72 384,72" fill="currentColor"/>
+    <polygon points="270,106 380,80 490,106 380,132" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="111" text-anchor="middle" font-size="12.5" font-weight="700">every atom a 2 or a 5?</text>
+    <line x1="490" y1="106" x2="541" y2="106" stroke="#166534" stroke-width="1.2"/>
+    <line x1="545" y1="106" x2="545" y2="142" stroke="#166534" stroke-width="1.2"/>
+    <polygon points="545,148 541,140 549,140" fill="#166534"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">yes</text>
+    <line x1="270" y1="106" x2="219" y2="106" stroke="#dc2626" stroke-width="1.2"/>
+    <line x1="215" y1="106" x2="215" y2="142" stroke="#dc2626" stroke-width="1.2"/>
+    <polygon points="215,148 211,140 219,140" fill="#dc2626"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="245" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">no</text>
+    <rect x="445" y="148" width="200" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">exact dress: max(m, n) places</text>
+    <rect x="100" y="148" width="230" height="28" rx="6" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">stranger atom — no exact dress</text>
+    <line x1="545" y1="176" x2="545" y2="190" stroke="#f59e0b" stroke-width="1.2"/>
+    <polygon points="545,196 541,188 549,188" fill="#f59e0b"/>
+    <g text-anchor="middle">
+      <rect x="445" y="196" width="200" height="28" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="215" font-size="12">7/8 = 2³ → 3 places → 0.875</text>
+      <rect x="445" y="232" width="200" height="28" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="251" font-size="12">9/40 = 2³ × 5 → 3 places → 0.225</text>
+      <rect x="445" y="268" width="200" height="28" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="287" font-size="12">11/250 = 2 × 5³ → 3 places → 0.044</text>
+    </g>
+    <rect x="100" y="196" width="230" height="28" rx="6" fill="none" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="215" text-anchor="middle" font-size="12" fill="#dc2626">5/12 = 2² × 3 — refuses every 10ᵏ</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="251" text-anchor="middle" font-size="11.5" opacity="0.75">the decimal runs on forever — Lesson 5.2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="318" text-anchor="middle" font-size="12" opacity="0.85">max(m, n): the larger exponent wins — the dress lands on the coarser of the two powers of ten</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },

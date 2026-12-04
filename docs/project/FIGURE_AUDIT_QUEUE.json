@@ -4,10 +4,10 @@
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 374,
-    "figureTotal": 1211,
+    "lessonsWithFigures": 390,
+    "figureTotal": 1260,
     "done": 79,
-    "pending": 295
+    "pending": 311
   },
   "items": [
     {
@@ -167,7 +167,7 @@
       "lessonId": "fm-multiplying-dividing-fractions",
       "bookId": "foundation-mathematics",
       "chapter": 4,
-      "figures": 8,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-04",
       "note": "figures lane run 17 (job 557902 fire, 09:35 IST slot): 2 body figs re-audited DOM 0 + strict VLM light+dark PASS (eighth consecutive clean Pass A; light sheet flag on fig1's dashed overlap outline adjudicated crop-resolution misread on native-res re-audit — dashed rect shares the exact top edge, CLEAN); Pass B raster SKIPPED per protocol after 7 rejects across 4 scene families (flatbread-of, drum-and-bottles x2, jug-of-cup x2, pitcher-to-mug — generator keeps swapping vessel materials/adding objects; SOURCE_LOG run-17 section); +6 solution SVGs (L1Q2 halving sieve 4/10=2/5; L2Q2 18-ruler measuring 12/8=3/2; L3Q1 cross-cancellation arrows 5&25, 6&12 -> 2/5; L4Q2 tank two-sieve 240->160->120 used/40 left=1/6; L5Q1 quarter-ruler 9/6=1 1/2; L5Q2 ten 3/4-L bottle-fills bar) - 36/36 value checks OK (scripts/verify-fm-45-figures.py), 1 real DOM catch (svg4 arrow endpoints grazing the 1px-padded bboxes of 6 and 25 — endpoints/head tips recomputed, repack, re-audit 0), L1Q1/L2Q1/L3Q2/L4Q1/L6Q1/L6Q2 skipped deliberately; e2e quiz 5/5 intended [1,2,1,0,3], KaTeX 0, console 0, overflow 0 at 1280+390, dark legible"
@@ -178,8 +178,8 @@
       "chapter": 5,
       "figures": 2,
       "status": "done",
-      "lastAudited": "2026-11-12",
-      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+      "lastAudited": "2026-12-05",
+      "note": "figures lane run 18 (job 557902 fire, 00:05 IST slot): 2 body figs re-audited DOM 0 + strict VLM light+dark PASS (ninth consecutive clean Pass A, no fixes); Pass B raster ADDED first attempt 5/5 (fm-5-1-bazaar-counter.webp, ink sketch + warm watercolor wash slot 1, balance/cloth/coins = mass/length/money arenas; SOURCE_LOG run-18); +6 solution SVGs (L1Q1 place-value drop board 9/10, 27/100, 1039/1000; L2Q2 hundredths grids 200+5=205; L3Q1 re-cut arrows 5/5, 2/2, 5/5, 4/4; L4Q2 thousandths order line 99<100<210<350<400; L5Q1 aligned comparison boards 5.640 vs 5.603 + 0.50 vs 0.45; L6Q2 atom-test decision flow with 7/8, 9/40, 11/250 yes-chips and 5/12 refusal) - 42/42 value+key checks OK (scripts/verify-fm-51-figures.py), L1Q2/L3Q2/L4Q1/L5Q2/L6Q1 skipped deliberately; ACCURACY CATCH: quiz q4 '0.5 is equal to?' key answer:1 scored 0.05 correct - fixed to answer:0 (0.5=0.50), re-pinned, E2E 5/5 GREEN; DOM 0 all 8 expanded, KaTeX 0, console 0, overflow 0 at 1280+390, dark legible"
     },
     {
       "lessonId": "fm-decimals-and-fractions-two-ways",
@@ -2256,6 +2256,111 @@
       "status": "pending"
     },
     {
+      "lessonId": "dld-four-variable-maps-beyond",
+      "bookId": "digital-logic-design",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-nand-nor-implementation",
+      "bookId": "digital-logic-design",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-dont-cares-tabulation-method",
+      "bookId": "digital-logic-design",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-unit-3-completion-review",
+      "bookId": "digital-logic-design",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-design-procedure-discipline",
+      "bookId": "digital-logic-design",
+      "chapter": 4,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-adders-subtractors",
+      "bookId": "digital-logic-design",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-multiplication-division-shift-add",
+      "bookId": "digital-logic-design",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-code-converters-multilevel",
+      "bookId": "digital-logic-design",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-xor-equivalence-functions",
+      "bookId": "digital-logic-design",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-unit-4-completion-review",
+      "bookId": "digital-logic-design",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-the-manager-layer-and-its-illusions",
+      "bookId": "operating-systems",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-system-calls-kernel-versus-user",
+      "bookId": "operating-systems",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-the-structures-census",
+      "bookId": "operating-systems",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-a-linux-boots-the-live-tour",
+      "bookId": "operating-systems",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-1-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
       "lessonId": "mech-the-free-body-diagram-the-engineers-first-instrument",
       "bookId": "engineering-mechanics",
       "chapter": 1,
@@ -2453,6 +2558,13 @@
     },
     {
       "lessonId": "eng-voice-and-agreement-traps",
+      "bookId": "english",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-first-drills-craft",
       "bookId": "english",
       "chapter": 2,
       "figures": 4,

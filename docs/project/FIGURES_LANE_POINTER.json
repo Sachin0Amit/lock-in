@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-04 (run 17 done — fm-multiplying-dividing-fractions 4.5 enriched; raster skipped per protocol, cursor advanced)",
+  "updated": "2026-12-05 (run 18 done — fm-decimal-places-and-the-point 5.1 enriched: raster added first-attempt 5/5, 6 solution SVGs, quiz q4 key accuracy catch fixed; cursor advanced)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
     "chapter": 5,
-    "lessonId": "fm-decimal-places-and-the-point",
-    "lessonTitle": "Decimals and Percents",
+    "lessonId": "fm-decimals-and-fractions-two-ways",
+    "lessonTitle": "Decimals and Fractions, Two Ways of Writing the Same Numbers",
     "status": "pending",
-    "statusNote": "run 18 target; ch.4 (fractions) is now fully enriched 4.1-4.5; 5.1 sits directly after it in registry order"
+    "statusNote": "run 19 target; 5.1 enriched in run 18 (body 2/2 + raster + 6 solution SVGs + the q4 quiz-key accuracy catch); 5.2 is the long-division bridge lesson (step machine, terminating vs recurring, the 1/7 carousel)"
   },
   "order": [
     {
@@ -54,8 +54,17 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 1,
-  "styleCursorNote": "run 17 attempted slot 0 (flat vector) for fm-multiplying-dividing-fractions and SKIPPED per protocol after 7 rejects across 4 scene families (generator keeps swapping vessel materials — glass/cup/mug, pie/flatbread — and adding objects; no-watermark/no-text/style passed on all seven, scene never did); the cursor advances per lesson regardless (run-11/15 precedent), so run 18 for fm-decimal-places-and-the-point carries slot 1 (hand-drawn ink sketch with warm watercolor wash).",
+  "styleCursor": 2,
+  "styleCursorNote": "run 18 carried slot 1 (hand-drawn ink sketch with warm watercolor wash) for fm-decimal-places-and-the-point — the bazaar-counter scene (beam balance / folded cloth / coin stack = the mass, length and money arenas) PASSED the 5-point audit on the FIRST attempt (SOURCE_LOG run-18), the lane's fourth first-attempt raster (runs 9, 16b, 18); the cursor advances per lesson, so run 19 for fm-decimals-and-fractions-two-ways carries slot 2 (soft storybook watercolor scene).",
+  "accuracyCatches": [
+    {
+      "run": 18,
+      "date": "2026-12-05",
+      "lessonId": "fm-decimal-places-and-the-point",
+      "what": "quiz q4 '0.5 is equal to?' shipped answer: 1 (0-based) — the rendered quiz scored '0.05 — move the zero in front of the 5' as correct (blocks.tsx: selected[i] === it.answer, 0-based); the lesson's own trailing-zero licence and the item explain name 0.50 (index 0). FIXED answer: 1 -> 0 in ch-05.ts; re-pinned in scripts/verify-fm-51-figures.py (42/42); E2E re-run on the packed route: intended picks [1,2,3,0,2] -> 5/5 GREEN, banner 5/5.",
+      "proof": "0.5 = 5/10 = 50/100 = 0.50; 0.05 = 5/100 is tenfold smaller — fractions.Fraction check + the rendered DOM GREEN state on the wrong option before the fix"
+    }
+  ],
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
     "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
@@ -69,10 +78,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-multiplying-dividing-fractions",
-    "date": "2026-12-04",
-    "run": "figures lane run 17 (job 557902, 09:35 IST slot)",
-    "summary": "Pass A: body 2/2 re-audited (re-cutting rectangle + division number line) — DOM 0 + VLM light+dark PASS, no fixes (eighth consecutive clean Pass A; the one light flag adjudicated crop-resolution misread on 2x native-res re-audit). Pass B: raster SKIPPED per protocol (7 rejects across 4 scene families; scene graph unstable on exact counts; SOURCE_LOG run-17). Pass C: 6 solution SVGs (L1Q2 halving sieve 4/10=2/5; L2Q2 18-ruler 12/8=3/2; L3Q1 cross-cancel arrows 5&25/6&12; L4Q2 tank 240->160->120 used/40 left=1/6; L5Q1 quarter-ruler 9/6=1 1/2; L5Q2 ten bottle-fills bar); every value code-verified (scripts/verify-fm-45-figures.py, 36 checks ALL OK); L1Q1/L2Q1/L3Q2/L4Q1/L6Q1/L6Q2 skipped deliberately. One real DOM catch (svg4 arrow tips grazing padded text bboxes) recomputed to >=5px clearance + repack + re-audit 0. Gates: tsc 0 lane errors, lint 0 errors, pack verify PASS (re-run after fix — lesson payloads serve from the packed DB), route 200, KaTeX 0, DOM 0 all 8 expanded, VLM light 6/6 + dark 6/6, E2E quiz 5/5 intended [1,2,1,0,3], 12 solutions expand, 8 SVGs mounted, no overflow 1280+390, 0 console errors."
+    "lessonId": "fm-decimal-places-and-the-point",
+    "date": "2026-12-05",
+    "run": "figures lane run 18 (job 557902, 00:05 IST slot)",
+    "summary": "Pass A: body 2/2 re-audited (place-value mirror + 2.74 zoom) — DOM 0 + VLM light+dark PASS, no fixes (ninth consecutive clean Pass A). Pass B: raster ADDED first attempt 5/5 (fm-5-1-bazaar-counter.webp, ink sketch + warm watercolor wash slot 1; bazaar counter with beam balance/folded cloth/coin stack tied to the mass/length/money arenas; SOURCE_LOG run-18). Pass C: 6 solution SVGs (L1Q1 place-value drop board; L2Q2 hundredths grids 200+5=205; L3Q1 re-cut arrows; L4Q2 thousandths order line with the 0.099/0.1 adjacent pair; L5Q1 aligned comparison boards; L6Q2 atom-test decision flow); every value code-verified (scripts/verify-fm-51-figures.py, 42 checks ALL OK incl. quiz-key pins); L1Q2/L3Q2/L4Q1/L5Q2/L6Q1 skipped deliberately. ACCURACY CATCH: quiz q4 key answer:1 scored 0.05 correct — fixed to answer:0 (0.5=0.50), re-pinned, E2E 5/5 GREEN. Gates: tsc 0 errors in ch-05.ts (374 sibling-wip errors untouched; tsc needs NODE_OPTIONS=--max-old-space-size=6144 in this sandbox — 2GB default OOM-aborts), lint 0 errors, pack verify PASS, route 200, KaTeX 0, DOM 0 all 8 expanded, VLM light 6/6 + dark 6/6 on new figures, no overflow 1280+390, 0 console errors."
   },
   "history": [
     {
@@ -200,6 +209,13 @@
       "lesson": "fm-multiplying-dividing-fractions",
       "verdict": "done",
       "figures": "2 body re-audited (0 fixes — eighth clean Pass A) + raster SKIPPED per protocol (7 rejects across 4 scene families) + 6 solution SVGs added (1 DOM arrow-clearance fix, re-audited to 0; 36/36 value checks)"
+    },
+    {
+      "run": 18,
+      "date": "2026-12-05",
+      "lesson": "fm-decimal-places-and-the-point",
+      "verdict": "done",
+      "figures": "2 body re-audited (0 fixes — ninth clean Pass A) + raster added FIRST-ATTEMPT 5/5 (ink sketch watercolor, slot 1) + 6 solution SVGs added (all first-pass PASS; 42/42 value+key checks) + quiz q4 accuracy catch fixed (answer:1 -> 0, re-pinned, E2E 5/5)"
     }
   ]
 }
