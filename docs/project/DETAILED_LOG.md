@@ -4302,3 +4302,14 @@ FM 2.4 fm-division-remainders-zero enriched under FIGURE_VERIFICATION_PROTOCOL �
 - Gates: verify-wh-ch05 201/201; tsc lane src 0 new; eslint 0; pack v64 393 written (+3); lib:check PASS; routes 200 x3.
 - Deferrals: wh504 + the e2e/VLM/KaTeX battery = the close fire's debt-first riders.
 - Push: b2c3233..0b5ae6e synced (ls-remote == HEAD); ledgers + inventory in the follow-up commit.
+
+## CS RUN 25 — 2026-12-05 (scheduled Sat 01:05 IST fire; bank-and-clear)
+
+- Step-0: 68c6f4f → 408bbc6 fast-forward (anon HTTPS; SSH absent as usual); re-applied after the mid-run recycle.
+- Reference scan: cs-dld-mano-ch5 extract rebuilt (PDF pp.150-189); nptel-comb censuses reused; CF no-duplication check clean.
+- pins_dld5.py: ALL GREEN pre-prose (first pass 9 fails — orchestrator's own hand-expectations corrected by the engine: residuals [1,z,0,z'], &15 masks, two key swaps); engine + output lost to the recycle, values preserved in WORKLOG/specs; re-run rides RUN 26.
+- Riders: e2e 18/18 PASS (six ch.4 seats; quiz keys live 5/5 ×6; KaTeX 0 err; overflow 0; dark OK); VLM sweep 72 crops — 4.5/4.R PASS, 4.1/4.2/4.3/4.4 FAIL with ten unique defects (list in WORKLOG).
+- Swarm: 8/8 first-wave deaths; staged relaunch landed riders only; 4 empty authoring deaths; one part-a green pre-recycle.
+- Solo seat 5.1: parts a/b/c banked, tsc-clean, ~3.2k counted words + 7 figures + quiz key [1,0,3,2,4] — under the 7,300 floor; honestly deferred; no ch-05.ts assembly; book.ts untouched.
+- Focus auto-sync feature (owner request): still unstarted; standing app rider.
+- Push: see the push-record entry (head at close: 408bbc6 + ledger commit).

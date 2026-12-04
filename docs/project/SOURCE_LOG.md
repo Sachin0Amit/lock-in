@@ -4115,3 +4115,8 @@ REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise i
 OWN. The seats are all-SVG this run (the three-instrument law's per-concept choice;
 the sandbox image path returned 401 and a dangling raster src would break the
 imgs-broken gate).
+
+### cs-dld-mano-ch5 — Mano, Digital Logic and Computer Design, ch.5 'Combinational Logic with MSI and LSI' (CS RUN 25, 2026-12-05)
+- Real book. Drive file cs-14, id `1rudENcdgf3_O9ZbbzXV4570gErc6KqEw` (link-shared; downloaded per scripts/download_drive_file.sh to /tmp/mano.pdf, 34 MB, text layer present; extract docs/research/dld-ch05-wip/mano-ch5-ref.txt via pdftotext pages 150-189 = book pages 138-177). Grounds the whole ch.5 seat plan: parallel adder + carry propagation (74283), BCD adder (C = K + Z8Z4 + Z8Z2; 82S83), magnitude comparator identities (7485 cascade), decoders (74138 NAND one-cold; BCD-to-decimal don't-care covers), encoders (74148 priority), multiplexers (74157-class quad; the n+1-variable residual method), ROM (32×8 sizing; mask/PROM/EPROM/EAROM types), PLA program table (82S100 16 in × 48 PT × 8 out). STUDY-NEVER-REPRODUCE absolute: arcs and facts only; every roster, figure, quiz item and exercise is OUR OWN (flagships: Σm(1,2,4,7) parity, Σm(0,1,3,6), Σm(1,3,5,6), the binary→Gray+parity ROM, the (G1,G0) PLA pair, the 47+35 / 59+78 BCD traces).
+- Companion poles: cs-dld-nptel-comb (banked RUN 24: L19 carry look-ahead, L21 BCD adder, L36 mux-based design) reused; CF sibling (computer-fundamentals ch-03/ch-05) checked for the no-duplication contract — decoders/muxes only in passing there.
+- RUN 25 note: the first extraction and this re-extraction survived the mid-run sandbox recycle identically (same PDF, same page window).
