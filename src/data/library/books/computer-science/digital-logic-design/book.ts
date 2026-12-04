@@ -6,9 +6,14 @@ import { chapter3 } from './ch-03'
 /**
  * Digital Logic Design — the second book of the Computer Science shelf.
  *
- * STATUS: IN-PROGRESS (CS RUN 16, 2026-12-01) - ch.1 staged close
- *   4/8 seats shipped (1.1-1.4); seats 1.5-1.7 + 1.R ride the next
- *   fires; computer-fundamentals is COMPLETE (CS shelf book #1).
+ * STATUS: IN-PROGRESS - chapters 1-3 COMPLETE (CS RUNS 16-22, 2026-12-01
+ *   to 2026-12-04): 'Binary Systems' 8/8, 'Boolean Algebra and Logic
+ *   Gates' 5/5, 'Simplification of Boolean Functions' 5/5 = 18 lessons.
+ *   computer-fundamentals is COMPLETE (CS shelf book #1).
+ * OWNER HOLD (directive 2026-12-04, 'put hold no digital logic annd start
+ *   operating system book'): DLD authoring is PAUSED at the ch.3 close
+ *   (ch.1-3 COMPLETE, 18 lessons, RUNS 16-22); ch.4+ remain planned and
+ *   ride a LATER owner release - the CS lane moved to operating-systems.
  * 40 planned lessons, zero written. Lesson ids will use the `dld-` prefix
  * (verified unused across all existing lesson ids).
  *

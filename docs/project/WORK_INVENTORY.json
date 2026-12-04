@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-04 11:11:15 (Asia/Kolkata)",
+  "generated": "2026-12-04 13:20:03 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -26070,25 +26070,329 @@
         "discipline": "computer-science",
         "level": "First OS course → the systems-programmer doorstep",
         "description": "The CS shelf’s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker’s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming’s concurrency craft; hands off to Distributed Systems and Cloud Computing.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "what-an-operating-system-is",
             "title": "What an Operating System Is",
             "summary": "The manager layer priced honestly: what it does for programs (the illusion of exclusive machine, files, endless memory), the system-call interface (kernel versus user mode as the boundary of trust — traps and the syscall census, what the shell actually does), the structures census (monolithic, micro, modular, hybrid) and the Linux tour — the system that boots, from firmware to init, as the live example.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Manager Layer and Its Illusions",
-              "System Calls: Kernel versus User",
-              "The Structures Census",
-              "A Linux Boots: the Live Tour"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "os-the-manager-layer-and-its-illusions",
+                "number": "1.1",
+                "title": "The Manager Layer and Its Illusions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8286,
+                "readMins": 41,
+                "concepts": [
+                  "the manager layer",
+                  "the three illusions",
+                  "kernel versus operating system",
+                  "the four-layer sandwich",
+                  "the services census",
+                  "resource management",
+                  "user view and system view",
+                  "control program"
+                ],
+                "objectives": [
+                  "say what an operating system is without hand-waving",
+                  "list the nine services in the two censuses",
+                  "map each illusion to the chapter that cashes it",
+                  "price the OS as both government and illusionist"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-os-osc10e-ch1-2",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 31,
+                  "callout": 6,
+                  "terms": 1,
+                  "table": 2,
+                  "figure": 3,
+                  "equation": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 5
+              },
+              {
+                "id": "os-system-calls-kernel-versus-user",
+                "number": "1.2",
+                "title": "System Calls: Kernel versus User",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10436,
+                "readMins": 52,
+                "concepts": [
+                  "dual mode",
+                  "the mode bit",
+                  "privileged instructions",
+                  "the trap",
+                  "system call interface",
+                  "the six categories",
+                  "parameter passing",
+                  "POSIX API versus syscall",
+                  "strace",
+                  "the shell as a program"
+                ],
+                "objectives": [
+                  "explain why the CPU has two modes and what the mode bit protects",
+                  "walk a system call from the library call through the trap to the kernel and back",
+                  "place any named call in its category",
+                  "read an strace line"
+                ],
+                "prerequisites": [
+                  "os-the-manager-layer-and-its-illusions"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch1-2",
+                  "cs-os-web-syscalls"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 40,
+                  "callout": 6,
+                  "table": 5,
+                  "figure": 3,
+                  "example": 3,
+                  "formula": 1,
+                  "algorithm": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              },
+              {
+                "id": "os-the-structures-census",
+                "number": "1.3",
+                "title": "The Structures Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8985,
+                "readMins": 45,
+                "concepts": [
+                  "monolithic kernel",
+                  "the layered approach",
+                  "THE system",
+                  "microkernel",
+                  "message passing",
+                  "loadable kernel modules",
+                  "hybrid structure",
+                  "XNU",
+                  "the design-space trade"
+                ],
+                "objectives": [
+                  "name the five structures and one real OS per structure",
+                  "explain what each buys and what each costs",
+                  "place Linux in the census honestly (monolithic AND modular)",
+                  "say why no pure structure ships today"
+                ],
+                "prerequisites": [
+                  "os-system-calls-kernel-versus-user"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch1-2",
+                  "cs-os-web-the-systemd"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 30,
+                  "callout": 7,
+                  "terms": 3,
+                  "figure": 3,
+                  "table": 2,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 1,
+                  "historical": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              },
+              {
+                "id": "os-a-linux-boots-the-live-tour",
+                "number": "1.4",
+                "title": "A Linux Boots: the Live Tour",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9100,
+                "readMins": 46,
+                "concepts": [
+                  "firmware",
+                  "BIOS and UEFI",
+                  "MBR and GPT",
+                  "the bootloader",
+                  "GRUB2",
+                  "vmlinuz and initramfs",
+                  "early user space",
+                  "PID 1",
+                  "systemd units",
+                  "the boot log"
+                ],
+                "objectives": [
+                  "name the six boot stages in order and what each one hands to the next",
+                  "explain why the kernel needs the initramfs detour",
+                  "read a real boot log line",
+                  "say what PID 1 does and why systemd won"
+                ],
+                "prerequisites": [
+                  "os-the-structures-census"
+                ],
+                "sources": [
+                  "cs-os-hlw3e-ch1-5-6",
+                  "cs-os-web-the-systemd"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 30,
+                  "list": 1,
+                  "figure": 3,
+                  "callout": 6,
+                  "example": 3,
+                  "terms": 3,
+                  "algorithm": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "exam": 1,
+                  "warn": 1,
+                  "definition": 1,
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 30
+              },
+              {
+                "id": "os-unit-1-completion-review",
+                "number": "1.R",
+                "title": "Unit 1 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8305,
+                "readMins": 42,
+                "concepts": [
+                  "the manager recap",
+                  "the three illusions",
+                  "the nine services",
+                  "dual mode and the trap",
+                  "the six syscall categories",
+                  "the five structures",
+                  "the six boot stages",
+                  "the exam map"
+                ],
+                "objectives": [
+                  "compress the whole unit into its load-bearing sentences",
+                  "answer mixed questions across all four seats",
+                  "read the unit's concept map fluently",
+                  "know exactly which exam lines this unit serves"
+                ],
+                "prerequisites": [
+                  [
+                    "os-the-manager-layer-and-its-illusions",
+                    "os-system-calls-kernel-versus-user",
+                    "os-the-structures-census",
+                    "os-a-linux-boots-the-live-tour"
+                  ]
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch1-2",
+                  "cs-os-hlw3e-ch1-5-6",
+                  "cs-os-web-syscalls",
+                  "cs-os-web-the-systemd"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 15,
+                  "list": 1,
+                  "callout": 4,
+                  "example": 2,
+                  "terms": 1,
+                  "table": 2,
+                  "figure": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 3
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 9
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 45112
           },
           {
             "number": 2,
@@ -64236,16 +64540,16 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 560,
-      "totalLines": 355240,
+      "srcFilesTracked": 566,
+      "totalLines": 357667,
       "byArea": {
-        "src/app (routes, pages)": 2555,
-        "other": 16612,
+        "src/app (routes, pages)": 2659,
+        "other": 17459,
         "src/components/library (reader platform)": 6630,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 313448,
+        "src/data/library (content model + books)": 313442,
         "src/hooks": 214,
-        "src/lib": 10336
+        "src/lib": 11818
       },
       "libraryComponents": [
         {
@@ -110113,35 +110417,427 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "7f27fd5521b69698616338266b2068d780e76165",
+      "short": "7f27fd5",
+      "date": "2026-12-04 05:41",
+      "message": "WORK_INVENTORY regenerated on the merged tree (post figures-run-17 reconcile)",
+      "filesChanged": 1,
+      "insertions": 546,
+      "deletions": 34,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 546,
+          "del": 34
+        }
+      ]
+    },
+    {
+      "sha": "ccd53a6c5a375e20124e6e57ee59368f138e5a58",
+      "short": "ccd53a6",
+      "date": "2026-12-04 05:41",
+      "message": "CS RUN 22 push record: 42da2e7..7f27fd5 synced, ls-remote verified == HEAD; the in-flight figures-lane reconcile under FIRST-SHIPPED-STANDS; RUN 23 opens DLD ch.4",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2d62f9a0d133242fa8b4066ebbc67482deef5732",
+      "short": "2d62f9a",
+      "date": "2026-12-04 05:56",
+      "message": "svg deep-audit run 2026-12-04: 378 lessons / 1303 figures audited in-browser; 7 safe autofixes (viewBox clip repair + label halos, exact-once patches); 46 error-figures pre-fix; gates tsc(touched)/eslint/lib:check green; lib repacked; report download/svg-audit-report.md",
+      "filesChanged": 3,
+      "insertions": 7,
+      "deletions": 7,
+      "files": [
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-03.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "884de42145c9b138fe3935d11884fabe4c8eff8d",
+      "short": "884de42",
+      "date": "2026-12-04 06:04",
+      "message": "svg deep-audit run 2026-12-04: 378 lessons / 1314 figures audited in-browser; 4 safe autofixes (viewBox clip repair + label halos, exact-once patches); 52 error-figures pre-fix; gates tsc(touched)/eslint/lib:check green; lib repacked; report download/svg-audit-report.md",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 4,
+      "files": [
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-03.ts",
+          "add": 4,
+          "del": 4
+        }
+      ]
+    },
+    {
+      "sha": "fd96d0320f362c13b39ce555a59d1d77c9287271",
+      "short": "fd96d03",
+      "date": "2026-12-04 06:08",
+      "message": "svg deep-audit correction: revert the two audit-run patch sets (2d62f9a+884de42 viewBox/halo patches) — the page-side detector measured getBBox()/geometry in LOCAL coordinates, so figures composed with g transform panels (BCD detector two-map panel figure, map of G, twin covers) got phantom content bboxes and unlawful viewBoxes (the 560x300 BCD figure was retightened to 247.7 wide, cropping its right panel); detector now maps every bbox/point into svg root user space via the CTM relation before comparing; the fresh full re-audit with the corrected detector re-derives only lawful patches",
+      "filesChanged": 4,
+      "insertions": 11,
+      "deletions": 11,
+      "files": [
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-03.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-03.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "1066c3bea53119e84a215dc22bb3c37aa5b883e3",
+      "short": "1066c3b",
+      "date": "2026-12-04 06:33",
+      "message": "svg deep-audit run 2026-12-04: 378 lessons / 1314 figures audited in-browser; 9 safe autofixes (viewBox clip repair + label halos, exact-once patches); 52 error-figures pre-fix; gates tsc(touched)/eslint/lib:check green; lib repacked; report download/svg-audit-report.md",
+      "filesChanged": 4,
+      "insertions": 9,
+      "deletions": 9,
+      "files": [
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-03.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-01.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "2b746cd316cbdd0ff4661cbdf671061f7628a5be",
+      "short": "2b746cd",
+      "date": "2026-12-04 06:33",
+      "message": "cf349cd8-4978-4ca0-bec3-83c72347f409",
+      "filesChanged": 47,
+      "insertions": 11257,
+      "deletions": 390,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 17,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 30,
+          "del": 9
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 13,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 636,
+          "del": 37
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/_check32.ts",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/_check33.ts",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/_check34.ts",
+          "add": 183,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/_check3R.ts",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld31-a.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld32-a.ts",
+          "add": 10,
+          "del": 57
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld32-b.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld32-c.ts",
+          "add": 66,
+          "del": 52
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld33-a.ts",
+          "add": 408,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld33-b.ts",
+          "add": 173,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld33-c.ts",
+          "add": 460,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld34-a.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld34-b.ts",
+          "add": 278,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld34-c.ts",
+          "add": 518,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld3R-a.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld3R-b.ts",
+          "add": 9,
+          "del": 73
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/part-dld3R-c.ts",
+          "add": 546,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch03-wip/pins-dld3.txt",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem401.ts",
+          "add": 269,
+          "del": 0
+        },
+        {
+          "path": "prisma/schema.prisma",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/figure-audit-capture-viewport.sh",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dld3.py",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-book2-ch03.ts",
+          "add": 101,
+          "del": 75
+        },
+        {
+          "path": "src/app/api/focus/goal/route.ts",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "src/app/api/focus/plan/apply/route.ts",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "src/app/api/focus/plan/route.ts",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "src/components/focus/focus-hub.tsx",
+          "add": 64,
+          "del": 7
+        },
+        {
+          "path": "src/components/focus/plan-tab.tsx",
+          "add": 777,
+          "del": 0
+        },
+        {
+          "path": "src/components/focus/task-list.tsx",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-03.ts",
+          "add": 4096,
+          "del": 24
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-04.ts",
+          "add": 241,
+          "del": 0
+        },
+        {
+          "path": "src/lib/focus/client-api.ts",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "src/lib/focus/focus-service.ts",
+          "add": 24,
+          "del": 6
+        },
+        {
+          "path": "src/lib/focus/goal-service.ts",
+          "add": 546,
+          "del": 0
+        },
+        {
+          "path": "src/lib/focus/planner.ts",
+          "add": 693,
+          "del": 0
+        },
+        {
+          "path": "src/lib/focus/types.ts",
+          "add": 173,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3add1df085686390614fc591a053cec9a55d2048",
+      "short": "3add1df",
+      "date": "2026-12-04 06:40",
+      "message": "Step-0 pull: merge origin/main (svg deep-audit 1066c3b) — ch-03.ts conflict resolved under FIRST-SHIPPED-STANDS, remote audit viewBoxes kept",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 83,
+    "chaptersWritten": 84,
     "chaptersInProgress": 1,
-    "lessonsWritten": 378,
-    "wordsAuthored": 2727568,
-    "termsDefined": 3406,
-    "quizItems": 1890,
-    "exerciseQuestions": 4994,
+    "lessonsWritten": 383,
+    "wordsAuthored": 2772680,
+    "termsDefined": 3477,
+    "quizItems": 1915,
+    "exerciseQuestions": 5031,
     "blockTotals": {
-      "para": 7913,
-      "callout": 2687,
-      "heading": 2645,
-      "list": 403,
-      "terms": 456,
+      "para": 8059,
+      "callout": 2716,
+      "heading": 2673,
+      "list": 405,
+      "terms": 465,
       "image": 43,
-      "equation": 641,
-      "figure": 1222,
+      "equation": 642,
+      "figure": 1236,
       "derivation": 806,
-      "table": 724,
-      "example": 1950,
-      "quiz": 378,
-      "exercises": 378,
-      "formula": 1515,
-      "algorithm": 71
+      "table": 736,
+      "example": 1964,
+      "quiz": 383,
+      "exercises": 383,
+      "formula": 1516,
+      "algorithm": 73
     }
   }
 }

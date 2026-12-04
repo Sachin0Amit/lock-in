@@ -1,9 +1,12 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Operating Systems — the ninth book of the Computer Science shelf.
  *
- * STATUS: PLANNED (CS full-shelf planning pass, 2026-11-15) — 10 chapters /
+ * STATUS: IN-PROGRESS (CS RUN 23, 2026-12-04) — ch.1 'What an Operating
+ *   System Is' COMPLETE 5/5 (the book OPENS here by owner directive
+ *   2026-12-04; DLD rides a HOLD) — 10 chapters /
  * 35 planned lessons, zero written. Lesson ids will use the `os-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -31,21 +34,7 @@ import type { Book, Chapter } from '../../../types'
  *   scripts/verify-cs-exam-coverage.ts.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'what-an-operating-system-is',
-    title: 'What an Operating System Is',
-    summary:
-      'The manager layer priced honestly: what it does for programs (the illusion of exclusive machine, files, endless memory), the system-call interface (kernel versus user mode as the boundary of trust — traps and the syscall census, what the shell actually does), the structures census (monolithic, micro, modular, hybrid) and the Linux tour — the system that boots, from firmware to init, as the live example.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Manager Layer and Its Illusions',
-      'System Calls: Kernel versus User',
-      'The Structures Census',
-      'A Linux Boots: the Live Tour',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'processes-and-threads',
@@ -186,7 +175,7 @@ export const operatingSystems: Book = {
   level: 'First OS course → the systems-programmer doorstep',
   description:
     'The CS shelf\u2019s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker\u2019s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming\u2019s concurrency craft; hands off to Distributed Systems and Cloud Computing.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#0369a1', '#075985'],
   chapters,
 }

@@ -1,0 +1,165 @@
+==============================================================================
+PINS ENGINE — operating-systems ch.1 "What an Operating System Is" (CS RUN 23)
+References: OSC 10e (Silberschatz/Galvin/Gagne, Drive cs-02, real book) +
+How Linux Works 3e (Ward, Drive cs-21, real book) + web: x86-64 syscall
+table, Dijkstra EWD196, systemd.unit(5)/Oracle systemd docs, HLW ch.5/6.
+==============================================================================
+
+--- A. quiz-key census (V-OS11..V-OS1R) ---
+OK   A1 banked census = 47 entries, 46 unique (one CF-internal repeat: the ch.3 and ch.5 reviews share [3,1,2,0,1])
+OK   A2 V-OS11 (seat 1.1 The Manager Layer and Its Illusions) full permutation of 0..4  [4,1,3,0,2]
+OK   A2 V-OS12 (seat 1.2 System Calls: Kernel versus User) full permutation of 0..4  [0,4,3,1,2]
+OK   A2 V-OS13 (seat 1.3 The Structures Census) full permutation of 0..4  [3,0,2,1,4]
+OK   A2 V-OS14 (seat 1.4 A Linux Boots: the Live Tour) full permutation of 0..4  [1,0,4,2,3]
+OK   A2 V-OS1R (seat 1.R Unit 1 Completion Review) full permutation of 0..4  [2,3,1,0,4]
+OK   A3 five new keys pairwise distinct  [4,1,3,0,2 | 0,4,3,1,2 | 3,0,2,1,4 | 1,0,4,2,3 | 2,3,1,0,4]
+OK   A4 V-OS11 (seat 1.1 The Manager Layer and Its Illusions) disjoint from all 46 banked keys  [4,1,3,0,2]
+OK   A4 V-OS12 (seat 1.2 System Calls: Kernel versus User) disjoint from all 46 banked keys  [0,4,3,1,2]
+OK   A4 V-OS13 (seat 1.3 The Structures Census) disjoint from all 46 banked keys  [3,0,2,1,4]
+OK   A4 V-OS14 (seat 1.4 A Linux Boots: the Live Tour) disjoint from all 46 banked keys  [1,0,4,2,3]
+OK   A4 V-OS1R (seat 1.R Unit 1 Completion Review) disjoint from all 46 banked keys  [2,3,1,0,4]
+
+QUIZ KEYS (write into the seats exactly):
+  V-OS11 (seat 1.1 The Manager Layer and Its Illusions): [4,1,3,0,2]
+  V-OS12 (seat 1.2 System Calls: Kernel versus User): [0,4,3,1,2]
+  V-OS13 (seat 1.3 The Structures Census): [3,0,2,1,4]
+  V-OS14 (seat 1.4 A Linux Boots: the Live Tour): [1,0,4,2,3]
+  V-OS1R (seat 1.R Unit 1 Completion Review): [2,3,1,0,4]
+
+--- B. seat 1.1 pins (manager layer, illusions, services) ---
+OK   B1 user-facing services census = 6 (OSC 2.1)
+OK   B2 system-facing services census = 3 (OSC 2.1)
+OK   B3 total services census = 9
+  user-facing (6): user interface; program execution; I/O operations; file-system manipulation; communications; error detection
+  system-facing (3): resource allocation; logging (accounting); protection and security
+OK   B4 the four-layer sandwich census = 4 (OSC ch.1)
+  sandwich bottom-up: hardware -> operating system (kernel) -> system programs -> application programs
+OK   B5 three illusions pinned, each mapped to a later chapter
+  illusion: the exclusive machine (one CPU per program, many programs alive)  ->  cashed in ch.2 Processes and Threads + ch.3 CPU Scheduling
+  illusion: endless memory (every process owns a private, huge address space)  ->  cashed in ch.6 Memory Management
+  illusion: durable named files (bytes survive, named, shared, protected)  ->  cashed in ch.7 File Systems and I/O
+OK   B6 HLW levels-of-abstraction census = 5
+  HLW levels bottom-up: hardware -> kernel -> system calls -> shell (and system programs) -> user applications
+  definition census: NARROW kernel = the one program running at all times; INCLUSIVE = kernel + system programs + shells (the everything-between
+  hardware-and-user view). Both are legitimate; this book prices the kernel.
+  goals census (OSC 1.1): user goals = convenient to use, easy to learn, reliable, safe, fast; system goals = easy to design/implement/maintain, flexible, reliable, correct, efficient.
+  CF cross-ref: system software = operating system + utility programs + device drivers (computer-fundamentals ch.5 lesson cf-system-software-the-manager-layer); this book takes the manager apart.
+  speedup honesty (OSC 1.3.2): N CPUs give LESS than N times throughput (overhead + shared-resource contention); SMP = symmetric multiprocessing, peers run OS functions and user processes alike.
+  DMA (OSC 1.2.3): device controller moves a whole block to/from memory with NO cpu intervention; ONE interrupt per block vs one per byte for low-speed interrupt-driven I/O.
+OK   B7 storage ladder 2^10/2^20/2^30/2^40/2^50 = KB/MB/GB/TB/PB
+  ladder: 1,024 / 1,048,576 / 1,073,741,824 / 1,099,511,627,776 / 1,125,899,906,842,624 bytes
+
+--- C. seat 1.2 pins (dual mode, traps, the syscall census) ---
+OK   C1 mode bit: 0 = kernel (supervisor) mode, 1 = user mode
+  (OSC 1.6.2: a hardware MODE BIT distinguishes; privileged instructions run only in kernel mode: I/O device control, timer management, interrupt management, halt/restart, memory-mode switches.)
+OK   C2 x86 protection rings = 4 (ring 0..3); mainstream systems use ring 0 (kernel) + ring 3 (user)
+OK   C3 x86 exception/vector split: 0-31 exceptions (nonmaskable+errors), 32-255 maskable interrupts
+  (OSC 1.2.1 table: events 0..31 exception/nonmaskable, 32..255 maskable interrupt vectors; MULTICS generalized layers into concentric rings.)
+OK   C4 trap census = 3 ways the CPU enters the kernel: system call, exception (error trap), interrupt (device/hardware)
+  (OSC Fig 1.13 + 1.2: the syscall is a SOFTWARE-REQUESTED trap; the transition is user -> trap -> kernel mode -> do the work -> return.)
+OK   C5 syscall categories census = 6 (OSC 2.3.3)
+  categories: process control; file management; device management; information maintenance; communications; protection
+  per-category example calls (OSC Fig 2.8): end/abort/load/execute/get-set attributes/wait/signal/alloc-free memory | create-delete file/open-close/read-write-reposition/get-set attributes | request-release device/attach-detach/get-set attributes | get-set time-or-date/get-set system data | create-delete pipe/get-set message attributes/send-receive message | get-set permissions/allow-deny user access
+OK   C6 x86-64 syscall number census = 13 pinned (web-verified)
+OK   C7 read=0, write=1, open=2, close=3 (the file quartet)
+OK   C8 fork=57 vs clone=56 (clone introduced first, fork aliased on top)
+OK   C9 exit_group=231 (the _exit every program ends through)
+OK   C10 execve=59, getpid=39, mmap=9, pipe=22, ioctl=16, chmod=90
+  syscall read = 0  (x86-64, kernel syscall_64.tbl)
+  syscall write = 1  (x86-64, kernel syscall_64.tbl)
+  syscall open = 2  (x86-64, kernel syscall_64.tbl)
+  syscall close = 3  (x86-64, kernel syscall_64.tbl)
+  syscall mmap = 9  (x86-64, kernel syscall_64.tbl)
+  syscall ioctl = 16  (x86-64, kernel syscall_64.tbl)
+  syscall pipe = 22  (x86-64, kernel syscall_64.tbl)
+  syscall getpid = 39  (x86-64, kernel syscall_64.tbl)
+  syscall clone = 56  (x86-64, kernel syscall_64.tbl)
+  syscall fork = 57  (x86-64, kernel syscall_64.tbl)
+  syscall execve = 59  (x86-64, kernel syscall_64.tbl)
+  syscall chmod = 90  (x86-64, kernel syscall_64.tbl)
+  syscall exit_group = 231  (x86-64, kernel syscall_64.tbl)
+OK   C11 parameter-passing census = 3 (registers; block/table in memory; stack) (OSC 2.3.2)
+  (OSC: registers are simplest; more than five parameters -> the block method; block/stack do not limit parameter count or length.)
+OK   C12 five-parameter register boundary: >5 params uses the block method
+OK   C13 strace hello census: write(1, "hello\n", 6) returns 6 (bytes written = strlen)
+OK   C14 then exit_group(0): a 2-syscall hello at the census level
+  strace ./hello -> write(1, "hello\n", 6)     = 6 ; exit_group(0)   = ?  (dynamic-loader syscalls before main ride the loader, not the program logic; the census counts the program's own two.)
+OK   C15 POSIX = the IEEE 1003.1 standard family (API, not syscalls)
+  (OSC 2.3.1: API vs syscall distinction — POSIX/Windows APIs name WHAT the caller needs; the RTE maps API functions onto numbered syscalls; three run-time meanings of "system call": the number, the trap, the kernel routine.)
+OK   C16 the shell is an ORDINARY user program (bash: Bourne-Again shell; census bash/csh/ksh + third-party)
+  (OSC 2.2.1: shells are command interpreters; UNIX implements most commands as SEPARATE system programs the shell loads and runs — rm is a program, not a shell builtin.)
+
+--- D. seat 1.3 pins (monolithic, layered, micro, modular, hybrid) ---
+OK   D1 structures census = 5 (OSC 2.8: the learning-objective list)
+  census: monolithic, layered, microkernel, modules, hybrid
+OK   D2 THE system (Dijkstra 1968, EWD196) = 6 levels, 0..5
+  level 0: processor allocation — the multiprogramming nucleus (CPU switching)
+  level 1: memory management (allocation, the drum as backing store)
+  level 2: operator-console communication
+  level 3: I/O device management and buffering (abstract devices above)
+  level 4: user programs
+  level 5: the system operator
+OK   D3 OSC layer law: layer 0 = hardware, layer N = user interface; a layer M uses only LOWER layers services
+  (OSC 2.8.2 honest costs: defining the layers is hard; each crossing adds overhead — a syscall can walk I/O layer -> memory layer -> scheduling layer -> hardware, slower than a nonlayered system call.)
+OK   D4 Linux kernel ~40,000,000 lines crossed early 2025 (39,819,522 at end-2024)
+  (a monolithic kernel does not mean a SMALL one — Linux runs entirely in kernel mode in a single address space yet has ~40M lines; its modular LKM discipline is what keeps it maintainable.)
+OK   D5 microkernel census: minimal kernel = IPC + scheduling + basic memory; services run as USER-SPACE servers; examples Mach, QNX
+  (OSC honest trade: message-passing overhead — a data move between client and server costs two context switches + copies; Windows NT and macOS keep performance-critical services IN the kernel for exactly this reason -> hybrid.)
+OK   D6 hybrid census: macOS XNU = Mach microkernel + BSD monolithic services; Windows NT = hybrid (core in kernel, servers in user space)
+OK   D7 modular census: Linux loadable kernel modules (LKM) — insmod loads, lsmod lists, modprobe resolves dependencies; Solaris the pioneer
+  (OSC 2.8.4: modules = object code linked at run time; the best of both: monolithic speed + the ability to add services without rebuild+reboot.)
+  (OSC 2.8.1: traditional UNIX = monolithic — everything in ONE address space; performance wins, "difficult to maintain" loses; a buggy driver in kernel space can take the whole machine down.)
+
+--- E. seat 1.4 pins (firmware, GRUB, kernel, initramfs, systemd) ---
+OK   E1 boot tour census = 6 stages
+  stage 1: firmware (BIOS or UEFI) — the first code the CPU runs
+  stage 2: the bootloader (GRUB2) — finds and loads the kernel
+  stage 3: kernel startup — decompress, initialize, probe devices
+  stage 4: early user space (initramfs) — drivers for the real root
+  stage 5: init / PID 1 (systemd) — the dependency-graph bring-up
+  stage 6: login (getty / display manager) — the user session
+OK   E2 MBR arithmetic: 446 (bootstrap code) + 64 (4 x 16-byte partition entries) + 2 (0x55AA signature) = 512 bytes
+OK   E3 partition census: MBR = 4 primary partitions; GPT = 128 entries
+  (GPT: the GUID Partition Table, UEFI's format — protective MBR at LBA 0, partition entries in LBA 2..33, 128 entries of 128 bytes.)
+OK   E4 UEFI boots .efi programs from the EFI System Partition (ESP, a FAT32 filesystem); Secure Boot checks signatures; efibootmgr lists boot entries
+  (HLW ch.5: BIOS reaches disks through legacy int 0x13-style services; UEFI is a small firmware OS of its own — boot loaders like GRUB install as .efi applications on the ESP instead of squeezing into the MBR.)
+OK   E5 GRUB2 census: boot.img (first 446 bytes of the MBR / or the ESP version) -> core.img -> the menu (normal.mod) -> linux + initrd commands load vmlinuz and the initramfs
+  (HLW ch.5 GRUB anatomy: boot.img too small for anything but loading the NEXT piece; core.img carries enough filesystem driver to reach /boot; the menu loads /boot/vmlinuz-<version> plus /boot/initrd.img-<version>.
+OK   E6 the kernel command line census (HLW example): BOOT_IMAGE=/boot/vmlinuz-4.15.0-112-generic root=UUID=... ro quiet splash — root= names the real root, ro mounts it read-only first
+OK   E7 initramfs census: a compressed cpio archive with drivers + a tiny early user space; the kernel mounts it as the FIRST root, the embedded init pivots to the real root (pivot_root)
+OK   E8 PID census: PID 0 = the kernel idle/swapper thread; PID 1 = init (systemd on mainstream distros); PID 1 reaps orphans and owns everything whose parent dies
+OK   E9 systemd unit-type census = 11 (systemd.unit(5), Oracle docs)
+  full census: service, socket, target, device, mount, automount, timer, path, slice, scope, swap
+OK   E10 HLW boot-significant unit census = 4 (service, target, socket, mount)
+  (HLW ch.6: default.target groups dependencies; the boot is a dependency graph walk; cgroups give systemd its supervision power — every started unit lands in a control group, so a service can never lose its children.)
+OK   E11 the boot record census: dmesg (the kernel ring buffer) + journalctl -b (systemd's boot log) + /var/log/ for classic logs
+  (HLW ch.5: on systemd systems the boot-time kernel messages live in the journal — journalctl -b replays the current boot, dmesg prints the live ring buffer.)
+  (BIOS/MBR and UEFI/GPT are TWO ROADS to the same door: either way the bootloader ends up loading vmlinuz into memory and jumping into it with the command line.)
+
+--- F. seat 1.R pins (the synthesis + exam map) ---
+OK   F1 word floors = 7,000 per seat (5 seats, engine floor; build margin 7,300)
+OK   F2 chapter census: 5 lessons (4 content + 1 review), ids os-the-manager-layer-and-its-illusions, os-system-calls-kernel-versus-user, os-the-structures-census, os-a-linux-boots-the-live-tour, os-unit-1-completion-review
+OK   F3 book census: 10 chapters, 35 planned lessons in the shipped book.ts TOC (4+4+3+4+3+4+3+4+3+3)
+OK   F4 exam map: GATE CSE S8 + UGC NET U5 line "Basics of operating systems: structure, operations and services, system calls, system boot" — this chapter covers it COMPLETE (manager=services, syscalls, structures=structure, boot tour=system boot)
+  (the ledger record: docs/research/CS_EXAM_TOPIC_LEDGER.md routes every OS line to this book; the GATE 2026 syllabus from gate2026.iitg.ac.in, UGC NET code 87 from ugcnetonline.in — banked 2026-11-15.)
+  concept-map chain: 1.1 the manager sells three illusions -> 1.2 the trust boundary (dual mode + the syscall census) is HOW the manager stays in charge -> 1.3 five ways to BUILD the manager -> 1.4 a real manager (Linux) waking up, stage by stage -> ch.2 gives the manager its first real workload: the process.
+OK   F5 prerequisites chain: 1.2 <- 1.1; 1.3 <- 1.2; 1.4 <- 1.3; 1.R <- 1.1-1.4 (sequential wiring, the DLD pattern)
+
+--- G. provenance (SOURCE_LOG keys to log this run) ---
+  cs-os-osc10e-ch1-2 : Silberschatz/Galvin/Gagne, Operating System
+      Concepts 10e, ch.1-2 (Drive cs-02, real book; extract
+      docs/research/os-ch01-wip/osc-ch1-2-ref.txt, PDF pp. 31-143)
+  cs-os-hlw3e-ch1-5-6 : Ward, How Linux Works 3e, ch.1 + ch.5 + ch.6
+      (Drive cs-21, real book; extracts hlw-ch1/5/6-ref.txt)
+  cs-os-web-syscalls : x86-64 Linux syscall table (rchapman.org,
+      mirrors kernel syscall_64.tbl) — read=0 write=1 open=2 close=3
+      mmap=9 ioctl=16 pipe=22 getpid=39 clone=56 fork=57 execve=59
+      chmod=90 exit_group=231, fetched 2026-12-04
+  cs-os-web-the-systemd : Dijkstra EWD196 (THE, 6 levels, 1968;
+      cseweb.ucsd.edu dijkstra68.pdf + utexas EWD archive) + systemd
+      unit census 11 types (freedesktop systemd.unit(5) + Oracle Linux 8
+      systemd docs), fetched 2026-12-04
+
+==============================================================================
+ENGINE TOTAL: 58 OK, 0 FAIL
+==============================================================================
