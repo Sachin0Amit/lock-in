@@ -25,6 +25,12 @@
  * (block index in the pane) with fraction-of-block coordinates, so reflows
  * (font scale, viewport) reposition it proportionally. Same colours, same
  * palette, same panel, same persistence as text highlights.
+ *
+ * Owner directive 2026-12-04 (the follow-up): "i should be able to drag the
+ * box also after selection highlight feature updation" — a COMMITTED box
+ * is draggable: press, move, release re-anchors it where it lands (block,
+ * fractions and label recomputed), the same way it was first anchored at
+ * draw time. A press without movement stays a click (the popover).
  */
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
@@ -53,7 +59,8 @@ export interface TextHighlight {
 /** a translucent box highlight — triple-tap-and-drag, over anything
  * (owner directive 2026-12-04). Geometry is fractions of the anchor block's
  * border box, so the box follows the content through font-scale and
- * viewport reflows. */
+ * viewport reflows. The anchor is (re)written both at draw time and at
+ * drag-to-move time — the block the box was last pressed over. */
 export interface BoxHighlight {
   kind: 'box'
   id: string
@@ -102,6 +109,13 @@ interface HighlightState {
   add: (h: Omit<TextHighlight, 'id' | 'createdAt' | 'kind'> & { kind?: 'text' } | Omit<BoxHighlight, 'id' | 'createdAt' | 'kind'> & { kind?: 'box' }) => string
   setColor: (id: string, color: HighlightColor) => void
   setNote: (id: string, note: string) => void
+  /** drag-to-move a committed box (owner directive 2026-12-04): re-anchor it
+   *  to a new block + fraction geometry (and the new block's label); the
+   *  size stays whatever the drag carried. Text highlights ignore it. */
+  moveBox: (
+    id: string,
+    geom: { block: number; x: number; y: number; w: number; h: number; label: string },
+  ) => void
   remove: (id: string) => void
   clearLesson: (lessonId: string) => void
 }
@@ -159,6 +173,23 @@ export const useHighlightStore = create<HighlightState>()(
                 [id]: { ...hl, note: note.trim() ? note.trim() : undefined },
               }
               changed = true
+            } else {
+              byLesson[lessonId] = rec
+            }
+          }
+          return changed ? { byLesson } : {}
+        }),
+      moveBox: (id, geom) =>
+        set((s) => {
+          const byLesson: Record<string, Record<string, Highlight>> = {}
+          let changed = false
+          for (const [lessonId, rec] of Object.entries(s.byLesson)) {
+            if (id in rec) {
+              const hl = rec[id]
+              /* geometry + label re-anchored; colour, note and identity kept */
+              byLesson[lessonId] =
+                hl.kind === 'box' ? { ...rec, [id]: { ...hl, ...geom } } : rec
+              changed = changed || hl.kind === 'box'
             } else {
               byLesson[lessonId] = rec
             }

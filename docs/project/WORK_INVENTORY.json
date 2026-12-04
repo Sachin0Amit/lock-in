@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-04 05:49:54 (Asia/Kolkata)",
+  "generated": "2026-12-04 08:43:57 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -63985,11 +63985,11 @@
     ],
     "codebase": {
       "srcFilesTracked": 560,
-      "totalLines": 350715,
+      "totalLines": 350927,
       "byArea": {
-        "src/app (routes, pages)": 2535,
+        "src/app (routes, pages)": 2555,
         "other": 16612,
-        "src/components/library (reader platform)": 6438,
+        "src/components/library (reader platform)": 6630,
         "src/components/ui (shadcn primitives)": 5445,
         "src/data/library (content model + books)": 309135,
         "src/hooks": 214,
@@ -63998,7 +63998,7 @@
       "libraryComponents": [
         {
           "file": "highlight-layer.tsx",
-          "lines": 1089
+          "lines": 1249
         },
         {
           "file": "blocks.tsx",
@@ -64014,7 +64014,7 @@
         },
         {
           "file": "lesson-view.tsx",
-          "lines": 453
+          "lines": 454
         },
         {
           "file": "graph-it.tsx",
@@ -64037,12 +64037,12 @@
           "lines": 301
         },
         {
-          "file": "highlight-dom.ts",
-          "lines": 226
+          "file": "highlight-store.ts",
+          "lines": 244
         },
         {
-          "file": "highlight-store.ts",
-          "lines": 213
+          "file": "highlight-dom.ts",
+          "lines": 226
         },
         {
           "file": "glossary-view.tsx",
@@ -109415,6 +109415,105 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "7c64eb59e2f5e289189beabd3dd676292614c815",
+      "short": "7c64eb5",
+      "date": "2026-12-04 00:19",
+      "message": "WORK_INVENTORY regenerated on the merged tree (the RUN 145 x figures-16b reconcile)",
+      "filesChanged": 1,
+      "insertions": 531,
+      "deletions": 32,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 531,
+          "del": 32
+        }
+      ]
+    },
+    {
+      "sha": "f57bbc9dfde4b1bd789e1e9079876eac465a47a2",
+      "short": "f57bbc9",
+      "date": "2026-12-04 00:20",
+      "message": "MATHS RUN 145 push record: 5c9f658..7c64eb5 synced (ls-remote verified) — the ch.11 close + riders + reference ground are on remote; tree clean; no token",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9708cfcc0f3b64cdf7d6b002bf1da7cb0c9dd6ce",
+      "short": "9708cfc",
+      "date": "2026-12-04 01:07",
+      "message": "CHEMISTRY RUN 8: both riders PAID + seat 4R banked green — (1) ch.1 part replay: 5 shipped ch-01.ts lesson blocks transplanted into part-fchem101..105.ts with thin-line w=1.8 helper families, verify-book-fchem1 95/95 ALL GREEN (PT1-PT6 + Z02d/Z10d refreshed to the 7-planned 4-10 post-trim census); (2) fchem2 Z-census refreshed (Z02d/Z10e 8->7, 3-10 -> 4-10), verify-book-fchem2 127/127; verify-book-fchem3 stays 110/110; (3) seat 4R 'Unit 4 Completion Review' authored fast-tier-solo after 4.1's third empty death — v-fchem4R ENGINE 8/8 + PINS 25/25 exit 0, 5,602 words, quiz key [2,0,3,1,2], Ca/Sr/Ba triad-mean 88.5 solution figure, raster slot fchem-4R-workbench.webp, zero carets (Unicode ns2->ns² class), zero P13 leaks. Bank-first commit per the recycle-protection law (this fire already ate one mid-run snapshot restore at aa826f8: the first rider pass + replay script were wiped and redone on the re-pulled tree)",
+      "filesChanged": 8,
+      "insertions": 424,
+      "deletions": 70,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem101.ts",
+          "add": 10,
+          "del": 9
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem102.ts",
+          "add": 23,
+          "del": 22
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem103.ts",
+          "add": 7,
+          "del": 6
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem104.ts",
+          "add": 16,
+          "del": 15
+        },
+        {
+          "path": "docs/research/fchem-ch01-wip/part-fchem105.ts",
+          "add": 13,
+          "del": 12
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem4R.ts",
+          "add": 345,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fchem1.ts",
+          "add": 5,
+          "del": 3
+        },
+        {
+          "path": "scripts/verify-book-fchem2.ts",
+          "add": 5,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "2771c7a14c618249bf82b68c45a179a8dc388798",
+      "short": "2771c7a",
+      "date": "2026-12-04 01:28",
+      "message": "CHEMISTRY RUN 8 seat 4.4 banked green: 'The Family Census' fast-tier-solo after 4.2's second empty death — v-fchem404 ENGINE 9/9 + PINS 25/25 exit 0, 6,283 words, quiz key [3,2,1,0,3], 3 body SVGs (house-fronts A / noble closed shells B / f-panel strips C) + 3 solution figures, raster slot fchem-4-4-families.webp, Seaborg told straight (Nobel 1951, seaborgium in the bridge), zero carets, zero leaks. Bank-first per the recycle-protection law",
+      "filesChanged": 1,
+      "insertions": 437,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem404.ts",
+          "add": 437,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {

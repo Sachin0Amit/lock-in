@@ -12,6 +12,13 @@
 #   P6  same gesture over a raster <img>          → box commits + erases
 #   P7  text highlighter regression               → select → palette → mark
 #   P8  console errors 0
+#   P9  DRAG-TO-MOVE battery (owner directive 2026-12-04 follow-up: "i
+#       should be able to drag the box also after selection highlight
+#       feature updation"): drag the committed green box +110/+150 → it
+#       rides the drag to the clamped position, the store re-anchors
+#       (block/x/y/label), the trailing click a browser fires after a
+#       drag opens NO popover, a clean click still does, a far drag
+#       clamps inside the pane, and a reload persists the MOVED box
 #
 # NOTE (the stale-transpile law): the dev server must be running THIS tree's
 # code — restart `bun run dev` after source edits before trusting a failure.
@@ -139,6 +146,10 @@ check "P4 box survives reload (device persistence)" \
   'JSON.stringify({n: document.querySelectorAll(".hl-box-layer .hl-box").length, y: !!document.querySelector(".hl-box-layer .hl-box.hl-yellow")})' \
   "d['n']==1 and d['y']"
 
+# reload wiped the console-error trap — re-install it (idempotent, keeps
+# any errors already caught) so P8 sees this segment too
+agent-browser eval 'if(!window.__e2eTrap){window.__e2eErrors=window.__e2eErrors||[];window.__e2eTrap=1;var _ce=console.error;console.error=function(){window.__e2eErrors.push([].slice.call(arguments).join(" "));_ce.apply(console,arguments)};}; "trap2"' >/dev/null 2>&1
+
 # ---------- P5a: click box → popover ----------
 agent-browser eval 'var b=document.querySelector(".hl-box-layer .hl-box"); if(b){b.scrollIntoView({block:"center",behavior:"instant"}); b.click(); "clicked"} else "no-box"' >/dev/null 2>&1
 agent-browser wait 600 >/dev/null 2>&1
@@ -179,6 +190,101 @@ agent-browser wait 700 >/dev/null 2>&1
 check "P6b green box committed over the image" \
   'JSON.stringify((function(){var b=document.querySelector(".hl-box-layer .hl-box"); return {b: !!b, g: b? b.className.indexOf("hl-green")>=0 : false, lab: b? b.getAttribute("aria-label") : ""}})())' \
   "d['b'] and d['g'] and ('Image' in d['lab'] or 'Figure' in d['lab'])"
+
+# ---------- P9: drag-to-move the committed box (owner directive ----------
+# 2026-12-04 follow-up: "i should be able to drag the box also after
+# selection highlight feature updation") ----------
+
+# capture the pre-drag store anchor (block + fractions) for the comparison
+agent-browser eval 'JSON.stringify((function(){var s=JSON.parse(localStorage.getItem("lockin-highlights")||"{}"); var box=null; var by=(s.state&&s.state.byLesson)?s.state.byLesson:{}; Object.keys(by).forEach(function(k){Object.keys(by[k]).forEach(function(id){var h=by[k][id]; if(h.kind==="box") box=h;});}); return {blk: box?box.block:-9, x: box?box.x:-9, y: box?box.y:-9};})())' > "$OUT/p9pre" 2>/dev/null
+PRE_BLK=$(python3 -c "import json; d=json.loads(json.loads(open('$OUT/p9pre').read().strip())); print(d['blk'])" 2>/dev/null)
+PRE_X=$(python3 -c "import json; d=json.loads(json.loads(open('$OUT/p9pre').read().strip())); print(d['x'])" 2>/dev/null)
+PRE_Y=$(python3 -c "import json; d=json.loads(json.loads(open('$OUT/p9pre').read().strip())); print(d['y'])" 2>/dev/null)
+
+# the box-drag helper: synthetic PointerEvents ON the committed box, then
+# the trailing click a real browser fires on the drag's element after an
+# up-on-same-element drag (pointer capture keeps the target) — so the
+# click-suppression path is exercised exactly as a live browser does it
+agent-browser eval 'window.__boxDrag = function(dx, dy) {
+  var b = document.querySelector(".hl-box-layer .hl-box.hl-green");
+  if (!b) return JSON.stringify({err:"no-box"});
+  var root = document.querySelector(".lesson-body");
+  if (!root) return JSON.stringify({err:"no-root"});
+  var r = b.getBoundingClientRect(), rr = root.getBoundingClientRect();
+  var cx = r.left + r.width/2, cy = r.top + r.height/2;
+  function pe(type, x, y) {
+    b.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, pointerId: 7, pointerType: "mouse", button: 0, buttons: type === "pointerup" ? 0 : 1, isPrimary: true }));
+  }
+  pe("pointerdown", cx, cy);
+  for (var m = 1; m <= 12; m++) pe("pointermove", cx + dx*m/12, cy + dy*m/12);
+  pe("pointerup", cx + dx, cy + dy);
+  b.click();
+  return JSON.stringify({left0: Math.round(r.left - rr.left), top0: Math.round(r.top - rr.top), w: Math.round(r.width), h: Math.round(r.height), paneW: Math.round(rr.width), paneH: Math.round(rr.height)});
+}; "drag-helper-ready"' >/dev/null 2>&1
+
+# ---------- P9a: the move-drag dispatched (+110, +150) ----------
+agent-browser eval 'window.__boxDrag(110, 150)' > "$OUT/p9a" 2>/dev/null
+if grep -q left0 "$OUT/p9a"; then pass "P9a move-drag dispatched on the committed box"; else fail "P9a drag dispatch ($(cat "$OUT/p9a"))"; fi
+agent-browser wait 700 >/dev/null 2>&1
+
+# ---------- P9b: the box rides the drag — clamped position, ±3 px ----------
+EXP_LT=$(python3 -c "
+import json
+d = json.loads(json.loads(open('$OUT/p9a').read().strip()))
+def clamp(v, m): return max(0, min(v, max(0, m)))
+print(round(clamp(d['left0']+110, d['paneW']-d['w'])), round(clamp(d['top0']+150, d['paneH']-d['h'])))" 2>/dev/null)
+EXP_L=$(echo "$EXP_LT" | cut -d' ' -f1)
+EXP_T=$(echo "$EXP_LT" | cut -d' ' -f2)
+check "P9b box moved to the dragged position (clamped, ±3px)" \
+  'JSON.stringify((function(){var b=document.querySelector(".hl-box-layer .hl-box.hl-green"); var root=document.querySelector(".lesson-body"); if(!b||!root) return {left:-999,top:-999}; var r=b.getBoundingClientRect(), rr=root.getBoundingClientRect(); return {left: Math.round(r.left-rr.left), top: Math.round(r.top-rr.top)};})())' \
+  "abs(d['left'] - $EXP_L) <= 3 and abs(d['top'] - $EXP_T) <= 3"
+
+# ---------- P9c: the store re-anchored (block and/or fractions moved) ----------
+check "P9c store re-anchored by the drag (block/x/y/label)" \
+  'JSON.stringify((function(){var s=JSON.parse(localStorage.getItem("lockin-highlights")||"{}"); var box=null; var by=(s.state&&s.state.byLesson)?s.state.byLesson:{}; Object.keys(by).forEach(function(k){Object.keys(by[k]).forEach(function(id){var h=by[k][id]; if(h.kind==="box") box=h;});}); return {blk: box?box.block:-9, x: box?box.x:-9, y: box?box.y:-9, lab: box?(box.label||""):"none"};})())' \
+  "(d['blk'] != $PRE_BLK or abs(d['x'] - $PRE_X) > 0.001 or abs(d['y'] - $PRE_Y) > 0.001) and len(d['lab']) > 0"
+
+# ---------- P9d: the trailing click after a drag opens NO popover ----------
+check "P9d trailing click after a drag suppressed (no popover)" \
+  'JSON.stringify({p: !!document.querySelector(".hl-popover")})' \
+  "not d['p']"
+
+# ---------- P9e: a clean click still opens the popover ----------
+agent-browser eval 'var b=document.querySelector(".hl-box-layer .hl-box.hl-green"); if(b){b.scrollIntoView({block:"center",behavior:"instant"}); b.click(); "clicked"} else "no-box"' >/dev/null 2>&1
+agent-browser wait 600 >/dev/null 2>&1
+check "P9e clean click still opens the box popover" \
+  'JSON.stringify((function(){var p=document.querySelector(".hl-popover"); return {p: !!p, h: p? p.textContent.indexOf("Box highlight")>=0 : false}})())' \
+  "d['p'] and d['h']"
+agent-browser eval 'document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true})); "escaped"' >/dev/null 2>&1
+agent-browser wait 300 >/dev/null 2>&1
+
+# ---------- P9f: a far drag clamps the box inside the pane ----------
+agent-browser eval 'window.__boxDrag(2000, 2000)' > "$OUT/p9f" 2>/dev/null
+if grep -q left0 "$OUT/p9f"; then pass "P9f far drag dispatched"; else fail "P9f far drag dispatch ($(cat "$OUT/p9f"))"; fi
+agent-browser wait 700 >/dev/null 2>&1
+check "P9f far drag clamps the box inside the pane" \
+  'JSON.stringify((function(){var b=document.querySelector(".hl-box-layer .hl-box.hl-green"); var root=document.querySelector(".lesson-body"); if(!b||!root) return {ok:false}; var r=b.getBoundingClientRect(), rr=root.getBoundingClientRect(); var left=r.left-rr.left, top=r.top-rr.top; return {ok: left>=-2 && top>=-2 && left+r.width<=rr.width+2 && top+r.height<=rr.height+2, left: Math.round(left), top: Math.round(top)};})())' \
+  "d['ok']"
+
+# stash the moved position for the persistence comparison
+agent-browser eval 'JSON.stringify((function(){var b=document.querySelector(".hl-box-layer .hl-box.hl-green"); var root=document.querySelector(".lesson-body"); var r=b.getBoundingClientRect(), rr=root.getBoundingClientRect(); return {left: Math.round(r.left-rr.left), top: Math.round(r.top-rr.top)};})())' > "$OUT/p9final" 2>/dev/null
+FIN_LT=$(python3 -c "import json; d=json.loads(json.loads(open('$OUT/p9final').read().strip())); print(d['left'], d['top'])" 2>/dev/null)
+FIN_L=$(echo "$FIN_LT" | cut -d' ' -f1)
+FIN_T=$(echo "$FIN_LT" | cut -d' ' -f2)
+
+# ---------- P9g: reload → the MOVED box persists at its new position ----------
+agent-browser open "$BASE" >/dev/null 2>&1 || true
+agent-browser wait --load networkidle >/dev/null 2>&1 || true
+HYD=""
+for i in $(seq 1 20); do
+  HYD=$(agent-browser eval 'document.querySelectorAll(".hl-box-layer .hl-box.hl-green").length' 2>/dev/null | python3 -c "import sys; s=sys.stdin.read().strip(); s=s.strip('\"'); print(s)" 2>/dev/null)
+  [ "$HYD" = "1" ] && break
+  agent-browser wait 1000 >/dev/null 2>&1
+done
+agent-browser eval 'if(!window.__e2eTrap){window.__e2eErrors=window.__e2eErrors||[];window.__e2eTrap=1;var _ce=console.error;console.error=function(){window.__e2eErrors.push([].slice.call(arguments).join(" "));_ce.apply(console,arguments)};}; "trap3"' >/dev/null 2>&1
+check "P9g moved box persists at its new position after reload" \
+  'JSON.stringify((function(){var b=document.querySelector(".hl-box-layer .hl-box.hl-green"); var root=document.querySelector(".lesson-body"); if(!b||!root) return {left:-999,top:-999}; var r=b.getBoundingClientRect(), rr=root.getBoundingClientRect(); return {left: Math.round(r.left-rr.left), top: Math.round(r.top-rr.top)};})())' \
+  "abs(d['left'] - $FIN_L) <= 5 and abs(d['top'] - $FIN_T) <= 5"
 
 # ---------- P7: text highlighter regression (double-tap-drag world) ----------
 agent-browser eval '

@@ -521,15 +521,20 @@ mark.hl-flash {
   z-index: 5;
 }
 
-/* a committed box highlight — translucent ink over whatever was framed */
+/* a committed box highlight — translucent ink over whatever was framed;
+ * grab cursor: the box is draggable (owner 2026-12-04 follow-up), while a
+ * plain click still opens the recolour/note/erase popover */
 .hl-box {
   position: absolute;
   pointer-events: auto;
   border-radius: 4px;
   border: 1px solid oklch(0 0 0 / 0.16);
   box-sizing: border-box;
-  cursor: pointer;
+  cursor: grab;
   transition: box-shadow 0.15s ease;
+}
+.hl-box:active {
+  cursor: grabbing;
 }
 .hl-box:hover {
   box-shadow: 0 0 0 2px oklch(0 0 0 / 0.25), 0 2px 10px oklch(0 0 0 / 0.12);
@@ -539,6 +544,18 @@ mark.hl-flash {
 }
 .dark .hl-box:hover {
   box-shadow: 0 0 0 2px oklch(1 0 0 / 0.3), 0 2px 10px oklch(0 0 0 / 0.4);
+}
+
+/* the box currently riding the pointer in a move-drag: lifted above the
+ * others (and the draw draft), a firm ring so the target reads clearly */
+.hl-box.hl-box-dragging {
+  cursor: grabbing;
+  z-index: 7;
+  box-shadow: 0 0 0 2.5px oklch(0 0 0 / 0.42), 0 10px 26px oklch(0 0 0 / 0.28);
+  transition: none; /* the box must track the pointer 1:1, no easing lag */
+}
+.dark .hl-box.hl-box-dragging {
+  box-shadow: 0 0 0 2.5px oklch(1 0 0 / 0.5), 0 10px 26px oklch(0 0 0 / 0.5);
 }
 
 .hl-box.hl-yellow { background: oklch(0.87 0.16 92 / 0.42); }
@@ -575,9 +592,12 @@ mark.hl-flash {
   animation: hl-flash-kf 1.2s ease-out 2;
 }
 
-/* while a box is being drawn: no text selection fighting the drag */
+/* while a box is being drawn OR moved: no text selection fighting the
+ * drag (the moving variant — owner directive 2026-12-04 follow-up) */
 .lesson-body.hl-box-drawing,
-.lesson-body.hl-box-drawing * {
+.lesson-body.hl-box-drawing *,
+.lesson-body.hl-box-moving,
+.lesson-body.hl-box-moving * {
   user-select: none !important;
   -webkit-user-select: none !important;
 }

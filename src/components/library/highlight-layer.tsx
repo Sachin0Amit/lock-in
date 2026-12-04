@@ -17,6 +17,13 @@
  *    the box lands in the same panel with the same notes and persistence.
  *    Geometry, not text — the complement to the double-tap-and-drag text
  *    highlighter, covering everything text selection cannot reach.
+ *  - DRAG a committed box to MOVE it (owner directive 2026-12-04, the
+ *    follow-up: “i should be able to drag the box also after selection
+ *    highlight feature updation”): press on the box and move — past 6 px
+ *    of travel it rides the pointer (clamped to the reading pane) and on
+ *    release re-anchors to the block under its centre, exactly the
+ *    anchoring a fresh draw gets; label and panel row follow. A press
+ *    without movement stays a click → the popover.
  *  - click an existing highlight (mark or box) → recolour it, attach/edit a
  *    private note, copy the quote (text only), or erase it
  *  - the footer "Highlights" panel lists every highlight of the lesson with
@@ -169,6 +176,7 @@ export function HighlighterLayer({
   const add = useHighlightStore((s) => s.add)
   const remove = useHighlightStore((s) => s.remove)
   const setColor = useHighlightStore((s) => s.setColor)
+  const moveBox = useHighlightStore((s) => s.moveBox)
   const hls = useHighlightStore((s) => lessonHighlights(s, lessonId))
   const list = useMemo(() => Object.values(hls), [hls])
 
@@ -200,6 +208,39 @@ export function HighlighterLayer({
   const tapsRef = useRef<{ t: number; x: number; y: number }[]>([])
   /** armed by a triple tap: {start point, drawing?, pointerId} */
   const armRef = useRef<{ x: number; y: number; drawing: boolean; pointerId: number } | null>(null)
+
+  /* ---- drag-to-move a committed box (owner directive 2026-12-04, the
+   * follow-up: “i should be able to drag the box also after selection
+   * highlight feature updation”). Pointer-down on a committed box arms a
+   * move gesture; ≥6 px of travel engages it (below that it is a click →
+   * the popover). The box then rides the pointer, clamped to the pane, and
+   * pointer-up re-anchors it to the block under its centre — the same
+   * anchoring a fresh draw receives. */
+  /** the live move-drag, in pane-relative pixels (renders as an override) */
+  const [boxDrag, setBoxDrag] = useState<{
+    id: string
+    left: number
+    top: number
+    width: number
+    height: number
+  } | null>(null)
+  /** the armed gesture — a stable mutable object shared with the window
+   *  listeners (moved/cur* update as the drag runs) */
+  const boxDragRef = useRef<{
+    id: string
+    pointerId: number
+    startX: number
+    startY: number
+    left: number
+    top: number
+    width: number
+    height: number
+    moved: boolean
+    cleanup: () => void
+  } | null>(null)
+  /** when the last drag ended — the click a browser fires right after a
+   *  drag must not pop the popover */
+  const lastBoxDragEndRef = useRef(0)
 
   const boxes = useMemo(() => list.filter(isBox), [list])
 
@@ -314,6 +355,10 @@ export function HighlighterLayer({
     const onPointerDown = (e: PointerEvent) => {
       setBoxPalette((p) => (p ? null : p))
       if (armRef.current) return // second finger while armed — ignored
+      /* a press on a committed box is a move-drag or a click — it must
+       * never count toward a triple-tap draw (a quick third box-drag would
+       * otherwise start laying a fresh draft mid-move) */
+      if (e.target instanceof Element && e.target.closest('.hl-box')) return
       if (e.pointerType === 'mouse' && e.button !== 0) return
       const now = performance.now()
       const taps = tapsRef.current
@@ -355,9 +400,10 @@ export function HighlighterLayer({
     }
 
     /* pointer events cannot stop touch scrolling — a non-passive touchmove
-     * listener does, only while the box drag is live */
+     * listener does, only while a drag (draw or box-move) is live */
     const onTouchMove = (e: TouchEvent) => {
-      if (armRef.current?.drawing && e.cancelable) e.preventDefault()
+      if ((armRef.current?.drawing || boxDragRef.current?.moved) && e.cancelable)
+        e.preventDefault()
     }
 
     const onPointerUp = (e: PointerEvent) => {
@@ -592,6 +638,114 @@ export function HighlighterLayer({
     [add, lessonId, boxPalette],
   )
 
+  /* ---- drag-to-move a committed box: arm on pointer-down, engage past
+   * 6 px of travel, commit on pointer-up by re-anchoring to the block
+   * under the box's centre (the anchoring a fresh draw gets). Listeners
+   * ride the WINDOW — pointer capture is best-effort, and a drag that
+   * leaves the box (or the pane) must keep tracking. */
+  const beginBoxDrag = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>, id: string) => {
+      if (boxDragRef.current) return // one drag at a time
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      const root = rootRef.current
+      const p = boxPos[id]
+      if (!root || !p) return
+      const DRAG_MIN = 6
+      const drag = {
+        id,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        left: p.left,
+        top: p.top,
+        width: p.width,
+        height: p.height,
+        moved: false,
+        cleanup: () => {},
+      }
+      const clamp = (v: number, max: number) => Math.max(0, Math.min(v, Math.max(0, max)))
+      const onMove = (ev: PointerEvent) => {
+        if (ev.pointerId !== drag.pointerId) return
+        const dx = ev.clientX - drag.startX
+        const dy = ev.clientY - drag.startY
+        if (!drag.moved) {
+          if (Math.hypot(dx, dy) < DRAG_MIN) return
+          drag.moved = true
+          window.getSelection()?.removeAllRanges()
+          root.classList.add('hl-box-moving')
+          setPopover(null)
+          setBoxPalette(null)
+        }
+        if (ev.cancelable) ev.preventDefault()
+        const rr = root.getBoundingClientRect()
+        setBoxDrag({
+          id,
+          left: clamp(drag.left + dx, rr.width - drag.width),
+          top: clamp(drag.top + dy, rr.height - drag.height),
+          width: drag.width,
+          height: drag.height,
+        })
+      }
+      const finish = (ev: PointerEvent) => {
+        if (ev.pointerId !== drag.pointerId) return
+        detach()
+        lastBoxDragEndRef.current = performance.now()
+        if (!drag.moved) return // a press without travel — the click opens the popover
+        /* commit: re-anchor to the block under the box's centre, the
+         * geometry recomputed from the release position (clamped) */
+        setBoxDrag(null)
+        const rr = root.getBoundingClientRect()
+        const dx = ev.clientX - drag.startX
+        const dy = ev.clientY - drag.startY
+        const left = clamp(drag.left + dx, rr.width - drag.width)
+        const top = clamp(drag.top + dy, rr.height - drag.height)
+        const hit = blockAt(root, rr.left + left + drag.width / 2, rr.top + top + drag.height / 2)
+        if (!hit) return // no block to anchor to — the store keeps the old anchor
+        const br = hit.el.getBoundingClientRect()
+        moveBox(id, {
+          block: hit.index,
+          x: (rr.left + left - br.left) / Math.max(1, br.width),
+          y: (rr.top + top - br.top) / Math.max(1, br.height),
+          w: drag.width / Math.max(1, br.width),
+          h: drag.height / Math.max(1, br.height),
+          label: blockLabel(hit.el),
+        })
+      }
+      const onCancel = (ev: PointerEvent) => {
+        if (ev.pointerId !== drag.pointerId) return
+        detach()
+        setBoxDrag(null) // the browser claimed the gesture — box stays put
+      }
+      const detach = () => {
+        window.removeEventListener('pointermove', onMove)
+        window.removeEventListener('pointerup', finish)
+        window.removeEventListener('pointercancel', onCancel)
+        root.classList.remove('hl-box-moving')
+        boxDragRef.current = null
+      }
+      drag.cleanup = detach
+      boxDragRef.current = drag
+      window.addEventListener('pointermove', onMove)
+      window.addEventListener('pointerup', finish)
+      window.addEventListener('pointercancel', onCancel)
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId)
+      } catch {
+        /* capture is best-effort — the window listeners do the work */
+      }
+    },
+    [boxPos, moveBox, rootRef],
+  )
+
+  /* a drag left live by an unmount (navigating mid-drag) must not leak
+   * its window listeners or the pane's moving class */
+  useEffect(
+    () => () => {
+      boxDragRef.current?.cleanup()
+    },
+    [],
+  )
+
   /* undo — erase every highlight the current selection sits on, straight
    * from the colour palette (the owner's “undo the selected highlight”) */
   const undoSelection = useCallback(() => {
@@ -620,18 +774,24 @@ export function HighlighterLayer({
             {boxes.map((b) => {
               const p = boxPos[b.id]
               if (!p) return null
+              const drag = boxDrag?.id === b.id ? boxDrag : null
+              const d = drag ?? p
               return (
                 <div
                   key={b.id}
-                  className={`hl-box hl-${b.color}`}
+                  className={`hl-box hl-${b.color}${drag ? ' hl-box-dragging' : ''}`}
                   data-hl-box-id={b.id}
                   role="button"
                   tabIndex={0}
                   aria-label={`Box highlight: ${b.label}`}
-                  title={`${b.label} — click to recolour, note or erase`}
-                  style={{ left: p.left, top: p.top, width: p.width, height: p.height }}
+                  title={`${b.label} — drag to move; click to recolour, note or erase`}
+                  style={{ left: d.left, top: d.top, width: d.width, height: d.height }}
+                  onPointerDown={(e) => beginBoxDrag(e, b.id)}
                   onClick={(e) => {
                     e.stopPropagation()
+                    /* the click a browser fires right after a move-drag
+                     * must not pop the popover — the drag was the intent */
+                    if (performance.now() - lastBoxDragEndRef.current < 400) return
                     const sel = window.getSelection()
                     if (sel && !sel.isCollapsed) return // user is selecting
                     const r = e.currentTarget.getBoundingClientRect()

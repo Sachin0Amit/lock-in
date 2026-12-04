@@ -256,7 +256,8 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               (owner directive 2026-11-11); the pane also hosts the box
               highlighter's translucent overlay — triple-tap-and-drag lays a
               rectangle over anything, prose/figures/images alike (owner
-              directive 2026-12-04) */}
+              directive 2026-12-04), and a committed box DRAGS to move (the
+              2026-12-04 follow-up) */}
           <div
             ref={bodyRef}
             className="lesson-body font-reading"
