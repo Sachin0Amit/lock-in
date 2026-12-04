@@ -1619,7 +1619,7 @@ function cf17VoltageLandscapeSvg(): string {
   s.push(`<rect x="255" y="373" width="12" height="12" fill="${muted}" fill-opacity="0.10" stroke="${muted}" stroke-opacity="0.5"/>`)
   s.push(`<text x="273" y="383" font-size="12" fill="${muted}">indeterminate zone</text>`)
   s.push(`<rect x="405" y="373" width="12" height="12" fill="${ok}" fill-opacity="0.12" stroke="${ok}" stroke-opacity="0.5"/>`)
-  s.push(`<text x="423" y="383" font-size="12" fill="${muted}">input HIGH zone</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="423" y="383" font-size="12" fill="${muted}">input HIGH zone</text>`)
   s.push(`<line x1="520" y1="379" x2="540" y2="379" stroke="${ok}" stroke-width="2"/>`)
   s.push(`<text x="546" y="383" font-size="12" fill="${muted}">output guarantee</text>`)
   s.push('</svg>')
@@ -1777,7 +1777,7 @@ function cf17ClockChainSvg(): string {
   s.push(`<path d="${d}" fill="none" stroke="${accent2}" stroke-width="2"/>`)
   s.push(`<circle cx="572" cy="260" r="3" fill="${accent2}"/>`)
   s.push(`<line x1="572" y1="260" x2="628" y2="260" stroke="${accent2}" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 3"/>`)
-  s.push(`<text x="628" y="254" font-size="12.5" fill="${accent2}" text-anchor="end" font-weight="bold">96 ns after 12 gates</text>`)
+  s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="628" y="254" font-size="12.5" fill="${accent2}" text-anchor="end" font-weight="bold">96 ns after 12 gates</text>`)
 
   /* delay axis */
   s.push(`<line x1="80" y1="330" x2="630" y2="330" stroke="${muted}" stroke-width="1.5"/>`)
@@ -2133,7 +2133,7 @@ function cf11AdcSvg(): string {
   <rect x="320.5" y="206" width="10" height="13.5" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3 2"/>
   <circle cx="325.5" cy="213.3" r="4.5" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
   <line x1="328" y1="219.5" x2="333" y2="226" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3 2"/>
-  <text x="334" y="231" font-size="13" fill="#1e293b">2.500 V → code 128</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="334" y="231" font-size="13" fill="#1e293b">2.500 V → code 128</text>
   <rect x="95" y="75" width="210" height="115" rx="6" fill="none" stroke="#64748b" stroke-width="1"/>
   <text x="200" y="92" text-anchor="middle" font-size="12" fill="#64748b">near mid-scale</text>
   <line x1="125" y1="170" x2="125" y2="100" stroke="#1e293b" stroke-width="1"/>
@@ -2143,7 +2143,7 @@ function cf11AdcSvg(): string {
   <text x="121" y="118" text-anchor="end" font-size="12" fill="#64748b">128</text>
   <text x="213" y="166" text-anchor="middle" font-size="12" fill="#1e293b">2.500 V</text>
   <line x1="213" y1="170" x2="213" y2="173" stroke="#1e293b" stroke-width="1"/>
-  <text x="200" y="184" text-anchor="middle" font-size="12" fill="#1e293b">1 step = 19.531 mV</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="184" text-anchor="middle" font-size="12" fill="#1e293b">1 step = 19.531 mV</text>
 </svg>`
 }
 
