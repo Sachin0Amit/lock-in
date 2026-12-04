@@ -78,15 +78,15 @@ export function dld41PipelineSvg(): string {
     ['4', 1, 0, false], ['5', 1, 1, true], ['7', 1, 2, true], ['6', 1, 3, true],
   ]
   cells.forEach((c) => {
-    const x = 352 + c[2] * 24
+    const x = 366 + c[2] * 24
     const y = 74 + c[1] * 24
     if (c[3]) panels += `<rect x="${x}" y="${y}" width="24" height="24" fill="${success}" fill-opacity="0.16"></rect>`
     panels += `<rect x="${x}" y="${y}" width="24" height="24" fill="none" stroke="${muted}" stroke-width="1"></rect>`
     panels += `<text x="${x + 12}" y="${y + 16}" font-size="10.5" fill="${c[3] ? ink : muted}" text-anchor="middle" ${halo}>${c[0]}</text>`
   })
-  panels += `<text x="376" y="70" font-size="9.5" fill="${muted}" text-anchor="middle" ${halo}>00 01 11 10</text>`
-  panels += `<text x="344" y="90" font-size="9.5" fill="${muted}" text-anchor="end" ${halo}>a=0</text>`
-  panels += `<text x="344" y="114" font-size="9.5" fill="${muted}" text-anchor="end" ${halo}>a=1</text>`
+  panels += `<text x="390" y="70" font-size="9.5" fill="${muted}" text-anchor="middle" ${halo}>00 01 11 10</text>`
+  panels += `<text x="360" y="90" font-size="9.5" fill="${muted}" text-anchor="end" ${halo}>a=0</text>`
+  panels += `<text x="360" y="114" font-size="9.5" fill="${muted}" text-anchor="end" ${halo}>a=1</text>`
   panels += `<text x="400" y="140" font-size="10.5" fill="${ink}" text-anchor="middle" ${halo}>three pairs:</text>`
   panels += `<text x="400" y="158" font-size="10.5" fill="${ink}" text-anchor="middle" ${halo}>ab · ac · bc</text>`
   panels += `<text x="400" y="182" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>12 literals → 6</text>`
@@ -188,7 +188,7 @@ export function dld41AnalysisSvg(): string {
   g += `<line x1="24" y1="60" x2="24" y2="140" stroke="${ink}" stroke-width="1.2"></line>`
   g += `<path d="M 86 53 h 14 a 12 12 0 0 1 0 24 h -14 z" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1.4"></path>`
   g += `<line x1="78" y1="74" x2="86" y2="74" stroke="${ink}" stroke-width="1.2"></line>`
-  g += `<text x="84" y="45" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>g1 = a′b</text>`
+  g += `<text x="70" y="45" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>g1 = a′b</text>`
   g += `<path d="M 86 107 h 14 a 12 12 0 0 1 0 24 h -14 z" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1.4"></path>`
   g += `<line x1="78" y1="128" x2="86" y2="128" stroke="${ink}" stroke-width="1.2"></line>`
   g += `<text x="93" y="99" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>g2 = ab′</text>`
@@ -197,7 +197,7 @@ export function dld41AnalysisSvg(): string {
   g += `<line x1="114" y1="119" x2="130" y2="119" stroke="${ink}" stroke-width="1.2"></line>`
   g += `<path d="M 130 58 q 20 24 0 48 q 26 0 34 -24 q -8 -24 -34 -24 z" fill="${warn}" fill-opacity="0.12" stroke="${warn}" stroke-width="1.4"></path>`
   g += `<line x1="164" y1="82" x2="186" y2="82" stroke="${ink}" stroke-width="1.2"></line>`
-  g += `<text x="147" y="44" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>g3 = g1 + g2</text>`
+  g += `<text x="155" y="44" font-size="10.5" fill="${muted}" text-anchor="middle" ${halo}>g3 = g1 + g2</text>`
   // OR2 = a + b (bottom rail)
   g += `<line x1="24" y1="60" x2="24" y2="188" stroke="${ink}" stroke-width="1.2"></line>`
   g += `<line x1="24" y1="140" x2="24" y2="188" stroke="${ink}" stroke-width="1.2"></line>`
@@ -1162,25 +1162,25 @@ export function dld42TwosCompSvg(): string {
 export function dld42CensusSvg(): string {
   const p: string[] = []
   p.push(`<svg viewBox="0 0 640 300" role="img" aria-label="Bar chart of the gate census: the XOR form spends 2 XOR, 2 AND and 1 OR gates against the SOP form's 7 AND and 2 OR gates">`)
-  p.push(d42T(320, 24, 'the same eight rows, two price tags — 5 gates vs 9', d42Ink, 13, 700))
-  p.push(`<rect x="150" y="40" width="12" height="12" fill="${d42Accent}" fill-opacity="0.18" stroke="${d42Accent}" stroke-width="1.4"/>`)
-  p.push(d42T(168, 50, 'XOR form: 2 XOR + 2 AND + 1 OR = 5 gates', d42Ink, 11.5))
-  p.push(`<rect x="150" y="58" width="12" height="12" fill="${d42Warn}" fill-opacity="0.18" stroke="${d42Warn}" stroke-width="1.4"/>`)
-  p.push(d42T(168, 68, 'SOP form: 7 AND + 2 OR = 9 gates', d42Ink, 11.5))
+  p.push(d42T(320, 20, 'the same eight rows, two price tags — 5 gates vs 9', d42Ink, 13, 700))
+  p.push(`<rect x="150" y="30" width="12" height="12" fill="${d42Accent}" fill-opacity="0.18" stroke="${d42Accent}" stroke-width="1.4"/>`)
+  p.push(d42T(168, 40, 'XOR form: 2 XOR + 2 AND + 1 OR = 5 gates', d42Ink, 11.5, 400, 'start'))
+  p.push(`<rect x="150" y="48" width="12" height="12" fill="${d42Warn}" fill-opacity="0.18" stroke="${d42Warn}" stroke-width="1.4"/>`)
+  p.push(d42T(168, 58, 'SOP form: 7 AND + 2 OR = 9 gates', d42Ink, 11.5, 400, 'start'))
   const rows: Array<{ label: string; cy: number; xorCount: number; sopCount: number }> = [
-    { label: 'XOR gates', cy: 115, xorCount: 2, sopCount: 0 },
-    { label: 'AND gates', cy: 170, xorCount: 2, sopCount: 7 },
-    { label: 'OR gates', cy: 225, xorCount: 1, sopCount: 2 },
+    { label: 'XOR gates', cy: 116, xorCount: 2, sopCount: 0 },
+    { label: 'AND gates', cy: 172, xorCount: 2, sopCount: 7 },
+    { label: 'OR gates', cy: 228, xorCount: 1, sopCount: 2 },
   ]
   rows.forEach((r) => {
     p.push(d42T(170, r.cy + 4, r.label, d42Ink, 12, 400, 'end'))
     p.push(`<rect x="180" y="${r.cy - 23}" width="${r.xorCount * 38}" height="20" fill="${d42Accent}" fill-opacity="0.18" stroke="${d42Accent}" stroke-width="1.4"/>`)
-    p.push(d42T(180 + r.xorCount * 38 + 10, r.cy - 8, String(r.xorCount), d42Accent, 12, 700, 'start', true))
+    p.push(d42T(180 + r.xorCount * 38 + 14, r.cy - 8, String(r.xorCount), d42Accent, 12, 700, 'start', true))
     if (r.sopCount > 0) {
       p.push(`<rect x="180" y="${r.cy + 3}" width="${r.sopCount * 38}" height="20" fill="${d42Warn}" fill-opacity="0.18" stroke="${d42Warn}" stroke-width="1.4"/>`)
-      p.push(d42T(180 + r.sopCount * 38 + 10, r.cy + 18, String(r.sopCount), d42Warn, 12, 700, 'start', true))
+      p.push(d42T(180 + r.sopCount * 38 + 14, r.cy + 18, String(r.sopCount), d42Warn, 12, 700, 'start', true))
     } else {
-      p.push(d42T(192, r.cy + 18, '0', d42Warn, 12, 700, 'start', true))
+      p.push(d42T(196, r.cy + 18, 'SOP: none', d42Muted, 11, 400, 'start', true))
     }
   })
   p.push(d42T(320, 268, 'the SOP form pays 4×3-input AND for S = Σ(1,2,4,7)', d42Muted, 11.5))
@@ -1995,15 +1995,15 @@ export function dld43RestoreFlowSvg(): string {
   g += `<rect x="44" y="208" width="176" height="32" rx="6" fill="#d97706" fill-opacity="0.10" stroke="#d97706" stroke-width="1.4"/>`
   g += `<text x="132" y="222" font-size="12.5" fill="#1e293b" text-anchor="middle" ${halo}>restore R ← R + D</text>`
   g += `<text x="132" y="236" font-size="12.5" font-weight="700" fill="#d97706" text-anchor="middle" ${halo}>q ← 0</text>`
-  g += `<line x1="247" y1="184" x2="247" y2="250" stroke="#1e293b" stroke-width="1.4"/>`
-  g += `<line x1="132" y1="240" x2="132" y2="250" stroke="#1e293b" stroke-width="1.4"/>`
-  g += `<path d="M 247 250 L 32 250 L 32 78 L 42 78" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#dld43arrI)"/>`
-  g += `<circle cx="247" cy="250" r="2.5" fill="#1e293b"/>`
-  g += `<circle cx="132" cy="250" r="2.5" fill="#1e293b"/>`
+  g += `<line x1="247" y1="184" x2="247" y2="246" stroke="#1e293b" stroke-width="1.4"/>`
+  g += `<line x1="132" y1="240" x2="132" y2="246" stroke="#1e293b" stroke-width="1.4"/>`
+  g += `<path d="M 247 246 L 32 246 L 32 78 L 42 78" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#dld43arrI)"/>`
+  g += `<circle cx="247" cy="246" r="2.5" fill="#1e293b"/>`
+  g += `<circle cx="132" cy="246" r="2.5" fill="#1e293b"/>`
   g += `<text x="22" y="164" font-size="12" fill="#64748b" text-anchor="middle" transform="rotate(-90 22 164)" ${halo}>loop ×4 — one pass per quotient bit</text>`
-  g += `<line x1="190" y1="250" x2="190" y2="262" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#dld43arrG)"/>`
-  g += `<circle cx="190" cy="250" r="2.5" fill="#059669"/>`
-  g += `<text x="198" y="258" font-size="12" fill="#059669" text-anchor="start" ${halo}>after the 4th pass</text>`
+  g += `<line x1="190" y1="246" x2="190" y2="262" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#dld43arrG)"/>`
+  g += `<circle cx="190" cy="246" r="2.5" fill="#059669"/>`
+  g += `<text x="198" y="261" font-size="12" fill="#059669" text-anchor="start" ${halo}>after the 4th pass</text>`
   g += `<rect x="36" y="264" width="268" height="40" rx="8" fill="#059669" fill-opacity="0.10" stroke="#059669" stroke-width="1.4"/>`
   g += `<text x="170" y="281" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle" ${halo}>after 4 cycles:</text>`
   g += `<text x="170" y="297" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle" ${halo}>quotient Q = 0011 (3) · R = 0001 (1)</text>`
@@ -2209,9 +2209,9 @@ export const blocks43a: Block[] = [
       { term: "microoperation", def: "A basic register transfer — move, complement, increment, add, shift — that a machine performs in one clocked step. Multiply and divide are sequences of these, not members of the basic list." },
       { term: "partial product", def: "The multiplicand scaled by one multiplier bit — either $B$ or $0$ — placed at that bit's weight. A four-bit multiplier contributes four partial products." },
       { term: "shift-and-add", def: "The register discipline that multiplies by testing multiplier bits one at a time, adding a gated copy of the multiplicand, and shifting; division's mirror discipline is shift, trial-subtract, restore." },
-      { term: "accumulator ($A$)", def: "The upper half of the double register $[A \\,|\\, Q]$; it collects the running sum during multiplication and carries the remainder during division." },
+      { term: "accumulator (A)", def: "The upper half of the double register $[A \\,|\\, Q]$; it collects the running sum during multiplication and carries the remainder during division." },
       { term: "arithmetic shift", def: "A shift that preserves sign: a right shift repeats the register's most significant bit, so a negative pattern stays negative as it slides. Every Booth cycle ends with one." },
-      { term: "the latch $Q_{-1}$", def: "A one-bit register sitting logically to the right of $Q$'s least significant bit, initialized to 0; Booth's control reads it together with $Q_0$ as a pair." },
+      { term: "the latch Q₋₁", def: "A one-bit register sitting logically to the right of $Q$'s least significant bit, initialized to 0; Booth's control reads it together with $Q_0$ as a pair." },
       { term: "restoring division", def: "Division by trial subtract: if a subtract would drive the remainder negative, the machine adds the divisor back — restores — and writes quotient bit 0." },
       { term: "carry-save adder", def: "A tree of full adders that compresses several rows of bits into two rows without propagating carries along the word — the array multiplier's middle layer." },
     ],
@@ -2898,9 +2898,9 @@ export function dld44ForwardMapsSvg(): string {
 export function dld44NandPanelSvg(): string {
   const p: string[] = []
   p.push(dld44T(280, 20, 'The NAND transformation of F = (A + B′)(C + D) + AC′', '#1e293b', 13.5, 700))
-  p.push(dld44T(280, 38, 'wire-for-wire — census 7 → 9 → 5, engine-equal on all 16 rows', '#64748b', 11))
+  p.push(dld44T(280, 35, 'wire-for-wire — census 7 → 9 → 5, engine-equal on all 16 rows', '#64748b', 11))
   // ---------- panel A: AND-OR-NOT, 7 gates ----------
-  p.push(dld44T(36, 64, 'AND-OR-NOT — 2 OR + 2 AND + 1 OR + 2 NOT = 7 gates', '#2563eb', 12, 600, 'start'))
+  p.push(dld44T(36, 53, 'AND-OR-NOT — 2 OR + 2 AND + 1 OR + 2 NOT = 7 gates', '#2563eb', 12, 600, 'start'))
   p.push(dld44T(36, 84, 'A', '#1e293b', 12.5, 600, 'end'))
   p.push(dld44T(36, 112, 'B', '#1e293b', 12.5, 600, 'end'))
   p.push(dld44T(36, 154, 'C', '#1e293b', 12.5, 600, 'end'))

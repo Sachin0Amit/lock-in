@@ -149,6 +149,16 @@ export const blocks51c: Block[] = [
   { kind: 'para', text: 'The simple encoder carries two honest defects, and both matter more than they look. First, the all-zeros ambiguity: when NO input is high the output is $000$, exactly what $D_0$ alone produces — so the output cannot distinguish "input zero" from "no input at all". Second, the one-hot assumption: the circuit has meaning only when exactly one input is high; with two inputs high at once (say $D_2$ and $D_5$), the OR equations just OR the bits together and the output $101$ is not the encoding of anything anyone asked for. Eight inputs mean $2^8 = 256$ possible input patterns, and only eight of them are meaningful — 248 don\'t-cares, a far worse ratio than the BCD decoder\'s six.' },
   { kind: 'para', text: 'The **priority encoder** repairs both defects at once. It accepts the messy reality that several inputs may be high and encodes the HIGHEST-PRIORITY one — the highest-indexed high input — and it adds a valid bit $V$ that is 1 exactly when any input is high, killing the all-zeros ambiguity. Our 4-to-2 version, engine-verified on all 16 input rows: $x_1 = D_2 + D_3$ (the high output bit fires for indices 2 and 3), $x_0 = D_3 + D_1 \\cdot D_2′$ (the low bit fires on index 3, or on index 1 when $D_2$ is silent — because $D_2$ would out-prioritize $D_1$), and $V = D_0 + D_1 + D_2 + D_3$. Witness row: $D_2$ and $D_0$ high together → output $10$, index 2 — $D_2$ wins, $D_0$ is swallowed, and the OR equations deliver exactly that.' },
   { kind: 'figure', caption: 'The 4-to-2 priority encoder with valid bit: x₁ = D2+D3, x₀ = D3 + D1·D2′, V = D0+D1+D2+D3. The annotated witness shows D2 beating D0. Engine-verified on all 16 input rows.', svg: dld51PriorityEncSvg() },
+  { kind: 'heading', text: 'Deriving the priority equations, not just stating them' },
+  { kind: 'para', text: 'The equations above deserve their derivation, because the derivation is where priority actually lives. Start with the semantics, stated as a definition rather than a table: the priority encoder reports the INDEX of the highest high input — and it must say so on every one of the 16 input patterns, because unlike the simple encoder\'s 248 meaningless rows, the multi-hot rows here are not don\'t-cares. They are the entire point: $D_2$ and $D_0$ high together MEANS index 2, by definition. The valid bit is the easy output: $V = D_0 + D_1 + D_2 + D_3$, 1 exactly when any input is high, killing the all-zeros ambiguity in one OR gate. The index bits take the priority discipline, and the low bit $x_0$ is where the machinery hides.' },
+  { kind: 'derivation', title: 'From the priority law to x₀ = D₃ + D₁·D₂′', statement: 'The low output bit must be 1 exactly when the highest high input has index 1 or 3 — the odd indices of {0, 1, 2, 3}. Build that condition honestly.', steps: [
+    { label: 'Case 3 — the top of the order', formula: 'D₃ → x₀ = 1', explanation: 'If D₃ is high, the highest index is 3, which is odd, so x₀ fires. No guard is needed: 3 outranks every other input, so no other line can change the verdict.' },
+    { label: 'Case 1 — the guarded case', formula: 'D₁ · D₂′ · D₃′ → x₀ = 1', explanation: 'If D₁ is high, the answer is 1 ONLY while nothing stronger is present: D₃ must be silent (else the index is 3) and D₂ must be silent (else index 2 outranks index 1). Two guard literals ride along.' },
+    { label: 'Absorb the redundant guard', formula: 'D₃ + D₁·D₂′·D₃′ = D₃ + D₁·D₂′', explanation: 'When D₃ is high, the term D₁·D₂′ may also be high — and x₀ SHOULD be high, because index 3 is odd. The D₃′ guard is absorbed by the identity A + A′B = A + B from chapter 2, leaving two product terms.' },
+    { label: 'Locate the priority mechanism', formula: 'D₂ high ⇒ D₂′ = 0 ⇒ D₁ swallowed', explanation: 'The single literal D₂′ is where priority physically lives: when D₂ is high it strangles D₁\'s contribution, so a simultaneous D₂ and D₁ read as index 2, never as a spurious 3.' },
+  ], result: 'x₀ = D₃ + D₁·D₂′ — the priority discipline in two product terms, engine-verified on all 16 input rows.' },
+  { kind: 'para', text: 'The high bit now falls out of the same reading: $x_1 = D_2 + D_3$, because $x_1$ is 1 exactly when the highest index is 2 or 3 — and since those are the TOP two indices, nothing can outrank them and no guard is ever needed. Priority guards only exist BELOW the strongest claim; the top of the order rides free. Note honestly what we did and did not derive: at width 4 the guards are one literal deep. At width 8 (the 74148\'s shape) each output bit needs the OR of its own indices PLUS guard terms from every stronger group — the masking compounds one level per bit pair. We leave the 8-to-3 equations to the catalogue, but you now know their shape: the same swallow, repeated upward.' },
+  { kind: 'para', text: 'This derivation is also the GATE-exam reading of every priority question you will meet: to find the output, find the HIGHEST high index and read it in binary; V fires unless all inputs are low; and if the question asks which literal makes priority work, the answer is the guard factor — here $D_2′$ — that strangles the weaker claim. Practise on the 16-row strip in the exercises until that reading is a reflex.' },
   { kind: 'para', text: 'The catalogued form is bigger: IC type 74148 is an 8-to-3 priority encoder, the same logic one width up, with the priority and valid-bit machinery built in. Where does a priority encoder earn its living? Anywhere devices compete for one listener: interrupt controllers (eight devices, one CPU, the highest-priority device wins), bus arbitration, and the "which position is the highest set bit" instruction that integer units expose. The device is the honest answer to a question the simple encoder cannot even ask.' },
   { kind: 'heading', text: 'The demultiplexer: a decoder wearing its enable' },
   { kind: 'para', text: 'One more catalogue shape completes the family. A **demultiplexer** is a data router: it takes ONE data line $D$ and steers it to one of $2^n$ output lines, chosen by an $n$-bit select. The 1-to-4 demux\'s output law is $Y_i = D \\cdot m_i(s_1, s_0)$ — output $Y_i$ carries the data when the selects spell $i$, and reads 0 on every other line. The engine pinned this product form on all 8 rows of $(D, s_1, s_0)$.' },
@@ -172,13 +182,13 @@ export const blocks51c: Block[] = [
     {
       q: 'Wire a 3-to-8 decoder\'s outputs $D_1, D_2, D_4, D_7$ into one OR gate. What function of $x, y, z$ comes out?',
       options: [
+        'Odd parity $x \\oplus y \\oplus z$ — those four minterms are exactly the odd-weight patterns',
         'The OR function $x + y + z$, since OR gates add',
         'The majority function, because four of eight taps are wired',
-        'Odd parity $x \\oplus y \\oplus z$ — those four minterms are exactly the odd-weight patterns',
         'Even parity, since the unwired taps carry the zeros',
         'The equality function $x \\equiv y \\equiv z$',
       ],
-      answer: 2,
+      answer: 0,
       explain: 'Minterms 1 (001), 2 (010), 4 (100), 7 (111) are precisely the patterns with an odd number of ones, and OR over a function\'s minterms realizes the function (engine-verified on all 8 rows) — so the output is $x \\oplus y \\oplus z$. Plain OR of variables would need the taps of minterms 3,5,6,7 instead; majority of three is $\\Sigma m(3,5,6,7)$ — the complement set; even parity is minterms 0,3,5,6 — not the wired set; equality of three bits is only minterm 0 and 7.',
     },
     {
@@ -186,11 +196,11 @@ export const blocks51c: Block[] = [
       options: [
         'D0, because zero needs no logic',
         'D5, because five is the middle digit',
-        'D8 and D9 — wz′ and wz — because the invalid patterns 12-15 and 10-11,13-15 next to them are don\'t-cares the covers may absorb',
         'None: BCD forbids any output below four literals',
+        'D8 and D9 — wz′ and wz — because the invalid patterns next to them are don\'t-cares the covers may absorb',
         'All ten, because don\'t-cares apply to every output equally',
       ],
-      answer: 2,
+      answer: 3,
       explain: 'The engine-derived covers give $D_8 = wz′$ (covers 8, 10, 12, 14 — only 8 is valid) and $D_9 = wz$ (covers 9, 11, 13, 15 — only 9 is valid): two literals each, legal because every absorbed cell is invalid. D0 and D1 stay at four literals — no invalid cell is adjacent to them; five is not special; BCD says nothing about literal counts; and the don\'t-cares help only outputs whose covers can reach them.',
     },
     {
@@ -210,11 +220,11 @@ export const blocks51c: Block[] = [
       options: [
         '1111 — the data is broadcast to every output',
         '0001 — the data always lands on Y0',
-        '1000 — Y3 carries the data, the rest read 0: $Y_i = D \\cdot m_i(s_1,s_0)$',
         '0000 — the demux is disabled without an explicit enable line',
         '1100 — the selects split the data across the top half',
+        '1000 — Y3 carries the data, the rest read 0: $Y_i = D \\cdot m_i(s_1,s_0)$',
       ],
-      answer: 2,
+      answer: 4,
       explain: 'The demux law $Y_i = D \\cdot m_i(s_1, s_0)$ (engine-pinned on all 8 rows) routes $D$ to exactly the selected line: selects 11 name index 3, so $Y_3 = 1 \\cdot 1 = 1$ and $Y_2 = Y_1 = Y_0 = 1 \\cdot 0 = 0$ — output word 1000. Broadcasting confuses demux with a buffer fan-out; the selects, not a fixed line, choose the destination; the enable IS the data here (that is the decoder equivalence), so nothing is disabled; and selects never split data — they choose one gate.',
     },
   ] },
@@ -247,7 +257,7 @@ export const blocks51c: Block[] = [
         q: 'Build the even-parity function of $x, y, z$ (output 1 when the number of ones is even, i.e. $\\Sigma m(0, 3, 5, 6)$) with a 3-to-8 decoder and ONE OR gate. List the wired taps and verify row $xyz = 011$.',
         solution: [
           'Take the minterm list of even parity: $\\Sigma m(0, 3, 5, 6)$ — the patterns 000, 011, 101, 110.',
-          'So, wire decoder outputs $D_0, D_3, D_5, D_6$ into one OR gate; leave $D_1, D_2, D_4, D_7$ unconnected (this is the complement set of Illustration 2\'s odd-parity build — a satisfying symmetry).',
+          'So, wire decoder outputs $D_0, D_3, D_5, D_6$ into one OR gate; leave $D_1, D_2, D_4, D_7$ unconnected (this is the complement set of Illustration 3\'s odd-parity build — a satisfying symmetry).',
           'Now verify row $xyz = 011$: the decoder is one-hot on $D_3$ (index $011_2 = 3$), and $D_3$ IS wired.',
           'Check: the OR gate reads $0+1+0+0 = 1$; the algebra agrees — two ones, even.',
           'Hence the build realizes even parity; the engine verified the odd build on 8/8 rows and this is its exact mirror.',
@@ -269,6 +279,20 @@ export const blocks51c: Block[] = [
         answer: 'x₁=1, x₀=0, V=1 — index 2 (D0 swallowed by priority).',
         figures: [
           { caption: 'The 4-to-2 priority encoder drawn as gates: the D1·D2′ product term inside x₀ is the swallowing mechanism that makes priority work.', svg: dld51PriorityEncSvg() },
+        ],
+      },
+      {
+        q: 'The simple octal-to-binary encoder of this lesson receives SEVEN inputs high at once: $D_0$ through $D_6$ all 1, $D_7 = 0$. Evaluate its outputs $x, y, z$ from the pinned equations, state what the output claims, and say what a priority encoder of the same width would report instead.',
+        solution: [
+          'Take the pinned equations and substitute: $x = D_4+D_5+D_6+D_7 = 1$, $y = D_2+D_3+D_6+D_7 = 1$, $z = D_1+D_3+D_5+D_7 = 1$ — every OR gate has at least one high input.',
+          'So, the simple encoder outputs $xyz = 111$ — it CLAIMS input $D_7$, which is the one line that is LOW. The output is not merely ambiguous; it is a confident lie.',
+          'Now the priority reading: with $D_0$ through $D_6$ high, the highest high index is 6, so a priority encoder reports $110$ with $V = 1$ — the strongest claim, correctly identified.',
+          'Check the mechanism: in the simple encoder nothing strangles anything — the ORs just add bits; in the priority encoder the guard factors (the $D_2′$-style literals, one level per bit) swallow every weaker line below the winner.',
+          'Hence the honest engineering sentence: the one-hot assumption is not a formality — violating it does not degrade the simple encoder gracefully, it fabricates a claim about an input that never fired. Priority encoders exist because real buses are messy.',
+        ],
+        answer: 'Simple encoder: 111 (claims D7, which is LOW — a lie). Priority encoder: 110 with V = 1 (index 6, the highest).',
+        figures: [
+          { caption: 'The 4-to-2 priority encoder\'s guard structure — the D2′-style factor that swallows weaker claims is exactly what the simple encoder\'s bare ORs lack.', svg: dld51PriorityEncSvg() },
         ],
       },
     ] },

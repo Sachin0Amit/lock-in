@@ -1,0 +1,131 @@
+pins_dld5.py — CS RUN 26 engine re-run (rebuilt from WORKLOG 2026-12-05).
+
+========================================================================
+A. DECODER ONE-HOT + ONE-COLD LAWS (seat 5.1)
+========================================================================
+OK   2-to-4 one-hot 1/1-per-row and D_i = m_i on 4/4 rows
+OK   3-to-8 one-hot 1/1-per-row and D_i = m_i on 8/8 rows
+OK   3-to-8 input 101 one-hot word 00000100 (D5 high)
+OK   3-to-8 input 101 ONE-COLD word 11111011 (D5 low, NAND-built reading)
+
+========================================================================
+B. DECODER EXPANDER TREE (enable as the growth seam; seat 5.1)
+========================================================================
+OK   two enabled 2-to-4s compose a 3-to-8: one-hot 8/8, D_i = m_i(x,y,z)
+OK   row-select 2-to-4 + four enabled 2-to-4s compose a 4-to-16: one-hot 16/16
+
+========================================================================
+C. ENABLE/STROBE + DEMUX PRODUCT LAWS (seats 5.1/5.2)
+========================================================================
+OK   enable law Y_i = E . m_i(s1,s0) on 4/4 (E,s) rows
+OK   demux law Y_i = D . m_i(s1,s0) on 8/8 (D,s1,s0) rows
+
+========================================================================
+D. DECODER+OR FLAGSHIPS (seat 5.1)
+========================================================================
+OK   OR over taps {1,2,4,7} = x XOR y XOR z on 8/8 rows (odd parity)
+OK   even parity mirror Sigma m(0,3,5,6) on 8/8 rows
+OK   FULL ADDER as one decoder + two ORs: Sum {1,2,4,7}, Carry {3,5,6,7} on 8/8 rows
+
+========================================================================
+E. BCD-TO-DECIMAL COVERS (seat 5.1)
+========================================================================
+OK   all ten covers claim their own digit and NEVER a foreign valid cell
+OK   literal census: minimized total 30 = 30 vs unminimized 40 (10 saved, 25%)
+OK   D8 = wz-prime and D9 = wz are two-literal wins
+OK   absorption census: each invalid cell claimed exactly twice {10: [2, 8], 11: [3, 9], 12: [4, 8], 13: [5, 9], 14: [6, 8], 15: [7, 9]}
+OK   D0 and D1 cannot shrink below 4 literals (no invalid cell is adjacent)
+OK   D2..D7 minimal literal count is 3 (checked by brute force)
+
+========================================================================
+F. ENCODERS: OCTAL-TO-BINARY + PRIORITY (seat 5.1)
+========================================================================
+OK   octal-to-binary encoder equations on all 8 one-hot rows
+OK   witness: D2+D5 high -> output 111 (spells 7; meaningless under one-hot)
+OK   witness: D0..D6 high, D7 LOW -> simple encoder still says 111 (the lie)
+OK   4-to-2 priority equations = highest-set-bit + V on 16/16 rows
+OK   witness D2+D0 -> x1x0=10, V=1 (D0 swallowed)
+OK   witness D2+D1 -> x1x0=10, V=1 (D1 strangled by D2-prime term)
+OK   exercise row D3D2D1D0 = 0101 -> (1,0,1)
+
+========================================================================
+G. MUX SELECT LAW + RESIDUAL METHOD (seat 5.2 ground, re-pinned)
+========================================================================
+OK   8-to-1 data word for Sigma m(0,1,3,6) = [1,1,0,1,0,0,1,0]
+OK   4-to-1 residuals for Sigma m(0,1,3,6) = [1, z, 0, z-prime]
+OK   residuals of g = Sigma m(1,3,5,6) = [z, z, z, z-prime]
+
+========================================================================
+H. 4-BIT MAGNITUDE COMPARATOR (seat 5.3 ground, re-pinned)
+========================================================================
+OK   exactly one of G/E/L on 256/256 pairs
+OK   witnesses 11v7 G, 5v6 L, 9v9 E
+OK   cascade composition (hi eq-in low) consistent on sampled 8-bit pairs
+
+========================================================================
+I. BCD CORRECTION RULE + TRACES (seat 5.3 ground, re-pinned)
+========================================================================
+OK   correction rule C = K + Z8Z4 + Z8Z2 faithful on 200/200 (100 pairs x carry-in)
+OK   trace 7+5: raw 1100 -> corrected 0010 carry 1 (digit 2)
+OK   trace 9+8: raw 10001 -> corrected 0111 carry 1 (digit 7)
+
+========================================================================
+J. BCD MULTI-DIGIT TRACES (seat 5.3)
+========================================================================
+OK   BCD 47+35 = 82 (units 7+5 corrects to 2 carry 1; tens 4+3+1 = 8)
+OK   BCD 59+78 = 137 (units 7 carry 1; tens 13 -> 3 carry 1; hundreds 1)
+OK   3-digit BCD adder faithful on 200 deterministic samples
+
+========================================================================
+K. RIPPLE + CLA (seat 5.5 ground, re-pinned)
+========================================================================
+OK   ripple 4-bit adder faithful on 256/256 (sums &15 masked, carry out)
+OK   CLA look-ahead faithful on 256/256
+OK   C2 = G1 + P1G0 + P1P0C0 faithful on 32/32 witness rows
+
+========================================================================
+L. BCD -> EXCESS-3 WITNESSES (ch.4 re-pins)
+========================================================================
+OK   excess-3 witnesses: 0->0011, 5->1000, 9->1100 (BCD + 0011)
+
+========================================================================
+M. ROM 8x4: BINARY -> GRAY + PARITY (seat 5.4)
+========================================================================
+OK   ROM census ends: 000->0000 ... 111->1001
+OK   8 words x 4 bits = 32 cells; 3 address lines
+OK   the three ROM data outputs are the Gray code of the address on all 8 words
+
+========================================================================
+N. PLA (G1,G0) PROGRAM TABLE (seat 5.4)
+========================================================================
+OK   PLA sim: G1 = xy-prime + x-prime y, G0 = yz-prime + y-prime z on 8/8 rows
+OK   program table rows 10- ; 01- ; -01 ; -10 = 4 SHARED product terms (z-free / x-free)
+OK   parity P and P-prime each need 4 unshared PTs (no reuse with G1/G0)
+OK   82S100 sizing census: 16 inputs x 48 product terms x 8 outputs (pinned constant)
+
+========================================================================
+O. QUIZ-KEY CENSUS (banked + six new chapter keys)
+========================================================================
+strict quiz-only census: 67 tuples (unique 65)
+loose all-numeric-answer census: 67 tuples (unique 65)
+OK   strict banked tuples 67 == 67 (measured 2026-12-05: DLD ch1-4 + CF + OS; the RUN-25 entry said 68 in the loose-census family)
+OK   loose banked census 67 >= 67 (the RUN-25 68-key figure lives in this family)
+OK   six new keys pairwise distinct
+OK   new key 5.1 [1, 0, 3, 2, 4] disjoint from banked
+OK   new key 5.1 tuple not colliding with a banked lesson
+OK   new key 5.2 [4, 1, 0, 2, 3] disjoint from banked
+OK   new key 5.2 tuple not colliding with a banked lesson
+OK   new key 5.3 [2, 0, 4, 1, 3] disjoint from banked
+OK   new key 5.3 tuple not colliding with a banked lesson
+OK   new key 5.4 [2, 4, 1, 3, 0] disjoint from banked
+OK   new key 5.4 tuple not colliding with a banked lesson
+OK   new key 5.5 [3, 2, 1, 4, 0] disjoint from banked
+OK   new key 5.5 tuple not colliding with a banked lesson
+OK   new key 5.R [4, 2, 1, 3, 0] disjoint from banked
+OK   new key 5.R tuple not colliding with a banked lesson
+
+========================================================================
+VERDICT
+========================================================================
+TOTAL FAILS: 0
+ALL GREEN
