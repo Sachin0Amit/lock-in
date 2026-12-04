@@ -60,7 +60,7 @@ const geo111Txt = (
   x: number, y: number, s: string,
   size = 13, color = c111.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f111}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f111}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo111Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -264,7 +264,7 @@ const geo111B2 = (title: string, desc: string): string => {
   // the transversal PF and the ONE parallel m
   parts.push(geo111Line(300, 120, 300, 300, c111.teal, 2.6))
   parts.push(geo111Line(60, 120, 700, 120, c111.green, 2.8))
-  parts.push(geo111Txt(90, 108, 'm — the ONE parallel: interior sum 90° + 90° = 180°, the postulate is silent', 11, c111.green, 'start', '700'))
+  parts.push(geo111Txt(90, 96, 'm — the ONE parallel: interior sum 90° + 90° = 180°, the postulate is silent', 11, c111.green, 'start', '700'))
   // three dashed would-be parallels
   parts.push(geo111Line(300, 120, m1, 300, c111.orange, 2.2, '6 5'))
   parts.push(geo111Line(300, 120, m2, 300, c111.orange, 2.2, '6 5'))
@@ -281,7 +281,7 @@ const geo111B2 = (title: string, desc: string): string => {
   parts.push(geo111Arc(300, 120, 35, 30, 90, c111.faint, 1.6))
   parts.push(geo111Txt(310, 155, '30°', 11, c111.amber, 'start', '700'))
   parts.push(geo111Txt(289, 145, '45°', 11, c111.amber, 'end', '700'))
-  parts.push(geo111Txt(323, 159, '60°', 11, c111.faint, 'start', '700'))
+  parts.push(geo111Txt(343, 174, '60°', 11, c111.faint, 'start', '700'))
   // meeting points on ℓ
   parts.push(geo111Dot(m1, 300, c111.orange, 4), geo111Dot(m2, 300, c111.orange, 4), geo111Dot(m3, 300, c111.orange, 4))
   parts.push(geo111Txt(m1, 318, 'FM = 1.7320508', 10.5, c111.orange, 'middle', '700'))
@@ -367,7 +367,7 @@ const geo111B5 = (title: string, desc: string): string => {
   // diagonals
   parts.push(geo111Line(A[0], A[1], D[0], D[1], c111.faint, 1.6, '5 4'))
   parts.push(geo111Line(B[0], B[1], C[0], C[1], c111.faint, 1.6, '5 4'))
-  parts.push(geo111Txt(306, 248, 'AD = BC = √52 = 7.2111026', 10.5, c111.teal, 'middle', '700'))
+  parts.push(geo111Txt(306, 236, 'AD = BC = √52 = 7.2111026', 10.5, c111.teal, 'middle', '700'))
   // right angles at the base
   parts.push(geo111RA(A[0], A[1], 1, 0, 0, -1, 11, c111.red))
   parts.push(geo111RA(B[0], B[1], -1, 0, 0, -1, 11, c111.red))
@@ -466,13 +466,14 @@ const geo111B7 = (title: string, desc: string): string => {
   parts.push(geo111Line(80, yl, 680, yl, c111.ink, 2.8))
   parts.push(geo111Txt(88, 282, 'the line ℓ', 11, c111.ink, 'start', '700'))
   parts.push(geo111Line(80, ym, 680, ym, c111.green, 2.8))
-  parts.push(geo111Txt(88, 210, 'the set of points at distance d = 3 — the line m, parallel to ℓ', 11, c111.green, 'start', '700'))
   for (const x of xs) {
     parts.push(geo111Line(x, ym, x, yl, c111.teal, 1.8, '4 3'))
     parts.push(geo111RA(x, yl, 0, -1, 1, 0, 8, c111.red))
     parts.push(geo111Dot(x, ym, c111.green, 4.5))
     parts.push(geo111Txt(x + 8, (ym + yl) / 2 + 4, 'd = 3', 10.5, c111.teal, 'start', '700'))
   }
+  // annotation drawn AFTER the dots/drops so its halo interrupts them
+  parts.push(geo111Txt(88, 232, 'the set of points at distance d = 3 — the line m, parallel to ℓ', 11, c111.green, 'start', '700'))
   parts.push(geo111Txt(xs[0] - 8, ym - 10, 'P₁', 10.5, c111.green, 'end', '700'))
   parts.push(geo111Txt(xs[2] + 8, ym - 10, 'P₃', 10.5, c111.green, 'start', '700'))
   // the contrast point: at height 50 px = 2.0833333 units — off the set
@@ -500,11 +501,11 @@ const geo111B8 = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(geo111Txt(380, 16, 'WHERE THE FORM FAILS — THE HYPERCYCLE (SCHEMATIC)', 13, c111.ink, 'middle', '700'))
   parts.push(geo111Line(100, 290, 660, 290, c111.ink, 2.8))
-  parts.push(geo111Txt(108, 282, 'the axis line ℓ', 11, c111.ink, 'start', '700'))
+  parts.push(geo111Txt(60, 306, 'the axis line ℓ', 11, c111.ink, 'start', '700'))
   // the Euclidean equidistant set: flat, straight
   parts.push(geo111Line(100, 218, 660, 218, c111.green, 2.4, '7 5'))
-  parts.push(geo111Txt(150, 196, 'Euclidean equidistant set:', 10.5, c111.green, 'start', '700'))
-  parts.push(geo111Txt(150, 210, 'a straight line — the parallel at distance d', 10, c111.green, 'start'))
+  parts.push(geo111Txt(150, 190, 'Euclidean equidistant set:', 10.5, c111.green, 'start', '700'))
+  parts.push(geo111Txt(150, 204, 'a straight line — the parallel at distance d', 10, c111.green, 'start'))
   // the hyperbolic equidistant curve: bowed away from the axis
   parts.push(`<path d="M 120 272 Q 380 140 640 272" fill="none" stroke="${c111.orange}" stroke-width="2.6" stroke-dasharray="7 5"/>`)
   parts.push(geo111Txt(380, 96, 'the hyperbolic equidistant curve — the hypercycle', 11.5, c111.orange, 'middle', '700'))
@@ -1458,7 +1459,7 @@ const geo112Txt = (
   x: number, y: number, s: string,
   size = 13, color = c112.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${f112}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${f112}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo112Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1603,7 +1604,7 @@ const geo112B2 = (title: string, desc: string): string => {
   parts.push(geo112Txt(tx + 138, ty + 126, 'B′', 12, c112.ink, 'middle', '700'))
   parts.push(geo112Txt(320, 200, '≅', 17, c112.amber, 'middle', '700'))
   parts.push(geo112Txt(470, 292, 'AB ≅ A′B′ — a RELATION the axioms govern', 10.5, c112.amber))
-  parts.push(geo112Txt(470, 306, '(same drawn lengths: both offsets are (130, −60))', 10, c112.teal))
+  parts.push(geo112Txt(470, 306, '(both offsets: (130, −60))', 10, c112.teal))
   // bottom strip: the census of primitives
   parts.push(geo112Line(50, 322, 590, 322, c112.sep, 1.6))
   parts.push(geo112Txt(320, 342, 'UNDEFINED TERMS:   point  ·  line  ·  plane', 12.5, c112.ink, 'middle', '700'))
@@ -1706,8 +1707,8 @@ const geo112B5 = (title: string, desc: string): string => {
   parts.push(geo112Txt(320, 22, 'SUPERPOSITION, LEGISLATED — THE MOVE BECOMES SIX AXIOMS', 13, c112.ink, 'middle', '700'))
   // the ghost slide first (dashed, under everything)
   parts.push(geo112Poly([A, gh, gc], c112.panel2, 0.35, c112.red, 2, '6 5'))
-  parts.push(geo112Txt(196, 122, 'the silent slide (common notion 4)', 10.5, c112.red, 'start'))
-  parts.push(geo112Txt(196, 136, '— used by I.4, licensed by nothing', 10.5, c112.red, 'start'))
+  parts.push(geo112Txt(196, 108, 'the silent slide (common notion 4)', 10.5, c112.red, 'start'))
+  parts.push(geo112Txt(196, 122, '— used by I.4, licensed by nothing', 10.5, c112.red, 'start'))
   // the two triangles
   parts.push(geo112Poly([A, B, C], c112.panel, 0.6, c112.mid, 3))
   parts.push(geo112Poly([A2, B2, C2], c112.panel, 0.6, c112.teal, 3))
@@ -2781,7 +2782,7 @@ const geo113Txt = (
   x: number, y: number, s: string,
   size = 13, color = c113.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${f113}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${f113}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo113Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -2966,7 +2967,7 @@ const geo113B2 = (title: string, desc: string): string => {
   // one line that does meet ℓ (D = 3, dashed red)
   parts.push(geo113Geo(ox, oy, s, -1.5, E0 / 2, Math.sqrt((9 + E0 * E0) / 4 - 1), 0, 0.55, -0.3819660, 0, c113.red, 2.4, '6 5'))
   parts.push(geo113Dot(ox + (-0.3819660) * s, oy, c113.red, 4))
-  parts.push(geo113Txt(ox - 0.3819660 * s - 8, oy + 22, 'meets ℓ', 11, c113.red, 'end'))
+  parts.push(geo113Txt(ox - 0.3819660 * s - 8, oy - 14, 'meets ℓ', 11, c113.red, 'end'))
   // P and the labels
   parts.push(geo113Dot(P[0], P[1], c113.red, 5))
   parts.push(geo113Txt(P[0] + 12, P[1] - 10, 'P (off ℓ)', 12, c113.red, 'start', '700'))
@@ -3218,7 +3219,7 @@ const geo113B7 = (title: string, desc: string): string => {
   ev(1829, '1829', false, 0, ['Lobachevsky: the Kazan', 'Messenger paper — first out'], 'end', X(1829) - 8)
   ev(1832, '1832', true, 0, ['Bolyai’s Appendix:', 'Science Absolute of Space'], 'start', X(1832) + 8)
   ev(1840, '1840', false, 0, ['Lobachevsky’s Berlin', 'summary — the world looks'], 'start', X(1840) - 8)
-  ev(1869, '1868–71', true, 1, ['Beltrami & Klein: the models —', 'the hunt closes'], 'end', 560)
+  ev(1869, '1868–71', true, 2, ['Beltrami & Klein: the models —', 'the hunt closes'], 'end', 560)
   parts.push(geo113Line(52, 316, 600, 316, c113.sep, 1.6))
   parts.push(geo113Txt(320, 338, '138 years from Saccheri’s wrong turn to the locked-open door — opened by MODELS', 11.5, c113.ink))
   parts.push(geo113Txt(320, 356, 'GAUSS–BOLYAI–LOBACHEVSKY: three independent walks, three countries, one honest answer', 11.5, c113.teal))

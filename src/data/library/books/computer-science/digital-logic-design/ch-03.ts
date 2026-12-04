@@ -173,20 +173,23 @@ export function dld31EssentialGSvg(): string {
       const cx = x0 + c * cw, cy = y0 + r * ch
       const isOne = ones.includes(m)
       s += `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="${isOne ? '#2563eb' : '#ffffff'}" fill-opacity="${isOne ? 0.12 : 1}" stroke="#1e293b" stroke-width="1"/>`
-      s += `<text x="${cx + cw / 2}" y="${cy + ch / 2 + 4}" font-size="12.5" font-weight="${isOne ? 700 : 400}" fill="${isOne ? '#2563eb' : '#94a3b8'}" text-anchor="middle" ${halo}>${isOne ? '1' : '0'}</text>`
-      s += `<text x="${cx + cw / 2}" y="${cy + ch - 7}" font-size="9.5" fill="#64748b" text-anchor="middle" ${halo}>m${m}</text>`
+      // the m4 highlight circle paints right after its cell rect and BEFORE
+      // the cell labels, so the haloed digit and m-label interrupt it
+      // (house halo law) instead of being cut by the dashes
+      if (m === 4) s += `<circle cx="${x0 + c * cw + cw / 2}" cy="${cy + ch / 2}" r="15" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 3"/>`
+      s += `<text x="${cx + cw / 2}" y="${cy + ch / 2 + 2}" font-size="12.5" font-weight="${isOne ? 700 : 400}" fill="${isOne ? '#2563eb' : '#94a3b8'}" text-anchor="middle" ${halo}>${isOne ? '1' : '0'}</text>`
+      s += `<text x="${cx + cw / 2}" y="${cy + ch - 5}" font-size="9.5" fill="#64748b" text-anchor="middle" ${halo}>m${m}</text>`
     }
   }
   // m4 sits in exactly one pair {4,5}: horizontal pair in row x=1 between cols 0 and 1
   const essential = `<rect x="${x0 + 3}" y="${y0 + ch + 3}" width="${2 * cw - 6}" height="${ch - 6}" fill="none" stroke="#d97706" stroke-width="2.2"/>`
-  const m4mark = `<circle cx="${x0 + cw / 2}" cy="${y0 + ch + ch / 2}" r="15" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 3"/>`
   const head = `<text x="170" y="28" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle" ${halo}>G = \u03a3(1, 3, 4, 5, 7)</text>`
   const head2 = `<text x="170" y="46" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>m4 (dashed) joins only m5 — the pair {4,5} = xy\u2032 is ESSENTIAL</text>`
   const tail = `<text x="170" y="196" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>after the essential xy\u2032, the remainder {1, 3, 7} closes two ways:</text>`
   const tail2 = `<text x="170" y="212" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>cover P = xy\u2032 + x\u2032z + yz   or   cover Q = xy\u2032 + y\u2032z + yz</text>`
   const colHeads = ['00', '01', '11', '10'].map((l, c) => `<text x="${x0 + c * cw + cw / 2}" y="${y0 - 10}" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle" ${halo}>${l}</text>`).join('')
   const rowHeads = `<text x="${x0 - 10}" y="${y0 + ch / 2 + 4}" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x=0</text><text x="${x0 - 10}" y="${y0 + ch + ch / 2 + 4}" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x=1</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28.6 9.9 397.3 210.8" role="img" aria-label="The map of G with ones at minterms 1, 3, 4, 5 and 7: minterm 4 is circled dashed and joins only minterm 5, making the pair x y-prime essential; after it the remainder closes either as x-prime z plus y z or as y-prime z plus y z." font-family="${F}">${head}${head2}${colHeads}${rowHeads}${s}${essential}${m4mark}${tail}${tail2}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28.6 9.9 397.3 210.8" role="img" aria-label="The map of G with ones at minterms 1, 3, 4, 5 and 7: minterm 4 is circled dashed and joins only minterm 5, making the pair x y-prime essential; after it the remainder closes either as x-prime z plus y z or as y-prime z plus y z." font-family="${F}">${head}${head2}${colHeads}${rowHeads}${s}${essential}${tail}${tail2}</svg>`
 }
 
 export const blocks31a: Block[] = [
@@ -2632,8 +2635,8 @@ export function dld34BcdDcMapSvg(): string {
     SUC = '#059669', WAR = '#d97706'
   const rows = ['00', '01', '11', '10']
   const cols = ['00', '01', '11', '10']
-  const cw = 38, ch = 30
-  const gx = 44, gy = 36
+  const cw = 38, ch = 36
+  const gx = 44, gy = 42
   const gw = 4 * cw, gh = 4 * ch
   const midOf = (r: number, c: number) => parseInt(rows[r] + cols[c], 2)
 
@@ -2657,16 +2660,20 @@ export function dld34BcdDcMapSvg(): string {
     for (let r = 0; r < 4; r++)
       o.push(`<text x="${gx - 8}" y="${gy + r * ch + ch / 2 + 4}" font-size="12" fill="${MUT}" text-anchor="end" ${halo}>${rows[r]}</text>`)
     o.push(`<text x="${gx - 8}" y="${gy - 8}" font-size="12" fill="${MUT}" text-anchor="end" ${halo}>B3B2</text>`)
+    // geometry first (cell rects, grid frame, group outlines), THEN the cell
+    // labels — the house halo law lets the minterm id and value interrupt
+    // every outline painted beneath them instead of being cut by it
+    const cellTexts: string[] = []
     for (let r = 0; r < 4; r++)
       for (let c = 0; c < 4; c++) {
         const m = midOf(r, c)
         const x = gx + c * cw, y = gy + r * ch
         const v = val(m)
         o.push(`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="none" stroke="${MUT}" stroke-width="1"/>`)
-        o.push(`<text x="${x + 4}" y="${y + 13}" font-size="12" fill="${v === '1' ? INK : MUT}" ${halo}>${m}</text>`)
+        cellTexts.push(`<text x="${x + 4}" y="${y + 15}" font-size="12" fill="${v === '1' ? INK : MUT}" ${halo}>${m}</text>`)
         const vf = v === '1' ? INK : v === 'X' ? WAR : MUT
         const vw = v === '0' ? '400' : '700'
-        o.push(`<text x="${x + cw / 2}" y="${y + 24}" font-size="14" font-weight="${vw}" fill="${vf}" text-anchor="middle" ${halo}>${v}</text>`)
+        cellTexts.push(`<text x="${x + cw / 2}" y="${y + 30}" font-size="14" font-weight="${vw}" fill="${vf}" text-anchor="middle" ${halo}>${v}</text>`)
       }
     o.push(`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="none" stroke="${INK}" stroke-width="1.5"/>`)
     for (const g of groups) {
@@ -2674,6 +2681,7 @@ export function dld34BcdDcMapSvg(): string {
       const w = (g.c1 - g.c0 + 1) * cw - 2 * g.inset, h = (g.r1 - g.r0 + 1) * ch - 2 * g.inset
       o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="none" stroke="${g.color}" stroke-width="2"/>`)
     }
+    o.push(...cellTexts)
     let lx = 0
     const ly = gy + gh + 26
     for (const it of legend) {
