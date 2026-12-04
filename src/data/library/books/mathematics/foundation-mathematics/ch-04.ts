@@ -4110,6 +4110,54 @@ export const chapter04: Chapter = {
                     'Next, simplify: $\\gcd(4, 10) = 2$, so $\\tfrac{4}{10} = \\tfrac{2}{5}$ — or cancel first: $\\tfrac{1}{2} \\times \\tfrac{4}{5} = \\tfrac{1}{1} \\times \\tfrac{2}{5}$.',
                     'Hence $\\tfrac{1}{2}$ of $\\tfrac{4}{5} = \\tfrac{2}{5}$ — half of four fifths is two fifths, as the sieve promises.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The halving sieve of this solution, drawn in two bands: the 4/5 bar first, then every fifth cut in half into ten tenths with one tenth kept from each shaded pair — the 4 kept tenths are the product 4/10 = 2/5, and the dropped partners are the halves the sieve released.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-band bar diagram: a 5-cell bar with 4 shaded fifths, then the same bar cut into 10 tenths with 4 alternating tenths kept and 4 dashed partner tenths dropped, showing 1/2 of 4/5 = 4/10 = 2/5">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700">1/2 of 4/5: cut every fifth in half, keep one of each pair</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="58">the whole amount: 4/5 — four shaded fifths</text>
+    <rect x="80" y="70" width="480" height="56" fill="#f59e0b" opacity="0.35"/>
+    <rect x="80" y="70" width="600" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="1" opacity="0.7">
+      <line x1="200" y1="70" x2="200" y2="126"/>
+      <line x1="320" y1="70" x2="320" y2="126"/>
+      <line x1="440" y1="70" x2="440" y2="126"/>
+      <line x1="560" y1="70" x2="560" y2="126"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="152" text-anchor="middle">cut every fifth in half: 5 fifths become 10 tenths</text>
+    <rect x="80" y="170" width="60" height="56" fill="#f59e0b" opacity="0.5"/>
+    <rect x="200" y="170" width="60" height="56" fill="#f59e0b" opacity="0.5"/>
+    <rect x="320" y="170" width="60" height="56" fill="#f59e0b" opacity="0.5"/>
+    <rect x="440" y="170" width="60" height="56" fill="#f59e0b" opacity="0.5"/>
+    <rect x="80" y="170" width="600" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3 3" fill="none">
+      <rect x="140" y="170" width="60" height="56"/>
+      <rect x="260" y="170" width="60" height="56"/>
+      <rect x="380" y="170" width="60" height="56"/>
+      <rect x="500" y="170" width="60" height="56"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.55">
+      <line x1="140" y1="170" x2="140" y2="226"/>
+      <line x1="200" y1="170" x2="200" y2="226"/>
+      <line x1="260" y1="170" x2="260" y2="226"/>
+      <line x1="320" y1="170" x2="320" y2="226"/>
+      <line x1="380" y1="170" x2="380" y2="226"/>
+      <line x1="440" y1="170" x2="440" y2="226"/>
+      <line x1="500" y1="170" x2="500" y2="226"/>
+      <line x1="560" y1="170" x2="560" y2="226"/>
+      <line x1="620" y1="170" x2="620" y2="226"/>
+    </g>
+    <rect x="80" y="238" width="14" height="14" fill="#f59e0b" opacity="0.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="102" y="250">kept: one of each pair</text>
+    <rect x="300" y="238" width="14" height="14" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="322" y="250">dropped: its halving partner</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="290" text-anchor="middle" font-weight="700" font-size="16">1/2 of 4/5 = 4/10 = 2/5</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                   answer: '2/5 (4/10 simplified; or cancel the 2s before multiplying)',
                 },
               ],
@@ -4135,6 +4183,50 @@ export const chapter04: Chapter = {
                     'Next, simplify: $\\gcd(18, 12) = 6$, so $\\tfrac{18}{12} = \\tfrac{3}{2}$ — or cancel first: $\\tfrac{2}{3} \\times \\tfrac{9}{4} = \\tfrac{1}{1} \\times \\tfrac{3}{2}$.',
                     'Hence $\\tfrac{2}{3} \\div \\tfrac{4}{9} = \\tfrac{3}{2}$ — how many four-ninths in two thirds: one and a half, the measuring count made honest.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The measuring count of this solution, drawn on the 18-ruler: 2/3 = 12/18 shaded, one full 4/9-piece covers eight of the shaded eighteenths, and the remaining four make half a piece more — 12/8 = 3/2, exactly the flip 2/3 × 9/4 = 18/12 = 3/2.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An 18-cell ruler with the first 12 cells shaded for 2/3 = 12/18, a bracket over the first 8 cells naming one full 4/9-piece and a second bracket over the next 4 cells naming half a piece, giving 12/8 = 3/2">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-weight="700">2/3 ÷ 4/9 measured on the 18-ruler: how many 8-pieces in 12?</text>
+    <path d="M 20 138 Q 180 96 340 138" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    <path d="M 20 138 l 5 -8 l 7 6 z" fill="#0f766e"/>
+    <path d="M 340 138 l -12 -2 l 5 8 z" fill="#0f766e"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="84" text-anchor="middle">one full 4/9-piece: 8 eighteenths</text>
+    <path d="M 340 138 Q 420 108 500 138" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+    <path d="M 500 138 l -12 -2 l 5 8 z" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="96" text-anchor="middle">half a piece: 4 eighteenths</text>
+    <rect x="20" y="150" width="480" height="48" fill="#0f766e" opacity="0.3"/>
+    <rect x="20" y="150" width="720" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="1" opacity="0.6">
+      <line x1="60" y1="150" x2="60" y2="198"/>
+      <line x1="100" y1="150" x2="100" y2="198"/>
+      <line x1="140" y1="150" x2="140" y2="198"/>
+      <line x1="180" y1="150" x2="180" y2="198"/>
+      <line x1="220" y1="150" x2="220" y2="198"/>
+      <line x1="260" y1="150" x2="260" y2="198"/>
+      <line x1="300" y1="150" x2="300" y2="198"/>
+      <line x1="340" y1="150" x2="340" y2="198"/>
+      <line x1="380" y1="150" x2="380" y2="198"/>
+      <line x1="420" y1="150" x2="420" y2="198"/>
+      <line x1="460" y1="150" x2="460" y2="198"/>
+      <line x1="500" y1="150" x2="500" y2="198"/>
+      <line x1="540" y1="150" x2="540" y2="198"/>
+      <line x1="580" y1="150" x2="580" y2="198"/>
+      <line x1="620" y1="150" x2="620" y2="198"/>
+      <line x1="660" y1="150" x2="660" y2="198"/>
+      <line x1="700" y1="150" x2="700" y2="198"/>
+    </g>
+    <line x1="340" y1="142" x2="340" y2="206" stroke="#0f766e" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="222" text-anchor="middle" font-weight="700">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="222" text-anchor="middle">2/3 = 12/18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="222" text-anchor="middle" font-weight="700">8/18 = 4/9</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="264" text-anchor="middle" font-weight="700">2/3 ÷ 4/9 = 12/18 ÷ 8/18 = 12/8 = 3/2 — the flip agrees: 2/3 × 9/4 = 18/12 = 3/2</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                   answer: '3/2 (2/3 × 9/4 = 18/12)',
                 },
               ],
@@ -4149,6 +4241,33 @@ export const chapter04: Chapter = {
                     'So cancel both: $\\tfrac{5}{6} \\times \\tfrac{12}{25} = \\tfrac{1}{1} \\times \\tfrac{2}{5} = \\tfrac{2}{5}$ — the cancelled route never sees a two-digit number.',
                     'Or brute force first: $\\tfrac{5 \\times 12}{6 \\times 25} = \\tfrac{60}{150}$, and $\\gcd(60, 150) = 30$ delivers $\\tfrac{2}{5}$ — the same verdict, larger counts.',
                     'Hence $\\tfrac{5}{6} \\times \\tfrac{12}{25} = \\tfrac{2}{5}$ — simplify early, multiply small: the professional habit, licensed by the atoms of Lesson 4.2.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The cross-cancellation of this solution, watched on one combined fraction: the atom 5 clears the 5 against the 25 and the atom 6 clears the 6 against the 12 across the sign, so the cancelled route delivers 1/1 × 2/5 = 2/5 without ever building the 60/150 the brute force must sweep down by gcd 30.',
+                      svg: `<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The product 5/6 times 12/25 drawn as one combined fraction 5 times 12 over 6 times 25, with two crossing cancel arrows clearing 5 against 25 and 6 against 12, giving 1/1 times 2/5 equals 2/5">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-weight="700">5/6 × 12/25 — cancel the atoms before any multiplying</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="46" text-anchor="middle" opacity="0.85">brute force first: 60/150, gcd(60,150) = 30 — the same verdict, larger counts</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="92" text-anchor="middle" font-size="22" font-weight="700">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="92" text-anchor="middle" font-size="22" font-weight="700">×</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="385" y="92" text-anchor="middle" font-size="22" font-weight="700">12</text>
+    <line x1="296" y1="104" x2="412" y2="104" stroke="currentColor" stroke-width="2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="138" text-anchor="middle" font-size="22" font-weight="700">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="138" text-anchor="middle" font-size="22" font-weight="700">×</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="385" y="138" text-anchor="middle" font-size="22" font-weight="700">25</text>
+    <line x1="326" y1="100" x2="386" y2="113" stroke="#f59e0b" stroke-width="1.8"/>
+    <path d="M 386 113 l -10 -2 l 4 6 z" fill="#f59e0b"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="412" y="132" font-weight="700">atom 5</text>
+    <line x1="326" y1="113" x2="386" y2="102" stroke="#0f766e" stroke-width="1.8"/>
+    <path d="M 386 102 l -8 6 l 2 8 z" fill="#0f766e"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="412" y="94" font-weight="700">atom 6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="176" text-anchor="middle" font-weight="700" font-size="16">cancelled route: 1/1 × 2/5 = 2/5 — no two-digit number ever appears</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="204" text-anchor="middle" opacity="0.85">5 and 25 share the atom 5: 5→1, 25→5; 6 and 12 share the atom 6: 6→1, 12→2</text>
+  </g>
+</svg>`,
+                    },
                   ],
                   answer: '2/5 (cancel 5 & 25, then 6 & 12: 1 × 2/5)',
                 },
@@ -4185,6 +4304,38 @@ export const chapter04: Chapter = {
                     'Next, the remainder: $160 - 120 = 40$ L, and as a fraction of the tank, $\\tfrac{40}{240} = \\tfrac{1}{6}$ — the chain $\\tfrac{1}{4}$ of the water left, times $\\tfrac{2}{3}$ of the tank, agrees: $\\tfrac{1}{4} \\times \\tfrac{2}{3} = \\tfrac{2}{12} = \\tfrac{1}{6}$.',
                     'Hence $120$ L are used and $\\tfrac{1}{6}$ of the tank remains — two sieves in a row, each read on its own quantity.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The two sieves of this solution drawn on the tank itself: the first sieve fills 2/3 of the 240 L tank with 160 L of water, the second uses 3/4 of that water (120 L) and leaves 40 L standing — and 40/240 is exactly 1/6 of the tank, the chain 1/4 × 2/3 = 1/6 made visible.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three stacked tank bars: the full tank of 240 litres, then the tank 2/3 full with 160 litres of water and 80 litres of air, then the water split into 120 litres used and 40 litres left, with 40/240 = 1/6 of the tank bracketed">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-weight="700">the tank, sieved twice: 240 L → 2/3 full → 3/4 of the water used</text>
+    <rect x="80" y="40" width="600" height="40" fill="#f59e0b" opacity="0.25"/>
+    <rect x="80" y="40" width="600" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="65" text-anchor="middle">the tank: 240 L</text>
+    <line x1="640" y1="84" x2="640" y2="98" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M 640 102 l -4 -7 l 8 0 z" fill="currentColor"/>
+    <rect x="80" y="104" width="400" height="40" fill="#0f766e" opacity="0.3"/>
+    <rect x="80" y="104" width="600" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="128" text-anchor="middle">water: 2/3 × 240 = 160 L</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="128" text-anchor="middle">air: 80 L</text>
+    <line x1="640" y1="148" x2="640" y2="162" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M 640 166 l -4 -7 l 8 0 z" fill="currentColor"/>
+    <rect x="80" y="168" width="300" height="40" fill="#ea580c" opacity="0.3"/>
+    <rect x="380" y="168" width="100" height="40" fill="#0f766e" opacity="0.3"/>
+    <rect x="80" y="168" width="600" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="192" text-anchor="middle">used: 3/4 × 160 = 120 L</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="192" text-anchor="middle">40 L</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="192" text-anchor="middle">air: 80 L</text>
+    <path d="M 380 216 L 380 222 M 380 216 L 480 216 M 480 216 L 480 222" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="238" text-anchor="middle">what remains: 40 L</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="260" text-anchor="middle" font-weight="700">40/240 = 1/6 of the tank</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="296" text-anchor="middle">the chain agrees: 1/4 of the water left × 2/3 of the tank = 2/12 = 1/6</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                   answer: '120 L used; 1/6 of the tank remains (40 L of 240 L)',
                 },
               ],
@@ -4200,6 +4351,48 @@ export const chapter04: Chapter = {
                     'Next, multiply and simplify: $\\tfrac{9 \\times 2}{4 \\times 3} = \\tfrac{18}{12} = \\tfrac{3}{2}$ (the atom $6$ clears), and $3 = 1 \\times 2 + 1$ reads back as $1\\tfrac{1}{2}$.',
                     'Hence $2\\tfrac{1}{4} \\div 1\\tfrac{1}{2} = 1\\tfrac{1}{2}$ — one and a half copies of one and a half fit in two and a quarter, as the measuring count demands.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The measuring count of this solution on the quarter-ruler: 2 1/4 = 9/4 lays down 9 shaded quarters, one full 1 1/2-piece covers six of them, and the last three quarters make half a piece more — 9/6 = 3/2 = 1 1/2, one and a half copies of one and a half.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A quarter-ruler from 0 to 3 with the first 9 quarters shaded for 2 1/4 = 9/4, a bracket over the first 6 quarters naming one full 1 1/2-piece and a second bracket over the last 3 quarters naming half a piece, giving 9/6 = 3/2 = 1 1/2">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-weight="700">2 1/4 ÷ 1 1/2 on the quarter-ruler: how many 6-quarter pieces in 9?</text>
+    <path d="M 60 138 Q 210 96 360 138" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    <path d="M 60 138 l 5 -8 l 7 6 z" fill="#0f766e"/>
+    <path d="M 360 138 l -12 -2 l 5 8 z" fill="#0f766e"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="84" text-anchor="middle">one full 1 1/2 = 6 quarters</text>
+    <path d="M 360 138 Q 435 108 510 138" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+    <path d="M 510 138 l -12 -2 l 5 8 z" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="435" y="96" text-anchor="middle">half a piece: 3 quarters</text>
+    <rect x="60" y="150" width="450" height="48" fill="#0f766e" opacity="0.3"/>
+    <rect x="60" y="150" width="600" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="1" opacity="0.6">
+      <line x1="110" y1="150" x2="110" y2="198"/>
+      <line x1="160" y1="150" x2="160" y2="198"/>
+      <line x1="210" y1="150" x2="210" y2="198"/>
+      <line x1="260" y1="150" x2="260" y2="198"/>
+      <line x1="310" y1="150" x2="310" y2="198"/>
+      <line x1="360" y1="150" x2="360" y2="198"/>
+      <line x1="410" y1="150" x2="410" y2="198"/>
+      <line x1="460" y1="150" x2="460" y2="198"/>
+      <line x1="510" y1="150" x2="510" y2="198"/>
+      <line x1="560" y1="150" x2="560" y2="198"/>
+      <line x1="610" y1="150" x2="610" y2="198"/>
+    </g>
+    <line x1="360" y1="142" x2="360" y2="206" stroke="#0f766e" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="222" text-anchor="middle" font-weight="700">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="222" text-anchor="middle" font-weight="700">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="222" text-anchor="middle" font-weight="700">1 1/2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="222" text-anchor="middle" font-weight="700">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="222" text-anchor="middle" font-weight="700">2 1/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="222" text-anchor="middle" font-weight="700">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="248" text-anchor="middle">shaded: 2 1/4 = 9/4 = 9 quarter-pieces</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="280" text-anchor="middle" font-weight="700">2 1/4 ÷ 1 1/2 = 9/4 ÷ 6/4 = 9/6 = 3/2 = 1 1/2 — one and a half copies</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                   answer: '1 1/2 (9/4 × 2/3 = 18/12 = 3/2)',
                 },
                 {
@@ -4209,6 +4402,54 @@ export const chapter04: Chapter = {
                     'So flip the divisor: $\\tfrac{15}{2} \\times \\tfrac{4}{3} = \\tfrac{60}{6}$.',
                     'Next, the count lands exactly: $\\tfrac{60}{6} = 10$ — a whole number, as bottle-counts must be.',
                     'Hence $10$ bottles fill the drum — and the improper $\\tfrac{15}{2}$ never frightened anyone who could flip: $\\tfrac{15}{2} \\times \\tfrac{4}{3}$, cancelled the honest way, is $5 \\times 2 = 10$.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The bottle count of this solution laid out as a bar: the drum holds 15/2 litres, and measuring it in 3/4-litre steps fills exactly ten segments — each step one bottle, the whole number 10 that the flip 15/2 × 4/3 = 60/6 delivers.',
+                      svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar of ten equal segments representing the 15/2-litre drum measured in ten 3/4-litre bottle-fills, alternating teal and amber segments, a bracket over the first segment naming one bottle of 3/4 litres, boundary counts 0 to 10 below">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-weight="700">the 15/2-litre drum, measured in 3/4-litre bottle-fills</text>
+    <path d="M 40 98 Q 75 78 110 98" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="66" text-anchor="middle">one bottle: 3/4 L</text>
+    <rect x="40" y="110" width="70" height="48" fill="#0f766e" opacity="0.3"/>
+    <rect x="110" y="110" width="70" height="48" fill="#f59e0b" opacity="0.3"/>
+    <rect x="180" y="110" width="70" height="48" fill="#0f766e" opacity="0.3"/>
+    <rect x="250" y="110" width="70" height="48" fill="#f59e0b" opacity="0.3"/>
+    <rect x="320" y="110" width="70" height="48" fill="#0f766e" opacity="0.3"/>
+    <rect x="390" y="110" width="70" height="48" fill="#f59e0b" opacity="0.3"/>
+    <rect x="460" y="110" width="70" height="48" fill="#0f766e" opacity="0.3"/>
+    <rect x="530" y="110" width="70" height="48" fill="#f59e0b" opacity="0.3"/>
+    <rect x="600" y="110" width="70" height="48" fill="#0f766e" opacity="0.3"/>
+    <rect x="670" y="110" width="70" height="48" fill="#f59e0b" opacity="0.3"/>
+    <rect x="40" y="110" width="700" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="1" opacity="0.6">
+      <line x1="110" y1="110" x2="110" y2="158"/>
+      <line x1="180" y1="110" x2="180" y2="158"/>
+      <line x1="250" y1="110" x2="250" y2="158"/>
+      <line x1="320" y1="110" x2="320" y2="158"/>
+      <line x1="390" y1="110" x2="390" y2="158"/>
+      <line x1="460" y1="110" x2="460" y2="158"/>
+      <line x1="530" y1="110" x2="530" y2="158"/>
+      <line x1="600" y1="110" x2="600" y2="158"/>
+      <line x1="670" y1="110" x2="670" y2="158"/>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="180" text-anchor="middle" font-weight="700">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="180" text-anchor="middle" font-weight="700">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="180" text-anchor="middle" font-weight="700">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="180" text-anchor="middle" font-weight="700">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="180" text-anchor="middle" font-weight="700">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="180" text-anchor="middle" font-weight="700">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="180" text-anchor="middle" font-weight="700">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="180" text-anchor="middle" font-weight="700">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="180" text-anchor="middle" font-weight="700">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="180" text-anchor="middle" font-weight="700">9</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="740" y="180" text-anchor="middle" font-weight="700">10</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="206" text-anchor="middle">each step: one 3/4-litre fill — ten fills rebuild the whole drum</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="236" text-anchor="middle" font-weight="700">15/2 ÷ 3/4 = 15/2 × 4/3 = 60/6 = 10 — a whole count, as bottle-counts must be</text>
+  </g>
+</svg>`,
+                    },
                   ],
                   answer: '10 bottles (15/2 ÷ 3/4 = 60/6)',
                 },

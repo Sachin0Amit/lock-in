@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-04 (run 16 + 16b done — two lessons this fire)",
+  "updated": "2026-12-04 (run 17 done — fm-multiplying-dividing-fractions 4.5 enriched; raster skipped per protocol, cursor advanced)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
-    "chapter": 4,
-    "lessonId": "fm-multiplying-dividing-fractions",
-    "lessonTitle": "Multiplying and Dividing Fractions",
+    "chapter": 5,
+    "lessonId": "fm-decimal-places-and-the-point",
+    "lessonTitle": "Decimals and Percents",
     "status": "pending",
-    "statusNote": "run 17 target; lesson 4.5 sits directly after run 16b's lesson in ch-04.ts"
+    "statusNote": "run 18 target; ch.4 (fractions) is now fully enriched 4.1-4.5; 5.1 sits directly after it in registry order"
   },
   "order": [
     {
@@ -54,8 +54,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 0,
-  "styleCursorNote": "run 16 shipped slot 4 (paper-cut collage) for fm-comparing-fractions on attempt 5 (extreme-contrast workaround banked); run 16b shipped slot 5 (retro screen-print) for fm-adding-subtracting-fractions FIRST ATTEMPT — the pouring-stream scene survived where moderate differences had symmetrised; the cursor advances per lesson regardless (run-11 precedent), so run 17 for fm-multiplying-dividing-fractions wraps to slot 0 (flat vector textbook illustration).",
+  "styleCursor": 1,
+  "styleCursorNote": "run 17 attempted slot 0 (flat vector) for fm-multiplying-dividing-fractions and SKIPPED per protocol after 7 rejects across 4 scene families (generator keeps swapping vessel materials — glass/cup/mug, pie/flatbread — and adding objects; no-watermark/no-text/style passed on all seven, scene never did); the cursor advances per lesson regardless (run-11/15 precedent), so run 18 for fm-decimal-places-and-the-point carries slot 1 (hand-drawn ink sketch with warm watercolor wash).",
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
     "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
@@ -69,10 +69,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-adding-subtracting-fractions",
+    "lessonId": "fm-multiplying-dividing-fractions",
     "date": "2026-12-04",
-    "run": "figures lane run 16b (job 557902, second lesson of the run-16 fire)",
-    "summary": "Pass A: body 2/2 re-audited (ruler-raising sum + subtraction gap line) — DOM 0 + VLM light+dark PASS, no fixes (seventh consecutive clean Pass A; dark captured via viewport stitching after the full-page CDP screenshot began failing on the 15.7k px page). Pass B: retro screen-print raster fm-4-4-two-pours.webp SHIPPED FIRST ATTEMPT 5/5 (jug + pouring stream + waiting cup; one cosmetic note adjudicated non-content-critical) — embedded after the opening para. Pass C: 6 solution SVGs (L1Q2 pool-then-recut 8/10=4/5; L2Q1 crossing-the-whole 13/10=1 3/10; L3Q2 tank complement 7/12+5/12=1; L4Q1 salary complement 7/20; L4Q2 two-routes panel to 4 1/4; L5Q1 18-ruler pool 9+6+2=17); every value code-verified (scripts/verify-fm-44-figures.py, 31 checks ALL OK); L1Q1/L2Q2/L3Q1/L5Q2/L6Q1/L6Q2 skipped deliberately. Three caption apostrophes caught by tsc, reworded; one real DOM catch (route labels TEXT/RECT), fixed to margin. Gates: tsc 0 src errors, lint 0 errors, pack verify PASS, route 200, KaTeX 0, DOM 0 all 8 expanded, VLM light 6/6 + dark 6/6 (one montage flag adjudicated crop-resolution misread on native-res re-audit), E2E quiz 5/5 intended [1,2,2,1,0], 12 solutions expand, 8 SVGs mounted, raster loaded, no overflow 1280+390, 0 console errors."
+    "run": "figures lane run 17 (job 557902, 09:35 IST slot)",
+    "summary": "Pass A: body 2/2 re-audited (re-cutting rectangle + division number line) — DOM 0 + VLM light+dark PASS, no fixes (eighth consecutive clean Pass A; the one light flag adjudicated crop-resolution misread on 2x native-res re-audit). Pass B: raster SKIPPED per protocol (7 rejects across 4 scene families; scene graph unstable on exact counts; SOURCE_LOG run-17). Pass C: 6 solution SVGs (L1Q2 halving sieve 4/10=2/5; L2Q2 18-ruler 12/8=3/2; L3Q1 cross-cancel arrows 5&25/6&12; L4Q2 tank 240->160->120 used/40 left=1/6; L5Q1 quarter-ruler 9/6=1 1/2; L5Q2 ten bottle-fills bar); every value code-verified (scripts/verify-fm-45-figures.py, 36 checks ALL OK); L1Q1/L2Q1/L3Q2/L4Q1/L6Q1/L6Q2 skipped deliberately. One real DOM catch (svg4 arrow tips grazing padded text bboxes) recomputed to >=5px clearance + repack + re-audit 0. Gates: tsc 0 lane errors, lint 0 errors, pack verify PASS (re-run after fix — lesson payloads serve from the packed DB), route 200, KaTeX 0, DOM 0 all 8 expanded, VLM light 6/6 + dark 6/6, E2E quiz 5/5 intended [1,2,1,0,3], 12 solutions expand, 8 SVGs mounted, no overflow 1280+390, 0 console errors."
   },
   "history": [
     {
@@ -193,6 +193,13 @@
       "lesson": "fm-adding-subtracting-fractions",
       "verdict": "done",
       "figures": "2 body re-audited (0 fixes — seventh clean Pass A) + 1 raster added (retro screen-print, FIRST-ATTEMPT 5/5) + 6 solution SVGs added (1 DOM catch fixed: route labels to margin; all others first-pass PASS after 31/31 value checks)"
+    },
+    {
+      "run": 17,
+      "date": "2026-12-04",
+      "lesson": "fm-multiplying-dividing-fractions",
+      "verdict": "done",
+      "figures": "2 body re-audited (0 fixes — eighth clean Pass A) + raster SKIPPED per protocol (7 rejects across 4 scene families) + 6 solution SVGs added (1 DOM arrow-clearance fix, re-audited to 0; 36/36 value checks)"
     }
   ]
 }

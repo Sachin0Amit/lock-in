@@ -1,4 +1,5 @@
 import type { Block } from '../../../src/data/library/types'
+import { dld32EMapSvg } from './part-dld32-a'
 
 // ---------------------------------------------------------------------------
 // Figure builders — self-contained design-system SVG (CS RUN 21, seat 3.2, c)
@@ -24,18 +25,18 @@ export function dld32LayersSvg(): string {
     q.push(`<rect x="${x0}" y="96" width="160" height="160" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
     rows.forEach((row, i) => row.forEach((m, j) => {
       const cx = x0 + j * 40 + 20, cy = 96 + i * 40 + 20
-      q.push(t(x0 + j * 40 + 3, 96 + i * 40 + 9, String(m), muted, 7.5, 400, 'start'))
-      if (ones.has(m)) q.push(t(cx, cy + 4, '1', ink, 11, 700))
-      else q.push(t(cx, cy + 4, '0', muted, 10, 400))
+      q.push(t(x0 + j * 40 + 3, 96 + i * 40 + 9, String(m), muted, 9, 400, 'start'))
+      if (ones.has(m)) q.push(t(cx, cy + 4, '1', ink, 11.5, 700))
+      else q.push(t(cx, cy + 4, '0', muted, 10.5, 400))
     }))
     return q.join('')
   }
   p.push(t(280, 22, 'Five variables = two layers: the mirror merge', ink, 13, 700))
-  p.push(t(280, 42, "K2 = Σ(0,3,4,7,8,12,16,20,24,28) = z'w' + A'x'zw — engine-verified on all 32 rows", muted, 10.5))
+  p.push(t(280, 42, "K2 = Σ(0,3,4,7,8,12,16,20,24,28) = z'w' + A'x'zw — engine-verified on all 32 rows", muted, 11))
   p.push(t(140, 64, 'layer A = 0 — ones {0, 3, 4, 7, 8, 12}', ink, 11.5, 600))
   p.push(t(380, 64, 'layer A = 1 — ones {16, 20, 24, 28}', ink, 11.5, 600))
-  gray.forEach((g, j) => { p.push(t(80 + j * 40, 88, g, ink, 10, 600)); p.push(t(340 + j * 40, 88, g, ink, 10, 600)) })
-  gray.forEach((g, i) => { p.push(t(52, 120 + i * 40, g, ink, 10, 600, 'end')); p.push(t(312, 120 + i * 40, g, ink, 10, 600, 'end')) })
+  gray.forEach((g, j) => { p.push(t(80 + j * 40, 88, g, ink, 11, 600)); p.push(t(340 + j * 40, 88, g, ink, 11, 600)) })
+  gray.forEach((g, i) => { p.push(t(52, 120 + i * 40, g, ink, 11, 600, 'end')); p.push(t(312, 120 + i * 40, g, ink, 11, 600, 'end')) })
   p.push(map(60, layer0, ones0))
   p.push(map(320, layer1, ones1))
   // the z'w' column on both layers — the mirror quad that merges
@@ -47,13 +48,13 @@ export function dld32LayersSvg(): string {
   p.push(`<circle cx="420" cy="116" r="11" fill="none" stroke="${danger}" stroke-width="1.6"/>`)
   // the mirror-merge connector between the two z'w' columns
   p.push(`<path d="M 80 260 L 80 288 L 340 288 L 340 260" fill="none" stroke="${success}" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#dld32l-arr)" marker-end="url(#dld32l-arr)"/>`)
-  p.push(t(210, 292, "the mirror merge — same cell on both layers — A drops", success, 10.5, 600))
-  p.push(t(140, 322, "pair {3, 7} — layer 0 only → carries A'", accent2, 10.5, 600))
-  p.push(t(140, 338, "within its layer the pair reads x'zw", muted, 9.5))
-  p.push(t(380, 322, "m19 — m3's mirror — is a 0", danger, 10.5, 600))
-  p.push(t(380, 338, 'the cross-layer pair {3, 19} is forbidden', muted, 9.5))
+  p.push(t(210, 306, "the mirror merge — same cell on both layers — A drops", success, 11, 600))
+  p.push(t(140, 322, "pair {3, 7} — layer 0 only → carries A'", accent2, 11, 600))
+  p.push(t(140, 338, "within its layer the pair reads x'zw", muted, 10.5))
+  p.push(t(380, 322, "m19 — m3's mirror — is a 0", danger, 11, 600))
+  p.push(t(380, 338, 'the cross-layer pair {3, 19} is forbidden', muted, 10.5))
   p.push(t(280, 368, `<tspan fill="${ink}" font-weight="700">K2 = </tspan><tspan fill="${success}" font-weight="700">z'w'</tspan><tspan fill="${ink}" font-weight="700"> + </tspan><tspan fill="${accent2}" font-weight="700">A'x'zw</tspan>`, ink, 13))
-  p.push(t(280, 390, 'merged mirror octet (A drops) + layer-0 pair (A-prime kept) — 10 minterms', muted, 10))
+  p.push(t(280, 390, 'merged mirror octet (A drops) + layer-0 pair (A-prime kept) — 10 minterms', muted, 11))
   return `<svg viewBox="0 0 560 412" role="img" aria-label="Five-variable witness K2 drawn as two stacked 16-cell layers, A = 0 on the left with ones 0, 3, 4, 7, 8, 12 and A = 1 on the right with ones 16, 20, 24, 28: the z-prime w-prime column, cells 0, 4, 8, 12 and 16, 20, 24, 28, is outlined in green on both layers and joined by a dashed mirror-merge connector that drops the variable A; the violet pair 3, 7 lives on layer A = 0 only and carries A-prime, while m19 — the mirror of m3 — is ringed in red as a 0 that forbids the cross-layer pair; the reading is K2 = z-prime w-prime plus A-prime x-prime z w, engine-verified on all 32 rows." font-family="ui-sans-serif, system-ui, sans-serif"><defs><marker id="dld32l-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${success}"/></marker></defs>${p.join('')}</svg>`
 }
 
@@ -67,9 +68,9 @@ export function dld32HOnesSvg(): string {
   const rowMinterms = [[0, 1, 3, 2], [4, 5, 7, 6], [12, 13, 15, 14], [8, 9, 11, 10]]
   const ones = new Set([4, 6, 7, 8, 10, 11, 12, 14, 15])
   p.push(t(330, 22, "H's ones: four essential quads tile the nine 1s", ink, 13, 700))
-  p.push(t(330, 42, 'census 1s m4, m7, m8, m11 — each lies in exactly one quad, forcing all four groups', muted, 10.5))
-  gray.forEach((g, j) => p.push(t(80 + j * 48 + 24, 82, g, ink, 10, 600)))
-  gray.forEach((g, i) => p.push(t(72, 118 + i * 48, g, ink, 10, 600, 'end')))
+  p.push(t(330, 42, 'census 1s m4, m7, m8, m11 — each lies in exactly one quad, forcing all four groups', muted, 11))
+  gray.forEach((g, j) => p.push(t(80 + j * 48 + 24, 82, g, ink, 11, 600)))
+  gray.forEach((g, i) => p.push(t(72, 118 + i * 48, g, ink, 11, 600, 'end')))
   for (let k = 1; k < 4; k++) {
     p.push(`<line x1="${80 + k * 48}" y1="90" x2="${80 + k * 48}" y2="282" stroke="${muted}" stroke-width="1" opacity="0.45"/>`)
     p.push(`<line x1="80" y1="${90 + k * 48}" x2="272" y2="${90 + k * 48}" stroke="${muted}" stroke-width="1" opacity="0.45"/>`)
@@ -77,17 +78,17 @@ export function dld32HOnesSvg(): string {
   p.push(`<rect x="80" y="90" width="192" height="192" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
   rowMinterms.forEach((row, i) => row.forEach((m, j) => {
     const cx = 80 + j * 48 + 24, cy = 90 + i * 48 + 24
-    p.push(t(80 + j * 48 + 4, 90 + i * 48 + 10, String(m), muted, 8, 400, 'start'))
+    p.push(t(80 + j * 48 + 4, 90 + i * 48 + 10, String(m), muted, 9, 400, 'start'))
     if (ones.has(m)) p.push(t(cx, cy + 4.5, '1', ink, 13, 700))
-    else p.push(t(cx, cy + 4.5, '0', muted, 11.5, 400))
+    else p.push(t(cx, cy + 4.5, '0', muted, 12, 400))
   }))
   // census rings on m4, m7, m8, m11
   const ring = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="9.5" fill="none" stroke="${danger}" stroke-width="1.6"/>`
   p.push(ring(104, 162), ring(200, 162), ring(104, 258), ring(200, 258))
-  p.push(t(176, 304, 'ringed: the census 1s — each lies in exactly ONE quad', muted, 10))
-  p.push(t(176, 320, 'so all four quads are essential', muted, 10))
+  p.push(t(176, 304, 'ringed: the census 1s — each lies in exactly ONE quad', muted, 11))
+  p.push(t(176, 320, 'so all four quads are essential', muted, 11))
   // the four quads, one mini-map each
-  p.push(t(508, 62, 'the four quads, one mini-map each', muted, 10.5))
+  p.push(t(508, 62, 'the four quads, one mini-map each', muted, 11))
   const mini = (mx: number, my: number) => {
     const q: string[] = [`<rect x="${mx}" y="${my}" width="96" height="96" fill="none" stroke="${ink}" stroke-width="1.2"/>`]
     for (let k = 1; k < 4; k++) {
@@ -103,14 +104,14 @@ export function dld32HOnesSvg(): string {
   p.push(cellRect(556, 102, accent2), cellRect(580, 102, accent2), cellRect(556, 126, accent2), cellRect(580, 126, accent2))
   p.push(cellRect(356, 280, warn), cellRect(428, 280, warn), cellRect(356, 304, warn), cellRect(428, 304, warn))
   p.push(cellRect(556, 280, success), cellRect(580, 280, success), cellRect(556, 304, success), cellRect(580, 304, success))
-  p.push(t(404, 192, "yw' = {4, 6, 12, 14}", accent, 10.5, 600))
-  p.push(t(404, 206, 'census 1: m4 (columns wrap)', muted, 9))
-  p.push(t(556, 192, 'yz = {6, 7, 14, 15}', accent2, 10.5, 600))
-  p.push(t(556, 206, 'census 1: m7', muted, 9))
-  p.push(t(404, 348, "xw' = {8, 10, 12, 14}", warn, 10.5, 600))
-  p.push(t(404, 362, 'census 1: m8 (wraps too)', muted, 9))
-  p.push(t(556, 348, 'xz = {10, 11, 14, 15}', success, 10.5, 600))
-  p.push(t(556, 362, 'census 1: m11', muted, 9))
+  p.push(t(404, 192, "yw' = {4, 6, 12, 14}", accent, 11, 600))
+  p.push(t(404, 206, 'census 1: m4 (columns wrap)', muted, 10))
+  p.push(t(556, 192, 'yz = {6, 7, 14, 15}', accent2, 11, 600))
+  p.push(t(556, 206, 'census 1: m7', muted, 10))
+  p.push(t(404, 348, "xw' = {8, 10, 12, 14}", warn, 11, 600))
+  p.push(t(404, 362, 'census 1: m8 (wraps too)', muted, 10))
+  p.push(t(556, 348, 'xz = {10, 11, 14, 15}', success, 11, 600))
+  p.push(t(556, 362, 'census 1: m11', muted, 10))
   p.push(t(330, 388, "yw' + yz + xw' + xz — 4 terms · 8 literals (engine brute-force) — the 0-population reads 4", ink, 11))
   return `<svg viewBox="0 0 660 402" role="img" aria-label="Exercise walk for the ones of H, Sigma of 4, 6, 7, 8, 10, 11, 12, 14, 15: the main four-variable map with the census 1s m4, m7, m8, m11 ringed in red, and beside it four mini-maps each shading one essential quad — y-w-prime over cells 4, 6, 12, 14 in blue (outer columns, wraparound), y-z over 6, 7, 14, 15 in violet, x-w-prime over 8, 10, 12, 14 in amber (also wraparound), and x-z over 10, 11, 14, 15 in green — together tiling all nine 1s at a cost of 8 literals." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
 }
@@ -120,15 +121,15 @@ export function dld32MaxtermSvg(): string {
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   const t = (x: number, y: number, body: string, fill: string, size = 12, weight = 400, anchor = 'middle') =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
-  const sub = (idx: string, rest: string) => `M<tspan dy="3" font-size="8.5">${idx}</tspan><tspan dy="-3">${rest}</tspan>`
+  const sub = (idx: string, rest: string) => `M<tspan dy="3" font-size="9">${idx}</tspan><tspan dy="-3">${rest}</tspan>`
   const p: string[] = []
   const gray = ['00', '01', '11', '10']
   const rowMinterms = [[0, 1, 3, 2], [4, 5, 7, 6], [12, 13, 15, 14], [8, 9, 11, 10]]
   const zeros = new Set([0, 1, 2, 3, 5, 9, 13])
   p.push(t(330, 22, 'Maxterm reading of the 0-quad {1, 5, 9, 13}', ink, 13, 700))
-  p.push(t(330, 42, "H's second zero-column — four maxterms collapse into one two-literal sum", muted, 10.5))
-  gray.forEach((g, j) => p.push(t(70 + j * 46 + 23, 84, g, ink, 10, 600)))
-  gray.forEach((g, i) => p.push(t(62, 119 + i * 46, g, ink, 10, 600, 'end')))
+  p.push(t(330, 42, "H's second zero-column — four maxterms collapse into one two-literal sum", muted, 11))
+  gray.forEach((g, j) => p.push(t(70 + j * 46 + 23, 84, g, ink, 11, 600)))
+  gray.forEach((g, i) => p.push(t(62, 119 + i * 46, g, ink, 11, 600, 'end')))
   for (let k = 1; k < 4; k++) {
     p.push(`<line x1="${70 + k * 46}" y1="92" x2="${70 + k * 46}" y2="276" stroke="${muted}" stroke-width="1" opacity="0.45"/>`)
     p.push(`<line x1="70" y1="${92 + k * 46}" x2="254" y2="${92 + k * 46}" stroke="${muted}" stroke-width="1" opacity="0.45"/>`)
@@ -136,27 +137,27 @@ export function dld32MaxtermSvg(): string {
   p.push(`<rect x="70" y="92" width="184" height="184" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
   rowMinterms.forEach((row, i) => row.forEach((m, j) => {
     const cx = 70 + j * 46 + 23, cy = 92 + i * 46 + 23
-    p.push(t(70 + j * 46 + 4, 92 + i * 46 + 10, String(m), muted, 8, 400, 'start'))
+    p.push(t(70 + j * 46 + 4, 92 + i * 46 + 10, String(m), muted, 9, 400, 'start'))
     if (zeros.has(m)) p.push(t(cx, cy + 4.5, '0', ink, 13, 700))
-    else p.push(t(cx, cy + 4.5, '1', muted, 11.5, 400))
+    else p.push(t(cx, cy + 4.5, '1', muted, 12, 400))
   }))
   p.push(`<rect x="118" y="94" width="42" height="178" rx="5" fill="${accent2}" fill-opacity="0.12" stroke="${accent2}" stroke-width="1.8"/>`)
-  p.push(t(139, 296, "(z + w')", accent2, 12.5, 700))
-  p.push(t(139, 314, 'column zw = 01 — four 0s, with z = 0 and w = 1', muted, 9.5))
+  p.push(t(139, 296, "(z + w')", accent2, 13, 700))
+  p.push(t(139, 314, 'column zw = 01 — four 0s, with z = 0 and w = 1', muted, 10.5))
   // the combine chain
-  p.push(t(475, 74, 'combine the four maxterms', ink, 11.5, 600))
-  p.push(t(318, 100, sub('1', " = x + y + z + w'"), ink, 11.5, 400, 'start'))
-  p.push(t(318, 118, sub('5', " = x + y' + z + w'"), ink, 11.5, 400, 'start'))
-  p.push(t(318, 136, sub('9', " = x' + y + z + w'"), ink, 11.5, 400, 'start'))
-  p.push(t(318, 154, sub('13', " = x' + y' + z + w'"), ink, 11.5, 400, 'start'))
-  p.push(t(318, 184, `(${sub('1', ')')})(${sub('5', ')')}) = x + z + w'`, ink, 11.5, 400, 'start'))
-  p.push(t(318, 202, `(${sub('9', ')')})(${sub('13', ')')}) = x' + z + w'`, ink, 11.5, 400, 'start'))
-  p.push(t(318, 224, "each pair applies (p + q)(p + q') = p — y drops, then x", muted, 9.5, 400, 'start'))
-  p.push(t(318, 252, "(x + z + w')(x' + z + w') = z + w'", accent2, 12.5, 700, 'start'))
+  p.push(t(475, 74, 'combine the four maxterms', ink, 12, 600))
+  p.push(t(318, 100, sub('1', " = x + y + z + w'"), ink, 12, 400, 'start'))
+  p.push(t(318, 118, sub('5', " = x + y' + z + w'"), ink, 12, 400, 'start'))
+  p.push(t(318, 136, sub('9', " = x' + y + z + w'"), ink, 12, 400, 'start'))
+  p.push(t(318, 154, sub('13', " = x' + y' + z + w'"), ink, 12, 400, 'start'))
+  p.push(t(318, 184, `(${sub('1', ')')})(${sub('5', ')')}) = x + z + w'`, ink, 12, 400, 'start'))
+  p.push(t(318, 202, `(${sub('9', ')')})(${sub('13', ')')}) = x' + z + w'`, ink, 12, 400, 'start'))
+  p.push(t(318, 224, "each pair applies (p + q)(p + q') = p — y drops, then x", muted, 10.5, 400, 'start'))
+  p.push(t(318, 252, "(x + z + w')(x' + z + w') = z + w'", accent2, 13, 700, 'start'))
   p.push(`<rect x="310" y="272" width="332" height="64" rx="8" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.4"/>`)
-  p.push(t(476, 292, 'the sign law: constant 0 → enters uncomplemented', ink, 10))
-  p.push(t(476, 308, 'constant 1 → complemented · varying → dropped', ink, 10))
-  p.push(t(476, 324, "here z = 0 and w = 1 throughout → (z + w')", ink, 10, 600))
+  p.push(t(476, 292, 'the sign law: constant 0 → enters uncomplemented', ink, 11))
+  p.push(t(476, 308, 'constant 1 → complemented · varying → dropped', ink, 11))
+  p.push(t(476, 324, "here z = 0 and w = 1 throughout → (z + w')", ink, 11, 600))
   return `<svg viewBox="0 0 660 356" role="img" aria-label="Maxterm reading grid for the zero-quad 1, 5, 9, 13 of H: the four-variable zero-map with the column zw = 01 outlined in violet reading the sum (z + w-prime), and beside it the combine chain — maxterms M1 = x + y + z + w-prime, M5 = x + y-prime + z + w-prime, M9 = x-prime + y + z + w-prime, M13 = x-prime + y-prime + z + w-prime — paired by the law (p + q)(p + q-prime) = p into x + z + w-prime and x-prime + z + w-prime, then collapsed to z + w-prime, with the sign law boxed: constant 0 enters uncomplemented, constant 1 complemented." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
 }
 
@@ -208,14 +209,24 @@ export const blocks32c: Block[] = [
   { kind: 'para', text: "The whole lesson compresses into a pocket procedure — the reading craft of seat 3.1 grown to sixteen cells and two populations. It is worth writing as a checklist, because on an examination the checklist is exactly what the clock lets you run. Five rules, in the order a working designer applies them:" },
 
   { kind: 'list', items: [
-    "**Biggest groups first** — octets before quads before pairs; then run the after-check, because two neighbouring groups may fuse into a bigger one ($F$'s corner quad fused into the outer-column octet $w'$).",
+    "**Biggest groups first** — octets before quads before pairs, and never stop at a group that a bigger legal rectangle contains: a pair inside a quad is wasted work (both of $E$'s corner pairs, $\\{0, 2\\}$ and $\\{8, 10\\}$, sat inside the corner quad), and the engine's absorption probe is the algebraic echo of the same warning.",
     "**Corners and edge-middles are quads** — $\\{m_0, m_2, m_8, m_{10}\\}$ reads $y'w'$ and $\\{1, 3, 9, 11\\}$ reads $y'w$; check both before writing down any term.",
-    "**Run the census** — a cell lying in exactly one prime implicant forces that group; in $E$ the corners were essential, in $F$ they were a fuseable choice, and only the census tells the two apart.",
+    "**Run the census** — a cell lying in exactly one prime implicant forces that group; in $E$ the corners were essential, in $F$ they were a matter of price, and only the census tells the two apart.",
     "**Price both populations** — group the 1s for the SOP, the 0s for the POS via $H'$ and De Morgan, and ship the cheaper dress ($H$: the zeros won 8 to 4).",
     "**Layers merge on the mirror line** — the same cells on both layers merge and drop the layer variable; a single-layer group keeps it ($K_2$: $z'w'$ merged, $A'x'zw$ kept).",
   ] },
 
-  { kind: 'callout', tone: 'exam', title: 'The GATE workbench', text: "Minimization is the most-asked skill in the GATE Digital Logic section, and the four-variable map is its workbench. The recurring traps are exactly this lesson's content: the corner quad (usually disguised so that two corners sit in the octet and two do not), the product-of-sums sign law (the classic slip is complementing the constant-0 variables), and the pricing question — 'which form is cheaper?' — that rewards grouping both populations before answering. When a question asks for the minimum literal count, run the after-check before committing: the option set usually contains the almost-minimal reading as bait." },
+  { kind: 'para', text: "One mechanical skill feeds every rule above: placing the $\\Sigma$-list on the grid without hesitation. The drill compresses to five lines of pseudocode, and the row bases deserve one last look on the way — 0, 4, 12 and 8 for the four rows in Gray order, with every row repeating the same translated column sequence 0, 1, 3, 2. Run the box on a dozen lists and the placement becomes automatic, well under a minute for sixteen cells." },
+
+  { kind: 'algorithm', title: 'Placing a Σ-list on the four-variable map', lines: [
+    { code: 'for each minterm m in the Σ-list:', note: 'the list names the function’s 1s; every entry is placed independently.' },
+    { code: '  x ← m div 8;  y ← (m div 4) mod 2;  z ← (m div 2) mod 2;  w ← m mod 2', note: 'the pinned weights: x carries 8, y carries 4, z carries 2, w carries 1.' },
+    { code: '  row ← position of the pair xy in the Gray order 00, 01, 11, 10', note: 'equivalently: find the row base — 0, 4, 12, 8 — that fits under m, subtract it, and match the remainder against 0, 1, 3, 2 for the column.' },
+    { code: '  col ← position of the pair zw in the same Gray order', note: 'both axes share one Gray order; only the variable names differ.' },
+    { code: '  write 1 at (row, col)', note: 'cells left unmarked take 0 — the placed map is the truth table of 2.3, folded.' },
+  ], note: 'Integer division throughout. The wraparound neighbours come free: they are exactly the cells one flip away in the second line.' },
+
+  { kind: 'callout', tone: 'exam', title: 'The GATE workbench', text: "Minimization is the most-asked skill in the GATE Digital Logic section, and the four-variable map is its workbench. The recurring traps are exactly this lesson's content: the corner quad (usually disguised so that two corners sit in the octet and two do not), the product-of-sums sign law (the classic slip is complementing the constant-0 variables), and the pricing question — 'which form is cheaper?' — that rewards grouping both populations before answering. When a question asks for the minimum literal count, audit your reading before committing: look for a bigger rectangle that contains one of your groups, price the other population, and let the theorems of 2.2 have the last word — the option set usually contains the almost-minimal reading as bait." },
 
   { kind: 'para', text: "Where does the output of this craft go? Straight into hardware. The minimal SOP that leaves a map is a two-level AND-OR network waiting to happen, and seat 3.3 will re-wire it gate by gate — AND-OR becomes NAND-NAND with bubbles pushed through, OR-AND becomes NOR-NOR, by the universality proved in seat 2.4 — with no change to the logic and every literal saved here translating into pins not bought. The minimal POS takes the mirrored road. Beyond seat 3.3, chapter 4's combinational blocks — decoders, multiplexers, adders — are designed by exactly this loop: specify, minimize, implement. Minimization is the loop's middle step, and this chapter is the step's toolkit; the map is the toolkit's fastest instrument, right up to the honest edge where the tabulation method takes over." },
 
@@ -248,7 +259,7 @@ export const blocks32c: Block[] = [
         "$w'$ — the whole outer double column",
       ],
       answer: 2,
-      explain: "The corner cells $m_0$, $m_2$, $m_8$, $m_{10}$ all have $y = 0$ and $w = 0$, and a 1-group complements its constant-0 variables: $y'w'$, two literals for four cells. Option 0 flips the wrong bit — $y'w$ is the term of the edge-middle quad $\\{1, 3, 9, 11\\}$, which in $F$ is a set of zeros, not ones. Option 1 keeps $y$ uncomplemented, which would place the group inside the middle rows, not at the corners. Option 3 is backwards: $x$ and $z$ are exactly the variables that vary across the corners and therefore drop. Option 4 names the eight-cell outer double column — a real octet of F's ones, but it is the after-check's fusion of the corner quad with the octet's even cells, not the corner quad itself.",
+      explain: "The corner cells $m_0$, $m_2$, $m_8$, $m_{10}$ all have $y = 0$ and $w = 0$, and a 1-group complements its constant-0 variables: $y'w'$, two literals for four cells. Option 0 flips the wrong bit — $y'w$ is the term of the edge-middle quad $\\{1, 3, 9, 11\\}$, which in $F$ is a set of zeros, not ones. Option 1 keeps $y$ uncomplemented, which would place the group inside the middle rows, not at the corners. Option 3 is backwards: $x$ and $z$ are exactly the variables that vary across the corners and therefore drop. Option 4 names the eight-cell outer double column — the wrong size entirely: once the octet takes the middle rows, exactly four 1s remain, and a four-cell group keeps two literals, not one.",
     },
     {
       q: 'To read a minimal product-of-sums from a Karnaugh map, the correct procedure is:',
@@ -357,6 +368,9 @@ export const blocks32c: Block[] = [
           "Hence $E = z + y'w'$ at $1 + 2 = 3$ literals, engine-verified on all 16 rows — the octet plus the essential corners.",
         ],
         answer: "Error: two pairs instead of the corner quad. The quad $y'w'$ is prime (growth blocked by the 0s at $m_1$, $m_4$, $m_9$, $m_{12}$) and essential ($m_0$ and $m_8$ each lie in exactly one prime implicant); $E = z + y'w'$, 3 literals.",
+        figures: [
+          { caption: "E on the four-variable map: the $z$ octet spans the two right columns, the essential corner quad $y'w'$ sits at the four corners, and the dashed flags mark $m_0$ and $m_8$ — the two 1s whose only prime implicant is the corner quad, which is what forces it into every cover.", svg: dld32EMapSvg() },
+        ],
       },
     ] },
     { level: 'L3', questions: [

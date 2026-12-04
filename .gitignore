@@ -514,6 +514,8 @@ server.log
 # figure-audit + enrichment fire 1 (job 527779): capture/vision prep + solutions-expanded
 # overlap auditor (§10.1) + §10.3 count helpers — whitelisted BEFORE the commit
 !/scripts/figure-audit-capture.sh
+# figures lane run 17: viewport capture fallback for the 14k px pages the full-page CDP screenshot cannot take
+!/scripts/figure-audit-capture-viewport.sh
 !/scripts/audit-svg-overlaps-expanded.sh
 !/scripts/count-words-fire.ts
 !/scripts/stats-fire.ts

@@ -68,6 +68,14 @@ export interface TaskView {
   dueDate: string | null
   createdAt: string
   completedAt: string | null
+  /** who created the row (owner directive 2026-12-04) */
+  origin: 'manual' | 'planner'
+  /** planner rows: the stable suggestion key; manual rows are null */
+  planKey: string | null
+  /** the goal this task serves; null for manual/unlinked rows */
+  goalId: string | null
+  /** resolved goal title (overview payload only — the join lives there) */
+  goalTitle: string | null
 }
 
 /** One logged timer session (raw row — the client engine does all maths). */
@@ -182,4 +190,169 @@ export interface LogSessionResponse {
   /** the ledger study pass: written when a COMPLETED focus session focused a
    * linked topic — the Revision Hub and Progress engine both see it */
   ledger: { logged: boolean; label: string | null }
+}
+
+/* ------------------------------------------------------------------ */
+/* The goal engine (owner chat directive 2026-12-04)                    */
+/*                                                                     */
+/* The learner declares what they want to crack — exam presets or      */
+/* custom book bundles, several at once, each with an optional target  */
+/* date. GET /api/focus/plan returns the goals with their RESOLVED     */
+/* scope (per-chapter study state merged from the ledger) plus the     */
+/* weakness census (due mistakes, weak quiz chapters); the PURE        */
+/* planner (planner.ts) then turns goals × real history into today's   */
+/* to-do plan on the client, so "today" is the learner's local day.    */
+/* ------------------------------------------------------------------ */
+
+export type GoalKind = 'exam' | 'topic'
+export type GoalStatus = 'active' | 'achieved' | 'dropped'
+
+/** One chapter of a goal's resolved scope, with its honest ledger state. */
+export interface GoalChapterState {
+  /** `${bookId}:${chapterNumber}` — the catalog key */
+  key: string
+  bookId: string
+  bookTitle: string
+  chapterNumber: number
+  chapterTitle: string
+  url: string
+  /** honest prose word count — the planner's estimate input */
+  words: number
+  lessonsTotal: number
+  lessonsStudied: number
+  /** covered = chapter entry OR every lesson marked (progress-engine rule) */
+  studied: boolean
+  mastery: number | null
+  passes: number | null
+  /** epoch ms or null */
+  dueAt: number | null
+  /** epoch ms or null */
+  lastAt: number | null
+  /** epoch ms or null — the planner's recent-rate input */
+  firstAt: number | null
+}
+
+export interface GoalView {
+  id: string
+  title: string
+  kind: GoalKind
+  presetKey: string | null
+  /** exam display name (e.g. "JEE Main · Mathematics"); null for topic goals */
+  presetName: string | null
+  bookIds: string[]
+  status: GoalStatus
+  /** YYYY-MM-DD or null (open-ended) */
+  targetDate: string | null
+  createdAt: string
+  /** the RESOLVED scope — only active goals carry chapters */
+  chapters: GoalChapterState[]
+}
+
+/** The weakness census the planner turns into practice/mistake items. */
+export interface ChapterWeakSpot {
+  key: string
+  count: number
+  title: string
+  url: string
+}
+
+export interface QuizWeakChapter {
+  key: string
+  title: string
+  url: string
+  /** integer percent 0..100 */
+  accuracy: number
+  answered: number
+}
+
+export interface PlanWeakness {
+  /** unresolved mistake cards due in the bank */
+  dueMistakes: number
+  dueMistakesByChapter: ChapterWeakSpot[]
+  weakQuizChapters: QuizWeakChapter[]
+  generatedAt: string
+}
+
+export interface FocusPlanResponse {
+  /** every goal; active ones first (status distinguishes, planner double-checks) */
+  goals: GoalView[]
+  weakness: PlanWeakness
+  /** the exam picker source (practice registry presets) */
+  examCatalog: { key: string; name: string; category: string }[]
+  /** the custom-goal book picker source (compact catalog) */
+  bookCatalog: { bookId: string; title: string; disciplineTitle: string }[]
+  generatedAt: string
+}
+
+/* ---------------------- goal writes ---------------------- */
+
+export interface CreateGoalRequest {
+  title: string
+  kind: GoalKind
+  /** exam goals only — a key from the practice registry */
+  presetKey?: string | null
+  /** topic goals only — the bookIds in scope */
+  bookIds?: string[] | null
+  /** YYYY-MM-DD or null (open-ended) */
+  targetDate?: string | null
+}
+
+export interface UpdateGoalRequest {
+  id: string
+  title?: string
+  targetDate?: string | null
+  /** 'active' | 'achieved' | 'dropped' */
+  status?: GoalStatus
+}
+
+/* ---------------------- plan application ---------------------- */
+
+/** The client sends the planner's own output back; the server re-validates
+ * every field exactly like a manual create (same trust model). */
+export interface AcceptPlanItem {
+  action: 'accept'
+  planKey: string
+  kind: 'study' | 'revise' | 'practice' | 'mistakes'
+  title: string
+  reason: string
+  link: TaskLinkInput | null
+  estimate: number
+  priority: Priority
+  goalId: string | null
+  /** YYYY-MM-DD — the local day the plan was generated for */
+  dueDate: string
+}
+
+export interface DismissPlanItem {
+  action: 'dismiss'
+  planKey: string
+  title: string
+  dueDate: string
+}
+
+/** overdue-rescue accept: move the existing task's due date to today. */
+export interface ReschedulePlanItem {
+  action: 'reschedule'
+  taskId: string
+  dueDate: string
+}
+
+/** overdue-rescue dismiss: let the task go honestly. */
+export interface DropTaskPlanItem {
+  action: 'drop'
+  taskId: string
+}
+
+export type ApplyPlanItem = AcceptPlanItem | DismissPlanItem | ReschedulePlanItem | DropTaskPlanItem
+
+export interface ApplyPlanRequest {
+  actions: ApplyPlanItem[]
+}
+
+export interface ApplyPlanResponse {
+  ok: true
+  created: number
+  dismissed: number
+  rescheduled: number
+  dropped: number
 }

@@ -48,7 +48,7 @@ export function dld34BcdDcMapSvg(): string {
         const x = gx + c * cw, y = gy + r * ch
         const v = val(m)
         o.push(`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="none" stroke="${MUT}" stroke-width="1"/>`)
-        o.push(`<text x="${x + 4}" y="${y + 13}" font-size="12" fill="${v === '1' ? INK : MUT}">${m}</text>`)
+        o.push(`<text x="${x + 4}" y="${y + 13}" font-size="12" fill="${v === '1' ? INK : MUT}" ${halo}>${m}</text>`)
         const vf = v === '1' ? INK : v === 'X' ? WAR : MUT
         const vw = v === '0' ? '400' : '700'
         o.push(`<text x="${x + cw / 2}" y="${y + 24}" font-size="14" font-weight="${vw}" fill="${vf}" text-anchor="middle" ${halo}>${v}</text>`)
@@ -81,9 +81,9 @@ export function dld34BcdDcMapSvg(): string {
     'the six unused words read as 0',
     leftVal,
     [
-      { r0: 1, r1: 1, c0: 1, c1: 2, color: WAR, inset: 5 },
-      { r0: 1, r1: 1, c0: 2, c1: 3, color: AC2, inset: 9 },
-      { r0: 3, r1: 3, c0: 0, c1: 1, color: ACC, inset: 5 },
+      { r0: 1, r1: 1, c0: 1, c1: 2, color: WAR, inset: 3 },
+      { r0: 1, r1: 1, c0: 2, c1: 3, color: AC2, inset: 7 },
+      { r0: 3, r1: 3, c0: 0, c1: 1, color: ACC, inset: 3 },
     ],
     [
       { color: WAR, label: "x'yw" },
@@ -100,8 +100,8 @@ export function dld34BcdDcMapSvg(): string {
     rightVal,
     [
       { r0: 2, r1: 3, c0: 0, c1: 3, color: ACC, inset: -3 },
-      { r0: 1, r1: 2, c0: 2, c1: 3, color: AC2, inset: 6 },
-      { r0: 1, r1: 2, c0: 1, c1: 2, color: SUC, inset: 11 },
+      { r0: 1, r1: 2, c0: 2, c1: 3, color: AC2, inset: 4 },
+      { r0: 1, r1: 2, c0: 1, c1: 2, color: SUC, inset: 8 },
     ],
     [
       { color: ACC, label: 'B3 (octet)' },
@@ -277,7 +277,7 @@ export const blocks34a: Block[] = [
 
   {
     kind: 'para',
-    text: "The engine also audited what the chosen cover does at the six silent rows, and the census deserves a slow reading: $B_3 + B_2B_1 + B_2B_0$ answers 1 on every one of them — the row-by-row evaluation reads {10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1}. All six don't-cares end the day spent as 1s, and the octet is the reason: spanning as it does every cell with $B_3 = 1$, it necessarily swallows cells 10 and 11 alongside the required 1s 8 and 9, while the quads $B_2B_1$ and $B_2B_0$ reach up into 13, 14 and 15 to double their own size. Nothing is owed for any of this — those rows never occur in a BCD digit — which is exactly why the price fell from 9 literals to 5. A cover may of course refuse an X and answer 0 there; refusing all six simply returns us to the 9-literal pure form, so the freedom is worth precisely what the ledger says, and not one literal less.",
+    text: "The engine also audited what the chosen cover does at the six silent rows, and the census deserves a slow reading: $B_3 + B_2B_1 + B_2B_0$ answers 1 on every one of them — the row-by-row evaluation reads {10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1}. All six don't-cares end the day spent as 1s — covered, never owed — and the per-term census names the spender: the octet $B_3 = \\{8, 9, 10, 11, 12, 13, 14, 15\\}$ reaches all six silent cells on its own, while the quads reach only three of them — $B_2B_0 = \\{5, 7, 13, 15\\}$ leans on 13 and 15, and $B_2B_1 = \\{6, 7, 14, 15\\}$ on 14 and 15. So $d(13)$, $d(14)$ and $d(15)$ are the X cells the quads genuinely spend, $d(12)$ rides with the octet, and $d(10)$, $d(11)$ are spent as 1s by the octet alone — unavoidable passengers of a single-literal term, which cannot swerve around two cells of its eight. Nothing is owed for any of this — those rows never occur in a BCD digit — which is exactly why the price fell from 9 literals to 5. A cover may of course refuse an X and answer 0 there; refusing all six simply returns us to the 9-literal pure form, so the freedom is worth precisely what the ledger says, and not one literal less.",
   },
 
   {
@@ -289,7 +289,7 @@ export const blocks34a: Block[] = [
 
   {
     kind: 'para',
-    text: "Lesson 3.3's two-level law carries the saving straight into hardware: an AND-OR network realizes as NAND-NAND with the same shape. The 5-literal cover wires as two 2-input ANDs and one direct wire for the lone literal $B_3$, meeting in a 3-input OR — or, in NAND dress, two 2-input NANDs, one inverter for $B_3$ and one 3-input NAND — and it needs no input inverters at all, since $B_3$, $B_2$, $B_1$ and $B_0$ each appear uncomplemented. The 9-literal pure form, by contrast, pays for the three inverters $x'$, $y'$ and $z'$, three 3-input ANDs and the output OR. A don't-care set spent well deletes gates as well as literals — the silences of the specification become silences on the circuit board.",
+    text: "Lesson 3.3's two-level law carries the saving straight into hardware: an AND-OR network realizes as NAND-NAND with the same shape. The 5-literal cover wires as two 2-input ANDs and one direct wire for the lone literal $B_3$, meeting in a 3-input OR — and because the expression contains not one complemented variable, the AND-OR wiring needs no input inverters at all. In NAND dress the same cover costs two 2-input NANDs and one 3-input NAND, plus a single inverter on the $B_3$ branch — the De Morgan bubble that the two-level law charges for a bare literal feeding the output stage. The 9-literal pure form, by contrast, pays for the three inverters $x'$, $y'$ and $z'$, three 3-input ANDs and the output OR. A don't-care set spent well deletes gates as well as literals — the silences of the specification become silences on the circuit board.",
   },
 
   {

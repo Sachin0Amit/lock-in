@@ -46,13 +46,13 @@ export function dld31GroupLadderSvg(): string {
     `<rect x="18" y="${y}" width="404" height="52" rx="8" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.4"/>` +
     `<text x="36" y="${y + 22}" font-size="13.5" font-weight="600" fill="#1e293b" ${halo}>${title}</text>` +
     `<text x="36" y="${y + 41}" font-size="12.5" fill="#64748b" ${halo}>${note}</text>` +
-    `<text x="322" y="${y + 26}" font-size="15" font-weight="700" fill="${accent}" text-anchor="end" ${halo}>${expr}</text>` +
-    `<text x="322" y="${y + 43}" font-size="11.5" fill="#64748b" text-anchor="end" ${halo}>${lits}</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 212" role="img" aria-label="The group-size ladder on a three-variable map: a pair of two cells keeps two literals, a quad of four cells keeps one literal, an octet of eight cells keeps zero literals and reads as the constant 1." font-family="${F}">
+    `<text x="410" y="${y + 26}" font-size="15" font-weight="700" fill="${accent}" text-anchor="end" ${halo}>${expr}</text>` +
+    `<text x="410" y="${y + 43}" font-size="11.5" fill="#64748b" text-anchor="end" ${halo}>${lits}</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 248" role="img" aria-label="The group-size ladder on a three-variable map: a pair of two cells keeps two literals, a quad of four cells keeps one literal, an octet of eight cells keeps zero literals and reads as the constant 1." font-family="${F}">
   ${rung(12, 'single cell', 'x\u2032yz', '3 literals', 'the minterm itself — no grouping', '#dc2626')}
   ${rung(70, 'pair (2 cells)', 'yz', '2 literals', 'two adjacent cells — one variable changes', '#d97706')}
-  ${rung(128, 'quad (4 cells)', 'z', '1 literal', 'a 1x4, 2x2 or 4x1 rectangle — two variables change', '#2563eb')}
-  ${rung(186 - 6, 'octet (8 cells)', '1', '0 literals', 'the whole map — every variable changes', '#059669')}
+  ${rung(128, 'quad (4 cells)', 'z', '1 literal', 'a rectangle of cells — two variables change', '#2563eb')}
+  ${rung(186, 'octet (8 cells)', '1', '0 literals', 'the whole map — every variable changes', '#059669')}
 </svg>`
 }
 
@@ -129,9 +129,9 @@ export function dld31TwoVarWalkSvg(): string {
   const colHeads = `<text x="${x0 + cw / 2}" y="${y0 - 12}" font-size="12.5" font-weight="600" fill="#2563eb" text-anchor="middle" ${halo}>y = 0</text><text x="${x0 + cw + cw / 2}" y="${y0 - 12}" font-size="12.5" font-weight="600" fill="#2563eb" text-anchor="middle" ${halo}>y = 1</text>`
   const rowHeads = `<text x="${x0 - 12}" y="${y0 + ch / 2 + 4}" font-size="12.5" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x = 0</text><text x="${x0 - 12}" y="${y0 + ch + ch / 2 + 4}" font-size="12.5" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x = 1</text>`
   const outline = `<rect x="${x0 + 3}" y="${y0 + 3}" width="${cw - 6}" height="${2 * ch - 6}" fill="none" stroke="#059669" stroke-width="2"/>`
-  const read = `<text x="150" y="196" font-size="13" font-weight="600" fill="#059669" ${halo}>group {m0, m2}: both cells have y = 0, x varies</text>`
-  const read2 = `<text x="150" y="214" font-size="13" font-weight="600" fill="#059669" ${halo}>reading: \u03a3(0, 2) = y\u2032  (one literal saved per cell pair)</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 224" role="img" aria-label="Two-variable map walk: the function with ones at minterms 0 and 2, drawn as a two-by-two grid with row x and column y; the two ones sit in the y equals 0 column, so the pair reads y-prime." font-family="${F}">${colHeads}${rowHeads}${s}${outline}${read}${read2}</svg>`
+  const read = `<text x="24" y="196" font-size="13" font-weight="600" fill="#059669" ${halo}>group {m0, m2}: both cells have y = 0, x varies</text>`
+  const read2 = `<text x="24" y="214" font-size="13" font-weight="600" fill="#059669" ${halo}>reading: \u03a3(0, 2) = y\u2032  (one literal saved per cell pair)</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 224" role="img" aria-label="Two-variable map walk: the function with ones at minterms 0 and 2, drawn as a two-by-two grid with row x and column y; the two ones sit in the y equals 0 column, so the pair reads y-prime." font-family="${F}">${colHeads}${rowHeads}${s}${outline}${read}${read2}</svg>`
 }
 
 /** Solution figure: the essential-PI drama on G = Sigma(1,3,4,5,7). */

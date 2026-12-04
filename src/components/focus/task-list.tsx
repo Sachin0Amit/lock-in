@@ -21,6 +21,7 @@ import {
   Play,
   Plus,
   RotateCcw,
+  Sparkles,
   Trash2,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -243,6 +244,17 @@ function TaskRow({
             </span>
             <span aria-hidden>·</span>
             <span>{taskProgressLabel(task)}</span>
+            {task.origin === 'planner' ? (
+              <>
+                <span aria-hidden>·</span>
+                <span
+                  className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/5 px-1.5 py-0.5 font-medium text-primary/90"
+                  title={task.notes ?? undefined}
+                >
+                  <Sparkles className="h-3 w-3" aria-hidden /> Auto{task.goalTitle ? ` · ${task.goalTitle}` : ''}
+                </span>
+              </>
+            ) : null}
             {task.dueDate ? (
               <>
                 <span aria-hidden>·</span>

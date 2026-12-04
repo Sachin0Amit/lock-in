@@ -21,7 +21,7 @@ export const blocks32b: Block[] = [
   },
   {
     kind: 'para',
-    text: "List m0's options carefully. Its legal pairs are {0, 2} = $x'y'w'$ across the left–right seam and {0, 8} = $y'z'w'$ across the top–bottom seam. Both pairs sit wholly inside the corner quad {0, 2, 8, 10}, so neither pair is prime — a pair contained in a quad is a wasted group, exactly as 3.1's overlapping quads swallowed their own pairs. No octet can reach m0 either: each of the four one-literal candidates that contain m0 trips on a zero of E ($x'$ and $y'$ and $z'$ all include m1, which is 0, and $w'$ includes m4, which is 0). So m0 lies in exactly one prime implicant — the corner quad $y'w'$. The same audit at m8 finds the pairs {0, 8} = $y'z'w'$ and {8, 10} = $xy'w'$, both again swallowed by the same quad, and no octet. The corner quad is essential: forced into every cover of E, not because it is cheap but because m0 and m8 have nowhere else to live.",
+    text: "List m0's options carefully: its legal pairs are {0, 2} = $x'y'w'$ across the left–right seam and {0, 8} = $y'z'w'$ across the top–bottom seam. Both pairs sit wholly inside the corner quad {0, 2, 8, 10}, so neither pair is prime — a pair contained in a quad is a wasted group, exactly as 3.1's overlapping quads swallowed their own pairs. No octet can reach m0 either: each of the four one-literal candidates that contain m0 trips on a zero of E ($x'$ and $y'$ and $z'$ all include m1, which is 0, and $w'$ includes m4, which is 0). So m0 lies in exactly one prime implicant — the corner quad $y'w'$. The same audit at m8 finds the pairs {0, 8} = $y'z'w'$ and {8, 10} = $xy'w'$, both again swallowed by the same quad, and no octet. The corner quad is essential: forced into every cover of E, not because it is cheap but because m0 and m8 have nowhere else to live.",
   },
   {
     kind: 'table',
@@ -85,12 +85,12 @@ export const blocks32b: Block[] = [
     steps: [
       {
         label: 'Read the group as a product for H′',
-        formula: "z'w",
+        formula: "z′w",
         explanation: "Inside the complement function H′, the group is an ordinary SOP quad: the bit held at 0 (z) contributes a complemented literal, the bit held at 1 (w) contributes a plain literal — the minterm-style rule from lesson 2.3.",
       },
       {
         label: 'Complement the product',
-        formula: "(z'w)' = z + w'",
+        formula: "(z′w)′ = z + w′",
         explanation: "De Morgan turns the AND into an OR and complements every literal: z′ becomes z, and w becomes w′. What was a product term of H′ is now a sum term of H.",
       },
       {

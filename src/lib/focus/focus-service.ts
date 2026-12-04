@@ -45,6 +45,9 @@ type TaskRow = {
   dueDate: Date | null
   pomos: number
   focusSecs: number
+  origin: string
+  planKey: string | null
+  goalId: string | null
   createdAt: Date
   updatedAt: Date
   completedAt: Date | null
@@ -109,6 +112,11 @@ export function toTaskView(row: TaskRow): TaskView {
     dueDate: row.dueDate ? localDay(row.dueDate) : null,
     createdAt: row.createdAt.toISOString(),
     completedAt: row.completedAt ? row.completedAt.toISOString() : null,
+    origin: row.origin === 'planner' ? 'planner' : 'manual',
+    planKey: row.planKey ?? null,
+    goalId: row.goalId ?? null,
+    /* the title join is filled by the overview (single-task callers keep null) */
+    goalTitle: null,
   }
 }
 
@@ -122,13 +130,13 @@ function localDay(d: Date): string {
 /* Validation                                                          */
 /* ------------------------------------------------------------------ */
 
-function validTitle(v: unknown): string {
+export function validTitle(v: unknown): string {
   const t = typeof v === 'string' ? v.trim() : ''
   if (t.length < 1 || t.length > 200) throw new BadInput('title must be 1..200 characters')
   return t
 }
 
-function validNotes(v: unknown): string | null {
+export function validNotes(v: unknown): string | null {
   if (v === null || v === undefined) return null
   if (typeof v !== 'string') throw new BadInput('notes must be a string')
   const t = v.trim()
@@ -136,7 +144,7 @@ function validNotes(v: unknown): string | null {
   return t === '' ? null : t
 }
 
-function validPriority(v: unknown): Priority {
+export function validPriority(v: unknown): Priority {
   if (v === undefined || v === null) return 'normal'
   if (typeof v !== 'string' || !PRIORITIES.includes(v as Priority)) {
     throw new BadInput(`priority must be one of ${PRIORITIES.join(', ')}`)
@@ -144,7 +152,7 @@ function validPriority(v: unknown): Priority {
   return v as Priority
 }
 
-function validEstimate(v: unknown): number {
+export function validEstimate(v: unknown): number {
   if (v === undefined || v === null) return 1
   if (!Number.isInteger(v) || (v as number) < 1 || (v as number) > 16) {
     throw new BadInput('estimate must be an integer 1..16')
@@ -152,7 +160,7 @@ function validEstimate(v: unknown): number {
   return v as number
 }
 
-function validDueDate(v: unknown): string | null {
+export function validDueDate(v: unknown): string | null {
   if (v === null || v === undefined || v === '') return null
   if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) {
     throw new BadInput('dueDate must be YYYY-MM-DD or null')
@@ -165,7 +173,7 @@ function validDueDate(v: unknown): string | null {
   return v
 }
 
-function validLink(v: unknown): { linkKind: LinkKind; linkRef: string } | null {
+export function validLink(v: unknown): { linkKind: LinkKind; linkRef: string } | null {
   if (v === null || v === undefined) return null
   if (typeof v !== 'object') throw new BadInput('link must be an object or null')
   const o = v as { kind?: unknown; refId?: unknown }
@@ -199,6 +207,16 @@ export async function getFocusOverview(userId: string): Promise<FocusOverviewRes
   ])
 
   const views = taskRows.map(toTaskView)
+
+  /* the goal-title join (owner directive 2026-12-04): one query, applied to
+   * every planner row that still has a live goal */
+  const goalIds = [...new Set(views.flatMap((t) => (t.goalId ? [t.goalId] : [])))]
+  if (goalIds.length > 0) {
+    const goals = await db.focusGoal.findMany({ where: { id: { in: goalIds } }, select: { id: true, title: true } })
+    const titleById = new Map(goals.map((g) => [g.id, g.title]))
+    for (const v of views) if (v.goalId) v.goalTitle = titleById.get(v.goalId) ?? null
+  }
+
   const open = orderTasks(views, Date.now())
   const done = views
     .filter((t) => t.status !== 'open')
