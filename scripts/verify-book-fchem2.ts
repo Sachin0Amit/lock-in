@@ -121,9 +121,11 @@ function runCensus(): void {
   for (const line of ["'The Unit Discipline'", "'The Combination Laws'", "'The Mole Ledger'", "'First Stoichiometry'", "'Molarity, Molality, Mole Fraction and Normality'", "'The Reaction Census: Types and Balancing'"]) {
     chk(`Z02c planned line ${line} folded out of book.ts`, !bookSrc.includes(line))
   }
-  // Z02d the remaining chapters' plannedLessons are INTACT (8 chapters, 3-10)
+  // Z02d the remaining chapters' plannedLessons are INTACT (7 chapters, 4-10) —
+  // refreshed RUN 8 (2026-12-04): the RUN 6 banked ch.4 step-(a) trim folded one
+  // plannedLessons block out of the pre-trim 8 (3-10) -> 7 (4-10).
   const plannedCount = (bookSrc.match(/plannedLessons: \[/g) ?? []).length
-  chk('Z02d 8 remaining planned chapters in book.ts (3-10)', plannedCount === 8, `${plannedCount}`)
+  chk('Z02d 7 remaining planned chapters in book.ts (4-10)', plannedCount === 7, `${plannedCount}`)
 
   // Z03 lesson identities (ids + numbers + titles)
   const ids = ['fchem-unit-discipline', 'fchem-combination-laws', 'fchem-mole-ledger', 'fchem-first-stoichiometry', 'fchem-concentration-ledger', 'fchem-reaction-census', 'fchem-unit-2-review']
@@ -236,7 +238,7 @@ function runCensus(): void {
   chk('Z10d book ch.2 complete with our 7 lessons in order',
     book.chapters[1].status === 'complete' && book.chapters[1].lessons.length === 7 &&
     book.chapters[1].lessons.map((l) => l.id).join() === ids.join())
-  chk('Z10e chapters 3-10 still planned', book.chapters.slice(2).every((c) => c.status === 'planned'))
+  chk('Z10e chapters 4-10 still planned (3 shipped COMPLETE)', book.chapters.slice(3).every((c) => c.status === 'planned'))
 
   // Z11 global lesson-id uniqueness across the whole library
   const allIds = allBooks.flatMap((b) => b.chapters.flatMap((c) => c.lessons.map((l) => l.id)))

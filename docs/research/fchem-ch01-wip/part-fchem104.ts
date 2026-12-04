@@ -7,16 +7,17 @@ const fchem4Svg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fDTxt = (x: number, y: number, s: string, size = 13, color = fc4.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fD}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fDLine = (x1: number, y1: number, x2: number, y2: number, color = fc4.ink, w = 2.5, dash = ''): string =>
+const fDLine = (x1: number, y1: number, x2: number, y2: number, color = fc4.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fDBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fDCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fDArrow = (x1: number, y1: number, x2: number, y2: number, color = fc4.ink, w = 2.5): string =>
+const fDArrow = (x1: number, y1: number, x2: number, y2: number, color = fc4.ink, w = 1.8): string =>
   fDLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
-const fDPolyline = (pts: Array<[number, number]>, color: string, w = 2.5): string =>
+const fDPolyline = (pts: Array<[number, number]>, color: string, w = 1.8): string =>
   `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+
 
 export const lessonFchem104: Lesson = {
   id: 'fchem-separation-census',
@@ -126,8 +127,8 @@ export const lessonFchem104: Lesson = {
       fDTxt(560, 400, '80', 10, fc4.ink),
       fDTxt(680, 400, '100', 10, fc4.ink),
       fDTxt(385, 418, 'temperature (°C)', 11, fc4.tealInk),
-      fDPolyline([[80, 362], [200, 337], [320, 293], [440, 230], [560, 150], [680, 45]], fc4.orange, 3),
-      fDPolyline([[80, 331], [200, 331], [680, 327]], fc4.teal, 3),
+      fDPolyline([[80, 362], [200, 337], [320, 293], [440, 230], [560, 150], [680, 45]], fc4.orange, 2),
+      fDPolyline([[80, 331], [200, 331], [680, 327]], fc4.teal, 2),
       fDCircle(80, 362, 4, fc4.orange), fDCircle(200, 337, 4, fc4.orange), fDCircle(320, 293, 4, fc4.orange), fDCircle(440, 230, 4, fc4.orange), fDCircle(560, 150, 4, fc4.orange), fDCircle(680, 45, 4, fc4.orange),
       fDCircle(80, 331, 4, fc4.teal), fDCircle(200, 331, 4, fc4.teal), fDCircle(680, 327, 4, fc4.teal),
       fDTxt(600, 90, 'KNO3 — steep,', 12, fc4.orange, 'start', '700'),
@@ -201,11 +202,11 @@ export const lessonFchem104: Lesson = {
     { kind: 'para', text: 'The race is scored with the retention factor, Rf, and the pinned witnesses show how. On a strip where the solvent front climbs 6.0 cm, pigment A lands 4.2 cm up and pigment B lands 2.7 cm up: A\u2019s Rf is 4.2 \u00f7 6.0 = 0.70 and B\u2019s is 2.7 \u00f7 6.0 = 0.45. Both numbers are pure ratios with no units, and each pigment repeats its value every time the same strip, solvent and temperature are used — which is what makes Rf an identity tag, not a one-off measurement. The figure draws the strip to scale so the ratio is visible, not just computable.' },
     { kind: 'figure', caption: 'The chromatography strip to scale: the solvent front at 6.0 cm, pigment A at 4.2 cm (Rf 0.70) and pigment B at 2.7 cm (Rf 0.45).', svg: fchem4Svg(760, 420, 'Chromatography strip with solvent front at 6 centimetres, pigment A at 4.2 centimetres and pigment B at 2.7 centimetres with a centimetre ruler', [
       fDBox(330, 60, 56, 300, fc4.paper, fc4.ink, 3),
-      fDLine(330, 360, 386, 360, fc4.tealInk, 3),
+      fDLine(330, 360, 386, 360, fc4.tealInk, 2),
       fDBox(200, 380, 160, 30, fc4.panel, fc4.tealInk, 4),
       fDTxt(358, 385, 'pencil baseline', 9.5, fc4.ink),
       fDTxt(280, 399, 'solvent (mobile phase)', 10.5, fc4.tealInk, 'middle', '700'),
-      fDLine(330, 48, 386, 48, fc4.orange, 2.5),
+      fDLine(330, 48, 386, 48, fc4.orange, 1.8),
       fDTxt(410, 44, 'solvent front — 6.0 cm', 11, fc4.orange, 'start', '700'),
       fDTxt(410, 60, 'stops climbing here', 9.5, fc4.ink, 'start'),
       fDCircle(358, 142, 9, fc4.amber),
@@ -275,11 +276,11 @@ export const lessonFchem104: Lesson = {
         { q: 'On a chromatography strip a dye spot climbs 3.15 cm while the solvent front climbs 5.0 cm. Compute the Rf, and state its units.', solution: ['Split the definition: Rf = substance distance ÷ solvent-front distance.', 'Take the numbers: 3.15 ÷ 5.0.', 'Now, compute: 3.15 ÷ 5.0 = 0.63.', 'Check the units: both distances are lengths, and the ratio of two lengths is unitless.', 'Hence Rf = 0.63 with NO units — a pure ratio that repeats under fixed conditions.'], answer: 'Rf = 0.63, unitless', figures: [
           { caption: 'The computed strip to scale: spot at 3.15 cm against a 5.0 cm solvent front, ruler in centimetres.', svg: fchem4Svg(700, 400, 'Chromatography strip diagram with the dye spot at 3.15 centimetres and the solvent front at 5.0 centimetres', [
             fDBox(300, 80, 50, 260, fc4.paper, fc4.ink, 3),
-            fDLine(300, 340, 350, 340, fc4.tealInk, 3),
+            fDLine(300, 340, 350, 340, fc4.tealInk, 2),
             fDBox(180, 360, 140, 28, fc4.panel, fc4.tealInk, 4),
             fDTxt(325, 362, 'pencil baseline', 9.5, fc4.ink),
             fDTxt(250, 378, 'solvent', 10.5, fc4.tealInk, 'middle', '700'),
-            fDLine(300, 65, 350, 65, fc4.orange, 2.5),
+            fDLine(300, 65, 350, 65, fc4.orange, 1.8),
             fDTxt(374, 62, 'solvent front — 5.0 cm', 11, fc4.orange, 'start', '700'),
             fDCircle(325, 173, 9, fc4.amber),
             fDTxt(374, 168, 'spot — 3.15 cm up', 11, fc4.amber, 'start', '700'),
@@ -304,8 +305,8 @@ export const lessonFchem104: Lesson = {
             fDTxt(64, 30, 'g per 100 g water', 10, fc4.tealInk, 'start'),
             fDTxt(60, 318, '0', 9.5, fc4.ink), fDTxt(240, 318, '50', 9.5, fc4.ink), fDTxt(420, 318, '100', 9.5, fc4.ink),
             fDTxt(240, 336, 'temperature (°C)', 10.5, fc4.tealInk),
-            fDPolyline([[60, 286], [132, 267], [204, 234], [276, 186], [348, 124], [420, 44]], fc4.orange, 3),
-            fDPolyline([[60, 263], [132, 263], [420, 259]], fc4.teal, 3),
+            fDPolyline([[60, 286], [132, 267], [204, 234], [276, 186], [348, 124], [420, 44]], fc4.orange, 2),
+            fDPolyline([[60, 263], [132, 263], [420, 259]], fc4.teal, 2),
             fDCircle(60, 286, 3.5, fc4.orange), fDCircle(132, 267, 3.5, fc4.orange), fDCircle(204, 234, 3.5, fc4.orange), fDCircle(276, 186, 3.5, fc4.orange), fDCircle(348, 124, 3.5, fc4.orange), fDCircle(420, 44, 3.5, fc4.orange),
             fDCircle(60, 263, 3.5, fc4.teal), fDCircle(132, 263, 3.5, fc4.teal), fDCircle(420, 259, 3.5, fc4.teal),
             fDTxt(330, 30, 'KNO3: 18.5× — cooling works', 11, fc4.orange, 'middle', '700'),
@@ -320,16 +321,16 @@ export const lessonFchem104: Lesson = {
             fDLine(280, 130, 370, 130, fc4.faint, 1, '5 4'), fDLine(280, 190, 370, 190, fc4.faint, 1, '5 4'), fDLine(280, 250, 370, 250, fc4.faint, 1, '5 4'), fDLine(280, 310, 370, 310, fc4.faint, 1, '5 4'),
             fDTxt(325, 45, 'FRACTIONATING TOWER', 11, fc4.tealInk, 'middle', '700'),
             fDTxt(325, 58, '(stations marked, not to scale)', 9, fc4.ink, 'middle'),
-            fDLine(370, 92, 430, 92, fc4.orange, 2.5),
+            fDLine(370, 92, 430, 92, fc4.orange, 1.8),
             fDCircle(430, 92, 6, fc4.orange),
             fDTxt(444, 88, 'NITROGEN — top draw', 11, fc4.orange, 'start', '700'),
             fDTxt(444, 104, 'bp −195.8 °C, boils first', 10, fc4.orange, 'start'),
-            fDLine(370, 218, 430, 218, fc4.amber, 2.5),
+            fDLine(370, 218, 430, 218, fc4.amber, 1.8),
             fDCircle(430, 218, 6, fc4.amber),
             fDTxt(444, 214, 'OXYGEN — lower draw', 11, fc4.amber, 'start', '700'),
             fDTxt(444, 230, 'bp −183 °C, 12.8 °C higher', 10, fc4.amber, 'start'),
-            fDLine(280, 340, 280, 392, fc4.tealInk, 2.5),
-            fDArrow(280, 392, 280, 392, fc4.tealInk, 2.5),
+            fDLine(280, 340, 280, 392, fc4.tealInk, 1.8),
+            fDArrow(280, 392, 280, 392, fc4.tealInk, 1.8),
             fDBox(230, 384, 100, 30, fc4.panel, fc4.tealInk, 5),
             fDTxt(280, 403, 'LIQUEFIED AIR IN', 10, fc4.tealInk, 'middle', '700'),
             fDTxt(160, 150, 'top is coldest', 10, fc4.ink, 'end'),

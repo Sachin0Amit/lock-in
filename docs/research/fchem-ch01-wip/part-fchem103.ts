@@ -7,14 +7,15 @@ const fchem3Svg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fCTxt = (x: number, y: number, s: string, size = 13, color = fc3.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fC}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fCLine = (x1: number, y1: number, x2: number, y2: number, color = fc3.ink, w = 2.5, dash = ''): string =>
+const fCLine = (x1: number, y1: number, x2: number, y2: number, color = fc3.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fCBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fCCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fCArrow = (x1: number, y1: number, x2: number, y2: number, color = fc3.ink, w = 2.5): string =>
+const fCArrow = (x1: number, y1: number, x2: number, y2: number, color = fc3.ink, w = 1.8): string =>
   fCLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
+
 
 export const lessonFchem103: Lesson = {
   id: 'fchem-pure-against-mixed',
@@ -69,7 +70,7 @@ export const lessonFchem103: Lesson = {
       fCTxt(274, 174, 'no H2 with acid', 10.5, fc3.ink),
       fCTxt(195, 204, 'two samples, two property sets', 10.5, fc3.tealInk),
       fCTxt(400, 130, 'heat', 11, fc3.orange, 'middle', '700'),
-      fCArrow(366, 144, 434, 144, fc3.orange, 3),
+      fCArrow(366, 144, 434, 144, fc3.orange, 2),
       fCBox(468, 80, 234, 58, fc3.ink, fc3.ink, 6),
       fCTxt(585, 104, 'iron sulphide FeS', 11.5, fc3.white),
       fCTxt(585, 122, 'one black solid', 10, fc3.faint),
@@ -96,20 +97,20 @@ export const lessonFchem103: Lesson = {
       fCTxt(458, 56, 'TRUE SOLUTION', 12, fc3.tealInk, 'middle', '700'),
       fCTxt(458, 72, 'particles too small to scatter light — the beam passes clean', 10.5, fc3.ink),
       fCBox(48, 81, 56, 18, fc3.panel2, fc3.amber, 4),
-      fCLine(104, 90, 690, 90, fc3.orange, 2.5),
+      fCLine(104, 90, 690, 90, fc3.orange, 1.8),
       fCTxt(208, 94, 'under 1 nm', 11, fc3.tealInk, 'end', '700'),
       fCBox(216, 146, 484, 70, fc3.panel, fc3.amber, 8),
       fCTxt(458, 166, 'COLLOID', 12, fc3.amber, 'middle', '700'),
       fCTxt(458, 182, 'particles big enough to scatter the beam — the Tyndall glow', 10.5, fc3.ink),
       fCBox(48, 191, 56, 18, fc3.panel2, fc3.amber, 4),
-      fCLine(104, 200, 690, 200, fc3.orange, 2.5),
+      fCLine(104, 200, 690, 200, fc3.orange, 1.8),
       fCCircle(200, 197, 3.5, fc3.sep), fCCircle(300, 203, 4, fc3.sep), fCCircle(400, 197, 3.5, fc3.sep), fCCircle(500, 203, 4, fc3.sep), fCCircle(600, 197, 3.5, fc3.sep),
       fCTxt(208, 204, '1–1000 nm', 11, fc3.amber, 'end', '700'),
       fCBox(216, 256, 484, 70, fc3.panel2, fc3.orange, 8),
       fCTxt(458, 276, 'SUSPENSION', 12, fc3.orange, 'middle', '700'),
       fCTxt(458, 292, 'scatters the beam, then settles on standing — muddy, opaque', 10.5, fc3.ink),
       fCBox(48, 301, 56, 18, fc3.panel2, fc3.amber, 4),
-      fCLine(104, 310, 690, 310, fc3.orange, 2.5),
+      fCLine(104, 310, 690, 310, fc3.orange, 1.8),
       fCCircle(250, 307, 4, fc3.sep), fCCircle(380, 313, 4, fc3.sep), fCCircle(520, 307, 4, fc3.sep),
       fCCircle(300, 320, 3, fc3.ink), fCCircle(360, 322, 3, fc3.ink), fCCircle(420, 320, 3, fc3.ink), fCCircle(480, 322, 3, fc3.ink), fCCircle(540, 320, 3, fc3.ink),
       fCTxt(208, 314, 'over 1000 nm', 11, fc3.orange, 'end', '700'),

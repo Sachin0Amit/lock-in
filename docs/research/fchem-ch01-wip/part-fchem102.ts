@@ -7,14 +7,15 @@ const fchem2Svg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fBTxt = (x: number, y: number, s: string, size = 13, color = fc2.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fB}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fBLine = (x1: number, y1: number, x2: number, y2: number, color = fc2.ink, w = 2.5, dash = ''): string =>
+const fBLine = (x1: number, y1: number, x2: number, y2: number, color = fc2.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fBBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fBCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fBArrow = (x1: number, y1: number, x2: number, y2: number, color = fc2.ink, w = 2.5): string =>
+const fBArrow = (x1: number, y1: number, x2: number, y2: number, color = fc2.ink, w = 1.8): string =>
   fBLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
+
 
 export const lessonFchem102: Lesson = {
   id: 'fchem-particulate-nature',
@@ -52,9 +53,9 @@ export const lessonFchem102: Lesson = {
       fBCircle(345, 98, 3.5, fc2.teal), fBCircle(385, 128, 3.5, fc2.teal), fBCircle(415, 105, 3.5, fc2.teal),
       fBCircle(460, 128, 3.5, fc2.orange), fBCircle(495, 100, 3.5, fc2.orange), fBCircle(530, 125, 3.5, fc2.orange),
       fBCircle(565, 98, 3.5, fc2.orange), fBCircle(600, 126, 3.5, fc2.orange), fBCircle(635, 102, 3.5, fc2.orange),
-      fBArrow(140, 112, 230, 112, fc2.tealInk, 2.5),
-      fBArrow(590, 112, 510, 112, fc2.orange, 2.5),
-      fBCircle(438, 112, 13, fc2.white, fc2.ink, 2.5),
+      fBArrow(140, 112, 230, 112, fc2.tealInk, 1.8),
+      fBArrow(590, 112, 510, 112, fc2.orange, 1.8),
+      fBCircle(438, 112, 13, fc2.white, fc2.ink, 1.8),
       fBTxt(70, 158, '0 cm', 9.5, fc2.ink),
       fBTxt(690, 158, '100 cm', 9.5, fc2.ink),
       fBLine(70, 164, 70, 176, fc2.tealInk, 2), fBLine(438, 164, 438, 176, fc2.tealInk, 2),
@@ -95,11 +96,11 @@ export const lessonFchem102: Lesson = {
       fBTxt(200, 196, 'one big grain', 10.5, fc2.ink),
       fBTxt(200, 236, 'many unseen molecules strike unevenly', 10.5, fc2.ink),
       fBCircle(420, 130, 5, fc2.orange),
-      fBLine(420, 130, 450, 90, fc2.teal, 2.5), fBLine(450, 90, 478, 175, fc2.teal, 2.5),
-      fBLine(478, 175, 505, 85, fc2.teal, 2.5), fBLine(505, 85, 535, 190, fc2.teal, 2.5),
-      fBLine(535, 190, 565, 100, fc2.teal, 2.5), fBLine(565, 100, 595, 195, fc2.teal, 2.5),
-      fBLine(595, 195, 625, 88, fc2.teal, 2.5), fBLine(625, 88, 655, 175, fc2.teal, 2.5),
-      fBLine(655, 175, 685, 95, fc2.teal, 2.5), fBLine(685, 95, 710, 160, fc2.teal, 2.5),
+      fBLine(420, 130, 450, 90, fc2.teal, 1.8), fBLine(450, 90, 478, 175, fc2.teal, 1.8),
+      fBLine(478, 175, 505, 85, fc2.teal, 1.8), fBLine(505, 85, 535, 190, fc2.teal, 1.8),
+      fBLine(535, 190, 565, 100, fc2.teal, 1.8), fBLine(565, 100, 595, 195, fc2.teal, 1.8),
+      fBLine(595, 195, 625, 88, fc2.teal, 1.8), fBLine(625, 88, 655, 175, fc2.teal, 1.8),
+      fBLine(655, 175, 685, 95, fc2.teal, 1.8), fBLine(685, 95, 710, 160, fc2.teal, 1.8),
       fBLine(420, 215, 710, 215, fc2.sep, 1.5),
       fBLine(420, 211, 420, 219, fc2.ink, 1.5), fBLine(477, 211, 477, 219, fc2.ink, 1.5),
       fBLine(534, 211, 534, 219, fc2.ink, 1.5), fBLine(591, 211, 591, 219, fc2.ink, 1.5),
@@ -116,10 +117,10 @@ export const lessonFchem102: Lesson = {
     { kind: 'figure', caption: 'One mole of water in both wardrobes: an 18 mL liquid drop against the 22,400 mL sphere of steam it becomes at STP — drawn to scale by volume, an expansion of ×1244.', svg: fchem2Svg(760, 320, 'A small liquid drop beside a much larger gas sphere, with an arrow marked expansion times 1244 connecting them', [
       fBTxt(380, 40, 'one mole of water: the same particles, liquid and gas', 12, fc2.ink),
       fBCircle(150, 160, 9, fc2.teal, fc2.tealInk, 2),
-      fBArrow(175, 160, 400, 160, fc2.amber, 3),
+      fBArrow(175, 160, 400, 160, fc2.amber, 2),
       fBTxt(287, 140, 'expansion ×1244', 13, fc2.amber, 'middle', '700'),
       fBTxt(287, 182, 'same particles, more space', 10.5, fc2.ink),
-      fBCircle(520, 160, 97, fc2.panel, fc2.orange, 3),
+      fBCircle(520, 160, 97, fc2.panel, fc2.orange, 2),
       fBTxt(150, 200, '18 mL as liquid', 11.5, fc2.tealInk),
       fBTxt(150, 218, 'one mole of water', 10.5, fc2.ink),
       fBTxt(520, 158, '22,400 mL', 15, fc2.orange, 'middle', '700'),
@@ -160,8 +161,8 @@ export const lessonFchem102: Lesson = {
     { kind: 'para', text: 'Why do three states exist at all, and why does one substance slide among them? The kinetic answer is a tug-of-war. On one side of the rope: intermolecular attraction, pulling every particle toward every neighbour, trying to lock the sample into the most crowded arrangement it can manage. On the other side: thermal motion, shaking each particle, trying to tear it free of the crowd. Heat the sample and motion gains strength; cool it and attraction regains the advantage. Nothing else is needed to explain the whole state-change vocabulary of the previous lesson — every named change is simply one side of the rope winning, at a price the next figure will measure.' },
     { kind: 'para', text: 'Run the rope through water\u2019s familiar script. Ice is attraction\u2019s victory: the lattice holds, each particle merely vibrating about its site. Warm the ice toward 0°C and the vibration grows violent enough that the lattice cannot keep its geometry — the sites dissolve, the particles slide, and the solid melts to a liquid. Keep heating the liquid and, at 100°C, motion wins outright: particles tear completely free of their neighbours, fly off as steam, and the liquid boils. Run the film backwards and attraction reconquers the same territory step by step: steam condenses to water, water freezes to ice. Even the sublimation shortcut is the same war fought without a pause at the liquid state — solid carbon dioxide, dry ice, sublimes straight to vapour at −78.5°C, smoking as it goes.' },
     { kind: 'figure', caption: 'The heating curve of ice to steam: temperature rises while each state warms, then holds flat at 0°C while 334 kJ/kg melts the ice and at 100°C while 2257 kJ/kg boils the water — the boiling plateau drawn 6.8 times longer, honestly.', svg: fchem2Svg(760, 378, 'A heating curve with temperature on the vertical axis and energy added on the horizontal axis, showing two flat plateaus at 0 and 100 degrees Celsius between rising segments', [
-      fBArrow(90, 310, 90, 40, fc2.ink, 2.5),
-      fBArrow(90, 310, 735, 310, fc2.ink, 2.5),
+      fBArrow(90, 310, 90, 40, fc2.ink, 1.8),
+      fBArrow(90, 310, 735, 310, fc2.ink, 1.8),
       fBTxt(95, 32, 'temperature (°C)', 11, fc2.ink, 'start'),
       fBTxt(410, 336, 'energy added, per kilogram of water', 11, fc2.ink),
       fBLine(84, 300, 90, 300, fc2.ink, 1.5), fBLine(84, 263, 90, 263, fc2.ink, 1.5), fBLine(84, 78, 90, 78, fc2.ink, 1.5),
@@ -170,11 +171,11 @@ export const lessonFchem102: Lesson = {
       fBTxt(80, 82, '100', 9.5, fc2.ink, 'end'),
       fBLine(90, 263, 180, 263, fc2.sep, 1.5, '5 5'),
       fBLine(90, 78, 355, 78, fc2.sep, 1.5, '5 5'),
-      fBLine(100, 300, 180, 263, fc2.tealInk, 3),
-      fBLine(180, 263, 225, 263, fc2.orange, 4),
-      fBLine(225, 263, 355, 78, fc2.tealInk, 3),
-      fBLine(355, 78, 661, 78, fc2.red, 4),
-      fBLine(661, 78, 730, 52, fc2.tealInk, 3),
+      fBLine(100, 300, 180, 263, fc2.tealInk, 2),
+      fBLine(180, 263, 225, 263, fc2.orange, 1.8),
+      fBLine(225, 263, 355, 78, fc2.tealInk, 2),
+      fBLine(355, 78, 661, 78, fc2.red, 1.8),
+      fBLine(661, 78, 730, 52, fc2.tealInk, 2),
       fBTxt(118, 252, 'ice warming', 10.5, fc2.tealInk, 'start'),
       fBTxt(186, 288, 'melting: T holds at 0°C (334 kJ/kg)', 10.5, fc2.orange, 'start', '700'),
       fBTxt(310, 186, 'water warming', 10.5, fc2.tealInk, 'start'),
@@ -273,9 +274,9 @@ export const lessonFchem102: Lesson = {
             fBTxt(569, 54, 'HCl end', 10.5, fc2.amber),
             fBTxt(371, 34, 'white ring of NH4Cl', 10.5, fc2.ink),
             fBLine(371, 40, 371, 79, fc2.ink, 1.5, '4 4'),
-            fBArrow(110, 94, 180, 94, fc2.tealInk, 2.5),
-            fBArrow(530, 94, 460, 94, fc2.orange, 2.5),
-            fBCircle(371, 94, 11, fc2.white, fc2.ink, 2.5),
+            fBArrow(110, 94, 180, 94, fc2.tealInk, 1.8),
+            fBArrow(530, 94, 460, 94, fc2.orange, 1.8),
+            fBCircle(371, 94, 11, fc2.white, fc2.ink, 1.8),
             fBLine(50, 132, 50, 144, fc2.tealInk, 2), fBLine(371, 132, 371, 144, fc2.tealInk, 2),
             fBLine(50, 138, 371, 138, fc2.tealInk, 2),
             fBLine(371, 132, 371, 144, fc2.orange, 2), fBLine(590, 132, 590, 144, fc2.orange, 2),

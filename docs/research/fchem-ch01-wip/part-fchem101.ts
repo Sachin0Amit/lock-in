@@ -7,14 +7,15 @@ const fchem1Svg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fATxt = (x: number, y: number, s: string, size = 13, color = fc1.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fA}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fALine = (x1: number, y1: number, x2: number, y2: number, color = fc1.ink, w = 2.5, dash = ''): string =>
+const fALine = (x1: number, y1: number, x2: number, y2: number, color = fc1.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fABox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fACircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fAArrow = (x1: number, y1: number, x2: number, y2: number, color = fc1.ink, w = 2.5): string =>
+const fAArrow = (x1: number, y1: number, x2: number, y2: number, color = fc1.ink, w = 1.8): string =>
   fALine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
+
 
 export const lessonFchem101: Lesson = {
   id: 'fchem-the-classification',
@@ -152,12 +153,12 @@ export const lessonFchem101: Lesson = {
       fATxt(135, 72, 'SOLID', 14, fc1.tealInk, 'middle', '700'),
       fATxt(380, 252, 'LIQUID', 14, fc1.amber, 'middle', '700'),
       fATxt(625, 72, 'GAS', 14, fc1.tealInk, 'middle', '700'),
-      fAArrow(215, 62, 298, 218, fc1.orange, 2.5),
-      fAArrow(302, 232, 219, 76, fc1.teal, 2.5),
-      fAArrow(462, 236, 546, 100, fc1.orange, 2.5),
-      fAArrow(540, 88, 458, 222, fc1.teal, 2.5),
-      fAArrow(216, 40, 544, 40, fc1.amber, 2.5),
-      fAArrow(544, 104, 216, 104, fc1.teal, 2.5),
+      fAArrow(215, 62, 298, 218, fc1.orange, 1.8),
+      fAArrow(302, 232, 219, 76, fc1.teal, 1.8),
+      fAArrow(462, 236, 546, 100, fc1.orange, 1.8),
+      fAArrow(540, 88, 458, 222, fc1.teal, 1.8),
+      fAArrow(216, 40, 544, 40, fc1.amber, 1.8),
+      fAArrow(544, 104, 216, 104, fc1.teal, 1.8),
       fATxt(196, 130, 'melting', 11.5, fc1.orange, 'start', '700'),
       fATxt(196, 152, 'freezing', 11, fc1.teal, 'start'),
       fATxt(566, 176, 'boiling', 11.5, fc1.orange, 'end', '700'),
@@ -247,7 +248,7 @@ export const lessonFchem101: Lesson = {
             'Hence mercury fails only the −45°C end (frozen solid), while water fails both ends of the range outright; the right instrument needs a liquid spanning wider — an alcohol thermometer in practice.'],
           answer: 'Mercury is frozen below −38.8°C (fails −45°C); water freezes at 0°C and so fails both ends',
           figures: [{ caption: 'The liquid windows of mercury (−38.8 to 356.7°C) and water (0 to 100°C) laid on the required −45 to 48°C range — mercury misses one end, water misses both.', svg: fchem1Svg(560, 190, 'Temperature axis from minus 50 to 360 degrees showing mercury window and water window against the required range', [
-            fALine(40, 130, 520, 130, fc1.ink, 2.5),
+            fALine(40, 130, 520, 130, fc1.ink, 1.8),
             fATxt(40, 152, '−45', 10.5, fc1.amber), fATxt(150, 152, '48', 10.5, fc1.amber),
             fATxt(40, 122, '−38.8', 10, fc1.teal), fATxt(500, 122, '356.7', 10, fc1.teal),
             fABox(58, 60, 440, 22, fc1.panel, fc1.tealInk, 4),

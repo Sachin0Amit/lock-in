@@ -7,14 +7,15 @@ const fchem5Svg = (w: number, h: number, label: string, body: string | string[])
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const fETxt = (x: number, y: number, s: string, size = 13, color = fc5.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fE}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const fELine = (x1: number, y1: number, x2: number, y2: number, color = fc5.ink, w = 2.5, dash = ''): string =>
+const fELine = (x1: number, y1: number, x2: number, y2: number, color = fc5.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const fEBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const fECircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const fEArrow = (x1: number, y1: number, x2: number, y2: number, color = fc5.ink, w = 2.5): string =>
+const fEArrow = (x1: number, y1: number, x2: number, y2: number, color = fc5.ink, w = 1.8): string =>
   fELine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
+
 
 export const lessonFchem105: Lesson = {
   id: 'fchem-properties-read',
@@ -52,10 +53,10 @@ export const lessonFchem105: Lesson = {
     { kind: 'figure', caption: 'The conservation balance for burning magnesium: 24.305 g of magnesium join 15.999 g of oxygen to give exactly 40.304 g of magnesium oxide, with the by-mass ledger set beneath the pans.', svg: fchem5Svg(760, 300, 'Conservation balance with magnesium 24.305 grams and oxygen 15.999 grams on the left pan balancing magnesium oxide 40.304 grams on the right pan, and a by-mass ledger beneath', [
       fETxt(380, 40, 'the conservation balance for burning magnesium', 14, fc5.ink, 'middle', '700'),
       fETxt(380, 62, 'nothing gained, nothing lost — mass in equals mass out', 11, fc5.amber, 'middle', '700'),
-      fELine(140, 84, 620, 84, fc5.ink, 3),
-      fELine(380, 84, 366, 108, fc5.ink, 2.5),
-      fELine(380, 84, 394, 108, fc5.ink, 2.5),
-      fELine(366, 108, 394, 108, fc5.ink, 2.5),
+      fELine(140, 84, 620, 84, fc5.ink, 2),
+      fELine(380, 84, 366, 108, fc5.ink, 1.8),
+      fELine(380, 84, 394, 108, fc5.ink, 1.8),
+      fELine(366, 108, 394, 108, fc5.ink, 1.8),
       fELine(140, 84, 140, 126, fc5.ink, 2),
       fEBox(70, 126, 140, 26, fc5.panel, fc5.amber, 6),
       fETxt(140, 143, 'Mg 24.305 g', 11, fc5.ink, 'middle', '700'),
@@ -91,7 +92,7 @@ export const lessonFchem105: Lesson = {
       fEBox(568, 120, 40, 40, fc5.panel, fc5.tealInk, 4),
       fELine(588, 160, 588, 200, fc5.tealInk, 2, '4 4'),
       fETxt(588, 110, '122.4 °C', 10.5, fc5.tealInk, 'middle', '700'),
-      fELine(50, 200, 730, 200, fc5.ink, 2.5),
+      fELine(50, 200, 730, 200, fc5.ink, 1.8),
       fELine(60, 196, 60, 204, fc5.ink, 2),
       fELine(225, 196, 225, 204, fc5.ink, 2),
       fELine(390, 196, 390, 204, fc5.ink, 2),
@@ -195,13 +196,13 @@ export const lessonFchem105: Lesson = {
       fETxt(380, 36, 'physical or chemical? the two-question flow', 14, fc5.ink, 'middle', '700'),
       fEBox(280, 52, 200, 40, fc5.panel, fc5.tealInk, 8),
       fETxt(380, 76, 'an observed change', 12, fc5.ink, 'middle', '700'),
-      fEArrow(380, 92, 380, 118, fc5.ink, 2.5),
+      fEArrow(380, 92, 380, 118, fc5.ink, 1.8),
       fEBox(260, 120, 240, 54, fc5.panel2, fc5.amber, 8),
       fETxt(380, 142, 'is the substance', 11.5, fc5.ink, 'middle', '700'),
       fETxt(380, 160, 'the same afterwards?', 11.5, fc5.ink, 'middle', '700'),
-      fEArrow(260, 147, 160, 210, fc5.tealInk, 2.5),
+      fEArrow(260, 147, 160, 210, fc5.tealInk, 1.8),
       fETxt(190, 178, 'yes', 11, fc5.tealInk, 'middle', '700'),
-      fEArrow(500, 147, 610, 210, fc5.orange, 2.5),
+      fEArrow(500, 147, 610, 210, fc5.orange, 1.8),
       fETxt(560, 178, 'no', 11, fc5.orange, 'middle', '700'),
       fEBox(40, 212, 240, 66, fc5.panel, fc5.tealInk, 8),
       fETxt(160, 236, 'PHYSICAL change', 12.5, fc5.tealInk, 'middle', '700'),
@@ -266,7 +267,7 @@ export const lessonFchem105: Lesson = {
           answer: '6.08 g Mg + 4.00 g O → 10.08 g MgO; Mg : O = 1.52 : 1, matching the pinned witness',
           figures: [{ caption: 'The ledger balance at half the witness scale: 6.08 g of magnesium plus 4.00 g of oxygen close against 10.08 g of magnesium oxide.', svg: fchem5Svg(600, 190, 'Miniature conservation balance: 6.08 grams of magnesium plus 4.00 grams of oxygen on the left pan balance 10.08 grams of magnesium oxide on the right', [
             fETxt(300, 28, 'the ledger balance for the exercise', 12, fc5.ink, 'middle', '700'),
-            fELine(120, 60, 480, 60, fc5.ink, 2.5),
+            fELine(120, 60, 480, 60, fc5.ink, 1.8),
             fELine(300, 60, 286, 84, fc5.ink, 2),
             fELine(300, 60, 314, 84, fc5.ink, 2),
             fELine(286, 84, 314, 84, fc5.ink, 2),
@@ -301,7 +302,7 @@ export const lessonFchem105: Lesson = {
             fETxt(441, 58, 'sample A: 121.9–122.3 °C', 10.5, fc5.tealInk, 'middle', '700'),
             fEBox(100, 70, 333, 34, fc5.panel2, fc5.orange, 4),
             fEBox(425, 70, 33, 34, fc5.panel, fc5.tealInk, 4),
-            fELine(40, 140, 560, 140, fc5.ink, 2.5),
+            fELine(40, 140, 560, 140, fc5.ink, 1.8),
             fELine(100, 136, 100, 144, fc5.ink, 2),
             fELine(267, 136, 267, 144, fc5.ink, 2),
             fELine(433, 136, 433, 144, fc5.ink, 2),
