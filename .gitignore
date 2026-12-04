@@ -1189,3 +1189,8 @@ server.log
 !/scripts/assemble_run142.py
 !/scripts/verify-book5-ch11.ts
 !/scripts/gen_geo11_audit_page.ts
+
+# LANG RUN 4 (english ch.2 close) lane scripts
+!/scripts/e2e-eng-24.page.js
+!/scripts/sweep_vlm_engch2.sh
+!/scripts/audit_vlm_engch2.sh

@@ -3428,5 +3428,13 @@
     "preExistingDebt": "verify-book-fchem1 88/95 at HEAD (ch.1 part replay lost in RUN 6 recycle) — RUN 8 debt-first",
     "ch4": "NOT opened — 35-minute law held; five seats + five rasters ride RUN 8 whole",
     "push": "pending this run end"
+  },
+  "langRun4": {
+    "date": "2026-12-04",
+    "lane": "lang (the 12:35 IST fire, job 556586)",
+    "what": "english ch.2 'The Grammar Core I' CLOSED COMPLETE 4 of 4 and shipped — seat 2.4 'The First Drills' Craft' authored from the banked spec (orchestrator-writes after 2 empty subagent deaths); chapter 24,654 words",
+    "seats": "2.4 eng-first-drills-craft key [2,1,3,0,3] 4 body figs + 3 sol figs + the banked drill-desk raster, 6,055w",
+    "verify": "pin_check_eng201 56/56; verify-english-ch02 115/115 (four-seat CLOSED Z); overlap audit 0 x4; e2e 12 mode-runs (2.4 all-pass; 2.1-2.3 mobile raster = loading=lazy artifact); pack v62 379 written; lint 0; tsc lane 0",
+    "next": "RUN 5 opens ch.3 'The Grammar Core II' whole (modals / conditionals / reported speech+tags / article-preposition craft) with the VLM-sweep + e2e-lazy riders"
   }
 }

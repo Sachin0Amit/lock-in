@@ -1,4 +1,4 @@
-import { chapter2, lessonEng201, lessonEng202, lessonEng203 } from '../src/data/library/books/languages/english/ch-02'
+import { chapter2, lessonEng201, lessonEng202, lessonEng203, lessonEng204 } from '../src/data/library/books/languages/english/ch-02'
 import { english } from '../src/data/library/books/languages/english/book'
 import { countLessonWords, type Lesson } from '../src/data/library/types'
 import { readFileSync } from 'node:fs'
@@ -7,11 +7,11 @@ export {}
 
 /**
  * verify-english-ch02.ts — the chapter verifier for ENGLISH ch.2 "The Grammar
- * Core I" — STAGED 3 of 4 (2.1-2.3 authored whole by LANG RUN 3; seat 2.4
- * deferred honestly per the time-budget law, its spec banked).
+ * Core I" — CLOSED 4 of 4 (2.1-2.3 by LANG RUN 3; seat 2.4 by LANG RUN 4
+ * from the banked spec).
  * VERIFY-FIRST: every check re-reads the SHIPPED file (ch-02.ts) and book.ts.
  *   (seat)   identity + prose floor + block census + quiz keys + SVG law + raster
- *   (Z)      the STAGED chapter census — the honest 3-of-4 shape
+ *   (Z)      the CLOSED chapter census — the complete 4-lesson shape
  * Run: cd /home/z/my-project/lock-in && bun run scripts/verify-english-ch02.ts
  */
 
@@ -76,6 +76,7 @@ function seatChecks(tag: string, lesson: Lesson, wantId: string, wantNumber: str
 seatChecks('eng201', lessonEng201, 'eng-parts-of-speech-census', '2.1', [3, 0, 2, 1, 2])
 seatChecks('eng202', lessonEng202, 'eng-twelve-tenses-built', '2.2', [1, 2, 0, 3, 1])
 seatChecks('eng203', lessonEng203, 'eng-voice-and-agreement-traps', '2.3', [0, 3, 1, 2, 0])
+seatChecks('eng204', lessonEng204, 'eng-first-drills-craft', '2.4', [2, 1, 3, 0, 3])
 
 /* ---------------- escape + math-span + caption law (whole shipped file) ---------------- */
 p('K.no-math-spans', !/\$[^$]+\$/.test(CH_SRC.replace(/\$\{[^}]*\}/g, '')))
@@ -84,37 +85,39 @@ p('K.no-lone-backslash-escapes', !/\\[a-zA-Z]/.test(CH_SRC
   .replace(/\\\$/g, '')
   .replace(/\\\\[a-zA-Z]+/g, '')))
 p('K.captions-not-figure-N', !/caption:\s*'Figure \d/.test(CH_SRC))
-p('K.rasters-exist', ['eng-2-1-street-market', 'eng-2-2-kitchen-actions', 'eng-2-3-delivered-parcel'].every((n) => CH_SRC.includes(n)))
+p('K.rasters-exist', ['eng-2-1-street-market', 'eng-2-2-kitchen-actions', 'eng-2-3-delivered-parcel', 'eng-2-4-drill-desk'].every((n) => CH_SRC.includes(n)))
 
-/* ---------------- (Z) the STAGED chapter census (3 of 4 honest) ---------------- */
-console.log('== SECTION Z: the STAGED chapter census (3 of 4 honest) ==')
-p('Z01.chapter-in-progress', chapter2.status === 'in-progress', chapter2.status)
-p('Z02.lessons-3', chapter2.lessons.length === 3, `${chapter2.lessons.length}`)
-p('Z03.plannedLessons-exact-2.4', JSON.stringify(chapter2.plannedLessons) === JSON.stringify(['The First Drills\u2019 Craft']), JSON.stringify(chapter2.plannedLessons))
+/* ---------------- (Z) the CLOSED chapter census (4 of 4 complete) ---------------- */
+console.log('== SECTION Z: the CLOSED chapter census (4 of 4 complete) ==')
+p('Z01.chapter-complete', chapter2.status === 'complete', chapter2.status)
+p('Z02.lessons-4', chapter2.lessons.length === 4, `${chapter2.lessons.length}`)
+p('Z03.plannedLessons-empty', JSON.stringify(chapter2.plannedLessons) === JSON.stringify([]), JSON.stringify(chapter2.plannedLessons))
 p('Z04.identities-exact',
   chapter2.lessons[0]?.id === 'eng-parts-of-speech-census' && chapter2.lessons[0]?.number === '2.1'
   && chapter2.lessons[1]?.id === 'eng-twelve-tenses-built' && chapter2.lessons[1]?.number === '2.2'
-  && chapter2.lessons[2]?.id === 'eng-voice-and-agreement-traps' && chapter2.lessons[2]?.number === '2.3',
+  && chapter2.lessons[2]?.id === 'eng-voice-and-agreement-traps' && chapter2.lessons[2]?.number === '2.3'
+  && chapter2.lessons[3]?.id === 'eng-first-drills-craft' && chapter2.lessons[3]?.number === '2.4',
   chapter2.lessons.map((l) => `${l.number}|${l.id}`).join(' ; '))
-p('Z05.seat-24-absent', !CH_SRC.includes('eng-first-drills-craft'), 'the deferred seat is not shipped')
+p('Z05.seat-24-present', CH_SRC.includes('eng-first-drills-craft'), 'the closing seat is shipped')
 const allKeys = chapter2.lessons.map((l) => {
   const q = l.blocks.find((b) => b.kind === 'quiz') as { items: { answer: number }[] } | undefined
   return q ? q.items.map((i) => i.answer).join('') : 'none'
 })
-p('Z06.keys-[30212,12031,03120]', JSON.stringify(allKeys) === JSON.stringify(['30212', '12031', '03120']), JSON.stringify(allKeys))
-p('Z07.keys-pairwise-distinct', new Set(allKeys).size === 3, JSON.stringify(allKeys))
+p('Z06.keys-[30212,12031,03120,21303]', JSON.stringify(allKeys) === JSON.stringify(['30212', '12031', '03120', '21303']), JSON.stringify(allKeys))
+p('Z07.keys-pairwise-distinct', new Set(allKeys).size === 4, JSON.stringify(allKeys))
 p('Z08.keys-disjoint-from-ch1', ['13023', '20130', '31202', '02311'].every((k) => !allKeys.includes(k)), 'ch.1 keys 13023/20130/31202/02311 untouched')
 const chapterWords = chapter2.lessons.reduce((m, l) => m + countLessonWords(l), 0)
 console.log(`  Z chapter word count: ${chapterWords}`)
-p('Z09.chapter-words > 18000', chapterWords > 18000, `${chapterWords}`)
+p('Z09.chapter-words > 24000', chapterWords > 24000, `${chapterWords}`)
 p('Z10.book-import', BOOK_SRC.includes("from './ch-02'"))
 p('Z11.book-in-progress', english.status === 'in-progress', english.status)
+p('Z24.drill-numbers-shipped', ['thirty-six slots', 'ninety-five days', 'one hundred and thirty hours', 'five fields'].every((n) => CH_SRC.includes(n)), 'the pinned drill arithmetic shipped in prose')
 const leaks = ['Present Perfect and Past Simple', 'Present Continuous and Future Forms', 'Articles, Quantifiers and Determiners', 'Conditionals and Wish', 'Gerunds, Infinitives and Phrasal Verbs', 'If I knew', 'If I had known', 'afraid to do', 'Ing clauses', 'Noun + preposition', 'Pronouns of address', 'Adverbs of manner, viewpoint', 'Adverbs of degree', 'Interrogative adverbs', 'The pluperfect tense', 'common features of form and syntax', 'Conjunctions and subordination', 'Causal conjunctions', 'Conjunctions of purpose and result', 'Concessive conjunctions', 'Conjunctions of manner and degree', 'Main types of adverb', 'Describing Two Activities']
 const leakHits = leaks.filter((l) => BOOK_SRC.includes(l))
 p('Z12.leaks-gone (all 23 trimmed lines absent)', leakHits.length === 0, leakHits.join(' | ') || 'all 23 absent')
 p('Z13.chapter-slug', chapter2.slug === 'grammar-core-i')
 p('Z14.eng-prefix', chapter2.lessons.every((l) => l.id.startsWith('eng-')))
-p('Z15.exports-defined-once', ['lessonEng201', 'lessonEng202', 'lessonEng203'].every((n) => CH_SRC.split(`export const ${n}`).length - 1 === 1))
+p('Z15.exports-defined-once', ['lessonEng201', 'lessonEng202', 'lessonEng203', 'lessonEng204'].every((n) => CH_SRC.split(`export const ${n}`).length - 1 === 1))
 p('Z16.sources-carried', chapter2.lessons.every((l) => (l.sources?.length ?? 0) >= 1), chapter2.lessons.map((l) => `${l.number}:${(l.sources ?? []).length}`).join(' '))
 p('Z17.chapter2-in-book-array', /\n  chapter2,\n/.test(BOOK_SRC), 'book.ts chapters array carries chapter2')
 p('Z18.no-inline-ch2-left', !/number: 2,/.test(BOOK_SRC.split('chapters')[1] ?? BOOK_SRC), 'the inline object is gone')
@@ -124,4 +127,4 @@ if (fail > 0) {
   console.log('RESULT: NOT ALL GREEN')
   process.exit(1)
 }
-console.log('RESULT: ALL GREEN — chapter 2 STAGED 3 of 4 (seat 2.4 deferred with banked spec).')
+console.log('RESULT: ALL GREEN — chapter 2 CLOSED COMPLETE 4 of 4.')
