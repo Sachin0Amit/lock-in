@@ -1,0 +1,911 @@
+                                                      n −1            ⎜⎜ n − 2     ⎟⎟
+                                                −2           + 1 + ⎜⎜⎜⎜ ∑ 2i ⎟⎟⎟⎟
+                                                                       ⎜⎜ i = 0     ⎟⎟
+                                                                        ⎜⎝           ⎟⎠
+                                 =                  n −1               n −1
+                                               −2          +1+ (2                 − 1)
+                                 =                       n −1        n −1
+                                                    −2          +2          =0
+
+
+The preceding derivation assumes that we can first treat the bitwise complement of A as an unsigned
+integer for the purpose of adding 1, and then treat the result as a twos complement integer. There are
+two special cases to consider. First, consider A = 0 . In that case, for an 8-bit representation:
+                                   0            =      00000000 ( twos complement )
+                          bitwise complement    =      11111111
+                                               +1
+                                               _
+                                                      100000000                           =0
+
+
+There is a carry out of the most significant bit position, which is ignored. The result is that the negation
+of 0 is 0, as it should be.
+
+The second special case is more of a problem. If we take the negation of the bit pattern of 1 followed
+by n − 1 zeros, we get back the same number. For example, for 8-bit words,
+                                 + 128        = 10000000 ( twos complement )
+                          bitwise complement = 01111111
+                                             +1
+                                                _
+                                                      10000000                     = − 128
+
+
+Some such anomaly is unavoidable. The number of different bit patterns in an n-bit word is 2n, which
+is an even number. We wish to represent positive and negative integers and 0. If an equal number of
+positive and negative integers are represented (sign magnitude), then there are two representations
+for 0. If there is only one representation of 0 (twos complement), then there must be an unequal
+number of negative and positive numbers   n−1
+                                              represented. In    the case of twos complement, for an n-bit
+                                                               n−1
+length, there is a representation for − 2      but not for + 2     .
+
+
+Addition and Subtraction
+
+Addition in twos complement is illustrated in Figure 11.3. Addition proceeds as if the two numbers
+were unsigned integers. The first four examples illustrate successful operations. If the result of the
+operation is positive, we get a positive number in twos complement form, which is the same as in
+unsigned-integer form. If the result of the operation is negative, we get a negative number in twos
+complement form. Note that, in some instances, there is a carry bit beyond the end of the word
+(indicated by shading), which is ignored.
+Figure 11.3 Addition of Numbers in Twos Complement Representation
+
+
+On any addition, the result may be larger than can be held in the word size being used. This condition
+is called overflow. When overflow occurs, the ALU must signal this fact so that no attempt is made to
+use the result. To detect overflow, the following rule is observed:
+
+  OVERFLOW RULE:
+  If two numbers are added, and they are both positive or both negative, then overflow occurs if
+  and only if the result has the opposite sign.
+
+Figures 11.3e and f show examples of overflow. Note that overflow can occur whether or not there is
+a carry.
+
+Subtraction is easily handled with the following rule:
+
+  SUBTRACTION RULE:
+  To subtract one number (subtrahend) from another (minuend), take the twos complement
+  (negation) of the subtrahend and add it to the minuend.
+
+Thus, subtraction is achieved using addition, as illustrated in Figure 11.4. The last two examples
+demonstrate that the overflow rule still applies.
+Figure 11.4 Subtraction of Numbers in Twos Complement Representation ( M − S )
+
+
+
+Some insight into twos complement addition and subtraction can be gained by looking at a geometric
+depiction [BENH92], as shown in Figure 11.5. The circle in the upper half of each part of the figure is
+formed by selecting the appropriate segment of the number line and joining the endpoints. Note that
+when the numbers are laid out on a circle, the twos complement of any number is horizontally
+opposite that number (indicated by dashed horizontal lines). Starting at any number on the circle, we
+can add positive k (or subtract negative k) to that number by moving k positions clockwise, and we
+can subtract positive k (or add negative k) from that number by moving k positions counterclockwise. If
+an arithmetic operation results in traversal of the point where the endpoints are joined, an incorrect
+answer is given (overflow).
+Figure 11.5 Geometric Depiction of Twos Complement Integers
+
+
+  ALL OF the examples of Figures 11.3 and 11.4 are easily traced in the circle of Figure 11.5.
+
+Figure 11.6 suggests the data paths and hardware elements needed to accomplish addition and
+subtraction. The central element is a binary adder, which is presented two numbers for addition and
+produces a sum and an overflow indication. The binary adder treats the two numbers as unsigned
+integers. (A logic implementation of an adder is given in Chapter 12.) For addition, the two numbers
+are presented to the adder from two registers, designated in this case as A and B registers. The result
+may be stored in one of these registers or in a third. The overflow indication is stored in a 1-bit
+overflow flag ( 0 = no overflow ; 1 = overflow ) . For subtraction, the subtrahend (B register) is passed
+through a twos complementer so that its twos complement is presented to the adder. Note that Figure
+11.6 only shows the data paths. Control signals are needed to control whether or not the
+complementer is used, depending on whether the operation is addition or subtraction.
+Figure 11.6 Block Diagram of Hardware for Addition and Subtraction
+
+
+Multiplication
+
+Compared with addition and subtraction, multiplication is a complex operation, whether performed in
+hardware or software. A wide variety of algorithms have been used in various computers. The purpose
+of this subsection is to give the reader some feel for the type of approach typically taken. We begin
+with the simpler problem of multiplying two unsigned (nonnegative) integers, and then we look at one
+of the most common techniques for multiplication of numbers in twos complement representation.
+
+UNSIGNED INTEGERS
+
+Figure 11.7 illustrates the multiplication of unsigned binary integers, as might be carried out using
+paper and pencil. Several important observations can be made:
+
+
+
+
+Figure 11.7 Multiplication of Unsigned Binary Integers
+
+
+   1. Multiplication involves the generation of partial products, one for each digit in the multiplier.
+       These partial products are then summed to produce the final product.
+    2. The partial products are easily defined. When the multiplier bit is 0, the partial product is 0.
+       When the multiplier is 1, the partial product is the multiplicand.
+    3. The total product is produced by summing the partial products. For this operation, each
+       successive partial product is shifted one position to the left relative to the preceding partial
+       product.
+    4. The multiplication of two n-bit binary integers results in a product of up to 2n bits in length (e.g.,
+       11 × 11 = 1001 ).
+
+Compared with the pencil-and-paper approach, there are several things we can do to make
+computerized multiplication more efficient. First, we can perform a running addition on the partial
+products rather than waiting until the end. This eliminates the need for storage of all the partial
+products; fewer registers are needed. Second, we can save some time on the generation of partial
+products. For each 1 on the multiplier, an add and a shift operation are required; but for each 0, only a
+shift is required.
+
+Figure 11.8a shows a possible implementation employing these measures. The multiplier and
+multiplicand are loaded into two registers (Q and M). A third register, the A register, is also needed
+and is initially set to 0. There is also a 1-bit C register, initialized to 0, which holds a potential carry bit
+resulting from addition.
+Figure 11.8 Hardware Implementation of Unsigned Binary Multiplication
+
+
+The operation of the multiplier is as follows. Control logic reads the bits of the multiplier one at a time.
+If Q 0 is 1, then the multiplicand is added to the A register and the result is stored in the A register, with
+the C bit used for overflow. Then all of the bits of the C, A, and Q registers are shifted to the right one
+bit, so that the C bit goes into A n − 1 , A 0 goes into Q n − 1 , and Q 0 is lost. If Q 0 is 0, then no addition is
+performed, just the shift. This process is repeated for each bit of the original multiplier. The resulting
+2n-bit product is contained in the A and Q registers. A flowchart of the operation is shown in Figure
+11.9, and an example is given in Figure 11.8b. Note that on the second cycle, when the multiplier bit
+is 0, there is no add operation.
+Figure 11.9 Flowchart for Unsigned Binary Multiplication
+
+
+TWOS COMPLEMENT MULTIPLICATION
+
+We have seen that addition and subtraction can be performed on numbers in twos complement
+notation by treating them as unsigned integers. Consider
+                                                    1001
+                                                   + 0011
+                                                      _
+                                                    1100
+
+If these numbers are considered to be unsigned integers, then we are adding 9 (1001) plus 3 (0011)
+to get 12 (1100). As twos complement integers, we are adding − 7 ( 1001 ) to 3 (0011) to get − 4 ( 1100 ) .
+
+Unfortunately, this simple scheme will not work for multiplication. To see this, consider again Figure
+11.7. We multiplied 11 (1011) by 13 (1101) to get 143 (10001111). If we interpret these as twos
+complement numbers, we have − 5 ( 1011 ) times − 3 (1101) equals − 113 ( 10001111 ) . This example
+demonstrates that straightforward multiplication will not work if both the multiplicand and multiplier are
+negative. In fact, it will not work if either the multiplicand or the multiplier is negative. To justify this
+statement, we need to go back to Figure 11.7 and explain what is being done in terms of operations
+with powers of 2. Recall that any unsigned binary number can be expressed as a sum of powers of 2.
+Thus,
+                           1101 =           3       2           1       0 =   3       2       0
+                                    1×2 +1×2 +0×2 +1×2                        2 +2 +2
+
+                                                        n
+Further, the multiplication of a binary number by 2 is accomplished by shifting that number to the left
+n bits. With this in mind, Figure 11.10 recasts Figure 11.7 to make the generation of partial products
+by multiplication explicit. The only difference in Figure 11.10 is that it recognizes that the partial
+products should be viewed as 2n-bit numbers generated from the n-bit multiplicand.
+
+
+
+
+Figure 11.10 Multiplication of Two Unsigned 4-Bit Integers Yielding an 8-Bit Result
+
+
+Thus, as an unsigned integer, the 4-bit multiplicand 1011 is stored in an 8-bit word as 00001011. Each
+                                       0
+partial product (other than that for 2 ) consists of this number shifted to the left, with the unoccupied
+positions on the right filled with zeros (e.g., a shift to the left of two places yields 00101100).
+
+Now we can demonstrate that straightforward multiplication will not work if the multiplicand is negative.
+The problem is that each contribution of the negative multiplicand as a partial product must be a
+negative number on a 2n-bit field; the sign bits of the partial products must line up. This is
+demonstrated in Figure 11.11, which shows that multiplication of 1001 by 0011. If these are treated as
+unsigned integers, the multiplication of 9 × 3 = 27 proceeds simply. However, if 1001 is interpreted as
+the twos complement value − 7, then each partial product must be a negative twos complement
+number of 2n (8) bits, as shown in Figure 11.11b. Note that this is accomplished by padding out each
+partial product to the left with binary 1s.
+
+
+
+
+Figure 11.11 Comparison of Multiplication of Unsigned and Twos Complement Integers
+
+
+If the multiplier is negative, straightforward multiplication also will not work. The reason is that the bits
+of the multiplier no longer correspond to the shifts or multiplications that must take place. For example,
+the 4-bit decimal number − 3 is written 1101 in twos complement. If we simply took partial products
+based on each bit position, we would have the following correspondence:
+                                        3       2           1       0             3       2       0
+                      1101 ↔ − ( 1 × 2 + 1 × 2 + 0 × 2 + 1 × 2 ) = − ( 2 + 2 + 2 )
+
+                               1    0
+In fact, what is desired is − ( 2 + 2 ) . So this multiplier cannot be used directly in the manner we have
+been describing.
+
+There are a number of ways out of this dilemma. One would be to convert both multiplier and
+multiplicand to positive numbers, perform the multiplication, and then take the twos complement of the
+result if and only if the sign of the two original numbers differed. Implementers have preferred to use
+techniques that do not require this final transformation step. One of the most common of these is
+Booth’s algorithm [BOOT51]. This algorithm also has the benefit of speeding up the multiplication
+process, relative to a more straightforward approach.
+
+Booth’s algorithm is depicted in Figure 11.12 and can be described as follows. As before, the
+multiplier and multiplicand are placed in the Q and M registers, respectively. There is also a 1-bit
+register placed logically to the right of the least significant bit ( Q 0 ) of the Q register and designated
+Q − 1 ; its use is explained shortly. The results of the multiplication will appear in the A and Q registers.
+A and Q − 1 are initialized to 0. As before, control logic scans the bits of the multiplier one at a time.
+Now, as each bit is examined, the bit to its right is also examined. If the two bits are the same (1–1 or
+0–0), then all of the bits of the A, Q, and Q − 1 registers are shifted to the right 1 bit. If the two bits
+differ, then the multiplicand is added to or subtracted from the A register, depending on whether the
+two bits are 0–1 or 1–0. Following the addition or subtraction, the right shift occurs. In either case, the
+right shift is such that the leftmost bit of A, namely A n − 1 , not only is shifted into A n − 2 , but also
+remains in A n − 1 . This is required to preserve the sign of the number in A and Q. It is known as an
+arithmetic shift, because it preserves the sign bit.
+Figure 11.12 Booth’s Algorithm for Twos Complement Multiplication
+
+
+Figure 11.13 shows the sequence of events in Booth’s algorithm for the multiplication of 7 by 3. More
+compactly, the same operation is depicted in Figure 11.14a. The rest of Figure 11.14 gives other
+examples of the algorithm. As can be seen, it works with any combination of positive and negative
+numbers. Note also the efficiency of the algorithm. Blocks of 1s or 0s are skipped over, with an
+average of only one addition or subtraction per block.
+
+
+
+
+Figure 11.13 Example of Booth’s Algorithm
+                                                   (7 × 3)
+
+
+
+
+Figure 11.14 Examples Using Booth’s Algorithm
+
+
+Why does Booth’s algorithm work? Consider first the case of a positive multiplier. In particular,
+consider a positive multiplier consisting of one block of 1s surrounded by 0s (e.g., 00011110). As we
+know, multiplication can be achieved by adding appropriately shifted copies of the multiplicand:
+                              M × ( 00011110 ) = M ×             4       3        2       1
+                                                         (2 + 2 + 2 + 2 )
+                                                   = M × ( 16 + 8 + 4 + 2 )
+                                                   = M ×         30
+
+
+The number of such operations can be reduced to two if we observe that
+                                  n     n−1            n−K           n+1          n−K
+                                 2 +2         + … +2         =2              −2                   (11.3)
+
+                                   M × ( 00011110 ) =                    5        1
+                                                         M× (2 −2 )
+                                                       = M × ( 32 − 2 )
+                                                       =   M × 30
+
+
+So the product can be generated by one addition and one subtraction of the multiplicand. This scheme
+extends to any number of blocks of 1s in a multiplier, including the case in which a single 1 is treated
+as a block.
+                            M × ( 01111010 ) =               6       5       4        3       1
+                                                   M× (2 +2 +2 +2 +2 )
+                                               =                 7       3        2       1
+                                                     M× (2 −2 +2 −2 )
+
+
+Booth’s algorithm conforms to this scheme by performing a subtraction when the first 1 of the block is
+encountered (1–0) and an addition when the end of the block is encountered (0–1).
+To show that the same scheme works for a negative multiplier, we need to observe the following. Let
+X be a negative number in twos complement notation:
+                             Representation of X = { 1x n − 2x n − … x1x0 }
+
+
+Then the value of X can be expressed as follows:
+                          n−1                    n−2                       n−3                          1           0
+                 X = −2         + ( xn − 2 × 2         ) + ( xn − 3 × 2          ) + … ( x1 × 2 ) + ( x0 × 2 )          (11.4)
+
+
+The reader can verify this by applying the algorithm to the numbers in Table 11.2.
+
+The leftmost bit of X is 1, because X is negative. Assume that the leftmost 0 is in the kth position.
+Thus, X is of the form
+                             Representation of X = { 111 … 10x k − 1x k − 2 … x 1x 0 }
+                                                                                                    (11.5)
+
+Then the value of X is
+                             n−1        n−2                  k+1                    k−1                         0
+                    X = −2         +2         + … +2               + ( xk − 1 × 2         ) + … + ( x0 × 2 )            (11.6)
+
+
+From Equation (11.3), we can say that
+                                        n−2        n−3                k−1        n−1          k−1
+                                    2         +2         + … +2             =2          −2
+
+
+Rearranging
+                                        n−1        n−2        n−                k+1            k+1
+                                   −2         +2         +2        + … +2               = −2                            (11.7)
+
+
+Substituting Equation (11.7) into Equation (11.6), we have
+                                          k+1                        k−1                            0
+                                X = −2           + ( xk − 1 × 2            ) + … + ( x0 × 2 )                           (11.8)
+
+
+At last we can return to Booth’s algorithm. Remembering the representation of X [Equation (11.5)], it
+is clear that all of the bits from x0 up to the leftmost 0 are handled properly because they produce all
+                                                 k+1
+of the terms in Equation (11.8) but ( − 2              ) , and thus are in the proper form. As the algorithm scans
+                                                               k+1
+over the leftmost 0 and encounters the next 1 ( 2      ) , a 1–0 transition occurs and a subtraction takes
+            k+1
+place ( − 2     ) . This is the remaining term in Equation (11.8).
+
+  As an example, consider the multiplication of some multiplicand by ( − 6 ) . In twos complement
+  representation, using an 8-bit word, ( − 6 ) is represented as 11111010. By Equation (11.4), we
+  know that
+                                                         7     6      5     4       3     1
+                                          −6 = − 2 + 2 + 2 + 2 + 2 + 2
+
+
+  which the reader can easily verify. Thus,
+                                                                     7      6     5       4     3           1
+                           M × ( 11111010 ) = M × ( − 2 + 2 + 2 + 2 + 2 + 2 )
+  Using Equation (11.7),
+                                                                   3       1
+                                     M × ( 11111010 ) = M × ( − 2 + 2 )
+
+
+  which the reader can verify is still M × ( − 6 ) . Finally, following our earlier line of reasoning,
+                                                               3       2       1
+                                  M × ( 11111010 ) = M × ( − 2 + 2 − 2 )
+
+
+
+We can see that Booth’s algorithm conforms to this scheme. It performs a subtraction when the first 1
+is encountered (10), an addition when (01) is encountered, and finally another subtraction when the
+first 1 of the next block of 1s is encountered. Thus, Booth’s algorithm performs fewer additions and
+subtractions than a more straightforward algorithm.
+
+Division
+
+Division is somewhat more complex than multiplication, but is based on the same general principles.
+As before, the basis for the algorithm is the paper-and-pencil approach, and the operation involves
+repetitive shifting and addition or subtraction.
+
+Figure 11.15 shows an example of the long division of unsigned binary integers. It is instructive to
+describe the process in detail. First, the bits of the dividend are examined from left to right, until the
+set of bits examined represents a number greater than or equal to the divisor; this is referred to as
+the divisor being able to divide the number. Until this event occurs, 0s are placed in the quotient from
+left to right. When the event occurs, a 1 is placed in the quotient and the divisor is subtracted from the
+partial dividend. The result is referred to as a partial remainder.
+
+
+
+
+Figure 11.15 Example of Division of Unsigned Binary Integers
+
+
+From this point on, the division follows a cyclic pattern. At each cycle, additional bits from the dividend
+are appended to the partial remainder until the result is greater than or equal to the divisor. As before,
+the divisor is subtracted from this number to produce a new partial remainder. The process continues
+until all the bits of the dividend are exhausted.
+
+Figure 11.16 shows a machine algorithm that corresponds to the long division process. The divisor is
+placed in the M register, the dividend in the Q register. At each step, the A and Q registers together
+are shifted to the left 1 bit. M is subtracted from A to determine whether A divides the partial
+remainder.3 If it does, then Q 0 gets a 1 bit. Otherwise, Q 0 gets a 0 bit and M must be added back to A
+to restore the previous value. The count is then decremented, and the process continues for n steps.
+At the end, the quotient is in the Q register and the remainder is in the A register.
+3
+    This is subtraction of unsigned integers. A result that requires a borrow out of the most significant bit is a negative
+result.
+
+
+
+
+Figure 11.16 Flowchart for Unsigned Binary Division
+
+
+This process can, with some difficulty, be extended to negative numbers. We give here one approach
+for twos complement numbers. An example of this approach is shown in Figure 11.17.
+Figure 11.17 Example of Restoring Twos Complement Division (7/3)
+
+
+The algorithm assumes that the divisor V and the dividend D are positive and that | V | < | D | . If
+| V | = | D | , then the quotient Q = 1 and the remainder R = 0 . If | V | > | D | , then Q = 0 and R = D . The
+algorithm can be summarized as follows:
+
+   1. Load the twos complement of the divisor into the M register; that is, the M register contains the
+      negative of the divisor. Load the dividend into the A, Q registers. The dividend must be
+      expressed as a 2n-bit positive number. Thus, for example, the 4-bit 0111 becomes 00000111.
+   2. Shift A, Q left 1 bit position.
+   3. Perform A ← A − M . This operation subtracts the divisor from the contents of A.
+   4.
+          a. a. If the result is nonnegative (most significant bit of A = 0 ), then set Q 0 ← 1.
+          b. b. If the result is negative (most significant bit of A = 1 ), then set Q 0 ← 0. and restore the
+             previous value of A.
+
+   5. Repeat steps 2 through 4 as many times as there are bit positions in Q.
+   6. The remainder is in A and the quotient is in Q.
+
+To deal with negative numbers, we recognize that the remainder is defined by
+                                          D =Q ×V +R
+
+
+That is, the remainder is the value of R needed for the preceding equation to be valid. Consider the
+following examples of integer division with all possible combinations of signs of D and V:
+                                     D =7 V =3 ⇒ Q =2 R =1
+                                     D =7 V = −3 ⇒ Q = −2 R =1
+                                    D = −7 V =3 ⇒ Q = −2 R = −1
+                                    D = −7 V = −3 ⇒ Q =2 R = −1
+The reader will note from Figure 11.17 that ( − 7 ) / ( 3 ) and ( 7 ) / ( − 3 ) produce different remainders.
+We see that the magnitudes of Q and R are unaffected by the input signs and that the signs of Q and
+R are easily derivable from the signs of D and V. Specifically, sign ( R ) = sign ( D ) and
+sign ( Q ) = sign ( D ) × sign ( V ) . Hence, one way to do twos complement division is to convert the
+operands into unsigned values and, at the end, to account for the signs by complementation where
+needed. This is the method of choice for the restoring division algorithm [PARH10].
+11.4 Floating-Point Representation
+Principles
+
+With a fixed-point notation (e.g., twos complement) it is possible to represent a range of positive and
+negative integers centered on or near 0. By assuming a fixed binary or radix point, this format allows
+the representation of numbers with a fractional component as well.
+
+This approach has limitations. Very large numbers cannot be represented, nor can very small
+fractions. Furthermore, the fractional part of the quotient in a division of two large numbers could be
+lost.
+
+For decimal numbers, we get around this limitation by using scientific notation. Thus,
+                                                     14
+976,000,000,000,000 can be represented as 9.76 × 10 , and 0.0000000000000976 can be
+                           − 14
+represented as 9.76 × 10       , What we have done, in effect, is dynamically to slide the decimal point to
+a convenient location and use the exponent of 10 to keep track of that decimal point. This allows a
+range of very large and very small numbers to be represented with only a few digits.
+
+This same approach can be taken with binary numbers. We can represent a number in the form
+                                                           ±E
+                                                  ±S × B
+
+
+This number can be stored in a binary word with three fields:
+
+   Sign: plus or minus
+   Significand S
+   Exponent E
+The base      B is implicit and need not be stored because it is the same for all numbers. Typically, it is
+assumed that the radix point is to the right of the leftmost, or most significant, bit of the significand.
+That is, there is one bit to the left of the radix point.
+
+The principles used in representing binary floating-point numbers are best explained with an example.
+Figure 11.18a shows a typical 32-bit floating-point format. The leftmost bit stores the sign of the
+number ( 0 = positive,1 = negative ) . The exponent value is stored in the next 8 bits. The representation
+used is known as a biased representation. A fixed value, calledk−1
+                                                                     the bias, is subtracted from the field
+to get the true exponent value. Typically, the bias equals ( 2     − 1 ) , where k is the number of bits in
+the binary exponent. In this case, the 8-bit field yields the numbers 0 through 255. With a bias of 127
+   7
+( 2 − 1 ) , the true exponent values are in the range − 127 to + 128 . In this example, the base is
+assumed to be 2.
+Figure 11.18 Typical 32-Bit Floating-Point Format
+
+
+Table 11.2 shows the biased representation for 4-bit integers. Note that when the bits of a biased
+representation are treated as unsigned integers, the relative magnitudes of the numbers do not
+change. For example, in both biased and unsigned representations, the largest number is 1111 and
+the smallest number is 0000. This is not true of sign-magnitude or twos complement representation.
+An advantage of biased representation is that nonnegative floating-point numbers can be treated as
+integers for comparison purposes.
+
+The final portion of the word (23 bits in this case) is the significand.4
+
+4
+    The term mantissa, sometimes used instead of significand, is considered obsolete. Mantissa also means “the
+fractional part of a logarithm,” so is best avoided in this context.
+
+
+
+Any floating-point number can be expressed in many ways.
+
+     The following are equivalent, where the significand is expressed in binary form:
+                                                                      5
+                                                        0.110 × 2
+                                                                  2
+                                                        110 × 2
+                                                                          6
+                                                        0.0110 × 2
+
+
+
+To simplify operations on floating-point numbers, it is typically required that they be normalized. A
+normal number is one in which the most significant digit of the significand is nonzero. For base 2
+representation, a normal number is therefore one in which the most significant bit of the significand is
+one. As was mentioned, the typical convention is that there is one bit to the left of the radix point.
+Thus, a normal nonzero number is one in the form
+                                                                              ±E
+                                                   ± 1.bbb … b × 2
+
+
+where b is either binary digit (0 or 1). Because the most significant bit is always one, it is unnecessary
+to store this bit; rather, it is implicit. Thus, the 23-bit field is used to store a 24-bit significand with a
+value in the half open interval [1, 2). Given a number that is not normal, the number may be
+normalized by shifting the radix point to the right of the leftmost 1 bit and adjusting the exponent
+accordingly.
+
+Figure 11.18b gives some examples of numbers stored in this format. For each example, on the left is
+the binary number; in the center is the corresponding bit pattern; on the right is the decimal value.
+Note the following features:
+
+   The sign is stored in the first bit of the word.
+   The first bit of the true significand is always 1 and need not be stored in the significand field.
+   The value 127 is added to the true exponent to be stored in the exponent field.
+   The base is 2.
+For comparison, Figure 11.19 indicates the range of numbers that can be represented in a 32-bit
+                                                                                   31      31
+word. Using twos complement integer representation, all of the integers from − 2 to 2 − 1 can be
+                            32
+represented, for a total of 2 different numbers. With the example floating-point format of Figure
+11.18, the following ranges of numbers are possible:
+
+
+
+
+Figure 11.19 Expressible Numbers in Typical 32-Bit Formats
+
+                                   ⎜⎛       − 23 ⎟⎞⎟           128              − 127
+   Negative numbers between − ⎜⎜⎜⎜⎝ 2 − 2             ⎟⎟ × 2
+                                                       ⎟⎠            and − 2
+                                 − 127           ⎜⎛            − 23 ⎟⎟⎞       128
+   Positive numbers between 2            and ⎜⎜⎜⎜⎝ 2 − 2             ⎟⎟ × 2
+                                                                      ⎟⎠
+Five regions on the number line are not included in these ranges:
+                                              − 23                128
+   Negative numbers less than − ( 2 − 2                 ) ×2              , called negative overflow
+                                         − 127
+   Negative numbers greater than 2         , called negative underflow
+   Zero                         − 127
+   Positive numbers less than 2       , called positive underflow
+                                          − 23      128
+   Positive numbers greater than ( 2 − 2       ) × 2 , called positive overflow
+The representation as presented will not accommodate a value of 0. However, as we shall see, actual
+floating-point representations include a special bit pattern to designate zero. Overflow occurs when an
+arithmetic operation results in an absolute value greater than can be expressed with an exponent of
+            120    100   220
+128 (e.g., 2 × 2 = 2 ). Underflow occurs when the fractional magnitude is too small (e.g.,
+ − 120   − 100   − 220
+2      ×2     =2      ). Underflow is a less serious problem because the result can generally be
+satisfactorily approximated by 0.
+
+It is important to note that we are not representing more individual values with floating-point notation.
+                                                                                         32
+The maximum number of different values that can be represented with 32 bits is still 2 . What we
+have done is to spread those numbers out in two ranges, one positive and one negative. In practice,
+most floating-point numbers that one would wish to represent are represented only approximately.
+However, for moderate sized integers, the representation is exact.
+
+Also, note that the numbers represented in floating-point notation are not spaced evenly along the
+number line, as are fixed-point numbers. The possible values get closer together near the origin and
+farther apart as you move away, as shown in Figure 11.20. This is one of the trade-offs of floating-
+point math: Many calculations produce results that are not exact and have to be rounded to the
+nearest value that the notation can represent.
+
+
+
+
+Figure 11.20 Density of Floating-Point Numbers
+
+
+In the type of format depicted in Figure 11.18, there is a trade-off between range and precision. The
+example shows 8 bits devoted to the exponent and 23 to the significand. If we increase the number of
+bits in the exponent, we expand the range of expressible numbers. But because only a fixed number
+of different values can be expressed, we have reduced the density of those numbers and therefore the
+precision. The only way to increase both range and precision is to use more bits. Thus, most
+computers offer, at least, single-precision numbers and double-precision numbers. For example, a
+processor could support a single-precision format of 64 bits, and a double-precision format of 128 bits.
+
+So there is a trade-off between the number of bits in the exponent and the number of bits in the
+significand. But it is even more complicated than that. The implied base of the exponent need not be
+2. The IBM S/390 architecture, for example, uses a base of 16 [ANDE67b]. The format consists of a 7-
+bit exponent and a 24-bit significand.
+
+    In the IBM base-16 format,
+                                                  10100                    101
+                                 0.11010001 × 2           = 0.11010001 × 16
+
+
+    and the exponent is stored to represent 5 rather than 20.
+
+The advantage of using a larger exponent is that a greater range can be achieved for the same
+number of exponent bits. But remember, we have not increased the number of different values that
+can be represented. Thus, for a fixed format, a larger exponent base gives a greater range at the
+expense of less precision.
+
+IEEE Standard for Binary Floating-Point Representation
+
+The most important floating-point representation is defined in IEEE Standard 754, adopted in 1985
+and revised in 2008. This standard was developed to facilitate the portability of programs from one
+processor to another and to encourage the development of sophisticated, numerically oriented
+programs. The standard has been widely adopted and is used on virtually all contemporary
+processors and arithmetic coprocessors. IEEE 754-2008 covers both binary and decimal floating-point
+representations. In this chapter, we deal only with binary representations.
+
+IEEE 754-2008 defines the following different types of floating-point formats:
+
+    Arithmetic format: All the mandatory operations defined by the standard are supported by the
+    format. The format may be used to represent floating-point operands or results for the operations
+    described in the standard.
+    Basic format: This format covers five floating-point representations, three binary and two decimal,
+    whose encodings are specified by the standard, and which can be used for arithmetic. At least one
+    of the basic formats is implemented in any conforming implementation.
+    Interchange format: A fully specified, fixed-length binary encoding that allows data interchange
+    between different platforms and that can be used for storage.
+The three basic binary formats have bit lengths of 32, 64, and 128 bits, with exponents of 8, 11, and
+15 bits, respectively (Figure 11.21). Table 11.3 summarizes the characteristics of the three formats.
+The two basic decimal formats have bit lengths of 64 and 128 bits. All of the basic formats are also
+arithmetic format types (can be used for arithmetic operations) and interchange format types (platform
+independent).
+
+
+
+
+Figure 11.21 IEEE 754 Formats
+
+
+Table 11.3 IEEE 754 Format Parameters
+
+                  Parameter                                             Format
+
+                                                   Binary32          Binary64           Binary128
+ Storage width (bits)                                        32                           64                            128
+
+ Exponent width (bits)                                        8                           11                             15
+
+ Exponent bias                                            127                         1023                          16383
+
+ Maximum exponent                                         127                         1023                          16383
+                                                         − 126                       − 1022                         − 16382
+ Minimum exponent
+                                                        − 38            + 38        − 308            + 308        − 4932           + 4932
+ Approx normal number range (base 10)              10            , 10          10             , 10           10             , 10
+
+
+ Trailing significand width (bits)*                          23                           52                            112
+
+ Number of exponents                                      254                         2046                          32766
+                                                                 23                           52                            112
+ Number of fractions                                         2                            2                             2
+
+                                                                      31                           63                             128
+ Number of values                                    1.98 × 2                       1.99 × 2                      1.99 × 2
+
+                                                             − 126                        − 1022                        − 16362
+ Smallest positive normal number                         2                            2                             2
+                                                        128           104           1024           971            16384           16271
+ Largest positive normal number                     2         −2                2           −2                2             −2
+
+                                                             − 149                        − 1074                        − 16494
+ Smallest subnormal magnitude                            2                            2                             2
+
+
+Note: * Not including implied bit and not including sign bit.
+
+
+Several other formats are specified in the standard. The binary16 format is only an interchange format
+and is intended for storage of values when higher precision is not required. The binary{k} format and
+the decimal{k} format are interchange formats with total length k bits and with defined lengths for the
+significand and exponent. The format must be a multiple of 32 bits; thus formats are defined for
+k = 160 , 192, and so on. These two families of formats are also arithmetic formats.
+
+In addition, the standard defines extended precision formats, which extend a supported basic format
+by providing additional bits in the exponent (extended range) and in the significand (extended
+precision). The exact format is implementation dependent, but the standard places certain constraints
+on the length of the exponent and significand. These formats are arithmetic format types but not
+interchange format types. The extended formats are to be used for intermediate calculations. With
+their greater precision, the extended formats lessen the chance of a final result that has been
+contaminated by excessive roundoff error; with their greater range, they also lessen the chance of an
+intermediate overflow aborting a computation whose final result would have been representable in a
+basic format. An additional motivation for the extended format is that it affords some of the benefits of
+a larger basic format without incurring the time penalty usually associated with higher precision.
+
+Finally, IEEE 754-2008 defines an extendable precision format as a format with a precision and
+range that are defined under user control. Again, these formats may be used for intermediate
+calculations, but the standard places no constraint on format or length.
+Table 11.4 shows the relationship between defined formats and format types.
+
+Table 11.4 IEEE Formats
+
+                  Format                                            Format Type
+
+                                             Arithmetic Format     Basic Format     Interchange Format
+
+ binary16                                                                                   X
+
+ binary32                                           X                   X                   X
+
+ binary64                                           X                   X                   X
+
+ binary128                                          X                   X                   X
+
+ binary{k} ( k = n × 32for n > 4 )                  X                                       X
+
+ decimal64                                          X                   X                   X
+
+ decimal128                                         X                   X                   X
+
+ decimal{k} ( k = n × 32for n > 4 )                 X                                       X
+
+ extended precision                                 X
+
+ extendable precision                               X
+
+
+
+Not all bit patterns in the IEEE formats are interpreted in the usual way; instead, some bit patterns are
+used to represent special values. Table 11.5 indicates the values assigned to various bit patterns. The
+exponent values of all zeros (0 bits) and all ones (1 bits) define special values. The following classes
+of numbers are represented:
+
+Table 11.5 Interpretation of IEEE 754 Floating-Point Numbers
+
+                                             (a) binary32 format
+
+                                      Sign      Biased Exponent          Fraction           Value
+
+ positive zero                         0                0                   0                   0
+                                                                                                −0
+ negative zero                         1                0                   0
+                                                                                                ∞
+ plus infinity                         0             all 1s                 0
+                                                                                                −∞
+ minus infinity                        1             all 1s                 0
+                                                          ≠ 0 ; firstbit = 1
+quiet NaN                 0 or 1           all 1s                                     qNaN
+                                                          ≠ 0 ; firstbit = 0
+signaling NaN             0 or 1           all 1s                                     sNaN
+                                         0 < e < 225                                e − 127
+positive normal nonzero     0                                        f          2             (1 . f)
+
+                                         0 < e < 225                                 e − 127
+negative normal nonzero     1                                        f         −2              (1 . f)
+
+                                                                 f ≠0               e − 126
+positive subnormal          0                0                                  2             (0 . f)
+
+                                                                 f ≠0                e − 126
+negative subnormal          1                0                                 −2              (0 . f)
+
+
+
+                                   (b) binary64 format
+
+                          Sign       Biased Exponent         Fraction                 Value
+
+positive zero               0                0                    0                     0
+                                                                                        −0
+negative zero               1                0                    0
+                                                                                        ∞
+plus infinity               0              all 1s                 0
+                                                                                       −∞
+minus infinity              1              all 1s                 0
+                                                          ≠ 0 ; firstbit = 1
+quiet NaN                 0 or 1           all 1s                                     qNaN
+                                                          ≠ 0 ; firstbit = 0
+signaling NaN             0 or 1           all 1s                                     sNaN
+                                        0 < e < 2047                               e − 1023
+positive normal nonzero     0                                     f            2              (1 . f)
+
+                                        0 < e < 2047                                e − 1023
+negative normal nonzero     1                                     f            −2              (1 . f)
+
+                                                                f ≠0               e − 1022
+positive subnormal          0                0                                 2              (0 . f)
+
+                                                                f ≠0                e − 1022
+negative subnormal          1                0                                 −2              (0 . f)
+
+
+
+                                   (c) binary128 format
+
+                          Sign      Biased Exponent         Fraction                 Value
+
+positive zero              0                0                    0                      0
+                                                                                       −0
+negative zero              1                0                    0
+                                                                                       ∞
+ plus infinity                      0              all 1s                   0
+                                                                                                 −∞
+ minus infinity                     1              all 1s                   0
+                                                                    ≠ 0 ; firstbit = 1
+ quiet NaN                        0 or 1           all 1s                                       qNaN
+                                                                    ≠ 0 ; firstbit = 0
+ signaling NaN                    0 or 1           all 1s                                       sNaN
+                                                                                             e − 16383
+ positive normal nonzero            0              all 1s                   f            2               (1 . f)
+
+                                                                                              e − 16383
+ negative normal nonzero            1              all 1s                   f            −2               (1 . f)
+
+                                                                          f ≠0               e − 16383
+ positive subnormal                 0                0                                   2               (0 . f)
+
+                                                                          f ≠0                e − 16383
+ negative subnormal                 1                0                                   −2               (0 . f)
+
+
+
+   For exponent values in the range of 1 through 254 for 32-bit format, 1 through 2046 for 64-bit
+   format, and 1 through 16382, normal nonzero floating-point numbers are represented. The
+   exponent is biased, so that the range of exponents is − 126 through + 127 for 32-bit format, and so
+   on. A normal number requires a 1 bit to the left of the binary point; this bit is implied, giving an
+   effective 24-bit, 53-bit, or 113-bit significand. Because one of the bits is implied, the corresponding
+   field in the binary format is referred to as the trailing significand field.
+   An exponent of zero together with a fraction of zero represents positive or negative zero,
+   depending on the sign bit. As was mentioned, it is useful to have an exact value of 0 represented.
+   An exponent of all ones together with a fraction of zero represents positive or negative infinity,
+   depending on the sign bit. It is also useful to have a representation of infinity. This leaves it up to
+   the user to decide whether to treat overflow as an error condition or to carry the value ∞ and
+   proceed with whatever program is being executed.
+   An exponent of zero together with a nonzero fraction represents a subnormal number. In this case,
+   the bit to the left of the binary point is zero and the true exponent is − 126 or − 1022 . The number is
+  positive or negative depending on the sign bit.
+  An exponent of all ones together with a nonzero fraction is given the value NaN, which means Not
+  a Number, and is used to signal various exception conditions.
+The significance of subnormal numbers and NaNs is discussed in Section 11.5.
+11.5 Floating-Point Arithmetic
+Table 11.6 summarizes the basic operations for floating-point arithmetic. For addition and subtraction,
+it is necessary to ensure that both operands have the same exponent value. This may require shifting
+the radix point on one of the operands to achieve alignment. Multiplication and division are more
+straightforward.
+
+Table 11.6 Floating-Point Numbers and Arithmetic Operations
+
+ Floating-Point Numbers                   Arithmetic Operations
+
+                                                                                             ⎪⎫⎪ X E ≤ Y E
+              XE
+ X = XS × B                                          ⎜⎜⎛       XE − Y E          ⎟⎟⎞   Y E ⎪⎪⎪
+                                           X + Y = ⎜⎜⎜ X S × B           + Y S ⎟⎟⎟ × B ⎪⎪⎪⎪
+              YE                                       ⎝                           ⎠           ⎪⎪⎬
+ Y = YS × B                                            ⎜⎜⎛     X E − Y E           ⎟⎟⎞ Y E ⎪⎪⎪
+                                           X − Y = ⎜⎜⎜ X S × B           − Y S ⎟⎟⎟ × B ⎪⎪⎪⎪
+                                                         ⎝                           ⎠           ⎪⎪
+                                                                                                  ⎭
+
+                                                                            XE + Y E
+                                          X × Y = ( XS × YS ) × B
+                                          X ⎜⎛⎜ X S ⎟⎞⎟         XE − Y E
+                                          Y = ⎜⎜⎜⎜ Y S ⎟⎟⎟⎟ × B
+                                                ⎜⎝    ⎟⎠
+
+
+
+
+A floating-point operation may produce one of these conditions:
+
+   Exponent overflow: A positive exponent exceeds the maximum possible exponent value. In some
+   systems, this may be designated as + ∞ or − ∞ .
+   Exponent underflow: A negative exponent is less than the minimum possible exponent value
+   (e.g., − 200 is less than − 127 ). This means that the number is too small to be represented, and it
+  may be reported as 0.
+Examples:
+                                      2
+                         X = 0.3 × 10 = 30
+                                      3
+                         Y = 0.2 × 10 = 200
+                                           2−                    3                  3
+                         X + Y = ( 0.3 × 10     + 0.2 ) × 10 = 0.23 × 10 = 230
+                                           2−                    3                       3
+                         X − Y = ( 0.3 × 10     − 0.2 ) × 10 = ( − 0.17 ) × 10 = − 170
+                                                      2+                    5
+                         X × Y = ( 0.3 × 0.2 ) × 10        = 0.06 × 10 = 6000
+                                                     2−                    −1
+                         X ÷ Y = ( 0.3 ÷ 0.2 ) × 10        = 1.5 × 10           = 0.15
+
+
+   Significand underflow: In the process of aligning significands, digits may flow off the right end of
+   the significand. As we will discuss, some form of rounding is required.
+   Significand overflow: The addition of two significands of the same sign may result in a carry out
+   of the most significant bit. This can be fixed by realignment, as we will explain.
+
+Addition and Subtraction
+
+In floating-point arithmetic, addition and subtraction are more complex than multiplication and division.
+

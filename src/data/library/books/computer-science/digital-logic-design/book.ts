@@ -2,18 +2,20 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Digital Logic Design — the second book of the Computer Science shelf.
  *
- * STATUS: IN-PROGRESS - chapters 1-3 COMPLETE (CS RUNS 16-22, 2026-12-01
+ * STATUS: IN-PROGRESS - chapters 1-4 COMPLETE (CS RUNS 16-24, 2026-12-01
  *   to 2026-12-04): 'Binary Systems' 8/8, 'Boolean Algebra and Logic
- *   Gates' 5/5, 'Simplification of Boolean Functions' 5/5 = 18 lessons.
+ *   Gates' 5/5, 'Simplification of Boolean Functions' 5/5, 'Combinational
+ *   Design' 6/6 = 24 lessons.
  *   computer-fundamentals is COMPLETE (CS shelf book #1).
- * OWNER HOLD (directive 2026-12-04, 'put hold no digital logic annd start
- *   operating system book'): DLD authoring is PAUSED at the ch.3 close
- *   (ch.1-3 COMPLETE, 18 lessons, RUNS 16-22); ch.4+ remain planned and
- *   ride a LATER owner release - the CS lane moved to operating-systems.
+ * OWNER HOLD RELEASED (directive 2026-12-04 'resume the digital logic book'):
+ *   DLD authoring RESUMED at ch.4, CLOSED COMPLETE 6/6 by CS RUN 24 in the
+ *   same fire; the operating-systems book (ch.1 closed by RUN 23) stays
+ *   OPEN and rides the next owner directive.
  * 40 planned lessons, zero written. Lesson ids will use the `dld-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -49,22 +51,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'combinational-design',
-    title: 'Combinational Design',
-    summary:
-      'The design procedure as a discipline (specification → truth table → simplification → circuit), the arithmetic engine: half and full adders, subtractors and the borrow cascade, the multiplication and division algorithms at gate level (the shift-and-add discipline, Booth\u2019s signed reading — COA prices the architectural view), code converters, multilevel NAND/NOR circuits, and exclusive-OR and equivalence functions — the first circuits that genuinely compute.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Design Procedure as a Discipline',
-      'Adders and Subtractors',
-      'Multiplication and Division: the Shift-and-Add Discipline',
-      'Code Converters and Multilevel Circuits',
-      'Exclusive-OR and Equivalence Functions',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'msi-and-lsi-blocks',

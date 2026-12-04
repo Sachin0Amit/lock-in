@@ -1,0 +1,19 @@
+# SPEC seat 4.R — 'Unit 4 Completion Review' (part files part-dld4R-a/b/c.ts, blocks4Ra/b/c)
+
+**Lesson meta (orchestrator fills the Lesson object; you write only blocks + SVG builders):** id dld-unit-4-completion-review, number 4.R. Sources: all four chapter citations (cs-dld-mano-ch4, cs-dld-mano-ch8, cs-dld-stallings-ch11, cs-dld-nptel-comb). This is the unit-review seat: NO new material is introduced — everything re-derives, re-censuses and re-links what seats 4.1-4.5 shipped, with the pins as the only numbers.
+
+**Arc (sections):**
+1. Opening: what unit 4 was — 'the first circuits that genuinely compute': the design discipline (4.1), the arithmetic engine (4.2, 4.3), the code translators and gate transformations (4.4), the XOR family (4.5). One honest paragraph on where the unit sits in the book (ch.3 gave the simplification tools; ch.4 spent them; ch.5 will industrialise them into MSI blocks).
+2. THE UNIT CENSUS: a table of the five seats — each with its one-sentence contribution, its flagship witness (voter M = ab + ac + bc; the FA two-HA construction; the 55 = 1011×0101 shift-and-add ladder + the Booth pair rule; the BCD→excess-3 minimal quartet w = BD + BC + A …; the 8-of-16 odd-function census) and its GATE relevance. Every entry must be a number or form pinned in pins-dld4.txt.
+3. THE CONCEPT MAP: the six-way map — the design procedure (4.1) feeding the adder (4.2), the adder feeding multiply/divide (4.3) and the 2's-complement subtraction reading; the codes (4.4) bridging back to 1.6 and forward to XOR (4.5); XOR feeding back into sums (4.2), Booth pairs (4.3) and Gray chains (4.4); the multilevel transformations (4.4) extending ch.3's two-level law; the whole unit feeding ch.5's MSI blocks and COA.
+4. THE WHOLE-UNIT SELF-TEST — TEN questions across three sets (L1 recall/apply ×3, L2 combine ×4, L3 synthesize ×3), each answer pinned to a seat witness (the R1-R10 census): R1 the voter cover ab+ac+bc (4.1); R2 the FA sum column + the two-HA construction (4.2); R3 the Booth pair rule — 10 subtracts, 01 adds (4.3); R4 BCD→excess-3 = digit + 3 with the w quartet (4.4); R5 the odd-function census 8 of 16 (4.5); R6 the ripple trace 0111+0011 = 1010 (4.2); R7 the array's 16 AND gates at 4×4 (4.3); R8 the Gray chain B2 = B3⊕G2 (4.4); R9 the equivalence form xy + x′y′ (4.5); R10 the six-step design procedure (4.1). Full worked solutions (Take/So,/Now,/Check/Hence chains).
+5. SPACED-REPETITION GUIDANCE: what to re-practise this week (the Booth traces and the map quartets are the unit's two forgettables; the identities are the keepers), how the quiz + self-test schedule it; the honest note that the GATE paper loves exactly these two forgettables.
+6. Close: the doorstep to ch.5 — 'Combinational MSI and LSI Blocks': decoders, multiplexers, magnitude comparators, ROM and PLA — the unit's hand-built circuits become catalogue parts. One warm paragraph, no new facts.
+
+**Pinned witnesses you may print (all engine-verified in pins-dld4.txt):** ONLY the R1-R10 census above and the flagship list in section 2 — every number in this lesson must be one of those.
+
+**Quiz key (V-DLD4R): [4, 0, 2, 3, 1]** — write the 5 quiz items so the correct option INDEXES are exactly these.
+
+**Figure plan:** body: (1) THE CONCEPT MAP of section 3 — the unit's five seats as labelled nodes with the real cross-links (design→adder→multiply; codes↔XOR; ch.3→4.4→ch.5), every edge labelled with the bridge it carries; (2) the unit census bar — one horizontal bar per seat with its word/figure census. SOLUTION figures (2-3): the R6 ripple re-trace panel (the four carry rows redrawn); the R3 Booth decision box; the R4 map quartet mini-grid.
+
+**Illustrations:** Illustration 1 the census walkthrough (five seats, five flagships); Illustration 2 one full L3 self-test solution narrated. Word floor 7,300 (engine floor 7,000).

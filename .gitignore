@@ -1194,3 +1194,9 @@ server.log
 !/scripts/e2e-eng-24.page.js
 !/scripts/sweep_vlm_engch2.sh
 !/scripts/audit_vlm_engch2.sh
+
+# CS RUN 24 (DLD ch.4 close, 2026-12-04)
+!/scripts/pins_dld4.py
+!/scripts/assemble_cs24.py
+!/scripts/verify-cs-dld-ch04.ts
+!/scripts/generate_checks_dld4.py

@@ -1,0 +1,609 @@
+276 Chapter 8
+
+
+                                 4                       1        4                 1
+
+                                     Register B                        Register A
+
+
+
+
+                                     Select             1          0
+                                                        Quad 2×1
+                                     Enable                MUX
+                                                         (Fig. 5-17)
+
+                                               4                       1
+                  T5                    Load
+                                                         Register C
+                  T1
+
+    Figure 8.3    Use of a multiplexer to transfer information from two sources into a single
+                                            destination
+
+
+The first line states that the contents of register A are to be transferred to register C when timing
+variable T1 occurs. The second statement uses the same destination register as the first, but with a
+different source register and a different timing variable. The connection of two source registers to
+the same destination register cannot be done directly, but requires a multiplexer circuit to select
+between two possible paths. The block diagram of the circuit that implements the two statements
+is shown in Fig. 8-3. For registers with four bits each, we need a quadruple 2-to-l line multiplexer,
+similar to the one previously given in Fig. 5-17, in order to select either register A or register B.
+When T5 = 1, register B is selected, but when T1 = 1, register A is selected (because T5 must be
+0 when T1 is 1). The multiplexer and the load input of register C are enabled every time T1 or T5
+occurs. This causes a transfer of information from the selected source register into the destina-
+tion register.
+
+8.2.1 Bus Transfer
+Quite often a digital system has many registers, and paths must be provided to transfer informa-
+tion from one register to another register. Consider, for example, the requirement for transfer
+among three registers as shown in Fig. 8-4. There are six data paths, and each register requires a
+multiplexer to select between two sources. If each register consists of n flip-flops, there is a need
+for 6n lines and three multiplexers. As the number of registers increases, the number of intercon-
+nection lines and multiplexers increases. If we restrict the transfer to one at a time, the number
+of paths among the registers can be reduced considerably. This is shown in Fig. 8-5, where the
+
+
+
+
+                           R1                      R2                      R3
+
+
+
+                           Figure 8.4    Transfer among three registers
+                                                                          Register-Transfer Logic 277
+
+
+
+                    S1                           S2                       S3
+
+               F1                           F2                       F3
+                    S6                           S5                       S4
+
+
+                            Figure 8.5   Transfer through one common line
+
+
+output and input of each flip-flop is connected to a common line through an electronic circuit that
+acts like a switch. All the switches are normally open until a transfer is required. For a transfer
+from F1 to F3, for example, switches S1 and S4 are closed to form the required path. This scheme
+can be extended to registers with n flip-flops, and it requires n common lines.
+      A group of wires through which binary information is transferred one at a time among reg-
+isters is called a bus. For parallel transfer, the number of lines in the bus is equal to the number
+of bits in the registers. The idea of a bus transfer is analogous to a central transportation system
+used to bring commuters from one point to another. Instead of each commuter using private
+transportation to go from one location to another, a bus system is used, and the commuters wait
+in line until transportation is available.
+      A common-bus system can be constructed with multiplexers, and a destination register for
+the bus transfer can be selected by means of a decoder. The multiplexers select one source regis-
+ter for the bus, and the decoder selects one destination register to transfer the information from
+the bus. The construction of a bus system for four registers is depicted in Fig. 8-6. The four bits
+in the same significant position in the registers go through a 4-to-l line multiplexer to form one
+line of the bus. Only two multiplexers are shown in the diagram: one for the low-order significant
+bits and one for the high-order significant bits. For registers of n bits, n multiplexers are needed
+to produce an n-line bus. The n lines in the bus are connected to the n inputs of ail registers. The
+transfer of information from the bus into one destination register is accomplished by activating
+the load control of that register. The particular load control activated is selected by the outputs of
+the decoder when enabled. If the decoder is not enabled, no information will be transferred, even
+though the multiplexers place the contents of a source register onto the bus.
+      To illustrate with a particular example, consider the statement:
+                                                  C←A
+The control function that enables this transfer must select register A for the bus and register C for
+the destination. The multiplexers and decoder select inputs must be:
+
+                         Select source = 00      (MUXs select register A)
+                         Select destination = 10 (decoder selects register C)
+                         Decoder enable = 0      (decoder is enabled)
+
+On the next clock pulse, the contents of A, being on the bus, are loaded into register C.
+
+8.2.2 Memory Transfer
+The operation of a memory unit was described in Section 7-7. The transfer of information from
+a memory register to the outside environment is called a read operation. The transfer of new
+278 Chapter 8
+
+
+                                                                                 Select
+
+
+
+
+                                     An                                        0 4⋅1
+                                                      A1                         MUX
+                      Load                                                     1
+                                                                                 No. 1
+                                      Register A                               2 (Fig.
+                                                                               3 5-16)
+
+
+
+
+                                     Bn               B1
+
+                                      Register B
+
+
+
+
+                                     Cn               C1
+                                      Register C
+                                                                               0 4⋅1
+                                                                               1 MUX
+                                                                                 No. 1
+                                                                               2
+                                                                                 (Fig.
+                                                                               3 5-16)
+                                     Dn               D1
+                                      Register D
+
+
+
+
+                                                                  Line No. n
+                                                                  n BUS LINES
+                                                                    Line NO. 1
+
+                0 1 2 3
+   Select
+               Destination
+                decoder
+  Enable
+
+
+                             Figure 8.6   Bus system for four registers
+
+
+information into a memory register is called a write operation. In both operations, the memory
+register selected is specified by an address.
+      A memory register or word is symbolized by the letter M. The particular memory regis-
+ter among the many available in a memory unit is selected by the memory address during the
+transfer. It is necessary to specify the address of M when writing memory-transfer statements. In
+                                                                      Register-Transfer Logic 279
+
+
+
+                                                                  Read
+                               MAR             Memory unit
+                                                                  Write
+
+
+
+                                                   MBR
+
+            Figure 8.7   Memory unit that communicates with two external registers
+
+
+some applications, only one address register is connected to the address terminals of the memory.
+In other applications, the address lines form a common-bus system to allow many registers to
+specify an address. When only one register is connected to the memory address, we know that
+this register specifies the address and we can adopt a convention that will simplify the notation.
+If the letter M stands by itself in a statement, it will always designate a memory register selected
+by the address presently in MAR. Otherwise, the register that specifies the address (or the address
+itself) will be enclosed within square brackets after the symbol M.
+      Consider a memory unit that has a single address register, MAR, as shown in Fig. 8-7. The
+diagram also shows a single memory buffer register MBR used to transfer data into and out of
+memory. There are two memory-transfer operations: read and write. The read operation is a
+transfer from the selected memory register M into MBR. This is designated symbolically by the
+statement:
+
+                                          R: MBR ← M
+
+R is the control function that initiates the read operation. This causes a transfer of information
+into MBR from the selected memory register M specified by the address in MAR. The write
+operation is a transfer from MBR to the selected memory register M. This is designated by the
+statement:
+
+                                          W: M ← MBR
+
+W is the control function that initiates the write operation. This causes a transfer of information
+from MBR into the memory register M selected by the address presently in MAR.
+      The access time of a memory unit must be synchronized with the master clock pulses in
+the system that triggers the processor registers. In fast memories, the access time may be shorter
+than or equal to a clock pulse period. In slow memories, it may be necessary to wait for a number
+of clock pulses for the transfer to be completed. In magnetic-core memories, the processor reg-
+isters must wait for the memory cycle time to be completed. For a read operation, the cycle time
+includes the restoration of the word after reading. For a write operation, the cycle time includes
+the clearing of the memory word prior to writing.
+      In some systems, the memory unit receives addresses and data from many registers con-
+nected to common buses. Consider the case depicted in Fig. 8-8. The address to the memory unit
+comes from an address bus. Four registers are connected to this bus and any one may supply an
+address. The output of the memory can go to any one of four registers which are selected by a de-
+coder. The data input to the memory comes from the data bus, which selects one of four registers.
+A memory word is specified in such a system by the symbol M followed by a register enclosed in
+280 Chapter 8
+
+
+
+
+               A0                                              Inputs
+
+
+
+               A1                                Read
+                                              Address bus   Memory
+                                     MUX
+                                                             unit
+                                                 Write                           Data bus
+               A2
+                                                                Outputs
+                                     Select
+               A3
+
+
+                                       Load
+                                                    B0                       MUX
+
+
+
+
+                                                    B1                       Select
+
+                       Destination
+           Select       decoder
+
+                                                    B2
+
+
+
+
+                                                    B3
+
+
+
+              Figure 8.8    Memory unit that communicates with multiple registers
+
+
+square brackets. The contents of the register within the square brackets specify the address for M.
+The transfer of information from register B2 to a memory word selected by the address in register
+A1 is symbolized by the statement:
+
+                                         W: M[A1]← B2
+
+This is a write operation, with register A1 specifying the address. The square brackets after the
+letter M give the address register used for selecting the memory register M. The statement does
+not specify the buses explicitly. Nevertheless, it implies the required selection inputs for the two
+multiplexers that form the address and data buses.
+      The read operation in a memory with buses can be specified in a similar manner. The state-
+ment:
+
+                                         R: B0 ← M[A3]
+                                                                       Register-Transfer Logic 281
+
+
+symbolizes a read operation from a memory register whose address is given by A3. The binary
+information coming out of memory is transferred to register B0. Again, this statement implies
+the required selection inputs for the address multiplexer and the selection variables for the des-
+tination decoder.
+
+8.3 Arithmetic, Logic, and Shift Microoperations
+The interregister-transfer microoperations do not change the information content when the bi-
+nary information moves from the source register to the destination register. All other microop-
+erations change the information content during the transfer. Among all possible operations that
+can exist in a digital system, there is a basic set from which all other operations can be obtained.
+In this section, we define a set of basic microoperations, their symbolic notation, and the digital
+hardware that implements them. Other microoperations with appropriate symbols can be defined
+if necessary to suit a particular application.
+
+8.3.1 Arithmetic Microoperations
+The basic arithmetic microoperations are add, subtract, complement, and shift. Arithmetic shifts
+are explained in Section 8-7 in conjunction with the type of binary data representation. All other
+arithmetic operations can be obtained from a variation or a sequence of these basic microopera-
+tions.
+      The arithmetic microoperation defined by the statement:
+
+                                            F←A+B
+
+specifies an add operation. It states that the contents of register A are to be added to the contents
+of register B, and the sum transferred to register F. To implement this statement, we require three
+registers, A, B, and F, and the digital function that performs the addition operation, such as a par-
+allel adder. The other basic arithmetic operations are listed in Table 8-2. Arithmetic subtraction
+implies the availability of a binary parallel subtractor composed of full-subtractor circuits con-
+nected in cascade. Subtraction is most often implemented through complementation and addition
+as specified by the statement:
+
+                                         F←A+ B +1
+
+                             Table 8-2    Arithmetic microoperations
+
+ Symbolic designation             Description
+ F←A+B                            Contents of A plus B transferred to F
+ F←A−B                            Contents of A minus B transferred to F
+ B← B                             Complement register B (1’s complement)
+ B← B+1                           Form the 2’s complement of the contents of register B
+ F←A+ B+1                         A plus the 2’s complement of B transferred to F
+ A←A+1                            Increment the contents of A by 1 (count up)
+ A←A−1                            Decrement the contents of A by 1 (count down)
+282 Chapter 8
+
+
+
+                                                       Register B
+
+
+
+
+                                                      Parallel adder
+                                                        (Fig. 5-1)
+
+                                                    Sum
+
+                                T2      Load
+                                                       Register A
+                                T5     Increment       (Fig. 7-19)
+
+            Figure 8.9    Implementation for the add and increment microoperations
+
+
+B is the symbol for the 1’s complement of B. Adding 1 to the 1’s complement gives the 2’s
+complement of B. Adding A to the 2’s complement of B produces A minus B.
+      The increment and decrement microoperations are symbolized by a plus-one or minus-one
+operation executed on the contents of a register. These microoperations are implemented with an
+up-counter or down-counter, respectively.
+      There must be a direct relationship between the statements written in a register-transfer
+language and the registers and digital functions which are required for their implementation. To
+illustrate this relationship, consider the two statements:
+
+                                           T2: A ← A + B
+                                            T5 A ← A +1
+
+      Timing variable T2 initiates an operation to add the contents of register B to the present con-
+tents of A. Timing variable T5 increments register A. The incrementing can be easily done with a
+counter, and the sum of two binary numbers can be generated with a parallel adder. The transfer
+of the sum from the parallel adder into register A can be activated with a load input in the register.
+This dictates that the register be a counter with parallel-load capability. The implementation of
+the above two statements is shown in block diagram form in Fig. 8-9. A parallel adder receives
+input information from registers A and B. The sum bits from the parallel adder are applied to the
+inputs of A, and timing variable T2 loads the sum into register A. Timing variable T5 increments
+the register by enabling the increment input (or count input, as in Fig. 7-19).
+      Note that the arithmetic operations multiply and divide are not listed in Table 8-2. The mul-
+tiplication operation can be represented by the symbol *, and the division by a /. These two opera-
+tions are valid arithmetic operations but are not included in the basic set of microoperations. The
+only place where these operations can be considered as microoperations is in a digital system
+where they are implemented by means of combinational circuits. In such a case, the signals that
+perform these operations propagate through gates, and the result of the operation can be trans-
+ferred into a destination register by a clock pulse as soon as the output signals progagate through
+the combinational circuit. In most computers, the multiplication operation is implemented with a
+sequence of add and shift microoperations. Division is implemented with a sequence of subtract
+and shift microoperations. To specify the hardware implementation in such a case requires a list
+of statements that use the basic microoperations of add, subtract, and shift.
+                                                                       Register-Transfer Logic 283
+
+
+
+8.3.2 Logic Microoperations
+Logic microoperations specify binary operations for a string of bits stored in registers. These
+operations consider each bit in the registers separately and treat it as a binary variable. As an il-
+lustration, the exclusive-OR microoperation is symbolized by the statement:
+
+                                            F←A⊕B
+
+It specifies a logic operation that considers each pair of bits in the registers as binary variables.
+If the content of register A is 1010 and that of register B 1100, the information transferred to
+register F is 0110:
+
+                                 1010       content of A
+                                 1100       content of B
+                                 0110       content of F ← A ⊕ B
+
+      There are 16 different possible logic operations that can be performed with two binary
+variables. These logic operations are listed in Table 2-6. All 16 logic operations can be expressed
+ill terms of the AND, OR, and complement operations. Special symbols will be adopted for
+these three microoperations to distinguish them from the corresponding symbols used to express
+Boolean functions. The symbol ∨ will be used to denote an OR microoperation and the symbol
+∧ to denote an AND microoperation. The complement microoperation is the same as the 1’s
+complement and uses a bar on top of the letter (or letters) that denotes the register. By using
+these symbols, it will be possible to differentiate between a logic microoperation and a control
+(or Boolean) function. The symbols for the four logic microoperations are summarized in Table
+8-3. The last two symbols are for the shift microoperations discussed below.
+      A more important reason for adopting a special symbol for the OR microoperation is to
+differentiate the symbol +, when used as an arithmetic plus, from a logic OR operation. Although
+the + symbol has two meanings, it will be possible to distinguish between them by noting where
+the symbol occurs. When this symbol occurs in a microoperation, it denotes an arithmetic plus.
+When it occurs in a control (or Boolean) function, it denotes a logic OR operation. For example,
+in the statement:
+
+                                  T1 + T2: A←A+B, C ← D ∨ F
+
+
+
+                           Table 8-3    Logic and shift microoperations
+
+         Symbolic designation                        Description
+         A← A                               Complement all bits of register A
+         F←A∨B                              Logic OR microoperation
+         F←A∧B                              Logic AND microoperation
+         F←A⊕B                              Logic exclusive-OR microoperation
+         A ← shl A                          Shift-left register A
+         A ← shr A                          Shift-right register A
+284 Chapter 8
+
+
+the + between T1 and T2 is an OR operation between two timing variables of a control function.
+The + between A and B specifies an add microoperation. The OR microoperation is designated
+by the symbol ∨ between registers D and F.
+     The logic microoperations can be easily implemented with a group of gates. The comple-
+ment of a register of n bits is obtained from n inverter gates. The AND microoperation is obtained
+from a group of AND gates, each of which receives a pair of bits from the two source registers.
+The outputs of the AND gates are applied to the inputs of the destination register. The OR micro-
+operation requires a group of OR gates arranged in a similar fashion.
+
+8.3.3 Shift Microoperations
+Shift microoperations transfer binary information between registers in serial com­puters. They
+are also used in parallel computers for arithmetic, logic, and control operations. Registers can be
+shifted to the left or to the right. There are no conventional symbols for the shift operations. In
+this book, we adopt the symbols shl and shr for the shift-left and shift-right operations, respec-
+tively, For example:
+
+                                     A ← shl A,      B ← shr B
+
+are two microoperations that specify a l-bit shift to the left of register A and a 1-bit shift to the
+right of register B. The register symbol must be the same on both sides of the arrow as in the
+increment operation.
+      While the bits of a register are shifted, the extreme flip-flops receive information from the
+serial input. The extreme flip-flop is in the leftmost position of the register during a shift-right
+operation and in the rightmost position during a shift-left operation. The information transferred
+into the extreme flip-flops is not specified by the shl and shr symbols. Therefore, a shift microop-
+eration statement must be accompanied with another microoperation that specifies the value of
+the serial input for the bit transfer into the extreme flip-flop. For example:
+
+                                        A ← shl A, A1 ← An
+
+is a circular shift chat transfers the leftmost bit from An into the rightmost flip-flop A1 Similarly:
+
+                                        A ← shr A, An ← E
+
+is a shift-right operation with the leftmost flip-flop An receiving the value of the 1-bit register E.
+
+8.4 Conditional Control Statements
+It is sometimes convenient to specify a control condition by a conditional statement rather than a
+Boolean control function. A conditional control statement is symbolized by an if-then-else state-
+ment in the following manner:
+
+               P: If (condition) then [microoperation(s)] else [microoperation(s)]
+
+The statement is interpreted to mean that if the control condition stated within the parentheses
+after the word if is true, then the microoperation (or microoperations) enclosed within the paren-
+theses after the word then is executed. If the condition is not true, the microoperation listed after
+                                                                       Register-Transfer Logic 285
+
+
+the word else is executed. In any case, the control function P must occur for anything to be done.
+If the else part of the statement is missing, then nothing is executed if the condition is not true.
+       The conditional control statement is more of a convenience than a necessity. It enables the
+writing of clearer statements that are easier for people to interpret. It can always be rewritten in
+a conventional statement without an if-then-else form. As an example, consider the conditional
+control statement:
+                             T2: If (C = 0) then (F ← 1) else (F ← 0)
+F is assumed to be a 1-bit register (flip-flop) that can be set or cleared. If register C is a 1-bit
+register, the statement is equivalent to the following two statements:
+
+                                           C′T2: F ← 1
+                                           CT2: F ← 0
+
+Note that the same timing variable can occur in two separate control functions. The variable C
+can be either 0 or 1; therefore, only one of the microoperations will be executed during T2, de-
+pending on the value of C.
+     If register C has more than one bit, the condition C = 0 means that all bits of C must be 0.
+Assume that register C has four bits C1, C2, C3, and C4. The condition for C = 0 can be expressed
+with a Boolean function:
+
+                             x = C′1C′2C′3C′4 = (C1 + C2 + C3 + C4)′
+
+Variable x can be generated with a NOR gate. Using the definition of x as above, the conditional
+control statement is now equivalent to the two statements;
+
+                                        xT2:       F←1
+                                       x′T2:       F←0
+
+Variable x = 1 if C = 0 but is equal to 0 if C ≠ 0.
+      When writing conditional control statements, one must realize that the condition stated
+after the word if is part of the control function and not part of a microoperation statement. The
+condition must be clearly stated and must be implementable with a combinational circuit,
+
+8.5 Fixed-point Binary Data
+The binary information found in registers represents either data or control infor­mation. Data
+are operands and other discrete elements of information operated on to achieve required results.
+Control information is a bit or group of bits that specify the operations to be done. A unit of
+control information stored in digital computer registers is called an instruction and is a binary
+code that specifies the operations to be performed on the stored data. Instruction codes and their
+representation in registers are presented in Section 8-11. Some commonly used types of data and
+their representation in registers are presented in this and the following sections.
+
+8.5.1 Sign and Radix-Point Representation
+A register with n flip-flops can store a binary number of n bits; each flip-flop represents one bi-
+nary digit. This represents the magnitude of the number but does not give information about its
+286 Chapter 8
+
+
+sign or the position of the binary point. The sign is needed for arithmetic operations, as it shows
+whether the number is positive or negative. The position of the binary point is needed to represent
+integers, fractions, or mixed integer-fraction numbers.
+      The sign of a number is a discrete quantity of information having two values: plus and mi-
+nus. These two values can be represented by a code of one bit. The convention is to represent a
+plus with a 0 and a minus with a 1. To represent a sign binary number in a register, we need n =
+k + 1 flip-flops, k flip-flops for the magnitude and one for storing the sign of the number.
+      The representation of the binary point is complicated by the fact that it is characterized by
+a position between two flip-flops in the register. There are two possible ways of specifying the
+position of the binary point in a register: by giving it a fixed-point position or by employing a
+floating-point representation. The fixed-point method assumes that the binary point is always
+fixed in one position. The two positions most widely used are (1) a binary point in the extreme
+left of the register to make the stored number a fraction, and (2) a binary point in the extreme
+right of the register to make the stored number an integer. In both cases, the binary point is not
+physically visible but is assumed from the fact that the number stored in the register is treated
+as a fraction or as an integer. The floating-point representation uses a second register to store a
+number that designates the position of the binary point in the first register. Floating-point repre-
+sentation is explained in Section 8-9.
+
+8.5.2 Signed Binary Numbers
+When a fixed-point binary number is positive, the sign is represented by 0 and the magnitude by
+a positive binary number. When the number is negative, the sign is represented by 1 and the rest
+of the number may be represented in any one of three different ways. These are:
+
+  1. Sign-magnitude.
+  2. Sign-1’s complement.
+  3. Sign-2’s complement.
+
+In the sign-magnitude representation, the magnitude is represented by a positive binary number.
+In the other two representations, the number is in either 1’s or 2’s complement. If the number is
+positive, the three representations are the same.
+      As an example, the binary number 9 is written below in the three representations. It is as-
+sumed that a 7-bit register is available to store the sign and the magnitude of the number.
+
+                 				+ 9		− 9
+                 Sign-magnitude		    0 001001 1 001001
+                 Sign-1’s complement 0 001001 1 110110
+                 Sign-2’s complement 0 001001 1 110111
+
+A positive number in any representation has a 0 in the leftmost bit for a plus, followed by a posi-
+tive binary number. A negative number always has a 1 in the leftmost bit for a minus, but the
+magnitude bits are represented differently. In the sign-magnitude representation, these bits are
+the positive number; in the 1’s-complement representation, these bits are the complement of the
+binary number; and in the 2’s-complement representation, the number is in its 2’s-complement
+form.
+                                                                       Register-Transfer Logic 287
+
+
+      The sign-magnitude representation of − 9 is obtained from +9 (0 001001) by complement-
+ing only the sign bit. The sign-1’s-complement representation of − 9 is obtained by complement-
+ing all the bits of 0 001001 (+ 9), including the sign bit. The sign-2’s-complement representation
+is obtained by taking the 2’s complement of the positive number, including its sign bit.
+
+8.5.3 Arithmetic Addition
+The reason for using the sign-complement representation for negative numbers will become ap-
+parent after we consider the steps involved in forming the sum of two signed numbers. The sign-
+magnitude representation is the one used in everyday calculations. For example, +23 and −35 are
+represented with a sign, followed by the magnitude of the number. To add these two numbers, it
+is necessary to subtract the smaller magnitude from the larger magnitude and to use the sign of
+the larger number for the sign of the result, i.e., ( + 23) + (− 35) = − (35 − 23) = − 12. The process
+of adding two signed numbers when negative numbers are represented in sign-magnitude form
+requires that we compare their signs. If the two signs are the same, we add the two magnitudes.
+If the signs are not the same, we compare the relative magnitudes of the numbers and then sub-
+tract the smaller from the larger. It is necessary also to determine the sign of the result. This is a
+process that, when implemented with digital hardware, requires a sequence of control decisions
+as well as circuits that can compare, add, and subtract numbers.
+      Now compare the above procedure with the procedure that forms the sum of two signed
+binary numbers when negative numbers are in l’s- or 2’s-complement representation. These pro-
+cedures are very simple and can be stated as follows:
+
+  Addition with sign-2’s-complement representation. The addition of two signed binary num-
+     bers with negative numbers represented by their 2’s complement is obtained from the
+     addition of the two numbers including their sign bits. A carry in the most significant
+     (sign) bit is discarded.
+  Addition with sign-1’s-complement representation. The addition of two signed binary num-
+     bers with negative numbers represented by their 1’s complement is obtained from the
+     addition of the two numbers, including their sign bits. If there is a carry out of the most
+     significant (sign) bit, the result is incremented by 1 and its carry is discarded.
+
+      Numerical examples for addition with negative numbers represented by their 2’s comple-
+ment are shown below. Note that negative numbers must be initially in 2’s-complement represen-
+tation and that the sum obtained after addition is always in the required representation.
+
+                    +      6      0 000110               -6         1 111010
+                                               +                                +
+                    +     9       0 001001               +9         0 001001
+                    +    15       0 001111               +3         0 000010
+                    +     6       0 000110 +             -9         1 110111
+                                                                                +
+                    -      9      1 110111               -9         1 110111
+                    -      3      1 111101               -18        1 101110
+

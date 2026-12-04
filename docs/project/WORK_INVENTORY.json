@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-04 13:51:23 (Asia/Kolkata)",
+  "generated": "2026-12-04 17:03:51 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -23816,7 +23816,7 @@
         "description": "The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don’t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -24963,18 +24963,394 @@
             "number": 4,
             "slug": "combinational-design",
             "title": "Combinational Design",
-            "summary": "The design procedure as a discipline (specification → truth table → simplification → circuit), the arithmetic engine: half and full adders, subtractors and the borrow cascade, the multiplication and division algorithms at gate level (the shift-and-add discipline, Booth’s signed reading — COA prices the architectural view), code converters, multilevel NAND/NOR circuits, and exclusive-OR and equivalence functions — the first circuits that genuinely compute.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Design Procedure as a Discipline",
-              "Adders and Subtractors",
-              "Multiplication and Division: the Shift-and-Add Discipline",
-              "Code Converters and Multilevel Circuits",
-              "Exclusive-OR and Equivalence Functions"
+            "summary": "The design procedure as a discipline (specification → truth table → simplification → circuit), the arithmetic engine: half and full adders, subtractors and the borrow cascade, the multiplication and division algorithms at gate level (the shift-and-add discipline, the Booth signed reading — COA prices the architectural view), code converters, multilevel NAND/NOR circuits, and exclusive-OR and equivalence functions — the first circuits that genuinely compute.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dld-design-procedure-discipline",
+                "number": "4.1",
+                "title": "The Design Procedure as a Discipline",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7037,
+                "readMins": 35,
+                "concepts": [
+                  "combinational circuits defined",
+                  "the six-step design procedure",
+                  "the interpretation danger",
+                  "the five practical constraints",
+                  "multi-output tables and independent covers",
+                  "the selector as a first multiplexer",
+                  "the analysis procedure",
+                  "analysis catching redundancy",
+                  "specification styles",
+                  "verification as the seventh step"
+                ],
+                "objectives": [
+                  "state a problem precisely enough to tabulate it",
+                  "derive the truth table and simplify every output",
+                  "read a cover back as English against the specification",
+                  "analyze a given circuit to its function, table and verbal description",
+                  "price a design under the five practical constraints"
+                ],
+                "prerequisites": [
+                  "dld-map-method-two-three-vars",
+                  "dld-boolean-theorems-duality"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch4",
+                  "cs-dld-nptel-comb"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 31,
+                  "terms": 1,
+                  "list": 1,
+                  "callout": 5,
+                  "table": 2,
+                  "example": 4,
+                  "figure": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "insight": 2,
+                  "exam": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 3
+              },
+              {
+                "id": "dld-adders-subtractors",
+                "number": "4.2",
+                "title": "Adders and Subtractors",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9754,
+                "readMins": 49,
+                "concepts": [
+                  "the half adder",
+                  "the full adder and its two carry forms",
+                  "the two-half-adder construction",
+                  "gate censuses XOR-form versus SOP-form",
+                  "the ripple carry chain and its structural delay",
+                  "half and full subtractors",
+                  "the borrow cascade",
+                  "subtraction as two-complement addition",
+                  "the adder-subtractor"
+                ],
+                "objectives": [
+                  "derive the half and full adder from specification to circuit",
+                  "trace carries and borrows through a multi-bit chain bit by bit",
+                  "explain the two carry forms and the shared-XOR construction",
+                  "perform subtraction through complement addition and name the parts of the adder-subtractor"
+                ],
+                "prerequisites": [
+                  "dld-complements-and-signed-representation",
+                  "dld-design-procedure-discipline"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch4",
+                  "cs-dld-nptel-comb",
+                  "cs-dld-stallings-ch11"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 27,
+                  "callout": 6,
+                  "table": 6,
+                  "equation": 3,
+                  "example": 5,
+                  "terms": 2,
+                  "formula": 5,
+                  "derivation": 2,
+                  "figure": 3,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 13
+              },
+              {
+                "id": "dld-multiplication-division-shift-add",
+                "number": "4.3",
+                "title": "Multiplication and Division: the Shift-and-Add Discipline",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8141,
+                "readMins": 41,
+                "concepts": [
+                  "multiply and divide as microoperation sequences",
+                  "shift-and-add multiplication",
+                  "the register machine view",
+                  "the Booth pair rule",
+                  "runs of ones and the string recoding",
+                  "signed multiplication without correction",
+                  "restoring division",
+                  "the all-combinational array alternative"
+                ],
+                "objectives": [
+                  "trace an unsigned multiplication cycle by cycle in the [A:Q] register machine",
+                  "apply the Booth pair rule and run a signed trace to its 2-complement product",
+                  "explain why Booth needs no sign correction",
+                  "trace a restoring division and read quotient and remainder",
+                  "price the array alternative against the sequence"
+                ],
+                "prerequisites": [
+                  "dld-adders-subtractors",
+                  "dld-complements-and-signed-representation"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch8",
+                  "cs-dld-stallings-ch11",
+                  "cs-dld-nptel-comb"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 25,
+                  "callout": 7,
+                  "terms": 1,
+                  "algorithm": 2,
+                  "figure": 3,
+                  "example": 4,
+                  "table": 5,
+                  "derivation": 2,
+                  "equation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 1,
+                  "warn": 2,
+                  "definition": 1,
+                  "historical": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 8
+              },
+              {
+                "id": "dld-code-converters-multilevel",
+                "number": "4.4",
+                "title": "Code Converters and Multilevel Circuits",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8978,
+                "readMins": 45,
+                "concepts": [
+                  "code converters as compatibility circuits",
+                  "BCD to excess-3 with don-t-care freedom",
+                  "the reverse converter and its different freedom",
+                  "binary to Gray and back",
+                  "the adjacency census",
+                  "multilevel NAND beyond the two-level law",
+                  "the block-method steps",
+                  "multilevel NOR"
+                ],
+                "objectives": [
+                  "tabulate a code converter and minimize all outputs over its care set",
+                  "derive both XOR chains of the binary-Gray pair",
+                  "explain why the two converter directions have different don-t-cares",
+                  "transform a multilevel AND-OR circuit to NAND-only or NOR-only by the block method"
+                ],
+                "prerequisites": [
+                  "dld-binary-codes-and-storage-registers",
+                  "dld-nand-nor-implementation"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch4",
+                  "cs-dld-nptel-comb"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 34,
+                  "terms": 2,
+                  "table": 6,
+                  "callout": 4,
+                  "figure": 3,
+                  "formula": 4,
+                  "example": 4,
+                  "derivation": 1,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 7
+              },
+              {
+                "id": "dld-xor-equivalence-functions",
+                "number": "4.5",
+                "title": "Exclusive-OR and Equivalence Functions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7803,
+                "readMins": 39,
+                "concepts": [
+                  "the XOR identity set",
+                  "odd and even functions",
+                  "parity generator and checker",
+                  "the controlled inverter",
+                  "equivalence as agreement",
+                  "the multi-bit equality detector",
+                  "the XOR family census across the book"
+                ],
+                "objectives": [
+                  "verify and use the eight XOR identities",
+                  "build parity generation and checking for any word length",
+                  "use XOR as a controlled inverter and tie it to complement arithmetic",
+                  "construct an equality detector from equivalence functions and count its hits"
+                ],
+                "prerequisites": [
+                  "dld-canonical-standard-forms",
+                  "dld-error-detection-and-correction"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch4",
+                  "cs-dld-nptel-comb"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 32,
+                  "callout": 7,
+                  "list": 2,
+                  "terms": 1,
+                  "table": 3,
+                  "derivation": 3,
+                  "example": 4,
+                  "formula": 4,
+                  "equation": 4,
+                  "figure": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "theorem": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "dld-unit-4-completion-review",
+                "number": "4.R",
+                "title": "Unit 4 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7376,
+                "readMins": 37,
+                "concepts": [
+                  "the unit census",
+                  "the concept map",
+                  "the whole-unit self-test",
+                  "spaced repetition for the two forgettables",
+                  "the GATE lens on unit 4"
+                ],
+                "objectives": [
+                  "re-derive the five seats flagship witnesses from memory",
+                  "connect every cross-link of the unit concept map",
+                  "score honestly on the ten-question self-test with worked solutions",
+                  "plan a revision week around the Booth traces and the map quartets"
+                ],
+                "prerequisites": [
+                  "dld-design-procedure-discipline",
+                  "dld-adders-subtractors",
+                  "dld-multiplication-division-shift-add",
+                  "dld-code-converters-multilevel",
+                  "dld-xor-equivalence-functions"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch4",
+                  "cs-dld-mano-ch8",
+                  "cs-dld-stallings-ch11",
+                  "cs-dld-nptel-comb"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 20,
+                  "callout": 6,
+                  "example": 2,
+                  "table": 1,
+                  "terms": 1,
+                  "figure": 2,
+                  "derivation": 1,
+                  "equation": 1,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 2,
+                  "theorem": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 10,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 49089
           },
           {
             "number": 5,
@@ -64599,16 +64975,16 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 567,
-      "totalLines": 361706,
+      "srcFilesTracked": 568,
+      "totalLines": 362092,
       "byArea": {
         "src/app (routes, pages)": 2659,
-        "other": 17459,
+        "other": 17538,
         "src/components/library (reader platform)": 6630,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 317481,
+        "src/data/library (content model + books)": 317468,
         "src/hooks": 214,
-        "src/lib": 11818
+        "src/lib": 12138
       },
       "libraryComponents": [
         {
@@ -64834,374 +65210,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -111503,35 +111517,208 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "c56b919c08ae4961d20dce38fc35d1162629153f",
+      "short": "c56b919",
+      "date": "2026-12-04 08:19",
+      "message": "LANG RUN 4: english ch.2 'The Grammar Core I' CLOSED COMPLETE 4/4 and shipped — seat 2.4 'The First Drills' Craft' (eng-first-drills-craft) authored whole by the orchestrator from the banked spec after two empty subagent relaunches (part-eng204.ts: 6,055w, quiz keys [2,1,3,0,3], 4 body SVGs + 3 solution figures + the RUN 3-banked drill-desk raster); assemble_eng2_close.py extended to the four-seat CLOSED shape (status complete, plannedLessons []); verify-english-ch02.ts extended to the four-seat CLOSED Z — 115/115 ALL GREEN, chapter 24,654 words; pin_check_eng201 56/56 re-run pre-prose; gates: lint 0 errors, tsc lane 0 new (callout tone tip->insight), pack v62 379 written + lib:check PASS, e2e 12 mode-runs (2.4 all-pass on [2,1,3,0,3]; 2.1-2.3 mobile raster = loading=lazy below-fold artifact, verified loading on scroll), SVG overlap audit 0 x4 after the re-arms caption TEXT/CIRCLE fix; VLM crop sweep CDP-refused on this sandbox (sweep_vlm_engch2.sh + audit_vlm_engch2.sh committed for the re-run rider); pointer -> RUN 5 opens ch.3 'The Grammar Core II' whole; ledgers: WORKLOG full run entry, PROGRESS langRun4, SOURCE_LOG RUN 4 block (no new external sources — the RUN 1 bank carried whole), DETAILED_LOG row, WORK_INVENTORY regenerated",
+      "filesChanged": 15,
+      "insertions": 1719,
+      "deletions": 131,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/LANG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 724,
+          "del": 30
+        },
+        {
+          "path": "docs/research/english-ch02-wip/part-eng204.ts",
+          "add": 377,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_eng2_close.py",
+          "add": 26,
+          "del": 32
+        },
+        {
+          "path": "scripts/audit_vlm_engch2.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-24.page.js",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-ch2.sh",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/sweep_vlm_engch2.sh",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-english-ch02.ts",
+          "add": 20,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-02.ts",
+          "add": 416,
+          "del": 45
+        }
+      ]
+    },
+    {
+      "sha": "2fd2af047990444d25805fc615abd288f9fd99b8",
+      "short": "2fd2af0",
+      "date": "2026-12-04 08:24",
+      "message": "WORKLOG: LANG RUN 4 push record (c78d4a9..c56b919 synced, ls-remote verified == HEAD; the FIRST-SHIPPED-STANDS rebase onto CS RUN 23, the union-resolved ledgers, the merged-tree re-gates 115/115 + pack v63 384 written)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "982e4a60cfc632fbef6478fc82e1cf757da80d3b",
+      "short": "982e4a6",
+      "date": "2026-12-04 08:40",
+      "message": "Focus auto-log bridge (owner directive 2026-12-04): marking a chapter/lesson complete, logging a revision from any marking surface, and submitting an exam / practice paper / drill each now write an origin-'auto' FocusTask that is ALREADY done at the exact ledger/attempt timestamp (verified millisecond-equal) — 'Completed · …' (stable planKey per item, unmark removes, re-mark refreshes), 'Revised · …' + pass number (one row per revision event; the pomodoro bridge kind 'focus' excluded so bells never double-count), 'Gave exam · …' / 'Practice paper · …' / 'Practice drill · …' with the honest score line in the same framing the practice history shows; planKeys auto:* pinned disjoint from the planner's; UI Completed rows gained kind icons, link chips, notes, the full date+time stamp and the emerald Auto chip; verify-focus-planner 132/132 (12 new asserts), eslint 0/0 touched files, tsc 0 new errors, full browser e2e on every flow (complete/revise/drill/unmark/re-mark/pomodoro-exclusion), 390px clean",
+      "filesChanged": 10,
+      "insertions": 479,
+      "deletions": 28,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROPOSED_FEATURES.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-focus-planner.ts",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "src/components/focus/task-list.tsx",
+          "add": 103,
+          "del": 24
+        },
+        {
+          "path": "src/lib/focus/auto-tasks.ts",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "src/lib/focus/focus-engine.ts",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "src/lib/focus/focus-service.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/lib/focus/types.ts",
+          "add": 5,
+          "del": 3
+        },
+        {
+          "path": "src/lib/practice/practice-service.ts",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "src/lib/revision/ledger-service.ts",
+          "add": 22,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e58179556a53e5263839f0e1a501611c830f0ae1",
+      "short": "e581795",
+      "date": "2026-12-04 08:40",
+      "message": "merge origin/main (LANG RUN 4 english ch.2 close) under FIRST-SHIPPED-STANDS — WORKLOG union-resolved (both lanes' 2026-12-04 entries kept, LANG's shipped first)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 85,
+    "chaptersWritten": 86,
     "chaptersInProgress": 0,
-    "lessonsWritten": 384,
-    "wordsAuthored": 2778735,
-    "termsDefined": 3485,
-    "quizItems": 1920,
-    "exerciseQuestions": 5037,
+    "lessonsWritten": 390,
+    "wordsAuthored": 2827824,
+    "termsDefined": 3534,
+    "quizItems": 1950,
+    "exerciseQuestions": 5080,
     "blockTotals": {
-      "para": 8089,
-      "callout": 2718,
-      "heading": 2677,
-      "list": 405,
-      "terms": 466,
+      "para": 8258,
+      "callout": 2753,
+      "heading": 2719,
+      "list": 410,
+      "terms": 474,
       "image": 44,
-      "equation": 642,
-      "figure": 1240,
-      "derivation": 806,
-      "table": 736,
-      "example": 1964,
-      "quiz": 384,
-      "exercises": 384,
-      "formula": 1516,
-      "algorithm": 73
+      "equation": 651,
+      "figure": 1260,
+      "derivation": 815,
+      "table": 759,
+      "example": 1987,
+      "quiz": 390,
+      "exercises": 390,
+      "formula": 1530,
+      "algorithm": 77
     }
   }
 }

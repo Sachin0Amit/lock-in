@@ -1,0 +1,63 @@
+NPTEL internet reference extract — CS RUN 24, DLD ch.4 'Combinational Design'
+(source: WebSearch + WebFetch on nptel.ac.in, 2026-12-04; citation key
+`cs-dld-nptel-comb` — the standing internet pole per the v9.2 REFERENCE-SCAN-FIRST
+law; the real-book poles are `cs-dld-mano-ch4` + `cs-dld-mano-ch8` + `cs-dld-stallings-ch11`)
+
+========================================================================
+SOURCE 1 — NPTEL 'Digital Circuits and Systems', Prof. S. Srinivasan,
+Department of Electrical Engineering, IIT Madras. Course 117106086.
+https://nptel.ac.in/courses/117106086  (fetched 2026-12-04)
+========================================================================
+Lecture census relevant to ch.4 (lecture numbers + exact titles as listed
+on the course page):
+  - Lecture 3:  Combinational Logic Basics
+  - Lecture 10: Combinational Circuits
+  - Lecture 11: Combinational Circuits
+  - Lecture 12: Logic Simplification
+  - Lecture 16: Code Converters
+  - Lecture 18: Arithmetic Circuits
+  - Lecture 19: Carry Look Ahead Adders
+  - Lecture 20: Subtractors
+  - Lecture 21: 2's Complement Subtractor and BCD Adder
+  - Lecture 22: Array Multiplier
+  - Lecture 36: Multiplexer Based Design
+Arc anchors we take from this census (STUDY-NEVER-REPRODUCE — arcs only,
+our own words and our own examples):
+  - The combinational-circuit block sits between L10-L16 (design +
+    analysis + code converters), the arithmetic engine at L18-L22
+    (adders, the carry-look-ahead preview of the ripple-carry price,
+    subtractors incl. the 2's-complement reading, the BCD adder, the
+    array multiplier as the all-combinational alternative to the
+    shift-and-add sequence).
+  - The carry look-ahead lecture (L19) is the honest forward pointer:
+    the ripple carry of seat 4.2 is priced structurally there, and the
+    full CLA treatment belongs to the MSI chapter (ch.5's parallel
+    adder) and the COA book.
+
+========================================================================
+SOURCE 2 — NPTEL 'Digital Systems Design' (117105080) lecture listing
+(https://nptel.ac.in/courses/117105080, fetched 2026-12-04) confirms the
+same arc: 'Combinational Circuit Design', 'Design of ADDER Circuits',
+'Design of Subtractor Circuits', 'Design of Common Digital Elements',
+'Design of Complex Combinational ...' — the design-procedure discipline
+of seat 4.1 is the standard module opening there too.
+
+========================================================================
+SOURCE 3 — NPTEL 'Advanced VLSI Design' (117101004, Prof. A. N.
+Chandorkar, IIT Bombay) lecture 13 handout listing (search-result
+census; the PDF itself did not serve content on fetch):
+  - Booth's algorithm framed as 'the most important multiplier operation
+    these days in most of the digital hardware'; multipliers require
+    addition and shifting; Booth involves 'repeated adding one of 2 pre
+    written values of A and S to a product P and then performing
+    rightward arithmetic shift on P'; a j-long run of 1s is recoded as
+    (j-1)-long structure with +/− at the ends — the string-recoding
+    idea seat 4.3 prices (the full worked rule is taken from the
+    Stallings ch.11 real-book extract instead; this source anchors the
+    'runs of 1s' framing only).
+
+Standing honesty note: the two NPTEL course censuses and the VLSI handout
+listing are INTERNET sources (URLs above); the worked arithmetic itself in
+our lessons is engine-pinned (scripts/pins_dld4.py) on OUR OWN example
+values — none of Mano's, Stallings's or NPTEL's worked numbers are
+reproduced as exercises.

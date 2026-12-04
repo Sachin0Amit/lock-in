@@ -1,0 +1,1685 @@
+                                            4
+                                C h a p t e r
+
+
+
+                        Combinational Logic
+
+
+
+
+4.1    Introduction
+Logic circuits for digital systems may be combinational or sequential. A combinational circuit
+consists of logic gates whose outputs at any time are determined directly from the present com-
+bination of inputs without regard to previous inputs. A combinational circuit performs a specific
+information-processing operation fully specified logically by a set of Boolean functions. Sequen-
+tial circuits employ memory elements (binary cells) in addition to logic gates. Their outputs are
+a function of the inputs and the state of the memory elements. The state of memory elements,
+in turn, is a function of previous inputs. As a consequence, the outputs of a sequential circuit
+depend not only on present inputs, but also on past inputs, and the circuit behavior must be
+specified by a time sequence of inputs and internal states. Sequential circuits are discussed in
+Chapter 6.
+      In Chapter 1 we learned to recognize binary numbers and binary codes that represent dis-
+crete quantities of information. These binary variables are represented by electric voltages or
+by some other signal. The signals can be manipulated in digital logic gates to perform required
+functions. In Chapter 2 we introduced Boolean algebra as a way to express logic functions alge-
+braically. In Chapter 3 we learned how to simplify Boolean functions to achieve economical gate
+implementations. The purpose of this chapter is to use the knowledge acquired in previous chap-
+ters and formulate various systematic design and analysis procedures of combinational circuits.
+The solution of some typical examples will provide a useful catalog of elementary functions
+important for the understanding of digital computers and systems.
+      A combinational circuit consists of input variables, logic gates, and output variables. The
+logic gates accept signals from the inputs and generate signals to the outputs. This process trans-
+forms binary information from the given input data to the required output data. Obviously, both
+input and output data are represented by binary signals, i.e., they exist in two possible values, one
+representing logic-1 and the other logic-0. A block diagram of a combinational circuit is shown
+in Fig. 4-1. The n input binary variables come from an external source; the m output variables go
+to an external destination. In many applications, the source and/or destination are storage regis-
+ters (Section 1-7) located either in the vicinity of the combinational circuit or in a remote external
+device. By definition, an external register does not influence the behavior of the combinational
+circuit because, if it does, the total system becomes a sequential circuit.
+104 Chapter 4
+
+
+
+                                           Combinational          m output
+                         n input             Logic
+                         variables                                variables
+                                             Circuit
+
+
+                      Figure 4.1     Block diagram of a combinational circuit
+
+
+
+    For n input variables, there are 2n possible combinations of binary input values. For each
+possible input combination, there is one and only one possible output combination. A combina-
+tional circuit can be described by m Boolean functions, one for each output variable. Each output
+function is expressed in terms of the n input variables.
+     Each input variable to a combinational circuit may have one or two wires. When only one
+wire is available, it may represent the variable either in the normal form (unprimed) or in the
+complement form (primed). Since a variable in a Boolean expression may appear primed and/
+or unprimed, it is necessary to provide an inverter for each literal not available in the input wire.
+On the other hand, an input variable may appear in two wires, supplying both the normal and
+complement forms to the input of the circuit. If so, it is unnecessary to include inverters for the
+inputs. The type of binary cells used in most digital systems are flip-flop circuits (Chapter 6) that
+have outputs for both the normal and comple­ment values of the stored binary variable. In our
+subsequent work, we shall assume that each input variable appears in two wires, supplying both
+the normal and complement values simultaneously. We must also realize that an inverter circuit
+can always supply the complement of the variable if only one wire is available.
+
+4.2 Design Procedure
+The design of combinational circuits starts from the verbal outline of the problem and ends in a
+logic circuit diagram, or a set of Boolean functions from which the logic diagram can be easily
+obtained. The procedure involves the following steps:
+
+  1. The problem is stated.
+  2. The number of available input variables and required output variables is determined.
+  3. The input and output variables are assigned letter symbols.
+  4. The truth table that defines the required relationships between inputs and outputs is de-
+     rived.
+  5. The simplified Boolean function for each output is obtained.
+  6. The logic diagram is drawn.
+
+      A truth table for a combinational circuit consists of input columns and output columns.
+The 1’s and 0’s in the input columns are obtained from the 2n binary combinations available for n
+input variables. The binary values for the outputs are determined from examination of the stated
+problem. An output can be equal to either 0 or 1 for every valid input combination. However,
+the specifications may indicate that some input combinations will not occur. These combinations
+become don’t-care conditions.
+      The output functions specified in the truth table give the exact definition of the combina-
+tional circuit. It is important that the verbal specifications be interpreted correctly into a truth
+                                                                          Combinational Logic 105
+
+
+table. Sometimes the designer must use his intuition and experience to arrive at the correct in-
+terpretation. Word specifications are very seldom complete and exact. Any wrong interpretation
+which results in an incorrect truth table produces a combinational circuit that will not fulfill the
+stated requirements.
+      The output Boolean functions from the truth table are simplified by any available method,
+such as algebraic manipulation, the map method, or the tabulation procedure. Usually there will
+be a variety of simplified expressions from which to choose. However, in any particular applica-
+tion, certain restrictions, limitations, and criteria will serve as a guide in the process of choosing
+a particular algebraic expression. A practical design method would have to consider such con-
+straints as (1) minimum number of gates, (2) minimum number of inputs to a gate, (3) minimum
+propagation time of the signal through the circuit, (4) minimum number of interconnections, and
+(5) limitations of the driving capabilities of each gate. Since all these criteria cannot be satisfied
+simultaneously, and since the importance of each constraint is dictated by the particular applica-
+tion, it is difficult to make a general statement as to what constitutes an acceptable simplification.
+In most cases the simplification begins by satisfying an elementary objective, such as produc-
+ing a simplified Boolean function in a standard form, and from that proceeds to meet any other
+performance criteria.
+      In practice, designers tend to go from the Boolean functions to a wiring list that shows the
+interconnections among various standard logic gates. In that case the design need not go any fur-
+ther than the required simplified output Boolean functions. However, a logic diagram is helpful
+for visualizing the gate implementation of the expressions.
+
+4.3     Adders
+Digital computers perform a variety of information-processing tasks. Among the basic functions
+encountered are the various arithmetic operations. The most basic arithmetic operation, no doubt,
+is the addition of two binary digits. This simple addition consists of four possible elementary op-
+erations, namely, 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1, and 1 + 1 = 10. The first three operations produce
+a sum whose length is one digit, but when both augend and addend bits are equal to 1, the binary
+sum consists of two digits. The higher significant bit of this result is called a carry. When the
+augend and addend numbers contain more significant digits, the carry obtained from the addition
+of two bits is added to the next higher-order pair of significant bits. A combinational circuit that
+performs the addition of two bits is called a half-adder. One that performs the addition of three
+bits (two significant bits and a previous carry) is a full-adder. The name of the former stems from
+the fact that two half-adders can be employed to implement a full-adder. The two adder circuits
+are the first combinational circuits we shall design.
+
+4.3.1    Half-Adder
+From the verbal explanation of a half-adder, we find that this circuit needs two binary inputs
+and two binary outputs. The input variables designate the augend and addend bits; the output
+variables produce the sum and carry. It is necessary to specify two output variables because the
+result may consist of two binary digits. We arbitrarily assign symbols x and y to the two inputs
+and S (for sum) and C (for carry) to the outputs.
+      Now that we have established the number and names of the input and output variables, we
+are ready to formulate a truth table to identify exactly the function of the half-adder. This truth
+106 Chapter 4
+
+
+table is shown below:
+
+                                    x      y        C           S
+                                    0      0        0           0
+                                    0      1        0           1
+                                    1      0        0           1
+                                    1      1        1           0
+
+The carry output is 0 unless both inputs are 1. The S output represents the least significant bit of
+the sum.
+      The simplified Boolean functions for the two outputs can be obtained directly from the truth
+table. The simplified sum of products expressions are:
+                                           S = x′y + xy′
+                                           C = xy
+The logic diagram for this implementation is shown in Fig. 4-2(a), as are four other implementa-
+tions for a half-adder. They all achieve the same result as far as the input-output behavior is con-
+cerned. They illustrate the flexibility available to the designer when implementing even a simple
+combinational logic function such as this.
+      Figure 4-2(a), as mentioned above, is the implementation of the half-adder in sum of prod-
+ucts. Figure 4-2(b) shows the implementation in product of sums:
+                                        S = (x + y) (x′ + y′)
+                                        C=xy
+To obtain the implementation of Fig. 4-2(c), we note that S is the exclusive-OR of x and y. The
+complement of S is the equivalence of x and y (Section 2-6):
+                                           S′ = x y + x′y′
+but C = x y, and therefore we have:
+                                          S′ = (C + x′y′)′
+In Fig. 4-2(d) we use the product of sums implementation with C derived as follows:
+                                         C = x y = (x′ + y′)′
+The half-adder can be implemented with an exclusive-OR and an AND gate as shown in
+Fig. 4-2(e). This form is used later to show that two half-adder circuits are needed to construct a
+full-adder circuit.
+
+4.3.2    Full-Adder
+A full-adder is a combinational circuit that forms the arithmetic sum of three input bits. It con-
+sists of three inputs and two outputs. Two of the input variables, denoted by x and y represent the
+two significant bits to be added. The third input, z represents the carry from the previous lower
+significant position. Two outputs are necessary because the arithmetic sum of three binary digits
+ranges in value from 0 to 3, and binary 2 or 3 needs two digits. The two outputs are designated
+by the symbols S for sum and C for carry. The binary variable S gives the value of the least
+                                                                                          Combinational Logic 107
+
+
+    x
+                                                             x
+    y′                                                       y
+                                                     S
+    x′                                                                                                     S
+                                                             x′
+    y
+                                                             y′
+
+    x                                                        x
+                                                     C                                                         C
+    y                                                        y
+
+                  (a) S = xy′ + x′y                                        (b) S = (x + y) (x′ + y′)
+                      C = xy                                                   C=xy
+         x′                                                       x
+
+         y′                                                       y
+                                                                                                           S
+                                                         S
+         x                                                        x′
+                                                         C                                                 C
+         y                                                        y′
+                   (c) S = (C + x′y′)′                                         (d) S = (x + y) (x′ + y′)
+                       C = xy                                                      C = (x′ + y′)′
+
+                                      x
+                                      y                                        S
+
+
+
+                                                                               C
+
+                                                 (e) S = x ⊕ y
+                                                    C = xy
+                      Figure 4.2          Various implementations of a half-adder
+
+
+significant bit of the sum. The binary variable C gives the output carry. The truth table of the
+full-adder is as follows:
+
+                                           x     y       z             C   S
+                                           0     0       0             0   0
+                                           0     0       1             0   1
+                                           0     1       0             0   1
+                                           0     1       1             1   0
+                                           1     0       0             0   1
+                                           1     0       1             1   0
+                                           1     1       0             1   0
+                                           1     1       1             1   1
+
+The eight rows under the input variables designate all possible combinations of 1’s and 0’s that
+these variables may have. The 1’s and 0’s for the output variables are determined from the arith-
+metic sum of the input bits. When all input bits are O’s, the output is 0. The S output is equal to 1
+108 Chapter 4
+
+
+                                          y                                            y
+                    yz                                           yz
+                    00     01        11       10            x    00      01       11       10
+               x
+               0                                            0
+                            1                 1                                   1
+
+             x 1     1               1                     x 1            1       1        1
+
+
+                                z                                             z
+               S = x′y′z + x′yz′ + xy′z′ + xyz                    C = xy + xz + yz
+                                    Figure 4.3     Maps for full-adder
+
+
+when only one input is equal to 1 or when all three inputs are equal to 1. The C output has a carry
+of 1 if two or three inputs are equal to 1.
+      The input and output bits of the combinational circuit have different interpretations at vari-
+ous stages of the problem. Physically, the binary signals of the input wires are considered binary
+digits added arithmetically to form a two-digit sum at the output wires. On the other hand, the
+same binary values are considered variables of Boolean functions when expressed in the truth
+table or when the circuit is implemented with logic gates. It is important to realize that two dif-
+ferent interpretations are given to the values of the bits encountered in this circuit.
+    The input-output logical relationship of the full-adder circuit may be ex­pressed in two Boo-
+lean functions, one for each output variable. Each output Boolean function requires a unique map
+for its simplification. Each map must have eight squares, since each output is a function of three
+input variables. The maps of Fig. 4-3 are used for simplifying the two output functions. The 1’s
+in the squares for the maps of S and C are determined directly from the truth table. The squares
+with 1’s for the S output do not combine in adjacent squares to give a simplified expression in
+sum of products. The C output can be simplified to a six-literal expression. The logic diagram for
+the full-adder implemented in sum of products is shown in Fig. 4-4. This implementation uses
+the following Boolean expressions:
+                                     S = x′y′z + x′yz′ + xy′z′ + xyz
+                                     C = xy + xz + yz
+
+
+        x′                                             x
+        y′
+        z                                              y
+
+        x′
+        y
+        z′                                             x
+                                                   S
+                                                                                                C
+        x                                              y
+        y′
+        z′
+         x                                             y
+         y
+         z                                             z
+
+                   Figure 4.4   Implementation of full-adder in sum of products
+                                                                            Combinational Logic 109
+
+
+                  x
+                  y                                                               s
+
+
+
+                                                                                  c
+
+
+                  z
+
+         Figure 4.5   Implementation of full-adder with two half-adders and an OR gate
+
+
+
+
+      Other configurations for a full-adder may be developed. The product-of-sums implementa-
+tion requires the same number of gates as in Fig. 4-4, with the number of AND and OR gates
+interchanged. A full-adder can be implemented with two half-adders and one OR gate, as shown
+in Fig. 4-5. The S output from the second half-adder is the exclusive-OR of z and the output of
+the first half-adder, giving;
+
+                                      S= z ⊕ (x ⊕ y)
+                                        = z′(x y′ + x′y) + z(x y′ + x′y)′
+                                        = z′(x y′ + x′y) + z(x y + x′y′)
+                                        = x y′z′ + x′yz′ + x yz + x′y′z
+
+and the carry output is:
+
+                            C = z(x y′ + x′y) + x y = x y′z + x′yz + x y
+
+4.4     Subtractors
+The subtraction of two binary numbers may be accomplished by taking the complement of the
+subtrahend and adding it to the minuend (Section 1-5). By this method, the subtraction opera-
+tion becomes an addition operation requiring full-adders for its machine implementation. It is
+possible to implement subtraction with logic circuits in a direct manner, as done with paper and
+pencil. By this method, each subtrahend bit of the number is subtracted from its corresponding
+significant minuend bit to form a difference bit. If the minuend bit is smaller than the subtrahend
+bit, a 1 is borrowed from the next significant position. The fact that a 1 has been borrowed must
+be conveyed to the next higher pair of bits by means of a binary signal coming out (output) of a
+given stage and going into (input) the next higher stage. Just as there are half- and full-adders,
+there are half-and full-subtractors.
+
+4.4.1    Half-Subtractor
+A half-subtractor is a combinational circuit that subtracts two bits and produces their difference.
+It also has an output to specify if a 1 has been borrowed. Designate the minuend bit by x and the
+subtrahend bit by y. To perform x - y, we have to check the relative magnitudes of x and y. If x
+> y, we have three possibilities: 0 - 0 = 0, 1 - 0 = 1, and 1 - 1 = 0. The result is called the dif-
+ference bit. If x < y, we have 0 - 1, and it is necessary to borrow a 1 from the next higher stage.
+The 1 borrowed from the next higher stage adds 2 to the minuend bit, just as in the decimal sys-
+110 Chapter 4
+
+
+tem a borrow adds 10 to a minuend digit. With the minuend equal to 2, the difference becomes
+2 - 1 = 1. The half-subtractor needs two outputs. One output generates the difference and will be
+designated by the symbol D. The second output, designated B for borrow, generates the binary
+signal that informs the next stage that a 1 has been borrowed. The truth table for the input-output
+relationships of a half-subtractor can now be derived as follows:
+
+                                        x       y       B       D
+                                        0       0       0       0
+                                        0       1       1       1
+                                        1       0       0       1
+                                        1       1       0       0
+
+The output borrow B is a 0 as long as x ≥ y. It is a 1 for x = 0 and y = 1. The D output is the result
+of the arithmetic operation 2B + x - y.
+      The Boolean functions for the two outputs of the half-subtractor are derived directly from
+the truth table:
+
+                                                D = x′y + x y′
+                                                B = x′y
+
+It is interesting to note that the logic for D is exactly the same as the logic for output S in the
+half-adder.
+
+4.4.2    Full-Subtractor
+A full-subtractor is a combinational circuit that performs a subtraction between two bits, taking
+into account that a 1 may have been borrowed by a lower significant stage. This circuit has three
+inputs and two outputs. The three inputs, x, y, and z, denote the minuend, subtrahend, and previ-
+ous borrow, respectively. The two outputs, D and B, represent the difference and output borrow,
+respectively. The truth table for the circuit is as follows:
+
+                                  x         y       z       B       D
+                                  0         0       0       0       0
+                                  0         0       1       1       1
+                                  0         1       0       1       1
+                                  0         1       1       1       0
+                                  1         0       0       0       1
+                                  1         0       1       0       0
+                                  1         1       0       0       0
+                                  1         1       1       1       1
+
+The eight rows under the input variables designate all possible combinations of 1’s and 0’s that
+the binary variables may take. The 1’s and 0’s for the output variables are determined from the
+subtraction of x - y - z. The combinations having input borrow z = 0 reduce to the same four
+                                                                                 Combinational Logic 111
+
+
+                                        y                                                 y
+                  yz                                              yz
+                  00     01        11       10                x   00        01       11       10
+              x
+              0           1                                   0
+                                            1                               1        1        1
+
+           x 1    1                 1                       x 1                      1
+
+
+                              z                                                  z
+             D = x′y′z + x′yz + x y′z′ + x yz                       B = x′y + x′z + yz
+                                  Figure 4-6     Maps for full-subtractor
+
+
+conditions of the half-adder. For x = 0, y = 0, and z = 1, we have to borrow a 1 from the next stage,
+which makes B = 1 and adds 2 to x. Since 2 - 0 - 1 = 0, D = 0. For x = 0 and yz = 11, we need to
+borrow again, making B = 1 and x = 2. Since 2 - 1 - 1 = 0, D = 0. For x = 1 and yz = 01, we have
+x - y - z = 0, which makes B = 0 and D = 0. Finally, for x = 1, y = 1, z = 1, we have to borrow 1,
+making B = 1 and x = 3, and 3 - 1 - 1 = 1, making D = 1.
+      The simplified Boolean functions for the two outputs of the full-subtractor are derived in
+the maps of Fig. 4-6. The simplified sum of products output functions are:
+
+                                    D = x′y′z + x′yz′ + x y′z′ + x yz
+                                    B = x′y + x′z + yz
+
+Again we note that the logic function for output D in the full-subtractor is exactly the same as
+output S in the full-adder. Moreover, the output B resembles the function for C in the full-adder,
+except that the input variable x is complemented. Because of these similarities, it is possible to
+convert a full-adder into a full-subtractor by merely complementing input x prior to its applica-
+tion to the gates that form the carry output.
+
+4.5 Code Conversion
+The availability of a large variety of codes for the same discrete elements of information results
+in the use of different codes by different digital systems. It is sometimes necessary to use the out-
+put of one system as the input to another. A conversion circuit must be inserted between the two
+systems if each uses different codes for the same information. Thus, a code converter is a circuit
+that makes the two systems compatible even though each uses a different binary code.
+      To convert from binary code A to binary code B, the input lines must supply the bit combi-
+nation of elements as specified by code A and the output lines must generate the corresponding
+bit combination of code B. A combinational circuit performs this transformation by means of
+logic gates. The design procedure of code converters will be illustrated by means of a specific
+example of conversion from the BCD to the excess-3 code.
+      The bit combinations for the BCD and excess-3 codes are listed in Table 1-2 (Section 1-6).
+Since each code uses four bits to represent a decimal digit, there must be four input variables and
+four output variables. Let us designate the four input binary variables by the symbols A, B, C,
+and D, and the four output variables by w. x, y, and z. The truth table relating the input and out-
+put variables is shown in Table 4-1. The bit combinations for the inputs and their corresponding
+112 Chapter 4
+
+
+                      Table 4-1     Truth table for code-conversion example
+
+                                 Input                      Output
+                                 BCD                      Excess-3 code
+                     A       B           C   D       w       x       y      z
+                     0       0           0   0       0       0      1       1
+                     0       0           0   1       0       1      0       0
+                     0       0           1   0       0       1      0       1
+                     0       0           1   1       0       1       l      0
+                     0       1           0   0       0       1      1       1
+                     0       1           0   1       1       0      0       0
+                     0       1           1   0       1       0      0       1
+                     0       1           1   1       1       0      1       0
+                     1       0           0   0       1       0      1       1
+                     1       0           0   1       1       1      0       0
+
+
+
+outputs are obtained directly from Table 1-2. We note that four binary variables may have 16 bit
+combinations, only 10 of which are listed in the truth table. The six bit combinations not listed
+for the input variables are don’t-care combinations. Since they will never occur, we are at liberty
+to assign to the output variables either a 1 or a 0, whichever gives a simpler circuit.
+      The maps in Fig. 4-7 are drawn to obtain a simplified Boolean function for each output.
+Each of the four maps of Fig. 4-7 represents one of the four outputs of this circuit as a function
+of the four input variables. The 1’s marked inside the squares are obtained from the minterms
+that make the output equal to 1. The 1’s are obtained from the truth table by going over the output
+columns one at a time. For example, the column under output z has five 1’s; therefore, the map for
+z must have five 1’s, each being in a square corresponding to the minterm that makes z equal to 1.
+The six don’t-care combinations are marked by X’s. One possible way to simplify the functions
+in sum of products is listed under the map of each variable.
+      A two-level logic diagram may be obtained directly from the Boolean expressions derived
+by the maps. There are various other possibilities for a logic diagram that implements this circuit.
+The expressions obtained in Fig. 4-7 may be manipulated algebraically for the purpose of using
+common gates for two or more outputs. This manipulation, shown below, illustrates the flexibility
+obtained with multiple-output systems when implemented with three or more levels of gates.
+
+                                z = D′
+                                y = CD + C′D′ = CD + (C + D)′
+                                  x = B′C + B′D + BC′D′ = B′(C + D) + BC′D′
+                                        = B′(C + D) + B(C + D)′
+                             w = A + BC + BD = A + B(C + D)
+
+The logic diagram that implements the above expressions is shown in Fig. 4-8. In it we see that
+the OR gate whose output is C + D has been used to implement partially each of three outputs.
+     Not counting input inverters, the implementation in sum of products requires seven AND
+gates and three OR gates. The implementation of Fig. 4-8 requires four AND gates, four OR
+                                                                                 Combinational Logic 113
+
+
+                                            C                                             C
+               CD                                                  CD
+            AB 00             01       11       10              AB 00      01        11       10
+
+            00 1                                                00   1               1
+                                                    1
+
+            01                                                  01   1               1
+                 1                                  1
+                                                        B                                          B
+            11   X            X        X        X               11   X      X        X        X
+       A                                                    A
+            10   1                              X               10   1               X        X
+                                       X
+
+
+                                   D                                             D
+                     x = D′                                      y = CD + C′D′
+
+
+                                            C                                             C
+               CD                                                  CD
+            AB 00             01       11       10              AB 00       01       11       10
+
+            00                1        1        1               00
+
+            01     1                                            01
+                                                                            1        1        1
+                                                        B                                          B
+            11     X          X        X        X               11   X      X        X        X
+        A                                                   A
+            10                                                  10   1       1       X        X
+                              1        X        X
+
+                               D                                                 D
+                     y = B′C + B′D + BC′D′                               w = A + BC + BD
+
+                         Figure 4.7         Maps for BCD-to-excess-3 code coverter
+
+
+
+gates, and one inverter. If only the normal inputs are available, the first implementation will re-
+quire inverters for variables B, C, and D, whereas the second implementation requires inverters
+for variables B and D.
+
+4.6 Analysis Procedure
+The design of a combinational circuit starts from the verbal specifications of a required func-
+tion and culminates with a set of output Boolean functions or a logic diagram. The analysis of a
+combinational circuit is somewhat the reverse process. It starts with a given logic diagram and
+culminates with a set of Boolean functions, a truth table, or a verbal explanation of the circuit
+operation. If the logic diagram to be analyzed is accompanied by a function name or an explana-
+tion of what it is assumed to accomplish, then the analysis problem reduces to a verification of
+the stated function.
+      The first step in the analysis is to make sure that the given circuit is combinational and not
+sequential. The diagram of a combinational circuit has logic gates with no feedback paths or
+114 Chapter 4
+
+
+                                    D′
+                                                                                z
+
+
+
+                 D                       CD
+                                                                                y
+                 C
+
+
+
+                                                     (C + D)′
+
+                                          C+D
+
+                 B
+                                                                                x
+
+
+
+
+                                                                                w
+                  A
+
+                Figure 4.8    Logic diagram for BCD-to-excess-3 code coverter
+
+
+
+memory elements. A feedback path is a connection from the output of one gate to the input of a
+second gate that forms part of the input to the first gate. Feedback paths or memory elements in a
+digital circuit define a sequential circuit and must be analyzed according to procedures outlined
+in Chapter 6.
+      Once the logic diagram is verified as a combinational circuit, one can proceed to obtain
+the output Boolean functions and/or the truth table. If the circuit is accompanied by a verbal
+explanation of its function, then the Boolean functions or the truth table is sufficient for verifi-
+cation. If the function of the circuit is under investigation, then it is necessary to interpret the
+operation of the circuit from the derived truth table. The success of such investigation is en-
+hanced if one has previous experience and familiarity with a wide variety of digital circuits. The
+ability to correlate a truth table with an information-processing task is an art one acquires with
+experience.
+      To obtain the output Boolean functions from a logic diagram, proceed as follows:
+
+  1. Label with arbitrary symbols all gate outputs that are a function of the input variables.
+     Obtain the Boolean functions for each gate.
+  2. Label with other arbitrary symbols those gates which are a function of input variables
+     and/or previously labeled gates. Find the Boolean func­tions for these gates.
+  3. Repeat the process outlined in step 2 until the outputs of the circuit are obtained.
+  4. By repeated substitution of previously defined functions, obtain the output Boolean
+     functions in terms of input variables only.
+
+     Analysis of the combinational circuit in Fig. 4-9 illustrates the proposed procedure. We
+note that the circuit has three binary inputs. A, B and C, and two binary outputs, F1 and F2. The
+                                                                       Combinational Logic 115
+
+
+                A           T2
+                B
+                C                                                              F1
+
+
+
+                A           T1
+                B
+                C
+
+                                                                  T3
+                A                                   F′2
+                B
+
+                A
+                                                                               F2
+                C
+
+                B
+                C
+
+                        Figure 4.9   Logic diagram for analysis example
+
+
+
+outputs of various gates are labeled with intermediate symbols. The outputs of gates that are a
+function of input variables only are F2, T1 and T2. The Boolean functions for these three outputs
+are:
+
+                                         F2 = AB + AC + BC
+                                         T1 = A + B + C
+                                         T2 = ABC
+
+Next we consider outputs of gates which are a function of already defined symbols:
+
+                                             T3 = F′2 T1
+                                             F1 = T3 + T2
+
+The output Boolean function F2 expressed above is already given as a function of the inputs only.
+To obtain F1 as a function of A, B, and C, form a series of substitutions as follows:
+
+             F1 = T3 + T2 = F′2 T1 + ABC = (AB + AC + BC)′(A + B + C) + ABC
+                = (A′ + B′)(A′ + C′)(B′ + C′)(A + B + C) + ABC
+                = (A′ + B′C′)(AB′ + AC′ + BC′ + B′C) + ABC
+                = A′BC′ + A′B′C + AB′C′ + ABC
+
+      If we want to pursue the investigation and determine the information-transformation task
+achieved by this circuit, we can derive the truth table directly from the Boolean functions and
+try to recognize a familiar operation. For this example, we note that the circuit is a full-adder,
+with F1 being the sum output and F2 the carry output. A, B, and C are the three inputs added
+arithmetically.
+116 Chapter 4
+
+
+                       Table 4-2    Truth table for logic diagram of Fig. 4-9
+
+       A          B          C         F2         F2′        T1         T2        T3         F1
+       0          0          0          0         1          0          0          0         0
+       0          0          1          0         1          1          0          1         1
+       0          1          0          0         1          1          0          I         1
+       0          1          1          1         0          1          0          0         0
+       1          0          0          0         1          1          0          1         1
+       1          0          1          1         0          1          0          0         0
+       1          1          0          1         0          1          0          0         0
+       1          1          1          1         0          1          1          0         1
+
+
+
+     The derivation of the truth table for the circuit is a straightforward process once the output
+Boolean functions are known. To obtain the truth table directly from the logic diagram without
+going through the derivations of the Boolean functions, proceed as follows:
+
+  1. Determine the number of input variables to the circuit. For n inputs, form the 2n possible
+     input combinations of 1’s and 0’s by listing the binary numbers from 0 to 2n - 1.
+  2. Label the outputs of selected gates with arbitrary symbols.
+  3. Obtain the truth table for the outputs of those gates that are a function of the input vari-
+     ables only.
+  4. Proceed to obtain the truth table for the outputs of those gates that are a function of pre-
+     viously defined values until the columns for all outputs are determined.
+
+      This process can be illustrated using the circuit of Fig. 4-9. In Table 4-2, we form the eight
+possible combinations for the three input variables. The truth table for F2 is determined directly
+from the values of A, B, and C, with F2 equal to 1 for any combination that has two or three inputs
+equal to 1. The truth table for F′2 is the complement of F′2. The truth tables for T1 and T2 are the
+OR and AND functions of the input variables, respectively. The values for T3 are derived from T1,
+and F′2: T3 is equal to 1 when both T1 and F′2 are equal to 1, and to 0 otherwise. Finally, F1 is equal
+to 1 for those combinations in which either T2 or T3 or both are equal to 1. Inspection of the truth
+table combinations for A, B, C, F1, and F2 of Table 4-2 shows that it is identical to the truth table
+of the full-adder given in Section 4-3 for x, y, z, S, and C, respectively.
+      Consider now a combinational circuit that has don’t-care input combinations. When such
+a circuit is designed, the don’t-care combinations are marked by X’s in the map and assigned an
+output of either 1 or 0, whichever is more convenient for the simplification of the output Boolean
+function. When a circuit with don’t-care combinations is being analyzed, the situation is entirely
+different. Even though we assume that the don’t-care input combinations will never occur, the
+fact of the matter is that if any one of these combinations is applied to the inputs (intentionally
+or in error), a binary output will be present. The value of the output will depend on the choice
+for the X’s taken during the design. Part of the analysis of such a circuit may involve the deter-
+mination of the output values for the don’t-care input combinations. As an example, consider
+the BCD-to-excess-3 code converter designed in Section 4-5. The outputs obtained when the six
+                                                                          Combinational Logic 117
+
+
+unused combinations of the BCD code are applied to the inputs are:
+
+                   Unused BCD inputs                                 Outputs
+            A          B         C         D          w          x             y      z
+            1          0         1          0         1          1             0     1
+            1          0         1          1         1          1             1     0
+            1          I         0          0         1          1             1     1
+            1          1         0          1         1          0             0     0
+            1          1         1          0         1          0             0     1
+            1          1         1          1         1          0             1     0
+
+These outputs may be derived by means of the truth table analysis method as outlined in this sec-
+tion. In this particular case, the outputs may be obtained directly from the maps of Fig. 4-7. From
+inspection of the maps, we determine whether the X’s in the corresponding minterm squares for
+each output have been included with the 1’s or the O’s. For example, the square for minterm ml0
+(1010) has been included with the l’s for outputs w, x, and z, but not for y. Therefore, the outputs
+for ml0 are wx yz = 1101, as listed in the above table. We also note that the first three outputs in
+the table have no meaning in the excess-3 code, and the last three outputs correspond to decimal
+5, 6, and 7, respectively. This coincidence is entirely a function of the choice for the X’s taken
+during the design.
+
+
+4.7 Multilevel Nand Circuits
+Combinational circuits are more frequently constructed with NAND or NOR gates rather than
+AND and OR gates. NAND and NOR gates are more common from the hardware point of
+view because they are readily available in integrated-circuit form. Because of the prominence
+of NAND and NOR gates in the design of combinational circuits, it is important to be able to
+recognize the relationships that exist between circuits constructed with AND-OR gates and their
+equivalent NAND or NOR diagrams.
+     The implementation of two-level NAND and NOR logic diagrams was presented in Section
+3-6. Here we consider the more general case of multilevel circuits. The procedure for obtaining
+NAND circuits is presented in this section, and for NOR circuits in the next section.
+
+
+4.7.1 Universal Gate
+The NAND gate is said to be a universal gale because any digital system can be implemented
+with it. Combinational circuits and sequential circuits as well can be constructed with this gate
+because the flip-flop circuit (the memory element most frequently used in sequential circuits) can
+be constructed from two NAND gates connected back to back, as shown in Section 6-2.
+     To show that any Boolean function can be implemented with NAND gates, we need only
+show that the logical operations AND, OR, and NOT can be implemented with NAND gates. The
+implementation of the AND, OR, and NOT operations with NAND gates is shown in Fig. 4-10.
+The NOT operation is obtained from a one-input NAND gate, actually another symbol for an
+inverter circuit. The AND operation requires two NAND gates. The first produces the inverted
+118 Chapter 4
+
+
+
+                 A                                          A′      NOT (inverter)
+
+
+
+
+                 A             (AB)′
+                                                            AB         AND
+                 B
+
+
+
+
+                 A                     A′
+
+
+                                                        (A′B′)′ = A + B OR
+
+
+                                       B′
+                 B
+
+              Figure 4-10    Implementation of NOT. AND, or OR by NAND gates
+
+
+
+AND and the second acts as an inverter to produce the normal output. The OR operation is achie-
+ved through a NAND gate with additional inverters in each input.
+     A convenient way to implement a combinational circuit with NAND gates is to obtain the
+simplified Boolean functions in terms of AND, OR, and NOT and convert the functions to NAND
+logic. The conversion of the algebraic expression from AND, OR, and NOT operations to NAND
+operations is usually quite complicated because it involves a large number of applications of
+De Morgan’s theorem. This difficulty is avoided by the use of simple circuit manipulations and
+simple rules as outlined below.
+
+4.7.2 Boolean Function Implementation — Block Diagram Method
+The implementation of Boolean functions with NAND gates may be obtained by means of a
+simple block diagram manipulation technique. This method requires that two other logic dia-
+grams be drawn prior to obtaining the NAND logic diagram. Nevertheless, the procedure is very
+simple and straightforward:
+
+ 1. From the given algebraic expression, draw the logic diagram with AND, OR, and NOT
+    gates. Assume that both the normal and complement inputs are available.
+ 2. Draw a second logic diagram with the equivalent NAND logic, as given in Fig. 4-10,
+    substituted for each AND, OR, and NOT gate.
+ 3. Remove any two cascaded inverters from the diagram, since double inversion does not
+    perform a logic function. Remove inverters connected to single external inputs and
+    complement the corresponding input variable. The new logic diagram obtained is the
+    required NAND gate implementation,
+     This procedure is illustrated in Fig. 4-11 for the function:
+
+                                       F = A(B + CD) + BC′
+                                                                           Combinational Logic 119
+
+
+                      C
+                      D
+
+                      B
+
+                      A
+                      B                                                        F
+                     C′
+                                       (a) AND/OR implementation
+
+                                AND                  OR
+               C
+                           1
+               D
+                                                              3
+               B
+
+
+
+                                                    AND               OR
+                                                4
+               A
+               A                                                           5       F
+                                 AND
+                B
+                           2
+               C′
+
+                    (b) Substituting equivalent NAND functions from Fig. 5.8
+                      C
+                                 1
+                      D
+                                            3
+                     B′
+                                                          4
+                      A
+                      B                                           5            F
+                                 2
+                      C′
+                                        (c) NAND implementation
+            Figure 4.11        Implementation of F = A(B + CD) + BC′ with NAND gates
+
+
+
+The AND-OR implementation of this function is shown in the logic diagram of Fig. 4-11(a).
+For each AND gate, we substitute a NAND gate followed by an inverter; for each OR gate, we
+substitute input inverters followed by a NAND gate. This substitution follows directly from the
+logic equivalences of Fig. 4-10 and is shown in the diagram of Fig. 4-11(b). This diagram has
+seven inverters and five two-input NAND gates listed with numbers inside the gate symbol. Pairs
+of inverters connected in cascade (from each AND box to each OR box) are removed since they
+form double inversion. The inverter connected to input B is removed and the input variable is
+designated by B′. The result is the NAND logic diagram shown in Fig. 4-11(c), with the number
+inside each symbol identifying the gate from Fig. 4-11(b).
+120 Chapter 4
+
+
+      This example demonstrates that the number of NAND gates required to implement the
+Boolean function is equal to the number of AND-OR gates, provided both the normal and the
+complement inputs are available. If only the normal inputs are available, inverters must be used
+to generate any required complemented inputs.
+      A second example of NAND implementation is shown in Fig. 4-12. The Boolean function
+to be implemented is:
+
+                                           F = (A + B′) (CD+ E)
+
+The AND-OR implementation is shown in Fig. 4-12(a), and its NAND logic substitution in Fig.
+4-12(b). One pair of cascaded inverters may be removed. The three external inputs E, A, and B′,
+which go directly to inverters, are complemented and the corresponding inverters removed. The
+final NAND gate implementation is in Fig. 4-12(c).
+      The number of NAND gates for the second example is equal to the number of AND-OR
+gates plus an additional inverter in the output (NAND gate 5). In general, the number of NAND
+
+                            C
+                            D
+
+                            E
+                            A                                           F
+                            B′
+                                      (a) AND/OR implementation
+                            AND                    OR
+             C
+                       1
+             D
+                                                        3
+             E
+                                                                        AND
+                                                                    4       5         F
+                                OR
+             A
+                                      2
+             B′
+
+
+                            (b) Substituting equivalent NAND functions
+                        C
+                                 1
+                        D
+                                              3
+                       E′
+                       A′                               4           5       F
+                                  2
+                       B
+                                          (c) NAND implementation
+                 Figure 4.12     Implementation of (A + B′)(CD + E) with NAND gates
+                                                                         Combinational Logic 121
+
+
+gates required to implement a function equals the number of AND-OR gates, except for an oc-
+casional inverter. This is true provided both normal and complement inputs are available, because
+the conversion forces certain input variables to be complemented.
+      The block diagram method is somewhat tiresome to use because it requires the drawing of
+two logic diagrams to obtain the answer in a third. With some experience, it is possible to reduce
+the amount of labor by anticipating the pairs of cascaded inverters and the inverters in the inputs.
+Starting from the procedure just outlined, it is not too difficult to derive general rules for imple-
+menting Boolean functions with NAND gates directly from an algebraic expression.
+
+
+4.7.3 Analysis Procedure
+The foregoing procedure considered the problem of deriving a NAND logic diagram from a
+given Boolean function. The reverse process is the analysis problem which starts with a given
+NAND logic diagram and culminates with a Boolean expression or a truth table. The analysis of
+NAND logic diagrams follows the same procedures presented in Section 4-6 for the analysis of
+combinational circuits. The only difference is that NAND logic requires a repeated application of
+De Morgan’s theorem. We shall now demonstrate the derivation of the Boolean function from a
+logic diagram. Then we will show the derivation of the truth table directly from the NAND logic
+diagram. Finally, a method will be presented for converting a NAND logic diagram to AND-OR
+logic diagram by means of block diagram manipulation.
+
+
+4.7.4 Derivation of the Boolean Function by Algebraic Manipulation
+The procedure for deriving the Boolean function from a logic diagram is outlined in Section 4-6.
+This procedure is demonstrated for the NAND logic diagram shown in Fig. 4-13, which is the
+same as that in Fig. 4-11(c). First, all gate outputs are labeled with arbitrary symbols. Second, the
+Boolean functions for die outputs of gates that receive only external inputs are derived:
+
+                                          T1 = (CD)′ = C′+ D′
+                                          T2 = (BC)′ = B′ + C
+
+The second form follows directly from De Morgan’s theorem and may, at times, be more con-
+venient to use. Third, Boolean functions of gates which have inputs from previously derived
+
+
+
+
+                       C            T1
+                       D                       T3
+                      B′
+                                                          T4
+                       A
+                       B             T2                                     F
+                      C′
+
+                                 Figure 4.13    Analysis example
+122 Chapter 4
+
+
+functions are determined in consecutive order until the output is expressed in terms of input
+variables:
+                                 T3 = (B′T1)′ = (B′C′ + B′D′)′
+                                    = (B + C)(B + D) = B + CD
+                                 T4 = (AT3)′ = [A(B+ CD)]′
+                                 F = (T2T4)′ = {(BC′)′[A(B + CD)]′}′
+                                    = BC′ + A(B+ CD)
+
+4.7.5 Derivation of the Truth Table
+The procedure for obtaining the truth table directly from a logic diagram is also outlined in
+Section 4-6. This procedure is demonstrated for the NAND logic diagram of Fig. 4-13. First,
+the four input variables, together with their 16 combinations of 1’s and 0’s, are listed as in Table
+4-3. Second, the outputs of all gates are labeled with arbitrary symbols as in Fig. 4-13. Third, we
+obtain the truth table for the outputs of those gates that are a function of the input variables only.
+These are T1, and T2. T1 = (CD)′; so we mark 0’s in those rows where both C and D are equal
+to 1 and fill the rest of the rows of T1 with 1’s. Also, T2 = (BC′)′; so we mark 0’s in those rows
+where B = 1 and C = 0, and fill the rest of the rows of T2 with 1’s. We then proceed to obtain the
+truth table for the outputs of those gates that are a function of previously defined outputs until
+the column for the output F is determined. It is now possible to obtain an algebraic expression
+for the output from the derived truth table. The map shown in Fig. 4-14 is obtained directly from
+Table 4-3 and has 1’s in the squares of those minterms for which F is equal to 1. The simplified
+
+                       Table 4-3    Truth table for the circuit of Figure 4-13
+
+       A          B         C          D          T1        T2         T3        T4         F
+       0          0          0         0          1          1         0          1          0
+       0          0          0         1          1          1         0          1          0
+       0          0          1         0          1          I         0          1          0
+       0          0          1         1          0          1         1          1          0
+       0          1          0         0          1          0         1          1         1
+       0          1          0         1          1          0         1          1         1
+       0          1          1         0          1         1          1          1         0
+       0          1          1         1          0         1          1          1         0
+       1          0         0          0          1         1          0          1         0
+       1          0         0          1          1         1          0          1         0
+       1          0         1          0          1         1          0          1         0
+       1          0         1          1          0         1          1          0         1
+       1          1         0          0          1         0          1          0         1
+       1          1         0          1          1         0          1          0         1
+       1          1         1          0          1         1          1          0         1
+       1          1         1          1          0         1          1          0         1
+                                                                                Combinational Logic 123
+
+
+                                                              C
+                                     CD
+                                  AB 00         01       11       10
+
+                                  00
+
+                                  01     1      1
+                                                                           B
+                                  11     1       1       1        1
+                              A
+                                  10                     1
+
+
+                                                  D
+                                          F = AB + BC′ + ACD
+
+                          Figure 4.14        Derivation of F from Table 4.3
+
+
+
+expression obtained from the map is:
+
+                           F = AB + ACD + BC′ = A(B + CD) + BC′
+
+This is the same as the expression of Fig. 4-11, thus verifying the correct answer.
+
+4.7.6 Block Diagram Transformation
+It is sometimes convenient to convert a NAND logic diagram to its equivalent AND-OR log-
+ic diagram to facilitate the analysis procedure. By doing so, the Boolean function can be de-
+rived more easily without employing De Morgan’s theorem. The conversion of logic diagrams
+is accomplished through a process reverse from that used for implementation. In Section 3-6,
+we showed two alternate graphic symbols for the NAND gate. These symbols are repeated in
+Fig, 4-15 for convenience. By judicious use of both symbols, it is possible to convert a NAND
+diagram to an equivalent AND-OR form.
+      The conversion of a NAND logic diagram to an AND-OR diagram is achieved through a
+change in symbols from AND-invert to invert-OR in alternate levels of gates. The first level to be
+changed to an invert-OR symbol should be the last level. These changes produce pairs of circles
+along the same line, and these can be removed since they represent double complementation.
+Moreover, a one-input AND or OR gate can be removed since it does not perform a logical func-
+tion. A one-input AND or OR with a circle in the input or output is changed to an inverter circuit.
+      This procedure is demonstrated in Fig. 4-16. The NAND logic diagram of Fig. 4-16(a) is
+to be converted to an AND-OR diagram. The symbol of the gate in the last level is changed to
+
+
+          A                                          A
+          B                            (ABC)′        B                                 A′ + B′ + C′
+          C                                          C                                 = (ABC)′
+                    (a) AND-invert                                     (b) invert-OR
+                           Figure 4.15       Two symbols for NAND gate
+124 Chapter 4
+
+
+                          C
+                          D
+
+                         B′
+
+                          A
+                          B
+                         C′
+                                    (a) NAND logic diagram
+                     C
+                     D
+
+                     B′
+
+                     A
+                     B
+                     C′
+                    (b) Substitution of invert-OR symols in alternate levels
+                     C
+                     D
+
+                     B
+
+                     A
+                     B
+                     C′
+                                  (c) AND-OR logic diagram
+                 Figure 4.16   Conversion of NAND logic diagram to AND-OR
+
+an invert-OR. Looking for alternate levels, we find one more gate requiring a change of symbol
+as shown in Fig, 4-16(b). Any two circles along the same line are removed. Circles that go to
+external inputs are also removed, provided the corresponding input variable is complemented.
+The re­quired AND-OR logic diagram is drawn in Fig. 4-16(c).
+
+4.8 Multilevel NOR Circuits
+The NOR function is the dual of the NAND function. For this reason, all procedures and rules for
+NOR logic form a dual of the corresponding procedures and rules developed for NAND logic.
+This section enumerates various methods for NOR logic implementation and analysis by follow-
+ing the same list of topics used for NAND logic. However, less detailed explanation is included
+so as to avoid excessive repetition of the material in Section 4-7.
+
+4.8.1 Universal Gate
+The NOR gate is universal because any Boolean function can be implemented with it, including a
+flip-flop circuit as shown in Section 6-2. The conversion of AND, OR, and NOT to NOR is shown
+                                                                        Combinational Logic 125
+
+
+
+                  A                                         A′     NOT (inverter)
+
+
+                  A             (A + B)′
+                                                            A+B         OR
+                  B
+                                    A′
+                  A
+
+
+                                                         (A′ + B′)′ = AB AND
+
+
+                  B
+                                   B′
+
+              Figure 4.17    Implementation of NOT, OR, and AND by NOR gates
+
+
+
+in Fig. 4-17. The NOT operation is obtained from a one-input NOR gate, yet another symbol for
+an inverter circuit. The OR operation requires two NOR gates. The first produces the inverted-OR
+and the second acts as an inverter to obtain the normal output. The AND operation is achieved
+through a NOR gate with additional inverters at each input.
+
+4.8.2 Boolean Function Implementation — Block Diagram Method
+The block diagram procedure for implementing Boolean functions with NOR gates is similar to
+the procedure outlined in the previous section for NAND gates.
+
+  1. Draw the AND-OR logic diagram from the given algebraic expression. Assume that both
+     the normal and the complement inputs are available.
+  2. Draw a second logic diagram with equivalent NOR logic, as given in Fig. 4-17, substi-
+     tuted for each AND, OR, and NOT gate.
+  3. Remove pairs of cascaded inverters from the diagram. Remove inverters connected to
+     single external inputs and complement the corresponding input variable.
+
+     The procedure is illustrated in Fig. 4-18 for the function:
+
+                                        F = A(B + CD) + BC′
+
+The AND-OR implementation of the function is shown in the logic diagram of Fig. 4-18(a). For
+each OR gate, we substitute a NOR gate followed by an inverter. For each AND gate, we substi-
+tute input inverters followed by a NOR gate. The pair of cascaded inverters from the OR box to
+the AND box is removed. The four inverters connected to external inputs are removed and the
+input variables comple­mented. The result is the NOR logic diagram shown in Fig. 4-l8(c). The
+number of NOR gates in this example equals the number of AND-OR gates plus an additional
+inverter in the output (NOR gate 6). In general, the number of NOR gates required to implement
+a Boolean function equals the number of AND-OR gates, except for an occasional inverter. This
+is true provided both normal and complement inputs are available, because the conversion forces
+certain input variables to be complemented.
+126 Chapter 4
+
+
+                      C
+                      D
+
+                      B
+
+                      A
+                      B                                                           F
+                     C′
+                                     (a) AND/OR implementation
+                                    AND
+               C
+                                               1
+               D                                           OR
+                                                       3
+               B
+
+
+
+               A                                                    AND
+
+                                   AND
+                                                                          4
+               B
+                                           2
+
+              C′
+                                                                        OR
+
+                                                                    5         6       F
+
+                    (b) Substitution equivalent NOR functions from Fig 5-19
+               C′
+                           1
+               D′
+                                       3
+               B
+                                                   4
+               A′
+               B′                                               5             6       F
+                          2
+              C
+                                       (c) NOR implementation
+             Figure 4.18       Implementation of F = A(B + CD) + BC′ with NOR gates
+
+
+4.8.3 Analysis Procedure
+The analysis of NOR logic diagrams follows the same procedures presented in Section 4-6 for
+the analysis of combinational circuits. To derive the Boolean function from a logic diagram, we
+mark the outputs of various gates with arbitrary symbols. By repetitive substitutions, we obtain
+the output variable as a function of the input variables. To obtain the truth table from a logic
+                                                                         Combinational Logic 127
+
+
+          A                    (A + B + C)′       A                  A′B′C′ = (A + B + C)′
+          B                                       B
+          C                                       C
+                   (a) OR-invert                              (b) invert-AND
+                           Figure 4-19        Two symbols for NOR gate
+
+
+
+diagram without first deriving the Boolean function, we form a table listing the n input variables
+with 2n rows of 1’s and 0’s. The truth table of various NOR gate outputs is derived in succession
+until the output truth table is obtained. The output function of a typical NOR gate is of the form
+T = (A + B′ + C)′: so the truth table for T is marked with a 0 for those combinations where A = 1
+or B = 0 or C = l. The rest of the rows are filled with 1’s.
+
+4.8.4 Block Diagram Transformation
+To convert a NOR logic diagram to its equivalent AND-OR logic diagram, we use the two sym-
+bols for NOR gates shown in Fig. 4-19. The OR-invert is the normal symbol for a NOR gate and
+the invert-AND is a convenient alternative that utilizes De Morgan’s theorem and the convention
+that small circles at the inputs denote complementation.
+      The conversion of a NOR logic diagram to an AND-OR diagram is achieved through a
+change in symbols from OR-invert to invert-AND starting from the last level and in alternate
+levels. Pairs of small circles along the same line are removed. A one-input AND or OR gate is
+removed, but if it has a small circle at the input or output, it is converted to an inverter.
+      This procedure is demonstrated in Fig. 4-20, where the NOR logic diagram in (a) is con-
+verted to an AND-OR diagram. The symbol of the gate in the last level (5) is changed to an
+invert-AND. Looking for alternate levels, we find one gate in level 3 and two in level 1. These
+three gates undergo a symbol change as shown in (b). Any two circles along the same line are
+removed. Circles that go to external inputs are also removed, provided the corresponding input
+variable is complemented. The gate in level 5 becomes a one-input AND gate and is removed.
+The required AND-OR logic diagram is drawn in Fig. 4-20(c).
+
+4.9 Exclusive-OR and Equivalence Functions
+Exclusive-OR and equivalence, denoted by ⊕ and , respectively, are binary operations that
+perform the following Boolean functions:
+
+                                              x ⊕ y = x y′ + x′y
+                                              x  y = x y + x′y′
+
+The two operations are the complements of each other. Each is commutative and associative.
+Because of these two properties, a function of three or more variables can be expressed without
+parentheses as follows:
+
+                           (A ⊕ B) ⊕ C = A ⊕ (B ⊕ C) = A ⊕ B ⊕ C
+
+This would imply the possibility of using exclusive-OR (or equivalence) gates with three or more
+inputs. However, multiple-input exclusive-OR gates are very uneconomical from a hardware
+128 Chapter 4
+
+
+               C′
+               D′
+
+               B
+
+               A′
+               B′
+               C
+                                      (a) NOR logic diagram
+               C′
+               D′
+
+               B
+
+               A′
+               B′
+               C
+                     (b) Substitution of invert-AND symbols in alternate levels
+                C
+                D
+
+                B
+
+                A
+                B
+               C′
+			                         (c) AND-OR logic diagram
+                    Figure 4.20   Conversion of NOR logic diagram to AND-OR
+
+
+
+
+standpoint. In fact, even a two-input function is usually constructed with other types of gates.
+For example, Fig. 4-21(a) shows the im­plementation of a two-input exclusive-OR function with
+AND, OR, and NOT gates. Figure 4-21(b) shows it with NAND gates.
+      Only a limited number of Boolean functions can be expressed exclusively in terms of exclu-
+sive-OR or equivalence operations. Nevertheless, these functions emerge quite often during the
+design of digital systems. The two functions are particularly useful in arithmetic operations and
+in error detection and correction.
+      An n-variable exclusive-OR expression is equal to the Boolean function with 2n/2 minterms
+whose equivalent binary numbers have an odd number of 1’s. This is demonstrated in the map of
+Fig. 4-22 (a) for the four-variable case. There are 16 minterms for four variables. Half the min-
+terms have a numerical value with an odd number of 1’s; the other half have a numerical value
+with an even number of 1’s. The numerical value of a minterm is determined from the row and
+column numbers of the square that represents the minterm. The map of Fig. 4-22 (a) has 1’s in
+the squares whose minterm numbers have an odd number of 1’s. The function can be expressed
+                                                                           Combinational Logic 129
+
+
+              x
+
+
+
+
+                                                                                       x⊕y
+
+
+
+
+              y
+                                        (a) with AND-OR-NOT gates
+
+              x
+
+
+
+
+                                                                                       x⊕y
+
+
+
+
+              y
+                                           (b) with NAND gates
+                           Figure 4.21       Exclusive-OR implementations
+
+
+
+
+                               C                                                             C
+       CD                                                           CD
+    AB 00         01      11       10                            AB 00      01          11       10
+
+    00                                                           00   1                 1
+                   1               1
+
+    01   1                1                                      01         1                    1
+                                            B                                                         B
+    11             1               1                             11   1                 1
+A                                                          A
+    10   1                                                       10         1                    1
+                          1
+
+
+                 D                                                            D
+             F=A⊕B⊕C⊕D                                                    F=ABCD
+                       (a) 						                                                (b)
+Figure 4.22       Map for a four-variable (a) exclusive-OR function and (b) equivalence function
+130 Chapter 4
+
+
+                                        B                                           B
+                    BC                                         BC
+               A    00    01       11        10           A    00    01        11       10
+                0          1                 1             0          1                 1
+
+
+             A 1    1              1                    A 1    1               1
+
+
+                               C                                          C
+
+             (a) F = A ⊕ B ⊕ C = A  B  C              (b) F = A ⊕ B  C = A  B ⊕ C
+                         Figure 4.23        Map for three-variable functions
+
+
+
+
+in terms of the exclusive-OR operations on the four variables. This is justified by the following
+algebraic manipulation:
+           A ⊕ B ⊕ C ⊕ D   = (AB′ + A′B) ⊕ (CD′ + C′D)
+                          = (AB′ + A′B)(CD + C′D′) + (AB + A′B′)(CD′ + C′D)
+                              = ∑(1, 2, 4, 7, 8, 11, 13, 14)
+      An n-variable equivalence expression is equal to the Boolean function with 2n/2 minterms,
+whose equivalent binary numbers have an even number of O’s. This is demonstrated in the map
+of Fig. 4-22(b) for the four-variable case. The squares with l’s represent the eight minterms with
+an even number of 0’s, and the function can be expressed in terms of the equivalence operations
+on the four variables.
+      When the number of variables in a function is odd, the minterms with an even number of
+0’s are the same as the minterms with an odd number of 1’s. This is demonstrated in the three-
+variable map of Fig. 4-23(a). Therefore, an exclusive-OR expression is equal to an equivalence
+expression when both have the same odd number of variables. However, they form the comple-
+ments of each other when the number of variables is even, as demonstrated in the two maps of
+Fig. 4-22(a) and (b).
+      When the minterms of a function with an odd number of variables have an even number of
+1’s (or equivalently, an odd number of 0’s), the function can be expressed as the complement of
+either an exclusive-OR or an equivalence expression. For example, the three-variable function
+shown in the map of Fig. 4-23(b) can be expressed as follows:
+                                    (A ⊕ B ⊕ C)'=A ⊕ B  C
+or
+                                   (A  B  C)' = A  B ⊕ C
+     The S output of a full-adder and the D output of a full-subtractor (Section 4-3) can be
+implemented with exclusive-OR functions because each function consists of four minterms with
+numerical values having an odd number of 1’s. The exclusive-OR function is extensively used in
+the implementation of digital arithmetic operations because the latter are usually implemented
+through proce­dures that require a repetitive addition or subtraction operation.
+                                                                          Combinational Logic 131
+
+
+                                Table 4-4     Odd-parity generation
+
+                                                           Parity bit
+                                   Three-bit message       generated
+                               x        y       z              P
+                               0       0        0              1
+                               0       0        1              0
+                               0       1        0              0
+                               0       1        1              1
+                               1       0        0              0
+                               1       0        1              1
+                               1       1        0              1
+                               1       1        1              0
+
+
+
+
+      Exclusive-OR and equivalence functions are very useful in systems requiring error-de-
+tection and error-correction codes. As discussed in Section 1-6, a parity bit is a scheme for
+detecting errors during transmission of binary information. A parity bit is an extra bit included
+with a binary message to make the number of 1’s either odd or even. The message, including the
+parity bit, is transmitted and then checked at the receiving end for errors. An error is detected
+if the checked parity does not correspond to the one transmitted. The circuit that generates the
+parity bit in the transmitter is called a parity generator; the circuit that checks the parity in the
+receiver is called a parity checker.
+      As an example, consider a three-bit message to be transmitted with an odd-parity bit.
+Table 4-4 shows the truth table for the parity generator. The three bits x, y, and z constitute the
+message and are the inputs to the circuit. The parity bit P is the output. For odd parity, the bit
+P is generated so as to make the total number of 1’s odd (including P). From the truth table,
+we see that P = 1 when the number of 1’s in x, y, and z is even. This corresponds to the map of
+Fig. 4-23(b); so the function for P can be expressed as follows:
+
+                                            P=x⊕yz
+
+The logic diagram for the parity generator is shown in Fig. 4-24(a). It consists of one two-input
+exclusive-OR gate and one two-input equivalence gate. The two gates can be interchanged and
+
+
+                                                       x
+                                                       y
+         x
+                                                                                          C
+         y
+                                                       z
+         z                                      P
+                                                       p
+             (a) 3-bit odd parity generator                (b) 4-bit odd parity checker
+                Figure 4.24    Logic diagrams for parity generation and checking
+132 Chapter 4
+
+
+                                  Table 4-5     Odd-parity check
+
+                               Four-bits received            Parity-error check
+                        x         y         z         P              C
+                        0         0         0         0              1
+                        0         0         0         1              0
+                        0         0         1         0              0
+                        0         0         1         1              1
+                        0         1         0         0              0
+                        0         1         0         1              1
+                        0         1         1         0              1
+                        0         1         1         1              0
+                        1         0         0         0              0
+                        1         0         0         1              1
+                        1         0         1         0              1
+                        1         0         1         1              0
+                        1         1         0         0              1
+                        1         1         0         1              0
+                        1         1         1         0              0
+                        1         1         1         1              1
+
+
+
+still produce the same function, since P is also equal to:
+
+                                          P=xy⊕z
+
+      The three-bit message and the parity bit are transmitted to their destination, where they are
+applied to a parity-checker circuit. An error occurs during transmission if the parity of the four
+bits received is even, since the binary information transmitted was originally odd. The output C
+of the parity checker should be a 1 when an error occurs, i.e., when the number of l’s in the four
+inputs is even. Table 4-5 is the truth table for the odd-parity checker circuit. From it we see that
+the function for C consists of the eight minterms with numerical values having an even number
+of O’s. This corresponds to the map of Fig. 4-22(b); so the function can be expressed with equi-
+valence operators as follows:
+
+                                        C=xyzP
+
+The logic diagram for the parity checker is shown in Fig. 4-24(b) and consists of three two-input
+equivalence gates.
+      It is worth noting that the parity generator can be implemented with the circuit of
+Fig. 4-24(b) if the input P is permanently held at logic-0 and the output is marked P, the advan-
+tage being that the same circuit can be used for both parity generation and checking.
+      It is obvious from the foregoing example that panty generation and checking circuits always
+have an output function that includes half of the minterms whose numerical values have either
+                                                                                Combinational Logic 133
+
+
+an even or odd number of 1’s. As a consequence, they can be implemented with equivalence and/
+or exclusive-OR gates.
+
+REFERENCES
+
+ 1.    Rhyne, V. T., Fundamentals of Digital Systems Design. Englewood Cliffs, N.J.: Prentice-Hall. Inc.,
+       1973.
+ 2.    Peatman, J. P., The Design of Digital Systems. New York: McGraw-Hill Book Co., 1972.
+ 3.    Nagle, H. T. Jr., B. D. Carrol, and J. D. Irwin, An Introduction to Computer Logic. Englewood Cliffs,
+       N. J.: Prentice-Hall. Inc., 1975.
+ 4.    Hill, F. J., and G. R. Peterson, Introduction to Switching Theory and Logical Design, 2nd. ed. New
+       York: John Wiley & Sons. Inc. 1974.
+ 5.    Maiey, G. A., and J. Earle, The Logic Design of Transistor Digital Computers. Englewood Cliffs, N.
+       J.: Prentice-Hall. Inc., 1963.
+ 6.    Friedman, A. D., and P. R. Menon, Theory and Design of Switching Circuits. Woodland Hills, Calif.:
+       Computer Science Press. Inc., 1975.
+
+PROBLEMS
+
+4-1    A combinational circuit has four inputs and one output. The output is equal to 1 when (1) all the
+       inputs are equal to 1 or (2) none of the inputs are equal to 1 or (3) an odd number of inputs are equal
+       to I.
+       (a) Obtain the truth table.
+       (b) Find the simplified output function in sum of products.
+       (c) Find the simplified output function in product of sums.
+       (d) Draw the two logic diagrams.
+4-2.   Design a combinational circuit that accepts a three-bit number and generates an output binary num-
+       ber equal to the square of the input number.
+4-3.   It is necessary to multiply two binary numbers, each two bits long, in order to form their product in
+       binary. Let the two numbers be represented by a1, a0 and b1, b0, where subscript 0 denotes the least
+       significant bit.
+       (a) Determine the number of output lines required.
+       (b) Find the simplified Boolean expressions for each output.
+4-4.   Repeat problem 4-3 to form the sum (instead of the product) of the two binary numbers.
+4-5.   Design a combinational circuit with four input lines that represent a decimal digit in BCD and four
+       output lines that generate the 9’s complement of the input digit.
+4-6.   Design a combinational circuit whose input is a four-bit number and whose output is the 2’s comple-
+       ment of the input number.
+4-7.   Design a combinational circuit that multiplies by 5 an input decimal digit represented in BCD. The
+       output is also in BCD. Show that the outputs can be obtained from the input lines without using any
+       logic gates.
+4-8.   Design a combinational circuit that detects an error in the representation of a decimal digit in BCD.
+       In other words, obtain a logic diagram whose output is logic-1 when the inputs contain an unused
+       combination in the code.
+134 Chapter 4
+
+
+4-9.   Implement a full-subtractor with two half-subtractors and an OR gate.
+4-10. A BCD-to-seven-segment decoder is a combinational circuit that accepts a decimal digit in BCD
+      and generates the appropriate outputs for selection of segments in a display indicator used for dis-
+      playing the decimal digit. The seven outputs of the decoder (a, b, c, d, e, f, g) select the corresponding
+      segments in the display as shown in Fig. P4-14(a). The numeric designation chosen to repre-
+      sent the decimal digit is shown in Fig. P4-14(b). Design the BCD-to-seven-segment decoder
+      circuit.
+            a
+
+        f         b                b
+            g                      c
+
+       e          c
+            d
+
+       (a) Segment designation                (b) Numerical designation for display
+                                                Figure P4.14
+
+                  A
+                                                                                          F2
+                  B
+
+
+
+
+                  C
+
+
+
+
+                                                                                          F1
+
+                                                Figure P4.15
+
+4-11. Analyze the two-output combinational circuits shown in Fig. P4-15. Obtain the Boolean functions
+      for the two outputs and explain the circuit operation.
+4-12. Derive the truth table of the circuit shown in Fig, P4-15.
+4-13. Using the block diagram method, convert the logic diagram of Fig. 4-8 to a NAND implementation.
+4-14. Repeat problem 4-15 for NOR implementation.
+4-15. Obtain the NAND logic diagram of a full-adder from the Boolean functions:
+                                               C = x y + xz + yz
+                                               S = C′(x + y + z) + x yz
+4-16. Determine the Boolean function for the output F of the circuit in Fig. P4-20. Obtain an equivalent
+      circuit with fewer NOR gates.
+                                                                              Combinational Logic 135
+
+
+                       A’
+                       B’
+                       C
+
+
+                                                                                              F
+
+
+                       A
+                       B’
+
+                       B’
+                                               Figure P4-20
+4-17. Determine the output Boolean functions of the circuits in Fig, F4-21.
+4-18. Obtain the truth table for the circuits in Fig. P4-21.
+4-19. Obtain the equivalent AND-OR logic diagram of Fig. P4-21(a).
+4-20. Obtain the equivalent AND-OR logic diagram of Fig P4-21(b).
+4-21. Obtain the logic diagram of a two-input equivalence function using (a) AND, OR, and NOT gates;
+      (b) NOR gates; and (c) NAND gates.
+4-22. Show that the circuit in Fig. 4-21(b) is an exclusive-OR.
+4-23. Show that A  B  C  D = ∑(0, 3, 5, 6, 9, 10, 12, 15).
+4-24. Design a combinational circuit that converts a four-bit reflected-code number (Table 1-4) to a four-
+      bit binary number. Implement the circuit with exclusive-OR gates.
+4-25. Design a combinational circuit to check for even parity of four bits. A logic-1 output is required
+      when the four bits do not constitute an even parity.
+
+
+                   z
+
+
+
+                                                                                     F1
+                   x
+                   y
+
+
+
+
+                                                                                     F2
+                                                     (a)
+
+
+
+                 A
+                                                                                          F
+                 B
+
+
+                 C
+                                                     (b)
+                                               Figure P4-21
+136 Chapter 4
+
+
+4-26. Implement the four Boolean functions listed using three half-adder circuits (Fig. 4-2e).
+                                         D=A⊕B⊕C
+                                         E = A′BC + AB′C
+                                         F = ABC′ + (A′ + B′)C
+                                         G = ABC
+4.27. Design a combinational circuit which accepts a two-bit number and generates an output binary nu-
+      mber equal to the cube of the input number.
+4.28. Implement a combinational circuit which convert four bit excess 3 code to four bit BCD code.
+4.29. Implement full adder with the help of (a) NAND gates (b) NOR gates.
+4.30. Design a combinational circuit which convert BCD number to its corresponding 7 bit ASCII bit.
+      Implement your circuit with NAND gates only.
+4.31. What are universal gates? Why are they called so?
+4.32. Write short notes on
+      (a)   Parity generator and checker
+      (b) Realization of full-subtractor with the help of full-adder
+      (c)   Multilevel realization of gates.
+      (d) Equivalence functions
+4.33. Covert Excess 3 code to Biquinary (5043210).
+4.34. Implement following Boolean function using exclusive or and AND gates
+
+                                     F = ABCD + A′B′C′D′ + ABC′D′ + A′B′CD
+
