@@ -4076,3 +4076,42 @@ Seat 1.2 'The Particulate Nature of Matter' re-authored from the banked brief (d
 - **fm-5-1-bazaar-counter.webp** — AI-generated, z-ai image CLI, 1344x768 → webp q88 (207 KB), public/figures/foundation-mathematics/. Lane style slot 1: "hand-drawn ink sketch with warm watercolor wash". Accepted prompt: "Hand-drawn ink sketch with warm watercolor wash of an old Indian bazaar shop counter: a brass beam balance scale weighing colorful spices on one pan, a cloth tailor tape draped over a bolt of folded fabric, neat stacks of small coins beside a closed ledger book, wooden counter planks, warm amber, burnt orange and teal watercolor washes on cream paper, loose expressive ink linework, soft market morning light; no text, no letters, no numbers, no words, no labels". Generation date 2026-12-05. Verdict: PASS 5/5 FIRST ATTEMPT (no watermark; no text — the fabric motifs read as pattern, not lettering; scene correct: beam balance = the mass arena, folded cloth = the length arena, coin stack = the money arena, the lesson's three application worlds on one counter; whole-image ink-sketch + watercolor wash; clean composition, nothing content-critical clipped).
 - Embed: kind:'image' block after the money/length/mass opening para and before the zero-filling-trap callout; alt describes the scene; caption ties each counter object to its decimal column (balance → thousandths via 2750 g = 2.750 kg, cloth → tenths via 9 cm 8 mm = 9.8 cm, coins → hundredths via ₹8.05); no text baked into the raster (section 3.3 law).
 - One generation only; no rejects, no internet sourcing this run.
+
+## HSS RUN 8 note (2026-12-04, the 22:35 IST fire) — hss-wh-web-ground-ch05
+
+Reference ground (books AND internet both, amendment 9): (1) Alfred W. Crosby, *The
+Columbian Exchange: Biological and Cultural Consequences of 1492* (1972) — the term's
+coining book, the wh502 anchor (via the Wikipedia Columbian_exchange record: 'the term
+was coined by American historian Alfred W. Crosby in his 1972 book'); (2) NCERT
+*Themes in World History* (class XI, the 'Confrontation of Cultures' encounter
+register) — the survey-carried real book; (3) Strayer & Nelson, *Ways of the World*
+Vol 2 chs 14-15 — the Colombian-exchange/Atlantic-slavery registers (survey-carried);
+(4) the AP World History: Modern Unit 4 'Transoceanic Interconnections' register (the
+chapter title's source, survey line 290). Live-web records fetched this run (all
+Wikipedia unless noted): Treaty_of_Tordesillas (signed 7 June 1494, 370 leagues ≈
+2,100 km west of Cape Verde, Alexander VI's bull modified, ratified by both crowns in
+1494, Cabral lands Brazil 1500); Potosí (founded 1 April 1545 after Diego Huallpa's
+discovery; Cerro Rico the world's largest silver deposit; ≥131,000 residents by 1603 —
+6,000 Europeans + 5,000 Africans + 120,000 native Andeans, second city of the world
+after London; patio process invented 1554; ~60% of all silver mined globally in the
+second half of the 16th century); Columbian_exchange (80-95% Indigenous reduction;
+smallpox killed ~40% of Tenochtitlan's 200,000 in 1520; potato 12-25% of Afro-Eurasian
+population growth 1700-1900 and 47% of its urbanization increase; syphilis the return
+leg); Manila_galleon (1565-1815 = 250 years; Urdaneta's 1565 return route; Manila →
+Acapulco ~129 days eastward; 1,700-2,000-ton ships; 108 galleons, 26 captured or sunk;
+20 Philippine wrecks 1576-1798; silk and porcelain for silver; the Ming silver
+standard); Atlantic_slave_trade (~12.75M embarked, up to 2M died at sea, ~10.75M
+disembarked; first Portuguese voyages 1440s/1441). Voyage registers: Britannica Vasco
+da Gama (Lisbon 8 July 1497, four vessels, two of ~120 tons); Mariners' Museum (the
+23-day Malindi→Calicut run, Calicut 20 May 1498); Voyages_of_Christopher_Columbus
+(Palos 3 Aug 1492; the Santa María a carrack owned by Juan de la Cosa; Niña/Pinta
+caravels; Gomera 6 Sept; landfall 12 Oct at Guanahani/San Salvador; Santa María
+wrecked 25 Dec; 39 men at La Navidad; Gould's crew list 87 certain); Britannica
+Columbus first voyage (≥1,140,000 maravedís); Magellan_expedition + National
+Geographic/History.com (20 Sept 1519; Trinidad/San Antonio/Concepción/Victoria/
+Santiago; ~237-270 men; Mactan April 1521; Victoria + 18 survivors, 6 Sept 1522).
+Every ARITHMETIC fact brute-forced in scripts/pin_check_wh5.py (73/73). STUDY-NEVER-
+REPRODUCE absolute: every roster, figure, Illustration, quiz item and exercise is OUR
+OWN. The seats are all-SVG this run (the three-instrument law's per-concept choice;
+the sandbox image path returned 401 and a dangling raster src would break the
+imgs-broken gate).

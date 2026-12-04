@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-04 22:09:31 (Asia/Kolkata)",
+  "generated": "2026-12-04 23:56:49 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -39111,16 +39111,208 @@
             "slug": "transoceanic-interconnections",
             "title": "Transoceanic Interconnections",
             "summary": "The European voyages: the Portuguese around Africa, Columbus west, Magellan’s circumnavigation, the trading-post empire that followed; the Columbian exchange as the world’s biggest biological event (crops, animals, diseases and their demographic earthquakes); the Atlantic system’s beginning with the plantation complex and the rise of the slave trade; and the first global silver economy threading Mexico to Ming China.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "in-progress",
+            "lessonsWritten": 3,
             "plannedLessons": [
-              "The Voyages and Their Instruments",
-              "The Columbian Exchange",
-              "The Atlantic System Begins",
               "The First Global Silver Economy"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "wh-voyages-and-their-instruments",
+                "number": "5.1",
+                "title": "The Voyages and Their Instruments",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7677,
+                "readMins": 38,
+                "concepts": [
+                  "the volta do mar",
+                  "the Portuguese lane",
+                  "the Atlantic crossing",
+                  "the navigation kit",
+                  "the Tordesillas meridian",
+                  "the circumnavigation",
+                  "latitude found, longitude lost",
+                  "the lanes ch.5 prices"
+                ],
+                "objectives": [
+                  "Recompute the Portuguese lane: Ceuta 1415 to Calicut 1498 = 83 years, Dias’s Cape in 1488, the Dias decade 1498 − 1488 = 10, da Gama’s South Atlantic volta and the 1-year passage",
+                  "Recompute the Spanish lane: Columbus’s 1492 fleet of three ships led by the 26 m Santa Maria, the 70-day crossing (28 + 30 + 12), and the trades-out-westerlies-home wind circuit",
+                  "Assemble the navigation kit: caravel against nau, compass and astrolabe, dead reckoning and its drift, chart and rutter — and the empty corner, longitude",
+                  "Price the partition: Tordesillas 1494 (1494 − 1492 = 2) at 370 leagues west of Cape Verde, Portugal east and Spain west, with Cabral’s 1500 accident on the line’s far edge",
+                  "Price the proof: the circumnavigation 1519 to 1522 — 3 years, 5 ships out, 1 home, 4 lost, the captain killed at Mactan in 1521, 18 survivors closing the circuit",
+                  "Carry the hand-off forward: 1498 as 6 years after 1492 and 65 years after 1433, inside the 300-year chapter frame against the 250-year AP window"
+                ],
+                "prerequisites": [
+                  "wh-land-and-sea-route-comparison"
+                ],
+                "sources": [
+                  "wh-web-voyages",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 17,
+                  "figure": 4,
+                  "callout": 5,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "wh-columbian-exchange",
+                "number": "5.2",
+                "title": "The Columbian Exchange",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7919,
+                "readMins": 40,
+                "concepts": [
+                  "Crosby’s term",
+                  "the two cargo lists",
+                  "the smallpox catastrophe",
+                  "the demographic earthquake",
+                  "syphilis the return leg",
+                  "the potato dividend",
+                  "the maize dividend",
+                  "the exchange as the world’s biggest biological event"
+                ],
+                "objectives": [
+                  "State the term gap: Crosby coined the Columbian exchange in 1972, 480 years after the 1492 landfall",
+                  "Recite the two cargo lists: west to east, maize, potato, cassava, tomato, cacao, peanut, tobacco, turkey; east to west, wheat, sugarcane, rice, coffee, cattle, pigs, sheep, goats, horse, donkey, chicken",
+                  "Compute the disease toll: 0.40 × 200,000 = 80,000 dead in Tenochtitlan in 1520, the year before the city fell, 29 years after the landfall",
+                  "Quote the demographic earthquake honestly: an 80 to 95 percent Indigenous reduction, with about 90 percent reached within 150 years of 1492",
+                  "Price the dividends: the potato credited with 12 to 25 percent of Afro-Eurasian growth from 1700 to 1900 and 47 percent of the urbanization increase",
+                  "Judge the exchange whole: it enriched the Old World, devastated the New, and repopulated the Americas — the bridge to the Atlantic system"
+                ],
+                "prerequisites": [
+                  "wh-voyages-and-their-instruments"
+                ],
+                "sources": [
+                  "wh-web-exchange",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 26,
+                  "callout": 5,
+                  "figure": 4,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "wh-atlantic-system-begins",
+                "number": "5.3",
+                "title": "The Atlantic System Begins",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6615,
+                "readMins": 33,
+                "concepts": [
+                  "the first slaving voyages",
+                  "sugar the engine",
+                  "the plantation complex",
+                  "the triangle route",
+                  "the Middle Passage",
+                  "Brazil the biggest customer",
+                  "the system’s institutions",
+                  "the demographic remaking of the Atlantic"
+                ],
+                "objectives": [
+                  "Date the system’s start: the first recorded slaving cargo sailed in 1441, inside the 1440s window (1440 ≤ 1441 ≤ 1449), 51 years before Columbus (1492 − 1441 = 51)",
+                  "Explain why sugar paid: the calorie-to-price ratio, the mill’s capital demands and the planter-credit network behind the plantation complex",
+                  "Trace the diffusion chain Madeira → São Tomé → Brazil (from the 1530s) → the Caribbean, the rehearsal stage that scaled into the plantation system",
+                  "Recompute the Middle Passage funnel: 12.75 million embarked, up to 2.0 million died at sea, about 10.75 million disembarked (12.75 − 10.75 = 2.0), about 84.3 per cent surviving",
+                  "Locate the system’s people: Brazil the largest single customer, close to half of those who disembarked; the Caribbean the second pole; Spanish America the smallest of the three",
+                  "Assemble the system’s institutions — factory posts, asiento contracts, plantation codes, insurance and credit chains — and carry the story to 5.4’s silver door"
+                ],
+                "prerequisites": [
+                  "wh-voyages-and-their-instruments",
+                  "wh-columbian-exchange"
+                ],
+                "sources": [
+                  "wh-web-atlantic",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 20,
+                  "callout": 5,
+                  "figure": 4,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
+            ],
+            "words": 22211
           },
           {
             "number": 6,
@@ -39148,8 +39340,7 @@
               "Why Britain First: the Engines",
               "The Factory World and Its Cities",
               "Capitalism, Socialism and the Century’s Debate",
-              "The Industrial-Military Engine",
-              "Chapter XII. The Thirteenth Century"
+              "The Industrial-Military Engine"
             ],
             "lessons": [],
             "words": 0
@@ -64976,14 +65167,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 569,
-      "totalLines": 368140,
+      "srcFilesTracked": 570,
+      "totalLines": 369657,
       "byArea": {
         "src/app (routes, pages)": 2659,
         "other": 17538,
         "src/components/library (reader platform)": 6630,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 323516,
+        "src/data/library (content model + books)": 325033,
         "src/hooks": 214,
         "src/lib": 12138
       },
@@ -65211,12 +65402,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -119950,6 +120503,169 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "9028c1eec616f063c815bfc3c792dc64a4c61b81",
+      "short": "9028c1e",
+      "date": "2026-12-04 16:26",
+      "message": "svg-audit: toolkit + report refresh (state/ gitignored)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 9,
+      "files": [
+        {
+          "path": "download/svg-audit-report.md",
+          "add": 2,
+          "del": 9
+        }
+      ]
+    },
+    {
+      "sha": "b2c32334f54199e5850ddcbc9f51e4c24ed6c990",
+      "short": "b2c3233",
+      "date": "2026-12-04 16:40",
+      "message": "figures lane: run 18 — fm-decimal-places-and-the-point (5.1) enriched: Pass A 2/2 body re-audited DOM 0 + VLM light+dark PASS (ninth clean Pass A); Pass B raster added FIRST-ATTEMPT 5/5 (fm-5-1-bazaar-counter.webp, ink sketch + warm watercolor wash slot 1: beam balance/cloth/coins = mass/length/money arenas, SOURCE_LOG run-18); Pass C +6 solution SVGs (place-value drop board, hundredths grids 205, re-cut arrows, thousandths order line 99<100<210<350<400, aligned comparison boards, atom-test decision flow) 42/42 value+key checks; ACCURACY CATCH: quiz q4 key answer:1 scored 0.05 correct (0-based scoring) — fixed to answer:0 (0.5=0.50), re-pinned, E2E 5/5 GREEN; gates tsc ch-05 clean (6144MB heap)/lint 0/pack PASS ×2/route 200/KaTeX 0/DOM 0×8/E2E clean; pointer -> fm-decimals-and-fractions-two-ways (5.2) cursor 2",
+      "filesChanged": 10,
+      "insertions": 8746,
+      "deletions": 28,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 26,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 119,
+          "del": 7
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 8269,
+          "del": 9
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-5-1-bazaar-counter.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-05.ts",
+          "add": 296,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "0b5ae6e82715e561483e9aa14321b335a98ed97a",
+      "short": "0b5ae6e",
+      "date": "2026-12-04 18:25",
+      "message": "HSS RUN 8: world-history ch.5 'Transoceanic Interconnections' OPEN 3 of 4 — wh501 'The Voyages and Their Instruments' (57/57, 7,677w), wh502 'The Columbian Exchange' (57/57, 7,919w), wh503 'The Atlantic System Begins' (55/55, 6,615w) authored solo from the banked staged specs (degraded-gateway law: three empty waves died, solo landed; 16:35 fire's gateway death + a mid-run sandbox recycle rebuilt the bank from context), staged saves each; assemble_hss5.py (the OPEN-shape assembler, shipped-file guard kept, cross-part const-collision rename pass, the ch.7 Drive-TOC leak 'Chapter XII. The Thirteenth Century' trimmed at the swap); verify-wh-ch05 201/201 ALL GREEN (three sections + the OPEN 3-of-4 Z census incl. the leak-lines-gone asserts); pins 73/73 pre-prose; gates: tsc lane src 0 new, eslint 0 touched, bun install restored the recycled toolchain, lib:pack v64 393 written (+3), lib:check PASS, dev server routes 200 x3 (KaTeX/raw-$ browser probes + e2e battery + VLM sweep = the close fire's DEBT-FIRST RIDERS per the CS RUN 24 precedent); wh504 'The First Global Silver Economy' rides the next fire per the 35-minute law (spec-wh504.md is its resume contract); reference ground: Crosby 1972 + NCERT Themes + Strayer & Nelson Vol 2 chs 14-15 + AP Unit 4 + 5 live-web records (SOURCE_LOG hss-wh-web-ground-ch05)",
+      "filesChanged": 15,
+      "insertions": 4681,
+      "deletions": 24,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/_ch05_summary.txt",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/part-wh501.ts",
+          "add": 544,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/part-wh502.ts",
+          "add": 471,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/part-wh503.ts",
+          "add": 470,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/spec-wh502.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/spec-wh503.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/spec-wh504.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/v-wh501.ts",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/v-wh502.ts",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/v-wh503.ts",
+          "add": 156,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hss5.py",
+          "add": 407,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-wh-ch05.ts",
+          "add": 578,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/book.ts",
+          "add": 11,
+          "del": 24
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-05.ts",
+          "add": 1529,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -119957,27 +120673,27 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 86,
-    "chaptersInProgress": 0,
-    "lessonsWritten": 390,
-    "wordsAuthored": 2828247,
-    "termsDefined": 3534,
-    "quizItems": 1950,
-    "exerciseQuestions": 5080,
+    "chaptersInProgress": 1,
+    "lessonsWritten": 393,
+    "wordsAuthored": 2850458,
+    "termsDefined": 3565,
+    "quizItems": 1965,
+    "exerciseQuestions": 5125,
     "blockTotals": {
-      "para": 8258,
-      "callout": 2753,
-      "heading": 2719,
+      "para": 8321,
+      "callout": 2768,
+      "heading": 2734,
       "list": 410,
-      "terms": 474,
+      "terms": 477,
       "image": 45,
       "equation": 651,
-      "figure": 1260,
+      "figure": 1272,
       "derivation": 815,
       "table": 759,
-      "example": 1987,
-      "quiz": 390,
-      "exercises": 390,
-      "formula": 1530,
+      "example": 1990,
+      "quiz": 393,
+      "exercises": 393,
+      "formula": 1546,
       "algorithm": 77
     }
   }
