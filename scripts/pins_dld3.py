@@ -281,7 +281,7 @@ check_sop("octet {2,3,6,7,10,11,14,15} = z", {2, 3, 6, 7, 10, 11, 14, 15}, 4, [{
 check_sop("corner quad {0,2,8,10} = y'w'", {0, 2, 8, 10}, 4, [{1: 0, 3: 0}])
 fE = [{2: 1}, {1: 0, 3: 0}]
 check_sop("E = z + y'w'", msE, 4, fE)
-P("   m0's pairs: {0,2}=x'y'w' and {0,8}=yz'w' — BOTH subsumed by the corner quad y'w'")
+P("   m0's pairs: {0,2}=x'y'w' and {0,8}=y'z'w' — BOTH subsumed by the corner quad y'w'")
 P("   m0 and m8 each lie in exactly ONE prime implicant (the corner quad) -> y'w' ESSENTIAL")
 P("   the naive reading (pair m0-m2 AND pair m8-m10 separately) costs x'y'w'+xy'w' = 6 literals vs 2")
 
@@ -434,7 +434,7 @@ for m in range(10):
 P(f"OK   BCD F = B3 + B2B1 + B2B0 on all ten digits 0..9: {okB}")
 vals = {m: eval_sop(fB, bits(m, 4)) for m in range(10, 16)}
 P("   the chosen form on the dc rows 10..15:", vals)
-P("   -> d(12,13,14,15) were SPENT as 1s (covered); d(10,11) spent as 0s (left uncovered)")
+P("   -> all six dc cells are SPENT as 1s by the 5-literal minimum: the B3 octet {8..15} covers d(10,11,12) too; the quads spend d(13,14,15); no dc cell is spent as a 0 in this form (the 9-literal pure form is what refusing them yields)")
 c_pure = [{0: 0, 1: 1, 3: 1}, {0: 0, 1: 1, 2: 1}, {0: 1, 1: 0, 2: 0}]  # x'yw + x'yz + xy'z'
 okP = True
 for m in range(16):

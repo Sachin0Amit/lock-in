@@ -1,11 +1,15 @@
 import type { Block } from '../../../src/data/library/types'
 
-// part-dld3R-b.ts — CS RUN 21 swarm, seat 3.R 'Unit 3 Completion Review', chunk b.
+// part-dld3R-b.ts — seat 3.R 'Unit 3 Completion Review', chunk b (RUN 22 audit-repair).
 // MIDDLE THIRD: rung two of the skills ladder — the four-variable craft (corners,
 // POS-by-zeros, five-variable layers) with the ladder-panel figure — and rung
 // three, the wiring laws (NAND-NAND, NOR-NOR with Illustration 2 taking H from
-// zeros to NOR-NOR, the AOI ledger, multilevel bubble pushing). Every number is
-// pinned in pins-dld3.txt or derived from it in one step.
+// zeros to NOR-NOR, the AOI ledger, multilevel bubble pushing). RUN 22 repairs:
+// rung four (freedom + QM, Illustration 3) now lives in part c per this seat's
+// mandated layout; the row-6 spot-check in Illustration 2 re-evaluated — (z + w')
+// at 0110 is (1 + 1), not (1 + 0); the pair {0,8} reads y'z'w' (m0 = 0000 and
+// m8 = 1000 share y = 0, z = 0, w = 0). Every number is pinned in pins-dld3.txt
+// or derived from it in one step.
 
 function dld3RLadderSvg(): string {
   const ink = '#1e293b', muted = '#64748b', accent = '#2563eb', accent2 = '#7c3aed', success = '#059669'
@@ -166,7 +170,7 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'para',
-    text: "The second witness turns the corners from a convenience into a necessity. $E = \\Sigma(0,2,3,6,7,8,10,11,14,15)$ again reads an octet $z$ — the two middle columns — plus the same corner quad, so $E = z + y'w'$. But here the census turns dramatic: m0's only pairs are $\\{0,2\\} = x'y'w'$ and $\\{0,8\\} = yz'w'$, and both are subsumed by the corner quad, so $m_0$ and $m_8$ each lie in exactly one prime implicant — $y'w'$ is essential, and no cover may omit it. The naive reading — pairing m0 with m2 and m8 with m10 separately — spends $x'y'w' + xy'w' = 6$ literals to do what the corner quad does in 2. The engine's essential census is the certificate, and the rung's rule follows: when a minterm has exactly one witness, its group is forced.",
+    text: "The second witness turns the corners from a convenience into a necessity. $E = \\Sigma(0,2,3,6,7,8,10,11,14,15)$ again reads an octet $z$ — the two middle columns — plus the same corner quad, so $E = z + y'w'$. But here the census turns dramatic: m0's only pairs are $\\{0,2\\} = x'y'w'$ and $\\{0,8\\} = y'z'w'$, and both are subsumed by the corner quad, so $m_0$ and $m_8$ each lie in exactly one prime implicant — $y'w'$ is essential, and no cover may omit it. The naive reading — pairing m0 with m2 and m8 with m10 separately — spends $x'y'w' + xy'w' = 6$ literals to do what the corner quad does in 2. The engine's essential census is the certificate, and the rung's rule follows: when a minterm has exactly one witness, its group is forced.",
   },
 
   {
@@ -232,7 +236,7 @@ export const blocks3Rb: Block[] = [
       "Check the price both ways before wiring: the POS costs 2 sums × 2 literals = 4, while the engine's brute-force minimum SOP of the ones is $yw' + yz + xw' + xz$ — four terms, 8 literals. The POS wins this function.",
       "Now, re-wire the winner: an OR-AND diagram — two OR gates feeding one AND — converts gate for gate to NOR-NOR by complementing every gate output while pushing bubbles inward; every bubble pairs, and the logic still reads OR-AND on the diagram.",
       "So, the net: $\\mathrm{NOR}(x, y)$ and $\\mathrm{NOR}(z, w')$ at the inputs, their outputs feeding an output NOR — $\\big((x+y)' + (z+w')'\\big)' = (x+y)(z+w')$ exactly — with one inverter (itself a NOR wired as NOT) manufacturing $w'$: three 2-input NORs plus the inverter in total.",
-      "Check at row 6, $xyzw = 0110$: the formula gives $(0+1)(1+0) = 1$ — minterm 6 is a 1 as promised; and at row 1, $xyzw = 0001$: $(0+0)(0+0) = 0$ — the zero list holds.",
+      "Check at row 6, $xyzw = 0110$: the formula gives $(0+1)(1+1) = 1$ — minterm 6 is a 1 as promised; and at row 1, $xyzw = 0001$: $(0+0)(0+0) = 0$ — the zero list holds.",
       "Hence H closes the chain: zeros $\\to x'y' + z'w \\to (x+y)(z+w') \\to$ three NORs and an inverter — 3.2's POS winner is 3.3's NOR-NOR customer, exactly as the connections table promises.",
     ],
     answer: "$H = (x + y)(z + w')$ — POS 4 literals against the SOP's 8, wired as three 2-input NORs plus one inverter for $w'$, engine-verified on all 16 rows.",
@@ -260,72 +264,4 @@ export const blocks3Rb: Block[] = [
     text: "Rung three, certified: given a minimal form, the wiring is mechanical — one bar of De Morgan per level, bubbles paired at every hop, one gate type on the board. What the rung never did was question the form itself: it assumed 3.1 and 3.2 had already minimized. Rung four breaks that assumption — freedom changes what minimal means, and the algorithm guarantees the search finds it.",
   },
 
-  { kind: 'heading', text: 'Rung Four: Freedom and the Algorithm' },
-
-  {
-    kind: 'para',
-    text: "Every specification this unit had processed was complete — every input combination promised an output — until the BCD digit walked in. A decimal digit encoded as $B_3B_2B_1B_0$ uses only the ten cells 0–9; the six combinations 10–15 can never occur, so the specification is silent there, and silence is freedom: the designer may answer 0 or 1 in each forbidden cell, whichever buys the cheaper circuit. Seat 1.6's code census — BCD, excess-3, 2421 — becomes, in this unit, a catalog of freedom maps: each code forbids six combinations, and each forbids different ones. The designer therefore reads the code before reading the function.",
-  },
-
-  {
-    kind: 'para',
-    text: "The flagship prices the freedom precisely. The greater-than-4 detector — $F = 1$ for the digits 5, 6, 7, 8, 9 — minimized without the don't-cares yields the pure SOP $x'yw + x'yz + xy'z'$, engine-verified equal to $\\Sigma(5,6,7,8,9)$ at three terms of three literals, 9 in all. Spend the six X cells where groups grow and the answer collapses to $B_3 + B_2B_1 + B_2B_0$ — five literals, 1 + 2 + 2 — engine-verified on all ten digits 0 through 9. The chosen form reads 1 on all six dc rows: the $B_3$ octet sweeps the whole forbidden band, while the $B_2B_1$ and $B_2B_0$ quads lean on the cells 13, 14 and 15. Four literals saved — 9 down to 5 — for the price of reading the code.",
-  },
-
-  {
-    kind: 'table',
-    caption: "The never-occur census of the three decimal codes, engine-counted — each code plants a different freedom map, so the don't-cares are a property of the code, not of the function.",
-    head: ['code', 'valid digit cells', 'never-occur (the dc set)', 'size'],
-    rows: [
-      ['BCD (8421)', '0–9', '{10, 11, 12, 13, 14, 15}', '6 combos'],
-      ['excess-3', '3–12', '{0, 1, 2, 13, 14, 15}', '6 combos'],
-      ['2421', '0–4 and 11–15', '{5, 6, 7, 8, 9, 10}', '6 combos'],
-    ],
-  },
-
-  {
-    kind: 'para',
-    text: "The discipline that keeps freedom honest is one sentence: an X may join any group or none, but a group may never require a cell the specification forbids — spend a don't-care, never force one. A cover that includes a dc cell is choosing that cell's answer; a design that needed a dc cell to reach a real 1 would be an error, because the forbidden input never arrives to deliver it. In the detector, the $B_3$ group spends cells 10–15 as 1s by choice — the function is merely allowed to answer 1 there — while the ten real digits remain the only obligations. The chart method below makes the same distinction structural: dc columns are drawn apart, because they are never cover obligations.",
-  },
-
-  {
-    kind: 'para',
-    text: "The tabulation method — Quine's combine loop of 1952 and McCluskey's chart of 1956 — is the map's algorithmic twin: stage one generates every prime implicant by systematic combination, stage two selects a minimum cover by chart bookkeeping. Run 1 proved the kinship on the unit's own flagship: $F = \\Sigma(0,1,2,5,6,7)$ sorts into 1-count groups — zero ones: 000; one one: 001, 010; two ones: 101, 110; three ones: 111 — and the combine loop produces exactly the map's six pairs, $x'y'$, $x'z'$, $y'z$, $yz'$, $xz$, $xy$, with no second-level combines, so all six are prime. The chart then reproduces the tie: every minterm column carries exactly two X's, no essential exists, and the engine's minimum covers are the same two three-pair selections the map found — $\\{x'y', yz', xz\\}$ and $\\{x'z', y'z, xy\\}$, six literals either way. The cyclic map and the cyclic chart are one object in two notations.",
-  },
-
-  {
-    kind: 'algorithm',
-    title: 'The tabulation method — two stages, one algorithm',
-    lines: [
-      { code: 'STAGE I — sort the 1s (plus any spent X cells) into groups by 1-count', note: 'only groups in adjacent counts can differ by one bit, so the sort prunes the search' },
-      { code: 'combine each cross-group pair differing in one bit; tick both parents', note: 'the combined term inherits a dash where the bit differed — one literal has dropped' },
-      { code: 'recurse on the combined lists until nothing combines', note: 'second-level combines build quads, then octets — the map does this by eye' },
-      { code: 'collect every un-ticked term: these are the prime implicants', note: 'a term nobody absorbed is maximal — prime by construction' },
-      { code: 'STAGE II — chart: rows = PIs, columns = the real 1s only', note: "dc columns are drawn apart; a don't-care is never a cover obligation" },
-      { code: 'mark X wherever a PI covers a column', note: 'the chart is a set-cover matrix in disguise' },
-      { code: 'every single-X column makes its PI essential — take all essentials', note: 'Run 2 found six single-X columns; Run 1 found none' },
-      { code: 'cover any remaining columns with the fewest PIs; ties may remain', note: "Run 1's tie: two 6-literal covers — the cyclic chart" },
-    ],
-    note: "The map does stage I by eye and stage II by instinct; the algorithm does both by bookkeeping, which is why it scales past the eye's ceiling. Run 1 reproduces the cyclic flagship exactly; Run 2 forces a unique cover.",
-  },
-
-  {
-    kind: 'example',
-    title: "Illustration 3. Spend d(11) and watch the octet appear — Run 2's y' story",
-    steps: [
-      "Take Run 2's specification: $F = \\Sigma(0,1,2,3,4,6,8,9,10,14) + d(11)$ — ten real 1s and one free cell, the exercise-scale witness of seat 3.4.",
-      "So, run stage I: the 1-count groups combine into 17 first-level pairs, those into 8 second-level quads — among them $x'y' = \\{0,1,2,3\\}$, $xy' = \\{8,9,10,11\\}$, $x'w' = \\{0,2,4,6\\}$ and $zw' = \\{2,6,10,14\\}$ — and the ladder ends in one octet.",
-      "Now, the dc question: cell 11 (1011) is a don't-care, and spending it as a 1 makes the quads $x'y'$ and $xy'$ differ only in $x$ — so they merge into the octet $y' = \\{0,1,2,3,8,9,10,11\\}$, dropping $x$ and $x'$ together.",
-      "Check the counterfactual: without d(11) — or spending it as a 0 — cell 11 is dead, $xy'$ collapses back to $\\{8,9,10\\}$, the octet $y'$ cannot exist, and the chart loses its strongest row.",
-      "So, three terms survive uncombined: $x'w'$ covering $\\{0,2,4,6\\}$, $zw'$ covering $\\{2,6,10,14\\}$, and $y'$ covering $\\{0,1,2,3,8,9,10,11\\}$ — stage I done, all three engine-pinned.",
-      "Now, stage II: chart the ten real 1s with the dc column drawn apart, and hunt single-X columns — m1, m3, m8 and m9 are reached only by $y'$; m4 only by $x'w'$; m14 only by $zw'$.",
-      "Hence all three prime implicants are essential, and the essentials alone cover every real 1: the minimum cover $x'w' + zw' + y'$ is forced at 5 literals, engine-verified on all 16 rows — one spent X bought an octet and a forced answer.",
-    ],
-    answer: "Spending d(11) as a 1 lets $x'y'$ and $xy'$ merge into the octet $y'$; the three PIs $x'w'$, $zw'$, $y'$ are all essential, and the forced cover $x'w' + zw' + y'$ costs 5 literals.",
-  },
-
-  {
-    kind: 'para',
-    text: "Why bother, when the map already works? Because the combine loop is mechanical — sort, pair, tick — and the chart is a set-cover computation, so a computer runs the method past ten variables, where maps die at five or six. The honest costs: the prime-implicant set itself can grow exponentially in the worst case, which is why industrial synthesis tools extend the method with heuristic simplifiers rather than enumerating blindly. And the examination floor stays human: GATE's Digital Logic section asks the three- and four-variable cases by hand, which is exactly the scale this unit's witnesses live at.",
-  },
 ]

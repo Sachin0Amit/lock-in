@@ -155,32 +155,8 @@ export function dld32PosTwinSvg(): string {
   return s
 }
 
-/** BODY FIGURE 3 — the five-variable witness K2: two layers, mirror merge. */
-export function dld32LayersSvg(): string {
-  const layer0 = [0, 3, 4, 7, 8, 12]
-  const layer1 = [16, 20, 24, 28]
-  let s = `<svg viewBox="0 0 500 348" role="img" aria-label="The five-variable map for K2 drawn as two sixteen-cell layers: the z-prime w-prime column quad is shaded on both layers and joined by a mirror arrow, the pair 3-7 is outlined only on layer A equals 0, and its mirror cells 19 and 23 are zeros marked in red." xmlns="http://www.w3.org/2000/svg">`
-  s += `<g font-family="ui-sans-serif, system-ui, sans-serif">`
-  s += `<defs><marker id="dld32lb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker></defs>`
-  s += `<text x="16" y="26" font-size="13" font-weight="700" fill="#1e293b">Five variables, two layers — K2 = Σ(0,3,4,7,8,12,16,20,24,28)</text>`
-  s += `<text x="144" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">layer A = 0</text>`
-  s += `<text x="380" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">layer A = 1</text>`
-  s += dld32SmallMapSvgInner(64, 0, layer0, 1, true, true, true)
-  s += dld32SmallMapSvgInner(300, 16, layer1, 1, false, true, false, [19, 23])
-  s += `<rect x="67" y="99" width="34" height="154" rx="5" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2"/>`
-  s += `<rect x="303" y="99" width="34" height="154" rx="5" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2"/>`
-  s += `<rect x="147" y="99" width="34" height="74" rx="5" fill="#7c3aed" fill-opacity="0.12" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5"/>`
-  s += `<rect x="383" y="99" width="34" height="74" rx="5" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 4"/>`
-  s += `<line x1="228" y1="168" x2="296" y2="168" stroke="#2563eb" stroke-width="1.6" marker-start="url(#dld32lb)" marker-end="url(#dld32lb)"/>`
-  s += `<text x="262" y="158" text-anchor="middle" font-size="12" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">mirror</text>`
-  s += `<text x="140" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">pair {3, 7} → A′x′zw</text>`
-  s += `<text x="140" y="298" text-anchor="middle" font-size="12" fill="#64748b">its mirror {19, 23} are 0s — A′ stays</text>`
-  s += `<text x="384" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">mirror quad merges → z′w′</text>`
-  s += `<text x="384" y="298" text-anchor="middle" font-size="12" fill="#64748b">octet of 8 — A drops, 2 literals</text>`
-  s += `<text x="250" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">K2 = z′w′ + A′x′zw — engine-checked on all 32 rows</text>`
-  s += `</g></svg>`
-  return s
-}
+// (the five-variable layer pair is drawn by dld32LayersSvg in part-dld32-c;
+//  the maxterm-reading grid is drawn by dld32MaxtermSvg in part-dld32-c)
 
 /** SOLUTION FIGURE — E on the map: the z octet + the essential corner quad. */
 export function dld32EMapSvg(): string {
@@ -212,29 +188,6 @@ export function dld32EMapSvg(): string {
   s += `<rect x="60" y="389" width="14" height="14" rx="3" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>`
   s += `<text x="82" y="400" font-size="12" fill="#1e293b">cells m0, m8 decide: pairs {0,2} = x′y′w′, {0,8} = y′z′w′ — subsumed</text>`
   s += `<text x="60" y="424" font-size="12" font-weight="700" fill="#1e293b">E = z + y′w′ — 3 literals (naive corner pairs: 6)</text>`
-  s += `</g></svg>`
-  return s
-}
-
-/** SOLUTION FIGURE — the maxterm-reading grid: H's zeros → sum terms. */
-export function dld32MaxtermGridSvg(): string {
-  const zeros = [0, 1, 2, 3, 5, 9, 13]
-  let s = `<svg viewBox="0 0 500 440" role="img" aria-label="The seven zeros of H on a four-variable map: the top-row quad 0,1,2,3 reads the sum term (x plus y) and the middle-column quad 1,5,9,13 reads (z plus w-prime); the reading rule is 0 in the group gives a plain variable, 1 gives a complemented one." xmlns="http://www.w3.org/2000/svg">`
-  s += `<g font-family="ui-sans-serif, system-ui, sans-serif">`
-  s += `<text x="16" y="28" font-size="13" font-weight="700" fill="#1e293b">H′ — the 0s of H: each 0-group becomes one sum term of H</text>`
-  s += dld32BigMapSvgInner(zeros, 'zeros')
-  s += `<rect x="91" y="107" width="218" height="50" rx="6" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="2"/>`
-  s += `<rect x="147" y="107" width="50" height="218" rx="6" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="2"/>`
-  s += `<text x="336" y="120" font-size="13" font-weight="700" fill="#d97706">quad {0,1,2,3}</text>`
-  s += `<text x="336" y="138" font-size="12" fill="#64748b">x = 0, y = 0 throughout</text>`
-  s += `<text x="336" y="156" font-size="12" font-weight="700" fill="#1e293b">x′y′ → (x + y)</text>`
-  s += `<text x="336" y="220" font-size="13" font-weight="700" fill="#d97706">quad {1,5,9,13}</text>`
-  s += `<text x="336" y="238" font-size="12" fill="#64748b">z = 0, w = 1 throughout</text>`
-  s += `<text x="336" y="256" font-size="12" font-weight="700" fill="#1e293b">z′w → (z + w′)</text>`
-  s += `<text x="60" y="352" font-size="12" fill="#1e293b">reading rule: 0 in the group → plain variable; 1 → complemented</text>`
-  s += `<text x="60" y="372" font-size="12" fill="#1e293b">check quad {1,5,9,13}: z is 0 → plain z; w is 1 → w′; sum (z + w′)</text>`
-  s += `<text x="60" y="400" font-size="13" font-weight="700" fill="#1e293b">H′ = x′y′ + z′w → De Morgan → H = (x + y)(z + w′)</text>`
-  s += `<text x="60" y="420" font-size="12" fill="#64748b">POS: 2 × 2 = 4 literals — the engine's best SOP of the 1s costs 8</text>`
   s += `</g></svg>`
   return s
 }
@@ -282,7 +235,7 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Every cell of this map has exactly four neighbours — one per variable. Flip $w$ and you move one column left or right; flip $z$ and you jump two columns, wrapping between the outermost columns 00 and 10; flip $y$ and you move one row; flip $x$ and you jump two rows, wrapping between the top and bottom rows. Walk the census for m0 at the top-left corner: flipping $w$ gives m1, flipping $z$ gives m2, flipping $y$ gives m4, and flipping $x$ gives m8. Those four cells — and not, say, the diagonal neighbours m3 or m5 — are the only cells that can legally pair with m0, because a pair must differ in exactly one bit.",
+    text: "Every cell of this map has exactly four neighbours — one per variable. Flip $w$ and you move one column left or right; flip $z$ and you move between the two columns that share its $w$ bit — one step for the inner pair 01 ↔ 11, a wraparound leap over two columns for the outer pair 00 ↔ 10; flip $y$ and you move one row up or down; flip $x$ and you make the same choice among rows, one step between 01 and 11 and a wraparound leap between 00 and 10. Walk the census for m0 at the top-left corner: flipping $w$ gives m1, flipping $z$ gives m2, flipping $y$ gives m4, and flipping $x$ gives m8. Those four cells — and not, say, the diagonal neighbours m3 or m5 — are the only cells that can legally pair with m0, because a pair must differ in exactly one bit.",
   },
   {
     kind: 'callout',
@@ -292,7 +245,7 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Which shapes are legal groups? Exactly the rectangles of $2^k$ cells — 1, 2, 4, 8 or 16 — read on the torus, where a rectangle may straddle any seam. Lesson 3.1 met all of these on the eight-cell map except the largest: the whole-map group of sixteen cells, which reads as the constant 1. Non-rectangles are never legal — an L-shaped trio of cells, or a diagonal pair — because their cells do not share a constant assignment of the variables that would have to drop. When in doubt, translate the shape back into bits: a legal group is a set of cells on which some subset of the four variables is constant while each remaining variable takes both of its values.",
+    text: "Which shapes are legal groups? Exactly the rectangles of $2^k$ cells — 1, 2, 4, 8 or 16 — read on the torus, where a rectangle may straddle any seam. Lesson 3.1 met every size up to the octet — its whole-map group of eight cells already read as the constant 1 — and the sixteen-cell map adds exactly one new rung: the whole map of sixteen cells, which again reads as the constant 1. Non-rectangles are never legal — an L-shaped trio of cells, or a diagonal pair — because their cells do not share a constant assignment of the variables that would have to drop. When in doubt, translate the shape back into bits: a legal group is a set of cells on which some subset of the four variables is constant while each remaining variable takes both of its values.",
   },
   {
     kind: 'callout',
@@ -311,7 +264,7 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Here is the lesson's flagship, chosen because it exercises every move the four-variable map owns: $F = \\Sigma(0,2,4,5,6,7,8,10,12,13,14,15)$. Twelve of the sixteen cells are 1 — only m1, m3, m9 and m11 are 0 — so F is a dense function, the kind a decoded control signal or an enable term produces. Written as the canonical sum of minterms from lesson 2.3, F costs 12 product terms of 4 literals each: 48 literals of wiring. The map will hand us the same function in two groups and three literals — and then, with one theorem from lesson 2.2, in two literals flat.",
+    text: "Here is the lesson's flagship, chosen because it exercises every move the four-variable map owns: $F = \\Sigma(0,2,4,5,6,7,8,10,12,13,14,15)$. Twelve of the sixteen cells are 1 — only m1, m3, m9 and m11 are 0 — so F is a dense function, the kind a decoded control signal or an enable term produces. Written as the canonical sum of minterms from lesson 2.3, F costs 12 product terms of 4 literals each: 48 literals of wiring. The map will hand us the same function in two groups and three literals, and the engine has certified that answer on all sixteen rows — then audited it with an algebraic probe, exactly as a careful solver would.",
   },
   {
     kind: 'figure',
@@ -337,15 +290,15 @@ export const blocks32a: Block[] = [
   {
     kind: 'callout',
     tone: 'insight',
-    title: "Let algebra finish what the picture starts",
-    text: "Before inking any answer, run one pass of lesson 2.2's covering theorem, $X + X'Y = X + Y$. With $X = y$ and $Y = w'$ it rewrites $y + y'w'$ as $y + w'$ — two literals, no corner quad at all. The map explains the algebra: the outermost columns, $zw = 00$ and $zw = 10$, wrap onto each other, and every even-numbered cell — 0, 2, 4, 6, 8, 10, 12, 14, each one present in F's pinned list — is a 1. Those eight cells form a second octet, the term $w'$, which overlaps the row octet in the four cells {4, 6, 12, 14} and contains the corner quad entirely. The engine's probe note is right that the plain absorption $y \\cdot (y'w')$ does not apply here — the covering theorem is the tool that sees through the drawing. Moral: read the biggest groups first, then let one algebraic check hunt for a cheaper overlap.",
+    title: 'The engine audits its own answer',
+    text: "A disciplined map-reader runs one algebraic pass over every reading before inking it, and the chapter's engine models the discipline: after certifying $F = y + y'w'$ on all sixteen rows, it probed whether absorption could compress the answer further, and its verdict is pinned — no. Absorption has the shape $X + XY = X$: it fires when one term contains the other wholesale. Here the octet term $y$ and the corner term $y'w'$ share no literal — one holds $y$ plain, the other holds it complemented — so neither term contains the other, and the law cannot fire. The reading is minimal as drawn, three literals against the canonical form's forty-eight. Keep the habit even though the probe is quick: the theorems of lesson 2.2 are the auditor of last resort, and the thirty seconds they cost is the cheapest insurance in digital logic.",
   },
   {
     kind: 'para',
-    text: "The two readings — $y + y'w'$ as drawn, $y + w'$ as earned — also calibrate the word 'minimal'. A cover is minimal when no other cover of the same function scores fewer literals, and a hand reading is only a hypothesis about minimality until the algebraic checks have run. Lesson 3.1's cyclic flagship showed that minimal covers need not be unique; the flagship here shows that a plausible-looking reading can even hide a cheaper twin, because the two-octet cover uses groups that overlap — a freedom the beginning map-reader rarely exploits. In an examination, the safe procedure is exactly the one above: draw every big rectangle the map offers, then audit with the theorems of 2.2 before committing.",
+    text: "This flagship also calibrates the word 'minimal'. A cover is minimal when no other cover of the same function scores fewer literals, and a hand reading is only a hypothesis about minimality until the checks have run — the engine's row-by-row certification and its absorption probe are exactly those checks, executed mechanically. Lesson 3.1's cyclic flagship showed that minimal covers need not be unique; this one teaches the complementary discipline, that the cover you draw must survive an audit before you trust it. In an examination, the safe procedure is the one this section has modelled: draw the biggest rectangles the map offers, then let the algebra of 2.2 audit the answer before you commit.",
   },
   {
     kind: 'para',
-    text: "So the flagship teaches two habits at once. The geometric habit: the corners are a quad, and drawing them as one group is worth two literals over pairing them separately. The algebraic habit: a reading is a draft, not a verdict — the covering theorem gets the last word on minimality. The next witness sharpens the first habit into something stronger than thrift, a case where the corner quad is not merely cheaper than the alternatives but logically forced into every possible cover.",
+    text: "So the flagship teaches two habits at once. The geometric habit: the corners are a quad, and drawing them as one group is worth two literals over pairing them separately. The audit habit: a reading is a draft, not a verdict — the algebraic probe gets the last word on whether it stands. The next witness sharpens the first habit into something stronger than thrift, a case where the corner quad is not merely cheaper than the alternatives but logically forced into every possible cover.",
   },
 ]

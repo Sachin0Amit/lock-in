@@ -79,7 +79,7 @@ OK   absorb law probe y + y'w' != y + w': y + y'w' == Sigma([0, 2, 4, 5, 6, 7, 8
 OK   octet {2,3,6,7,10,11,14,15} = z: z == Sigma([2, 3, 6, 7, 10, 11, 14, 15]) on all 16 rows; covers [2, 3, 6, 7, 10, 11, 14, 15]
 OK   corner quad {0,2,8,10} = y'w': y'w' == Sigma([0, 2, 8, 10]) on all 16 rows; covers [0, 2, 8, 10]
 OK   E = z + y'w': z + y'w' == Sigma([0, 2, 3, 6, 7, 8, 10, 11, 14, 15]) on all 16 rows; covers [0, 2, 3, 6, 7, 8, 10, 11, 14, 15]
-   m0's pairs: {0,2}=x'y'w' and {0,8}=yz'w' — BOTH subsumed by the corner quad y'w'
+   m0's pairs: {0,2}=x'y'w' and {0,8}=y'z'w' — BOTH subsumed by the corner quad y'w'
    m0 and m8 each lie in exactly ONE prime implicant (the corner quad) -> y'w' ESSENTIAL
    the naive reading (pair m0-m2 AND pair m8-m10 separately) costs x'y'w'+xy'w' = 6 literals vs 2
 
@@ -132,7 +132,7 @@ SEAT 3.4 — DON'T-CARES AND THE TABULATION METHOD
 -- BCD FLAGSHIP: F = 1 for digits > 4; inputs B3B2B1B0 (x y z w); d = Sigma(10..15)
 OK   BCD F = B3 + B2B1 + B2B0 on all ten digits 0..9: True
    the chosen form on the dc rows 10..15: {10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1}
-   -> d(12,13,14,15) were SPENT as 1s (covered); d(10,11) spent as 0s (left uncovered)
+   -> all six dc cells are SPENT as 1s by the 5-literal minimum: the B3 octet {8..15} covers d(10,11,12) too; the quads spend d(13,14,15); no dc cell is spent as a 0 in this form (the 9-literal pure form is what refusing them yields)
 OK   WITHOUT dc: pure SOP x'yw + x'yz + xy'z' == Sigma(5,6,7,8,9) on all 16 rows: True
    pure cost: 3 terms x 3 literals = 9; with dc: 3 terms, 1+2+2 = 5 literals — dc saved 4 literals
 
