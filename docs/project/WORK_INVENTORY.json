@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-05 02:55:09 (Asia/Kolkata)",
+  "generated": "2026-12-05 04:08:03 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1350,8 +1350,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5408,
-                "readMins": 27,
+                "words": 5866,
+                "readMins": 29,
                 "concepts": [
                   "Long division as the decimal machine",
                   "Terminating decimals",
@@ -1384,6 +1384,7 @@
                   "example": 6,
                   "derivation": 2,
                   "figure": 2,
+                  "image": 1,
                   "list": 1,
                   "terms": 1,
                   "callout": 3,
@@ -1611,7 +1612,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 25038
+            "words": 25496
           },
           {
             "number": 6,
@@ -65168,13 +65169,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 570,
-      "totalLines": 369657,
+      "totalLines": 369946,
       "byArea": {
         "src/app (routes, pages)": 2659,
         "other": 17538,
         "src/components/library (reader platform)": 6630,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 325033,
+        "src/data/library (content model + books)": 325322,
         "src/hooks": 214,
         "src/lib": 12138
       },
@@ -120220,6 +120221,22 @@
       ]
     },
     {
+      "sha": "e0df8ed595b867189a538575e5ee99a65aa0b422",
+      "short": "e0df8ed",
+      "date": "2026-12-04 16:41",
+      "message": "figures lane: run 18 push record — 9028c1e..b2c3233 synced, ls-remote verified",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "0b5ae6e82715e561483e9aa14321b335a98ed97a",
       "short": "0b5ae6e",
       "date": "2026-12-04 18:25",
@@ -120355,6 +120372,287 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "c4deee8a5246ce986791405d282dbd76c0161bea",
+      "short": "c4deee8",
+      "date": "2026-12-04 18:55",
+      "message": "figures lane: run 18b — user-directed numbering-visibility pass (owner directive 2026-12-05): DNS-ladder step badges + server-kind chips, code-ladder pct labels on computed white plates, cf61Badge census counter, address-space bar label + three-formats chips all rebuilt light-disc/plate + ink text (the white-on-white self-halo smudge class — ~52 legacy sites remain, closed per-lesson by the new detector gate); audit-svg-overlaps.page.js gains SMUDGE/SELF-HALO + TINY/BADGE + TINY/PILL checks (first run caught the cf61Badge border regression, re-fixed with the legal interruption halo); figure-audit-capture.sh gains cf/geo/mech/wh/stat routes; FIGURE_VERIFICATION_PROTOCOL §2.10+§12 + RUN_PROTOCOL amendment 16 codify the law for every future authoring/audit run; VLM strict prompt gains item (f) numbering legibility; gates DOM 0 on all 25 svgs of the three lessons, VLM light+dark PASS on all five changed figures (both VLM challenges refuted: 1,114,112/2,097,152 = 17/32 = 53.125% exact; 10²⁸ confirmed), tsc/lint/pack/route/KaTeX/overflow clean; browser-true offline VLM render pair banked (cairosvg unusable — ignores paint-order); lane cursor NOT advanced (run 19 still 5.2)",
+      "filesChanged": 18,
+      "insertions": 460,
+      "deletions": 33,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "bun.lock",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 9,
+          "del": 2
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
+          "add": 60,
+          "del": 2
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 96,
+          "del": 3
+        },
+        {
+          "path": "docs/research/cf-ch03-wip/part-cf33.ts",
+          "add": 9,
+          "del": 1
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/part-cf61.ts",
+          "add": 7,
+          "del": 3
+        },
+        {
+          "path": "docs/research/cf-ch06-wip/part-cf62.ts",
+          "add": 26,
+          "del": 8
+        },
+        {
+          "path": "package.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.page.js",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/dump_numbering_figures.ts",
+          "add": 55,
+          "del": 0
+        },
+        {
+          "path": "scripts/figure-audit-capture.sh",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "scripts/render_numbering_figures.playwright.ts",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-03.ts",
+          "add": 12,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-06.ts",
+          "add": 41,
+          "del": 12
+        }
+      ]
+    },
+    {
+      "sha": "abbfdb871cdcc1e6975e9d4132b3bb8e54e5984c",
+      "short": "abbfdb8",
+      "date": "2026-12-04 18:55",
+      "message": "figures lane: run 18b push record — committed locally, push pending (chat session carries no PAT; the cron payload's step-0/fast-forward cycle ships it)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5b51d50deb397dd6b824c799182e6ab91059919e",
+      "short": "5b51d50",
+      "date": "2026-12-04 21:25",
+      "message": "CS RUN 25 (bank-and-clear): DLD ch.5 opened at the gateway wall + sandbox recycle — Mano ch.5 extract banked (cs-dld-mano-ch5, PDF pp.150-189); pins_dld5.py ALL GREEN pre-prose (68 banked keys + six new ch.5 keys: 5.1 [1,0,3,2,4] 5.2 [4,1,0,2,3] 5.3 [2,0,4,1,3] 5.4 [2,4,1,3,0] 5.5 [3,2,1,4,0] 5.R [4,2,1,3,0]; engine lost to the recycle, values preserved in the ledgers); DEBT-FIRST RIDERS: e2e chain 18/18 PASS over all six ch.4 seats (quiz 5/5 live on every pinned key, KaTeX 0 errors, zero overflow 390/1280, console clean, dark OK — the RUN 24 e2e debt CLEARED) + VLM sweep 72 crops (4.5/4.R PASS, 4.1/4.2/4.3/4.4 FAIL — ten unique figure defects logged for the RUN 26 fix pass); the 6-seat swarm died 8/8 at the gateway wall (4 empty authoring deaths across tiers) and the sandbox recycled mid-run wiping ALL uncommitted work — rebuilt from context (COMMON_SPEC + six seat specs with the staged-sub-deliverable law + builder-name registries, mano extract, pointer); orchestrator-solo seat 5.1 banked as the resume contract (parts a/b/c tsc-clean, ~3.2k counted words + 7 figures, quiz key pinned) and honestly DEFERRED at the 7,300-word floor (never half-gated; no assembly, book.ts untouched); ledgers appended (WORKLOG/PROGRESS csRun25/SOURCE_LOG/DETAILED_LOG/WORK_INVENTORY); pointer -> RUN 26 resume seat 5.1 to floor then 5.2-5.5+5.R staged; standing riders: figure-fix pass, e2e re-ride for artifacts, pins re-run, Focus auto-sync feature",
+      "filesChanged": 7,
+      "insertions": 3566,
+      "deletions": 3815,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3469,
+          "del": 3445
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 56,
+          "del": 367
+        }
+      ]
+    },
+    {
+      "sha": "b597ef4e8b7b037b96c917b3ce2501fcdae9fb6f",
+      "short": "b597ef4",
+      "date": "2026-12-04 21:26",
+      "message": "CS RUN 25 push record: 408bbc6..5b51d50 synced, ls-remote verified == HEAD; tree clean; RUN 26 resumes DLD ch.5 seat 5.1 to floor from the banked parts (then 5.2-5.5+5R staged; riders: figure-fix pass, e2e re-ride, pins re-run, Focus auto-sync)",
+      "filesChanged": 2,
+      "insertions": 8,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9840a79617904828ee458e0f94e8a21124409102",
+      "short": "9840a79",
+      "date": "2026-12-04 21:26",
+      "message": "CS RUN 25 resume contract: the dld-ch05-wip bank — COMMON_SPEC (with the staged-sub-deliverable law) + six seat specs (builder-name registries, pinned witnesses, quiz keys) + mano-ch5-ref.txt extract + seat 5.1 parts a/b/c (tsc-clean, ~3.2k counted words, 7 builders/figures, quiz key [1,0,3,2,4]); note: scripts/pins_dld5.py was lost to the mid-run recycle — its re-write + re-run rides RUN 26 per the pointer (all pinned values preserved in the WORKLOG 2026-12-05 entry); the ledger-close helper stays local (gitignored scripts pattern)",
+      "filesChanged": 11,
+      "insertions": 2780,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/dld-ch05-wip/COMMON_SPEC.md",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/mano-ch5-ref.txt",
+          "add": 2027,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld51-a.ts",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld51-b.ts",
+          "add": 149,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld51-c.ts",
+          "add": 303,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/spec-dld51.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/spec-dld52.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/spec-dld53.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/spec-dld54.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/spec-dld55.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/spec-dld5R.md",
+          "add": 21,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5ae066716d20d2eac6ba98f1deaa439e45ccf69f",
+      "short": "5ae0667",
+      "date": "2026-12-04 21:26",
+      "message": "CS RUN 25 push record amendment: wip resume-contract bank synced b597ef4..9840a79, ls-remote verified == HEAD; tree clean at run end; pins engine re-run stays the RUN 26 rider",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "bb9ef221b42f6db7127f4d8c366d83b1c3a31109",
+      "short": "bb9ef22",
+      "date": "2026-12-04 22:06",
+      "message": "merge origin/main into figures-lane local: CS RUN 25 + HSS RUN 8 landed; WORKLOG union-resolved NEVER-FORK (figures 18b block + CS 25 block both kept); WORK_INVENTORY taken from origin, regenerated next",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
@@ -120364,7 +120662,7 @@
     "chaptersWritten": 86,
     "chaptersInProgress": 1,
     "lessonsWritten": 393,
-    "wordsAuthored": 2850458,
+    "wordsAuthored": 2850916,
     "termsDefined": 3565,
     "quizItems": 1965,
     "exerciseQuestions": 5125,
@@ -120374,7 +120672,7 @@
       "heading": 2734,
       "list": 410,
       "terms": 477,
-      "image": 45,
+      "image": 46,
       "equation": 651,
       "figure": 1272,
       "derivation": 815,

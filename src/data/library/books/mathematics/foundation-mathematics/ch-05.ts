@@ -1260,6 +1260,13 @@ export const chapter05: Chapter = {
 </svg>`,
         },
         {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-5-2-carousel.webp',
+          alt: 'A soft storybook watercolor of a vintage fairground carousel at golden hour: painted wooden horses circling on a round platform beneath a striped amber-and-teal canopy, string lights glowing, grass and wildflowers all around.',
+          caption:
+            'The carousel the diagram above borrows its name from. A fairground carousel turns in a fixed round: every horse follows the one ahead at the same spacing, the platform carries each rider back to the very seat they boarded, and the same small circuit repeats for as long as the music plays. The remainder walk of a recurring decimal is that ride — each turn of the machine lets one digit hop off (the calliope note, written into the decimal) while the debt stays mounted for one more circuit; the moment the walk re-enters a seat it has already visited, the whole round replays forever. The picture carries no numerals: the cells and their digits belong to the carousel diagram above and the machine below, not to the artist.',
+        },
+        {
           kind: 'para',
           text: 'Walk the carousel slowly, one remainder at a time. Start with remainder $1$; multiply by ten to hold $10$; $10 = 1 \\times 7 + 3$, so the digit $1$ leaves and remainder $3$ stays. Then $30 = 4 \\times 7 + 2$: digit $4$, remainder $2$. Then $20 = 2 \\times 7 + 6$: digit $2$, remainder $6$; $60 = 8 \\times 7 + 4$: digit $8$, remainder $4$; $40 = 5 \\times 7 + 5$: digit $5$, remainder $5$; $50 = 7 \\times 7 + 1$: digit $7$, remainder $1$ — **the start**. Six steps, six digits: $1, 4, 2, 8, 5, 7$. So $\\tfrac{1}{7} = 0.\\overline{142857}$, a pure waltz of cycle six — the longest any dance floor below ten allows, since $b - 1 = 6$ cells is all a seventh offers.',
         },
@@ -1604,6 +1611,55 @@ export const chapter05: Chapter = {
                     'Hence $\\tfrac{5}{8} = 0.625$ — three places, exactly $\\max(3, 0)$ for $8 = 2^3$: the atom test kept its word.',
                   ],
                   answer: '5/8 = 0.625, three places (8 = 2³)',
+                  figures: [
+                    {
+                      caption:
+                        'The step machine for this solution: each box is one move — multiply the remainder by ten, divide by 8, report the digit, keep the debt. 50 ÷ 8 reports 6 and owes 2; 20 ÷ 8 reports 2 and owes 4; 40 ÷ 8 reports 5 and owes 0 — remainder zero, the walk dies, and 0.625 stands in three places, exactly max(3, 0) for 8 = 2³.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The step machine for 5 divided by 8: three boxes show 5 times 10 is 50 and 50 divided by 8 gives digit 6 remainder 2, 2 times 10 is 20 divided by 8 gives digit 2 remainder 4, 4 times 10 is 40 divided by 8 gives digit 5 remainder 0, and the decimal 0.625 assembled from the three digits">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="12">the step machine for 5 ÷ 8: every remainder × 10, then ÷ 8 again</text>
+    <g fill="none" stroke="currentColor" stroke-width="1.2">
+      <rect x="30" y="44" width="210" height="80" rx="6"/>
+      <rect x="275" y="44" width="210" height="80" rx="6"/>
+      <rect x="520" y="44" width="210" height="80" rx="6"/>
+    </g>
+    <line x1="242" y1="84" x2="271" y2="84" stroke="#ea580c" stroke-width="1.2"/>
+    <polygon points="273,84 265,80 265,88" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="257" y="76" text-anchor="middle" font-size="10.5" fill="#ea580c" font-weight="700">×10</text>
+    <line x1="487" y1="84" x2="516" y2="84" stroke="#ea580c" stroke-width="1.2"/>
+    <polygon points="518,84 510,80 510,88" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="502" y="76" text-anchor="middle" font-size="10.5" fill="#ea580c" font-weight="700">×10</text>
+    <g text-anchor="middle">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="66" font-size="12">start: r = 5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="88" font-size="12">5 × 10 = 50 → 50 ÷ 8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="110" font-size="12">digit 6, keep r = 2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="66" font-size="12">carry: r = 2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="88" font-size="12">2 × 10 = 20 → 20 ÷ 8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="110" font-size="12">digit 2, keep r = 4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="66" font-size="12">carry: r = 4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="88" font-size="12">4 × 10 = 40 → 40 ÷ 8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="110" font-size="11.5" fill="#16a34a" font-weight="700">digit 5, keep r = 0 — walk ends</text>
+    </g>
+    <g text-anchor="middle">
+      <rect x="296" y="170" width="48" height="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="193" font-size="17" opacity="0.45">0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="354" y="193" font-size="18" font-weight="700" fill="#ea580c">.</text>
+      <rect x="366" y="170" width="48" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="193" font-size="17" font-weight="700">6</text>
+      <rect x="422" y="170" width="48" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="193" font-size="17" font-weight="700">2</text>
+      <rect x="478" y="170" width="48" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="502" y="193" font-size="17" font-weight="700">5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="222" font-size="10.5" font-style="italic" opacity="0.85">tenths</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="222" font-size="10.5" font-style="italic" opacity="0.85">hundredths</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="502" y="222" font-size="10.5" font-style="italic" opacity="0.85">thousandths</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="258" text-anchor="middle" font-size="12">8 = 2 × 2 × 2 → the atom test promised max(3, 0) = 3 places — the machine paid exactly three</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="284" text-anchor="middle" font-size="12" font-style="italic" opacity="0.85">remainder 0 arrives: the debt is paid, the decimal stops at 0.625</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Write 7/20 as a decimal two ways: by re-cutting to hundredths and by the step machine.',
@@ -1629,6 +1685,35 @@ export const chapter05: Chapter = {
                     'Hence $\\tfrac{4}{9} = 0.\\overline{4}$ — pure recurring, cycle $1$, the atom $3$\'s oldest signature.',
                   ],
                   answer: '4/9 = 0.4̄ (pure, cycle 1; no 10ᵏ is divisible by 9)',
+                  figures: [
+                    {
+                      caption:
+                        'The self-return loop this solution walks: 4 × 10 = 40, and 40 = 4 × 9 + 4 — digit 4 out, remainder 4 back into the same cell. One cell, one move, forever: 0.4̄, a pure cycle of length 1 that can never die, because every 10ᵏ leaves remainder 1 on 9.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The self-return loop of 4 divided by 9: a cell holding remainder 4 with a circular loop arrow labelled 40 equals 4 times 9 plus 4, digit 4 out remainder 4 back in, and the decimal 0.444 with the first 4 highlighted">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="12">4 ÷ 9: the remainder returns to its starting self at once</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="44" text-anchor="middle" font-size="12" font-weight="700">40 = 4 × 9 + 4 — digit 4 out, remainder 4 back in</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="62" text-anchor="middle" font-size="11.5" font-style="italic" opacity="0.9">the machine has no memory beyond its remainder: same cell → same move, forever</text>
+    <circle cx="380" cy="158" r="80" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8"/>
+    <polygon points="466,166 461,152 471,152" fill="#f59e0b"/>
+    <circle cx="380" cy="158" r="54" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="164" text-anchor="middle" font-size="16" font-weight="700">r = 4</text>
+    <g text-anchor="middle">
+      <rect x="306" y="250" width="48" height="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="273" font-size="17" opacity="0.45">0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="364" y="273" font-size="18" font-weight="700" fill="#ea580c">.</text>
+      <rect x="372" y="250" width="48" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396" y="273" font-size="17" font-weight="700">4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="273" font-size="17" opacity="0.5">4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="478" y="273" font-size="17" opacity="0.5">4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="273" font-size="17" opacity="0.5">4</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546" y="273" font-size="16" opacity="0.5">…</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="306" text-anchor="middle" font-size="11.5">4/9 = 0.4̄ — pure recurring, cycle 1; it can never die: every 10ᵏ leaves remainder 1 on 9 (the digit-sum view)</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Write 13/25 as a decimal, naming the re-cut factor and the number of places.',
@@ -1654,6 +1739,60 @@ export const chapter05: Chapter = {
                     'Hence $\\tfrac{5}{12} = 0.41\\overline{6}$ — head $2$, cycle $1$, exactly where the theorem ordered.',
                   ],
                   answer: '5/12 = 0.416̄ (head 2 = max(2, 0), cycle 1)',
+                  figures: [
+                    {
+                      caption:
+                        'The anatomy strip for this solution: the machine reports 4, 1, then remainder 8 returns and 6 waltzes forever. The amber cells are the head — max(2, 0) = 2 places, the 2²-part of twelve paying out; the orange cells are the cycle — the stranger atom 3 taking the floor, exactly where the head-length theorem ordered.',
+                      svg: `<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The head-and-cycle anatomy of 5 over 12: machine boxes 50 divided by 12 gives 4 remainder 2, 20 divided by 12 gives 1 remainder 8, 80 divided by 12 gives 6 remainder 8 with remainder 8 returning, and a digit strip 0.41666 with the head brace over 4 and 1 and the cycle brace over the sixes">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="12">5 ÷ 12: the head pays, then the waltz</text>
+    <g fill="none" stroke="currentColor" stroke-width="1.2">
+      <rect x="30" y="40" width="210" height="68" rx="6"/>
+      <rect x="275" y="40" width="210" height="68" rx="6"/>
+      <rect x="520" y="40" width="210" height="68" rx="6"/>
+    </g>
+    <line x1="242" y1="74" x2="271" y2="74" stroke="#ea580c" stroke-width="1.2"/>
+    <polygon points="273,74 265,70 265,78" fill="#ea580c"/>
+    <line x1="487" y1="74" x2="516" y2="74" stroke="#ea580c" stroke-width="1.2"/>
+    <polygon points="518,74 510,70 510,78" fill="#ea580c"/>
+    <g text-anchor="middle">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="66" font-size="12">50 ÷ 12</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="92" font-size="12">digit 4, rem 2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="66" font-size="12">20 ÷ 12</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="92" font-size="12">digit 1, rem 8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="66" font-size="12">80 ÷ 12</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="86" font-size="12">digit 6, rem 8</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="102" font-size="11" fill="#16a34a" font-weight="700">rem 8 → 8: the waltz begins</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#f59e0b">head: max(2, 0) = 2 places</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">cycle: 6 forever</text>
+    <g stroke-width="1.2" fill="none">
+      <path d="M244,140 L244,145 M340,140 L340,145 M244,140 L340,140" stroke="#f59e0b"/>
+      <path d="M348,140 L348,145 M496,140 L496,145 M348,140 L496,140" stroke="#ea580c"/>
+    </g>
+    <g text-anchor="middle">
+      <rect x="180" y="150" width="44" height="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="202" y="173" font-size="17" opacity="0.45">0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="233" y="173" font-size="18" font-weight="700" fill="#ea580c">.</text>
+      <rect x="244" y="150" width="44" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="266" y="173" font-size="17" font-weight="700">4</text>
+      <rect x="296" y="150" width="44" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="173" font-size="17" font-weight="700">1</text>
+      <rect x="348" y="150" width="44" height="36" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="173" font-size="17" font-weight="700">6</text>
+      <rect x="400" y="150" width="44" height="36" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422" y="173" font-size="17" font-weight="700">6</text>
+      <rect x="452" y="150" width="44" height="36" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="474" y="173" font-size="17" font-weight="700">6</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="173" font-size="16" opacity="0.6">…</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="216" text-anchor="middle" font-size="12">12 = 2² × 3 — the 2-part pays the head in full, then the stranger 3 takes the floor</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="240" text-anchor="middle" font-size="12">5/12 = 0.416̄ — head 2 places, cycle 1, exactly where the theorem ordered</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="264" text-anchor="middle" font-size="12" font-style="italic" opacity="0.85">the head-length theorem: the head lasts exactly max(m, n) places, never fewer, never more</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Divide 1 by 11 and explain the pairing of the digits 0 and 9.',
@@ -1679,6 +1818,36 @@ export const chapter05: Chapter = {
                     'Hence $0.\\overline{7} = \\tfrac{7}{9}$ — one $9$ in the denominator for one digit in the cycle.',
                   ],
                   answer: '0.7̄ = 7/9',
+                  figures: [
+                    {
+                      caption:
+                        'The shift-and-subtract lever this solution pulls: 10x shifts the point one place, but the tail of sevens is the identical tail in the identical place — so subtracting cancels it exactly, 9x = 7, and x = 7/9. The check divides back: 70 ÷ 9 = 7, rem 7 — the machine walks straight home to 0.7̄.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shift and subtract for 0.7 recurring: the row x equals 0.777 and the row 10x equals 7.777 carry the identical highlighted tail, subtraction gives 9x equals 7, and the result plate x equals 7 over 9 with the machine check">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="12">shift-and-subtract: the infinite tails cancel exactly</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="83" font-size="14" font-style="italic">x</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="83" font-size="14">= 0.</text>
+    <rect x="228" y="62" width="204" height="32" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="83" text-anchor="middle" font-size="14" font-weight="700">7&#160;7&#160;7&#160;…</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="127" font-size="14" font-style="italic">10x</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="127" font-size="14">= 7.</text>
+    <rect x="228" y="106" width="204" height="32" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="127" text-anchor="middle" font-size="14" font-weight="700">7&#160;7&#160;7&#160;…</text>
+    <line x1="330" y1="96" x2="330" y2="104" stroke="#ea580c" stroke-width="1.2"/>
+    <polygon points="330,106 326,100 334,100" fill="#ea580c"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="98" font-size="11" font-style="italic" opacity="0.9">the same tail,</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="114" font-size="11" font-style="italic" opacity="0.9">the same place</text>
+    <line x1="140" y1="152" x2="560" y2="152" stroke="currentColor" stroke-width="1"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="184" font-size="14" font-style="italic">9x</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="184" font-size="15" font-weight="700">= 7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="184" font-size="11" font-style="italic" opacity="0.85">(the tails annihilated exactly — nothing survives below)</text>
+    <rect x="330" y="214" width="100" height="36" fill="none" stroke="#16a34a" stroke-width="1.5" rx="6"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="237" text-anchor="middle" font-size="15" font-weight="700">x = 7/9</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="276" text-anchor="middle" font-size="12">check: 70 ÷ 9 = 7, rem 7 — the machine walks straight back to 0.7̄</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'exam-style: Convert 0.583̄ to a fraction in lowest terms.',
@@ -1704,6 +1873,48 @@ export const chapter05: Chapter = {
                     'Hence $\\tfrac{2}{7} > 0.2857$; and the fence on the far side: $0.2858 > \\tfrac{2}{7}$, since $2858 \\times 7 = 20006$.',
                   ],
                   answer: '2/7 (greater by exactly 1/70000; but 0.2858 > 2/7)',
+                  figures: [
+                    {
+                      caption:
+                        'The zoom this solution argues in: the window 0.28560–0.28580 magnifies the fourth place. The truncation 0.2857 stops at its tick; 2/7 = 0.285714… walks on 1/70000 ≈ 0.0000143 further; and the fence 0.2858 sits above both — so 2/7 > 0.2857 but 0.2858 > 2/7, exactly as the cross-multiplication found.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A zoomed number line from 0.28560 to 0.28580: the truncation 0.2857 marked at its tick, 2 over 7 walking 1 over 70000 further right, and the fence 0.2858 above both, with the gap bracket labelled">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="12">the zoom — window 0.28560 → 0.28580: the tail walks past the truncation</text>
+    <rect x="276" y="96" width="168" height="28" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="115" text-anchor="middle" font-size="11.5" font-weight="700">0.2857 — the truncation</text>
+    <line x1="360" y1="124" x2="360" y2="164" stroke="#0f766e" stroke-width="1.2"/>
+    <polygon points="360,170 356,162 364,162" fill="#0f766e"/>
+    <rect x="577" y="96" width="165" height="28" rx="6" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="115" text-anchor="middle" font-size="11.5" font-weight="700">0.2858 — the fence above</text>
+    <line x1="660" y1="124" x2="660" y2="164" stroke="#16a34a" stroke-width="1.2"/>
+    <polygon points="660,170 656,162 664,162" fill="#16a34a"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="448" y="142" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="700">gap = 1/70000 ≈ 0.0000143</text>
+    <path d="M360,148 L360,154 M403,148 L403,154 M360,148 L403,148" stroke="#dc2626" stroke-width="1" fill="none"/>
+    <line x1="60" y1="170" x2="700" y2="170" stroke="currentColor" stroke-width="1.2"/>
+    <g stroke="currentColor" stroke-width="1">
+      <line x1="60" y1="164" x2="60" y2="176"/>
+      <line x1="210" y1="167" x2="210" y2="173" opacity="0.6"/>
+      <line x1="360" y1="164" x2="360" y2="176"/>
+      <line x1="510" y1="167" x2="510" y2="173" opacity="0.6"/>
+      <line x1="660" y1="164" x2="660" y2="176"/>
+    </g>
+    <g text-anchor="middle" font-size="11">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="192">0.2856</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="192" opacity="0.7">0.28565</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="192">0.2857</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="192" opacity="0.7">0.28575</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="192">0.2858</text>
+    </g>
+    <line x1="403" y1="170" x2="403" y2="204" stroke="#ea580c" stroke-width="1.2"/>
+    <polygon points="403,210 399,202 407,202" fill="#ea580c"/>
+    <rect x="293" y="216" width="220" height="28" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="403" y="235" text-anchor="middle" font-size="11.5" font-weight="700">2/7 = 0.285714… — the walk goes on</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="268" text-anchor="middle" font-size="12" font-style="italic">never compare an infinite tail with a finite one by eye — convert, or cross-multiply exactly</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="288" text-anchor="middle" font-size="12" font-style="italic" opacity="0.85">the fraction wins by exactly 1/70000, the tail 14… walking past the truncation</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Convert: (a) 0.36̄; (b) 0.123̄.',
@@ -1740,6 +1951,45 @@ export const chapter05: Chapter = {
                     'Hence the family is one number wearing six rotations — and $142857 \\times 7 = 999999$ closes the circle: seven sevenths is the whole. □',
                   ],
                   answer: '0.285714…, 0.428571…, 0.571428…, 0.714285…, 0.857142… — rotations of 142857, since k × 142857 over 999999 repeats the product',
+                  figures: [
+                    {
+                      caption:
+                        'The rotation wheel this solution proves: 142857 × 7 = 999999, so k/7 = k × 142857 over 999999 — and each product k × 142857 is the same six digits rotated. Six sevenths, one block, six doors of the same carousel.',
+                      svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The rotation wheel of 142857: a dashed track with six pill stations labelled 1 over 7 gives 142857, 2 over 7 gives 285714, 3 over 7 gives 428571, 4 over 7 gives 571428, 5 over 7 gives 714285, 6 over 7 gives 857142, clockwise arrows between stations, and the centre 142857 times 7 equals 999999">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="12">the six doors: one carousel, six rotations — every k/7 enters at its own seat</text>
+    <circle cx="380" cy="210" r="136" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.45"/>
+    <g fill="#ea580c">
+      <polygon points="454.9,96.2 443.2,94.6 447.7,86.8"/>
+      <polygon points="516.0,218.0 511.5,207.0 520.5,207.0"/>
+      <polygon points="441.1,331.8 448.3,322.4 452.8,330.2"/>
+      <polygon points="305.1,323.8 316.8,325.4 312.3,333.2"/>
+      <polygon points="244.0,202.0 248.5,213.0 239.5,213.0"/>
+      <polygon points="318.9,88.2 311.7,97.6 307.2,89.8"/>
+    </g>
+    <circle cx="380" cy="210" r="74" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="200" text-anchor="middle" font-size="18" font-weight="700">142857</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="222" text-anchor="middle" font-size="13">× 7 = 999999</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="242" text-anchor="middle" font-size="11" font-style="italic" opacity="0.85">7/7 = 1 — the whole</text>
+    <g font-size="11" font-weight="700">
+      <rect x="328" y="59" width="104" height="30" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="78" text-anchor="middle">1/7 → 142857</text>
+      <rect x="445.8" y="127" width="104" height="30" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="497.8" y="146" text-anchor="middle">2/7 → 285714</text>
+      <rect x="445.8" y="263" width="104" height="30" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="497.8" y="282" text-anchor="middle">3/7 → 428571</text>
+      <rect x="328" y="331" width="104" height="30" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="350" text-anchor="middle">4/7 → 571428</text>
+      <rect x="210.2" y="263" width="104" height="30" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262.2" y="282" text-anchor="middle">5/7 → 714285</text>
+      <rect x="210.2" y="127" width="104" height="30" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262.2" y="146" text-anchor="middle">6/7 → 857142</text>
+    </g>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="384" text-anchor="middle" font-size="12">every product k × 142857 is a rotation of the block, and k × 142857 / 999999 repeats that rotation forever</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },

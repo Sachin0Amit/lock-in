@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-05 (run 18b done — user-directed numbering-visibility pass: DNS-ladder badges/chips + code-ladder pct labels + cf61Badge fixed, SMUDGE/TINY detector checks + §12 law added; the lesson cursor is NOT advanced — run 19 still targets 5.2)",
+  "updated": "2026-12-05 (run 19 done — fm-decimals-and-fractions-two-ways 5.2 enriched: Pass A 2/2 clean (tenth consecutive), Pass B raster attempt-2 PASS (watercolor carousel, slot 2), Pass C +6 solution SVGs with 1 cosmetic stem-crossing fixed at source; run 20 targets 5.3)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
     "chapter": 5,
-    "lessonId": "fm-decimals-and-fractions-two-ways",
-    "lessonTitle": "Decimals and Fractions, Two Ways of Writing the Same Numbers",
+    "lessonId": "fm-operating-on-decimals",
+    "lessonTitle": "Operating on Decimals",
     "status": "pending",
-    "statusNote": "run 19 target; 5.1 enriched in run 18 (body 2/2 + raster + 6 solution SVGs + the q4 quiz-key accuracy catch); 5.2 is the long-division bridge lesson (step machine, terminating vs recurring, the 1/7 carousel)"
+    "statusNote": "run 20 target; 5.2 enriched in run 19 (2/2 body clean + watercolor carousel raster + 6 solution SVGs + L5Q1 stem fix); 5.3 is the decimal-operations lesson (point alignment, places-add rule, clearing the divisor, the unitary method)"
   },
   "order": [
     {
@@ -54,8 +54,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 2,
-  "styleCursorNote": "run 18 carried slot 1 (hand-drawn ink sketch with warm watercolor wash) for fm-decimal-places-and-the-point — the bazaar-counter scene (beam balance / folded cloth / coin stack = the mass, length and money arenas) PASSED the 5-point audit on the FIRST attempt (SOURCE_LOG run-18), the lane's fourth first-attempt raster (runs 9, 16b, 18); the cursor advances per lesson, so run 19 for fm-decimals-and-fractions-two-ways carries slot 2 (soft storybook watercolor scene).",
+  "styleCursor": 3,
+  "styleCursorNote": "run 19 carried slot 2 (soft storybook watercolor scene) for fm-decimals-and-fractions-two-ways — the fairground-carousel scene PASSED the 5-point audit on attempt 2 after one style reject (attempt 1 read as polished digital render; wet-on-wet phrasing landed it; SOURCE_LOG fm-5-2-carousel); the cursor advances per lesson, so run 20 for fm-operating-on-decimals carries slot 3 (isometric miniature diorama).",
   "accuracyCatches": [
     {
       "run": 18,
@@ -78,10 +78,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-decimal-places-and-the-point",
+    "lessonId": "fm-decimals-and-fractions-two-ways",
     "date": "2026-12-05",
-    "run": "figures lane run 18 (job 557902, 00:05 IST slot)",
-    "summary": "Pass A: body 2/2 re-audited (place-value mirror + 2.74 zoom) — DOM 0 + VLM light+dark PASS, no fixes (ninth consecutive clean Pass A). Pass B: raster ADDED first attempt 5/5 (fm-5-1-bazaar-counter.webp, ink sketch + warm watercolor wash slot 1; bazaar counter with beam balance/folded cloth/coin stack tied to the mass/length/money arenas; SOURCE_LOG run-18). Pass C: 6 solution SVGs (L1Q1 place-value drop board; L2Q2 hundredths grids 200+5=205; L3Q1 re-cut arrows; L4Q2 thousandths order line with the 0.099/0.1 adjacent pair; L5Q1 aligned comparison boards; L6Q2 atom-test decision flow); every value code-verified (scripts/verify-fm-51-figures.py, 42 checks ALL OK incl. quiz-key pins); L1Q2/L3Q2/L4Q1/L5Q2/L6Q1 skipped deliberately. ACCURACY CATCH: quiz q4 key answer:1 scored 0.05 correct — fixed to answer:0 (0.5=0.50), re-pinned, E2E 5/5 GREEN. Gates: tsc 0 errors in ch-05.ts (374 sibling-wip errors untouched; tsc needs NODE_OPTIONS=--max-old-space-size=6144 in this sandbox — 2GB default OOM-aborts), lint 0 errors, pack verify PASS, route 200, KaTeX 0, DOM 0 all 8 expanded, VLM light 6/6 + dark 6/6 on new figures, no overflow 1280+390, 0 console errors."
+    "run": "figures lane run 19 (job 557902, 06:05 IST slot)",
+    "summary": "Step-0: anonymous fetch 5ae0667 → merge with local runs 18/18b (WORKLOG union-resolved NEVER-FORK, both blocks kept), merge bb9ef22 pushed + ls-remote verified (the pending run-18b work finally shipped). Pass A: body 2/2 re-audited (carousel + lane map) — DOM 0 + VLM light+dark PASS, no fixes (tenth consecutive clean Pass A). Pass B: raster ADDED attempt 2/2 5/5 (fm-5-2-carousel.webp, soft storybook watercolor slot 2; fairground carousel = the remainder-carousel metaphor; SOURCE_LOG fm-5-2-carousel; attempt 1 rejected at style point). Pass C: 6 solution SVGs (L1Q1 step machine 0.625; L2Q1 self-return loop 0.4-bar; L3Q1 head/cycle strip 0.416-bar; L4Q1 shift-and-subtract lever 7/9; L5Q1 zoom line 1/70000 gap; L6Q2 rotation wheel 142857) — 32/32 value checks code-verified pre-draw; 1 cosmetic VLM catch (L5Q1 red gap label crossing the teal pin stem) fixed at source and re-audited PASS; the re-audit's 'dark mode missing' challenge REFUTED (true wrapper backdrop is cream in BOTH modes per blocks.tsx — the banked run-18b law); L1Q2/L2Q2/L3Q2/L4Q2/L5Q2/L6Q1 skipped deliberately. Gates: tsc 0 errors in ch-05.ts (351 pre-existing WIP-bank errors untouched; NODE_OPTIONS=--max-old-space-size=6144), lint 0 errors (5 standing), pack verify PASS ×3 + lib:check PASS, route 200, KaTeX 0, DOM 0 all 8 expanded (SMUDGE/TINY active), VLM light 6/6 + dark 6/6 on new figures, img naturalWidth 895x511, quiz interaction GREEN, no overflow 1280+390, console 0. TOOLING: render_numbering_figures.playwright.ts destructure typo fixed (ode → [mode); the agent-browser CDP screenshot layer broke again mid-run — the banked playwright offline fallback rendered all true-backdrop pairs."
   },
   "history": [
     {
@@ -223,6 +223,13 @@
       "lesson": "user-directed numbering-visibility pass (computer-fundamentals 3.3 + 6.1 + 6.2; NOT a lane-order lesson — the cursor did not advance)",
       "verdict": "done",
       "figures": "owner screenshots fixed: DNS-ladder step badges + server-kind chips (cf-the-internet-a-network-of-networks), code-ladder percentage labels on white plates (cf-codes-ascii-unicode-and-bcd), cf61Badge census counter (cf-the-network-idea), address-space bar label + three-formats chips (same lesson); DOM 0 on all 25 body+solution svgs of the three lessons with the NEW SMUDGE/SELF-HALO + TINY/BADGE + TINY/PILL checks; VLM light+dark PASS on all five changed figures (both VLM arithmetic challenges refuted: 1,114,112/2,097,152 = 17/32 = 53.125% exact; 10²⁸ confirmed); law codified FIGURE_VERIFICATION_PROTOCOL §12 + RUN_PROTOCOL amendment 16; identical patches applied to the cf-ch03/cf-ch06 WIP part mirrors; ~45+4 helper call sites + 3 inline self-halo texts remain library-wide, closed per-lesson by the detector gate as lanes reach them"
+    },
+    {
+      "run": 19,
+      "date": "2026-12-05",
+      "lesson": "fm-decimals-and-fractions-two-ways",
+      "verdict": "done",
+      "figures": "2 body re-audited (0 fixes — tenth clean Pass A) + raster added attempt-2 5/5 (storybook watercolor, slot 2) + 6 solution SVGs added (1 stem-crossing fix re-audited to PASS; 32/32 value checks)"
     }
   ]
 }
