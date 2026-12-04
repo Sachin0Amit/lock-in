@@ -148,7 +148,7 @@ const geo112B2 = (title: string, desc: string): string => {
   // left scene: incidence + betweenness on a true line
   parts.push(geo112Txt(190, 50, 'lies on  ·  between', 12, c112.teal, 'middle', '700'))
   parts.push(geo112Ell(190, 196, 148, 84, c112.panel, 0.55, c112.faint, 2))
-  parts.push(geo112Txt(56, 132, 'plane α', 11, c112.faint, 'start'))
+  parts.push(geo112Txt(56, 132, 'plane α', 11, c112.mid, 'start'))
   const ax = 80, ay = 246, bx = 310, by = 148
   const px = (ax + bx) / 2, py = (ay + by) / 2 // exact midpoint (195, 197)
   parts.push(geo112Line(ax, ay, bx, by, c112.mid, 3))
@@ -191,8 +191,8 @@ const geo112B3 = (title: string, desc: string): string => {
   const parts: string[] = []
   const u = 26 // px per axiom — the bars are the counts, to scale
   const rows: Array<[string, number, string, string]> = [
-    ['I · incidence (connection)', 7, c112.teal, 'who lies on what'],
-    ['II · order (betweenness)', 5, c112.green, 'order on the line'],
+    ['I · incidence', 7, c112.teal, 'connection — who lies on what'],
+    ['II · order', 5, c112.green, 'betweenness on the line'],
     ['III · parallels', 1, c112.amber, 'the one hinge axiom'],
     ['IV · congruence', 6, c112.orange, 'compare without motion'],
     ['V · continuity', 1, c112.red, 'length and limits'],
@@ -296,12 +296,12 @@ const geo112B5 = (title: string, desc: string): string => {
   parts.push(geo112Txt(340, 348, 'AB ≅ A′B′ (axiom IV.1 lays it off — existence and uniqueness)', 10.5, c112.amber, 'middle'))
   parts.push(geo112Line(52, 226, 350, 226, c112.orange, 2.4))
   parts.push(geo112Head(350, 226, 0, c112.orange))
-  parts.push(geo112Txt(200, 216, 'AC ≅ A′C′ (same axiom, other side)', 10.5, c112.orange, 'middle'))
+  parts.push('<text x="200.0" y="216.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#c2410c" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">AC ≅ A′C′ (same axiom, other side)</text>')
   // included angles at A and A′
   parts.push(geo112Arc(A[0], A[1], 34, -Math.PI / 2, 0, c112.red, 2.4))
   parts.push(geo112Arc(A2[0], A2[1], 34, (-115 * Math.PI) / 180, (-25 * Math.PI) / 180, c112.red, 2.4))
-  parts.push(geo112Txt(140, 256, '∠A ≅ ∠A′ (IV.4 lays it off,', 10.5, c112.red, 'middle'))
-  parts.push(geo112Txt(140, 271, 'IV.6 reads the consequences)', 10.5, c112.red, 'middle'))
+  parts.push('<text x="140.0" y="256.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b91c1c" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">∠A ≅ ∠A′ (IV.4 lays it off,</text>')
+  parts.push('<text x="140.0" y="271.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b91c1c" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">IV.6 reads the consequences)</text>')
   parts.push(geo112Line(60, 362, 580, 362, c112.sep, 1.6))
   parts.push(geo112Txt(320, 382, 'IV.2 and IV.5 say congruence transfers; IV.3 adds segments; IV.6 is SAS without the slide', 11.5, c112.ink))
   return geo112Svg(640, 402, title, desc, parts)
@@ -326,7 +326,7 @@ const geo112B6 = (title: string, desc: string): string => {
   parts.push(geo112Dot(252, 250, c112.orange, 4.5))
   parts.push(geo112Txt(258, 262, 'm — crosses a', 10.5, c112.orange, 'start', '700'))
   parts.push(geo112Line(96, 140, 296, 140, c112.amber, 2.6))
-  parts.push(geo112Txt(296, 128, 'the parallel — never meets a', 10.5, c112.amber, 'end', '700'))
+  parts.push(geo112Txt(296, 118, 'the parallel — never meets a', 10.5, c112.amber, 'end', '700'))
   parts.push(geo112Txt(165, 300, 'axiom III: exactly one such parallel —', 10.5, c112.ink))
   parts.push(geo112Txt(165, 314, 'a second non-crossing line is forbidden', 10.5, c112.ink))
   // right panel: the census with III highlighted
@@ -401,9 +401,9 @@ const geo112B8 = (title: string, desc: string): string => {
   parts.push(geo112Txt(320, 22, 'THE MODEL MAP — WHAT ONE MODEL CAN CERTIFY', 13, c112.ink, 'middle', '700'))
   heads.forEach((hd, j) => parts.push(geo112Txt(colX[j], 52, hd, 12, c112.mid, 'middle', '700')))
   const rows: Array<[string, Array<[string, string]>]> = [
-    ['arithmetic model Ω (Hilbert’s §9)', [['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✗', c112.red]]],
-    ['the real plane ℝ² (full rulebook)', [['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✓', c112.green]]],
-    ['deny-the-fifth geometry (11.3)', [['✓', c112.green], ['✓', c112.green], ['✗', c112.red], ['✓', c112.green], ['✓', c112.green], ['·', c112.teal]]],
+    ['arithmetic model Ω', [['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✗', c112.red]]],
+    ['the real plane ℝ²', [['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✓', c112.green], ['✓', c112.green]]],
+    ['deny-the-fifth plane', [['✓', c112.green], ['✓', c112.green], ['✗', c112.red], ['✓', c112.green], ['✓', c112.green], ['·', c112.teal]]],
   ]
   rows.forEach(([label, cells], i) => {
     const y = 78 + i * 58

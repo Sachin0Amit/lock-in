@@ -145,7 +145,7 @@ const geo111B1 = (title: string, desc: string): string => {
   parts.push(geo111Dot(Mx, My, c111.red, 5))
   parts.push(geo111Txt(Mx + 10, My - 8, 'M — they meet here', 11.5, c111.red, 'start', '700'))
   // side notes
-  parts.push(geo111Txt(40, 60, 'the LEFT side: 105° + 95° = 200° > 180° —', 11, c111.faint, 'start'))
+  parts.push(geo111Txt(40, 60, 'the LEFT side: 105° + 95° = 200° > 180° —', 11, c111.mid, 'start'))
   parts.push(geo111Txt(40, 74, 'the postulate is silent here', 11, c111.faint, 'start'))
   parts.push(geo111Txt(452, 320, 'the RIGHT side: 75° + 85° = 160° < 180°', 11.5, c111.ink, 'start', '700'))
   parts.push(geo111Txt(452, 338, '→ produced indefinitely, they meet HERE', 11.5, c111.red, 'start', '700'))
@@ -277,7 +277,7 @@ const geo111B2 = (title: string, desc: string): string => {
 /* ------------------------------------------------------------------ */
 const geo111B4 = (title: string, desc: string): string => {
   const parts: string[] = []
-  const tri = (A: [number, number], B: [number, number], C: [number, number], label: string) => {
+  const tri = (A: [number, number], B: [number, number], C: [number, number], label: [string, string, string]) => {
     parts.push(geo111Poly([A, B, C], c111.panel, 0.6, c111.mid, 2.6))
     parts.push(geo111Dot(A[0], A[1], c111.ink, 3.5), geo111Dot(B[0], B[1], c111.ink, 3.5), geo111Dot(C[0], C[1], c111.ink, 3.5))
     parts.push(geo111Txt(A[0] - 11, A[1] + 4, label[0], 11, c111.ink, 'middle', '700'))

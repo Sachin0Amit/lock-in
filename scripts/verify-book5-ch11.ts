@@ -163,7 +163,7 @@ const DEG = 180 / Math.PI
     chk('8-15-17 triangle: cos opp 15 = 128/272 = 8/17 → 61.9275131°; sum 180.0000000', d7(Math.acos(8 / 17) * DEG, '61.9275131') && d7(90 - Math.acos(15 / 17) * DEG, '61.9275131') && near(Math.acos(15 / 17) * DEG + Math.acos(8 / 17) * DEG + 90, 180, 1e-9))
     chk('4-5-6 scalene: 41.4096221 + 55.7711337 + 82.8192442 = 180.0000000', d7(Math.acos(cosLaw(4, 5, 6)) * DEG, '41.4096221') && d7(Math.acos(cosLaw(5, 4, 6)) * DEG, '55.7711337') && d7(Math.acos(cosLaw(6, 4, 5)) * DEG, '82.8192442') && near(Math.acos(cosLaw(4, 5, 6)) * DEG + Math.acos(cosLaw(5, 4, 6)) * DEG + Math.acos(cosLaw(6, 4, 5)) * DEG, 180, 1e-9))
     chk('4-5-6 Heron: s = 7.5, area √98.4375 = 9.9215674', d7(Math.sqrt(7.5 * 3.5 * 2.5 * 1.5), '9.9215674'))
-    chk('no right angle in 13-14-15: 13² + 14² = 365 ≠ 225 (quiz trap verified)', 13 * 13 + 14 * 14 === 365 && 365 !== 225)
+    chk('no right angle in 13-14-15: 13² + 14² = 365 ≠ 225 (quiz trap verified)', ((): boolean => { const sumsq: number = 13 * 13 + 14 * 14; return sumsq === 365 && (sumsq as number) !== 225 })())
   }
   {
     // the Saccheri rectangle machines
