@@ -131,7 +131,7 @@ export function dld31CyclicCoversSvg(): string {
   const head = `<text x="220" y="24" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle" ${halo}>F = \u03a3(0, 1, 2, 5, 6, 7) — no essential prime implicant</text>`
   const head2 = `<text x="220" y="42" font-size="12.5" fill="#64748b" text-anchor="middle" ${halo}>two minimum covers, both 6 literals, both engine-verified — pick either</text>`
   const tail = `<text x="220" y="216" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>cover A pairs: {0,1} {2,6} {5,7}  ·  cover B pairs: {0,2} {1,5} {6,7}</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228" role="img" aria-label="Twin three-variable maps of the cyclic function F with minterms 0, 1, 2, 5, 6 and 7: cover A groups pairs 0-1, 2-6 and 5-7 reading x-prime y-prime plus y z-prime plus x z; cover B groups pairs 0-2, 1-5 and 6-7 reading x-prime z-prime plus y-prime z plus x y. Both cost six literals." font-family="${F}">${head}${head2}${left}${right}${tail}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-9.3 5.2 467.3 219.7" role="img" aria-label="Twin three-variable maps of the cyclic function F with minterms 0, 1, 2, 5, 6 and 7: cover A groups pairs 0-1, 2-6 and 5-7 reading x-prime y-prime plus y z-prime plus x z; cover B groups pairs 0-2, 1-5 and 6-7 reading x-prime z-prime plus y-prime z plus x y. Both cost six literals." font-family="${F}">${head}${head2}${left}${right}${tail}</svg>`
 }
 
 /** Solution figure: the 2-variable map walk for Sigma(0,2). */
@@ -186,7 +186,7 @@ export function dld31EssentialGSvg(): string {
   const tail2 = `<text x="170" y="212" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>cover P = xy\u2032 + x\u2032z + yz   or   cover Q = xy\u2032 + y\u2032z + yz</text>`
   const colHeads = ['00', '01', '11', '10'].map((l, c) => `<text x="${x0 + c * cw + cw / 2}" y="${y0 - 10}" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle" ${halo}>${l}</text>`).join('')
   const rowHeads = `<text x="${x0 - 10}" y="${y0 + ch / 2 + 4}" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x=0</text><text x="${x0 - 10}" y="${y0 + ch + ch / 2 + 4}" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x=1</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 224" role="img" aria-label="The map of G with ones at minterms 1, 3, 4, 5 and 7: minterm 4 is circled dashed and joins only minterm 5, making the pair x y-prime essential; after it the remainder closes either as x-prime z plus y z or as y-prime z plus y z." font-family="${F}">${head}${head2}${colHeads}${rowHeads}${s}${essential}${m4mark}${tail}${tail2}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28.6 9.9 397.3 210.8" role="img" aria-label="The map of G with ones at minterms 1, 3, 4, 5 and 7: minterm 4 is circled dashed and joins only minterm 5, making the pair x y-prime essential; after it the remainder closes either as x-prime z plus y z or as y-prime z plus y z." font-family="${F}">${head}${head2}${colHeads}${rowHeads}${s}${essential}${m4mark}${tail}${tail2}</svg>`
 }
 
 export const blocks31a: Block[] = [
@@ -2727,7 +2727,7 @@ export function dld34BcdDcMapSvg(): string {
     'the six Xs saved 4 literals',
   )
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="Two four-variable Karnaugh maps of the BCD greater-than-4 detector F = Sigma(5,6,7,8,9). Left map: the six unused code words 10 through 15 forced to 0, covered by the three pairs x'yw, x'yz and xy'z' totalling 9 literals. Right map: the same six cells marked X and spent as 1s, with the octet B3 spanning rows B3B2 = 11 and 10 plus the quads B2B1 and B2B0, totalling 5 literals." font-family="${F}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -17.9 247.7 251" role="img" aria-label="Two four-variable Karnaugh maps of the BCD greater-than-4 detector F = Sigma(5,6,7,8,9). Left map: the six unused code words 10 through 15 forced to 0, covered by the three pairs x'yw, x'yz and xy'z' totalling 9 literals. Right map: the same six cells marked X and spent as 1s, with the octet B3 spanning rows B3B2 = 11 and 10 plus the quads B2B1 and B2B0, totalling 5 literals." font-family="${F}">
 ${left}
 ${right}
 </svg>`
@@ -3791,7 +3791,7 @@ function dld3RConceptSvg(): string {
   p.push(T(345, 330, "adders · code converters · multiplexers — built on this unit's minimal forms", ink, '400', 11.5))
   // footer
   p.push(T(14, 352, "Solid arrows carry each seat's gift; the dashed arc returns 3.1's PIs as chart rows; the band hands off to ch.4.", muted, '400', 11, 'start'))
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 362" role="img" aria-label="The Unit 3 concept map: supply pills rain down from earlier chapters — chapter 2.3 Sigma-lists onto every map placement, chapter 2.2 De Morgan and chapter 2.4 NAND universality converging on the wiring seat, chapter 1.6 BCD codes carrying the never-occur cells to seat 3.4; the four seat boxes chain left to right — seat 3.1 The Map Method with Gray wrap columns, the pair-quad-octet law and the cyclic flagship; seat 3.2 Four Variables Plus with the corners quad, POS from the zeros and five-variable layers; seat 3.3 NAND/NOR Wiring with AND-OR to NAND-NAND, OR-AND to NOR-NOR and bubble push with AOI; seat 3.4 Don't-Cares plus QM with spend-as-1-or-0, the PI chart and the forced minimum cover — the between-seat arrows read scales up, POS to NOR, then QM; a dashed arc returns 3.1's prime implicants as 3.4's chart rows; and a bottom band hands the minimal forms to chapter 4's design procedure: specification, truth table, simplification, circuit." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 5.7 702 354.6" role="img" aria-label="The Unit 3 concept map: supply pills rain down from earlier chapters — chapter 2.3 Sigma-lists onto every map placement, chapter 2.2 De Morgan and chapter 2.4 NAND universality converging on the wiring seat, chapter 1.6 BCD codes carrying the never-occur cells to seat 3.4; the four seat boxes chain left to right — seat 3.1 The Map Method with Gray wrap columns, the pair-quad-octet law and the cyclic flagship; seat 3.2 Four Variables Plus with the corners quad, POS from the zeros and five-variable layers; seat 3.3 NAND/NOR Wiring with AND-OR to NAND-NAND, OR-AND to NOR-NOR and bubble push with AOI; seat 3.4 Don't-Cares plus QM with spend-as-1-or-0, the PI chart and the forced minimum cover — the between-seat arrows read scales up, POS to NOR, then QM; a dashed arc returns 3.1's prime implicants as 3.4's chart rows; and a bottom band hands the minimal forms to chapter 4's design procedure: specification, truth table, simplification, circuit." font-family="ui-sans-serif, system-ui, sans-serif">${p.join('')}</svg>`
 }
 
 export const blocks3Ra: Block[] = [
