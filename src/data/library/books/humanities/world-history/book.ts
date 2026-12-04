@@ -3,14 +3,14 @@ import type { Book, Chapter } from '../../../types'
 /**
  * World History — the first book of the Humanities & Social Sciences shelf (History branch).
  *
- * STATUS: IN-PROGRESS (HSS RUN 7, 2026-12-01 — ch.4 'Networks of
- * Exchange' CLOSED COMPLETE 4 of 4: 4.1 'The Indian Ocean World'
- * (wh401, 64/64), 4.2 'The Trans-Saharan Caravans' (wh402,
- * 62/62), 4.3 'Goods, Technologies, Religions in Motion' (wh403,
- * 61/61, the RUN 6 bank seat) and 4.4 'The Land and Sea Route
- * Comparison' (wh404, 57/57); verify-wh-ch04 4-section + CLOSED-Z
- * census green; the two Drive-TOC leak lines trimmed at the swap;
- * chs 1-4 complete, chs 5-10 remain planned).
+ * STATUS: IN-PROGRESS (HSS RUN 8, 2026-12-04 — ch.5 'Transoceanic
+ * Interconnections' OPEN 3 of 4: 5.1 'The Voyages and Their
+ * Instruments' (wh501, 57/57), 5.2 'The Columbian Exchange'
+ * (wh502, 57/57) and 5.3 'The Atlantic System Begins' (wh503,
+ * 55/55) shipped; wh504 'The First Global Silver Economy' rides
+ * the next fire per the 35-minute law; verify-wh-ch05 3-section
+ * + OPEN-Z census green; the ch.7 Drive-TOC leak line trimmed at
+ * this swap; chs 1-4 complete, ch.5 open, chs 6-10 planned).
 
 
  *
@@ -27,6 +27,7 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -36,21 +37,8 @@ const chapters: Chapter[] = [
 
   chapter4,
 
-  {
-    number: 5,
-    slug: 'transoceanic-interconnections',
-    title: 'Transoceanic Interconnections',
-    summary:
-      'The European voyages: the Portuguese around Africa, Columbus west, Magellan\u2019s circumnavigation, the trading-post empire that followed; the Columbian exchange as the world\u2019s biggest biological event (crops, animals, diseases and their demographic earthquakes); the Atlantic system\u2019s beginning with the plantation complex and the rise of the slave trade; and the first global silver economy threading Mexico to Ming China.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Voyages and Their Instruments',
-      'The Columbian Exchange',
-      'The Atlantic System Begins',
-      'The First Global Silver Economy',
-    ],
-  },
+  chapter5,
+
   {
     number: 6,
     slug: 'the-atlantic-revolutions',
@@ -78,7 +66,6 @@ const chapters: Chapter[] = [
       'The Factory World and Its Cities',
       'Capitalism, Socialism and the Century\u2019s Debate',
       'The Industrial-Military Engine',
-      'Chapter XII. The Thirteenth Century'
     ],
   },
   {

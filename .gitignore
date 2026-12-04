@@ -1200,3 +1200,18 @@ server.log
 !/scripts/assemble_cs24.py
 !/scripts/verify-cs-dld-ch04.ts
 !/scripts/generate_checks_dld4.py
+
+# HSS RUN 8 (2026-12-04): world-history ch.5 open — pin checker + assembler + chapter verifier (e2e/VLM battery = the close fire's debt-first riders)
+!/scripts/pin_check_wh5.py
+!/scripts/assemble_hss5.py
+!/scripts/verify-wh-ch05.ts
+!/scripts/gen-wh-ch5-e2e.py
+!/scripts/e2e-wh-ch5.sh
+!/scripts/e2e-wh-51.page.js
+!/scripts/e2e-wh-52.page.js
+!/scripts/e2e-wh-53.page.js
+!/scripts/e2e-wh-54.page.js
+!/scripts/gen-wh-ch5-vlm.py
+!/scripts/sweep_vlm_wh_ch5.sh
+!/scripts/audit_vlm_wh_ch5.sh
+
