@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# e2e-eng-ch2.sh — E2E for ENGLISH ch.2's three staged lessons — LANG RUN 3.
+# e2e-eng-ch2.sh — E2E for ENGLISH ch.2's four closed lessons — LANG RUN 3 + RUN 4.
 set -u
 declare -A SLUGS
 SLUGS[21]="eng-parts-of-speech-census"
 SLUGS[22]="eng-twelve-tenses-built"
 SLUGS[23]="eng-voice-and-agreement-traps"
+SLUGS[24]="eng-first-drills-craft"
 declare -A KEYS
 KEYS[21]="[3,0,2,1,2]"
 KEYS[22]="[1,2,0,3,1]"
 KEYS[23]="[0,3,1,2,0]"
+KEYS[24]="[2,1,3,0,3]"
 OUT=/tmp/e2e-eng-ch2
 mkdir -p "$OUT"
 if ! curl -s -o /dev/null http://localhost:3000/ 2>/dev/null; then
@@ -18,7 +20,7 @@ if ! curl -s -o /dev/null http://localhost:3000/ 2>/dev/null; then
     curl -s -o /dev/null http://localhost:3000/ 2>/dev/null && break
   done
 fi
-for N in 21 22 23; do
+for N in 21 22 23 24; do
   SLUG="${SLUGS[$N]}"
   PAGE_JS=$(cat "scripts/e2e-eng-$N.page.js")
   BASE="http://localhost:3000/book/english/lesson/$SLUG"
