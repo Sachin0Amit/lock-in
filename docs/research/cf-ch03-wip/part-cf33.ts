@@ -69,7 +69,15 @@ function cf33CodeLadderSvg(): string {
     s.push(`<text x="${M}" y="${rowTop + 27}" font-size="9.5" text-anchor="start" fill="${C.tealInk}">${r.sub}</text>`)
     s.push(`<rect x="${barX0}" y="${rowTop}" width="${barW}" height="${barH}" rx="5" fill="${C.white}" stroke="${C.ink}" stroke-width="1.6"/>`)
     s.push(`<rect x="${barX0}" y="${rowTop}" width="${barW * r.frac}" height="${barH}" rx="5" fill="${r.fill}" stroke="${C.ink}" stroke-width="1.6"/>`)
-    s.push(`<text x="${barX0 + (barW * r.frac) / 2}" y="${rowTop + 17.5}" font-size="10" text-anchor="middle" font-weight="bold" fill="${C.white}">${pct(r.frac)}</text>`)
+    /* pct label on a white plate in ink, plate width computed from the
+       label (12px bold ≈ 7px/char + 14px padding) — high-contrast on every
+       fill colour, light and dark, never clipped by its segment (the
+       2026-12-05 numbering-visibility law: never a white-on-white label) */
+    const pv = pct(r.frac)
+    const pw = pv.length * 7 + 14
+    const pcx = barX0 + (barW * r.frac) / 2
+    s.push(`<rect x="${pcx - pw / 2}" y="${rowTop + 4}" width="${pw}" height="18" rx="5" fill="${C.white}" stroke="${C.ink}" stroke-width="1.2"/>`)
+    s.push(`<text x="${pcx}" y="${rowTop + 17.5}" font-size="12" text-anchor="middle" font-weight="bold" fill="${C.ink}">${pv}</text>`)
     s.push(`<text x="${rightX}" y="${rowTop + 12}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${C.ink}">${r.line1}</text>`)
     s.push(`<text x="${rightX}" y="${rowTop + 26}" font-size="9.5" text-anchor="start" fill="${C.tealInk}">${r.line2}</text>`)
   })

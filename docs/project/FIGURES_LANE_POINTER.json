@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05 (run 18 done — fm-decimal-places-and-the-point 5.1 enriched: raster added first-attempt 5/5, 6 solution SVGs, quiz q4 key accuracy catch fixed; cursor advanced)",
+  "updated": "2026-12-05 (run 18b done — user-directed numbering-visibility pass: DNS-ladder badges/chips + code-ladder pct labels + cf61Badge fixed, SMUDGE/TINY detector checks + §12 law added; the lesson cursor is NOT advanced — run 19 still targets 5.2)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
@@ -67,7 +67,7 @@
   ],
   "rules": [
     "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
-    "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure.",
+    "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure. Since 2026-12-05 (owner directive, §12) the detector ALSO flags the numbering-visibility failure modes — SMUDGE/SELF-HALO (near-white fill + near-white stroke halo on one text: the halo only fills the glyph counters into a smudge), TINY/BADGE (a circled number badge below 10.5 units) and TINY/PILL (a chip/pill label below 9.5 units in a rect no taller than 32) — 0 issues required on all types; number badges are light discs + colour rings + dark-ink digits with the legal interruption halo, and labels on saturated fills ride light plates in dark ink.",
     "PASS A — SVG improvement: audit every existing figure of the lesson (DOM overlap detector + strict VLM); fix every overlap, clip, wrong label, wrong geometry, raw-TeX leak, palette breach and dark-mode failure at the source (the ch-XX.ts part file); recomputed coordinates, never eyeballed nudges.",
     "PASS B — different-style image generation: for each lesson, where a rich scene genuinely aids the theory, generate ONE text-free AI illustration in the rotating style (styleRotation[styleCursor mod 6], cursor advanced per lesson) and embed it as a raster figure with SVG/HTML label overlay per the section 3.3 law; graphs, diagrams, number lines, charts stay SVG always; 1-2 generated images per lesson maximum; never decoration-only; provenance logged in SOURCE_LOG.md (tool, prompt, date, verdict).",
     "PASS C — added SVGs: where the theory or a practice-question solution would genuinely understand better with a diagram that does not exist yet, ADD a clean computed SVG (place-value boards, number-line walks, Venn/table/process diagrams, arrow flows, comparison panels, construction steps — amendments 10-11 of RUN_PROTOCOL.md); 0-2 per exercise, every drawn value computed from the solution's own numbers, caption states what THIS diagram shows for THIS solution; never change a solution's reasoning, steps or answers.",
@@ -216,6 +216,13 @@
       "lesson": "fm-decimal-places-and-the-point",
       "verdict": "done",
       "figures": "2 body re-audited (0 fixes — ninth clean Pass A) + raster added FIRST-ATTEMPT 5/5 (ink sketch watercolor, slot 1) + 6 solution SVGs added (all first-pass PASS; 42/42 value+key checks) + quiz q4 accuracy catch fixed (answer:1 -> 0, re-pinned, E2E 5/5)"
+    },
+    {
+      "run": "18b",
+      "date": "2026-12-05",
+      "lesson": "user-directed numbering-visibility pass (computer-fundamentals 3.3 + 6.1 + 6.2; NOT a lane-order lesson — the cursor did not advance)",
+      "verdict": "done",
+      "figures": "owner screenshots fixed: DNS-ladder step badges + server-kind chips (cf-the-internet-a-network-of-networks), code-ladder percentage labels on white plates (cf-codes-ascii-unicode-and-bcd), cf61Badge census counter (cf-the-network-idea), address-space bar label + three-formats chips (same lesson); DOM 0 on all 25 body+solution svgs of the three lessons with the NEW SMUDGE/SELF-HALO + TINY/BADGE + TINY/PILL checks; VLM light+dark PASS on all five changed figures (both VLM arithmetic challenges refuted: 1,114,112/2,097,152 = 17/32 = 53.125% exact; 10²⁸ confirmed); law codified FIGURE_VERIFICATION_PROTOCOL §12 + RUN_PROTOCOL amendment 16; identical patches applied to the cf-ch03/cf-ch06 WIP part mirrors; ~45+4 helper call sites + 3 inline self-halo texts remain library-wide, closed per-lesson by the detector gate as lanes reach them"
     }
   ]
 }

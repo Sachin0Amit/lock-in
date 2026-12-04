@@ -51,6 +51,15 @@
    or explicit colors that stay legible on the dark paper.
 9. **VLM visual verdict PASS** — the strict vision check (§4 layer 2) returns no
    material defect. "Cosmetic nitpick" still gets logged; two nits = fix.
+10. **Numbering and label visibility** (owner directive 2026-12-05, §12) —
+   step numbers, list numbers, percentage read-outs and chip labels are
+   readable AT PAGE SCALE: no white-on-white self-halo text (`SMUDGE/
+   SELF-HALO`), circled number badges ≥ 10.5 units with the digit in dark ink
+   on a light disc (`TINY/BADGE`), chip/pill labels ≥ 9.5 units with the pill
+   width computed from the label (`TINY/PILL`), labels on saturated fills
+   ride a light plate in dark ink or bold white ≥ 10.5 with NO halo, and a
+   number badge sits beside the item it numbers — never detached across
+   dead space.
 
 ## 3. The verdict record — append-only audit log
 
@@ -68,7 +77,12 @@ unrecorded FAIL.
   no `$`, pinned literal strings (needle checks) — pattern in
   `scripts/verify-book4-ch01.ts` sections H/I.
 - `bash scripts/audit-svg-overlaps.sh <lessonId> …` — the DOM-geometry overlap +
-  clip detector (`scripts/audit-svg-overlaps.page.js`); 0 issues required.
+  clip detector (`scripts/audit-svg-overlaps.page.js`); 0 issues required. Since
+  2026-12-05 the same detector also flags the numbering-visibility failure
+  modes (§12): `SMUDGE/SELF-HALO` (near-white fill + near-white stroke halo
+  on one text — the halo only fills the glyph counters into a smudge),
+  `TINY/BADGE` (a circled number badge below 10.5 units) and `TINY/PILL`
+  (a chip/pill label below 9.5 units) — 0 issues required on all types.
 - E2E figure count matches the authored count; figures render (no zero-size).
 
 **Layer 2 — rendered VLM audit (always for new/changed figures):**
@@ -80,7 +94,7 @@ agent-browser screenshot /tmp/fig/light.png full
 # 2. crop each figure region (bbox from the page's figure offsets; crop generously)
 python3 -c "from PIL import Image; im=Image.open('/tmp/fig/light.png'); im.crop((x1,y1,x2,y2)).save('/tmp/fig/fig1.png')"
 # 3. strict vision check
-z-ai vision -p "You are a STRICT mathematical-figure auditor. Check EVERY detail of this figure: (a) are all labels spelled correctly and placed on the right elements, (b) is any text clipped, overlapping, or escaping the frame, (c) does the drawn geometry match the stated counts/coordinates/relationships, (d) is any mathematical value wrong, (e) does the arrow/line furniture attach to the right nodes. List every defect with its location, then give verdict PASS or FAIL." -i /tmp/fig/fig1.png
+z-ai vision -p "You are a STRICT mathematical-figure auditor. Check EVERY detail of this figure: (a) are all labels spelled correctly and placed on the right elements, (b) is any text clipped, overlapping, or escaping the frame, (c) does the drawn geometry match the stated counts/coordinates/relationships, (d) is any mathematical value wrong, (e) does the arrow/line furniture attach to the right nodes, (f) are all step numbers, list numbers, percentages and chip labels CRISP AND READABLE at page scale — no smudged or filled-in digits, no low-contrast numbering, no label clipped by its pill, no number badge floating far from the item it numbers. List every defect with its location, then give verdict PASS or FAIL." -i /tmp/fig/fig1.png
 ```
 Dark mode: same crop, verify legibility (fills/strokes visible on dark paper).
 
@@ -331,3 +345,47 @@ arithmetic error is proven (then fix, re-pin the verifier, log the catch).
   touched lesson (the `.page.js` pattern), and the §10.3 census sync.
 - Commit with the figures-lane prefix (`figures lane:`); push at run end
   per RUN_PROTOCOL step 7.
+
+## 12. The numbering-visibility law (owner directive 2026-12-05)
+
+> Owner directive, verbatim: *"se the visibulity of listting numbering in svg
+> is not good keep in mind to fix such issues also and update teh docs to
+> make sure thisese types of things are not done future autoring and fixinf
+> or audit corn job chexks or fix such things from future run"*.
+
+Binding on EVERY lane from the next authored or touched lesson onward —
+authoring lanes (RUN_PROTOCOL amendment 16) and every figure-audit /
+figures-lane run. The two owner-reported exhibits (the DNS-ladder step badges
++ server-kind chips of `cf-the-internet-a-network-of-networks`, and the
+code-space-ladder percentage labels of `cf-codes-ascii-unicode-and-bcd`)
+were all the same three failure modes, now machine-checked by the layer-1
+detector and audited by the layer-2 VLM prompt (item f):
+
+1. **No white-on-white self-halo text** — a near-white fill with a
+   near-white stroke halo on the same `<text>` never adds contrast: the
+   halo only thickens the white glyphs until their counters (the holes in
+   0, 6, 8, 9, %) fill into a smudge. Detector flag `SMUDGE/SELF-HALO`
+   (any size; 0 issues required). Fix: bold white ≥ 10.5 with NO halo on
+   a saturated fill — or, better, a light plate with the label in dark ink.
+2. **Number badges read at a glance** — a circled step/list number is
+   ≥ 10.5 units (detector flag `TINY/BADGE` below that), digit in dark ink
+   on a light disc with the semantic colour carried by the disc's RING
+   (colour coding by ring, contrast by ink-on-white), and the badge sits
+   BESIDE the item it numbers — the step text anchors at the badge's edge,
+   never centred away across dead space.
+3. **Chip/pill labels ≥ 9.5 units, pill width COMPUTED from its label**
+   (≈ chars × 6.8 + padding for 10.5 bold caps) so a label can never clip
+   its pill (detector flag `TINY/PILL`). Numbering/percentage/value labels
+   riding a saturated bar ride a light plate (white rounded rect, ink
+   border) with the value in dark ink — deterministic contrast on every
+   fill colour, light and dark.
+
+The 2026-12-05 retrofit of the two reported lessons is recorded in
+WORKLOG 2026-12-05 "NUMBERING-VISIBILITY PASS"; the same pass extended
+`scripts/audit-svg-overlaps.page.js` with the three flags above (and
+`scripts/figure-audit-capture.sh` with the cf/geo/mech/wh/stat book
+routes) so every future audit run CATCHES the class. Remaining legacy
+self-halo labels elsewhere in the library (static census 2026-12-05
+post-retrofit: 45 `.white` + 4 `.paper` helper call sites + 3 inline
+literal pairs, across 7 books) are closed per-lesson by the detector
+gate as each lane reaches them.

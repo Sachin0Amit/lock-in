@@ -45,10 +45,14 @@ function cf61T(x: number, y: number, size: number, fill: string, anchor: 'start'
   return `<text x="${x}" y="${y}"${bold ? ' font-weight="bold"' : ''} font-size="${size}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`
 }
 
-/* small numbered badge — the census counter used on every figure */
+/* small numbered badge — the census counter used on every figure; the
+   2026-12-05 numbering-visibility law: light disc + teal ring + 13px bold
+   ink digit (never a WHITE digit on the filled disc — a white fill with
+   the white halo is the self-halo smudge; an INK digit with the white
+   interruption halo is legal and keeps crossing borders clean) */
 const cf61Badge = (bx: number, by: number, n: number): string =>
-  `<circle cx="${bx}" cy="${by}" r="11" fill="${c61.teal}" stroke="${c61.tealInk}" stroke-width="1.5"/>` +
-  cf61T(bx, by + 3.5, 10, c61.white, 'middle', String(n), true)
+  `<circle cx="${bx}" cy="${by}" r="13.5" fill="${c61.white}" stroke="${c61.teal}" stroke-width="3.5"/>` +
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx}" y="${by + 4.5}" font-weight="bold" font-size="13" fill="${c61.ink}" text-anchor="middle">${n}</text>`
 
 /* ================================================================== */
 /* BODY FIGURE A — the five-component path: SENDER and RECEIVER boxes  */

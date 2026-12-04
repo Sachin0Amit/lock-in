@@ -527,6 +527,12 @@ server.log
 !/scripts/audit-bot-pick-target.ts
 !/scripts/audit-bot-dump-figs.ts
 !/scripts/audit-bot-census-sync.ts
+# numbering-visibility pass (2026-12-05, owner directive): changed-figure
+# dumper + the browser-true offline VLM render pair (agent-browser CDP
+# screenshots can break — cairosvg must NOT be used for audit renders, it
+# ignores paint-order and makes haloed labels vanish as artifacts)
+!/scripts/dump_numbering_figures.ts
+!/scripts/render_numbering_figures.playwright.ts
 
 # run 100 — AA ch. 2 opens: 2.1's pre-write verifier (A–E pins + F authored audit) and its per-lesson e2e block (quiz keys 1/1/2/1/2); 2.2+ ride the same verifier when authored
 !/scripts/verify-book4-ch02.ts

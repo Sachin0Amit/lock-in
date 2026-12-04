@@ -10,6 +10,11 @@ case "$L" in
   ans-*) BB="http://localhost:3000/book/arithmetic-and-number-systems/lesson" ;;
   al-*)  BB="http://localhost:3000/book/elementary-algebra/lesson" ;;
   aa-*)  BB="http://localhost:3000/book/advanced-algebra/lesson" ;;
+  geo-*) BB="http://localhost:3000/book/geometry/lesson" ;;
+  cf-*)  BB="http://localhost:3000/book/computer-fundamentals/lesson" ;;
+  mech-*) BB="http://localhost:3000/book/engineering-mechanics/lesson" ;;
+  wh-*)  BB="http://localhost:3000/book/world-history/lesson" ;;
+  stat-*) BB="http://localhost:3000/book/statistics/lesson" ;;
   *)     BB="http://localhost:3000/book/foundation-mathematics/lesson" ;;
 esac
 OUT=/tmp/fig

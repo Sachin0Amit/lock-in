@@ -2122,7 +2122,10 @@ const c33 = {
 /* BODY FIGURE 1 — the code-space ladder: four budgets, four bars,      */
 /* each bar drawn to its own bit budget with the filled part what the   */
 /* code names (BCD 10/16, ASCII 128/256, code page 256/256, Unicode    */
-/* 1,114,112 of 2,097,152 = 17 of 32).                                 */
+/* 1,114,112 of 2,097,152 = 17 of 32). Percent labels ride a white    */
+/* plate in ink per the numbering-visibility law (2026-12-05 owner     */
+/* directive): never a white self-halo label on a saturated fill —     */
+/* the halo only fills the glyph counters into a smudge.               */
 /* ------------------------------------------------------------------ */
 function cf33CodeLadderSvg(): string {
   const W = 720
@@ -2156,7 +2159,14 @@ function cf33CodeLadderSvg(): string {
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M}" y="${rowTop + 27}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.sub}</text>`)
     s.push(`<rect x="${barX0}" y="${rowTop}" width="${barW}" height="${barH}" rx="5" fill="${c33.white}" stroke="${c33.ink}" stroke-width="1.6"/>`)
     s.push(`<rect x="${barX0}" y="${rowTop}" width="${barW * r.frac}" height="${barH}" rx="5" fill="${r.fill}" stroke="${c33.ink}" stroke-width="1.6"/>`)
-    s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${barX0 + (barW * r.frac) / 2}" y="${rowTop + 17.5}" font-size="10" text-anchor="middle" font-weight="bold" fill="${c33.white}">${pct(r.frac)}</text>`)
+    /* pct label on a white plate in ink, plate width computed from the
+       label (12px bold ≈ 7px/char + 14px padding) — high-contrast on every
+       fill colour, in light and dark, and never clipped by its segment */
+    const pv = pct(r.frac)
+    const pw = pv.length * 7 + 14
+    const pcx = barX0 + (barW * r.frac) / 2
+    s.push(`<rect x="${pcx - pw / 2}" y="${rowTop + 4}" width="${pw}" height="18" rx="5" fill="${c33.white}" stroke="${c33.ink}" stroke-width="1.2"/>`)
+    s.push(`<text x="${pcx}" y="${rowTop + 17.5}" font-size="12" text-anchor="middle" font-weight="bold" fill="${c33.ink}">${pv}</text>`)
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rightX}" y="${rowTop + 12}" font-size="10.5" text-anchor="start" font-weight="bold" fill="${c33.ink}">${r.line1}</text>`)
     s.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rightX}" y="${rowTop + 26}" font-size="9.5" text-anchor="start" fill="${c33.tealInk}">${r.line2}</text>`)
   })

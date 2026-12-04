@@ -205,14 +205,28 @@ function cf62DnsSvg(): string {
   steps.forEach((st, k) => {
     const top = top0 + k * stride
     s.push(`<rect x="${x0}" y="${top}" width="${w}" height="${h}" rx="6" fill="${c62.white}" stroke="${c62.ink}" stroke-width="1.6"/>`)
-    s.push(`<circle cx="${x0 + 22}" cy="${top + h / 2}" r="11" fill="${st.color}"/>`)
-    s.push(cf62T(x0 + 22, top + h / 2 + 3.5, 10.5, c62.white, 'middle', String(k + 1), true))
-    s.push(cf62T(x0 + w / 2 + 48, top + h / 2 + 3.5, 9.5, c62.ink, 'middle', st.txt))
+    /* number badge: white disc + step-colour ring + ink digit — the ring
+       keeps the server-kind colour the old filled circle carried, the ink
+       digit on white carries the contrast the smudged white-on-white
+       digit never had (2026-12-05 numbering-visibility law) */
+    const bcy = top + h / 2
+    s.push(`<circle cx="${x0 + 24}" cy="${bcy}" r="13.5" fill="${c62.white}" stroke="${st.color}" stroke-width="3.5"/>`)
+    /* ink digit with the legal white interruption halo (dark fill + white
+       stroke — NOT the white-on-white self-halo smudge) */
+    s.push(cf62T(x0 + 24, bcy + 4.5, 13, c62.ink, 'middle', String(k + 1), true))
+    /* step text starts beside ITS badge — the number and its sentence
+       travel together (anchor start at the badge's edge, +10px gap) */
+    s.push(cf62T(x0 + 48, top + h / 2 + 3.5, 10, c62.ink, 'start', st.txt))
   })
   chips.forEach((ch) => {
     const top = top0 + ch.at * stride
-    s.push(`<rect x="676" y="${top + 7}" width="68" height="20" rx="6" fill="${ch.fill}"/>`)
-    s.push(cf62T(710, top + 21, 9, c62.white, 'middle', ch.label, true))
+    /* server-kind chip: white pill + colour border + ink label, pill
+       width computed from the label (10.5px bold caps ≈ 6.8px/char +
+       16px padding) so no label ever clips its pill */
+    const cw = ch.label.length * 6.8 + 16
+    const ccx = 710
+    s.push(`<rect x="${ccx - cw / 2}" y="${top + 6}" width="${cw}" height="22" rx="7" fill="${c62.white}" stroke="${ch.fill}" stroke-width="2.5"/>`)
+    s.push(`<text x="${ccx}" y="${top + 20.5}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c62.ink}">${ch.label}</text>`)
   })
   /* the left rail with chevrons in every gap between steps */
   s.push(`<line x1="80" y1="${top0 + h / 2}" x2="80" y2="${top0 + 7 * stride + h / 2}" stroke="${c62.conn}" stroke-width="1.6"/>`)
@@ -343,7 +357,9 @@ function cf62SolSpaceSvg(): string {
   s.push(cf62T(170, 88, 9, c62.tealInk, 'start', '32 bits of census'))
   s.push(cf62T(60, 108, 10.5, c62.ink, 'start', 'IPv6: 2¹²⁸', true))
   s.push(`<rect x="170" y="94" width="570" height="20" rx="3" fill="${c62.teal}"/>`)
-  s.push(cf62T(455, 108, 9.5, c62.white, 'middle', '2¹²⁸ ~ 3.4 x 10³⁸ addresses', true))
+  /* bar label: white bold, NO self-halo (a white halo on white text only
+     fills the glyph counters — the smudge failure the 2026-12-05 law bans) */
+  s.push(`<text x="455" y="108" font-size="10.5" text-anchor="middle" font-weight="bold" fill="${c62.white}">2¹²⁸ ~ 3.4 x 10³⁸ addresses</text>`)
   s.push(cf62T(W / 2, 140, 9.5, c62.tealInk, 'middle', 'to true scale the IPv6 bar would be 2⁹⁶ ~ 7.9 x 10²⁸ times longer than the IPv4 bar - no page could hold it'))
   s.push(`<rect x="16" y="160" width="${W - 32}" height="30" rx="8" fill="${c62.panelB}" stroke="${c62.conn}" stroke-width="2"/>`)
   s.push(cf62T(W / 2, 179, 9.5, c62.ink, 'middle', 'the ratio: 2¹²⁸ / 2³² = 2⁹⁶ ~ 7.9 x 10²⁸ IPv6 addresses for every IPv4 address'))
@@ -421,8 +437,10 @@ function cf62SolFormatSvg(): string {
   s.push(cf62T(W / 2, 22, 11, c62.teal, 'middle', 'THREE FORMATS AT A GLANCE - SORT ANY IDENTIFIER', true))
   rows.forEach((r, k) => {
     const y = 70 + k * 40
-    s.push(`<rect x="20" y="${y - 16}" width="90" height="24" rx="6" fill="${r.fill}"/>`)
-    s.push(cf62T(65, y, 10.5, c62.white, 'middle', r.chip, true))
+    /* format chip: white pill + colour border + ink label (numbering-
+       visibility law — never white-on-white halo text on a coloured pill) */
+    s.push(`<rect x="20" y="${y - 16}" width="90" height="24" rx="6" fill="${c62.white}" stroke="${r.fill}" stroke-width="2.5"/>`)
+    s.push(`<text x="65" y="${y}" font-size="11" text-anchor="middle" font-weight="bold" fill="${c62.ink}">${r.chip}</text>`)
     s.push(cf62T(130, y, 9.5, c62.ink, 'start', r.pattern, true))
     s.push(cf62T(430, y, 9.5, c62.tealInk, 'start', r.example))
     s.push(cf62T(680, y, 9, c62.tealInk, 'start', r.bits))

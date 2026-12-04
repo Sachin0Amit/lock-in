@@ -11,6 +11,14 @@
  *   TEXT/RECT   — rect border entering a text bbox (+1px pad) — catches
  *                 labels spilling out of flowchart boxes
  *   CLIP        — text or geometry escaping the viewBox by > 1.5px
+ *   SMUDGE/SELF-HALO — near-white fill + near-white stroke on one <text>:
+ *                 the halo only thickens white glyphs until their counters
+ *                 fill — the smudged-numbering failure mode (owner
+ *                 directive 2026-12-05). Never legal at any size.
+ *   TINY/BADGE  — a text enclosed by a circle (a step/list number badge)
+ *                 below 10.5 units: numbering digits must read at a glance.
+ *   TINY/PILL   — a text inside a rect no taller than 32 units (a chip/
+ *                 pill label) below 9.5 units: the house floor for pill text.
  *
  * Returns JSON string: [{svg, cap, W, H, texts, issues:[...]}]
  */
@@ -18,6 +26,15 @@
   var PAD = 1.0; // near-touch pad for text vs geometry
   var T2T = 1.5; // min intersection for text vs text
   var CLIP = 1.5; // overflow tolerance
+  var WHITE = 0.82; // near-white luminance threshold (fill AND stroke)
+  var BADGE_FLOOR = 10.5; // min font-size for a circled number badge
+  var PILL_FLOOR = 9.5; // min font-size for a chip/pill label
+  var PILL_H = 32; // rect height that makes a rect a pill
+  var lum = function (c) {
+    if (!c || c === 'none') return null;
+    var m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/.exec(c);
+    return m ? (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) / 255 : null;
+  };
   var reports = [];
   var svgs = Array.prototype.slice.call(document.querySelectorAll('figure svg')).filter(function (x) { return !x.closest('.katex'); });
   svgs.forEach(function (svg, si) {
@@ -34,11 +51,19 @@
       var b;
       try { b = t.getBBox(); } catch (e) { return; }
       if (!(b.width > 0) || !(b.height > 0)) return;
+      var cs;
+      try { cs = getComputedStyle(t); } catch (e) { cs = null; }
+      var fsAttr = parseFloat(t.getAttribute('font-size'));
+      var swAttr = parseFloat(t.getAttribute('stroke-width'));
       texts.push({
         ti: ti,
         s: (t.textContent || '').replace(/\s+/g, ' ').trim(),
         x: b.x, y: b.y, w: b.width, h: b.height,
         halo: t.getAttribute('paint-order') === 'stroke',
+        fs: fsAttr > 0 ? fsAttr : (cs ? parseFloat(cs.fontSize) : 0),
+        sw: (swAttr >= 0 && t.getAttribute('stroke-width') != null) ? swAttr : (cs ? parseFloat(cs.strokeWidth) || 0 : 0),
+        fillLum: cs ? lum(cs.fill) : null,
+        strokeLum: cs ? lum(cs.stroke) : null,
         el: t,
       });
     });
@@ -204,6 +229,38 @@
         }
       });
     }
+
+    // 4. numbering/label legibility — the 2026-12-05 owner directive:
+    // "the visibility of listing numbering in svg is not good — fix such
+    // issues ... and update the audit cron job checks so future runs catch
+    // or fix such things". Three machine-checkable failure modes:
+    texts.forEach(function (T) {
+      var at = [Math.round(T.x), Math.round(T.y), Math.round(T.w), Math.round(T.h)];
+      // 4a. white-on-white self-halo — the smudged-number failure
+      if (T.fillLum !== null && T.fillLum >= WHITE && T.strokeLum !== null && T.strokeLum >= WHITE && T.sw >= 1.2) {
+        issues.push({ type: 'SMUDGE/SELF-HALO', a: T.s, aAt: at, fs: Math.round(T.fs * 10) / 10, sw: T.sw, note: 'white fill + white halo thickens glyphs until counters fill — drop the halo or plate the label in dark ink' });
+      }
+      // 4b. circled number badges below the badge floor
+      if (T.fs > 0 && T.fs < BADGE_FLOOR) {
+        geoms.forEach(function (G) {
+          if (G.kind !== 'circle') return;
+          if (T.x >= G.cx - G.r + 1 && T.x + T.w <= G.cx + G.r - 1 &&
+              T.y >= G.cy - G.r + 1 && T.y + T.h <= G.cy + G.r - 1) {
+            issues.push({ type: 'TINY/BADGE', a: T.s, aAt: at, fs: Math.round(T.fs * 10) / 10, note: 'number badge text below ' + BADGE_FLOOR + ' — the digit must read at a glance' });
+          }
+        });
+      }
+      // 4c. chip/pill labels below the pill floor
+      if (T.fs > 0 && T.fs < PILL_FLOOR) {
+        geoms.forEach(function (G) {
+          if (G.kind !== 'rect' || G.h > PILL_H) return;
+          if (T.x >= G.x - 1 && T.x + T.w <= G.x + G.w + 1 &&
+              T.y >= G.y - 1 && T.y + T.h <= G.y + G.h + 1) {
+            issues.push({ type: 'TINY/PILL', a: T.s, aAt: at, fs: Math.round(T.fs * 10) / 10, note: 'chip/pill label below ' + PILL_FLOOR + ' — enlarge the label (and compute the pill width from it)' });
+          }
+        });
+      }
+    });
 
     reports.push({ svg: si, cap: cap, file: file, lesson: lesson, W: W, H: H, texts: texts.length, issues: issues });
   });
