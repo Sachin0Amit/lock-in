@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-04 11:10:23 (Asia/Kolkata)",
+  "generated": "2026-12-04 10:19:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1203,8 +1203,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5154,
-                "readMins": 26,
+                "words": 5463,
+                "readMins": 27,
                 "concepts": [
                   "Multiplication as 'of'",
                   "The multiplying rule ac/bd",
@@ -1264,7 +1264,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 28632
+            "words": 28941
           },
           {
             "number": 5,
@@ -23816,7 +23816,7 @@
         "description": "The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don’t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -24631,9 +24631,14 @@
             "slug": "simplification",
             "title": "Simplification of Boolean Functions",
             "summary": "The map method (Karnaugh maps) from two variables to six, groupings and the prime-implicant reading, product-of-sums simplification, two-level NAND and NOR implementations, don’t-care conditions as honest engineering freedom, and the tabulation (Quine-McCluskey) method — the algorithm K-maps visualize.",
-            "status": "complete",
-            "lessonsWritten": 5,
-            "plannedLessons": [],
+            "status": "in-progress",
+            "lessonsWritten": 1,
+            "plannedLessons": [
+              "Four-Variable Maps and Beyond",
+              "NAND and NOR Implementation",
+              "Don’t-Cares and the Tabulation Method",
+              "Unit 3 Completion Review"
+            ],
             "lessons": [
               {
                 "id": "dld-map-method-two-three-vars",
@@ -24698,266 +24703,9 @@
                 },
                 "exerciseQuestions": 7,
                 "termsDefined": 7
-              },
-              {
-                "id": "dld-four-variable-maps-beyond",
-                "number": "3.2",
-                "title": "Four-Variable Maps and Beyond",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 9133,
-                "readMins": 46,
-                "concepts": [
-                  "the four-variable map",
-                  "Gray rows and columns",
-                  "the four-corner quad",
-                  "octet readings",
-                  "product-of-sums simplification by grouping zeros",
-                  "maxterm reading",
-                  "five-variable maps as layers",
-                  "six-variable maps",
-                  "when the map stops being the right tool"
-                ],
-                "objectives": [
-                  "lay out any four-variable function on the map and read its minimal SOP",
-                  "read the 0-groups as a minimal POS via complementation",
-                  "explain why all four corners form a legal quad",
-                  "extend the layer idea to five and six variables honestly"
-                ],
-                "prerequisites": [
-                  "dld-map-method-two-three-vars",
-                  "dld-canonical-standard-forms"
-                ],
-                "sources": [
-                  "cs-dld-mano-ch3",
-                  "cs-dld-nptel-kmap-qm"
-                ],
-                "blockCounts": {
-                  "para": 30,
-                  "heading": 6,
-                  "table": 4,
-                  "callout": 7,
-                  "figure": 3,
-                  "example": 3,
-                  "derivation": 1,
-                  "equation": 2,
-                  "terms": 1,
-                  "list": 1,
-                  "algorithm": 1,
-                  "formula": 3,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "definition": 1,
-                  "historical": 1,
-                  "insight": 3,
-                  "exam": 2
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 2,
-                  "L2": 3,
-                  "L3": 2
-                },
-                "exerciseQuestions": 7,
-                "termsDefined": 3
-              },
-              {
-                "id": "dld-nand-nor-implementation",
-                "number": "3.3",
-                "title": "NAND and NOR Implementation",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 9233,
-                "readMins": 46,
-                "concepts": [
-                  "two-level AND-OR to NAND-NAND",
-                  "De Morgan as a wiring diagram",
-                  "the alternate graphic symbol",
-                  "bubble-to-bubble reading",
-                  "OR-AND to NOR-NOR",
-                  "AND-OR-INVERT and OR-AND-INVERT forms",
-                  "multilevel bubble pushing",
-                  "why NAND and NOR rule the silicon"
-                ],
-                "objectives": [
-                  "convert any two-level AND-OR circuit to NAND-NAND and OR-AND to NOR-NOR",
-                  "draw and read the alternate gate symbols",
-                  "push bubbles through a multilevel circuit to a one-gate-type realization",
-                  "price implementations by gate count and literal count"
-                ],
-                "prerequisites": [
-                  "dld-map-method-two-three-vars",
-                  "dld-gate-census-ic-families"
-                ],
-                "sources": [
-                  "cs-dld-mano-ch3",
-                  "cs-dld-nptel-kmap-qm"
-                ],
-                "blockCounts": {
-                  "para": 30,
-                  "callout": 11,
-                  "heading": 7,
-                  "derivation": 2,
-                  "formula": 3,
-                  "figure": 3,
-                  "example": 3,
-                  "table": 3,
-                  "algorithm": 1,
-                  "terms": 1,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "historical": 1,
-                  "insight": 4,
-                  "definition": 2,
-                  "exam": 2,
-                  "warn": 2
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 2,
-                  "L2": 3,
-                  "L3": 2
-                },
-                "exerciseQuestions": 7,
-                "termsDefined": 10
-              },
-              {
-                "id": "dld-dont-cares-tabulation-method",
-                "number": "3.4",
-                "title": "Don’t-Cares and the Tabulation Method",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 9074,
-                "readMins": 45,
-                "concepts": [
-                  "don’t-care conditions",
-                  "incompletely specified functions",
-                  "the BCD/excess-3/2421 never-occur sets",
-                  "spending don’t-cares as 1s or 0s",
-                  "the tabulation (Quine-McCluskey) method",
-                  "prime implicant chart",
-                  "essential prime implicants",
-                  "the cover choice",
-                  "why tabulation scales"
-                ],
-                "objectives": [
-                  "exploit don’t-care minterms honestly on the map",
-                  "run the full tabulation method on a four-variable function",
-                  "build and read a prime implicant chart",
-                  "extract essential PIs and close the cover",
-                  "explain when the map hands over to the algorithm"
-                ],
-                "prerequisites": [
-                  "dld-four-variable-maps-beyond",
-                  "dld-map-method-two-three-vars",
-                  "dld-binary-codes-and-storage-registers"
-                ],
-                "sources": [
-                  "cs-dld-mano-ch3",
-                  "cs-dld-nptel-kmap-qm"
-                ],
-                "blockCounts": {
-                  "heading": 6,
-                  "para": 33,
-                  "terms": 1,
-                  "callout": 6,
-                  "formula": 2,
-                  "list": 1,
-                  "table": 9,
-                  "equation": 2,
-                  "figure": 3,
-                  "example": 3,
-                  "algorithm": 1,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "definition": 1,
-                  "insight": 3,
-                  "warn": 1,
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 2,
-                  "L2": 2,
-                  "L3": 2
-                },
-                "exerciseQuestions": 6,
-                "termsDefined": 9
-              },
-              {
-                "id": "dld-unit-3-completion-review",
-                "number": "3.R",
-                "title": "Unit 3 Completion Review",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 9292,
-                "readMins": 46,
-                "concepts": [
-                  "the unit arc from Sigma-lists to silicon",
-                  "cross-seat connections",
-                  "review drills on the pinned witnesses",
-                  "whole-unit self-test",
-                  "the bridge to combinational design"
-                ],
-                "objectives": [
-                  "recompute the flagship maps and re-wirings cold",
-                  "name the connection each seat feeds the next",
-                  "pass a whole-unit self-test",
-                  "place simplification inside the design procedure that ch.4 opens"
-                ],
-                "prerequisites": [
-                  "dld-map-method-two-three-vars",
-                  "dld-four-variable-maps-beyond",
-                  "dld-nand-nor-implementation",
-                  "dld-dont-cares-tabulation-method"
-                ],
-                "sources": [
-                  "cs-dld-mano-ch3",
-                  "cs-dld-nptel-kmap-qm"
-                ],
-                "blockCounts": {
-                  "heading": 8,
-                  "para": 33,
-                  "figure": 2,
-                  "callout": 4,
-                  "derivation": 1,
-                  "example": 3,
-                  "equation": 2,
-                  "terms": 1,
-                  "formula": 2,
-                  "table": 2,
-                  "algorithm": 1,
-                  "list": 1,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "insight": 1,
-                  "warn": 1,
-                  "theorem": 1,
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 4,
-                  "L3": 3
-                },
-                "exerciseQuestions": 10,
-                "termsDefined": 5
               }
             ],
-            "words": 43880
+            "words": 7148
           },
           {
             "number": 4,
@@ -64237,13 +63985,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 560,
-      "totalLines": 354999,
+      "totalLines": 351168,
       "byArea": {
         "src/app (routes, pages)": 2555,
         "other": 16612,
         "src/components/library (reader platform)": 6630,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 313207,
+        "src/data/library (content model + books)": 309376,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -109853,182 +109601,35 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
-    },
-    {
-      "sha": "50468937c05ccca24f81436b657b926ada360e18",
-      "short": "5046893",
-      "date": "2026-12-04 04:46",
-      "message": "CS RUN 22 seats 3.2/3.3/3.4/3.R BANKED GREEN (fast-tier swarm 2 green + 2 context-dead agents whose staged substance gated clean orchestrator-inline): 3.2 audit-repair-complete 9,133 words key [4,2,1,0,3] 3+3 figs (unpinned 'y + w'' rewrite claim removed, pins-faithful absorption-audit story; 399-assert engine cross-check 399/0); 3.3 authored from scratch 9,233 words key [1,4,3,2,0] 3+3 figs (two-level law, alternate symbols, NOR-NOR, AOI census, 4-NAND bubble-push, 4-NAND XOR); 3.4 part-a audited + b/c authored 9,074 words key [3,1,0,2,4] 3+2 figs (QM Run 1 cyclic chart both covers; Run 2 26/26 combines re-derived independently, 3 PIs all essential, forced cover x'w'+zw'+y'); 3.R a/b audited + c authored 9,292 words key [4,0,3,1,2] 2+3 figs, 10-question whole-unit self-test; harnesses _check32/33/34/3R all 0-FAIL; PINS GLOSS CORRECTED (engine-verified by code): the BCD dc-spending gloss now tells the truth (B3 octet covers ALL SIX dc cells incl. 10,11,12 — 'd(10,11) as 0s' was algebraically impossible for the 5-literal minimum) and pair {0,8} typo yz'w'->y'z'w'; pins_dld3.py re-run 233 lines 44 OK 0 FAIL",
-      "filesChanged": 17,
-      "insertions": 3162,
-      "deletions": 190,
-      "files": [
-        {
-          "path": "docs/research/dld-ch03-wip/_check32.ts",
-          "add": 165,
-          "del": 0
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/_check33.ts",
-          "add": 169,
-          "del": 0
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/_check34.ts",
-          "add": 183,
-          "del": 0
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/_check3R.ts",
-          "add": 169,
-          "del": 0
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld32-a.ts",
-          "add": 9,
-          "del": 56
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld32-b.ts",
-          "add": 3,
-          "del": 3
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld32-c.ts",
-          "add": 66,
-          "del": 52
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld33-a.ts",
-          "add": 408,
-          "del": 0
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld33-b.ts",
-          "add": 173,
-          "del": 0
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld33-c.ts",
-          "add": 460,
-          "del": 0
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld34-a.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld34-b.ts",
-          "add": 278,
-          "del": 0
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld34-c.ts",
-          "add": 518,
-          "del": 0
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld3R-b.ts",
-          "add": 9,
-          "del": 73
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld3R-c.ts",
-          "add": 546,
-          "del": 0
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/pins-dld3.txt",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "scripts/pins_dld3.py",
-          "add": 2,
-          "del": 2
-        }
-      ]
-    },
-    {
-      "sha": "69ac38d09c406b42414afe176a9693115957188f",
-      "short": "69ac38d",
-      "date": "2026-12-04 05:35",
-      "message": "CS RUN 22 chapter close: DLD ch.3 'Simplification of Boolean Functions' CLOSED COMPLETE — the VLM sweep's NINE defects fixed and re-audited clean (3.1 group-ladder row collisions + bottom clip: right column re-anchored x=410, quad note shortened, viewBox 212->248; 3.1 2-var-walk solution read-lines clipped at x=150 past the 420 viewBox: moved to x=24, viewBox 430; 3.2 flagship '48)' summary line measured 522px on a 500 viewBox: tightened to 'naive Σ-list: 12 × 4 = 48'; 3.2 layer figure dashed merge connector striking through its own label: label moved below the line; 3.3 pairing-rule caption printed over the heading: heading 300->292, caption 306->308; 3.3 bubble-push panel-2 heading clipped at 560: shortened, THEN the second-look find — the x-input wire's horizontal run sat AT the heading baseline y=216: three-way split (heading 210, wire 219, gate 222); 3.4 BCD map group boxes slicing the halo-less minterm digits: halo added to every m-label + insets tightened 5/9->3/7 and 6/11->4/8; 3.R concept-map supply pills touching at render width + 'POS → NOR' bridging its 58px inter-box gap: pills respaced/shortened, gap labels compacted at 10px). Re-gates after every fix: 4 seat harnesses 0-FAIL, verify-cs-book2-ch03 FULL CLOSE 80/0 ALL GREEN, assemble_cs22 re-run, lib:pack 269/378 (+4 lessons, +36,732 words) verify PASS, tsc 343 total = pre-assembly baseline exactly (DLD 0, stash-class 0 new), eslint 0 errors/5 standing, e2e-cs22 7/7 PASS (quiz 5/5 live on every pinned key, KaTeX 9-341 nodes, all figures render at the data census 6/6/6/5/5, no overflow at 1280, console clean, dark 3.2+3.4), VLM re-audit of every fixed figure CLEAN + dark sample CLEAN",
-      "filesChanged": 8,
-      "insertions": 4227,
-      "deletions": 129,
-      "files": [
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld31-a.ts",
-          "add": 8,
-          "del": 8
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld32-a.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld32-c.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld33-a.ts",
-          "add": 6,
-          "del": 6
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld34-a.ts",
-          "add": 6,
-          "del": 6
-        },
-        {
-          "path": "docs/research/dld-ch03-wip/part-dld3R-a.ts",
-          "add": 8,
-          "del": 8
-        },
-        {
-          "path": "scripts/verify-cs-book2-ch03.ts",
-          "add": 101,
-          "del": 75
-        },
-        {
-          "path": "src/data/library/books/computer-science/digital-logic-design/ch-03.ts",
-          "add": 4096,
-          "del": 24
-        }
-      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 83,
-    "chaptersInProgress": 1,
-    "lessonsWritten": 378,
-    "wordsAuthored": 2727259,
-    "termsDefined": 3406,
-    "quizItems": 1890,
-    "exerciseQuestions": 4994,
+    "chaptersWritten": 82,
+    "chaptersInProgress": 2,
+    "lessonsWritten": 374,
+    "wordsAuthored": 2690836,
+    "termsDefined": 3379,
+    "quizItems": 1870,
+    "exerciseQuestions": 4964,
     "blockTotals": {
-      "para": 7913,
-      "callout": 2687,
-      "heading": 2645,
-      "list": 403,
-      "terms": 456,
+      "para": 7787,
+      "callout": 2659,
+      "heading": 2618,
+      "list": 400,
+      "terms": 452,
       "image": 43,
-      "equation": 641,
-      "figure": 1222,
-      "derivation": 806,
-      "table": 724,
-      "example": 1950,
-      "quiz": 378,
-      "exercises": 378,
-      "formula": 1515,
-      "algorithm": 71
+      "equation": 635,
+      "figure": 1211,
+      "derivation": 802,
+      "table": 706,
+      "example": 1938,
+      "quiz": 374,
+      "exercises": 374,
+      "formula": 1505,
+      "algorithm": 67
     }
   }
 }
