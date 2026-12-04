@@ -2861,6 +2861,13 @@ export const chapter04: Chapter = {
           kind: 'para',
           text: 'The ruler language makes the plan almost obvious. A fraction is a count of equal pieces; addition is combining counts; subtraction is finding the gap between counts. Combining three eighths with two eighths is easy — the pieces are the same size, so the counts simply add. The entire difficulty of fraction arithmetic lives in one place: the addends often arrive measured on *different* rulers, and pieces of different sizes cannot be counted together. Every method in this lesson is a way of getting the addends onto one ruler before the counting begins — and the lessons of 4.2 and 4.3 have already supplied every move needed.',
         },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-4-4-two-pours.webp',
+          alt: 'A retro screen-print scene of a large jug on a kitchen table being filled by a stream of milk pouring from a tilted cup held above it, while a second cup of milk stands beside the jug waiting its turn, flat poster shapes in amber, burnt orange, cream and teal with visible print grain.',
+          caption:
+            'Addition as pooling, in the kitchen the lesson keeps returning to: two pours of the same milk into one jug. The first cup is already in — the stream falling from the second is on its way — and the jug\'s rising fill is the **combined** amount, exactly what $\\tfrac{3}{12} + \\tfrac{2}{12} = \\tfrac{5}{12}$ records on the rulers below. One whole, two contributions, one fill line: when the pours share the jug, the shares can be pooled; the whole lesson is about making sure they do.',
+        },
         { kind: 'heading', text: 'Like rulers: counting the pieces' },
         {
           kind: 'para',
@@ -3319,6 +3326,29 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{5}{10} + \\tfrac{3}{10} = \\tfrac{4}{5}$ — the count 8 was honest but carried the atom $2$.',
                   ],
                   answer: '4/5 (8/10 simplified by the HCF 2)',
+                  figures: [
+                    {
+                      caption:
+                        'The two moves of this solution, drawn: the counts pool 5 + 3 = 8 on the shared ten-ruler (amber cells from 5/10, teal from 3/10), then one re-cut by the atom 2 turns every pair of cells into a double-cell — the same bar read as 4/5. The count 8 was honest; the re-cut is what lowest terms means.',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A ten-cell bar with five amber cells then three teal cells shaded making 8/10, re-cut below into five double-cells with four shaded, showing 8/10 equals 4/5">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">pool the counts, then re-cut the ruler</text>
+    <rect x="100" y="46" width="280" height="40" fill="#f59e0b" opacity="0.4"/>
+    <rect x="380" y="46" width="168" height="40" fill="#0f766e" opacity="0.32"/>
+    <path d="M 156 46 V 86 M 212 46 V 86 M 268 46 V 86 M 324 46 V 86 M 380 46 V 86 M 436 46 V 86 M 492 46 V 86 M 548 46 V 86 M 604 46 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="46" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="70" text-anchor="end" font-weight="700">5/10 + 3/10</text>
+    <line x1="100" y1="96" x2="100" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+    <line x1="660" y1="96" x2="660" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+    <rect x="100" y="146" width="448" height="40" fill="#f59e0b" opacity="0.45"/>
+    <path d="M 212 146 V 186 M 324 146 V 186 M 436 146 V 186 M 548 146 V 186" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="146" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="170" text-anchor="end" font-weight="700">8/10 = 4/5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="216" text-anchor="middle" font-size="12.5">gcd(8, 10) = 2 — re-cutting every pair of cells into one double-cell clears the atom: 8/10 = 4/5</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -3334,6 +3364,31 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{3}{5} + \\tfrac{7}{10} = \\tfrac{13}{10} = 1\\tfrac{3}{10}$ — the sum passed the whole, as sums may.',
                   ],
                   answer: '13/10 = 1 3/10 (on the ten-ruler: 6 + 7 = 13)',
+                  figures: [
+                    {
+                      caption:
+                        'Where this sum lands: all thirteen raised cells fill one complete ten-ruler (the first whole) and continue three cells into the next — 13/10 read as 1 3/10. The curved arrow is the continuation; the division algorithm reading 13 = 1 × 10 + 3 is the same thing in numbers.',
+                      svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A full ten-cell bar labeled the first whole 10/10, then a second row with three shaded cells labeled the overflow 3/10, reading 13/10 as 1 whole and 3/10 more">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">the sum passes the whole: 13 cells on the ten-ruler</text>
+    <rect x="100" y="46" width="560" height="40" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 156 46 V 86 M 212 46 V 86 M 268 46 V 86 M 324 46 V 86 M 380 46 V 86 M 436 46 V 86 M 492 46 V 86 M 548 46 V 86 M 604 46 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="46" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="70" text-anchor="end" font-weight="700">13/10</text>
+    <path d="M 100 94 V 100 M 660 94 V 100 M 100 100 H 660" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="116" text-anchor="middle" font-size="12">the first whole: 10/10</text>
+    <rect x="100" y="156" width="168" height="40" fill="#0f766e" opacity="0.35"/>
+    <path d="M 156 156 V 196 M 212 156 V 196 M 268 156 V 196 M 324 156 V 196 M 380 156 V 196 M 436 156 V 196 M 492 156 V 196 M 548 156 V 196 M 604 156 V 196" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="156" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M 100 204 V 210 M 268 204 V 210 M 100 210 H 268" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="226" text-anchor="middle" font-size="12">the overflow: 3/10</text>
+    <path d="M 670 66 C 700 66 700 176 672 176" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
+    <polygon points="666,176 676,171 676,181" fill="currentColor" opacity="0.7"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="248" text-anchor="middle" font-size="12.5">13 = 1 × 10 + 3 — the division algorithm reads 13/10 as 1 3/10, improper and mixed, one truth</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Subtract 5/6 − 1/2.',
@@ -3369,6 +3424,30 @@ export const chapter04: Chapter = {
                     'Hence the tank is $\\tfrac{7}{12}$ full and $\\tfrac{5}{12}$ empty — and the free check holds: $\\tfrac{7}{12} + \\tfrac{5}{12} = 1$.',
                   ],
                   answer: '7/12 full, 5/12 empty (4/12 + 3/12; the parts add to the whole)',
+                  figures: [
+                    {
+                      caption:
+                        'The tank of this solution on its twelve-ruler: the first pour fills 4 cells (1/3 = 4/12), the second 3 more (1/4 = 3/12), and the five empty cells are the complement 5/12 — with the free check that 4 + 3 + 5 = 12 rebuilds the whole tank.',
+                      svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A twelve-cell tank bar with the first four cells amber from the 1/3 pour, the next three teal from the 1/4 pour and five cells empty, brackets naming 4/12, 3/12 and the 5/12 that stays empty">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">the tank on the twelve-ruler: 4 + 3 filled, 5 empty</text>
+    <rect x="100" y="52" width="186.667" height="44" fill="#f59e0b" opacity="0.4"/>
+    <rect x="286.667" y="52" width="140" height="44" fill="#0f766e" opacity="0.32"/>
+    <path d="M 146.667 52 V 96 M 193.333 52 V 96 M 240 52 V 96 M 286.667 52 V 96 M 333.333 52 V 96 M 380 52 V 96 M 426.667 52 V 96 M 473.333 52 V 96 M 520 52 V 96 M 566.667 52 V 96 M 613.333 52 V 96" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="52" width="560" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="78" text-anchor="end" font-weight="700">7/12 full</text>
+    <path d="M 100 106 V 112 M 286.667 106 V 112 M 100 112 H 286.667" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="193.333" y="128" text-anchor="middle" font-size="12">1/3 = 4/12</text>
+    <path d="M 286.667 106 V 112 M 426.667 106 V 112 M 286.667 112 H 426.667" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356.667" y="128" text-anchor="middle" font-size="12">1/4 = 3/12</text>
+    <path d="M 426.667 106 V 112 M 660 106 V 112 M 426.667 112 H 660" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="543.333" y="128" text-anchor="middle" font-size="12" fill="#166534">empty: 5/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="206" text-anchor="middle" font-size="12.5">the free check: 7/12 + 5/12 = 12/12 = 1 — the parts complete the tank</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="232" text-anchor="middle" font-size="12.5" opacity="0.9">LCM(3, 4) = 12 — the smallest ruler both pours share</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -3384,6 +3463,30 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{7}{20}$ of the salary remains — spend, complement, done: the exam shape of subtraction from the whole.',
                   ],
                   answer: '7/20 remains (1/4 + 2/5 = 13/20 spent; complement 7/20)',
+                  figures: [
+                    {
+                      caption:
+                        'The salary bar of this solution: rent takes 5 cells of the 20-ruler, food 8 more, and the 7 unshaded cells ARE the answer — 7/20 remains, already lowest. Spending and complementing on one ruler, exactly the exam shape.',
+                      svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A twenty-cell salary bar with five amber cells spent on rent, eight teal cells spent on food and seven cells unshaded naming the remainder 7/20">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">spend on one 20-cell ruler, read the remainder</text>
+    <rect x="100" y="52" width="140" height="44" fill="#f59e0b" opacity="0.4"/>
+    <rect x="240" y="52" width="224" height="44" fill="#0f766e" opacity="0.32"/>
+    <path d="M 128 52 V 96 M 156 52 V 96 M 184 52 V 96 M 212 52 V 96 M 240 52 V 96 M 268 52 V 96 M 296 52 V 96 M 324 52 V 96 M 352 52 V 96 M 380 52 V 96 M 408 52 V 96 M 436 52 V 96 M 464 52 V 96 M 492 52 V 96 M 520 52 V 96 M 548 52 V 96 M 576 52 V 96 M 604 52 V 96 M 632 52 V 96" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="52" width="560" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="78" text-anchor="end" font-weight="700">salary</text>
+    <path d="M 100 106 V 112 M 240 106 V 112 M 100 112 H 240" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="128" text-anchor="middle" font-size="12">rent 1/4 = 5/20</text>
+    <path d="M 240 106 V 112 M 464 106 V 112 M 240 112 H 464" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="128" text-anchor="middle" font-size="12">food 2/5 = 8/20</text>
+    <path d="M 464 106 V 112 M 660 106 V 112 M 464 112 H 660" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="562" y="128" text-anchor="middle" font-size="12" fill="#166534">remains 7/20</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="216" text-anchor="middle" font-size="12.5">spent 5 + 8 = 13/20 → complement 20/20 − 13/20 = 7/20, already lowest (gcd 7, 20 = 1)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="242" text-anchor="middle" font-size="12.5" opacity="0.9">LCM(4, 5) = 20 — one ruler carries both spends side by side</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Add 2 3/4 + 1 1/2 two ways — by storeys with regrouping, and by improper conversion.',
@@ -3394,6 +3497,44 @@ export const chapter04: Chapter = {
                     'Hence $2\\tfrac{3}{4} + 1\\tfrac{1}{2} = 4\\tfrac{1}{4}$ by both routes — the overflow carried honestly in each.',
                   ],
                   answer: '4 1/4 (storeys: 3 + 1 1/4; improper: 17/4 = 4 1/4)',
+                  figures: [
+                    {
+                      caption:
+                        'The two routes of this solution side by side. Storeys: wholes 2 + 1 = 3 and parts 3/4 + 2/4 = 5/4 overflow, one whole carried up to give 4 1/4. Improper: 11/4 + 6/4 = 17/4, and 17 = 4 × 4 + 1 reads the same 4 1/4 back. Same destination, two bookkeepings.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two route rows to 4 1/4: the storey route adds wholes 2 plus 1 and parts 3/4 plus 2/4 equals 5/4 carrying one whole up; the improper route adds 11/4 plus 6/4 equals 17/4 and reads 17 = 4 times 4 + 1">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">two routes, one destination: 4 1/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="72" font-size="12" opacity="0.75">storeys</text>
+    <rect x="70" y="46" width="96" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="118" y="73" text-anchor="middle" font-weight="700">2 3/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="74" text-anchor="middle" font-weight="700">+</text>
+    <rect x="196" y="46" width="96" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="244" y="73" text-anchor="middle" font-weight="700">1 1/2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="308" y="74" text-anchor="middle">→</text>
+    <rect x="326" y="46" width="190" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="421" y="73" text-anchor="middle" font-weight="700">3 wholes + 5/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="74" text-anchor="middle">→</text>
+    <rect x="550" y="46" width="110" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="605" y="73" text-anchor="middle" font-weight="700">4 1/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="116" text-anchor="middle" font-size="12" opacity="0.85">parts 3/4 + 2/4 = 5/4 overflow → carry 1 whole up: 3 + 1 = 4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="192" font-size="12" opacity="0.75">improper</text>
+    <rect x="70" y="166" width="96" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="118" y="193" text-anchor="middle" font-weight="700">11/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="194" text-anchor="middle" font-weight="700">+</text>
+    <rect x="196" y="166" width="96" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="244" y="193" text-anchor="middle" font-weight="700">6/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="308" y="194" text-anchor="middle">→</text>
+    <rect x="326" y="166" width="190" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="421" y="193" text-anchor="middle" font-weight="700">17/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="194" text-anchor="middle">→</text>
+    <rect x="550" y="166" width="110" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="605" y="193" text-anchor="middle" font-weight="700">4 1/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="236" text-anchor="middle" font-size="12" opacity="0.85">2 3/4 = 11/4, 1 1/2 = 6/4 — pool 11 + 6 = 17; 17 = 4 × 4 + 1 reads it back</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" text-anchor="middle" font-size="12.5">the overflow carries honestly in each — same sum, two bookkeepings</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -3409,6 +3550,36 @@ export const chapter04: Chapter = {
                     'Hence $\\tfrac{1}{2} + \\tfrac{1}{3} + \\tfrac{1}{9} = \\tfrac{17}{18}$ — one ruler, three raisings, and the complement $\\tfrac{1}{18}$ is all the whole has left.',
                   ],
                   answer: '17/18 (on the 18-ruler: 9 + 6 + 2)',
+                  figures: [
+                    {
+                      caption:
+                        'The three raisings of this solution stacked: 1/2 lifts to 9 cells of the eighteen-ruler, 1/3 to 6, 1/9 to 2 — pooled 9 + 6 + 2 = 17 shaded cells against 1 empty, so the sum is 17/18 and the lone empty cell is the complement 1/18.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three bars on the eighteen-ruler shaded 9, 6 and 2 cells for 1/2, 1/3 and 1/9, then a pooled bar of 17 shaded cells with one empty, naming 17/18 and its complement 1/18">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">three raisings onto the eighteen-ruler, pooled</text>
+    <rect x="100" y="46" width="280" height="36" fill="#f59e0b" opacity="0.4"/>
+    <path d="M 131.111 46 V 82 M 162.222 46 V 82 M 193.333 46 V 82 M 224.444 46 V 82 M 255.556 46 V 82 M 286.667 46 V 82 M 317.778 46 V 82 M 348.889 46 V 82 M 380 46 V 82 M 411.111 46 V 82 M 442.222 46 V 82 M 473.333 46 V 82 M 504.444 46 V 82 M 535.556 46 V 82 M 566.667 46 V 82 M 597.778 46 V 82 M 628.889 46 V 82" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="46" width="560" height="36" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="69" text-anchor="end" font-weight="700" font-size="12.5">1/2 = 9/18</text>
+    <rect x="100" y="104" width="186.667" height="36" fill="#0f766e" opacity="0.32"/>
+    <path d="M 131.111 104 V 140 M 162.222 104 V 140 M 193.333 104 V 140 M 224.444 104 V 140 M 255.556 104 V 140 M 286.667 104 V 140 M 317.778 104 V 140 M 348.889 104 V 140 M 380 104 V 140 M 411.111 104 V 140 M 442.222 104 V 140 M 473.333 104 V 140 M 504.444 104 V 140 M 535.556 104 V 140 M 566.667 104 V 140 M 597.778 104 V 140 M 628.889 104 V 140" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="104" width="560" height="36" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="127" text-anchor="end" font-weight="700" font-size="12.5">1/3 = 6/18</text>
+    <rect x="100" y="162" width="62.2222" height="36" fill="#ea580c" opacity="0.45"/>
+    <path d="M 131.111 162 V 198 M 162.222 162 V 198 M 193.333 162 V 198 M 224.444 162 V 198 M 255.556 162 V 198 M 286.667 162 V 198 M 317.778 162 V 198 M 348.889 162 V 198 M 380 162 V 198 M 411.111 162 V 198 M 442.222 162 V 198 M 473.333 162 V 198 M 504.444 162 V 198 M 535.556 162 V 198 M 566.667 162 V 198 M 597.778 162 V 198 M 628.889 162 V 198" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="162" width="560" height="36" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="185" text-anchor="end" font-weight="700" font-size="12.5">1/9 = 2/18</text>
+    <rect x="100" y="226" width="280" height="40" fill="#f59e0b" opacity="0.4"/>
+    <rect x="380" y="226" width="186.667" height="40" fill="#0f766e" opacity="0.32"/>
+    <rect x="566.667" y="226" width="62.2222" height="40" fill="#ea580c" opacity="0.45"/>
+    <path d="M 131.111 226 V 266 M 162.222 226 V 266 M 193.333 226 V 266 M 224.444 226 V 266 M 255.556 226 V 266 M 286.667 226 V 266 M 317.778 226 V 266 M 348.889 226 V 266 M 380 226 V 266 M 411.111 226 V 266 M 442.222 226 V 266 M 473.333 226 V 266 M 504.444 226 V 266 M 535.556 226 V 266 M 566.667 226 V 266 M 597.778 226 V 266 M 628.889 226 V 266" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
+    <rect x="100" y="226" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="250" text-anchor="end" font-weight="700">17/18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="292" text-anchor="middle" font-size="12.5">raised by 9, 6 and 2 — 9 + 6 + 2 = 17, and the complement 1/18 is all the whole has left</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Compute 5/6 − 1/4 + 1/12, and give the answer in lowest terms.',

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-04 05:49:05 (Asia/Kolkata)",
+  "generated": "2026-12-04 04:28:17 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1135,8 +1135,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4916,
-                "readMins": 25,
+                "words": 5303,
+                "readMins": 27,
                 "concepts": [
                   "Like fractions share a ruler",
                   "Unlike fractions and the LCM method",
@@ -1165,6 +1165,7 @@
                 ],
                 "blockCounts": {
                   "para": 19,
+                  "image": 1,
                   "heading": 7,
                   "callout": 5,
                   "list": 2,
@@ -1263,7 +1264,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 28245
+            "words": 28632
           },
           {
             "number": 5,
@@ -14083,7 +14084,7 @@
         "description": "The book where mathematics becomes proof. Foundation Mathematics banked the shapes and their measures; this book rebuilds geometry the way Euclid did — undefined words, postulates, and theorems earned one argument at a time. Congruence and the triangle criteria, similarity and a Pythagoras that is finally proved, the parallelogram family, the circle theorems olympiad problems run on, the ruler-and-compass discipline the rationalized syllabus dropped, Heron’s formula and the solids — every formula either proved or honestly flagged. The book closes on the ideas that broke and rebuilt the subject: equivalents of the parallel postulate, Hilbert’s rigour repair, and the non-Euclidean geometries born from denying Euclid’s fifth. Cross-references Foundation Mathematics throughout; hands off to Coordinate Geometry, Trigonometry and the olympiad ladder.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 11,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -17259,218 +17260,15 @@
             "slug": "proof-and-the-postulates",
             "title": "Proof, the Postulates and the Non-Euclidean Door",
             "summary": "The chapter the shelf owes its most curious readers: equivalents of the parallel postulate (Playfair’s form, the angle-sum statement), Hilbert’s repair of Euclid’s gaps, the discovery that the fifth postulate cannot be proved — and that denying it builds honest geometries (spherical/elliptic and hyperbolic, with Gauss, Lobachevsky and Bólyai named). History verified, not folklore; the door to differential geometry named.",
-            "status": "complete",
-            "lessonsWritten": 3,
-            "plannedLessons": [],
-            "lessons": [
-              {
-                "id": "geo-equivalent-forms-of-the-parallel-postulate",
-                "number": "11.1",
-                "title": "Equivalent Forms of the Parallel Postulate",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 14538,
-                "readMins": 73,
-                "concepts": [
-                  "parallel postulate",
-                  "Playfair’s axiom",
-                  "equivalence",
-                  "angle-sum form",
-                  "Saccheri quadrilateral",
-                  "Lambert quadrilateral",
-                  "equidistant line"
-                ],
-                "objectives": [
-                  "Read Euclid’s fifth postulate slowly and in our own words: the transversal picture, the same-side interior angles, the less-than-two-right-angles condition, and the side discipline — witnessed on a true-to-scale drawing whose meeting point is computed, not guessed",
-                  "Define equivalence RELATIVE TO a base system: P implies Q and Q implies P with the first four postulates and the P5-free machinery doing the work — and walk the equivalence map of five forms (P5, Playfair, angle-sum, Saccheri-right, equidistant line)",
-                  "Derive Playfair’s uniqueness direction honestly: the perpendicular escapes (interior sum exactly 180°) while every lean ψ < 90° fires the postulate (interior sum 90° + ψ < 180°), with the lean census FM = d·tanψ computed at ψ = 15°, 30°, 45°, 60°",
-                  "Verify the angle-sum form numerically on three pinned triangles — 3-4-5, 2-2-2 and 13-14-15 — each angle computed by the law of cosines, each sum landing on 180 within 1e-9",
-                  "Assemble the Saccheri quadrilateral census: the three hypotheses (right, obtuse, acute summit angles), the SSS symmetry census that forces the summit angles EQUAL without any postulate, and the computed 6-by-4 rectangle witness (diagonals √52, summit angles 90°)",
-                  "Trace the equidistant-line form both ways on the map, and mark where it fails: in the hyperbolic world the constant-distance set is the bowed hypercycle, not a line — named, flagged, and left for 11.3"
-                ],
-                "prerequisites": [
-                  "geo-parallel-lines-and-the-fifth-postulate",
-                  "geo-angle-sum-of-a-triangle-and-its-consequences",
-                  "geo-axioms-theorems-and-the-shape-of-a-proof"
-                ],
-                "sources": [
-                  "geo-ch11-master-plan"
-                ],
-                "blockCounts": {
-                  "heading": 7,
-                  "para": 26,
-                  "figure": 8,
-                  "equation": 2,
-                  "callout": 8,
-                  "derivation": 3,
-                  "table": 3,
-                  "example": 2,
-                  "quiz": 1,
-                  "exercises": 1,
-                  "formula": 6,
-                  "terms": 1
-                },
-                "calloutTones": {
-                  "historical": 3,
-                  "definition": 1,
-                  "warn": 2,
-                  "theorem": 1,
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 3,
-                  "L5": 2,
-                  "L6": 1
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 8
-              },
-              {
-                "id": "geo-hilberts-axioms-the-full-rulebook",
-                "number": "11.2",
-                "title": "Hilbert’s Axioms: the Full Rulebook",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 12893,
-                "readMins": 64,
-                "concepts": [
-                  "axiom system",
-                  "incidence",
-                  "betweenness/order",
-                  "congruence",
-                  "continuity",
-                  "completeness",
-                  "independence"
-                ],
-                "objectives": [
-                  "Name the six primitives of the modern rulebook — point, line, plane, lies on, between, congruent — and state the honest meaning of implicit definition: the axioms, not the dictionary, are the primitives’ only definitions",
-                  "Recite the five-group census of the 1902 Townsend edition of Hilbert’s Foundations — incidence 7, order 5, parallels 1, congruence 6, continuity 1, totalling 20 numbered axioms — and the modern regrouping 8 + 4 + 6 + 1 + 2 = 21, noting the edition differences honestly (the completeness axiom joined via the French translation; Pasch renumbered; one axiom deleted by Moore in 1902)",
-                  "Map each hole in Euclid’s Elements to the Hilbert group that patches it: the silent betweenness to Pasch’s order axiom, the silent superposition to the congruence axioms, the fifth postulate to the parallels group, and the length-measurement gap to the continuity group",
-                  "Walk one patch honestly — the Pasch scenario: a line entering a triangle through one side is forced to exit through one of the other two, with the betweenness verified numerically on the drawn witness",
-                  "State what the rulebook buys: consistency, demonstrated by the arithmetic model of coordinates built from 1 by +, −, ×, ÷ and square roots; independence, demonstrated by models that satisfy all but one axiom (the model tour itself flagged to Lesson 11.3); and the death of the self-evident ideal",
-                  "Answer exam-style rulebook questions fluently: which group an axiom belongs to, which gap a group patches, and the census arithmetic that examiners price both with"
-                ],
-                "prerequisites": [
-                  "geo-euclids-five-postulates-the-rules-of-the-game",
-                  "geo-axioms-theorems-and-the-shape-of-a-proof",
-                  "geo-parallel-lines-and-the-fifth-postulate"
-                ],
-                "sources": [
-                  "geo-ch11-master-plan"
-                ],
-                "blockCounts": {
-                  "heading": 6,
-                  "para": 16,
-                  "callout": 6,
-                  "list": 1,
-                  "figure": 9,
-                  "equation": 2,
-                  "table": 3,
-                  "derivation": 3,
-                  "example": 2,
-                  "quiz": 1,
-                  "exercises": 1,
-                  "formula": 6,
-                  "terms": 1
-                },
-                "calloutTones": {
-                  "historical": 1,
-                  "definition": 1,
-                  "warn": 1,
-                  "insight": 1,
-                  "exam": 1,
-                  "theorem": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 3,
-                  "L5": 2,
-                  "L6": 1
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 8
-              },
-              {
-                "id": "geo-the-non-euclidean-door-when-parallel-lines-misbehave",
-                "number": "11.3",
-                "title": "The Non-Euclidean Door: when Parallel Lines Misbehave",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 13782,
-                "readMins": 69,
-                "concepts": [
-                  "hyperbolic geometry",
-                  "elliptic geometry",
-                  "Poincaré disk",
-                  "spherical excess",
-                  "Gauss–Bolyai–Lobachevsky",
-                  "independence",
-                  "model"
-                ],
-                "objectives": [
-                  "Deny the fifth postulate honestly: recount the two-thousand-year hunt (Ibn al-Haytham to Saccheri’s 1733 Euclides vindicatus) and the moment Gauss, Bolyai and Lobachevsky each walked through the door instead of proving it shut",
-                  "Census the hyperbolic world: through a point off a line INFINITELY many parallels (the two boundary parallels drawn true to scale in the disk), triangle angle sums BELOW two right angles, the defect growing with area",
-                  "Compute real Poincaré-disk distances with the machine cosh d = 1 + 2|z−w|²/((1−|z|²)(1−|w|²)): the pinned witnesses ln 3 ≈ 1.0986123, ln 19 ≈ 2.9444390, arccosh 1.5 ≈ 0.9624237, arccosh 2.62 ≈ 1.6177339",
-                  "Census the elliptic world: no parallels at all (great circles always meet), angle sums ABOVE two right angles, and the Girard excess machine E = A/R² verified on the octant (E = π/2, area π/2 on R = 1, 2π on R = 2)",
-                  "Explain how a model of the hyperbolic axioms inside the Euclidean disk CLOSES the two-thousand-year hunt: the fifth postulate is independent — never provable from the other four — with consistency stated model-relative",
-                  "Name the history honestly: Gauss’s private decades, the Hanover geodesy that was too insensitive to decide, Bolyai’s 26-page Appendix (1832), Lobachevsky’s Kazan Messenger paper (1829) and Berlin summary (1840), Beltrami’s and Klein’s models (1868–71)",
-                  "Answer which-world exam questions at sight: angle-sum sign, parallel count, model recognition — and place the sphere’s geometry and 10.5’s solid-angle machinery on the family shelf"
-                ],
-                "prerequisites": [
-                  "geo-parallel-lines-and-the-fifth-postulate",
-                  "geo-cross-sections-and-solids-of-revolution",
-                  "geo-half-angle-and-solid-angle-at-the-vertex"
-                ],
-                "sources": [
-                  "geo-ch11-master-plan"
-                ],
-                "blockCounts": {
-                  "heading": 6,
-                  "para": 26,
-                  "callout": 9,
-                  "list": 1,
-                  "figure": 7,
-                  "derivation": 2,
-                  "equation": 2,
-                  "table": 3,
-                  "example": 2,
-                  "quiz": 1,
-                  "exercises": 1,
-                  "formula": 6,
-                  "terms": 1
-                },
-                "calloutTones": {
-                  "insight": 2,
-                  "historical": 2,
-                  "definition": 1,
-                  "warn": 2,
-                  "theorem": 1,
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 2,
-                  "L5": 2,
-                  "L6": 2
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 8
-              }
+            "status": "planned",
+            "lessonsWritten": 0,
+            "plannedLessons": [
+              "Equivalent Forms of the Parallel Postulate",
+              "Hilbert’s Axioms: the Full Rulebook",
+              "The Non-Euclidean Door: when Parallel Lines Misbehave"
             ],
-            "words": 41213
+            "lessons": [],
+            "words": 0
           },
           {
             "number": 12,
@@ -63983,14 +63781,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 560,
-      "totalLines": 350544,
+      "srcFilesTracked": 559,
+      "totalLines": 346579,
       "byArea": {
         "src/app (routes, pages)": 2535,
         "other": 16612,
         "src/components/library (reader platform)": 6438,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 308964,
+        "src/data/library (content model + books)": 304999,
         "src/hooks": 214,
         "src/lib": 10336
       },
@@ -109118,187 +108916,34 @@
           "del": 0
         }
       ]
-    },
-    {
-      "sha": "8a00e077427e9b358fe5bf74b36b71359eda5d01",
-      "short": "8a00e07",
-      "date": "2026-12-03 22:58",
-      "message": "RIDER PAID (RUN 145): ch.9 consolidated 6-site queue fixed in ch-09.ts + part-geo903 mirror — SectorPlate subtitle re-homed + viewBox 428, OTri120 viewBox 376 (bottom clip), SolSeg90 triangle-18 clearance, Bounds 96-gon/192-gon/3-1-7 staggered ride-high, Garden width-2 nudge, Trap 6 verified; verifier 304/0 ALL GREEN; agent's own real-render overlap detector 0 issues on all 14 geo903 figures; dev-server stale-module lesson logged (restart before re-shoot)",
-      "filesChanged": 2,
-      "insertions": 53,
-      "deletions": 22,
-      "files": [
-        {
-          "path": "docs/research/geo-ch09-wip/part-geo903.ts",
-          "add": 30,
-          "del": 11
-        },
-        {
-          "path": "src/data/library/books/mathematics/geometry/ch-09.ts",
-          "add": 23,
-          "del": 11
-        }
-      ]
-    },
-    {
-      "sha": "c094089f6ed3a9cf9ff38731a1a6310dead83910",
-      "short": "c094089",
-      "date": "2026-12-03 23:36",
-      "message": "RIDER PAID (RUN 145): ch.8 fix queue closed by the REAL-RENDER instrument — agent-browser + audit-svg-overlaps.page.js over all 56 rendered-from-source figures: 0 issues (the RUN 143 verdicts predate the superscript-pass re-typesetting; the only live semantic defect — fig7's promised amber halo on n=17 sitting in the wrong row loop — fixed with halo + Gauss 1796 label); fig1 arc/height separation, fig3 side=r off the hexagon edge, fig4 three angle labels off strokes, fig6 panel-B stack + divider, fig8 360/17 off the radius; ch.10 fig41 h-label descender collision fixed (0 issues/62 figures, part mirror); ch.9 re-audit 0 issues/36 figures; verifiers 365/0 + 568/0 + 304/0 ALL GREEN; the three audit-page generators whitelisted as permanent assets",
-      "filesChanged": 7,
-      "insertions": 103,
-      "deletions": 11,
-      "files": [
-        {
-          "path": ".gitignore",
-          "add": 3,
-          "del": 0
-        },
-        {
-          "path": "docs/research/geo-ch10-wip/part-geo104.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "scripts/gen_geo10_audit_page.ts",
-          "add": 29,
-          "del": 0
-        },
-        {
-          "path": "scripts/gen_geo8_audit_page.ts",
-          "add": 29,
-          "del": 0
-        },
-        {
-          "path": "scripts/gen_geo9_audit_page.ts",
-          "add": 29,
-          "del": 0
-        },
-        {
-          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
-          "add": 11,
-          "del": 9
-        },
-        {
-          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
-          "add": 1,
-          "del": 1
-        }
-      ]
-    },
-    {
-      "sha": "a8918d05cce5da38ccebfb8d29dad4147f9f5685",
-      "short": "a8918d0",
-      "date": "2026-12-03 23:46",
-      "message": "GEOMETRY ch.11 'Proof, the Postulates and the Non-Euclidean Door' CLOSED COMPLETE 3/3 — assemble_run142.py (the run-141 pattern): ch-11.ts 4,136 lines from the three validated strays, verify-book5-ch11.ts 384/0 ALL GREEN (117+120+114 engines+pins re-reading the shipped chapter + Z 33/0: 41,213 words, keys 40213|12043|34102 pairwise distinct AND disjoint from all 45 shipped, 12 chapters planned with 1-11 complete), book.ts ch.11 swap + STATUS refresh, 8 older verifiers' Z19 census lines moved to the run-145 close; reference ground banked: GEO_CH11_MASTER_PLAN.md (the Townsend-1902 census verified verbatim incl. Group III = Axiom of Parallels, the completeness-axiom provenance + the exact 'no use will be made' sentence, Moore 1902 + Pasch renumber, the Poincaré machine, Girard, the hunt dates) + SOURCE_LOG row",
-      "filesChanged": 15,
-      "insertions": 5811,
-      "deletions": 38,
-      "files": [
-        {
-          "path": ".gitignore",
-          "add": 2,
-          "del": 0
-        },
-        {
-          "path": "docs/project/SOURCE_LOG.md",
-          "add": 2,
-          "del": 0
-        },
-        {
-          "path": "docs/research/GEO_CH11_MASTER_PLAN.md",
-          "add": 92,
-          "del": 0
-        },
-        {
-          "path": "scripts/assemble_run142.py",
-          "add": 410,
-          "del": 0
-        },
-        {
-          "path": "scripts/verify-book5-ch01.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "scripts/verify-book5-ch02.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "scripts/verify-book5-ch03.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "scripts/verify-book5-ch05.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "scripts/verify-book5-ch06.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "scripts/verify-book5-ch08.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "scripts/verify-book5-ch09.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "scripts/verify-book5-ch10.ts",
-          "add": 1,
-          "del": 1
-        },
-        {
-          "path": "scripts/verify-book5-ch11.ts",
-          "add": 1146,
-          "del": 0
-        },
-        {
-          "path": "src/data/library/books/mathematics/geometry/book.ts",
-          "add": 15,
-          "del": 30
-        },
-        {
-          "path": "src/data/library/books/mathematics/geometry/ch-11.ts",
-          "add": 4136,
-          "del": 0
-        }
-      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 82,
+    "chaptersWritten": 81,
     "chaptersInProgress": 2,
-    "lessonsWritten": 374,
-    "wordsAuthored": 2690140,
-    "termsDefined": 3379,
-    "quizItems": 1870,
-    "exerciseQuestions": 4964,
+    "lessonsWritten": 371,
+    "wordsAuthored": 2649314,
+    "termsDefined": 3355,
+    "quizItems": 1855,
+    "exerciseQuestions": 4919,
     "blockTotals": {
-      "para": 7787,
-      "callout": 2659,
-      "heading": 2618,
-      "list": 400,
-      "terms": 452,
-      "image": 42,
-      "equation": 635,
-      "figure": 1211,
-      "derivation": 802,
-      "table": 706,
-      "example": 1938,
-      "quiz": 374,
-      "exercises": 374,
-      "formula": 1505,
+      "para": 7719,
+      "callout": 2636,
+      "heading": 2599,
+      "list": 398,
+      "terms": 449,
+      "image": 43,
+      "equation": 629,
+      "figure": 1187,
+      "derivation": 794,
+      "table": 697,
+      "example": 1932,
+      "quiz": 371,
+      "exercises": 371,
+      "formula": 1487,
       "algorithm": 67
     }
   }
