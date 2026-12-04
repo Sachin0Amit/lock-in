@@ -68,9 +68,11 @@ export interface TaskView {
   dueDate: string | null
   createdAt: string
   completedAt: string | null
-  /** who created the row (owner directive 2026-12-04) */
-  origin: 'manual' | 'planner'
-  /** planner rows: the stable suggestion key; manual rows are null */
+  /** who created the row: 'manual' (the add form) · 'planner' (an accepted
+   * suggestion) · 'auto' (the study-log mirror — owner directive 2026-12-04) */
+  origin: 'manual' | 'planner' | 'auto'
+  /** planner rows: the stable suggestion key; auto rows: the `auto:` mirror
+   * key (see autoLogKindOf); manual rows are null */
   planKey: string | null
   /** the goal this task serves; null for manual/unlinked rows */
   goalId: string | null

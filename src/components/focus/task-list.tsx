@@ -13,15 +13,19 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   BookOpen,
+  BookOpenCheck,
   CheckCircle2,
   ChevronDown,
   Circle,
+  ClipboardCheck,
+  FileText,
   ListTodo,
   Minus,
   Play,
   Plus,
   RotateCcw,
   Sparkles,
+  Target,
   Trash2,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -29,8 +33,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Input } from '@/components/ui/input'
 import { createFocusTask, deleteFocusTask, updateFocusTask } from '@/lib/focus/client-api'
-import { dueBucket, orderTasks, taskProgressLabel } from '@/lib/focus/focus-engine'
+import {
+  AUTO_LOG_LABELS,
+  autoLogKindOf,
+  dueBucket,
+  orderTasks,
+  taskProgressLabel,
+} from '@/lib/focus/focus-engine'
 import type { Priority, TaskLinkInput, TaskView } from '@/lib/focus/types'
+import type { AutoLogKind } from '@/lib/focus/focus-engine'
 import { cn } from '@/lib/utils'
 
 /* the catalog tree shape (same contract as the builder picker) */
@@ -128,6 +139,34 @@ export function TaskList({
 
       {done.length > 0 ? <DoneSection tasks={done} onChanged={onChanged} /> : null}
     </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Auto-logged rows (owner directive 2026-12-04): completions,          */
+/* revisions and exams/practice papers mirrored from the study ledger   */
+/* ------------------------------------------------------------------ */
+
+const AUTO_ICONS: Record<AutoLogKind, typeof Target> = {
+  complete: BookOpenCheck,
+  revise: RotateCcw,
+  exam: ClipboardCheck,
+  paper: FileText,
+  drill: Target,
+}
+
+/** "Auto · Completed" chip — rendered only on origin-'auto' rows. */
+function AutoLogChip({ task }: { task: TaskView }) {
+  const kind = autoLogKindOf(task)
+  if (!kind) return null
+  const Icon = AUTO_ICONS[kind]
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-400"
+      title="Auto-logged from your study activity, at the timestamp the ledger recorded"
+    >
+      <Icon className="h-3 w-3" aria-hidden /> Auto · {AUTO_LOG_LABELS[kind]}
+    </span>
   )
 }
 
@@ -255,6 +294,12 @@ function TaskRow({
                 </span>
               </>
             ) : null}
+            {autoLogKindOf(task) ? (
+              <>
+                <span aria-hidden>·</span>
+                <AutoLogChip task={task} />
+              </>
+            ) : null}
             {task.dueDate ? (
               <>
                 <span aria-hidden>·</span>
@@ -320,29 +365,63 @@ function DoneSection({ tasks, onChanged }: { tasks: TaskView[]; onChanged: () =>
         <CollapsibleContent>
           <CardContent className="pt-0">
             <ul className="space-y-2" aria-label="Completed tasks">
-              {tasks.slice(0, 50).map((t) => (
-                <li key={t.id} className="flex items-center gap-3 rounded-lg border border-dashed px-3 py-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-muted-foreground line-through decoration-muted-foreground/50">{t.title}</p>
-                    <p className="text-[11px] text-muted-foreground">
-                      {t.completedAt ? new Date(t.completedAt).toLocaleDateString() : ''} · {taskProgressLabel(t)}
-                    </p>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-7 gap-1 px-2 text-xs"
-                    aria-label={`Reopen task: ${t.title}`}
-                    onClick={() => void updateFocusTask({ id: t.id, status: 'open' }).then(() => onChanged())}
-                  >
-                    <RotateCcw className="h-3 w-3" aria-hidden /> Reopen
-                  </Button>
-                  <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-destructive" aria-label={`Delete task: ${t.title}`} onClick={() => void deleteFocusTask(t.id).then(() => onChanged())}>
-                    <Trash2 className="h-3 w-3" aria-hidden />
-                  </Button>
-                </li>
-              ))}
+              {tasks.slice(0, 50).map((t) => {
+                const kind = autoLogKindOf(t)
+                const LeadIcon = kind ? AUTO_ICONS[kind] : CheckCircle2
+                const done = t.completedAt ? new Date(t.completedAt) : null
+                return (
+                  <li key={t.id} className="flex items-start gap-3 rounded-lg border border-dashed px-3 py-2">
+                    <LeadIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium text-muted-foreground line-through decoration-muted-foreground/50">{t.title}</p>
+                      {t.link ? (
+                        <a
+                          href={t.link.url}
+                          className="mt-0.5 inline-flex max-w-full items-center gap-1.5 truncate text-[11px] font-medium text-primary/90 hover:underline"
+                          title={t.link.label}
+                        >
+                          <BookOpen className="h-3 w-3 shrink-0" aria-hidden />
+                          <span className="truncate">{t.link.shortLabel}</span>
+                          <span className="hidden shrink-0 opacity-70 sm:inline">· {t.link.bookTitle}</span>
+                        </a>
+                      ) : null}
+                      {t.notes ? <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{t.notes}</p> : null}
+                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
+                        {done ? (
+                          <span className="tabular-nums" title="The timestamp this activity was logged at">
+                            {done.toLocaleDateString()} · {done.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          </span>
+                        ) : null}
+                        {kind ? (
+                          <>
+                            <span aria-hidden>·</span>
+                            <AutoLogChip task={t} />
+                          </>
+                        ) : (
+                          <>
+                            <span aria-hidden>·</span>
+                            <span>{taskProgressLabel(t)}</span>
+                          </>
+                        )}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 gap-1 px-2 text-xs"
+                        aria-label={`Reopen task: ${t.title}`}
+                        onClick={() => void updateFocusTask({ id: t.id, status: 'open' }).then(() => onChanged())}
+                      >
+                        <RotateCcw className="h-3 w-3" aria-hidden /> Reopen
+                      </Button>
+                      <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-destructive" aria-label={`Delete task: ${t.title}`} onClick={() => void deleteFocusTask(t.id).then(() => onChanged())}>
+                        <Trash2 className="h-3 w-3" aria-hidden />
+                      </Button>
+                    </div>
+                  </li>
+                )
+              })}
             </ul>
           </CardContent>
         </CollapsibleContent>

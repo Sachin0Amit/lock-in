@@ -18,6 +18,7 @@
  */
 import { db } from '@/lib/db'
 import { CATALOG } from '@/lib/builder/catalog'
+import { logPracticeAutoTask } from '@/lib/focus/auto-tasks'
 import {
   EXAM_PRESETS,
   findExamPreset,
@@ -675,6 +676,25 @@ export async function submitAttempt(userId: string, req: SubmitRequest): Promise
   })
 
   const percent = maxScore > 0 ? Math.round((Math.max(0, score) / maxScore) * 100) : 0
+
+  /* owner directive 2026-12-04: every finished exam / practice paper /
+   * drill also lands in the Focus hub as a completed to-do, done at the
+   * attempt's own finishedAt with the honest score line as its note */
+  await logPracticeAutoTask(userId, {
+    attemptId: attempt.id,
+    kind: req.kind,
+    practicePaper: req.presetKey.startsWith('composed:'),
+    presetName: preset?.name ?? drillPresetName(req.presetKey),
+    score,
+    maxScore,
+    percent,
+    correct: correctCount,
+    wrong: wrongCount,
+    skipped: skippedCount,
+    secs: Math.round(req.secs),
+    finishedAt: attempt.finishedAt,
+  })
+
   return {
     attemptId: attempt.id,
     score,

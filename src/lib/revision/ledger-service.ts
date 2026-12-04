@@ -17,6 +17,11 @@ import { db } from '@/lib/db'
 import { CATALOG } from '@/lib/builder/catalog'
 import { paths } from '@/data/library/index'
 import {
+  logCompletionAutoTask,
+  logRevisionAutoTask,
+  removeCompletionAutoTask,
+} from '@/lib/focus/auto-tasks'
+import {
   applyReview,
   buildQueue,
   computeMastery,
@@ -228,6 +233,9 @@ export async function markStudy(userId: string, req: MarkRequest): Promise<MarkI
       if (req.action === 'unmark') {
         if (existing) {
           await db.studyEntry.delete({ where: { id: existing.id } })
+          /* the Focus auto-log mirror: the completion row follows the
+           * ledger state down, so the log never claims a dropped mark */
+          await removeCompletionAutoTask(userId, item.scope, item.refId)
           results.push({ scope: item.scope, refId: item.refId, ok: true, deleted: true })
         } else {
           results.push({ scope: item.scope, refId: item.refId, ok: true, deleted: false })
@@ -269,6 +277,12 @@ export async function markStudy(userId: string, req: MarkRequest): Promise<MarkI
         })
         const kind = req.action === 'quiz' ? 'quiz' : (req.kind ?? 'revision')
         await writeEvent(userId, updated.id, kind, req.quality, req.secs, req.score, req.total)
+        /* owner directive 2026-12-04: a revision from a marking surface
+         * (kind 'revision' — NOT the pomodoro bridge's kind 'focus') also
+         * lands in the Focus hub as a completed to-do at this timestamp */
+        if (req.action === 'revise' && kind === 'revision') {
+          await logRevisionAutoTask(userId, item.scope, item.refId, new Date(now), updated.passes)
+        }
         const lessonsStudied = await countLessonsStudied(userId, item)
         const view =
           item.scope === 'chapter' ? toChapterView(updated, lessonsStudied) : toLessonView(updated)
@@ -294,6 +308,14 @@ export async function markStudy(userId: string, req: MarkRequest): Promise<MarkI
         const kind =
           req.action === 'quiz' ? 'quiz' : (req.kind ?? (item.scope === 'chapter' ? 'chapter-mark' : 'lesson-complete'))
         await writeEvent(userId, created.id, kind, req.quality, req.secs, req.score, req.total)
+        /* owner directive 2026-12-04: the first study mark IS "mark as
+         * complete" — one completed Focus to-do at the mark's timestamp;
+         * a first-time revise logs a revision row instead */
+        if (req.action === 'study') {
+          await logCompletionAutoTask(userId, item.scope, item.refId, new Date(now))
+        } else if (req.action === 'revise' && kind === 'revision') {
+          await logRevisionAutoTask(userId, item.scope, item.refId, new Date(now), created.passes)
+        }
         const lessonsStudied = await countLessonsStudied(userId, item)
         const view =
           item.scope === 'chapter' ? toChapterView(created, lessonsStudied) : toLessonView(created)

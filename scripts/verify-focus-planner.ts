@@ -139,6 +139,10 @@ function task(
     dueDate: null,
     createdAt: `2026-11-1${id}T00:00:00.000Z`,
     completedAt: null,
+    origin: 'manual',
+    planKey: null,
+    goalId: null,
+    goalTitle: null,
     ...over,
   }
 }
@@ -444,6 +448,40 @@ eq('adjust: step faces (a true minus, never a hyphen)', [
 eq('adjust: step aria labels', [
   adjustAriaLabel(-60_000), adjustAriaLabel(60_000), adjustAriaLabel(300_000)], [
   'Subtract one minute from the phase', 'Add one minute to the phase', 'Add five minutes to the phase'])
+
+/* ------------------------------------------------------------------ */
+/* H. Auto-logged tasks (owner chat directive 2026-12-04) — the          */
+/*    planKey namespace parser the server writer and the UI share        */
+/* ------------------------------------------------------------------ */
+import { AUTO_LOG_LABELS, autoLogKindOf } from '../src/lib/focus/focus-engine'
+
+eq('auto-log: manual rows carry no kind', autoLogKindOf({ origin: 'manual', planKey: null }), null)
+eq('auto-log: planner rows are never auto-logged',
+  autoLogKindOf({ origin: 'planner', planKey: 'study:chapter:geometry:11' }), null)
+eq('auto-log: auto origin but no planKey', autoLogKindOf({ origin: 'auto', planKey: null }), null)
+eq('auto-log: lesson completion', autoLogKindOf({ origin: 'auto', planKey: 'auto:complete:lesson:fm-comparing-ordering-numbers' }), 'complete')
+eq('auto-log: chapter completion (refId keeps its own colon)',
+  autoLogKindOf({ origin: 'auto', planKey: 'auto:complete:chapter:geometry:11' }), 'complete')
+eq('auto-log: revision (event key carries the timestamp)',
+  autoLogKindOf({ origin: 'auto', planKey: 'auto:revise:lesson:os-the-manager-layer-and-its-illusions:1762302245000' }), 'revise')
+eq('auto-log: exam attempt', autoLogKindOf({ origin: 'auto', planKey: 'auto:exam:clx1a2b3c' }), 'exam')
+eq('auto-log: composed practice paper', autoLogKindOf({ origin: 'auto', planKey: 'auto:paper:clx4d5e6f' }), 'paper')
+eq('auto-log: adaptive drill', autoLogKindOf({ origin: 'auto', planKey: 'auto:drill:clx7g8h9i' }), 'drill')
+eq('auto-log: unknown namespace under auto:', autoLogKindOf({ origin: 'auto', planKey: 'auto:other:xyz' }), null)
+eq('auto-log: labels are the five the UI chips render', AUTO_LOG_LABELS, {
+  complete: 'Completed',
+  revise: 'Revised',
+  exam: 'Exam',
+  paper: 'Practice paper',
+  drill: 'Drill',
+})
+eq('auto-log: the namespace never collides with planner keys', [
+  'auto:complete:lesson:x',
+  'auto:revise:chapter:geometry:11:1',
+  'auto:exam:a',
+  'auto:paper:a',
+  'auto:drill:a',
+].every((k) => !/^(study|revise|practice):chapter:[a-z0-9-]+:\d+$|^mistakes:bank$/.test(k)), true)
 
 /* ------------------------------------------------------------------ */
 console.log(`\nverify-focus-planner: ${pass} pass / ${fail} fail`)

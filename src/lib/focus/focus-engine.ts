@@ -351,6 +351,38 @@ export function buildInsights(
 }
 
 /* ------------------------------------------------------------------ */
+/* Auto-logged tasks (owner directive 2026-12-04)                      */
+/*                                                                     */
+/* Marking a chapter/lesson complete, logging a revision and finishing  */
+/* an exam / practice paper / drill each write a FocusTask that is      */
+/* ALREADY done, at the study timestamp (origin 'auto', planKey         */
+/* namespaced `auto:`). These helpers read that namespace back — the    */
+/* names live here so the server writer (auto-tasks.ts) and every UI    */
+/* surface parse the exact same strings.                                */
+/* ------------------------------------------------------------------ */
+
+export type AutoLogKind = 'complete' | 'revise' | 'exam' | 'paper' | 'drill'
+
+export const AUTO_LOG_LABELS: Record<AutoLogKind, string> = {
+  complete: 'Completed',
+  revise: 'Revised',
+  exam: 'Exam',
+  paper: 'Practice paper',
+  drill: 'Drill',
+}
+
+/** Which auto-log namespace a task carries (null = not an auto-logged row). */
+export function autoLogKindOf(task: { origin: string; planKey: string | null }): AutoLogKind | null {
+  if (task.origin !== 'auto' || !task.planKey) return null
+  if (task.planKey.startsWith('auto:complete:')) return 'complete'
+  if (task.planKey.startsWith('auto:revise:')) return 'revise'
+  if (task.planKey.startsWith('auto:exam:')) return 'exam'
+  if (task.planKey.startsWith('auto:paper:')) return 'paper'
+  if (task.planKey.startsWith('auto:drill:')) return 'drill'
+  return null
+}
+
+/* ------------------------------------------------------------------ */
 /* Small presentational helpers                                        */
 /* ------------------------------------------------------------------ */
 

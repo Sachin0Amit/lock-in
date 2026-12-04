@@ -112,7 +112,7 @@ export function toTaskView(row: TaskRow): TaskView {
     dueDate: row.dueDate ? localDay(row.dueDate) : null,
     createdAt: row.createdAt.toISOString(),
     completedAt: row.completedAt ? row.completedAt.toISOString() : null,
-    origin: row.origin === 'planner' ? 'planner' : 'manual',
+    origin: row.origin === 'planner' ? 'planner' : row.origin === 'auto' ? 'auto' : 'manual',
     planKey: row.planKey ?? null,
     goalId: row.goalId ?? null,
     /* the title join is filled by the overview (single-task callers keep null) */
