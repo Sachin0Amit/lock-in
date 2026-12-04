@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-05 00:23:49 (Asia/Kolkata)",
+  "generated": "2026-12-05 02:55:09 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -39111,16 +39111,208 @@
             "slug": "transoceanic-interconnections",
             "title": "Transoceanic Interconnections",
             "summary": "The European voyages: the Portuguese around Africa, Columbus west, Magellan’s circumnavigation, the trading-post empire that followed; the Columbian exchange as the world’s biggest biological event (crops, animals, diseases and their demographic earthquakes); the Atlantic system’s beginning with the plantation complex and the rise of the slave trade; and the first global silver economy threading Mexico to Ming China.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "in-progress",
+            "lessonsWritten": 3,
             "plannedLessons": [
-              "The Voyages and Their Instruments",
-              "The Columbian Exchange",
-              "The Atlantic System Begins",
               "The First Global Silver Economy"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "wh-voyages-and-their-instruments",
+                "number": "5.1",
+                "title": "The Voyages and Their Instruments",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7677,
+                "readMins": 38,
+                "concepts": [
+                  "the volta do mar",
+                  "the Portuguese lane",
+                  "the Atlantic crossing",
+                  "the navigation kit",
+                  "the Tordesillas meridian",
+                  "the circumnavigation",
+                  "latitude found, longitude lost",
+                  "the lanes ch.5 prices"
+                ],
+                "objectives": [
+                  "Recompute the Portuguese lane: Ceuta 1415 to Calicut 1498 = 83 years, Dias’s Cape in 1488, the Dias decade 1498 − 1488 = 10, da Gama’s South Atlantic volta and the 1-year passage",
+                  "Recompute the Spanish lane: Columbus’s 1492 fleet of three ships led by the 26 m Santa Maria, the 70-day crossing (28 + 30 + 12), and the trades-out-westerlies-home wind circuit",
+                  "Assemble the navigation kit: caravel against nau, compass and astrolabe, dead reckoning and its drift, chart and rutter — and the empty corner, longitude",
+                  "Price the partition: Tordesillas 1494 (1494 − 1492 = 2) at 370 leagues west of Cape Verde, Portugal east and Spain west, with Cabral’s 1500 accident on the line’s far edge",
+                  "Price the proof: the circumnavigation 1519 to 1522 — 3 years, 5 ships out, 1 home, 4 lost, the captain killed at Mactan in 1521, 18 survivors closing the circuit",
+                  "Carry the hand-off forward: 1498 as 6 years after 1492 and 65 years after 1433, inside the 300-year chapter frame against the 250-year AP window"
+                ],
+                "prerequisites": [
+                  "wh-land-and-sea-route-comparison"
+                ],
+                "sources": [
+                  "wh-web-voyages",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 17,
+                  "figure": 4,
+                  "callout": 5,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "wh-columbian-exchange",
+                "number": "5.2",
+                "title": "The Columbian Exchange",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7919,
+                "readMins": 40,
+                "concepts": [
+                  "Crosby’s term",
+                  "the two cargo lists",
+                  "the smallpox catastrophe",
+                  "the demographic earthquake",
+                  "syphilis the return leg",
+                  "the potato dividend",
+                  "the maize dividend",
+                  "the exchange as the world’s biggest biological event"
+                ],
+                "objectives": [
+                  "State the term gap: Crosby coined the Columbian exchange in 1972, 480 years after the 1492 landfall",
+                  "Recite the two cargo lists: west to east, maize, potato, cassava, tomato, cacao, peanut, tobacco, turkey; east to west, wheat, sugarcane, rice, coffee, cattle, pigs, sheep, goats, horse, donkey, chicken",
+                  "Compute the disease toll: 0.40 × 200,000 = 80,000 dead in Tenochtitlan in 1520, the year before the city fell, 29 years after the landfall",
+                  "Quote the demographic earthquake honestly: an 80 to 95 percent Indigenous reduction, with about 90 percent reached within 150 years of 1492",
+                  "Price the dividends: the potato credited with 12 to 25 percent of Afro-Eurasian growth from 1700 to 1900 and 47 percent of the urbanization increase",
+                  "Judge the exchange whole: it enriched the Old World, devastated the New, and repopulated the Americas — the bridge to the Atlantic system"
+                ],
+                "prerequisites": [
+                  "wh-voyages-and-their-instruments"
+                ],
+                "sources": [
+                  "wh-web-exchange",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 26,
+                  "callout": 5,
+                  "figure": 4,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "wh-atlantic-system-begins",
+                "number": "5.3",
+                "title": "The Atlantic System Begins",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6615,
+                "readMins": 33,
+                "concepts": [
+                  "the first slaving voyages",
+                  "sugar the engine",
+                  "the plantation complex",
+                  "the triangle route",
+                  "the Middle Passage",
+                  "Brazil the biggest customer",
+                  "the system’s institutions",
+                  "the demographic remaking of the Atlantic"
+                ],
+                "objectives": [
+                  "Date the system’s start: the first recorded slaving cargo sailed in 1441, inside the 1440s window (1440 ≤ 1441 ≤ 1449), 51 years before Columbus (1492 − 1441 = 51)",
+                  "Explain why sugar paid: the calorie-to-price ratio, the mill’s capital demands and the planter-credit network behind the plantation complex",
+                  "Trace the diffusion chain Madeira → São Tomé → Brazil (from the 1530s) → the Caribbean, the rehearsal stage that scaled into the plantation system",
+                  "Recompute the Middle Passage funnel: 12.75 million embarked, up to 2.0 million died at sea, about 10.75 million disembarked (12.75 − 10.75 = 2.0), about 84.3 per cent surviving",
+                  "Locate the system’s people: Brazil the largest single customer, close to half of those who disembarked; the Caribbean the second pole; Spanish America the smallest of the three",
+                  "Assemble the system’s institutions — factory posts, asiento contracts, plantation codes, insurance and credit chains — and carry the story to 5.4’s silver door"
+                ],
+                "prerequisites": [
+                  "wh-voyages-and-their-instruments",
+                  "wh-columbian-exchange"
+                ],
+                "sources": [
+                  "wh-web-atlantic",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 20,
+                  "callout": 5,
+                  "figure": 4,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
+            ],
+            "words": 22211
           },
           {
             "number": 6,
@@ -39148,8 +39340,7 @@
               "Why Britain First: the Engines",
               "The Factory World and Its Cities",
               "Capitalism, Socialism and the Century’s Debate",
-              "The Industrial-Military Engine",
-              "Chapter XII. The Thirteenth Century"
+              "The Industrial-Military Engine"
             ],
             "lessons": [],
             "words": 0
@@ -64976,14 +65167,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 569,
-      "totalLines": 368179,
+      "srcFilesTracked": 570,
+      "totalLines": 369657,
       "byArea": {
         "src/app (routes, pages)": 2659,
         "other": 17538,
         "src/components/library (reader platform)": 6630,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 323555,
+        "src/data/library (content model + books)": 325033,
         "src/hooks": 214,
         "src/lib": 12138
       },
@@ -120029,17 +120220,138 @@
       ]
     },
     {
-      "sha": "e0df8ed595b867189a538575e5ee99a65aa0b422",
-      "short": "e0df8ed",
-      "date": "2026-12-04 16:41",
-      "message": "figures lane: run 18 push record — 9028c1e..b2c3233 synced, ls-remote verified",
-      "filesChanged": 1,
-      "insertions": 2,
-      "deletions": 0,
+      "sha": "0b5ae6e82715e561483e9aa14321b335a98ed97a",
+      "short": "0b5ae6e",
+      "date": "2026-12-04 18:25",
+      "message": "HSS RUN 8: world-history ch.5 'Transoceanic Interconnections' OPEN 3 of 4 — wh501 'The Voyages and Their Instruments' (57/57, 7,677w), wh502 'The Columbian Exchange' (57/57, 7,919w), wh503 'The Atlantic System Begins' (55/55, 6,615w) authored solo from the banked staged specs (degraded-gateway law: three empty waves died, solo landed; 16:35 fire's gateway death + a mid-run sandbox recycle rebuilt the bank from context), staged saves each; assemble_hss5.py (the OPEN-shape assembler, shipped-file guard kept, cross-part const-collision rename pass, the ch.7 Drive-TOC leak 'Chapter XII. The Thirteenth Century' trimmed at the swap); verify-wh-ch05 201/201 ALL GREEN (three sections + the OPEN 3-of-4 Z census incl. the leak-lines-gone asserts); pins 73/73 pre-prose; gates: tsc lane src 0 new, eslint 0 touched, bun install restored the recycled toolchain, lib:pack v64 393 written (+3), lib:check PASS, dev server routes 200 x3 (KaTeX/raw-$ browser probes + e2e battery + VLM sweep = the close fire's DEBT-FIRST RIDERS per the CS RUN 24 precedent); wh504 'The First Global Silver Economy' rides the next fire per the 35-minute law (spec-wh504.md is its resume contract); reference ground: Crosby 1972 + NCERT Themes + Strayer & Nelson Vol 2 chs 14-15 + AP Unit 4 + 5 live-web records (SOURCE_LOG hss-wh-web-ground-ch05)",
+      "filesChanged": 15,
+      "insertions": 4681,
+      "deletions": 24,
       "files": [
         {
+          "path": ".gitignore",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/_ch05_summary.txt",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/part-wh501.ts",
+          "add": 544,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/part-wh502.ts",
+          "add": 471,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/part-wh503.ts",
+          "add": 470,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/spec-wh502.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/spec-wh503.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/spec-wh504.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/v-wh501.ts",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/v-wh502.ts",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/v-wh503.ts",
+          "add": 156,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hss5.py",
+          "add": 407,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-wh-ch05.ts",
+          "add": 578,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/book.ts",
+          "add": 11,
+          "del": 24
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-05.ts",
+          "add": 1529,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "408bbc63e44842949f0743e95f9aea40d8008137",
+      "short": "408bbc6",
+      "date": "2026-12-04 18:27",
+      "message": "HSS RUN 8 ledger close: WORKLOG/DETAILED_LOG/SOURCE_LOG (hss-wh-web-ground-ch05) + PROGRESS hssRun8 + WORK_INVENTORY regenerated on the shipped tree + pointer -> RUN 9 (the ch.5 CLOSE: debt-first riders e2e/KaTeX/VLM first, then wh504 solo from spec-wh504.md, the assembler's CLOSE-shape flip, re-gates, push)",
+      "filesChanged": 8,
+      "insertions": 4399,
+      "deletions": 3472,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/HSS_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3445,
+          "del": 3435
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 39,
+          "del": 0
+        },
+        {
           "path": "docs/project/WORKLOG.md",
-          "add": 2,
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 748,
+          "del": 32
+        },
+        {
+          "path": "scripts/log_hss8.py",
+          "add": 132,
           "del": 0
         }
       ]
@@ -120050,27 +120362,27 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 86,
-    "chaptersInProgress": 0,
-    "lessonsWritten": 390,
-    "wordsAuthored": 2828247,
-    "termsDefined": 3534,
-    "quizItems": 1950,
-    "exerciseQuestions": 5080,
+    "chaptersInProgress": 1,
+    "lessonsWritten": 393,
+    "wordsAuthored": 2850458,
+    "termsDefined": 3565,
+    "quizItems": 1965,
+    "exerciseQuestions": 5125,
     "blockTotals": {
-      "para": 8258,
-      "callout": 2753,
-      "heading": 2719,
+      "para": 8321,
+      "callout": 2768,
+      "heading": 2734,
       "list": 410,
-      "terms": 474,
+      "terms": 477,
       "image": 45,
       "equation": 651,
-      "figure": 1260,
+      "figure": 1272,
       "derivation": 815,
       "table": 759,
-      "example": 1987,
-      "quiz": 390,
-      "exercises": 390,
-      "formula": 1530,
+      "example": 1990,
+      "quiz": 393,
+      "exercises": 393,
+      "formula": 1546,
       "algorithm": 77
     }
   }
