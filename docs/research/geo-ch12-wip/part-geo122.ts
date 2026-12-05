@@ -920,6 +920,307 @@ export const lessonGeo122: Lesson = {
     },
 
     /* -------------------------------------------------------------- */
+    /* formula cards — the map's pocket census                         */
+    /* -------------------------------------------------------------- */
+    { kind: 'formula', name: 'The edge reconciliation', latex: '126 = 56 + 67 + 3', note: 'Total declared prerequisite edges = within-chapter + cross-chapter + the three cross-book ferries (5.1 → Foundation Mathematics and Elementary Algebra; 6.3 → Foundation Mathematics). Run this witness check before trusting any census answer.' },
+    { kind: 'formula', name: 'The per-lesson discipline', latex: '720 \\div 48 = 15, \\qquad 240 \\div 48 = 5', note: 'Every chapter of this book ships exactly 15 exercise questions and exactly 5 quiz items per lesson — the census divides evenly, and a remainder here would mean a lesson was counted twice or a set was left half-written.' },
+    { kind: 'formula', name: 'The Euclid precedent census', latex: '23 + 5 + 5 + 48 = 81', note: 'Book I of the Elements: 23 definitions, 5 postulates, 5 common notions, then 48 propositions ordered as a topological sort of their dependencies — I.47 and I.48, the Pythagoras pair, stand at the top of the ladder.' },
+    { kind: 'formula', name: 'The most-cited chapter', latex: '\\sum_{r=1}^{11} M[r][4] = 6+4+1+4+3+2+3 = 23', note: 'Chapter 4 (similarity and Pythagoras) receives 23 prerequisite citations — the book\u2019s busiest destination. The column sum of the matrix\u2019s ch4 column; no other column reaches 20.' },
+    { kind: 'formula', name: 'The heaviest cross-arrows', latex: 'M[10][9] = M[7][4] = M[11][2] = 4', note: 'A three-way tie for the heaviest weight any cross-chapter arrow carries: the solids lean on the areas, the circle engine leans on similarity, and the postulate epilogue leans on the parallel-lines chapter.' },
+    { kind: 'formula', name: 'The barycenter of the circle engine', latex: '\\bar{c}_{ch7} = \\frac{1\\cdot 3 + 4\\cdot 4 + 1\\cdot 5 + 3\\cdot 6 + 7\\cdot 7}{16} = \\frac{91}{16} = 5.6875', note: 'The mean cited chapter of ch7\u2019s sixteen declared edges: the circle engine\u2019s centre of mass sits between ch5 and ch6 — it draws on the whole middle book, not on any single supplier.' },
+
+    /* -------------------------------------------------------------- */
+    /* exercises (15 — L1×2, L2×2, L3×3, L4×3, L5×3, L6×2)             */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'exercises',
+      title: 'Working with the theorem map',
+      sets: [
+        {
+          level: 'L1',
+          questions: [
+            {
+              q: 'On the theorem map, what exactly does a NODE represent, and what does an ARROW represent?',
+              solution: [
+                'Recall the two definitions of the census.',
+                'Now, a node is one LESSON of the book — 48 nodes in all, grouped into the eleven chapter tiers.',
+                'So, an arrow is one declared PREREQUISITE: the tail lesson names the head lesson among its prerequisites, meaning "read the head first".',
+                'Hence the map is a picture of the book\u2019s 126 reading obligations, one arrow each.',
+              ],
+              answer: 'A node is a lesson (48 in all); an arrow is a declared prerequisite edge — an instruction to read the cited lesson first (126 arrows in all).',
+            },
+            {
+              q: 'Euclid\u2019s Book I is the map\u2019s precedent. State its four-part census: definitions, postulates, common notions, propositions.',
+              solution: [
+                'Recall the formula card: 23 + 5 + 5 + 48 = 81.',
+                'So, 23 definitions open the book, then 5 postulates and 5 common notions — the unproved inputs.',
+                'Then, 48 propositions follow, each proved only from entries before it.',
+                'Hence the census: 23 definitions, 5 postulates, 5 common notions, 48 propositions — and the Pythagoras pair I.47\u2013I.48 closes the ladder at its top.',
+              ],
+              answer: '23 definitions, 5 postulates, 5 common notions, 48 propositions (81 entries; I.47\u2013I.48 at the top of the dependency ladder).',
+            },
+          ],
+        },
+        {
+          level: 'L2',
+          questions: [
+            {
+              q: 'Read the synthesis census table: how many lessons, words, quiz items and exercise questions does the shipped book carry?',
+              solution: [
+                'Take the TOTAL row of the census table (the computed gazetteer, not a guess).',
+                'So, the counts read: 48 lessons across 11 complete chapters.',
+                'Now, the word count is 504,127 — half a million words of geometry.',
+                'Check, the assessment stock: 240 quiz items and 720 exercise questions.',
+                'Hence the census: 48 / 504,127 / 240 / 720.',
+              ],
+              answer: '48 lessons, 504,127 words, 240 quiz items, 720 exercise questions.',
+            },
+            {
+              q: 'Show that the exercise census divides evenly across the lessons, and state what a remainder would betray.',
+              solution: [
+                'Take the two census numbers: 720 exercise questions over 48 lessons.',
+                'Now, divide: 720 \u00f7 48 = 15 exactly — no remainder.',
+                'So, every lesson of the book ships exactly 15 exercise questions (and likewise 240 \u00f7 48 = 5 quiz items).',
+                'Hence a remainder in either division would mean the census double-counted a lesson or a set was left half-written — the check catches both bookkeeping sins at once.',
+              ],
+              answer: '720 \u00f7 48 = 15 exactly (and 240 \u00f7 48 = 5); a remainder would betray a miscount or an incomplete set.',
+            },
+          ],
+        },
+        {
+          level: 'L3',
+          questions: [
+            {
+              q: 'The map carries 126 arrows. Reconcile the total against the matrix: 56 within-chapter, 67 cross-chapter — where do the remaining 3 go, and which lessons declare them?',
+              solution: [
+                'Take the matrix census: the diagonal sums to 56, the off-diagonal to 67, so the matrix accounts for 123 arrows.',
+                'Now, 126 \u2212 123 = 3 arrows never landed in any matrix cell — their target ids live OUTSIDE the geometry book.',
+                'So, name the three ferries: 5.1 The Rigid Motions cites Foundation Mathematics\u2019 fm-angles-and-their-measurement and Elementary Algebra\u2019s al-the-coordinate-plane-and-linear-graphs, and 6.3 Polygons cites Foundation Mathematics\u2019 fm-triangles-and-the-angle-sum.',
+                'Check, Figure B6 draws exactly these three dashed departures.',
+                'Hence 126 = 56 + 67 + 3, and no book is an island.',
+              ],
+              answer: '126 = 56 + 67 + 3: the three cross-book edges are 5.1 \u2192 fm-angles-and-their-measurement, 5.1 \u2192 al-the-coordinate-plane-and-linear-graphs and 6.3 \u2192 fm-triangles-and-the-angle-sum.',
+              figures: [
+                {
+                  caption: 'The edge reconciliation as a balance: 56 within-chapter edges + 67 cross-chapter edges + 3 cross-book ferries = the map\u2019s 126 arrows.',
+                  svg: geo122Svg(760, 180, 'Edge reconciliation: 56 + 67 + 3 = 126', 'Four panels: within-chapter 56, cross-chapter 67, cross-book 3, total 126.', [
+                    geo122Rect(25, 35, 155, 105, c122.panel, 0.9, c122.teal, 2),
+                    geo122Txt(102, 95, '56', 34, c122.ink, 'middle', '700'),
+                    geo122Txt(102, 125, 'within-chapter', 11, c122.teal, 'middle', '600'),
+                    geo122Txt(197, 100, '+', 26, c122.ink, 'middle', '700'),
+                    geo122Rect(215, 35, 155, 105, c122.panel, 0.9, c122.mid, 2),
+                    geo122Txt(292, 95, '67', 34, c122.ink, 'middle', '700'),
+                    geo122Txt(292, 125, 'cross-chapter', 11, c122.mid, 'middle', '600'),
+                    geo122Txt(388, 100, '+', 26, c122.ink, 'middle', '700'),
+                    geo122Rect(405, 35, 155, 105, c122.panel2, 0.9, c122.amber, 2),
+                    geo122Txt(482, 95, '3', 34, c122.ink, 'middle', '700'),
+                    geo122Txt(482, 125, 'cross-book', 11, c122.amber, 'middle', '600'),
+                    geo122Txt(578, 100, '=', 26, c122.ink, 'middle', '700'),
+                    geo122Rect(596, 35, 140, 105, c122.white, 1, c122.orange, 3),
+                    geo122Txt(666, 95, '126', 34, c122.orange, 'middle', '700'),
+                    geo122Txt(666, 125, 'total edges', 11, c122.ink, 'middle', '600'),
+                  ]),
+                },
+              ],
+            },
+            {
+              q: 'Read ch7\u2019s matrix row [0, 0, 1, 4, 1, 3, 7, 0, 0, 0, 0]. Compute the chapter\u2019s total out-degree, and name its heaviest single supplier.',
+              solution: [
+                'Take the row and add the entries: 1 + 4 + 1 + 3 + 7.',
+                'Now, 1 + 4 + 1 + 3 + 7 = 16 — sixteen declared prerequisites, the book\u2019s second-heaviest chapter out-degree.',
+                'So, the heaviest single entry is the 7 — the within-chapter self-wiring: seven of the eight circle lessons cite a circle sibling.',
+                'But, among CROSS-chapter suppliers the heaviest is ch4 with 4 arrows — and all four are the same lesson: Pythagoras (4.4), cited by 7.1, 7.2, 7.3 and 7.5.',
+                'Hence out-degree 16; heaviest cross-supplier ch4, carried entirely by Lesson 4.4.',
+              ],
+              answer: 'Out-degree 16 (1+4+1+3+7); the heaviest cross-chapter supplier is ch4 with 4 arrows — every one of them Lesson 4.4, Pythagoras.',
+            },
+            {
+              q: 'Which chapter receives the most prerequisite citations in the whole book? Compute the column sum from the matrix rows given in the census section and defend the total.',
+              solution: [
+                'Take the ch4 column of the matrix, entry by entry down the rows: ch1 0, ch2 0, ch3 0, ch4 6 (self), ch5 4, ch6 1, ch7 4, ch8 3, ch9 2, ch10 3, ch11 0.',
+                'Now, sum them: 6 + 4 + 1 + 4 + 3 + 2 + 3 = 23.',
+                'So, ch4 — similarity and Pythagoras — is the book\u2019s most-cited chapter at 23 inbound arrows.',
+                'Check, the nearest rival: ch1\u2019s column sums to 6 + 4 + 3 + 2 = 15, and ch3\u2019s to 1 + 4 + 2 + 2 + 2 + 1 + 3 = 15 — eight behind.',
+                'Hence the answer: ch4, in-degree 23, the busiest destination on the map — the price of owning Pythagoras.',
+              ],
+              answer: 'Chapter 4 (Similarity and Pythagoras), in-degree 6+4+1+4+3+2+3 = 23 — eight ahead of the nearest rivals ch1 and ch3 (15 each).',
+            },
+          ],
+        },
+        {
+          level: 'L4',
+          questions: [
+            {
+              q: 'Walk the prerequisite chain of Lesson 10.3 "Pyramids, Cones and Frustums" backwards ONE full step and list its four direct prerequisites; then say which of the four is the deepest root of the book.',
+              solution: [
+                'Take 10.3\u2019s declared prerequisites: 10.1 Cross-Sections and Solids of Revolution, 10.2 Prisms and Cylinders, 4.4 Pythagoras, 9.3 Sectors, Segments and Combinations.',
+                'So, the direct prerequisite set is {10.1, 10.2, 4.4, 9.3} — two solids lessons, one areas lesson, one similarity lesson.',
+                'Now, the deepest root: 4.4 Pythagoras sits in ch4, and ch4\u2019s own lessons cite ch3 (congruence), which cites ch2 (angles), which cites ch1 (the postulates).',
+                'But, 10.1, 10.2 and 9.3 THEMSELVES cite 4.4 and ch9\u2019s spine — so every path from 10.3 funnels through ch1\u2019s foundations eventually.',
+                'Hence the four direct prerequisites are 10.1, 10.2, 4.4, 9.3; the deepest root beneath them all is the ch1 foundation layer (with 4.4 the busiest single funnel on the walk).',
+              ],
+              answer: 'Direct prerequisites: 10.1, 10.2, 4.4 (Pythagoras) and 9.3; the deepest root under all four paths is the ch1 foundation layer — Euclid\u2019s rules of the game.',
+            },
+            {
+              q: 'A mini-map has five nodes A, B, C, D, E with arrows A\u2192C, B\u2192C, C\u2192D, B\u2192D, D\u2192E (an arrow X\u2192Y means "Y requires X"). Give a reading order that respects every arrow — a topological sort — and explain why Euclid\u2019s proposition order is exactly this discipline.',
+              solution: [
+                'Take the arrow stock: A\u2192C, B\u2192C, C\u2192D, B\u2192D, D\u2192E.',
+                'Now, find the sources (no inbound arrows): A and B — they may be read first, in either order.',
+                'So, after A and B, C\u2019s suppliers (A, B) are done: C becomes readable; then D (needs C and B); then E (needs D).',
+                'Hence one valid order is A, B, C, D, E (another is B, A, C, D, E) — every arrow points from an earlier entry to a later one.',
+                'But, that IS Euclid\u2019s discipline: Book I\u2019s 48 propositions are ordered so each is proved only from entries before it — a topological sort of the dependency graph, with I.47\u2013I.48 last because nothing sits above them.',
+              ],
+              answer: 'A, B, C, D, E (or B, A, C, D, E) — every arrow advances; Euclid\u2019s Book I proposition order is the same topological-sort discipline, which is why the Pythagoras pair can close the book.',
+            },
+            {
+              q: 'Complete this out-degree table for three chapters from the matrix, then rank them by total declared prerequisites: ch2 [4,6,0,\u2026], ch8 [3,0,3,3,0,1,3,3,0,0,0], ch10 [0,0,0,3,0,0,0,1,4,9,0].',
+              solution: [
+                'Take each row and add its entries.',
+                'So, ch2: 4 + 6 = 10 declared prerequisites.',
+                'Now, ch8: 3 + 3 + 3 + 1 + 3 + 3 = 16.',
+                'And, ch10: 3 + 1 + 4 + 9 = 17 — the heaviest out-degree of any chapter in the book.',
+                'Hence the ranking: ch10 (17) first, ch8 and ch7 tied second (16 each), ch2 (10) last of the three — the solids chapter shops the widest, exactly as the area-layer spine predicts.',
+              ],
+              answer: 'ch2 = 10, ch8 = 16, ch10 = 17; ranked ch10 > ch8 = ch7 > ch2 — ch10 carries the book\u2019s heaviest shopping list.',
+            },
+          ],
+        },
+        {
+          level: 'L5',
+          questions: [
+            {
+              q: 'A competitor is stuck on a hard cyclic-quadrilateral problem. Using the map, decide which chapters to revise first, in what order, and justify the order by arrow weights.',
+              solution: [
+                'Take the problem\u2019s home chapter: ch7, the circle engine.',
+                'Now, read ch7\u2019s inbound cross-chapter arrows from the matrix: ch3 \u00d71, ch4 \u00d74, ch5 \u00d71, ch6 \u00d73.',
+                'So, rank the suppliers by weight: ch4 (4 arrows, all Pythagoras 4.4), then ch6 (3), then ch3 and ch5 (1 each).',
+                'Check, the within-chapter spine too: ch7\u2019s seven self-arrows say the circle theorems build on EACH OTHER — 7.4 Cyclic Quadrilaterals is the problem\u2019s own doorstep, citing 7.1\u20137.3.',
+                'Hence the revision order: 7.1\u21927.4 first (the chapter\u2019s own spine), then ch4\u2019s Pythagoras, then ch6\u2019s parallelogram family, then ch3 and ch5 as needed — the map prices every detour.',
+              ],
+              answer: 'Revise ch7\u2019s own spine (7.1\u20137.4) first, then ch4 (\u00d74, Pythagoras), ch6 (\u00d73), ch3 (\u00d71), ch5 (\u00d71) — arrow weights set the order.',
+              figures: [
+                {
+                  caption: 'Where a stuck circle problem sends you: ch7\u2019s four cross-chapter suppliers with their arrow weights — the revision order reads ch4 (\u00d74), ch6 (\u00d73), ch3 (\u00d71), ch5 (\u00d71).',
+                  svg: geo122Svg(760, 300, 'Revision walk for a stuck circle problem', 'Four source chapters on the left with weighted arrows into ch7 on the right; ch4 heaviest at four arrows.', [
+                    geo122Rect(40, 30, 170, 44, c122.panel, 0.9, c122.teal, 2),
+                    geo122Txt(125, 58, 'ch3 Triangles', 13, c122.ink, 'middle', '700'),
+                    geo122Rect(40, 95, 170, 44, c122.panel, 0.9, c122.teal, 2),
+                    geo122Txt(125, 123, 'ch4 Similarity', 13, c122.ink, 'middle', '700'),
+                    geo122Rect(40, 160, 170, 44, c122.panel, 0.9, c122.teal, 2),
+                    geo122Txt(125, 188, 'ch5 Motions', 13, c122.ink, 'middle', '700'),
+                    geo122Rect(40, 225, 170, 44, c122.panel, 0.9, c122.teal, 2),
+                    geo122Txt(125, 253, 'ch6 Parallelograms', 13, c122.ink, 'middle', '700'),
+                    geo122Arrow(212, 52, 552, 150, c122.teal, 2),
+                    geo122Arrow(212, 117, 552, 150, c122.mid, 3.2),
+                    geo122Arrow(212, 182, 552, 150, c122.teal, 2),
+                    geo122Arrow(212, 247, 552, 150, c122.mid, 2.8),
+                    geo122Badge(258, 36, '\u00d71', c122.teal),
+                    geo122Badge(258, 101, '\u00d74', c122.mid),
+                    geo122Badge(258, 166, '\u00d71', c122.teal),
+                    geo122Badge(258, 231, '\u00d73', c122.mid),
+                    geo122Rect(556, 105, 164, 90, c122.white, 1, c122.orange, 3),
+                    geo122Txt(638, 142, 'ch7', 20, c122.orange, 'middle', '700'),
+                    geo122Txt(638, 168, 'the circle engine', 11.5, c122.ink, 'middle', '600'),
+                    geo122Txt(380, 285, 'revision order: ch7\u2019s own spine, then ch4 (\u00d74), ch6 (\u00d73), ch3 (\u00d71), ch5 (\u00d71)', 11.5, c122.ink, 'middle', '600'),
+                  ]),
+                },
+              ],
+            },
+            {
+              q: 'The circle engine\u2019s "barycenter" is the mean cited chapter of its declared edges. Compute it for ch7 from the row [0, 0, 1, 4, 1, 3, 7, 0, 0, 0, 0] and interpret the position.',
+              solution: [
+                'Take the row\u2019s nonzero entries as (weight, cited chapter) pairs: (1, ch3), (4, ch4), (1, ch5), (3, ch6), (7, ch7).',
+                'Now, the edge total is 1 + 4 + 1 + 3 + 7 = 16, the weights\u2019 sum.',
+                'So, the barycenter is (1\u00b73 + 4\u00b74 + 1\u00b75 + 3\u00b76 + 7\u00b77) \u00f7 16 = (3 + 16 + 5 + 18 + 49) \u00f7 16 = 91 \u00f7 16 = 5.6875.',
+                'Check, the seven self-arrows at ch7 pull the mean right; the four ch4 arrows pull it left.',
+                'Hence \u0109(ch7) = 5.6875 — the circle engine\u2019s centre of mass sits between ch5 and ch6: it draws on the whole middle book rather than leaning on one supplier, exactly what an eight-lesson engine room should do.',
+              ],
+              answer: '(1\u00b73 + 4\u00b74 + 1\u00b75 + 3\u00b76 + 7\u00b77) \u00f7 16 = 91 \u00f7 16 = 5.6875, between ch5 and ch6 — a broad, well-fed cluster, not a one-supplier satellite.',
+            },
+            {
+              q: 'The census says the book averages 10,502.6 words per lesson. Verify the division, then judge the claim: "ch7 is the engine room because it is the biggest chapter" — does the per-lesson average support calling ch7 the engine room, or is a different statistic doing that work?',
+              solution: [
+                'Take the census pair: 504,127 words over 48 lessons.',
+                'Now, divide: 504,127 \u00f7 48 = 10,502.6458\u2026 \u2248 10,502.6 words per lesson on average.',
+                'So, ch7\u2019s own average: 83,349 \u00f7 8 = 10,418.6 per lesson — slightly BELOW the book average.',
+                'But, ch3\u2019s average is 63,039 \u00f7 6 = 10,506.5, marginally above it — so per-lesson size does NOT separate ch7 from the pack.',
+                'Hence the division verifies (10,502.6), and the "engine room" title is NOT a size-per-lesson claim: it rests on ch7\u2019s totals (8 lessons, 83,349 words, 16 declared edges, 81 terms — all book-leading) and its dense self-wiring. The honest sentence is "the biggest AND the most self-referential major chapter", not "the densest per lesson".',
+              ],
+              answer: '504,127 \u00f7 48 = 10,502.6 verified; but ch7 averages 10,418.6 per lesson — below the mean — so the engine-room title rides the chapter TOTALS and self-wiring, not per-lesson density.',
+            },
+          ],
+        },
+        {
+          level: 'L6',
+          questions: [
+            {
+              q: 'Prove that the theorem map is ACYCLIC — that no lesson can transitively cite itself — using the two-level ordering the book maintains.',
+              solution: [
+                'Take the two orderings the book keeps: chapters are numbered 1..11 and every CROSS-chapter arrow points from a higher-numbered chapter\u2019s lesson to a lower-numbered one (a prerequisite is always in the same or an EARLIER chapter).',
+                'Now, suppose a cycle existed: l\u2081 \u2192 l\u2082 \u2192 \u2026 \u2192 l\u2096 \u2192 l\u2081 (each arrow "cites").',
+                'So, walk the chapter numbers around the cycle: each arrow keeps the chapter index the same or lowers it, and at least the arrows that change chapters strictly lower it; returning to the start forces the chapter index to be non-increasing all the way round and equal at the end.',
+                'But then every arrow of the cycle must be WITHIN one chapter — and within a chapter the lesson numbers 1..n give the same argument: a citation goes to the same or an earlier-numbered lesson, and the cycle closes only if every arrow stays put, which a declared edge (two distinct lessons) never does.',
+                'Hence no cycle exists: the map is a DAG, the chapter-then-lesson ordering is a topological sort of it, and no lesson is its own ancestor.',
+              ],
+              answer: 'Chapter numbers never increase along an arrow, and neither do lesson numbers within a chapter — a cycle would need the indices to return to their start after only non-increasing steps with at least one strict step, impossible; the map is a DAG.',
+              figures: [
+                {
+                  caption: 'Why the map cannot loop: cross-chapter arrows only advance left (to earlier chapters), within-chapter arrows only climb (to earlier lessons) — a backward edge would make a lesson its own ancestor, and the census shows none exist.',
+                  svg: geo122Svg(760, 250, 'The acyclicity ladder', 'A chapter axis with a leftward cross-chapter arrow, an upward within-chapter arrow, and a forbidden backward loop crossed out.', [
+                    geo122Line(50, 215, 710, 215, c122.ink, 2),
+                    geo122Head(710, 215, 1, 0, c122.ink),
+                    geo122Txt(90, 235, 'ch1', 11.5, c122.ink, 'middle', '600'),
+                    geo122Txt(290, 235, 'ch2', 11.5, c122.ink, 'middle', '600'),
+                    geo122Txt(490, 235, 'ch3', 11.5, c122.ink, 'middle', '600'),
+                    geo122Txt(690, 235, 'ch4', 11.5, c122.ink, 'middle', '600'),
+                    geo122Dot(300, 140, c122.mid, 4.5),
+                    geo122Txt(300, 126, '2.2', 11.5, c122.ink, 'middle', '600'),
+                    geo122Dot(500, 175, c122.mid, 4.5),
+                    geo122Txt(517, 175, '3.4', 11.5, c122.ink, 'start', '600'),
+                    geo122Arrow(288, 143, 512, 172, c122.mid, 2.4),
+                    geo122Txt(400, 143, 'cross-chapter: always earlier', 11.5, c122.mid, 'middle', '600'),
+                    geo122Dot(560, 90, c122.teal, 4.5),
+                    geo122Txt(577, 90, '3.3', 11.5, c122.ink, 'start', '600'),
+                    geo122Dot(560, 180, c122.teal, 4.5),
+                    geo122Txt(577, 180, '3.1', 11.5, c122.ink, 'start', '600'),
+                    geo122Arrow(560, 168, 560, 103, c122.teal, 2.4),
+                    geo122Txt(640, 137, 'within-chapter: always up', 11.5, c122.teal, 'middle', '600'),
+                    geo122Path('M 120 60 C 260 20, 480 30, 620 65', c122.red, 2.4, '6 5'),
+                    geo122Arrow(620, 65, 668, 96, c122.red, 2.4, '6 5'),
+                    geo122Line(96, 44, 152, 92, c122.red, 3),
+                    geo122Line(152, 44, 96, 92, c122.red, 3),
+                    geo122Txt(370, 36, 'a backward edge (forbidden \u2014 none exist on the map)', 11.5, c122.red, 'middle', '600'),
+                  ]),
+                },
+              ],
+            },
+            {
+              q: 'Three NEW lessons are proposed: (a) a transformation lemma proving every rotation preserves angle sums; (b) a corollary giving the volume of a spherical cap from the sphere\u2019s volume; (c) a historical remark on Hilbert\u2019s completeness axiom. Assign each to its chapter and spine on the map, declare its natural prerequisites, and justify each placement.',
+              solution: [
+                'Take lesson (a), the rotation-preserves-angle-sums lemma: rotations are the subject of ch5 (The Rigid Motions), and angle sums belong to ch2 — so it is a ch5 lesson.',
+                'So, its prerequisites: 5.1 and 5.2 (the motion and composition lessons) plus 2.4 (Angle Sum of a Triangle and Its Consequences) — the transformation bypass citing the congruence spine\u2019s base.',
+                'Now, lesson (b), the spherical-cap volume corollary: sphere volumes live in ch10 (10.4 Spheres, Hemispheres and Combinations of Solids), so it extends 10.4 — prerequisites 10.4 and 10.3 (the cone/pyramid frustum machinery it computes with).',
+                'And, lesson (c), the Hilbert completeness remark: ch11 is the postulate story\u2019s home (11.2 Hilbert\u2019s Axioms: the Full Rulebook cites it directly), so it is a ch11 remark with prerequisite 11.2 alone.',
+                'Hence the placements: (a) \u2192 ch5, transformation bypass, prereqs {5.1, 5.2, 2.4}; (b) \u2192 ch10, the area layer\u2019s summit, prereqs {10.4, 10.3}; (c) \u2192 ch11, the postulate epilogue, prereq {11.2} — each arrow lands in an earlier chapter, so the map stays a DAG.',
+              ],
+              answer: '(a) ch5 (transformation bypass), prereqs 5.1, 5.2, 2.4; (b) ch10 (area layer summit), prereqs 10.4, 10.3; (c) ch11 (postulate epilogue), prereq 11.2 — all arrows point earlier, the DAG is preserved.',
+            },
+          ],
+        },
+      ],
+    },
+
+    /* -------------------------------------------------------------- */
+    /* closing — the door this lesson opens                            */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'callout',
+      tone: 'insight',
+      title: 'The map ends at a doorstep',
+      text: 'One page, one drawing, the whole book: forty-eight lessons and one hundred twenty-six reading obligations, ordered so nothing is asked before it is earned. But the map has a last property no census table shows — it points OUTWARD. The same figure that maps triangles, circles and solids also shows where geometry goes next: the three cross-book ferries of Figure B6 run to Foundation Mathematics and Elementary Algebra, and the very next lesson of this book steps through a different door entirely. In 1637 a French mathematician published an essay in which figures acquired addresses — and every theorem on this page learned to speak algebra. That lesson is the doorstep, and the book\u2019s last.',
+    },
+
+    /* -------------------------------------------------------------- */
     /* quiz (key [2,4,1,3,0] — PINNED, exact 24130)                     */
     /* -------------------------------------------------------------- */
     {
