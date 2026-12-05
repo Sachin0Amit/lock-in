@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-05 23:49:03 (Asia/Kolkata)",
+  "generated": "2026-12-05 23:50:37 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -38533,7 +38533,7 @@
         "description": "The world’s story told as one arc rather than a parade of nations. The historian’s craft first — sources, periodisation, the BC/CE convention, the difference between a document and a ruin; then the pre-1200 world (the Neolithic revolution, the first cities of Mesopotamia, Egypt, the Indus and China, the classical Mediterranean, the Silk Roads); the early-modern crossings (the Ottoman-Safavid-Mughal-Ming-Qing land empires, the Indian Ocean and trans-Saharan exchange networks, the European voyages and the Columbian exchange); the Atlantic revolutions (the Enlightenment, America, France, Haiti, Latin America); the industrial revolution and capitalism’s forms; nationalism and the age of imperialism 1870-1914; the world wars with the Russian Revolution, fascism and the Holocaust; the Cold War, decolonisation and the redrawal of national boundaries; and globalisation with the political philosophies — communism, capitalism, socialism — the UPSC register prices. Cross-references Indian History (the colonial and imperial bridge where the two arcs meet) and hands off to Political Science (the nation-state’s ideas) and to the reader’s own present.",
         "status": "in-progress",
         "chaptersPlanned": 11,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -39515,11 +39515,9 @@
             "slug": "transoceanic-interconnections",
             "title": "Transoceanic Interconnections",
             "summary": "The European voyages: the Portuguese around Africa, Columbus west, Magellan’s circumnavigation, the trading-post empire that followed; the Columbian exchange as the world’s biggest biological event (crops, animals, diseases and their demographic earthquakes); the Atlantic system’s beginning with the plantation complex and the rise of the slave trade; and the first global silver economy threading Mexico to Ming China.",
-            "status": "in-progress",
-            "lessonsWritten": 3,
-            "plannedLessons": [
-              "The First Global Silver Economy"
-            ],
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
             "lessons": [
               {
                 "id": "wh-voyages-and-their-instruments",
@@ -39714,9 +39712,74 @@
                 },
                 "exerciseQuestions": 15,
                 "termsDefined": 10
+              },
+              {
+                "id": "wh-first-global-silver-economy",
+                "number": "5.4",
+                "title": "The First Global Silver Economy",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7409,
+                "readMins": 37,
+                "concepts": [
+                  "Potosí and Cerro Rico",
+                  "the patio process",
+                  "the census mountain",
+                  "Zacatecas and Mexico’s mines",
+                  "the Manila galleon",
+                  "Acapulco and the 129-day run",
+                  "China’s silver hunger",
+                  "the first global trade loop"
+                ],
+                "objectives": [
+                  "Recompute the mountain: Potosí founded in 1545 (1545 − 1492 = 53), the surface veins exhausted by 1565, the patio process of 1554 (1554 − 1545 = 9) with Huancavelica’s mercury unlocking the low-grade ore from the 1570s",
+                  "Price the city: the 1603 census sum 6,000 + 5,000 + 120,000 = 131,000 (1603 − 1545 = 58), second in the world after London alone, and Cerro Rico’s estimated 60 percent of world silver",
+                  "Wire the pair: Zacatecas 1546 one year after Potosí, the shared mercury-mule-maize inputs of the exchange’s crops at work, two viceroyalties running one metal",
+                  "Clock the line: Urdaneta’s 1565 return route (1565 − 1545 = 20), about 129 days east against 60 to 90 west, hulls of 1,700 to 2,000 tons, the ledger 108 − 26 = 82, the 222-year wreck window of 1576 to 1798, and the 250-year span to 1815",
+                  "Explain the sink: Ming silver money, the single-whip reforms of the 1570s, the price differential that pulled the metal east, and the loop Potosí → Seville/Acapulco → Manila → China with silk and porcelain riding home",
+                  "Carry the honesty: the mita’s human price, the mercury exposure and the wreck ledger as costs on the loop’s own books, and the Ming’s silver-shock fragility that the same loop transmitted"
+                ],
+                "prerequisites": [
+                  "wh-columbian-exchange",
+                  "wh-atlantic-system-begins"
+                ],
+                "sources": [
+                  "wh-web-silver",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 18,
+                  "callout": 6,
+                  "figure": 6,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 2,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
               }
             ],
-            "words": 22211
+            "words": 29620
           },
           {
             "number": 6,
@@ -65571,14 +65634,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 565,
-      "totalLines": 370273,
+      "srcFilesTracked": 566,
+      "totalLines": 375760,
       "byArea": {
         "src/app (routes, pages)": 2620,
         "other": 16696,
         "src/components/library (reader platform)": 6870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 327759,
+        "src/data/library (content model + books)": 333246,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -121784,102 +121847,6 @@
       ]
     },
     {
-      "sha": "6792671f7e7e74c10870027f0d92d6858f7d96f4",
-      "short": "6792671",
-      "date": "2026-12-05 12:41",
-      "message": "5ad00da4-5c16-4a78-bd1f-bafe368012b7",
-      "filesChanged": 17,
-      "insertions": 429,
-      "deletions": 2560,
-      "files": [
-        {
-          "path": "WORKLOG.md",
-          "add": 13,
-          "del": 0
-        },
-        {
-          "path": "prisma/schema.prisma",
-          "add": 8,
-          "del": 48
-        },
-        {
-          "path": "src/app/api/focus/goal/route.ts",
-          "add": 0,
-          "del": 49
-        },
-        {
-          "path": "src/app/api/focus/plan/apply/route.ts",
-          "add": 0,
-          "del": 26
-        },
-        {
-          "path": "src/app/api/focus/plan/route.ts",
-          "add": 0,
-          "del": 26
-        },
-        {
-          "path": "src/app/globals.css",
-          "add": 73,
-          "del": 8
-        },
-        {
-          "path": "src/components/focus/focus-hub.tsx",
-          "add": 12,
-          "del": 64
-        },
-        {
-          "path": "src/components/focus/plan-tab.tsx",
-          "add": 0,
-          "del": 777
-        },
-        {
-          "path": "src/components/focus/task-list.tsx",
-          "add": 0,
-          "del": 12
-        },
-        {
-          "path": "src/components/library/highlight-layer.tsx",
-          "add": 246,
-          "del": 54
-        },
-        {
-          "path": "src/components/library/highlight-store.ts",
-          "add": 24,
-          "del": 15
-        },
-        {
-          "path": "src/components/library/lesson-view.tsx",
-          "add": 44,
-          "del": 5
-        },
-        {
-          "path": "src/lib/focus/client-api.ts",
-          "add": 0,
-          "del": 50
-        },
-        {
-          "path": "src/lib/focus/focus-service.ts",
-          "add": 1,
-          "del": 14
-        },
-        {
-          "path": "src/lib/focus/goal-service.ts",
-          "add": 0,
-          "del": 546
-        },
-        {
-          "path": "src/lib/focus/planner.ts",
-          "add": 0,
-          "del": 693
-        },
-        {
-          "path": "src/lib/focus/types.ts",
-          "add": 8,
-          "del": 173
-        }
-      ]
-    },
-    {
       "sha": "1bbe0c73614d5a441c7114c97665a4a155bafad8",
       "short": "1bbe0c7",
       "date": "2026-12-05 16:25",
@@ -121978,42 +121945,501 @@
       ]
     },
     {
-      "sha": "8f4f2dc24055c729abec18cf82514345c35761d9",
-      "short": "8f4f2dc",
-      "date": "2026-12-05 16:46",
-      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
-      "filesChanged": 0,
-      "insertions": 0,
+      "sha": "ff6a1b2388cf422b3df46c2eca3050740592c0e4",
+      "short": "ff6a1b2",
+      "date": "2026-12-05 18:10",
+      "message": "HSS RUN 9 chapter close: world-history ch.5 'Transoceanic Interconnections' COMPLETE 4 of 4 — the debt-first riders ran FIRST (e2e 33/33 on shipped 5.1-5.3 across desktop/390px/dark with live quiz keys 21031/03120/10312, KaTeX/raw-$ probes 0, the VLM light+dark sweep that caught the wh501 voyage-ladder 'Columbus west'/'da Gama at Calicut' label collision — fixed at part level with a row stagger and re-audited PASS; the 5.2 tall-page CDP wedge diagnosed and solved with the isolate-first capture fallback now in sweep_vlm_wh_ch5.sh), then wh504 'The First Global Silver Economy' landed ORCHESTRATOR-SOLO from the banked spec-wh504.md resume contract after the solo agent relaunch died empty (the degraded-gateway law): 3 staged saves, harness 59/59 first run, 7,409w, key 32103 tokens Cerro/patio/Manila/Acapulco/silver, 6 body SVGs (patio cycle, 1603 census bar, world-silver share, two-viceroyalty panel, galleon run bar, first global loop map) + 3 solution figures (131,000 census bar / 108-minus-26 galleon ledger / 1565-to-1815 span chart), 12 terms, 6 formula cards, 15 exercises L1-L6; assemble_hss5.py flipped to CLOSE shape (4 parts, 5 cross-part const renames, ch-05.ts 2,065 lines, status complete + plannedLessons [], the idempotent CLOSE STATUS in book.ts — chs 1-5 complete); verify-wh-ch05 264/264 ALL GREEN (29,620 chapter words, keys distinct, prereq 5.4<-5.2+5.3, leak asserts); gates eslint 0 touched / tsc 0 repo-wide / pack v65 397 lessons (+4) 2,883,094 words check PASS / full e2e 4 lessons x 3 viewports 132 PASS-0 FAIL / VLM 5.4 14/14 after the F5 '1565' tick fix + the F6 arrow-through-label fix and a fresh-server re-audit (the stale-build first re-audit discarded); VLM 5.1-5.3 PASS; ledgers WORKLOG/PROGRESS(hssRun9)/DETAILED_LOG appended, pointer -> RUN 10 opens ch.6 'The Atlantic Revolutions' whole; pin_check_wh5.py 73/73 + WH_CH05_MASTER_PLAN.md restored from the redundant local bank and committed; .gitignore whitelist + log_hss9.py",
+      "filesChanged": 25,
+      "insertions": 3172,
+      "deletions": 163,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/HSS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 11,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 553,
+          "del": 30
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/WH_CH05_MASTER_PLAN.md",
+          "add": 149,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/part-wh501.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/part-wh504.ts",
+          "add": 531,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch05-wip/v-wh504.ts",
+          "add": 160,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hss5.py",
+          "add": 102,
+          "del": 74
+        },
+        {
+          "path": "scripts/audit_vlm_wh_ch5.sh",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-51.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-52.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-53.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-54.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-wh-ch5.sh",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-wh-ch5-e2e.py",
+          "add": 205,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-wh-ch5-vlm.py",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "scripts/log_hss9.py",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_wh5.py",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_wh_ch5.sh",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-wh-ch05.ts",
+          "add": 179,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/book.ts",
+          "add": 11,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-05.ts",
+          "add": 547,
+          "del": 11
+        }
+      ]
+    },
+    {
+      "sha": "0530447216ab6e7ba67d2d08dd243e70e2dc22b5",
+      "short": "0530447",
+      "date": "2026-12-05 18:10",
+      "message": "HSS RUN 9 push record: 30b138d..ff6a1b2 synced, ls-remote verified == HEAD (ff6a1b2); tree clean at run end; RUN 10 opens world-history ch.6 'The Atlantic Revolutions' whole",
+      "filesChanged": 1,
+      "insertions": 4,
       "deletions": 0,
-      "files": []
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "79804a944ff0713df75dea341e488814e436208f",
+      "short": "79804a9",
+      "date": "2026-12-05 12:41",
+      "message": "5ad00da4-5c16-4a78-bd1f-bafe368012b7",
+      "filesChanged": 17,
+      "insertions": 429,
+      "deletions": 2560,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "prisma/schema.prisma",
+          "add": 8,
+          "del": 48
+        },
+        {
+          "path": "src/app/api/focus/goal/route.ts",
+          "add": 0,
+          "del": 49
+        },
+        {
+          "path": "src/app/api/focus/plan/apply/route.ts",
+          "add": 0,
+          "del": 26
+        },
+        {
+          "path": "src/app/api/focus/plan/route.ts",
+          "add": 0,
+          "del": 26
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 73,
+          "del": 8
+        },
+        {
+          "path": "src/components/focus/focus-hub.tsx",
+          "add": 12,
+          "del": 64
+        },
+        {
+          "path": "src/components/focus/plan-tab.tsx",
+          "add": 0,
+          "del": 777
+        },
+        {
+          "path": "src/components/focus/task-list.tsx",
+          "add": 0,
+          "del": 12
+        },
+        {
+          "path": "src/components/library/highlight-layer.tsx",
+          "add": 246,
+          "del": 54
+        },
+        {
+          "path": "src/components/library/highlight-store.ts",
+          "add": 24,
+          "del": 15
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 44,
+          "del": 5
+        },
+        {
+          "path": "src/lib/focus/client-api.ts",
+          "add": 0,
+          "del": 50
+        },
+        {
+          "path": "src/lib/focus/focus-service.ts",
+          "add": 1,
+          "del": 14
+        },
+        {
+          "path": "src/lib/focus/goal-service.ts",
+          "add": 0,
+          "del": 546
+        },
+        {
+          "path": "src/lib/focus/planner.ts",
+          "add": 0,
+          "del": 693
+        },
+        {
+          "path": "src/lib/focus/types.ts",
+          "add": 8,
+          "del": 173
+        }
+      ]
+    },
+    {
+      "sha": "feebde4abf52a785dea7ddf68abb429841955284",
+      "short": "feebde4",
+      "date": "2026-12-05 18:19",
+      "message": "maths run 147: GEOMETRY ch.12 closed COMPLETE — the book closes 12/12 (51 lessons, 550,667 words)",
+      "filesChanged": 42,
+      "insertions": 8332,
+      "deletions": 568,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 1
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 364,
+          "del": 476
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/part-geo121.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/part-geo122.ts",
+          "add": 24,
+          "del": 20
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/part-geo123.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/v-geo121.ts",
+          "add": 225,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/v-geo122.ts",
+          "add": 250,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/v-geo123.ts",
+          "add": 214,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/vlm-audit-147/geo-competition-geometry-the-craft.dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/vlm-audit-147/geo-competition-geometry-the-craft.light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/vlm-audit-147/geo-the-book-in-one-page-the-theorem-map.dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/vlm-audit-147/geo-the-book-in-one-page-the-theorem-map.light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/vlm-audit-147/geo-the-doorstep-figures-acquire-addresses.dark.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/geo-ch12-wip/vlm-audit-147/geo-the-doorstep-figures-acquire-addresses.light.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_run143.py",
+          "add": 433,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps-expanded.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_geo147.sh",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-geo-121.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-geo-122.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-geo-123.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-geo-ch12.sh",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "scripts/figure-audit-capture-viewport.sh",
+          "add": 37,
+          "del": 2
+        },
+        {
+          "path": "scripts/gen_geo147_e2e.py",
+          "add": 234,
+          "del": 0
+        },
+        {
+          "path": "scripts/layout_geo122.ts",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_geo147.sh",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "scripts/thinwidth_geo12.ts",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book5-ch01.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-book5-ch02.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-book5-ch03.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-book5-ch05.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-book5-ch06.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-book5-ch08.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-book5-ch09.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-book5-ch10.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-book5-ch11.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-book5-ch12.ts",
+          "add": 807,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcount_geo12.ts",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/book.ts",
+          "add": 17,
+          "del": 28
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-12.ts",
+          "add": 4957,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 87,
-    "chaptersInProgress": 2,
-    "lessonsWritten": 399,
-    "wordsAuthored": 2922225,
-    "termsDefined": 3616,
-    "quizItems": 1995,
-    "exerciseQuestions": 5191,
+    "chaptersWritten": 88,
+    "chaptersInProgress": 1,
+    "lessonsWritten": 400,
+    "wordsAuthored": 2929634,
+    "termsDefined": 3628,
+    "quizItems": 2000,
+    "exerciseQuestions": 5206,
     "blockTotals": {
-      "para": 8499,
-      "callout": 2807,
-      "heading": 2799,
+      "para": 8517,
+      "callout": 2813,
+      "heading": 2804,
       "list": 417,
-      "terms": 486,
+      "terms": 487,
       "image": 49,
       "equation": 663,
-      "figure": 1310,
+      "figure": 1316,
       "derivation": 827,
       "table": 780,
-      "example": 2014,
-      "quiz": 399,
-      "exercises": 399,
-      "formula": 1564,
+      "example": 2015,
+      "quiz": 400,
+      "exercises": 400,
+      "formula": 1570,
       "algorithm": 77
     }
   }
