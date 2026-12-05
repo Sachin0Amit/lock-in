@@ -4323,3 +4323,13 @@ FM 2.4 fm-division-remainders-zero enriched under FIGURE_VERIFICATION_PROTOCOL �
 - Verifier: verify-cs-dld-ch05.ts written (55/55 ALL GREEN); ch.4 verifier Z5 total 24 -> 25 (OPEN chapter) — regression 145/145.
 - Riders figure/e2e: as logged in PROGRESS csRun26.riders — six defects fixed + re-adjudicated from live screenshots (incl. the legend-anchor root cause found ON the re-adjudication), 4.3 raw-dollar terms defect caught by the re-ride and fixed (accumulator (A), the latch Q₋₁), e2e ALL PASS 7 lessons + 2 dark, lib:pack 394 lessons, 5.1 serves 200.
 - Honest notes: budget did not allow opening seat 5.2 (the pointer's THEN clause); the Focus auto-sync feature remains the standing app rider.
+
+## 2026-12-05 — CS RUN 27 (Sat 05:05 IST) — DLD ch.5 partial close 3-of-6
+
+- Step-0: anonymous fetch, ff 4afd02c→a6d6168 (maths lane ch-05 absorbed); clean tree.
+- Swarm: 15 single-part agents; 6 landed (52-a 2,577 w / 53-a 2,791 w / 53-b 2,576 w / 54-b 2,547 w / 54-c ~4.1k w agent-counted / 55-a 2,548 w); 17 of 26 launches gateway-dead (wave 3: 9/9). Mid-run bank commit 7a19a7f pushed after merging figures-lane run 19 (5be804b) — their 5.1 svg fixes re-applied to the 5.1 WIP sources (FIRST-SHIPPED-STANDS).
+- Orchestrator-solo: part-dld53-c.ts (BCD adder close: detector derivation, 3-block + ignored carry, Illustration 2 47+35, quiz [2,0,4,1,3], 7 exercises, 3 builders) and part-dld54-a.ts (ROM opening + anatomy + sizing trio, 1 builder). Self-caught defect: undefined success const in dld53Trace4735Svg — fixed pre-assembly.
+- Assembly: assemble_cs25.py → SEATS [51,53,54], LESSON_META +5.3/5.4 (real ch.4 prereq ids), REMAINING 3 titles, ch-05.ts 224,587 B / 28 names collision-free, book.ts STATUS 3-of-6.
+- Gates: verify-cs-dld-ch05.ts rewritten (120/120: shape 24, keys 10, quality 60, pins 18, wiring 8; word floors 7,613/8,012/7,887; figures 11/6/9); verify-cs-dld-ch04.ts total 25→27 → 145/145; scoped strict tsc (ch-05+book graph) exit 0 (full-repo tsc OOM-killed 2 GB/8 GB — sandbox memory, not compile); lib:check FAIL → lib:pack v2 → PASS (396 lessons == registry).
+- Deferral: 5.2/5.5/5.R ride RUN 28 (7 staged parts: 52-b/c, 55-b/c, 5R-a/b/c); e2e re-ride for 5.3/5.4 + Focus auto-sync rider logged.
+- Ledgers: WORKLOG += run entry; PROGRESS += csRun27; SOURCE_LOG re-verified (no new sources); WORK_INVENTORY regenerated; pointer → RUN 28 close plan.

@@ -76,7 +76,7 @@ export function dld51DemuxEquivalenceSvg(): string {
   s += `<line x1="8" y1="200" x2="30" y2="200" stroke="${muted}" stroke-width="1.4"></line>`
   s += `<text x="10" y="192" font-size="11" fill="${ink}" ${halo}>s₁ s₀</text>`
   // equals
-  s += `<text x="238" y="128" text-anchor="middle" font-size="26" fill="${ink}" ${halo}>=</text>`
+  s += `<text x="264" y="128" text-anchor="middle" font-size="26" fill="${ink}" ${halo}>=</text>`
   // right panel: decoder with enable
   s += `<rect x="300" y="60" width="120" height="120" rx="8" fill="${accent2}" fill-opacity="0.08" stroke="${accent2}" stroke-width="1.6"></rect>`
   s += `<text x="360" y="50" text-anchor="middle" font-size="12.5" fill="${ink}" ${halo}>2-to-4 decoder</text>`

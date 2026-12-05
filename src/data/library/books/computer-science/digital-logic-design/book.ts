@@ -12,10 +12,10 @@ import { chapter5 } from './ch-05'
  *   to 2026-12-04): 'Binary Systems' 8/8, 'Boolean Algebra and Logic
  *   Gates' 5/5, 'Simplification of Boolean Functions' 5/5, 'Combinational
  *   Design' 6/6 = 24 lessons. Chapter 5 'Combinational MSI and LSI
- *   Blocks' OPENED by CS RUN 26 (2026-12-05): 1 of 6 written
- *   (5.1 'Decoders and Encoders', 7,613 words); 5.2-5.5 + 5.R staged
- *   under docs/research/dld-ch05-wip/ with the pins engine ALL GREEN.
- *   computer-fundamentals is COMPLETE (CS shelf book #1).
+ *   Blocks' 3-of-6 after CS RUN 27 (2026-12-05): 5.1 (RUN 26), 5.3 and
+ *   5.4 (RUN 27, swarm + orchestrator-solo gap-close); 5.2 and 5.5 hold
+ *   banked part-a files, 5.R rides with them — next fire wires them
+ *   from the staged parts under docs/research/dld-ch05-wip/.
  * OWNER HOLD RELEASED (directive 2026-12-04 'resume the digital logic book'):
  *   DLD authoring RESUMED at ch.4, CLOSED COMPLETE 6/6 by CS RUN 24 in the
  *   same fire; the operating-systems book (ch.1 closed by RUN 23) stays
