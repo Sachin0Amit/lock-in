@@ -4176,3 +4176,12 @@ NEW live reads:
 Raster provenance (the four ch.3 slots in ENG_CH03_MASTER_PLAN §5) will be logged here at
 their generation (the image blocks ship with the seat parts; rasters generate at assembly).
 Study-never-reproduce absolute: every example, figure, quiz item and exercise is OUR OWN.
+
+## fm-6-1-punch-recipe — FOUNDATION-MATHEMATICS 6.1 Pass B raster (figures lane RUN 23, 2026-12-06)
+
+- **Tool:** z-ai image CLI, 1344x768 PNG → webp q88 (88,400 bytes), `public/figures/foundation-mathematics/fm-6-1-punch-recipe.webp`.
+- **Style:** lane styleRotation slot 0 — flat vector textbook illustration, warm amber-orange-teal palette on cream (the pointer's cycle: flat vector → ink sketch → watercolor → isometric → paper-cut → screen-print; the cursor wrapped at run 23).
+- **Shipped prompt:** "flat vector textbook illustration, warm amber-orange-teal palette on cream background: a cheerful kitchen scene of a large glass punch bowl standing on a wooden table, three bowls of fruit arranged around it on the left and right - one bowl piled with ripe mangoes, one with orange slices, one with pineapple wedges - a cook's hand holding a metal measuring scoop tipping mango pieces toward the punch bowl, clean geometric flat shapes with subtle grain, soft shadows, cheerful and orderly composition, no text, no letters, no numbers, no words, no labels".
+- **Scene rationale:** the lesson's continued-ratio section teaches a:b:c through its own punch recipe — 3 measures of mango to 4 of orange to 6 of pineapple "in every jug, small or vast". The scene literalises that: three fruit bowls (the ratio's terms) and a hand scooping them into one bowl (the shared recipe being mixed). The counts live in the recipe the cook follows, never in the drawing — §3.3's no-text law kept.
+- **Verdict:** strict 5-point VLM audit PASS first attempt — (1) no watermark/logo/credit and no text/letters/numerals anywhere, (2) scene correct (bowl + three fruit bowls + measuring scoop; one orange half loose on the table — cosmetic deviation, non-blocking), (3) style correct (flat vector, amber-orange-teal on cream), (4) composition clean (no garbled shapes; the arm entering frame is intentional composition), (5) no clipping of the subject matter.
+- **Provenance:** OUR asset (generated, never scraped); no internet source. Date 2026-12-06.

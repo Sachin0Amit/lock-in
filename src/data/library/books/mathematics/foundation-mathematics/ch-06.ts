@@ -414,6 +414,13 @@ export const chapter06: Chapter = {
           text: 'Three quantities compare among themselves in one breath: $a : b : c$ is a **continued ratio**, read "a is to b is to c". It is not two ratios glued together but one statement with a shared recipe — the punch mixed from $3$ measures of mango to $4$ of orange to $6$ of pineapple keeps that proportion in every jug, small or vast. The simplest form now demands the HCF of **all the terms at once**: divide every term by $\\mathrm{HCF}(a, b, c)$. For example, $45 : 60 : 90$ carries the common stock $15$, and $120 : 150 : 210$ the common stock $30$.',
         },
         {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-6-1-punch-recipe.webp',
+          alt: 'A flat vector textbook illustration in warm amber, orange and teal on cream: a glass punch bowl standing on a wooden table, bowls of ripe mangoes, orange slices and pineapple wedges arranged around it, a cook\'s hand tipping a measuring scoop of fruit toward the bowl.',
+          caption:
+            'The recipe is the ratio. The punch from the paragraph above mixes $3$ measures of mango to $4$ of orange to $6$ of pineapple — and the scene shows the cook holding that proportion: scoop after scoop travels from the three fruit bowls into the bowl, mango first, orange second, pineapple third, in every jug small or vast. The picture carries no numerals on purpose: the counts $3$, $4$ and $6$ live in the recipe the cook follows, not in the artist\'s drawing — a continued ratio is a shared recipe, exactly what the scene dramatizes.',
+        },
+        {
           kind: 'example',
           title: 'Write $45 : 60 : 90$ in its simplest form.',
           steps: [
@@ -671,6 +678,55 @@ export const chapter06: Chapter = {
                     'Hence $45 : 60 = 3 : 4$.',
                   ],
                   answer: '3 : 4',
+                  figures: [
+                    {
+                      caption:
+                        '45 : 60 through the HCF 15 — both bars are built from the same 15-block: three blocks against four, which is exactly 3 : 4. The read-back (3 × 15 = 45, 4 × 15 = 60) sits beside each bar.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bars built from 15-blocks: the 45 bar is three blocks and the 60 bar is four blocks, showing 45 : 60 = 3 : 4">
+  <rect x="60" y="30" width="220" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="170" y="53" font-size="13" fill="#1c1917" text-anchor="middle">the common stock: HCF = 15</text>
+  <text x="92" y="122" font-size="13" fill="currentColor" text-anchor="end">45</text>
+  <g fill="#f59e0b" opacity="0.3">
+    <rect x="100" y="96" width="100" height="50"/>
+    <rect x="200" y="96" width="100" height="50"/>
+    <rect x="300" y="96" width="100" height="50"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="100" y="96" width="300" height="50"/>
+    <line x1="200" y1="96" x2="200" y2="146"/>
+    <line x1="300" y1="96" x2="300" y2="146"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="150" y="126">15</text>
+    <text x="250" y="126">15</text>
+    <text x="350" y="126">15</text>
+  </g>
+  <text x="420" y="126" font-size="13" fill="currentColor">= 3 × 15 → 3 parts</text>
+  <text x="92" y="202" font-size="13" fill="currentColor" text-anchor="end">60</text>
+  <g fill="#ffedd5">
+    <rect x="100" y="176" width="100" height="50"/>
+    <rect x="200" y="176" width="100" height="50"/>
+    <rect x="300" y="176" width="100" height="50"/>
+    <rect x="400" y="176" width="100" height="50"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="100" y="176" width="400" height="50"/>
+    <line x1="200" y1="176" x2="200" y2="226"/>
+    <line x1="300" y1="176" x2="300" y2="226"/>
+    <line x1="400" y1="176" x2="400" y2="226"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="150" y="206">15</text>
+    <text x="250" y="206">15</text>
+    <text x="350" y="206">15</text>
+    <text x="450" y="206">15</text>
+  </g>
+  <text x="520" y="206" font-size="13" fill="currentColor">= 4 × 15 → 4 parts</text>
+  <text x="380" y="264" font-size="14" fill="currentColor" text-anchor="middle">divide every term by 15:  45 : 60  =  3 : 4</text>
+  <text x="380" y="288" font-size="12" fill="currentColor" text-anchor="middle">the read-back: 3 × 15 = 45 and 4 × 15 = 60 — the simplest form is unique</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Express $1.8 : 2.7$ in its simplest form.',
@@ -694,6 +750,50 @@ export const chapter06: Chapter = {
                     'Hence $21 : 18 = 7 : 6$.',
                   ],
                   answer: '7 : 6',
+                  figures: [
+                    {
+                      caption:
+                        '3 weeks against 18 days, measured on one ground: the week boxes expand at 7 days each into the 21-dot row, drawn above the given 18-dot row. Same kind, same unit — 21 : 18 — and the shared 3 leaves 7 : 6.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three week boxes each expand into seven day dots making a row of 21 dots, drawn above a row of 18 day dots, showing 21 : 18 = 7 : 6">
+  <g>
+    <rect x="162" y="30" width="72" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="344" y="30" width="72" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="526" y="30" width="72" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  </g>
+  <g font-size="12" fill="#1c1917" text-anchor="middle">
+    <text x="198" y="53">1 week</text>
+    <text x="380" y="53">1 week</text>
+    <text x="562" y="53">1 week</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="198" y1="66" x2="198" y2="96"/>
+    <line x1="380" y1="66" x2="380" y2="96"/>
+    <line x1="562" y1="66" x2="562" y2="96"/>
+  </g>
+  <g fill="currentColor">
+    <polygon points="198,100 194,90 202,90"/>
+    <polygon points="380,100 376,90 384,90"/>
+    <polygon points="562,100 558,90 566,90"/>
+  </g>
+  <text x="396" y="86" font-size="12" fill="currentColor">× 7 days each</text>
+  <g fill="#f59e0b">
+    <circle cx="120" cy="112" r="5"/><circle cx="146" cy="112" r="5"/><circle cx="172" cy="112" r="5"/><circle cx="198" cy="112" r="5"/><circle cx="224" cy="112" r="5"/><circle cx="250" cy="112" r="5"/><circle cx="276" cy="112" r="5"/>
+    <circle cx="302" cy="112" r="5"/><circle cx="328" cy="112" r="5"/><circle cx="354" cy="112" r="5"/><circle cx="380" cy="112" r="5"/><circle cx="406" cy="112" r="5"/><circle cx="432" cy="112" r="5"/><circle cx="458" cy="112" r="5"/>
+    <circle cx="484" cy="112" r="5"/><circle cx="510" cy="112" r="5"/><circle cx="536" cy="112" r="5"/><circle cx="562" cy="112" r="5"/><circle cx="588" cy="112" r="5"/><circle cx="614" cy="112" r="5"/><circle cx="640" cy="112" r="5"/>
+  </g>
+  <path d="M 120 130 L 120 136 L 640 136 L 640 130" stroke="currentColor" stroke-width="1" fill="none"/>
+  <text x="380" y="154" font-size="13" fill="currentColor" text-anchor="middle">21 days</text>
+  <g fill="#0f766e">
+    <circle cx="120" cy="200" r="5"/><circle cx="146" cy="200" r="5"/><circle cx="172" cy="200" r="5"/><circle cx="198" cy="200" r="5"/><circle cx="224" cy="200" r="5"/><circle cx="250" cy="200" r="5"/><circle cx="276" cy="200" r="5"/><circle cx="302" cy="200" r="5"/><circle cx="328" cy="200" r="5"/>
+    <circle cx="354" cy="200" r="5"/><circle cx="380" cy="200" r="5"/><circle cx="406" cy="200" r="5"/><circle cx="432" cy="200" r="5"/><circle cx="458" cy="200" r="5"/><circle cx="484" cy="200" r="5"/><circle cx="510" cy="200" r="5"/><circle cx="536" cy="200" r="5"/><circle cx="562" cy="200" r="5"/>
+  </g>
+  <path d="M 120 218 L 120 224 L 562 224 L 562 218" stroke="currentColor" stroke-width="1" fill="none"/>
+  <text x="341" y="244" font-size="13" fill="currentColor" text-anchor="middle">18 days (as given)</text>
+  <text x="380" y="286" font-size="14" fill="currentColor" text-anchor="middle">21 : 18  =  (21 ÷ 3) : (18 ÷ 3)  =  7 : 6</text>
+  <text x="380" y="312" font-size="12" fill="currentColor" text-anchor="middle">the HCF of 21 and 18 is 3 — same kind (days), same unit, then reduce</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Find the ratio of 2 kg 500 g to 400 g.',
@@ -717,6 +817,40 @@ export const chapter06: Chapter = {
                     'Hence Rs 400 and Rs 500; the check: $400 + 500 = 900$ and $400 : 500 = 4 : 5$.',
                   ],
                   answer: 'Rs 400 and Rs 500',
+                  figures: [
+                    {
+                      caption:
+                        'Rs 900 cut into 4 + 5 = 9 equal cells of Rs 100: four cells travel to friend A (Rs 400), five to friend B (Rs 500). The two checks sit under the bar — the shares rebuild the whole, and the shaded lengths carry 4 : 5.',
+                      svg: `<svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar of nine hundred rupees cut into nine cells of one hundred; four cells worth four hundred go to friend A and five cells worth five hundred go to friend B">
+  <path d="M 60 78 L 60 72 L 348 72 L 348 78" stroke="currentColor" stroke-width="1" fill="none"/>
+  <path d="M 348 78 L 348 72 L 708 72 L 708 78" stroke="currentColor" stroke-width="1" fill="none"/>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="204" y="62">friend A — 4 parts = Rs 400</text>
+    <text x="528" y="62">friend B — 5 parts = Rs 500</text>
+  </g>
+  <rect x="60" y="88" width="288" height="60" fill="#f59e0b" opacity="0.3"/>
+  <rect x="348" y="88" width="360" height="60" fill="#ffedd5"/>
+  <g stroke="currentColor" stroke-width="1" opacity="0.6">
+    <line x1="132" y1="88" x2="132" y2="148"/>
+    <line x1="204" y1="88" x2="204" y2="148"/>
+    <line x1="276" y1="88" x2="276" y2="148"/>
+    <line x1="348" y1="88" x2="348" y2="148"/>
+    <line x1="420" y1="88" x2="420" y2="148"/>
+    <line x1="492" y1="88" x2="492" y2="148"/>
+    <line x1="564" y1="88" x2="564" y2="148"/>
+    <line x1="636" y1="88" x2="636" y2="148"/>
+  </g>
+  <rect x="60" y="88" width="648" height="60" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="204" y="124">4 parts</text>
+    <text x="528" y="124">5 parts</text>
+  </g>
+  <text x="380" y="188" font-size="13" fill="currentColor" text-anchor="middle">one part = Rs 900 ÷ 9 = Rs 100 — every cell of the bar is worth Rs 100</text>
+  <text x="380" y="222" font-size="13" fill="currentColor" text-anchor="middle">the checks: Rs 400 + Rs 500 = Rs 900 (the whole returns) and 400 : 500 = 4 : 5 (the ratio holds)</text>
+  <text x="380" y="254" font-size="12" fill="currentColor" text-anchor="middle">share = parts × one part — the ratio fixes the shape, Rs 900 fills it</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Write $84 : 126 : 210$ in its simplest form.',
@@ -749,6 +883,50 @@ export const chapter06: Chapter = {
                     'Hence $5 : 8 = 35 : 56$; the cross-test: $5 \\times 56 = 280$ and $8 \\times 35 = 280$ — equal, as equivalent ratios must be.',
                   ],
                   answer: '56',
+                  figures: [
+                    {
+                      caption:
+                        'The cross-test on 5 : 8 = 35 : 56: the outer terms multiply to 5 × 56 = 280 and the inner terms to 8 × 35 = 280 — equal products, so the blank holds 56 and the ratios are equivalent.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The cross-test diagram on 5 : 8 equals 35 : 56: arrows from the outer terms meet a plate reading 5 times 56 equals 280 and arrows from the inner terms meet a plate reading 8 times 35 equals 280">
+  <g font-size="22" fill="currentColor" text-anchor="middle">
+    <text x="200" y="118">5</text>
+    <text x="245" y="118">:</text>
+    <text x="290" y="118">8</text>
+    <text x="380" y="116">=</text>
+    <text x="470" y="118">35</text>
+    <text x="515" y="118">:</text>
+    <text x="560" y="118">56</text>
+  </g>
+  <g fill="currentColor">
+    <circle cx="200" cy="134" r="3.5"/>
+    <circle cx="290" cy="134" r="3.5"/>
+    <circle cx="470" cy="134" r="3.5"/>
+    <circle cx="560" cy="134" r="3.5"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="200" y1="138" x2="172" y2="184"/>
+    <line x1="560" y1="138" x2="272" y2="184"/>
+    <line x1="290" y1="138" x2="588" y2="184"/>
+    <line x1="470" y1="138" x2="492" y2="184"/>
+  </g>
+  <g fill="currentColor">
+    <polygon points="172,184 173.8,173.4 180.6,177.5"/>
+    <polygon points="272,184 281.2,178.5 282.5,186.4"/>
+    <polygon points="588,184 577.5,186.4 578.7,178.5"/>
+    <polygon points="492,184 484.1,176.7 491.3,173.3"/>
+  </g>
+  <rect x="90" y="190" width="260" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="220" y="217" font-size="14" fill="#1c1917" text-anchor="middle">5 × 56 = 280</text>
+  <rect x="410" y="190" width="260" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="540" y="217" font-size="14" fill="#1c1917" text-anchor="middle">8 × 35 = 280</text>
+  <g font-size="11" fill="currentColor" text-anchor="middle">
+    <text x="220" y="250">the outer terms</text>
+    <text x="540" y="250">the inner terms</text>
+  </g>
+  <text x="380" y="284" font-size="13" fill="#166534" text-anchor="middle">280 = 280 — the cross-test passes: 5 : 8 = 35 : 56, so the blank is 8 × 7 = 56</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -763,6 +941,29 @@ export const chapter06: Chapter = {
                     'Hence the angles are $2 \\times 20 = 40^\\circ$, $3 \\times 20 = 60^\\circ$ and $4 \\times 20 = 80^\\circ$; the check: $40 + 60 + 80 = 180$.',
                   ],
                   answer: '40°, 60°, 80°',
+                  figures: [
+                    {
+                      caption:
+                        'The 2 : 3 : 4 triangle built to its own numbers: one part is 180° ÷ 9 = 20°, and the amber arcs at the corners open to exactly 40°, 60° and 80° — nine parts of 20° rebuilding the straight 180° of every triangle.',
+                      svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A triangle whose corner arcs open to 40, 60 and 80 degrees, labelled 2 parts, 3 parts and 4 parts of 20 degrees each">
+  <path d="M 120 340 L 520 340 L 468.4 47.6 Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <g stroke="#f59e0b" stroke-width="2.5" fill="none">
+    <path d="M 166 340 A 46 46 0 0 0 155.2 310.4"/>
+    <path d="M 474 340 A 46 46 0 0 1 512 294.7"/>
+    <path d="M 437.8 73.3 A 40 40 0 0 0 475.4 87.0"/>
+  </g>
+  <g font-size="13" fill="currentColor">
+    <text x="120" y="372" text-anchor="middle">40° = 2 parts</text>
+    <text x="520" y="372" text-anchor="middle">80° = 4 parts</text>
+    <text x="495" y="52">60° = 3 parts</text>
+  </g>
+  <g font-size="13" fill="currentColor">
+    <text x="545" y="180">one part = 180° ÷ 9 = 20°</text>
+    <text x="545" y="205">the check: 40 + 60 + 80 = 180</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'An alloy of mass 320 g mixes copper and zinc in the ratio $7 : 9$. Find the mass of each metal in 320 g of the alloy.',
@@ -799,6 +1000,71 @@ export const chapter06: Chapter = {
                     'Hence Rs 240, Rs 360 and Rs 420; the check: $240 + 360 + 420 = 1020$, $240 : 360 = 2 : 3$, and $360 : 420 = 6 : 7$.',
                   ],
                   answer: 'A : B : C = 4 : 6 : 7; Rs 240, Rs 360, Rs 420',
+                  figures: [
+                    {
+                      caption:
+                        'The splice, then the share: B is renamed to the LCM 6 so A : B = 4 : 6 meets B : C = 6 : 7, giving A : B : C = 4 : 6 : 7; the bar below deals Rs 1,020 as 17 parts of Rs 60 — Rs 240, Rs 360 and Rs 420.',
+                      svg: `<svg viewBox="0 0 760 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A splice map renaming B to 6 gives the continued ratio 4 : 6 : 7, and a bar of 17 cells deals one thousand twenty rupees as 240, 360 and 420">
+  <rect x="60" y="36" width="240" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="180" y="63" font-size="14" fill="#1c1917" text-anchor="middle">A : B = 2 : 3</text>
+  <rect x="460" y="36" width="240" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="580" y="63" font-size="14" fill="#1c1917" text-anchor="middle">B : C = 6 : 7</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="180" y1="80" x2="180" y2="142"/>
+    <line x1="580" y1="80" x2="580" y2="142"/>
+  </g>
+  <g fill="currentColor">
+    <polygon points="180,146 176,136 184,136"/>
+    <polygon points="580,146 576,136 584,136"/>
+  </g>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text x="380" y="108">B wears 3 and 6 — rename B to the LCM 6</text>
+    <text x="380" y="128">scale the first ratio by 2 → A : B = 4 : 6</text>
+  </g>
+  <rect x="130" y="148" width="500" height="44" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="380" y="176" font-size="15" fill="#1c1917" text-anchor="middle">A : B : C = 4 : 6 : 7</text>
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <path d="M 56 220 L 56 214 L 208 214 L 208 220"/>
+    <path d="M 208 220 L 208 214 L 436 214 L 436 220"/>
+    <path d="M 436 220 L 436 214 L 702 214 L 702 220"/>
+  </g>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text x="132" y="236">A — 4 parts = Rs 240</text>
+    <text x="322" y="236">B — 6 parts = Rs 360</text>
+    <text x="569" y="236">C — 7 parts = Rs 420</text>
+  </g>
+  <rect x="56" y="246" width="152" height="50" fill="#f59e0b" opacity="0.3"/>
+  <rect x="208" y="246" width="228" height="50" fill="#ffedd5"/>
+  <rect x="436" y="246" width="266" height="50" fill="#0f766e" opacity="0.15"/>
+  <g stroke="currentColor" stroke-width="1" opacity="0.5">
+    <line x1="94" y1="246" x2="94" y2="296"/>
+    <line x1="132" y1="246" x2="132" y2="296"/>
+    <line x1="170" y1="246" x2="170" y2="296"/>
+    <line x1="208" y1="246" x2="208" y2="296"/>
+    <line x1="246" y1="246" x2="246" y2="296"/>
+    <line x1="284" y1="246" x2="284" y2="296"/>
+    <line x1="322" y1="246" x2="322" y2="296"/>
+    <line x1="360" y1="246" x2="360" y2="296"/>
+    <line x1="398" y1="246" x2="398" y2="296"/>
+    <line x1="436" y1="246" x2="436" y2="296"/>
+    <line x1="474" y1="246" x2="474" y2="296"/>
+    <line x1="512" y1="246" x2="512" y2="296"/>
+    <line x1="550" y1="246" x2="550" y2="296"/>
+    <line x1="588" y1="246" x2="588" y2="296"/>
+    <line x1="626" y1="246" x2="626" y2="296"/>
+    <line x1="664" y1="246" x2="664" y2="296"/>
+  </g>
+  <rect x="56" y="246" width="646" height="50" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <g font-size="11" fill="currentColor" text-anchor="middle">
+    <text x="132" y="276">4 parts</text>
+    <text x="322" y="276">6 parts</text>
+    <text x="569" y="276">7 parts</text>
+  </g>
+  <text x="379" y="320" font-size="13" fill="currentColor" text-anchor="middle">one part = Rs 1,020 ÷ 17 = Rs 60 — every cell of the bar is worth Rs 60</text>
+  <text x="379" y="342" font-size="12" fill="currentColor" text-anchor="middle">checks: 240 + 360 + 420 = 1,020;  240 : 360 = 2 : 3;  360 : 420 = 6 : 7</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
