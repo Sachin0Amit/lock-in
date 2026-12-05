@@ -3826,10 +3826,15 @@ export const chapter05: Chapter = {
   <polygon points="114,240 126,240 120,230" fill="currentColor"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="288" font-size="13" fill="currentColor" text-anchor="middle">the return ticket: x 5/6 (divide by the factor) — home at 12,500</text>
   <g stroke="#ea580c" stroke-width="1.4" fill="none" stroke-dasharray="6 5">
-    <path d="M 600 230 L 600 390 L 160 390 L 160 238"/>
+    <path d="M 600 230 L 600 390 L 210 390"/>
   </g>
-  <polygon points="154,240 166,240 160,230" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="378" font-size="13" fill="#ea580c" text-anchor="middle">the wrong ticket: − 20% of the new price — 12,000, five hundred short</text>
+  <polygon points="210,384 210,396 200,390" fill="#ea580c"/>
+  <rect x="60" y="360" width="140" height="56" fill="#fef3c7" stroke="#ea580c" stroke-width="1.4"/>
+  <g text-anchor="middle">
+    <text x="130" y="384" font-size="11.5" fill="#7c2d12">wrong landing</text>
+    <text x="130" y="406" font-size="15" font-weight="600" fill="#7c2d12">12,000</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="378" font-size="13" fill="#ea580c" text-anchor="middle">the wrong ticket: − 20% of the new price</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="445" font-size="13" fill="currentColor" text-anchor="middle">percents do not undo themselves — the factor is the ticket</text>
 </svg>`,
         },
@@ -3854,7 +3859,14 @@ export const chapter05: Chapter = {
         { kind: 'heading', text: 'Profit and loss: the trader’s percent reckoned on cost' },
         {
           kind: 'para',
-          text: 'The marketplace adds two more prices with names of their own. The **cost price** (CP) is what the trader paid for the article; the **selling price** (SP) is what the buyer pays the trader. When the selling price exceeds the cost the trader has a **profit** of $SP - CP$; when the cost exceeds the selling price, a **loss** of $CP - SP$. The bare difference says little — a profit of Rs 360 is handsome on a cycle and nothing on a car — so the trader, like everyone else in this lesson, judges it as a percent.',
+          text: 'The marketplace adds two more prices with names of their own. The **cost price** (CP) is what the trader paid for the article; the **selling price** (SP) is what the buyer pays the trader. When the selling price exceeds the cost the trader has a **profit** of $SP - CP$; when the cost exceeds the selling price, a **loss** of $CP - SP$. The bare difference says little — a profit of Rs 360 is handsome on a cycle and nothing on a car — so the trader, like everyone else in this lesson, judges it as a percent. Figure 3 sets the counter where all of it happens — the cost paid out in coins, the tag waiting on its board, the discount week to come.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-5-5-cloth-stall.webp',
+          alt: 'A retro screen-print with warm grain of a small cloth-shop stall: a shopkeeper behind a wooden counter, folded fabric stacks in amber, burnt orange and deep teal, a blank wooden price board hanging from the striped awning by two strings, a folded cloth tag tied around one fabric stack, a brass weight scale and a few coin stacks on the counter.',
+          caption:
+            'Figure 3. The stall where every percent of this half of the lesson lives. The coins on the counter are the cost price — the money that left the trader’s purse and must earn its return; the blank board hanging from the awning is the marked price, waiting for its figure; the folded tag on the fabric stack carries the discount week’s promise — a percent that will ride the board, never the cost. The picture carries no numerals: the percents belong to the ledgers below, and every one of them must answer — *of what?*',
         },
         {
           kind: 'callout',
@@ -4187,6 +4199,25 @@ export const chapter05: Chapter = {
                     'Hence the increase is $25\\%$; the check: $40 \\times \\tfrac{5}{4} = 50$.',
                   ],
                   answer: '25%',
+                  figures: [
+                    {
+                      caption:
+                        'The change judged on its base: the original bar 40 and the new bar 50, the green slice the +10 that left the base — 10 parts on a base of 40 is 25 parts on a base of 100, the 25% of the solution.',
+                      svg: `<svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bars compare the original 40 with the new value 50; the green slice is the change of 10, and 10 judged on the base 40 gives 25 percent">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="24" font-size="13" text-anchor="middle">the change rides the base it left: +10 judged on the original 40</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="85" font-size="12" text-anchor="end">original</text>
+  <rect x="100" y="60" width="200" height="40" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="86" font-size="15" text-anchor="middle">40</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="155" font-size="12" text-anchor="end">new value</text>
+  <rect x="100" y="130" width="250" height="40" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="225" y="156" font-size="15" text-anchor="middle">50</text>
+  <rect x="300" y="130" width="50" height="40" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>
+  <text x="325" y="156" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">+10</text>
+  <rect x="110" y="196" width="340" height="32" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="217" font-size="12.5" text-anchor="middle">10/40 × 100 = 25 — the increase is 25% of the original</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Find the percentage decrease from 90 to 72.',
@@ -4210,6 +4241,23 @@ export const chapter05: Chapter = {
                     'Hence the profit is $12\\%$; the forward check: $850 \\times \\tfrac{28}{25} = 34 \\times 28 = 952$.',
                   ],
                   answer: '12%',
+                  figures: [
+                    {
+                      caption:
+                        'Profit judged on cost: the cost bar 850 grows to the selling bar 952, the green slice the profit 102; the plate reduces 102/850 by the HCF 34 to 3/25, and 3/25 × 100 = 12.',
+                      svg: `<svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The cost bar of 850 and the selling bar of 952 share a base edge; the green slice is the profit of 102, and the plate reduces 102 over 850 to 3 over 25, giving 12 percent">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="24" font-size="13" text-anchor="middle">profit judged on cost: 102 on 850</text>
+  <rect x="120" y="52" width="255" height="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="80" font-size="14" text-anchor="middle">CP 850</text>
+  <rect x="120" y="136" width="285.6" height="44" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+  <rect x="375.6" y="136" width="30.6" height="44" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="164" font-size="14" text-anchor="middle">SP 952</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="414" y="163" font-size="12.5">profit 102</text>
+  <rect x="70" y="210" width="420" height="32" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="231" font-size="12.5" text-anchor="middle">102/850 = 3/25 — the HCF is 34 — and 3/25 × 100 = 12%</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A coat tagged Rs 2,400 is sold at a discount of 25%. Find the discount and the selling price.',
@@ -4233,6 +4281,32 @@ export const chapter05: Chapter = {
                     'Hence the town numbered 48,000 before; the check: $48000 \\times \\tfrac{9}{10} = 43200$.',
                   ],
                   answer: '48,000',
+                  figures: [
+                    {
+                      caption:
+                        'The undo ladder for THIS population: 43,200 after the −10% fall, one percent found by ÷ 90 (480), the old total by × 100 — 48,000; the plate re-runs the forward check 48,000 × 9/10 = 43,200.',
+                      svg: `<svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A three-box undo ladder: 43200 after minus ten percent, divided by 90 to give one percent as 480, times 100 to recover 48000, with the check 48000 times nine tenths equals 43200">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="24" font-size="13" text-anchor="middle">the undo ladder: 43,200 is 90% of the old population</text>
+  <rect x="30" y="76" width="150" height="64" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="104" font-size="15" text-anchor="middle">43,200</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="126" font-size="11.5" fill="#b45309" text-anchor="middle">after −10%</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="194" y="96" font-size="10.5" fill="#b45309" text-anchor="middle">÷ 90</text>
+  <line x1="180" y1="108" x2="200" y2="108" stroke="currentColor" stroke-width="1.4"/>
+  <polygon points="200,103 200,113 210,108" fill="currentColor"/>
+  <rect x="210" y="76" width="150" height="64" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="104" font-size="14" text-anchor="middle">1% = 480</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="126" font-size="11.5" fill="#0f766e" text-anchor="middle">43,200 ÷ 90</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="96" font-size="10.5" fill="#b45309" text-anchor="middle">× 100</text>
+  <line x1="360" y1="108" x2="380" y2="108" stroke="currentColor" stroke-width="1.4"/>
+  <polygon points="380,103 380,113 390,108" fill="currentColor"/>
+  <rect x="390" y="76" width="150" height="64" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="465" y="104" font-size="15" text-anchor="middle">48,000</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="465" y="126" font-size="11.5" fill="#b45309" text-anchor="middle">the old population</text>
+  <rect x="130" y="180" width="300" height="32" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="201" font-size="12.5" text-anchor="middle">the check: 48,000 × 9/10 = 43,200</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Rs 7,200 is lent at 4% per annum simple interest for 3 years. Find the interest and the amount.',
@@ -4267,6 +4341,30 @@ export const chapter05: Chapter = {
                     'Hence the lamp sells for Rs 864 and the trader still banks $8\\%$; the factors confess it in one line: $\\tfrac{27}{20} \\times \\tfrac{4}{5} = \\tfrac{27}{25} = 1.08$ — a net $+8\\%$, not $35 - 20$.',
                   ],
                   answer: 'SP Rs 864; profit 8%',
+                  figures: [
+                    {
+                      caption:
+                        'The lamp hop map for THIS solution: CP 800 marks up × 27/20 to the tag MP 1080, the tag discounts × 4/5 to SP 864; the profit 64 on the cost 800 is 8% — the factors 27/20 × 4/5 = 27/25 confess the net +8%.',
+                      svg: `<svg viewBox="0 0 560 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A three-box chain: cost 800, times 27 over 20 to the marked price 1080, times 4 over 5 to the selling price 864, with the profit 64 on cost 800 read as 8 percent">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="24" font-size="13" text-anchor="middle">two hops, two factors: markup then discount</text>
+  <rect x="20" y="70" width="130" height="56" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="103" font-size="14" text-anchor="middle">CP 800</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="84" font-size="11.5" fill="#b45309" text-anchor="middle">× 27/20</text>
+  <line x1="150" y1="98" x2="195" y2="98" stroke="currentColor" stroke-width="1.4"/>
+  <polygon points="195,93 195,103 204,98" fill="currentColor"/>
+  <rect x="210" y="70" width="130" height="56" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="275" y="95" font-size="14" text-anchor="middle">MP 1080</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="275" y="114" font-size="11" fill="#b45309" text-anchor="middle">the tag</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="367" y="84" font-size="11.5" fill="#b45309" text-anchor="middle">× 4/5</text>
+  <line x1="340" y1="98" x2="385" y2="98" stroke="currentColor" stroke-width="1.4"/>
+  <polygon points="385,93 385,103 394,98" fill="currentColor"/>
+  <rect x="400" y="70" width="130" height="56" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="465" y="103" font-size="14" text-anchor="middle">SP 864</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="165" font-size="12.5" text-anchor="middle">profit = 864 − 800 = 64 — 64/800 × 100 = 8% of the cost</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="195" font-size="12.5" fill="#0f766e" text-anchor="middle">the factors multiply: 27/20 × 4/5 = 27/25 — a net +8%, not 35 − 20</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -4281,6 +4379,38 @@ export const chapter05: Chapter = {
                     'Hence the interest is Rs 360; feeding $T = 8$ would have charged eight years — Rs 4,320, twelve times the truth. The unit of $T$ is the silent trap.',
                   ],
                   answer: 'Rs 360',
+                  figures: [
+                    {
+                      caption:
+                        'The time arrives in years: 8 of the 12 months shaded, T = 8/12 = 2/3; one year rent 540 (6% of 9,000), two-thirds of it 360 — the interest of the solution.',
+                      svg: `<svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A strip of 12 month cells with the first 8 shaded amber, marking T as 8 twelfths or two thirds of a year; one year rent is 540 and two thirds of it is 360 rupees">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="24" font-size="13" text-anchor="middle">T rides in years: 8 months = 8/12 = 2/3 of one year</text>
+  <rect x="64" y="64" width="36" height="40" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="100" y="64" width="36" height="40" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="136" y="64" width="36" height="40" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="172" y="64" width="36" height="40" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="208" y="64" width="36" height="40" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="244" y="64" width="36" height="40" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="280" y="64" width="36" height="40" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="316" y="64" width="36" height="40" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="352" y="64" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="388" y="64" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="424" y="64" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="460" y="64" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <g font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">
+    <text x="82" y="89">1</text><text x="118" y="89">2</text><text x="154" y="89">3</text><text x="190" y="89">4</text><text x="226" y="89">5</text><text x="262" y="89">6</text><text x="298" y="89">7</text><text x="334" y="89">8</text>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="89">9</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="406" y="89">10</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="89">11</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="478" y="89">12</text>
+  </g>
+  <path d="M 64 116 L 64 122 L 352 122 L 352 116" fill="none" stroke="#b45309" stroke-width="1.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="208" y="140" font-size="12.5" fill="#b45309" text-anchor="middle">8 months — T = 2/3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="172" font-size="12.5" text-anchor="middle">one year rent: 6% of 9,000 = 540 — two-thirds of it: 2/3 × 540 = 360</text>
+  <rect x="150" y="192" width="260" height="32" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="213" font-size="12.5" text-anchor="middle">I = 9000 × 6 × 2/3 ÷ 100 = Rs 360</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'One price rises 20% and then falls 20%. A second price falls 20% and then rises 20%. Show that both land in the same place, and name the net change.',
@@ -4316,6 +4446,40 @@ export const chapter05: Chapter = {
                     'Hence the interest is Rs 1,875 (amount Rs 13,875): the chain read the rate’s dress, the formula confirmed the bill.',
                   ],
                   answer: 'Rs 1,875',
+                  figures: [
+                    {
+                      caption:
+                        'The rate dress pays the bill for THIS loan: 6.25% halves down to 1/16, so the one-year rent is 12000 ÷ 16 = 750, 2 1/2 years charge 750 × 2.5 = 1875, and the amount returns 12000 + 1875 = 13,875.',
+                      svg: `<svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The halving chain 100, 50, 25, 12.5, 6.25 percent with fraction dress one half to one sixteenth beside three plates: 12000 divided by 16 is 750, times 2.5 is 1875, and the amount 13875">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="24" font-size="13" text-anchor="middle">the rate dress reads the bill: 6.25% = 1/16</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="60" font-size="15">100%</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="60" font-size="13" fill="#b45309">the whole</text>
+  <line x1="66" y1="64" x2="66" y2="78" stroke="#ea580c" stroke-width="2"/><polygon points="66,87 61.5,78 70.5,78" fill="#ea580c"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="44" y="88" font-size="10.5" fill="#b45309" text-anchor="middle">÷ 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="100" font-size="15" fill="#ea580c">50%</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="100" font-size="14.5" fill="#0f766e">1/2</text>
+  <line x1="66" y1="104" x2="66" y2="118" stroke="#ea580c" stroke-width="2"/><polygon points="66,127 61.5,118 70.5,118" fill="#ea580c"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="44" y="128" font-size="10.5" fill="#b45309" text-anchor="middle">÷ 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="140" font-size="15" fill="#ea580c">25%</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="140" font-size="14.5" fill="#0f766e">1/4</text>
+  <line x1="66" y1="144" x2="66" y2="158" stroke="#ea580c" stroke-width="2"/><polygon points="66,167 61.5,158 70.5,158" fill="#ea580c"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="44" y="168" font-size="10.5" fill="#b45309" text-anchor="middle">÷ 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="180" font-size="15" fill="#ea580c">12.5%</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="180" font-size="14.5" fill="#0f766e">1/8</text>
+  <line x1="66" y1="184" x2="66" y2="198" stroke="#ea580c" stroke-width="2"/><polygon points="66,207 61.5,198 70.5,198" fill="#ea580c"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="44" y="208" font-size="10.5" fill="#b45309" text-anchor="middle">÷ 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="220" font-size="15" fill="#ea580c">6.25%</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="220" font-size="14.5" fill="#0f766e">1/16</text>
+  <line x1="245" y1="215" x2="306" y2="93" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="310" y="76" width="230" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="425" y="98" font-size="12.5" text-anchor="middle">one year rent: 12000 ÷ 16 = 750</text>
+  <rect x="310" y="146" width="230" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="425" y="168" font-size="12.5" text-anchor="middle">2 1/2 years: 750 × 2.5 = 1875</text>
+  <rect x="310" y="216" width="230" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="425" y="238" font-size="12.5" text-anchor="middle">amount: 12000 + 1875 = 13875</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
