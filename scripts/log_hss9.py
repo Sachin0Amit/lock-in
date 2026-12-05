@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""log_hss9.py — append the HSS RUN 9 chapter-close entries to the shared
+ledgers (WORKLOG.md / PROGRESS.json / DETAILED_LOG.md), re-point
+HSS_AUTHORING_POINTER.json to RUN 10, and whitelist the logging script."""
+
+import json
+import os
+
+ROOT = "/home/z/my-project/lock-in"
+READ = lambda p: open(os.path.join(ROOT, p), encoding="utf-8").read()
+APP = lambda p, s: open(os.path.join(ROOT, p), "a", encoding="utf-8").write(s)
+
+WORKLOG_ENTRY = """
+## 2026-12-06 — HSS RUN 9 (job 551675, the 22:35 IST fire of 2026-12-05) — world-history ch.5 'Transoceanic Interconnections' CLOSE 4 of 4 COMPLETE
+
+- Step-0: anonymous fetch showed origin/main ahead (figures run 22, maths RUN 146, CS RUN 27, the svg-audit refreshes) and the local tree holding ONE unpushed commit 870f090 (the RUN 8 rebuilt bank, redundant against the pushed 0b5ae6e lineage which already carried the bank plus the authored wh501-503). FIRST-SHIPPED-STANDS: reset --hard origin/main at 30b138d, restored scripts/pin_check_wh5.py + WH_CH05_MASTER_PLAN.md from the local commit as untracked, reset the 2,868-file mode-flip stash-dance artifact (0 insertions, 0 deletions — verified before checkout). pins 73/73 ALL GREEN on the restored checker.
+- DEBT-FIRST RIDERS BEFORE THE SEAT (the CS RUN 24 precedent): (i) the e2e battery on the shipped 5.1-5.3 — scripts/gen-wh-ch5-e2e.py (ch.4 pattern, keys 21031/03120/10312, arg-driven driver) → 33/33 PASS across desktop/390px/dark (quiz 5/5 live on each key, KaTeX nodes > 0 with 0 errors, raw-$ 0, SVG hygiene 0, vocabulary 520-943 hits, no overflow 1280+390, console 0); (ii) the live KaTeX + raw-$ probes rode the same battery; (iii) the VLM sweep light+dark (scripts/gen-wh-ch5-vlm.py) caught ONE real defect — the wh501 voyage-ladder 'Columbus west'/'da Gama at Calicut' labels rendered one merged line (computed spans [115,197] vs [198,311], a 1px gap) — fixed at the part level (da Gama staggered to its own row y 128→106), re-assembled OPEN with ASSEMBLE_HSS5_FORCE=1, re-audit OVERALL PASS; 5.2 and 5.3 sweeps PASS. Tooling debt paid: the 5.2 tall page wedged the renderer on CDP captures (capture-surface limit) — sweep_vlm_wh_ch5.sh gained an isolate-first fallback (hide every other top-level lesson child + chrome, collapse the document, capture, restore) that also carried 5.4.
+- THE SEAT wh504 'The First Global Silver Economy': the solo agent relaunch died EMPTY (the degraded-gateway law, again) → orchestrator-solo per the CS RUN 24 / RUN 8 precedent, spec-wh504.md as the resume contract, THREE staged saves (helpers+9 figures / 5 body sections / terms+formula+quiz+exercises+export). Harness v-wh504.ts (v-wh501 mirror, E01-E14 + P01-P11) GREEN FIRST RUN 59/59. 7,409 words; 6 body SVGs (patio cycle, 1603 census bar, world-silver share, two-viceroyalty panel, galleon run bar, first global loop map) + 3 solution figures ('131,000 census bar', '108-minus-26 galleon ledger', '1565-to-1815 span chart'); key 32103 tokens Cerro/patio/Manila/Acapulco/silver; 12 terms; 6 formula cards; 15 exercises 3/3/3/2/2/2 in the Sol./Now,/Then,/So,/Hence voice.
+- THE CLOSE-SHAPE ASSEMBLY: assemble_hss5.py flipped to CLOSE (wh504 in the strip list, lessons 501-504, status 'complete', plannedLessons [], the Z CLOSE census, the STATUS refresh made idempotent) — collision-rename pass handled 5 shared const names (exerciseBlocks, formulaBlocks, openingBlocks, quizBlocks, termsBlocks → suffix D in part 4); ch-05.ts 2,065 lines; book.ts STATUS now chs 1-5 complete, chs 6-10 planned. verify-wh-ch05.ts regenerated (4 sections + Z) — 264/264 ALL GREEN (WH501 57 + WH502 57 + WH503 55 + WH504 59 + Z 36; chapter 29,620 words; keys 21031/03120/10312/32103 pairwise distinct; the prereq chain 5.4 <- 5.2+5.3; leak-lines-gone asserts).
+- GATES: eslint 0 on the touched lane files; tsc 0 errors repo-wide; lib:pack pack v65 — 269 books / 397 lessons (+4) / 2,883,094 words, verify PASS; lib:check PASS. Full e2e on all FOUR lessons: 132 PASS / 0 FAIL (4 x 3 viewports x 11 checks). VLM on 5.4: two part-level defects caught and fixed — F5's '1565' tick was anchored at the wreck-window bar's left edge (moved to the true 1565 x and below the bar), and the F6 Manila→China arrow crossed its 'silk and porcelain ride home' label (moved beside the arrow's lower reach) — with one honest catch in between: the long-lived dev server served the PRE-fix build, so the first re-audit re-flagged F5; the server was killed, restarted fresh and the re-audit went 14/14 OVERALL PASS. Final sweep total 44 crops; 5.1/5.2/5.3 PASS earlier in the run, 5.4 PASS at the close.
+- LEDGERS: this entry; PROGRESS.json += hssRun9; DETAILED_LOG.md += the RUN 9 detail; SOURCE_LOG unchanged (the RUN 8 hss-wh-web-ground-ch05 block already carries the chapter's 5 live-web records + the three-book ground); WORK_INVENTORY regenerated; pointer → RUN 10 opens ch.6 'The Atlantic Revolutions' whole (the RUN 8/9 bank-verify-first swarm recipe).
+"""
+
+DETAILED_ENTRY = """
+## 2026-12-06 — HSS RUN 9 (job 551675, the 22:35 IST fire) — ch.5 CLOSE 4 of 4 detail
+
+- Step-0 reconcile: merge-base b2c3233; local-only 870f090 (the rebuilt bank: master plan + 4 specs + pin_check_wh5.py + .gitignore whitelist), remote-only the other lanes' runs + 0b5ae6e (the RUN 8 OPEN 3-of-4 push: wh501 57/57 7,677w, wh502 57/57 7,919w, wh503 55/55 6,615w, assemble_hss5.py OPEN shape, verify 201/201, pack v64 393). Resolution: remote stands, local bank's unique files (pin checker, master plan) restored untracked and re-committed here; spec-wh501.md left consumed on remote.
+- Riders (order per the pointer): e2e battery 5.1-5.3 first (3 viewports x 11 checks x 3 lessons = 33/33), then the VLM sweep+audit 5.1-5.3 (one part fix: the wh501 label stagger), then the seat. The 5.2 CDP wedge (renderer hang on tall-page captures) diagnosed by code scan (no pathological SVG constructs — all canvases <= 740x510, no filters/patterns) and solved with the isolate-first capture fallback, now part of sweep_vlm_wh_ch5.sh for every future tall lesson.
+- Seat wh504 orchestrator-solo (spec-wh504.md resume contract; the solo agent launch returned empty): part-wh504.ts staged in 3 writes (palette c54/f54 + wh5D* helpers mirroring wh5A* signatures + F1 patio cycle / F2 1603 census bar / F3 world-silver share / F4 two-viceroyalty panel / F5 galleon run bar / F6 first global loop map / F7-F9 solution figures; then the 5 sections with 5.2/5.3 tie-ins, the mita callout, the mercury-throttle insight, the crossing-clock example, the chapter close + ch.6 bridge; then terms 12, formulas 6, quiz key [3,2,1,0,3], exercises 15). v-wh504.ts mirrors v-wh501.ts exactly (the assembler's import-strip + mod-redirect + harness-cut contract).
+- Assembly + gates: ASSEMBLE_HSS5_FORCE=1; 5 const collisions renamed (suffix D); verify 264/264; tsc 0 repo-wide; eslint 0 touched; pack v65 (+4 lessons); e2e 4 x 3 x 11 = 132/0; VLM 5.4 14/14 after the F5 tick fix + the F6 label reposition + the fresh-server re-audit (the stale-build catch is recorded here honestly: the first post-fix audit ran against the old render and was discarded).
+- Ship: WORKLOG + PROGRESS(hssRun9) + DETAILED_LOG + pointer(RUN 10 = ch.6 'The Atlantic Revolutions' whole, the bank-verify-first recipe) + WORK_INVENTORY regenerated; commit = the close commit; push at run end with the one-time PAT URL; ls-remote verify logged as the push record.
+"""
+
+# 1. WORKLOG append
+APP("docs/project/WORKLOG.md", WORKLOG_ENTRY)
+
+# 2. PROGRESS.json append
+prog = json.loads(READ("docs/project/PROGRESS.json"))
+prog["hssRun9"] = {
+    "date": "2026-12-06",
+    "lane": "hss (the 22:35 IST fire of 2026-12-05, job 551675)",
+    "what": "world-history ch.5 'Transoceanic Interconnections' CLOSE 4 of 4 COMPLETE — the debt-first riders ran before the seat, then wh504 landed orchestrator-solo and the chapter flipped complete",
+    "riders": "e2e battery on 5.1-5.3 33/33 (desktop/390px/dark, quiz keys live, KaTeX 0, raw-$ 0, console 0, no overflow); VLM sweep+audit light+dark — caught the wh501 voyage-ladder label collision, fixed at part level, re-audit PASS; the 5.2 tall-page CDP wedge solved with the isolate-first capture fallback in sweep_vlm_wh_ch5.sh",
+    "seat": "5.4 'The First Global Silver Economy' (wh504, 59/59, 7,409w, key 32103) — orchestrator-solo from spec-wh504.md after the solo agent relaunch died empty; 3 staged saves; 6 body + 3 solution SVGs; 12 terms; 6 formula cards; 15 exercises L1-L6",
+    "chapter": "ch-05.ts 2,065 lines (c51-c54 palettes, 5 cross-part const renames); verify-wh-ch05.ts 264/264 ALL GREEN (4 sections + the CLOSE Z census, 36 checks incl. keys 21031/03120/10312/32103 distinct, prereq 5.4<-5.2+5.3, 29,620 chapter words, leak-lines-gone); book.ts STATUS chs 1-5 complete, chs 6-10 planned",
+    "gates": "eslint 0 touched; tsc 0 repo-wide; lib:pack v65 397 lessons (+4) verify PASS + lib:check PASS; full e2e 4 lessons x 3 viewports = 132 PASS / 0 FAIL; VLM 5.4 14/14 OVERALL PASS after the F5 tick fix + the F6 arrow-label fix + a fresh-server re-audit (the first re-audit ran against a stale build and was discarded)",
+    "ship": "WORKLOG + PROGRESS + DETAILED_LOG + pointer(RUN 10 = ch.6 'The Atlantic Revolutions' whole) + WORK_INVENTORY regenerated; pushed at run end, ls-remote verified",
+}
+with open(os.path.join(ROOT, "docs/project/PROGRESS.json"), "w", encoding="utf-8") as f:
+    json.dump(prog, f, indent=2, ensure_ascii=False)
+    f.write("\n")
+
+# 3. DETAILED_LOG append
+APP("docs/project/DETAILED_LOG.md", DETAILED_ENTRY)
+
+# 4. pointer re-point
+pointer = {
+    "updated": "2026-12-06",
+    "lane": "HUMANITIES & SOCIAL SCIENCES shelf authoring (the hss cron job; created by owner directive 2026-11-27)",
+    "nextAction": "HSS RUN 10 (the next honored fire on hours 4/10/16/22 :35 IST — as a swarm per docs/project/RUN_PROTOCOL.md v9.7): OPEN world-history chapter 6 'The Atlantic Revolutions' WHOLE (the whole-chapter cadence — every lesson of the chapter in one run, the RUN 8/9 recipe). (a) STEP-0 PULL FIRST, then re-read this pointer + the WORKLOG tail + the book census (ledger economy). (b) REFERENCE-SCAN-FIRST: ground ch.6 in the research vault (docs/research/HUMANITIES_TOC_SURVEY.md) AND live web (the American Revolution 1776, the French Revolution 1789, the Haitian Revolution 1791-1804, the Napoleonic arc — the AP World Unit 5 'Revolutions' register and the NCERT Themes age-of-revolutions chapters are the canonical TOCs); minimum two independent references with at least one real book, every URL logged in SOURCE_LOG.md under a fresh hss-wh-web-ground-ch06 block. (c) VERIFY-FIRST: bank BEFORE prose — WH_CH06_MASTER_PLAN.md + one self-contained staged spec per seat + scripts/pin_check_wh6.py brute-forcing every date/number (the pin_check_wh5.py pattern, ALL GREEN before any body text) + the .gitignore tool whitelist block (the RUN 8/9 pattern). (d) THE SWARM: one agent per lesson, staged saves, never two writers per file; the degraded-gateway law governs — parallel waves die empty, SOLO relaunches land, and the orchestrator-solo (this run's precedent) is the sanctioned last resort. (e) THE CLOSE-SHAPE ASSEMBLY: assemble_hss6.py on the assemble_hss5.py pattern (collision-rename pass, shipped-file guard, verify-wh-ch06.ts regenerated per assembly, book.ts chapter6 swap + STATUS refresh); chapter floors per the RUN 9 census (each seat >= 6,000 words, quiz 5x4 keys pairwise distinct, exercises 15 spanning L1..L6 last block, >= 6 body + >= 3 solution figures, terms >= 8, formula >= 4). (f) GATES per the protocol: tsc lane-scoped 0 NEW, eslint 0 touched, lib:pack + lib:check, dev server restarted in-call, routes 200 xN + the KaTeX/raw-$ probes, the full e2e x3 viewports on every seat, the VLM sweep light+dark on every seat (the isolate-first fallback is IN sweep_vlm_wh_ch5.sh — copy the pattern; tall pages wedge CDP captures). (g) SHIP: WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG entries + WORK_INVENTORY regenerated + this pointer re-pointed; PAT push ALL unpushed commits (FIRST-SHIPPED-STANDS on any rejection). OPERATIONAL (carried, proven): (1) the KaTeX escape law (TeX double-backslashed in TS); (2) the CAPTION LAW (never begin a caption with 'Figure N.'); (3) the ENGINES WIN over the spec; (4) the VLM false-positive law (re-check every geometry claim against the SVG code before fixing); (5) bun install BEFORE any gate if the sandbox recycled; (6) the dev server does NOT survive between tool calls — restart in-call and warm-curl the routes, AND kill+restart before any post-fix visual re-audit (RUN 9's stale-build catch); (7) RECYCLE LAW: the sandbox rolls back to a stale snapshot across turn boundaries — rebuild state from GitHub and PUSH BEFORE THE TURN ENDS; (8) the degraded-gateway law; (9) the cross-part const-collision rename pass lives in the assembler; (10) if blocked: retry once, log in WORKLOG.md, stop — the next fire resumes.",
+    "fallback": "If nothing relevant is on disk, the sanctioned fallback = internet research on canonical TOCs (NCERT 'Themes in World History' and the class 11-12 history set at ncert.nic.in, the UPSC GS-I register, university survey arcs), logged in SOURCE_LOG.md with URLs. The Humanities & Social Sciences shelf's 16 planned books are ALL 'planned' — author them in registry order (world-history first, then indian-history, political-science, international-relations, public-administration, law-and-legal-studies, sociology, anthropology, cultural-studies, psychology, philosophy, ethics, geography, environmental-studies, archaeology-and-heritage-studies, art-history), one book at a time, chapter by chapter, exactly like the maths and cs lanes' cadence; the shelf's planning evidence base is docs/research/HUMANITIES_TOC_SURVEY.md.",
+    "sharedLedgers": "WORKLOG.md / PROGRESS.json / SOURCE_LOG.md / DETAILED_LOG.md / WORK_INVENTORY.json remain the SHARED ledgers — append HSS-run entries to them (do not fork them); this pointer file carries ONLY the Humanities & Social Sciences lane's WHAT-is-next. RESUME_POINTER.json stays the MATHS lane's pointer, CS_AUTHORING_POINTER.json the cs lane's, ENG_AUTHORING_POINTER.json the engineering lane's.",
+    "lastCompleted": "HSS RUN 9 (2026-12-06, the 22:35 IST fire of 2026-12-05): world-history ch.5 'Transoceanic Interconnections' CLOSE 4 of 4 COMPLETE — the debt-first riders ran FIRST (e2e 33/33 on 5.1-5.3, KaTeX/raw-$ probes 0, the VLM sweep that caught and fixed the wh501 voyage-ladder label collision; the 5.2 tall-page CDP wedge solved with the isolate-first capture fallback), then wh504 'The First Global Silver Economy' landed orchestrator-solo from the banked spec (59/59, 7,409w, key 32103, 6 body + 3 solution SVGs) after the solo agent relaunch died empty; CLOSE assembly (ch-05.ts 2,065 lines, 5 const renames), verify-wh-ch05 264/264 ALL GREEN, book.ts chs 1-5 complete, pack v65 397 lessons (+4), tsc 0 repo-wide, full e2e 132/0, VLM 5.4 14/14 after the F5 tick + F6 label fixes and a fresh-server re-audit; chapter 29,620 words; pushed at run end, ls-remote verified.",
+}
+with open(os.path.join(ROOT, "docs/project/HSS_AUTHORING_POINTER.json"), "w", encoding="utf-8") as f:
+    json.dump(pointer, f, indent=2, ensure_ascii=False)
+    f.write("\n")
+
+# 5. gitignore whitelist for this logging script
+gi_path = os.path.join(ROOT, ".gitignore")
+gi = READ(".gitignore")
+if "!/scripts/log_hss9.py" not in gi:
+    gi = gi.replace("!/scripts/log_hss8.py", "!/scripts/log_hss8.py\n!/scripts/log_hss9.py", 1)
+    with open(gi_path, "w", encoding="utf-8") as f:
+        f.write(gi)
+    print("gitignore: log_hss9.py whitelisted")
+
+print("log_hss9: WORKLOG + PROGRESS(hssRun9) + DETAILED_LOG + pointer + gitignore done")

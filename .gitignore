@@ -1212,6 +1212,7 @@ server.log
 !/scripts/assemble_hss5.py
 !/scripts/verify-wh-ch05.ts
 !/scripts/log_hss8.py
+!/scripts/log_hss9.py
 !/scripts/gen-wh-ch5-e2e.py
 !/scripts/e2e-wh-ch5.sh
 !/scripts/e2e-wh-51.page.js

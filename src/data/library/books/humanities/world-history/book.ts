@@ -3,24 +3,17 @@ import type { Book, Chapter } from '../../../types'
 /**
  * World History — the first book of the Humanities & Social Sciences shelf (History branch).
  *
- * STATUS: IN-PROGRESS (HSS RUN 8, 2026-12-04 — ch.5 'Transoceanic
- * Interconnections' OPEN 3 of 4: 5.1 'The Voyages and Their
- * Instruments' (wh501, 57/57), 5.2 'The Columbian Exchange'
- * (wh502, 57/57) and 5.3 'The Atlantic System Begins' (wh503,
- * 55/55) shipped; wh504 'The First Global Silver Economy' rides
- * the next fire per the 35-minute law; verify-wh-ch05 3-section
- * + OPEN-Z census green; the ch.7 Drive-TOC leak line trimmed at
- * this swap; chs 1-4 complete, ch.5 open, chs 6-10 planned).
-
-
- *
- * POSITIONING (no-duplication contract): World History owns the world register — every region, every era, at survey depth. Indian History owns the national register (the two cross-reference at the colonial bridge); International Relations owns the post-1945 order’s political science; the Anthropology book owns the deep human past below writing. The political philosophies (communism, capitalism, socialism) are priced here as history’s engines and cross-referenced to Political Science and Philosophy for their theory.
- *
- * RESEARCH PHASE (2026-11-16):
- * - UPSC CSE GS Paper I (read in full this pass, drishtiias.com/mains/mains-syllabus/general-studies-paper-1): the 'History of the World will include events from 18th century such as Industrial Revolution, world wars, Redrawal of National Boundaries, Colonization, Decolonization, political philosophies like Communism, Capitalism, Socialism etc. — their forms and effect on the society' line is this book's register.
- * - Strayer & Nelson, Ways of the World: A Brief Global History with Sources (the Macmillan/Bedford TOC structure read this pass — the 23-chapter combined-volume arc, Vol 1 chs 1-12, Vol 2 chs 12-23) — store.macmillanlearning.com.
- * - Arjun Dev's NCERT Story of Civilization pair (the old-NCERT world-history arc — the reprint PDF read this pass: the Renaissance through the world wars, the UN, decolonisation) — insightsonindia.com.
- * - Norman Lowe, Mastering Modern World History (Macmillan Master Series — the UPSC-tuned pole, checked this pass via the amazon.com record).
+ * STATUS: IN-PROGRESS (HSS RUN 9, 2026-12-05 — ch.5 'Transoceanic
+ * Interconnections' CLOSE 4 of 4 COMPLETE: 5.1 'The Voyages and Their
+ * Instruments' (wh501, 57/57), 5.2 'The Columbian Exchange' (wh502,
+ * 57/57), 5.3 'The Atlantic System Begins' (wh503, 55/55) and 5.4
+ * 'The First Global Silver Economy' (wh504) shipped; the debt-first
+ * riders (e2e x3 viewports, KaTeX/raw-$ probes, the VLM sweep that
+ * caught and fixed the wh501 voyage-ladder label collision) ran
+ * before the seat; verify-wh-ch05 4-section + CLOSE-Z census green;
+ * the ch.7 Drive-TOC leak line trimmed at the RUN 8 swap; chs 1-5
+ * complete, chs 6-10 planned — RUN 10 opens ch.6 'The Atlantic
+ * Revolutions' whole.
  * - AP World History: Modern (apstudents.collegeboard.org — the nine-unit register read this pass: The Global Tapestry; Networks of Exchange; Land-Based Empires; Transoceanic Interconnections; Revolutions; Consequences of Industrialization; Global Conflict; Cold War and Decolonization; Globalization) supplies the modern spine.
  */
 import { chapter1 } from './ch-01'

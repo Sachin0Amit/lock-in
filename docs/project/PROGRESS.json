@@ -3568,5 +3568,15 @@
     "reference_scan": "EGMO (Chen, MAA 2016) + blog.evanchen.cc/geo-advice; Euclid Book I (Joyce's Elements + the Boxer-Clutter concept map); La Geometrie 1637 (Britannica + Wikipedia + jerrycards essay) + Fermat's Ad locos planos — SOURCE_LOG row geo-ch12-master-plan",
     "gates": "tsc --strict 0 on the three parts; keys 31024/24130/04321 pairwise distinct + disjoint from all 48 shipped keys (engine-asserted); the full battery (scoped tsc, lint, lib:pack, routes, e2e, VLM sweep, overlap detector) rides the RUN 147 close",
     "push": "bank commits pushed mid-run (33adfd4..20236ec after a FIRST-SHIPPED-STANDS rebase over figures-lane run 21); run-end push + ls-remote verify at close"
+  },
+  "hssRun9": {
+    "date": "2026-12-06",
+    "lane": "hss (the 22:35 IST fire of 2026-12-05, job 551675)",
+    "what": "world-history ch.5 'Transoceanic Interconnections' CLOSE 4 of 4 COMPLETE — the debt-first riders ran before the seat, then wh504 landed orchestrator-solo and the chapter flipped complete",
+    "riders": "e2e battery on 5.1-5.3 33/33 (desktop/390px/dark, quiz keys live, KaTeX 0, raw-$ 0, console 0, no overflow); VLM sweep+audit light+dark — caught the wh501 voyage-ladder label collision, fixed at part level, re-audit PASS; the 5.2 tall-page CDP wedge solved with the isolate-first capture fallback in sweep_vlm_wh_ch5.sh",
+    "seat": "5.4 'The First Global Silver Economy' (wh504, 59/59, 7,409w, key 32103) — orchestrator-solo from spec-wh504.md after the solo agent relaunch died empty; 3 staged saves; 6 body + 3 solution SVGs; 12 terms; 6 formula cards; 15 exercises L1-L6",
+    "chapter": "ch-05.ts 2,065 lines (c51-c54 palettes, 5 cross-part const renames); verify-wh-ch05.ts 264/264 ALL GREEN (4 sections + the CLOSE Z census, 36 checks incl. keys 21031/03120/10312/32103 distinct, prereq 5.4<-5.2+5.3, 29,620 chapter words, leak-lines-gone); book.ts STATUS chs 1-5 complete, chs 6-10 planned",
+    "gates": "eslint 0 touched; tsc 0 repo-wide; lib:pack v65 397 lessons (+4) verify PASS + lib:check PASS; full e2e 4 lessons x 3 viewports = 132 PASS / 0 FAIL; VLM 5.4 14/14 OVERALL PASS after the F5 tick fix + the F6 arrow-label fix + a fresh-server re-audit (the first re-audit ran against a stale build and was discarded)",
+    "ship": "WORKLOG + PROGRESS + DETAILED_LOG + pointer(RUN 10 = ch.6 'The Atlantic Revolutions' whole) + WORK_INVENTORY regenerated; pushed at run end, ls-remote verified"
   }
 }

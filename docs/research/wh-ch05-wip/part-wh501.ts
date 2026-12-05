@@ -50,7 +50,7 @@ const wh5AF1 = (): string => {
   b.push(wh5ATxt(px(1488), 150, 'Dias: the Cape', 11.5, c51.tealInk))
   b.push(wh5ATxt(px(1492), 128, 'Columbus west', 11.5, c51.amber))
   b.push(wh5ATxt(px(1494), 150, 'Tordesillas', 11.5, c51.amber))
-  b.push(wh5ATxt(px(1498), 128, 'da Gama at Calicut', 11.5, c51.orange))
+  b.push(wh5ATxt(px(1498), 106, 'da Gama at Calicut', 11.5, c51.orange))
   b.push(wh5ATxt(px(1519), 150, 'Magellan departs', 11.5, c51.orange))
   b.push(wh5ATxt(px(1522), 128, 'the Victoria home', 11.5, c51.orange))
   b.push(wh5ATxt(px(1488), 194, '1488', 12, c51.ink))
