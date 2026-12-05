@@ -225,7 +225,7 @@ export function dld51ParityOrSvg(): string {
   const success = '#059669'
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   let s = ''
-  s += `<svg viewBox="0 0 470 330" role="img" aria-label="A 3-to-8 decoder whose outputs D1, D2, D4 and D7 feed one OR gate, realizing the odd-parity function f equals x XOR y XOR z">`
+  s += `<svg viewBox="0 0 491 330" role="img" aria-label="A 3-to-8 decoder whose outputs D1, D2, D4 and D7 feed one OR gate, realizing the odd-parity function f equals x XOR y XOR z">`
   // decoder body
   s += `<rect x="30" y="40" width="130" height="250" rx="8" fill="${accent}" fill-opacity="0.08" stroke="${accent}" stroke-width="1.6"></rect>`
   s += `<text x="95" y="30" text-anchor="middle" font-size="13" fill="${ink}" ${halo}>3-to-8 decoder</text>`
@@ -274,7 +274,7 @@ export function dld51BcdCoverGridSvg(): string {
   const warn = '#d97706'
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   let s = ''
-  s += `<svg viewBox="0 0 460 340" role="img" aria-label="A four-variable K-map style grid for w x y z showing the ten valid BCD cells labelled D0 to D9 and six don't-care cells marked X, with the two-literal covers wz-prime and wz highlighted">`
+  s += `<svg viewBox="0 0 460 415" role="img" aria-label="A four-variable K-map style grid for w x y z showing the ten valid BCD cells labelled D0 to D9 and six don't-care cells marked X, with the two-literal covers wz-prime and wz highlighted">`
   const cell = 72
   const x0 = 108
   const y0 = 66
@@ -466,8 +466,8 @@ export function dld51DemuxEquivalenceSvg(): string {
   }
   s += `<line x1="8" y1="200" x2="30" y2="200" stroke="${muted}" stroke-width="1.4"></line>`
   s += `<text x="10" y="192" font-size="11" fill="${ink}" ${halo}>s₁ s₀</text>`
-  // equals
-  s += `<text x="238" y="128" text-anchor="middle" font-size="26" fill="${ink}" ${halo}>=</text>`
+  // equals — centered in the clear corridor between the Y-label column (ends x≈251) and the right panel's input arrow (starts x=278)
+  s += `<text x="264" y="128" text-anchor="middle" font-size="26" fill="${ink}" ${halo}>=</text>`
   // right panel: decoder with enable
   s += `<rect x="300" y="60" width="120" height="120" rx="8" fill="${accent2}" fill-opacity="0.08" stroke="${accent2}" stroke-width="1.6"></rect>`
   s += `<text x="360" y="50" text-anchor="middle" font-size="12.5" fill="${ink}" ${halo}>2-to-4 decoder</text>`
