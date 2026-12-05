@@ -7,24 +7,26 @@
  * a pomodoro engine. Left: the task list (mark, estimate, link, jump) and
  * the stats census. Right rail (sticky): the wall-clock-honest timer plus
  * the engine's own notes — what it thinks you should focus on next.
+ *
+ * The auto-plan / goal engine (owner directive 2026-12-04) was REMOVED by
+ * the owner directive of 2026-12-05 — the hub is back to two tabs, the
+ * plain to-do and the honest stats.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { BarChart3, Crosshair, Lightbulb, ListTodo, Loader2, Sparkles, Target, Timer } from 'lucide-react'
+import { BarChart3, Crosshair, Lightbulb, ListTodo, Loader2, Timer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Progress } from '@/components/ui/progress'
 import { useRevisionBadge } from '@/components/revision/revision-store'
-import { fetchFocusOverview, fetchFocusPlan } from '@/lib/focus/client-api'
+import { fetchFocusOverview } from '@/lib/focus/client-api'
 import { buildInsights, buildStats } from '@/lib/focus/focus-engine'
-import { runPlanner, type PlannerOutput } from '@/lib/focus/planner'
-import type { FocusOverviewResponse, FocusPlanResponse } from '@/lib/focus/types'
+import type { FocusOverviewResponse } from '@/lib/focus/types'
 import { useFocusTimer } from './focus-store'
 import { setHubPresent, useTimerNotes } from './timer-runtime'
 import { PomodoroTimer } from './pomodoro-timer'
 import { TaskList } from './task-list'
 import { StatsTab } from './stats-tab'
-import { PlanTab } from './plan-tab'
 import { cn } from '@/lib/utils'
 
 const TONE_STYLE = {
@@ -36,21 +38,19 @@ const TONE_STYLE = {
 export function FocusHub() {
   const refreshBadge = useRevisionBadge((s) => s.refresh)
   const [overview, setOverview] = useState<FocusOverviewResponse | null>(null)
-  const [planData, setPlanData] = useState<FocusPlanResponse | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [tab, setTab] = useState<'todo' | 'plan' | 'stats'>('todo')
+  const [tab, setTab] = useState<'todo' | 'stats'>('todo')
   const taskId = useFocusTimer((s) => s.taskId)
   const startTimer = useFocusTimer((s) => s.start)
   const settings = useFocusTimer((s) => s.settings)
   const updateSettings = useFocusTimer((s) => s.updateSettings)
 
   const reload = useCallback(async () => {
-    const [data, plan] = await Promise.all([fetchFocusOverview(), fetchFocusPlan()])
+    const data = await fetchFocusOverview()
     if (data) setError(null)
     else setError('Could not load your to-do and focus data. Check your connection and retry.')
     setOverview(data)
-    setPlanData(plan)
     setLoading(false)
   }, [])
 
@@ -86,19 +86,6 @@ export function FocusHub() {
     () => buildInsights(overview?.tasks ?? [], stats, Date.now()),
     [overview, stats],
   )
-
-  /* the auto-plan engine (owner directive 2026-12-04): goals × real
-   * history → today's plan, pure and client-side like the stats */
-  const planner = useMemo<PlannerOutput | null>(() => {
-    if (!planData || !overview) return null
-    return runPlanner({
-      now: Date.now(),
-      goals: planData.goals,
-      tasks: overview.tasks,
-      sessions: overview.sessions,
-      weakness: planData.weakness,
-    })
-  }, [planData, overview])
 
   const onFocusTask = useCallback(
     (id: string) => {
@@ -145,8 +132,8 @@ export function FocusHub() {
           <div>
             <h1 className="font-reading text-2xl font-bold tracking-tight sm:text-3xl">Focus Hub</h1>
             <p className="text-sm text-muted-foreground">
-              Your study to-do × the pomodoro engine — declare your{' '}
-              <button type="button" onClick={() => setTab('plan')} className="text-primary hover:underline">goals</button>, and the engine builds each day from your real history.
+              Your study to-do × the pomodoro engine — every session logged honestly against
+              its task, every number earned.
             </p>
           </div>
         </div>
@@ -154,18 +141,10 @@ export function FocusHub() {
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 order-2 lg:order-1">
-          <Tabs value={tab} onValueChange={(v) => setTab(v as 'todo' | 'plan' | 'stats')}>
+          <Tabs value={tab} onValueChange={(v) => setTab(v as 'todo' | 'stats')}>
             <TabsList className="mb-4 h-auto w-full flex-wrap justify-start gap-1 sm:h-9 sm:w-auto sm:justify-center">
               <TabsTrigger value="todo" className="gap-1.5">
                 <ListTodo className="h-4 w-4" aria-hidden /> To-do
-              </TabsTrigger>
-              <TabsTrigger value="plan" className="gap-1.5">
-                <Sparkles className="h-4 w-4" aria-hidden /> Auto-plan
-                {planner && planner.summary.pending > 0 ? (
-                  <span className="rounded-full border border-primary/40 bg-primary/10 px-1.5 text-[10px] font-semibold tabular-nums text-primary">
-                    {planner.summary.pending}
-                  </span>
-                ) : null}
               </TabsTrigger>
               <TabsTrigger value="stats" className="gap-1.5">
                 <BarChart3 className="h-4 w-4" aria-hidden /> Stats
@@ -178,15 +157,6 @@ export function FocusHub() {
                 onChanged={() => void reload()}
                 onFocusTask={onFocusTask}
               />
-            </TabsContent>
-            <TabsContent value="plan">
-              {planData && planner ? (
-                <PlanTab planPayload={planData} planner={planner} onChanged={() => void reload()} />
-              ) : (
-                <p className="rounded-xl border border-dashed bg-card/40 p-5 text-sm text-muted-foreground">
-                  The goal engine could not load. Check your connection and retry.
-                </p>
-              )}
             </TabsContent>
             <TabsContent value="stats">
               <StatsTab stats={stats} tasks={overview.tasks} />
@@ -256,28 +226,6 @@ export function FocusHub() {
               cold starts, blown estimates, streaks.
             </p>
           </section>
-
-          {/* the auto-plan summary (owner directive 2026-12-04) — the goal
-           * engine's daily hand-off to the Plan tab */}
-          {planner && planner.summary.headline ? (
-            <section aria-label="Auto-plan summary" className="rounded-xl border border-primary/30 bg-primary/5 p-4">
-              <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold">
-                <Target className="h-4 w-4 text-primary" aria-hidden /> The auto-plan is ready
-              </p>
-              <p className="text-xs leading-5 text-muted-foreground">
-                {planner.summary.headline} Rescues first, then goal work sized to {planner.capacity.pomos}{' '}
-                honest pomodoros.
-              </p>
-              <Button
-                variant="outline"
-                size="sm"
-                className="mt-2.5 h-8 gap-1.5 px-3 text-xs"
-                onClick={() => setTab('plan')}
-              >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden /> Review today&apos;s plan
-              </Button>
-            </section>
-          ) : null}
         </aside>
       </div>
     </div>

@@ -39,7 +39,6 @@ model User {
   mistakes Mistake[]
   focusTasks    FocusTask[]
   focusSessions FocusSession[]
-  focusGoals    FocusGoal[]
 }
 
 /* ------------------------------------------------------------------ */
@@ -421,48 +420,13 @@ model CustomBookCoverage {
 /* pass into the SAME revision ledger above (kind 'focus', honest       */
 /* engagement seconds) — so the Revision Hub, Progress engine and       */
 /* spaced-repetition schedule all see the time actually spent.         */
+/*                                                                      */
+/* The goal engine / auto-plan layer that rode on top of tasks (owner    */
+/* directive 2026-12-04) was REMOVED by the owner directive of          */
+/* 2026-12-05: FocusGoal and FocusTask.goalId are gone; `origin` /      */
+/* `planKey` now only serve the study-log mirror ('auto:' rows written  */
+/* by the ledger bridge).                                              */
 /* ------------------------------------------------------------------- */
-
-/* ------------------------------------------------------------------ */
-/* Focus — the goal engine (owner chat directive 2026-12-04)            */
-/*                                                                       */
-/* A goal is what the learner wants to crack: an exam preset from the    */
-/* practice registry (scope resolved against the live catalog) or a     */
-/* custom bundle of library books, with an optional target date. The     */
-/* pure planner (src/lib/focus/planner.ts) turns the ACTIVE goals plus   */
-/* the learner's real history into a daily to-do plan — never stored,   */
-/* recomputed honestly every time the Plan tab opens. Only ACCEPTED     */
-/* suggestions become FocusTask rows (origin 'planner', carrying the     */
-/* planKey that identifies the suggestion and the goalId it serves); a  */
-/* DISMISSED suggestion becomes a dropped marker row for the same day   */
-/* so the engine does not nag again today.                              */
-/* ------------------------------------------------------------------- */
-
-model FocusGoal {
-  id     String @id @default(cuid())
-  userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  title  String
-  /// 'exam' (preset scope) | 'topic' (explicit book bundle)
-  kind    String
-  /// exam goals: the preset key from src/data/exams/presets.ts
-  presetKey String?
-  /// topic goals: JSON array of library bookIds in scope
-  bookIdsJson String @default("[]")
-
-  /// the exam date / deadline (date-only semantics); null = open-ended
-  targetDate DateTime?
-
-  /// 'active' | 'achieved' | 'dropped'
-  status String @default("active")
-  achievedAt DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  tasks FocusTask[]
-}
 
 model FocusTask {
   id     String @id @default(cuid())
@@ -493,14 +457,10 @@ model FocusTask {
   /// total honest focus seconds logged against this task
   focusSecs  Int @default(0)
 
-  /// 'manual' | 'planner' — who created this row (owner directive 2026-12-04)
+  /// 'manual' | 'auto' — who created this row ('auto' = the study-log mirror)
   origin  String @default("manual")
-  /// planner rows: the stable suggestion key (study|revise|practice):chapter:<bookId>:<n>
-  /// or mistakes:bank — manual rows are null
+  /// auto rows: the `auto:<kind>:<ref>` mirror key; manual rows are null
   planKey String?
-  /// the goal this task serves (planner rows); null for manual/unlinked
-  goalId  String?
-  goal    FocusGoal? @relation(fields: [goalId], references: [id], onDelete: SetNull)
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt

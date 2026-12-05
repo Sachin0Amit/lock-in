@@ -47,7 +47,6 @@ type TaskRow = {
   focusSecs: number
   origin: string
   planKey: string | null
-  goalId: string | null
   createdAt: Date
   updatedAt: Date
   completedAt: Date | null
@@ -112,11 +111,8 @@ export function toTaskView(row: TaskRow): TaskView {
     dueDate: row.dueDate ? localDay(row.dueDate) : null,
     createdAt: row.createdAt.toISOString(),
     completedAt: row.completedAt ? row.completedAt.toISOString() : null,
-    origin: row.origin === 'planner' ? 'planner' : row.origin === 'auto' ? 'auto' : 'manual',
+    origin: row.origin === 'auto' ? 'auto' : 'manual',
     planKey: row.planKey ?? null,
-    goalId: row.goalId ?? null,
-    /* the title join is filled by the overview (single-task callers keep null) */
-    goalTitle: null,
   }
 }
 
@@ -207,15 +203,6 @@ export async function getFocusOverview(userId: string): Promise<FocusOverviewRes
   ])
 
   const views = taskRows.map(toTaskView)
-
-  /* the goal-title join (owner directive 2026-12-04): one query, applied to
-   * every planner row that still has a live goal */
-  const goalIds = [...new Set(views.flatMap((t) => (t.goalId ? [t.goalId] : [])))]
-  if (goalIds.length > 0) {
-    const goals = await db.focusGoal.findMany({ where: { id: { in: goalIds } }, select: { id: true, title: true } })
-    const titleById = new Map(goals.map((g) => [g.id, g.title]))
-    for (const v of views) if (v.goalId) v.goalTitle = titleById.get(v.goalId) ?? null
-  }
 
   const open = orderTasks(views, Date.now())
   const done = views

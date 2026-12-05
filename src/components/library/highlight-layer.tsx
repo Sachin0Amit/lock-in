@@ -9,14 +9,16 @@
  *    six highlighter colours PLUS an undo button that erases whatever the
  *    selection itself has highlighted (owner directive 2026-11-11: “where
  *    you choose the colour, there also undo the selected highlight”)
- *  - TRIPLE-TAP-AND-DRAG anywhere in the reading pane → a translucent box
- *    highlight over anything — prose, an SVG figure, a raster image, a
- *    table (owner directive 2026-12-04: “triple tap and drag … translucent
- *    box … anywhere on book … on svg or img … integrate it with highlighter
- *    as it is double tap and drag”). The same six-colour palette commits it;
- *    the box lands in the same panel with the same notes and persistence.
- *    Geometry, not text — the complement to the double-tap-and-drag text
- *    highlighter, covering everything text selection cannot reach.
+ *  - THE BOX HIGHLIGHTER IS A TOGGLE, NOT A GESTURE (owner directive
+ *    2026-12-05, replacing the triple-tap-and-drag of 2026-12-04): the
+ *    “Box highlighter” button above the reading pane switches draw mode
+ *    ON; while it is on, a plain press-DRAG anywhere in the pane frames a
+ *    translucent box over anything — prose, an SVG figure, a raster image,
+ *    a table. The same six-colour palette commits it; the box lands in the
+ *    same panel with the same notes and persistence. Geometry, not text —
+ *    the complement to the double-tap-and-drag text highlighter, covering
+ *    everything text selection cannot reach. Escape (or the button again)
+ *    switches the mode off.
  *  - DRAG a committed box to MOVE it (owner directive 2026-12-04, the
  *    follow-up: “i should be able to drag the box also after selection
  *    highlight feature updation”): press on the box and move — past 6 px
@@ -24,6 +26,11 @@
  *    release re-anchors to the block under its centre, exactly the
  *    anchoring a fresh draw gets; label and panel row follow. A press
  *    without movement stays a click → the popover.
+ *  - RESIZE a committed box by its handles (owner directive 2026-12-05:
+ *    “i also want to be able to resize the box”): hover a box (or tap it —
+ *    the open popover keeps it selected) and its eight corner/edge
+ *    handles appear; drag one to resize, clamped to the pane with a 16 px
+ *    floor; release re-anchors exactly like a move.
  *  - click an existing highlight (mark or box) → recolour it, attach/edit a
  *    private note, copy the quote (text only), or erase it
  *  - the footer "Highlights" panel lists every highlight of the lesson with
@@ -82,11 +89,15 @@ export function ColorDot({ color, size = 14 }: { color: string; size?: number })
 }
 
 /* ------------------------------------------------------------------ */
-/* Box highlights — triple-tap-and-drag geometry (owner 2026-12-04)    */
+/* Box highlights — toggle-mode geometry (owner 2026-12-05)             */
 /* ------------------------------------------------------------------ */
 
 const isBox = (h: Highlight): h is BoxHighlight => h.kind === 'box'
 const isText = (h: Highlight): h is TextHighlight => h.kind === 'text'
+
+/** the eight resize handles of a committed box — corners + edges */
+const BOX_HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'] as const
+type BoxHandle = (typeof BOX_HANDLES)[number]
 
 /** the pane's direct block children — the box overlay layer excluded, so
  *  block indices stay stable whether or not the overlay is mounted */
@@ -169,9 +180,15 @@ interface PopoverState {
 export function HighlighterLayer({
   lessonId,
   rootRef,
+  boxMode,
+  onBoxModeChange,
 }: {
   lessonId: string
   rootRef: React.RefObject<HTMLElement | null>
+  /** the Box-highlighter toggle (owner directive 2026-12-05): while true,
+   *  a plain press-drag anywhere in the reading pane draws a box */
+  boxMode: boolean
+  onBoxModeChange: (next: boolean) => void
 }) {
   const add = useHighlightStore((s) => s.add)
   const remove = useHighlightStore((s) => s.remove)
@@ -185,7 +202,7 @@ export function HighlighterLayer({
   const popoverRef = useRef<HTMLDivElement>(null)
   const paintingRef = useRef(false)
 
-  /* ---- box highlights (owner directive 2026-12-04) ---- */
+  /* ---- box highlights ---- */
   /** the pane element, once mounted — the portal target for the overlay */
   const [host, setHost] = useState<HTMLElement | null>(null)
   /** the live drag preview, in pane-relative pixels */
@@ -204,9 +221,8 @@ export function HighlighterLayer({
   >({})
   /** bumped by the resize/mutation observers to re-sync box geometry */
   const [layoutTick, setLayoutTick] = useState(0)
-  /** the last three taps on the pane — the triple-tap detector's memory */
-  const tapsRef = useRef<{ t: number; x: number; y: number }[]>([])
-  /** armed by a triple tap: {start point, drawing?, pointerId} */
+  /** armed by the Box-highlighter toggle: {start point, drawing?, pointerId}
+   *  — the press-draw that frames the translucent rectangle */
   const armRef = useRef<{ x: number; y: number; drawing: boolean; pointerId: number } | null>(null)
 
   /* ---- drag-to-move a committed box (owner directive 2026-12-04, the
@@ -216,9 +232,12 @@ export function HighlighterLayer({
    * the popover). The box then rides the pointer, clamped to the pane, and
    * pointer-up re-anchors it to the block under its centre — the same
    * anchoring a fresh draw receives. */
-  /** the live move-drag, in pane-relative pixels (renders as an override) */
+  /** the live move/resize override, in pane-relative pixels — one shape
+   *  serves both gestures; `mode` picks the styling (lifted ring vs the
+   *  same ring + visible handles) */
   const [boxDrag, setBoxDrag] = useState<{
     id: string
+    mode: 'move' | 'resize'
     left: number
     top: number
     width: number
@@ -238,8 +257,23 @@ export function HighlighterLayer({
     moved: boolean
     cleanup: () => void
   } | null>(null)
-  /** when the last drag ended — the click a browser fires right after a
-   *  drag must not pop the popover */
+  /** the armed resize gesture (owner directive 2026-12-05) — same shape as
+   *  the move gesture plus which handle is being dragged */
+  const boxResizeRef = useRef<{
+    id: string
+    handle: BoxHandle
+    pointerId: number
+    startX: number
+    startY: number
+    left: number
+    top: number
+    width: number
+    height: number
+    moved: boolean
+    cleanup: () => void
+  } | null>(null)
+  /** when the last move/resize drag ended — the click a browser fires right
+   *  after a drag must not pop the popover */
   const lastBoxDragEndRef = useRef(0)
 
   const boxes = useMemo(() => list.filter(isBox), [list])
@@ -339,36 +373,27 @@ export function HighlighterLayer({
     }
   }, [rootRef])
 
-  /* ---- the triple-tap-and-drag detector (owner directive 2026-12-04).
-   * Three taps within 450 ms gaps and a 60 px radius arm the gesture; a
-   * drag ≥ 8 px then draws the translucent box. The double-tap-and-drag
-   * text-selection flow (the existing highlighter) is never intercepted:
-   * nothing is prevented until the drag actually starts, and a triple tap
-   * without a drag changes nothing. */
+  /* ---- the Box-highlighter draw mode (owner directive 2026-12-05,
+   * replacing the triple-tap-and-drag of 2026-12-04). While the toggle
+   * above the reading pane is ON, a plain press-DRAG anywhere in the pane
+   * frames the translucent box — no tap counting, no timing window, no
+   * radius. The double-tap-and-drag text-selection flow is never
+   * intercepted while the mode is OFF, and a press on a committed box is
+   * always the box's own gesture (move · resize · click), never a fresh
+   * draft — even while armed. */
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
-    const TAP_MS = 450
-    const TAP_R = 60
     const DRAG_MIN = 8
 
     const onPointerDown = (e: PointerEvent) => {
       setBoxPalette((p) => (p ? null : p))
-      if (armRef.current) return // second finger while armed — ignored
-      /* a press on a committed box is a move-drag or a click — it must
-       * never count toward a triple-tap draw (a quick third box-drag would
-       * otherwise start laying a fresh draft mid-move) */
+      if (!boxMode) return
+      if (armRef.current) return // second finger while drawing — ignored
+      /* a press on a committed box is a move/resize/click gesture of the
+       * box itself — it must never start laying a fresh draft */
       if (e.target instanceof Element && e.target.closest('.hl-box')) return
       if (e.pointerType === 'mouse' && e.button !== 0) return
-      const now = performance.now()
-      const taps = tapsRef.current
-      taps.push({ t: now, x: e.clientX, y: e.clientY })
-      if (taps.length < 3) return
-      const [a, b, c] = taps.slice(-3)
-      const triple =
-        c.t - b.t <= TAP_MS && b.t - a.t <= TAP_MS && Math.hypot(c.x - a.x, c.y - a.y) <= TAP_R
-      tapsRef.current = triple ? [] : taps.slice(-2)
-      if (!triple) return
       armRef.current = { x: e.clientX, y: e.clientY, drawing: false, pointerId: e.pointerId }
       try {
         root.setPointerCapture(e.pointerId)
@@ -383,8 +408,8 @@ export function HighlighterLayer({
       if (!arm.drawing) {
         if (Math.hypot(e.clientX - arm.x, e.clientY - arm.y) < DRAG_MIN) return
         arm.drawing = true
-        /* the drag is real: retire any native selection (a desktop triple
-         * click selects the paragraph) and freeze selection while drawing */
+        /* the drag is real: retire any native selection and freeze
+         * selection while drawing */
         window.getSelection()?.removeAllRanges()
         root.classList.add('hl-box-drawing')
         setToolbar(null)
@@ -400,9 +425,13 @@ export function HighlighterLayer({
     }
 
     /* pointer events cannot stop touch scrolling — a non-passive touchmove
-     * listener does, only while a drag (draw or box-move) is live */
+     * listener does, only while a drag (draw, box-move or box-resize) is
+     * live */
     const onTouchMove = (e: TouchEvent) => {
-      if ((armRef.current?.drawing || boxDragRef.current?.moved) && e.cancelable)
+      if (
+        (armRef.current?.drawing || boxDragRef.current?.moved || boxResizeRef.current?.moved) &&
+        e.cancelable
+      )
         e.preventDefault()
     }
 
@@ -417,7 +446,7 @@ export function HighlighterLayer({
         /* already released */
       }
       if (!arm.drawing) {
-        setDraft(null) // triple tap without a drag — nothing happens
+        setDraft(null) // a tap, not a draw — nothing happens
         return
       }
       setDraft(null)
@@ -470,7 +499,34 @@ export function HighlighterLayer({
       root.removeEventListener('touchmove', onTouchMove)
       root.classList.remove('hl-box-drawing')
     }
-  }, [rootRef])
+  }, [rootRef, boxMode])
+
+  /* while the draw mode is on, the pane IS a drawing surface: crosshair
+   * cursor and no text selection (the committed boxes keep their own
+   * grab/resize cursors — CSS handles the exception) */
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    root.classList.toggle('hl-box-armed', boxMode)
+    return () => root.classList.remove('hl-box-armed')
+  }, [rootRef, boxMode])
+
+  /* Escape exits the draw mode (and cancels any live draft first) */
+  useEffect(() => {
+    if (!boxMode) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      const root = rootRef.current
+      if (armRef.current) {
+        armRef.current = null
+        setDraft(null)
+        root?.classList.remove('hl-box-drawing')
+      }
+      onBoxModeChange(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [boxMode, onBoxModeChange, rootRef])
 
   /* selection toolbar — follows the live selection inside the pane */
   useEffect(() => {
@@ -645,7 +701,7 @@ export function HighlighterLayer({
    * leaves the box (or the pane) must keep tracking. */
   const beginBoxDrag = useCallback(
     (e: React.PointerEvent<HTMLDivElement>, id: string) => {
-      if (boxDragRef.current) return // one drag at a time
+      if (boxDragRef.current || boxResizeRef.current) return // one gesture at a time
       if (e.pointerType === 'mouse' && e.button !== 0) return
       const root = rootRef.current
       const p = boxPos[id]
@@ -680,6 +736,7 @@ export function HighlighterLayer({
         const rr = root.getBoundingClientRect()
         setBoxDrag({
           id,
+          mode: 'move',
           left: clamp(drag.left + dx, rr.width - drag.width),
           top: clamp(drag.top + dy, rr.height - drag.height),
           width: drag.width,
@@ -737,11 +794,123 @@ export function HighlighterLayer({
     [boxPos, moveBox, rootRef],
   )
 
+  /* ---- drag-a-handle-to-RESIZE a committed box (owner directive
+   * 2026-12-05: “i also want to be able to resize the box”). A handle
+   *  press arms the gesture (and stops the box's own move-drag); ≥3 px of
+   * travel engages it. The dragged edge(s) follow the pointer — the
+   * opposite edge stays put — clamped to the pane with a 16 px size floor;
+   * pointer-up re-anchors to the block under the box's centre, exactly
+   * like a move. Listeners ride the WINDOW for the same reason. */
+  const beginBoxResize = useCallback(
+    (e: React.PointerEvent<HTMLSpanElement>, id: string, handle: BoxHandle) => {
+      e.stopPropagation() // the box's own move gesture must not start
+      if (boxDragRef.current || boxResizeRef.current) return // one gesture at a time
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      const root = rootRef.current
+      const p = boxPos[id]
+      if (!root || !p) return
+      const MIN = 16
+      const g = {
+        id,
+        handle,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        left: p.left,
+        top: p.top,
+        width: p.width,
+        height: p.height,
+        moved: false,
+        cleanup: () => {},
+      }
+      /* the pure per-handle geometry: original edges + pointer delta, each
+       * dragged edge clamped to the pane, the size never below MIN px */
+      const geom = (dx: number, dy: number) => {
+        const rr = root.getBoundingClientRect()
+        let { left, top, width, height } = g
+        if (handle.includes('e'))
+          width = Math.min(Math.max(g.width + dx, MIN), Math.max(MIN, rr.width - g.left))
+        if (handle.includes('w')) {
+          left = Math.min(Math.max(g.left + dx, 0), g.left + g.width - MIN)
+          width = g.left + g.width - left
+        }
+        if (handle.includes('s'))
+          height = Math.min(Math.max(g.height + dy, MIN), Math.max(MIN, rr.height - g.top))
+        if (handle.includes('n')) {
+          top = Math.min(Math.max(g.top + dy, 0), g.top + g.height - MIN)
+          height = g.top + g.height - top
+        }
+        return { left, top, width, height }
+      }
+      const onMove = (ev: PointerEvent) => {
+        if (ev.pointerId !== g.pointerId) return
+        const dx = ev.clientX - g.startX
+        const dy = ev.clientY - g.startY
+        if (!g.moved) {
+          if (Math.hypot(dx, dy) < 3) return
+          g.moved = true
+          window.getSelection()?.removeAllRanges()
+          root.classList.add('hl-box-moving')
+          setPopover(null)
+          setBoxPalette(null)
+        }
+        if (ev.cancelable) ev.preventDefault()
+        setBoxDrag({ id, mode: 'resize', ...geom(dx, dy) })
+      }
+      const finish = (ev: PointerEvent) => {
+        if (ev.pointerId !== g.pointerId) return
+        detach()
+        lastBoxDragEndRef.current = performance.now()
+        if (!g.moved) return // a tap on a handle — the box's click (popover) takes it
+        /* commit: re-anchor to the block under the resized box's centre,
+         * the same anchoring a move gets */
+        setBoxDrag(null)
+        const q = geom(ev.clientX - g.startX, ev.clientY - g.startY)
+        const rr = root.getBoundingClientRect()
+        const hit = blockAt(root, rr.left + q.left + q.width / 2, rr.top + q.top + q.height / 2)
+        if (!hit) return // no block to anchor to — the store keeps the old geometry
+        const br = hit.el.getBoundingClientRect()
+        moveBox(id, {
+          block: hit.index,
+          x: (rr.left + q.left - br.left) / Math.max(1, br.width),
+          y: (rr.top + q.top - br.top) / Math.max(1, br.height),
+          w: q.width / Math.max(1, br.width),
+          h: q.height / Math.max(1, br.height),
+          label: blockLabel(hit.el),
+        })
+      }
+      const onCancel = (ev: PointerEvent) => {
+        if (ev.pointerId !== g.pointerId) return
+        detach()
+        setBoxDrag(null) // the browser claimed the gesture — box keeps its size
+      }
+      const detach = () => {
+        window.removeEventListener('pointermove', onMove)
+        window.removeEventListener('pointerup', finish)
+        window.removeEventListener('pointercancel', onCancel)
+        root.classList.remove('hl-box-moving')
+        boxResizeRef.current = null
+      }
+      g.cleanup = detach
+      boxResizeRef.current = g
+      window.addEventListener('pointermove', onMove)
+      window.addEventListener('pointerup', finish)
+      window.addEventListener('pointercancel', onCancel)
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId)
+      } catch {
+        /* capture is best-effort — the window listeners do the work */
+      }
+    },
+    [boxPos, moveBox, rootRef],
+  )
+
   /* a drag left live by an unmount (navigating mid-drag) must not leak
    * its window listeners or the pane's moving class */
   useEffect(
     () => () => {
       boxDragRef.current?.cleanup()
+      boxResizeRef.current?.cleanup()
     },
     [],
   )
@@ -774,23 +943,32 @@ export function HighlighterLayer({
             {boxes.map((b) => {
               const p = boxPos[b.id]
               if (!p) return null
-              const drag = boxDrag?.id === b.id ? boxDrag : null
-              const d = drag ?? p
+              const live = boxDrag?.id === b.id ? boxDrag : null
+              const d = live ?? p
+              /* the open popover keeps a box "selected" — the touch path to
+               * its resize handles (hover is the mouse path) */
+              const active = popover?.id === b.id
               return (
                 <div
                   key={b.id}
-                  className={`hl-box hl-${b.color}${drag ? ' hl-box-dragging' : ''}`}
+                  className={`hl-box hl-${b.color}${
+                    live
+                      ? live.mode === 'move'
+                        ? ' hl-box-dragging'
+                        : ' hl-box-resizing'
+                      : ''
+                  }${active ? ' hl-box-active' : ''}`}
                   data-hl-box-id={b.id}
                   role="button"
                   tabIndex={0}
                   aria-label={`Box highlight: ${b.label}`}
-                  title={`${b.label} — drag to move; click to recolour, note or erase`}
+                  title={`${b.label} — drag to move; drag a corner or edge to resize; click to recolour, note or erase`}
                   style={{ left: d.left, top: d.top, width: d.width, height: d.height }}
                   onPointerDown={(e) => beginBoxDrag(e, b.id)}
                   onClick={(e) => {
                     e.stopPropagation()
-                    /* the click a browser fires right after a move-drag
-                     * must not pop the popover — the drag was the intent */
+                    /* the click a browser fires right after a move/resize
+                     * drag must not pop the popover — the drag was the intent */
                     if (performance.now() - lastBoxDragEndRef.current < 400) return
                     const sel = window.getSelection()
                     if (sel && !sel.isCollapsed) return // user is selecting
@@ -814,7 +992,21 @@ export function HighlighterLayer({
                       below: r.top < 220,
                     })
                   }}
-                />
+                >
+                  {/* the eight resize handles (owner directive 2026-12-05) —
+                      visible on hover, while the popover has the box
+                      selected, or mid-resize; never intercept a fresh draw
+                      (they sit INSIDE .hl-box, which the draw arms skip) */}
+                  {BOX_HANDLES.map((h) => (
+                    <span
+                      key={h}
+                      data-handle={h}
+                      aria-hidden
+                      className={`hl-box-handle hl-h-${h}`}
+                      onPointerDown={(e) => beginBoxResize(e, b.id, h)}
+                    />
+                  ))}
+                </div>
               )
             })}
           </div>,
@@ -1130,9 +1322,9 @@ export function HighlightsPanel({
     return (
       <p className="flex items-center gap-2 rounded-lg border border-dashed px-4 py-2.5 text-xs text-muted-foreground">
         <Highlighter className="h-3.5 w-3.5 shrink-0" aria-hidden />
-        Select text (double-tap and drag) to highlight it — or triple-tap and drag to lay a
-        translucent box over anything: paragraphs, figures, images. Six colours, private notes,
-        all saved on this device.
+        Select text (double-tap and drag) to highlight it — or switch on the Box highlighter above the
+        lesson and drag to frame anything: paragraphs, figures, images. Boxes move by dragging, resize
+        by their corners. Six colours, private notes, all saved on this device.
       </p>
     )
   }

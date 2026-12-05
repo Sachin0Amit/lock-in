@@ -5,17 +5,11 @@
  * `null` so the hub can guard without try/catch noise.
  */
 import type {
-  ApplyPlanRequest,
-  ApplyPlanResponse,
-  CreateGoalRequest,
   CreateTaskRequest,
   FocusOverviewResponse,
-  FocusPlanResponse,
-  GoalView,
   LogSessionRequest,
   LogSessionResponse,
   TaskView,
-  UpdateGoalRequest,
   UpdateTaskRequest,
 } from './types'
 
@@ -63,50 +57,6 @@ export async function deleteFocusTask(id: string): Promise<boolean> {
 
 export function logFocusSession(req: LogSessionRequest): Promise<LogSessionResponse | null> {
   return jsonFetch<LogSessionResponse>('/api/focus/session', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(req),
-  })
-}
-
-/* ------------------------------------------------------------------ */
-/* The goal engine (owner chat directive 2026-12-04)                    */
-/* ------------------------------------------------------------------ */
-
-export function fetchFocusPlan(): Promise<FocusPlanResponse | null> {
-  return jsonFetch<FocusPlanResponse>('/api/focus/plan')
-}
-
-export function createFocusGoal(req: CreateGoalRequest): Promise<GoalView | null> {
-  return jsonFetch<GoalView>('/api/focus/goal', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(req),
-  })
-}
-
-export function updateFocusGoal(req: UpdateGoalRequest): Promise<GoalView | null> {
-  return jsonFetch<GoalView>('/api/focus/goal', {
-    method: 'PATCH',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(req),
-  })
-}
-
-export async function deleteFocusGoal(id: string): Promise<boolean> {
-  try {
-    const res = await fetch(`/api/focus/goal?id=${encodeURIComponent(id)}`, {
-      method: 'DELETE',
-      cache: 'no-store',
-    })
-    return res.ok
-  } catch {
-    return false
-  }
-}
-
-export function applyFocusPlan(req: ApplyPlanRequest): Promise<ApplyPlanResponse | null> {
-  return jsonFetch<ApplyPlanResponse>('/api/focus/plan/apply', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(req),

@@ -27,6 +27,7 @@ import {
   Minus,
   Plus,
   RotateCcw,
+  SquareDashed,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -71,6 +72,10 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
   const stepFont = useProgress((s) => s.stepFont)
   const { mark, syncLessonComplete } = useLedgerSync()
   const [ledgerEntry, setLedgerEntry] = useState<EntryView | null>(null)
+  /* the Box-highlighter draw mode (owner directive 2026-12-05, replacing
+   * the triple-tap-and-drag of 2026-12-04): ON and a plain drag anywhere
+   * in the reading pane frames a translucent box over anything */
+  const [boxMode, setBoxMode] = useState(false)
 
   useEffect(() => {
     setLastLesson(lesson.id)
@@ -250,14 +255,43 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
           <Separator className="mb-8" />
 
+          {/* the Box-highlighter toggle (owner directive 2026-12-05) — a
+              MODE, not a gesture: switch it on and a plain press-drag
+              frames a translucent box over anything in the reading pane
+              (prose, figures, images). Sticky so the switch is always in
+              reach while reading; Escape turns it off too. */}
+          <div className="sticky top-16 z-30 mb-4 flex justify-end">
+            <button
+              type="button"
+              onClick={() => setBoxMode((v) => !v)}
+              aria-pressed={boxMode}
+              className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium shadow-sm backdrop-blur transition-colors ${
+                boxMode
+                  ? 'border-primary/60 bg-primary/10 text-primary'
+                  : 'bg-background/90 text-muted-foreground hover:border-primary/50 hover:text-foreground'
+              }`}
+            >
+              <SquareDashed className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              {boxMode
+                ? 'Drawing on — drag on the lesson · Esc to finish'
+                : 'Box highlighter'}
+              <span className="sr-only">
+                {' '}— switches the box-highlighter drawing mode{' '}
+                {boxMode ? 'off' : 'on'}
+              </span>
+            </button>
+          </div>
+
           {/* Reading pane — font size driven by persisted scale; every prose
               string inside renders as a highlight anchor host, so the
               multi-colour highlighter can paint any text a reader selects
               (owner directive 2026-11-11); the pane also hosts the box
-              highlighter's translucent overlay — triple-tap-and-drag lays a
-              rectangle over anything, prose/figures/images alike (owner
-              directive 2026-12-04), and a committed box DRAGS to move (the
-              2026-12-04 follow-up) */}
+              highlighter's translucent overlay — with the Box highlighter
+              toggle above switched on, a plain drag lays a rectangle over
+              anything, prose/figures/images alike (owner directive
+              2026-12-05), a committed box DRAGS to move (the 2026-12-04
+              follow-up) and resizes by its corner/edge handles (the
+              2026-12-05 follow-up) */}
           <div
             ref={bodyRef}
             className="lesson-body font-reading"
@@ -268,7 +302,12 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
           {/* highlighter overlays — the selection palette and the
               existing-mark popover (fixed-position, viewport-anchored) */}
-          <HighlighterLayer lessonId={lesson.id} rootRef={bodyRef} />
+          <HighlighterLayer
+            lessonId={lesson.id}
+            rootRef={bodyRef}
+            boxMode={boxMode}
+            onBoxModeChange={setBoxMode}
+          />
 
           {/* Sources */}
           {lesson.sources && lesson.sources.length > 0 && (
