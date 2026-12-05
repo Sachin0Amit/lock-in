@@ -3547,5 +3547,12 @@
     "gates": "tsc 0 errors in ch-05.ts (367 pre-existing WIP-bank/script errors untouched); lint 0 errors (5 standing); lib:pack verify PASS; route 200; KaTeX 0; DOM 0 on all 8 expanded SVGs; quiz 5/5 GREEN; raster naturalWidth 895x511; console 0; no overflow 1280+390; dark legible",
     "lessonUnchanged": "solution reasoning, steps, answers, quiz keys and ids untouched",
     "next": "run 21 targets fm-percent-and-its-meaning (5.4), styleCursor 4 (paper-cut collage)"
+  },
+  "figuresLaneRun21": {
+    "date": "2026-12-05",
+    "fire": "scheduled 15:35 IST slot (job 557902)",
+    "lesson": "foundation-mathematics 5.4 fm-percent-and-its-meaning",
+    "shape": "ENRICH — three passes complete (A clean after 1 material fix, B raster attempt 3 of scene family 2, C +6 solution SVGs), gates green, pointer advanced to 5.5 slot 5",
+    "detail": "Pass A: body 2/2 DOM 0; VLM light FAIL material (conversion-map '·' separators read as multiplication) → fixed at source with semicolons, re-audited light+dark PASS. Pass B: fm-5-4-ledger-chest.webp paper-cut collage 5/5 (scene family 1 the 100-swatch stall rejected twice — exact 10x10 grid counts do not survive generation; family 2 attempt 1 photoreal, attempt 2 pseudo-text pages, attempt 3 bookless chest PASS). Pass C: 6 solution SVGs (L1Q1 reduction, L2Q1 fair trade, L3Q1 two-room hop, L4Q1 90-cell block, L5Q1 pass scale, L6Q2 halving chain), 34/34 values code-verified; L3Q1 arc re-route (TEXT/PATH with digit 3) recomputed with clearances; svg5 dark miscount refuted by 2x close-crop. Gates: tsc 0, lint 0 errors, pack PASS, route 200, KaTeX 0 (233 nodes), DOM 0 on 8 SVGs, VLM 8/8 light + 8/8 dark, quiz 5/5 (intended 0/1/1/2/2), no overflow 1280/390, console 0. Dev server died 3x (silent, known pattern), restarted per setsid nohup discipline each time."
   }
 }

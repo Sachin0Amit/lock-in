@@ -2904,6 +2904,13 @@ export const chapter05: Chapter = {
           title: 'A sign born in the ledger books',
           text: 'The word is Latin, but the sign is Italian bookkeeping. Fifteenth-century merchant ledgers, charging rates "per cento", abbreviated the phrase to "P c°"; across the following two centuries the small circle — the tail of *cento* — split in two and drifted until the two rings of today\'s % remained, with the stem of the P as the slash between them. The contract never changed through all that drift: so many parts for every hundred.',
         },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-5-4-ledger-chest.webp',
+          alt: 'A flat paper-cut collage of a merchant counting-house table: a big paper box brimming over with a huge heaped pile of gold-orange paper circles, and apart from it a small neat stack of only a few circles resting on a folded amber cloth, layered torn-paper bands in amber, burnt orange and teal behind them.',
+          caption:
+            'The scene those ledger books were keeping: *per centum*, "for every hundred". The brimming chest is the hundred — the whole the merchant counts out — and the small stack set apart on its cloth is the part taken for every such hundred, so many per cent. The picture carries no numerals, only heaps; the percent dress of this lesson is the same transaction written in digits — $x\\%$ of a quantity reads $x$ parts for every hundred of them, exactly as $35\\%$ of the 100-square shades $35$ of its cells.',
+        },
         { kind: 'heading', text: 'Percent: the fraction dressed in hundredths' },
         {
           kind: 'para',
@@ -3109,7 +3116,7 @@ export const chapter05: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="132">× 100: two rooms right</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="252">÷ 100: two rooms left</text>
   </g>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="330" font-size="14" fill="currentColor" text-anchor="middle">3/4 = 0.75 = 75% · 7/20 = 0.35 = 35% · 0.065 = 6.5% · 1/3 = 0.(3) = 33 1/3%</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="330" font-size="14" fill="currentColor" text-anchor="middle">3/4 = 0.75 = 75%;  7/20 = 0.35 = 35%;  0.065 = 6.5%;  1/3 = 0.(3) = 33 1/3%</text>
 </svg>`,
         },
         {
@@ -3314,6 +3321,29 @@ export const chapter05: Chapter = {
                     'Hence $45\\% = \\tfrac{9}{20}$ — the cross-check: $9 \\times 100 = 900 = 45 \\times 20$.',
                   ],
                   answer: '9/20',
+                  figures: [
+                    {
+                      caption:
+                        'The reduction of this solution drawn: 45% puts on the fraction dress 45/100, and the HCF 5 divides top and bottom — 45 ÷ 5 = 9, 100 ÷ 5 = 20 — landing 9/20 in lowest terms. The plate carries the cross-check the solution closes with: 9 × 100 = 900 = 45 × 20, both dresses naming one number.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The reduction 45 percent written as 45 over 100, an arrow labelled divide by 5 the highest common factor, landing on 9 over 20, with the cross-check 9 times 100 equals 900 equals 45 times 20">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="13" text-anchor="middle">45% redressed as a fraction, then reduced by the HCF</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="168" font-size="30" text-anchor="middle">45%</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="143" y="166" font-size="24" text-anchor="middle">=</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="132" font-size="26" text-anchor="middle">45</text>
+      <line x1="172" y1="148" x2="238" y2="148" stroke="currentColor" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="184" font-size="26" text-anchor="middle">100</text>
+      <line x1="262" y1="160" x2="311" y2="160" stroke="#ea580c" stroke-width="2"/><polygon points="322,160 311,164.95 311,155.05" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="136" font-size="14" fill="#ea580c" text-anchor="middle">÷ 5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="186" font-size="10.5" fill="#ea580c" text-anchor="middle">the HCF of 45 and 100</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="132" font-size="26" text-anchor="middle">9</text>
+      <line x1="356" y1="148" x2="404" y2="148" stroke="currentColor" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="184" font-size="26" text-anchor="middle">20</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="166" font-size="13">— lowest terms</text>
+      <rect x="100" y="218" width="560" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="250" font-size="13.5" text-anchor="middle">the cross-check: 9 × 100 = 900 = 45 × 20 — both dresses name one number</text>
+      </svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Write 7% as a decimal.',
@@ -3337,6 +3367,30 @@ export const chapter05: Chapter = {
                     'Hence $\\tfrac{3}{5} = 60\\%$ — the decimal route agrees: $0.6 \\times 100 = 60$.',
                   ],
                   answer: '60%',
+                  figures: [
+                    {
+                      caption:
+                        'The fair trade of this solution drawn: 5 divides 100, so the same factor × 20 rides top and bottom — 3 × 20 = 60, 5 × 20 = 100 — landing the 100-ruler directly. The value never moves, and the decimal route agrees underneath: 0.6 × 100 = 60.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three fifths becomes sixty hundredths by multiplying numerator and denominator by twenty, shown as two arrows both labelled times twenty, and then equals sixty percent">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="13" text-anchor="middle">the fair trade: × 20 on top and bottom lands the 100-ruler</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="122" font-size="26" text-anchor="middle">3</text>
+      <line x1="125" y1="138" x2="175" y2="138" stroke="currentColor" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="174" font-size="26" text-anchor="middle">5</text>
+      <line x1="196" y1="118" x2="287" y2="118" stroke="#ea580c" stroke-width="2"/><polygon points="298,118 287,122.95 287,113.05" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="247" y="100" font-size="13" fill="#ea580c" text-anchor="middle">× 20</text>
+      <line x1="196" y1="178" x2="287" y2="178" stroke="#ea580c" stroke-width="2"/><polygon points="298,178 287,182.95 287,173.05" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="247" y="200" font-size="13" fill="#ea580c" text-anchor="middle">× 20</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="122" font-size="26" text-anchor="middle">60</text>
+      <line x1="316" y1="138" x2="380" y2="138" stroke="currentColor" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="174" font-size="26" text-anchor="middle">100</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="412" y="166" font-size="24" text-anchor="middle">=</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="168" font-size="30" fill="#ea580c" text-anchor="middle">60%</text>
+      <rect x="90" y="218" width="580" height="56" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="242" font-size="12.5" text-anchor="middle">5 × 20 = 100 — the same factor on top and bottom, so the value never moves</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="262" font-size="12.5" text-anchor="middle">the decimal route agrees: 0.6 × 100 = 60</text>
+      </svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Find 25% of 320.',
@@ -3360,6 +3414,37 @@ export const chapter05: Chapter = {
                     'Hence $0.375 = 37.5\\%$ — three hundred and seventy-five thousandths are thirty-seven and a half hundredths.',
                   ],
                   answer: '37.5%',
+                  figures: [
+                    {
+                      caption:
+                        'The two-hop of this solution drawn: × 100 walks the decimal point two rooms right — over the 3 and the 7 — from 0.375 to 37.5, and the ones-room 0 drops away. The check line walks it back: 37.5 ÷ 100 = 0.375.',
+                      svg: `<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The number 0.375 with its decimal point ringed, an arc labelled times 100 crossing the digits 3 and 7, landing on 37.5 with its decimal point after the 7 — the point two rooms right">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" text-anchor="middle">0.375 → 37.5: × 100 walks the point two rooms right</text>
+      <line x1="250" y1="66" x2="360" y2="66" stroke="#f59e0b" stroke-width="1.5"/>
+      <line x1="250" y1="66" x2="250" y2="72" stroke="#f59e0b" stroke-width="1.5"/>
+      <line x1="360" y1="66" x2="360" y2="72" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="58" font-size="12" fill="#b45309" text-anchor="middle">the two rooms the point crosses</text>
+      <circle cx="260" cy="116" r="27" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <circle cx="350" cy="116" r="27" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="130" font-size="38" text-anchor="middle">0</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="130" font-size="38" text-anchor="middle">3</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="130" font-size="38" text-anchor="middle">7</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="130" font-size="38" text-anchor="middle">5</text>
+      <circle cx="215" cy="122" r="7" fill="#ea580c"/>
+      <path d="M 215 131 C 235 195, 370 200, 392 244" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+      <polygon points="392,244 382.653,236.375 391.508,231.948" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="180" font-size="14" fill="#ea580c" text-anchor="middle">× 100</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="262" font-size="38" text-anchor="middle">3</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="262" font-size="38" text-anchor="middle">7</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="262" font-size="38" text-anchor="middle">5</text>
+      <circle cx="395" cy="254" r="7" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="262" font-size="30" fill="#ea580c" text-anchor="middle">%</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="176" font-size="11" fill="#0f766e" text-anchor="middle">the ones room empties</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="190" font-size="11" fill="#0f766e" text-anchor="middle">— the 0 drops away</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="318" font-size="12.5" text-anchor="middle">the check walks it back: 37.5 ÷ 100 = 0.375 — two rooms left, the same digits</text>
+      </svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Find 18% of 2500.',
@@ -3383,6 +3468,53 @@ export const chapter05: Chapter = {
                     'Hence $36$ is $40\\%$ of $90$ — the direct run agrees: $\\tfrac{36 \\times 100}{90} = \\tfrac{3600}{90} = 40$.',
                   ],
                   answer: '40%',
+                  figures: [
+                    {
+                      caption:
+                        'The count of this solution drawn on a 90-cell block: ten columns of nine, the left four columns shaded — 4 × 9 = 36 of 90 — and the right column carries the reduction the solution runs: the HCF 18 halves the count to 2/5, which is 40/100 = 40%.',
+                      svg: `<svg viewBox="0 0 760 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A grid of ninety cells in ten columns of nine rows, the left four columns shaded holding thirty six cells, with the reduction 36 over 90 equals 2 over 5 equals 40 over 100 equals 40 percent">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="209" y="22" font-size="13" text-anchor="middle">36 out of 90: the count read on a 90-cell block</text>
+      <rect x="70" y="70" width="110" height="250" fill="#ea580c" fill-opacity="0.28"/>
+      <g stroke="currentColor" stroke-width="1" fill="none">
+      <line x1="70" y1="70" x2="348" y2="70"/>
+      <line x1="70" y1="98" x2="348" y2="98"/>
+      <line x1="70" y1="126" x2="348" y2="126"/>
+      <line x1="70" y1="154" x2="348" y2="154"/>
+      <line x1="70" y1="182" x2="348" y2="182"/>
+      <line x1="70" y1="210" x2="348" y2="210"/>
+      <line x1="70" y1="238" x2="348" y2="238"/>
+      <line x1="70" y1="266" x2="348" y2="266"/>
+      <line x1="70" y1="294" x2="348" y2="294"/>
+      <line x1="70" y1="320" x2="348" y2="320"/>
+      <line x1="70" y1="70" x2="70" y2="320"/>
+      <line x1="98" y1="70" x2="98" y2="320"/>
+      <line x1="126" y1="70" x2="126" y2="320"/>
+      <line x1="154" y1="70" x2="154" y2="320"/>
+      <line x1="182" y1="70" x2="182" y2="320"/>
+      <line x1="210" y1="70" x2="210" y2="320"/>
+      <line x1="238" y1="70" x2="238" y2="320"/>
+      <line x1="266" y1="70" x2="266" y2="320"/>
+      <line x1="294" y1="70" x2="294" y2="320"/>
+      <line x1="322" y1="70" x2="322" y2="320"/>
+      <line x1="348" y1="70" x2="348" y2="320"/>
+      </g>
+      <line x1="70" y1="52" x2="180" y2="52" stroke="#ea580c" stroke-width="1.5"/>
+      <line x1="70" y1="52" x2="70" y2="58" stroke="#ea580c" stroke-width="1.5"/>
+      <line x1="180" y1="52" x2="180" y2="58" stroke="#ea580c" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="46" font-size="12" fill="#ea580c" text-anchor="middle">4 columns × 9 = 36 shaded</text>
+      <rect x="420" y="84" width="22" height="22" fill="#ea580c" fill-opacity="0.28" stroke="currentColor" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="100" font-size="13">36 shaded — 4 of the 10 columns</text>
+      <rect x="420" y="124" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="140" font-size="13">54 unshaded — the complement</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="174" font-size="11.5" fill="#0f766e">(36 + 54 = 90: the block closes)</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="212" font-size="13.5">36/90 — the HCF is 18</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="240" font-size="13.5">36 ÷ 18 = 2,  90 ÷ 18 = 5</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="268" font-size="13.5">= 2/5 in lowest terms</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="298" font-size="17" fill="#ea580c">2/5 = 40/100 = 40%</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="209" y="348" font-size="12" text-anchor="middle">four columns of nine: 36 cells = two fifths of the whole</text>
+      </svg>`,
+                    },
+                  ],
                 },
                 {
                   q: '12% of a number is 84. Find the number.',
@@ -3406,6 +3538,44 @@ export const chapter05: Chapter = {
                     'Hence the candidate passes by $12$ marks — and in percent dress the margin is $\\tfrac{12}{600} \\times 100 = 2\\%$ of the paper.',
                   ],
                   answer: 'passes by 12 marks (2% of the paper)',
+                  figures: [
+                    {
+                      caption:
+                        'The paper of this solution drawn to scale: 600 marks end to end, the pass mark 198 (33% of 600 = 33 × 6) flagged in green, the candidate at 210 in orange, and the 12-mark gap bracketed — 12 of every 600 is 2 of every 100, the 2% margin.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A marks scale from zero to six hundred with the pass mark 198 marked in green and the candidate 210 in orange, the gap of 12 marks bracketed as two percent of the paper">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" text-anchor="middle">the 600-mark paper: the pass mark at 33%, the candidate at 210</text>
+      <line x1="60" y1="170" x2="700" y2="170" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="60" y1="164" x2="60" y2="176" stroke="currentColor" stroke-width="1.2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="192" font-size="11" text-anchor="middle">0</text>
+      <line x1="166.667" y1="164" x2="166.667" y2="176" stroke="currentColor" stroke-width="1.2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="166.667" y="192" font-size="11" text-anchor="middle">100</text>
+      <line x1="273.333" y1="164" x2="273.333" y2="176" stroke="currentColor" stroke-width="1.2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="273.333" y="192" font-size="11" text-anchor="middle">200</text>
+      <line x1="380" y1="164" x2="380" y2="176" stroke="currentColor" stroke-width="1.2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="192" font-size="11" text-anchor="middle">300</text>
+      <line x1="486.667" y1="164" x2="486.667" y2="176" stroke="currentColor" stroke-width="1.2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="486.667" y="192" font-size="11" text-anchor="middle">400</text>
+      <line x1="593.333" y1="164" x2="593.333" y2="176" stroke="currentColor" stroke-width="1.2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="593.333" y="192" font-size="11" text-anchor="middle">500</text>
+      <line x1="700" y1="164" x2="700" y2="176" stroke="currentColor" stroke-width="1.2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="192" font-size="11" text-anchor="middle">600</text>
+      <line x1="271.2" y1="116" x2="271.2" y2="170" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="271.2" cy="112" r="5" fill="#16a34a"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="263.2" y="100" font-size="12" fill="#166534" text-anchor="end">pass mark 198</text>
+      <line x1="284" y1="124" x2="284" y2="170" stroke="#ea580c" stroke-width="2"/>
+      <circle cx="284" cy="120" r="5" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="296" y="114" font-size="12" fill="#ea580c">the candidate: 210</text>
+      <line x1="271.2" y1="155" x2="284" y2="155" stroke="#ea580c" stroke-width="1.3"/>
+      <line x1="271.2" y1="149" x2="271.2" y2="155" stroke="#ea580c" stroke-width="1.3"/>
+      <line x1="284" y1="149" x2="284" y2="155" stroke="#ea580c" stroke-width="1.3"/>
+      <line x1="284" y1="155" x2="298" y2="158" stroke="#ea580c" stroke-width="1"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="162" font-size="11.5">clears by 12 marks = 2% of the paper</text>
+      <rect x="60" y="214" width="640" height="62" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="238" font-size="13" text-anchor="middle">the pass mark: 33% of 600 = 33 × 6 = 198 marks</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="260" font-size="13" text-anchor="middle">the margin: 210 − 198 = 12 marks, and 12 of every 600 is 2 of every 100 — 2%</text>
+      </svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'exam-style: In a class of 45 students, 60% are boys. How many girls are there?',
@@ -3440,6 +3610,44 @@ export const chapter05: Chapter = {
                     'Hence $6.25\\%$ of $512 = 32$ and $3.125\\%$ of $640 = 20$ — the chain halves the percent and halves the fraction in step.',
                   ],
                   answer: '6.25% of 512 = 32; 3.125% of 640 = 20',
+                  figures: [
+                    {
+                      caption:
+                        'The halving chain of this solution drawn rung by rung: 100% halves through 50%, 25%, 12.5% to 6.25% and 3.125%, the fraction dress halving in step — 1/2 down to 1/32. The two plates run the chain answers: 6.25% = 1/16 of 512, and 512 ÷ 16 = 32; 3.125% = 1/32 of 640, and 640 ÷ 32 = 20.',
+                      svg: `<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The halving chain from 100 percent down to 3.125 percent, each rung halved with its fraction dress beside it, and the two applications 6.25 percent of 512 equals 32 and 3.125 percent of 640 equals 20">
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" text-anchor="middle">the halving chain: each ÷ 2 halves the percent and the fraction together</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="62" font-size="16">100%</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="62" font-size="14.5">the whole = 1</text>
+      <line x1="62" y1="66" x2="62" y2="80.5" stroke="#ea580c" stroke-width="2"/><polygon points="62,89.5 57.95,80.5 66.05,80.5" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="89.5" font-size="10.5" fill="#b45309" text-anchor="middle">÷ 2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="107" font-size="16" fill="#ea580c">50%</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="107" font-size="14.5" fill="#0f766e">1/2</text>
+      <line x1="62" y1="111" x2="62" y2="125.5" stroke="#ea580c" stroke-width="2"/><polygon points="62,134.5 57.95,125.5 66.05,125.5" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="134.5" font-size="10.5" fill="#b45309" text-anchor="middle">÷ 2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="152" font-size="16" fill="#ea580c">25%</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="152" font-size="14.5" fill="#0f766e">1/4</text>
+      <line x1="62" y1="156" x2="62" y2="170.5" stroke="#ea580c" stroke-width="2"/><polygon points="62,179.5 57.95,170.5 66.05,170.5" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="179.5" font-size="10.5" fill="#b45309" text-anchor="middle">÷ 2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="197" font-size="16" fill="#ea580c">12.5%</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="197" font-size="14.5" fill="#0f766e">1/8</text>
+      <line x1="62" y1="201" x2="62" y2="215.5" stroke="#ea580c" stroke-width="2"/><polygon points="62,224.5 57.95,215.5 66.05,215.5" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="224.5" font-size="10.5" fill="#b45309" text-anchor="middle">÷ 2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="242" font-size="16" fill="#ea580c">6.25%</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="242" font-size="14.5" fill="#0f766e">1/16</text>
+      <line x1="62" y1="246" x2="62" y2="260.5" stroke="#ea580c" stroke-width="2"/><polygon points="62,269.5 57.95,260.5 66.05,260.5" fill="#ea580c"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="46" y="269.5" font-size="10.5" fill="#b45309" text-anchor="middle">÷ 2</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="287" font-size="16" fill="#ea580c">3.125%</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="287" font-size="14.5" fill="#0f766e">1/32</text>
+      <line x1="290" y1="237" x2="392" y2="237" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+      <rect x="396" y="225" width="324" height="30" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="558" y="246" font-size="13" text-anchor="middle">6.25% of 512 = 512 ÷ 16 = 32</text>
+      <line x1="290" y1="282" x2="392" y2="282" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+      <rect x="396" y="270" width="324" height="30" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="558" y="291" font-size="13" text-anchor="middle">3.125% of 640 = 640 ÷ 32 = 20</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="334" font-size="12.5" text-anchor="middle">every rung terminates: 100 = 2 × 2 × 5 × 5, and a halving only ever removes a 2</text>
+      </svg>`,
+                    },
+                  ],
                 },
               ],
             },

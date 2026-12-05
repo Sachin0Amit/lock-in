@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-05 09:58:58 (Asia/Kolkata)",
+  "generated": "2026-12-05 16:56:57 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1485,8 +1485,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 3769,
-                "readMins": 19,
+                "words": 4178,
+                "readMins": 21,
                 "concepts": [
                   "Percent as a fraction of 100",
                   "The standardised denominator",
@@ -1515,6 +1515,7 @@
                 "blockCounts": {
                   "para": 16,
                   "callout": 5,
+                  "image": 1,
                   "heading": 4,
                   "list": 2,
                   "figure": 2,
@@ -1613,7 +1614,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 25982
+            "words": 26391
           },
           {
             "number": 6,
@@ -65363,13 +65364,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 571,
-      "totalLines": 372022,
+      "totalLines": 372230,
       "byArea": {
         "src/app (routes, pages)": 2659,
         "other": 17538,
         "src/components/library (reader platform)": 6630,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 327398,
+        "src/data/library (content model + books)": 327606,
         "src/hooks": 214,
         "src/lib": 12138
       },
@@ -121268,6 +121269,104 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "39597dd904984fca857c877ed20a091484b74acd",
+      "short": "39597dd",
+      "date": "2026-12-05 04:30",
+      "message": "figures lane: run 20 — fm-operating-on-decimals (5.3) enriched: Pass A 2/2 clean (eleventh consecutive), Pass B isometric-diorama pump raster first-attempt 5/5, Pass C +6 solution SVGs (18/18 values code-verified; L3Q1 arrowhead clip fixed at source); gates tsc/lint/pack/route/KaTeX/DOM-0/quiz-5x5/E2E green; ledgers + queue + pointer (run 21: 5.4, slot 4)",
+      "filesChanged": 11,
+      "insertions": 4261,
+      "deletions": 3570,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 16,
+          "del": 9
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 29,
+          "del": 8
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3538,
+          "del": 3524
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 388,
+          "del": 28
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-5-3-unitary-pump.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-5-3-unitary-pump.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-05.ts",
+          "add": 254,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "d4b470943dd4e4b320698fc5651b4432920b335d",
+      "short": "d4b4709",
+      "date": "2026-12-05 04:30",
+      "message": "figures lane: run 20 push record — 3b2b7cd..39597dd synced, ls-remote verified == HEAD; tree clean at run end",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "76ddaf35101c80c541367916748b150ba77c4dd8",
+      "short": "76ddaf3",
+      "date": "2026-12-05 08:26",
+      "message": "svg-audit: toolkit + report refresh (state/ gitignored)",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 8,
+      "files": [
+        {
+          "path": "download/svg-audit-report.md",
+          "add": 3,
+          "del": 8
+        }
+      ]
     }
   ],
   "totals": {
@@ -121277,7 +121376,7 @@
     "chaptersWritten": 86,
     "chaptersInProgress": 2,
     "lessonsWritten": 396,
-    "wordsAuthored": 2874912,
+    "wordsAuthored": 2875321,
     "termsDefined": 3586,
     "quizItems": 1980,
     "exerciseQuestions": 5146,
@@ -121287,7 +121386,7 @@
       "heading": 2765,
       "list": 414,
       "terms": 483,
-      "image": 47,
+      "image": 48,
       "equation": 653,
       "figure": 1285,
       "derivation": 820,

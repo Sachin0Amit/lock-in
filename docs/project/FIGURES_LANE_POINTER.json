@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-05 (run 20 done — fm-operating-on-decimals 5.3 enriched: Pass A 2/2 clean (eleventh consecutive), Pass B raster first-attempt PASS (isometric diorama, slot 3), Pass C +6 solution SVGs with 1 cosmetic arrowhead clip fixed at source; run 21 targets 5.4 fm-percent-and-its-meaning)",
+  "updated": "2026-12-05 (run 21 done — fm-percent-and-its-meaning 5.4 enriched: Pass A 2/2 (1 material fix — the conversion-map '·' separators read as multiplication, replaced with semicolons at source), Pass B paper-cut-collage ledger-chest raster attempt 3 of scene family 2 (the 100-swatch-stall family rejected twice — the generator cannot hold exact 10x10 grid counts), Pass C +6 solution SVGs (34/34 values code-verified; 1 hop-arc re-route fixed at source with computed clearances); run 22 targets 5.5 fm-percentage-change-discounts-simple-interest, style slot 5 retro screen-print)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
     "chapter": 5,
-    "lessonId": "fm-percent-and-its-meaning",
-    "lessonTitle": "Percent and Its Meaning",
+    "lessonId": "fm-percentage-change-discounts-simple-interest",
+    "lessonTitle": "Percentage Change, Discounts and Simple Interest",
     "status": "pending",
-    "statusNote": "run 21 target; 5.3 enriched in run 20 (2/2 body clean + isometric-diorama pump raster + 6 solution SVGs + L3Q1 arrow fix); 5.4 is the percent lesson (the fraction dressed in hundredths, the two-hop law, percent of a quantity, the unitary method returns)"
+    "statusNote": "run 22 target; 5.4 enriched in run 21 (2/2 body — conversion-map separator fix; paper-cut ledger-chest raster; 6 solution SVGs; quiz 5/5 re-verified live, no accuracy catch); 5.5 is the working heart of the chapter — the base question 'of what?', the factor law (100 ± r)/100, profit/loss on cost, discount on marked price, simple interest I = PRT/100"
   },
   "order": [
     {
@@ -54,8 +54,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 4,
-  "styleCursorNote": "run 20 carried slot 3 (isometric miniature diorama) for fm-operating-on-decimals — the fuel-stop scene PASSED the 5-point audit on the first attempt (the lone pump-face flag close-cropped and refuted: blank screens + button dots, zero letterforms; SOURCE_LOG fm-5-3-unitary-pump); the cursor advances per lesson, so run 21 for fm-percent-and-its-meaning carries slot 4 (paper-cut collage).",
+  "styleCursor": 5,
+  "styleCursorNote": "run 21 carried slot 4 (paper-cut layered collage) for fm-percent-and-its-meaning — the per-centum counting-house chest raster PASSED the 5-point audit at attempt 3 of its scene family (the first 100-swatch-stall family was rejected twice: exact 10x10 grid counts do not survive generation — the run-16 extreme-contrast law extends to counts; SOURCE_LOG fm-5-4-ledger-chest); the cursor advances per lesson, so run 22 for fm-percentage-change-discounts-simple-interest carries slot 5 (retro screen-print with grain, limited warm palette).",
   "accuracyCatches": [
     {
       "run": 18,
@@ -78,10 +78,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-operating-on-decimals",
+    "lessonId": "fm-percent-and-its-meaning",
     "date": "2026-12-05",
-    "run": "figures lane run 20 (job 557902, 09:35 IST slot)",
-    "summary": "Step-0: anonymous fetch → 3b2b7cd fast-forwarded clean (CS RUN 27). Pass A: body 2/2 re-audited (ladder + tableau) — DOM 0 + VLM light+dark PASS, no fixes (eleventh consecutive clean Pass A). Pass B: raster ADDED FIRST-ATTEMPT 5/5 (fm-5-3-unitary-pump.webp, isometric miniature diorama slot 3; the lesson's own 18.6 km on 1.5 L rate problem at the pump; SOURCE_LOG fm-5-3-unitary-pump). Pass C: 6 solution SVGs (L1Q1 aligned columns; L1Q2 borrow walk; L2Q1 engine+point pipeline; L3Q1 mini tableau; L4Q1 clearing flow; L5Q2 unitary flow) — 18/18 values code-verified pre-draw; 1 cosmetic DOM catch (L3Q1 bring-down arrowhead clipped the 6) fixed at source with recomputed coordinates and re-audited to 0; L2Q2/L3Q2/L4Q2/L5Q1/L6Q1/L6Q2 skipped deliberately. Gates: tsc 0 errors in ch-05.ts (367 pre-existing WIP-bank/script errors untouched), lint 0 (5 standing), pack verify PASS, route 200, KaTeX 0, DOM 0 on all 8 expanded SVGs, VLM light 6/6 + dark 6/6 on new figures, raster naturalWidth 895x511, quiz 5/5 GREEN, no overflow 1280+390, console 0. TOOLING: the route serves the packed DB — an edit needs lib:pack before the page reflects it (one stale-serve cycle cost this run); dev server died twice, both restarts per the setsid nohup discipline."
+    "run": "figures lane run 21 (job 557902, 15:35 IST slot)",
+    "summary": "Step-0: anonymous fetch → 3b2b7cd..76ddaf3 fast-forwarded clean (svg-audit toolkit refresh, another lane). Pass A: body 2/2 re-audited (100-square + conversion map) — DOM 0; VLM light FAIL material: the conversion-map summary line's '·' separators read as multiplication for the 10-14 audience — fixed at source (semicolons), re-packed, re-captured, VLM light PASS + dark PASS. Pass B: raster ADDED attempt 3 of scene family 2 (fm-5-4-ledger-chest.webp, paper-cut layered collage slot 4; the per-centum counting-house — brimming chest vs small stack; the 100-swatch-stall family rejected twice: the generator cannot hold exact 10x10 grid counts (11x6 and ~6x10 grids delivered); photoreal ledger-book attempt rejected on style; flat book attempt rejected on pseudo-text pages; the final bookless chest scene passed 5/5; SOURCE_LOG fm-5-4-ledger-chest). Pass C: 6 solution SVGs (L1Q1 HCF reduction; L2Q1 fair trade ×20; L3Q1 two-room hop; L4Q1 90-cell block; L5Q1 600-mark pass scale; L6Q2 halving chain) — 34/34 values code-verified pre-draw (scripts/verify-fm-54-figures.py); 1 DOM catch (L3Q1 hop arc crossed the digit 3 — TEXT/PATH) fixed at source with a recomputed mid-band arc (computed clearances vs both digit strips); the dark sheet's svg5 '~28 cells' miscount REFUTED by a 2x close-crop re-audit (10x9, 4 shaded full height, 36 exact); L1Q2/L2Q2/L3Q2/L4Q2/L5Q2/L6Q1 skipped deliberately. Gates: tsc 0 errors (the wh-ch03-wip bank is gone from HEAD), lint 0 errors (5 standing warnings), pack verify PASS, route 200, KaTeX 0 (233 nodes), DOM 0 on all 8 expanded SVGs, VLM light 8/8 + dark 8/8, raster naturalWidth > 0, quiz 5/5 GREEN (intended 0/1/1/2/2), no overflow 1280 + 390, console 0. TOOLING: dev server died three times mid-run (silent deaths, no log errors — the run-20 pattern), each restart per the setsid nohup discipline; the route serves the packed DB so every edit needed lib:pack before capture."
   },
   "history": [
     {
@@ -237,6 +237,13 @@
       "lesson": "fm-operating-on-decimals",
       "verdict": "done",
       "figures": "2 body re-audited (0 fixes — eleventh clean Pass A) + raster added FIRST-ATTEMPT 5/5 (isometric diorama, slot 3) + 6 solution SVGs added (1 DOM arrowhead-clip fix re-audited to 0; 18/18 value checks)"
+    },
+    {
+      "run": 21,
+      "date": "2026-12-05",
+      "lesson": "fm-percent-and-its-meaning",
+      "verdict": "done",
+      "figures": "2 body re-audited (1 material fix: conversion-map '·' separators → semicolons) + raster added attempt-3 of scene family 2 (paper-cut collage, after 2 swatch-stall rejects on exact grid counts + 2 ledger rejects on style/pseudo-text) + 6 solution SVGs added (1 arc re-route fix re-audited to 0; 34/34 value checks; 1 dark miscount refuted by close-crop)"
     }
   ]
 }
