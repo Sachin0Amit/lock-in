@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05 (figures lane run 20: fm-operating-on-decimals refreshed — 8 figure blocks audited (2 body + 6 solution figures added this run), DOM 0 + VLM light+dark PASS all; status done stays)",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 393,
-    "figureTotal": 1272,
+    "lessonsWithFigures": 396,
+    "figureTotal": 1285,
     "done": 79,
-    "pending": 314
+    "pending": 317
   },
   "items": [
     {
@@ -185,7 +185,7 @@
       "lessonId": "fm-decimals-and-fractions-two-ways",
       "bookId": "foundation-mathematics",
       "chapter": 5,
-      "figures": 8,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-05",
       "note": "figures lane run 19 (job 557902 fire, 06:05 IST slot): PASS A 2/2 body figs re-audited DOM 0 + strict VLM light+dark PASS, no fixes (tenth consecutive clean Pass A); PASS B raster ADDED on attempt 2 after 1 style reject (fm-5-2-carousel.webp, soft storybook watercolor slot 2: fairground carousel at golden hour = the remainder-carousel metaphor; SOURCE_LOG fm-5-2-carousel); PASS C +6 solution SVGs (L1Q1 step machine 5/8=0.625 with the 0.625 assembly; L2Q1 self-return loop 40=4x9+4; L3Q1 head/cycle anatomy strip 0.41666 with braces; L4Q1 shift-and-subtract lever x=0.777/10x=7.777 -> 9x=7 -> 7/9; L5Q1 zoom line 0.28560-0.28580 with truncation/walk/fence pins + 1/70000 gap bracket; L6Q2 rotation wheel 142857 six doors) - 32/32 value checks (code), 1 cosmetic VLM catch on L5Q1 (red gap label crossing the teal pin stem) fixed at source (x 381->448) and re-audited PASS; L1Q2/L2Q2/L3Q2/L4Q2/L5Q2/L6Q1 skipped deliberately; DOM 0 all 8 expanded incl. SMUDGE/TINY checks; KaTeX 0, console 0, overflow 0 at 1280+390, dark legible, img naturalWidth 895x511 > 0, quiz interaction GREEN"
@@ -194,10 +194,10 @@
       "lessonId": "fm-operating-on-decimals",
       "bookId": "foundation-mathematics",
       "chapter": 5,
-      "figures": 2,
+      "figures": 8,
       "status": "done",
-      "lastAudited": "2026-11-12",
-      "note": "fire 2 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + z-ai vision strict; math cross-read verified)"
+      "lastAudited": "2026-12-05",
+      "note": "figures lane run 20 (job 557902): 2 body figures re-audited PASS (no fixes, eleventh clean Pass A) + Pass B raster fm-5-3-unitary-pump (isometric diorama, first-attempt 5/5) + 6 Pass C solution SVGs (L3Q1 arrowhead clipped the 6 — FIXED at source, re-audited PASS); DOM 0 on all 8 expanded, VLM light+dark PASS on all 8"
     },
     {
       "lessonId": "fm-percent-and-its-meaning",
@@ -2323,6 +2323,27 @@
       "bookId": "digital-logic-design",
       "chapter": 4,
       "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-decoders-encoders",
+      "bookId": "digital-logic-design",
+      "chapter": 5,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-magnitude-comparators-decimal-adders",
+      "bookId": "digital-logic-design",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-rom-pla-logic-as-memory",
+      "bookId": "digital-logic-design",
+      "chapter": 5,
+      "figures": 3,
       "status": "pending"
     },
     {

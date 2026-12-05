@@ -4333,3 +4333,11 @@ FM 2.4 fm-division-remainders-zero enriched under FIGURE_VERIFICATION_PROTOCOL �
 - Gates: verify-cs-dld-ch05.ts rewritten (120/120: shape 24, keys 10, quality 60, pins 18, wiring 8; word floors 7,613/8,012/7,887; figures 11/6/9); verify-cs-dld-ch04.ts total 25→27 → 145/145; scoped strict tsc (ch-05+book graph) exit 0 (full-repo tsc OOM-killed 2 GB/8 GB — sandbox memory, not compile); lib:check FAIL → lib:pack v2 → PASS (396 lessons == registry).
 - Deferral: 5.2/5.5/5.R ride RUN 28 (7 staged parts: 52-b/c, 55-b/c, 5R-a/b/c); e2e re-ride for 5.3/5.4 + Focus auto-sync rider logged.
 - Ledgers: WORKLOG += run entry; PROGRESS += csRun27; SOURCE_LOG re-verified (no new sources); WORK_INVENTORY regenerated; pointer → RUN 28 close plan.
+
+- 2026-12-05 — FIGURES LANE RUN 20 (job 557902, 09:35 IST slot): foundation-mathematics 5.3 fm-operating-on-decimals enriched, three passes.
+  - Step-0: anonymous fetch 4afd02c → 3b2b7cd (CS RUN 27 landed), fast-forward clean, tree clean after merge.
+  - Pass A: body 2/2 (point-hops ladder + long-division tableau) — DOM 0 + VLM light+dark PASS, no fixes (eleventh consecutive clean Pass A).
+  - Pass B: raster ADDED first-attempt 5/5 (fm-5-3-unitary-pump.webp, isometric miniature diorama slot 3; the lesson's own 18.6 km on 1.5 L rate problem at the pump; SOURCE_LOG fm-5-3-unitary-pump).
+  - Pass C: 6 solution SVGs (L1Q1 aligned columns 2.30+4.55; L1Q2 borrow walk 9.40−6.78 with struck digits + orange post-lend revisions; L2Q1 two-stage engine/count pipeline with the point landing 2 rooms in; L3Q1 mini tableau 12.6÷3 with the point riding; L4Q1 three-box clearing flow → 17; L5Q2 unitary flow 18.6→12.4→49.6) — 18/18 values code-verified pre-draw; 1 cosmetic DOM catch (L3Q1 arrowhead clipped the 6) fixed at source, re-packed, re-audited to 0.
+  - Gates: tsc 0 errors in ch-05.ts (367 pre-existing WIP-bank/script errors untouched), lint 0 (5 standing), lib:pack verify PASS, route 200, KaTeX 0, DOM 0 on all 8 expanded SVGs, quiz 5/5 GREEN, raster naturalWidth 895x511, console 0, no overflow 390/1280, dark legible.
+  - Ledgers: FIGURE_AUDIT_LOG +10 lines; SOURCE_LOG += fm-5-3-unitary-pump; queue rebuilt + entry refreshed (8 figures / done); pointer → run 21 (fm-percent-and-its-meaning, styleCursor 4 paper-cut collage); PROGRESS += figuresLaneRun20; WORK_INVENTORY regenerated.

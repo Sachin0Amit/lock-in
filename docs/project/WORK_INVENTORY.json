@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-05 04:09:13 (Asia/Kolkata)",
+  "generated": "2026-12-05 09:58:58 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1417,8 +1417,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4462,
-                "readMins": 22,
+                "words": 4948,
+                "readMins": 25,
                 "concepts": [
                   "Aligning the points",
                   "The trailing-zero licence at work",
@@ -1454,6 +1454,7 @@
                   "derivation": 1,
                   "list": 2,
                   "figure": 2,
+                  "image": 1,
                   "terms": 1,
                   "formula": 3,
                   "quiz": 1,
@@ -1612,7 +1613,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 25496
+            "words": 25982
           },
           {
             "number": 6,
@@ -25360,11 +25361,9 @@
             "title": "Combinational MSI and LSI Blocks",
             "summary": "The medium-scale blocks real machines are built from: decoders and encoders (and the demux reading), multiplexers as data selectors (plus the Mux-realizes-any-function trick), magnitude comparators, binary parallel and decimal adders, and the programmable read-only memories — ROM and PLA as logic.",
             "status": "in-progress",
-            "lessonsWritten": 1,
+            "lessonsWritten": 3,
             "plannedLessons": [
               "Multiplexers: the Data Selector",
-              "Magnitude Comparators and Decimal Adders",
-              "ROM and PLA: Logic as Memory",
               "Combinational functions available as ICs",
               "Unit 5 Completion Review"
             ],
@@ -25434,9 +25433,137 @@
                 },
                 "exerciseQuestions": 7,
                 "termsDefined": 0
+              },
+              {
+                "id": "dld-magnitude-comparators-decimal-adders",
+                "number": "5.3",
+                "title": "Magnitude Comparators and Decimal Adders",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8012,
+                "readMins": 40,
+                "concepts": [
+                  "two jobs of judgement: compare and count in tens",
+                  "the 1-bit comparator cell and the exactly-one law",
+                  "the MSB-first algorithm and the equality bits",
+                  "the 2-bit ladder and the 4-bit identity (256/256)",
+                  "the 7485 and the cascade contract",
+                  "the decimal adder: the 512-row table and the iterative escape",
+                  "the BCD correction rule C = K + Z8Z4 + Z8Z2 on all 200 rows",
+                  "the digit-serial ripple and the double carry"
+                ],
+                "objectives": [
+                  "derive the 1-bit cell and verify the exactly-one law on all four rows",
+                  "derive the 2-bit ladder and the 4-bit identity from the MSB-first algorithm",
+                  "state the 7485 cascade contract and expand a wider comparator from 4-bit verdicts",
+                  "explain the iterative escape from the 512-entry classical table",
+                  "apply the correction rule on single-digit and digit-serial traces (47+35 = 82, 59+78 = 137)",
+                  "read the 3-block structure and justify the ignored bottom carry"
+                ],
+                "prerequisites": [
+                  "dld-decoders-encoders",
+                  "dld-adders-subtractors",
+                  "dld-design-procedure-discipline"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch5",
+                  "cs-dld-nptel-comb"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 33,
+                  "callout": 5,
+                  "table": 3,
+                  "terms": 2,
+                  "derivation": 3,
+                  "figure": 3,
+                  "list": 1,
+                  "example": 2,
+                  "equation": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 8
+              },
+              {
+                "id": "dld-rom-pla-logic-as-memory",
+                "number": "5.4",
+                "title": "ROM and PLA: Logic as Memory",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7887,
+                "readMins": 39,
+                "concepts": [
+                  "stop wiring gates: program the wires",
+                  "logic as memory — the two honest readings of one fabric",
+                  "ROM anatomy: decoder, word grid, OR plane",
+                  "the sizing trio: words, width, bits",
+                  "the flagship 8x4 ROM: binary to Gray + odd parity, the eight-word census",
+                  "the converter ROM: BCD to excess-3 as ten words",
+                  "the permanence ladder: mask, PROM, EPROM, electrically erasable",
+                  "the PLA: shared product terms and the program-table ritual",
+                  "the honest XOR case: no discount for the checkerboard"
+                ],
+                "objectives": [
+                  "read a ROM two honest ways — truth-table engine and storage unit",
+                  "run the sizing arithmetic in both directions (words/width/bits)",
+                  "walk the flagship 8x4 census word by word and verify gates vs memory agree 8/8",
+                  "retell the 4.4 converter as a ten-word ROM and compare the asks",
+                  "derive the (G1, G0) PLA pair, its four shared product terms and its program table",
+                  "state the permanence ladder and why programming is always a hardware procedure"
+                ],
+                "prerequisites": [
+                  "dld-decoders-encoders",
+                  "dld-code-converters-multilevel",
+                  "dld-canonical-standard-forms"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch5",
+                  "cs-dld-nptel-comb"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 27,
+                  "callout": 7,
+                  "terms": 4,
+                  "figure": 3,
+                  "table": 5,
+                  "example": 3,
+                  "derivation": 1,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 13
               }
             ],
-            "words": 7613
+            "words": 23512
           },
           {
             "number": 6,
@@ -65236,13 +65363,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 571,
-      "totalLines": 370688,
+      "totalLines": 372022,
       "byArea": {
         "src/app (routes, pages)": 2659,
         "other": 17538,
         "src/components/library (reader platform)": 6630,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 326064,
+        "src/data/library (content model + books)": 327398,
         "src/hooks": 214,
         "src/lib": 12138
       },
@@ -120908,6 +121035,239 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "5be804b6d9475bca5643e63e7975a67cad6a1b26",
+      "short": "5be804b",
+      "date": "2026-12-04 22:39",
+      "message": "figures lane: run 19 ledger-close on the reconciled tree — PROGRESS figuresLaneRun19 re-applied, WORK_INVENTORY regenerated on the merged registry, lib repacked (CS RUN 26's +1 lesson lands in the census)",
+      "filesChanged": 2,
+      "insertions": 124442,
+      "deletions": 123872,
+      "files": [
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3508,
+          "del": 3491
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 120934,
+          "del": 120381
+        }
+      ]
+    },
+    {
+      "sha": "a6d616891406947f065c4ef9083b967e8952b8cc",
+      "short": "a6d6168",
+      "date": "2026-12-04 22:40",
+      "message": "figures lane: run 19 push record — 4afd02c..5be804b synced, ls-remote verified == HEAD; tree clean at run end",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4c9781a9c485e7e317e341936a21cec271ce70aa",
+      "short": "4c9781a",
+      "date": "2026-12-05 00:28",
+      "message": "svg deep-audit run: safe autofix pass (2 inserted lines) — root-space detector, house halo law, viewBox grow repairs; report download/svg-audit-report.md",
+      "filesChanged": 2,
+      "insertions": 38,
+      "deletions": 8,
+      "files": [
+        {
+          "path": "download/svg-audit-report.md",
+          "add": 36,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-05.ts",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "2687ee9445b68b96bb5f92ee8f12da3ca4b45146",
+      "short": "2687ee9",
+      "date": "2026-12-05 00:34",
+      "message": "svg deep-audit hand-fix pass: dld ch-05 demux-equivalence figure — 26px '=' connector re-centered at x=264 into the clear corridor between the Y1/Y2 = D·m label column (ends x≈251) and the right panel's enable arrow (starts x=278), clearing both TEXT/TEXT collisions flagged in lesson dld-decoders-encoders; re-audit 0 error-figures, tsc(touched) 0, lint clean, lib repacked",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-05.ts",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "c1086d6fd1933acca27a1ae9fbefb580a1fade4d",
+      "short": "c1086d6",
+      "date": "2026-12-05 00:34",
+      "message": "svg-audit: report refresh — 0 error-figures after hand-fix pass (394 lessons / 1371 figures)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 29,
+      "files": [
+        {
+          "path": "download/svg-audit-report.md",
+          "add": 4,
+          "del": 29
+        }
+      ]
+    },
+    {
+      "sha": "7a19a7f47ccc394478992d668a8dec3a8bb66550",
+      "short": "7a19a7f",
+      "date": "2026-12-05 00:41",
+      "message": "CS RUN 27 WIP bank (in-flight): 6 of 15 staged parts banked — seats 5.2/5.3/5.4/5.5 parts a/b/c per the registry; swarm authoring continues; no book wiring in this commit",
+      "filesChanged": 6,
+      "insertions": 998,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld52-a.ts",
+          "add": 132,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld53-a.ts",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld53-b.ts",
+          "add": 183,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld54-b.ts",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld54-c.ts",
+          "add": 328,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld55-a.ts",
+          "add": 105,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b1905549bc7ac5337cafe3a47e37a06b3945794f",
+      "short": "b190554",
+      "date": "2026-12-05 00:41",
+      "message": "merge figures-lane run 19 (5be804b) into CS RUN 27 WIP bank line — lane histories rejoined, no file overlaps (figures lane touched its own files)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "7908495000ff457d94f1fed70eee83cc046a8ffe",
+      "short": "7908495",
+      "date": "2026-12-05 01:04",
+      "message": "CS RUN 27: DLD ch.5 partial close 3-of-6 — seats 5.3 + 5.4 ship (swarm 6 parts banked + orchestrator-solo gap-close after the gateway wall); assemble 3-of-6, verify-ch05 120/120, ch04 regression 145/145, scoped strict tsc 0, lib:pack v2 396 lessons; 5.2/5.5/5.R deferred to RUN 28 with banked a-parts; ledgers + pointer",
+      "filesChanged": 13,
+      "insertions": 5085,
+      "deletions": 3644,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3524,
+          "del": 3507
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld51-b.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld51-c.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld53-c.ts",
+          "add": 195,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld54-a.ts",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs25.py",
+          "add": 58,
+          "del": 44
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch05.ts",
+          "add": 101,
+          "del": 68
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/book.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-05.ts",
+          "add": 1095,
+          "del": 14
+        }
+      ]
+    },
+    {
+      "sha": "3b2b7cd377d622b571f1f80ea32090a431b4d003",
+      "short": "3b2b7cd",
+      "date": "2026-12-05 01:05",
+      "message": "CS RUN 27 push record — b190554..7908495 synced, ls-remote verified == HEAD; tree clean at run end",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -120916,25 +121276,25 @@
     "booksLive": 269,
     "chaptersWritten": 86,
     "chaptersInProgress": 2,
-    "lessonsWritten": 394,
-    "wordsAuthored": 2858527,
-    "termsDefined": 3565,
-    "quizItems": 1970,
-    "exerciseQuestions": 5132,
+    "lessonsWritten": 396,
+    "wordsAuthored": 2874912,
+    "termsDefined": 3586,
+    "quizItems": 1980,
+    "exerciseQuestions": 5146,
     "blockTotals": {
-      "para": 8354,
-      "callout": 2772,
-      "heading": 2747,
-      "list": 411,
-      "terms": 477,
-      "image": 46,
-      "equation": 651,
-      "figure": 1279,
-      "derivation": 816,
-      "table": 763,
-      "example": 1995,
-      "quiz": 394,
-      "exercises": 394,
+      "para": 8414,
+      "callout": 2784,
+      "heading": 2765,
+      "list": 414,
+      "terms": 483,
+      "image": 47,
+      "equation": 653,
+      "figure": 1285,
+      "derivation": 820,
+      "table": 771,
+      "example": 2000,
+      "quiz": 396,
+      "exercises": 396,
       "formula": 1546,
       "algorithm": 77
     }

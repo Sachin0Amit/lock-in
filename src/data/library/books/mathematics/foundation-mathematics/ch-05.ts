@@ -2339,7 +2339,14 @@ export const chapter05: Chapter = {
         },
         {
           kind: 'para',
-          text: 'The unitary method runs on division, and its division is the clearing law in the wild. A car covers $18.6$ km on $1.5$ litres of petrol: one litre\'s distance is $18.6 \\div 1.5$ — clear the divisor, both points one room right, $186 \\div 15$ — and the machine lands at $12.4$. Twelve and four-tenths kilometres a litre; on $4$ litres, $4 \\times 12.4 = 49.6$ km. Divide to the one, multiply to the many — the whole method in one breath.',
+          text: 'The unitary method runs on division, and its division is the clearing law in the wild. A car covers $18.6$ km on $1.5$ litres of petrol: one litre\'s distance is $18.6 \\div 1.5$ — clear the divisor, both points one room right, $186 \\div 15$ — and the machine lands at $12.4$. Twelve and four-tenths kilometres a litre; on $4$ litres, $4 \\times 12.4 = 49.6$ km. Divide to the one, multiply to the many — the whole method in one breath. The picture below freezes the method mid-problem: one car, one pump, one litre\'s question hanging over the nozzle.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-5-3-unitary-pump.webp',
+          alt: 'An isometric miniature diorama of a small roadside fuel station: a beige hatchback parked at a pump with an attendant by the filler port, a second car approaching on the grey road, trees and a lamp post around the cream base plinth.',
+          caption:
+            'The rate problem in its natural habitat. A small car stands at the pump, the nozzle seated and the attendant waiting: the tank swallows litres, the road ahead waits in kilometres — and the question the pump cannot answer is the one the unitary method answers. Divide to the one: the whole run\'s kilometres paid out evenly, one litre at a time, the clearing law scaling both numbers until the divisor is whole. Multiply to the many: that single-litre distance scaled back up to whatever the journey needs. The picture carries no numerals — the $18.6$, the $1.5$ and the $12.4$ they produce belong to the worked prose around it, not to the artist.',
         },
         {
           kind: 'para',
@@ -2470,6 +2477,54 @@ export const chapter05: Chapter = {
                     'Hence $2.3 + 4.55 = 6.85$.',
                   ],
                   answer: '6.85',
+                  figures: [
+                    {
+                      caption:
+                        'The aligned columns for this solution: 2.3 padded to 2.30 by the licence, the points on one vertical line, and each column combining one unit — ones 2 + 4 = 6, tenths 3 + 5 = 8, hundredths 0 + 5 = 5. No carry anywhere; the sum reads 6.85 straight down.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column addition board for 2.30 plus 4.55: points on one vertical line, ones 2 plus 4 gives 6, tenths 3 plus 5 gives 8, hundredths 0 plus 5 gives 5, sum 6.85 with no carry">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388" y="32" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">the points share one vertical line</text>
+  <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.75">
+    <rect x="240" y="48" width="296" height="180"/>
+    <line x1="240" y1="76" x2="536" y2="76"/>
+    <line x1="240" y1="124" x2="536" y2="124"/>
+    <line x1="240" y1="172" x2="536" y2="172"/>
+    <line x1="312" y1="48" x2="312" y2="228"/>
+    <line x1="384" y1="48" x2="384" y2="228"/>
+    <line x1="392" y1="48" x2="392" y2="228"/>
+    <line x1="464" y1="48" x2="464" y2="228"/>
+  </g>
+  <line x1="388" y1="44" x2="388" y2="232" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
+  <g font-size="11" fill="currentColor" text-anchor="middle" letter-spacing="0.5">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="66">TEN</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="66">ONE</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="66">TENTH</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="66">HUNDREDTH</text>
+  </g>
+  <circle cx="388" cy="62" r="3" fill="#ea580c"/>
+  <g font-size="20" fill="currentColor" text-anchor="middle">
+    <rect x="240" y="84" width="72" height="40" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.3"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="112">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="112">3</text>
+    <rect x="464" y="84" width="72" height="40" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.45"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="112" opacity="0.45">0</text>
+    <rect x="240" y="132" width="72" height="40" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.3"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="160">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="160">5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="160">5</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="312" y="188" width="72" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="216" font-size="20" font-weight="700">6</text>
+    <rect x="392" y="188" width="72" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="216" font-size="20" font-weight="700">8</text>
+    <rect x="464" y="188" width="72" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="216" font-size="20" font-weight="700">5</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="258" font-size="12" fill="currentColor" text-anchor="middle">hundredths: 0 + 5 = 5 · tenths: 3 + 5 = 8 · ones: 2 + 4 = 6 — no carry anywhere</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="282" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic" opacity="0.85">the licence padded 2.3 to 2.30, so every column counts one unit — the sum reads 6.85 straight down</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Find: 9.4 − 6.78.',
@@ -2479,6 +2534,60 @@ export const chapter05: Chapter = {
                     'Hence $9.4 - 6.78 = 2.62$ — checked by the inverse test: $2.62 + 6.78 = 9.40$.',
                   ],
                   answer: '2.62',
+                  figures: [
+                    {
+                      caption:
+                        'The borrow walk for this solution, marked the way the working runs: the 0 at the hundredths borrows one tenth (10 − 8 = 2), the 4 — now 3 — borrows one one (13 − 7 = 6), and the 9 — now 8 — pays the ones column (8 − 6 = 2). Every borrow crosses the point without ceremony; the inverse test 2.62 + 6.78 = 9.40 closes the ledger.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Subtraction board for 9.40 minus 6.78 with borrow marks: hundredths 0 becomes 10 and pays 7 leaving 2, tenths 4 becomes 3 then 13 and pays 7 leaving 6, ones 9 becomes 8 and pays 6 leaving 2, answer 2.62">
+  <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.75">
+    <rect x="312" y="48" width="224" height="180"/>
+    <line x1="312" y1="76" x2="536" y2="76"/>
+    <line x1="312" y1="124" x2="536" y2="124"/>
+    <line x1="312" y1="172" x2="536" y2="172"/>
+    <line x1="384" y1="48" x2="384" y2="228"/>
+    <line x1="392" y1="48" x2="392" y2="228"/>
+    <line x1="464" y1="48" x2="464" y2="228"/>
+  </g>
+  <line x1="388" y1="44" x2="388" y2="232" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
+  <g font-size="11" fill="currentColor" text-anchor="middle" letter-spacing="0.5">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="66">ONE</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="66">TENTH</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="66">HUNDREDTH</text>
+  </g>
+  <circle cx="388" cy="62" r="3" fill="#ea580c"/>
+  <g font-size="20" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="112">9</text>
+    <line x1="336" y1="106" x2="360" y2="106" stroke="#ea580c" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="112">4</text>
+    <line x1="416" y1="106" x2="440" y2="106" stroke="#ea580c" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="112">0</text>
+    <line x1="488" y1="106" x2="512" y2="106" stroke="#ea580c" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="160">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="160">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="160">8</text>
+  </g>
+  <g font-size="11" fill="#ea580c" font-weight="700" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="374" y="100">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="454" y="100">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="527" y="100">10</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="312" y="188" width="72" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="216" font-size="20" font-weight="700">2</text>
+    <rect x="392" y="188" width="72" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="216" font-size="20" font-weight="700">6</text>
+    <rect x="464" y="188" width="72" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="216" font-size="20" font-weight="700">2</text>
+  </g>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="258">hundredths: 0 cannot pay 7 — borrows one tenth: 10 − 8 = 2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="278">tenths: 4 has lent 1 → 3, cannot pay 7 — borrows one one: 13 − 7 = 6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="298">ones: 9 has lent 1 → 8; 8 − 6 = 2 — and the inverse test closes it: 2.62 + 6.78 = 9.40</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="322" font-size="11.5" fill="currentColor" text-anchor="middle" font-style="italic" opacity="0.85">each orange figure is the digit after its lend — every borrow walks straight across the point</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2493,6 +2602,46 @@ export const chapter05: Chapter = {
                     'Hence $6.05 \\times 7 = 42.35$ — the zero inside $6.05$ held the tenths column for the engine and holds the point here.',
                   ],
                   answer: '42.35',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\u2019s two stages, drawn apart: the engine ignores the points and runs 605 × 7 = 4235; the count adds the factor dresses — 2 places + 0 places = 2 — and the point lands 2 rooms in from the right of the engine\u2019s answer. The zero inside 6.05 held the tenths column for the engine and holds the point here: 42.35.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-stage pipeline for 6.05 times 7: the engine box runs 605 times 7 equals 4235, the count box adds 2 places plus 0 places equals 2, then the digit strip 4235 receives the point two rooms in from the right, reading 42.35">
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <rect x="40" y="48" width="330" height="92" rx="6"/>
+    <rect x="390" y="48" width="330" height="92" rx="6"/>
+  </g>
+  <line x1="372" y1="94" x2="386" y2="94" stroke="#ea580c" stroke-width="1.2"/>
+  <polygon points="388,94 380,90 380,98" fill="#ea580c"/>
+  <g fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="70" font-size="12.5">stage one — the whole-number engine</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="96" font-size="12">6.05 → 605 and 7 → 7: the points are ignored</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="124" font-size="14" font-weight="700">605 × 7 = 4235</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="70" font-size="12.5">stage two — the count</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="96" font-size="12">6.05 wears 2 places; 7 wears none</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555" y="124" font-size="14" font-weight="700">2 + 0 = 2 places</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="166" font-size="12" fill="currentColor" text-anchor="middle">the engine\u2019s 4235 takes the product\u2019s dress:</text>
+  <g text-anchor="middle">
+    <rect x="300" y="180" width="44" height="44" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="322" y="210" font-size="20" font-weight="700">4</text>
+    <rect x="348" y="180" width="44" height="44" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="210" font-size="20" font-weight="700">2</text>
+    <rect x="404" y="180" width="44" height="44" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="426" y="210" font-size="20" font-weight="700">3</text>
+    <rect x="452" y="180" width="44" height="44" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="474" y="210" font-size="20" font-weight="700">5</text>
+  </g>
+  <circle cx="396" cy="202" r="4" fill="#ea580c"/>
+  <line x1="396" y1="228" x2="396" y2="240" stroke="#ea580c" stroke-width="1" stroke-dasharray="2 2" opacity="0.6"/>
+  <line x1="474" y1="228" x2="474" y2="240" stroke="#ea580c" stroke-width="1" stroke-dasharray="2 2" opacity="0.6"/>
+  <line x1="474" y1="240" x2="404" y2="240" stroke="#ea580c" stroke-width="1.4"/>
+  <polygon points="402,240 410,236 410,244" fill="#ea580c"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="244" font-size="11" fill="#ea580c" font-weight="700">2 rooms in from the right</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="278" font-size="12" fill="currentColor" text-anchor="middle">the zero inside 6.05 held the tenths column for the engine — and holds the point here: 42.35</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Multiply: 0.75 × 0.4.',
@@ -2516,6 +2665,48 @@ export const chapter05: Chapter = {
                     'Hence $12.6 \\div 3 = 4.2$ — checked: $3 \\times 4.2 = 12.6$.',
                   ],
                   answer: '4.2',
+                  figures: [
+                    {
+                      caption:
+                        'The step machine for this solution: 3 into 12 reports 4; the bring-down of the 6 crosses the dividend\u2019s point, so the quotient writes its own point and takes the 2 above the 6. The machine lands on remainder 0 — and the inverse test 3 × 4.2 = 12.6 closes it.',
+                      svg: `<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Long division tableau for 12.6 divided by 3: quotient 4.2 with its point riding the dividend point, product 12 under the 12, bring down the 6 across the point, product 6, remainder 0, check 3 times 4.2 equals 12.6">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="30" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">the quotient\u2019s point writes itself when the bring-down crosses</text>
+  <g font-size="24" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388" y="64">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="64">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="112">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="112">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388" y="112">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="112">6</text>
+  </g>
+  <circle cx="412" cy="58" r="4" fill="#ea580c"/>
+  <circle cx="412" cy="106" r="3.5" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="1.4">
+    <line x1="316" y1="88" x2="316" y2="140"/>
+    <line x1="316" y1="88" x2="304" y2="88"/>
+    <line x1="316" y1="140" x2="304" y2="140"/>
+  </g>
+  <g font-size="20" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="164">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388" y="164">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="210" opacity="0.45">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="210">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="254">6</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="306">0</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="328" y1="176" x2="402" y2="176"/>
+    <line x1="328" y1="224" x2="448" y2="224"/>
+    <line x1="424" y1="266" x2="448" y2="266"/>
+  </g>
+  <line x1="436" y1="122" x2="436" y2="164" stroke="#ea580c" stroke-width="1.4" fill="none"/>
+  <polygon points="430,154 442,154 436,164" fill="#ea580c"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="162" font-size="11.5" fill="#ea580c" font-weight="700">bring down 6 — it crosses the point</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="230" font-size="11.5" fill="currentColor">3 into 6 gives 2 — the machine lands</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="332" font-size="12" fill="currentColor" text-anchor="middle">check: 3 × 4.2 = 12.6 — the quotient\u2019s point rode the dividend\u2019s</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Divide: 45.6 ÷ 100.',
@@ -2539,6 +2730,37 @@ export const chapter05: Chapter = {
                     'Hence $20.4 \\div 1.2 = 17$ — checked: $1.2 \\times 17 = 20.4$ (engine $12 \\times 17 = 204$, one place).',
                   ],
                   answer: '17',
+                  figures: [
+                    {
+                      caption:
+                        'The clearing law carrying this solution: the divisor 1.2 wears one place, so both points hop one room right and the question re-dresses as 204 ÷ 12 — whole by whole, machine unchanged. The quotient never notices the hop: 17, checked by 1.2 × 17 = 20.4.',
+                      svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clearing the divisor for 20.4 divided by 1.2: both points hop one room right turning the problem into 204 divided by 12, the machine runs whole by whole to give 17, and the check 1.2 times 17 equals 20.4">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="52" font-size="12" fill="currentColor" text-anchor="middle">both points hop one room right — the quotient never notices the hop</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <rect x="36" y="64" width="212" height="104" rx="6"/>
+    <rect x="300" y="64" width="212" height="104" rx="6"/>
+    <rect x="564" y="64" width="160" height="104" rx="6"/>
+  </g>
+  <line x1="252" y1="116" x2="294" y2="116" stroke="#ea580c" stroke-width="1.2"/>
+  <polygon points="296,116 288,112 288,120" fill="#ea580c"/>
+  <line x1="516" y1="116" x2="558" y2="116" stroke="#ea580c" stroke-width="1.2"/>
+  <polygon points="560,116 552,112 552,120" fill="#ea580c"/>
+  <g fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="88" font-size="11.5" font-style="italic" opacity="0.85">the given dress</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="118" font-size="20" font-weight="700">20.4 ÷ 1.2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="144" font-size="11.5">the divisor wears 1 place</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="406" y="88" font-size="11.5" font-style="italic" opacity="0.85">the cleared dress</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="406" y="118" font-size="20" font-weight="700">204 ÷ 12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="406" y="144" font-size="11.5">whole divisor — machine ready</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="88" font-size="11.5" font-style="italic" opacity="0.85">the answer</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="120" font-size="22" font-weight="700">17</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="144" font-size="11.5">check: 1.2 × 17 = 20.4</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="200" font-size="12" fill="currentColor" text-anchor="middle">the clearing law: scaling dividend and divisor by the same 10 leaves the quotient untouched</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="224" font-size="11.5" fill="currentColor" text-anchor="middle" font-style="italic" opacity="0.85">the machine runs whole by whole: 12 into 20 gives 1, remainder 8; the point rides; 12 into 84 gives 7 — 17</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Divide: 0.144 ÷ 1.2.',
@@ -2573,6 +2795,37 @@ export const chapter05: Chapter = {
                     'Hence $12.4$ km a litre, and $49.6$ km on $4$ litres.',
                   ],
                   answer: '12.4 km/L; 49.6 km on 4 L',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\u2019s two moves, drawn as one flow: divide to the one — clear the divisor (both points one room right, 186 ÷ 15) and the machine lands at 12.4 km a litre; multiply to the many — 4 × 12.4 = 49.6 km, the places adding 0 + 1 = 1. The rate problem reduces to a single unit and climbs back up.',
+                      svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unitary method flow for the petrol problem: 18.6 kilometres on 1.5 litres divides to 12.4 kilometres a litre, then multiplies to 49.6 kilometres on 4 litres">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="52" font-size="12" fill="currentColor" text-anchor="middle">the unitary method: reduce the rate to one unit, then scale back up</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <rect x="36" y="64" width="212" height="104" rx="6"/>
+    <rect x="300" y="64" width="212" height="104" rx="6"/>
+    <rect x="564" y="64" width="160" height="104" rx="6"/>
+  </g>
+  <line x1="252" y1="116" x2="294" y2="116" stroke="#ea580c" stroke-width="1.2"/>
+  <polygon points="296,116 288,112 288,120" fill="#ea580c"/>
+  <line x1="516" y1="116" x2="558" y2="116" stroke="#ea580c" stroke-width="1.2"/>
+  <polygon points="560,116 552,112 552,120" fill="#ea580c"/>
+  <g fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="88" font-size="11.5" font-style="italic" opacity="0.85">the run</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="118" font-size="17" font-weight="700">18.6 km on 1.5 L</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="144" font-size="11.5">a rate wearing two units</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="406" y="88" font-size="11.5" font-style="italic" opacity="0.85">divide to the one</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="406" y="118" font-size="17" font-weight="700">12.4 km a litre</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="406" y="144" font-size="11.5">186 ÷ 15, cleared × 10 both</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="88" font-size="11.5" font-style="italic" opacity="0.85">multiply to the many</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="118" font-size="17" font-weight="700">49.6 km on 4 L</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="144" font-size="11.5">places 0 + 1 = 1</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="200" font-size="12" fill="currentColor" text-anchor="middle">one engine run under the hood: 18.6 ÷ 1.5 → 186 ÷ 15 = 12.4, then 4 × 12.4 = 49.6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="224" font-size="11.5" fill="currentColor" text-anchor="middle" font-style="italic" opacity="0.85">divide to the one, multiply to the many — the whole method in one breath</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
