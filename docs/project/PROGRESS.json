@@ -3554,5 +3554,19 @@
     "lesson": "foundation-mathematics 5.4 fm-percent-and-its-meaning",
     "shape": "ENRICH — three passes complete (A clean after 1 material fix, B raster attempt 3 of scene family 2, C +6 solution SVGs), gates green, pointer advanced to 5.5 slot 5",
     "detail": "Pass A: body 2/2 DOM 0; VLM light FAIL material (conversion-map '·' separators read as multiplication) → fixed at source with semicolons, re-audited light+dark PASS. Pass B: fm-5-4-ledger-chest.webp paper-cut collage 5/5 (scene family 1 the 100-swatch stall rejected twice — exact 10x10 grid counts do not survive generation; family 2 attempt 1 photoreal, attempt 2 pseudo-text pages, attempt 3 bookless chest PASS). Pass C: 6 solution SVGs (L1Q1 reduction, L2Q1 fair trade, L3Q1 two-room hop, L4Q1 90-cell block, L5Q1 pass scale, L6Q2 halving chain), 34/34 values code-verified; L3Q1 arc re-route (TEXT/PATH with digit 3) recomputed with clearances; svg5 dark miscount refuted by 2x close-crop. Gates: tsc 0, lint 0 errors, pack PASS, route 200, KaTeX 0 (233 nodes), DOM 0 on 8 SVGs, VLM 8/8 light + 8/8 dark, quiz 5/5 (intended 0/1/1/2/2), no overflow 1280/390, console 0. Dev server died 3x (silent, known pattern), restarted per setsid nohup discipline each time."
+  },
+  "mathsRun146": {
+    "date": "2026-12-05",
+    "fire": "MANUAL (owner run-now, Sat ~05:05 IST delivery, executed from ~16:22 IST) — the MANUAL-RUN LAW honored, full protocol run",
+    "chapter": "geometry ch.12 'The Synthesis and the Doorstep' — ALL THREE SEATS BANKED, assembly deferred",
+    "seats": {
+      "12.1": "geo-competition-geometry-the-craft — 17,075 words, 10 body + 4 solution figures, quiz key 31024, agent-landed first wave",
+      "12.2": "geo-the-book-in-one-page-the-theorem-map — 10,885 words, 6 body + 3 solution figures, quiz key 24130, staged stray 8,044w + orchestrator-solo gap-close (the gateway wall)",
+      "12.3": "geo-the-doorstep-figures-acquire-addresses — 18,580 words, 9 body + 4 solution figures, quiz key 04321, agent-landed first wave"
+    },
+    "verify_first": "scripts/pin_check_geo146.py 82/0 ALL GREEN pre-prose + scripts/census_geo146.ts (the shipped-exports census + 11x11 chapter prerequisite matrix: 126 = 56 + 67 + 3 cross-book)",
+    "reference_scan": "EGMO (Chen, MAA 2016) + blog.evanchen.cc/geo-advice; Euclid Book I (Joyce's Elements + the Boxer-Clutter concept map); La Geometrie 1637 (Britannica + Wikipedia + jerrycards essay) + Fermat's Ad locos planos — SOURCE_LOG row geo-ch12-master-plan",
+    "gates": "tsc --strict 0 on the three parts; keys 31024/24130/04321 pairwise distinct + disjoint from all 48 shipped keys (engine-asserted); the full battery (scoped tsc, lint, lib:pack, routes, e2e, VLM sweep, overlap detector) rides the RUN 147 close",
+    "push": "bank commits pushed mid-run (33adfd4..20236ec after a FIRST-SHIPPED-STANDS rebase over figures-lane run 21); run-end push + ls-remote verify at close"
   }
 }
