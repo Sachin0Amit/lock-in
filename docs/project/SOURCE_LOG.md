@@ -4162,3 +4162,17 @@ Books and internet BOTH, per amendment 9 (minimum two independent references per
 - **Scene rationale:** the lesson's four percents each have a base (original / cost / marked price / principal); the stall literalises the trader pair — the coin stacks are the cost price that left the purse, the blank board is the marked price waiting for its figure, the folded tag is the discount week's promise riding the board, and the scale/coins ground the marketplace. The 5.1 bazaar-counter scene (spice bowls + beam balance) was consciously avoided; the price-board-and-tag story is THIS lesson's own.
 - **Verdict:** strict 5-point VLM audit PASS first attempt — (1) no text/letters/numerals/watermark/credit anywhere (board and tag blank at inspection), (2) scene correct (shopkeeper, fabric stacks, blank hanging board, folded tag, scale, coin stacks), (3) style correct (retro screen-print grain, limited warm palette; grain noted subtle, non-blocking), (4) composition clean (no clipping, no garbled pseudo-text), (5) pedagogical fit (blank board/tag ideal carriers for the marked-price/discount theory; caption carries the mapping).
 - **Provenance:** OUR asset (generated, never scraped); no internet source. Date 2026-12-06.
+
+## lang-eng-web-ground-ch03 — LANG RUN 5 reference-scan-first (2026-12-06; re-blocked post-rollback)
+
+Chapter: english ch.3 "The Grammar Core II". Carried ground (the RUN 1 bank, key
+`lang-run-1`): Raymond Murphy, *English Grammar in Use* 5e (NO unit ranges printed — the
+RUN 3 blocked-verification honesty stands); Michael Swan, *Practical English Usage*; CEFR
+coe.int level descriptions + Table 3 B2 row (key `cefr-coe-table3`, live-read 2026-12-02).
+NEW live reads:
+- Cambridge Dictionary Grammar, "Modals and modality" — https://dictionary.cambridge.org/grammar/british-grammar/modals-and-modality (live-read 2026-12-06).
+- British Council LearnEnglish, "Conditionals: zero, first and second" — https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second (live-read 2026-12-06).
+- British Council LearnEnglish, "Conditionals: third and mixed" — https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-third-mixed (live-read 2026-12-06).
+Raster provenance (the four ch.3 slots in ENG_CH03_MASTER_PLAN §5) will be logged here at
+their generation (the image blocks ship with the seat parts; rasters generate at assembly).
+Study-never-reproduce absolute: every example, figure, quiz item and exercise is OUR OWN.
